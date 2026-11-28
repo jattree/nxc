@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Highway Encounter
   Publisher   Vortex, 1985
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -34,7 +34,7 @@
               Native editable figure sheet; no new outline. Source: Enhanced
               colours: MatGubbins (Spec256).
 
-  Pace        original
+  Pace        original (+0.144% measured)
 
   Changes     1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
@@ -43,6 +43,10 @@
               transparent colour (E3), so on a real Next those pixels showed
               the picture underneath; it is now E7, the next shade, and
               nothing else in the build changed
+              1.3: Enhanced no longer shows a band of noise across the middle
+              of the play area on a real Next: its Layer 2 picture is in
+              memory the display reads (part of the old banks is on-chip
+              memory there, which the display does not show)
 
   Note        Original monochrome presentation by default, with original-pace
               drawing windows. Optional approved Enhanced colours preserve the
@@ -53,8 +57,7 @@
               CPU-only fallback on older cores or hardware-IM2 configurations
               adds up to 46ms at room changes; original-pace acceptance
               applies to the normal DMA path. Missing: natural completion and
-              comprehensive collision playthrough, hardware and other-emulator
-              testing.
+              comprehensive collision playthrough, other-emulator testing.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite time
@@ -79,11 +82,22 @@
               and original/NEXLOAD boot, full hidden ROM; independent source-
               pixel and hook registers/R/RAM checks, all 57 figures and four
               shifts, deliberately broken builds and native player-
-              update/sound comparisons. Emulator evidence only.
+              update/sound comparisons. Emulator evidence only. Played by the
+              owner on a ZX Spectrum Next (KS3), 2026-11-26 and 2026-11-27:
+              1.2 plays; Enhanced showed a band of noise across the middle of
+              the play area, the same with its copies done by the CPU (fixed
+              in 1.3). 1.3 played by the owner on a ZX Spectrum Next (KS3),
+              2026-11-28: the band is gone.
 
-  Replay      Original continuous routes and all-zone demo; independent colour
-              model and hook registers/R/RAM. Full verification recorded
-              separately with source and output hashes.
+  Replay      1.3 (2026-11-27, Enhanced's Layer 2 moved to banks 11-13): the
+              same full verification on the same three recordings, 22,306
+              frames per mode: 57,701 default and 202,783 Enhanced hooks
+              against the original from the same state (registers with R, all
+              RAM) IDENTICAL, Enhanced's colours against the independent
+              model, the deliberate faults caught. Original continuous routes
+              and all-zone demo; independent colour model and hook
+              registers/R/RAM. Full verification recorded separately with
+              source and output hashes.
 
   Emulator    JNext 1.1.104; NextZXOS v2.10 (26.11); actual-loader acceptance
               recorded separately against this package SHA256.
@@ -93,7 +107,9 @@
               and collision/timer trainer behaviour have controlled original-
               code tests.
 
-  Hardware    none
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.2 plays,
+              but Enhanced showed a band of noise; 1.3 played by the owner,
+              the band is gone
 
   Nothing here claims a result on real hardware unless the line above says so.
 
