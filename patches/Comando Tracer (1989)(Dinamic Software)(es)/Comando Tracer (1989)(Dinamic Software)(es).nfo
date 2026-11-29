@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Comando Tracer
   Publisher   Dinamic Software
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -27,6 +27,17 @@
 
   Changes     1.0: Hardware sprites retain the foreground, original colours
               and black lines.
+              1.1: English language option, the text of the 1992 English
+              release; Spanish stays the default. The GAME OVER box, the high-
+              score table and the end-of-planet fade and bonus screens now
+              show as in the original (1.0 kept the last playfield picture and
+              its sprites over them).
+
+  Note        Language: Spanish, as the game is, or English: the menu, key
+              labels, intro, briefing, phase title and closing message from
+              the 1992 English release. The text is replaced in place, the
+              same length; the game logic, the sprites and the cheats are the
+              same with either language.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -49,19 +60,30 @@
               game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+  Tested      1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good. 1.1 (English text, game-over and end-of-planet screens)
+              played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
               good.
 
-  Replay      71287 archive frames and 3050 retail frames. Native renderer
-              checks and uninterrupted retail-ROM input/IRQ replay.
+  Replay      71287 archive frames, 3050 retail frames and a 27240-frame
+              retail route through game over, the score table and a second
+              game. Native renderer checks and uninterrupted retail-ROM
+              input/IRQ replay, with the shown picture compared with the
+              original screen whenever the game draws over the playfield
+              itself; the English set rechecked on the retail recording with
+              English text on both sides.
 
   Emulator    OverSpec Next core and JNext.
 
-  Coverage    Three planets in archive. Retail ROM for continuous replay.
-              Puzzle reveals and hides.
+  Coverage    Three planets in archive, each finished with the fade and bonus
+              screens. Game over, score table and a second game on the retail
+              route. Retail ROM for continuous replay. Puzzle reveals and
+              hides. English: menu, key labels, intro, briefing, the zone
+              title and game over in OverSpec; the closing message in a
+              constructed state.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1 played
+              by the owner, good; 1.0 played by the owner, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 
