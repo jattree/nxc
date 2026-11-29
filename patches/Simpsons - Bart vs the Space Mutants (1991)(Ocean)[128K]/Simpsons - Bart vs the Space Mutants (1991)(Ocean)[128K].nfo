@@ -1,0 +1,73 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       The Simpsons: Bart vs. the Space Mutants
+  Publisher   Ocean, 1991
+  Version     1.2
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K].tap
+  MD5         8e08c32c3265f6c4a65cf7e5f72b9913
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+
+  Changes     1.0: five patches, one a level, Enhanced in the cartoon's
+              colours (a first pass)
+              1.2: one patch for the whole tape, all five levels from memory
+              with no tape changes, and Enhanced from the sprite sheet the
+              owner reviewed and edited (Bart, Homer, Moe and the others
+              repainted to follow Ocean's drawing); the intro and game-over
+              pictures repaired (the original game draws part of each from ROM
+              bytes)
+
+  Note        All five levels load from memory, with no tape changes. Enhanced
+              uses the sprite sheet the owner reviewed and edited.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+
+  Infinite lives: each level's own code takes one from the lives count with
+  SUB 1; the cheat makes it SUB 0 in every level. Off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean, 1991, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash differential verification against all five levels'
+              recordings (102,687 frames per build), every painted pixel
+              against the owner's sheet; all five intros and game overs match
+              the tape's artwork. 1.1 played by the owner on a ZX Spectrum
+              Next (KS3), 2026-11-29 (the intro picture fault and the paint
+              fixed in 1.2). 1.2 played by the owner in OverSpec, 2026-11-29.
+
+  Emulator    OverSpec from the patch menu with Enhanced on: every level, its
+              intro and a game over; JNext.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1 played
+              by the owner (2026-11-29); 1.2 not yet run on hardware
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
