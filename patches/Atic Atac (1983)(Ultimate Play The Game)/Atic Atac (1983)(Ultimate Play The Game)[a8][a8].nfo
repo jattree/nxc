@@ -48,6 +48,7 @@
               1.7: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.7: the loading picture shows while the patch applies
 
   Note        With QAOP + Space on, Space fires, so only Caps Shift pauses.
               Plays at the original's pace in JNext, 2026-11-08, same input

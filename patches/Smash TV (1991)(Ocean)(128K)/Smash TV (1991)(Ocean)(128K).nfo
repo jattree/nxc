@@ -31,6 +31,7 @@
               1.3: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.3: the loading picture shows while the patch applies
 
   Note        Known issues: pace against the original in JNext, 4 runs of 600
               updates with the same input and game state equal at every

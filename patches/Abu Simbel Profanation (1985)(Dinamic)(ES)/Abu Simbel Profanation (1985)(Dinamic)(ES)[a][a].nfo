@@ -46,6 +46,7 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.1: the loading picture shows while the patch applies
 
   Note        Keys: on the menu hold 3 for the keys or 2 for a Kempston
               joystick (the tune reads its keys between notes; there is no

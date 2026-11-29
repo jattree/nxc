@@ -24,6 +24,7 @@
 
   Changes     1.1: Keeps the CPU speed you chose (F8): the sprite updates used
               to drop the Next back to 3.5 MHz
+              1.1: the loading picture shows while the patch applies
 
   Note        Keys: on the game's menu 1 chooses the Monty Freedom Kit, 3
               plays. Monty and the four creatures in each room are hardware

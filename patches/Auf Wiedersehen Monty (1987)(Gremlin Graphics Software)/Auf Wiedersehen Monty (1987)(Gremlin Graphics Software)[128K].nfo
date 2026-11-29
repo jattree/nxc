@@ -31,6 +31,7 @@
               to drop the Next back to 3.5 MHz
               1.3: Starts with the Next's DivMMC automap switched off again:
               1.2 was built without it
+              1.3: the loading picture shows while the patch applies
 
   Note        Keys: on the game's menu 1 to 4 choose the controls, 0 starts.
               Monty and the creatures in each room are hardware sprites over

@@ -34,6 +34,7 @@
               1.3: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.3: the loading picture shows while the patch applies
 
   Note        Works on NextZXOS v2.10 from 1.1. Plays at the original's pace:
               +0.0%, +0.3% and +0.4% over 600 game updates (quiet thirds up to

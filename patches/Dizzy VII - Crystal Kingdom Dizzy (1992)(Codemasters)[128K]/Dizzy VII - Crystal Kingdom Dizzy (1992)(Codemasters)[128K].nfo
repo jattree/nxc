@@ -30,6 +30,7 @@
               to drop the Next back to 3.5 MHz; a pattern-cache check that
               could, in rare cases, reuse the wrong shape for an object is
               fixed
+              1.2: the loading picture shows while the patch applies
 
   Note        Keys: 1 on the options, 1 to start; Z left, X right, SPACE to
               jump, ENTER for the inventory. Dizzy and everything that moves

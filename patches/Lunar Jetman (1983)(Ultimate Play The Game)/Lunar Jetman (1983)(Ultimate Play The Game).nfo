@@ -50,6 +50,7 @@
               1.4: every figure has a black outline in the default build (it
               was white round figures whose ink is not white), so no white
               ring shows on the black play area
+              1.4: the loading picture shows while the patch applies
 
   Note        The patch writes the whole alt ROM image (Sinclair's ROM plus
               its hooks), so the ROM's own interrupt code can never run the

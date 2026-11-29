@@ -49,6 +49,7 @@
               1.4: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.4: the loading picture shows while the patch applies
 
   Note        No outline on the figures, in both default and Enhanced: the
               owner chose that for this game. Known issues: the game reads a
