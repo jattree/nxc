@@ -1,0 +1,70 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Metabolis
+  Publisher   Gremlin Graphics Software, 1985
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Metabolis (1985)(Gremlin Graphics Software).z80
+  MD5         3ed7616a0f06647a0a97e0027291d897
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: the player, the creatures, shots and pickups are Next
+              hardware sprites in their own colours with their black detail;
+              where two figures overlap the colours follow the original's own
+              drawing. The scenery, the HUD and the game's timing are
+              unchanged.
+
+  Note        Figures as hardware sprites over the original scenery.
+
+-- MENU ----------------------------------------------------------------------
+   1  No life-force loss
+   2  Steady heartbeat
+
+  No life-force loss replaces the archive's Immunity POKE, which also stopped
+  the life-force gauge filling at the start, so a game began with an empty
+  gauge: this one only stops a segment being removed, and the fill and refills
+  still run. Steady heartbeat was found in the game's code: the heartbeat
+  keeps going but never speeds up. Both off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Gremlin Graphics Software, 1985, by its original authors. All
+              rights to the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      Title and gameplay picture checks matched every sampled sprite
+              pixel (605 and 900 samples). Pace within 2% of the original in
+              every measured window over 600 updates; a 15-minute soak reached
+              play and the flicker check found no transients; all four cheat
+              combinations reach play.
+
+  Emulator    OverSpec and JNext.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
