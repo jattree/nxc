@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cyclone
   Publisher   Vortex, 1985
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -23,10 +23,7 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Pace        original (+0.19% measured in JNext 1.1.104 headless on the
-              NextZXOS v2.09 card, against the plain build of the same file;
-              input keyed to game updates (probe 0x5B67, Kempston), game state
-              checked at every update, 3 seeds)
+  Pace        original
 
   Changes     1.1: works on NextZXOS v2.10 (System/Next 26.11)
               1.2: plays at the original's pace (1.1 ran about 16 percent
@@ -35,6 +32,10 @@
               1.3: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.4: the added white outline is gone: the helicopter and
+              aircraft keep their black ink and the white areas inside it,
+              with nothing added outside; the loading picture shows while the
+              patch applies
 
   Note        Works on NextZXOS v2.10 from 1.1. From 1.2 it plays at the
               original's pace: three measured runs came to +0.2%, +0.1% and
@@ -68,20 +69,24 @@
               2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10
               (System/Next 26.11), 2026-11-06: approved; 1.2 played by the
               owner in JNext 2026-11-07: approved. Played by the owner on a ZX
-              Spectrum Next (KS3), 2026-11-26: good.
+              Spectrum Next (KS3), 2026-11-26: good. 1.4 played by the owner
+              on a ZX Spectrum Next (KS3), 2026-11-29: good.
 
-  Replay      1.2: NexClash main 102091f, selftest --game cyclone --verify on
-              the engine's own snapshot: 5 recordings IDENTICAL (9,851 frames,
-              1,152 renders, 31 with an aircraft; a crash and game over), unit
-              PASS, negative control 14/14; the v2.10 fix checked in
-              NexClash's Next model: alt ROM image on v2.10 holds v2.09's
-              bytes at all 11 fix-up sites. 1.1: NexClash's ROM path check
-              (nextboot.rom_paths) on the v2.10 ROM3, 7 recordings, 194456
-              frames: the ROM bytes the game runs are the same as on v2.09
-              (1.0: BEEPER 0x03C1-0x03C4 differs in all 7). 1.0: 2 bot
-              recordings from this file, 30000 frames: IDENTICAL, 5575
-              helicopter plots, 1012910 sprite pixels. Negative controls 6/6
-              detected. Dean's recordings desync on this file at once
+  Replay      1.4: the outline change checked in JNext pictures (118 added
+              white edge pixels before, 0 after) and all 32 selections with
+              the fix on and 32 with it off rebuild. 1.2: NexClash main
+              102091f, selftest --game cyclone --verify on the engine's own
+              snapshot: 5 recordings IDENTICAL (9,851 frames, 1,152 renders,
+              31 with an aircraft; a crash and game over), unit PASS, negative
+              control 14/14; the v2.10 fix checked in NexClash's Next model:
+              alt ROM image on v2.10 holds v2.09's bytes at all 11 fix-up
+              sites. 1.1: NexClash's ROM path check (nextboot.rom_paths) on
+              the v2.10 ROM3, 7 recordings, 194456 frames: the ROM bytes the
+              game runs are the same as on v2.09 (1.0: BEEPER 0x03C1-0x03C4
+              differs in all 7). 1.0: 2 bot recordings from this file, 30000
+              frames: IDENTICAL, 5575 helicopter plots, 1012910 sprite pixels.
+              Negative controls 6/6 detected. Dean's recordings desync on this
+              file at once
 
   Emulator    1.2, 2026-11-07: JNext 1.1.104 headless through the Browser and
               the real loader on a private copy of the v2.09 card: menu shows
@@ -101,39 +106,9 @@
               the Browser with every cheat on, /tmp/NEXCLASH.NEX equal to
               apply
 
-  Coverage    1.2 changes the hooks (the renderer runs at 28 MHz in a pace
-              window; patterns double-buffered) and the start-up stub (the
-              v2.10 fix-ups now made by the builder); the game's own banks,
-              the loading screen and the cheats are as in 1.1. 1.1 changes
-              only the start-up stub: after its copy of the running ROM3 into
-              the alt ROM it puts v2.09's bytes back at 11 sites where that
-              ROM3 holds v2.10's (BEEPER, PLOT, POINT, DRAW, CIRCLE); on v2.09
-              nothing changes; POINTERS (0x1664) is left as v2.10 has it. 1.0:
-              No aircraft in the replays (unit cases only), no cyclone,
-              crates, landing or game over. About 35 code and data bytes
-              differ from the engine's own snapshot, including two INC HL at
-              0x81EF and 0x81F6 that are NOP here; loading screen stub added
-              in bank 14, 2026-11-03: the replay and hardware lines are of the
-              build without it, whose game memory the stub restores at the
-              original start; the stub is emulator-tested only; cheats proved
-              in a simulator on the original game: Infinite lives: simulator
-              (Kempston wander, seed 1): INC A at 92A0 runs at each crash; 3
-              helicopters lost and game over by frame 2853 without, none lost
-              with; Infinite time: simulator (idle, 15000 frames): time tick
-              8295 runs 11 times; time-bar pointer steps 12 times without,
-              held with; Infinite fuel: simulator (pulsed climb, lives held,
-              20000 frames): fuel bar steps in 43 of 49 in-flight ticks
-              without, 0 of 58 with; post-crash drain loop exits (no hang),
-              game over still reached without the lives harness; Immune to
-              cyclone: simulator (seed 1, lives held, 20000 frames): cyclone
-              buffet routine 7378 runs 41 frames (4 push-downs) without; 0
-              with, though in range 129 frames; No crashes: simulator (3 key
-              schedules, 8000 frames): crash flag 7505 never set and no
-              helicopter lost with; 3 lost in each without (frames
-              shots/cy_nocrash.png: still flying at 5000)
-
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.4 played
+              by the owner, good (2026-11-29); 1.3 played by the owner, good
+              (2026-11-26)
 
   Nothing here claims a result on real hardware unless the line above says so.
 
