@@ -1,0 +1,63 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Cyberun
+  Publisher   Ultimate Play The Game, 1985
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Cyberun (1985)(Ultimate Play The Game)[a].z80
+  MD5         7df9852d573a1430b305e52d186af87d
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Infinite shields
+   3  Infinite fuel
+   4  Fully built ship
+
+  Infinite lives, Infinite shields and Infinite fuel are the archive POKEs for
+  this release, each checked in play. Fully built ship was written for this
+  patch: every life starts with eight parts fitted (the cargo cage left off,
+  so real cargo can still be collected and delivered). All four off by
+  default.
+
+-- CREDITS -------------------------------------------------------------------
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ultimate Play The Game, 1985, by its original authors. All
+              rights to the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      Seven recorded cuts: 196,638 figure and 5,149,783 scenery
+              samples with zero errors; 3,600 OverSpec fields checked with no
+              extra or missing figure pixels. Every 20-update window within 2%
+              of the original on four input sequences (worst 1.48%); game
+              state equal at every update; flicker and 45,000-field soaks
+              pass.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
