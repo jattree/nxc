@@ -1,0 +1,77 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Wanted! Monty Mole
+  Publisher   Gremlin Graphics, 1984
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Wanted! Monty Mole (1984)(Gremlin Graphics Software).tap
+  MD5         b0e0ce98a04c2372e679698f25fd56e1
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.07% measured)
+
+  Changes     1.0: Monty and the moving figures are Next hardware sprites;
+              Monty is bright white with his black detail, so he no longer
+              takes on the scenery's colours. Scenery and collision reads are
+              the original's; option 6 shows the original view.
+
+  Note        Original figure colours, scenery and collision reads retained.
+              Use option 6 for the original view.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Safe to fall
+   3  Stop crushers
+   4  Enemy contact immunity
+   5  Freeze moving floors
+
+  Infinite lives, Safe to fall, Stop crushers and Enemy contact immunity are
+  the archive POKEs for this release (duplicates and an alternate immunity
+  encoding left out). Freeze moving floors was found in the game's code. All
+  32 combinations checked; all five off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Gremlin Graphics, 1984, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      Five recordings, 79244 frames, 29261 timing budgets, 249911
+              sprite checks and 29266 scenery planes.
+
+  Emulator    JNext: two 2000-update runs, 600 Kempston jump-route updates,
+              15-minute soak and 300-frame flicker check. OverSpec: from the
+              NXC menu into the mine.
+
+  Coverage    Title, indoor and Kempston jump routes match the original
+              screen, state and interrupts. Ten plot callers have synthetic
+              coverage only.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
