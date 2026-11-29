@@ -1,0 +1,73 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Trantor
+  Publisher   Go!, 1987
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Trantor - The Last Stormtrooper (1987)(Go!).z80
+  MD5         50c665e674e5831125889f5e89ff2eec
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: Trantor, the enemies, the shield and the death particles
+              are Next hardware sprites; Trantor is bright white with his
+              black outlines, so he no longer takes on the scenery's colours.
+              The top panel, scenery and timing are the original's. Needs a
+              2MB Next.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  Infinite time
+   3  Infinite ammo
+   4  Stop enemy respawns
+   5  Block lethal contact
+   6  Keep collected shield
+
+  Infinite energy, Infinite time, Infinite ammo, Stop enemy respawns (the
+  archive's No Enemies) and Block lethal contact (the archive's Immunity) are
+  the archive POKEs for this release, renamed where the measured effect is
+  narrower than the old name. Keep collected shield was found by tracing the
+  shield pickup. All six off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Go!, 1987, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      Three native recordings, 3,206 compared pictures with zero wrong
+              pixels, the continuous ending, pace (within 1.4% of the
+              original, every window within 2%) and interrupt checks (NexClash
+              record trantor, verified 2026-11-28; this build is byte-
+              identical to it).
+
+  Emulator    OverSpec and JNext.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
