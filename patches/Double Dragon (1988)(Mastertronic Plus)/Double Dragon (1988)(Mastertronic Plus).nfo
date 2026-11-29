@@ -1,0 +1,68 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Double Dragon
+  Publisher   Mastertronic Plus
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Double Dragon (1988)(Mastertronic Plus).tap
+  MD5         11bdbca5dedd65688699b1a646ccd36c
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: the fighters and pickups are Next sprites in cyan across
+              coloured scenery, with their black detail kept; the scenery,
+              score and mission text keep the original colours. Cyan fighters
+              can be switched off for the original look.
+
+  Note        Keep the tape beside the patch. With Cyan fighters on, each next
+              mission loads automatically when you follow the game's prompt.
+              With them off, the game loads later missions from the tape:
+              mount it when the game asks (the first mission change uses tape
+              block 8).
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Infinite credits
+   3  Freeze timer
+
+  Infinite lives is the archive POKE for this release; Infinite credits and
+  Freeze timer were written for this patch. Each holds through all seven
+  missions and after a rewind. All three off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Mastertronic Plus, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Emulator    OverSpec
+
+  Coverage    Seven missions and eight trainer combinations
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
