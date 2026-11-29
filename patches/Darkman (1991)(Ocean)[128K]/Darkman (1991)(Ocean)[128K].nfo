@@ -1,0 +1,75 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Darkman
+  Publisher   Ocean, 1991
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Darkman (1991)(Ocean)[128K].tzx
+  MD5         df83ed0c07669720b9a98ec73e0ca2fd
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: the moving figures are Next hardware sprites over Ocean's
+              own picture, with their own colours and black lines; the whole
+              game, both tape sides, loads from memory with no tape changes.
+              Needs a 2MB Next.
+
+  Note        Moving figures as hardware sprites over Ocean's own picture.
+              Both tape sides load from memory.
+
+-- MENU ----------------------------------------------------------------------
+   1  Energy (all levels)
+   2  Photo timers
+   3  Mask timers
+   4  Level 3 clock
+   5  Level 4 bomb timer
+   6  Level 5 lives
+   7  Skip level 1
+
+  Energy, Photo timers, Mask timers, Level 3 clock, Level 4 bomb timer and
+  Level 5 lives come from the archive POKEs for this release, joined across
+  the levels where the archive lists one per level, each checked in play. Skip
+  level 1 was found in the game: a paused debug key (hold 1 and press Enter)
+  skips the first level. All seven off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean, 1991, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      All six chapters replayed against the original on two cores and
+              two routes: every frame equal (chapter 6: 2,507 frames; chapters
+              4 and 5: 7,101), interrupts and random reads equal; with all
+              seven cheats on 9,608 frames equal. Pace 0.00%, no flicker;
+              OverSpec from the nxc menu reaches the ending.
+
+  Emulator    OverSpec and JNext.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
