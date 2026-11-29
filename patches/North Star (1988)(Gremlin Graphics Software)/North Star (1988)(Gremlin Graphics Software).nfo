@@ -1,0 +1,66 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       North Star
+  Publisher   Gremlin Graphics Software, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        North Star (1988)(Gremlin Graphics Software).z80
+  MD5         d3b9ee33a44caecfdbd50334b7d3bfda
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: the player, the enemies and the lance are Next hardware
+              sprites in the game's bright white with their black detail and
+              holes, so they no longer take on the machinery's colours. The
+              scenery, panel and timing are the original's.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Unlimited oxygen
+   3  Safe enemy contact
+
+  Infinite lives is the archive POKE for this release. Unlimited oxygen and
+  Safe enemy contact were found in the game's code and checked in play. The
+  archive's Infinite Ammo (it froze the lance, so you could not strike again)
+  and No Enemies (it removed the pickups too) were left out. All three off by
+  default.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Gremlin Graphics Software, 1988, by its original authors. All
+              rights to the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      OverSpec, 10,817 archive copies, 10,816 matching update
+              intervals; 418,152 beeper gaps within three 28 MHz ticks
+              (NexClash record north_star, verified 2026-11-28; this build is
+              byte-identical to it)
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
