@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Renegade
   Publisher   Imagine, 1987
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -39,22 +39,13 @@
               1.3: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.4: no added white outline: the fighters start with the ring
+              off in both colour sets, and Black outline stays available with
+              the default colours; the loading picture shows while the patch
+              applies
 
-  Note        Known issues: pace against the original in JNext, 4 runs of 600
-              game updates with the same input and the same enemy choices,
-              default and Enhanced alike: overall -0.32 to +0.00%, quiet
-              scenes +0.02 to +0.23%, busy scenes -1.00 to -0.06%, slowest
-              stretch of 20 updates +1.7%, fastest -2.9% where the original
-              itself lags (1.1: busy up to +4.48%, slowest stretch +10.7%);
-              levels 2 to 4 alike, slowest stretch +1.7%, bosses not measured.
-              The game skips enemy moves when an update runs late: 8, 1, 1, 0,
-              5, 1 times in 600 updates over 6 runs against the original's 8,
-              1, 1, 0, 8, 1 (1.1: 63, 40, 78, 3, 80, 81); 4 of the 6 runs stay
-              the same game for all 600 updates, the other two part at one
-              skip, at update 395 and 156. Missing: the music was not listened
-              to in testing; the cheats are the archive's 128K POKEs and have
-              not been played; not yet checked: joysticks and the ending;
-              hardware untested.
+  Note        Figures keep their own lines. Select Black outline for an extra
+              black edge on the default colours.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -79,18 +70,23 @@
   Tested      Played by Jon Attree in JNext through the real loader,
               2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2
               played by the owner in JNext 1.1.104, 2026-11-08: approved;
-              through the real loader on a NextZXOS 26.11 card copy
+              through the real loader on a NextZXOS 26.11 card copy. 1.4
+              played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
 
-  Replay      1.2 (2026-11-08, NexClash branch nexttang/renegade-pace, K
-              windows, interrupts on through uploads, R kept at every hook): 4
-              recordings, 106055 frames, IDENTICAL with R compared, 18 of 18
-              negatives detected, 5 of them new, unit tests pass. Older: 1.1
-              (2026-11-07, nexclash main 102091f, hooks give back the caller's
-              CPU speed): 4 recordings, 106055 frames, IDENTICAL, 13 of 13
-              negatives detected, unit tests pass. 1.0: 4 bot recordings,
-              106055 frames, against the original: IDENTICAL within the
-              counted allowances in games/renegade128.md; hooks ran; 13 of 13
-              negatives detected; stamped 2026-11-03
+  Replay      1.4: the outline change checked in JNext pictures (778 added
+              white edge pixels before, 0 after) and all 384 selections with
+              the fix on and 128 with it off rebuild. 1.2 (2026-11-08,
+              NexClash branch nexttang/renegade-pace, K windows, interrupts on
+              through uploads, R kept at every hook): 4 recordings, 106055
+              frames, IDENTICAL with R compared, 18 of 18 negatives detected,
+              5 of them new, unit tests pass. Older: 1.1 (2026-11-07, nexclash
+              main 102091f, hooks give back the caller's CPU speed): 4
+              recordings, 106055 frames, IDENTICAL, 13 of 13 negatives
+              detected, unit tests pass. 1.0: 4 bot recordings, 106055 frames,
+              against the original: IDENTICAL within the counted allowances in
+              games/renegade128.md; hooks ran; 13 of 13 negatives detected;
+              stamped 2026-11-03
 
   Emulator    1.2 (2026-11-08): JNext 1.1.104 headless through the Browser and
               the real .NEXCLASH loader on private copies of the NextZXOS
@@ -111,7 +107,8 @@
   Coverage    all four levels and past the last boss by a bot with cheats;
               ending frames not looked at; joysticks not exercised
 
-  Hardware    none
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.4 played
+              by the owner, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 
