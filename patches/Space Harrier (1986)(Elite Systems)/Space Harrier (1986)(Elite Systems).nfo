@@ -1,0 +1,70 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Space Harrier
+  Publisher   Elite Systems, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Space Harrier (1986)(Elite Systems).z80
+  MD5         016f0165b184de742cd25977efa06bfe
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: the Harrier, enemies, shots and effects are Next hardware
+              sprites with their black lines; flying figures take the stage's
+              sky colours and effects on the ground the ground colours, so
+              they no longer pick up the scenery's colours. The scenery, score
+              and text keep the original colours. Enhanced colours are
+              planned.
+
+  Note        Figures as hardware sprites over the original scenery.
+
+-- MENU ----------------------------------------------------------------------
+   1  255 lives
+   2  Infinite lives
+   3  Hold fire to repeat
+
+  255 lives comes from the archive POKEs for this release. The archive's
+  Infinite Lives NOP broke the end-of-stage check (the game reset to the
+  start), so Infinite lives here redirects the life loss to the panel update
+  instead. Hold fire to repeat was found in the game's code: holding fire
+  keeps shooting. All three off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Elite Systems, 1986, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      Whole archive replay: 298,516 figure and effect plots with zero
+              differences in the game's own screen; every sprite pixel checked
+              against the figures the game drew.
+
+  Emulator    OverSpec and JNext.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
