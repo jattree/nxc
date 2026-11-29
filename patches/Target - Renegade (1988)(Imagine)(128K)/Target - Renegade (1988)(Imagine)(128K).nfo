@@ -71,9 +71,7 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      Played by Jon Attree in JNext through the real loader,
-              2026-11-05; 1.2 approved by the owner in JNext, 2026-11-07.
-              Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
-              good.
+              2026-11-05; 1.2 approved by the owner in JNext, 2026-11-07
 
   Replay      1.2 (2026-11-07): the 1.1 builds with only the start-up fix for
               NextZXOS v2.10 added (game banks byte for byte 1.1's); in
@@ -177,8 +175,7 @@
               Enhanced 12277 T mean, 84572 max, 9 game frames over the HALT
               wait of 2256, as the speed candidate
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    untested
 
   Nothing here claims a result on real hardware unless the line above says so.
 
