@@ -1,0 +1,70 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Firelord
+  Publisher   Hewson Consultants, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Firelord (1986)(Hewson Consultants).tap
+  MD5         b4a945e13e2f86e29bc523428820fc66
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: the knight and every creature in the game's actor list are
+              Next sprites in their own colours with their black detail.
+              Pickups and effects (solid 16 by 16 tiles), the trading screen's
+              cursor and the scenery colours still use the original drawing;
+              they come in a later version.
+
+-- MENU ----------------------------------------------------------------------
+   1  Unlimited lives
+   2  Survive empty energy
+   3  Immune to fire
+   4  Keep weapon shots
+   5  Keep barter power
+   6  Skip enemy updates
+   7  Trade at empty power
+
+  Unlimited lives and Immune to fire are the archive POKEs for this release,
+  checked in play. Survive empty energy, Keep weapon shots, Keep barter power,
+  Skip enemy updates and Trade at empty power were found in the game's code
+  and tested in every combination. All seven off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Hewson Consultants, 1986, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      Three recordings: 22,741 actor draws with zero wrong, missing or
+              stale pixels and 3,600,052 screen reads equal to the original.
+              Speed within 0.12% of the original in a six-actor room and on
+              four routes, with the game state equal at every update; flicker
+              and a 15-minute soak pass.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
