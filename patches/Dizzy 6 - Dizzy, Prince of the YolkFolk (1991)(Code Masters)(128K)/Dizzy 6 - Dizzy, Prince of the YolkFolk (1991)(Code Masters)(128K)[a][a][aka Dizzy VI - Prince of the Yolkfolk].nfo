@@ -38,6 +38,7 @@
               1.2: All 128 hardware sprites are hidden at the start, not just
               Dizzy's four, so sprites left by a game played before no longer
               show over the rooms
+              1.2: the loading picture shows while the patch applies
 
   Note        The 128K release, so the AY music plays. Dean Woodyatt's Prince
               of the Yolkfolk build: Dizzy is four hardware sprites, so he no

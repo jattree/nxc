@@ -48,6 +48,7 @@
               transparent colour (E3), so on a real Next those pixels showed
               the picture underneath; it is now E7, the next shade, and
               nothing else in the build changed
+              1.4: the loading picture shows while the patch applies
 
   Note        Known issues: pace against the original in JNext, 2026-11-08, 8
               runs with the same input and game state equal at every update,

@@ -28,6 +28,7 @@
               1.2: Starts on a Next: the game's stack sits in the printer
               buffer, which the loader overwrites; it is now put back before
               the game runs
+              1.2: the loading picture shows while the patch applies
 
   Note        Keys: Q and W (and the top row) left and right, SPACE jumps,
               ENTER starts. Starts at the title with no colour code to type.

@@ -43,6 +43,7 @@
               1.2: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: the loading picture shows while the patch applies
 
   Note        Default and Enhanced colours both play at the original's pace in
               JNext, 2026-11-08, same input and game state equal at every

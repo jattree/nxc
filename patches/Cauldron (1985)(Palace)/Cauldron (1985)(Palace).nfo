@@ -44,6 +44,7 @@
               1.3: when the screen scrolls to the next one, the bats and other
               figures go with the old screen, as in the original (they stayed
               on screen until the new screen was in)
+              1.3: the loading picture shows while the patch applies
 
   Note        Dean Woodyatt's Cauldron engine with one change: a bat (and
               every figure the game paints in its own colour) keeps that

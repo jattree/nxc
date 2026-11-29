@@ -50,6 +50,7 @@
               1.4: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.4: the loading picture shows while the patch applies
 
   Note        Keys: any key on the loading screen, then 0 on the menu (1 or 2
               players, 3-6 controls). In play Q left, W right, E up, R down, T

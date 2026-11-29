@@ -26,6 +26,7 @@
   Changes     1.1: Starts on a Next: the game's stack sits in the printer
               buffer, which the loader overwrites; it is now put back before
               the game runs
+              1.1: the loading picture shows while the patch applies
 
   Note        Robin, the outlaws, the guards and the creatures are hardware
               sprites, so they no longer take the colours of the forest they

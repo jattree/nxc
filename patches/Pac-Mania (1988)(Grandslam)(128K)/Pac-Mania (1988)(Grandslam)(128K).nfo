@@ -43,6 +43,7 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.1: the loading picture shows while the patch applies
 
   Note        The 128K release with AY music. The game starts at once: its
               loading screen shows while the .nex loads, and no key is needed

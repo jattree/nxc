@@ -28,6 +28,7 @@
               game or spoil its drawing
               1.2: Keeps the CPU speed you chose (F8): the sprite updates used
               to drop the Next back to 3.5 MHz
+              1.2: the loading picture shows while the patch applies
 
   Note        Keys: 8 on the menu to play; M right, N left, SPACE to jump, X
               and the other keys the game lists for its commands. The Magic

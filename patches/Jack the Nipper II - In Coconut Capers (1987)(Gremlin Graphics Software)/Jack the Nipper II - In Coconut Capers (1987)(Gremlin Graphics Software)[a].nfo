@@ -35,6 +35,7 @@
 
   Changes     1.0: figures as Next sprites; Enhanced colours (every figure
               painted) as a menu choice.
+              1.0: the loading picture shows while the patch applies
 
   Note        Jack, the natives, the monkeys, the lion, the hippo, scorpions,
               snakes, birds and the pickups are hardware sprites, so a figure

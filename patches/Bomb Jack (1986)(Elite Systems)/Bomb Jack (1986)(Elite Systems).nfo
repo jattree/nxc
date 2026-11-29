@@ -31,6 +31,7 @@
               change. A painted set, colourist not named.
 
   Changes     1.1: Enhanced colours, after the arcade, as a menu choice.
+              1.1: the loading picture shows while the patch applies
 
   Note        Jack, the enemies, the balls, coins and stars are hardware
               sprites, and the bombs and platforms are drawn over their ULA

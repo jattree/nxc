@@ -27,6 +27,8 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Changes     1.0: the loading picture shows while the patch applies
+
   Note        Dizzy is hardware sprites, so he no longer takes the colours of
               the scenery he walks through; the rooms, the items and the
               dialogue boxes stay as the game draws them. The 48K release.

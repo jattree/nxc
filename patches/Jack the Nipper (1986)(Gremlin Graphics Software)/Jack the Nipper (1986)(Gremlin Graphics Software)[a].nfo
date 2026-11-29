@@ -34,6 +34,7 @@
 
   Changes     1.0: figures as Next sprites; Enhanced colours (every figure
               painted) as a menu choice.
+              1.0: the loading picture shows while the patch applies
 
   Note        Jack, the grown-ups, the pickups and the effects (the pea,
               sparkles, smoke) are hardware sprites, so a figure no longer

@@ -34,6 +34,7 @@
               1.2: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: the loading picture shows while the patch applies
 
   Note        Works on NextZXOS v2.10 from 1.1. Known issues: the game reads a
               few ROM bytes as data and gets the Next ROM's values, not the
