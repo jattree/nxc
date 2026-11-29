@@ -1,0 +1,64 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Road Runner and Wile E. Coyote
+  Publisher   Hi-Tec Software, 1991
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Road Runner and Wile E. Coyote (1991)(Hi-Tec
+              Software)[48-128K].tzx
+  MD5         06239d172b509dce5c78598a7c63ccd6
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: the figures and effects are Next hardware sprites with
+              their ink strokes and black lines; each figure takes one ink and
+              paper pair from the original for its whole body, so it no longer
+              splits into the scenery's colours as it crosses sand and sky.
+              The full 128K game, built from the original tape. Enhanced
+              colours are planned.
+
+-- MENU ----------------------------------------------------------------------
+   1  254 starting lives
+   2  Infinite lives
+   3  Survive empty energy
+   4  Start with full energy
+
+  254 starting lives, Infinite lives and Survive empty energy come from the
+  archive POKEs for this release, with Infinite lives corrected so being
+  caught also keeps the count. Start with full energy was written for this
+  patch: a new game starts at the game's cap of 47 instead of 8. All four off
+  by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Hi-Tec Software, 1991, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
