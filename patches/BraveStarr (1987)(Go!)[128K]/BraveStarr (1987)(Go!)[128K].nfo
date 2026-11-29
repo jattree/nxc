@@ -1,0 +1,61 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       BraveStarr
+  Publisher   Go!, 1987
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        BraveStarr (1987)(Go!)[128K].z80
+  MD5         54806bd3eb71452ae2342a5d034ac015
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+-- MENU ----------------------------------------------------------------------
+   1  No gargoyles
+   2  Keep nine days
+   3  Start with full firepower
+
+  No gargoyles is the archive's POKE, checked in play: neither gargoyle type
+  appears. Keep nine days replaces the archive's time POKE, which skipped the
+  timeout, the victory and the restart key: the days stay at nine while the
+  hours still run and the normal victory survives. Start with full firepower
+  was found in this release's code: a new game starts at the top gun level.
+  All three tested in every combination; all off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Go!, 1987, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      37,218 frames through victory. 6,524 hardware pictures and
+              59,165,779 game screen reads match. All 581 sliding pace windows
+              within 2% on each of two routes; three trainers; 16 menu paths.
+              (NexClash record bravestarr, sprite build be574f29)
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
