@@ -1,0 +1,68 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Seymour Goes to Hollywood
+  Publisher   Code Masters, 1991
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Seymour at the Movies (1991)(Codemasters)[128K].tzx
+  MD5         c1d1e7fea23bc9543064d17ee3ecc917
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: Seymour is a Next hardware sprite in bright white with his
+              black detail (he has no colour of his own in the original, so he
+              took each square's colour), and the objects are sprites in their
+              own colours. The patch starts from the original Code Masters
+              tape, which unpacks itself, and installs the fix after it does,
+              carrying no game code.
+
+-- MENU ----------------------------------------------------------------------
+  Toggle  Infinite lives
+  Toggle  Infinite energy
+
+  Infinite lives and Infinite energy are the archive POKEs for this release,
+  each checked in play; as menu options they are applied after the game
+  unpacks. Every hazard goes through the one energy routine, so no further
+  cheat was found. Both off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Code Masters, 1991, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      A machine-played recording (94 episodes, 41,530 frames, game
+              over twice): every hook equal to the original, 6,465 Seymour
+              plots pixel exact, 918 object draws. Pace within 0.05% of the
+              original; flicker and soak clean.
+
+  Emulator    OverSpec and JNext.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
