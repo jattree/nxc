@@ -45,6 +45,7 @@ t_checking:     db      "Looking at the card's patch folders",0
 t_reading:      db      "Checking files set up before records",0
 t_updating:     db      "Updating the patches",0
 t_deleting:     db      "Deleting the patch files",0
+t_loader:       db      "Loader: ",0
 t_new_games:    db      "New games: ",0
 t_updated_games: db     "Updated games: ",0
 t_removed_games: db     "Removed games: ",0

@@ -1583,6 +1583,20 @@ update_summary:
         jr      .group
 .print:
         call    count_left
+        call    fresh_line                  ; what became of the loader, first: "Loader: updated" or "up to date"
+        ld      hl,t_loader
+        call    wrap_print
+        ld      a,ATTR_GOOD
+        ld      (cur_attr),a
+        ld      hl,r_updated
+        ld      a,(loader_copied)
+        or      a
+        jr      nz,.loader
+        ld      hl,r_same
+.loader:
+        call    wrap_print
+        ld      a,ATTR_TEXT
+        ld      (cur_attr),a
         ld      hl,t_new_games
         ld      de,(cnt_new)
         call    say_count
@@ -2240,7 +2254,11 @@ make_folder:
 .said:
         jp      good
 
+; The loader and its hand-off, each copied unless the card's is already the same, whoever put it there: they are
+; nxc's, and a copy of either made by hand is brought to the release's. loader_copied: 1 if either was written.
 copy_loaders:
+        xor     a
+        ld      (loader_copied),a
         ld      hl,l_nexclash
         call    step
         ld      hl,s_nexclash
@@ -2258,11 +2276,12 @@ copy_loaders:
         call    install_file
         jp      install_result
 
-install_result:                             ; install_file's result as a step's
+install_result:                             ; install_file's result as a step's, and loader_copied
         jp      c,failed
         ld      hl,r_same
         or      a
         jr      z,.said
+        ld      (loader_copied),a           ; (A is 1)
         ld      hl,r_copied
 .said:
         jp      good

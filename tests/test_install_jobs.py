@@ -24,7 +24,9 @@ sys.path.insert(0, str(HERE))
 import setup_card  # noqa: E402
 import make_release  # noqa: E402
 import install_harness as ih  # noqa: E402
-from test_install_nex import CFG, NEX, REL, HAVE_ALL, make_card, write_lists, wrote, flat  # noqa: E402
+from test_install_nex import CFG, NEX, REL, SDCARD, HAVE_ALL, make_card, write_lists, wrote, flat  # noqa: E402
+
+OLD_LOADER = b"the loader an older release put on the card"
 
 PATCHES_A = {
     "Simpsons (1991)(Ocean)/Level 1.nxc": b"simpsons level one",
@@ -262,6 +264,48 @@ class Jobs(unittest.TestCase):
                 else:
                     for path, data in PATCHES_A.items():
                         self.assertEqual((root / "nxc" / path).read_bytes(), data)
+
+    def loader_on(self, root: Path, data: bytes, recorded: bytes) -> None:
+        """The card's c:/dot/NEXCLASH made data, and its record's line for it that of recorded."""
+        ih.Card(root).find("dot/NEXCLASH").write_bytes(data)
+        record = root / "nxc" / "INSTALLED.TXT"
+        line = make_release.list_line("dot/NEXCLASH", recorded).rstrip(b"\r\n")
+        record.write_bytes(b"\r\n".join(line if x.endswith(b" dot/NEXCLASH") else x
+                                         for x in record.read_bytes().split(b"\r\n")))
+
+    def check_loader_updated(self, root: Path, machine: ih.InstallMachine) -> None:
+        """The release's loader on the card and in its record, and the done screen saying it was updated; UPDATE
+        again then writes nothing and says it is up to date."""
+        loader = (SDCARD / "dot" / "NEXCLASH").read_bytes()
+        self.assertEqual(ih.Card(root).find("dot/NEXCLASH").read_bytes(), loader)
+        self.assertIn(make_release.list_line("dot/NEXCLASH", loader), self.record(root))
+        self.assertEqual(machine.result("dot/NEXCLASH"), "copied")
+        self.assertIn("Loader: updated", flat(machine))
+        again = self.run_nex(root, ["2", "enter"])
+        self.assertEqual(wrote(again), [])
+        self.assertIn("Loader: up to date", flat(again))
+
+    def test_update_replaces_an_older_loader(self):
+        """A card set up from a release with an older loader, its record saying so: UPDATE puts the release's loader
+        on the card, records it, and says so."""
+        root = self.installed_a("a")
+        self.loader_on(root, OLD_LOADER, recorded=OLD_LOADER)
+        machine, _ = self.update_both(root)
+        self.check_loader_updated(root, machine)
+
+    def test_update_brings_a_loader_copied_by_hand_to_the_release(self):
+        """A loader copied onto the card by hand, so that it is not the one the record names: it is nxc's file all the
+        same, and UPDATE brings it to the release's."""
+        root = self.installed_a("a")
+        self.loader_on(root, b"a newer loader, copied by hand", recorded=OLD_LOADER)
+        machine, _ = self.update_both(root)
+        self.check_loader_updated(root, machine)
+
+    def test_update_says_the_loader_is_up_to_date(self):
+        root = self.installed_a("a")
+        machine = self.run_nex(root, ["2", "enter"])
+        self.assertEqual(machine.result("dot/NEXCLASH"), "up to date")
+        self.assertIn("Loader: up to date", flat(machine))
 
     def test_a_file_of_the_players_where_a_new_patch_goes_is_left_alone(self):
         root = self.installed_a("a")

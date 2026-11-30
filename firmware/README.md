@@ -85,7 +85,9 @@ release on offer and how many patches it has) and four jobs, each the same, file
   file in `c:/nxc` and its folders is looked at, and each release file is copied if the card has none there, or copied
   over one of nxc's with another CRC or size; each of nxc's that the release no longer has is deleted, and a folder
   that held only those, and is empty after, is deleted too. It says how many games (folders) are new, updated and
-  removed, and how many files it left alone.
+  removed, and how many files it left alone, and first `Loader: updated` or `Loader: up to date`: the loader and its
+  hand-off are copied whenever the card's are not the release's, whoever put them there (one copied over by hand
+  too), as they are nxc's.
 - **REMOVE** (`--remove`, `--delete-patches` for Y): asks first whether to delete the patch files too (N or ENTER keeps
   them); then takes every NXC line out of `browser.cfg`, every other line byte for byte as it was, deletes
   `c:/dot/NEXCLASH` and `c:/nextzxos/NXCHAND.BAS`, and `browser.cfg.bak-pre-nxc` if it is the same as `browser.cfg`
