@@ -1,0 +1,67 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Kosmos
+  Publisher   Atlantis Software, 1989
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Kosmos (1989)(Atlantis Software).z80
+  MD5         6a31ea3298d9bd29b14220e631e60811
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: the robot and the other drawn figures are Next hardware
+              sprites in bright white with their black detail, so they keep
+              that colour over every scenery colour; text and shots from the
+              game's own printer keep the colour it gives them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite oxygen
+   2  Infinite ammo
+   3  Start with 1000 kredit
+   4  Keep purchase money
+
+  Infinite oxygen and Infinite ammo are the archive POKEs for this release.
+  Start with 1000 Kredit and Keep purchase money were found in the game's code
+  (whether they were ever published before is unknown). All four checked in
+  play, off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Atlantis Software, 1989, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      The whole archive recording (55,747 frames) with zero errors and
+              every attribute read equal; 623 of 634 figure moves on the
+              original frame (the other 11 end within 1.8 ms of a frame edge);
+              pace within 0.53% of the original; soak and flicker clean.
+
+  Emulator    OverSpec and JNext.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
