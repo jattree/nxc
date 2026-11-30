@@ -86,6 +86,7 @@ An extra block must never be required to play. A patch that truly needs more tha
 | `HLP1` | no, once | no | Help for the menu's lines |
 | `OPR1` | no, once | no | Which options go together, with no limit of two at once |
 | `SET3` | no, zero or more, all of one kind | yes, after its name, its banks, its table's indices and the heads of its chunks | A choice that needs more memory than the base: banks of its own, and the most memory the game needs with it |
+| `REJ1` | no, once | no | Dumps known not to work, and why |
 
 A second `OPT1`, `INF1`, `OUT1`, `NEX1` or `SIT1` is damage at once, however many there are.
 
@@ -841,6 +842,33 @@ An optional text block, in the clear, covered by the check value as every block 
 
 A value is 1 to 64 printable ASCII characters, shown as two rows of 32, the first 32 then the rest, as they are: a reader does not wrap. `nxc.py help` wraps a text at the last space before column 33 by padding with spaces, and refuses one that is then longer than 64, an unknown key, or a `trainer_N` or `toggle_N` past the patch's last. A reader reads at most the first 1,024 bytes of the block; a line cut off there counts as absent. A longer value shows its first 64. Changing help keeps the nonce and key, like `credit`, and needs the game, as any change to a patch does.
 
+### REJ1: dumps known not to work
+
+An optional block, in the clear, covered by the check value as every block is, and skipped by a reader that does not know it, so it raises no level and sets no flag. It names dumps of the game that cannot be patch targets, such as a copy cut short or a faulty master, so that a player is told why rather than only that the file is wrong. It unlocks nothing, holds no byte of a dump and is never needed to play.
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 1 | n, the number of entries, 1 to 32 |
+| 1 | 26 + m each | The entries, one after another |
+
+Each entry:
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 1 | Kind, as in `TGT1`: 1 `.z80`, 2 `.sna`, 3 `.tap`, 4 `.tzx` |
+| 1 | 4 | The file's length in bytes |
+| 5 | 4 | CRC-32 of the whole file, as `OUT1`'s |
+| 9 | 16 | MD5 of the whole file |
+| 25 | 1 | m, the message's length, 1 to 64 |
+| 26 | m | The message: printable ASCII, 0x20 to 0x7E |
+
+**A message is at most 64 characters**, shown as two rows of 32 as help is (see "HLP1"): a reader does not wrap, and a writer refuses a longer one. n out of range, a kind other than 1 to 4, m out of range, a byte outside 0x20 to 0x7E, an entry that runs past the block, or any byte left after the last entry is damage, and so is a second `REJ1`.
+
+A reader consults `REJ1` only when no `TGT1` entry takes the file, before its plain refusal. An entry matches a file of its length whose MD5 **or** CRC-32 is the entry's: a reader checks the length first, and then whichever digest it has, so a loader with only CRC-32 need not compute MD5. On a match it shows the message, and still refuses. For a set, the first file is the one a loader has; a reader on a PC may test every file it was given.
+
+A writer refuses an entry for a dump that a target accepts (the same kind, length and MD5 as a target's first file), and one named twice by kind, length and MD5. Changing the entries keeps the nonce and key, like `credit`, and needs the game, as any change to a patch does.
+
+**Support.** `tools/nxc.py` writes it (`make --reject DUMP=MESSAGE`, `nxc.py reject PATCH GAME -o OUT --dump DUMP=MESSAGE ... [--clear]`), lists it, and shows the message instead of its refusal. `firmware/nexclash.asm` does not read it yet and skips it as an unknown block: its refusals run from the first 8K before the menu, which has about 94 bytes free, and its CRC-32 routine lives in the post-menu overlay. A loader that adds it runs the check from a part read only on refusal.
 ## A .nex that carries its menu
 
 A rebuilt game must stay usable without this project. So the **default** output of both `nxc.py` and the dot command is a `.nex` with the menu in it: when it starts, on any Next or emulator that runs a `.nex` through `.nexload` or its own `.nex` loader, it shows the menu above, with every trainer, every set and every toggle the patch offers, applies the choices to the game's memory in place, from data carried in the file, and starts the game. **With choices X the game starts in exactly the state the `.nex` written by a reader for choices X starts in:** the same bytes in every bank the game's header lists, the same CPU registers but R, the same IFF, IM and I, the same MMU and the same stack. A writer offers a **bare** `.nex`, the one this document defined before, with the choices fixed when it is made: `nxc.py --bare`.

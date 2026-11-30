@@ -13,6 +13,7 @@ byte for byte. See spec/NXC-FORMAT.md.
     nxc.py credit PATCH GAME -o OUT [--patch-by NAME] [--colours-by NAME]
     nxc.py version PATCH GAME VERSION -o OUT   (the patch's own version, such as 1.0, shown as v1.0; '' removes it)
     nxc.py help PATCH GAME -o OUT --line KEY=TEXT ...   (the menu's help: fix, colours, language, trainer_N, toggle_N)
+    nxc.py reject PATCH GAME -o OUT --dump DUMP=MESSAGE ... [--clear]   (REJ1: dumps known not to work, and why)
     nxc.py set PATCH GAME FIELD VALUE -o OUT   (one INF1 or PRF1 field, such as notes, enhanced_N, changes, tested, pace; '' removes it)
     nxc.py handoff-bas -o NXCHAND.BAS
 
@@ -977,14 +978,14 @@ def language_info(game_language=None, codes=(), text_by=None, sets=()):
 
 def make(z80, nex, target, info, nonce=None, level=None, rom=0, proof=None, colours=None, trainer_blocks=(), master=None, more_dumps=(), languages=None, highest_bank=None,
          toggles=None, rules=None,
-         start=None, tape_banks=(), residual_max=None, tape_summary=None, set_top=None, tape_maps=None):
+         start=None, tape_banks=(), residual_max=None, tape_summary=None, set_top=None, tape_maps=None, rejects=()):
     """A patch from a game file (.z80, .sna, .tap or .tzx) and the .nex built from it. colours and languages: {name: path of
     the .nex with it, or (path, choice)}. more_dumps: (path, target fields) of others accepted. Before anything is returned,
     every dump named must rebuild exactly that .nex.
     A tape needs start, the .z80 of the state the build starts from, and may name tape_banks: banks the .nex lists beyond
     the game's own that hold blocks of the tape, such as a multiload's, taken from the tape wherever they match it. Refused
     if more than residual_max bytes (RESIDUAL_MAX by default) of the start state are not on the tape. tape_summary, a dict,
-    gets what the tape table holds. tape_maps, {block field: steps}: blocks a tape's loader decodes byte by byte, as
+    gets what the tape table holds. rejects: [(path or bytes, kind, message)], dumps known not to work, for REJ1. tape_maps, {block field: steps}: blocks a tape's loader decodes byte by byte, as
     find_tape_maps finds them; a table that uses one sets OPT1's byte-map flag.
     rules: OPR1's, as set_rules takes them; None for no block. With rules, options the rules never let be on together may
     change the same bytes, and every combination they allow is built and checked.
@@ -1163,6 +1164,7 @@ def make(z80, nex, target, info, nonce=None, level=None, rom=0, proof=None, colo
         if isinstance(path, (list, tuple)): f = add_target(f, game, FileSet([read_file(x) for x in path], [kind_of_name(x) for x in path]), kind_of_name(path[0]), fields, tape_maps=maps)
         else: f = add_target(f, game, read_file(path), kind_of_name(path), fields, tape_maps=maps)
     if rules is not None: f = set_rules(f, game, rules)
+    if rejects: f = set_rejects(f, game, [(read_file(p_) if isinstance(p_, str) else p_, k_, t_) for p_, k_, t_ in rejects])
     return f, dict(sites=count, site_bytes=len(sites), whole=[b for b, _ in whole], whole_bytes=sum(len(d) for _, d in whole), sets=sizes)
 
 def lowest_memory(nex):
@@ -1659,6 +1661,8 @@ def check_structure(bl):
     if tapes and not snaps and not opt[1] & OPT_TAPE: raise Wrong('a patch with only tape targets must say so in its options block')
     if kinds and not singles and not opt[1] & OPT_TAPE_SET: raise Wrong('a patch with only sets of tape files must say so in its options block')
     if tags.count(RULES_TAG) > 1: raise Wrong('the option rules block is repeated')
+    if tags.count(REJECT_TAG) > 1: raise Wrong('the known-dumps block is repeated')
+    if REJECT_TAG in tags: parse_rejects(d[REJECT_TAG])
     if RULES_TAG in tags: parse_rules(d[RULES_TAG])
     elif opt[1] & OPT_RULES: raise Wrong('the options block asks for option rules the patch does not have')
     plain = {parse_set(x)['stream'] for t, x in bl if t == SET_TAG}
@@ -1694,6 +1698,8 @@ def check_key(f, game):
             found, master = e, plain[8:]
             break
     if found is None:
+        why = reject_for(f, game)
+        if why: raise Wrong('this dump is known not to work: %s' % why)
         if isinstance(game, FileSet): raise Wrong('these are not the files this patch was made for')
         for t, d in bl:
             if t == b'TGT1':
@@ -1849,6 +1855,67 @@ STUB_RULES = os.path.join(HERE, '..', 'firmware', 'nxcstub2.bin')   # the same, 
 STUB_LANG = os.path.join(HERE, '..', 'firmware', 'nxcstub3.bin')   # with MENU_RULES and MENU_LANG: for a description with DESC_LANG
 STUB_PARAMS = 8; STUB_DESC_END = 0x1D00; STUB_BLOCK = 57; MENU_ENTRY = 0xC000; NO_DATA = 0xFFFFFF
 STUB_SHADOW = 16; SHADOW_ROOM = ((0x1D40, 0x2000), (0x3F80, 0x4000))   # M0's room for .nexload's bytes below a stack in the entry bank
+
+REJECT_TAG = b'REJ1'; REJECTS_MAX = 32; REJECT_TEXT_MAX = 64; REJECT_FIXED = 26   # dumps known not to work, and why
+
+def parse_rejects(d):
+    """REJ1's entries, [(kind, length, CRC-32, MD5 bytes, message)], or Wrong: every rule checked."""
+    if not d or not 1 <= d[0] <= REJECTS_MAX: raise Wrong('the known-dumps block is damaged')
+    out = []; i = 1
+    for _ in range(d[0]):
+        if i + REJECT_FIXED > len(d): raise Wrong('the known-dumps block is damaged')
+        kind, length, crc = struct.unpack_from('<BII', d, i); md5 = d[i + 9:i + 25]; m = d[i + 25]; i += REJECT_FIXED
+        text = d[i:i + m]; i += m
+        if kind not in KIND_NAMES or not 1 <= m <= REJECT_TEXT_MAX or len(text) != m or any(not 32 <= c < 127 for c in text):
+            raise Wrong('the known-dumps block is damaged')
+        out.append((kind, length, crc, md5, text.decode('ascii')))
+    if i != len(d): raise Wrong('the known-dumps block is damaged')
+    return out
+
+def rejects_of(f):
+    """REJ1's entries, [] without one."""
+    d = [x for t, x in blocks(f)[1] if t == REJECT_TAG]
+    return parse_rejects(d[0]) if d else []
+
+def reject_for(f, game, kind=None):
+    """The message REJ1 gives for a game file, or any file of a set: one with an entry's length and, as a reader checks one
+    or the other, its MD5 or CRC-32; None otherwise. kind: the file's, when known."""
+    files = list(game) if isinstance(game, FileSet) else [game]
+    for kind_, length, crc, md5, text in rejects_of(f):
+        for x in files:
+            if len(x) == length and (kind in (None, kind_)) and (hashlib.md5(x).digest() == md5 or zlib.crc32(x) == crc):
+                return text
+    return None
+
+def reject_entry(data, kind, text):
+    """One REJ1 entry for a dump's bytes, or Wrong if the message is not 1 to REJECT_TEXT_MAX printable ASCII characters."""
+    raw = text.encode('ascii', 'replace') if isinstance(text, str) else bytes(text)
+    if not 1 <= len(raw) <= REJECT_TEXT_MAX or not all(32 <= c < 127 for c in raw) or not text.isascii():
+        raise Wrong('a known dump\'s message is 1 to %d printable ASCII characters' % REJECT_TEXT_MAX)
+    if kind not in KIND_NAMES: raise Wrong('a known dump is a .z80, .sna, .tap or .tzx')
+    return struct.pack('<BII', kind, len(data), zlib.crc32(data)) + hashlib.md5(data).digest() + bytes((len(raw),)) + raw
+
+def set_rejects(f, game, dumps):
+    """The patch with REJ1 naming dumps known not to work, [(bytes, kind, message)], after any it has; none at all removes
+    the block. The same nonce and encrypted blocks, with a new check value. A dump a target accepts, or one named twice,
+    is refused: a reader asks REJ1 only when no target takes the file."""
+    st, bl = check_key(f, game)[:2]
+    entries = rejects_of(f)
+    have = {(k, n, md5) for k, n, _, md5, _ in entries}
+    body = b''.join(struct.pack('<BII', k, n, c) + md5 + bytes((len(t),)) + t.encode() for k, n, c, md5, t in entries)
+    for data, kind, text in dumps:
+        key = (kind, len(data), hashlib.md5(data).digest())
+        if key in have: raise Wrong('a known dump is named twice')
+        for t in targets(f):
+            if t['kind'] & ~KIND_SET == kind and t['length'] == len(data) and hashlib.md5(data).hexdigest() in target_md5s(t)[:1]:
+                raise Wrong('a known dump is one this patch accepts')
+        have.add(key); body += reject_entry(data, kind, text)
+    if len(have) > REJECTS_MAX: raise Wrong('a patch can name at most %d known dumps' % REJECTS_MAX)
+    out = [[t, d] for t, d in bl if t != REJECT_TAG]
+    if have:
+        at = max(i for i, (t, _) in enumerate(out) if t == b'TGT1') + 1
+        out.insert(at, [REJECT_TAG, bytes((len(have),)) + body])
+    return seal(f[:CHECK_AT], out, st)
 
 def help_texts(f):
     """HLP1's lines as a reader takes them: from its first HELP_READ bytes, each value's first HELP_MAX characters, anything
@@ -2285,6 +2352,25 @@ def refuse_same(output, *inputs):
         if path and os.path.exists(output) and os.path.samefile(output, path):
             raise Wrong('the output %s is one of the inputs' % output)
 
+def reject_args(items):
+    """[(bytes, kind, message)] from DUMP=MESSAGE arguments."""
+    out = []
+    for item in items:
+        path, eq, text = item.partition('=')
+        if not eq: raise Wrong('%s is not DUMP=MESSAGE' % item)
+        kind = kind_of_name(path)
+        out.append((read_file(path), kind, text))
+    return out
+
+def drop_rejects(f, game):
+    """The patch without REJ1."""
+    st, bl = check_key(f, game)[:2]
+    return seal(f[:CHECK_AT], [[t, d] for t, d in bl if t != REJECT_TAG], st)
+
+def print_rejects(f):
+    for kind, length, crc, md5, text in rejects_of(f):
+        print('known not to work: %s, %d bytes, MD5 %s: %s' % (KIND_NAMES[kind], length, md5.hex(), text))
+
 def read_file(path):
     with open(path, 'rb') as g: return g.read()
 
@@ -2407,6 +2493,20 @@ def run(argv):
         with open(a.output, 'wb') as g: g.write(f)
         for k, v in help_texts(f).items(): print('%s: %r' % (k, v))
         return
+    if argv[:1] == ['reject']:
+        ap = argparse.ArgumentParser(prog='nxc.py reject', description="Name dumps known not to work (REJ1), each with a short reason a reader shows instead of its plain refusal.")
+        ap.add_argument('patch'); ap.add_argument('game'); ap.add_argument('-o', '--output', required=True)
+        ap.add_argument('--also', action='append', default=[], metavar='TAPE', help='a further file of the game, for a set of tapes; repeatable, in order')
+        ap.add_argument('--dump', action='append', default=[], metavar='DUMP=MESSAGE', help='a dump and why it cannot work, up to %d printable ASCII characters; repeatable' % REJECT_TEXT_MAX)
+        ap.add_argument('--clear', action='store_true', help='remove the entries the patch has first')
+        a = ap.parse_args(argv[1:])
+        refuse_same(a.output, a.patch, a.game, *a.also)
+        f = read_file(a.patch); game = game_arg(a.game, a.also)
+        if a.clear: f = drop_rejects(f, game)
+        f = set_rejects(f, game, reject_args(a.dump))
+        with open(a.output, 'wb') as g: g.write(f)
+        print_rejects(f); print('wrote', a.output, len(f), 'bytes')
+        return
     if argv[:1] == ['version']:
         ap = argparse.ArgumentParser(prog='nxc.py version', description="Set the patch's own version, in INF1, shown on the menu's Patch: row as v and it.")
         ap.add_argument('patch'); ap.add_argument('game'); ap.add_argument('version', help="such as 1.0, up to %d characters, without the v; '' removes it" % VERSION_MAX)
@@ -2484,6 +2584,7 @@ def run(argv):
         ap.add_argument('--residual-max', type=int, help='for a tape: the most bytes of the start state not on the tape that the patch may carry (%d)' % RESIDUAL_MAX)
         ap.add_argument('--tape-map', action='append', default=[], metavar='BLOCK=STEPS', help='for a tape: a data block its loader decodes byte by byte, and how, such as 5=xor:C1,add:11,xor:92 (FILE:BLOCK in a set, from 0); repeatable; tape-maps finds them')
         ap.add_argument('--file', help='the name a player has the game under; its own name by default')
+        ap.add_argument('--reject', action='append', default=[], metavar='DUMP=MESSAGE', help='a dump known not to work, and why, up to %d characters, which a reader shows instead of its plain refusal; repeatable' % REJECT_TEXT_MAX)
         ap.add_argument('--zxdb', help='its ZXDB entry'); ap.add_argument('--title'); ap.add_argument('--publisher', help='for the menu, such as "Ocean, 1986"')
         ap.add_argument('--patch-by'); ap.add_argument('--colours-by'); ap.add_argument('--credit', help="INF1's credit; a patch from NexClash keeps the default")
         ap.add_argument('--fix-label', metavar='TEXT', help='the menu\'s name for the NexClash build\'s line, 1 to %d characters, for a game "%s" does not fit, such as Colour' % (FIX_LABEL_MAX, FIX_LABEL))
@@ -2535,7 +2636,7 @@ def run(argv):
         tog.update({n: (p_, True) for n, p_ in named(a.toggle_logic).items()})
         f, made = make([a.game] + a.also if a.also else a.game, a.nex, target, info, rom=a.rom, proof=proof, colours=named(a.colours), languages=named(a.language), highest_bank=a.highest_bank, toggles=tog,
                        rules=rules_from(a), start=a.start, tape_banks=tape_banks, residual_max=a.residual_max, tape_summary=summary,
-                       tape_maps=dict(parse_tape_map(x) for x in a.tape_map) or None,
+                       tape_maps=dict(parse_tape_map(x) for x in a.tape_map) or None, rejects=reject_args(a.reject),
                        set_top={k: int(v, 0) for k, v in (x.split('=', 1) for x in a.set_highest_bank)})
         if summary:
             print('tape: %d data blocks; %d copies take %d bytes of the start state from it; %d bytes in %d sites are not on it; table %d bytes'
@@ -2604,6 +2705,7 @@ def run(argv):
     print_rules(f)
     print('version:', patch_version(f) or '(none)')
     print('needs', memory_text(dict(blocks(f)[1]).get(b'OPT1', bytes(3))[2:3][0] if len(dict(blocks(f)[1]).get(b'OPT1', b'')) == 3 else 0))
+    print_rejects(f)
     for t in targets(f):
         print('accepts ' + ' + '.join('%s, %s, %d bytes' % (nm, KIND_NAMES.get(k_, 'unknown kind'), n_) for nm, k_, n_ in t['files']))
     for t, d in blocks(f)[1]:
