@@ -2,11 +2,16 @@
 esxDOS calls a .nex makes (RST $08, names and buffers in IX) answered as NextZXOS v2.09 was seen to answer them in
 JNext, 2026-11-29: names matched without regard to case, F_STAT refusing a folder (error 7), a read-only file refused
 for writing and deleting (24) but renamed, a create over a file dropping its attributes, F_RENAME and F_MKDIR refusing
-a name that is there (18), any name over 193 characters refused (7) while a name relative to the folder F_CHDIR made
-current may lead to a longer path, and F_CHMOD: one bit to a call (several at once are not applied as asked, and are a
-problem here), A_WRITE set meaning writable, and hidden and system one attribute (setting or clearing either does both).
-A file written to is given the archive bit, as FAT does (assumed: not measured). The keyboard, NextREGs through their ports (a
-soft reset ends the run) and ROM 3's font at 0x3D00, made up as in nex_harness, complete it."""
+a name that is there (18), F_RMDIR refusing a folder that is not empty (9), any name over 193 characters refused (7)
+while a name relative to the folder F_CHDIR made current may lead to a longer path, F_READDIR giving a file's size
+after its name and date, and F_CHMOD: one bit to a call (several at once are not applied as asked, and are a problem
+here), A_WRITE set meaning writable, and hidden and system one attribute (setting or clearing either does both). A
+file written to is given the archive bit, as FAT does (assumed: not measured). IDE_BANK through M_P3DOS gives 8K
+pages from the top of a 1MB Next's (95 down; 0 to 23 are NextZXOS's, as seen in JNext 2026-11-29), and the MMU
+pages them, eight slots of the 64K (M_P3DOS, like NextZXOS's +3DOS, leaves bank 0 at 0xC000, so it must be called
+with that there). The ULA's frame interrupt comes 50 times a second of 28 MHz, in the Next's own
+IM2 mode. The keyboard and NextREGs through their ports (a soft reset ends the run) complete it. What is printed is
+taken from the calls to putc and newline, a window's start (win_at) beginning a line, and cls a screen."""
 from __future__ import annotations
 
 import os
@@ -40,14 +45,17 @@ class Hung(AssertionError):
 
 
 def assemble(replace: list[tuple[str, str]] | None = None) -> tuple[bytes, dict[str, int]]:
-    """INSTALL.NEX and its symbols; replace: (old, new) text changes for a deliberately broken one."""
-    text = SOURCE.read_text()
+    """INSTALL.NEX and its symbols; replace: (old, new) text changes, in install.asm or a file it includes, for a
+    deliberately broken one."""
+    files = {p.name: p.read_text() for p in SOURCE.parent.glob("inst*.asm")}
     for old, new in replace or []:
-        if old not in text:
+        hit = next((n for n in sorted(files) if old in files[n]), None)
+        if hit is None:
             raise AssertionError(f"not in the source: {old!r}")
-        text = text.replace(old, new, 1)
+        files[hit] = files[hit].replace(old, new, 1)
     with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as directory:
-        (Path(directory) / "install.asm").write_text(text)
+        for name, text in files.items():
+            (Path(directory) / name).write_text(text)
         subprocess.run(["sjasmplus", "--nologo", "--sym=install.sym", "install.asm"], cwd=directory, check=True,
                        capture_output=True)
         symbols = {}
@@ -138,10 +146,13 @@ class Card:
 
 
 class InstallMachine:
-    KEYS = {"enter": (0xBF, 0), "space": (0x7F, 0), "y": (0xDF, 4), "n": (0x7F, 3)}
+    KEYS = {"enter": (0xBF, 0), "space": (0x7F, 0), "y": (0xDF, 4), "n": (0x7F, 3),
+            "1": (0xF7, 0), "2": (0xF7, 1), "3": (0xF7, 2), "4": (0xF7, 3)}
+    FRAME = 560_000                     # T-states a frame at 28 MHz, 50 Hz
+    PAGES_TOP = 95                      # a 1MB Next's last page
 
     def __init__(self, nex: bytes, symbols: dict[str, int], card: Card, cwd: str = "C:/NXC-IN~1/", keys=("enter",),
-                 free_blocks: int = 1_000_000, fail=None, os_ok: bool = True) -> None:
+                 free_blocks: int = 1_000_000, fail=None, os_ok: bool = True, pages: int | None = None) -> None:
         self.symbols = symbols
         self.card = card
         self.cwd = cwd
@@ -155,42 +166,86 @@ class InstallMachine:
         self.calls: list[tuple[str, str]] = []
         self.problems: list[str] = []
         self.bad_writes: list[tuple[int, int]] = []
+        self.bad_reads = 0
+        self.ctc_tc = [False] * 4
+        self.ctc_start = 0
         self.printed: list[tuple[str, int]] = [("", 0)]   # each line: its text and the attribute of its last cell
+        self.screen_at = 0                     # where the screen now shown starts in printed
         self.screens: list[str] = []
         self.key_state, self.key_count, self.key_now = "gap", 0, None
         self.nextregs: dict[int, int] = {}
         self.selected = 0
         self.ticks = 0
+        self.next_frame = self.FRAME
+        self.free_pages = list(range(self.PAGES_TOP, 23, -1)) if pages is None else list(range(23 + pages, 23, -1))
+        self.reserved: set[int] = set()
         header = nex[:512]
         assert header[:4] == b"Next", "not a .nex"
         m = z80.Z80Machine()
         self.m = m
-        m.set_memory_block(0, bytes(ROM))
-        m.set_memory_block(0x4000, bytes(((i * 7) ^ (i >> 8)) & 255 for i in range(0xC000)))
+        self.page_store: dict[int, bytearray] = {}
+        self.mmu = [0xFF, 0xFF, 10, 11, 4, 5, 0, 1]
+        noise = bytes(((i * 7) ^ (i >> 8)) & 255 for i in range(0x2000))
+        for page in (10, 11, 4, 5, 0, 1):
+            self.page_store[page] = bytearray(noise)
         at = 512
         order = [5, 2, 0, 1, 3, 4, 6, 7] + list(range(8, 112))
+        self.banks = []
         for bank in order:
             if header[18 + bank]:
-                assert bank == 2, f"bank {bank} in the .nex: only bank 2 is expected"
-                m.set_memory_block(0x8000, nex[at:at + 16384])
+                self.banks.append(bank)
+                data = nex[at:at + 16384]
+                self.page_store[bank * 2] = bytearray(data[:8192])
+                self.page_store[bank * 2 + 1] = bytearray(data[8192:])
                 at += 16384
         assert at == len(nex), "the .nex is not the length its header says"
+        m.set_memory_block(0, bytes(ROM))
+        for slot in range(2, 8):
+            m.set_memory_block(slot * 0x2000, bytes(self.page_store[self.mmu[slot]]))
+        self.sysvars = bytes(m.memory[0x5B00:0x6000])
+        self.basic = bytes(self.page_store[11])
+        self.bank0 = bytes(self.page_store[0]) + bytes(self.page_store[1])
         m.sp = int.from_bytes(header[12:14], "little")
         m.pc = int.from_bytes(header[14:16], "little")
         m.set_output_callback(self.output)
         m.set_input_callback(self.input)
         m.set_write_callback(self.on_write)
-        m.mark_addrs(0x0000, 0x4000, m.WRITE_MARK)       # the ROM
-        m.mark_addrs(0x5B00, 0x2500, m.WRITE_MARK)       # NextZXOS's variables and BASIC: not its to change
-        m.mark_addrs(0xC000, 0x4000, m.WRITE_MARK)       # bank 0, which it does not hold
-        for address in (0x0008, symbols["putc"], symbols["newline"]):
-            m.set_breakpoint(address)
+        m.set_read_callback(self.on_read)
+        m.mark_addrs(0x0000, 0x4000, m.WRITE_MARK | m.READ_MARK)     # the ROM: nothing of its is there
+        for name in ("putc", "newline", "win_at", "cls"):
+            m.set_breakpoint(symbols[name])
+        m.set_breakpoint(0x0008)
 
     # ---- memory, ports
 
     def on_write(self, addr: int, value: int) -> None:
         self.bad_writes.append((self.m.pc, addr))
         self.m.memory[addr] = value
+
+    def on_read(self, addr: int) -> int:
+        if not self.bad_reads:
+            self.problems.append(f"a read of the ROM at {addr:#06x}, from {self.m.pc:#06x}: its data is in its banks")
+        self.bad_reads += 1
+        return self.m.memory[addr]
+
+    def page_in(self, slot: int, page: int) -> None:
+        """MMU slot to page, the slot's old page kept."""
+        m = self.m
+        old = self.mmu[slot]
+        if old != 0xFF:
+            self.page_store[old] = bytearray(m.memory[slot * 0x2000:(slot + 1) * 0x2000])
+        if page == 0xFF:
+            m.set_memory_block(slot * 0x2000, bytes(ROM[slot * 0x2000:(slot + 1) * 0x2000]))
+        else:
+            m.set_memory_block(slot * 0x2000, bytes(self.page_store.setdefault(page, bytearray(0x2000))))
+        self.mmu[slot] = page
+
+    def page(self, page: int) -> bytes:
+        """A page's bytes as they are now."""
+        if page in self.mmu:
+            slot = self.mmu.index(page)
+            return bytes(self.m.memory[slot * 0x2000:(slot + 1) * 0x2000])
+        return bytes(self.page_store.get(page, bytes(0x2000)))
 
     def output(self, port: int, value: int) -> None:
         if port == 0x243B:
@@ -199,14 +254,38 @@ class InstallMachine:
             if self.selected == 0x02 and value & 1:
                 raise Reset()
             if 0x50 <= self.selected <= 0x57:
-                self.problems.append("an MMU register was written")
+                slot = self.selected - 0x50
+                if slot != 3:
+                    self.problems.append(f"MMU{slot} was set to page {value}")
+                self.page_in(slot, value)
             self.nextregs[self.selected] = value
-        elif port & 0xFF != 0xFE:
+        elif port in (0x183B, 0x193B, 0x1A3B):
+            self.ctc_write(port >> 8 & 3, value)
+        elif port & 0xFF not in (0xFE, 0xDF, 0xB3):
             self.problems.append(f"port {port:#06x} written")
+
+    def ctc_write(self, channel: int, value: int) -> None:
+        """CTC 0 to 2 as INSTALL.NEX's clock: 0 a timer of 65,536 cycles, 1 and 2 each counting 256 of the one
+        before. Only that setting is modelled; its start is when channel 0's time constant comes."""
+        if self.ctc_tc[channel]:
+            self.ctc_tc[channel] = False
+            if channel == 0:
+                self.ctc_start = self.ticks
+            return
+        if value & 1 and value & 4:
+            self.ctc_tc[channel] = True
+            want = {0: 0x27, 1: 0x57, 2: 0x57}[channel]
+            if value & 0xFE != want & 0xFE and channel != 0 or channel == 0 and value & 0xE0 != 0x20:
+                self.problems.append(f"CTC {channel} set to {value:#04x}, not as the clock")
 
     def input(self, port: int) -> int:
         if port & 0xFF == 0xFE:
             return self.keyboard(port >> 8)
+        if port == 0x253B:
+            return self.nextregs.get(self.selected, 0)
+        if port == 0x1A3B:                           # CTC 2's down-count
+            counted = (self.ticks - self.ctc_start) // 65536 // 256
+            return -counted & 0xFF
         return 0xFF
 
     def keyboard(self, row_mask: int) -> int:
@@ -228,6 +307,21 @@ class InstallMachine:
                 value &= ~(1 << bit)
         return value | 0xE0
 
+    def interrupt(self) -> None:
+        """The ULA's frame interrupt, in the Next's IM2 mode: vector 11 from NextREG $C0's base."""
+        m = self.m
+        if not m.iff1 or self.nextregs.get(0xC4, 1) & 1 == 0:
+            return
+        if m._Z80State__int_mode.tolist()[0] != 2 or not self.nextregs.get(0xC0, 0) & 1:
+            self.problems.append("an interrupt with no IM2 vectors")
+            return
+        table = m.i << 8 | (self.nextregs[0xC0] & 0xE0) | 11 << 1
+        m.iff1 = m.iff2 = 0
+        m.sp = (m.sp - 2) & 0xFFFF
+        m.memory[m.sp] = m.pc & 0xFF
+        m.memory[(m.sp + 1) & 0xFFFF] = m.pc >> 8
+        m.pc = m.memory[table] | m.memory[table + 1] << 8
+
     # ---- what it says
 
     def text(self) -> str:
@@ -244,15 +338,8 @@ class InstallMachine:
         return None
 
     def screen_text(self) -> str:
-        mem = self.m.memory
-        rows = []
-        for r in range(24):
-            line = ""
-            for c in range(32):
-                g = bytes(mem[0x4000 | (r & 0x18) << 8 | (r & 7) << 5 | c | k << 8] for k in range(8))
-                line += GLYPHS.get(g, "#")
-            rows.append(line.rstrip())
-        return "\n".join(rows)
+        """What the screen shown now has said: the lines printed since it was cleared."""
+        return "\n".join(line for line, _ in self.printed[self.screen_at:])
 
     # ---- RST $08
 
@@ -268,13 +355,44 @@ class InstallMachine:
     def buffer(self, address: int, size: int, what: str) -> None:
         if not (0x4000 <= address and address + size <= 0xC000):
             self.problems.append(f"{what} at {address:#06x}, {size} bytes: NextZXOS is only given 0x4000-0xBFFF")
+        elif address < 0x6000 and address + size > 0x5B00:
+            self.problems.append(f"{what} at {address:#06x}, {size} bytes: over NextZXOS's system variables")
 
-    def esxdos(self, function: int) -> int | None:
+    def new_handle(self) -> int:
+        """The lowest handle not open, as esxDOS gives them again once closed."""
+        return next(h for h in range(1, 256) if h not in self.handles)
+
+    def p3dos(self) -> str | int:
+        """M_P3DOS: only IDE_BANK, with its reason in HL' and a page in E'. "p3ok" for success (carry set)."""
+        m = self.m
+        if self.mmu[6:] != [0, 1]:
+            self.problems.append(f"M_P3DOS with MMU6/7 {self.mmu[6:]}: it puts bank 0 back there (pages 0, 1)")
+        if m.de != 0x01BD or m.c != 7:
+            self.problems.append(f"M_P3DOS {m.de:#06x} in bank {m.c}")
+            return 1
+        reason, page = m.alt_hl & 0xFF, m.alt_de & 0xFF
+        if m.alt_hl >> 8:
+            self.problems.append(f"IDE_BANK for memory type {m.alt_hl >> 8}")
+        if reason == 1:
+            if not self.free_pages:
+                return 1
+            m.e = self.free_pages.pop(0)
+            return "p3ok"
+        if reason == 2:
+            if page in self.free_pages:
+                self.free_pages.remove(page)
+                self.reserved.add(page)
+                return "p3ok"
+            return 1
+        self.problems.append(f"IDE_BANK reason {reason}")
+        return 1
+
+    def esxdos(self, function: int) -> int | str | None:
         """Answer one call: None for success, or the error code."""
         m = self.m
         card = self.card
         name = None
-        if function in (0x9A, 0xA3, 0xA9, 0xAA, 0xAC, 0xAD, 0xAF, 0xB0):
+        if function in (0x9A, 0xA3, 0xA9, 0xAA, 0xAB, 0xAC, 0xAD, 0xAF, 0xB0):
             self.buffer(m.ix, 1, "a name")
             name = self.string(m.ix)
             if m.a != ord("*"):
@@ -288,6 +406,8 @@ class InstallMachine:
                 return None                          # reported as written, and never reaches the card
             if code:
                 return code
+        if function == 0x94:  # M_P3DOS
+            return self.p3dos()
         if function == 0x88:  # M_DOSVERSION
             if not self.os_ok:
                 return 14
@@ -358,8 +478,9 @@ class InstallMachine:
             else:
                 self.problems.append(f"F_OPEN mode {mode:#x}")
                 return 10
-            handle = self.next_handle
-            self.next_handle += 1
+            if len(self.handles) >= 14:
+                return 4
+            handle = self.new_handle()
             self.handles[handle] = ["file", path, data, 0, mode]
             m.a = handle
             return None
@@ -369,11 +490,11 @@ class InstallMachine:
                 return 5
             entries = sorted(os.listdir(path))
             shorts = short_names(entries)
-            listed = [] if path == card.root else [(DIR_ATTR, "."), (DIR_ATTR, "..")]
+            listed = [] if path == card.root else [(DIR_ATTR, ".", 0), (DIR_ATTR, "..", 0)]
             for e in entries:
-                listed.append((card.attr(path / e), e if m.b & 0x10 else shorts[e]))
-            handle = self.next_handle
-            self.next_handle += 1
+                size = 0 if (path / e).is_dir() else (path / e).stat().st_size
+                listed.append((card.attr(path / e), e if m.b & 0x10 else shorts[e], size))
+            handle = self.new_handle()
             self.handles[handle] = ["dir", path, listed, 0, m.b]
             m.a = handle
             return None
@@ -384,6 +505,18 @@ class InstallMachine:
             if folder is None:
                 return 5
             (folder / leaf).mkdir()
+            return None
+        if function == 0xAB:  # F_RMDIR
+            path = card.find(name)
+            if path is None:
+                return 5
+            if not path.is_dir():
+                return 7
+            if any(path.iterdir()):
+                return 9
+            if card.cur == path or path in card.cur.parents:
+                return 8
+            path.rmdir()
             return None
         if function == 0xAD:  # F_UNLINK
             path = card.find(name)
@@ -440,15 +573,15 @@ class InstallMachine:
                 card.attrs[entry[1]] = card.attr(entry[1]) | ARCHIVE
             del self.handles[m.a]
             return None
-        if function == 0xA4:  # F_READDIR
+        if function == 0xA4:  # F_READDIR: attributes, the name and its 0, the date (4 bytes) and the size (4)
             if entry[0] != "dir":
                 return 13
             if entry[3] >= len(entry[2]):
                 m.a = 0
                 return None
-            attr, leaf = entry[2][entry[3]]
+            attr, leaf, size = entry[2][entry[3]]
             entry[3] += 1
-            data = bytes((attr,)) + leaf.encode("latin-1") + b"\0" + bytes(8)
+            data = bytes((attr,)) + leaf.encode("latin-1") + b"\0" + b"\x21\x5d\x7d\xa5" + size.to_bytes(4, "little")
             self.buffer(m.ix, len(data), "F_READDIR's buffer")
             m.set_memory_block(m.ix, data)
             m.a = 1
@@ -494,48 +627,73 @@ class InstallMachine:
 
     # ---- running
 
-    def run(self, limit_seconds: float = 60.0) -> "InstallMachine":
+    def run(self, limit_seconds: float = 120.0) -> "InstallMachine":
         """Runs to the soft reset at the end."""
         m = self.m
-        putc, newline = self.symbols["putc"], self.symbols["newline"]
+        sym = self.symbols
+        putc, newline, win_at, cls = sym["putc"], sym["newline"], sym["win_at"], sym["cls"]
         limit = int(limit_seconds * 28_000_000)
         wrapping = False
         try:
             while True:
                 if self.ticks > limit:
                     raise Hung(f"no end after {self.ticks} T-states, at {m.pc:#06x}")
-                m.ticks_to_stop = 10_000_000
+                run_for = max(1, min(10_000_000, self.next_frame - self.ticks))
+                m.ticks_to_stop = run_for
                 m.run()
-                self.ticks += 10_000_000 - m.ticks_to_stop
+                self.ticks += run_for - m.ticks_to_stop
+                # the frame's interrupt, between whole instructions only: not after a DD or FD prefix, nor after EI
+                if self.ticks >= self.next_frame and m.pc not in (0x0008, putc, newline, win_at, cls):
+                    if not m.int_disabled:                  # (set after EI, and between a prefix and its opcode)
+                        self.next_frame += self.FRAME
+                        self.interrupt()
+                        continue
+                    self.next_frame = self.ticks + 1        # (soon: the next instruction's end)
+                    continue
                 if m.pc == 0x0008:
                     back = m.memory[m.sp] | m.memory[m.sp + 1] << 8
                     m.sp += 2
                     code = self.esxdos(m.memory[back])
                     if code is None:
                         m.f &= ~1
+                    elif code == "p3ok":
+                        m.f |= 1
                     else:
                         m.a = code
                         m.f |= 1
                     m.pc = back + 1
                     continue
-                if m.pc in (putc, newline):
-                    if m.pc == newline:
+                if m.pc in (putc, newline, win_at, cls):
+                    if m.pc == cls:
+                        self.screens.append(self.screen_text())
+                        if self.printed[-1][0]:
+                            self.printed.append(("", 0))
+                        self.screen_at = len(self.printed) - 1
+                    elif m.pc == win_at:
+                        if self.printed[-1][0]:
+                            self.printed.append(("", 0))
+                    elif m.pc == newline:
                         if wrapping:
                             wrapping = False         # the new line putc starts before a character: already there
                         else:
                             self.printed.append(("", 0))
                     elif m.a != 10:
                         line, _ = self.printed[-1]
-                        if m.memory[self.symbols["cur_col"]] >= 32:
+                        if m.memory[sym["cur_col"]] >= sym["COLS"]:
                             self.printed.append(("", 0))
                             line = ""
                             wrapping = True
-                        c = chr(m.a) if 32 <= m.a < 128 else "?"
-                        self.printed[-1] = (line + c, m.memory[self.symbols["cur_attr"]])
+                        c = chr(m.a) if 32 <= m.a < 127 else "?"
+                        self.printed[-1] = (line + c, m.memory[sym["cur_attr"]])
                     m.ticks_to_stop = 1000
                     m.step_over_breakpoint()
                     continue
-                if m.halted or not 0x8000 <= m.pc < 0xC000:
+                if m.halted and m.iff1:                     # HALT: on to the next frame's interrupt
+                    self.ticks = max(self.ticks, self.next_frame)
+                    m.halted = False
+                    m.pc = (m.pc + 1) & 0xFFFF if m.memory[m.pc] == 0x76 else m.pc
+                    continue
+                if m.halted or not 0x8000 <= m.pc <= 0xFFFF:
                     raise Hung(f"stopped at {m.pc:#06x}")
         except Reset:
             self.screens.append(self.screen_text())
@@ -549,4 +707,12 @@ class InstallMachine:
         if self.bad_writes:
             out.append(f"{len(self.bad_writes)} writes out of its memory, first: pc {self.bad_writes[0][0]:#06x} "
                        f"to {self.bad_writes[0][1]:#06x}")
+        if bytes(self.m.memory[0x5B00:0x6000]) != self.sysvars and self.mmu[2] == 10:
+            out.append("NextZXOS's system variables were changed")
+        if self.page(11) != self.basic:
+            out.append("BASIC's page (11) was changed")
+        if self.page(0) + self.page(1) != self.bank0:
+            out.append("bank 0, its code and text, was changed")
+        if self.mmu[3] != 11 and self.mmu[3] in self.page_store and self.mmu[3] < 24:
+            out.append(f"page {self.mmu[3]} at 0x6000, one of NextZXOS's")
         return out

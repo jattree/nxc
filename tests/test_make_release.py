@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -72,10 +73,56 @@ class Release(unittest.TestCase):
             nxc = (ROOT / "patches" / row[0])
             self.assertEqual(got["nxc/" + row[0]], nxc.read_bytes())
             self.assertEqual(got["nxc/" + row[0][:-4] + ".nfo"], nxc.with_suffix(".nfo").read_bytes())
-        self.assertEqual(len(got), 5 + 2 * len(rows))
+        self.assertEqual(len(got), 9 + 2 * len(rows))        # and RELEASE.TXT, KNOWN.TXT and the ident's two
         self.assertEqual(sorted(p.name for p in (ROOT / "patches").glob("*/*.nxc")),
                          sorted(Path(k).name for k in got if k.endswith(".nxc")))
         self.assertFalse([k for k in got if k.lower().endswith(GAME_TYPES) and k != "INSTALL.NEX"])
+
+    def test_the_release_list(self):
+        release = self.build(make_zip=False, date="2026-11-29")
+        lines = (release / "RELEASE.TXT").read_bytes().split(b"\r\n")
+        self.assertEqual(lines[-1], b"")
+        head, body = lines[0].decode(), lines[1:-1]
+        self.assertRegex(head, r"^NXC release 2026-11-29 [0-9a-f]{7}$")
+        self.assertEqual(head.split()[-1], hashlib.sha1(b"".join(x + b"\r\n" for x in body)).hexdigest()[:7])
+        paths = []
+        for line in body:
+            crc, size, path = line.decode().split(" ", 2)
+            data = (release / path).read_bytes()
+            self.assertEqual((int(crc, 16), int(size)), (zlib.crc32(data), len(data)), path)
+            self.assertRegex(crc, r"^[0-9a-f]{8}$")
+            paths.append(path)
+        self.assertEqual(paths[:3], ["dot/NEXCLASH", "nextzxos/NXCHAND.BAS", "nxc/README.txt"])
+        patches = [tuple(p.split("/")[1:]) for p in paths[3:]]
+        self.assertEqual(patches, sorted(patches, key=lambda f: (f[0].lower(), f[1].lower())))
+        self.assertEqual(sorted(paths), sorted(k for k in files(release) if k == "dot/NEXCLASH" or
+                                               k.startswith(("nextzxos/", "nxc/"))))
+        again = self.out / "again"
+        again.mkdir()
+        other = Path(make_release.build(str(again), say=lambda s: None, make_zip=False, date="2026-11-29"))
+        self.assertEqual((other / "RELEASE.TXT").read_bytes(), (release / "RELEASE.TXT").read_bytes())
+
+    def test_known_holds_the_earlier_releases(self):
+        release = self.build(make_zip=False)
+        lines = (release / "KNOWN.TXT").read_bytes().split(b"\r\n")
+        self.assertEqual(lines[0], b"NXC known")
+        known = {make_release.parse_line(x + b"\r\n") for x in lines[1:-1]}
+        now = {make_release.parse_line(x + b"\r\n") for x in (release / "RELEASE.TXT").read_bytes().split(b"\r\n")[1:-1]}
+        self.assertFalse(known & now)
+        history = make_release.history()
+        self.assertEqual(known, history - now)
+        self.assertTrue(all(p.startswith("nxc/") and p.endswith((".nxc", ".nfo", "README.txt")) for p, _, _ in known))
+        # every earlier form of a patch this release still has is there: its CRC differs, its path does not
+        current = {p for p, _, _ in now}
+        self.assertTrue(any(p in current for p, _, _ in known))
+        self.assertEqual(make_release.history(str(self.out)), set())          # (not a repository: none)
+
+    def test_the_ident_is_in_it(self):
+        release = self.build(make_zip=False)
+        for name in ("IDENT.GIN", "IDENT.GMS"):
+            self.assertEqual((release / "fogjaw" / name).read_bytes(), (ROOT / "firmware" / "fogjaw" / name).read_bytes())
+        self.assertEqual((release / "fogjaw" / "IDENT.GIN").read_bytes()[:2], b"GN")
+        self.assertEqual((release / "fogjaw" / "IDENT.GMS").read_bytes()[:2], b"GM")
 
     def test_the_zip_holds_the_folder(self):
         release = self.build()

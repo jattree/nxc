@@ -1,8 +1,8 @@
 """firmware/install.asm, INSTALL.NEX: the card setup on the Next itself, checked against tools/setup_card.py.
 
 Each test sets up a card as a host folder, runs INSTALL.NEX on the Z80 harness (tests/install_harness.py) from a release
-folder on it, and runs setup_card.py on a copy of the same card: the two must leave the same files, byte for byte,
-or both refuse and change nothing.
+folder on it, choosing INSTALL at its menu, and runs setup_card.py on a copy of the same card: the two must leave the
+same files, byte for byte, or both refuse and change nothing. UPDATE and REMOVE are in test_install_jobs.py.
 """
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ SDCARD = ROOT / "sdcard"
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(HERE))
 import setup_card  # noqa: E402
+import make_release  # noqa: E402
 import install_harness as ih  # noqa: E402
 
 HAVE_ASM = shutil.which("sjasmplus") is not None
@@ -72,6 +73,20 @@ def random_cfg(rng: random.Random) -> bytes:
     return out[:-rng.randint(0, 2)] if out and rng.random() < 0.3 else out
 
 
+def write_lists(rel: Path, date: str = "2026-11-29", known: bytes = b"") -> str:
+    """RELEASE.TXT for the files a release folder holds now, as make_release.py writes it, and KNOWN.TXT with the
+    lines given. Returns the release's id."""
+    lines = []
+    for path in make_release.card_files(str(rel)) if (rel / "nxc").is_dir() else []:
+        host = rel.joinpath(*path.split("/"))
+        if host.is_file():
+            lines.append(make_release.list_line(path, host.read_bytes()))
+    rid = make_release.release_id(lines, date)
+    (rel / "RELEASE.TXT").write_bytes(b"NXC release %s\r\n" % rid.encode() + b"".join(lines))
+    (rel / "KNOWN.TXT").write_bytes(b"NXC known\r\n" + known)
+    return rid
+
+
 def make_card(root: Path, cfg: bytes = CFG, release: bool = True) -> None:
     """The card test_sdcard.py uses, and the release folder on it."""
     (root / "NEXTZXOS").mkdir(parents=True)
@@ -85,6 +100,7 @@ def make_card(root: Path, cfg: bytes = CFG, release: bool = True) -> None:
         for folder, name in (("dot", "NEXCLASH"), ("nextzxos", "NXCHAND.BAS"), ("nxc", "README.txt")):
             (rel / folder).mkdir(parents=True, exist_ok=True)
             shutil.copyfile(SDCARD / folder / name, rel / folder / name)
+        write_lists(rel)
 
 
 def add_patch(root: Path, folder: str, name: str, data: bytes) -> None:
@@ -117,7 +133,8 @@ class Binary(unittest.TestCase):
         nex = (ROOT / "firmware" / "INSTALL.NEX").read_bytes()
         self.assertEqual(nex.count(LINE), 1)
         self.assertEqual(nex[:4], b"Next")
-        self.assertEqual([b for b in range(112) if nex[18 + b]], [2])     # bank 2 only: its code and its buffers
+        # bank 2: its code, variables and stack; bank 0: the screen's code, its art and what it says
+        self.assertEqual([b for b in range(112) if nex[18 + b]], [0, 2])
 
 
 @unittest.skipUnless(HAVE_ALL, "needs sjasmplus and the z80 package")
@@ -140,17 +157,21 @@ class AgainstSetupCard(unittest.TestCase):
         make_card(root, cfg, release)
         return root
 
-    def install(self, root: Path, keys=("enter",), attrs=None, **kw) -> ih.InstallMachine:
+    def install(self, root: Path, keys=("enter",), attrs=None, job="1", **kw) -> ih.InstallMachine:
+        """INSTALL.NEX run from the card's release folder (its lists written for what it holds now), the job chosen at
+        its menu, then the keys given."""
+        if (root / REL / "nxc").is_dir() and any(p.is_dir() for p in (root / REL / "nxc").iterdir()):
+            write_lists(root / REL)                 # (patches added since the card was made)
         card = ih.Card(root, attrs)
-        machine = ih.InstallMachine(self.nex, self.symbols, card, keys=list(keys), **kw).run()
+        machine = ih.InstallMachine(self.nex, self.symbols, card, keys=[job] + list(keys), **kw).run()
         self.assertEqual(machine.clean(), [])
         self.assertTrue(machine.lines()[-1].startswith("Press any key to restart") or
                         "Press any key to restart" in machine.text(), machine.text())
         return machine
 
-    def setup_card(self, root: Path):
+    def setup_card(self, root: Path, release: Path):
         try:
-            setup_card.setup(str(root), say=lambda s: None)
+            setup_card.setup(str(root), source=str(release), say=lambda s: None)
             return None
         except setup_card.Refused as e:
             return str(e)
@@ -161,7 +182,7 @@ class AgainstSetupCard(unittest.TestCase):
         a, b = self.card("a%d" % n, cfg), self.card("b%d" % n, cfg, release=False)
         before = ih.Card(a).tree()
         machine = self.install(a)
-        refused = self.setup_card(b)
+        refused = self.setup_card(b, a / REL)
         if refused:
             self.assertIn("Stopped. Nothing was changed.", machine.text())
             self.assertEqual(ih.Card(a).tree(), before)
@@ -372,7 +393,8 @@ class AgainstSetupCard(unittest.TestCase):
         self.assertEqual((nxc / "Newer (1985)(Y)" / "Newer.z80").read_bytes(), b"the player's own game")
         self.assertEqual((nxc / "New (1986)(Z)[128K]" / "New [a2].nxc").read_bytes(), b"new patch")
         named = lambda leaf: [c for c in machine.calls if c[1] == leaf]
-        self.assertEqual(named("Same.nxc"), [("0x9a", "Same.nxc")] * 2)     # each opened once to compare, no more
+        # the card's copy read once to check it against the list's CRC, the release's not at all
+        self.assertEqual(named("Same.nxc"), [("0x9a", "Same.nxc")])
         self.assertEqual(named("New [a2].nxc"), [("0x9a", "New [a2].nxc"), ("0x9a+w", "New [a2].nxc")])
         self.assertEqual(machine.card.find("nxc/Same (1984)(X)/Same.nxc").read_bytes(), b"same patch")
 
@@ -381,12 +403,14 @@ class AgainstSetupCard(unittest.TestCase):
         add_patch(root, "Game (1984)(X)", "Game.nxc", b"patch")
         machine = self.install(root, keys=("n", "enter"))
         self.assertIn("The patches were not copied.", machine.text())
-        self.assertEqual(sorted(p.name for p in (root / "nxc").iterdir()), ["README.txt"])
+        self.assertEqual(sorted(p.name for p in (root / "nxc").iterdir()), ["INSTALLED.TXT", "README.txt"])
 
     def test_opened_from_the_top_of_the_card(self):
         root = self.card("a", release=False)
         for folder, name in (("dot", "NEXCLASH"), ("nextzxos", "NXCHAND.BAS")):
             shutil.copyfile(SDCARD / folder / name, ih.Card(root).find(folder) / name)
+        lines = [make_release.list_line(p, (SDCARD / p).read_bytes()) for p in ("dot/NEXCLASH", "nextzxos/NXCHAND.BAS")]
+        (root / "RELEASE.TXT").write_bytes(b"NXC release 2026-11-29 0000000\r\n" + b"".join(lines))
         machine = self.install(root, cwd="C:/")
         self.assertEqual(machine.result("dot/NEXCLASH"), "up to date")
         self.assertNotIn("Patch folders here", machine.text())

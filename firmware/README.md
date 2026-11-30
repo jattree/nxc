@@ -64,28 +64,76 @@ NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7
 
 ## INSTALL.NEX: the card setup on the Next
 
-`install.asm` assembles to `INSTALL.NEX` (`cd firmware && sjasmplus --nologo install.asm`), which `../tools/make_release.py`
-puts at the top of the release folder, beside `dot/NEXCLASH`, `nextzxos/NXCHAND.BAS` and `nxc/`. Opened from the Browser
-in that folder, it does what `setup_card.py` does, through NextZXOS's esxDOS calls (RST $08), and shows each step and its
-result: it checks first and writes nothing unless every check passes; makes `c:/dot`, `c:/nxc` and `c:/tmp` if missing;
-copies the two files unless each is already the same; copies `nxc/README.txt` if `c:/nxc` has none; keeps `browser.cfg`
-as `browser.cfg.bak-pre-nxc` the first time only; and puts the NXC line in by `setup_card.py`'s rules, the line's bytes
-the same. Then it offers to copy the release's `nxc/` folders to `c:/nxc`, skipping each file already there and the
-same. At the end any key restarts the Next with a soft reset (NextREG 2), as a `.nex` cannot return to the Browser.
+`install.asm`, with the `inst_*.asm` files it includes and `install_art.asm`, assembles to `INSTALL.NEX`
+(`cd firmware && sjasmplus --nologo install.asm`), which `../tools/make_release.py` puts at the top of the release
+folder, beside `dot/NEXCLASH`, `nextzxos/NXCHAND.BAS`, `nxc/`, the release's lists `RELEASE.TXT` and `KNOWN.TXT`, and
+the Fogjaw ident in `fogjaw/`. Opened from the Browser in that folder, it plays the ident (any key skips it), then a
+menu on Layer 2 shows the card's state beside this folder's (whether nxc is installed; the release the card's record
+names, and its date; how many patches the record lists, or how many folders `c:/nxc` holds if there is no record; the
+release on offer and how many patches it has) and four jobs, each the same, file for file and byte for byte, as
+`setup_card.py` with the same options, through NextZXOS's esxDOS calls (RST $08), each step and its result shown:
+
+- **INSTALL** (`setup_card.py SDCARD --release DIR`, and `--patches` for Y): it checks first and writes nothing unless
+  every check passes; makes `c:/dot`, `c:/nxc` and `c:/tmp` if missing; copies the two files unless each is already
+  the same; copies `nxc/README.txt` if `c:/nxc` has none; keeps `browser.cfg` as `browser.cfg.bak-pre-nxc` the first
+  time only; and puts the NXC line in by `setup_card.py`'s rules, the line's bytes the same. Then it offers to copy the
+  release's patch folders to `c:/nxc`: each file the card lacks, or has but not the same, is copied; one the record
+  says is there, at the size the card's folder shows, is not read at all, and one with no record is read only for its
+  CRC.
+- **UPDATE** (`--update`): the same setup, but refused if `c:/dot/NEXCLASH` is not there (INSTALL first); then every
+  file in `c:/nxc` and its folders is looked at, and each release file is copied if the card has none there, or copied
+  over one of nxc's with another CRC or size; each of nxc's that the release no longer has is deleted, and a folder
+  that held only those, and is empty after, is deleted too. It says how many games (folders) are new, updated and
+  removed, and how many files it left alone.
+- **REMOVE** (`--remove`, `--delete-patches` for Y): asks first whether to delete the patch files too (N or ENTER keeps
+  them); then takes every NXC line out of `browser.cfg`, every other line byte for byte as it was, deletes
+  `c:/dot/NEXCLASH` and `c:/nextzxos/NXCHAND.BAS`, and `browser.cfg.bak-pre-nxc` if it is the same as `browser.cfg`
+  then (kept if not); with Y, every file of nxc's in `c:/nxc`, the record, each folder left empty and `c:/nxc` if
+  nothing is left in it. `c:/dot` and `c:/tmp` stay: they are NextZXOS's. With N the record stays, without the loader
+  and its hand-off.
+- **QUIT** restarts the Next.
+
+**The record.** Each job leaves `c:/nxc/INSTALLED.TXT`: `NXC installed` and the release's id, then a line for each
+file nxc put on the card, as `RELEASE.TXT` gives it: its CRC-32 in eight hex digits, its size, its path from the
+card's top. Its lines follow the release's list, then any the old record had for paths the release has not (INSTALL
+keeps those; UPDATE has deleted them). It is written only if it would differ from the one there, so a job run twice
+writes nothing the second time. **Whose a file is.** A file in `c:/nxc` or one of its folders is nxc's if the record
+lists it at the size the card has, or else if its path, size and CRC are those of a file this release (`RELEASE.TXT`)
+or an earlier one (`KNOWN.TXT`, every `.nxc` that `patches/manifest.tsv` listed at any commit, its `.nfo`, and the
+README) published. Anything else is the player's and is never written, deleted or moved; UPDATE also leaves alone one
+of the player's at a path where the release has a file. So a card set up by the first `INSTALL.NEX` or by
+`setup_card.py`, before there were records, is updated and cleared the same: its files are read once for their CRCs,
+and the record is made.
+
+**Speed.** In JNext, copying all 133 patch folders to a card with none took 6,570 frames (2 min 11 s), against 7,242
+(2 min 25 s) before; where it goes, timed call by call: making each new folder 230 ms (`F_MKDIR`), making a folder
+current 67 ms (a search among `c:/nxc`'s long names), creating a file 24 ms and closing it 28 ms, and the data about
+205K a second (31 ms to write 8K, 9 ms to read it), which a bigger buffer did not change. So every job makes a folder
+current once for all it does there (`at` remembers which is current): INSTALL and UPDATE open all of a patch folder's
+files in the release's folder first, up to six, then write each in the card's. What makes the second run fast is
+reading nothing it need not: the record says what is there, at what size, so INSTALL run again, or UPDATE, only lists
+each folder, and reads no patch at all (UPDATE with nothing to do: about 30 s, where the first
+INSTALL.NEX took 2 min to find all 133 folders the same); a card without a record has each file read once, for its
+CRC. The bar
+counts the bytes still to be written and 110,000 more for each folder (its making and searches, in the same time),
+and the time left is worked out from the time so far, once a second has gone. That time is kept by CTC channels 0
+to 2 chained (a timer of 2.34 ms, then two counters of 256), not by frame interrupts, of which 28% were lost in a long
+copy, while NextZXOS was in its calls; "Done", at the end, says how long the job took by the same clock. At 28 MHz
+throughout.
 
 `browser.cfg` is never half written: the new file is written whole as `browser.cfg.nxc-new` and its length checked, then
 `browser.cfg` is renamed `browser.cfg.nxc-old`, the new one renamed `browser.cfg` and given the old one's attributes, and
-the old one deleted. Each file is opened once and its length taken from its handle (`F_FSTAT`), and a folder just made
-has nothing compared: every name NextZXOS is given costs it a search of the folder, and among `c:/nxc`'s 130 long names
-that is most of the time a copy takes. If the second rename fails the first is undone. A run cut short leaves at most those two files,
-which the next run removes; if `browser.cfg` itself is missing and `browser.cfg.nxc-old` is there, it refuses and says
-to rename that.
+the old one deleted. Each file is opened once and its length taken from its handle (`F_FSTAT`). If the second rename
+fails the first is undone. A run cut short leaves at most those two files, which the next run removes; if `browser.cfg`
+itself is missing and `browser.cfg.nxc-old` is there, it refuses and says to rename that.
 
 What NextZXOS v2.09 was seen to do, in JNext from a card copy, 2026-11-29, which the code follows:
 
-- `.nexload` leaves the 48K ROM paged (MMU0 and MMU1 0xFF), so the font is read at 0x3D00, and `F_GETCWD` gives the
-  folder the Browser was in, in capitals with its 8.3 names, such as `C:/NXC-IN~1/`.
-- `F_STAT` refuses a folder (error 7); folders are found with `F_OPENDIR`.
+- `.nexload` leaves the 48K ROM paged (MMU0 and MMU1 0xFF), and `F_GETCWD` gives the folder the Browser was in, in
+  capitals with its 8.3 names, such as `C:/NXC-IN~1/`.
+- `F_STAT` refuses a folder (error 7); folders are found with `F_OPENDIR`. `F_READDIR` gives an entry's attributes, its
+  name and its 0, its date (4 bytes) and its size (4 bytes). `F_RMDIR` refuses a folder that is not empty (error 9).
+  14 files could be open at once.
 - A read-only file cannot be opened for writing or deleted (error 24), but can be renamed; a system or hidden one can be
   written. Creating over a file makes it again, without its attributes. `F_RENAME` and `F_MKDIR` refuse a name that is
   there (error 18).
@@ -93,6 +141,9 @@ What NextZXOS v2.09 was seen to do, in JNext from a card copy, 2026-11-29, which
   which `F_STAT` returns; read-only and archive can each be set or cleared. Hidden and system are one attribute to it:
   setting or clearing either does both. A call with several bits in its mask was not applied as asked (with
   B=0x20, C=0x27 nothing changed; with B=0x24, C=0x27 only read-only was set).
+- `IDE_BANK` through `M_P3DOS` gave 8K pages from 222 down to 24 (of 224): 0 to 23, and 223, are NextZXOS's. Reading
+  into 0xC000 was half as fast as into 0x6000.
+- The frame interrupt, in the Next's own IM2 mode, went on through esxDOS calls: 710 of 723 frames counted.
 
 So a file already there is written over in place, opened with mode 0x0A and cut to the new length with `F_FTRUNCATE`,
 which keeps its entry and its attributes: a read-only one is made writable for the copy and read-only again after, and
@@ -104,9 +155,34 @@ hidden or only system comes back as both.
   source path is 198), so every call that takes a long name first makes that name's drive the default (`M_GETSETDRV`)
   and its folder the current one (`F_CHDIR`), and passes only the last part.
 
-Memory: everything is in bank 2, which the `.nex` holds; nothing given to NextZXOS lies at 0xC000 or above, and
-NextZXOS's system variables are not touched. `browser.cfg` must fit in about 5K (the stock one is 1.5K); a larger one is
-refused, with the other two ways to set the card up named.
+**Memory.** Bank 2 (0x8000) holds the code, its variables and the stack; bank 0 (0xC000) the screen's code, its art,
+what it says and the CRC-32 tables. An esxDOS call made from code at 0xC000 in another bank came back, in JNext, with
+bank 0 there again, so nothing else is ever mapped there but by the ident, which maps Layer 2 at 0xE000 each time it
+draws, from code in bank 2. The lists, the card's names, the copy buffer, `browser.cfg` (to 8K) and the record being written are in 8K
+pages from `IDE_BANK`, mapped one at a time at 0x6000; Layer 2 is in banks 13 to 17 (and 18 to 22 for the ident's
+second buffer), pages 24 to 45, which it reserves with `IDE_BANK` first. Some buffers are over the ULA's screen,
+which Layer 2 hides. Nothing given to NextZXOS lies at 0xC000 or above, and its system variables are not touched.
+
+**The look.** Layer 2 at 320x256, black, with Fogjaw's lime (#c5f900) and ivory (#fff9e6): the Fogjaw logo, `.nxc` and
+the job's name in Lilita One, the text in Press Start 2P (the pixel font of Fogjaw's site), the credits in Rubik. They
+are drawn from `install_art.asm`, which `../tools/install_art.py` makes from `../assets/fogjaw/` (it needs Pillow).
+
+## The Fogjaw ident
+
+`fogjaw/IDENT.GIN` and `IDENT.GMS` are the Fogjaw ident and its jingle, made from the studio's video
+(`../assets/fogjaw/ident-sound.mp4`) by the Gods Fogjaw edition's own scripts, copied as they are into
+`../tools/fogjaw_ident/`; they give the same files byte for byte as that edition's. They need numpy and ffmpeg:
+
+```
+python3 -I tools/fogjaw_ident/ident.py assets/fogjaw/ident-sound.mp4 OUTDIR     # OUTDIR/ident.gmi and ident.gms
+python3 -I tools/fogjaw_ident/intro_pack.py OUTDIR/ident.gmi OUTDIR/ident.gin
+cp OUTDIR/ident.gin firmware/fogjaw/IDENT.GIN; cp OUTDIR/ident.gms firmware/fogjaw/IDENT.GMS
+```
+
+`inst_ident.asm` plays them the way that edition's `next/intro.asm` does: keyframes of column spans and a palette
+stream, from two Layer 2 buffers in turn, a keyframe built a chunk a frame in the hidden one while the other shows, and
+the sound streamed into a 4K ring at 0x4000 that CTC 0's interrupt plays at 15,625 Hz to the DACs, topped up each
+frame. If the files are not there it is skipped.
 
 ## The hand-off
 
@@ -234,6 +310,7 @@ every type at once, takes 1.8 s from the screen's start to the end on a 98K buil
 python -m unittest discover -s tests
 ```
 
-Set `NXC_ZX0_DIR` to the folder with the `zx0` compressor, and `NXC_EVIDENCE` or
+`test_install_nex.py` checks INSTALL against `setup_card.py`, and `test_install_jobs.py` UPDATE, REMOVE and the menu, on
+a Z80 emulator with NextZXOS's calls answered as v2.09 answered them in JNext (`install_harness.py`). Set `NXC_ZX0_DIR` to the folder with the `zx0` compressor, and `NXC_EVIDENCE` or
 `build/inputs` for the games, and `build/v1` for patches made from them, none of which are in this repository; what is
 missing is skipped with a message. Needs `sjasmplus` and the `z80` package.
