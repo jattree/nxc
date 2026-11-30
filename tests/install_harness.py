@@ -11,7 +11,9 @@ pages from the top of a 1MB Next's (95 down; 0 to 23 are NextZXOS's, as seen in 
 pages them, eight slots of the 64K (M_P3DOS, like NextZXOS's +3DOS, leaves bank 0 at 0xC000, so it must be called
 with that there). The ULA's frame interrupt comes 50 times a second of 28 MHz, in the Next's own
 IM2 mode. The keyboard and NextREGs through their ports (a soft reset ends the run) complete it. What is printed is
-taken from the calls to putc and newline, a window's start (win_at) beginning a line, and cls a screen."""
+taken from the calls to putc and newline, a window's start (win_at) beginning a line, and cls a screen. As NEXLOAD
+does, the .nex's banks are loaded and the file is left open, its handle written where the header's bytes 140 and 141
+say, at the end of the banks: what INSTALL.NEX carries after them is read through it, and it must never be closed."""
 from __future__ import annotations
 
 import os
@@ -56,8 +58,8 @@ def assemble(replace: list[tuple[str, str]] | None = None) -> tuple[bytes, dict[
     with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as directory:
         for name, text in files.items():
             (Path(directory) / name).write_text(text)
-        subprocess.run(["sjasmplus", "--nologo", "--sym=install.sym", "install.asm"], cwd=directory, check=True,
-                       capture_output=True)
+        subprocess.run(["sjasmplus", "--nologo", "--inc=" + str(SOURCE.parent), "--sym=install.sym", "install.asm"],
+                       cwd=directory, check=True, capture_output=True)
         symbols = {}
         for line in (Path(directory) / "install.sym").read_text().splitlines():
             m = re.match(r"(\S+): EQU 0x([0-9A-Fa-f]+)", line)
@@ -152,7 +154,9 @@ class InstallMachine:
     PAGES_TOP = 95                      # a 1MB Next's last page
 
     def __init__(self, nex: bytes, symbols: dict[str, int], card: Card, cwd: str = "C:/NXC-IN~1/", keys=("enter",),
-                 free_blocks: int = 1_000_000, fail=None, os_ok: bool = True, pages: int | None = None) -> None:
+                 free_blocks: int = 1_000_000, fail=None, os_ok: bool = True, pages: int | None = None,
+                 ident: bool = False) -> None:
+        """ident: let the ident play to its end; otherwise a key skips it after its first frame."""
         self.symbols = symbols
         self.card = card
         self.cwd = cwd
@@ -179,6 +183,13 @@ class InstallMachine:
         self.next_frame = self.FRAME
         self.free_pages = list(range(self.PAGES_TOP, 23, -1)) if pages is None else list(range(23 + pages, 23, -1))
         self.reserved: set[int] = set()
+        self.freed: list[int] = []
+        self.ident = ident
+        self.ident_reads = 0
+        self.ctc_sound = False                  # CTC 0 set as the ident's sample clock, its time constant to come
+        self.ctc_period = 0                     # its interrupt's period in T-states, while it runs
+        self.next_ctc = 0
+        self.samples: list[int] = []            # what its interrupt sent to the DAC
         header = nex[:512]
         assert header[:4] == b"Next", "not a .nex"
         m = z80.Z80Machine()
@@ -198,7 +209,14 @@ class InstallMachine:
                 self.page_store[bank * 2] = bytearray(data[:8192])
                 self.page_store[bank * 2 + 1] = bytearray(data[8192:])
                 at += 16384
-        assert at == len(nex), "the .nex is not the length its header says"
+        assert at <= len(nex), "the .nex is shorter than its header says"
+        self.nex_handle = None
+        where = int.from_bytes(header[140:142], "little")
+        if where >= 0x4000:                     # NEXLOAD leaves the file open, at the end of the banks
+            self.nex_handle = self.new_handle()
+            self.handles[self.nex_handle] = ["file", Path("INSTALL.NEX"), bytearray(nex), at, 0x01]
+            slot = where >> 13
+            self.page_store[self.mmu[slot]][where & 0x1FFF] = self.nex_handle
         m.set_memory_block(0, bytes(ROM))
         for slot in range(2, 8):
             m.set_memory_block(slot * 0x2000, bytes(self.page_store[self.mmu[slot]]))
@@ -255,12 +273,14 @@ class InstallMachine:
                 raise Reset()
             if 0x50 <= self.selected <= 0x57:
                 slot = self.selected - 0x50
-                if slot != 3:
+                if slot not in (3, 7):              # (7: the ident's window on Layer 2, put back after it)
                     self.problems.append(f"MMU{slot} was set to page {value}")
                 self.page_in(slot, value)
             self.nextregs[self.selected] = value
         elif port in (0x183B, 0x193B, 0x1A3B):
             self.ctc_write(port >> 8 & 3, value)
+        elif port & 0xFF == 0xDF and self.ctc_period:
+            self.samples.append(value)
         elif port & 0xFF not in (0xFE, 0xDF, 0xB3):
             self.problems.append(f"port {port:#06x} written")
 
@@ -271,11 +291,17 @@ class InstallMachine:
             self.ctc_tc[channel] = False
             if channel == 0:
                 self.ctc_start = self.ticks
+                if self.ctc_sound:              # the ident's sample clock: 16 x the constant, at 28 MHz
+                    self.ctc_period = 16 * (value or 256)
+                    self.next_ctc = self.ticks + self.ctc_period
             return
+        if channel == 0:
+            self.ctc_sound, self.ctc_period = value == 0x87, 0
         if value & 1 and value & 4:
             self.ctc_tc[channel] = True
             want = {0: 0x27, 1: 0x57, 2: 0x57}[channel]
-            if value & 0xFE != want & 0xFE and channel != 0 or channel == 0 and value & 0xE0 != 0x20:
+            sound = channel == 0 and value == 0x87      # the ident's sound: its interrupt, a timer, prescaler 16
+            if value & 0xFE != want & 0xFE and channel != 0 or channel == 0 and value & 0xE0 != 0x20 and not sound:
                 self.problems.append(f"CTC {channel} set to {value:#04x}, not as the clock")
 
     def input(self, port: int) -> int:
@@ -289,6 +315,10 @@ class InstallMachine:
         return 0xFF
 
     def keyboard(self, row_mask: int) -> int:
+        at = self.symbols.get("in_key")
+        if at is not None and at <= self.m.pc < at + 16:     # the ident's: none, then any key, unless it is to play
+            self.ident_reads += 1
+            return 0xFF if self.ident or self.ident_reads == 1 else 0xFE
         self.key_count += 1
         if self.key_state == "gap" and self.key_count > 6000:
             if self.keys:
@@ -307,15 +337,24 @@ class InstallMachine:
                 value &= ~(1 << bit)
         return value | 0xE0
 
-    def interrupt(self) -> None:
-        """The ULA's frame interrupt, in the Next's IM2 mode: vector 11 from NextREG $C0's base."""
+    def ctc_on(self) -> bool:
+        """CTC 0's interrupt is on, as the ident's sample clock."""
+        return bool(self.ctc_period) and self.nextregs.get(0xC5, 0) & 1 == 1
+
+    def interrupt(self, vector: int = 11) -> None:
+        """An interrupt in the Next's IM2 mode, from NextREG $C0's base: vector 11 the ULA's frame (NextREG $C4 bit 0
+        enables it), 3 CTC 0's ($C5 bit 0)."""
         m = self.m
-        if not m.iff1 or self.nextregs.get(0xC4, 1) & 1 == 0:
+        enable = self.nextregs.get(0xC4, 1) if vector == 11 else self.nextregs.get(0xC5, 0)
+        if not m.iff1 or enable & 1 == 0:
             return
         if m._Z80State__int_mode.tolist()[0] != 2 or not self.nextregs.get(0xC0, 0) & 1:
             self.problems.append("an interrupt with no IM2 vectors")
             return
-        table = m.i << 8 | (self.nextregs[0xC0] & 0xE0) | 11 << 1
+        table = m.i << 8 | (self.nextregs[0xC0] & 0xE0) | vector << 1
+        if m.halted:                            # taken in a HALT: it returns after it
+            m.halted = False
+            m.pc = (m.pc + 1) & 0xFFFF if m.memory[m.pc] == 0x76 else m.pc
         m.iff1 = m.iff2 = 0
         m.sp = (m.sp - 2) & 0xFFFF
         m.memory[m.sp] = m.pc & 0xFF
@@ -384,6 +423,13 @@ class InstallMachine:
                 self.reserved.add(page)
                 return "p3ok"
             return 1
+        if reason == 3:                         # given back: NextZXOS gives the highest free page first
+            if page in self.free_pages or page < 24 or page in self.reserved:
+                self.problems.append(f"page {page} given back, which was not given")
+                return 1
+            self.free_pages = sorted(self.free_pages + [page], reverse=True)
+            self.freed.append(page)
+            return "p3ok"
         self.problems.append(f"IDE_BANK reason {reason}")
         return 1
 
@@ -568,6 +614,8 @@ class InstallMachine:
             self.problems.append(f"call {function:#x} on handle {m.a}, which is not open")
             return 13
         if function == 0x9B:  # F_CLOSE
+            if m.a == self.nex_handle:
+                self.problems.append("INSTALL.NEX's own handle closed: what it carries can no longer be read")
             if entry[0] == "file" and entry[4] != 0x01:
                 entry[1].write_bytes(bytes(entry[2]))
                 card.attrs[entry[1]] = card.attr(entry[1]) | ARCHIVE
@@ -638,10 +686,19 @@ class InstallMachine:
             while True:
                 if self.ticks > limit:
                     raise Hung(f"no end after {self.ticks} T-states, at {m.pc:#06x}")
-                run_for = max(1, min(10_000_000, self.next_frame - self.ticks))
+                due = min(self.next_frame, self.next_ctc) if self.ctc_on() else self.next_frame
+                run_for = max(1, min(10_000_000, due - self.ticks))
                 m.ticks_to_stop = run_for
                 m.run()
                 self.ticks += run_for - m.ticks_to_stop
+                # CTC 0's interrupt, held until interrupts are on (it plays the ident's sound)
+                if self.ctc_on() and self.ticks >= self.next_ctc and m.pc not in (0x0008, putc, newline, win_at, cls):
+                    if not m.int_disabled and m.iff1:
+                        self.next_ctc += self.ctc_period
+                        self.interrupt(3)
+                    else:
+                        self.next_ctc = self.ticks + 1
+                    continue
                 # the frame's interrupt, between whole instructions only: not after a DD or FD prefix, nor after EI
                 if self.ticks >= self.next_frame and m.pc not in (0x0008, putc, newline, win_at, cls):
                     if not m.int_disabled:                  # (set after EI, and between a prefix and its opcode)
@@ -688,8 +745,9 @@ class InstallMachine:
                     m.ticks_to_stop = 1000
                     m.step_over_breakpoint()
                     continue
-                if m.halted and m.iff1:                     # HALT: on to the next frame's interrupt
-                    self.ticks = max(self.ticks, self.next_frame)
+                if m.halted and m.iff1:                     # HALT: on to the next interrupt
+                    self.ticks = max(self.ticks, min(self.next_frame, self.next_ctc) if self.ctc_on() else
+                                     self.next_frame)
                     m.halted = False
                     m.pc = (m.pc + 1) & 0xFFFF if m.memory[m.pc] == 0x76 else m.pc
                     continue
@@ -702,8 +760,9 @@ class InstallMachine:
 
     def clean(self) -> list[str]:
         out = list(self.problems)
-        if self.handles:
-            out.append(f"left open: {[str(e[1]) for e in self.handles.values()]}")
+        left = [str(e[1]) for h, e in self.handles.items() if h != self.nex_handle]
+        if left:
+            out.append(f"left open: {left}")
         if self.bad_writes:
             out.append(f"{len(self.bad_writes)} writes out of its memory, first: pc {self.bad_writes[0][0]:#06x} "
                        f"to {self.bad_writes[0][1]:#06x}")
@@ -715,4 +774,6 @@ class InstallMachine:
             out.append("bank 0, its code and text, was changed")
         if self.mmu[3] != 11 and self.mmu[3] in self.page_store and self.mmu[3] < 24:
             out.append(f"page {self.mmu[3]} at 0x6000, one of NextZXOS's")
+        if self.mmu[7] != 1:
+            out.append(f"MMU7 left at page {self.mmu[7]}, not bank 0's")
         return out

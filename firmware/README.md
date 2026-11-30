@@ -66,8 +66,9 @@ NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7
 
 `install.asm`, with the `inst_*.asm` files it includes and `install_art.asm`, assembles to `INSTALL.NEX`
 (`cd firmware && sjasmplus --nologo install.asm`), which `../tools/make_release.py` puts at the top of the release
-folder, beside `dot/NEXCLASH`, `nextzxos/NXCHAND.BAS`, `nxc/`, the release's lists `RELEASE.TXT` and `KNOWN.TXT`, and
-the Fogjaw ident in `fogjaw/`. Opened from the Browser in that folder, it plays the ident (any key skips it), then a
+folder. That folder holds only `INSTALL.NEX`, `README-INSTALL.txt`, the release's lists `RELEASE.TXT` and `KNOWN.TXT`,
+and `nxc/` with the patch folders: what does not change from one release to the next is in `INSTALL.NEX` itself
+(below, "What INSTALL.NEX carries"). Opened from the Browser in that folder, it plays the ident (any key skips it), then a
 menu on Layer 2 shows the card's state beside this folder's (whether nxc is installed; the release the card's record
 names, and its date; how many patches the record lists, or how many folders `c:/nxc` holds if there is no record; the
 release on offer and how many patches it has) and four jobs, each the same, file for file and byte for byte, as
@@ -155,12 +156,35 @@ hidden or only system comes back as both.
   source path is 198), so every call that takes a long name first makes that name's drive the default (`M_GETSETDRV`)
   and its folder the current one (`F_CHDIR`), and passes only the last part.
 
+**What INSTALL.NEX carries.** After its two banks (2 and 0, 32K) come the files every release has the same: the loader
+`dot/NEXCLASH` and its hand-off `nextzxos/NXCHAND.BAS` from `../sdcard/`, the nxc folder's `README.txt`, and the Fogjaw
+ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 686K in all, so that `INSTALL.NEX` is 719,058 bytes. NEXLOAD loads
+only the banks and, as the header's bytes 140 and 141 ask, leaves the file open and writes its handle to `nex_handle`;
+everything after the banks is read through that handle (`inst_own.asm`), from offset 33,280, and never loaded as banks,
+as the ident alone is more than a 1MB Next could spare. That part, the tail, starts with a list of what it holds (`NXC
+tail` and a 0, then each file's place from the tail's start and its length, 4 bytes each, and its path with a 0; an
+entry with an empty path ends it), which `make_release.py` and `setup_card.py` read. sjasmplus builds it in pages of its
+own (from 96, never banks of the `.nex`), for the places and lengths, and appends the same bytes to `INSTALL.NEX` with
+`OUTPUT "INSTALL.NEX", a` after `SAVENEX CLOSE`, so that the build is still the one command and leaves no other file.
+
+At the start, `INSTALL.NEX` checks that NEXLOAD gave the handle, that the file is the length assembled and that the tail
+starts as it should; if not, the ident is skipped and every job refuses at "Files to install" (`INSTALL.NEX is not
+whole`). Each job then checks that each file it carries has the length and CRC-32 `RELEASE.TXT` lists for it, or
+refuses (`INSTALL.NEX and RELEASE.TXT ... are not from the same release`), as the record would be wrong. A carried file
+is a copy's source like any other: `open_source` knows it by its path, the handle is moved to its start, and reads end
+at its length; the handle is never closed. `nxc/README.txt` is copied, as before, only if `RELEASE.TXT` lists it. A
+release folder of the older kind, with `dot/`, `nextzxos/`, `nxc/README.txt` and `fogjaw/` beside its own
+`INSTALL.NEX`, still works with that `INSTALL.NEX`, and `setup_card.py --release` takes those files from it; the records
+either kind writes are the same, as are their lists' lines for those files.
+
 **Memory.** Bank 2 (0x8000) holds the code, its variables and the stack; bank 0 (0xC000) the screen's code, its art,
 what it says and the CRC-32 tables. An esxDOS call made from code at 0xC000 in another bank came back, in JNext, with
 bank 0 there again, so nothing else is ever mapped there but by the ident, which maps Layer 2 at 0xE000 each time it
 draws, from code in bank 2. The lists, the card's names, the copy buffer, `browser.cfg` (to 8K) and the record being written are in 8K
 pages from `IDE_BANK`, mapped one at a time at 0x6000; Layer 2 is in banks 13 to 17 (and 18 to 22 for the ident's
-second buffer), pages 24 to 45, which it reserves with `IDE_BANK` first. Some buffers are over the ULA's screen,
+second buffer), pages 24 to 45, which it reserves with `IDE_BANK` first. The ident has 16 pages of its own while it
+plays, a chunk's, three for its palette stream and twelve for its sound, and gives them back (`IDE_BANK` reason 3)
+before the menu, for the lists; with too few for the sound it plays silent. Some buffers are over the ULA's screen,
 which Layer 2 hides. Nothing given to NextZXOS lies at 0xC000 or above, and its system variables are not touched.
 
 **The look.** Layer 2 at 320x256, black, with Fogjaw's lime (#c5f900) and ivory (#fff9e6): the Fogjaw logo, `.nxc` and
@@ -169,9 +193,10 @@ are drawn from `install_art.asm`, which `../tools/install_art.py` makes from `..
 
 ## The Fogjaw ident
 
-`fogjaw/IDENT.GIN` and `IDENT.GMS` are the Fogjaw ident and its jingle, made from the studio's video
-(`../assets/fogjaw/ident-sound.mp4`) by the Gods Fogjaw edition's own scripts, copied as they are into
-`../tools/fogjaw_ident/`; they give the same files byte for byte as that edition's. They need numpy and ffmpeg:
+`fogjaw/IDENT.GIN` and `IDENT.GMS` are the Fogjaw ident and its jingle, carried inside `INSTALL.NEX` (above), made
+from the studio's video (`../assets/fogjaw/ident-sound.mp4`) by the Gods Fogjaw edition's own scripts, copied as they
+are into `../tools/fogjaw_ident/`; they give the same files byte for byte as that edition's. They need numpy and
+ffmpeg:
 
 ```
 python3 -I tools/fogjaw_ident/ident.py assets/fogjaw/ident-sound.mp4 OUTDIR     # OUTDIR/ident.gmi and ident.gms
@@ -179,10 +204,16 @@ python3 -I tools/fogjaw_ident/intro_pack.py OUTDIR/ident.gmi OUTDIR/ident.gin
 cp OUTDIR/ident.gin firmware/fogjaw/IDENT.GIN; cp OUTDIR/ident.gms firmware/fogjaw/IDENT.GMS
 ```
 
+Then assemble `INSTALL.NEX` again: `make_release.py` refuses one that does not carry the ident, the loader, its
+hand-off and the README as they are in the repository.
+
 `inst_ident.asm` plays them the way that edition's `next/intro.asm` does: keyframes of column spans and a palette
 stream, from two Layer 2 buffers in turn, a keyframe built a chunk a frame in the hidden one while the other shows, and
-the sound streamed into a 4K ring at 0x4000 that CTC 0's interrupt plays at 15,625 Hz to the DACs, topped up each
-frame. If the files are not there it is skipped.
+the sound in a 4K ring at 0x4000 that CTC 0's interrupt plays at 15,625 Hz to the DACs, topped up each frame. The
+pictures are read from `INSTALL.NEX` as they play; the sound, 94K, is read into twelve pages first, as the one handle
+cannot be at two places at once, and the ring is topped up from them. If `INSTALL.NEX` is not whole it is skipped. On
+the Z80 harness, with CTC 0's interrupt modelled, every sample of `IDENT.GMS` reaches the DAC in order, then silence
+to the ident's end.
 
 ## The hand-off
 
@@ -311,6 +342,8 @@ python -m unittest discover -s tests
 ```
 
 `test_install_nex.py` checks INSTALL against `setup_card.py`, and `test_install_jobs.py` UPDATE, REMOVE and the menu, on
-a Z80 emulator with NextZXOS's calls answered as v2.09 answered them in JNext (`install_harness.py`). Set `NXC_ZX0_DIR` to the folder with the `zx0` compressor, and `NXC_EVIDENCE` or
+a Z80 emulator with NextZXOS's calls answered as v2.09 answered them in JNext (`install_harness.py`), which, as NEXLOAD
+does, loads the banks and leaves `INSTALL.NEX` open for it, its handle written where the header says. A key skips the
+ident in each run but the one that plays it whole. Set `NXC_ZX0_DIR` to the folder with the `zx0` compressor, and `NXC_EVIDENCE` or
 `build/inputs` for the games, and `build/v1` for patches made from them, none of which are in this repository; what is
 missing is skipped with a message. Needs `sjasmplus` and the `z80` package.

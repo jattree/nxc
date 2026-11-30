@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Builds the release a player copies to a Next's SD card: a folder, and a zip of it, holding INSTALL.NEX, the two files
-it installs, README-INSTALL.txt, nxc/ with every published patch, each .nxc with its .nfo, the Fogjaw ident that
-INSTALL.NEX plays (fogjaw/), and two lists. Python 3 and its standard library only.
+"""Builds the release a player copies to a Next's SD card: a folder, and a zip of it, holding INSTALL.NEX,
+README-INSTALL.txt, nxc/ with every published patch, each .nxc with its .nfo, and two lists. What does not change from
+one release to the next is inside INSTALL.NEX itself, after its banks (firmware/install.asm, "the tail"): the loader
+and its hand-off that it installs, the nxc folder's README, and the Fogjaw ident it plays. Python 3 and its standard
+library only.
 
     python3 tools/make_release.py OUT_DIR [--name nxc-install] [--no-zip] [--date YYYY-MM-DD] [--no-history]
 
@@ -11,7 +13,8 @@ folder is checked for anything else before the zip is made.
 
 The lists, which INSTALL.NEX and setup_card.py read (CRLF lines, ASCII):
 
-- RELEASE.TXT: "NXC release DATE HASH", then a line for each file the release puts on a card, "CRC SIZE PATH": the
+- RELEASE.TXT: "NXC release DATE HASH", then a line for each file the release puts on a card, those INSTALL.NEX
+  carries first, "CRC SIZE PATH": the
   file's CRC-32 in eight lower-case hex digits, its length in decimal, and its path from the card's top, such as
   nxc/Cobra (1986)(Ocean)/Cobra (1986)(Ocean).nxc. DATE is the date of the repository's last commit (or --date) and
   HASH the first seven hex digits of the SHA-1 of the file lines, so the same files give the same id.
@@ -26,11 +29,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 NAME = 'nxc-install'
 INSTALL_NEX = os.path.join('firmware', 'INSTALL.NEX')
-FIXED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('nxc', 'README.txt'))   # from sdcard/, as the card has them
+FIXED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('nxc', 'README.txt'))   # sdcard/'s, in INSTALL.NEX
 PATCH_TYPES = ('.nxc', '.nfo')
 LIST = 'RELEASE.TXT'
 KNOWN = 'KNOWN.TXT'
-IDENT = (('fogjaw', 'IDENT.GIN'), ('fogjaw', 'IDENT.GMS'))          # from firmware/fogjaw/: the ident INSTALL.NEX plays
+IDENT = (('fogjaw', 'IDENT.GIN'), ('fogjaw', 'IDENT.GMS'))          # firmware/fogjaw/'s, in INSTALL.NEX
+TAIL_MAGIC = b'NXC tail\0'
 
 README = """\
 NXC patches for the ZX Spectrum Next
@@ -38,13 +42,12 @@ NXC patches for the ZX Spectrum Next
 
 What is here
   INSTALL.NEX      sets up your Next's SD card for .nxc patches, keeps it
-                   up to date, and takes nxc off it again
-  dot, nextzxos    the two files INSTALL.NEX puts on the card
+                   up to date, and takes nxc off it again. It carries the
+                   loader and its hand-off that it puts on the card
   nxc              every published patch, one folder for each game
   RELEASE.TXT      this release: its id, then every file, its size and CRC
   KNOWN.TXT        the files earlier releases published, so that INSTALL.NEX
                    can tell its own files from yours on any card
-  fogjaw           the ident INSTALL.NEX plays when it starts
 
 No game files are included, ever. You need your own copy of each game.
 
@@ -132,11 +135,64 @@ def manifest_rows(text):
 
 def expected(patch_list):
     """Every file the release holds, by its path in it."""
-    files = {'INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN} | {'%s/%s' % f for f in FIXED + IDENT}
+    files = {'INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN}
     for folder, name in patch_list:
         for ext in PATCH_TYPES:
             files.add('nxc/%s/%s' % (folder, name[:-4] + ext))
     return files
+
+
+# ---- what INSTALL.NEX carries
+
+def tail_files(nex):
+    """{path: bytes} of the files INSTALL.NEX carries after its banks, by its tail's list (firmware/install.asm, "the
+    tail"). Empty if it has none: an INSTALL.NEX from before releases carried them."""
+    banks = sum(1 for b in nex[18:130] if b)
+    if nex[:4] != b'Next':
+        return {}
+    tail = nex[512 + banks * 16384:]
+    if not tail.startswith(TAIL_MAGIC):
+        return {}
+    out, i = {}, len(TAIL_MAGIC)
+    while True:
+        at, size = int.from_bytes(tail[i:i + 4], 'little'), int.from_bytes(tail[i + 4:i + 8], 'little')
+        end = tail.index(b'\0', i + 8)
+        name = tail[i + 8:end].decode('ascii')
+        if not name:
+            break
+        if at + size > len(tail):
+            raise Refused('INSTALL.NEX is cut short: %s is not all there' % name)
+        out[name] = tail[at:at + size]
+        i = end + 1
+    return out
+
+
+def release_file(release, path):
+    """The bytes of a release file: the release folder's, or else, for a file INSTALL.NEX carries, its. None if it
+    has neither (a folder from before INSTALL.NEX carried them has its own)."""
+    host = os.path.join(release, *path.split('/'))
+    if os.path.isfile(host):
+        with open(host, 'rb') as g:
+            return g.read()
+    nex = os.path.join(release, 'INSTALL.NEX')
+    if path in {'%s/%s' % f for f in FIXED} and os.path.isfile(nex):
+        with open(nex, 'rb') as g:
+            return tail_files(g.read()).get(path)
+    return None
+
+
+def check_tail(nex_path, root=ROOT):
+    """Refuses an INSTALL.NEX that does not carry the files it should, as they are in the repository now."""
+    with open(nex_path, 'rb') as g:
+        have = tail_files(g.read())
+    for folder, fname in FIXED + IDENT:
+        src = os.path.join(root, 'sdcard' if (folder, fname) in FIXED else 'firmware', folder, fname)
+        if not os.path.isfile(src):
+            raise Refused('%s is missing' % src)
+        with open(src, 'rb') as g:
+            if have.get('%s/%s' % (folder, fname)) != g.read():
+                raise Refused('%s does not carry %s/%s as %s has it: assemble it again (firmware/README.md, '
+                              '"INSTALL.NEX")' % (nex_path, folder, fname, src))
 
 
 # ---- the lists
@@ -148,8 +204,8 @@ def list_line(path, data):
 
 def card_files(release):
     """The paths, from the card's top, of the files a release folder puts on a card, in its list's order: the two
-    files and the nxc folder's README, then each patch folder's files, folders and files in order without regard to
-    case. Only files one folder down in nxc/ are patches."""
+    files and the nxc folder's README, which INSTALL.NEX carries, then each patch folder's files, folders and files in
+    order without regard to case. Only files one folder down in nxc/ are patches."""
     out = ['%s/%s' % f for f in FIXED]
     top = os.path.join(release, 'nxc')
     folders = sorted((f for f in os.listdir(top) if os.path.isdir(os.path.join(top, f))), key=str.lower)
@@ -165,8 +221,10 @@ def list_lines(release):
     for path in card_files(release):
         if not path.isascii():
             raise Refused('%s is not a plain ASCII name' % path)
-        with open(os.path.join(release, *path.split('/')), 'rb') as g:
-            lines.append(list_line(path, g.read()))
+        data = release_file(release, path)
+        if data is None:
+            raise Refused('%s has no %s, and its INSTALL.NEX does not carry it' % (release, path))
+        lines.append(list_line(path, data))
     return lines
 
 
@@ -264,9 +322,7 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
     nex = os.path.join(root, INSTALL_NEX)
     if not os.path.isfile(nex):
         raise Refused('%s is missing: assemble it (firmware/README.md, "INSTALL.NEX")' % nex)
-    for folder, fname in IDENT:
-        if not os.path.isfile(os.path.join(root, 'firmware', folder, fname)):
-            raise Refused('firmware/%s/%s is missing: make it (firmware/README.md, "The Fogjaw ident")' % (folder, fname))
+    check_tail(nex, root)
     patch_list = published(patches)
     release = os.path.join(out_dir, name)
     if os.path.exists(release):
@@ -275,12 +331,6 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
         shutil.rmtree(release)
     os.makedirs(release)
     shutil.copyfile(nex, os.path.join(release, 'INSTALL.NEX'))
-    for folder, fname in FIXED:
-        os.makedirs(os.path.join(release, folder), exist_ok=True)
-        shutil.copyfile(os.path.join(root, 'sdcard', folder, fname), os.path.join(release, folder, fname))
-    for folder, fname in IDENT:
-        os.makedirs(os.path.join(release, folder), exist_ok=True)
-        shutil.copyfile(os.path.join(root, 'firmware', folder, fname), os.path.join(release, folder, fname))
     with open(os.path.join(release, 'README-INSTALL.txt'), 'w', newline='\r\n', encoding='ascii') as g:
         g.write(README.format(name=name))
     for folder, fname in patch_list:

@@ -3,12 +3,12 @@
 ;
 ; INSTALL.NEX: sets up a NextZXOS card for .nxc patches, keeps it up to date, or takes nxc off it again, on the Next
 ; itself, doing what tools/setup_card.py does from a computer, with the same results byte for byte. Opened from the
-; Browser in the release folder (tools/make_release.py), it plays the Fogjaw ident (fogjaw/IDENT.GIN and IDENT.GMS,
-; any key skips it), then shows the card's state beside the release's and offers:
+; Browser in the release folder (tools/make_release.py), it plays the Fogjaw ident (any key skips it), then shows the
+; card's state beside the release's and offers:
 ;
 ; INSTALL  the setup: checks, writing nothing unless every check passes, that this is NextZXOS, that
 ;          c:/nextzxos/browser.cfg and c:/machines/next/enNextZX.rom are there, that the release's files and its list
-;          (RELEASE.TXT) are in the folder it was opened from, that browser.cfg can take the NXC line, that c:/dot,
+;          (RELEASE.TXT) are as they should be, that browser.cfg can take the NXC line, that c:/dot,
 ;          c:/nxc and c:/tmp are folders or missing, and that the card has room; then makes those folders, copies
 ;          NEXCLASH to c:/dot and NXCHAND.BAS to c:/nextzxos unless each is already the same, nxc/README.txt to c:/nxc
 ;          if that has none, keeps browser.cfg as browser.cfg.bak-pre-nxc the first time only, and puts the NXC line
@@ -30,9 +30,15 @@
 ; browser.cfg.nxc-new and swapped in; run twice, a job changes nothing the second time. At the end any key restarts
 ; the Next (a soft reset), as a .nex cannot return to the Browser.
 ;
+; What does not change from one release to the next is in INSTALL.NEX itself, after its banks (the tail, at the end
+; of this file): the loader, its hand-off, the nxc folder's README and the ident. The release folder holds only
+; INSTALL.NEX, its lists and the patch folders. NEXLOAD leaves the file open and its handle in nex_handle, and the
+; tail is read through it (inst_own.asm), so that the ident, more than a 1MB Next could spare, is never all in memory.
+;
 ; Memory: bank 2 (0x8000) holds the code, its variables and the stack, bank 0 (0xC000) the screen's code, its art and
 ; what it says. Pages from NextZXOS (IDE_BANK) hold the lists, the card's names and the copy buffer, mapped one at a
-; time at 0x6000; Layer 2 is in banks 13 to 22. An esxDOS call can leave bank 0 at 0xC000 (seen in JNext), so nothing
+; time at 0x6000, and while the ident plays its pictures' pages and its sound, given back after it; Layer 2 is in
+; banks 13 to 22. An esxDOS call can leave bank 0 at 0xC000 (seen in JNext), so nothing
 ; there may be mapped over by code that makes one, and the ident maps Layer 2 at 0xE000 each time it draws.
 ; Nothing given to NextZXOS lies at 0xC000 or above, and its system variables are not touched. No Z80N-only
 ; instruction is used, so that it runs on a plain Z80 emulator in tests/test_install_nex.py; NextREGs are written
@@ -67,6 +73,7 @@ F_GETFREE       equ $b1
 IDE_BANK        equ $01bd
 BANK_ALLOC      equ $0001                   ; ZX memory: allocate
 BANK_RESERVE    equ $0002                   ; ZX memory: reserve E
+BANK_FREE       equ $0003                   ; ZX memory: give E back
 
 MODE_READ       equ $01
 MODE_CREATE     equ $0e                     ; write, create or truncate
@@ -235,6 +242,7 @@ start:
         ld      (SRC),a                     ; none: refused at "Files to install"
 .got_cwd:
         call    slash_src
+        call    tail_check                  ; INSTALL.NEX whole: what it carries can be read
         call    reserve_pages
         call    ident_play
         call    ui_init
@@ -341,16 +349,13 @@ nop_isr:
 
 ; ---- the ident
 
-; Plays fogjaw/IDENT.GIN with its sound, IDENT.GMS, from the release folder, Layer 2 mapped at 0xE000 as it is drawn.
-; Nothing if the files are not there.
+; Plays the ident, IDENT.GIN, with its sound, IDENT.GMS, both from INSTALL.NEX's tail, Layer 2 mapped at 0xE000 as
+; it is drawn. The sound is read into pages first, as the file is read on for the pictures while it plays. Nothing if
+; INSTALL.NEX is not whole; silent if there is not the memory for the sound. Its pages are given back after it.
 ident_play:
-        ld      hl,s_ident_gin
-        call    src_pa
-        call    pa_at
-        ld      b,MODE_READ
-        call    fopen
-        ret     c
-        ld      (in_handle),a
+        ld      a,(tail_ok)
+        or      a
+        ret     z
         ld      hl,in_pages                 ; its pages: a chunk's, then the palette stream's
         ld      b,1 + IN_PAL_PAGES
 .page:
@@ -361,6 +366,12 @@ ident_play:
         ld      (hl),a
         inc     hl
         djnz    .page
+        call    snd_load
+        ld      hl,own_gin
+        call    nex_seek
+        jr      c,.free
+        ld      a,(nex_handle)
+        ld      (in_handle),a
         call    ident_main
         di
         ld      bc,NR_SELECT
@@ -372,7 +383,21 @@ ident_play:
         ei
         ld      a,$ff                       ; (MMU3 is the ident's: map BASIC's back)
         ld      (mmu3),a
-        jp      unmap3
+        call    unmap3
+.free:
+        ld      hl,in_pages                 ; its pages back to NextZXOS, for the lists
+        ld      b,1 + IN_PAL_PAGES + SND_PAGES
+.give:
+        ld      a,(hl)
+        or      a
+        jr      z,.given
+        ld      e,a
+        call    page_free
+        ld      (hl),0
+.given:
+        inc     hl
+        djnz    .give
+        ret
 
         include "inst_fs.asm"
         include "inst_cfg.asm"
@@ -448,6 +473,7 @@ c = (c >>> 1) & $FFFFFFFF
 n = n + 1
         EDUP
 
+        include "inst_own.asm"
         include "inst_ui.asm"
         include "inst_menu.asm"
         include "inst_text.asm"
@@ -458,6 +484,56 @@ code0_end:
 
         SAVENEX OPEN "INSTALL.NEX", start, STACK_TOP, 0
         SAVENEX CORE 3, 0, 0
-        SAVENEX CFG 7, 0, 0, 0
+        SAVENEX CFG 7, nex_handle, 0, 0     ; NEXLOAD leaves the file open, its handle at nex_handle
         SAVENEX BANK 2, 0
         SAVENEX CLOSE
+
+; =============================================================================================== the tail
+
+; What INSTALL.NEX carries after its banks, read through nex_handle (inst_own.asm), never loaded as banks: the files
+; it puts on the card, as they are in ../sdcard/, and the Fogjaw ident. It starts with a list of them, for
+; tools/make_release.py and tools/setup_card.py: "NXC tail" and its 0, then for each its place from the tail's start
+; (4 bytes), its length (4) and its path, with its 0; one with an empty path ends it. The ident's pictures come last, as they
+; are read to their end. It is assembled in sjasmplus's own pages from TAIL_PAGE, which are no banks of the .nex,
+; for the places and lengths, and the same bytes are added to the end of INSTALL.NEX as they are made.
+TAIL_PAGE       equ     96
+TAIL_AT         equ     512 + 2 * $4000     ; in INSTALL.NEX: after its header and banks 2 and 0
+
+        OUTPUT  "INSTALL.NEX", a
+        MMU     7 n, TAIL_PAGE
+        org     $e000
+tail:
+        db      "NXC tail", 0
+        dd      tl_nexclash_at, tl_nexclash_len
+        db      "dot/NEXCLASH", 0
+        dd      tl_hand_at, tl_hand_len
+        db      "nextzxos/NXCHAND.BAS", 0
+        dd      tl_readme_at, tl_readme_len
+        db      "nxc/README.txt", 0
+        dd      tl_gms_at, tl_gms_len
+        db      "fogjaw/IDENT.GMS", 0
+        dd      tl_gin_at, tl_gin_len
+        db      "fogjaw/IDENT.GIN", 0
+        dd      0, 0
+        db      0
+tl_nexclash:    incbin  "../sdcard/dot/NEXCLASH"
+tl_hand:        incbin  "../sdcard/nextzxos/NXCHAND.BAS"
+tl_readme:      incbin  "../sdcard/nxc/README.txt"
+tl_gms:         incbin  "fogjaw/IDENT.GMS"
+tl_gin:         incbin  "fogjaw/IDENT.GIN"
+tail_end:
+        OUTEND
+
+tl_nexclash_at  equ     ((($$tl_nexclash) - TAIL_PAGE) << 13) + tl_nexclash - $e000
+tl_hand_at      equ     ((($$tl_hand) - TAIL_PAGE) << 13) + tl_hand - $e000
+tl_readme_at    equ     ((($$tl_readme) - TAIL_PAGE) << 13) + tl_readme - $e000
+tl_gms_at       equ     ((($$tl_gms) - TAIL_PAGE) << 13) + tl_gms - $e000
+tl_gin_at       equ     ((($$tl_gin) - TAIL_PAGE) << 13) + tl_gin - $e000
+tail_len        equ     ((($$tail_end) - TAIL_PAGE) << 13) + tail_end - $e000
+tl_nexclash_len equ     tl_hand_at - tl_nexclash_at
+tl_hand_len     equ     tl_readme_at - tl_hand_at
+tl_readme_len   equ     tl_gms_at - tl_readme_at
+tl_gms_len      equ     tl_gin_at - tl_gms_at
+tl_gin_len      equ     tail_len - tl_gin_at
+SND_NEED        equ     (tl_gms_len + $1fff) >> 13      ; the ident's sound: its pages
+        ASSERT  SND_NEED <= SND_PAGES

@@ -1,5 +1,6 @@
-"""tools/make_release.py: the folder and zip a player copies to the card, with INSTALL.NEX, the two files it installs,
-README-INSTALL.txt and every published patch, and never a game file."""
+"""tools/make_release.py: the folder and zip a player copies to the card, with INSTALL.NEX (which carries the two files
+it installs, the nxc folder's README and the ident), README-INSTALL.txt, every published patch and the two lists, and
+never a game file."""
 from __future__ import annotations
 
 import contextlib
@@ -60,20 +61,26 @@ class Release(unittest.TestCase):
         return p
 
     def test_the_release(self):
+        """INSTALL.NEX, README-INSTALL.txt, the two lists and the patch folders: nothing else."""
         release = self.build()
         got = files(release)
         self.assertEqual(release.name, "nxc-install")
         self.assertEqual(got["INSTALL.NEX"], (ROOT / "firmware" / "INSTALL.NEX").read_bytes())
-        self.assertEqual(got["dot/NEXCLASH"], (ROOT / "sdcard" / "dot" / "NEXCLASH").read_bytes())
-        self.assertEqual(got["nextzxos/NXCHAND.BAS"], (ROOT / "sdcard" / "nextzxos" / "NXCHAND.BAS").read_bytes())
-        self.assertEqual(got["nxc/README.txt"], (ROOT / "sdcard" / "nxc" / "README.txt").read_bytes())
+        carried = make_release.tail_files(got["INSTALL.NEX"])
+        self.assertEqual(carried["dot/NEXCLASH"], (ROOT / "sdcard" / "dot" / "NEXCLASH").read_bytes())
+        self.assertEqual(carried["nextzxos/NXCHAND.BAS"], (ROOT / "sdcard" / "nextzxos" / "NXCHAND.BAS").read_bytes())
+        self.assertEqual(carried["nxc/README.txt"], (ROOT / "sdcard" / "nxc" / "README.txt").read_bytes())
         rows = manifest_rows(ROOT / "patches")
         self.assertTrue(rows)
         for row in rows:
             nxc = (ROOT / "patches" / row[0])
             self.assertEqual(got["nxc/" + row[0]], nxc.read_bytes())
             self.assertEqual(got["nxc/" + row[0][:-4] + ".nfo"], nxc.with_suffix(".nfo").read_bytes())
-        self.assertEqual(len(got), 9 + 2 * len(rows))        # and RELEASE.TXT, KNOWN.TXT and the ident's two
+        self.assertEqual(sorted(k for k in got if "/" not in k),
+                         ["INSTALL.NEX", "KNOWN.TXT", "README-INSTALL.txt", "RELEASE.TXT"])
+        self.assertEqual(sorted(p.name for p in release.iterdir() if p.is_dir()), ["nxc"])
+        self.assertFalse([k for k in got if k.startswith("nxc/") and k.count("/") != 2])    # only patch folders
+        self.assertEqual(len(got), 4 + 2 * len(rows))
         self.assertEqual(sorted(p.name for p in (ROOT / "patches").glob("*/*.nxc")),
                          sorted(Path(k).name for k in got if k.endswith(".nxc")))
         self.assertFalse([k for k in got if k.lower().endswith(GAME_TYPES) and k != "INSTALL.NEX"])
@@ -88,15 +95,14 @@ class Release(unittest.TestCase):
         paths = []
         for line in body:
             crc, size, path = line.decode().split(" ", 2)
-            data = (release / path).read_bytes()
+            data = make_release.release_file(str(release), path)     # (the first three: those INSTALL.NEX carries)
             self.assertEqual((int(crc, 16), int(size)), (zlib.crc32(data), len(data)), path)
             self.assertRegex(crc, r"^[0-9a-f]{8}$")
             paths.append(path)
         self.assertEqual(paths[:3], ["dot/NEXCLASH", "nextzxos/NXCHAND.BAS", "nxc/README.txt"])
         patches = [tuple(p.split("/")[1:]) for p in paths[3:]]
         self.assertEqual(patches, sorted(patches, key=lambda f: (f[0].lower(), f[1].lower())))
-        self.assertEqual(sorted(paths), sorted(k for k in files(release) if k == "dot/NEXCLASH" or
-                                               k.startswith(("nextzxos/", "nxc/"))))
+        self.assertEqual(sorted(paths[3:]), sorted(k for k in files(release) if k.startswith("nxc/")))
         again = self.out / "again"
         again.mkdir()
         other = Path(make_release.build(str(again), say=lambda s: None, make_zip=False, date="2026-11-29"))
@@ -117,12 +123,41 @@ class Release(unittest.TestCase):
         self.assertTrue(any(p in current for p, _, _ in known))
         self.assertEqual(make_release.history(str(self.out)), set())          # (not a repository: none)
 
-    def test_the_ident_is_in_it(self):
+    def test_the_ident_is_in_install_nex(self):
         release = self.build(make_zip=False)
+        carried = make_release.tail_files((release / "INSTALL.NEX").read_bytes())
         for name in ("IDENT.GIN", "IDENT.GMS"):
-            self.assertEqual((release / "fogjaw" / name).read_bytes(), (ROOT / "firmware" / "fogjaw" / name).read_bytes())
-        self.assertEqual((release / "fogjaw" / "IDENT.GIN").read_bytes()[:2], b"GN")
-        self.assertEqual((release / "fogjaw" / "IDENT.GMS").read_bytes()[:2], b"GM")
+            self.assertEqual(carried["fogjaw/" + name], (ROOT / "firmware" / "fogjaw" / name).read_bytes())
+        self.assertEqual(carried["fogjaw/IDENT.GIN"][:2], b"GN")
+        self.assertEqual(carried["fogjaw/IDENT.GMS"][:2], b"GM")
+        self.assertFalse((release / "fogjaw").exists())
+
+    def test_refuses_an_install_nex_that_carries_other_files(self):
+        """One assembled before sdcard/ or the ident last changed: the release would put old files on the card."""
+        root = self.out / "repo"
+        for part in ("firmware/INSTALL.NEX", "firmware/fogjaw/IDENT.GIN", "firmware/fogjaw/IDENT.GMS",
+                     "sdcard/dot/NEXCLASH", "sdcard/nextzxos/NXCHAND.BAS", "sdcard/nxc/README.txt"):
+            (root / part).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / part, root / part)
+        (root / "sdcard" / "dot" / "NEXCLASH").write_bytes(b"a newer loader")
+        with self.assertRaisesRegex(make_release.Refused, "does not carry dot/NEXCLASH"):
+            self.build(root=str(root), patches=str(self.fake_patches()), with_history=False)
+
+    def test_a_release_folder_of_the_older_kind(self):
+        """Before INSTALL.NEX carried them, a release folder held the loader, its hand-off and the README itself: a
+        file there is the one read, and an INSTALL.NEX with no tail carries nothing."""
+        old = self.out / "old"
+        (old / "dot").mkdir(parents=True)
+        (old / "dot" / "NEXCLASH").write_bytes(b"an older loader")
+        nex = (ROOT / "firmware" / "INSTALL.NEX").read_bytes()
+        (old / "INSTALL.NEX").write_bytes(nex[:512 + 2 * 16384])
+        self.assertEqual(make_release.tail_files((old / "INSTALL.NEX").read_bytes()), {})
+        self.assertEqual(make_release.release_file(str(old), "dot/NEXCLASH"), b"an older loader")
+        self.assertIsNone(make_release.release_file(str(old), "nextzxos/NXCHAND.BAS"))
+        (old / "INSTALL.NEX").write_bytes(nex)
+        self.assertEqual(make_release.release_file(str(old), "nextzxos/NXCHAND.BAS"),
+                         (ROOT / "sdcard" / "nextzxos" / "NXCHAND.BAS").read_bytes())
+        self.assertIsNone(make_release.release_file(str(old), "fogjaw/IDENT.GIN"))      # not a file for the card
 
     def test_the_zip_holds_the_folder(self):
         release = self.build()
@@ -148,7 +183,7 @@ class Release(unittest.TestCase):
         self.assertEqual(sorted(k for k in files(release) if k.startswith("nxc/")),
                          ["nxc/Game One (1984)(X)/Game One.nfo", "nxc/Game One (1984)(X)/Game One.nxc",
                           "nxc/Game Two (1985)(Y)[128K]/Game Two [a2].nfo",
-                          "nxc/Game Two (1985)(Y)[128K]/Game Two [a2].nxc", "nxc/README.txt"])
+                          "nxc/Game Two (1985)(Y)[128K]/Game Two [a2].nxc"])
 
     def test_refuses_a_patch_that_is_not_the_published_one(self):
         patches = self.fake_patches()

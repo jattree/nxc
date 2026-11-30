@@ -52,6 +52,14 @@ page_reserve:
         pop     hl
         ret
 
+; Gives page E back to NextZXOS. Keeps HL.
+page_free:
+        push    hl
+        ld      hl,BANK_FREE
+        call    ide_bank
+        pop     hl
+        ret
+
 ; IDE_BANK through M_P3DOS: HL the reason, E a page. A: the page it gives; carry for success, as +3DOS answers.
 ; M_P3DOS passes the other register set on to the routine. Keeps BC, DE, HL, IX and the other set.
 ide_bank:
@@ -446,11 +454,9 @@ install_file:
 .chunk:
         ld      a,COPY_PAGE_AT
         call    buf_page
-        ld      a,(handle2)
         ld      ix,$6000
         ld      bc,4096
-        rst     8
-        db      F_READ
+        call    src_read
         jr      c,.differ
         push    bc
         ld      a,(handle)
@@ -488,12 +494,7 @@ install_file:
         ret
 .differ:
         call    close_handle
-        ld      a,(handle2)                 ; the source from its start again
-        ld      bc,0
-        ld      de,0
-        ld      ix,0                        ; IXL: from the start
-        rst     8
-        db      F_SEEK
+        call    src_rewind                  ; the source from its start again
         jp      c,close_source_error
         call    stat_pb                     ; PB's attributes, to get past and put back
         jp      c,close_source_error
@@ -588,11 +589,9 @@ copy_data:
         ld      a,COPY_PAGE_AT
         call    buf_page
         ret     c
-        ld      a,(handle2)
         ld      ix,$6000
         ld      bc,$2000
-        rst     8
-        db      F_READ
+        call    src_read
         ret     c
         ld      a,b
         or      c
@@ -609,10 +608,15 @@ copy_data:
         call    progress_bytes
         jr      copy_data
 
-; Opens PA for reading as handle2, its length in STATBUF; dst_had cleared.
+; Opens PA for reading as handle2, its length in STATBUF; dst_had cleared. A file INSTALL.NEX carries (the loader,
+; its hand-off, the nxc folder's README) is read from INSTALL.NEX itself (inst_own.asm), as there is no such file
+; beside it; it is alone in what copy_group opens at once, as nxc/README.txt is a group of its own.
 open_source:
         xor     a
         ld      (dst_had),a
+        ld      (src_own),a
+        call    own_find
+        jp      nc,open_own
         call    pa_at
         ld      b,MODE_READ
         call    fopen
@@ -626,8 +630,26 @@ open_source:
 
 close_source:
         ld      a,(handle2)
+
+; Closes handle A, unless it is INSTALL.NEX's own, which stays open to the end. Keeps BC.
+close_a:
+        push    bc
+        ld      b,a
+        ld      a,(tail_ok)
+        or      a
+        jr      z,.close
+        ld      a,(nex_handle)
+        cp      b
+        jr      z,.kept
+.close:
+        ld      a,b
+        pop     bc
         rst     8
         db      F_CLOSE
+        ret
+.kept:
+        pop     bc
+        or      a
         ret
 
 ; The CRC-32 of the file named in PA, in crc; its length in STATBUF. Carry and A if it cannot be read.

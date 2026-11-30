@@ -2,10 +2,11 @@
 ; Copyright (C) 2026 NextTang contributors
 ;
 ; The Fogjaw ident, played the way the Gods Fogjaw edition plays it (its next/intro.asm and next/sdstream.asm, the
-; method copied, the code cut down to what an ident needs): fogjaw/IDENT.GIN is keyframes of column spans and a
-; palette stream (tools/fogjaw_ident.py), shown from two Layer 2 buffers in turn, keyframe k built in the hidden one,
-; a chunk a frame, while k-1 shows; fogjaw/IDENT.GMS is its sound, 8-bit at 15,625 Hz, which CTC 0's interrupt plays
-; from a ring at 0x4000 that each frame tops up. Any key skips it.
+; method copied, the code cut down to what an ident needs): IDENT.GIN is keyframes of column spans and a palette
+; stream (tools/fogjaw_ident.py), shown from two Layer 2 buffers in turn, keyframe k built in the hidden one, a chunk
+; a frame, while k-1 shows; IDENT.GMS is its sound, 8-bit at 15,625 Hz, which CTC 0's interrupt plays from a ring at
+; 0x4000 that each frame tops up from the sound's pages. Both are in INSTALL.NEX's tail; the pictures are read from
+; it as they play, through in_handle. Any key skips it.
 ;
 ; MMU7 is its window on Layer 2, mapped each time it is used, as an esxDOS call can put bank 0 back at 0xC000; the
 ; palette stream and a chunk are in pages from NextZXOS, mapped at 0x6000, which ident_play has had for it. While it
@@ -13,6 +14,7 @@
 
 IN_MAXKEYS      equ 128
 IN_PAL_PAGES    equ 3
+SND_PAGES       equ 12                      ; the sound, read into pages before it plays: up to 96K
 RING            equ $4000
 RING_MASK       equ $0fff
 CTC_TC          equ 112                     ; 28 MHz / 16 / 112 = 15625 Hz
@@ -37,7 +39,7 @@ CTC_TC          equ 112                     ; 28 MHz / 16 / 112 = 15625 Hz
         pop     af
         ENDM
 
-; in_handle: the open IDENT.GIN. Plays it, and closes it.
+; in_handle: INSTALL.NEX, at IDENT.GIN. Plays it. (The handle stays open.)
 ident_main:
         ld      ix,in_hdr                   ; its header (the Gods edition's intro_pack.py)
         ld      bc,26
@@ -174,9 +176,6 @@ ident_main:
         call    snd_stop
 
 in_close:
-        ld      a,(in_handle)
-        rst     8
-        db      F_CLOSE
         ret
 
 in_regs:
@@ -517,40 +516,78 @@ in_read:
 
 ; ---- its sound
 
-snd_open:
+; IDENT.GMS from INSTALL.NEX into snd_pages, which ident_play has not yet filled: snd_on 1 if it is all there. Pages
+; NextZXOS cannot give leave it silent.
+snd_load:
         xor     a
-        ld      (snd_handle),a
-        ld      hl,s_ident_gms
-        call    src_pa
-        call    pa_at
-        ld      b,MODE_READ
-        call    fopen
+        ld      (snd_on),a
+        ld      hl,snd_pages
+        ld      b,SND_NEED
+.page:
+        call    page_alloc
         ret     c
-        ld      (snd_handle),a
-        ld      ix,snd_hdr                  ; "GM", 1, 0, the loop's start
-        ld      bc,8
+        ld      (hl),a
+        inc     hl
+        djnz    .page
+        ld      hl,own_gms
+        call    nex_seek
+        ret     c
+        ld      hl,snd_pages
+        ld      b,SND_NEED
+.read:
+        ld      a,(hl)
+        call    map3
+        push    bc
+        push    hl
+        dec     b                           ; Z: the last page, which takes what is left of it
+        ld      bc,$2000
+        jr      nz,.whole
+        ld      bc,tl_gms_len - (SND_NEED - 1) * $2000
+.whole:
+        ld      a,(nex_handle)
+        ld      ix,$6000
         rst     8
         db      F_READ
-        jr      c,.bad
-        ld      a,(snd_hdr)
+        pop     hl
+        pop     bc
+        ret     c
+        inc     hl
+        djnz    .read
+        ld      a,1
+        ld      (snd_on),a
+        ret
+
+; The ring filled from the sound's start: "GM", 1, 0, the loop's start, then the samples. Silent if it is not one.
+snd_open:
+        ld      a,(snd_on)
+        or      a
+        ret     z
+        ld      a,(snd_pages)
+        call    map3
+        ld      a,($6000)
         cp      'G'
-        jr      nz,.bad
+        jr      z,.ok
+        xor     a
+        ld      (snd_on),a
+        ret
+.ok:
+        xor     a
+        ld      (snd_pg),a
+        ld      hl,8
+        ld      (snd_pos),hl
+        ld      hl,(tl_gms_len - 8) & $ffff
+        ld      (snd_left),hl
+        ld      hl,(tl_gms_len - 8) >> 16
+        ld      (snd_left+2),hl
         ld      hl,RING                     ; the ring full, but a byte
         ld      (ring_r),hl
         ld      (ring_w),hl
         ld      bc,RING_MASK
         jp      snd_fill
-.bad:
-        ld      a,(snd_handle)
-        rst     8
-        db      F_CLOSE
-        xor     a
-        ld      (snd_handle),a
-        ret
 
 ; Starts the sound, if it opened: the DACs on, CTC 0 at 15,625 Hz, its interrupt on.
 snd_start:
-        ld      a,(snd_handle)
+        ld      a,(snd_on)
         or      a
         ret     z
         ld      bc,NR_SELECT                ; TurboSound and the 8-bit DACs on
@@ -577,7 +614,7 @@ snd_start:
 
 ; Each frame: the ring topped up behind what the interrupt has played.
 snd_frame:
-        ld      a,(snd_handle)
+        ld      a,(snd_on)
         or      a
         ret     z
         ld      hl,(ring_r)
@@ -617,12 +654,8 @@ snd_fill:
         ld      c,l
         push    bc
         ld      ix,(ring_w)
-        ld      a,(snd_handle)
-        rst     8
-        db      F_READ
+        call    snd_get
         pop     de                          ; asked for
-        jr      nc,.read
-        ld      bc,0
 .read:
         ld      h,d                         ; what was not read: silence
         ld      l,e
@@ -657,7 +690,7 @@ snd_fill:
         jr      .more
 
 snd_stop:
-        ld      a,(snd_handle)
+        ld      a,(snd_on)
         or      a
         ret     z
         NR_N    $c5,0                       ; CTC 0's interrupt off, and it stopped
@@ -667,19 +700,99 @@ snd_stop:
         ld      a,$80                       ; the DACs quiet
         out     ($df),a
         out     ($b3),a
-        ld      a,(snd_handle)
-        rst     8
-        db      F_CLOSE
         xor     a
-        ld      (snd_handle),a
+        ld      (snd_on),a
         ret
 
-s_ident_gms:    db      "fogjaw/IDENT.GMS",0
+; Up to BC bytes of the sound, from where it is, to IX (in the ring), a piece of a page at a time. BC: how many
+; there were, less at its end.
+snd_get:
+        push    bc                          ; asked for
+        ld      hl,(snd_left+2)
+        ld      a,h
+        or      l
+        jr      nz,.counted
+        ld      hl,(snd_left)
+        or      a
+        sbc     hl,bc
+        jr      nc,.counted
+        ld      bc,(snd_left)
+.counted:
+        ld      (snd_got),bc
+.piece:
+        ld      a,b
+        or      c
+        jr      z,.done
+        ld      hl,(snd_pos)                ; at a page's end: the next
+        ld      a,h
+        cp      $20
+        jr      c,.page
+        ld      hl,snd_pg
+        inc     (hl)
+        ld      hl,0
+        ld      (snd_pos),hl
+.page:
+        push    bc
+        ld      a,(snd_pg)
+        ld      e,a
+        ld      d,0
+        ld      hl,snd_pages
+        add     hl,de
+        ld      a,(hl)
+        call    map3
+        ld      hl,$2000                    ; what this page has left
+        ld      de,(snd_pos)
+        or      a
+        sbc     hl,de
+        pop     bc
+        push    bc
+        or      a
+        sbc     hl,bc
+        jr      nc,.all                     ; all that is wanted
+        add     hl,bc
+        ld      b,h
+        ld      c,l
+.all:
+        ld      hl,(snd_pos)
+        push    hl
+        add     hl,bc
+        ld      (snd_pos),hl
+        pop     hl
+        ld      a,h
+        or      $60
+        ld      h,a
+        push    ix
+        pop     de
+        push    bc
+        ldir
+        pop     bc
+        push    de
+        pop     ix
+        pop     hl                          ; still wanted
+        or      a
+        sbc     hl,bc
+        ld      b,h
+        ld      c,l
+        jr      .piece
+.done:
+        ld      hl,(snd_left)
+        ld      bc,(snd_got)
+        or      a
+        sbc     hl,bc
+        ld      (snd_left),hl
+        jr      nc,.left
+        ld      hl,(snd_left+2)
+        dec     hl
+        ld      (snd_left+2),hl
+.left:
+        pop     de
+        ld      bc,(snd_got)
+        or      a
+        ret
 
 in_hdr          equ     PC                  ; (bank 5: what NextZXOS reads into stays below 0xC000)
 in_keys         equ     PC + 32
 in_len          equ     in_keys + IN_MAXKEYS * 4
-snd_hdr         equ     in_len + 2
 in_stage:       db      0
 in_acc:         db      0
 in_keyup:       db      0
@@ -692,5 +805,4 @@ in_chunks:      dw      0
 in_state:       db      0
 in_cpage:       db      0
 in_end:         dw      0
-snd_handle:     db      0
 snd_want:       dw      0

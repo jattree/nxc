@@ -40,16 +40,18 @@ The format and tools are by Jon Attree. Built with NexClash by Dean Woodyatt (Bl
 ## One-time card setup
 
 **The easiest way: copy the release folder to your card and open INSTALL.NEX.** The release folder, `nxc-install`,
-holds `INSTALL.NEX`, the two files it installs, every published patch (no game files), and two lists, `RELEASE.TXT`
-(this release's files) and `KNOWN.TXT` (those of earlier releases). Build it, and a zip of it, from this repository
-with `python3 tools/make_release.py OUT_DIR`. Then:
+holds `INSTALL.NEX`, `README-INSTALL.txt`, the `nxc` folder with every published patch (no game files), and two lists,
+`RELEASE.TXT` (this release's files) and `KNOWN.TXT` (those of earlier releases). What does not change from one
+release to the next is inside `INSTALL.NEX` itself: the two files it installs, the `nxc` folder's `README.txt`, and the
+Fogjaw ident it plays. Build the folder, and a zip of it, from this repository with
+`python3 tools/make_release.py OUT_DIR`. Then:
 
 1. Copy the whole `nxc-install` folder to the top of the card.
 2. On the Next, open the Browser, go into `nxc-install` and choose `INSTALL.NEX`. After the Fogjaw ident (any key skips
    it), it shows what the card has and what the folder offers, and four choices.
 3. **1 INSTALL** checks the card first, and if anything is wrong it changes nothing and says what to do. Then it does
    what the computer script below does, showing each step and its result: it copies `dot/NEXCLASH` and
-   `nextzxos/NXCHAND.BAS`, keeps `browser.cfg` as `browser.cfg.bak-pre-nxc` the first time, adds the NXC line to
+   `nextzxos/NXCHAND.BAS` from inside itself to the card, keeps `browser.cfg` as `browser.cfg.bak-pre-nxc` the first time, adds the NXC line to
    `browser.cfg` (writing a new file and then swapping it in, so the file is never left half written), and makes the
    `nxc` and `tmp` folders. A file it writes over keeps its attributes: a read-only one is made writable for the copy,
    then read-only again. It then offers to copy the patch folders to `nxc/` on the card. Press Y: a file already there
@@ -81,7 +83,8 @@ Add `--dry-run` first to see what it would do. It checks the card is a NextZXOS 
 of `browser.cfg` as `browser.cfg.bak-pre-nxc`, adds one line to `browser.cfg`, makes the `nxc` folder, and keeps the
 same list of what it put there as `INSTALL.NEX` does. Run it again any time, for example after updating this
 repository: it changes only what is out of date. `--release DIR` takes the files from a release folder instead of this
-repository, and `--patches` copies its patch folders too; `--update` and `--remove` (with `--delete-patches`) do what
+repository (the loader and its hand-off from the `INSTALL.NEX` in it, or from the folder itself if it is an older
+release that holds them), and `--patches` copies its patch folders too; `--update` and `--remove` (with `--delete-patches`) do what
 UPDATE and REMOVE do, with the same results, byte for byte.
 
 **By hand.** Copy what is in [`sdcard/`](sdcard/) to the top of the card: `dot/NEXCLASH`, `nextzxos/NXCHAND.BAS` and

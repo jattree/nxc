@@ -819,6 +819,7 @@ load_release:
         ld      (r_bytes+2),hl
         xor     a
         ld      (r_loaders),a
+        ld      (r_readme),a
         ld      hl,s_list
         call    src_pa
         ld      hl,add_release
@@ -864,6 +865,10 @@ add_release:
         ld      hl,r_loaders
         inc     (hl)
 .not_loader:
+        cp      RF_README
+        jr      nz,.not_readme
+        ld      (r_readme),a
+.not_readme:
         and     RF_PATCH | RF_README
         jr      z,.store
         ld      hl,(r_bytes)                ; what the nxc folder takes

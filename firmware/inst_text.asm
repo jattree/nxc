@@ -121,8 +121,10 @@ m_no_rom:       db      "c:/machines/next/enNextZX.rom is missing, so this is no
                 db      " card made from the NextZXOS distribution.",0
 m_no_cwd:       db      "NextZXOS could not say which folder INSTALL.NEX is in. Open it from the Browser, inside"
                 db      " the folder it came in.",0
-m_no_files:     db      "dot/NEXCLASH or nextzxos/NXCHAND.BAS is not beside INSTALL.NEX. Copy the whole release"
-                db      " folder to the card, then open INSTALL.NEX inside it.",0
+m_no_files:     db      "INSTALL.NEX is not whole: the files it carries are missing. Copy the whole release"
+                db      " folder to the card again, then open INSTALL.NEX inside it.",0
+m_not_same:     db      "INSTALL.NEX and RELEASE.TXT beside it are not from the same release. Copy the whole"
+                db      " release folder to the card again, then open INSTALL.NEX inside it.",0
 m_cfg_big:      db      "browser.cfg is too big for this to edit. Set the card up on a computer with"
                 db      " tools/setup_card.py, or by hand (README.md, One-time card setup).",0
 m_cfg_read:     db      "browser.cfg could not be read. Check the card on a computer.",0
@@ -175,7 +177,6 @@ c_record:       db      "c:/nxc/INSTALLED.TXT",0
 c_drive:        db      "c:/",0
 s_list:         db      "RELEASE.TXT",0
 s_known:        db      "KNOWN.TXT",0
-s_ident_gin:    db      "fogjaw/IDENT.GIN",0
 k_release:      db      "NXC release ",0
 k_installed:    db      "NXC installed ",0
 k_known:        db      "NXC known",0

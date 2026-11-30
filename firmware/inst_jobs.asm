@@ -746,8 +746,7 @@ copy_group:
         dec     a
         ld      (grp_n),a
         ld      a,(ix+2)
-        rst     8
-        db      F_CLOSE
+        call    close_a
         inc     ix
         inc     ix
         inc     ix
@@ -2005,7 +2004,8 @@ check_card:
         ld      hl,r_missing
         jp      refuse
 
-; "Opened from", and "Files to install": the loader and its hand-off beside INSTALL.NEX, and its list.
+; "Opened from", and "Files to install": INSTALL.NEX whole, with the files it carries, and RELEASE.TXT beside it,
+; listing those files as they are.
 check_files:
         ld      a,(SRC)
         or      a
@@ -2023,21 +2023,29 @@ check_files:
         call    newline
         ld      hl,l_files
         call    step
-        ld      hl,s_nexclash
-        call    src_pa
-        call    stat_pa
-        jr      c,.no_files
-        ld      hl,s_hand
-        call    src_pa
-        call    stat_pa
-        jr      c,.no_files
+        ld      a,(tail_ok)
+        or      a
+        jr      z,.no_files
         call    load_release
         jr      c,list_refused
+        call    own_check
+        jr      c,.not_same
         ld      hl,r_ok
         jp      good
 .no_files:
         ld      hl,r_missing
         ld      de,m_no_files
+        jp      refuse
+.not_same:                                  ; not those it lists, or INSTALL.NEX could not be read
+        ld      de,m_not_same
+        cp      ERR_DAMAGED
+        jr      z,.said
+        ld      de,m_memory
+        cp      ERR_MEMORY
+        jr      z,.said
+        ld      de,m_no_files
+.said:
+        ld      hl,r_no
         jp      refuse
 
 list_refused:                               ; A: load_release's answer
@@ -2259,15 +2267,17 @@ install_result:                             ; install_file's result as a step's
 .said:
         jp      good
 
-; nxc/README.txt to c:/nxc if that has none (readme_copied); readme_there and readme_size: the one there.
+; nxc/README.txt, which INSTALL.NEX carries, to c:/nxc if that has none and RELEASE.TXT lists it (readme_copied);
+; readme_there and readme_size: the one there.
 install_readme:
         xor     a
         ld      (readme_copied),a
         ld      (readme_there),a
+        ld      a,(r_readme)
+        or      a
+        ret     z
         ld      hl,s_readme
         call    src_pa
-        call    stat_pa
-        ret     c
         ld      hl,c_readme
         call    set_pb
         call    stat_pb

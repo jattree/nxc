@@ -8,9 +8,10 @@ standard library only; Windows, macOS or Linux.
     python3 tools/setup_card.py SDCARD_ROOT --remove [--delete-patches] [--release DIR] [--dry-run]
 
 SDCARD_ROOT is the card's top folder, as your computer mounts it: E:\\ on Windows, /Volumes/NEXT on a Mac,
-/media/you/NEXT on Linux. The files come from a release folder (tools/make_release.py) given with --release; without
-it, the first form takes them from this repository's sdcard/ folder and --update and --remove from a release built
-from this repository. Setting up (the first form):
+/media/you/NEXT on Linux. The files come from a release folder (tools/make_release.py) given with --release, the
+loader, its hand-off and the nxc folder's README from inside its INSTALL.NEX (or from the folder itself, if it is an
+older release that holds them); without it, the first form takes them from this repository's sdcard/ folder and
+--update and --remove from a release built from this repository. Setting up (the first form):
 
 1. checks it is a NextZXOS card: NEXTZXOS/BROWSER.CFG and MACHINES/NEXT/ENNEXTZX.ROM are there;
 2. copies the loader, DOT/NEXCLASH, and its hand-off, NEXTZXOS/NXCHAND.BAS, overwriting those two files and nothing
@@ -119,6 +120,12 @@ def read(path):
         return g.read()
 
 
+def write_file(path, data):
+    """A file of these bytes, made again if it is there, as shutil.copyfile makes a copy."""
+    with open(path, 'wb') as g:
+        g.write(data)
+
+
 def crc_of(path):
     return zlib.crc32(read(path))
 
@@ -157,6 +164,11 @@ class Release:
 
     def source(self, path):
         return os.path.join(self.folder, *path.split('/'))
+
+    def read(self, path):
+        """A release file's bytes: the folder's, or for the loader, its hand-off and the README, those INSTALL.NEX
+        carries. None if it has neither."""
+        return make_release.release_file(self.folder, path)
 
     def patches(self):
         """The list's entries for patch folders, nxc/FOLDER/NAME, in its order."""
@@ -247,8 +259,9 @@ class Job:
             raise Refused('%s does not look like a NextZXOS card: it needs NEXTZXOS/BROWSER.CFG and '
                           'MACHINES/NEXT/ENNEXTZX.ROM. Give the card\'s top folder.' % self.root)
         for path in LOADER:
-            if not os.path.isfile(self.release.source(path)):
-                raise Refused('%s is missing from the release' % self.release.source(path))
+            if self.release.read(path) is None:
+                raise Refused('%s is missing from the release, and its INSTALL.NEX does not carry it'
+                              % self.release.source(path))
         return cfg_path
 
     def check_folders(self):
@@ -268,10 +281,10 @@ class Job:
 
     def copy_loader(self):
         for folder, name in COPIED:
-            src = self.release.source('%s/%s' % (folder, name)); dst = place(self.root, folder, name)
-            if os.path.isfile(dst) and read(dst) == read(src):
+            data = self.release.read('%s/%s' % (folder, name)); dst = place(self.root, folder, name)
+            if os.path.isfile(dst) and read(dst) == data:
                 self.say('%s is up to date' % dst); continue
-            self.do('copy %s to %s' % (src, dst), lambda s=src, d=dst: shutil.copyfile(s, d))
+            self.do('copy %s/%s to %s' % (folder, name, dst), lambda b=data, d=dst: write_file(d, b))
 
     def put_line(self, cfg_path, cfg, new):
         backup = cfg_path + BACKUP_SUFFIX
@@ -291,13 +304,14 @@ class Job:
         self.do('write the record %s (%d files)' % (path, len(entries)), lambda: write_atomic(path, new))
 
     def copy(self, entry, dst):
-        src = self.release.source(entry[0])
-        if not os.path.isfile(src) or os.path.getsize(src) != entry[2]:
-            raise Refused('%s is not the file the release lists: copy the whole release folder again' % src)
+        data = self.release.read(entry[0])
+        if data is None or len(data) != entry[2]:
+            raise Refused('%s is not the file the release lists: copy the whole release folder again'
+                          % self.release.source(entry[0]))
         def act():
             os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copyfile(src, dst)
-        self.do('copy %s to %s' % (src, dst), act)
+            write_file(dst, data)
+        self.do('copy %s to %s' % (entry[0], dst), act)
 
 
 def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
@@ -316,9 +330,9 @@ def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
     readme = place(root, 'nxc', 'README.txt')
     readme_entry = rel.by_path.get(README.lower())
     copied_readme = False
-    if not os.path.exists(readme) and readme_entry:
+    if not os.path.exists(readme) and readme_entry and rel.read(readme_entry[0]) is not None:
         job.do('copy the nxc folder\'s README.txt to %s' % readme,
-               lambda: shutil.copyfile(rel.source(readme_entry[0]), readme))
+               lambda: write_file(readme, rel.read(readme_entry[0])))
         copied_readme = True
     job.put_line(cfg_path, cfg, new)
     if patches and rel.patches():

@@ -101,6 +101,7 @@ r_count:        dw      0
 r_nxc:          dw      0
 r_bytes:        dd      0
 r_loaders:      db      0
+r_readme:       db      0                   ; RELEASE.TXT lists nxc/README.txt
 i_count:        dw      0
 i_nxc:          dw      0
 c_count:        dw      0
@@ -159,6 +160,18 @@ menu_x:         dw      0
 clk_units:      dw      0
 clk_last:       db      0
 in_pages:       ds      4                   ; the ident's: a chunk's page, then the palette stream's
+snd_pages:      ds      SND_PAGES           ; then its sound's (freed with them: install.asm, ident_play)
+        ASSERT  snd_pages == in_pages + 1 + IN_PAL_PAGES
+snd_on:         db      0
+snd_pg:         db      0
+snd_pos:        dw      0
+snd_left:       dd      0
+snd_got:        dw      0
+nex_handle:     db      $ff                 ; INSTALL.NEX's, which NEXLOAD writes here and leaves open
+tail_ok:        db      0
+src_own:        db      0                   ; the source is one of INSTALL.NEX's own files
+src_left:       dd      0                   ; and this much of it is still to be read
+own_ptr:        dw      0
 opt_y:          db      0
 grp_new:        db      0
 grp_files:      ds      GROUP_MAX * 3       ; each: the R entry (2), its handle (1)

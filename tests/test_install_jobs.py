@@ -24,7 +24,7 @@ sys.path.insert(0, str(HERE))
 import setup_card  # noqa: E402
 import make_release  # noqa: E402
 import install_harness as ih  # noqa: E402
-from test_install_nex import CFG, REL, SDCARD, HAVE_ALL, make_card, write_lists, wrote, flat  # noqa: E402
+from test_install_nex import CFG, NEX, REL, HAVE_ALL, make_card, write_lists, wrote, flat  # noqa: E402
 
 PATCHES_A = {
     "Simpsons (1991)(Ocean)/Level 1.nxc": b"simpsons level one",
@@ -64,9 +64,8 @@ def put_release(root: Path, patches: dict[str, bytes], known: bytes = b"") -> st
     rel = root / REL
     if rel.exists():
         shutil.rmtree(rel)
-    for folder, name in (("dot", "NEXCLASH"), ("nextzxos", "NXCHAND.BAS"), ("nxc", "README.txt")):
-        (rel / folder).mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(SDCARD / folder / name, rel / folder / name)
+    (rel / "nxc").mkdir(parents=True)
+    shutil.copyfile(NEX, rel / "INSTALL.NEX")
     for path, data in patches.items():
         (rel / "nxc" / path).parent.mkdir(parents=True, exist_ok=True)
         (rel / "nxc" / path).write_bytes(data)
