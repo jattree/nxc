@@ -63,9 +63,10 @@ No game files are included, ever. You need your own copy of each game.
             makes the nxc and tmp folders. Then it offers to copy the patch
             folders to the card's nxc folder: press Y.
    UPDATE   brings a card set up from an older release up to this one:
-            new patches added, changed ones replaced, and the ones this
-            release no longer has removed. It says how many games are new,
-            updated and removed.
+            the loader and its hand-off replaced by this release's, new
+            patches added, changed ones replaced, and the ones this release
+            no longer has removed. It says "Loader: updated" (or "up to
+            date"), then how many games are new, updated and removed.
    REMOVE   takes nxc off the card: the loader, the hand-off and the
             browser.cfg line. It asks first whether to delete the patch
             files too (N keeps them).
