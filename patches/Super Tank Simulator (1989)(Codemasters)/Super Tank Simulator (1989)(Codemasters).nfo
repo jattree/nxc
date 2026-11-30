@@ -25,6 +25,9 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
+  Enhanced    The owner's painted figures: olive tanks, camouflaged aircraft,
+              soldiers and guns in military colours, shaded explosions. Off by
+              default. A painted set, colourist not named.
 
   Changes     1.0: every figure the game draws is a Next hardware sprite in
               its own colour, from the owner's sheet: your tank and its shots
