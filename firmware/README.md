@@ -15,7 +15,7 @@ The file is longer than 8K, in one piece, which NextZXOS allows. It needs nothin
 
 With INF1's `build_screen` (spec, "INF1"), ENTER with the main line on reads a screen the game file itself holds, 6,912 bytes at the offset given, straight to the display before anything is checked, with `Patching` on the last line and a dot for each bank made. Tested on the Z80 harness (`tests/test_nexclash_build_screen.py`); on a Next (Dean's, 2026-11-22) one tape patch showed its loading screen from ENTER and started. Not in JNext.
 
-While the menu waits for a key, the command makes the key and the keyed check that the clash fix needs (spec, "INF1", "The key during the menu"): a piece of at most 1K of the game or the patch each time round the menu's key loop, about 2 ms at 28 MHz, in a page of its own taken with the menu's, mapped at 0x8000 only while it works with the stack in the 8K, and freed when the menu ends; ENTER does what is left, and unlock then takes the state as it was left. With `build_screen=nex` the patch's own ULA loading screen (`SCR1`) is decoded to the display at ENTER, once the check has passed. Tested on the Z80 harness: the R-Type patch (577K, its `.z80` 112K) showed its loading screen with `Patching` and wrote the same `.nex` byte for byte, the key 2.9 s after an immediate ENTER and none of it after the menu. Not run in JNext or on a Next.
+While the menu waits for a key, the command makes the key and the keyed check that the clash fix needs (spec, "INF1", "The key during the menu"): a piece of at most 1K of the game or the patch each time round the menu's key loop, about 2 ms at 28 MHz, in a page of its own taken with the menu's, mapped at 0x8000 only while it works with the stack in the 8K, and freed when the menu ends; ENTER does what is left, 6K at a time into the same page (until 2026-11-30 1K, which in JNext made the rest of a 1.17 MB patch's check 13.3 s, now 6.0 s; the harness gives file calls no time, so it shows no change), and unlock then takes the state as it was left. With `build_screen=nex` the patch's own ULA loading screen (`SCR1`) is decoded to the display at ENTER, once the check has passed. Tested on the Z80 harness: the R-Type patch (577K, its `.z80` 112K) showed its loading screen with `Patching` and wrote the same `.nex` byte for byte, the key 2.9 s after an immediate ENTER and none of it after the menu. Not run in JNext or on a Next.
 
 ## Building
 
@@ -255,6 +255,17 @@ the menu waits, a piece each time round its key loop, so only what is left of it
 table, as ENTER was pressed at once. The `.nex` itself, 1.3 MB written and 1.3 MB
 read back by `.nexload`, is the same either way, and what the card's time for it is has not been measured: the harness gives
 file calls no time, and nothing here has timed a Next's card.
+
+In JNext 1.3.5, booted from a stock NextZXOS 26.11 card through the Browser, which runs NextZXOS's own file code, from ENTER
+(pressed about 1.5 s after the menu came up) to the game's first instruction, `.nexload` included, for the same patch:
+
+| | main before 2026-11-30 | the `SET3` and speed changes | and the rest of the check read 6K at a time |
+|---|---|---|---|
+| Backgrounds | 86.4 s | 46.4 s | 39.1 s |
+| Base | 18.6 s | 16.8 s | 9.3 s |
+
+For Backgrounds that last is the rest of the keyed check 6.0 s, writing the `.nex` 28.1 s and the hand-off and `.nexload`
+4.8 s; for the base 6.3 s, 2.2 s and 0.7 s.
 
 ## Tests
 

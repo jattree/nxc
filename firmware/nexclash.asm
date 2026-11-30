@@ -3029,9 +3029,11 @@ msg_ram_small:  db "Needs more RAM: turn fix of", 'f' | $80
 ; caller's stack may be anywhere below 0xC000; no allocation, and it is all left to unlock.
 PRE_WORK        equ $8000                       ; the state being made
 PRE_BASE        equ $8100                       ; a key state kept: the game's, then the master key's
-PRE_BUF         equ $8200                       ; what was read
-PRE_CHUNK       equ $0400                       ; at most, at a time
+PRE_BUF         equ $8200                       ; a loading screen's stream, and the check field
+PRE_CHUNK       equ $0400                       ; at most, at a time, while the menu waits
 PRE_BUF_END     equ PRE_BUF + PRE_CHUNK
+PRE_BIG         equ $8800                       ; a piece of the game or the patch as it is read: at most
+PRE_BIG_SIZE    equ $A000 - PRE_BIG             ; PRE_CHUNK while the menu waits, all of this at ENTER
 PS_START        equ 0
 PS_GAME         equ 1
 PS_FIND         equ 2
@@ -3051,6 +3053,8 @@ pre_bj          equ pre_bi + 1
 pre_idx         equ pre_bj + 1
 pre_sp          equ pre_idx + 1                 ; 2
 pre_tgt         equ pre_sp + 2                  ; TARGET_FIXED: the target whose wrap opened
+pre_most        equ pre_tgt + TARGET_FIXED      ; 2: the most a piece reads
+        assert  pre_most + 2 <= PRE_BIG, "the key's variables run into its read buffer"
 pre_zero:       dd 0
 file_header_p:  dd FILE_HEADER
 check_at_p:     dd 22
@@ -3158,7 +3162,9 @@ pre_slice:
 .step:  ld      (pre_step),a
         ret
 
-.start: ld      a,(set_n)                   ; one game file, open
+.start: ld      hl,PRE_CHUNK                ; a piece at a time while the menu waits
+        ld      (pre_most),hl
+        ld      a,(set_n)                   ; one game file, open
         ld      hl,gh
         or      a
         jr      nz,.off
@@ -3244,7 +3250,7 @@ pre_slice:
         ld      a,PS_CHECK
         jp      .step
 
-; Up to PRE_CHUNK bytes more of pre_fh, absorbed. Z: there were none left. Carry: it could not be read.
+; Up to pre_most bytes more of pre_fh, absorbed. Z: there were none left. Carry: it could not be read.
 pre_chunk:
         ld      hl,pre_left
         call    is_zero32
@@ -3256,7 +3262,7 @@ pre_chunk:
         call    seek_file
         call    pre_size
         push    bc
-        ld      hl,PRE_BUF
+        ld      hl,PRE_BIG
         ld      a,(pre_fh)
         rst     $08
         db      F_READ
@@ -3272,7 +3278,7 @@ pre_chunk:
         scf
         ret     nz
         push    bc
-        ld      hl,PRE_BUF
+        ld      hl,PRE_BIG
         call    pre_absorb
         pop     bc
         call    pre_less
@@ -3282,9 +3288,9 @@ pre_chunk:
         or      1                           ; NZ, no carry
         ret
 
-; BC = PRE_CHUNK, or what is left if less (not 0).
+; BC = pre_most, or what is left if less (not 0).
 pre_size:
-        ld      bc,PRE_CHUNK
+        ld      bc,(pre_most)
         ld      hl,(pre_left+2)
         ld      a,h
         or      l
@@ -3469,12 +3475,16 @@ pre_enter_body:
         ld      a,(ver_original)
         or      a
         jr      nz,.none
-.rest:  ld      a,(pre_step)
+.rest:  ld      hl,PRE_BIG_SIZE             ; what is left, 6K at a time: fewer calls to NextZXOS
+        ld      (pre_most),hl
+        ld      a,(pre_step)
         cp      PS_DONE
         jr      nc,.made
         call    pre_slice
         jr      .rest
-.made:  jr      nz,.none                    ; PS_OFF
+.made:  ld      hl,PRE_CHUNK                ; a loading screen's stream is read 1K at a time into PRE_BUF
+        ld      (pre_most),hl
+        jr      nz,.none                    ; PS_OFF
         ld      a,(scr_show)
         cp      2
         jr      nz,.none
