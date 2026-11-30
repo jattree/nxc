@@ -25,14 +25,13 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
-  Enhanced    Every figure painted after Sega's 1988 arcade original: the hero
-              in skin tones with a red loincloth and blond hair, player two in
-              cobalt blue with chestnut hair, zombies in purple robes over
-              olive-grey skin, wolves pale with a cream hit flash, the boss
-              and heads in reds and ochre. Off by default. A painted set,
-              colourist not named.
+  Enhanced    Every figure painted in full colour: the hero in skin tones with
+              a red loincloth and blond hair, player two in cobalt blue with
+              chestnut hair, zombies in purple robes over olive-grey skin,
+              wolves pale with a cream hit flash, the boss and heads in reds
+              and ochre. Off by default. A painted set, colourist not named.
 
-  Changes     1.1: Enhanced colours, after the arcade, as a menu choice.
+  Changes     1.1: Enhanced colours as a menu choice.
               1.2: Enhanced: player two and the enemies painted too, each
               group in its own colours
               1.3: Smooth scroll, a menu choice off by default: the scenery

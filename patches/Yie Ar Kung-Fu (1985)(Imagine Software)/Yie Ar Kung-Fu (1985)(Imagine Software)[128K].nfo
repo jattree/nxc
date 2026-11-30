@@ -25,10 +25,10 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
-  Enhanced    Oolong and all eleven opponents in the colours of Konami's 1985
-              arcade game: clothes, skin, hair and weapons, in flat colours
-              with the game's black lines kept and no white edge. Off by
-              default. A painted set, colourist not named.
+  Enhanced    Oolong and all eleven opponents in full colour: clothes, skin,
+              hair and weapons, in flat colours with the game's black lines
+              kept and no white edge. Off by default. A painted set, colourist
+              not named.
 
   Changes     1.0: the fighters as Next sprites (the colour clash fix),
               Enhanced colours, two checked cheats and the loading screen

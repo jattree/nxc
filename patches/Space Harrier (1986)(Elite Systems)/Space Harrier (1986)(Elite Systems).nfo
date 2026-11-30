@@ -36,9 +36,8 @@
               and text keep the original colours. Enhanced colours are
               planned.
               1.1: Enhanced colours, a menu choice, off by default: every
-              figure painted after the arcade original, with the owner's own
-              clean-up passes; the default game is unchanged (byte for byte
-              1.0)
+              figure painted in full colour, with the owner's own clean-up
+              passes; the default game is unchanged (byte for byte 1.0)
               1.2: Enhanced colours the player's shot at every size (the first
               importer took its ring for black outline), and the owner's final
               edits to the winged eye and the jellyfish

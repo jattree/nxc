@@ -25,12 +25,12 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
-  Enhanced    Figures in the arcade's colours: Jack blue and red with a white
-              face, white mummies, grey birds with red, red bombs with a
-              yellow glint, orange to yellow platforms. Only sprite colours
-              change. A painted set, colourist not named.
+  Enhanced    Figures in full colour: Jack blue and red with a white face,
+              white mummies, grey birds with red, red bombs with a yellow
+              glint, orange to yellow platforms. Only sprite colours change. A
+              painted set, colourist not named.
 
-  Changes     1.1: Enhanced colours, after the arcade, as a menu choice.
+  Changes     1.1: Enhanced colours as a menu choice.
               1.1: the loading picture shows while the patch applies
 
   Note        Jack, the enemies, the balls, coins and stars are hardware

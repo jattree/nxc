@@ -30,17 +30,16 @@
 
   Colours     Default (the game's own) plus: Speed (needs a 2MB Next), Orig.
               pace (needs a 2MB Next), chosen on the menu, off by default.
-  Speed       Colours on the original Spectrum drawings, chosen with the
-              arcade game as a reference: a rebuilt grey Porsche with nine
-              steering views and black passengers; coloured traffic, roadside
-              objects, fire, barricades, effects and capture faces on all five
-              stages; a metal dashboard with red and blue sirens; five
-              coloured radio faces and a navy message pane; mountain and city
-              skylines; colour kept in the attract demo and game over. Layer 2
-              and Next sprites; figures are not converted to hardware sprites.
-              Needs a 2MB Next. On the menu: Speed, drawn at the Speed pace;
-              Orig. pace, at the original pace. Source: Enhanced colours: Jon
-              Attree.
+  Speed       Colours on the original Spectrum drawings: a rebuilt grey
+              Porsche with nine steering views and black passengers; coloured
+              traffic, roadside objects, fire, barricades, effects and capture
+              faces on all five stages; a metal dashboard with red and blue
+              sirens; five coloured radio faces and a navy message pane;
+              mountain and city skylines; colour kept in the attract demo and
+              game over. Layer 2 and Next sprites; figures are not converted
+              to hardware sprites. Needs a 2MB Next. On the menu: Speed, drawn
+              at the Speed pace; Orig. pace, at the original pace. Source:
+              Enhanced colours: Jon Attree.
   Orig. pace  The same colours following the original's time update by update,
               within about 3% over whole runs; stretches of 20 updates can
               reach +13% in the heaviest scenes. Needs a 2MB Next. Source:
