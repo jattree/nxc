@@ -3,7 +3,7 @@
 `nexclash.asm` is a NextZXOS dot command. Given a `.nxc` patch and the player's own copy of the game, it shows a menu and
 rebuilds the NexClash `.nex`, with enhanced colours if chosen, or hands over the game itself, with any trainers chosen. The patch format is in
 `../spec/NXC-FORMAT.md`; `../tools/nxc.py` is the reference it matches byte for byte. It is level 2 in `OPT1`'s terms:
-`.z80` games and loading screens; and it reads `.tap` and `.tzx` games through `TAP1`, so takes `OPT1`'s tape flag. Built with NexClash by
+`.z80` games and loading screens; and it reads `.tap` and `.tzx` games through `TAP1`, byte maps included, so takes `OPT1`'s tape and byte-map flags. Built with NexClash by
 Dean Woodyatt (Bleugh.biz, `bleughb/nexclash`, GPL-3.0-or-later); this command is GPL-3.0-or-later too. Its ZX0 decoder is
 derived from dzx0_standard by Einar Saukas and Urusergi (BSD-3-Clause).
 
@@ -28,11 +28,14 @@ python tools/nxc.py handoff-bas -o NXCHAND.BAS
 
 A `.tap` or `.tzx` target is read through its `TAP1` table, as the spec says, with the same checks as `tools/nxc.py` and the same
 refusals. In order, after the game unlocks the patch: the table is decoded into its three pages and checked whole (the start
-state's header; every copy's block, length, bank and order; every site; nothing left over); then the tape is walked from its
+state's header; every copy's block, length, bank and order; every site; any byte maps, each naming a copy above the last one's,
+with 1 to 8 steps that are all XOR, ADD or a rotation by 1 to 7; nothing left over); then the tape is walked from its
 start, a block's head at a time, as far as the highest data block a copy names, and each copy is given its place in the file,
 in the table itself; then every bank the start state has is built once and its CRC compared with the table's; building the
 `.nex`, an extra bank the header does not list is refused. A bank is then built when it is needed: zeros, each copy read from
-the tape straight into it, then the table's sites. A tape is never handed over as it is: with the clash fix off, trainer or not,
+the tape straight into it and, if the table gives it a byte map, each step of the map run over its bytes in the bank, then the
+table's sites. The maps are found for each copy by walking the list from its start, which `tap_maps` (two spare bytes after the
+table's bank bits, over the nonce) keeps from the first part to the third; they are few, so this costs nothing that shows. A tape is never handed over as it is: with the clash fix off, trainer or not,
 the start state is written as a `.z80` of whole pages to `/tmp/NEXCLASH.Z80`, and `%x` is 2 as for a snapshot.
 
 Measured on the Z80 harness at 28 MHz, with no file I/O: The New Zealand Story (a 178,176-byte `.tap`, a 147,968-byte `.nex`)
@@ -204,9 +207,9 @@ Copy the three files as above with the game and `Cobra.nxc` into one folder, sel
 8,192 bytes at 0x2000, and leaves the file open after them. That part is resident code, 1,589 bytes, with 2,704 bytes used only up
 to the menu after it, then padding. After the menu, with `M_GETHANDLE`, the next 5,129 bytes are read in over what
 was only for the menu: the code every route shares, then, from 0x35A4, 1,178 bytes that read a snapshot, behind a table of five
-jumps. For a tape, three parts that follow in the file are read in their turn over the snapshot's: the first, 916 bytes, finds and
-checks the table and keys a set's further files; the second, 897 bytes, walks the tape (a set's files one after another); the
-third, 571 bytes, builds the banks and writes the clash fix off. The slot holds 1,185. A set's names are kept, after its files
+jumps. For a tape, three parts that follow in the file are read in their turn over the snapshot's: the first finds and
+checks the table, byte maps included, and keys a set's further files, 1,048 bytes; the second, 896 bytes, walks the tape (a
+set's files one after another); the third, 749 bytes, builds the banks, applies the byte maps and writes the clash fix off. The slot holds 1,185. A set's names are kept, after its files
 are found, in the patch path's buffer, and each part opens the one it needs with gh, so only one game file is open at a time. A short or mismatched file, at any
 part, gets a message and does nothing. Plus six 8K pages
 from `IDE_BANK`, paged at MMU3 to MMU5 with interrupts off and the stack in the 8K: two for the bank being built, one for

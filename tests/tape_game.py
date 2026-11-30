@@ -37,6 +37,18 @@ def data_blocks(scale: int = 1) -> list[bytes]:
             rom_block(0x82, noise(b"level b", 2500))]
 
 
+def encoded(blocks: list[bytes], maps: dict[int, tuple], map_byte) -> list[bytes]:
+    """The blocks as a tape whose loader decodes some byte by byte stores them: each block maps names, {index: steps},
+    turned by the inverse of its map, so that the map gives the block back. map_byte(steps, v) is the reader's."""
+    out = list(blocks)
+    for k, steps in maps.items():
+        back = bytearray(256)
+        for v in range(256):
+            back[map_byte(steps, v)] = v
+        out[k] = bytes(blocks[k]).translate(bytes(back))
+    return out
+
+
 def tap(blocks: list[bytes]) -> bytes:
     return b"".join(struct.pack("<H", len(d)) + d for d in blocks)
 

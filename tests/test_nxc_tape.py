@@ -353,7 +353,7 @@ class Structure(unittest.TestCase):
                         e[1] = value
             return edit
         self.refused(self.edited(opt(b"\x01\x00\x14")), "only tape targets")
-        self.refused(self.edited(opt(b"\x01\x09\x14")), "newer loader")
+        self.refused(self.edited(opt(b"\x01\x11\x14")), "newer loader")
         self.refused(self.edited(opt(b"\x01\x05\x14")), "option rules")
         self.assertEqual(nxc.apply(self.edited(opt(b"\x01\x01\x14")), game=self.tap), self.nex)
 
@@ -443,6 +443,163 @@ class Writer(unittest.TestCase):
         for b, o, d in t["sites"]:
             for i in range(len(d) - 15):
                 self.assertNotIn(d[i:i + 16], data)
+
+
+X, A, ROL = 1, 2, 3                                                        # nxc.MAP_XOR, MAP_ADD, MAP_ROTATE
+STEPS = {2: ((X, 0x5A), (A, 0x11), (X, 0x92)), 3: ((ROL, 3), (X, 0x0F))}   # made-up loader constants, for blocks 2 and 3
+
+
+def made_mapped(tzx_too: bool = True):
+    """(patch, .nex, .tap, .tzx, start .z80, start banks) for the made-up game with its code and data blocks stored as a
+    loader that decodes them byte by byte would: the start state has them decoded."""
+    plain = G.data_blocks()
+    start = G.start_banks(plain)
+    nex, extra = G.build(start, plain, nxc.ORDER)
+    blocks = G.encoded(plain, STEPS, nxc.map_byte)
+    tap, tzx, z80 = G.tap(blocks), G.tzx(blocks), G.start_z80(start)
+    with tempfile.TemporaryDirectory(dir=TMP) as d:
+        tmp = Path(d)
+        (tmp / "game.tap").write_bytes(tap)
+        (tmp / "start.z80").write_bytes(z80)
+        (tmp / "o.nex").write_bytes(nex)
+        patch, _ = nxc.make(str(tmp / "game.tap"), str(tmp / "o.nex"), dict(title="Tape Game", file="game.tap"), dict(build="t", publisher="T, 2026"),
+                            trainer_blocks=[nxc.trn1("Lives", [(2, 0x2010, 0xAB)])], start=str(tmp / "start.z80"), tape_banks=extra,
+                            tape_maps=dict(STEPS))
+    if tzx_too:
+        patch = nxc.add_target(patch, tap, tzx, nxc.KIND_TZX, dict(file="game.tzx"), tape_maps=dict(STEPS))
+    return patch, nex, tap, tzx, z80, start
+
+
+@needs
+class ByteMaps(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.patch, cls.nex, cls.tap, cls.tzx, cls.z80, cls.banks = made_mapped()
+        cls.table = table_of(cls.patch, cls.tap)
+        cls.blocks = nxc.tape_blocks(cls.tap, nxc.KIND_TAP)
+        cls.parts = nxc.parse_tape_table(cls.table, cls.blocks)
+
+    def remade(self, maps) -> bytes:
+        p = self.parts
+        return nxc.tape_table(p["header"], p["crc"], p["copies"], p["sites"], maps)
+
+    def test_steps(self) -> None:
+        self.assertEqual(nxc.map_bytes(STEPS[2], bytes((0x00, 0xFF))), bytes((((0x00 ^ 0x5A) + 0x11) & 255 ^ 0x92, ((0xFF ^ 0x5A) + 0x11) & 255 ^ 0x92)))
+        self.assertEqual(nxc.map_byte(((ROL, 3),), 0x81), 0x0C)
+        self.assertEqual(nxc.steps_text(STEPS[2]), "xor:5A,add:11,xor:92")
+        self.assertEqual(nxc.parse_steps("XOR:5a, add:11 ,xor:92"), STEPS[2])
+        self.assertEqual(nxc.parse_tape_map("1:7=rol:3"), (1 << nxc.FILE_SHIFT | 7, ((ROL, 3),)))
+        for bad in ("", "xor", "xor:100", "rol:0", "rol:8", "sub:1", ",".join(["xor:1"] * 9)):
+            with self.subTest(bad):
+                with self.assertRaises(nxc.Wrong):
+                    nxc.parse_steps(bad)
+
+    def test_both_releases_rebuild_through_one_table_with_its_maps(self) -> None:
+        self.assertEqual(nxc.apply(self.patch, game=self.tap), self.nex)
+        self.assertEqual(nxc.apply(self.patch, game=self.tzx), self.nex)
+        self.assertEqual(len([t for t, _ in nxc.blocks(self.patch)[1] if t == nxc.TAPE_TAG]), 1)
+        self.assertEqual(nxc.snapshot_of(nxc.original_with_pokes(self.patch, self.tzx, []), nxc.KIND_Z80).banks, self.banks)
+        mapped = {self.parts["copies"][c][0] for c in self.parts["maps"]}
+        self.assertEqual(mapped, {2, 3})
+        self.assertEqual({self.parts["maps"][c] for c in self.parts["maps"]}, set(STEPS.values()))
+
+    def test_the_flag_and_the_older_loader(self) -> None:
+        self.assertEqual(dict(nxc.blocks(self.patch)[1])[b"OPT1"][1], nxc.OPT_TAPE | nxc.OPT_TAPE_MAPS)
+        old = nxc.LOADER_FLAGS
+        try:
+            nxc.LOADER_FLAGS = old & ~nxc.OPT_TAPE_MAPS
+            with self.assertRaises(nxc.Wrong) as e:
+                nxc.apply(self.patch, game=self.tap)
+            self.assertIn("newer loader", str(e.exception))
+        finally:
+            nxc.LOADER_FLAGS = old
+        plain = made(tzx_too=False)[0]                          # a table without maps is as before: no flag, no list
+        self.assertEqual(dict(nxc.blocks(plain)[1])[b"OPT1"][1], nxc.OPT_TAPE)
+
+    def test_without_the_maps_the_tape_does_not_hold_the_start(self) -> None:
+        plain = G.data_blocks()
+        tap = G.tap(G.encoded(plain, STEPS, nxc.map_byte))
+        z80 = G.start_z80(G.start_banks(plain))
+        _, without = nxc.make_tape_table(tap, nxc.KIND_TAP, z80)
+        _, with_maps = nxc.make_tape_table(tap, nxc.KIND_TAP, z80, maps=STEPS)
+        _, as_plain = nxc.make_tape_table(G.tap(plain), nxc.KIND_TAP, z80)
+        self.assertGreater(without["residual"], nxc.RESIDUAL_MAX)
+        self.assertEqual(with_maps["residual"], as_plain["residual"])
+        self.assertGreater(with_maps["mapped"], 8000)
+        with self.assertRaises(nxc.Wrong):
+            nxc.make_tape_table(tap, nxc.KIND_TAP, z80, maps={40: STEPS[2]})
+
+    def test_a_writer_finds_the_maps(self) -> None:
+        found = nxc.find_tape_maps(self.tap, nxc.KIND_TAP, self.z80)
+        self.assertEqual(set(found), {2, 3})
+        for k, steps in found.items():
+            data = self.tap[self.blocks[k][0]:self.blocks[k][0] + self.blocks[k][1]]
+            self.assertEqual(nxc.map_bytes(steps, data), nxc.map_bytes(STEPS[k], data))
+        self.assertEqual(nxc.find_tape_maps(G.tap(G.data_blocks()), nxc.KIND_TAP, self.z80), {})
+
+    def test_every_rule_of_the_map_list(self) -> None:
+        maps = sorted(self.parts["maps"].items())
+        c0, s0 = maps[0]
+        last = len(self.parts["copies"])
+        table = self.remade(maps)
+        self.assertEqual(table, self.table)
+        bad = {
+            "an empty list": self.remade([]) + b"\0\0",
+            "a copy that is not there": self.remade(maps + [(last, s0)]),
+            "a copy twice": self.remade([maps[0], maps[0]] + maps[1:]),
+            "copies out of order": self.remade(maps[::-1]),
+            "no steps": self.remade([(c0, ())] + maps[1:]),
+            "nine steps": self.remade([(c0, ((X, 1),) * 9)] + maps[1:]),
+            "an op of 0": self.remade([(c0, ((0, 1),))] + maps[1:]),
+            "an op of 4": self.remade([(c0, ((4, 1),))] + maps[1:]),
+            "a rotation of 0": self.remade([(c0, ((ROL, 0),))] + maps[1:]),
+            "a rotation of 8": self.remade([(c0, ((ROL, 8),))] + maps[1:]),
+            "a byte left over": table + b"\0",
+            "cut short": table[:-1],
+            "a count alone": self.remade([]) + b"\x01",
+        }
+        for name, t in bad.items():
+            with self.subTest(name):
+                with self.assertRaises(nxc.Wrong):
+                    nxc.parse_tape_table(t, self.blocks)
+                with self.assertRaises(nxc.Wrong):
+                    nxc.apply(with_table(self.patch, self.tap, t), game=self.tap)
+        wrong = self.remade([(c0, ((X, 0x01),) + s0[1:])] + maps[1:])     # a map that is well formed but wrong: the CRC
+        with self.assertRaises(nxc.Wrong) as e:
+            nxc.apply(with_table(self.patch, self.tap, wrong), game=self.tap)
+        self.assertIn("checksum", str(e.exception))
+
+    def test_nothing_of_the_tape_or_its_start_is_in_the_patch(self) -> None:
+        plain = b"".join(G.data_blocks())
+        for data in (self.tap, plain, b"".join(self.banks.values())):
+            for i in range(0, len(data) - 32, 97):
+                run = data[i:i + 32]
+                if len(set(run)) > 4:
+                    self.assertNotIn(run, self.patch)
+
+    def test_the_command_line(self) -> None:
+        with tempfile.TemporaryDirectory(dir=TMP) as d:
+            tmp = Path(d)
+            plain = G.data_blocks()
+            nex, _ = G.build(self.banks, plain, nxc.ORDER)
+            for name, data in (("g.tap", self.tap), ("g.tzx", self.tzx), ("s.z80", self.z80), ("o.nex", nex)):
+                (tmp / name).write_bytes(data)
+            r = Writer.run_tool(self, "tape-maps", str(tmp / "g.tap"), "--start", str(tmp / "s.z80"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            args = [line.split()[1] for line in r.stdout.splitlines() if line.startswith("--tape-map")]
+            self.assertEqual(len(args), 2)
+            maps = sum((["--tape-map", a] for a in args), [])
+            r = Writer.run_tool(self, "make", str(tmp / "o.nex"), str(tmp / "g.tap"), "--start", str(tmp / "s.z80"), "--tape-bank", "20", "-o", str(tmp / "out.nxc"))
+            self.assertIn("not on the tape", r.stderr)
+            r = Writer.run_tool(self, "make", str(tmp / "o.nex"), str(tmp / "g.tap"), "--start", str(tmp / "s.z80"), "--tape-bank", "20", *maps, "-o", str(tmp / "out.nxc"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("through byte maps", r.stdout)
+            r = Writer.run_tool(self, "add-target", str(tmp / "out.nxc"), str(tmp / "g.tap"), str(tmp / "g.tzx"), *maps, "-o", str(tmp / "two.nxc"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            r = Writer.run_tool(self, str(tmp / "two.nxc"), str(tmp / "g.tzx"), "--bare", "-o", str(tmp / "x.nex"))
+            self.assertEqual((tmp / "x.nex").read_bytes(), nex)
+            r = Writer.run_tool(self, "make", str(tmp / "o.nex"), str(tmp / "s.z80"), "--tape-map", "2=xor:01", "-o", str(tmp / "y.nxc"))
+            self.assertIn("for a tape target", r.stderr)
 
 
 if __name__ == "__main__":

@@ -93,6 +93,8 @@ LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
 OPT_TAPE_SET    equ 2                       ; and for one whose targets are all sets of tape files: it reads those too
 OPT_RULES       equ 4                       ; and for one whose OPR1 a reader without it could break: it keeps to OPR1
+OPT_TAPE_MAPS   equ 8                       ; and for one whose tape table has byte maps: it reads them
+MAP_STEPS_MAX   equ 8                       ; a byte map's steps: XOR 1, ADD 2, rotate left 3
 KIND_SET        equ $80                     ; a target's kind with this bit: a set of tape files, the first of that kind
 SET_FILES_MAX   equ 8
 KIND_Z80        equ 1                       ; the containers this loader reads: .z80,
@@ -2117,7 +2119,7 @@ first_opt1:
         ld      (ram_bank),a
         ld      a,(smallbuf+1)
         ld      (opt_flags),a
-        and     ~(OPT_TAPE | OPT_TAPE_SET | OPT_RULES) & $ff
+        and     ~(OPT_TAPE | OPT_TAPE_SET | OPT_RULES | OPT_TAPE_MAPS) & $ff
         ld      hl,msg_level
         jp      nz,fail_hl
         ld      a,(smallbuf)
@@ -6436,6 +6438,8 @@ blk_index       equ scr_left + 2            ; the data block being walked
 last_ord        equ cur_n                   ; the place in .nex order of the bank before
 last_end        equ a_off                   ; and where the entry before ended
 tape_banks      equ nonce                   ; a bit for each bank the table writes, once unlocked
+tap_maps        equ nonce + 14              ; where its byte maps start; 0: it has none
+map_steps       equ smallbuf + 32           ; a copy's steps, then 0
 tzx_head        equ tmp5                    ; a TZX block's head and count
 tzx_count       equ tmp5 + 1
 tape_mode       equ tmp5 + 4                ; the start state's hardware mode
@@ -6622,7 +6626,66 @@ tape_parse:
         call    place
         jr      .site
 .checked:
-        ld      hl,(tap_len)                ; and nothing after them
+        ld      hl,0
+        ld      (tap_maps),hl
+        ld      hl,(tap_len)                ; more: byte maps
+        ld      de,(t_off)
+        or      a
+        sbc     hl,de
+        jr      z,.ended
+        ld      (tap_maps),de
+        ld      b,2
+        call    entry_get
+        ld      hl,(ebuf)                   ; at least one
+        ld      a,h
+        or      l
+        jp      z,bad_patch
+        ld      (t_count),hl
+        ld      hl,0
+        ld      (last_end),hl               ; the lowest copy the next may name
+.map:   ld      hl,(t_count)                ; each: a copy above the last one's and below the
+        ld      a,h                         ; count, 1 to 8 steps, each one there is
+        or      l
+        jr      z,.ended
+        dec     hl
+        ld      (t_count),hl
+        ld      b,3
+        call    entry_get
+        ld      hl,(ebuf)
+        ld      de,(last_end)
+        or      a
+        sbc     hl,de
+        jp      c,bad_patch
+        add     hl,de
+        ld      de,(tap_count)
+        or      a
+        sbc     hl,de
+        jp      nc,bad_patch
+        add     hl,de
+        inc     hl
+        ld      (last_end),hl
+        ld      a,(ebuf+2)
+        dec     a
+        cp      MAP_STEPS_MAX
+        jp      nc,bad_patch
+        inc     a
+        ld      c,a
+.step:  ld      b,2                         ; entry_get keeps C
+        call    entry_get
+        ld      a,(ebuf)                    ; XOR, ADD, or a rotation by 1 to 7
+        dec     a
+        cp      3
+        jp      nc,bad_patch
+        cp      2
+        jr      nz,.op
+        ld      a,(ebuf+1)
+        dec     a
+        cp      7
+        jp      nc,bad_patch
+.op:    dec     c
+        jr      nz,.step
+        jr      .map
+.ended: ld      hl,(tap_len)                ; and nothing after them
         ld      de,(t_off)
         or      a
         sbc     hl,de
@@ -7358,7 +7421,12 @@ tape_bank:
         ld      a,h
         add     a,high WORK
         ld      h,a
+        push    hl
+        push    bc
         call    read_game
+        pop     bc
+        pop     hl
+        call    copy_map
         jr      .c
 .sites: ld      a,(cur_bank)
         ld      (cur_site),a
@@ -7376,6 +7444,111 @@ tape_bank:
         inc     hl
         call    table_walk
         jp      map_iopage
+
+; The copy just read, BC bytes at HL, through its byte map if the table gives it one: the maps
+; are by rising copy number, and this one's is tap_count - t_count - 1. t_off is kept.
+copy_map:
+        ld      de,(tap_maps)
+        ld      a,d
+        or      e
+        ret     z
+        push    hl
+        push    bc
+        ld      hl,(t_off)
+        push    hl
+        ld      (t_off),de
+        ld      hl,(tap_count)
+        ld      de,(t_count)
+        scf
+        sbc     hl,de
+        push    hl                          ; the copy's number
+        call    t_seek
+        call    t_get
+        ld      c,a
+        call    t_get
+        ld      b,a                         ; the maps, at least one
+.map:   call    t_get
+        ld      e,a
+        call    t_get
+        ld      d,a
+        call    t_get                       ; its steps
+        ex      (sp),hl
+        or      a
+        sbc     hl,de                       ; Z: this copy's; carry: past it, so it has none
+        add     hl,de
+        ex      (sp),hl
+        jr      c,.none
+        jr      z,.this
+        add     a,a
+        ld      e,a
+.skip:  call    t_get
+        dec     e
+        jr      nz,.skip
+        dec     bc
+        ld      a,b
+        or      c
+        jr      nz,.map
+.none:  pop     hl
+        pop     hl
+        ld      (t_off),hl
+        pop     bc
+        pop     hl
+        ret
+.this:  add     a,a
+        ld      b,a
+        ld      de,map_steps
+.read:  call    t_get
+        ld      (de),a
+        inc     de
+        djnz    .read
+        xor     a
+        ld      (de),a
+        pop     hl
+        pop     hl
+        ld      (t_off),hl
+        pop     bc
+        pop     de
+        push    ix
+        ld      ix,map_steps
+.step:  ld      a,(ix+0)                    ; each step over all the bytes, in order
+        or      a
+        jr      z,.done
+        push    de
+        push    bc
+        ld      l,(ix+1)
+        cp      2
+        jr      z,.add
+        jr      nc,.rol
+.xor:   ld      a,(de)
+        xor     l
+        call    .put
+        jr      nz,.xor
+        jr      .next
+.add:   ld      a,(de)
+        add     a,l
+        call    .put
+        jr      nz,.add
+        jr      .next
+.rol:   ld      a,(de)
+        ld      h,l
+.r:     rlca
+        dec     h
+        jr      nz,.r
+        call    .put
+        jr      nz,.rol
+.next:  pop     bc
+        pop     de
+        inc     ix
+        inc     ix
+        jr      .step
+.done:  pop     ix
+        ret
+.put:   ld      (de),a                      ; NZ while bytes are left
+        inc     de
+        dec     bc
+        ld      a,b
+        or      c
+        ret
 
 ; Carry when the table writes bank A. Keeps BC.
 tape_has:
