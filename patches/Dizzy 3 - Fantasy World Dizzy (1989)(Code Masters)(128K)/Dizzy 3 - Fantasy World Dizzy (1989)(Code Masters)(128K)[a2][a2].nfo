@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Fantasy World Dizzy
   Publisher   Code Masters, 1989
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -24,10 +24,20 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+  Enhanced    Dizzy in Treasure Island Dizzy's Enhanced colours (Jao Paulo's
+              Spec256 conversion): red and orange with a pink face, yellow
+              gloves and blue boots, the same Dizzy in every Dizzy game; the
+              Yolkfolk, objects and rooms as the default. Source: Enhanced
+              colours: Jao Paulo (Spec256).
+
   Pace        original (+0.00% measured in JNext 1.1.104 headless, the plain
               .nex as control, input keyed to the game loop update 0xA711,
               lockstep checked at every update (equal in all 30 trials), SPACE
-              tapped in boxes and the title by the game's own input poll)
+              tapped in boxes and the title by the game's own input poll
+              (measured on 1.2; 1.3 changes colour data only, not the hook
+              code))
 
   Changes     1.0: Dean Woodyatt's Fantasy World Dizzy build moved to the 128K
               release (AY music), his plot hook at 28 MHz, whole alt ROM
@@ -39,6 +49,10 @@
               Dizzy's four, so sprites left by a game played before no longer
               show over the rooms
               1.2: the loading picture shows while the patch applies
+              1.3: Dizzy is bright white, as the original draws him (he was
+              light grey)
+              1.3: Enhanced colours, off by default: Dizzy in Treasure Island
+              Dizzy's Enhanced colours, the same Dizzy in every Dizzy game
 
   Note        The 128K release, so the AY music plays. Dean Woodyatt's Fantasy
               World Dizzy build: Dizzy is four hardware sprites, so he no
@@ -46,11 +60,14 @@
               plot hook now runs at 28 MHz. Loading screen from the tape.
               Known issues: when Dizzy stands in the animated fire, his sprite
               can be a frame out of step with the fire drawn under him (3
-              frames in 300; he stays whole). Missing: no Enhanced colour set
-              (rated easy: Dizzy's frames match Treasure Island Dizzy's
-              Spec256 colours); five immunity cheats checked only at their
-              code, as their rooms were not reached; only the dungeon and the
-              first rooms checked in testing.
+              frames in 300; he stays whole). five immunity cheats checked
+              only at their code, as their rooms were not reached; only the
+              dungeon and the first rooms checked in testing. Default: Dizzy
+              bright white, as the original draws him. Enhanced: Dizzy in
+              Treasure Island Dizzy's Enhanced colours (Jao Paulo's Spec256
+              conversion): red and orange with a pink face, yellow gloves and
+              blue boots, the same Dizzy in every Dizzy game; only Dizzy
+              changes, the Yolkfolk and the rooms stay as the game draws them.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -66,25 +83,27 @@
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
   Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
-              bleughb/nexclash, GPL-3.0-or-later)
+              bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo
+              (Spec256)
   Original    Code Masters, 1989, by its original authors. All rights to the
               game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
   Tested      Played by the owner in JNext 2026-11-05: approved. Played by the
-              owner on a ZX Spectrum Next (KS3), 2026-11-27: good.
+              owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 checked
+              by the owner in OverSpec, 2026-11-30: good.
 
-  Replay      3 recordings of the 128K release IDENTICAL on rework v128 (bot
-              walks of 12,010 / 12,007 / 12,004 frames: the dungeon, the
+  Replay      3 recordings of the 128K release IDENTICAL in both colour sets
+              (bot walks of 12,010 / 12,007 / 12,004 frames: the dungeon, the
               troll's dialogue, deaths in the fire, a game over and restart,
               the inventory, the Smuggler's Hideout): 5,983 plots pixel-
-              perfect, 5,935 erases, 12,122 ISR hide checks (104 on the hide
-              path), 100 room wipes and 96 boxes hiding Dizzy, equal to the
-              original's; the game never touches the tail and latch in the
-              printer buffer nor the alt ROM hook bytes; 4 negative controls
-              detected; clock matrix 5 hook sites x 4 incoming clocks = 20
-              cases PASS, a forced 3.5 MHz exit detected; ROM paths: every ROM
-              byte as recorded; start-up tail never read before written
+              perfect, 5,935 erases, 12,122 ISR hide checks, 100 room wipes
+              and 96 boxes hiding Dizzy, equal to the original's; 4 negative
+              controls detected; clock matrix 5 hook sites x 4 incoming clocks
+              = 20 cases PASS, a forced 3.5 MHz exit detected; ROM paths:
+              every ROM byte as recorded; Enhanced: all 39 frames read back
+              from the built patterns and palette against the carried colours,
+              9,529 pixels, 0 wrong
 
   Emulator    JNext 1.1.104 headless: loading screen, title, play reached,
               frames viewed, also with a cheat on; AY music written (550 data
@@ -107,8 +126,8 @@
               and the POKE takes the no-collision exit; dropped: Lives (asks
               the player for a value, which a patch cannot hold)
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.2 played
+              by the owner, good; 1.3 checked by the owner in OverSpec
 
   Nothing here claims a result on real hardware unless the line above says so.
 
