@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Prince of the Yolkfolk
   Publisher   Code Masters, 1991
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -24,10 +24,21 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+  Enhanced    Dizzy in Treasure Island Dizzy's Enhanced colours (Jao Paulo's
+              Spec256 conversion): red and orange with a pink face, yellow
+              gloves and blue boots, the same Dizzy in every Dizzy game; the
+              mirrored Dizzy of Double Trouble, the Yolkfolk, objects and
+              rooms as the default. Source: Enhanced colours: Jao Paulo
+              (Spec256).
+
   Pace        original (+0.00% measured in JNext 1.1.104 headless, the plain
               .nex as control, input keyed to the game loop update 0x786E,
               lockstep checked at every update (equal in all 30 trials), SPACE
-              tapped in boxes and the title by the game's own input poll)
+              tapped in boxes and the title by the game's own input poll
+              (measured on 1.2; 1.3 changes colour data only, not the hook
+              code))
 
   Changes     1.0: Dean Woodyatt's Prince of the Yolkfolk build moved to the
               128K release (AY music), his plot hook at 28 MHz, whole alt ROM
@@ -39,6 +50,12 @@
               Dizzy's four, so sprites left by a game played before no longer
               show over the rooms
               1.2: the loading picture shows while the patch applies
+              1.3: Dizzy is bright white, as the original draws him (he was
+              light grey)
+              1.3: Enhanced colours, off by default: Dizzy in Treasure Island
+              Dizzy's Enhanced colours, the same Dizzy in every Dizzy game
+              (the mirrored Dizzy of Double Trouble stays as the game draws
+              him)
 
   Note        The 128K release, so the AY music plays. Dean Woodyatt's Prince
               of the Yolkfolk build: Dizzy is four hardware sprites, so he no
@@ -47,11 +64,15 @@
               original. His plot hook now runs at 28 MHz. Loading screen from
               the tape. Known issues: where the original's eraser leaves a
               small hole in an object drawn over Dizzy, this build keeps it
-              whole (5 of 171,382 pixel checks). Missing: no Enhanced colour
-              set (rated easy); the archive's Animation speed and second
-              Infinite lives cheats (one asks for a value, the other stops the
-              game); only the start rooms and Double Trouble checked in
-              testing.
+              whole (5 of 171,382 pixel checks). the archive's Animation speed
+              and second Infinite lives cheats (one asks for a value, the
+              other stops the game); only the start rooms and Double Trouble
+              checked in testing. Default: Dizzy bright white, as the original
+              draws him. Enhanced: Dizzy in Treasure Island Dizzy's Enhanced
+              colours (Jao Paulo's Spec256 conversion): red and orange with a
+              pink face, yellow gloves and blue boots, the same Dizzy in every
+              Dizzy game; the mirrored Dizzy of Double Trouble, the Yolkfolk
+              and the rooms stay as the game draws them.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -68,28 +89,27 @@
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
   Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
-              bleughb/nexclash, GPL-3.0-or-later)
+              bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo
+              (Spec256)
   Original    Code Masters, 1991, by its original authors. All rights to the
               game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
   Tested      Played by the owner in JNext 2026-11-06: approved. Played by the
-              owner on a ZX Spectrum Next (KS3), 2026-11-27: good.
+              owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 checked
+              by the owner in OverSpec, 2026-11-30: fine.
 
-  Replay      5 recordings of the 128K release on rework v128 (bot walks: two
-              of 6,013 / 6,330 frames in Double Trouble, the mirrored Dizzy's
-              room, reached with the game's own room skip, and three of 12,008
-              / 12,015 / 12,163 frames from the start): every hook event
-              identical: 8,182 player plots (8,779 sprite pictures pixel-
-              perfect), 8,686 erases, 18,603 ISR checks, 130 room wipes and 90
-              boxes hiding Dizzy, 1,022 mirrored-Dizzy plots and 989 erases
-              equal to the original's; 3 recordings IDENTICAL; 2 differ in 5
-              of 171,382 pixel tests, where the original's eraser leaves a
-              hole or a ghost pixel in an object drawn over Dizzy (the build
-              keeps the object whole); 8 negative controls detected; clock
-              matrix 7 hook sites x 4 incoming clocks = 28 cases PASS, a
-              forced 3.5 MHz exit detected; ROM paths: every ROM byte as
-              recorded; start-up tail never read before written; R never read
+  Replay      5 recordings of the 128K release in both colour sets (two of
+              6,013 / 6,330 frames in Double Trouble, three walks of 12,008 /
+              12,015 / 12,163 frames from the start): every hook event
+              identical to the original (8,617 plots, 8,686 erases, 1,022
+              mirror plots, 989 mirror erases, 18,603 ISR checks, 90 boxes);
+              mirror1, mirror2 and walk2 IDENTICAL; walk1 / walk3: the same 5
+              of 171,382 pixel tests as 1.2 (an object drawn over Dizzy, then
+              the original's eraser leaves a hole this build does not); 8
+              negative controls detected; clock matrix 28 cases PASS;
+              Enhanced: all 39 frames read back against the carried colours,
+              9,529 pixels, 0 wrong
 
   Emulator    JNext 1.1.104 headless: loading screen, title, play reached,
               frames viewed; AY music written (700 data writes a second in
@@ -112,8 +132,8 @@
               layout: it overwrites the 128K release's AY paging routine and
               the game stops)
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.2 played
+              by the owner, good; 1.3 checked by the owner in OverSpec
 
   Nothing here claims a result on real hardware unless the line above says so.
 
