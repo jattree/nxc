@@ -11,11 +11,11 @@ derived from dzx0_standard by Einar Saukas and Urusergi (BSD-3-Clause).
 image. On real hardware it has run on Jon's NextNano (a Tang Nano 20K FPGA build of the Next) with NextZXOS v2.09, and
 nothing beyond that. It has not run on an official Next board.**
 
-The file is longer than 8K, in one piece, which NextZXOS allows. It needs nothing else on the card. It reads sets as `SET2`; a patch made with `SET1` plays with no enhanced line, and has to be made again. It reads a `SET3`, an option that needs more memory and adds banks of its own (spec, "SET3"): it asks NextZXOS for the total of ZX memory (`IDE_BANK` through `M_P3DOS`, H = 0, L = 0, the answer in E) before the menu and at ENTER, shows the line as `[N/A]` with the help `Needs a 2MB Next` when there is too little, and otherwise builds it, its added banks from zeros. It refuses a `SET3` with another set or toggle as needing a newer loader, and SPACE writes the bare `.nex` when a patch has one. That code runs from the menu's page mapped at 0x6000 (`big_call`), as the command's 8K is full; `check_screen` and `all_banks_available` moved there too, to make room. Tested on the Z80 harness (`tests/test_nexclash_ram.py`) and in JNext 1.1.104 with NextZXOS v2.09 and 26.11 card copies, where 1MB is NextZXOS's answer set to 96 by a script, as JNext's memory is a fixed 2MB. Not run on a Next.
+The file is longer than 8K, in one piece, which NextZXOS allows. It needs nothing else on the card. It reads sets as `SET2`; a patch made with `SET1` plays with no enhanced line, and has to be made again. It reads a `SET3`, an option that needs more memory and adds banks of its own (spec, "SET3"): it asks NextZXOS for the total of ZX memory (`IDE_BANK` through `M_P3DOS`, H = 0, L = 0, the answer in E) before the menu and at ENTER, shows the line as `[N/A]` with the help `Needs a 2MB Next` when there is too little, and otherwise builds it, its added banks from zeros, with any set of the other kind, toggles and trainers chosen besides, each set's CRC term from the `SET3`'s table (`big_term`), and no chunk of another set taken on a bank it adds (`big_slot`). Since 2026-11-30: a loader from before refuses a `SET3` with another set or toggle as needing a newer loader. SPACE writes the bare `.nex` when a patch has one, as this command writes no carrier. That code runs from the menu's page mapped at 0x6000 (`big_call`), as the command's 8K is full; `check_screen` and `all_banks_available` moved there too, to make room. Tested on the Z80 harness (`tests/test_nexclash_ram.py`) and in JNext 1.1.104 with NextZXOS v2.09 and 26.11 card copies, where 1MB is NextZXOS's answer set to 96 by a script, as JNext's memory is a fixed 2MB. Not run on a Next. A `SET3` with other sets, toggles and trainers: every menu combination of the 31 published patches with a `SET3`, 117 runs, 16 of them 3D Stock Car's (Backgrounds, Enhanced colours, Engines, a trainer), was byte for byte what `nxc.py` writes, on the Z80 harness with NextZXOS saying 2MB, with the games to hand; not in JNext, not on a Next.
 
 With INF1's `build_screen` (spec, "INF1"), ENTER with the main line on reads a screen the game file itself holds, 6,912 bytes at the offset given, straight to the display before anything is checked, with `Patching` on the last line and a dot for each bank made. Tested on the Z80 harness (`tests/test_nexclash_build_screen.py`); on a Next (Dean's, 2026-11-22) one tape patch showed its loading screen from ENTER and started. Not in JNext.
 
-While the menu waits for a key, the command makes the key and the keyed check that the clash fix needs (spec, "INF1", "The key during the menu"): a piece of at most 1K of the game or the patch each time round the menu's key loop, about 2 ms at 28 MHz, in a page of its own taken with the menu's, mapped at 0x8000 only while it works with the stack in the 8K, and freed when the menu ends; ENTER does what is left, and unlock then takes the state as it was left. With `build_screen=nex` the patch's own ULA loading screen (`SCR1`) is decoded to the display at ENTER, once the check has passed. Tested on the Z80 harness: the R-Type patch (577K, its `.z80` 112K) showed its loading screen with `Patching` and wrote the same `.nex` byte for byte, the key 2.9 s after an immediate ENTER and none of it after the menu. Not run in JNext or on a Next.
+While the menu waits for a key, the command makes the key and the keyed check that the clash fix needs (spec, "INF1", "The key during the menu"): a piece of at most 1K of the game or the patch each time round the menu's key loop, about 2 ms at 28 MHz, in a page of its own taken with the menu's, mapped at 0x8000 only while it works with the stack in the 8K, and freed when the menu ends; ENTER does what is left, 6K at a time into the same page (until 2026-11-30 1K, which in JNext made the rest of a 1.17 MB patch's check 13.3 s, now 6.0 s; the harness gives file calls no time, so it shows no change), and unlock then takes the state as it was left. With `build_screen=nex` the patch's own ULA loading screen (`SCR1`) is decoded to the display at ENTER, once the check has passed. Tested on the Z80 harness: the R-Type patch (577K, its `.z80` 112K) showed its loading screen with `Patching` and wrote the same `.nex` byte for byte, the key 2.9 s after an immediate ENTER and none of it after the menu. Not run in JNext or on a Next.
 
 ## Building
 
@@ -315,12 +315,14 @@ Copy the three files as above with the game and `Cobra.nxc` into one folder, sel
 ## Memory
 
 8K for the command, loaded in steps, then variables, buffers and a 154-byte stack. NextZXOS loads the file's first
-8,192 bytes at 0x2000, and leaves the file open after them. That part is resident code, 1,589 bytes, with 2,704 bytes used only up
-to the menu after it, then padding. After the menu, with `M_GETHANDLE`, the next 5,129 bytes are read in over what
-was only for the menu: the code every route shares, then, from 0x35A4, 1,178 bytes that read a snapshot, behind a table of five
+8,192 bytes at 0x2000, and leaves the file open after them. That part is resident code, 1,544 bytes, with 5,057 bytes used only up
+to the menu after it, then padding. After the menu, with `M_GETHANDLE`, the next 5,065 bytes are read in over what
+was only for the menu: the code every route shares, then, from 0x3536, 1,179 bytes that read a snapshot, behind a table of five
 jumps. For a tape, three parts that follow in the file are read in their turn over the snapshot's: the first, 916 bytes, finds and
-checks the table and keys a set's further files; the second, 897 bytes, walks the tape (a set's files one after another); the
-third, 571 bytes, builds the banks and writes the clash fix off. The slot holds 1,185. A set's names are kept, after its files
+checks the table and keys a set's further files; the second, 896 bytes, walks the tape (a set's files one after another); the
+third, 571 bytes, builds the banks and writes the clash fix off. The slot holds 1,257. Code run once that has no room
+there runs from the menu's page mapped at 0x6000 (`big_call`): the `SET3` code, `check_screen`, `all_banks_available` and
+`load_bank_index`. A set's names are kept, after its files
 are found, in the patch path's buffer, and each part opens the one it needs with gh, so only one game file is open at a time. A short or mismatched file, at any
 part, gets a message and does nothing. Plus six 8K pages
 from `IDE_BANK`, paged at MMU3 to MMU5 with interrupts off and the stack in the 8K: two for the bank being built, one for
@@ -329,7 +331,7 @@ so 48K, or 72K with one set or a tape, or 96K with two sets or a set and a tape.
 too little still says 96K. MMU6 and MMU7 are never changed, and nothing given to the OS lies above `0xC000`. A bank at a
 time goes to the card, so the `.nex` is never all in RAM.
 
-**A set is held a bank at a time, so its size makes no difference to any of that.** Its three pages hold one chunk, at most 18,432 bytes, decoded when needed. Every chunk of a chosen set is decoded and checked before any file is made, then again as its bank is written, so a damaged set is refused with nothing written, and a set adds both passes to the time: in JNext, from Enter to the finished file, Everyone's a Wally (393,728 bytes) takes 6.1 s without its 43,389-byte set and 7.9 s with it, and Sabre Wulf (164,352 bytes) 3.2 s and 4.7 s.
+**A set is held a bank at a time, so its size makes no difference to any of that.** Its three pages hold one chunk, at most 18,432 bytes, decoded when needed, read from the patch 4K at a time into the same pages, after the most it decodes to and before the 2K of bits taken so far (256 bytes at a time, into the 8K, until 2026-11-30). Since 2026-11-30 each chunk of a chosen set is decoded and checked once, as its bank is written: a damaged chunk, two sets changing one byte, or a chunk left over at the end stops the build and deletes the file it had started (the spec's "Applying a patch", step 5). Until then every chunk was decoded and checked before any file was made, then again as its bank was written, so a damaged set was refused with nothing written, and a set added both passes to the time: in JNext, from Enter to the finished file, Everyone's a Wally (393,728 bytes) took 6.1 s without its 43,389-byte set and 7.9 s with it, and Sabre Wulf (164,352 bytes) 3.2 s and 4.7 s, before that and the other changes under "Speed".
 
 Variables used only before the menu lie in the key state's memory, which is made after it, those needing no clearing below
 the stack, and those used only with the I/O page mapped in that page. In JNext on NextZXOS the stack stayed within 64 bytes
@@ -341,6 +343,43 @@ of the top in the runs measured; on the Z80 harness 30, with several dumps and w
 
 A loading screen needs no more: it goes through the 16K for a bank, a piece at a time. The largest, 92,928 bytes of noise with
 every type at once, takes 1.8 s from the screen's start to the end on a 98K build, at 28 MHz with no file I/O.
+
+## Speed
+
+Measured on the Z80 harness at 28 MHz, the speed this command sets for the whole run, with no file I/O and no wait
+states, from ENTER pressed as soon as the menu takes a key to the file closed, for 3D Stock Car Championship (a 1,167,123-byte
+patch): with Backgrounds, a `SET3` that adds 75 banks, a 1,318,144-byte `.nex`; and the base, 122,112 bytes.
+
+| | Backgrounds, before | Backgrounds, after | Base, before | Base, after |
+|---|---|---|---|---|
+| The rest of the key at ENTER: the keyed check over the whole patch | 4.7 s | 3.4 s | 4.8 s | 3.4 s |
+| Every chunk decoded and checked before the file (no longer done) | 11.2 s | | | |
+| Writing: decoding each chunk, applying it, the CRC | 27.2 s | 16.2 s | 1.4 s | 1.3 s |
+| **From ENTER to the file closed** | **43.1 s** | **19.6 s** | **6.2 s** | **4.7 s** |
+| Patch read | 3.47 MB in 10,559 calls | 2.33 MB in 1,841 calls | 1.19 MB | 1.19 MB |
+
+With every chunk still decoded twice, once before the file is made, Backgrounds takes 27.2 s with the rest of these changes.
+
+Within those, for Backgrounds, before and after: the key stream over the chunks 14.2 s and 4.6 s (each chunk once, not
+twice, at 108 T-states a byte, from 179: the bytes and the count in the other register set); applying them 7.9 s and 1.5 s (the bitmap and the chunk's bytes in
+their own pages at once, with no page change for each byte, and eight bytes copied at once for a byte of the bitmap with all
+bits set); the CRC 6.3 s and 5.3 s (119 T-states a byte, from 133); counting a chunk's bytes, a byte of the bitmap with all
+bits set at once; zeros for the added banks 0.9 s, unchanged. The keyed check takes 78 T-states a byte, from 120; it runs while
+the menu waits, a piece each time round its key loop, so only what is left of it is waited for at ENTER, all of it in the
+table, as ENTER was pressed at once. The `.nex` itself, 1.3 MB written and 1.3 MB
+read back by `.nexload`, is the same either way, and what the card's time for it is has not been measured: the harness gives
+file calls no time, and nothing here has timed a Next's card.
+
+In JNext 1.3.5, booted from a stock NextZXOS 26.11 card through the Browser, which runs NextZXOS's own file code, from ENTER
+(pressed about 1.5 s after the menu came up) to the game's first instruction, `.nexload` included, for the same patch:
+
+| | main before 2026-11-30 | the `SET3` and speed changes | and the rest of the check read 6K at a time |
+|---|---|---|---|
+| Backgrounds | 86.4 s | 46.4 s | 39.1 s |
+| Base | 18.6 s | 16.8 s | 9.3 s |
+
+For Backgrounds that last is the rest of the keyed check 6.0 s, writing the `.nex` 28.1 s and the hand-off and `.nexload`
+4.8 s; for the base 6.3 s, 2.2 s and 0.7 s.
 
 ## Tests
 
