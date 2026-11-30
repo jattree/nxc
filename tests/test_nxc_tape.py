@@ -4,6 +4,7 @@ that a patch holds none of the tape. Needs the zx0 compressor (NXC_ZX0_DIR)."""
 from __future__ import annotations
 
 import os
+import shutil
 import struct
 import subprocess
 import sys
@@ -25,13 +26,15 @@ def needs(cls):
     return unittest.skipUnless(T.ZX0_TOOL.exists(), "the zx0 compressor is missing: set NXC_ZX0_DIR")(cls)
 
 
-def made(is128: bool = True, tzx_too: bool = True, tape_banks=(20,), residual_max=None, banks=None):
-    """(patch, .nex, .tap, .tzx, start .z80, start banks) for the made-up game, the .tzx added as a second release."""
+def made(is128: bool = True, tzx_too: bool = True, tape_banks=(20,), residual_max=None, banks=None, trainers=()):
+    """(patch, .nex, .tap, .tzx, start .z80, start banks) for the made-up game, the .tzx added as a second release. Its
+    level blocks go in the extra bank tape_banks names, 20 if none; trainers: more TRN1 blocks after Lives."""
     blocks = G.data_blocks()
     start = banks or G.start_banks(blocks, is128)
-    nex, extra = G.build(start, blocks, nxc.ORDER)
+    at = tape_banks[0] if tape_banks else 20
+    nex, extra = G.build(start, blocks, nxc.ORDER, at)
     if not is128 or not tape_banks:
-        nex = without_bank(nex, 20)
+        nex = without_bank(nex, at)
     tap, tzx, z80 = G.tap(blocks), G.tzx(blocks), G.start_z80(start)
     with tempfile.TemporaryDirectory(dir=TMP) as d:
         tmp = Path(d)
@@ -39,33 +42,22 @@ def made(is128: bool = True, tzx_too: bool = True, tape_banks=(20,), residual_ma
         (tmp / "start.z80").write_bytes(z80)
         (tmp / "o.nex").write_bytes(nex)
         patch, _ = nxc.make(str(tmp / "game.tap"), str(tmp / "o.nex"), dict(title="Tape Game", file="game.tap"), dict(build="t", publisher="T, 2026"),
-                            trainer_blocks=[nxc.trn1("Lives", [(2, 0x2010, 0xAB)])], start=str(tmp / "start.z80"),
+                            trainer_blocks=[nxc.trn1("Lives", [(2, 0x2010, 0xAB)])] + list(trainers), start=str(tmp / "start.z80"),
                             tape_banks=list(tape_banks) if is128 else [], residual_max=residual_max)
     if tzx_too:
         patch = nxc.add_target(patch, tap, tzx, nxc.KIND_TZX, dict(file="game.tzx"))
     return patch, nex, tap, tzx, z80, start
 
 
-def plain_tail(out: bytes):
-    """(address, the tail's bytes) of a plain .nex's start-up tail, from its stub: LD DE,at / LD BC,n before LDIR."""
-    stub = nxc.nex_banks(out)[out[139]]
-    i = stub.index(b"\xED\xB0\x32")
-    assert stub[i - 6] == 0x11 and stub[i - 3] == 0x01
-    at, n = int.from_bytes(stub[i - 5:i - 3], "little"), int.from_bytes(stub[i - 2:i], "little")
-    return at, stub[-n:]
-
-
 def plain_banks(out: bytes, banks) -> dict:
-    """A plain .nex's banks of those in banks, with its tail's bytes put back to banks' own: so equal to banks for a .nex
-    that holds them and a tail where it says."""
+    """A plain .nex's banks of those in banks, after checking its stub's bank: the stub, then the start header at
+    PLAIN_STUB_HEAD, and zeros."""
     nb = nxc.nex_banks(out)
-    at, tail = plain_tail(out)
-    got = {b: bytearray(nb[b]) for b in banks}
-    tb = 5 if at < 0x8000 else 2
-    o = at & 0x3FFF
-    assert bytes(got[tb][o:o + len(tail)]) == tail, "the tail is not where the stub copies it"
-    got[tb][o:o + len(tail)] = banks[tb][o:o + len(tail)]
-    return {b: bytes(v) for b, v in got.items()}
+    stub = nb[out[139]]
+    head = stub[nxc.PLAIN_STUB_HEAD:nxc.PLAIN_STUB_HEAD + 55]
+    assert stub == nxc.PLAIN_STUB + bytes(nxc.PLAIN_STUB_HEAD - len(nxc.PLAIN_STUB)) + head + bytes(16384 - nxc.PLAIN_STUB_HEAD - 55)
+    assert out[12:16] == b"\xfe\xdf\x00\xc0" and out[:8] == b"NextV1.2"
+    return {b: nb[b] for b in banks}
 
 
 def without_bank(nex: bytes, bank: int) -> bytes:
@@ -174,12 +166,79 @@ class Rebuild(unittest.TestCase):
             self.assertEqual(nxc.original_with_pokes(self.patch, tape, []), want)
         self.assertEqual(plain_banks(want, self.banks), self.banks)
         self.assertEqual(nxc.nex_banks(want)[20], extra)
-        st = nxc.start_state(nxc.start_header(self.z80))
-        self.assertEqual((st["pc"], st["is128"], st["p7ffd"]), (0x6000, True, 0x13))
+        stub = nxc.nex_banks(want)[nxc.PLAIN_STUB_BANK]
+        self.assertEqual(stub[nxc.PLAIN_STUB_HEAD:nxc.PLAIN_STUB_HEAD + 55], nxc.start_header(self.z80))   # the registers: the table's
         self.assertEqual(sorted(nxc.nex_banks(want)), [0, 1, 2, 3, 4, 5, 6, 7, nxc.PLAIN_STUB_BANK, 20])
         poked = nxc.original_with_pokes(self.patch, self.tzx, [1])
         self.assertEqual(nxc.nex_banks(poked)[2][0x2010], 0xAB)
         self.assertEqual(len(poked), len(want))
+
+    def test_without_a_bank_above_7_the_fix_off_is_the_z80_as_before(self) -> None:
+        patch, nex, tap, tzx, z80, banks = made(tape_banks=())
+        head = nxc.start_header(z80)
+        for chosen, poke in (([], None), ([1], (2, 0x2010, 0xAB))):
+            want = bytearray(head)                               # the .z80 the format has always said: whole pages 3 to 10
+            for b in range(8):
+                page = bytearray(banks[b])
+                if poke and poke[0] == b:
+                    page[poke[1]] = poke[2]
+                want += b"\xff\xff" + bytes((3 + b,)) + page
+            for tape in (tap, tzx):
+                self.assertEqual(nxc.original_with_pokes(patch, tape, chosen), bytes(want))
+        self.assertEqual(nxc.original_with_pokes(patch, tap, []), nxc.start_snapshot(head, banks))
+
+    def test_a_trainer_poke_in_an_extra_bank(self) -> None:
+        patch, nex, tap, tzx, z80, banks = made(tzx_too=False, trainers=[nxc.trn1("Level", [(20, 0x3F05, 0x42), (2, 0x2011, 0x07)])])
+        extra = nxc.game_snapshot(nxc.check_key(patch, tap), tap).banks[20]
+        plain = nxc.nex_banks(nxc.original_with_pokes(patch, tap, []))
+        out = nxc.nex_banks(nxc.original_with_pokes(patch, tap, ["Level"]))
+        self.assertEqual(plain[20], extra)
+        self.assertEqual((out[20][0x3F05], out[2][0x2011]), (0x42, 0x07))
+        self.assertEqual(sum(a != b for k in plain for a, b in zip(plain[k], out[k])), 2)
+        self.assertEqual(nxc.apply(patch, game=tap, chosen=["Level"])[512 + 16384 + 0x2011], 0x07)   # and with the fix on
+
+    def test_the_memory_check(self) -> None:
+        patch, nex, tap, tzx, z80, banks = made(tzx_too=False, tape_banks=(60,))
+        self.assertEqual(dict(nxc.blocks(patch)[1])[b"OPT1"][2], 60)
+        out = nxc.original_with_pokes(patch, tap, [], ram_top=nxc.NEXT_2MB)
+        self.assertEqual(sorted(nxc.nex_banks(out)), [0, 1, 2, 3, 4, 5, 6, 7, nxc.PLAIN_STUB_BANK, 60])
+        self.assertEqual(out[8], 1)                                               # a bank above a 1MB Next's
+        self.assertEqual(nxc.original_with_pokes(patch, tap, []), out)
+        with self.assertRaises(nxc.Wrong) as e:
+            nxc.original_with_pokes(patch, tap, [], ram_top=nxc.NEXT_1MB)
+        self.assertIn("2MB", str(e.exception))
+        def less(bl, st):                                                         # OPT1 saying less than the table makes
+            for b in bl:
+                if b[0] == b"OPT1":
+                    b[1] = b[1][:2] + b"\x0f"
+        with self.assertRaises(nxc.Wrong) as e:
+            nxc.original_with_pokes(T.rekey(patch, tap, less), tap, [])
+        self.assertIn("less memory", str(e.exception))
+
+    def test_the_stub_is_the_firmware_s(self) -> None:
+        self.assertEqual(nxc.PLAIN_STUB, (ROOT / "firmware" / "plain_stub.bin").read_bytes())
+        if shutil.which("sjasmplus") is None:
+            self.skipTest("sjasmplus is not installed")
+        with tempfile.TemporaryDirectory(dir=TMP) as d:
+            r = subprocess.run(["sjasmplus", "--nologo", str(ROOT / "firmware" / "plain_stub.asm")], cwd=d, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertEqual((Path(d) / "plain_stub.bin").read_bytes(), nxc.PLAIN_STUB)
+            self.assertIn("tail: %d" % nxc.PLAIN_TAIL_LEN, r.stdout + r.stderr)
+
+    def test_the_tail_s_place(self) -> None:
+        head = bytearray(nxc.start_header(self.z80))
+        five = bytearray(16384)
+        self.assertEqual(nxc.plain_tail_at(head, five), 0x5B00)
+        five[0x1B00 + nxc.PLAIN_TAIL_LEN - 1] = 1                                  # taken: below the start's SP
+        head[8:10] = struct.pack("<H", 0xBF00)
+        self.assertEqual(nxc.plain_tail_at(head, five), 0xBF00 - nxc.PLAIN_TAIL_LEN - nxc.PLAIN_TAIL_GAP)
+        five[0x1B00 + nxc.PLAIN_TAIL_LEN] = 1; five[0x1B00 + nxc.PLAIN_TAIL_LEN - 1] = 0
+        self.assertEqual(nxc.plain_tail_at(head, five), 0x5B00)                   # only its own bytes count
+        five[0x1B00] = 1
+        for sp in (0xFFF6, 0x5B10, 0x0000):                                       # past 0xBFFF, or below 0x5B00
+            head[8:10] = struct.pack("<H", sp)
+            with self.assertRaises(nxc.Wrong):
+                nxc.plain_tail_at(head, five)
 
     def test_a_trainer_on_the_build(self) -> None:
         out = nxc.apply(self.patch, game=self.tap, chosen=[1])
@@ -291,12 +350,16 @@ class TableRules(unittest.TestCase):
 
     def test_an_extra_bank_the_nex_does_not_list(self) -> None:
         k = self.parts["copies"][0][0]
-        patch = with_table(self.patch, self.tap, self.remade(copies=self.parts["copies"] + [(k, 0, 1, 30, 0)]))
+        patch = with_table(self.patch, self.tap, self.remade(copies=sorted(self.parts["copies"] + [(k, 0, 1, 15, 0)], key=lambda c: (nxc.ORDER.index(c[3]), c[4]))))
         with self.assertRaises(nxc.Wrong):
             nxc.apply(patch, game=self.tap)
         old, new = nxc.nex_banks(nxc.original_with_pokes(self.patch, self.tap, [])), nxc.nex_banks(nxc.original_with_pokes(patch, self.tap, []))
         self.assertEqual({b: new[b] for b in old}, old)                     # the plain .nex has every bank the table makes
-        self.assertEqual(sorted(set(new) - set(old)), [30])
+        self.assertEqual(sorted(set(new) - set(old)), [15])
+        above = with_table(self.patch, self.tap, self.remade(copies=self.parts["copies"] + [(k, 0, 1, 30, 0)]))
+        with self.assertRaises(nxc.Wrong) as e:                             # above OPT1's highest bank: the memory check
+            nxc.original_with_pokes(above, self.tap, [])
+        self.assertIn("less memory", str(e.exception))
 
     def test_a_copy_and_a_site_may_overlap_and_the_site_wins(self) -> None:
         k, src, n, b, o = self.parts["copies"][0]

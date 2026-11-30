@@ -58,6 +58,12 @@ class TapeLoader(T.Base):
         self.assertEqual(m.clean(), [])
         self.assertEqual(bytes(m.written[name]), want)
 
+    def fixed_off(self, m, failed, message, want) -> None:
+        """The clash fix off as tools/nxc.py writes it: the plain .nex when the table makes a bank above 7, else the .z80."""
+        plain = want[:8] == b"NextV1.2"
+        self.made_it(m, failed, message, NEX if plain else Z80, want)
+        self.assertEqual(sorted(m.written), [NEX if plain else Z80])
+
     def test_the_nex_from_the_tap_and_from_the_tzx(self) -> None:
         for files in ({"game.tap": self.tap}, {"game.tzx": self.tzx}, {"game.tap": b"x" * 9, "game.tzx": self.tzx}):
             with self.subTest(files=sorted(files)):
@@ -73,8 +79,28 @@ class TapeLoader(T.Base):
             for files, tape in (({"game.tap": self.tap}, self.tap), ({"game.tzx": self.tzx}, self.tzx)):
                 with self.subTest(keys=keys, tape=sorted(files)):
                     m, failed, message = self.go(files=files, keys=keys)
-                    self.made_it(m, failed, message, Z80, nxc.original_with_pokes(self.patch, tape, chosen))
-                    self.assertNotIn(NEX, m.written)
+                    want = nxc.original_with_pokes(self.patch, tape, chosen)
+                    self.assertEqual(want[:8], b"NextV1.2")                  # bank 20: the plain .nex
+                    self.fixed_off(m, failed, message, want)
+
+    def test_the_clash_fix_off_without_a_bank_above_7_is_the_z80(self) -> None:
+        patch, nex, tap, tzx, z80, banks = P.made(tzx_too=False, tape_banks=())
+        for keys, chosen in ((["2", "enter"], []), (["1", "2", "enter"], [1])):
+            with self.subTest(keys=keys):
+                m, failed, message = self.go(patch, {"game.tap": tap}, keys=keys)
+                want = nxc.original_with_pokes(patch, tap, chosen)
+                self.assertEqual(want[:55], nxc.start_header(z80))
+                self.fixed_off(m, failed, message, want)
+
+    def test_the_plain_nex_with_a_poke_in_an_extra_bank_and_its_memory(self) -> None:
+        patch, nex, tap, tzx, z80, banks = P.made(tzx_too=False, tape_banks=(60,), trainers=[nxc.trn1("Level", [(60, 0x3F05, 0x42)])])
+        m, failed, message = self.go(patch, {"game.tap": tap}, keys=["2", "3", "enter"])
+        self.fixed_off(m, failed, message, nxc.original_with_pokes(patch, tap, ["Level"]))
+        self.assertEqual(nxc.nex_banks(bytes(m.written[NEX]))[60][0x3F05], 0x42)
+        m, failed, message = self.go(patch, {"game.tap": tap}, keys=["3", "enter"], total_pages=122)   # banks 0 to 60: 122 8K pages
+        self.fixed_off(m, failed, message, nxc.original_with_pokes(patch, tap, []))
+        m, failed, message = self.go(patch, {"game.tap": tap}, keys=["3", "enter"], total_pages=120)
+        self.assert_refused(m, failed, message, "Needs more RAM")
 
     def test_a_48k_game(self) -> None:
         patch, nex, tap, tzx, z80, banks = P.made(is128=False)
@@ -138,8 +164,10 @@ class TapeLoader(T.Base):
                     self.assert_refused(m, failed, message, DAMAGED)
         m, failed, message = self.go(listed)
         self.assert_refused(m, failed, message, DAMAGED)
-        m, failed, message = self.go(listed, keys=["2", "enter"])
-        self.made_it(m, failed, message, Z80, nxc.original_with_pokes(listed, self.tap, []))
+        m, failed, message = self.go(listed, keys=["2", "enter"])      # with the fix off, a bank above OPT1's: damage too
+        self.assert_refused(m, failed, message, DAMAGED)
+        with self.assertRaises(nxc.Wrong):
+            nxc.original_with_pokes(listed, self.tap, [])
 
     def test_the_structure_before_the_menu(self) -> None:
         s = P.Structure("test_the_clear_head")
@@ -192,12 +220,14 @@ class TapeLoader(T.Base):
         menu_at = self.symbols["FILE_MENU_AT"]         # the menu's part, then the menu .nex's writer, follow the tape parts
         writer_end = self.symbols["FILE_STUB1_AT"]     # then the two stubs, each with its tag
         stub_end = self.symbols["FILE_STUB2_AT"]
+        pstub_end = self.symbols["FILE_PSTUB_AT"] + self.symbols["PSTUB_LEN"] + 4   # the plain .nex's stub, before the known-dumps part
         for name, binary, key_sets in (("no tape parts", self.binary[:one], None), ("the first cut short", self.binary[:two - 1], None),
                                        ("the first mixed", self.binary[:two - 4] + b"XXXX" + self.binary[two:], None),
                                        ("the third mixed", self.binary[:menu_at - 4] + b"XXXX" + self.binary[menu_at:], None),
                                        ("the writer cut short", self.binary[:writer_end - 1], (["space"],)),
                                        ("the writer mixed", self.binary[:writer_end - 4] + b"XXXX" + self.binary[writer_end:], (["space"],)),
-                                       ("its stub mixed", self.binary[:stub_end - 4] + b"XXXX" + self.binary[stub_end:], (["space"],))):
+                                       ("its stub mixed", self.binary[:stub_end - 4] + b"XXXX" + self.binary[stub_end:], (["space"],)),
+                                       ("the plain stub mixed", self.binary[:pstub_end - 4] + b"XXXX" + self.binary[pstub_end:], (["2", "enter"],))):
             for keys in key_sets or (["enter"], ["2", "enter"]):
                 with self.subTest(name, keys=keys):
                     m = self.machine({"patch.nxc": self.patch, "game.tap": self.tap}, keys=keys, binary=binary)
@@ -213,7 +243,7 @@ class TapeLoader(T.Base):
                 m, failed, message = self.go(patch, files)
                 self.made_it(m, failed, message, NEX, nex)
                 m, failed, message = self.go(patch, files, keys=["1", "2", "enter"])
-                self.made_it(m, failed, message, Z80, nxc.original_with_pokes(patch, tape, [1]))
+                self.fixed_off(m, failed, message, nxc.original_with_pokes(patch, tape, [1]))
 
     def test_every_damaged_map_list_is_refused(self) -> None:
         r = P.ByteMaps

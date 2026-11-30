@@ -38,6 +38,11 @@ INPUTS = ROOT / "build" / "inputs"
 ZX0_TOOL = Path(os.environ["NXC_ZX0_DIR"]) / "zx0"
 NEX = "$/tmp/nexclash.nex"
 Z80 = "$/tmp/nexclash.z80"
+
+
+def fix_off_name(want: bytes) -> str:
+    """Where the clash fix off goes: the plain .nex (a tape whose table makes a bank above 7), or the .z80."""
+    return NEX if want[:8] == b"NextV1.2" else Z80
 PHASES = ["zx0_decode"]
 
 

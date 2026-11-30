@@ -371,92 +371,52 @@ def start_snapshot(header, banks, pokes=()):
         out += b'\xff\xff' + bytes((page,)) + data
     return bytes(out)
 
-# The plain .nex: the clash fix off for a tape target whose TAP1 makes banks above 7. The start state's
-# banks and the extra banks as TAP1 makes them, and a start-up stub of this tool's own in a spare bank, which sets the Next
-# up as the original machine and copies a tail into the start state's memory that pages the ROM and the bank at C000 in and
-# restores every register. As nexclash's z80tonex.py does for a .z80; nothing of a game is in it.
-PLAIN_STUB_BANK = 10; PLAIN_STUB_ORG = 0xC000; PLAIN_STUB_SP = 0xDFFE; PLAIN_TAIL_GAP = 16
+# The plain .nex: the clash fix off for a tape target whose TAP1 makes banks above 7. The start state's banks and the
+# extra banks as TAP1 makes them, and in a spare bank a start-up stub, firmware/plain_stub.asm, the same for every game,
+# with the start state's .z80 header after it. The stub sets the Next up as the original machine and builds a tail in the
+# start state's memory that pages the ROM and the start's bank in, restores every register and jumps to its PC. As
+# nexclash's z80tonex.py does for a .z80; nothing of a game is in it.
+PLAIN_STUB = bytes.fromhex(
+    'f331fedfed9107003e06cd4ec1e6efed9206afd3e33e05cd4ec1e6fbed9205ed911500013b12afed79ed91c0003a22c2fe03201c2127c216'
+    '0001fdffed5106bf7eed792314cb6228f03a26c206ffed7921005b06587eb720082310f911005b18082a08c21198ff19ebd5216dc1015800'
+    'edb0dde1dde5e111360019dd7501dd74023a23c24fe6100f0f473a22c2fe032803013004dd7037dd71393e08cd4ec1e6305f3a1dc20f0fe6'
+    '01b35f3a22c2fe031693200816a3cb692002cbfbdd733bdd723d3a0cc2feff20023e015f0fe607dd773f3a0ac2dd77413a1dc2e6035f1600'
+    '2157c1197edd771ddde5e101420009eb3a0bc2e67f4f3a0cc2feff20023e010fe680b14f215bc10612c57e23e52100c2856f7e1213e1c110'
+    'f079d604e67f4779e680b01312133a01c212133a00c2122a08c2dd7530dd74313a1bc2b728023efbdd77322a20c2dd7534dd7435dde9013b'
+    '24ed7904ed78c946565e5e0f10111213141615191a171802030d0e0405310000f101fd1fed79f1067fed79f1ed9208f1ed9203f1d3fef1ed'
+    '47ed56c1d1e1d9f108dde1fde1c1d1e1f1ed4ff131000000c300000000000000000000000000000000000000000000000000000000000000'
+    '0000000000')
+PLAIN_STUB_BANK = 10; PLAIN_STUB_ORG = 0xC000; PLAIN_STUB_SP = 0xDFFE; PLAIN_STUB_HEAD = 0x200
+PLAIN_TAIL_LEN = 88; PLAIN_TAIL_GAP = 16   # the tail's length, and its gap below the start's SP when 0x5B00 is taken
 PLAIN_NEX_ORDER = [5, 2, 0, 1, 3, 4, 6, 7] + list(range(8, 112))
 
-def _w16(v): return bytes((v & 255, v >> 8 & 255))
-def _nextreg(r, v): return bytes((0xED, 0x91, r, v & 255))
-def _nextreg_a(r): return bytes((0xED, 0x92, r))
-def _read_nextreg(r): return b'\x01' + _w16(0x243B) + bytes((0x3E, r)) + b'\xED\x79\x04\xED\x78'
-def _out(port, v): return b'\x01' + _w16(port) + bytes((0x3E, v & 255)) + b'\xED\x79'
-
-def start_state(header):
-    """A TAP1 start header's fields: {a, f, bc, de, hl, bc_, de_, hl_, a_, f_, ix, iy, sp, pc, i, r, iff1, im, issue2,
-    border, is128, p7ffd, ay_last, ay}."""
-    h = header; u = lambda k: h[k] | h[k + 1] << 8
-    b12 = 1 if h[12] == 255 else h[12]
-    return dict(a=h[0], f=h[1], bc=u(2), hl=u(4), sp=u(8), i=h[10], r=(h[11] & 0x7F) | (b12 & 1) << 7, border=b12 >> 1 & 7,
-                de=u(13), bc_=u(15), de_=u(17), hl_=u(19), a_=h[21], f_=h[22], iy=u(23), ix=u(25), iff1=1 if h[27] else 0,
-                im=h[29] & 3, issue2=h[29] >> 2 & 1, pc=u(32), is128=h[34] == 3, p7ffd=h[35], ay_last=h[38], ay=list(h[39:55]))
-
-def plain_tail(st, org):
-    """(the tail's bytes, the offset of its NextReg 8 value): paging, the machine's timing, border, I, IM, then every
-    register from a block after it, and JP to the start's PC."""
-    c = bytearray()
-    if st['is128']: v7, v1 = st['p7ffd'], 0x04 if st['p7ffd'] & 0x10 else 0x00
-    else: v7, v1 = 0x30, 0x04
-    c += _out(0x1FFD, v1) + _out(0x7FFD, v7)
-    c += b'\xED\x91\x08'; p3 = len(c); c += b'\x00'
-    c += _nextreg(0x03, 0x80 | (0x02 if st['is128'] else 0x01) << 4 | 0x03)
-    c += bytes((0x3E, st['border'], 0xD3, 0xFE, 0x3E, st['i'], 0xED, 0x47)) + {0: b'\xED\x46', 1: b'\xED\x56', 2: b'\xED\x5E'}[st['im']]
-    c += b'\x31\x00\x00'; fix = len(c) - 2
-    c += b'\xC1\xD1\xE1\xD9\xF1\x08\xDD\xE1\xFD\xE1\xC1\xD1\xE1'
-    fetches = 4 if st['iff1'] else 3
-    c += bytes((0x3E, ((st['r'] - fetches) & 0x7F) | (st['r'] & 0x80), 0xED, 0x4F, 0xF1)) + b'\x31' + _w16(st['sp'])
-    if st['iff1']: c += b'\xFB'
-    c += b'\xC3' + _w16(st['pc'])
-    c[fix:fix + 2] = _w16(org + len(c))
-    c += _w16(st['bc_']) + _w16(st['de_']) + _w16(st['hl_']) + bytes((st['f_'], st['a_'])) + _w16(st['ix']) + _w16(st['iy'])
-    c += _w16(st['bc']) + _w16(st['de']) + _w16(st['hl']) + bytes((st['f'], st['a']))
-    return bytes(c), p3
-
-def plain_tail_at(st, banks, length):
-    """Where the tail goes: 0x5B00 if the start's bytes there are all zero, else PLAIN_TAIL_GAP bytes below the start's SP
-    if that lies from 0x5B00 and ends below 0xC000, else Wrong. Its bytes stay in memory once the game runs."""
-    if all(b == 0 for b in banks[5][0x1B00:0x1B00 + length]): return 0x5B00
-    at = st['sp'] - length - PLAIN_TAIL_GAP
-    if at >= 0x5B00 and at + length <= 0xC000: return at
+def plain_tail_at(header, bank5):
+    """Where the stub builds its tail, from the start's header and bank 5 as the game starts: 0x5B00 if the
+    PLAIN_TAIL_LEN bytes there are all zero, else PLAIN_TAIL_GAP bytes below the start's SP. Wrong if that is below
+    0x5B00 or the tail would pass 0xBFFF, where the start's own bank 0xC000 takes the stub's away."""
+    if not any(bank5[0x1B00:0x1B00 + PLAIN_TAIL_LEN]): return 0x5B00
+    at = (header[8] | header[9] << 8) - PLAIN_TAIL_LEN - PLAIN_TAIL_GAP
+    if 0x5B00 <= at and at + PLAIN_TAIL_LEN <= 0xC000: return at
     raise Wrong('the start state has no place for the plain .nex\'s start-up tail: neither 0x5B00 nor below its SP')
 
-def plain_stub(st, tail, at, p3):
-    """The stub, at PLAIN_STUB_ORG in PLAIN_STUB_BANK: DI, its own stack, 3.5MHz, DivMMC automatic paging off and its
-    memory out, 50Hz, sprites, Layer 2 and hardware IM2 off, the AY's registers (128K), NextReg 8's value worked out, the
-    tail copied into place with that value, and JP to it."""
-    c = bytearray(b'\xF3\x31' + _w16(PLAIN_STUB_SP)) + _nextreg(0x07, 0)
-    c += _read_nextreg(0x06) + b'\xE6\xEF' + _nextreg_a(0x06) + b'\xAF\xD3\xE3'
-    c += _read_nextreg(0x05) + b'\xE6\xFB' + _nextreg_a(0x05)
-    c += _nextreg(0x15, 0) + _out(0x123B, 0) + _nextreg(0xC0, 0)
-    if st['is128']:
-        for r, v in enumerate(st['ay']): c += _out(0xFFFD, r) + _out(0xBFFD, v)
-        c += _out(0xFFFD, st['ay_last'])
-    extra = st['issue2'] | (0x80 if st['is128'] and not st['p7ffd'] & 0x20 else 0)
-    c += _read_nextreg(0x08) + b'\xE6\x30' + bytes((0xF6, extra))
-    fix = len(c) + 1
-    c += b'\x21\x00\x00\x11' + _w16(at) + b'\x01' + _w16(len(tail)) + b'\xED\xB0\x32' + _w16(at + p3) + b'\xC3' + _w16(at)
-    c[fix:fix + 2] = _w16(PLAIN_STUB_ORG + len(c))
-    return bytes(c + tail)
-
-def plain_nex(header, banks, pokes=()):
-    """The plain .nex for a tape start: header, the start's machine banks (with the POKEs in place, each in one of them) and
-    every other bank of banks (the extra banks, as TAP1 makes them), and the stub in PLAIN_STUB_BANK, or the lowest bank
-    from 8 that banks does not use if that one is taken. Wrong if the tail has no place."""
-    st = start_state(header); machine = machine_banks(st['is128'])
+def plain_nex(header, banks, pokes=(), top=NEXT_2MB):
+    """The plain .nex for a tape start: header, the start's machine banks and every other bank of banks (the extra banks,
+    as TAP1 makes them), with the POKEs in place, each in one of them, and the stub's bank: PLAIN_STUB_BANK, or the lowest
+    bank from 8 that banks does not use if that one is taken. top: the highest bank it may list, OPT1 byte 2. Wrong if
+    the tail has no place, or the stub no bank up to top."""
     for b, o, v in pokes:
-        if b not in machine: raise Wrong('a trainer POKE is in a bank the game does not have')
+        if b not in banks: raise Wrong('a trainer POKE is in a bank the game does not have')
+    if max(banks) > top: raise Wrong('the options block says less memory than the tape table makes')
     out = {b: bytearray(banks[b]) for b in banks}
     for b, o, v in pokes: out[b][o] = v
-    stub_bank = PLAIN_STUB_BANK if PLAIN_STUB_BANK not in out else next(b for b in range(8, 112) if b not in out)
-    tail, p3 = plain_tail(st, 0)
-    at = plain_tail_at(st, out, len(tail))
-    tail, p3 = plain_tail(st, at)
-    out[stub_bank] = plain_stub(st, tail, at, p3)
+    stub_bank = PLAIN_STUB_BANK if PLAIN_STUB_BANK not in out else next((b for b in range(8, 112) if b not in out), 112)
+    if stub_bank > top: raise Wrong('the plain .nex has no spare bank for its start-up stub within the patch\'s memory')
+    plain_tail_at(header, out[5])
+    out[stub_bank] = PLAIN_STUB + bytes(PLAIN_STUB_HEAD - len(PLAIN_STUB)) + bytes(header)
+    border = 1 if header[12] == 255 else header[12]
     head = bytearray(512); head[0:8] = b'NextV1.2'
-    head[8] = 1 if max(out) > 47 else 0; head[9] = len(out); head[11] = st['border']
-    head[12:14] = _w16(PLAIN_STUB_SP); head[14:16] = _w16(PLAIN_STUB_ORG)
+    head[8] = 1 if max(out) > NEXT_1MB else 0; head[9] = len(out); head[11] = border >> 1 & 7
+    head[12:14] = struct.pack('<H', PLAIN_STUB_SP); head[14:16] = struct.pack('<H', PLAIN_STUB_ORG)
     for b in out: head[18 + b] = 1
     head[135:138] = bytes((3, 0, 0)); head[139] = stub_bank
     body = bytearray(head)
@@ -890,7 +850,7 @@ def import_pok(f, game_path, pok_text, publisher=None, skipped=None, only=None, 
         out.append([t, body])
     return seal(f[:CHECK_AT], out, st)
 
-def original_with_pokes(f, game, chosen, path=None, checked=False):
+def original_with_pokes(f, game, chosen, path=None, checked=False, ram_top=None):
     """The player's game with the chosen trainers applied; what the loader writes with the clash fix off. With no trainer it
     is the game file itself, unchecked, as the format says, if it has a target's length: a file of no target's length is
     refused as a loader refuses it (with REJ1's message for a dump known not to work), never handed back. With checked,
@@ -898,14 +858,18 @@ def original_with_pokes(f, game, chosen, path=None, checked=False):
     trainer, the game must unlock the patch, and a .z80 becomes version 2 or 3 with its pages stored whole, under its own
     header (a version 1 file becomes version 2, 48K; pages other than the RAM banks are not kept), and a .sna keeps its
     layout. A tape, trainer or not, must unlock the patch, and becomes the start state's .z80, as its TAP1 has it, or,
-    when the table makes banks above 7, the plain .nex of its start and those banks."""
+    when the table makes banks above 7, the plain .nex of its start and those banks. ram_top: as apply's, for the
+    plain .nex: one listing a bank above it is refused."""
     ts = targets(f)
     if (not chosen and not checked and not isinstance(game, FileSet) and any(matches(t, game) for t in ts)
             and not any(is_tape(t) and matches(t, game) for t in ts)): return game
     opened = check_key(f, game); kind = opened.target['kind'] & ~KIND_SET
     if kind in TAPE_KINDS:
         snap = game_snapshot(opened, game)
-        if any(b > 7 for b in snap.banks): return plain_nex(snap.header, snap.banks, chosen_pokes(f, chosen))
+        if any(b > 7 for b in snap.banks):
+            out = plain_nex(snap.header, snap.banks, chosen_pokes(f, chosen), dict(opened[1])[b'OPT1'][2])
+            if ram_top is not None and max(b for b in range(112) if out[18 + b]) > ram_top: raise Wrong('this patch needs a 2MB Next')
+            return out
         return start_snapshot(snap.header, snap.banks, chosen_pokes(f, chosen))
     if not chosen: return game
     snap = snapshot_of(game, kind)
@@ -1248,8 +1212,6 @@ def make(z80, nex, target, info, nonce=None, level=None, rom=0, proof=None, colo
         bl.append([b'SCR1', struct.pack('<BH', index, len(plain)) + (st.block(b'SCR1', index)(zx0(plain)) if plain else b'')])
     wanted, flags = options_for([game_kind | (KIND_SET if isinstance(game, FileSet) else 0)], bool(screen))
     if tape is not None and made_tape['maps']: flags |= OPT_TAPE_MAPS
-    if tape is not None and tape_banks:
-        plain_nex(start_header(first), {**snapshot_of(first, KIND_Z80).banks, **{b: want[b] for b in tape_banks}})   # the clash fix off's: Wrong if it cannot be made
     if level is not None: wanted = level
     least = lowest_memory(out)
     if highest_bank is None: highest_bank = least
@@ -1257,6 +1219,7 @@ def make(z80, nex, target, info, nonce=None, level=None, rom=0, proof=None, colo
     bl.insert(0, [b'OPT1', bytes((wanted, flags, highest_bank))])
     f = seal(MAGIC + bytes((1, 0)) + nonce, bl, st)
     if apply(f, game=game) != out: raise Wrong('the patch does not rebuild the build it was made from')
+    if tape is not None and tape_banks: original_with_pokes(f, game, [])   # the clash fix off's plain .nex: Wrong if it cannot be made
     for stream_index, kind, choice, name, painted, added in big_pending:
         if apply(f, game=game, **{'colours' if kind == KIND_COLOURS else 'language': name}) != painted:
             raise Wrong('the patch does not rebuild the build with %s' % name)
@@ -2794,7 +2757,7 @@ def run(argv):
     ap.add_argument('--language', help='a language set by name; has no effect with --original')
     ap.add_argument('--toggle', action='append', default=[], help='a toggle by name, on; repeatable; no effect with --original')
     ap.add_argument('--trainer', action='append', help='a trainer by number from 1 or by name; repeatable')
-    ap.add_argument('--original', action='store_true', help='no patch: write the game itself, or with trainers a snapshot of it with them in; for a tape, the start state as a .z80')
+    ap.add_argument('--original', action='store_true', help='no patch: write the game itself, or with trainers a snapshot of it with them in; for a tape, the start state as a .z80, or a .nex when its table makes banks above 7')
     ap.add_argument('--also', action='append', default=[], metavar='TAPE', help='a further file of the game, for a patch that wants a set of tapes; repeatable, in order')
     ap.add_argument('--bare', action='store_true', help='a .nex without the menu, with the choices given here fixed in it; by default the .nex carries the menu, which starts with the choices given here')
     ap.add_argument('--ram', choices=('1mb', '2mb'), help='the Next it is for: an option that needs more memory is refused, and a menu .nex leaves it out; by default nothing is checked and a menu .nex keeps every option')
@@ -2821,7 +2784,7 @@ def run(argv):
             found, game = find_game(a.patch, f)
             print('found beside it:', ', '.join(os.path.basename(x) for x in (found if isinstance(found, list) else [found])))
         refuse_same(output, a.patch, *(a.game, *a.also) if a.game else (found if isinstance(found, list) else [found]))
-        if a.original: d = original_with_pokes(f, game, a.trainer, checked=True)    # a named file, as one under another name
+        if a.original: d = original_with_pokes(f, game, a.trainer, checked=True, ram_top=ram_top)    # a named file, as one under another name
         elif a.bare: d = apply(f, game=game, colours=a.colours, chosen=a.trainer, language=a.language, toggles=a.toggle, ram_top=ram_top)
         else: d = apply_menu(f, game, chosen=a.trainer, colours=a.colours, language=a.language, toggles=a.toggle, ram_top=ram_top)
         with open(output, 'wb') as g: g.write(d)

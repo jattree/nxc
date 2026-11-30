@@ -47,8 +47,9 @@ class LabelLoader(T.Base):
         self.assertFalse(failed, message)
         self.assertIn(T.row("2", "Colour", "[OFF]"), m.screens[-2])
         self.assertIn(T.row("4", "Smooth scrolling", "[N/A]"), m.screens[-2])
-        self.assertNotIn(NEX, m.written)
-        self.assertEqual(bytes(m.written[Z80]), nxc.original_with_pokes(self.patch, self.tap, []))
+        want = nxc.original_with_pokes(self.patch, self.tap, [])
+        self.assertEqual(list(m.written), [T.fix_off_name(want)])            # never the fixed build
+        self.assertEqual(bytes(m.written[T.fix_off_name(want)]), want)
         for keys, apply_args in ((["4", "enter"], dict(toggles=["Smooth scrolling"])),
                                  (["1", "4", "enter"], dict(toggles=["Smooth scrolling"], chosen=[1])),
                                  (["3", "4", "enter"], dict(toggles=["Smooth scrolling"], colours="Painted"))):

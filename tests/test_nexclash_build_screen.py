@@ -86,7 +86,9 @@ class BuildScreen(T.Base):
         m = self.machine({"patch.nxc": f, NAME: GAME}, keys=("2", "enter"))
         failed, message = m.run('"patch.nxc"')
         self.assertFalse(failed, message)
-        self.assertNotIn(T.NEX, m.written)
+        want = nxc.original_with_pokes(PATCH, GAME, [])
+        self.assertEqual(list(m.written), [T.fix_off_name(want)])            # the plain game, never the fixed build
+        self.assertEqual(bytes(m.written[T.fix_off_name(want)]), want)
         self.assertFalse(rows(bytes(m.m.memory[0x4000:0x5B00]))[LAST_LINE].startswith("Patching"))
         self.assertEqual(m.clean(), [])
 

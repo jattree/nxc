@@ -91,8 +91,9 @@ class ToggleLoader(T.Base):
         m, failed, message = self.go(["2", "4", "enter"])
         self.assertFalse(failed, message)
         self.assertIn(T.row("4", "Smooth scrolling", "[N/A]"), m.screens[-2])
-        self.assertNotIn(NEX, m.written)
-        self.assertEqual(bytes(m.written[Z80]), nxc.original_with_pokes(self.patch, self.tap, []))
+        want = nxc.original_with_pokes(self.patch, self.tap, [])
+        self.assertEqual(list(m.written), [T.fix_off_name(want)])            # never the fixed build
+        self.assertEqual(bytes(m.written[T.fix_off_name(want)]), want)
 
     def test_the_loader_before_toggles(self) -> None:
         old = subprocess.run(["git", "-C", str(T.ROOT), "show", "e018c42:firmware/nexclash.asm"], capture_output=True, text=True, check=True).stdout
