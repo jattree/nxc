@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Space Harrier
   Publisher   Elite Systems, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -19,9 +19,15 @@
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
+  Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
+              a 1MB Next, and is not offered on a smaller one.
+
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
 
   Changes     1.0: the Harrier, enemies, shots and effects are Next hardware
               sprites with their black lines; flying figures take the stage's
@@ -29,6 +35,10 @@
               they no longer pick up the scenery's colours. The scenery, score
               and text keep the original colours. Enhanced colours are
               planned.
+              1.1: Enhanced colours, a menu choice, off by default: every
+              figure painted after the arcade original, with the owner's own
+              clean-up passes; the default game is unchanged (byte for byte
+              1.0)
 
   Note        Figures as hardware sprites over the original scenery.
 
@@ -51,16 +61,23 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
-              good.
+              good. 1.1 with Enhanced colours (the owner's second painting
+              pass) played by the owner on a ZX Spectrum Next (KS3),
+              2026-11-29: looks good; his third pass (erasures only) added
+              after.
 
-  Replay      Whole archive replay: 298,516 figure and effect plots with zero
-              differences in the game's own screen; every sprite pixel checked
-              against the figures the game drew.
+  Replay      1.1: with Enhanced on, both 27,239-draw replays exact, every
+              stage checked against the painted sheet, pace within 2% over
+              each whole run and its thirds, flicker and a 15-minute soak
+              clean. Whole archive replay: 298,516 figure and effect plots
+              with zero differences in the game's own screen; every sprite
+              pixel checked against the figures the game drew.
 
   Emulator    OverSpec and JNext.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1
+              Enhanced (second painting pass) played by the owner, looks good
+              (2026-11-29); 1.0 played by the owner, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 
