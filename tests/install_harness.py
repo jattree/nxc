@@ -1,0 +1,552 @@
+"""firmware/install.asm (INSTALL.NEX) on a Z80 emulator (the `z80` package), with a host folder as the card and the
+esxDOS calls a .nex makes (RST $08, names and buffers in IX) answered as NextZXOS v2.09 was seen to answer them in
+JNext, 2026-11-29: names matched without regard to case, F_STAT refusing a folder (error 7), a read-only file refused
+for writing and deleting (24) but renamed, a create over a file dropping its attributes, F_RENAME and F_MKDIR refusing
+a name that is there (18), any name over 193 characters refused (7) while a name relative to the folder F_CHDIR made
+current may lead to a longer path, and F_CHMOD: one bit to a call (several at once are not applied as asked, and are a
+problem here), A_WRITE set meaning writable, and hidden and system one attribute (setting or clearing either does both).
+A file written to is given the archive bit, as FAT does (assumed: not measured). The keyboard, NextREGs through their ports (a
+soft reset ends the run) and ROM 3's font at 0x3D00, made up as in nex_harness, complete it."""
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+try:
+    import z80
+except ImportError:
+    z80 = None
+
+from nex_harness import GLYPHS, ROM
+from nexclash_harness import short_names
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "firmware" / "install.asm"
+FILE_ATTR = 0x20                # the archive bit, as a new file has
+NAME_MAX = 193                  # the longest name NextZXOS v2.09 takes, as measured in JNext
+DIR_ATTR = 0x10
+RO, HIDDEN, SYSTEM, ARCHIVE = 0x01, 0x02, 0x04, 0x20
+
+
+class Reset(Exception):
+    pass
+
+
+class Hung(AssertionError):
+    pass
+
+
+def assemble(replace: list[tuple[str, str]] | None = None) -> tuple[bytes, dict[str, int]]:
+    """INSTALL.NEX and its symbols; replace: (old, new) text changes for a deliberately broken one."""
+    text = SOURCE.read_text()
+    for old, new in replace or []:
+        if old not in text:
+            raise AssertionError(f"not in the source: {old!r}")
+        text = text.replace(old, new, 1)
+    with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as directory:
+        (Path(directory) / "install.asm").write_text(text)
+        subprocess.run(["sjasmplus", "--nologo", "--sym=install.sym", "install.asm"], cwd=directory, check=True,
+                       capture_output=True)
+        symbols = {}
+        for line in (Path(directory) / "install.sym").read_text().splitlines():
+            m = re.match(r"(\S+): EQU 0x([0-9A-Fa-f]+)", line)
+            if m:
+                symbols[m.group(1)] = int(m.group(2), 16) & 0xFFFF
+        return (Path(directory) / "INSTALL.NEX").read_bytes(), symbols
+
+
+class Card:
+    """A host folder as the card's drive C:, with FAT's attributes kept beside it."""
+
+    def __init__(self, root: Path, attrs: dict[str, int] | None = None) -> None:
+        self.root = root
+        self.cur = root                  # the current folder, for a name without a drive or a leading /
+        self.attrs: dict[Path, int] = {}
+        for name, value in (attrs or {}).items():
+            path = self.find(name)
+            assert path is not None, name
+            self.attrs[path] = value
+
+    def parts(self, spec: str) -> list[str]:
+        """The names from the card's top folder to what spec names."""
+        spec = spec.replace("\\", "/")
+        if len(spec) > 1 and spec[1] == ":":
+            spec = spec[2:]
+            if not spec.startswith("/"):
+                raise AssertionError(f"a drive-relative name: {spec!r}")
+        start = [] if spec.startswith("/") else list(self.cur.relative_to(self.root).parts)
+        out = start
+        for p in spec.split("/"):
+            if p in ("", "."):
+                continue
+            if p == "..":
+                out = out[:-1]
+            else:
+                out.append(p)
+        return out
+
+    def child(self, folder: Path, name: str) -> Path | None:
+        """The entry of folder that name names, by its long name or its 8.3 one, without regard to case."""
+        if not folder.is_dir():
+            return None
+        entries = sorted(os.listdir(folder))
+        for e in entries:
+            if e.lower() == name.lower():
+                return folder / e
+        shorts = short_names(entries)
+        for e in entries:
+            if shorts[e] == name.upper():
+                return folder / e
+        return None
+
+    def find(self, spec: str) -> Path | None:
+        path = self.root
+        for part in self.parts(spec):
+            path = self.child(path, part)
+            if path is None:
+                return None
+        return path
+
+    def parent_and_name(self, spec: str) -> tuple[Path | None, str]:
+        parts = self.parts(spec)
+        folder = self.find("/" + "/".join(parts[:-1])) if parts[:-1] else self.root
+        return (folder if folder is not None and folder.is_dir() else None), parts[-1]
+
+    def cwd_text(self) -> str:
+        """The current folder as F_GETCWD gives it: from C:/, in 8.3 names in capitals, with a final /."""
+        out, path = "C:/", self.root
+        for part in self.cur.relative_to(self.root).parts:
+            out += short_names(sorted(os.listdir(path)))[part] + "/"
+            path = path / part
+        return out
+
+    def attr(self, path: Path) -> int:
+        return self.attrs.get(path, DIR_ATTR if path.is_dir() else FILE_ATTR)
+
+    def tree(self, skip: str | None = None) -> dict[str, bytes | None]:
+        """Every file and folder, by its path in lower case (FAT's view), each file's bytes."""
+        out = {}
+        for p in sorted(self.root.rglob("*")):
+            rel = str(p.relative_to(self.root)).lower()
+            if skip and (rel == skip.lower() or rel.startswith(skip.lower() + "/")):
+                continue
+            out[rel] = p.read_bytes() if p.is_file() else None
+        return out
+
+
+class InstallMachine:
+    KEYS = {"enter": (0xBF, 0), "space": (0x7F, 0), "y": (0xDF, 4), "n": (0x7F, 3)}
+
+    def __init__(self, nex: bytes, symbols: dict[str, int], card: Card, cwd: str = "C:/NXC-IN~1/", keys=("enter",),
+                 free_blocks: int = 1_000_000, fail=None, os_ok: bool = True) -> None:
+        self.symbols = symbols
+        self.card = card
+        self.cwd = cwd
+        self.keys = list(keys)
+        self.free_blocks = free_blocks
+        self.fail = fail                       # (function, name) -> an error code to fail the call, or "lost"
+        self.os_ok = os_ok
+        card.cur = card.find(cwd) or card.root
+        self.handles: dict[int, list] = {}
+        self.next_handle = 1
+        self.calls: list[tuple[str, str]] = []
+        self.problems: list[str] = []
+        self.bad_writes: list[tuple[int, int]] = []
+        self.printed: list[tuple[str, int]] = [("", 0)]   # each line: its text and the attribute of its last cell
+        self.screens: list[str] = []
+        self.key_state, self.key_count, self.key_now = "gap", 0, None
+        self.nextregs: dict[int, int] = {}
+        self.selected = 0
+        self.ticks = 0
+        header = nex[:512]
+        assert header[:4] == b"Next", "not a .nex"
+        m = z80.Z80Machine()
+        self.m = m
+        m.set_memory_block(0, bytes(ROM))
+        m.set_memory_block(0x4000, bytes(((i * 7) ^ (i >> 8)) & 255 for i in range(0xC000)))
+        at = 512
+        order = [5, 2, 0, 1, 3, 4, 6, 7] + list(range(8, 112))
+        for bank in order:
+            if header[18 + bank]:
+                assert bank == 2, f"bank {bank} in the .nex: only bank 2 is expected"
+                m.set_memory_block(0x8000, nex[at:at + 16384])
+                at += 16384
+        assert at == len(nex), "the .nex is not the length its header says"
+        m.sp = int.from_bytes(header[12:14], "little")
+        m.pc = int.from_bytes(header[14:16], "little")
+        m.set_output_callback(self.output)
+        m.set_input_callback(self.input)
+        m.set_write_callback(self.on_write)
+        m.mark_addrs(0x0000, 0x4000, m.WRITE_MARK)       # the ROM
+        m.mark_addrs(0x5B00, 0x2500, m.WRITE_MARK)       # NextZXOS's variables and BASIC: not its to change
+        m.mark_addrs(0xC000, 0x4000, m.WRITE_MARK)       # bank 0, which it does not hold
+        for address in (0x0008, symbols["putc"], symbols["newline"]):
+            m.set_breakpoint(address)
+
+    # ---- memory, ports
+
+    def on_write(self, addr: int, value: int) -> None:
+        self.bad_writes.append((self.m.pc, addr))
+        self.m.memory[addr] = value
+
+    def output(self, port: int, value: int) -> None:
+        if port == 0x243B:
+            self.selected = value
+        elif port == 0x253B:
+            if self.selected == 0x02 and value & 1:
+                raise Reset()
+            if 0x50 <= self.selected <= 0x57:
+                self.problems.append("an MMU register was written")
+            self.nextregs[self.selected] = value
+        elif port & 0xFF != 0xFE:
+            self.problems.append(f"port {port:#06x} written")
+
+    def input(self, port: int) -> int:
+        if port & 0xFF == 0xFE:
+            return self.keyboard(port >> 8)
+        return 0xFF
+
+    def keyboard(self, row_mask: int) -> int:
+        self.key_count += 1
+        if self.key_state == "gap" and self.key_count > 6000:
+            if self.keys:
+                self.screens.append(self.screen_text())
+                self.key_now = self.keys.pop(0)
+                self.key_state, self.key_count = "down", 0
+            elif self.key_count > 200000:
+                self.screens.append(self.screen_text())
+                raise Hung("still waiting for a key after the last one")
+        elif self.key_state == "down" and self.key_count > 200:
+            self.key_now, self.key_state, self.key_count = None, "gap", 0
+        value = 0x1F
+        if self.key_now:
+            row, bit = self.KEYS[self.key_now]
+            if not row_mask & (row ^ 0xFF):
+                value &= ~(1 << bit)
+        return value | 0xE0
+
+    # ---- what it says
+
+    def text(self) -> str:
+        return "\n".join(line for line, _ in self.printed)
+
+    def lines(self) -> list[str]:
+        return [line for line, _ in self.printed]
+
+    def result(self, label: str) -> str | None:
+        """The result printed on a step's line that starts with label."""
+        for line, _ in self.printed:
+            if line.startswith(label + " ") and line[21:22] == " ":
+                return line[22:].strip()
+        return None
+
+    def screen_text(self) -> str:
+        mem = self.m.memory
+        rows = []
+        for r in range(24):
+            line = ""
+            for c in range(32):
+                g = bytes(mem[0x4000 | (r & 0x18) << 8 | (r & 7) << 5 | c | k << 8] for k in range(8))
+                line += GLYPHS.get(g, "#")
+            rows.append(line.rstrip())
+        return "\n".join(rows)
+
+    # ---- RST $08
+
+    def string(self, address: int) -> str:
+        out = bytearray()
+        while self.m.memory[address]:
+            out.append(self.m.memory[address])
+            address += 1
+            if len(out) > 1000:
+                raise AssertionError("a name with no end")
+        return out.decode("latin-1")
+
+    def buffer(self, address: int, size: int, what: str) -> None:
+        if not (0x4000 <= address and address + size <= 0xC000):
+            self.problems.append(f"{what} at {address:#06x}, {size} bytes: NextZXOS is only given 0x4000-0xBFFF")
+
+    def esxdos(self, function: int) -> int | None:
+        """Answer one call: None for success, or the error code."""
+        m = self.m
+        card = self.card
+        name = None
+        if function in (0x9A, 0xA3, 0xA9, 0xAA, 0xAC, 0xAD, 0xAF, 0xB0):
+            self.buffer(m.ix, 1, "a name")
+            name = self.string(m.ix)
+            if m.a != ord("*"):
+                self.problems.append(f"call {function:#x} on drive {m.a:#x}")
+        self.calls.append((f"{function:#x}", name or ""))
+        if name is not None and (len(name) > NAME_MAX or function == 0xB0 and len(self.string(m.de)) > NAME_MAX):
+            return 7
+        if self.fail:
+            code = self.fail(function, name)
+            if code == "lost" and function == 0x9E:
+                return None                          # reported as written, and never reaches the card
+            if code:
+                return code
+        if function == 0x88:  # M_DOSVERSION
+            if not self.os_ok:
+                return 14
+            m.bc = ord("N") << 8 | ord("X")
+            m.de = 0x0209
+            m.a = 0
+            return None
+        if function == 0xA8:  # F_GETCWD: the current folder, which F_CHDIR changes
+            if m.a != ord("*"):
+                self.problems.append(f"F_GETCWD on drive {m.a:#x}")
+            text = card.cwd_text()
+            self.buffer(m.ix, len(text) + 1, "F_GETCWD's buffer")
+            m.set_memory_block(m.ix, text.encode() + b"\0")
+            return None
+        if function == 0x89:  # M_GETSETDRV: only C is there
+            if m.a != (2 << 3 | 1):
+                self.problems.append(f"M_GETSETDRV {m.a:#x}")
+                return 11
+            return None
+        if function == 0xA9:  # F_CHDIR
+            path = card.find(name)
+            if path is None or not path.is_dir():
+                return 5
+            card.cur = path
+            return None
+        if function == 0xB1:  # F_GETFREE
+            m.bc, m.de = self.free_blocks >> 16, self.free_blocks & 0xFFFF
+            return None
+        if function == 0xAC:  # F_STAT
+            path = card.find(name)
+            if path is None:
+                return 5
+            if path.is_dir():
+                return 7
+            self.buffer(m.de, 11, "F_STAT's buffer")
+            m.set_memory_block(m.de, b"*\x81" + bytes((card.attr(path),)) + bytes(4)
+                               + path.stat().st_size.to_bytes(4, "little"))
+            return None
+        if function == 0x9A:  # F_OPEN
+            mode = m.b
+            path = card.find(name)
+            if mode == 0x01:
+                if path is None:
+                    return 5
+                if path.is_dir():
+                    return 7
+                data = bytearray(path.read_bytes())
+            elif mode in (0x0E, 0x06, 0x0A):
+                self.calls[-1] = ("0x9a+w", name)      # opened for writing
+                if path is not None:
+                    if path.is_dir():
+                        return 7
+                    if mode == 0x06:
+                        return 18
+                    if card.attr(path) & RO:
+                        return 24
+                    if mode == 0x0E:
+                        card.attrs.pop(path, None)  # made again: the attributes it had are gone
+                        path.write_bytes(b"")
+                    data = bytearray(path.read_bytes())
+                else:
+                    folder, leaf = card.parent_and_name(name)
+                    if folder is None:
+                        return 5
+                    path = folder / leaf
+                    path.write_bytes(b"")
+                    data = bytearray()
+            else:
+                self.problems.append(f"F_OPEN mode {mode:#x}")
+                return 10
+            handle = self.next_handle
+            self.next_handle += 1
+            self.handles[handle] = ["file", path, data, 0, mode]
+            m.a = handle
+            return None
+        if function == 0xA3:  # F_OPENDIR
+            path = card.find(name)
+            if path is None or not path.is_dir():
+                return 5
+            entries = sorted(os.listdir(path))
+            shorts = short_names(entries)
+            listed = [] if path == card.root else [(DIR_ATTR, "."), (DIR_ATTR, "..")]
+            for e in entries:
+                listed.append((card.attr(path / e), e if m.b & 0x10 else shorts[e]))
+            handle = self.next_handle
+            self.next_handle += 1
+            self.handles[handle] = ["dir", path, listed, 0, m.b]
+            m.a = handle
+            return None
+        if function == 0xAA:  # F_MKDIR
+            if card.find(name) is not None:
+                return 18
+            folder, leaf = card.parent_and_name(name)
+            if folder is None:
+                return 5
+            (folder / leaf).mkdir()
+            return None
+        if function == 0xAD:  # F_UNLINK
+            path = card.find(name)
+            if path is None:
+                return 5
+            if path.is_dir():
+                return 7
+            if card.attr(path) & RO:
+                return 24
+            path.unlink()
+            card.attrs.pop(path, None)
+            return None
+        if function == 0xAF:  # F_CHMOD
+            path = card.find(name)
+            if path is None:
+                return 5
+            value, change = m.b, m.c & (0x01 | HIDDEN | SYSTEM | ARCHIVE)
+            if bin(change).count("1") != 1 or m.c & ~(0x01 | HIDDEN | SYSTEM | ARCHIVE | 0x80):
+                self.problems.append(f"F_CHMOD changing bits {m.c:#x}: NextZXOS applies one bit to a call")
+                return None
+            attr = card.attr(path)
+            if change == 0x01:
+                attr = (attr & ~RO) | (0 if value & 0x01 else RO)
+            elif change in (HIDDEN, SYSTEM):
+                attr = (attr | HIDDEN | SYSTEM) if value & change else (attr & ~(HIDDEN | SYSTEM))
+            else:
+                attr = (attr & ~ARCHIVE) | (value & ARCHIVE)
+            card.attrs[path] = attr
+            return None
+        if function == 0xB0:  # F_RENAME
+            self.buffer(m.de, 1, "a name")
+            path = card.find(name)
+            to = self.string(m.de)
+            self.calls[-1] = (self.calls[-1][0], name + " -> " + to)
+            if path is None:
+                return 5
+            if card.find(to) is not None:
+                return 18
+            folder, leaf = card.parent_and_name(to)
+            if folder is None:
+                return 5
+            target = folder / leaf
+            path.rename(target)
+            if path in card.attrs:
+                card.attrs[target] = card.attrs.pop(path)
+            return None
+        entry = self.handles.get(m.a)
+        if entry is None:
+            self.problems.append(f"call {function:#x} on handle {m.a}, which is not open")
+            return 13
+        if function == 0x9B:  # F_CLOSE
+            if entry[0] == "file" and entry[4] != 0x01:
+                entry[1].write_bytes(bytes(entry[2]))
+                card.attrs[entry[1]] = card.attr(entry[1]) | ARCHIVE
+            del self.handles[m.a]
+            return None
+        if function == 0xA4:  # F_READDIR
+            if entry[0] != "dir":
+                return 13
+            if entry[3] >= len(entry[2]):
+                m.a = 0
+                return None
+            attr, leaf = entry[2][entry[3]]
+            entry[3] += 1
+            data = bytes((attr,)) + leaf.encode("latin-1") + b"\0" + bytes(8)
+            self.buffer(m.ix, len(data), "F_READDIR's buffer")
+            m.set_memory_block(m.ix, data)
+            m.a = 1
+            return None
+        if entry[0] != "file":
+            return 13
+        if function == 0xA1:  # F_FSTAT
+            self.buffer(m.ix, 11, "F_FSTAT's buffer")
+            m.set_memory_block(m.ix, b"*\x81" + bytes((card.attr(entry[1]),)) + bytes(4)
+                               + len(entry[2]).to_bytes(4, "little"))
+            return None
+        if function == 0xA2:  # F_FTRUNCATE
+            if entry[4] == 0x01:
+                return 8
+            size = m.bc << 16 | m.de
+            entry[2][:] = entry[2][:size].ljust(size, b"\0")
+            return None
+        if function == 0x9F:  # F_SEEK
+            offset, mode = m.bc << 16 | m.de, m.ix & 0xFF
+            where = {0: offset, 1: entry[3] + offset, 2: entry[3] - offset}.get(mode)
+            if where is None:
+                self.problems.append(f"F_SEEK mode {mode}")
+                return 10
+            entry[3] = max(0, min(where, len(entry[2])))
+            m.bc, m.de = entry[3] >> 16, entry[3] & 0xFFFF
+            return None
+        if function == 0x9D:  # F_READ
+            self.buffer(m.ix, m.bc, "F_READ's buffer")
+            data = bytes(entry[2][entry[3]:entry[3] + m.bc])
+            m.set_memory_block(m.ix, data)
+            entry[3] += len(data)
+            m.bc = m.de = len(data)
+            return None
+        if function == 0x9E:  # F_WRITE
+            if entry[4] == 0x01:
+                return 8
+            self.buffer(m.ix, m.bc, "F_WRITE's buffer")
+            data = bytes(m.memory[m.ix:m.ix + m.bc])
+            entry[2][entry[3]:entry[3] + len(data)] = data
+            entry[3] += len(data)
+            return None
+        raise AssertionError(f"esxDOS call {function:#x}")
+
+    # ---- running
+
+    def run(self, limit_seconds: float = 60.0) -> "InstallMachine":
+        """Runs to the soft reset at the end."""
+        m = self.m
+        putc, newline = self.symbols["putc"], self.symbols["newline"]
+        limit = int(limit_seconds * 28_000_000)
+        wrapping = False
+        try:
+            while True:
+                if self.ticks > limit:
+                    raise Hung(f"no end after {self.ticks} T-states, at {m.pc:#06x}")
+                m.ticks_to_stop = 10_000_000
+                m.run()
+                self.ticks += 10_000_000 - m.ticks_to_stop
+                if m.pc == 0x0008:
+                    back = m.memory[m.sp] | m.memory[m.sp + 1] << 8
+                    m.sp += 2
+                    code = self.esxdos(m.memory[back])
+                    if code is None:
+                        m.f &= ~1
+                    else:
+                        m.a = code
+                        m.f |= 1
+                    m.pc = back + 1
+                    continue
+                if m.pc in (putc, newline):
+                    if m.pc == newline:
+                        if wrapping:
+                            wrapping = False         # the new line putc starts before a character: already there
+                        else:
+                            self.printed.append(("", 0))
+                    elif m.a != 10:
+                        line, _ = self.printed[-1]
+                        if m.memory[self.symbols["cur_col"]] >= 32:
+                            self.printed.append(("", 0))
+                            line = ""
+                            wrapping = True
+                        c = chr(m.a) if 32 <= m.a < 128 else "?"
+                        self.printed[-1] = (line + c, m.memory[self.symbols["cur_attr"]])
+                    m.ticks_to_stop = 1000
+                    m.step_over_breakpoint()
+                    continue
+                if m.halted or not 0x8000 <= m.pc < 0xC000:
+                    raise Hung(f"stopped at {m.pc:#06x}")
+        except Reset:
+            self.screens.append(self.screen_text())
+        self.card.cur = self.card.root          # for looking at the card afterwards
+        return self
+
+    def clean(self) -> list[str]:
+        out = list(self.problems)
+        if self.handles:
+            out.append(f"left open: {[str(e[1]) for e in self.handles.values()]}")
+        if self.bad_writes:
+            out.append(f"{len(self.bad_writes)} writes out of its memory, first: pc {self.bad_writes[0][0]:#06x} "
+                       f"to {self.bad_writes[0][1]:#06x}")
+        return out

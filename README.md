@@ -38,7 +38,25 @@ The format and tools are by Jon Attree. Built with NexClash by Dean Woodyatt (Bl
 
 ## One-time card setup
 
-**The easy way.** With [Python 3](https://www.python.org/) installed, run this from the repository's folder, giving
+**The easiest way: copy the release folder to your card and open INSTALL.NEX.** The release folder, `nxc-install`,
+holds `INSTALL.NEX`, the two files it installs, and every published patch, with no game files. Build it, and a zip of
+it, from this repository with `python3 tools/make_release.py OUT_DIR`. Then:
+
+1. Copy the whole `nxc-install` folder to the top of the card.
+2. On the Next, open the Browser, go into `nxc-install` and choose `INSTALL.NEX`.
+3. It checks the card first, and if anything is wrong it changes nothing and says what to do. Then it does what the
+   computer script below does, showing each step and its result: it copies `dot/NEXCLASH` and `nextzxos/NXCHAND.BAS`,
+   keeps `browser.cfg` as `browser.cfg.bak-pre-nxc` the first time, adds the NXC line to `browser.cfg` (writing a new
+   file and then swapping it in, so the file is never left half written), and makes the `nxc` and `tmp` folders. A
+   file it writes over keeps its attributes: a read-only one is made writable for the copy, then read-only again.
+4. It offers to copy the patch folders to `nxc/` on the card. Press Y: a file already there and the same is skipped,
+   and your game files are left alone. Any key at the end restarts the Next.
+5. Put your own copy of each game beside its `.nxc`, as below.
+
+Running it again changes nothing that is already right. **A NextZXOS update can replace `browser.cfg`** (System/Next
+26.11a did), and `.nxc` files then stop launching from the Browser: open `INSTALL.NEX` again and it puts the line back.
+
+**On a computer.** With [Python 3](https://www.python.org/) installed, run this from the repository's folder, giving
 the card's top folder:
 
 ```sh
@@ -65,7 +83,7 @@ the original file first.
 ## Play a game
 
 1. Copy the game's folder from [`patches/`](patches/) into `nxc/` on the card, for example
-   `nxc/Jet Pac (1983)(Ultimate Play The Game)(16K)/`.
+   `nxc/Jet Pac (1983)(Ultimate Play The Game)(16K)/`. `INSTALL.NEX` copies them all if you press Y.
 2. Put your copy of the game in that folder, beside the `.nxc`. Its `.nfo` gives the MD5 it needs. Any name will do:
    the loader looks for the name in the `.nfo` first, then for any file in the folder of the right length, and takes it
    only if it is that exact dump.
@@ -101,8 +119,8 @@ The loader stops with a message.
 
 </details>
 
-If the Browser doesn't start the loader when you choose a `.nxc`, the `browser.cfg` line is missing: run the card
-setup again.
+If the Browser doesn't start the loader when you choose a `.nxc`, the `browser.cfg` line is missing, as after a
+NextZXOS update: open `INSTALL.NEX` again, or run the card setup again another way.
 
 ## Or make a .nex on a PC
 
@@ -263,9 +281,10 @@ There are two ways, neither run on a real machine:
 - **To make a patch,** and to add a tape release that needs a table of its own: [ZX0](https://github.com/einar-saukas/ZX0)'s
   `zx0` compressor, version 2: set `NXC_ZX0_DIR` to its folder. The builds themselves come from
   [NexClash](https://github.com/bleughb/nexclash), but the tool needs no NexClash checkout.
-- **To build the loader or the stub:** [sjasmplus](https://github.com/z00m128/sjasmplus):
+- **To build the loader, the stub or INSTALL.NEX:** [sjasmplus](https://github.com/z00m128/sjasmplus):
   `sjasmplus --nologo --raw=NEXCLASH firmware/nexclash.asm`, and in `firmware/`,
-  `sjasmplus --nologo --raw=nxcstub.bin nxcstub.asm`. A test checks the stub in the repository is its source.
+  `sjasmplus --nologo --raw=nxcstub.bin nxcstub.asm` and `sjasmplus --nologo install.asm`. Tests check that the stub
+  and `firmware/INSTALL.NEX` in the repository are their sources. `tools/make_release.py` needs only Python 3.
 - **To run the tests:** also the Python `z80` package (`pip install z80`); tests needing what is missing skip.
 
 ## Tests
@@ -284,7 +303,8 @@ checking another implementation.
 - [spec/NXC-FORMAT.md](spec/NXC-FORMAT.md): the format
 - [docs/COLOUR-STANDARD.md](docs/COLOUR-STANDARD.md): how colours are chosen: the Next's standard 256-colour palette, and how many colours a figure can use
 - [firmware/README.md](firmware/README.md): the loader and its setup
-- [tools/setup_card.py](tools/setup_card.py): the one-time card setup
+- [tools/setup_card.py](tools/setup_card.py): the one-time card setup, from a computer
+- [tools/make_release.py](tools/make_release.py): the release folder and zip, with `INSTALL.NEX`, the card setup on the Next
 - [backgrounds/README.md](backgrounds/README.md): a picture behind any game, an experiment that has only run in JNext
 - [docs/TAP1-NOTES.md](docs/TAP1-NOTES.md): tape targets, how to make one, and what was tested
 - [docs/MENU-NOTES.md](docs/MENU-NOTES.md): the menu round: the new menu, a `.nex` that carries it, and what was tested
