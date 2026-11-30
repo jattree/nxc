@@ -758,6 +758,13 @@ class InstallMachine:
         self.card.cur = self.card.root          # for looking at the card afterwards
         return self
 
+    def layer2(self) -> list[bytes]:
+        """The Layer 2 picture shown now, 320x256, as 256 rows of palette indices: 8K pages from NextREG $12's bank,
+        32 columns a page, each column top to bottom."""
+        first = self.nextregs.get(0x12, 8) * 2
+        pages = [self.page(first + i) for i in range(10)]
+        return [bytes(pages[x >> 5][(x & 31) << 8 | y] for x in range(320)) for y in range(256)]
+
     def clean(self) -> list[str]:
         out = list(self.problems)
         left = [str(e[1]) for h, e in self.handles.items() if h != self.nex_handle]

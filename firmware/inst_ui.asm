@@ -159,11 +159,16 @@ cls:
         ld      a,C_DIM
         ld      (rc),a
         call    fill_rect
-        ld      hl,img_credits
-        ld      de,160 - CREDITS_W / 2
+        ld      hl,t_credit1                ; the credits, in the font, centred
+        ld      de,160 - (t_credit2 - t_credit1 - 1) * 4
         ld      a,CREDITS_Y
-        ld      c,R_GREY
-        call    draw_image
+        ld      c,C_IVORY
+        call    draw_text_at
+        ld      hl,t_credit2
+        ld      de,160 - (t_credit_end - t_credit2 - 1) * 4
+        ld      a,CREDITS_Y + LINE_H
+        ld      c,C_IVORY
+        call    draw_text_at
         ld      hl,s_subtitle               ; under the title
         ld      de,TITLE_X + 2
         ld      a,SUBTITLE_Y
@@ -873,7 +878,7 @@ prog_name:
         ld      hl,TIMEBUF
         ld      de,PROG_X
         ld      a,PROG_NAME_Y
-        ld      c,C_GREY
+        ld      c,C_IVORY
         call    draw_text_at
 .out:
         pop     bc

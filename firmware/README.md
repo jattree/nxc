@@ -188,8 +188,14 @@ before the menu, for the lists; with too few for the sound it plays silent. Some
 which Layer 2 hides. Nothing given to NextZXOS lies at 0xC000 or above, and its system variables are not touched.
 
 **The look.** Layer 2 at 320x256, black, with Fogjaw's lime (#c5f900) and ivory (#fff9e6): the Fogjaw logo, `.nxc` and
-the job's name in Lilita One, the text in Press Start 2P (the pixel font of Fogjaw's site), the credits in Rubik. They
-are drawn from `install_art.asm`, which `../tools/install_art.py` makes from `../assets/fogjaw/` (it needs Pillow).
+the job's name in Lilita One, and all the small text, the credits too, in Press Start 2P (the pixel font of Fogjaw's
+site), 8 by 8, drawn 1:1. Every glyph is one solid colour on black: no anti-aliased edge and no grey text, as a TV
+scaling the Next's picture smeared both (the owner's KS3 over HDMI, 2026-11-30: the credits, then in Rubik with grey
+edges, and the grey labels). So the headings are one bit a pixel with a pixel more between their letters than the font
+has, the labels, the descriptions and the credits are ivory, the dots from a step to its result dim lime, and the logo
+is in its own three colours, each pixel the one that covers most of it. They are drawn from `install_art.asm`, which
+`../tools/install_art.py` makes from `../assets/fogjaw/` (it needs Pillow); `tests/test_install_nex.py` reads Layer 2
+back at its own resolution after the menu and after a job and finds no other colour.
 
 ## The Fogjaw ident
 

@@ -174,8 +174,7 @@ RULE_X          equ 16
 RULE_W          equ 288
 RULE_Y          equ 52
 FOOT_RULE_Y     equ 230
-CREDITS_Y       equ 236
-CREDITS_W       equ 252
+CREDITS_Y       equ 233                     ; two lines of the font, LINE_H apart
 JOB_RIGHT       equ 304
 MENU_L          equ 16
 MENU_R          equ 168
@@ -207,12 +206,12 @@ FOLDER_COST     equ 110000                  ; a folder's making, searches, opens
 STACK_TOP       equ $c000
 STACK_SIZE      equ 256
 
-ATTR_TEXT       equ C_IVORY                 ; the text's colours
-ATTR_DOTS       equ C_GREY
+ATTR_TEXT       equ C_IVORY                 ; the text's colours: solid, on black, every glyph one colour, as a TV
+ATTR_LABEL      equ C_IVORY                 ; blurs thin or grey-edged text after the Next's scaling
+ATTR_DOTS       equ C_DIM                   ; the dots from a step to its result: not text
 ATTR_GOOD       equ C_LIME
 ATTR_BAD        equ C_RED
 ATTR_HEAD       equ C_LIME
-ATTR_KEY        equ C_GREY
 
 FL_NXC          equ 1                       ; a browser.cfg line is for NXC
 FL_Z80          equ 2                       ; for Z80

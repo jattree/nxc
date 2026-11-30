@@ -123,10 +123,10 @@ draw_menu:
         call    menu_line
         ld      hl,t_nxc_label
         call    print
-        ld      a,(have_loader)                 ; installed in lime, not in grey, the line lost in red
+        ld      a,(have_loader)                 ; installed in lime, not here in ivory, the line lost in red
         or      a
         ld      hl,t_not_on
-        ld      c,ATTR_DOTS
+        ld      c,ATTR_TEXT
         jr      z,.said
         ld      a,(have_line)
         cp      2
@@ -260,7 +260,7 @@ draw_menu:
         ex      de,hl
         ld      de,OPT_TEXT_X
         ld      a,(opt_y)
-        ld      c,C_GREY
+        ld      c,C_IVORY
         call    draw_text_at
         pop     hl
         ld      de,4
@@ -276,7 +276,7 @@ draw_menu:
         ld      hl,t_press
         ld      de,PRESS_X
         ld      a,PRESS_Y
-        ld      c,C_GREY
+        ld      c,C_IVORY
         jp      draw_text_at
 
 options:
@@ -285,10 +285,10 @@ options:
         dw      img_remove, t_opt_remove
         dw      img_quit, t_opt_quit
 
-; A: a row: the menu's window there, at menu_x, in the text colour, its label in grey.
+; A: a row: the menu's window there, at menu_x, its label in the label colour.
 menu_line:
         push    af
-        ld      a,ATTR_DOTS
+        ld      a,ATTR_LABEL
         ld      (cur_attr),a
         pop     af
         ld      hl,(menu_x)

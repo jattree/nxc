@@ -6,14 +6,17 @@
 Needs Pillow. The output is kept in the repository, so that building INSTALL.NEX needs only sjasmplus.
 
 - the font: Press Start 2P (the pixel font of fogjawgames.com), characters 32 to 126, 8 by 8, a byte for each
-  column, bit 0 the top row;
-- the headings, drawn in Lilita One (the site's label font): ".nxc" and the four jobs' names;
-- the credits line, in Rubik;
-- the Fogjaw logo, small, from fogjaw-logo.png.
+  column, bit 0 the top row; all the small text, the credits too, is drawn in it, one solid colour a line;
+- the headings, drawn in Lilita One (the site's label font): ".nxc" and the jobs' names, a pixel more between
+  letters than the font has, so that none touch;
+- the Fogjaw logo, small, from fogjaw-logo.png, in its own three colours: each pixel the one that covers most of
+  that pixel's part of the picture, so that the wordmark has no edge of a shade between.
 
-A heading or the credits is two bits a pixel, its four levels drawn as four colours of a ramp (black to lime, or to
-ivory); the logo is four bits a pixel with colours of its own. Both are kept a column at a time, top to bottom, as
-Layer 2's 320x256 mode lays out its memory. The palette is RGB333 with the Next's ninth bit, two bytes a colour.
+Every glyph is one colour on black, with no edge of a darker one: a TV scales the Next's picture, and anti-aliased or
+one-pixel-thin text came out smeared on one (the owner's KS3, 2026-11-30). A heading is kept as two bits a pixel,
+drawn as a ramp of four colours (black to lime, or to ivory), but uses only black and the colour; the logo is four
+bits a pixel with colours of its own. Both are kept a column at a time, top to bottom, as Layer 2's 320x256 mode lays
+out its memory. The palette is RGB333 with the Next's ninth bit, two bytes a colour.
 --preview writes a PNG of each picture on black, at four times the size.
 """
 import argparse, os, sys
@@ -28,18 +31,17 @@ OUT = os.path.join(ROOT, 'firmware', 'install_art.asm')
 LIME, IVORY = (0xc5, 0xf9, 0x00), (0xff, 0xf9, 0xe6)
 # the palette: (name, colour); the ramps are four colours each, black to their colour
 COLOURS = [
-    ('C_BLACK', (0, 0, 0)), ('C_LIME', LIME), ('C_IVORY', IVORY), ('C_GREY', (0x92, 0x92, 0x80)),
-    ('C_DARK', (0x24, 0x24, 0x24)), ('C_RED', (0xff, 0x49, 0x24)), ('C_DIM', (0x6d, 0x92, 0x00)),
-    ('C_PANEL', (0x12, 0x12, 0x12)),
+    ('C_BLACK', (0, 0, 0)), ('C_LIME', LIME), ('C_IVORY', IVORY), ('C_DARK', (0x24, 0x24, 0x24)),
+    ('C_RED', (0xff, 0x49, 0x24)), ('C_DIM', (0x6d, 0x92, 0x00)), ('C_PANEL', (0x12, 0x12, 0x12)),
 ]
-RAMPS = [('R_LIME', LIME), ('R_IVORY', IVORY), ('R_GREY', (0xb6, 0xb6, 0xa0))]
+RAMPS = [('R_LIME', LIME), ('R_IVORY', IVORY)]
 RAMP_AT = 8
 LOGO_AT = 32
-TITLE_SIZE, JOB_SIZE, CREDIT_SIZE = 46, 22, 11
+TITLE_SIZE, JOB_SIZE = 46, 22
+TRACK = 1                           # pixels more between a heading's letters
 HEADINGS = [('img_title', '.nxc', TITLE_SIZE), ('img_install', 'INSTALL', JOB_SIZE), ('img_update', 'UPDATE', JOB_SIZE),
             ('img_remove', 'REMOVE', JOB_SIZE), ('img_quit', 'QUIT', JOB_SIZE), ('img_done', 'Done', JOB_SIZE),
             ('img_stopped', 'Stopped', JOB_SIZE)]
-CREDITS = 'Built with NexClash by Dean Woodyatt (Bleugh.biz)'
 LOGO_W = 52
 
 
@@ -69,13 +71,17 @@ def font_bytes():
     return bytes(out)
 
 
-def text_image(text, font, size, pad=1):
-    """A grey image of the text, cropped to its ink, with pad pixels round it."""
+def text_image(text, font, size, pad=1, track=TRACK):
+    """An image of the text, black or white with nothing between, cropped to its ink with pad pixels round it: drawn a
+    letter at a time, track pixels further apart than the font's own spacing and kerning."""
     f = ImageFont.truetype(font, size)
-    l, t, r, b = f.getbbox(text)
-    im = Image.new('L', (r - l + 2 * pad, b - t + 2 * pad), 0)
-    ImageDraw.Draw(im).text((pad - l, pad - t), text, font=f, fill=255)
-    return im
+    big = Image.new('L', (int(f.getlength(text)) + track * len(text) + 4 * size, 3 * size), 0)
+    draw, x = ImageDraw.Draw(big), float(size)
+    for i, ch in enumerate(text):
+        draw.text((x, size), ch, font=f, fill=255)
+        x += f.getlength(text[i:i + 2]) - f.getlength(text[i + 1:i + 2]) + track if i + 1 < len(text) else 0
+    l, t, r, b = big.getbbox()
+    return big.crop((l - pad, t - pad, r + pad, b + pad)).point(lambda v: 255 if v >= 128 else 0)
 
 
 def two_bit(im):
@@ -92,23 +98,25 @@ def two_bit(im):
 
 
 def logo():
-    """The logo, LOGO_W wide, as up to 16 colours of its own: (width, height, palette, bytes)."""
-    im = Image.open(os.path.join(ASSETS, 'fogjaw-logo.png')).convert('RGB')
-    h = round(im.size[1] * LOGO_W / im.size[0])
-    im = im.resize((LOGO_W, h), Image.LANCZOS)
-    q = im.quantize(colors=16, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-    pal = q.getpalette()[:48]
-    # black first, so that the logo's ground is index 0 of its colours
-    cols = [tuple(pal[i:i + 3]) for i in range(0, 48, 3)]
-    order = sorted(range(16), key=lambda i: sum(cols[i]))
-    remap = {old: new for new, old in enumerate(order)}
-    px = q.load()
+    """The logo, LOGO_W wide, in its three colours (black, lime, ivory, then black to make 16): (width, height,
+    palette, bytes). Each pixel takes the colour that covers most of its part of the full-size picture."""
+    src = Image.open(os.path.join(ASSETS, 'fogjaw-logo.png')).convert('RGBA')
+    ground = Image.new('RGBA', src.size, (0, 0, 0, 255))
+    ground.alpha_composite(src)
+    cols = [(0, 0, 0), LIME, IVORY]
+    pal = Image.new('P', (1, 1))
+    pal.putpalette([v for c in cols for v in c] + [0] * (768 - 3 * len(cols)))
+    nearest = ground.convert('RGB').quantize(palette=pal, dither=Image.Dither.NONE)
+    index = Image.frombytes('L', nearest.size, nearest.tobytes())
+    h = round(src.size[1] * LOGO_W / src.size[0])
+    cover = [index.point(lambda v, i=i: 255 if v == i else 0).resize((LOGO_W, h), Image.BOX).load()
+             for i in range(len(cols))]
     out = bytearray()
     for x in range(LOGO_W):
-        col = [remap[px[x, y]] for y in range(h)] + [0] * (h % 2)
+        col = [max(range(len(cols)), key=lambda i: cover[i][x, y]) for y in range(h)] + [0] * (h % 2)
         for i in range(0, len(col), 2):
             out.append(col[i] | col[i + 1] << 4)
-    return LOGO_W, h, [cols[i] for i in order], bytes(out)
+    return LOGO_W, h, cols + [(0, 0, 0)] * (16 - len(cols)), bytes(out)
 
 
 def db(data, per=16):
@@ -136,7 +144,6 @@ def make():
     images = {}
     for label, text, size in HEADINGS:
         images[label] = text_image(text, os.path.join(ASSETS, 'lilita-one.woff2'), size)
-    images['img_credits'] = text_image(CREDITS, os.path.join(ASSETS, 'rubik.woff2'), CREDIT_SIZE)
     for label, im in images.items():
         w, h, data = two_bit(im)
         lines += ['', '%s:  dw %d : db %d' % (label, w, h), db(data)]
@@ -150,8 +157,7 @@ def preview(path, images, logo_parts):
     sheet = Image.new('RGB', (max(max(im.size[0] for im in images.values()), lw) + 4, rows), (0, 0, 0))
     y = 2
     for label, im in images.items():
-        c = IVORY if label in ('img_credits',) else LIME
-        col = Image.new('RGB', im.size, c)
+        col = Image.new('RGB', im.size, LIME)
         sheet.paste(col, (2, y), im.point(lambda v: min(3, (v * 3 + 127) // 255) * 85))
         y += im.size[1] + 4
     for x in range(lw):

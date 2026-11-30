@@ -109,6 +109,24 @@ def add_patch(root: Path, folder: str, name: str, data: bytes) -> None:
     (root / REL / "nxc" / folder / name).write_bytes(data)
 
 
+def save_png(path: Path, rows: list[bytes], scale: int = 3) -> None:
+    """Layer 2's palette indices as a PNG in the colours install_art.py gives them, each pixel scale x scale."""
+    import struct, zlib
+    art = (ROOT / "firmware" / "install_art.asm").read_text()
+    block = art.split("art_palette:", 1)[1].split("art_font:", 1)[0]
+    pal = bytes(int(b[1:], 16) for line in block.split() for b in line.split(",") if b.startswith("$"))
+    rgb = []
+    for i in range(0, len(pal), 2):
+        r, g, b = pal[i] >> 5, pal[i] >> 2 & 7, (pal[i] & 3) << 1 | pal[i + 1] & 1
+        rgb.append(bytes((r * 255 // 7, g * 255 // 7, b * 255 // 7)))
+    raw = b"".join(b"\0" + b"".join(rgb[i] * scale if i < len(rgb) else b"\xff\0\xff" * scale for i in row)
+                   for row in rows for _ in range(scale))
+    chunk = lambda kind, data: struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 320 * scale, 256 * scale, 8, 2, 0,
+                                                                         0, 0)) + chunk(b"IDAT", zlib.compress(raw))
+                     + chunk(b"IEND", b""))
+
+
 WRITES = {"0x9a+w", "0xaa", "0xad", "0xaf", "0xb0"}       # F_OPEN for writing, F_MKDIR, F_UNLINK, F_CHMOD, F_RENAME
 
 
@@ -227,6 +245,26 @@ class AgainstSetupCard(unittest.TestCase):
         played = bytes(machine.samples)                                # CTC 0's interrupt, 15,625 times a second
         self.assertEqual(played[:len(gms) - 8], gms[8:])               # every sample, through all 12 pages
         self.assertEqual(set(played[len(gms) - 8:]), {0x80})           # then silence to the ident's end
+
+    def test_every_glyph_is_one_colour(self):
+        """Text a TV can scale without smearing it: on the menu and at a job's end, at the Next's own resolution, no
+        pixel of a heading is a shade between black and its colour, and the small text, the credits too, is in the
+        font, in ivory or lime. The pictures are written for a look as PNGs if NXC_SCREENS names a folder."""
+        sym = self.symbols
+        solid = {sym[c] for c in ("C_BLACK", "C_LIME", "C_IVORY", "C_RED", "C_DIM", "C_DARK")}
+        solid |= {sym["R_LIME"], sym["R_LIME"] + 3, sym["R_IVORY"], sym["R_IVORY"] + 3}      # a heading: its ends only
+        solid |= {sym["R_LOGO"], sym["R_LOGO"] + 1, sym["R_LOGO"] + 2}                       # the logo: its three
+        root = self.card("a")
+        for name, keys in (("menu", ["4"]), ("install-done", ["1", "enter"])):
+            with self.subTest(name):
+                machine = ih.InstallMachine(self.nex, self.symbols, ih.Card(root), keys=keys).run()
+                rows = machine.layer2()
+                used = set().union(*map(set, rows))
+                self.assertEqual(used - solid, set())
+                credit = {i for row in rows[sym["CREDITS_Y"]:sym["CREDITS_Y"] + 2 * sym["LINE_H"]] for i in row}
+                self.assertEqual(credit, {sym["C_BLACK"], sym["C_IVORY"]})
+                if os.environ.get("NXC_SCREENS"):
+                    save_png(Path(os.environ["NXC_SCREENS"]) / ("install-nex-%s.png" % name), rows)
 
     def test_every_rule_for_browser_cfg(self):
         for name, cfg in VARIANTS.items():
