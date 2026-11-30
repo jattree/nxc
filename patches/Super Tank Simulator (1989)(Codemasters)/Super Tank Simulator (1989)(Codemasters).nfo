@@ -1,0 +1,92 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Super Tank Simulator
+  Publisher   Code Masters, 1989
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Super Tank Simulator (1989)(Codemasters).tap
+  MD5         3ae7b167f53fc2e0e2bd45bb48cbd5d0
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+
+  Changes     1.0: every figure the game draws is a Next hardware sprite in
+              its own colour, from the owner's sheet: your tank and its shots
+              bright cyan, the enemy tanks red, gun emplacements and mines
+              magenta, the aircraft, the helicopter and the enemy shells
+              bright magenta, road vehicles and shields green, the tracked
+              tank, soldiers, the smart bomb and explosions yellow, the jeep
+              red, the detector and gunsight cyan, the transport white, with
+              their black lines and see-through holes kept (the original gave
+              them the colour of the ground under them). Menu choices, all off
+              by default: Enhanced colours (the owner's painted sheet: olive
+              tanks, camouflaged aircraft, shaded explosions) and Military
+              scenery (the approved recolour of the desert, the base, the
+              fortress, the panel and the score strip).
+
+-- MENU ----------------------------------------------------------------------
+  Toggle  Infinite lives
+  Toggle  Immunity
+  Toggle  Start at level 2
+
+  Infinite lives and Immunity are the archive POKEs for this release (2011
+  Super Collection), checked in the game's code and in play. Start at level 2
+  is new, found in the game's code (the first level in the start values): it
+  starts in the first front view. All off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Code Masters, 1989, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash differential verification: two machine-played
+              recordings (16,063 frames: the desert, the front view, the blue
+              fortress, three deaths, GAME OVER, the title, a new game and the
+              high-score entry) with every figure plot, shot and shown picture
+              pixel-exact (14,219 plots, 1,081 shots, 2,694 shown pictures);
+              pace within 1.3% of the original in JNext, flicker and a
+              15-minute soak clean; OverSpec from this menu. Checked by the
+              owner in OverSpec, 2026-11-30: good.
+
+  Replay      super_tank_simulator-bot.rzx attr ok 4, bend ok 2345, clr hid
+              every sprite 13, clr ok 13, figures shown 13960, frames 13117,
+              plot at the bottom edge (bytes from 0x6F40 not compared, never
+              shown) 141, plot ok 12942, plot pictures exact 12942, shot ok
+              1024, shot pictures exact 1024, shown pictures exact 2345, wipe
+              hid every sprite 11, wipe ok 11 -> IDENTICAL
+              super_tank_simulator-hiscore.rzx attr ok 1, b2 ok 1, bend ok
+              348, clr hid every sprite 6, clr ok 6, figures shown 1333,
+              frames 2946, plot at the bottom edge (bytes from 0x6F40 not
+              compared, never shown) 78, plot ok 1277, plot pictures exact
+              1277, shot ok 57, shot pictures exact 57, shown pictures exact
+              349, wipe hid every sprite 6, wipe ok 6 -> IDENTICAL
+
+  Emulator    OverSpec and JNext.
+
+  Hardware    Not yet run on a Spectrum Next; checked by the owner in OverSpec
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

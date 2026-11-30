@@ -1,0 +1,93 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Cauldron II: The Pumpkin Strikes Back
+  Publisher   Palace Software, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Cauldron II - The Pumpkin Strikes Back (1986)(Palace
+              Software).tap
+  MD5         96a4417aac819d1c40b4ee70280fc506
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: every moving figure in the play area is a Next hardware
+              sprite in a colour of its own, with no outlines: the colour the
+              game gives it on its black background, Cauldron's painted
+              colours where the two games share a figure (the pumpkin, the
+              bats, the ghosts in cyan, the broom, the sparkles, a star
+              burst), and new colours for the rest (skeletons white, spiders
+              red, frog heads magenta, ingredients yellow). The scenery keeps
+              its colours where figures cross it. The top panel is drawn by
+              the game as before.
+
+  Note        Every moving figure in the play area is a Next hardware sprite
+              in a colour of its own: the colour the game gives it on its
+              black background, Cauldron's painted colours where the two games
+              share a figure (the pumpkin, the bats, the ghosts, the broom,
+              sparkles), and new colours for the rest (approved by the owner)
+              (skeletons white, spiders red). The scenery keeps its colours
+              where figures cross it. The panel (lives, ingredients, the hags)
+              is the game's own drawing. Logic, collisions, speed and sound as
+              the original.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Immunity
+   3  Free spells
+   4  No ingredients needed
+
+  Infinite lives, Immunity: the archive POKEs (Immunity needs both of its
+  writes). Free spells, No ingredients needed: new.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Palace Software, 1986, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash differential verification: cauldron2.rzx (65,951
+              frames, the whole game to WELL DONE) and a machine-played game-
+              over recording (4,811 frames), every plot, attribute read and
+              clear against the original with 0 differences, 3.08 million
+              sprite pixels; 1,085 unit cases and 12 negative controls; pace
+              +0.72% in JNext (the game has no frame wait), flicker clean, a
+              15-minute soak clean; OverSpec from this menu. Checked by the
+              owner in OverSpec, 2026-11-30: good.
+
+  Replay      cauldron2.rzx (65,951 frames, the whole game to WELL DONE) and a
+              machine-played game-over recording (4,811 frames): every plot,
+              attribute read and clear against the original, 0 differences;
+              3.08M sprite pixels each in its colour; 12 negative controls
+              caught
+
+  Emulator    JNext 1.1.104 headless: play reached, flicker 300 fields clean
+              (0 out of step, 0 vanished), 15-minute soak clean
+
+  Coverage    title, 334 room changes, a death, game over, a new game, the
+              witch and WELL DONE; the room fade (special exits) in unit cases
+              only
+
+  Hardware    Not yet run on a Spectrum Next; checked by the owner in OverSpec
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

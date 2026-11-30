@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Treasure Island Dizzy
   Publisher   Code Masters, 1989
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -33,7 +33,8 @@
 
   Pace        original (+0.30% measured in JNext 1.1.104; the actual player
               update, three seeds from each of three checkpoints; all player
-              states matched; positive is slower than the original)
+              states matched; positive is slower than the original (measured
+              on 1.1; 1.5 changes one palette byte))
 
   Changes     1.0: Dean Woodyatt's Treasure Island Dizzy build moved to the
               128K release (AY music), his hooks at 28 MHz, whole alt ROM
@@ -54,21 +55,22 @@
               the picture underneath; it is now E7, the next shade, and
               nothing else in the build changed
               1.4: the loading picture shows
+              1.5: in default Dizzy is bright white, as the original draws him
+              (he was light grey); Enhanced unchanged
 
   Note        Keys: Z and X walk, Space jumps; the game's controls menu has
               the rest. The 128K release with its AY music. Default: the
-              original colours, with Dizzy on hardware sprites so he no longer
-              takes the colours of the scenery he walks through. Enhanced
-              paints Dizzy, the scenery, objects and panel in Jao Paulo's
-              Spec256 colours; off by default. Fits a 1MB Next. Room selector:
-              press C, then Z/X for columns, K/M for rows, Space to return.
-              Known issues: in default Dizzy is light grey where the
-              original's cell is bright white; room redraws keep the
-              original's drawing order, so transitions can show briefly; the
-              room selector can pick unused rooms; in JNext quiet play stays
-              within about 0.3 percent of the original, the slowest 20-update
-              stretch +1.98 percent, and Enhanced's busy scenes run 3.4 to 6.9
-              percent faster. Missing: natural play to the end.
+              original colours, with Dizzy bright white on hardware sprites so
+              he no longer takes the colours of the scenery he walks through.
+              Enhanced paints Dizzy, the scenery, objects and panel in Jao
+              Paulo's Spec256 colours; off by default. Fits a 1MB Next. Room
+              selector: press C, then Z/X for columns, K/M for rows, Space to
+              return. Known issues: room redraws keep the original's drawing
+              order, so transitions can show briefly; the room selector can
+              pick unused rooms; in JNext quiet play stays within about 0.3
+              percent of the original, the slowest 20-update stretch +1.98
+              percent, and Enhanced's busy scenes run 3.4 to 6.9 percent
+              faster. Missing: natural play to the end.
 
 -- MENU ----------------------------------------------------------------------
    1  Immunity
@@ -93,21 +95,25 @@
               in JNext 1.1.104, 2026-11-08: approved; run by script through
               the real loader on NextZXOS 26.11 card copies; 1.0 played by the
               owner in JNext 2026-11-05: approved. Played by the owner on a ZX
-              Spectrum Next (KS3), 2026-11-27: good.
+              Spectrum Next (KS3), 2026-11-27: good. 1.5 checked by the owner
+              in OverSpec, 2026-11-30: good.
 
   Replay      IDENTICAL on five recordings, 38,535 frames per proof: registers
               with R, game RAM, absolute figure pixels and an independent
               colour canvas; deliberate faults caught; the water and room-
               selector recordings use the original game's cheats. No
-              completion claimed.
+              completion claimed. 1.5 default re-verified 2026-11-30 on the
+              same five recordings: IDENTICAL, 7,167 plots pixel-perfect,
+              7,138 erases, 28,512 interrupt checks, 132 wipes, 280 bubble
+              reads; 436 routine cases; 9 deliberate faults caught.
 
   Emulator    JNext 1.1.104 headless: 15-minute soaks of title, play, death
               and restart in both modes; the real loader (.NEXCLASH) on
               private NextZXOS 26.11 card copies: default, Enhanced, Enhanced
               with all cheats, each byte for byte
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.4 played
+              by the owner, good; 1.5 checked by the owner in OverSpec
 
   Nothing here claims a result on real hardware unless the line above says so.
 
