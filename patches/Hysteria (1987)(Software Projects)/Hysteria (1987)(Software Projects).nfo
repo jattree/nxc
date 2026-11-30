@@ -1,0 +1,86 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Hysteria
+  Publisher   Software Projects, 1987
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Hysteria (1987)(Software Projects).z80
+  MD5         744a9304515fb959cc2cc2abdef7eb80
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: every moving figure is a Next hardware sprite in one colour
+              for its kind (the owner's choice), with its black lines and
+              holes: the time warrior bright magenta, the horse and flyer red,
+              the skeleton white, the boss bright red, shots white, the bolt
+              bright red, pickups yellow. The original gives its figures no
+              colour of their own (they took each square's colour), so this is
+              what removes the clash. With the game's COLOUR option on ZX81
+              the figures go black and white too. Needs a 2MB Next.
+
+  Note        Needs a 2 MB Next. Press 1 at CHOOSE for keyboard. O and P move,
+              Space fires.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  Move after contact
+
+  Infinite energy is the archive POKE for this release. Move after contact was
+  found in the game's contact routine: after a hit you can move again on the
+  next update. Both off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Software Projects, 1987, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash differential verification: the whole recording (18,952
+              frames, 3 level ends) and three complete games through game over
+              match the original, every figure pixel in its kind's colour; the
+              same in ZX81 mode; pace +0.00% in JNext; checked by the owner in
+              OverSpec, 2026-11-29: fine.
+
+  Replay      Unit : native sites and lost printer-table control passed;
+              Verify : hysteria.rzx 18952 frames -> IDENTICAL (18952 fields,
+              8545 pictures, 10363 IRQs, 79858 beeper edges, 0 game overs, 3
+              level ends); Verify : retail game over and two restarts ->
+              IDENTICAL (17500 fields, 4513 pictures, 12921 IRQs, 84063 beeper
+              edges, 3 game overs, 0 level ends); Verify : retail with the
+              ZX81 colour option, three games -> IDENTICAL (14000 fields, 4394
+              pictures, 9532 IRQs, 53644 beeper edges, 3 game overs, 0 level
+              ends); Result : PASSED; Checks : COMPLETE: Hysteria recording
+              pass (18952 fields, 8545 pictures, 10363 IRQs, 79858 beeper
+              edges, 0 game overs, 3 level ends), Hysteria retail restarts
+              pass (17500 fields, 4513 pictures, 12921 IRQs, 84063 beeper
+              edges, 3 game overs, 0 level ends), Hysteria retail ZX81 option
+              pass (14000 fields, 4394 pictures, 9532 IRQs, 53644 beeper
+              edges, 3 game overs, 0 level ends), rom_paths pass
+
+  Emulator    OverSpec and JNext.
+
+  Hardware    Not yet run on a Spectrum Next (needs a 2MB Next); checked by
+              the owner in OverSpec
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
