@@ -1,0 +1,72 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Impossamole
+  Publisher   Gremlin Graphics, 1990
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Impossamole (1990)(Gremlin Graphics Software).tzx
+  MD5         66208dd233f9b994ef743f50f97428d7
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: Monty, the enemies, their shots and every other figure the
+              game draws are Next hardware sprites, each in the game's own
+              colour for it, with no outlines; they still go behind the
+              bushes, trees and posts the original puts in front of them, and
+              the scenery round them keeps its own colours. Every level comes
+              from memory: no START TAPE and no level search.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  No damage from shots
+   3  Infinite lives
+
+  Infinite energy: the archive POKE. No damage from shots, Infinite lives:
+  new.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Gremlin Graphics, 1990, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash differential verification: all five levels and a game-
+              over run (54,612 pictures, 44.9 million figure pixels) with 0
+              errors in sprites, screen or memory; a level end, game over and
+              the title with the last score; pace in JNext +0.51% and -0.87%
+              (two input seeds), no flicker, a 15-minute soak clean; all eight
+              cheat combinations rebuild exactly; OverSpec from this menu.
+              Checked by the owner in OverSpec, 2026-11-30: good.
+
+  Replay      Five level sections and a game-over run: every sprite pixel, the
+              ULA and memory against the original
+
+  Emulator    JNext pace, flicker and 15-minute soak; OverSpec from the nxc
+              menu
+
+  Coverage    All five levels, scroll steps, level loads, game over, title
+
+  Hardware    Not yet run on a Spectrum Next; checked by the owner in OverSpec
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
