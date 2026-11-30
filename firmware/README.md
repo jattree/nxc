@@ -43,8 +43,8 @@ run on a Next.
 
 ## Card setup
 
-`../sdcard/` holds these files laid out as a card's root, and `../tools/setup_card.py SDCARD_ROOT` does every step below
-(the top-level README, "One-time card setup", has both ways). By hand:
+`../sdcard/` holds these files laid out as a card's root, and `../tools/setup_card.py SDCARD_ROOT` does every step below,
+as `INSTALL.NEX` does on the Next itself (below; the top-level README, "One-time card setup", has all three ways). By hand:
 
 - `NEXCLASH` goes in `C:/DOT/`, `NXCHAND.BAS` in `C:/NEXTZXOS/`. `C:/TMP/` must exist, as it does on the standard card.
 - The patch goes beside the player's game, named `NAME.nxc`. The game is looked for under each name in the patch's `TGT1`
@@ -61,6 +61,52 @@ run on a Next.
 ```
 NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nexclash "|":cd "c:/tmp":goto 0
 ```
+
+## INSTALL.NEX: the card setup on the Next
+
+`install.asm` assembles to `INSTALL.NEX` (`cd firmware && sjasmplus --nologo install.asm`), which `../tools/make_release.py`
+puts at the top of the release folder, beside `dot/NEXCLASH`, `nextzxos/NXCHAND.BAS` and `nxc/`. Opened from the Browser
+in that folder, it does what `setup_card.py` does, through NextZXOS's esxDOS calls (RST $08), and shows each step and its
+result: it checks first and writes nothing unless every check passes; makes `c:/dot`, `c:/nxc` and `c:/tmp` if missing;
+copies the two files unless each is already the same; copies `nxc/README.txt` if `c:/nxc` has none; keeps `browser.cfg`
+as `browser.cfg.bak-pre-nxc` the first time only; and puts the NXC line in by `setup_card.py`'s rules, the line's bytes
+the same. Then it offers to copy the release's `nxc/` folders to `c:/nxc`, skipping each file already there and the
+same. At the end any key restarts the Next with a soft reset (NextREG 2), as a `.nex` cannot return to the Browser.
+
+`browser.cfg` is never half written: the new file is written whole as `browser.cfg.nxc-new` and its length checked, then
+`browser.cfg` is renamed `browser.cfg.nxc-old`, the new one renamed `browser.cfg` and given the old one's attributes, and
+the old one deleted. Each file is opened once and its length taken from its handle (`F_FSTAT`), and a folder just made
+has nothing compared: every name NextZXOS is given costs it a search of the folder, and among `c:/nxc`'s 130 long names
+that is most of the time a copy takes. If the second rename fails the first is undone. A run cut short leaves at most those two files,
+which the next run removes; if `browser.cfg` itself is missing and `browser.cfg.nxc-old` is there, it refuses and says
+to rename that.
+
+What NextZXOS v2.09 was seen to do, in JNext from a card copy, 2026-11-29, which the code follows:
+
+- `.nexload` leaves the 48K ROM paged (MMU0 and MMU1 0xFF), so the font is read at 0x3D00, and `F_GETCWD` gives the
+  folder the Browser was in, in capitals with its 8.3 names, such as `C:/NXC-IN~1/`.
+- `F_STAT` refuses a folder (error 7); folders are found with `F_OPENDIR`.
+- A read-only file cannot be opened for writing or deleted (error 24), but can be renamed; a system or hidden one can be
+  written. Creating over a file makes it again, without its attributes. `F_RENAME` and `F_MKDIR` refuse a name that is
+  there (error 18).
+- `F_CHMOD` changes one bit to a call. Its bit 0, `A_WRITE`, set means writable, the opposite of FAT's read-only bit,
+  which `F_STAT` returns; read-only and archive can each be set or cleared. Hidden and system are one attribute to it:
+  setting or clearing either does both. A call with several bits in its mask was not applied as asked (with
+  B=0x20, C=0x27 nothing changed; with B=0x24, C=0x27 only read-only was set).
+
+So a file already there is written over in place, opened with mode 0x0A and cut to the new length with `F_FTRUNCATE`,
+which keeps its entry and its attributes: a read-only one is made writable for the copy and read-only again after, and
+an archive bit the writing sets is cleared again if it had none, each with a call of its own. `browser.cfg`, a new
+file each time, is given the old one's attributes the same way, bit by bit, except that a `browser.cfg` that was only
+hidden or only system comes back as both.
+- A name longer than 193 characters is refused (error 7), however it is made up, but a name relative to the current
+  folder works whatever the length of the whole path. Some patch folders and files together are longer (Dizzy 6's
+  source path is 198), so every call that takes a long name first makes that name's drive the default (`M_GETSETDRV`)
+  and its folder the current one (`F_CHDIR`), and passes only the last part.
+
+Memory: everything is in bank 2, which the `.nex` holds; nothing given to NextZXOS lies at 0xC000 or above, and
+NextZXOS's system variables are not touched. `browser.cfg` must fit in about 5K (the stock one is 1.5K); a larger one is
+refused, with the other two ways to set the card up named.
 
 ## The hand-off
 
