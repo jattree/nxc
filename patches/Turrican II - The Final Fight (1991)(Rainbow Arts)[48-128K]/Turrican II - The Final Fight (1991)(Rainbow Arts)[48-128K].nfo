@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Turrican II: The Final Fight
   Publisher   Rainbow Arts, 1991
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -19,16 +19,25 @@
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
+  Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
+              a 1MB Next, and is not offered on a smaller one.
+
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+
   Pace        original
 
-  Changes     1.1: with the fix on the game no longer shows STOP TAPE, START
-              TAPE or REWIND, and no longer waits for them: every level comes
-              from memory and unpacks at 28 MHz, saving 5 to 10 seconds at
-              every level change, new game, continue and game over; Steady
+  Changes     1.2: Enhanced colours, a menu choice that starts off: every
+              figure in the owner's painted colours (370 painted pictures in 7
+              palette slices; a 1MB Next is enough); with it off the game is
+              1.1's. 1.1: with the fix on the game no longer shows STOP TAPE,
+              START TAPE or REWIND, and no longer waits for them: every level
+              comes from memory and unpacks at 28 MHz, saving 5 to 10 seconds
+              at every level change, new game, continue and game over; Steady
               speed, a menu choice that starts off, keeps busy scenes at the
               game's quiet speed. 1.0: the cheat works with the clash fix off
               too; release checks. 0.95-test: worlds 3, 4 and 5 with the clash
@@ -43,8 +52,11 @@
               Steady speed (off to begin with): the game at 28 MHz with a
               fixed beat per level, the original's pace in quiet scenes, so
               busy scenes no longer slow down. With the fix off you get the
-              original game, which loads each level from the tape. No loading
-              picture: the tape has none.
+              original game, which loads each level from the tape. Enhanced
+              colours (off to begin with): every figure the painted sheet
+              holds in its painted colours (370 pictures, 7 palette slices);
+              off, the per-cell colours. No loading picture: the tape has
+              none.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives and time
@@ -65,13 +77,14 @@
               continue and a second game); every level change without the tape
               messages against 1.0 (the same game state after it); Steady
               speed against the default build update by update in all 11
-              levels; the cheat with the fix off in lockstep with the archive
-              POKE; pace, flicker and 15-minute soaks in the JNext emulator;
-              OverSpec from this menu. Not yet on a Spectrum Next. Pace in
-              JNext after the change, all 11 levels: default within 0.12% of
-              the original with no tape messages, no flicker; Steady speed
-              holds the beat. 1.1 checked by the owner in OverSpec,
-              2026-11-29: good.
+              levels; Enhanced colours on every recording against the painted
+              pictures; the cheat with the fix off in lockstep with the
+              archive POKE; pace, flicker and 15-minute soaks in the JNext
+              emulator; OverSpec from this menu. Enhanced colours: every
+              sprite pixel of all 11 recordings and the route equal to the
+              painted pictures (34,886,213 checked, 0 wrong). 1.1 checked by
+              the owner in OverSpec, 2026-11-29: good. 1.2 checked by the
+              owner in OverSpec, 2026-11-30: good.
 
   Replay      All 11 levels against the original 128K game with the same
               input, every frame: registers with R and all 128K RAM, every
@@ -87,7 +100,8 @@
   Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: the 0.9
               test copy (worlds 1 and 2 with the fix) played by the owner,
               good; worlds 3 to 5 checked in emulators only; 1.1 (no tape
-              messages, Steady speed) checked in OverSpec only
+              messages, Steady speed) and 1.2 (Enhanced colours) checked in
+              OverSpec only
 
   Nothing here claims a result on real hardware unless the line above says so.
 
