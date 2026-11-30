@@ -22,7 +22,7 @@ TMP = os.environ.get("TMPDIR")
 ROOT = T.ROOT
 NEX, Z80 = T.NEX, T.Z80
 DAMAGED = "Patch damaged: get it again"
-LEVEL = "Patch needs a newer .NEXCLASH"
+LEVEL = T.LEVEL
 WRONG = "Wrong game file for this patch"
 ALIAS = "Input has the /tmp output's name"
 
@@ -994,13 +994,13 @@ class Sets(Case):
             nxc.apply(forged, game=self.game, colours="Red", language="Deutsch")
         m, failed, message = self.go(forged, keys=["3", "4", "enter"])
         self.assert_refused(m, failed, message, DAMAGED)
-        self.assertNotIn(NEX, m.opened)
+        self.assertIn(NEX, m.deleted)                   # found as bank 2 is written, and the file deleted
         # Blue does not touch those bytes, so that selection passes the overlap check and meets its CRC instead.
         m, failed, message = self.go(forged, keys=["3", "3", "enter"])
         self.assertFalse(failed, message)
         self.assertEqual(bytes(m.written[NEX]), self.want("Blue"))
 
-    def test_overlap_in_a_later_bank_is_refused_before_any_file_is_made(self) -> None:
+    def test_overlap_in_a_later_bank_is_refused_and_the_file_deleted(self) -> None:
         # Red changes banks 2 and 10; this language agrees on bank 2 and meets it in bank 10, the last written.
         def edit(bl, st):
             for e in bl:
@@ -1012,7 +1012,7 @@ class Sets(Case):
             nxc.apply(forged, game=self.game, colours="Red", language="Deutsch")
         m, failed, message = self.go(forged, keys=["3", "4", "enter"])
         self.assert_refused(m, failed, message, DAMAGED)
-        self.assertNotIn(NEX, m.opened)
+        self.assertIn(NEX, m.deleted)
 
     def test_chunks_out_of_order_are_refused(self) -> None:
         e = T.chunk_of
@@ -1029,7 +1029,7 @@ class Sets(Case):
                     nxc.apply(forged, game=self.game, colours="Red")
                 m, failed, message = self.go(forged, keys=["3", "enter"])
                 self.assert_refused(m, failed, message, DAMAGED)
-                self.assertNotIn(NEX, m.opened)
+                self.assertIn(NEX, m.deleted)           # found as the banks are written, and the file deleted
 
     def test_a_wrong_crc_for_one_set_fails_any_combination_with_it(self) -> None:
         def edit(bl, st):

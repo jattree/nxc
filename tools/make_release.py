@@ -1,58 +1,96 @@
 #!/usr/bin/env python3
-"""Builds the release a player copies to a Next's SD card: a folder, and a zip of it, holding INSTALL.NEX, the two files
-it installs, README-INSTALL.txt, and nxc/ with every published patch, each .nxc with its .nfo. Python 3 and its
-standard library only.
+"""Builds the release a player copies to a Next's SD card: a folder, and a zip of it, holding INSTALL.NEX,
+README-INSTALL.txt, nxc/ with every published patch, each .nxc with its .nfo, and two lists. What does not change from
+one release to the next is inside INSTALL.NEX itself, after its banks (firmware/install.asm, "the tail"): the loader
+and its hand-off that it installs, the nxc folder's README, and the Fogjaw ident it plays. Python 3 and its standard
+library only.
 
-    python3 tools/make_release.py OUT_DIR [--name nxc-install] [--no-zip]
+    python3 tools/make_release.py OUT_DIR [--name nxc-install] [--no-zip] [--date YYYY-MM-DD] [--no-history]
 
 It writes OUT_DIR/nxc-install/ and OUT_DIR/nxc-install.zip. The published patches are those patches/manifest.tsv lists,
 each checked against the MD5 there. No game file is ever included: only the files named here go in, and the finished
 folder is checked for anything else before the zip is made.
+
+The lists, which INSTALL.NEX and setup_card.py read (CRLF lines, ASCII):
+
+- RELEASE.TXT: "NXC release DATE HASH", then a line for each file the release puts on a card, those INSTALL.NEX
+  carries first, "CRC SIZE PATH": the
+  file's CRC-32 in eight lower-case hex digits, its length in decimal, and its path from the card's top, such as
+  nxc/Cobra (1986)(Ocean)/Cobra (1986)(Ocean).nxc. DATE is the date of the repository's last commit (or --date) and
+  HASH the first seven hex digits of the SHA-1 of the file lines, so the same files give the same id.
+- KNOWN.TXT: "NXC known", then a line, in the same form, for each file an earlier release published that this one
+  does not have in that form: every .nxc that patches/manifest.tsv listed at any commit, its .nfo, and the nxc
+  folder's README.txt, from the repository's history. A card set up before INSTALL.NEX kept a record has its own
+  files recognised by these.
 """
-import argparse, hashlib, os, shutil, sys, zipfile
+import argparse, hashlib, os, shutil, subprocess, sys, time, zipfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 NAME = 'nxc-install'
 INSTALL_NEX = os.path.join('firmware', 'INSTALL.NEX')
-FIXED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('nxc', 'README.txt'))   # from sdcard/, as the card has them
+FIXED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('nxc', 'README.txt'))   # sdcard/'s, in INSTALL.NEX
 PATCH_TYPES = ('.nxc', '.nfo')
+LIST = 'RELEASE.TXT'
+KNOWN = 'KNOWN.TXT'
+IDENT = (('fogjaw', 'IDENT.GIN'), ('fogjaw', 'IDENT.GMS'))          # firmware/fogjaw/'s, in INSTALL.NEX
+TAIL_MAGIC = b'NXC tail\0'
 
 README = """\
 NXC patches for the ZX Spectrum Next
 ====================================
 
 What is here
-  INSTALL.NEX      sets up your Next's SD card for .nxc patches
-  dot, nextzxos    the two files INSTALL.NEX puts on the card
+  INSTALL.NEX      sets up your Next's SD card for .nxc patches, keeps it
+                   up to date, and takes nxc off it again. It carries the
+                   loader and its hand-off that it puts on the card
   nxc              every published patch, one folder for each game
+  RELEASE.TXT      this release: its id, then every file, its size and CRC
+  KNOWN.TXT        the files earlier releases published, so that INSTALL.NEX
+                   can tell its own files from yours on any card
 
 No game files are included, ever. You need your own copy of each game.
 
 1. Copy this whole folder, {name}, to the top of your Next's SD card.
 
 2. On the Next, open the Browser, go into {name} and choose INSTALL.NEX.
-   It checks the card first, and if anything is wrong it changes nothing
-   and says what to do. Then it copies the loader (dot/NEXCLASH) and its
-   hand-off (nextzxos/NXCHAND.BAS), keeps a copy of nextzxos/browser.cfg
-   as browser.cfg.bak-pre-nxc, adds one line to browser.cfg, and makes the
-   nxc and tmp folders. It shows each step on the screen.
+   After the ident (any key skips it) it shows what is on the card and
+   what this folder offers, and four choices:
 
-3. It then offers to copy the patch folders to the card's nxc folder.
-   Press Y. A patch already there and the same is skipped, and nothing
-   else in those folders is touched. Press any key at the end: the Next
-   restarts.
+   INSTALL  copies the loader (dot/NEXCLASH) and its hand-off
+            (nextzxos/NXCHAND.BAS), keeps a copy of nextzxos/browser.cfg
+            as browser.cfg.bak-pre-nxc, adds one line to browser.cfg, and
+            makes the nxc and tmp folders. Then it offers to copy the patch
+            folders to the card's nxc folder: press Y.
+   UPDATE   brings a card set up from an older release up to this one:
+            the loader and its hand-off replaced by this release's, new
+            patches added, changed ones replaced, and the ones this release
+            no longer has removed. It says "Loader: updated" (or "up to
+            date"), then how many games are new, updated and removed.
+   REMOVE   takes nxc off the card: the loader, the hand-off and the
+            browser.cfg line. It asks first whether to delete the patch
+            files too (N keeps them).
+   QUIT     restarts the Next.
 
-4. Put your own copy of each game beside its .nxc, in the card's nxc
+   Each checks the card first, and if anything is wrong it changes
+   nothing and says what to do. Your own files are never changed or
+   deleted: only the files nxc put there, which it lists in
+   nxc/INSTALLED.TXT on the card, and a folder only once it is empty.
+   Press any key at the end: the Next restarts.
+
+3. Put your own copy of each game beside its .nxc, in the card's nxc
    folder. The .nfo beside each patch names the game file it needs and
    its MD5. Any name will do.
 
-5. Choose a .nxc in the Browser to play.
+4. Choose a .nxc in the Browser to play.
+
+A new release
+  Copy its folder to the card, open its INSTALL.NEX and choose UPDATE.
 
 After a NextZXOS update
   An update can replace browser.cfg, and .nxc files then stop opening.
-  Open INSTALL.NEX again: it puts the line back. Running it again never
-  changes what is already right.
+  Open INSTALL.NEX again: it puts the line back, as INSTALL or UPDATE.
+  Running it again never changes what is already right.
 
 Needs NextZXOS 2.09 or later. The other ways to set up a card, and
 everything else: https://github.com/jattree/nxc
@@ -72,13 +110,15 @@ def published(patches):
     """(folder, file name) of each published patch, from manifest.tsv, each checked against its MD5 there."""
     manifest = os.path.join(patches, 'manifest.tsv')
     with open(manifest, encoding='utf-8') as g:
-        rows = [line.rstrip('\r\n').split('\t') for line in g.read().splitlines()[1:] if line.strip()]
+        rows = manifest_rows(g.read())
     out = []
     for row in rows:
         rel, want = row[0], row[3]
         folder, name = rel.split('/')
         if not name.endswith('.nxc') or os.path.basename(folder) != folder:
             raise Refused('manifest.tsv lists %r, which is not FOLDER/NAME.nxc' % rel)
+        if not rel.isascii():
+            raise Refused('manifest.tsv lists %r, which is not plain ASCII' % rel)
         path = os.path.join(patches, folder, name)
         if not os.path.isfile(path):
             raise Refused('%s is listed in manifest.tsv but missing' % path)
@@ -90,21 +130,200 @@ def published(patches):
     return out
 
 
+def manifest_rows(text):
+    return [line.rstrip('\r\n').split('\t') for line in text.splitlines()[1:] if line.strip()]
+
+
 def expected(patch_list):
     """Every file the release holds, by its path in it."""
-    files = {'INSTALL.NEX', 'README-INSTALL.txt'} | {'%s/%s' % f for f in FIXED}
+    files = {'INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN}
     for folder, name in patch_list:
         for ext in PATCH_TYPES:
             files.add('nxc/%s/%s' % (folder, name[:-4] + ext))
     return files
 
 
-def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print):
+# ---- what INSTALL.NEX carries
+
+def tail_files(nex):
+    """{path: bytes} of the files INSTALL.NEX carries after its banks, by its tail's list (firmware/install.asm, "the
+    tail"). Empty if it has none: an INSTALL.NEX from before releases carried them."""
+    banks = sum(1 for b in nex[18:130] if b)
+    if nex[:4] != b'Next':
+        return {}
+    tail = nex[512 + banks * 16384:]
+    if not tail.startswith(TAIL_MAGIC):
+        return {}
+    out, i = {}, len(TAIL_MAGIC)
+    while True:
+        at, size = int.from_bytes(tail[i:i + 4], 'little'), int.from_bytes(tail[i + 4:i + 8], 'little')
+        end = tail.index(b'\0', i + 8)
+        name = tail[i + 8:end].decode('ascii')
+        if not name:
+            break
+        if at + size > len(tail):
+            raise Refused('INSTALL.NEX is cut short: %s is not all there' % name)
+        out[name] = tail[at:at + size]
+        i = end + 1
+    return out
+
+
+def release_file(release, path):
+    """The bytes of a release file: the release folder's, or else, for a file INSTALL.NEX carries, its. None if it
+    has neither (a folder from before INSTALL.NEX carried them has its own)."""
+    host = os.path.join(release, *path.split('/'))
+    if os.path.isfile(host):
+        with open(host, 'rb') as g:
+            return g.read()
+    nex = os.path.join(release, 'INSTALL.NEX')
+    if path in {'%s/%s' % f for f in FIXED} and os.path.isfile(nex):
+        with open(nex, 'rb') as g:
+            return tail_files(g.read()).get(path)
+    return None
+
+
+def check_tail(nex_path, root=ROOT):
+    """Refuses an INSTALL.NEX that does not carry the files it should, as they are in the repository now."""
+    with open(nex_path, 'rb') as g:
+        have = tail_files(g.read())
+    for folder, fname in FIXED + IDENT:
+        src = os.path.join(root, 'sdcard' if (folder, fname) in FIXED else 'firmware', folder, fname)
+        if not os.path.isfile(src):
+            raise Refused('%s is missing' % src)
+        with open(src, 'rb') as g:
+            if have.get('%s/%s' % (folder, fname)) != g.read():
+                raise Refused('%s does not carry %s/%s as %s has it: assemble it again (firmware/README.md, '
+                              '"INSTALL.NEX")' % (nex_path, folder, fname, src))
+
+
+# ---- the lists
+
+def list_line(path, data):
+    """A list's line for a file: its CRC-32, its length and its path from the card's top."""
+    return b'%08x %d %s\r\n' % (zlib.crc32(data), len(data), path.encode('ascii'))
+
+
+def card_files(release):
+    """The paths, from the card's top, of the files a release folder puts on a card, in its list's order: the two
+    files and the nxc folder's README, which INSTALL.NEX carries, then each patch folder's files, folders and files in
+    order without regard to case. Only files one folder down in nxc/ are patches."""
+    out = ['%s/%s' % f for f in FIXED]
+    top = os.path.join(release, 'nxc')
+    folders = sorted((f for f in os.listdir(top) if os.path.isdir(os.path.join(top, f))), key=str.lower)
+    for folder in folders:
+        names = sorted((n for n in os.listdir(os.path.join(top, folder))
+                        if os.path.isfile(os.path.join(top, folder, n))), key=str.lower)
+        out += ['nxc/%s/%s' % (folder, n) for n in names]
+    return out
+
+
+def list_lines(release):
+    lines = []
+    for path in card_files(release):
+        if not path.isascii():
+            raise Refused('%s is not a plain ASCII name' % path)
+        data = release_file(release, path)
+        if data is None:
+            raise Refused('%s has no %s, and its INSTALL.NEX does not carry it' % (release, path))
+        lines.append(list_line(path, data))
+    return lines
+
+
+def repo_date(root=ROOT):
+    """The date of the repository's last commit, or today's if it is not a repository."""
+    r = subprocess.run(['git', '-C', root, 'log', '-1', '--format=%cs'], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else time.strftime('%Y-%m-%d', time.gmtime())
+
+
+def release_id(lines, date):
+    return '%s %s' % (date, hashlib.sha1(b''.join(lines)).hexdigest()[:7])
+
+
+def write_lists(release, date=None, history=(), root=ROOT):
+    """Writes RELEASE.TXT and KNOWN.TXT into a release folder from the files it holds. history: (path, crc, size)
+    of files earlier releases published. Returns the release's id."""
+    lines = list_lines(release)
+    rid = release_id(lines, date or repo_date(root))
+    with open(os.path.join(release, LIST), 'wb') as g:
+        g.write(b'NXC release %s\r\n' % rid.encode() + b''.join(lines))
+    have = {parse_line(line) for line in lines}
+    known = sorted({h for h in history if h not in have}, key=lambda h: (h[0].lower(), h[0], h[1], h[2]))
+    with open(os.path.join(release, KNOWN), 'wb') as g:
+        g.write(b'NXC known\r\n' + b''.join(b'%08x %d %s\r\n' % (c, n, p.encode('ascii')) for p, c, n in known))
+    return rid
+
+
+def parse_line(line):
+    """(path, crc, size) of a list's line."""
+    crc, size, path = line.rstrip(b'\r\n').split(b' ', 2)
+    return path.decode('ascii'), int(crc, 16), int(size)
+
+
+def read_list(path):
+    """A list file: (its first line's words after NXC, as text, [(path, crc, size), ...]). Lines that are not of
+    the form are left out."""
+    with open(path, 'rb') as g:
+        data = g.read()
+    lines = data.splitlines()
+    head = lines[0].decode('ascii', 'replace') if lines else ''
+    out = []
+    for line in lines[1:]:
+        try:
+            p = parse_line(line)
+        except ValueError:
+            continue
+        if len(line.split(b' ', 2)[0]) == 8:
+            out.append(p)
+    return head, out
+
+
+def history(root=ROOT):
+    """(path, crc, size) of every file a release could have published, from the repository's history: each .nxc
+    patches/manifest.tsv listed at any commit, with its .nfo, and sdcard/nxc/README.txt. Empty outside a repository."""
+    def git(*args, **kw):
+        return subprocess.run(['git', '-C', root] + list(args), capture_output=True, **kw)
+    r = git('rev-list', 'HEAD', '--', 'patches/manifest.tsv', 'sdcard/nxc/README.txt')
+    if r.returncode:
+        return set()
+    want = set()                                    # (path on the card, blob)
+    for commit in r.stdout.decode().split():
+        tree = {}
+        for entry in git('ls-tree', '-r', '-z', commit, 'patches', 'sdcard/nxc/README.txt').stdout.split(b'\0'):
+            if b'\t' in entry:
+                meta, path = entry.split(b'\t', 1)
+                tree[path.decode('utf-8', 'replace')] = meta.split()[2].decode()
+        if 'sdcard/nxc/README.txt' in tree:
+            want.add(('nxc/README.txt', tree['sdcard/nxc/README.txt']))
+        manifest = tree.get('patches/manifest.tsv')
+        if not manifest:
+            continue
+        text = git('cat-file', 'blob', manifest).stdout.decode('utf-8', 'replace')
+        for row in manifest_rows(text):
+            rel = row[0]
+            if not rel.endswith('.nxc') or rel.count('/') != 1 or not rel.isascii():
+                continue
+            for name in (rel, rel[:-4] + '.nfo'):
+                if 'patches/' + name in tree:
+                    want.add(('nxc/' + name, tree['patches/' + name]))
+    blobs = sorted({b for _, b in want})
+    batch = git('cat-file', '--batch', input=b''.join(b.encode() + b'\n' for b in blobs)).stdout
+    sums, at = {}, 0
+    for blob in blobs:
+        nl = batch.index(b'\n', at)
+        size = int(batch[at:nl].split()[2])
+        data = batch[nl + 1:nl + 1 + size]
+        sums[blob] = (zlib.crc32(data), size)
+        at = nl + 1 + size + 1
+    return {(path, sums[blob][0], sums[blob][1]) for path, blob in want}
+
+
+def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print, date=None, with_history=True):
     """Builds out_dir/name/ (and out_dir/name.zip). Returns the folder's path."""
     patches = patches or os.path.join(root, 'patches')
     nex = os.path.join(root, INSTALL_NEX)
     if not os.path.isfile(nex):
         raise Refused('%s is missing: assemble it (firmware/README.md, "INSTALL.NEX")' % nex)
+    check_tail(nex, root)
     patch_list = published(patches)
     release = os.path.join(out_dir, name)
     if os.path.exists(release):
@@ -113,9 +332,6 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print)
         shutil.rmtree(release)
     os.makedirs(release)
     shutil.copyfile(nex, os.path.join(release, 'INSTALL.NEX'))
-    for folder, fname in FIXED:
-        os.makedirs(os.path.join(release, folder), exist_ok=True)
-        shutil.copyfile(os.path.join(root, 'sdcard', folder, fname), os.path.join(release, folder, fname))
     with open(os.path.join(release, 'README-INSTALL.txt'), 'w', newline='\r\n', encoding='ascii') as g:
         g.write(README.format(name=name))
     for folder, fname in patch_list:
@@ -123,6 +339,7 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print)
         for ext in PATCH_TYPES:
             f = fname[:-4] + ext
             shutil.copyfile(os.path.join(patches, folder, f), os.path.join(release, 'nxc', folder, f))
+    rid = write_lists(release, date, history(root) if with_history else (), root)
     found = set()
     for top, _, files in os.walk(release):
         for f in files:
@@ -136,8 +353,8 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print)
                 z.write(os.path.join(release, rel), name + '/' + rel)
         os.replace(archive + '.part', archive)
         say('wrote %s' % archive)
-    say('wrote %s: INSTALL.NEX and %d patches for %d games' % (release, len(patch_list),
-                                                               len({f for f, _ in patch_list})))
+    say('wrote %s: release %s, INSTALL.NEX and %d patches for %d games' % (release, rid, len(patch_list),
+                                                                           len({f for f, _ in patch_list})))
     return release
 
 
@@ -147,10 +364,12 @@ def main(argv=None):
     ap.add_argument('out', metavar='OUT_DIR', help='where to write the folder and the zip')
     ap.add_argument('--name', default=NAME, help='the folder\'s name (default %(default)s)')
     ap.add_argument('--no-zip', action='store_true', help='write the folder only')
+    ap.add_argument('--date', help='the date in the release\'s id (default: the last commit\'s)')
+    ap.add_argument('--no-history', action='store_true', help='leave KNOWN.TXT empty (no earlier releases)')
     a = ap.parse_args(argv)
     try:
         os.makedirs(a.out, exist_ok=True)
-        build(a.out, a.name, make_zip=not a.no_zip)
+        build(a.out, a.name, make_zip=not a.no_zip, date=a.date, with_history=not a.no_history)
     except (Refused, OSError) as e:
         print('Refused: %s' % e, file=sys.stderr)
         return 1

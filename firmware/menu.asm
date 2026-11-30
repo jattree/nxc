@@ -28,6 +28,9 @@
 ;   its sets' names, its value with no set chosen, such as the game's own
 ;   language; with one, the line names the chosen set even when it has only one
 ;   (spec, "The menu"). Empty: [OFF] and [ ON] as before.
+; With MENU_LOADER (the dot command's own menu only, never a stub), the string
+; there, MENU_LOADER_LEN characters, the command's date, ends the footer's upper
+; bar before its stripes, so a player can tell which .NEXCLASH is running.
 ; With MENU_NEEDS (the dot command's own menu only, never a stub), a kind of set
 ; with no sets is an option the machine has too little memory for: it reads N/A,
 ; and its key changes nothing.
@@ -61,6 +64,7 @@ MENU_COLOURS    equ 20                  ; the credit rows: Colours:, then Patch:
 MENU_PATCH      equ 21
 MENU_FOOTER     equ 22                  ; the fixed footer, two bars, which no patch can change
 MENU_VERSION    equ 8                   ; a version's characters, after its v
+MENU_LOADER_LEN equ 8                   ; the dot command's date, with MENU_LOADER
 MD_VERSION      equ 1                   ; the flags' bit: a version follows patch_by
         ifdef MENU_LANG
 MD_LANG         equ 3                   ; the flags' bit: a kind of set's line has a name for no set chosen
@@ -794,6 +798,14 @@ menu_draw:
         ld      hl,s_by
         ld      b,MENU_TITLE_ROW
         call    puts_max
+        ifdef MENU_LOADER
+        ld      a,MENU_FOOTER           ; the dot command's own date, ending before the stripes: never a stub's
+        ld      c,MENU_TITLE_ROW - MENU_LOADER_LEN + 1
+        call    at
+        ld      hl,MENU_LOADER
+        ld      b,MENU_LOADER_LEN
+        call    puts_max
+        endif
         ld      a,MENU_FOOTER + 1
         call    bar_lo
         ld      c,0

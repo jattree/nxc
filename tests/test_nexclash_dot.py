@@ -12,6 +12,7 @@ import glob
 import hashlib
 import os
 import random
+import re
 import shutil
 import struct
 import sys
@@ -68,9 +69,22 @@ def val(label: str, value: str) -> str:
     return label[:30 - len(value)].ljust(30 - len(value)) + value
 
 
+# The command's own date (LOADER_DATE in the source), which its menu shows and its refusal for a newer loader names.
+LOADER_DATE = re.search(r'define\s+LOADER_DATE\s+"([^"]+)"', (ROOT / "firmware" / "nexclash.asm").read_text()).group(1)
+LEVEL = "Needs a .NEXCLASH after " + LOADER_DATE                # all of it in NextZXOS's 32 characters
+
 # The menu's fixed footer, rows 22 and 23, the same on every patch's menu (spec, "The menu"): row 23's stripes a column to
-# the left, and its last cell cyan with no pixels, which the harness reads as a space.
-FOOTER = {22: " .nxc by Jon Attree".ljust(28) + "////", 23: " Engine: Dean Woodyatt".ljust(27) + "////"}
+# the left, and its last cell cyan with no pixels, which the harness reads as a space. The dot command's own menu ends the
+# upper bar with its date, before the stripes; a .nex's menu (test_menu_nex.py) does not.
+FOOTER = {22: " .nxc by Jon Attree".ljust(28 - len(LOADER_DATE)) + LOADER_DATE + "////", 23: " Engine: Dean Woodyatt".ljust(27) + "////"}
+NEX_FOOTER_22 = " .nxc by Jon Attree".ljust(28) + "////"
+
+
+def nex_view(screen):
+    """The dot command's menu screen (text, or its rows) as a .nex's menu draws it: the same but for the command's date."""
+    if isinstance(screen, str):
+        return screen.replace(FOOTER[22], NEX_FOOTER_22)
+    return [NEX_FOOTER_22 if row == FOOTER[22] else row for row in screen]
 
 
 def screen(rows: dict[int, str]) -> str:
@@ -620,7 +634,7 @@ class Cobra(Base):
             at = patch.index(b"OPT1") + 8
             patch[at] = level
             m, failed, message = self.run_cobra(bytes(patch))
-            self.assert_refused(m, failed, message, "Patch needs a newer .NEXCLASH")
+            self.assert_refused(m, failed, message, LEVEL)
 
     def test_not_enough_ram(self) -> None:
         # The menu's page is taken first; the rebuild's own check then wants 6 more, and says only what it needs.
