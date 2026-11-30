@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Stormbringer
   Publisher   Mastertronic Added Dimension, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -34,6 +34,10 @@
   Changes     1.1: adds an Enhanced colour set: the Magic Knight in silver-
               grey armour, carried over from Spellbound's Enhanced set
               1.1: the loading picture shows while the patch applies
+              1.2: no added white outline; the figures no longer paint their
+              colour into the scenery: the game's own PLAYER ATTRIBUTE option
+              started on UPDATE, which repainted the scenery around the
+              Knight, and is now held at IGNORE
 
   Note        Keys: Z and SPACE on the menu (PLAY GAME is the last line); N
               left, M right, A up, SPACE opens the command window. The Magic
@@ -60,20 +64,29 @@
 -- TESTING -------------------------------------------------------------------
   Tested      NexClash differential verification against four recordings;
               simulated boot; run from its menu in OverSpec; Tang FPGA board:
-              loads and plays.
+              loads and plays. 1.2 played by the owner on a ZX Spectrum Next
+              (KS3), 2026-11-29: good.
 
-  Replay      1.1 Enhanced (2026-11-21): IDENTICAL on the same four
+  Replay      1.2: four recordings (62,450 frames) equal to the original in
+              IGNORE mode, 42 figure cases, 18 of 18 broken-build controls
+              caught (the 1.2 build that repainted the scenery among them).
+              1.1 Enhanced (2026-11-21): IDENTICAL on the same four
               recordings, 62,450 frames, with 13,499 checks that no unpainted
               figure shows the changed palette entry; the default build is
               unchanged. 1.0: IDENTICAL on four machine-played recordings
               (62,450 frames: 63 rooms, command windows, the lightning that
               ends the game), negative controls detected
 
-  Hardware    1.1 Enhanced (2026-11-21): Tang Nano 20K FPGA build of the Next,
-              with DivMMC automap on and 124 sprites left visible by a
-              previous program: loads, the Knight in grey armour, plays. 1.0:
-              Tang Nano 20K FPGA build of the Next: loads with DivMMC automap
-              on and plays
+  Emulator    OverSpec from the nxc menu and JNext: at Robin's hut and the
+              tree the bricks, door and trunk keep their colours behind the
+              Knight and Robin (1.2 turned those cells white or green).
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.2 played
+              by the owner, good (2026-11-29); earlier: 1.1 Enhanced
+              (2026-11-21): Tang Nano 20K FPGA build of the Next, with DivMMC
+              automap on and 124 sprites left visible by a previous program:
+              loads, the Knight in grey armour, plays. 1.0: Tang Nano 20K FPGA
+              build of the Next: loads with DivMMC automap on and plays
 
   Nothing here claims a result on real hardware unless the line above says so.
 
