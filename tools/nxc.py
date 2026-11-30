@@ -797,13 +797,17 @@ def import_pok(f, game_path, pok_text, publisher=None, skipped=None, only=None, 
         out.append([t, body])
     return seal(f[:CHECK_AT], out, st)
 
-def original_with_pokes(f, game, chosen, path=None):
+def original_with_pokes(f, game, chosen, path=None, checked=False):
     """The player's game with the chosen trainers applied; what the loader writes with the clash fix off. With no trainer it
-    is the game file itself, unchecked, as the format says. With one, the game must unlock the patch, and a .z80 becomes
-    version 2 or 3 with its pages stored whole, under its own header (a version 1 file becomes version 2, 48K; pages other
-    than the RAM banks are not kept), and a .sna keeps its layout. A tape, trainer or not, must unlock the patch, and
-    becomes the start state's .z80, as its TAP1 has it."""
-    if not chosen and not isinstance(game, FileSet) and not any(is_tape(t) and matches(t, game) for t in targets(f)): return game
+    is the game file itself, unchecked, as the format says, if it has a target's length: a file of no target's length is
+    refused as a loader refuses it (with REJ1's message for a dump known not to work), never handed back. With checked,
+    as for a file named on the command line or found under another name, it must unlock the patch even then. With a
+    trainer, the game must unlock the patch, and a .z80 becomes version 2 or 3 with its pages stored whole, under its own
+    header (a version 1 file becomes version 2, 48K; pages other than the RAM banks are not kept), and a .sna keeps its
+    layout. A tape, trainer or not, must unlock the patch, and becomes the start state's .z80, as its TAP1 has it."""
+    ts = targets(f)
+    if (not chosen and not checked and not isinstance(game, FileSet) and any(matches(t, game) for t in ts)
+            and not any(is_tape(t) and matches(t, game) for t in ts)): return game
     opened = check_key(f, game); kind = opened.target['kind'] & ~KIND_SET
     if kind in TAPE_KINDS:
         snap = game_snapshot(opened, game)
@@ -2720,7 +2724,7 @@ def run(argv):
             found, game = find_game(a.patch, f)
             print('found beside it:', ', '.join(os.path.basename(x) for x in (found if isinstance(found, list) else [found])))
         refuse_same(output, a.patch, *(a.game, *a.also) if a.game else (found if isinstance(found, list) else [found]))
-        if a.original: d = original_with_pokes(f, game, a.trainer)
+        if a.original: d = original_with_pokes(f, game, a.trainer, checked=True)    # a named file, as one under another name
         elif a.bare: d = apply(f, game=game, colours=a.colours, chosen=a.trainer, language=a.language, toggles=a.toggle, ram_top=ram_top)
         else: d = apply_menu(f, game, chosen=a.trainer, colours=a.colours, language=a.language, toggles=a.toggle, ram_top=ram_top)
         with open(output, 'wb') as g: g.write(d)

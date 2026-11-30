@@ -311,10 +311,15 @@ class OneValidationRoute(Case):
                     self.assert_no_decompression(call)
 
     def test_original_with_no_trainer_is_the_file_itself_unchecked(self) -> None:
-        self.assertEqual(nxc.original_with_pokes(self.patch, b"not the game", None), b"not the game")
         self.assertEqual(nxc.original_with_pokes(self.patch, self.game, []), self.game)
-        with self.assertRaises(nxc.Wrong):
-            nxc.original_with_pokes(self.patch, b"not the game", [1])
+        other = bytes(len(self.game))                       # a target's length is all a loader asks of a file under its name
+        self.assertEqual(nxc.original_with_pokes(self.patch, other, None), other)
+        with self.assertRaises(nxc.Wrong):                  # named, or found under another name: checked
+            nxc.original_with_pokes(self.patch, other, None, checked=True)
+        self.assertEqual(nxc.original_with_pokes(self.patch, self.game, None, checked=True), self.game)
+        for chosen in (None, [1]):                          # no target's length: refused, never handed back
+            with self.subTest(chosen=chosen), self.assertRaises(nxc.Wrong):
+                nxc.original_with_pokes(self.patch, b"not the game", chosen)
 
     def test_short_files_and_empty_blocks_are_clean_refusals(self) -> None:
         for data in (b"", b"N", b"NXC1", b"NXC1\x01", b"NXC1\x01\0", self.patch[:37], self.patch[:39]):

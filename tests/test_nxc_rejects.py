@@ -63,6 +63,18 @@ class Rejects(unittest.TestCase):
             nxc.apply(self.with_rej, game=other)
         self.assertNotIn("known not to work", str(e.exception))
 
+    def test_the_clash_fix_off_refuses_as_the_loader_does(self) -> None:
+        """Never the file handed back: a dump REJ1 names gets its message, any other file no target takes the plain refusal."""
+        for chosen in (None, [], [1]):
+            for game, said in ((self.cut, "known not to work: Level b missing: get a whole tape"),
+                               (self.changed, "known not to work: Bad copy: level b is not the game's"),
+                               (self.cut + b"\0", "not the game file this patch was made for")):
+                with self.subTest(said=said, chosen=chosen):
+                    with self.assertRaises(nxc.Wrong) as e:
+                        nxc.original_with_pokes(self.with_rej, game, chosen)
+                    self.assertIn(said, str(e.exception))
+        self.assertEqual(nxc.original_with_pokes(self.with_rej, self.tap, None), nxc.original_with_pokes(self.patch, self.tap, None))
+
     def test_the_build_and_the_targets_are_unchanged(self) -> None:
         self.assertEqual(nxc.apply(self.with_rej, game=self.tap), self.nex)
         self.assertEqual(nxc.apply(self.with_rej, game=self.tzx), self.nex)
@@ -156,6 +168,17 @@ class Rejects(unittest.TestCase):
             r = subprocess.run(tool + [str(tmp / "r.nxc"), str(tmp / "cut.tap"), "-o", str(tmp / "x.nex")], capture_output=True, text=True)
             self.assertNotEqual(r.returncode, 0)
             self.assertIn("known not to work: Level b missing", r.stdout + r.stderr)
+            for game, said in (("cut.tap", "known not to work: Level b missing"), ("bad.tzx", "known not to work: Bad copy"),
+                               ("p.nxc", "not the game file this patch was made for")):
+                with self.subTest("--original", game=game):
+                    out = tmp / ("off_" + game + ".z80")
+                    r = subprocess.run(tool + [str(tmp / "r.nxc"), str(tmp / game), "--original", "-o", str(out)], capture_output=True, text=True)
+                    self.assertNotEqual(r.returncode, 0)
+                    self.assertIn(said, r.stdout + r.stderr)
+                    self.assertFalse(out.exists())                  # nothing written, least of all the file itself
+            r = subprocess.run(tool + [str(tmp / "r.nxc"), str(tmp / "g.tap"), "--original", "-o", str(tmp / "off.z80")], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual((tmp / "off.z80").read_bytes(), nxc.original_with_pokes(self.patch, self.tap, None))
             r = subprocess.run(tool + [str(tmp / "r.nxc")], capture_output=True, text=True)
             self.assertIn("known not to work: tzx", r.stdout)
             r = subprocess.run(tool + ["reject", str(tmp / "r.nxc"), str(tmp / "g.tap"), "-o", str(tmp / "s.nxc"), "--clear"], capture_output=True, text=True)
