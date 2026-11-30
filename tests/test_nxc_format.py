@@ -22,7 +22,7 @@ TMP = os.environ.get("TMPDIR")
 ROOT = T.ROOT
 NEX, Z80 = T.NEX, T.Z80
 DAMAGED = "Patch damaged: get it again"
-LEVEL = "Patch needs a newer .NEXCLASH"
+LEVEL = T.LEVEL
 WRONG = "Wrong game file for this patch"
 ALIAS = "Input has the /tmp output's name"
 

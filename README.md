@@ -127,7 +127,7 @@ The loader stops with a message.
 | `Needs this game file:` and a name | The dump the patch wants, by the name the `.nfo` gives. Your copy can have any name, but must be that dump, in the patch's folder. |
 | `Game file is damaged` | Copy the game to the card again. |
 | `Patch damaged: get it again` or `Not a .nxc file` | Copy the `.nxc` again. |
-| `Patch needs a newer .NEXCLASH` | Update this repository and run the card setup again. |
+| `Patch needs a newer .NEXCLASH`, or from a loader of 2026-11-30 on `Needs a .NEXCLASH after 26.11.30` (the date of the one on the card) | Update this repository and run the card setup again. The date at the end of the patch menu's blue bar is the loader's. |
 | `NEXCLASH cut or mixed: recopy it` | Run the card setup again. |
 | `Needs NEXT/enNextZX.rom: no font` | The card is missing `machines/next/enNextZX.rom`. Use a standard NextZXOS card. |
 | `Cannot write to /tmp` | The card needs a `tmp` folder at its top, and room for the game. |
