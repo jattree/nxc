@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Magicland Dizzy
   Publisher   Code Masters, 1990
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -19,19 +19,27 @@
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
+  Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
+              a 1MB Next, and is not offered on a smaller one.
+
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
-  Enhanced    Dizzy in Treasure Island Dizzy's Enhanced colours (Jao Paulo's
-              Spec256 conversion): red and orange with a pink face, yellow
-              gloves and blue boots, the same Dizzy in every Dizzy game; the
-              Yolkfolk, objects and rooms as the default. Source: Enhanced
-              colours: Jao Paulo (Spec256).
+  Enhanced    Every picture painted: Dizzy, the Yolkfolk, the items, creatures
+              and scenery, with their black outlines and holes kept; the
+              lettering in the game's own colours. Source: Enhanced colours:
+              Jon Attree.
 
-  Pace        original
+  Pace        original (+1.08% measured in OverSpec headless: the painted
+              Enhanced .nex of this patch against the plain .nex, the input
+              keyed to the control's player updates (0x9DFD), state compared
+              at every update outside the colour hooks, 6 seeds x 5000 frames,
+              lockstep 159 to 484 updates; interrupts served 0 to 4 fewer than
+              frames a run (the plain build 0 to 2); positive is slower; the
+              default as measured in JNext 1.1.104 on 1.2)
 
   Changes     1.0: Dean Woodyatt's Magicland Dizzy build moved to the 128K
               release (AY music), his plot hook at 28 MHz, whole alt ROM
@@ -47,6 +55,9 @@
               light grey)
               1.3: Enhanced colours, off by default: Dizzy in Treasure Island
               Dizzy's Enhanced colours, the same Dizzy in every Dizzy game
+              1.4: Enhanced: every picture painted (Dizzy, the Yolkfolk,
+              items, creatures, scenery) on a Layer 2 colour layer, the
+              lettering in the game's own colours; the default is 1.3's
 
   Note        The 128K release, so the AY music plays. Dean Woodyatt's
               Magicland Dizzy build: Dizzy is four hardware sprites, so he no
@@ -57,11 +68,11 @@
               a small hole in the background, this build does not (5 of
               101,594 pixel checks). only the first rooms checked in testing.
               Default: Dizzy bright white, as the original draws him.
-              Enhanced: Dizzy in Treasure Island Dizzy's Enhanced colours (Jao
-              Paulo's Spec256 conversion): red and orange with a pink face,
-              yellow gloves and blue boots, the same Dizzy in every Dizzy
-              game; only Dizzy changes, the Yolkfolk and the rooms stay as the
-              game draws them.
+              Enhanced: every picture painted (Dizzy, the Yolkfolk, items,
+              creatures, scenery) on a colour layer over the Spectrum screen,
+              with black outlines and holes kept; the lettering in the game's
+              own colours. Known issue: while a room is drawn, its painted
+              pictures can show a moment before the rest.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -78,33 +89,37 @@
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
   Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
-              bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo
-              (Spec256)
+              bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon
+              Attree
   Original    Code Masters, 1990, by its original authors. All rights to the
               game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
   Tested      Played by the owner in JNext 2026-11-05: approved. Played by the
               owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 checked
-              by the owner in OverSpec, 2026-11-30: good.
+              by the owner in OverSpec, 2026-11-30: good. 1.4 (every picture
+              painted as Enhanced colours) checked by the owner, 2026-11-30:
+              good.
 
-  Replay      NOT IDENTICAL (PARTIAL), as 1.2: 3 bot walks of the 128K release
-              (12,013 / 12,028 / 12,020 frames: the first rooms, the
-              inventory, deaths and game over), both colour sets: every hook
-              event identical to the original (4,684 plots pixel-perfect,
-              4,695 erases, 21,245 ISR hide checks, 47 boxes), but 5 of
-              101,594 pixel tests read a byte where the original's eraser
-              leaves a hole in the background and this build does not; 6
-              negative controls detected; clock matrix 20 cases PASS, a forced
-              3.5 MHz exit detected; Enhanced: all 39 frames read back against
-              the carried colours, 9,529 pixels, 0 wrong
+  Replay      NOT IDENTICAL (PARTIAL), as 1.3: 3 bot walks of the 128K
+              release, the painted Enhanced (its colours swapped into the
+              verified build): every hook event identical to the original
+              (4,684 plots pixel-perfect, 4,695 erases, 21,245 ISR hide
+              checks, 47 boxes), but the same 5 of 101,594 pixel tests where
+              the original's eraser leaves a hole this build does not; Layer 2
+              colour layer IDENTICAL on every walk (648,301 whole-byte rows,
+              295,288 half-byte rows, 18,296 wipe rows, 1,984 box rows;
+              963,869 Layer 2 rows as the painted colour map says), 7 broken
+              colour builds caught; Dizzy's 39 painted frames read back, 0
+              wrong; the rebuilt build equals the painted one in every bank
+              the painting changed
 
-  Emulator    JNext 1.1.104 headless: loading screen, title, play reached,
-              frames viewed; AY music written (750 data writes a second in
-              play, as the original); flicker 300 frames: 0 out of step, 0
-              vanished, 0 transients; 15-minute soak against the original
-              .z80: no freeze, loop or crash, AY 737 writes a second in both;
-              no person played it
+  Emulator    OverSpec headless, painted Enhanced 1.4: flicker every frame, 2
+              windows of 300: none; 15-minute soak with random play: no
+              freeze, loop or crash; the .nxc from its menu with Enhanced on:
+              Layer 2 on, playing. JNext 1.1.104 headless (1.3): loading
+              screen, title, play, AY music 750 writes a second as the
+              original, 15-minute soak against the original .z80 clean
 
   Coverage    the first rooms only (bot walks: Weirdhenge, the Mysterious
               Monolith, Bushy Grove, the Haunted Swamp, Down a Well), the
