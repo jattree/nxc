@@ -21,7 +21,8 @@ CENTRED = [(0x2110, 0x44)]
 KEYS = [(0x2120, 0x55)]
 WIDE = [(0x2100, 0x66), (0x2130, 0x77)]
 PAINT = [(0x2050, 0x5A)]
-LEVEL = "Patch needs a newer .NEXCLASH"
+LEVEL = T.LEVEL
+OLD_LEVEL = "Patch needs a newer .NEXCLASH"       # the loader before rules said no more
 
 
 def old_loader():
@@ -99,7 +100,7 @@ class RulesLoader(T.Base):
         self.assertTrue(failed)                                 # the pair the rules exclude overlaps: refused, nothing kept
         self.assertNotIn(NEX, m.written)
         m, failed, message = self.go(["enter"], patch=self.hard, binary=binary, symbols=symbols)
-        self.assertEqual((failed, message), (True, LEVEL))
+        self.assertEqual((failed, message), (True, OLD_LEVEL))
 
     def test_controls(self) -> None:
         # The rules never kept: Centred view alone is written, which the menu would not let be.

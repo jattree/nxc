@@ -92,8 +92,8 @@ class LoaderMenuNex(T.Base):
         loader = m.screens[1:-1]
         nexm = NH.NexMachine(nxc.apply_menu(f, GAME), {}, keys=("2", "2", "enter"))   # fixed on in a .nex
         nexm.run_to(0xC000)
-        self.assertEqual(loader[0], nexm.screens[0])
-        self.assertEqual(loader[2], nexm.screens[2])
+        self.assertEqual(T.nex_view(loader[0]), nexm.screens[0])
+        self.assertEqual(T.nex_view(loader[2]), nexm.screens[2])
         self.assertIn("Lives stay at three, whatever", loader[0])
         self.assertIn("The sprite build.", loader[2])
 

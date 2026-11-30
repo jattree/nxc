@@ -93,6 +93,9 @@ NR_MMU4         equ $54
 NR_MMU5         equ $55
 
 LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 3 adds .sna only
+        define  LOADER_DATE "26.11.30"      ; this command's own date, year.month.day: raise it with every change. The
+                                            ; menu shows it at the end of the footer's upper bar, and the refusal
+                                            ; for a newer loader names it
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
 OPT_TAPE_SET    equ 2                       ; and for one whose targets are all sets of tape files: it reads those too
 OPT_RULES       equ 4                       ; and for one whose OPR1 a reader without it could break: it keeps to OPR1
@@ -1201,7 +1204,8 @@ msg_game_bad:   db "Game file is damage", 'd' | $80
 msg_long:       db "File name too lon", 'g' | $80
 msg_alias:      db "Input has the /tmp output's nam", 'e' | $80
 msg_overlay:    db "NEXCLASH cut or mixed: recopy i", 't' | $80
-msg_level:      db "Patch needs a newer .NEXCLAS", 'H' | $80
+msg_level:      db "Needs a .NEXCLASH after "    ; 32 characters with the date, as NextZXOS shows no more
+                dc LOADER_DATE
 
 ov_start_at:
 
@@ -8478,8 +8482,10 @@ mp_find_any:
         ret
 
 mp_s_needs:     db "Needs a 2MB Next",0
+mp_loader:      db LOADER_DATE,0
 
         define  MENU_RULES
+        define  MENU_LOADER mp_loader
         define  MENU_NEEDS
         define  MENU_IDLE pre_idle
         define  MENU_LANG
