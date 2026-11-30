@@ -152,7 +152,8 @@ class BigLoader(T.Base):
 
     def test_damage_in_its_table(self) -> None:
         # A chosen set the SET3's table has no entry for, or two; another set changing a bank the SET3 adds; an alternative
-        # whose count of banks is not the first's. Each refused before any file is made, as nxc.py refuses it.
+        # whose count of banks is not the first's. Each refused, as nxc.py refuses it: the chunk on an added bank as the
+        # banks are written, so that the file is deleted, the rest before any file is made.
         patch, _, tap, _ = R.build(language={"Deutsch": [(0x2400, 0x44)]}, toggles={"Smooth": [(0x2500, 0x55)]},
                                    alt=lambda n: R.big_build(n, ((0x2300, 0x66),)))
         deutsch = next(e for e in nxc.sets(patch) if e["name"] == b"Deutsch")["stream"]
@@ -193,7 +194,10 @@ class BigLoader(T.Base):
                 self.assertEqual(message, "Patch damaged: get it again")
                 self.assertEqual(m.clean(), [])
                 self.assertNotIn(NEX, m.written)
-                self.assertNotIn(NEX, m.deleted)
+                if "added bank" in name:                # left over at the end, as the banks are written: the file deleted
+                    self.assertIn(NEX, m.deleted)
+                else:                                   # before any file is made
+                    self.assertNotIn(NEX, m.deleted)
 
     def test_alternatives(self) -> None:
         patch, nex, tap, big = R.build(alt=lambda n: R.big_build(n, ((0x2300, 0x66),)))
