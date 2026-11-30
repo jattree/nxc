@@ -126,20 +126,21 @@
               on 1:1 sheets of every graphic (paint_v1 and paint_v2, read back
               by tools/import.py: snapped to the swatches, silhouettes
               unchanged, the hero's tunic his health colour), over the v3
-              design painted by parts placed where the Amstrad CPC version
-              divides each figure (the CPC used for part boundaries only, no
-              CPC graphics or colours): the hero by per-graphic part maps that
-              follow the drawn lines (each ink region the mask lines close off
-              takes one part, split only where the drawn shape changes): mail
-              coif (hood, collar and the back's shoulder band), face, skin
-              forearms and legs from the sleeve's and hem's drawn edges, tunic
-              with its sleeves in his health colour white / yellow / green,
-              leather belt and boots, monster families by pixel class and row
-              bands (feet, horns, spikes, flame tips, eyes), no white rims; no
-              .256 exists; cheat: Infinite Lives from this release's .pok, in
-              the simulator the jump to game over is gone and the counter is
-              put back to 3 at every life lost, unplayed by a person; loading
-              screen from the tape, 250 frames or a key
+              design painted by parts placed where another version of the game
+              divides each figure (used for part boundaries only, no graphics
+              or colours taken from it): the hero by per-graphic part maps
+              that follow the drawn lines (each ink region the mask lines
+              close off takes one part, split only where the drawn shape
+              changes): mail coif (hood, collar and the back's shoulder band),
+              face, skin forearms and legs from the sleeve's and hem's drawn
+              edges, tunic with its sleeves in his health colour white /
+              yellow / green, leather belt and boots, monster families by
+              pixel class and row bands (feet, horns, spikes, flame tips,
+              eyes), no white rims; no .256 exists; cheat: Infinite Lives from
+              this release's .pok, in the simulator the jump to game over is
+              gone and the counter is put back to 3 at every life lost,
+              unplayed by a person; loading screen from the tape, 250 frames
+              or a key
 
   Hardware    none
 

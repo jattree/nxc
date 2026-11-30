@@ -30,10 +30,10 @@
               by default.
   Enhanced    Players get bare skin with a red headband for player 1 and a
               blue one for player 2; enemies wear steel-blue uniforms with
-              skin faces, so players stand out at a glance. The scenery takes
-              the arcade's colours: dark olive ground, green foliage, blue
-              water, wooden bridges, grey rocks and bunkers. A painted set,
-              colourist not named.
+              skin faces, so players stand out at a glance. The scenery is
+              coloured too: dark olive ground, green foliage, blue water,
+              wooden bridges, grey rocks and bunkers. A painted set, colourist
+              not named.
 
   Changes     1.1: the game keeps its own CPU speed after each sprite update
               instead of being set back to 3.5 MHz, the screen copy at 14 MHz
@@ -41,11 +41,10 @@
               game now holds the original's pace: quiet scenes were faster
               than the original and busy scenes slower; sprite images already
               seen are kept in memory and no longer worked out again. 1.3:
-              Enhanced gains scenery in the arcade's colours: the ground,
-              foliage, water, wooden bridges, rocks and bunkers are coloured
-              pixel by pixel on the tilemap, under the game's own black ink;
-              the colour now scrolls with the scenery. The default is
-              unchanged.
+              Enhanced gains coloured scenery: the ground, foliage, water,
+              wooden bridges, rocks and bunkers are coloured pixel by pixel on
+              the tilemap, under the game's own black ink; the colour now
+              scrolls with the scenery. The default is unchanged.
               1.4: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing

@@ -23,14 +23,14 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Colours     Default (the game's own) plus: Arcade, chosen on the menu, off
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
-  Enhanced    Arcade-style colours: the Vaus with red ends, aqua bands and a
-              silver body; a white ball; each capsule in its arcade colour
-              with its letter cut out (S orange, L red, E blue, D aqua, B
-              pink, C green, P grey); orange to red cones, red, green and blue
-              molecules, aqua cubes, green pyramids, a fiery explosion and
-              orange and red pieces from Doh. A painted set, colourist not
+  Enhanced    Every figure in its own colours: the Vaus with red ends, aqua
+              bands and a silver body; a white ball; each capsule in its own
+              colour with its letter cut out (S orange, L red, E blue, D aqua,
+              B pink, C green, P grey); orange to red cones, red, green and
+              blue molecules, aqua cubes, green pyramids, a fiery explosion
+              and orange and red pieces from Doh. A painted set, colourist not
               named.
 
   Changes     1.1: Starts with the Next's DivMMC automap switched off:
@@ -45,7 +45,7 @@
               own colours instead of a brick's or the background's; the
               bricks, walls, score panel and Doh's face stay as the game draws
               them. The original's clash is small (the ball and capsules
-              passing over bricks, Doh's bullets over his face); Arcade
+              passing over bricks, Doh's bullets over his face); Enhanced
               colours are the reason to choose this patch.
 
 -- MENU ----------------------------------------------------------------------
@@ -63,15 +63,15 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      NexClash differential verification against six recordings; run
-              from its menu in OverSpec with Arcade colours and the cheat on;
-              Tang FPGA board: default and Arcade colours load and play.
+              from its menu in OverSpec with Enhanced colours and the cheat
+              on; Tang FPGA board: default and Enhanced colours load and play.
               Colours approved by the owner, 2026-11-21. Played by the owner
               on a ZX Spectrum Next (KS3), 2026-11-26: good.
 
   Replay      IDENTICAL on 6 machine-played recordings, 65,443 frames (rounds
               1-11 without a cheat; rounds 9, 17 and 25 and Doh's round 33 by
               the game's own round counter; the attract demo), default and
-              Arcade colours alike: at every hook original and patched code
+              Enhanced colours alike: at every hook original and patched code
               from the same state (every register but R, all memory), every
               figure's sprite pixels against the game's own XOR pixels (25.6
               million compared), and every pattern row sent against the colour
@@ -80,8 +80,9 @@
               controls detected, and 3 more for the colour route (jump left
               off, a data page empty, the ball's page empty)
 
-  Emulator    OverSpec, from the patch menu: Arcade colours and Infinite lives
-              on, title, story and round 1 reached with the arcade Vaus
+  Emulator    OverSpec, from the patch menu: Enhanced colours and Infinite
+              lives on, title, story and round 1 reached with the coloured
+              Vaus
 
   Coverage    Machine-played recordings only: rounds 1-11 with all 7 capsules,
               rounds 9, 17, 25 and 33 entered by the round counter; rounds
@@ -91,7 +92,7 @@
   Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
               the owner, good (earlier: Tang Nano 20K FPGA build of the Next,
               with DivMMC automap on and 124 sprites left visible by a
-              previous program: default and Arcade colours load, play (the
+              previous program: default and Enhanced colours load, play (the
               floating bus wait the game depends on works), no crash)
 
   Nothing here claims a result on real hardware unless the line above says so.
