@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Space Harrier
   Publisher   Elite Systems, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -39,6 +39,9 @@
               figure painted after the arcade original, with the owner's own
               clean-up passes; the default game is unchanged (byte for byte
               1.0)
+              1.2: Enhanced colours the player's shot at every size (the first
+              importer took its ring for black outline), and the owner's final
+              edits to the winged eye and the jellyfish
 
   Note        Figures as hardware sprites over the original scenery.
 
@@ -64,7 +67,7 @@
               good. 1.1 with Enhanced colours (the owner's second painting
               pass) played by the owner on a ZX Spectrum Next (KS3),
               2026-11-29: looks good; his third pass (erasures only) added
-              after.
+              after. 1.2 checked by the owner in OverSpec, 2026-11-29: good.
 
   Replay      1.1: with Enhanced on, both 27,239-draw replays exact, every
               stage checked against the painted sheet, pace within 2% over
@@ -77,7 +80,8 @@
 
   Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1
               Enhanced (second painting pass) played by the owner, looks good
-              (2026-11-29); 1.0 played by the owner, good
+              (2026-11-29); 1.0 played by the owner, good; 1.2 (the shot and
+              the last sheet edits) checked in OverSpec only
 
   Nothing here claims a result on real hardware unless the line above says so.
 
