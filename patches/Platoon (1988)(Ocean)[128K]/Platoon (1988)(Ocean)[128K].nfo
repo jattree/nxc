@@ -1,0 +1,98 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Platoon
+  Publisher   Ocean Software, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Platoon (1988)(Ocean)[128K].z80
+  MD5         d797e389ac1885bda1fda3998fbacf6e
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.0: every moving figure is a Next hardware sprite in one colour
+              for its kind (the owner's choice), with its black lines and mask
+              holes: your squad green, the enemy red (patrol, snipers, tunnel
+              riflemen, the water ambush), villagers cyan, shots and the gun
+              sight white, tripwires and blasts yellow, the TNT cyan. The
+              original gives its figures no colour of their own (they took
+              each square's colour), so this is what removes the clash.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite ammo
+   2  Infinite grenades
+   3  Infinite hits
+   4  Infinite morale
+   5  Infinite time
+   6  Barnes falls in one hit
+   7  Five-minute airstrike
+
+  All seven are archive POKEs for this release, checked in the game's code and
+  in play and joined across the game's sections (jungle, tunnels, village,
+  bunker): Infinite ammo, grenades, hits, morale and time, Barnes falls in one
+  hit, and the five-minute airstrike. All off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean Software, 1988, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash differential verification: the whole archive recording
+              (38,624 frames) and nine more with zero wrong pixels; 23
+              emulator runs and a 24,000-frame run through two game overs and
+              three games with zero mismatches against the game's own screen;
+              pace +0.28%, flicker and a 15-minute soak clean. Checked by the
+              owner in OverSpec, 2026-11-29: fine.
+
+  Replay      Verify : platoon.rzx PASSED: {'draws Tripwire': 346, 'stores':
+              1135043, 'draws Squad soldier': 7518, 'copies': 6904,
+              'section_starts': 3, 'black_pixels': 1967881, 'figure_bytes':
+              1046790, 'figure_pixels': 2838794, 'draws Jungle round': 1196,
+              'unrestored_bytes': 1928, 'draws Jungle patrol': 2006, 'draws
+              TNT box': 14, 'draws Blast': 4, 'draws Villager': 414, 'draws
+              Concealed sniper': 22, 'new_draw_cycles': 1, 'draws Sight':
+              2746, 'draws Tunnel rifleman': 510, 'draws Close attacker': 164,
+              'draws Water ambush': 110, 'draws Bunker attacker': 2727, 'draws
+              Bunker flare': 34, 'draws Jungle runner': 641, 'draws Final
+              round': 640, 'draws Final blast': 59, 'draws Barnes': 95, 'draws
+              Thrown grenade': 60, 'frames': 38624}; Unit : PASSED {'draws':
+              155, 'draws Tripwire': 14, 'draws Squad soldier': 100, 'draws
+              Blast': 5, 'draws Jungle patrol': 16, 'draws Jungle round': 20,
+              'pictures': 54, 'figure_pixels': 23565, 'wrong_sprite_pixels!':
+              0, 'most_sprites': 9, 'pictures_with_later_screen_writes': 1,
+              'updates': 59, 'guards': 33, 'negative_draw_colours': 54,
+              'negative_wrong_pixels': 5254}; Result : PASSED; Checks :
+              COMPLETE: split_platoon pass ({'draws Tripwire': 346, 'stores':
+              1135043, 'draws Squad soldier': 7518, 'copies': 6904,
+              'section_starts': 3, 'black_pixels': 1967881, 'figure_bytes':
+              1046790, '), jnext_pictures pass ({'draws': 155, 'draws
+              Tripwire': 14, 'draws Squad soldier': 100, 'draws Blast': 5,
+              'draws Jungle patrol': 16, 'draws Jungle round': 20, 'pictures':
+              54, 'figure_), rom_paths pass
+
+  Emulator    OverSpec and JNext.
+
+  Hardware    Not yet run on a Spectrum Next; checked by the owner in OverSpec
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
