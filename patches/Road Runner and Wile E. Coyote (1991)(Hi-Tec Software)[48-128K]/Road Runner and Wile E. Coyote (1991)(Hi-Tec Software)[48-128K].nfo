@@ -6,8 +6,8 @@
 
 -- GAME ----------------------------------------------------------------------
   Title       Road Runner and Wile E. Coyote
-  Publisher   Hi-Tec Software, 1991
-  Version     1.0
+  Publisher   Hi-Tec Software
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -24,12 +24,21 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+  Enhanced    Painted Road Runner, Coyote, vehicles, gadgets and film cels. A
+              painted set, colourist not named.
+
   Changes     1.0: the figures and effects are Next hardware sprites with
               their ink strokes and black lines; each figure takes one ink and
               paper pair from the original for its whole body, so it no longer
               splits into the scenery's colours as it crosses sand and sky.
-              The full 128K game, built from the original tape. Enhanced
-              colours are planned.
+              The full 128K game, built from the original tape.
+              1.1: Enhanced colours, a menu choice that starts off: every
+              figure painted in the cartoon's colours (Road Runner blue and
+              purple with orange legs, Wile E. Coyote in browns with his light
+              muzzle, the trucks, rockets and Acme gadgets); the default game
+              is unchanged, byte for byte 1.0
 
 -- MENU ----------------------------------------------------------------------
    1  254 starting lives
@@ -37,24 +46,22 @@
    3  Survive empty energy
    4  Start with full energy
 
-  254 starting lives, Infinite lives and Survive empty energy come from the
-  archive POKEs for this release, with Infinite lives corrected so being
-  caught also keeps the count. Start with full energy was written for this
-  patch: a new game starts at the game's cap of 47 instead of 8. All four off
-  by default.
+  Original archive POKEs with corrected capture flags. Full starting energy
+  uses the game cap of 47.
 
 -- CREDITS -------------------------------------------------------------------
   Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
               bleughb/nexclash, GPL-3.0-or-later)
-  Original    Hi-Tec Software, 1991, by its original authors. All rights to
-              the game remain theirs.
+  Original    Hi-Tec Software, by its original authors. All rights to the game
+              remain theirs.
 
 -- TESTING -------------------------------------------------------------------
   Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
-              good.
+              good. 1.1 with Enhanced colours checked by the owner in
+              OverSpec, 2026-11-29: good.
 
   Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+              the owner, good; 1.1 (Enhanced colours) checked in OverSpec only
 
   Nothing here claims a result on real hardware unless the line above says so.
 
