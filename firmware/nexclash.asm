@@ -119,6 +119,7 @@ KIND_TOGGLE     equ 3                       ; a toggle: 3 display only, 4 change
 TOGGLES_MAX     equ 4
 SET_FIXED       equ 5                       ; stream index, kind, choice, base, name's length
 SET_CRC_INDEX   equ 255                     ; the stream of a set's CRC; a chunk's is its bank
+BIG_TABLE_INDEX equ 253                     ; and of a SET3's table of CRCs, with each SET2
 BITMAP          equ 2048                    ; a chunk's first part: one bit for each byte of a bank
 REC             equ 9                       ; a chosen set's cursor: position 4, left 4, stream 1
 SET_END         equ WORK + BITMAP + BANK_SIZE ; a chunk is decoded no further than this,
@@ -5198,6 +5199,8 @@ sets_open:
         ld      hl,tmp5
         ld      bc,4
         call    rc4_xor
+        ld      ix,big_term                 ; with a SET3 chosen, its table's term
+        call    big_call
         ld      hl,want
         ld      de,tmp5
         ld      bc,out_buf
@@ -5267,13 +5270,8 @@ bank_sets:
         ldir
 .slot:  ld      (cur_kind),a
         call    map_std
-        ld      a,(cur_kind)
-        ld      c,a
-        ld      b,0
-        ld      hl,set_choices
-        add     hl,bc
-        ld      a,(hl)
-        or      a
+        ld      ix,big_slot                 ; chosen, and on a bank a SET3 adds only the SET3
+        call    big_call
         jr      z,.next
         call    next_chunk
         ld      hl,(t_len)
@@ -8511,13 +8509,15 @@ big_start:
 ; ---------------------------------------------------------------- the big part
 ; Run from the menu's page mapped at 0x6000 (big_call), after the menu: SET3, an option that needs
 ; more memory and adds banks of its own, and two checks made once before any file is made, moved
-; here for room. Its variables are the menu's copy of what the walk found (mp_bigv).
+; here for room. Its variables are the menu's copy of what the walk found (mp_bigv); once the SET3
+; is chosen, B_NLEN, B_STREAM, B_POS and B_LEN are the chosen one's (big_prepare).
 B_SEEN          equ BIGV
 B_KIND          equ BIGV + 1
 B_TOP           equ BIGV + 2
 B_K             equ BIGV + 3
 B_M             equ BIGV + 4
 B_NLEN          equ BIGV + 5
+B_STREAM        equ BIGV + 6
 B_POS           equ BIGV + 9
 B_LEN           equ BIGV + 13
 B_CUR           equ BIGV + 17               ; the set find_any found is the SET3
@@ -8590,7 +8590,8 @@ big_extras:
         add     hl,de
         ret
 
-; Past the SET3's own CRC (done): its carrier's CRC and its table, which this loader does not need.
+; Past the SET3's own CRC (done): its carrier's CRC, which this loader does not need, and its
+; table, which big_term reads.
 big_past:
         ld      a,(B_CUR)
         or      a
@@ -8614,53 +8615,73 @@ big_past:
         jp      c,bad_patch
         ret
 
-; With the SET3 chosen: alone among the sets, as this loader holds no table for another with it;
-; its banks added to the header, each above 7, rising, to its need and not listed before (byte 8 if
+; With the SET3 chosen, with any SET2 or toggle besides (big_term, big_slot): the chosen one of
+; its alternatives, which must fit its block and have the first's need and counts of banks and
+; table entries, as a writer gives alternatives one need, one set of banks and one table; its
+; banks added to the header, each above 7, rising, to its need and not listed before (byte 8 if
 ; one is above 47); 16K more in the output for each; and its need for OPT1's.
 big_prepare:
         call    big_on
         ret     z
-        ld      de,set_choices
+        ld      (cur_n),a
+        ld      a,(B_KIND)
+        ld      (cur_kind),a
+        call    big_find_any
+        ld      hl,blk_pos                  ; its place and length, kept in place of the first's
+        ld      de,B_POS
+        ld      bc,8
+        ldir
+        ld      a,(tagbuf+4)
+        ld      (B_NLEN),a
+        ld      a,(cur_stream)
+        ld      (B_STREAM),a
+        ld      hl,0                        ; its need, k, its banks and m
+        call    big_seek
+        ld      a,(B_K)
+        ld      c,a
         ld      b,0
-.oth:   ld      a,(B_KIND)
-        cp      b
-        jr      z,.me
-        ld      a,(de)
-        or      a
-        jr      z,.me
-        ld      hl,msg_level
-        jp      fail_hl
-.me:    inc     de
-        inc     b
-        ld      a,b
-        cp      SLOTS
-        jr      c,.oth
+        inc     bc
+        inc     bc
+        inc     bc
+        ld      hl,smallbuf
+        call    read_patch
+        ld      hl,(smallbuf)
+        ld      a,(B_TOP)
+        cp      l
+        jp      nz,bad_patch
+        ld      a,(B_K)
+        cp      h
+        jp      nz,bad_patch
+        ld      e,a
+        ld      d,0
+        ld      hl,smallbuf+2
+        add     hl,de
+        ld      a,(B_M)
+        cp      (hl)
+        jp      nz,bad_patch
+        ld      l,a                         ; and all of them, its CRCs and its table, in the block:
+        ld      h,d                         ; 3 + k + 5m + 8 after its name
+        ld      c,l
+        ld      b,h
+        add     hl,hl
+        add     hl,hl
+        add     hl,bc
         ld      a,(B_NLEN)
-        add     a,SET_FIXED + 2
-        ld      l,a
-        ld      h,0
-        ld      (work32),hl
-        ld      l,h
-        ld      (work32+2),hl
-        ld      hl,B_POS
-        ld      de,left
-        call    copy4
-        ld      hl,left
-        ld      de,work32
-        call    add32
-        ld      hl,left
-        call    seek_patch
+        add     a,SET_FIXED + 11
+        ld      c,a
+        add     hl,bc
+        add     hl,de
+        ex      de,hl
+        ld      hl,B_LEN
+        ld      bc,0
+        call    below32
+        jp      c,bad_patch
         ld      a,(B_K)
         or      a
         jr      z,.len
-        ld      c,a
-        ld      b,0
-        ld      hl,smallbuf
-        call    read_patch
-        ld      a,(B_K)
         ld      b,a
         ld      c,7
-        ld      hl,smallbuf
+        ld      hl,smallbuf+2
 .bank:  ld      a,(hl)
         cp      c
         jp      c,bad_patch
@@ -8737,6 +8758,150 @@ big_has:
         ld      a,(cur_bank)
         call    big_bit
         and     (hl)
+        ret
+
+; The patch at the chosen SET3's data, HL bytes past its name.
+big_seek:
+        ld      a,(B_NLEN)
+        add     a,SET_FIXED
+        ld      e,a
+        ld      d,0
+        add     hl,de
+        ld      (left),hl
+        ld      hl,0
+        ld      (left+2),hl
+        ld      hl,left
+        ld      de,B_POS
+        call    add32
+        ld      hl,left
+        jp      seek_patch
+
+; From sets_open, with slot cur_kind's CRC decrypted in tmp5, which it then takes in as
+; want ^= tmp5 ^ OUT1's CRC. With the SET3 chosen the output's CRC is its own, and for each other
+; set chosen its table's entry for that set XOR its own (spec, "SET3", "The check"). So another
+; set's tmp5 becomes its entry XOR OUT1's CRC; the SET3's own stays when an even number of others
+; are chosen, so that it counts once in all, and is 0 when an odd number are, so that OUT1's cancels.
+big_term:
+        call    big_on
+        ret     z
+        ld      a,(B_CUR)
+        or      a
+        jr      z,.other
+        ld      hl,set_choices              ; how many are chosen, the SET3 among them
+        ld      bc,SLOTS * 256
+.count: ld      a,(hl)
+        or      a
+        jr      z,.off
+        inc     c
+.off:   inc     hl
+        djnz    .count
+        bit     0,c
+        ret     nz
+        ld      hl,tmp5
+        ld      b,4
+.zero:  ld      (hl),0
+        inc     hl
+        djnz    .zero
+        ret
+.other: ld      a,(B_M)                     ; this set's place in the table's indices: once, or damage
+        or      a
+        jp      z,bad_patch
+        ld      a,(B_K)
+        add     a,3
+        ld      l,a
+        ld      h,0
+        call    big_seek
+        ld      a,(B_M)
+        ld      c,a
+        ld      b,0
+        ld      hl,smallbuf
+        call    read_patch
+        ld      a,(B_M)
+        ld      b,a
+        ld      c,0
+        ld      e,$ff
+        ld      hl,smallbuf
+.find:  ld      a,(cur_stream)
+        cp      (hl)
+        jr      nz,.not
+        inc     e
+        jp      nz,bad_patch
+        ld      e,c
+.not:   inc     hl
+        inc     c
+        djnz    .find
+        inc     e
+        jp      z,bad_patch
+        dec     e
+        push    de
+        ld      a,(B_STREAM)                ; its entry: the table's stream, past the entries before it
+        ld      (set_tag+3),a
+        ld      de,set_tag
+        ld      c,BIG_TABLE_INDEX
+        call    stream_open
+        pop     de
+        push    de
+        ld      a,e
+        or      a
+        jr      z,.at
+.skip:  push    af
+        ld      hl,work32
+        ld      bc,4
+        call    rc4_xor
+        pop     af
+        dec     a
+        jr      nz,.skip
+.at:    pop     hl
+        ld      h,0
+        add     hl,hl
+        add     hl,hl
+        ld      a,(B_M)
+        ld      e,a
+        ld      d,0
+        add     hl,de
+        ld      a,(B_K)
+        add     a,3 + 8                     ; past m's indices and the SET3's two CRCs
+        ld      e,a
+        add     hl,de
+        call    big_seek
+        ld      hl,tmp5
+        ld      bc,4
+        call    read_patch
+        ld      hl,tmp5
+        ld      bc,4
+        call    rc4_xor
+        ld      hl,tmp5
+        ld      de,out_buf
+        ld      b,4
+.out:   ld      a,(de)
+        xor     (hl)
+        ld      (hl),a
+        inc     hl
+        inc     de
+        djnz    .out
+        ret
+
+; From bank_sets: NZ when slot cur_kind is chosen and may have a chunk for bank cur_bank. On a
+; bank the chosen SET3 adds only its slot may: another set's chunk there is never taken, and so
+; is left over, which is damage, as a SET2's chunks are for the banks the base lists.
+big_slot:
+        ld      a,(cur_kind)
+        ld      e,a
+        ld      d,0
+        ld      hl,set_choices
+        add     hl,de
+        ld      a,(hl)
+        or      a
+        ret     z
+        call    big_has
+        jr      z,.yes
+        ld      a,(B_KIND)
+        ld      hl,cur_kind
+        cp      (hl)
+        jr      z,.yes
+        xor     a
+        ret
+.yes:   or      1
         ret
 
 ; All banks the header lists must come from somewhere, before any file is made.
