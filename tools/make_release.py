@@ -35,6 +35,7 @@ LIST = 'RELEASE.TXT'
 KNOWN = 'KNOWN.TXT'
 IDENT = (('fogjaw', 'IDENT.GIN'), ('fogjaw', 'IDENT.GMS'))          # firmware/fogjaw/'s, in INSTALL.NEX
 TAIL_MAGIC = b'NXC tail\0'
+GAMES = ('_games', 'GAMES.TXT')     # in nxc/: the games index the launcher reads, a folder of its own (games_index)
 
 README = """\
 NXC patches for the ZX Spectrum Next
@@ -136,11 +137,47 @@ def manifest_rows(text):
 
 def expected(patch_list):
     """Every file the release holds, by its path in it."""
-    files = {'INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN}
+    files = {'INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN, 'nxc/%s/%s' % GAMES}
     for folder, name in patch_list:
         for ext in PATCH_TYPES:
             files.add('nxc/%s/%s' % (folder, name[:-4] + ext))
     return files
+
+
+# ---- the games index
+
+def games_index(release_nxc, patch_list):
+    """nxc/_games/GAMES.TXT, for the launcher (c:/dot/NXCGAMES), so that it need not open every patch to list them.
+    ASCII, CRLF lines: "NXC games 1" (the format's version), then one line for each patch, by title without regard to case, its fields
+    separated by tabs: title, folder, patch file, publisher, version, screen (build_screen: nex, an offset, or empty),
+    badges (E colour sets or colour toggles, B a set that needs more memory, L languages), trainers (how many), and
+    the files it accepts: each target separated by |, each file of a target "name*length", files of a set by ;."""
+    sys.path.insert(0, HERE)
+    import nxc
+    rows = []
+    for folder, name in patch_list:
+        f = open(os.path.join(release_nxc, folder, name), 'rb').read()
+        try:
+            info, found = nxc.text_fields(f, b'INF1'), nxc.targets(f)
+        except Exception:                           # (not a patch nxc.py reads: listed by its folder's name alone)
+            info, found, f = {}, [], None
+        title = next((t['title'].decode('ascii', 'replace') for t in found if t.get('title')), folder.split(' (')[0])
+        badges = ''
+        if f and (nxc.colour_sets(f) or [t for t in nxc.toggles_of(f) if not t[1]]):
+            badges += 'E'
+        if f and nxc.big_sets(f):
+            badges += 'B'
+        if f and nxc.languages(f):
+            badges += 'L'
+        accepts = '|'.join(';'.join('%s*%d' % (n, size) for n, _, size in t['files']) for t in found)
+        fields = (title, folder, name, info.get('publisher', ''), info.get('version', ''), info.get('build_screen', ''),
+                  badges, str(len(nxc.trainers(f)) if f else 0), accepts)
+        for field in fields:
+            if '\t' in field or not field.isascii():
+                raise Refused('%s/%s: %r cannot go in the games index' % (folder, name, field))
+        rows.append(fields)
+    rows.sort(key=lambda r: (r[0].lower(), r[1].lower()))
+    return b'NXC games 1\r\n' + b''.join(('\t'.join(r) + '\r\n').encode('ascii') for r in rows)
 
 
 # ---- what INSTALL.NEX carries
@@ -339,6 +376,9 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
         for ext in PATCH_TYPES:
             f = fname[:-4] + ext
             shutil.copyfile(os.path.join(patches, folder, f), os.path.join(release, 'nxc', folder, f))
+    os.makedirs(os.path.join(release, 'nxc', GAMES[0]))
+    with open(os.path.join(release, 'nxc', *GAMES), 'wb') as g:
+        g.write(games_index(os.path.join(release, 'nxc'), patch_list))
     rid = write_lists(release, date, history(root) if with_history else (), root)
     found = set()
     for top, _, files in os.walk(release):
