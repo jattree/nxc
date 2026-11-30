@@ -46,6 +46,28 @@ def made(is128: bool = True, tzx_too: bool = True, tape_banks=(20,), residual_ma
     return patch, nex, tap, tzx, z80, start
 
 
+def plain_tail(out: bytes):
+    """(address, the tail's bytes) of a plain .nex's start-up tail, from its stub: LD DE,at / LD BC,n before LDIR."""
+    stub = nxc.nex_banks(out)[out[139]]
+    i = stub.index(b"\xED\xB0\x32")
+    assert stub[i - 6] == 0x11 and stub[i - 3] == 0x01
+    at, n = int.from_bytes(stub[i - 5:i - 3], "little"), int.from_bytes(stub[i - 2:i], "little")
+    return at, stub[-n:]
+
+
+def plain_banks(out: bytes, banks) -> dict:
+    """A plain .nex's banks of those in banks, with its tail's bytes put back to banks' own: so equal to banks for a .nex
+    that holds them and a tail where it says."""
+    nb = nxc.nex_banks(out)
+    at, tail = plain_tail(out)
+    got = {b: bytearray(nb[b]) for b in banks}
+    tb = 5 if at < 0x8000 else 2
+    o = at & 0x3FFF
+    assert bytes(got[tb][o:o + len(tail)]) == tail, "the tail is not where the stub copies it"
+    got[tb][o:o + len(tail)] = banks[tb][o:o + len(tail)]
+    return {b: bytes(v) for b, v in got.items()}
+
+
 def without_bank(nex: bytes, bank: int) -> bytes:
     head = bytearray(nex[:512])
     if not head[18 + bank]:
@@ -146,14 +168,17 @@ class Rebuild(unittest.TestCase):
         self.assertTrue(t["is128"])
 
     def test_the_clash_fix_off_is_the_start_whatever_the_release(self) -> None:
-        want = nxc.start_snapshot(nxc.start_header(self.z80), self.banks)
+        extra = nxc.game_snapshot(nxc.check_key(self.patch, self.tap), self.tap).banks[20]   # as the table makes it
+        want = nxc.plain_nex(nxc.start_header(self.z80), {**self.banks, 20: extra})   # a bank above 7: the plain .nex
         for tape in (self.tap, self.tzx):
             self.assertEqual(nxc.original_with_pokes(self.patch, tape, []), want)
-        snap = nxc.snapshot_of(want, nxc.KIND_Z80)
-        self.assertEqual(dict(snap.banks), self.banks)
-        self.assertEqual((snap.pc, snap.is128, snap.port7ffd), (0x6000, True, 0x13))
+        self.assertEqual(plain_banks(want, self.banks), self.banks)
+        self.assertEqual(nxc.nex_banks(want)[20], extra)
+        st = nxc.start_state(nxc.start_header(self.z80))
+        self.assertEqual((st["pc"], st["is128"], st["p7ffd"]), (0x6000, True, 0x13))
+        self.assertEqual(sorted(nxc.nex_banks(want)), [0, 1, 2, 3, 4, 5, 6, 7, nxc.PLAIN_STUB_BANK, 20])
         poked = nxc.original_with_pokes(self.patch, self.tzx, [1])
-        self.assertEqual(nxc.snapshot_of(poked, nxc.KIND_Z80).banks[2][0x2010], 0xAB)
+        self.assertEqual(nxc.nex_banks(poked)[2][0x2010], 0xAB)
         self.assertEqual(len(poked), len(want))
 
     def test_a_trainer_on_the_build(self) -> None:
@@ -269,7 +294,9 @@ class TableRules(unittest.TestCase):
         patch = with_table(self.patch, self.tap, self.remade(copies=self.parts["copies"] + [(k, 0, 1, 30, 0)]))
         with self.assertRaises(nxc.Wrong):
             nxc.apply(patch, game=self.tap)
-        self.assertEqual(nxc.original_with_pokes(patch, self.tap, []), nxc.original_with_pokes(self.patch, self.tap, []))
+        old, new = nxc.nex_banks(nxc.original_with_pokes(self.patch, self.tap, [])), nxc.nex_banks(nxc.original_with_pokes(patch, self.tap, []))
+        self.assertEqual({b: new[b] for b in old}, old)                     # the plain .nex has every bank the table makes
+        self.assertEqual(sorted(set(new) - set(old)), [30])
 
     def test_a_copy_and_a_site_may_overlap_and_the_site_wins(self) -> None:
         k, src, n, b, o = self.parts["copies"][0]
@@ -278,7 +305,7 @@ class TableRules(unittest.TestCase):
         changed = bytearray(banks[b]); changed[o] = 0x99; banks[b] = bytes(changed)
         crc = zlib.crc32(nxc.start_snapshot(self.parts["header"], banks))
         out = nxc.original_with_pokes(with_table(self.patch, self.tap, self.remade(crc=crc, sites=sites)), self.tap, [])
-        self.assertEqual(nxc.snapshot_of(out, nxc.KIND_Z80).banks[b][o], 0x99)
+        self.assertEqual(nxc.nex_banks(out)[b][o], 0x99)
 
     def test_a_reader_walks_only_as_far_as_the_table_needs(self) -> None:
         after = self.tzx + b"\x16" + bytes(40)                  # a block no target may hold, after the last one named
@@ -415,8 +442,8 @@ class Writer(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             r = self.run_tool(str(tmp / "two.nxc"), str(tmp / "g.tzx"), "--bare", "-o", str(tmp / "x.nex"))
             self.assertEqual((tmp / "x.nex").read_bytes(), nex)
-            r = self.run_tool(str(tmp / "two.nxc"), str(tmp / "g.tzx"), "--original", "-o", str(tmp / "x.z80"))
-            self.assertEqual(nxc.snapshot_of((tmp / "x.z80").read_bytes(), nxc.KIND_Z80).banks, banks)
+            r = self.run_tool(str(tmp / "two.nxc"), str(tmp / "g.tzx"), "--original", "-o", str(tmp / "x.nex"))
+            self.assertEqual(plain_banks((tmp / "x.nex").read_bytes(), banks), banks)       # with an extra bank: the plain .nex
             r = self.run_tool("make", str(tmp / "o.nex"), str(tmp / "s.z80"), "--start", str(tmp / "s.z80"), "-o", str(tmp / "y.nxc"))
             self.assertIn("for a tape target", r.stderr)
             r = self.run_tool("make", str(tmp / "o.nex"), str(tmp / "g.tap"), "--start", str(tmp / "s.z80"), "--tape-bank", "21", "-o", str(tmp / "y.nxc"))
@@ -498,7 +525,7 @@ class ByteMaps(unittest.TestCase):
         self.assertEqual(nxc.apply(self.patch, game=self.tap), self.nex)
         self.assertEqual(nxc.apply(self.patch, game=self.tzx), self.nex)
         self.assertEqual(len([t for t, _ in nxc.blocks(self.patch)[1] if t == nxc.TAPE_TAG]), 1)
-        self.assertEqual(nxc.snapshot_of(nxc.original_with_pokes(self.patch, self.tzx, []), nxc.KIND_Z80).banks, self.banks)
+        self.assertEqual(plain_banks(nxc.original_with_pokes(self.patch, self.tzx, []), self.banks), self.banks)
         mapped = {self.parts["copies"][c][0] for c in self.parts["maps"]}
         self.assertEqual(mapped, {2, 3})
         self.assertEqual({self.parts["maps"][c] for c in self.parts["maps"]}, set(STEPS.values()))
