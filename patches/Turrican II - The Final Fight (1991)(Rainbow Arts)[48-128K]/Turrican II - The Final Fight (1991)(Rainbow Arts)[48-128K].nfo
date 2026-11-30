@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Turrican II: The Final Fight
   Publisher   Rainbow Arts, 1991
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -25,19 +25,26 @@
 
   Pace        original
 
-  Changes     1.0: the colour clash fix in all five worlds (the player and the
-              world 3 ship bright white with black detail, the shots bright
-              yellow, enemies and bosses in their own colours); every level
-              and the tape blocks load from memory with no tape handling; the
-              cheat works with the fix on or off.
+  Changes     1.1: with the fix on the game no longer shows STOP TAPE, START
+              TAPE or REWIND, and no longer waits for them: every level comes
+              from memory and unpacks at 28 MHz, saving 5 to 10 seconds at
+              every level change, new game, continue and game over; Steady
+              speed, a menu choice that starts off, keeps busy scenes at the
+              game's quiet speed. 1.0: the cheat works with the clash fix off
+              too; release checks. 0.95-test: worlds 3, 4 and 5 with the clash
+              fix. 0.9-test: worlds 1 and 2; message text over the figures.
 
   Note        All five worlds have the clash fix: the player and the world 3
               ship bright white with black detail, the player's shots and the
               small round shots bright yellow, enemies, pickups and bosses in
-              their own colours. With the fix on every level loads from
-              memory: START TAPE and STOP TAPE pass by themselves. With the
-              fix off you get the original game, which loads each level from
-              the tape. No loading picture: the tape has none.
+              their own colours. With the fix on every level loads from memory
+              and the game's START TAPE, STOP TAPE and REWIND messages and
+              their waits are gone: one level goes straight to the next.
+              Steady speed (off to begin with): the game at 28 MHz with a
+              fixed beat per level, the original's pace in quiet scenes, so
+              busy scenes no longer slow down. With the fix off you get the
+              original game, which loads each level from the tape. No loading
+              picture: the tape has none.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives and time
@@ -55,25 +62,32 @@
 -- TESTING -------------------------------------------------------------------
   Tested      NexClash differential verification of all 11 levels (every
               recording and a scripted route through time out, game over,
-              continue and a second game); the cheat with the fix off in
-              lockstep with the archive POKE in every level; pace, flicker and
-              a 15-minute soak in the JNext emulator; OverSpec from this menu
-              into each world. The 0.9 test copy (worlds 1 and 2 with the fix)
-              played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
-              good.
+              continue and a second game); every level change without the tape
+              messages against 1.0 (the same game state after it); Steady
+              speed against the default build update by update in all 11
+              levels; the cheat with the fix off in lockstep with the archive
+              POKE; pace, flicker and 15-minute soaks in the JNext emulator;
+              OverSpec from this menu. Not yet on a Spectrum Next. Pace in
+              JNext after the change, all 11 levels: default within 0.12% of
+              the original with no tape messages, no flicker; Steady speed
+              holds the beat. 1.1 checked by the owner in OverSpec,
+              2026-11-29: good.
 
   Replay      All 11 levels against the original 128K game with the same
               input, every frame: registers with R and all 128K RAM, every
               sprite picture against an independent reading of the original's
               draws; scripted route from the boot through five tape loads; the
-              fix-off trainer in lockstep with the archive POKE.
+              fix-off trainer in lockstep with the archive POKE; every level
+              change without the tape messages against 1.0 (the state after it
+              equal, then in lockstep).
 
   Coverage    Worlds 1 to 5 (levels 1.1 to 5.2), title, time out, game over,
-              continue, a second game.
+              continue, a second game, the ending.
 
   Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: the 0.9
               test copy (worlds 1 and 2 with the fix) played by the owner,
-              good; worlds 3 to 5 checked in emulators only
+              good; worlds 3 to 5 checked in emulators only; 1.1 (no tape
+              messages, Steady speed) checked in OverSpec only
 
   Nothing here claims a result on real hardware unless the line above says so.
 
