@@ -25,6 +25,9 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
+  Enhanced    The figures painted in the cartoon's colours from the sprite
+              sheet the owner reviewed and edited (Bart, Homer, Moe and the
+              others). Off by default. A painted set, colourist not named.
 
   Changes     1.0: five patches, one a level, Enhanced in the cartoon's
               colours (a first pass)

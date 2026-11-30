@@ -1,0 +1,83 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Turrican II: The Final Fight
+  Publisher   Rainbow Arts, 1991
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K].tzx
+  MD5         fa0fc0af32703563f3038e9698d89bae
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original
+
+  Changes     1.0: the colour clash fix in all five worlds (the player and the
+              world 3 ship bright white with black detail, the shots bright
+              yellow, enemies and bosses in their own colours); every level
+              and the tape blocks load from memory with no tape handling; the
+              cheat works with the fix on or off.
+
+  Note        All five worlds have the clash fix: the player and the world 3
+              ship bright white with black detail, the player's shots and the
+              small round shots bright yellow, enemies, pickups and bosses in
+              their own colours. With the fix on every level loads from
+              memory: START TAPE and STOP TAPE pass by themselves. With the
+              fix off you get the original game, which loads each level from
+              the tape. No loading picture: the tape has none.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives and time
+
+  The archive POKE for this release (Spectrum Computing), one per level,
+  applied as each level loads. Off by default.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Rainbow Arts, 1991, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash differential verification of all 11 levels (every
+              recording and a scripted route through time out, game over,
+              continue and a second game); the cheat with the fix off in
+              lockstep with the archive POKE in every level; pace, flicker and
+              a 15-minute soak in the JNext emulator; OverSpec from this menu
+              into each world. The 0.9 test copy (worlds 1 and 2 with the fix)
+              played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good.
+
+  Replay      All 11 levels against the original 128K game with the same
+              input, every frame: registers with R and all 128K RAM, every
+              sprite picture against an independent reading of the original's
+              draws; scripted route from the boot through five tape loads; the
+              fix-off trainer in lockstep with the archive POKE.
+
+  Coverage    Worlds 1 to 5 (levels 1.1 to 5.2), title, time out, game over,
+              continue, a second game.
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: the 0.9
+              test copy (worlds 1 and 2 with the fix) played by the owner,
+              good; worlds 3 to 5 checked in emulators only
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
