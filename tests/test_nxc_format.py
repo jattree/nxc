@@ -817,7 +817,9 @@ class Split(Case):
         self.assertGreater(len(self.binary), H.FIRST_PART)
         sizes = [self.symbols[n] for n in ("ov_size", "tape1_size", "tape2_size", "tape3_size", "mp_size", "mnx_size")]
         sizes += [self.symbols[n] + 4 for n in ("STUB1_LEN", "STUB2_LEN", "STUB3_LEN")]     # then the three stubs, each with the tag
+        sizes.append(self.symbols["rej_size"])                                              # then the known-dumps part, read only to refuse
         self.assertEqual(len(self.binary), H.FIRST_PART + sum(sizes))
+        self.assertEqual(self.symbols["FILE_REJ_AT"], len(self.binary) - self.symbols["rej_size"])
         at = H.FIRST_PART
         for size in sizes:                                  # the overlay, a tape's three parts, the menu's, the writer's: each ends in the tag
             at += size

@@ -211,7 +211,10 @@ jumps. For a tape, three parts that follow in the file are read in their turn ov
 checks the table, byte maps included, and keys a set's further files, 1,048 bytes; the second, 896 bytes, walks the tape (a
 set's files one after another); the third, 749 bytes, builds the banks, applies the byte maps and writes the clash fix off. The slot holds 1,185. A set's names are kept, after its files
 are found, in the patch path's buffer, and each part opens the one it needs with gh, so only one game file is open at a time. A short or mismatched file, at any
-part, gets a message and does nothing. Plus six 8K pages
+part, gets a message and does nothing. Every refusal of the game file, at any of those points, reads one more part over
+the slot, 771 bytes from the end of the file, which checks the patch's `REJ1` (dumps known not to work): it looks through the
+patch's folder for a file of an entry's length, whatever its name, works out its CRC-32 and, if it is an entry's, shows
+`This dump is known not to work` with the entry's message above it; its variables lie in the trainers' table. Plus six 8K pages
 from `IDE_BANK`, paged at MMU3 to MMU5 with interrupts off and the stack in the 8K: two for the bank being built, one for
 the file buffer and tables, three for the site table, three more for each set chosen, and three for a tape's table,
 so 48K, or 72K with one set or a tape, or 96K with two sets or a set and a tape. A tape and two sets need 120K, and the refusal for

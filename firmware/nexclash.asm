@@ -737,12 +737,18 @@ refuse_game:
         jr      c,.find
         ld      a,1
         ld      (need_name),a
-        ld      a,(seen_wrong)
-        or      a
-        ld      hl,msg_no_game
-        jp      z,fail_hl
-        ld      hl,msg_wrong_game
-        jp      fail_hl
+; Every refusal of the game file ends here: the known-dumps part (REJ1), read over whatever part
+; is in, as it never goes back to it. It names a known dump's fault if one is in the patch's folder,
+; and otherwise refuses as before: "Wrong game file" if seen_wrong, else "Game not beside the patch".
+rej_go: rst     $08
+        db      M_GETHANDLE
+        ld      hl,file_rej_at
+        call    seek_file
+        ld      hl,z80_part_at
+        ld      bc,rej_size
+        call    load_part
+        jp      z80_part_at
+file_rej_at:    dd FILE_REJ_AT
 
 ; An input must not be one of the two names this command writes, or making the output
 ; would destroy it. NextZXOS resolves the file's folder for us, F_GETCWD with A=$FF
@@ -1190,7 +1196,6 @@ target_size:    dd TARGET_FIXED
 msg_no_os:      db "Needs NextZXO", 'S' | $80
 msg_damaged:    db "Patch damaged: get it agai", 'n' | $80
 msg_no_game:    db "Game not beside the patc", 'h' | $80
-msg_wrong_game: db "Wrong game file for this patc", 'h' | $80
 msg_needs:      db "Needs this game file:",13 | $80
 msg_game_bad:   db "Game file is damage", 'd' | $80
 msg_long:       db "File name too lon", 'g' | $80
@@ -1807,9 +1812,11 @@ set_game:
         push    hl
         ld      de,gsize
         call    same_tag
-        ld      hl,msg_wrong_game
-        jp      nz,fail_hl
-        xor     a
+        jr      z,.same
+        ld      a,1
+        ld      (seen_wrong),a
+        jp      rej_go
+.same:  xor     a
         ld      (need_name),a
         ld      hl,gh
         call    close_at
@@ -1879,12 +1886,7 @@ set_game:
         call    build_game_a
         ld      a,1
         ld      (need_name),a
-        ld      a,(seen_wrong)
-        or      a
-        ld      hl,msg_no_game
-        jp      z,fail_hl
-        ld      hl,msg_wrong_game
-        jp      fail_hl
+        jp      rej_go
 
 ; No file under a name the patch gives, nor its own with .z80, has a listed length: then any file in
 ; the patch's folder with the length of a target of one file this loader reads, the first in the
@@ -6927,10 +6929,9 @@ absorb_more:
         djnz    .chk
         pop     hl                          ; past absorb_game's last nonce: done here
         ret
-.wrong: ld      hl,gh
-        call    close_at
-        ld      hl,msg_wrong_game
-        jp      fail_hl
+.wrong: ld      a,1
+        ld      (seen_wrong),a
+        jp      rej_go
 
         OPEN_FI open_fi_1
 msg_ram_tape2:  db "Needs 120K free RA", 'M' | $80
@@ -9754,6 +9755,422 @@ STUB3_LEN       equ $ - stub3_file
 FILE_STUB1_AT   equ FILE_MNX_AT + mnx_size
 FILE_STUB2_AT   equ FILE_STUB1_AT + STUB1_LEN + 4
 FILE_STUB3_AT   equ FILE_STUB2_AT + STUB2_LEN + 4
+
+; ============================================= the known-dumps part (REJ1), read only to refuse
+; Read by rej_go over whatever part is in, from before the menu to a tape's last part, so it calls
+; only what is always there. REJ1 is read, every rule of it checked (damage is refused as any is),
+; and each file in the patch's folder whose length an entry has is opened by its 8.3 name and its
+; CRC-32 worked out once: one whose CRC is an entry's, of that length, is a dump known not to work,
+; and its message is shown above the refusal. A file is read only if its length is an entry's; a
+; 128-bit filter of the lengths spares walking the entries for most files.
+REJ_N_MAX       equ 32
+REJ_FIXED       equ 26                      ; kind, length, CRC-32, MD5, the message's length
+REJ_TEXT_MAX    equ 64
+        disp    z80_part_at
+rej_start:
+        xor     a
+        ld      (rej_dh),a
+        call    rej_load
+        jp      z,rej_plain                 ; no REJ1
+        ld      hl,gh                       ; one game file open at a time
+        call    close_at
+        ld      hl,(game_a_file)            ; the folder, as scan_game opens it, in smallbuf
+        ld      de,game_a
+        or      a
+        sbc     hl,de
+        ld      b,h
+        ld      c,l
+        ld      hl,game_a
+        ld      de,smallbuf
+        ld      a,b
+        or      c
+        jr      z,.dot
+        ldir
+        dec     de
+        ld      a,(de)
+        cp      '/'
+        jr      z,.slash
+        cp      92
+        jr      nz,.keep
+.slash: push    de                          ; "/" and "C:/" stay; "x/" becomes "x"
+        ld      hl,smallbuf
+        ex      de,hl
+        or      a
+        sbc     hl,de
+        pop     de
+        jr      z,.keep
+        dec     de
+        ld      a,(de)
+        inc     de
+        cp      ':'
+        jr      z,.keep
+        xor     a
+        ld      (de),a
+        jr      .open
+.keep:  inc     de
+        jr      .end
+.dot:   ld      a,'.'
+        ld      (de),a
+        inc     de
+.end:   xor     a
+        ld      (de),a
+.open:  ld      a,'*'
+        ld      hl,smallbuf
+        ld      b,0                         ; 8.3 names only
+        rst     $08
+        db      F_OPENDIR
+        push    af
+        call    after_os
+        pop     af
+        jr      c,rej_plain
+        ld      (rej_dh),a
+.entry: ld      a,(rej_dh)
+        ld      hl,smallbuf
+        rst     $08
+        db      F_READDIR
+        push    af
+        call    after_os
+        pop     af
+        jr      c,.done
+        or      a
+        jr      z,.done
+        ld      a,(smallbuf)
+        and     $18                         ; a folder, or the volume's label
+        jr      nz,.entry
+        ld      hl,smallbuf + 1             ; the 8.3 name, kept
+        ld      de,rej_name
+        ld      b,REJ_NAME
+.cp:    ld      a,(hl)
+        ld      (de),a
+        inc     hl
+        inc     de
+        or      a
+        jr      z,.named
+        djnz    .cp
+        jr      .entry                      ; not an 8.3 name
+.named: ld      de,4                        ; past its time and date
+        add     hl,de
+        ld      de,rej_size_v
+        call    copy4
+        ld      hl,rej_size_v
+        call    rej_bit
+        and     (hl)
+        jr      z,.entry                    ; no entry has its length
+        call    rej_file                    ; a known dump does not come back
+        ld      hl,gh
+        call    close_at
+        jr      .entry
+.done:  ld      hl,rej_dh
+        call    close_at
+rej_plain:
+        ld      a,(seen_wrong)
+        or      a
+        ld      hl,msg_no_game
+        jp      z,fail_hl
+        ld      hl,msg_wrong_game
+        jp      fail_hl
+
+; NZ when the patch has a REJ1, every rule of it kept: rej_at its data, rej_n its entries' count,
+; rej_lens their lengths. A second is damage.
+rej_load:
+        ld      hl,rej_n                    ; and the lengths' filter
+        ld      b,rej_vars_end - rej_n
+.z:     ld      (hl),0
+        inc     hl
+        djnz    .z
+        call    walk_begin
+.w:     call    walk_next
+        jp      z,.ended
+        ld      de,rej_tag
+        call    tag_is
+        jr      nz,.w
+        ld      a,(rej_n)
+        or      a
+        jp      nz,bad_patch
+        ld      hl,(blk_len+2)
+        ld      a,h
+        or      l
+        jp      nz,bad_patch
+        ld      hl,(blk_len)
+        ld      (rej_left),hl
+        ld      hl,blk_pos
+        ld      de,rej_at
+        call    copy4
+        ld      hl,smallbuf
+        ld      bc,1
+        call    rej_take
+        ld      a,(smallbuf)                ; 1 to 32 entries
+        dec     a
+        cp      REJ_N_MAX
+        jp      nc,bad_patch
+        inc     a
+        ld      (rej_n),a
+        ld      b,a
+.e:     push    bc
+        ld      hl,smallbuf
+        ld      bc,REJ_FIXED
+        call    rej_take
+        ld      a,(smallbuf)                ; a kind 1 to 4
+        dec     a
+        cp      4
+        jp      nc,bad_patch
+        ld      a,(smallbuf+25)             ; 1 to 64 characters
+        dec     a
+        cp      REJ_TEXT_MAX
+        jp      nc,bad_patch
+        inc     a
+        ld      c,a
+        ld      b,0
+        push    bc
+        ld      hl,smallbuf+32
+        call    rej_take
+        pop     bc
+        ld      hl,smallbuf+32
+.c:     ld      a,(hl)                      ; printable ASCII
+        sub     $20
+        cp      $5f
+        jp      nc,bad_patch
+        inc     hl
+        dec     c
+        jr      nz,.c
+        ld      hl,smallbuf+1               ; its length, for the folder's filter
+        call    rej_bit
+        or      (hl)
+        ld      (hl),a
+        pop     bc
+        djnz    .e
+        ld      hl,(rej_left)               ; nothing after the last
+        ld      a,h
+        or      l
+        jp      nz,bad_patch
+        jp      .w
+.ended: ld      a,(rej_n)
+        or      a
+        ret
+
+; BC bytes of REJ1 to HL; past its end is damage.
+rej_take:
+        push    hl
+        ld      hl,(rej_left)
+        or      a
+        sbc     hl,bc
+        jp      c,bad_patch
+        ld      (rej_left),hl
+        pop     hl
+        jp      read_patch
+
+; The lengths' filter's bit for the length at HL: HL its byte, A its mask.
+rej_bit:
+        ld      a,(hl)
+        inc     hl
+        xor     (hl)
+        and     127
+        ld      c,a
+        rrca
+        rrca
+        rrca
+        and     15
+        ld      e,a
+        ld      d,0
+        ld      hl,rej_bits
+        add     hl,de
+        ld      a,c
+        and     7
+        inc     a
+        ld      b,a
+        ld      a,$80
+.s:     rlca
+        djnz    .s
+        ret
+
+; The file rej_name in the folder, its length rej_size_v: if an entry has that length and its
+; CRC-32, its message is shown and the game refused; otherwise back. The file is opened, as gh,
+; and its CRC worked out at the first entry of its length, and the entries walked again.
+rej_file:
+        xor     a
+        ld      (rej_crc_done),a
+.again: ld      hl,rej_at
+        call    seek_patch
+        ld      hl,smallbuf
+        ld      bc,1
+        call    read_patch
+        ld      a,(rej_n)
+        ld      b,a
+.e:     push    bc
+        ld      hl,smallbuf
+        ld      bc,REJ_FIXED
+        call    read_patch
+        ld      a,(smallbuf+25)
+        ld      c,a
+        ld      b,0
+        ld      hl,smallbuf+32
+        call    read_patch
+        ld      hl,smallbuf+1
+        ld      de,rej_size_v
+        call    same_tag
+        jr      nz,.next
+        ld      a,(rej_crc_done)
+        or      a
+        jr      nz,.have
+        pop     bc
+        call    rej_crc
+        ret     c                           ; it cannot be opened
+        jr      .again
+.have:  ld      hl,smallbuf+5
+        ld      de,rej_crc_v
+        call    same_tag
+        jr      z,rej_show
+.next:  pop     bc
+        djnz    .e
+        ret
+
+; The entry in smallbuf names this file: its message above the refusal, two rows of 32 as they
+; are. The files are closed and the display put back first, as fail_hl does.
+rej_show:
+        ld      hl,rej_dh
+        call    close_at
+        ld      hl,msg_rej_known
+        ld      (msg_ptr),hl
+        xor     a                           ; not "needs" a name: it is the file
+        ld      (need_name),a
+        di
+        call    unmap
+        ld      sp,(entry_sp)
+        ld      hl,smallbuf+25              ; its length and message, out of the buffer, to the
+        ld      de,game_a                   ; folder's name, which no one needs now
+        ld      bc,REJ_FIXED - 25 + 6 + REJ_TEXT_MAX
+        ldir
+        call    finish
+        ld      hl,game_a+7
+        ld      a,(game_a)
+        ld      b,a
+.p:     ld      a,(hl)
+        push    hl
+        push    bc
+        rst     $10
+        pop     bc
+        pop     hl
+        inc     hl
+        djnz    .p
+        ld      a,(game_a)
+        and     31                          ; a row left part-filled
+        jr      z,.x
+        ld      a,13
+        rst     $10
+.x:     jp      fail_hl.plain
+
+; rej_name in the folder opened as gh (carry when it cannot be), and the CRC-32 of the whole of
+; it into rej_crc_v. Its path is put together in smallbuf: the folder is at most PATH_SIZE.
+rej_crc:
+        ld      hl,(game_a_file)
+        ld      de,game_a
+        or      a
+        sbc     hl,de
+        ld      b,h
+        ld      c,l
+        ld      hl,game_a
+        ld      de,smallbuf
+        ld      a,b
+        or      c
+        jr      z,.name
+        ldir
+.name:  ld      hl,rej_name
+        ld      bc,REJ_NAME
+        ldir
+        ld      hl,smallbuf
+        call    try_open
+        ret     c
+        ld      hl,$ffff                    ; DE:HL, DE the high half
+        ld      d,h
+        ld      e,l
+.r:     push    de
+        push    hl
+        ld      a,(gh)
+        ld      hl,smallbuf+128
+        ld      bc,128
+        rst     $08
+        db      F_READ
+        ld      hl,msg_game_bad
+        jp      c,fail_hl
+        push    bc
+        call    after_os
+        pop     bc
+        pop     hl
+        pop     de
+        ld      a,b
+        or      c
+        jr      z,.end
+        ld      ix,smallbuf+128
+.b:     ld      a,(ix+0)
+        inc     ix
+        push    bc
+        xor     l
+        ld      l,a
+        ld      b,8
+.bit:   srl     d
+        rr      e
+        rr      h
+        rr      l
+        jr      nc,.z
+        ld      a,d
+        xor     $ed
+        ld      d,a
+        ld      a,e
+        xor     $b8
+        ld      e,a
+        ld      a,h
+        xor     $83
+        ld      h,a
+        ld      a,l
+        xor     $20
+        ld      l,a
+.z:     djnz    .bit
+        pop     bc
+        dec     bc
+        ld      a,b
+        or      c
+        jr      nz,.b
+        jr      .r
+.end:   ld      a,l
+        cpl
+        ld      (rej_crc_v),a
+        ld      a,h
+        cpl
+        ld      (rej_crc_v+1),a
+        ld      a,e
+        cpl
+        ld      (rej_crc_v+2),a
+        ld      a,d
+        cpl
+        ld      (rej_crc_v+3),a
+        ld      a,1
+        ld      (rej_crc_done),a
+        ret
+
+rej_tag:        db "REJ1"
+msg_wrong_game: db "Wrong game file for this patc", 'h' | $80
+msg_rej_known:  db "This dump is known not to wor", 'k' | $80
+        db      "NXQ1"
+rej_end:
+rej_size        equ rej_end - rej_start
+        assert  rej_end <= patch_path, "the known-dumps part runs into the fixed memory"
+        display "known-dumps part: ", /d, rej_size, " of ", /d, patch_path - z80_part_at
+        ent
+; Its variables, in the trainers' table, which nothing needs once the game is refused (the part's
+; own room is code, never written).
+REJ_NAME        equ 13                      ; an 8.3 name and its zero
+rej_at          equ trainer_table           ; 4
+rej_left        equ rej_at + 4              ; 2
+rej_n           equ rej_left + 2            ; from here cleared by rej_load
+rej_dh          equ rej_n + 1
+rej_crc_done    equ rej_dh + 1
+rej_crc_v       equ rej_crc_done + 1        ; 4
+rej_size_v      equ rej_crc_v + 4           ; 4
+rej_name        equ rej_size_v + 4          ; REJ_NAME
+rej_bits        equ rej_name + REJ_NAME     ; 16: 128 bits, one per (length's byte 0 xor byte 1) & 127
+rej_vars_end    equ rej_bits + 16
+        assert  rej_vars_end <= trainer_table + TRAINERS_SHOWN * TRAINER_SIZE, "the known-dumps part's variables overrun the trainers' table"
+FILE_REJ_AT     equ FILE_STUB3_AT + STUB3_LEN + 4
 
 ; The highest the code reaches, whichever part is in.
         if      z80_part_at + tape1_size > ov_start_at + ov_size

@@ -1233,7 +1233,8 @@ def add_target(f, known_game, new_game, kind, fields, residual_max=None, tape_ma
     for e in out:
         if e[0] == b'OPT1':
             level, flags = options_for(kinds, any(t == b'SCR1' for t, _ in bl))
-            e[1] = bytes((level, flags | (e[1][1] & OPT_TAPE_MAPS) | (OPT_TAPE_MAPS if mapped else 0))) + e[1][2:3]
+            # the targets decide the tape flags; the byte-map and rules flags are the tables' and OPR1's, and stay
+            e[1] = bytes((level, flags | (e[1][1] & (OPT_TAPE_MAPS | OPT_RULES)) | (OPT_TAPE_MAPS if mapped else 0))) + e[1][2:3]
     made = seal(f[:CHECK_AT], out, st)
     check_structure(blocks(made)[1])
     try:
