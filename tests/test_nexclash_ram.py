@@ -250,18 +250,19 @@ class BigLoader(T.Base):
         def run(binary, symbols, keys, patch):
             m = self.machine({"patch.nxc": patch, "game.tap": self.tap}, keys=keys, binary=binary, symbols=symbols)
             failed, message = m.run('"patch.nxc"')
-            return m, failed
+            return m, failed, message
         for old, new in (("""        ld      ix,big_term                 ; with a SET3 chosen, its table's term
         call    big_call
 """, ""), ("""        bit     0,c
         ret     nz
 """, "        ret\n")):
             binary, symbols = H.assemble([(old, new)])
-            m, failed = run(binary, symbols, ["2", "3", "enter"], self.patch2)
+            m, failed, message = run(binary, symbols, ["2", "3", "enter"], self.patch2)
             self.assertTrue(failed)
+            self.assertEqual(message, "Rebuild failed: patch damaged")
             self.assertEqual(m.clean(), [])
             self.assertIn(NEX, m.deleted)
-            m, failed = run(binary, symbols, ["2", "enter"], self.patch2)
+            m, failed, message = run(binary, symbols, ["2", "enter"], self.patch2)
             self.assertEqual(bytes(m.written[NEX]), self.big2)
         deutsch = next(e for e in nxc.sets(self.patch2) if e["name"] == b"Deutsch")["stream"]
 
@@ -274,8 +275,9 @@ class BigLoader(T.Base):
         binary, symbols = H.assemble([("""        call    big_has
         jr      z,.yes
 """, "        jr      .yes\n")])
-        m, failed = run(binary, symbols, ["2", "3", "enter"], T.rekey(self.patch2, self.tap, added_bank))
+        m, failed, message = run(binary, symbols, ["2", "3", "enter"], T.rekey(self.patch2, self.tap, added_bank))
         self.assertTrue(failed)
+        self.assertEqual(message, "Rebuild failed: patch damaged")       # not refused as damage: made, and its CRC wrong
         self.assertIn(NEX, m.deleted)
 
 

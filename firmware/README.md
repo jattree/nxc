@@ -201,12 +201,14 @@ Copy the three files as above with the game and `Cobra.nxc` into one folder, sel
 ## Memory
 
 8K for the command, loaded in steps, then variables, buffers and a 154-byte stack. NextZXOS loads the file's first
-8,192 bytes at 0x2000, and leaves the file open after them. That part is resident code, 1,589 bytes, with 2,704 bytes used only up
-to the menu after it, then padding. After the menu, with `M_GETHANDLE`, the next 5,129 bytes are read in over what
-was only for the menu: the code every route shares, then, from 0x35A4, 1,178 bytes that read a snapshot, behind a table of five
+8,192 bytes at 0x2000, and leaves the file open after them. That part is resident code, 1,544 bytes, with 5,057 bytes used only up
+to the menu after it, then padding. After the menu, with `M_GETHANDLE`, the next 5,086 bytes are read in over what
+was only for the menu: the code every route shares, then, from 0x354B, 1,179 bytes that read a snapshot, behind a table of five
 jumps. For a tape, three parts that follow in the file are read in their turn over the snapshot's: the first, 916 bytes, finds and
-checks the table and keys a set's further files; the second, 897 bytes, walks the tape (a set's files one after another); the
-third, 571 bytes, builds the banks and writes the clash fix off. The slot holds 1,185. A set's names are kept, after its files
+checks the table and keys a set's further files; the second, 896 bytes, walks the tape (a set's files one after another); the
+third, 571 bytes, builds the banks and writes the clash fix off. The slot holds 1,236. Code run once that has no room
+there runs from the menu's page mapped at 0x6000 (`big_call`): the `SET3` code, `check_screen`, `all_banks_available` and
+`load_bank_index`. A set's names are kept, after its files
 are found, in the patch path's buffer, and each part opens the one it needs with gh, so only one game file is open at a time. A short or mismatched file, at any
 part, gets a message and does nothing. Plus six 8K pages
 from `IDE_BANK`, paged at MMU3 to MMU5 with interrupts off and the stack in the 8K: two for the bank being built, one for
@@ -215,7 +217,7 @@ so 48K, or 72K with one set or a tape, or 96K with two sets or a set and a tape.
 too little still says 96K. MMU6 and MMU7 are never changed, and nothing given to the OS lies above `0xC000`. A bank at a
 time goes to the card, so the `.nex` is never all in RAM.
 
-**A set is held a bank at a time, so its size makes no difference to any of that.** Its three pages hold one chunk, at most 18,432 bytes, decoded when needed. Every chunk of a chosen set is decoded and checked before any file is made, then again as its bank is written, so a damaged set is refused with nothing written, and a set adds both passes to the time: in JNext, from Enter to the finished file, Everyone's a Wally (393,728 bytes) takes 6.1 s without its 43,389-byte set and 7.9 s with it, and Sabre Wulf (164,352 bytes) 3.2 s and 4.7 s.
+**A set is held a bank at a time, so its size makes no difference to any of that.** Its three pages hold one chunk, at most 18,432 bytes, decoded when needed, read from the patch 4K at a time into the same pages, after the most it decodes to and before the 2K of bits taken so far (256 bytes at a time, into the 8K, until 2026-11-30). Every chunk of a chosen set is decoded and checked before any file is made, then again as its bank is written, so a damaged set is refused with nothing written, and a set adds both passes to the time: in JNext, from Enter to the finished file, Everyone's a Wally (393,728 bytes) takes 6.1 s without its 43,389-byte set and 7.9 s with it, and Sabre Wulf (164,352 bytes) 3.2 s and 4.7 s.
 
 Variables used only before the menu lie in the key state's memory, which is made after it, those needing no clearing below
 the stack, and those used only with the I/O page mapped in that page. In JNext on NextZXOS the stack stayed within 64 bytes
@@ -227,6 +229,30 @@ of the top in the runs measured; on the Z80 harness 30, with several dumps and w
 
 A loading screen needs no more: it goes through the 16K for a bank, a piece at a time. The largest, 92,928 bytes of noise with
 every type at once, takes 1.8 s from the screen's start to the end on a 98K build, at 28 MHz with no file I/O.
+
+## Speed
+
+Measured on the Z80 harness at 28 MHz, the speed this command sets for the whole run, with no file I/O and no wait
+states, from ENTER pressed as soon as the menu takes a key to the file closed, for 3D Stock Car Championship (a 1,167,123-byte
+patch): with Backgrounds, a `SET3` that adds 75 banks, a 1,318,144-byte `.nex`; and the base, 122,112 bytes.
+
+| | Backgrounds, before | Backgrounds, after | Base, before | Base, after |
+|---|---|---|---|---|
+| The rest of the key at ENTER: the keyed check over the whole patch | 4.7 s | 3.4 s | 4.8 s | 3.4 s |
+| Every chunk decoded and checked before the file | 11.2 s | 7.7 s | | |
+| Writing: decoding each chunk again, applying it, the CRC | 27.2 s | 16.2 s | 1.4 s | 1.3 s |
+| **From ENTER to the file closed** | **43.1 s** | **27.2 s** | **6.2 s** | **4.7 s** |
+| Patch read | 3.47 MB in 10,559 calls | 3.47 MB in 2,273 calls | 1.19 MB | 1.19 MB |
+
+Within those, for Backgrounds, before and after: the key stream over the chunks 14.2 s and 9.0 s (108 T-states a byte, from
+179: the bytes and the count in the other register set); applying them 7.9 s and 1.5 s (the bitmap and the chunk's bytes in
+their own pages at once, with no page change for each byte, and eight bytes copied at once for a byte of the bitmap with all
+bits set); the CRC 6.3 s and 5.3 s (119 T-states a byte, from 133); counting a chunk's bytes, a byte of the bitmap with all
+bits set at once; zeros for the added banks 0.9 s, unchanged. The keyed check takes 78 T-states a byte, from 120; it runs while
+the menu waits, a piece each time round its key loop, so only what is left of it is waited for at ENTER, all of it in the
+table, as ENTER was pressed at once. The `.nex` itself, 1.3 MB written and 1.3 MB
+read back by `.nexload`, is the same either way, and what the card's time for it is has not been measured: the harness gives
+file calls no time, and nothing here has timed a Next's card.
 
 ## Tests
 
