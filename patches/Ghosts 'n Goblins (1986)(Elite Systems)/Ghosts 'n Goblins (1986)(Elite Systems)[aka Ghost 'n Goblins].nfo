@@ -26,11 +26,11 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
-  Enhanced    Owner-painted flat colours on the original Spectrum drawings,
-              chosen from an arcade reference; armour, faces, zombies and
-              graves painted, climbing poses included. Excess black padding
-              trimmed from unarmoured Arthur. White HUD text and cyan weapon
-              on black. Source: Enhanced colours: Jon Attree.
+  Enhanced    Owner-painted flat colours on the original Spectrum drawings;
+              armour, faces, zombies and graves painted, climbing poses
+              included. Excess black padding trimmed from unarmoured Arthur.
+              White HUD text and cyan weapon on black. Source: Enhanced
+              colours: Jon Attree.
 
   Pace        original (-0.00% measured in JNext 1.1.104 headless, both sets;
               probe 0x82DC, 90 game addresses equal at every update against

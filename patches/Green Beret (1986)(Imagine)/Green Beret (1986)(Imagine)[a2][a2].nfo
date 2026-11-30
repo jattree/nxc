@@ -25,10 +25,10 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
-  Enhanced    The player, soldiers and dogs painted in arcade-style colours
-              with black lines (the owner's own painting), and every stage
-              intro (the captives, the brick wall, the text) in the arcade
-              colours. Off by default. A painted set, colourist not named.
+  Enhanced    The player, soldiers and dogs painted in full colour with black
+              lines (the owner's own painting), and every stage intro (the
+              captives, the brick wall, the text) in colour. Off by default. A
+              painted set, colourist not named.
 
   Pace        original (+0.00% measured in JNext 1.1.104 headless, the v2.09
               card; probe 0xA38C (the main loop's scenery blit, once a game
@@ -46,12 +46,12 @@
               1.2: The start of play no longer shows a few stray pixels in the
               scenery for a moment: the start-up code now puts back the game
               bytes it borrows before the game runs
-              1.3: Enhanced colours option: the figures in arcade-style
-              colours with black lines, and every stage intro in the arcade
-              colours; a dark grey ring round the figures instead of the white
-              one, so their black outline stands out from dark scenery; the
-              game's menu shows over the tape's loading screen again, as the
-              original does, and that screen shows while the Next patches
+              1.3: Enhanced colours option: the figures in full colour with
+              black lines, and every stage intro in colour; a dark grey ring
+              round the figures instead of the white one, so their black
+              outline stands out from dark scenery; the game's menu shows over
+              the tape's loading screen again, as the original does, and that
+              screen shows while the Next patches
 
   Note        Keys: 1 on the game's menu for the keyboard, then your six keys
               (up, down, left, right, stab, shoot), Y, then stab to start. The
