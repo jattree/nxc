@@ -10,7 +10,9 @@ Needs Pillow. The output is kept in the repository, so that building INSTALL.NEX
 - the headings, drawn in Lilita One (the site's label font): ".nxc" and the jobs' names, a pixel more between
   letters than the font has, so that none touch;
 - the Fogjaw logo, small, from fogjaw-logo.png, in its own three colours: each pixel the one that covers most of
-  that pixel's part of the picture, so that the wordmark has no edge of a shade between.
+  that pixel's part of the picture, so that the wordmark has no edge of a shade between. Its last line, GAMES, is
+  left out: at this size it was 3 pixels tall and could not be read on a TV (the owner's KS3, 2026-11-30), so
+  INSTALL.NEX writes GAMES under the wordmark in the font, centred where the logo had it (LOGO_GAMES_X, _Y);
 
 Every glyph is one colour on black, with no edge of a darker one: a TV scales the Next's picture, and anti-aliased or
 one-pixel-thin text came out smeared on one (the owner's KS3, 2026-11-30). A heading is kept as two bits a pixel,
@@ -97,18 +99,42 @@ def two_bit(im):
     return w, h, bytes(out)
 
 
+def ink_bands(im):
+    """(first, last) of each run of rows of an RGB picture on black that have ink, top to bottom."""
+    grey = im.convert('L').load()
+    w, h = im.size
+    inked = [any(grey[x, y] > 60 for x in range(w)) for y in range(h)]
+    bands, y = [], 0
+    while y < h:
+        if inked[y]:
+            first = y
+            while y < h and inked[y]:
+                y += 1
+            bands.append((first, y - 1))
+        y += 1
+    return bands
+
+
 def logo():
-    """The logo, LOGO_W wide, in its three colours (black, lime, ivory, then black to make 16): (width, height,
-    palette, bytes). Each pixel takes the colour that covers most of its part of the full-size picture."""
+    """The logo above its GAMES line, LOGO_W wide, in its three colours (black, lime, ivory, then black to make 16):
+    (width, height, palette, bytes, (x, y) for GAMES in the font). Each pixel takes the colour that covers most of
+    its part of the full-size picture. GAMES goes a row below the wordmark, its 40 pixels centred where the logo's
+    own were."""
     src = Image.open(os.path.join(ASSETS, 'fogjaw-logo.png')).convert('RGBA')
     ground = Image.new('RGBA', src.size, (0, 0, 0, 255))
     ground.alpha_composite(src)
+    *_, (_, word_end), (games_top, games_end) = ink_bands(ground.convert('RGB'))    # the mascot, FOGJAW, GAMES
+    grey = ground.convert('L').load()
+    inked = [x for x in range(src.size[0]) if any(grey[x, y] > 60 for y in range(games_top, games_end + 1))]
+    scale = LOGO_W / src.size[0]
+    games = (round((inked[0] + inked[-1]) / 2 * scale) - 20, round(word_end * scale) + 2)
+    ground = ground.crop((0, 0, src.size[0], (word_end + games_top) // 2))
     cols = [(0, 0, 0), LIME, IVORY]
     pal = Image.new('P', (1, 1))
     pal.putpalette([v for c in cols for v in c] + [0] * (768 - 3 * len(cols)))
     nearest = ground.convert('RGB').quantize(palette=pal, dither=Image.Dither.NONE)
     index = Image.frombytes('L', nearest.size, nearest.tobytes())
-    h = round(src.size[1] * LOGO_W / src.size[0])
+    h = round(ground.size[1] * LOGO_W / ground.size[0])
     cover = [index.point(lambda v, i=i: 255 if v == i else 0).resize((LOGO_W, h), Image.BOX).load()
              for i in range(len(cols))]
     out = bytearray()
@@ -116,7 +142,7 @@ def logo():
         col = [max(range(len(cols)), key=lambda i: cover[i][x, y]) for y in range(h)] + [0] * (h % 2)
         for i in range(0, len(col), 2):
             out.append(col[i] | col[i + 1] << 4)
-    return LOGO_W, h, cols + [(0, 0, 0)] * (16 - len(cols)), bytes(out)
+    return LOGO_W, h, cols + [(0, 0, 0)] * (16 - len(cols)), bytes(out), games
 
 
 def db(data, per=16):
@@ -136,8 +162,10 @@ def make():
         pal += ramp(c)
     while len(pal) < LOGO_AT:
         pal.append((0, 0, 0))
-    lw, lh, lpal, ldata = logo()
+    lw, lh, lpal, ldata, games = logo()
     lines.append('%-15s equ %d' % ('R_LOGO', LOGO_AT))
+    lines.append('%-15s equ %d' % ('LOGO_GAMES_X', games[0]))
+    lines.append('%-15s equ %d' % ('LOGO_GAMES_Y', games[1]))
     pal += lpal
     lines.append('%-15s equ %d' % ('ART_COLOURS', len(pal)))
     lines += ['', 'art_palette:', db(b''.join(bytes(nine(c)) for c in pal)), '', 'art_font:', db(font_bytes(), 8)]
@@ -148,11 +176,11 @@ def make():
         w, h, data = two_bit(im)
         lines += ['', '%s:  dw %d : db %d' % (label, w, h), db(data)]
     lines += ['', 'img_logo:  dw %d : db %d' % (lw, lh), db(ldata), '']
-    return '\n'.join(lines) + '\n', images, (lw, lh, lpal, ldata)
+    return '\n'.join(lines) + '\n', images, (lw, lh, lpal, ldata, games)
 
 
 def preview(path, images, logo_parts):
-    lw, lh, lpal, ldata = logo_parts
+    lw, lh, lpal, ldata, _ = logo_parts
     rows = sum(im.size[1] + 4 for im in images.values()) + lh + 4
     sheet = Image.new('RGB', (max(max(im.size[0] for im in images.values()), lw) + 4, rows), (0, 0, 0))
     y = 2

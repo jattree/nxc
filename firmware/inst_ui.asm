@@ -136,6 +136,11 @@ cls:
         ld      hl,LOGO_X                   ; the Fogjaw logo, small
         ld      a,LOGO_Y
         call    draw_logo
+        ld      hl,t_logo_games             ; and its GAMES, in the font: the picture's own was too small to read
+        ld      de,LOGO_X + LOGO_GAMES_X
+        ld      a,LOGO_Y + LOGO_GAMES_Y
+        ld      c,C_IVORY
+        call    draw_text_at
         ld      hl,img_title                ; .nxc
         ld      de,TITLE_X
         ld      a,TITLE_Y

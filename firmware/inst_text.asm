@@ -74,6 +74,7 @@ t_opt_remove:   db      "take nxc off it",0
 t_opt_quit:     db      "restart the Next",0
 t_press:        db      "Press 1, 2, 3 or 4",0
 s_subtitle:     db      "card setup",0
+t_logo_games:   db      "GAMES",0
 t_credit1:      db      "Built with NexClash",0
 t_credit2:      db      "by Dean Woodyatt (Bleugh.biz)",0
 t_credit_end:
