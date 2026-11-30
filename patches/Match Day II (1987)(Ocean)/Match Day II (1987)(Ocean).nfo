@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Match Day II
   Publisher   Ocean, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -29,7 +29,10 @@
               and ball; the draw pass runs at 28 MHz and waits for the
               original time)
 
-  Changes     1.0: every figure as Next sprites in its team's colours from the
+  Changes     1.1: players solid: the pitch colour fills each player's body
+              and head, so pitch lines no longer show through him; the gap
+              between the legs stays open
+              1.0: every figure as Next sprites in its team's colours from the
               game's own colour scheme, the original's pace kept
 
   Note        Keys: ENTER on the menu; at SELECT JOYSTICK move the cursor with
@@ -38,8 +41,9 @@
               (kick), H the pause menu. Players, keepers, the ball, its shadow
               and the kickometer markers are Next sprites: each player in his
               team's colour (team 1 the pitch's line colour, team 2 the
-              scheme's second colour), solid (the gaps inside a player in the
-              pitch colour), nearer players in front; the ball, shadow and
+              scheme's second colour), solid (the pitch colour fills his body
+              and head, so no line shows through him; the gap between the legs
+              stays open), nearer players in front; the ball, shadow and
               markers in the line colour. The pitch, lines, goals, crowd,
               score and menus are the original's, with no clash. Colour
               schemes keep working. Fixed cheats: the archive's two goal POKEs
@@ -63,9 +67,10 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      NexClash differential verification on four recordings (57,063
-              frames); pace in JNext within 0.25% of the original; OverSpec
-              from this menu. Checked by the owner in OverSpec, 2026-11-30:
-              fine.
+              frames, every player's fill checked against the rule); pace
+              within 0.25% of the original. 1.0 checked by the owner in
+              OverSpec, 2026-11-30: fine. 1.1 played by the owner on a ZX
+              Spectrum Next (KS3), 2026-11-30: good.
 
   Replay      IDENTICAL on four recordings (57,063 frames: two 1-player
               matches with goals, half time and full time, a twin-player
@@ -74,9 +79,10 @@
               code from the same state, every register with R (A excepted:
               dead), memory, the pass writing only the trash page; every drawn
               object's sprites against the original plotter run on a blank
-              screen; the figure layer against the drawn objects; every hide;
+              screen; each whole player's filled paper against the solid
+              model; the figure layer against the drawn objects; every hide;
               unit cases (every graphic address at every edge, both keeper
-              facings, six colour schemes, four CPU speeds), 9 broken builds
+              facings, six colour schemes, four CPU speeds), 11 broken builds
               detected; ROM path check clean
 
   Emulator    JNext 1.3.5 headless: pace and flicker against the plain build;
@@ -90,8 +96,8 @@
               only); the 3 cheats checked in free runs with and without, not
               played through
 
-  Hardware    Not yet run on a Spectrum Next; checked by the owner in OverSpec
-              2026-11-30
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1 played
+              by the owner, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 
