@@ -21,3 +21,5 @@ tests/vectors/__pycache__/
 # What a player copies to the SD card: the assembled loader and its hand-off (checked against their sources by tests/test_sdcard.py).
 !sdcard/
 !sdcard/**
+# The card setup on the Next, as the release carries it (checked against firmware/install.asm by tests/test_install_nex.py).
+!firmware/INSTALL.NEX
