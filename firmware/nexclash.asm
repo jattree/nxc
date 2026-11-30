@@ -18,12 +18,13 @@
 ; and banks written in .nex order as /tmp/NEXCLASH.NEX, whose CRC and length must
 ; match OUT1 or it is deleted. %X is left as 1.
 ;
-; Sets chosen (SET2, at most one of each kind): as above, with each applied to each
-; bank, the CRC run over the result, the POKEs after that. A set is held a bank at a
-; time, so its size is not limited by memory: every chunk is decoded and checked once
-; before any file is made, then again as its bank is written. As sets chosen together
-; touch different bytes, the CRC that result must have comes from OUT1's and theirs.
-; It and the length must match, or the file is deleted.
+; Sets chosen (SET2, at most one of each kind, and toggles; a SET3 with any of them):
+; as above, with each applied to each bank, the CRC run over the result, the POKEs
+; after that. A set is held a bank at a time, so its size is not limited by memory:
+; every chunk is decoded and checked once before any file is made, then again as its
+; bank is written. As sets chosen together touch different bytes, the CRC that result
+; must have comes from OUT1's and theirs (with a SET3, from its table). It and the
+; length must match, or the file is deleted.
 ;
 ; Clash fix off: the game is copied unchanged to /tmp/NEXCLASH.Z80. With a
 ; trainer on, the key and check are made as above and the file is written as
@@ -50,8 +51,9 @@
 ;                  (one page), or one of the pages of a table
 ;
 ; SIT1, and each chunk of each chosen SET2, are decoded with their three pages each
-; at 0x6000-0xBFFF, reading through the small buffer in the 8K. A set's three pages
-; hold one chunk at a time, and are allocated only when it is chosen. All addresses
+; at 0x6000-0xBFFF: SIT1 reading through the small buffer in the 8K, a chunk 4K at a
+; time through its own pages, after the most it decodes to. A set's three pages hold
+; one chunk at a time, and are allocated only when it is chosen. All addresses
 ; given to NextZXOS lie below 0xC000.
 ;
 ; No Z80N-only instruction is used, so that it runs on a plain Z80 emulator in
@@ -124,6 +126,9 @@ BITMAP          equ 2048                    ; a chunk's first part: one bit for 
 REC             equ 9                       ; a chosen set's cursor: position 4, left 4, stream 1
 SET_END         equ WORK + BITMAP + BANK_SIZE ; a chunk is decoded no further than this,
 ACC             equ TABLE_END - BITMAP      ; so this, in the same pages, is free for the bits taken so far
+SETBUF_SIZE     equ ACC - SET_END           ; and between them the source buffer while a chunk decodes
+SETBUF_END_HI   equ high ACC
+        assert  SETBUF_SIZE == $1000 && (ACC & $ff) == 0, "a chunk's source buffer is 4K, ending on a page"
 BASE_SPRITE     equ 1                       ; the sprite build: the one base a set here may have
 CREDIT_NAME     equ 32                      ; of a name, as "Colours: " leaves 32
 COLOURS_LABEL_MAX equ 16                    ; INF1's colours_label: as long as "Enhanced colours", which it replaces
@@ -3355,13 +3360,23 @@ pre_use:
         call    pre_absorb
         ld      hl,pre_idx
         ld      bc,1
-; Absorb BC bytes at HL into PRE_WORK, as rc4_absorb.
+; Absorb BC bytes at HL into PRE_WORK, as rc4_absorb: the bytes through HL', counted in rounds of
+; 256 by B and B', 78 T-states each.
 pre_absorb:
         ld      a,b
         or      c
         ret     z
         push    hl
-        pop     ix
+        ld      a,c                         ; B' rounds, B the first one's count (0: 256)
+        or      a
+        jr      z,.even
+        inc     b
+.even:  push    bc
+        exx
+        pop     bc
+        pop     hl
+        exx
+        ld      b,a
         ld      a,(pre_wi)
         ld      e,a
         ld      d,high PRE_WORK
@@ -3370,19 +3385,20 @@ pre_absorb:
         ld      h,d
 .byte:  inc     e
         ld      a,(de)
+        ld      c,a
         add     a,l
-        add     a,(ix+0)
+        exx
+        add     a,(hl)
+        inc     hl
+        exx
         ld      l,a
-        inc     ix
-        ld      a,(de)
-        ex      af,af'
         ld      a,(hl)
         ld      (de),a
-        ex      af,af'
-        ld      (hl),a
-        dec     bc
-        ld      a,b
-        or      c
+        ld      (hl),c
+        djnz    .byte
+        exx
+        dec     b
+        exx
         jr      nz,.byte
         ld      a,e
         ld      (pre_wi),a
@@ -3797,7 +3813,8 @@ nexclash_chosen:
         call    scr_first
         call    work_begin
         call    unlock
-        call    load_bank_index
+        ld      ix,load_bank_index
+        call    big_call
         call    decode_nex_header
         call    part_parse
         call    decode_sites
@@ -4601,13 +4618,23 @@ stream_start:
         ld      bc,5
         jr      rc4_absorb
 
-; XOR BC bytes at HL with the stream.
+; XOR BC bytes at HL with the stream: the bytes through HL', counted in rounds of 256 by B and
+; B', 108 T-states each. Uses BC' and HL'.
 rc4_xor:
         ld      a,b
         or      c
         ret     z
         push    hl
-        pop     ix
+        ld      a,c                         ; B' rounds, B the first one's count (0: 256)
+        or      a
+        jr      z,.even
+        inc     b
+.even:  push    bc
+        exx
+        pop     bc
+        pop     hl
+        exx
+        ld      b,a
         ld      a,(s_i)
         ld      e,a
         ld      d,high rc4_s
@@ -4615,27 +4642,27 @@ rc4_xor:
         ld      l,a
         ld      h,d
 .byte:  inc     e
-        ld      a,(de)
-        add     a,l
-        ld      l,a
-        push    bc
         ld      a,(de)                      ; s[i]
         ld      c,a
-        ld      b,(hl)                      ; s[j]
-        ld      (hl),c
-        ld      a,b
+        add     a,l
+        ld      l,a
+        ld      a,(hl)                      ; s[j]
         ld      (de),a
+        ld      (hl),c
         add     a,c
-        ld      c,a
-        ld      b,d
-        ld      a,(bc)
-        xor     (ix+0)
-        ld      (ix+0),a
-        inc     ix
-        pop     bc
-        dec     bc
-        ld      a,b
-        or      c
+        ld      c,l
+        ld      l,a
+        ld      a,(hl)                      ; s[s[i] + s[j]]
+        ld      l,c
+        exx
+        xor     (hl)
+        ld      (hl),a
+        inc     hl
+        exx
+        djnz    .byte
+        exx
+        dec     b
+        exx
         jr      nz,.byte
         ld      a,e
         ld      (s_i),a
@@ -4721,8 +4748,18 @@ crc_make:
         jr      nz,.n
         ret
 
-; Run BC bytes at HL through the CRC at crc.
+; Run BC bytes at HL through the CRC at crc: the bytes through HL', counted in rounds of 256 by
+; B' and C', 119 T-states each.
 crc_update:
+        ld      a,b
+        or      c
+        ret     z
+        ld      a,c                         ; B' the first round's count (0: 256), C' the rounds
+        ld      c,b
+        or      a
+        jr      z,.even
+        inc     c
+.even:  ld      b,a
         push    hl
         push    bc
         exx
@@ -4731,12 +4768,8 @@ crc_update:
         exx
         ld      de,(crc)
         ld      bc,(crc+2)
-.byte:  exx
-        ld      a,b
-        or      c
-        jr      z,.end
-        dec     bc
-        ld      a,(hl)
+        exx
+.byte:  ld      a,(hl)
         inc     hl
         exx
         xor     e
@@ -4755,8 +4788,11 @@ crc_update:
         ld      c,a
         inc     h
         ld      b,(hl)
-        jr      .byte
-.end:   exx
+        exx
+        djnz    .byte
+        dec     c
+        jr      nz,.byte
+        exx
         ld      (crc),de
         ld      (crc+2),bc
         ret
@@ -5057,7 +5093,11 @@ decode_to:
         push    af
         push    de
         push    bc
-        call    use_smallbuf
+        cp      high SET_END                ; a set's chunk: read 4K at a time, into its pages after what
+        ld      a,SETBUF_END_HI             ; it decodes to, not 256 into the 8K
+        ld      hl,SETBUF_SIZE
+        call    z,use_buf
+        call    nz,use_smallbuf
         call    src_patch_crypt
         pop     bc
         pop     de
@@ -5371,11 +5411,20 @@ next_chunk:
         inc     de                          ; DE: the bytes after the bitmap
         ld      hl,WORK
 .byte:  ld      a,(hl)
+        inc     a
+        jr      nz,.some
+        ld      a,e                         ; all eight bits: 8 at once
+        sub     8
+        ld      e,a
+        jr      nc,.on
+        dec     d
+        jr      .on
+.some:  dec     a
 .bit:   add     a,a
         jr      nc,.clear
         dec     de
 .clear: jr      nz,.bit
-        inc     hl
+.on:    inc     hl
         ld      a,h
         cp      high (WORK+BITMAP)
         jr      nz,.byte
@@ -5387,54 +5436,86 @@ next_chunk:
         ld      (t_len),hl
         ret
 
+; The chunk in the sets' pages (t_base) onto the bank in WORK: for each bit of its bitmap set, the
+; next of its bytes. MMU5 holds its first page, the bitmap at 0xA000 and its bytes from 0xA800;
+; MMU4 its second page, then its third, for the bytes after those, from 0x8000; MMU3 a half of the
+; bank at a time. A bitmap byte with all eight bits set copies eight at once. map_std after.
 apply_chunk:
-        ld      hl,0
-        ld      (a_off),hl
-        ld      hl,BITMAP
-        ld      (b_off),hl
-        ld      de,WORK
-.byte:  push    de
-        ld      hl,(a_off)
-        ld      (t_off),hl
+        ld      hl,(t_base)
+        ld      a,(hl)
         inc     hl
-        ld      (a_off),hl
-        call    t_seek
-        ld      c,(hl)
-        ld      a,c
+        ld      e,(hl)
+        push    af
+        ld      a,NR_MMU4
+        call    nr_write
+        pop     af
+        call    map_slot5
+        ld      ix,$a000
+        ld      hl,$a800
+        call    .half                       ; WORK's first page at 0x6000, as map_std left it
+        push    hl
+        ld      a,(page_list+1)
+        ld      e,a
+        ld      a,NR_MMU3
+        call    nr_write
+        pop     hl
+.half:  ld      de,WORK
+.byte:  ld      a,(ix+0)
+        inc     ix
         or      a
         jr      z,.none
-        push    bc
-        ld      hl,(b_off)
-        ld      (t_off),hl
-        call    t_seek
-        pop     bc
-        pop     de
-        ld      b,8
+        ld      c,a
+        inc     a
+        jr      nz,.bits
+        ld      a,l                         ; all eight, unless they reach the end of a page
+        cp      $f8
+        jr      nc,.bits
+        ldi
+        ldi
+        ldi
+        ldi
+        ldi
+        ldi
+        ldi
+        ldi
+        jr      .next
+.bits:  ld      b,8
 .bit:   sla     c
         jr      nc,.keep
-        call    t_get
+        ld      a,(hl)
         ld      (de),a
+        inc     l
+        call    z,.page
 .keep:  inc     de
         djnz    .bit
-        ld      a,(t_page)                  ; where the next value is, as an offset
-        rrca
-        rrca
-        rrca
-        ld      b,a
-        ld      a,h
-        and     $1f
-        or      b
-        ld      h,a
-        ld      (b_off),hl
-        jr      .more
-.none:  pop     de
-        ex      de,hl
-        ld      bc,8
-        add     hl,bc
-        ex      de,hl
-.more:  ld      a,(a_off+1)
-        cp      high BITMAP
+        jr      .next
+.none:  ld      a,e
+        add     a,8
+        ld      e,a
+        jr      nc,.next
+        inc     d
+.next:  ld      a,d
+        cp      high (WORK + $2000)
         jr      nz,.byte
+        ret
+; L has wrapped: on past 0xBFFF to the second page at 0x8000, or past it to the third, there too.
+.page:  inc     h
+        ld      a,h
+        cp      $c0
+        jr      z,.at
+        cp      $a0
+        ret     nz
+        push    bc
+        push    de
+        ld      hl,(t_base)
+        inc     hl
+        inc     hl
+        ld      e,(hl)
+        ld      a,NR_MMU4
+        call    nr_write
+        pop     de
+        pop     bc
+.at:    ld      hl,$8000
         ret
 
 ; ---------------------------------------------------------------- the patch's banks
@@ -5459,56 +5540,6 @@ bank_index_entry:
         or      (ix+2)
         or      (ix+3)
         ret
-
-; Walk the file again for its BNK1 blocks: refuse bad lengths, bad banks, a
-; bank given twice. Nothing is decompressed.
-load_bank_index:
-        call    walk_begin
-.next:  call    walk_next
-        ret     z
-        ld      de,magic_bnk1
-        call    tag_is
-        jr      nz,.next
-        ld      hl,blk_len                  ; bank number and length, at least
-        ld      bc,0
-        ld      de,3
-        call    below32
-        jp      c,bad_patch
-        ld      hl,tagbuf
-        ld      bc,3
-        call    read_patch
-        ld      a,(tagbuf)
-        cp      112
-        jp      nc,bad_patch
-        ld      (cur_bank),a
-        ld      hl,(tagbuf+1)               ; at most a bank
-        ld      de,BANK_SIZE+1
-        or      a
-        sbc     hl,de
-        jp      nc,bad_patch
-        call    bank_index_entry
-        jp      nz,bad_patch                ; given twice
-        ld      hl,(tagbuf+1)
-        ld      (ix+8),l
-        ld      (ix+9),h
-        ld      hl,blk_len                  ; the stream's length: the rest
-        ld      de,three
-        call    sub32
-        ld      a,(ix+8)
-        or      (ix+9)
-        jr      nz,.has
-        ld      hl,blk_len                  ; no data: none may follow
-        call    is_zero32
-        jp      nz,bad_patch
-.has:   ld      hl,blk_pos
-        ld      de,three
-        call    add32
-        ld      hl,blk_pos
-        push    ix
-        pop     de
-        ld      bc,8
-        ldir
-        jr      .next
 
 ; Bank (cur_bank) from the patch into WORK, zeros to its end.
 decode_patch_bank:
@@ -8903,6 +8934,56 @@ big_slot:
         ret
 .yes:   or      1
         ret
+
+; Walk the file again for its BNK1 blocks: refuse bad lengths, bad banks, a
+; bank given twice. Nothing is decompressed. Here for room, through big_call.
+load_bank_index:
+        call    walk_begin
+.next:  call    walk_next
+        ret     z
+        ld      de,magic_bnk1
+        call    tag_is
+        jr      nz,.next
+        ld      hl,blk_len                  ; bank number and length, at least
+        ld      bc,0
+        ld      de,3
+        call    below32
+        jp      c,bad_patch
+        ld      hl,tagbuf
+        ld      bc,3
+        call    read_patch
+        ld      a,(tagbuf)
+        cp      112
+        jp      nc,bad_patch
+        ld      (cur_bank),a
+        ld      hl,(tagbuf+1)               ; at most a bank
+        ld      de,BANK_SIZE+1
+        or      a
+        sbc     hl,de
+        jp      nc,bad_patch
+        call    bank_index_entry
+        jp      nz,bad_patch                ; given twice
+        ld      hl,(tagbuf+1)
+        ld      (ix+8),l
+        ld      (ix+9),h
+        ld      hl,blk_len                  ; the stream's length: the rest
+        ld      de,three
+        call    sub32
+        ld      a,(ix+8)
+        or      (ix+9)
+        jr      nz,.has
+        ld      hl,blk_len                  ; no data: none may follow
+        call    is_zero32
+        jp      nz,bad_patch
+.has:   ld      hl,blk_pos
+        ld      de,three
+        call    add32
+        ld      hl,blk_pos
+        push    ix
+        pop     de
+        ld      bc,8
+        ldir
+        jr      .next
 
 ; All banks the header lists must come from somewhere, before any file is made.
 all_banks_available:

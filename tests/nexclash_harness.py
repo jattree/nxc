@@ -226,8 +226,12 @@ class Machine:
 
     def on_write(self, addr: int, value: int) -> None:
         # Once the .nex is being written, only the ZX0 decoder may write at the I/O page's address, and only with a chunk of a set's
-        # own page mapped there. A site or a stray pointer landing on a table page is still found.
-        decoding = self.iopage_guard and self.mmu[5] != self.allocated[3] and self.symbols["src_copy"] <= self.m.pc < self.symbols["zx_bounds"]
+        # own page mapped there; and the key stream, into the source buffer a chunk is read through in its own pages, after the
+        # most it decodes to (0xA800). A site or a stray pointer landing on a table page is still found.
+        pc = self.m.pc
+        decoding = self.iopage_guard and self.mmu[5] != self.allocated[3] and (
+            self.symbols["src_copy"] <= pc < self.symbols["zx_bounds"]
+            or (self.symbols["rc4_xor"] <= pc < self.symbols["rc4_absorb"] and addr >= 0xA800))
         # The menu .nex's writer puts its header right, at the end, in the header's own place.
         header = self.overlay_part == "mnx" and self.symbols["mnx_start"] <= self.m.pc < self.symbols["mnx_end_code"] and 0xA000 <= addr < 0xA200
         if not (decoding and 0xA000 <= addr < 0xB000) and not header:
