@@ -7,13 +7,35 @@
 -- GAME ----------------------------------------------------------------------
   Title       Kosmos
   Publisher   Atlantis Software, 1989
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Kosmos (1989)(Atlantis).z80
+  MD5         4065615456fa92b7f5eb0372828cfa00
+
+  File        Kosmos (1989)(Atlantis)[a].z80
+  MD5         fc23e88a05b8df159941a062ed3e6530
 
   File        Kosmos (1989)(Atlantis Software).z80
   MD5         6a31ea3298d9bd29b14220e631e60811
+
+  File        Kosmos (1989)(Atlantis)[a].tzx
+  MD5         7a0d70c3f3800685944e4ba1fab0603c
+
+  File        Kosmos (1989)(Atlantis)[a3].tap
+  MD5         233daab99713289f0edd132c36a74481
+
+  File        Kosmos (1989)(Atlantis)[a].tap
+  MD5         07d6f420979a917f291f0b83dbd794fe
+
+  File        Kosmos (1989)(Atlantis).tzx
+  MD5         259d90d83b30a590f4c2e969f988e232
+
+  File        Kosmos (1989)(Atlantis).tap
+  MD5         0659cf9de38630962d0cb45fb3db77ab
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -27,6 +49,18 @@
               sprites in bright white with their black detail, so they keep
               that colour over every scenery colour; text and shots from the
               game's own printer keep the colour it gives them.
+              1.1: accepts the TOSEC dumps (the .z80, [a].z80, .tzx, [a].tzx,
+              .tap, [a].tap and [a3].tap of the newest TOSEC set; its .tzx and
+              .tap are also ZXDB's) as well as 1.0's snapshot; every one gives
+              exactly the 1.0 game.
+
+  Note        TOSEC 2025-03-13 names these files. Older TOSEC sets call the
+              publisher Atlantis Software and number the [a] tapes
+              differently; the patch finds its files under any name. Not
+              accepted: TOSEC's [a2].tap (MD5
+              01d3ad2f919fd78a0b6b53740c4c66a3), the [a3].tap with 257 zero
+              bytes after it that end in a stray byte, which the .nxc format
+              refuses as a damaged tape.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite oxygen
@@ -47,17 +81,25 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
-              good.
+              good. 1.1, 2026-11-30: the same game, rebuilt byte for byte from
+              each of the eight accepted files with all 16 cheat choices,
+              through the real loader on its Z80 test machine and in OverSpec
+              from this menu with each file beside it.
 
   Replay      The whole archive recording (55,747 frames) with zero errors and
               every attribute read equal; 623 of 634 figure moves on the
               original frame (the other 11 end within 1.8 ms of a frame edge);
-              pace within 0.53% of the original; soak and flicker clean.
+              pace within 0.53% of the original; soak and flicker clean. 1.1
+              makes the same game byte for byte from every accepted file, and
+              the verify ran again for it.
 
-  Emulator    OverSpec and JNext.
+  Emulator    OverSpec and JNext. 1.1: OverSpec headless from this menu with
+              each accepted file beside it: the same menu, loading picture,
+              title and play from all eight.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.0 played
+              by the owner, good. 1.1 makes the same game; its new files have
+              not yet been loaded on a Next.
 
   Nothing here claims a result on real hardware unless the line above says so.
 
