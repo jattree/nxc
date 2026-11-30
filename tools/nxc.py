@@ -887,7 +887,7 @@ def target_block(index, kind, game, nonce, master, fields):
     if len({n.lower() for n in names}) != len(names): raise Wrong('two files of a set have one name')
     lines = dict(file=names[0])
     for k, n in enumerate(names[1:], 2): lines['file_%d' % k] = n
-    lines.update(title=fields.get('title'), zxdb_entry=fields.get('zxdb_entry'), md5=hashlib.md5(files[0][0]).hexdigest())
+    lines.update(title=fields.get('title'), zxdb_entry=fields.get('zxdb_entry'), source=fields.get('source'), md5=hashlib.md5(files[0][0]).hexdigest())
     for k, (x, _) in enumerate(files[1:], 2): lines['md5_%d' % k] = hashlib.md5(x).hexdigest()
     body = text(lines)
     found = parse_target_text(body, len(files))
@@ -2587,6 +2587,7 @@ def run(argv):
         ap.add_argument('--file', help='the name a player has the game under; its own name by default')
         ap.add_argument('--reject', action='append', default=[], metavar='DUMP=MESSAGE', help='a dump known not to work, and why, up to %d characters, which a reader shows instead of its plain refusal; repeatable' % REJECT_TEXT_MAX)
         ap.add_argument('--zxdb', help='its ZXDB entry'); ap.add_argument('--title'); ap.add_argument('--publisher', help='for the menu, such as "Ocean, 1986"')
+        ap.add_argument('--source', help='where a player gets the file, for the .nfo only, such as "TOSEC, ZXDB"')
         ap.add_argument('--patch-by'); ap.add_argument('--colours-by'); ap.add_argument('--credit', help="INF1's credit; a patch from NexClash keeps the default")
         ap.add_argument('--fix-label', metavar='TEXT', help='the menu\'s name for the NexClash build\'s line, 1 to %d characters, for a game "%s" does not fit, such as Colour' % (FIX_LABEL_MAX, FIX_LABEL))
         ap.add_argument('--colours-label', metavar='TEXT', help='the menu\'s name for the colours line, 1 to %d characters, for a patch whose colour option is something else, such as Backgrounds; "%s" without it' % (COLOURS_LABEL_MAX, COLOURS_LABEL))
@@ -2624,7 +2625,7 @@ def run(argv):
             if '=' not in line: raise Wrong('%s is not KEY=VALUE' % line)
             k, v = line.split('=', 1)
             proof[k.strip()] = v.strip()
-        target = dict(file=a.file or os.path.basename(a.game), title=a.title, zxdb_entry=a.zxdb)
+        target = dict(file=a.file or os.path.basename(a.game), title=a.title, zxdb_entry=a.zxdb, source=a.source)
         if a.also: target['file'] = [target['file']] + [os.path.basename(x) for x in a.also]
         with open(a.nex, 'rb') as g: built = g.read()
         info = dict(publisher=a.publisher, patch_by=a.patch_by, colours_by=a.colours_by, fix_label=a.fix_label, colours_label=a.colours_label, version=a.patch_version, game_language_name=a.game_language_name,
@@ -2672,13 +2673,14 @@ def run(argv):
         ap.add_argument('patch'); ap.add_argument('known'); ap.add_argument('new'); ap.add_argument('-o', '--output', required=True)
         ap.add_argument('--file', help='the name a player has it under; the new file\'s own name by default')
         ap.add_argument('--zxdb', help='its ZXDB entry'); ap.add_argument('--title')
+        ap.add_argument('--source', help='as for make')
         ap.add_argument('--residual-max', type=int, help='for a tape: as for make')
         ap.add_argument('--known-also', action='append', default=[], metavar='TAPE', help='a further file of the known release; repeatable, in order')
         ap.add_argument('--also', action='append', default=[], metavar='TAPE', help='a further file of the new release; repeatable, in order')
         ap.add_argument('--tape-map', action='append', default=[], metavar='BLOCK=STEPS', help='for a tape: as for make')
         a = ap.parse_args(argv[1:])
         refuse_same(a.output, a.known, a.new, *a.known_also, *a.also)
-        fields = dict(file=a.file or os.path.basename(a.new), zxdb_entry=a.zxdb, title=a.title)
+        fields = dict(file=a.file or os.path.basename(a.new), zxdb_entry=a.zxdb, title=a.title, source=a.source)
         if a.also: fields['file'] = [fields['file']] + [os.path.basename(x) for x in a.also]
         f = add_target(read_file(a.patch), game_arg(a.known, a.known_also), game_arg(a.new, a.also), kind_of_name(a.new), fields, a.residual_max,
                        dict(parse_tape_map(x) for x in a.tape_map) or None)

@@ -166,6 +166,7 @@ A reader skips an entry of a kind it does not know, or cannot read, for finding 
 - `md5`: required of a writer, 32 lower-case hexadecimal digits of the whole file. It is there to tell a person which file is wanted, and lets a reader on a PC find the file under another name (step 3 of "Applying a patch"). It unlocks nothing, so a reader may use instead the key wrap, which only that file passes.
 - `title`: optional. A loader's menu shows the first one in the file.
 - `zxdb_entry`: optional. Absent if ZXDB does not list the file.
+- `source`: optional, for the `.nfo` only: where a player gets the file (or, for a set, its files), such as `TOSEC, ZXDB`, `TOSEC` or `not in TOSEC or ZXDB`. A loader ignores it.
 
 **A set of files.** A release whose game is on several tapes, such as a side A and a side B, is one entry naming every file. Its kind has bit 7 set over the first file's kind (0x83 or 0x84); offset 2 is the first file's length, as for any entry, so a reader finds a set's first file as it finds a single one. Then, after the key wrap:
 
