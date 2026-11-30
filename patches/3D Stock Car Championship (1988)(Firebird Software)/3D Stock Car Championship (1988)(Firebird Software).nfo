@@ -49,8 +49,10 @@
               crash and skid noise on the Next's sound chips; the game's own
               beeper sound stays. Known issues: a short pause while a
               circuit's picture is unpacked; Engines does not follow the
-              game's SOUND OFF setting; on the Next's own loader Backgrounds
-              cannot be chosen together with Enhanced colours or Engines yet.
+              game's SOUND OFF setting. Backgrounds with Enhanced colours or
+              Engines needs the .NEXCLASH loader of 2026-11-30 or later
+              (INSTALL.NEX UPDATE installs it; its date shows on the patch
+              menu footer).
 
 -- MENU ----------------------------------------------------------------------
    1  One minute qualifying
@@ -73,7 +75,10 @@
   Tested      NexClash differential verification on the build with every
               option on and on the base build, the others by unit tests;
               simulated boot of every build; every byte of ROM the game runs
-              as recorded. Emulator: OverSpec. No real hardware yet.
+              as recorded. Emulator: OverSpec. Played by the owner on a ZX
+              Spectrum Next (KS3), 2026-11-30, with the 2026-11-30 loader:
+              Backgrounds, Enhanced colours and Engines together build and
+              race.
 
   Replay      IDENTICAL on 1 scripted recording, 10,003 frames: 9,002 car
               draws, registers, memory and the interrupt state against the
@@ -87,7 +92,8 @@
               screens, one to three cars and hidden cars by unit tests on the
               hooks. No human recording yet.
 
-  Hardware    none
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner with Backgrounds, Enhanced colours and Engines, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 
