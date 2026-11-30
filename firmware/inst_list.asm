@@ -103,7 +103,7 @@ crc_block:
         ld      (crc_val+2),bc
         ret
 
-; Z if the four bytes at HL and DE are the same. Keeps BC.
+; Z if the four bytes at HL and DE are the same. Keeps BC. Carry is the last compare's, not an error.
 same4:
         ld      a,(de)
         cp      (hl)
@@ -1412,7 +1412,7 @@ any_unowned:
         or      1
         ret
 
-; Z if EB's size is that of the entry at IX.
+; Z if EB's size is that of the entry at IX. Carry is the last compare's, not an error.
 eb_size_is_ix:
         ld      a,(ix+E_SIZE)
         ld      hl,EB+E_SIZE
@@ -1431,7 +1431,7 @@ eb_size_is_ix:
         cp      (hl)
         ret
 
-; Z if lp_size is the size of the entry at IX.
+; Z if lp_size is the size of the entry at IX. Carry is the last compare's, not an error.
 lp_size_is_ix:
         ld      a,(ix+E_SIZE)
         ld      hl,lp_size
@@ -1469,7 +1469,7 @@ known_cand:
         and     CF_OURS
         ret     nz
         call    lp_size_is_ix
-        ret     nz
+        jr      nz,known_no
         ld      a,(ix+E_FLAGS)
         or      CF_CAND
         ld      (ix+E_FLAGS),a
@@ -1497,18 +1497,25 @@ known_match:
         and     CF_NEEDK
         ret     z
         call    lp_size_is_ix
-        ret     nz
+        jr      nz,known_no
         push    ix
         pop     hl
         ld      de,E_OCRC
         add     hl,de
         ld      de,lp_crc
         call    same4
-        ret     nz
+        jr      nz,known_no
         ld      a,(ix+E_FLAGS)
         and     ~CF_NEEDK
         or      CF_OURS
         ld      (ix+E_FLAGS),a
+        or      a
+        ret
+
+; Not this card file. NC: to known_pass, carry is a failure, and the compare's own carry (a byte below the other) is
+; not one. Returning it stopped UPDATE and REMOVE with "NextZXOS error" and a size byte, on a card with no record
+; that had a file KNOWN.TXT lists at another size.
+known_no:
         or      a
         ret
 

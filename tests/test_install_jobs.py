@@ -221,6 +221,49 @@ class Jobs(unittest.TestCase):
         machine, summary = self.update_both(root)
         self.check_b(root, rid, machine, summary)
 
+    def at_this_release_no_record(self, name: str) -> Path:
+        """The owner's KS3 card: this release's patches put there before records, the player's files beside them, and
+        KNOWN.TXT listing older versions of the same paths at other sizes, larger in their low byte than the card's
+        (once read as a failure: "NextZXOS error" and a size byte, at the end of the scan)."""
+        root = self.installed_a(name)
+        (root / "nxc" / "INSTALLED.TXT").unlink()
+        older = {"Same (1985)(Y)/Same.nxc": b"an older Same, longer than it is now",
+                 "Changed (1986)(Z)/Changed.nxc": b"version zero, which was longer",
+                 "Changed (1986)(Z)/Changed.nfo": b"an older nfo, longer than it is now"}
+        put_release(root, PATCHES_A, known=known_lines(older))
+        return root
+
+    def test_update_a_card_at_this_release_with_no_record(self):
+        root = self.at_this_release_no_record("a")
+        rid = (root / REL / "RELEASE.TXT").read_bytes().split(b"\r\n")[0].split(b" ", 2)[2].decode()
+        machine, summary = self.update_both(root)
+        self.assertEqual(summary, {"new": 0, "updated": 0, "removed": 0, "left alone": len(MINE)})
+        text = flat(machine)
+        for said in ("New games: 0", "Updated games: 0", "Removed games: 0", "Left alone, not nxc's: %d" % len(MINE)):
+            self.assertIn(said, text)
+        self.assertEqual(self.record(root), self.b_record(rid, root))
+        self.assertEqual(machine.result("Record"), "made")
+        for path, data in PATCHES_A.items():
+            self.assertEqual((root / "nxc" / path).read_bytes(), data)
+        self.check_mine(root)
+        once = card_tree(root)
+        machine = self.run_nex(root, ["2", "enter"])
+        self.assertEqual(card_tree(root), once)
+        self.assertEqual(wrote(machine), [])
+
+    def test_remove_a_card_at_this_release_with_no_record(self):
+        for delete in (True, False):
+            with self.subTest(delete=delete):
+                root = self.at_this_release_no_record("r%d" % delete)
+                machine = self.remove_both(root, delete)
+                self.check_mine(root)
+                if delete:
+                    self.assertEqual(card_tree(root), self.stock_tree())
+                    self.assertIn("Patch files deleted: 11", flat(machine))
+                else:
+                    for path, data in PATCHES_A.items():
+                        self.assertEqual((root / "nxc" / path).read_bytes(), data)
+
     def test_a_file_of_the_players_where_a_new_patch_goes_is_left_alone(self):
         root = self.installed_a("a")
         rid = self.to_b(root)
