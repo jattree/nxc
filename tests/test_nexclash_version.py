@@ -56,7 +56,7 @@ class VersionRow(T.Base):
                 self.assertEqual(nxc.credit_line(f), want)
                 self.assertEqual(attrs[21], bytes((0x47,) * 32))                 # the row's white
                 self.assertEqual(nattrs[21], attrs[21])
-                self.assertEqual(text, ntext)
+                self.assertEqual(T.nex_view(text), ntext)
                 self.assertEqual(text[22:], [T.FOOTER[22], T.FOOTER[23]])        # the footer, whatever the patch
 
     def test_without_a_version_nothing_changes(self) -> None:
@@ -85,7 +85,7 @@ class VersionRow(T.Base):
         n = NH.NexMachine(nxc.apply_menu(f, MN.GAME), {}, keys=("8", "enter"))
         n.final_entry = nxc.apply(f, game=MN.GAME)[139]
         n.run_to(0xC000)
-        self.assertEqual(n.screens[-1].splitlines(), text)
+        self.assertEqual(n.screens[-1].splitlines(), T.nex_view(text))
         self.assertEqual(bytes(attrs[23][27:]), bytes((0x4A, 0x56, 0x74, 0x65, 0x68)))
 
     def test_a_cut_version_and_unprintable(self) -> None:

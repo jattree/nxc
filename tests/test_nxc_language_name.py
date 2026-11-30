@@ -201,7 +201,7 @@ class TheMenu(T.Base):
         self.assertEqual(bytes(m.written[NEX]), nxc.apply(PATCH, game=GAME, colours="Painted", language="Vector", chosen=["1"]))
         nexm, _ = self.nex_screens(f, ("4",))
         dot = self.run_dot(f, ("4", "space"))
-        self.assertEqual(dot.screens[1:3], nexm[:2])
+        self.assertEqual([T.nex_view(s) for s in dot.screens[1:3]], nexm[:2])
 
     def test_the_dot_command_without_the_key(self):
         m = self.run_dot(PATCH, ("4", "space"))

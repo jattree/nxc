@@ -154,7 +154,7 @@ then reads `[Spanish]` with no language set chosen and the set's name, such as `
 The command shows the same menu, from the same `menu.asm`, as a `.nex` that carries it (the spec's "The menu"): a blue bar
 with the title and stripes, the publisher in white below, `TRAINER` and `OPTIONS` in yellow, `ON`
 green and `OFF` red, `ENTER play` and `BREAK exit`, the help from `HLP1` of the line last keyed (the number keys are the only keys;
-no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. Before the menu the command takes one 8K page for it, reads its menu part from its own file
+no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.11.30`), which is also in its refusal `Needs a .NEXCLASH after 26.11.30` (NextZXOS shows 32 characters of a command's error: the loader before said `Patch needs a newer .NEXCLASH`), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
 (after the tape parts) into the page at 0xA000, with interrupts off, and builds the description there from the patch; the font
 is ROM 3's, read from the card's `C:/MACHINES/NEXT/enNextZX.rom` at 0xFD00, as a dot command cannot see the ROM (without the
 file it stops with `Needs NEXT/enNextZX.rom: no font`). It switches to layer 0 for the menu if the caller is in another, and
@@ -201,12 +201,12 @@ Copy the three files as above with the game and `Cobra.nxc` into one folder, sel
 ## Memory
 
 8K for the command, loaded in steps, then variables, buffers and a 154-byte stack. NextZXOS loads the file's first
-8,192 bytes at 0x2000, and leaves the file open after them. That part is resident code, 1,544 bytes, with 5,057 bytes used only up
+8,192 bytes at 0x2000, and leaves the file open after them. That part is resident code, 1,547 bytes, with 5,076 bytes used only up
 to the menu after it, then padding. After the menu, with `M_GETHANDLE`, the next 5,065 bytes are read in over what
-was only for the menu: the code every route shares, then, from 0x3536, 1,179 bytes that read a snapshot, behind a table of five
+was only for the menu: the code every route shares, then, from 0x3539, 1,179 bytes that read a snapshot, behind a table of five
 jumps. For a tape, three parts that follow in the file are read in their turn over the snapshot's: the first, 916 bytes, finds and
 checks the table and keys a set's further files; the second, 896 bytes, walks the tape (a set's files one after another); the
-third, 571 bytes, builds the banks and writes the clash fix off. The slot holds 1,257. Code run once that has no room
+third, 571 bytes, builds the banks and writes the clash fix off. The slot holds 1,254. Code run once that has no room
 there runs from the menu's page mapped at 0x6000 (`big_call`): the `SET3` code, `check_screen`, `all_banks_available` and
 `load_bank_index`. A set's names are kept, after its files
 are found, in the patch path's buffer, and each part opens the one it needs with gh, so only one game file is open at a time. A short or mismatched file, at any
