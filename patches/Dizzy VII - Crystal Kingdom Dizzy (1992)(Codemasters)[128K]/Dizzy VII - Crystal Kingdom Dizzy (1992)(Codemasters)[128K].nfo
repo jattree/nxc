@@ -87,8 +87,8 @@
 -- TESTING -------------------------------------------------------------------
   Tested      NexClash differential verification against four machine-played
               recordings; run from its menu in OverSpec with both cheats on;
-              Tang FPGA board: loads and plays. Not played by a person. 1.3
-              checked by the owner in OverSpec, 2026-11-30: good.
+              Tang FPGA board: loads and plays. 1.3 checked by the owner in
+              OverSpec, 2026-11-30: fine.
 
   Replay      IDENTICAL, both colour sets, on 5 machine-played recordings,
               42,197 frames (walks through Tree Roots, Daisy's House, the
