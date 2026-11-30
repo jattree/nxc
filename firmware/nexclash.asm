@@ -21,10 +21,11 @@
 ; Sets chosen (SET2, at most one of each kind, and toggles; a SET3 with any of them):
 ; as above, with each applied to each bank, the CRC run over the result, the POKEs
 ; after that. A set is held a bank at a time, so its size is not limited by memory:
-; every chunk is decoded and checked once before any file is made, then again as its
-; bank is written. As sets chosen together touch different bytes, the CRC that result
-; must have comes from OUT1's and theirs (with a SET3, from its table). It and the
-; length must match, or the file is deleted.
+; each chunk is decoded and checked once, as its bank is written, and one that is
+; damaged, overlaps another, or is left over at the end deletes the file. As sets
+; chosen together touch different bytes, the CRC that result must have comes from
+; OUT1's and theirs (with a SET3, from its table). It and the length must match, or
+; the file is deleted.
 ;
 ; Clash fix off: the game is copied unchanged to /tmp/NEXCLASH.Z80. With a
 ; trainer on, the key and check are made as above and the file is written as
@@ -3889,6 +3890,7 @@ nexclash_chosen:
         ld      a,b
         cp      112
         jr      c,.order
+        call    sets_left                   ; every chunk of every chosen set taken
 
         ld      a,(menu_route)              ; the menu, its stub and data after them
         or      a
@@ -5149,28 +5151,10 @@ any_set:
         or      a
         ret
 
-; The chosen sets, before any file is made: each one's CRC taken into what the output must
-; be, then every chunk of each decoded and checked in the order they will be needed. A chunk
-; in the wrong order, or for a bank the header does not list, is never reached, and being left
-; over is damage. As they touch different bytes and the file's length and layout are the same:
-; CRC(all) = CRC(base) XOR each (CRC(set) XOR CRC(base)).
-check_sets:
-        call    any_set
-        ret     z
-        ld      a,1
-        call    sets_open
-        ld      b,0
-.order: push    bc
-        call    order_bank
-        call    header_has
-        ld      a,0
-        call    nz,bank_sets
-        pop     bc
-        inc     b
-        ld      a,b
-        cp      112
-        jr      c,.order
-        ld      hl,set_recs+4               ; nothing left of any
+; After the last bank: nothing left of any chosen set. A chunk in the wrong order, or for a bank
+; the header does not list, is never reached, and being left over is damage.
+sets_left:
+        ld      hl,set_recs+4
         ld      b,SLOTS
 .left:  push    hl
         call    is_zero32
@@ -5179,7 +5163,17 @@ check_sets:
         ld      de,REC
         add     hl,de
         djnz    .left
-        xor     a                           ; from the start again, to write
+        ret
+
+; The chosen sets, before any file is made: each one's CRC taken into what the output must be,
+; and its cursor at its first chunk. Each chunk is decoded and checked once, as its bank is
+; written (bank_sets), and what is left of any after the last bank is damage (sets_left). As they
+; touch different bytes and the file's length and layout are the same:
+; CRC(all) = CRC(base) XOR each (CRC(set) XOR CRC(base)).
+check_sets:
+        call    any_set
+        ret     z
+        ld      a,1
 ; Each chosen set's cursor at its first chunk, the others' at none. A not 0: its CRC taken in too.
 sets_open:
         ld      (set_crc_too),a

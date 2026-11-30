@@ -202,11 +202,11 @@ Copy the three files as above with the game and `Cobra.nxc` into one folder, sel
 
 8K for the command, loaded in steps, then variables, buffers and a 154-byte stack. NextZXOS loads the file's first
 8,192 bytes at 0x2000, and leaves the file open after them. That part is resident code, 1,544 bytes, with 5,057 bytes used only up
-to the menu after it, then padding. After the menu, with `M_GETHANDLE`, the next 5,086 bytes are read in over what
-was only for the menu: the code every route shares, then, from 0x354B, 1,179 bytes that read a snapshot, behind a table of five
+to the menu after it, then padding. After the menu, with `M_GETHANDLE`, the next 5,065 bytes are read in over what
+was only for the menu: the code every route shares, then, from 0x3536, 1,179 bytes that read a snapshot, behind a table of five
 jumps. For a tape, three parts that follow in the file are read in their turn over the snapshot's: the first, 916 bytes, finds and
 checks the table and keys a set's further files; the second, 896 bytes, walks the tape (a set's files one after another); the
-third, 571 bytes, builds the banks and writes the clash fix off. The slot holds 1,236. Code run once that has no room
+third, 571 bytes, builds the banks and writes the clash fix off. The slot holds 1,257. Code run once that has no room
 there runs from the menu's page mapped at 0x6000 (`big_call`): the `SET3` code, `check_screen`, `all_banks_available` and
 `load_bank_index`. A set's names are kept, after its files
 are found, in the patch path's buffer, and each part opens the one it needs with gh, so only one game file is open at a time. A short or mismatched file, at any
@@ -217,7 +217,7 @@ so 48K, or 72K with one set or a tape, or 96K with two sets or a set and a tape.
 too little still says 96K. MMU6 and MMU7 are never changed, and nothing given to the OS lies above `0xC000`. A bank at a
 time goes to the card, so the `.nex` is never all in RAM.
 
-**A set is held a bank at a time, so its size makes no difference to any of that.** Its three pages hold one chunk, at most 18,432 bytes, decoded when needed, read from the patch 4K at a time into the same pages, after the most it decodes to and before the 2K of bits taken so far (256 bytes at a time, into the 8K, until 2026-11-30). Every chunk of a chosen set is decoded and checked before any file is made, then again as its bank is written, so a damaged set is refused with nothing written, and a set adds both passes to the time: in JNext, from Enter to the finished file, Everyone's a Wally (393,728 bytes) takes 6.1 s without its 43,389-byte set and 7.9 s with it, and Sabre Wulf (164,352 bytes) 3.2 s and 4.7 s.
+**A set is held a bank at a time, so its size makes no difference to any of that.** Its three pages hold one chunk, at most 18,432 bytes, decoded when needed, read from the patch 4K at a time into the same pages, after the most it decodes to and before the 2K of bits taken so far (256 bytes at a time, into the 8K, until 2026-11-30). Since 2026-11-30 each chunk of a chosen set is decoded and checked once, as its bank is written: a damaged chunk, two sets changing one byte, or a chunk left over at the end stops the build and deletes the file it had started (the spec's "Applying a patch", step 5). Until then every chunk was decoded and checked before any file was made, then again as its bank was written, so a damaged set was refused with nothing written, and a set added both passes to the time: in JNext, from Enter to the finished file, Everyone's a Wally (393,728 bytes) took 6.1 s without its 43,389-byte set and 7.9 s with it, and Sabre Wulf (164,352 bytes) 3.2 s and 4.7 s, before that and the other changes under "Speed".
 
 Variables used only before the menu lie in the key state's memory, which is made after it, those needing no clearing below
 the stack, and those used only with the I/O page mapped in that page. In JNext on NextZXOS the stack stayed within 64 bytes
@@ -239,13 +239,15 @@ patch): with Backgrounds, a `SET3` that adds 75 banks, a 1,318,144-byte `.nex`; 
 | | Backgrounds, before | Backgrounds, after | Base, before | Base, after |
 |---|---|---|---|---|
 | The rest of the key at ENTER: the keyed check over the whole patch | 4.7 s | 3.4 s | 4.8 s | 3.4 s |
-| Every chunk decoded and checked before the file | 11.2 s | 7.7 s | | |
-| Writing: decoding each chunk again, applying it, the CRC | 27.2 s | 16.2 s | 1.4 s | 1.3 s |
-| **From ENTER to the file closed** | **43.1 s** | **27.2 s** | **6.2 s** | **4.7 s** |
-| Patch read | 3.47 MB in 10,559 calls | 3.47 MB in 2,273 calls | 1.19 MB | 1.19 MB |
+| Every chunk decoded and checked before the file (no longer done) | 11.2 s | | | |
+| Writing: decoding each chunk, applying it, the CRC | 27.2 s | 16.2 s | 1.4 s | 1.3 s |
+| **From ENTER to the file closed** | **43.1 s** | **19.6 s** | **6.2 s** | **4.7 s** |
+| Patch read | 3.47 MB in 10,559 calls | 2.33 MB in 1,841 calls | 1.19 MB | 1.19 MB |
 
-Within those, for Backgrounds, before and after: the key stream over the chunks 14.2 s and 9.0 s (108 T-states a byte, from
-179: the bytes and the count in the other register set); applying them 7.9 s and 1.5 s (the bitmap and the chunk's bytes in
+With every chunk still decoded twice, once before the file is made, Backgrounds takes 27.2 s with the rest of these changes.
+
+Within those, for Backgrounds, before and after: the key stream over the chunks 14.2 s and 4.6 s (each chunk once, not
+twice, at 108 T-states a byte, from 179: the bytes and the count in the other register set); applying them 7.9 s and 1.5 s (the bitmap and the chunk's bytes in
 their own pages at once, with no page change for each byte, and eight bytes copied at once for a byte of the bitmap with all
 bits set); the CRC 6.3 s and 5.3 s (119 T-states a byte, from 133); counting a chunk's bytes, a byte of the bitmap with all
 bits set at once; zeros for the added banks 0.9 s, unchanged. The keyed check takes 78 T-states a byte, from 120; it runs while
