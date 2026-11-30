@@ -1,0 +1,221 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 NextTang contributors
+;
+; INSTALL.NEX's variables and buffers, in bank 2 below the stack, and the IM2 vectors. Part of install.asm.
+
+im2_table:                                  ; (VARS is page aligned) the Next's vectors 0 to 15
+        dw      nop_isr, nop_isr, nop_isr, ctc_isr, nop_isr, nop_isr, nop_isr, nop_isr
+        dw      nop_isr, nop_isr, nop_isr, frame_isr, nop_isr, nop_isr, nop_isr, nop_isr
+
+frames:         dw      0                   ; frame interrupts since the start
+frame_flag:     db      0
+ring_r:         dw      $4000
+ring_w:         dw      $4000
+mmu3:           db      BASIC_PAGE
+cur_row:        db      0
+cur_col:        db      0
+cur_attr:       db      ATTR_TEXT
+win_x:          dw      LOG_X
+win_y:          db      LOG_Y
+win_rows:       db      LOG_ROWS
+gx:             dw      0
+gy:             db      0
+gfg:            db      0
+gbg:            db      0
+rx:             dw      0
+ry:             db      0
+rw:             dw      0
+rh:             db      0
+rc:             db      0
+ix_y:           db      0
+img_w:          dw      0
+img_h:          db      0
+img_ramp:       db      0
+handle:         db      0
+handle2:        db      0
+in_handle:      db      0
+dir1:           db      0
+dir2:           db      0
+missing:        db      0
+cfg_attr:       db      0
+cfg_size:       dd      0
+cfg_end:        dw      0
+cfg_plan:       db      0
+cfg_snap:       dw      0
+cfg_out:        dw      0
+cfg_dry:        db      0
+cfg_len:        dw      0
+nxc_count:      db      0
+nxc_bytes:      dw      0
+nxc_first:      dw      0
+nxc_first_len:  dw      0
+run_start:      dw      0
+ln_start:       dw      0
+ln_next:        dw      0
+ln_flags:       db      0
+in_head:        db      0
+tok_flags:      db      0
+tok_len:        db      0
+tok_ws:         db      0
+tok_bad:        db      0
+tok:            ds      3
+dst_had:        db      0
+dst_attr:       db      0
+new_folder:     db      0
+files_copied:   db      0
+n_copied:       dw      0
+n_updated:      dw      0
+n_same:         dw      0
+at_name:        dw      0
+at_leaf:        dw      0
+at_end:         dw      0
+at_byte:        db      0
+attr_name:      dw      0
+attr_want:      db      0
+crc_val:        dd      0
+hash_want:      dd      0
+heap_top:       ds      3
+heap_at:        ds      3
+ht_page:        db      0
+ef_table:       dw      0
+ef_left:        dw      0
+lr_handle:      db      0
+lr_pos:         dw      0
+lr_end:         dw      0
+lr_len:         dd      0
+lr_crc:         dd      0
+lr_eof:         db      0
+lr_long:        db      0
+lr_any:         db      0
+lp_crc:         dd      0
+lp_size:        dd      0
+lp_path:        dw      0
+lp_hash:        dd      0
+lp_fhash:       dd      0
+lp_parts:       db      0
+st_tmp:         dd      0
+lst_head:       dw      0
+lst_id:         dw      0
+lst_add:        dw      0
+r_count:        dw      0
+r_nxc:          dw      0
+r_bytes:        dd      0
+r_loaders:      db      0
+r_readme:       db      0                   ; RELEASE.TXT lists nxc/README.txt
+loader_copied:  db      0                   ; the loader or its hand-off was written (copy_loaders)
+i_count:        dw      0
+i_nxc:          dw      0
+c_count:        dw      0
+f_count:        dw      0
+nxc_entries:    dw      0
+inst_have:      db      0
+rec_len:        dd      0
+rec_crc:        dd      0
+rec_id_ptr:     dw      0
+rel_ok:         db      0
+scan_files:     db      0
+scan_folder:    dw      0
+scan_count:     dw      0
+own_cands:      db      0
+own_needk:      db      0
+sum32:          dd      0
+out_write:      db      0
+out_pos:        dw      0
+out_len:        dd      0
+out_crc:        dd      0
+d32:            dd      0
+d32_digit:      db      0
+prog_on:        db      0
+prog_what:      dw      0
+prog_total:     dd      0
+prog_done:      dd      0
+prog_t0:        dw      0
+prog_drawn_t:   dw      0
+prog_drawn_w:   dw      0
+ps_hi:          dw      0
+pt_elapsed:     dw      0
+div_q:          dd      0
+div_r:          dw      0
+have_loader:    db      0
+have_line:      db      0
+cfg_ok:         db      0
+del_patches:    db      0
+readme_copied:  db      0
+readme_size:    dd      0
+readme_there:   db      0
+patches_done:   db      0
+job:            db      0
+grp_n:          db      0
+grp_first:      dw      0
+grp_end:        dw      0
+grp_fold:       dw      0
+grp_any:        db      0
+grp_kinds:      db      0
+grp_top:        db      0
+grp_next:       dw      0
+cnt_folders:    dw      0
+cnt_top:        dw      0
+ent_size_at:    dw      0
+nxc_there:      db      0
+menu_x:         dw      0
+clk_units:      dw      0
+clk_last:       db      0
+in_pages:       ds      4                   ; the ident's: a chunk's page, then the palette stream's
+snd_pages:      ds      SND_PAGES           ; then its sound's (freed with them: install.asm, ident_play)
+        ASSERT  snd_pages == in_pages + 1 + IN_PAL_PAGES
+snd_on:         db      0
+snd_pg:         db      0
+snd_pos:        dw      0
+snd_left:       dd      0
+snd_got:        dw      0
+nex_handle:     db      $ff                 ; INSTALL.NEX's, which NEXLOAD writes here and leaves open
+tail_ok:        db      0
+src_own:        db      0                   ; the source is one of INSTALL.NEX's own files
+src_left:       dd      0                   ; and this much of it is still to be read
+own_ptr:        dw      0
+opt_y:          db      0
+grp_new:        db      0
+grp_files:      ds      GROUP_MAX * 3       ; each: the R entry (2), its handle (1)
+cnt_new:        dw      0
+cnt_updated:    dw      0
+cnt_removed:    dw      0
+cnt_left:       dw      0
+cnt_deleted:    dw      0
+cnt_written:    dw      0
+cnt_conflict:   dw      0
+need:           dd      0
+ent_i:          dw      0
+cfg_crc:        dd      0
+heap_tab:       ds      HEAP_PAGES
+rtab:           ds      TAB_PAGES
+itab:           ds      TAB_PAGES
+ctab:           ds      TAB_PAGES
+ftab:           ds      F_PAGES
+pages1:         ds      4
+rel_id:         ds      ID_MAX + 1
+inst_id:        ds      ID_MAX + 1
+SRC:            ds      272                 ; the folder INSTALL.NEX was opened from
+PA:             ds      PATH_SIZE
+PB:             ds      PATH_SIZE
+DIR1:           ds      DIR_SIZE
+EB:             ds      32
+STATBUF:        ds      16
+STAT2:          ds      16
+
+PATH_SIZE       equ     800                 ; a folder (to 260), nxc/, a name (to 260), /, a name (to 260)
+DIR_SIZE        equ     288                 ; F_READDIR's entry: attributes, a long name to 260 and 0, 8 more
+
+; in bank 5, over the ULA's screen, which Layer 2 hides (the ident's sound uses 0x4000-0x4FFF while it plays)
+PC              equ     $5000               ; a path being made
+LINEBUF         equ     PC + PATH_SIZE
+DIR2            equ     LINEBUF + LINE_MAX + 2
+scan_name       equ     DIR2 + DIR_SIZE
+NUMBUF          equ     scan_name + 272
+TIMEBUF         equ     NUMBUF + 12
+cwd_now         equ     TIMEBUF + 48       ; the folder last made current, as given
+BANK5_END       equ     cwd_now + PATH_SIZE
+        ASSERT  BANK5_END <= $5b00
+
+; browser.cfg, in its own page at 0x6000
+CFG             equ     $6000
+CFG_MAX         equ     $2000
