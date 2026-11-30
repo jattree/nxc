@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Treasure Island Dizzy
   Publisher   Code Masters, 1989
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -26,51 +26,50 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
-  Enhanced    Jao Paulo's colours: a red Dizzy, yellow palms with brown
-              trunks, pale sand, stones and shells in their own colours, a
-              yellow frame and a coloured panel. Source: Enhanced colours: Jao
-              Paulo (Spec256).
+  Enhanced    Every picture painted: Dizzy, the items, creatures and scenery,
+              the panel and the lettering, with their black outlines and holes
+              kept. Source: Enhanced colours: Jon Attree.
 
-  Pace        original (+0.30% measured in JNext 1.1.104; the actual player
-              update, three seeds from each of three checkpoints; all player
-              states matched; positive is slower than the original (measured
-              on 1.1; 1.5 changes one palette byte))
+  Pace        original (+0.00% measured in OverSpec headless: the painted
+              Enhanced .nex of this patch against its default .nex, the input
+              keyed to the control's player updates (0xF072), state compared
+              at every update outside the colour hooks, 6 seeds x 5000 frames,
+              lockstep 34 to 474 updates; the game's handler (0xEF9B) entered
+              at the default's rate; positive is slower; the default as
+              measured in JNext 1.1.104 on 1.1)
 
-  Changes     1.0: Dean Woodyatt's Treasure Island Dizzy build moved to the
-              128K release (AY music), his hooks at 28 MHz, whole alt ROM
-              image, loading screen. 1.1: Enhanced colours from Jao Paulo's
-              Spec256 conversion, off by default; three more cheats (Walk in
-              water, Walk through walls, Room selector); Sinclair's whole 48K
-              ROM as the alt ROM for NextZXOS 26.11; the caller's CPU speed
+  Changes     1.0: Dean Woodyatt's build moved to the 128K release (AY music),
+              his hooks at 28 MHz, whole alt ROM image, loading screen
+              1.1: Enhanced colours, off by default; three more cheats (Walk
+              in water, Walk through walls, Room selector); the whole 48K ROM
+              as the alt ROM for NextZXOS 26.11; the caller's CPU speed
               restored and R kept as the original's; room and bubble drawing
-              faster, with sound at its original clock.
-              1.2: Starts with the Next's DivMMC automap switched off:
-              NextZXOS leaves it on, and on current cores that could crash the
-              game or spoil its drawing
-              1.3: All 128 hardware sprites are hidden at the start, not just
-              Dizzy's four, so sprites left by a game played before no longer
-              show over the rooms
-              1.4: Enhanced had a colour equal to the Next's Layer 2
-              transparent colour (E3), so on a real Next those pixels showed
-              the picture underneath; it is now E7, the next shade, and
-              nothing else in the build changed
+              faster, sound at its original clock
+              1.2: starts with the Next's DivMMC automap switched off
+              (NextZXOS leaves it on; on current cores that could crash the
+              game)
+              1.3: all 128 hardware sprites hidden at the start, so sprites
+              left by a game played before no longer show over the rooms
+              1.4: an Enhanced colour equal to Layer 2's transparent colour
+              (E3) is now E7, so a real Next shows it
               1.4: the loading picture shows
               1.5: in default Dizzy is bright white, as the original draws him
-              (he was light grey); Enhanced unchanged
+              1.6: Enhanced: every picture painted (Dizzy, the scenery,
+              objects, the panel, the lettering); the default is 1.5's
 
   Note        Keys: Z and X walk, Space jumps; the game's controls menu has
               the rest. The 128K release with its AY music. Default: the
               original colours, with Dizzy bright white on hardware sprites so
               he no longer takes the colours of the scenery he walks through.
-              Enhanced paints Dizzy, the scenery, objects and panel in Jao
-              Paulo's Spec256 colours; off by default. Fits a 1MB Next. Room
-              selector: press C, then Z/X for columns, K/M for rows, Space to
-              return. Known issues: room redraws keep the original's drawing
-              order, so transitions can show briefly; the room selector can
-              pick unused rooms; in JNext quiet play stays within about 0.3
+              Enhanced: every picture painted (Dizzy, the scenery, objects,
+              the panel and the lettering), with black outlines and holes
+              kept; off by default. Fits a 1MB Next. Room selector: press C,
+              then Z/X for columns, K/M for rows, Space to return. Known
+              issues: room redraws keep the original's drawing order, so
+              transitions can show briefly; the room selector can pick unused
+              rooms; in JNext the default's quiet play stays within about 0.3
               percent of the original, the slowest 20-update stretch +1.98
-              percent, and Enhanced's busy scenes run 3.4 to 6.9 percent
-              faster. Missing: natural play to the end.
+              percent. Missing: natural play to the end.
 
 -- MENU ----------------------------------------------------------------------
    1  Immunity
@@ -85,8 +84,8 @@
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
   Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
-              bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo
-              (Spec256)
+              bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon
+              Attree
   Original    Code Masters, 1989, by its original authors. All rights to the
               game remain theirs.
 
@@ -96,21 +95,26 @@
               the real loader on NextZXOS 26.11 card copies; 1.0 played by the
               owner in JNext 2026-11-05: approved. Played by the owner on a ZX
               Spectrum Next (KS3), 2026-11-27: good. 1.5 checked by the owner
-              in OverSpec, 2026-11-30: good.
+              in OverSpec, 2026-11-30: good. 1.6 (every picture painted as
+              Enhanced colours) checked by the owner, 2026-11-30: good.
 
-  Replay      IDENTICAL on five recordings, 38,535 frames per proof: registers
-              with R, game RAM, absolute figure pixels and an independent
-              colour canvas; deliberate faults caught; the water and room-
-              selector recordings use the original game's cheats. No
-              completion claimed. 1.5 default re-verified 2026-11-30 on the
-              same five recordings: IDENTICAL, 7,167 plots pixel-perfect,
-              7,138 erases, 28,512 interrupt checks, 132 wipes, 280 bubble
-              reads; 436 routine cases; 9 deliberate faults caught.
+  Replay      1.6 Enhanced (painted): the five recordings replayed with the
+              painted colours swapped into the verified build, IDENTICAL:
+              7,167 plots pixel-perfect, 7,138 erases, 28,512 interrupt
+              checks, 132 wipes, 280 bubble reads; colour layer 143,624 rows,
+              77,323 half-byte rows, 17,952 wipe rows and 5,618 box rows as
+              the colour map says; 1,024 routine cases; 16 deliberate faults
+              caught; the rebuilt build equals the painted one in every bank
+              the painting changed. 1.5 default re-verified 2026-11-30 on the
+              same five recordings: IDENTICAL.
 
-  Emulator    JNext 1.1.104 headless: 15-minute soaks of title, play, death
-              and restart in both modes; the real loader (.NEXCLASH) on
-              private NextZXOS 26.11 card copies: default, Enhanced, Enhanced
-              with all cheats, each byte for byte
+  Emulator    OverSpec headless, painted Enhanced 1.6: flicker every frame, 2
+              windows of 300: none; 15-minute soak with random play: no
+              freeze, loop or crash (as the 1.5 Enhanced with the same input);
+              the .nxc from its menu with Enhanced on: Layer 2 on, playing.
+              JNext 1.1.104 headless (1.1-1.5): 15-minute soaks of title,
+              play, death and restart in both modes; the real loader on
+              NextZXOS 26.11 card copies
 
   Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.4 played
               by the owner, good; 1.5 checked by the owner in OverSpec
