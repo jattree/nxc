@@ -5,6 +5,7 @@ sjasmplus and the `z80` package.
 """
 from __future__ import annotations
 
+import os
 import shutil
 import sys
 import unittest
@@ -41,7 +42,10 @@ def build_ver_only() -> tuple[bytes, dict[str, int]]:
     return bytes(b), symbols
 
 
-@unittest.skipUnless(T.HAVE, "needs sjasmplus and the z80 package")
+SLOW = os.environ.get("NXC_SLOW") == "1"        # minutes each: the chip by time calls Python at every look at the UART
+
+
+@unittest.skipUnless(T.HAVE and SLOW, "slow: NXC_SLOW=1 runs it (needs sjasmplus and the z80 package)")
 class CheckOverTheChip(unittest.TestCase):
     """The real NET by time; VER1 stood in. Few cases: each run is slow on the harness (every look at the UART is a
     call into Python). tests/test_upd_check.py has every case with NET stood in."""
@@ -86,7 +90,7 @@ class CheckOverTheChip(unittest.TestCase):
         self.assertEqual((line, got), ("Update ready: 300 games. Press U", T.E["READY"]))
 
 
-@unittest.skipUnless(T.HAVE, "needs sjasmplus and the z80 package")
+@unittest.skipUnless(T.HAVE and SLOW, "slow: NXC_SLOW=1 runs it (needs sjasmplus and the z80 package)")
 class CheckAllReal(unittest.TestCase):
     """Nothing stood in: NXC built with the test's key (tests/upd_build.py), its real VER1 and VER2
     checking the announcement, NET over the chip by time, HASH and CHECK. The slice the owner's KS3 runs."""
