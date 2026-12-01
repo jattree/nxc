@@ -825,8 +825,10 @@ class Split(Case):
         sizes += [self.symbols["PSTUB_LEN"] + 4]            # then the plain .nex's stub, with the tag
         self.assertEqual(self.symbols["FILE_PSTUB_AT"], H.FIRST_PART + sum(sizes[:-1]))
         sizes.append(self.symbols["rej_size"])                                              # then the known-dumps part, read only to refuse
+        sizes.append(self.symbols["cache_size"])                                            # then the build cache's, read into the menu's page
         self.assertEqual(len(self.binary), H.FIRST_PART + sum(sizes))
-        self.assertEqual(self.symbols["FILE_REJ_AT"], len(self.binary) - self.symbols["rej_size"])
+        self.assertEqual(self.symbols["FILE_REJ_AT"], len(self.binary) - self.symbols["rej_size"] - self.symbols["cache_size"])
+        self.assertEqual(self.symbols["FILE_CACHE_AT"], len(self.binary) - self.symbols["cache_size"])
         at = H.FIRST_PART
         for size in sizes:                                  # the overlay, a tape's three parts, the menu's, the writer's: each ends in the tag
             at += size
