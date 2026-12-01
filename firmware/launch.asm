@@ -104,6 +104,7 @@ launch_back:
         xor     a
 launch_leave:
         ld      (stub_result),a
+        call    task_stop                   ; a check behind the list ended first
         call    wait_release                ; BASIC must not see BREAK, nor the ENTER that chose
         ld      a,(cache_dirty)             ; what the pass found so far, kept
         or      a
@@ -182,6 +183,7 @@ nop_isr:
 
 browse:
         call    draw_all
+        call    upd_list_shown              ; the update's banner, and its check behind the list
         call    scan_keys                   ; a key down already (the ENTER that chose the menu's item) waits to
         ld      (held),a                    ; be let go, and is no new press
         di
@@ -255,6 +257,7 @@ browse:
         call    info_page
         jp      browse
 .update:
+        call    task_stop
         call    check_page
         jp      browse
 
@@ -450,6 +453,12 @@ note_move:
 ; a piece at a time once the cursor has rested, then the pass over the folders; NEW and UPDATED glow but while a
 ; picture is revealed.
 idle:
+        ld      a,(task_on)                 ; the check behind the list a turn first
+        or      a
+        jr      z,.own
+        call    upd_bg_tick
+        ret     nz                          ; (an answer coming in: nothing else meanwhile)
+.own:
         ld      a,(intro_on)
         or      a
         jp      nz,intro_step
@@ -487,50 +496,6 @@ idle:
         include "launch_cache.asm"
         include "launch_show.asm"
         include "launch_key.asm"
-
-; ---- the network part (net.asm, part 2)
-
-; The check for updates, its part read into a page of its own the first time and run at 0x6000: chk_result how
-; it went (C_CUT if the part is not in this file as it should be, C_NO_RAM with no page for it).
-net_run:
-        ld      a,(net_page)
-        or      a
-        jr      nz,.run
-        call    page_take
-        ld      c,C_NO_RAM
-        jr      c,.said
-        ld      (net_page),a
-        call    map3
-        ld      a,(own_handle)              ; part 2, from this file
-        ld      hl,part2_at
-        call    seek_to
-        jr      c,.cut
-        ld      a,(own_handle)
-        ld      hl,$6000
-        ld      bc,$2000
-        call    read_to
-        jr      c,.cut
-        ld      a,b
-        cp      $20
-        jr      nz,.cut
-        ld      hl,NET_TAG_AT
-        ld      de,s_net_tag
-        call    same4
-        jr      nz,.cut
-.run:   ld      a,(net_page)
-        call    map3
-        call    net_entry
-        ld      a,$ff                       ; (0x6000 mapped again when next wanted)
-        ld      (mmu3),a
-        ret
-.cut:   xor     a                           ; read again next time (the page is kept, to be given back)
-        ld      (net_page),a
-        ld      c,C_CUT
-.said:  ld      a,c
-        ld      (chk_result),a
-        ret
-part2_at:       dd      PART2_AT
-C_NO_RAM        equ     14
 
         include "launch_upd.asm"
 

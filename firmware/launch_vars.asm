@@ -20,11 +20,10 @@ my_pages:       ds      32                  ; every page taken, to give back
 l2_page:        db      0                   ; Layer 2's first page,
 l2_bank:        db      0                   ; and its 16K bank
 pic_page:       db      0
-net_page:       db      0                   ; the network part's, once read
-chk_result:     db      0                   ; the check: C_UP_TO_DATE, C_UPDATE or what went wrong
-chk_status:     dw      0                   ; the site's HTTP status, for C_STATUS
-chk_id:         ds      19                  ; the current release, "DATE SHORT"
-chk_rec:        ds      19                  ; and the card's, from its record
+chk_result:     db      0                   ; the old check's (net.asm until its part 2 is the update's): unused
+chk_status:     dw      0
+chk_id:         ds      19
+chk_rec:        ds      19
 chk_new:        dw      0
 chk_upd:        dw      0
 chk_rem:        dw      0

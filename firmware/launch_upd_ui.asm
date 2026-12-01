@@ -64,3 +64,304 @@ s_upd_nxc_old:  db      "c:/dot/NXC.OLD", 0
 t_upd_finishing: db     "Finishing the update", 0
 upd_say:        db      0
 upd_fh:         db      0
+
+; A: a job (UJ_CHECK, UJ_UPDATE), run in the foreground to its end: upd_result how it went.
+upd_run:
+        call    task_start
+        jr      nc,.go
+        ld      (upd_result),a              ; (no page, or a part not whole)
+        ret
+.go:    call    task_resume
+        jr      nc,.go
+        ret
+
+; upd_result as its line (spec/UPDATE-PROTOCOL.md, "Errors and time limits"), in SBUF. A: its colour.
+upd_line:
+        ld      de,SBUF
+        ld      a,(upd_result)
+        cp      E_READY
+        jr      z,.ready
+        cp      E_STATUS
+        jr      z,.status
+        cp      E_FULL
+        jr      z,.full
+        cp      E_WRONG_COPY
+        jr      z,.copy
+        ld      b,a                         ; the A'th line of t_upd_lines
+        ld      hl,t_upd_lines
+        or      a
+        jr      z,.put
+.skip:  ld      a,(hl)
+        inc     hl
+        or      a
+        jr      nz,.skip
+        djnz    .skip
+.put:   call    copy_text
+        ld      a,(upd_result)
+        cp      E_UP_TO_DATE
+        ld      a,L_LIME
+        ret     z
+        ld      a,L_RED
+        ret
+.status:
+        ld      hl,t_says                   ; updates.fogjaw.com says N
+        call    copy_text
+        ld      hl,(upd_status)
+        call    dec_text
+        ld      a,L_RED
+        ret
+.full:  ld      hl,t_full                   ; The card is nearly full: N K more needed
+        call    copy_text
+        ld      hl,(upd_num)
+        call    dec_text
+        ld      hl,t_k_more
+        call    copy_text
+        ld      a,L_RED
+        ret
+.copy:  ld      hl,t_wrong_copy             ; The site sent a wrong copy of NAME
+        call    copy_text
+        ld      hl,upd_name
+        ld      b,24
+.c:     ld      a,(hl)
+        ld      (de),a
+        or      a
+        jr      z,.cut
+        inc     hl
+        inc     de
+        djnz    .c
+        xor     a
+        ld      (de),a
+.cut:   ld      a,L_RED
+        ret
+.ready: call    upd_banner
+        ld      a,L_LIME
+        ret
+
+; The banner, from upd_ready, to DE: "Update ready: 3 games, launcher. Press U", or "Update ready. Press U".
+upd_banner:
+        ld      hl,t_u_ready
+        call    copy_text
+        ld      a,1
+        ld      (ub_first),a
+        ld      hl,(upd_ready + UR_GAMES)
+        ld      a,h
+        or      l
+        jr      z,.launcher
+        call    .sep
+        push    hl
+        call    dec_text
+        pop     hl
+        dec     hl
+        ld      a,h
+        or      l
+        ld      hl,t_u_game
+        jr      z,.one
+        ld      hl,t_u_games
+.one:   call    copy_text
+.launcher:
+        ld      a,(upd_ready + UR_LAUNCHER)
+        or      a
+        ld      hl,t_launcher_w
+        call    nz,.word
+        ld      a,(upd_ready + UR_LOADER)
+        or      a
+        ld      hl,t_loader_w
+        call    nz,.word
+        ld      hl,(upd_ready + UR_CLIPS)
+        ld      a,h
+        or      l
+        ld      hl,t_clips_w
+        call    nz,.word
+        ld      hl,t_press_u
+        jp      copy_text
+.word:  call    .sep
+        jp      copy_text
+.sep:   ld      a,(ub_first)                ; ": " before the first, ", " between
+        or      a
+        push    hl
+        ld      hl,t_comma
+        jr      z,.s
+        ld      hl,t_colon
+.s:     call    copy_text
+        pop     hl
+        xor     a
+        ld      (ub_first),a
+        ret
+
+UR_GAMES        equ 19                      ; upd_ready, as CHECK fills it: the release and its 0,
+UR_LAUNCHER     equ 21                      ; then the games, launcher, loader, clips, bytes
+UR_LOADER       equ 22
+UR_CLIPS        equ 23
+UR_BYTES        equ 25
+ub_first:       db      0
+
+t_u_ready:        db      "Update ready", 0
+t_colon:        db      ": ", 0
+t_comma:        db      ", ", 0
+t_u_game:         db      " game", 0
+t_u_games:        db      " games", 0
+t_launcher_w:   db      "launcher", 0
+t_loader_w:     db      "loader", 0
+t_clips_w:      db      "clips", 0
+t_press_u:      db      ". Press U", 0
+t_says:         db      "updates.fogjaw.com says ", 0
+t_full:         db      "The card is nearly full: ", 0
+t_k_more:       db      " K more needed", 0
+t_wrong_copy:   db      "The site sent a wrong copy of ", 0
+; by E_*, from E_OK
+t_upd_lines:
+        db      0                                           ; E_OK
+        db      "No record: c:/nxc/INSTALLED.TXT", 0
+        db      "No answer from updates.fogjaw.com", 0
+        db      0                                           ; E_STATUS
+        db      "The answer came in pieces", 0
+        db      "The answer has no length", 0
+        db      "A wrong range came back", 0
+        db      "The update is not genuine", 0
+        db      "The site offers an older update", 0
+        db      "The file list is not the one signed", 0
+        db      "The file list is not one", 0
+        db      0                                           ; E_WRONG_COPY
+        db      "A new release needs INSTALL.NEX: see github.com/jattree/nxc", 0
+        db      0                                           ; E_FULL
+        db      "Stopped: press U to go on", 0
+        db      "The card could not be written", 0
+        db      "nxc is not set up on this card: use INSTALL.NEX", 0
+        db      "NXC cut or mixed: recopy it", 0
+        db      "Not enough free RAM", 0
+        db      0                                           ; E_CANCEL
+        db      "Up to date", 0
+        db      0                                           ; E_READY
+        db      "The answer is too long", 0
+        db      "The plan is not one", 0
+
+; SBUF drawn at CHECK_X, row A, colour C; a line longer than the screen has room for broken at a space, the rest
+; on the row below.
+UPD_COLS        equ (320 - CHECK_X) / 8 - 1
+upd_draw:
+        ld      (ud_y),a
+        ld      a,c
+        ld      (ud_c),a
+        ld      hl,SBUF
+        call    str_len
+        ld      a,c
+        cp      UPD_COLS + 1
+        jr      c,.one
+        ld      hl,SBUF + UPD_COLS          ; the last space that fits
+.back:  ld      a,(hl)
+        cp      ' '
+        jr      z,.cut
+        dec     hl
+        ld      a,l
+        cp      low SBUF
+        jr      nz,.back
+        jr      .one
+.cut:   ld      (hl),0
+        inc     hl
+        push    hl
+        call    .one
+        pop     hl
+        ld      de,SBUF
+        call    copy_text
+        ld      a,(ud_y)
+        add     a,12
+        ld      (ud_y),a
+.one:   ld      hl,SBUF
+        ld      a,(ud_c)
+        ld      c,a
+        ld      a,(ud_y)
+        jp      check_line
+ud_y:           db      0
+ud_c:           db      0
+
+; ---- the check behind the list, and its banner
+
+; The list just drawn: the banner over the footer if an update is ready; the first time, the check behind it begun
+; (CHECK decides whether it is due).
+upd_list_shown:
+        ld      a,(upd_banner_on)
+        or      a
+        call    nz,upd_draw_banner
+        ld      a,(job)
+        or      a                           ; JOB_LAUNCH only
+        ret     nz
+        ld      a,(upd_bg_done)
+        or      a
+        ret     nz
+        inc     a
+        ld      (upd_bg_done),a
+        ld      a,UJ_CHECK_BG
+        jp      task_start                  ; (no page, or a part not whole: no check, nothing said)
+
+; From idle: the check a turn. NZ while an answer is coming in (the launcher then does nothing else); at its end the
+; banner if an update is ready, nothing said on a failure.
+upd_bg_tick:
+        call    task_resume
+        jr      c,.ended
+        ld      a,(upd_rx)
+        or      a
+        ret
+.ended: call    upd_banner_set
+        ld      a,(upd_banner_on)
+        or      a
+        call    nz,upd_draw_banner
+        xor     a
+        ret
+
+; upd_banner_on from upd_result: on for E_READY, off for an answer that says there is none.
+upd_banner_set:
+        ld      a,(upd_result)
+        cp      E_READY
+        ld      b,1
+        jr      z,.set
+        cp      E_UP_TO_DATE
+        ld      b,0
+        jr      z,.set
+        cp      E_NEEDS
+        ret     nz
+.set:   ld      a,b
+        ld      (upd_banner_on),a
+        ret
+
+; The banner in the footer's place, lime: its first line where the keys were, the rest under it.
+BANNER_COLS     equ 37
+upd_draw_banner:
+        ld      de,SBUF
+        call    upd_banner
+        ld      hl,0
+        ld      a,KEYS1_Y
+        ld      bc,320
+        ld      de,(KEYS2_Y + 9 - KEYS1_Y) << 8 | L_BLACK
+        call    rect
+        ld      hl,SBUF
+        call    str_len
+        ld      a,c
+        cp      BANNER_COLS + 1
+        ld      de,0
+        jr      c,.one
+        ld      hl,SBUF + BANNER_COLS       ; the last space that fits
+.back:  ld      a,(hl)
+        cp      ' '
+        jr      z,.cut
+        dec     hl
+        jr      .back
+.cut:   ld      (hl),0
+        inc     hl
+        ex      de,hl                       ; DE: the rest
+.one:   push    de
+        ld      hl,SBUF
+        ld      de,KEYS_X
+        ld      a,KEYS1_Y
+        ld      bc,L_LIME
+        call    draw_text_at
+        pop     hl
+        ld      a,h
+        or      l
+        ret     z
+        ld      de,KEYS_X
+        ld      a,KEYS2_Y
+        ld      bc,L_LIME
+        jp      draw_text_at
+
+upd_banner_on:  db      0
+upd_bg_done:    db      0

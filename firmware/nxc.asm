@@ -772,10 +772,26 @@ stub_stack      equ     $4000
         ent
         ENDM
 
-        UPD_STANDIN "NXH1"                  ; part 3, HASH, run at 0x4000
-        UPD_STANDIN "NXV1"                  ; part 4, VER1, run at 0x4000
-        UPD_STANDIN "NXV2"                  ; part 5, VER2, run at 0x4000
-        UPD_STANDIN "NXK1"                  ; part 6, CHECK, run at 0x6000
+        disp    $4000                       ; part 3, HASH
+        MODULE  hash
+        include "upd_hash.asm"
+        ENDMODULE
+        ent
+        disp    $4000                       ; part 4, VER1
+        MODULE  ver1
+        include "upd_ver.asm"
+        ENDMODULE
+        ent
+        disp    $4000                       ; part 5, VER2
+        MODULE  ver2
+        include "upd_ver2.asm"
+        ENDMODULE
+        ent
+        disp    $6000                       ; part 6, CHECK (its labels its own)
+        MODULE  check
+        include "upd_check.asm"
+        ENDMODULE
+        ent
         UPD_STANDIN "NXP1"                  ; part 7, PLAN, run at 0x6000
         UPD_STANDIN "NXP2"                  ; part 8, PLAN2, run at 0x6000
         UPD_STANDIN "NXA1"                  ; part 9, APPLY, run at 0x6000

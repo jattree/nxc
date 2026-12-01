@@ -98,7 +98,9 @@ Both in bank 2 (`launch_upd.asm`), callable from the launcher and from any part:
   its pointer in DE.
 
 Every part starts with its jump table, `jp` per entry, at 0x6000 or 0x4000, in the order given below. Its labels are
-its own; only the table is called from outside it.
+its own (nxc.asm includes each in a `MODULE` of its own, so two parts may use one name); only the table is called
+from outside it. As `part_call` and `lib_call` take the part in A and the entry in HL, an entry's arguments come in
+BC, DE, IX or the shared area, never A or HL.
 
 ## The shared area `UPD` (bank 0, `launch_upd.asm`)
 
@@ -157,7 +159,7 @@ One byte, in A from every entry and in `upd_result` at the task's end. The launc
 
 | Entry | At | In | Out |
 |---|---|---|---|
-| `net_open` | 0x6000 | A = 0 background, 1 foreground | A = `E_OK` or `E_NO_ANSWER` |
+| `net_open` | 0x6000 | C = 0 background, 1 foreground (A carries the part's number through `part_call`) | A = `E_OK` or `E_NO_ANSWER` |
 | `net_close` | 0x6003 | | the echo as it was; safe at any time, twice too |
 | `net_get_mem` | 0x6006 | `upd_url`; DE = where (bank 2 or bank 0); BC = room | A; BC = the length |
 | `net_fetch` | 0x6009 | `upd_url`, `upd_file`, `upd_size`, `upd_hash` | A; the file whole and its hash right on `E_OK` |
@@ -202,16 +204,21 @@ compresses at most once: about 4 ms, 5 ms with the waits.
 
 ## VER1 and VER2, parts 4 and 5 (slot B)
 
-Ed25519 (RFC 8032) of the announcement, as `tools/nxc_sign.py`'s `next_verify` does it, the key and its tables made
-from `keys/release-public.txt` at build time (a tool writes `firmware/upd_key.asm`, committed, and a test checks it
-against the key file). How the work splits between the two pages is crypto's; the launcher calls only VER1.
+Ed25519 (RFC 8032) of the announcement, as `tools/nxc_sign.py`'s `split_verify` does it (each scalar in two 128-bit
+halves of signed digits: 128 doublings, 991 multiplies and 766 squares, the same answers as `verify`), the key and
+its `split_tables` made from `keys/release-public.txt` at build time (`nxc_sign.py next-key --pub
+keys/release-public.txt -o firmware/upd_key.asm`, committed; `tests/test_update_verify.py` checks it against the key
+file). VER1 holds the field, the points, the key and its tables; VER2 SHA-512 and the scalar; VER1 calls VER2 through
+`lib_call`. Measured: a whole verify 106.1M T-states, 3.8 s at 28 MHz, 4.7 s with the wait state; the longest
+`v_step` 357K T-states, 15.7 ms with the wait state; 318 steps.
 
 | Entry | At | In | Out |
 |---|---|---|---|
 | `v_start` | 0x4000 (VER1) | DE = the 289 bytes of an announcement | A = 0 started; its bytes copied, DE's not needed again |
 | `v_step` | 0x4003 (VER1) | | A = 0 more to do, 1 genuine, 2 not genuine |
 
-Each `v_step` does at most 20 ms of work (a frame), so the list answers keys while it runs: about 400 steps, 8 s.
+Each `v_step` does at most 20 ms of work (a frame), so the list answers keys while it runs. An answer once given
+is given again by every later `v_step`; a VER1 never started answers 2.
 `v_start` does not look at the form of the announcement (CHECK has); it checks bytes 0 to 154 against the signature in
 bytes 159 to 286 (128 hex digits).
 
