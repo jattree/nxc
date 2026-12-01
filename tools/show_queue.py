@@ -40,8 +40,12 @@ def queue_of(a, games):
     held = json.load(open(os.path.join(B.staging_dir(a), 'held.json'))).get('held', []) if os.path.isfile(
         os.path.join(B.staging_dir(a), 'held.json')) else []
     held = {h['patch'] for h in held}
+    same = os.path.join(B.staging_dir(a), 'same-video.json')        # patches of one game that share its video
+    same = json.load(open(same)).get('same', {}) if os.path.isfile(same) else {}
     out = []
     for g in sorted(games, key=lambda g: g['folder'].lower()):
+        if g['name'] in same:
+            continue                                # another patch of the same game: it uses that game's video
         v = verdicts.get(B.video_name(g)) or {}
         if v.get('verdict') == 'pass':
             continue

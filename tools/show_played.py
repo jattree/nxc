@@ -75,16 +75,28 @@ def cut(a, g, st_queue):
     pics, sound = pictures(replay)
     if len(pics) < TAIL + GAP:
         raise RuntimeError('only %d pictures' % len(pics))
-    stretch = pics[len(pics) - GAP - TAIL:len(pics) - GAP]
-    spec = [C.to_index(p[24:216, 32:288]) for p in stretch]       # the Spectrum's 256x192, the launcher's indices
-    ok, why = C.lively([s for s in spec for _ in (0, 1)])           # the cheap checks, on 50 a second
-    if not ok:
-        raise RuntimeError(why)
+    # The last five seconds before he stopped; if they hold still or go black (a pause, a death, a docking),
+    # the latest five seconds of his play that do show play, a second at a time, never into the first third.
+    end, first_why = len(pics) - GAP, None
+    while True:
+        stretch = pics[end - TAIL:end]
+        spec = [C.to_index(p[24:216, 32:288]) for p in stretch]   # the Spectrum's 256x192, the launcher's indices
+        ok, why = C.lively([s for s in spec for _ in (0, 1)])       # the cheap checks, on 50 a second
+        if ok:
+            break
+        first_why = first_why or why
+        end -= 25
+        if end - TAIL < len(pics) // 3:                             # nowhere passes (a dark or slow-drawing game):
+            end = len(pics) - GAP                                   # his last five seconds, as he asked, flagged
+            stretch = pics[end - TAIL:end]
+            spec = [C.to_index(p[24:216, 32:288]) for p in stretch]
+            break
+    back = (len(pics) - GAP - end) // 25                          # seconds before the usual place
     name = g['name']
     src = os.path.join(a.work, 'sources')
     for kind in ('reel', 'wipe', 'wipe_reel'):
         C.shutil.rmtree(os.path.join(src, name + '.' + kind), ignore_errors=True)
-    frames = list(range(len(pics) - GAP - TAIL, len(pics) - GAP))
+    frames = list(range(end - TAIL, end))
     crops = C.track_crop(dict(zip(frames, spec)), frames)
     C.write_source(os.path.join(src, name + '.reel'),
                    {'folder': g['folder'], 'patch': g['patch'], 'fps': 25, 'type': 'reel', 'build': B.need_of(g),
@@ -104,7 +116,8 @@ def cut(a, g, st_queue):
           'source': B.need_of(g), 'route': 'played', 'start': frames[0], 'rzx': None,
           'replay': replay, 'played_when': st_queue.get('when'),
           'options_on': B.options_of(g['enhanced']) if B.need_of(g) == 'enhanced' else [],
-          'fixed_check': {'check': 'played by the owner', 'pictures': len(pics), 'stretch': [frames[0], frames[-1]]},
+          'fixed_check': {'check': 'played by the owner', 'pictures': len(pics), 'stretch': [frames[0], frames[-1]],
+                          'seconds_back': back, 'last_five_refused': first_why},
           'tries': [{'route': 'played', 'ok': True}]}
     # the video: the loading screen (or title picture), then the stretch, each picture twice (50 a second)
     st['mp4'] = B.make_mp4(dict(g), st, a)
@@ -117,7 +130,10 @@ def cut(a, g, st_queue):
         with open(staged) as f:
             rows = json.load(f).get('videos', [])
     row = B.video_row(g, st)
-    row.update(route='played by the owner', how='the owner played our build; the last 5 seconds before he stopped',
+    row.update(route='played by the owner',
+               how='the owner played our build; the last 5 seconds before he stopped' if not back else
+               'the owner played our build; 5 seconds from %d s before he stopped (after that %s)' % (back, first_why),
+               check_note=first_why if first_why and not back else None,
                replay=os.path.relpath(os.path.dirname(replay), os.path.dirname(a.videos)) if replay else None)
     rows = [r for r in rows if r['file'] != row['file']] + [row]
     with open(staged + '.part', 'w') as f:
@@ -140,10 +156,14 @@ def main(argv=None):
                 print(cut(a, g, st['played'][g['name']]), flush=True)
             except Exception as e:                  # offered again the next time the queue runs
                 print('%s: not kept: %s' % (g['title'], e), flush=True)
-                st = Q.load_state(a)
-                st['played'].pop(g['name'], None)
-                st.setdefault('again', {})[g['name']] = str(e)
-                Q.save_state(a, st)
+                redo, again = Q.redo_path(a), {}
+                if os.path.isfile(redo):
+                    with open(redo) as f:
+                        again = json.load(f).get('redo', {})
+                again[g['name']] = 'the take could not be used: %s' % e
+                with open(redo + '.part', 'w') as f:
+                    json.dump({'redo': again}, f, indent=1)
+                os.replace(redo + '.part', redo)
     return 0
 
 
