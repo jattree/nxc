@@ -27,8 +27,8 @@
    },
    "packed": {
     "length": 262656,
-    "crc32": "271237f4",
-    "md5": "5bb0cd8a3ab7f467c7f6e8d70f9af209"
+    "crc32": "4762ea54",
+    "md5": "e5cc0944b58128c5a829bef8f831fa0e"
    }
   },
   "Red": {
@@ -39,8 +39,8 @@
    },
    "packed": {
     "length": 262656,
-    "crc32": "6a993a1e",
-    "md5": "08652fc25719e0c6cdf71fdc6fe0fbee"
+    "crc32": "817a9997",
+    "md5": "fd9344fccd992b209b1d79d17c7c68b6"
    }
   },
   "Smooth": {
@@ -51,8 +51,8 @@
    },
    "packed": {
     "length": 262656,
-    "crc32": "738a91bd",
-    "md5": "1b749f9914831ae3e7764a7fa5971bf1"
+    "crc32": "9966fb6a",
+    "md5": "1676f89d7ca81a9ab9f3594f30076ee3"
    }
   },
   "Red and Smooth": {
@@ -63,8 +63,8 @@
    },
    "packed": {
     "length": 262656,
-    "crc32": "f525a22b",
-    "md5": "8e18d2c40fed270258206e8ca9969974"
+    "crc32": "be8c77ac",
+    "md5": "d99ff43fabb2386363e334fab6388ec8"
    }
   },
   "Lives": {
@@ -75,8 +75,8 @@
    },
    "packed": {
     "length": 262656,
-    "crc32": "54b3af5f",
-    "md5": "f2ae041d7e902200ea0bdbf339977609"
+    "crc32": "34c372ff",
+    "md5": "07c59684d442f6eefa008914c6c428a2"
    }
   },
   "Red and Lives": {
@@ -87,8 +87,8 @@
    },
    "packed": {
     "length": 262656,
-    "crc32": "1938a2b5",
-    "md5": "5600b80e3e8414e6fed672b30cda5df0"
+    "crc32": "f2db013c",
+    "md5": "b6c27221858d5cebe5c727c95ff19283"
    }
   }
  },
@@ -111,8 +111,8 @@
     },
     "packed": {
      "length": 262656,
-     "crc32": "794bed3f",
-     "md5": "f087e5458b992113553350e208cf8145"
+     "crc32": "71066070",
+     "md5": "b04e6699e8f1abec5e2e14d702e7cf1c"
     }
    },
    "Red": {
@@ -123,8 +123,8 @@
     },
     "packed": {
      "length": 262656,
-     "crc32": "ad5b25e1",
-     "md5": "61a0201b32d42127506ede03379737d5"
+     "crc32": "2d98e6f4",
+     "md5": "305887bcd07744fb6d7979161b934924"
     }
    },
    "Smooth": {
@@ -135,8 +135,8 @@
     },
     "packed": {
      "length": 262656,
-     "crc32": "c8f6ee33",
-     "md5": "5ed409f38a910ec6370d70d3e35b3b7e"
+     "crc32": "77933067",
+     "md5": "2936937f00e18d558fcb22ee2f202f4c"
     }
    },
    "Red and Smooth": {
@@ -147,8 +147,8 @@
     },
     "packed": {
      "length": 262656,
-     "crc32": "9a94ae8e",
-     "md5": "14b2647a5d1faf09e0707d82a71935f4"
+     "crc32": "d40053d0",
+     "md5": "fe4bfccdac78a4b3be6df5e5368cc23b"
     }
    },
    "Lives": {
@@ -159,8 +159,8 @@
     },
     "packed": {
      "length": 262656,
-     "crc32": "b0ee119a",
-     "md5": "4866d4e651335325bf5cfdb6c25a6849"
+     "crc32": "b8a39cd5",
+     "md5": "4a0b535e132cc6bad3953a59bd175406"
     }
    },
    "Red and Lives": {
@@ -171,8 +171,73 @@
     },
     "packed": {
      "length": 262656,
-     "crc32": "64fed944",
-     "md5": "598c7e5c832a9d09753fb49a6cbead13"
+     "crc32": "e43d1a51",
+     "md5": "97b72e72bd5dc46d76aba336ad1ec3fb"
+    }
+   }
+  }
+ },
+ "set3": {
+  "file": "vector_pack_set3.nxc",
+  "menu_keys": "as above, but 3 the colours line is Enhanced, a SET3 adding banks 40 to 45",
+  "patch_md5": "4c292e52cc476a4043fb9f20bcaae7a9",
+  "stream": 0,
+  "added": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "PKS1": "0528a10f241e8b69c06c29bced4f4123e860232a37d2429d9e59e4b42cb8e8d285479d0af22d68c51a4d7a6c3bb8",
+  "expected": {
+   "nothing": {
+    "bare": {
+     "length": 655872,
+     "crc32": "7dc42507",
+     "md5": "42ca87fad71d87464a0550a2becd03be"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "4762ea54",
+     "md5": "e5cc0944b58128c5a829bef8f831fa0e"
+    }
+   },
+   "Enhanced": {
+    "bare": {
+     "length": 754176,
+     "crc32": "5c5d100f",
+     "md5": "f3a642b5d24f6a05a17c33404132148d"
+    },
+    "packed": {
+     "length": 360960,
+     "crc32": "b7202faa",
+     "md5": "b8269c744a049a2c1498ac214fc2bc5a"
+    }
+   },
+   "Enhanced and Smooth": {
+    "bare": {
+     "length": 754176,
+     "crc32": "d482ecbe",
+     "md5": "7cd4a0126162b8a0e1a1bd44f69ec3d4"
+    },
+    "packed": {
+     "length": 360960,
+     "crc32": "b2343e8f",
+     "md5": "e7260ff37126ba58e38306b722209f9c"
+    }
+   },
+   "Enhanced and Lives": {
+    "bare": {
+     "length": 754176,
+     "crc32": "8fd69cdb",
+     "md5": "c19493d75143ab3ca285a245ee7dc340"
+    },
+    "packed": {
+     "length": 360960,
+     "crc32": "253a2890",
+     "md5": "caa956af8ea7b1a6481f86ba9c36aa25"
     }
    }
   }

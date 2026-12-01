@@ -6,6 +6,54 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.04: `PKS1` for a `SET3`, and the stub applies a chosen `SET3`'s chunks on the banks it adds
+
+- **What:** four changes, so that a chosen `SET3` (usually Enhanced colours) is packed too.
+  - **`PKS1` for a `SET3`.** `tools/nxc.py pak` now also writes a `PKS1` block for each `SET3` with a chunk on a bank it
+    adds. Its entries are those banks only, never a bank of the base. The bank without the chunk is 16,384 zeros, whose
+    term is 0, so an entry's term is the term of the bank as built with the set. The block's form is unchanged.
+    Spec: "PKS1".
+  - **The stub's order.** For each bank the stub now decodes the chunk, if any, into its three pages first, and then
+    the bank's own stream, the zeros and the chunk's bytes. Until now it decoded the chunk last.
+  - **A bank a chosen `SET3` adds** is packed when the stub can apply its chunk, on the same terms as a `SET2`'s chunk:
+    the only chunk on the bank, an entry in the `SET3`'s `PKS1`, no trainer the menu offers on the bank, and two banks
+    S1 and S2. The bank has no stream of its own (list offset 0xFFFF), only its chunk's. It goes into the CRC by its
+    `PKS1` term, as it has no `PAK1` entry. A bank a `SET3` adds with no chunk (zeros), and a `SET3`'s chunk on a bank
+    of the base, are still written whole. Spec: "A packed .nex".
+  - **A bank may hold its own chunk's stream.** A bank of P with no stream of its own whose chunk's stream no region
+    opened has room for, and which is at most 16,384 bytes, is opened as a region itself and holds that stream. The stub
+    decodes the chunk before the bank, so the stream is read before the bank is written over. The bank is kept in the
+    file, so the file is no smaller, but the dot command copies the stream instead of decoding the bank. Spec: "A packed
+    .nex", "Where the streams go".
+  - **Effect,** with the `SET3` chosen: of the 620 banks the 35 published `SET3` options add, 391 are now the stub's, 47
+    of them holding their own chunk's stream. Knight Lore Enhanced goes from 662,784 bytes (bare) to 187,648 packed.
+    3D Stock Car Championship with Backgrounds goes from 1,318,144 to 1,268,992, with 23 of its 73 added banks by the
+    stub; its other 50 have chunk streams of 16,401 to 16,593 bytes, more than a region holds, and are still written
+    whole. Chase H.Q.'s builds leave no two banks for a chunk's pages. In JNext, ENTER to the game, first start and
+    started again: Dynamite Dan Enhanced 11.1 s and 2.4 s before, 5.4 s and 2.2 s now; Stock Car with Backgrounds
+    35.5 s and 16.1 s before, 33.8 s and 16.7 s now (`.nexload` and the stub take 0.9 s more each start, for the stub's
+    23 more banks).
+- **Reader needs:** no `OPT1` level and no flag. Patches with the new block build the same files, byte for byte, as before.
+  A reader that writes packed `.nex` files packs a chosen `SET3`'s banks and lays the streams out this way to write the
+  same bytes.
+  - Older readers ignore the new block. The 26.12.03 and 26.12.04 dot commands read `PKS1` only for a chosen set that is
+    not the `SET3` (`pk_sets` skips the `SET3`'s slot), so they never decrypt it.
+  - `tools/nxc.py` of those dates reads it for a chosen `SET3` (`pks_of`). It finds the form it accepts (1 + 9n bytes,
+    banks below 112, each once), and `pak_chunks` then ignores it for a `SET3`.
+  - OverSpec's reader does not know `PKS1` and skips it.
+  - Checked on the harness: the 26.12.03 and 26.12.04 loaders, given the new made-up `SET3` patch and Dynamite Dan with
+    the `SET3` chosen, write what their own `nxc.py` writes, the same file as without the new block.
+  - A packed `.nex` laid out the old way is still valid, and the new stub reads it.
+- **Stubs:** `firmware/pakstub.bin` changed (806 bytes, was 676). The chunk is decoded before the bank. A byte of the
+  bitmap with all bits set copies eight bytes at once. A bank with no stream of its own gets its chunk's bytes and the
+  zeros between them in one pass, not zeros first. Its parameters, its list and its hand-off are unchanged. A packed
+  `.nex` written before carries its own stub and starts as it did.
+- **Vectors:** `vectors_pack.json`. Every packed digest changed (the stub). New: `set3`, with `vector_pack_set3.nxc`,
+  the made-up game with Enhanced, a `SET3` adding banks 40 to 45, in place of Red. It has the `SET3`'s `PKS1` in plain
+  and four choices; bank 45 holds its own chunk's stream. `vector_pack.nxc` and `vector_pack_m0.nxc` are unchanged.
+- **Patches:** the 34 published patches with a `SET3`, run through `nxc.py pak` again so each has its `SET3`'s `PKS1`.
+  Every build is byte for byte as before (168 builds checked), and so is every `.nfo`.
+
 ## 26.12.04: spare banks keep streams, and a stream goes in the first region with room
 
 - **What:** two changes to where a packed `.nex` puts the streams.

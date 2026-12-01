@@ -12,7 +12,10 @@ Needs Pillow. The output is kept in the repository, so that building the launche
   for a set that needs more memory, a note for a language set, a star for trainers), and an ellipsis for a title cut
   short. Each is a byte a column, bit 0 the top row, as install_art.py's font is.
 
-- copied from install_art.asm: the font, the .nxc title and the logo (with where GAMES goes under it).
+- copied from install_art.asm: the font, the .nxc title and the logo (with where GAMES goes under it);
+- the ident's logo, twice as wide as the header's and drawn at that size, one picture pixel a screen pixel, its
+  FOGJAW's letters two pixels apart (install_art.py's logo_ident, checked there), packed as runs of a colour a
+  column at a time; and where GAMES's five letters go under it, in the font, each under the picture's own.
 
 Every pixel is one colour or black: no anti-aliased edge (see install_art.py).
 """
@@ -87,6 +90,10 @@ def make():
         lines += ['', 'img_d%d:  dw %d : db %d' % (d, w, h), ia.db(data)]
     for name, rows in ICONS.items():
         lines += ['', '%s:' % name, ia.db(icon_bytes(rows), 8)]
+    w, h, runs, xs, y = ia.logo_ident()
+    lines += ['', '%-15s equ %d' % ('IDENT_LOGO_W', w), '%-15s equ %d' % ('IDENT_LOGO_H', h),
+              '%-15s equ %d' % ('IDENT_GAMES_Y', y), '', 'ident_games_x:', ia.db(bytes(xs)),
+              '', 'img_logo_ident:', ia.db(runs)]
     lines += ['', '; copied from install_art.asm'] + copied()
     return '\n'.join(lines).rstrip('\n') + '\n', ds
 

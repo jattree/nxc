@@ -1974,9 +1974,10 @@ def parse_pak(d):
     return out
 
 def pks_blocks(st, bl):
-    """The PKS1 blocks (spec, "PKS1"): for each SET2 block with a chunk on a BNK1 bank, its stream index, then, encrypted,
-    a count and for each such chunk its bank, the term of the bytes it changes (the bank's term with the chunk applied
-    XOR without), and the CRC-32 of its stream decrypted."""
+    """The PKS1 blocks (spec, "PKS1"): for each SET2 block with a chunk on a BNK1 bank, and (since 26.12.04) each SET3 block
+    with a chunk on a bank it adds, in file order, its stream index, then, encrypted, a count and for each such chunk its
+    bank, the term of the bytes it changes (the bank's term with the chunk applied XOR without, a SET3's bank being zeros
+    without), and the CRC-32 of its stream decrypted."""
     whole = {}
     for tag, d in bl:
         if tag != b'BNK1': continue
@@ -1984,18 +1985,19 @@ def pks_blocks(st, bl):
         whole[b] = (unzx0(st.block(b'BNK1', b)(d[3:]), n) if n else b'').ljust(BANK, b'\0')
     out = []
     for tag, d in bl:
-        if tag != SET_TAG: continue
-        e = parse_set(d); streams = {}; entries = {}
+        if tag not in (SET_TAG, BIG_TAG): continue
+        e = parse_set(d, tag == BIG_TAG); streams = {}; entries = {}
+        base = {b: bytes(BANK) for b in e['added']} if e['big'] else whole
         for b, chunk in read_set(st, e, streams)[1]:
-            if b not in whole: continue
-            new = bytearray(whole[b])
+            if b not in base: continue
+            new = bytearray(base[b])
             for place, o in enumerate(chunk_offsets(chunk), BITMAP): new[o] = chunk[place]
-            entries[b] = (crc_term(whole[b]) ^ crc_term(bytes(new)), zlib.crc32(streams[b]))
+            entries[b] = (crc_term(base[b]) ^ crc_term(bytes(new)), zlib.crc32(streams[b]))
         if entries: out.append(bytes((e['stream'],)) + st.block(PKS_TAG, e['stream'])(pak_bytes(entries)))
     return out
 
 def pks_of(f, st, wanted):
-    """{SET2 stream index: {bank: (term, stream CRC)}} for the stream indices wanted, from the first PKS1 block for each,
+    """{set's stream index: {bank: (term, stream CRC)}} for the stream indices wanted, from the first PKS1 block for each,
     as the dot command reads them: one of another length than 1 + 9n, n at most 112, is taken as none; a bank of 112 or
     above, or given twice, is damage."""
     out = {}
@@ -2023,23 +2025,27 @@ def pak_spare(header, m0):
     top = max(b for b in range(112) if header[18 + b])
     return sorted((b for b in holes[2:] if b < top), reverse=True)
 
-def pak_layout(packable, lengths, tail_end, spare=()):
+def pak_layout(packable, lengths, tail_end, spare=(), selfish=()):
     """Where each packed bank's stream lies: ({bank: (region, offset)}, [banks that must be written whole]). The streams
     are placed from the highest bank down, each whole and right-aligned in what is left of the first region opened that
     has the room (since 26.12.04; before, only the last one opened). The regions are opened in this order, as they are
-    needed: M0's second page (region None, room up to tail_end), the spare banks (pak_spare, which no stream is decoded
+    needed: M0's second page (region None, room up to tail_end, open from the start), the spare banks (pak_spare, which no stream is decoded
     into, so any bank's stream may be there), then the packable banks from the top, 16K each, which must be above the
     stream's own bank: when the next would be that bank or below, the bank is written whole, and that region is not
-    opened."""
+    opened. But a bank of selfish, one with no BNK1 stream (since 26.12.04), whose stream (its chunk's) no region opened
+    has the room for, and that is at most 16K, is opened as a region itself and holds it: the stub decodes a bank's chunk
+    before the bank. That region is not opened again in its turn."""
     order = sorted(packable, reverse=True)
     seq = [None] + list(spare) + order
-    room = {}; opened = []; nxt = 0; placed = {}; raw = []
+    room = {None: tail_end}; opened = [None]; nxt = 1; placed = {}; raw = []; own = set()   # M0's page open from the start
     for b in order:
         n = lengths[b]
         if not n: continue
         r = next((r for r in opened if room[r] >= n), 'none')
+        if r == 'none' and b in selfish and n <= BANK:
+            r = b; own.add(b); opened.append(b); room[b] = BANK
         while r == 'none':
-            while nxt < len(seq) and seq[nxt] in raw: nxt += 1
+            while nxt < len(seq) and (seq[nxt] in raw or seq[nxt] in own): nxt += 1
             if nxt == len(seq) or (seq[nxt] is not None and seq[nxt] not in spare and seq[nxt] <= b):
                 raw.append(b); break
             r = seq[nxt]; nxt += 1
@@ -2079,15 +2085,16 @@ def pak_trainer_banks(f, ram_top):
     return {b for b, _, _ in chosen_pokes(f, list(range(1, shown + 1)))}
 
 def pak_chunks(f, st, info, header, m0, ram_top, pokes):
-    """({bank: its chunk's stream} for each BNK1 bank the stub can apply a chosen set's chunk to, the two banks its pages
-    for a chunk are in): one chunk on the bank, of a set that is not a SET3 and has a PKS1 entry for it, not a bank a
-    trainer changes (pokes), and two banks from 8 up that the build does not list, besides M0, on this Next."""
+    """({bank: its chunk's stream} for each bank the stub can apply a chosen set's chunk to, the two banks its pages for a
+    chunk are in): one chunk on the bank, with a PKS1 entry for it, of a set that is not a SET3 on a BNK1 bank, or (since
+    26.12.04) of the SET3 on a bank it adds; not a bank a trainer changes (pokes); and two banks from 8 up that the build
+    does not list, besides M0, on this Next."""
     pks = pks_of(f, st, {e['stream'] for e in info['sets']})
     count = {}
     for e in info['sets']:
         for b in e['streams']: count[b] = count.get(b, 0) + 1
-    out = {b: s for e in info['sets'] if not e.get('big') for b, s in e['streams'].items()
-           if count[b] == 1 and b in pks.get(e['stream'], {}) and b not in pokes and b in info['streams']}
+    out = {b: s for e in info['sets'] for b, s in e['streams'].items()
+           if count[b] == 1 and b in pks.get(e['stream'], {}) and b not in pokes and (b in e['added'] if e.get('big') else b in info['streams'])}
     top = NEXT_2MB if ram_top is None else ram_top
     scratch = [b for b in range(8, top + 1) if not header[18 + b] and b != m0][:2]
     return (out, scratch) if out and len(scratch) == 2 else ({}, [])
@@ -2096,7 +2103,9 @@ def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), 
     """The packed .nex (spec, "A packed .nex") for these choices, or None when the build is not packed and the bare .nex
     is the one. The bare .nex with each BNK1 bank no trainer the menu offers changes (pak_trainer_banks) left out, and no
     chosen set either unless it is one the stub applies (pak_chunks), its stream lying instead, decrypted, in a bank
-    above it or in M0 (pak_m0), followed by its chunk's stream, whose stub decodes them before it starts the build."""
+    above it or in M0 (pak_m0), followed by its chunk's stream, whose stub decodes them before it starts the build. So
+    too each bank a chosen SET3 adds whose chunk the stub applies, with no stream of its own; such a bank, or a BNK1 bank
+    with no stream, may hold its chunk's stream itself (pak_layout)."""
     info = {}
     full = apply(f, game=game, colours=colours, chosen=chosen, language=language, toggles=toggles, ram_top=ram_top, info=info)
     if bare is not None and bare != full: raise Wrong('not the bare .nex for these choices')
@@ -2107,14 +2116,14 @@ def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), 
     streams = info['streams']
     pokes = pak_trainer_banks(f, ram_top)
     chunks, scratch = pak_chunks(f, info['opened'][0], info, header, m0, ram_top, pokes)
-    packable = sorted(b for b in streams if (b not in info['touched'] or b in chunks) and b not in pokes and b != header[139])   # the entry bank whole
+    packable = sorted(b for b in set(streams) | set(chunks) if (b not in info['touched'] or b in chunks) and b not in pokes and b != header[139])   # the entry bank whole
     lo = ((sp - STUB_SHADOW) & 0xFFFF) - 0xC000; shadow = lo >= 0
     hi = lo + STUB_SHADOW
     tail_end = BANK - PAK_TAIL
     if shadow and lo >= PAK_TAIL: tail_end = min(tail_end, lo - PAK_TAIL)
-    pieces = {b: streams[b] + chunks.get(b, b'') for b in packable}
+    pieces = {b: streams.get(b, b'') + chunks.get(b, b'') for b in packable}
     spare = pak_spare(header, m0)
-    placed, raw = pak_layout(packable, {b: len(pieces[b]) for b in packable}, tail_end, spare)
+    placed, raw = pak_layout(packable, {b: len(pieces[b]) for b in packable}, tail_end, spare, {b for b in packable if not streams.get(b)})
     packed = [b for b in packable if b not in raw]
     if not any(b in chunks for b in packed): scratch = []
     regions = {reg for reg, _ in placed.values() if reg is not None}
@@ -2124,7 +2133,7 @@ def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), 
     listing = bytearray((len(packed),))
     for b in packed:
         if b in placed:
-            reg, at = placed[b]; n = len(streams[b])
+            reg, at = placed[b]; n = len(streams.get(b, b''))
             listing += struct.pack('<BBHH', b, 2 * m0 + 1 if reg is None else 2 * reg, at if n else 0xFFFF, at + n if b in chunks else 0xFFFF)
         else:
             listing += struct.pack('<BBHH', b, 0, 0xFFFF, 0xFFFF)

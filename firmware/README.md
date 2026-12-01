@@ -263,8 +263,11 @@ info page says who made what. Every glyph is one solid colour on black: no anti-
 scaling the Next's picture smeared both (the owner's KS3 over HDMI, 2026-11-30: the credits, then in Rubik with grey
 edges, and the grey labels). So the headings are one bit a pixel with a pixel more between their letters than the font
 has, the labels, the descriptions and the key help are ivory (its I lime), the dots from a step to its result dim lime, and the logo
-is in its own three colours, each pixel the one that covers most of it, with its GAMES line written under it in
-the font, as the picture's own was 3 pixels tall and a row of dots on the KS3's TV. They are drawn from `install_art.asm`, which
+is in its own three colours, each pixel the one that covers most of it, drawn at the size it is shown (52 wide in the
+headers, one picture pixel a screen pixel), with FOGJAW reduced a letter at a time and its letters a pixel apart, each
+keeping its holes, so that it reads as the owner's name and not FDGJMW (his KS3, 2026-12-01; `install_art.py` checks
+it, as `tests/test_logo_art.py` does), and its GAMES line written under it in the font, as the picture's own was 3
+pixels tall and a row of dots on the KS3's TV. They are drawn from `install_art.asm`, which
 `../tools/install_art.py` makes from `../assets/fogjaw/` (it needs Pillow); `tests/test_install_nex.py` reads Layer 2
 back at its own resolution after the menu, on the info page and after a job and finds no other colour.
 
@@ -334,7 +337,9 @@ The clips take one more page, the media page, the first time one plays.
 **The show** (`launch_card.asm`; the rules in `../tools/nxc_launcher.py`, from "the panel's motion and cards"), for the
 owner's video. One thing moves at a time, in the foreground; the interrupt only counts frames.
 
-- The Fogjaw ident on start: the logo twice its size with GAMES under it, loading stripes in a ring round it for a
+- The Fogjaw ident on start: the logo 104 wide, drawn at that size (one picture pixel a screen pixel, packed as runs
+  of a colour a column at a time, 683 bytes), with GAMES under it in the font, each letter under the picture's own;
+  loading stripes in a ring round it for a
   moment (red and cyan, then blue and yellow), 2 s in all; it runs while GAMES.TXT is read and alongside a first scan
   (whose "Looking at the games..." comes under it), and a cached open waits for its end. Any key skips it, and is not
   taken by the list. `.nxc info` and `.nxc check` have none.
@@ -383,7 +388,11 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
   The joystick's buttons are latched each by itself as it goes down, so one held all along (stuck, or held from
   before) is never a press, stops none of the others, and does not come again when another is let go; a port that
   reads as no joystick (two opposite directions both down, as $FF has) is none. While a key or button that does not
-  repeat is held, the picture and the clips go on.
+  repeat is held, the picture and the clips go on. Interrupts are off only for a few instructions at a time (key_get
+  taking the latch, the interrupt itself); a frame's interrupt that comes then is held by the Next's IM2 mode until
+  they are on again (zxnext.vhd's im2 peripheral; OverSpec does the same), so no frame's keys go unread. The harness
+  holds it too; until 2026-12-01 it lost it, and a one-frame tap whose frame came in key_get's few instructions was
+  missed there, never on a Next.
 - For a TV's overscan, the keys' last line ends at row 240 (it was 252: the list's rows are 10 apart, not 11, and
   the lines under the frame 9), and text under the frame ends by column 310 (19 columns, not 20); nothing is drawn
   right of 310 or below 240 but the picture and its frame.
@@ -628,7 +637,7 @@ harness (`test_nexclash_cache.py`'s `test_the_launcher_rescued`, `test_nxc_forma
 ## The build cache
 
 Since 26.12.03 the last `.nex` built for each patch, packed or bare, is kept, so that the next start with the same
-choices loads it at once. The cache's part (`cache_go`, "the build cache" in `nexclash.asm`) is read at ENTER into the menu's page, over
+choices loads it at once. The cache's part (`c_look`, "the build cache" in `nexclash.asm`) is read at ENTER into the menu's page, over
 the menu's own code, which is done with by then, and runs there as the big part does. Since 26.12.04 it runs once the
 keyed check over the whole patch has passed, with the header decoded, a chosen `SET3` prepared and the POKEs read, and
 before the walk over the patch's blocks and the build's other checks (the sites, memory, the screen, the sets' CRCs),
@@ -693,9 +702,9 @@ two patches taking turns at `/tmp`; the cap; SPACE; a card without `/nxc`.
 Since 26.12.03, ENTER with the clash fix on writes the packed `.nex` when the build can be packed (spec, "A packed
 `.nex`"; `tools/nxc.py PATCH GAME --bare --packed` writes the same): each `BNK1` bank that no trainer the menu offers
 changes, chosen or not, and that is not the entry bank, is left out of the file, and its stream, decrypted, lies in a bank above it, in a spare bank the
-build does not list (since 26.12.04), or in M0, the bank after the most the game needs, whose stub (`pakstub.asm`, 676 bytes) decodes them at 28 MHz as the game starts and then
+build does not list (since 26.12.04), or in M0, the bank after the most the game needs, whose stub (`pakstub.asm`, 806 bytes) decodes them at 28 MHz as the game starts and then
 starts it as `.nexload` would. A bank a chosen set, language or toggle changes is left out too when its chunk is the only
-one there, of a set that is not the `SET3`, and the patch's `PKS1` for that set gives it: the chunk's stream, decrypted,
+one there, of a set that is not the `SET3` (or, since 26.12.04, of the `SET3` on a bank it adds), and the patch's `PKS1` for that set gives it: the chunk's stream, decrypted,
 follows the bank's, and the stub decodes it into the two lowest banks from 8 up the build does not list (besides M0) and
 writes its bytes where its bitmap says (`pk_head`, `pk_sets`; in the stub, `chunk`). Any other bank a set changes is
 written whole as before. The file is still written in `.nex` order, and the build's CRC is still the bare `.nex`'s,
@@ -711,6 +720,35 @@ below its highest that it does not list but M0 and the two lowest others, are re
 each decoded by the command (3.3 s of its 13.5 s on the harness, the decode and their CRC): now none, and its packed
 `.nex` is 843K, not 958K. Hysteria's is 319K, not 335K.
 
+Also since 26.12.04 a chosen `SET3`'s chunks on the banks it adds are the stub's to apply, by the `SET3`'s own `PKS1`
+(`nxc.py pak` writes it; all 34 published patches with a `SET3` carry it). Such a bank has no stream of its own, only
+its chunk's (`pk_head` keeps the chunk when the bank is in the `SET3`'s map, `pk_bmap`, copied from the big part's
+`B_MAP` by the cache's part; `pk_cand` takes the bank; `pk_take` puts its term at the end of the `PAK1` table, as `PAK1`
+has none). The stub now decodes a bank's chunk before the bank, so a bank with no stream of its own whose chunk's stream
+no region has room for holds that stream itself (the layout's `.open`; `.below` passes it over later); a bank so kept
+is no smaller in the file, but the command copies its stream rather than decoding and checking the bank. The stub also
+copies eight bytes at once for a byte of the bitmap with all bits set, and a bank with only a chunk gets its bytes and
+the zeros between them in one pass (`chunkz`), not zeros first. A region's 8K buffer is no longer zeroed before its
+streams are copied in, only its gaps (`pk_gap`). Of the 620 banks the 35 `SET3` options add, 391 are now the stub's, 47
+of them holding their own stream. Chase H.Q.'s 128 are not: its builds leave no two banks for a chunk's pages. 3D Stock
+Car Championship's Backgrounds has 23 of its 73 by the stub. The other 50 have chunk streams of 16,401 to 16,593 bytes,
+more than a region holds, so the command still makes them. Knight Lore Enhanced is 187,648 bytes packed, from 662,784.
+Room it took: the packed part 112 bytes (3,489, 7,884 of its page with its tables), the cache's part 11 (2,419 to 2,430
+of 2,519), the stub 130 (806 bytes); nothing before the menu, in the overlay, the menu or the tape parts.
+
+| JNext, ENTER to the game | 26.12.04 before this | now |
+|---|---|---|
+| Dynamite Dan Enhanced, first start | 11.1 s (531,712 bytes, not packed) | 5.4 s (171,264 packed) |
+| Dynamite Dan Enhanced, started again | 2.4 s | 2.2 s |
+| 3D Stock Car Championship, Backgrounds, first start | 35.5 s | 33.8 s |
+| 3D Stock Car Championship, Backgrounds, started again | 16.1 s | 16.7 s |
+
+Stock Car's first start, now: the menu's part to the build 2.7 s, writing the `.nex` 25.1 s (27.9 s before), `.nexload`
+and the stub 5.7 s (4.9 s before, for the stub's 23 more banks; on the harness the stub takes 1.0 s, 1.6 s before its two
+faster loops). Started again it loads the kept build, so it pays the stub and not the writing: 0.6 s more than before. On
+the harness the build's own work after ENTER is 14.1 s, from 16.0 s: the CRC 5.0 s, the key stream 4.6 s, copying 0.9 s,
+and decoding, zeroing and applying chunks, now mostly for the 50 banks the command still makes, 2.8 s (4.4 s before).
+
 The packed part (`pak_start`, 3,014 bytes, 7,646 of its page with its tables) is read at ENTER by the cache's part into
 an 8K page `work_begin` takes beyond the build's own when there is one, and runs from it at 0x6000 (`pak_call`), as the
 big part does from the menu's; with no page to spare, a 1MB Next for a game that needs bank 47, SPACE, the fix off, or a
@@ -720,8 +758,8 @@ after the entry bank (11), written in its own place in `.nex` order (`pk_m0pick`
 file handle on. Three (Atom Ant, Into the Eagle's Nest, Silkworm) have only their entry bank to leave out. Renegade
 III's only bank to leave out, 12, is a trainer's, and a trainer's bank is written whole. Room it took: the overlay 9
 bytes for `pak_call` and 34 for its hooks, with `check_result` and `scr_first` moved into the big part to make room;
-tape parts 1 and 3 find their pages from `page_goal`; the page list one longer. Each bank made now also changes the
-border, as a tape's loading stripes do, so a long build looks like loading. Room after it all: 94 bytes up to the menu,
+tape parts 1 and 3 find their pages from `page_goal`; the page list one longer. Each bank made now also changed the
+border, as a tape's loading stripes do, so a long build looked like loading (until the patching look, below). Room after it all: 94 bytes up to the menu,
 71 in the overlay, 34 in tape part 3's slot, 1,403 for the menu's description, 13 in the menu code the cache's part
 is read over.
 
@@ -750,6 +788,71 @@ Hysteria's 1,678,592-byte build is 335,104 bytes packed, 400,640 with Enhanced, 
 bytes of streams, the stub applies (761,088 when those banks were written whole). In the same JNext run as the 16.4 s,
 plain Hysteria took 13.6 s: the 2.8 s between them is about 0.6 s reading the chunks' heads and `PKS1` before the file,
 1.3 s writing their streams, and 1.2 s more for `.nexload` and the stub. On the harness the build's own CPU work after ENTER is 4.4 s with `PAK1`, 16.8 s without, 15.7 s on main.
+
+## The patching look
+
+Since 26.12.04, while a build runs, the game's loading screen (or the menu, without one) stays in the middle, the border
+around it is black, and hardware sprites lie over the border, as the owner's mock-ups have it (`Loader patching look`,
+`pac3.py`'s numbers). A ring runs from (16,16) to (304,240) in the sprites' 320x256, 1,024 long, clockwise from its top
+left. On it are 64 dots, one every 16, 3x3 and red, orange, yellow, green, cyan, blue and magenta in turn, the last back
+at the start, 7x7 and cream. Fogjaw, the studio's mascot, 32x16 in two sprites, lime with cream teeth, goes round it
+eating them: his jaw open (as the logo), half shut and shut, the lower jaw coming up over the teeth and the fog trail
+as it is, open, half, shut, half as he goes, so that every dot gets a bite; as drawn along the top, turned clockwise
+down the right, mirrored along the bottom, turned the other way up the left, by the sprites' rotate and mirror flags.
+Behind him `PaTcHiNg`, then `pAtChInG`, in the menu's font (ROM 3's, from the menu's page), lime and cream in turn,
+rippling, each letter turning the corners with him. The border's colour no longer changes with each bank.
+
+**His place is the build's progress**: the length of the file written so far against the length it will have, OUT1's,
+less 16K for each bank a packed `.nex` leaves out (the packed part's count, `pk_count`), or the plain `.nex`'s or the
+`.z80`'s with the clash fix off; and at each other call to NextZXOS (a 4K read, a seek) half again of the way to where
+the next write will put him, so that he moves on in small steps and never goes back. The last dot is eaten when the file
+is closed (`close_out`), and then the game starts. The same goes for the packed and the bare `.nex`, the `.nex` that
+carries its menu, and the clash fix off (`original_with_trainers`, `tape_fix_off`, `plain_fix_off`); a start from the
+build cache, which writes no file, goes round once at its end, 32 at a time about 1.3 ms apart (about 0.1 s; until 2026-12-01, 16 at a time 4 ms apart, 0.3 s). The `.z80` copied
+as it is with the fix off and no trainer, which takes no pages, has none.
+
+**Where it lives.** In a part of its own (`lk_*`, "the patching look" in `nexclash.asm`), read at the build's start
+(`big_look`, from `work_begin`) into an 8K page taken after all the build's own, the last, and run from it at 0x6000
+as the packed part is. With no page to spare it is not shown, and the build is the same. `after_os`, which every call
+to NextZXOS passes through, calls it (`look_end`) while the build's pages are in; `finish` calls it at the end, on a
+refusal and on the hand-off alike, and there it hides all 128 sprites, puts NextReg $15 back and gives its page back. It
+changes only NextReg $15 (sprites on, over the border, bit 5 clear so that no clip window applies there, sprite 127 on
+top), the border (black), the sprites' attributes and their patterns; not the palette (the default sprite palette's
+index is its colour, RRRGGGBB, and see-through is what NextReg $4B says, $E3 by default, so magenta is $E7, lime $DC,
+cream $FF), nor the clip window.
+
+**What it costs**, against 26.12.04 before it (`sjasmplus` shows each): the resident part 5 bytes (`after_os`'s jump
+on, `finish`'s call); before the menu 1 (a RET where the overlay starts with `look_end`); the overlay 22 (`look_end`)
+and 7 (`work_begin`'s call of `big_look`), less the 7 of the border's colour; the menu's page 44 (`big_look`); the
+packed part 15 (`pk_count`); the menu `.nex`'s part 17 (when its sets need the look's page, they take it, `lk_quit`, and
+the look stops); the variables 2 (`look_page`, and the page list one longer); and the look's own part, 1,737 bytes of
+the file (1,901 of its page with its variables). To pay for that: one routine for the eleven calls to `IDE_BANK`
+(`ide_bank`; the resident part 1 byte more, 25 less before the menu, 6 in the overlay, 5 in tape part 3, 10 in the
+menu's page, 5 in the menu `.nex`'s part); the output's check (`big_check`) moved into the cache's part, which then
+keeps the build and marks it done (`c_done`: 21 less in the overlay, 37 in the menu's page, 45 more in the cache's
+part); and `all_banks_available` going on into `check_screen` (7 and 1). Room after it all: 29 bytes before the menu
+(13 before), 16 in tape part 3's slot (7), 1,041 for the menu's description (1,037), 45 in the menu code the cache's
+part is read over (100), 419 in the packed part's page (434). The loader is 40,969 bytes, 1,788 more.
+
+**Times,** JNext 1.3.5 on its stock 26.11 card, through the Browser, from ENTER (1.4 s after Hysteria's menu came up,
+2.3 s after Cobra's) to the game's first instruction (`time_jnext.py`), before the look and with it:
+
+| | before | with the look | of which |
+|---|---|---|---|
+| Hysteria 1.1, packed, 102 banks | 11.72 s | 11.86 s | 0.04 s from the menu's end to the file made (the page, the part, the patterns), 0.08 s while it is written (5.86 s, 5.94 s), 0.02 s after |
+| Cobra, a small patch, 14 banks | 3.62 s | 3.68 s | 0.02 s, 0.04 s (1.96 s, 2.00 s) |
+| Cobra again, from the build cache | 1.36 s | 1.44 s | the quick lap, about 0.08 s (`LK_WAIT`; 1.70 s with the 0.3 s lap before 2026-12-01) |
+
+On the Z80 harness at 28 MHz, with no file I/O, the look's CPU time in Hysteria's build is 3.0M T-states (0.11 s), 2.2M
+of them while the file is written, in 189 steps drawn. Seen in JNext and OverSpec (screenshots of the real thing);
+not yet on a Next.
+
+**Tested** on the Z80 harness, which now records ports $303B, $57 and $5B and the NextREGs (`tests/test_patching_look.py`):
+every sprite at every step against a model of the mock-up (the dots passed hidden, Fogjaw's halves, flags and jaw, the
+word behind him), the patterns made, his place never going back and reaching the end only once the file is closed, many
+small steps, the file the same as `nxc.py` makes; packed, bare, with its menu, the clash fix off from a `.z80` with a
+trainer and from a tape with and without one, a start from the cache (a lap in steps of 16), a refusal while it runs,
+no page to spare, and a `.nex` with its menu whose sets take the look's page on a Next with no other. `clean()`, which most tests call, now also wants every sprite hidden and the NextREGs as they were.
 
 ## Speed
 
