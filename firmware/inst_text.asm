@@ -88,7 +88,7 @@ l_files:        db      "Files to install",0
 l_cfg:          db      "browser.cfg",0
 l_room:         db      "Room on the card",0
 l_folder:       db      "Folder ",0
-l_nexclash:     db      "dot/NEXCLASH",0
+l_nexclash:     db      "dot/NXCLOAD",0
 l_hand:         db      "nextzxos/NXCHAND.BAS",0
 l_launcher      equ     k_loader3
 s_launcher      equ     k_loader3
@@ -186,13 +186,14 @@ c_old:          db      "c:/nextzxos/browser.cfg.nxc-old",0
 c_dot:          db      "c:/dot",0
 c_nxc:          db      "c:/nxc",0
 c_tmp:          db      "c:/tmp",0
-c_nexclash:     db      "c:/dot/NEXCLASH",0
+c_nexclash:     db      "c:/dot/NXCLOAD",0
+c_loader_old:   db      "c:/dot/NEXCLASH",0     ; the loader's name until 26.12.03
 c_hand:         db      "c:/nextzxos/NXCHAND.BAS",0
 c_launcher:     db      "c:/dot/NXC",0
 c_readme:       db      "c:/nxc/README.txt",0
 c_nxc_slash:    db      "c:/nxc/",0
 c_root:         db      "C:/",0
-s_nexclash:     db      "dot/NEXCLASH",0
+s_nexclash:     db      "dot/NXCLOAD",0
 s_hand:         db      "nextzxos/NXCHAND.BAS",0
 s_readme:       db      "nxc/README.txt",0
 s_nxc:          db      "nxc",0
@@ -201,13 +202,21 @@ s_nxc_slash:    db      "nxc/",0
 c_record:       db      "c:/nxc/INSTALLED.TXT",0
 c_news:         db      "c:/nxc/NEWS.TXT",0
 c_launch:       db      "c:/nxc/LAUNCH.DAT",0
+c_show_dir:     db      "c:/nxc/_games/SHOW",0
+c_cache:        db      "c:/nxc/_cache",0
+c_cache_slash:  db      "c:/nxc/_cache/",0
+k_cache_name:   db      "_cache",0
+l_cache:        db      "Build cache",0
+l_clips:        db      "Clips",0
+t_clips:        db      "Clips: ",0
 c_drive:        db      "c:/",0
 s_list:         db      "RELEASE.TXT",0
 s_known:        db      "KNOWN.TXT",0
 k_release:      db      "NXC release ",0
 k_installed:    db      "NXC installed ",0
 k_known:        db      "NXC known",0
-k_loader1:      db      "dot/NEXCLASH",0
+k_loader1:      db      "dot/NXCLOAD",0
+k_loader_old:   db      "dot/NEXCLASH",0
 k_loader2:      db      "nextzxos/NXCHAND.BAS",0
 k_loader3:      db      "dot/NXC",0
 k_readme:       db      "nxc/README.txt",0
@@ -216,3 +225,4 @@ k_dot_nxc:      db      ".nxc",0
 k_record_name:  db      "INSTALLED.TXT",0
 k_news_name:    db      "NEWS.TXT",0
 k_launch_name:  db      "LAUNCH.DAT",0
+k_clip:         db      "nxc/_games/show",0

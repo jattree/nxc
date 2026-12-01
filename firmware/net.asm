@@ -20,8 +20,8 @@ NET_TAG_AT      equ $7ffc
 UART_RX         equ $143b                   ; read: a byte; write: the prescaler
 UART_TX         equ $133b                   ; write: a byte; read: bit 0 a byte waits, bit 1 sending is full
 UART_CTL        equ $153b
-ENTRY_SIZE      equ 12                      ; the path's hash, CRC, size
-ENTRIES_MAX     equ 400
+ENTRY_SIZE      equ 8                       ; the path's hash; the file's CRC with its size folded in (XOR)
+ENTRIES_MAX     equ 656                     ; (a multiple of 8: the most the part has room for)
 T_AT            equ 100                     ; frames to wait: for an AT command,
 T_CONNECT       equ 1000                    ; a connection,
 T_PROMPT        equ 250                     ; CIPSEND's >,
@@ -264,7 +264,8 @@ hex_value:
         sub     'a' - 10
         ret
 
-; LINE: "crc32hex size path". e_hash the path's hash (lower case), e_crc and e_size; Z if it is such a line.
+; LINE: "crc32hex size path". e_hash the path's hash (lower case), e_crc the CRC XOR the size (so either changing
+; changes it), e_size; Z if it is such a line.
 parse_entry:
         ld      hl,LINE
         ld      b,4                         ; the CRC: 8 hex digits, the first two the highest byte
@@ -315,6 +316,15 @@ parse_entry:
         or      a
         jr      z,.no
         call    hash_text
+        ld      hl,e_size
+        ld      de,e_crc
+        ld      b,4
+.fold:  ld      a,(de)
+        xor     (hl)
+        ld      (de),a
+        inc     hl
+        inc     de
+        djnz    .fold
         xor     a
         ret
 .no:    or      1
@@ -366,10 +376,7 @@ hash_text:
 
 ; HL: a place in the table. HL: its entry.
 entry_at:
-        ld      d,h
-        ld      e,l
-        add     hl,hl                       ; x 12
-        add     hl,de
+        add     hl,hl                       ; x 8
         add     hl,hl
         add     hl,hl
         ld      de,TABLE
@@ -492,7 +499,7 @@ release_line:
         inc     hl
         inc     hl
         ld      de,e_crc
-        ld      b,8
+        ld      b,4
 .cmp:   ld      a,(de)
         cp      (hl)
         jr      nz,.upd

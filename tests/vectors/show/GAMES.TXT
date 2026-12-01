@@ -1,0 +1,4 @@
+NXC games 1
+Alpha	Alpha (1984)(Nobody)	Alpha (1984)(Nobody).nxc	Nobody	1.0			0	alpha.z80*49179
+Beta	Beta (1985)(Nobody)	Beta (1985)(Nobody).nxc	Nobody	1.0			0	beta.z80*49179
+Gamma	Gamma (1986)(Nobody)	Gamma (1986)(Nobody).nxc	Nobody	1.0			0	gamma.z80*49179

@@ -30,7 +30,8 @@ lines_of:
         ld      h,a
         ld      l,a
         ld      (line_len),hl
-.chunk: ld      a,(fh)
+.chunk: call    ident_tick                  ; (the ident runs on while files are read)
+        ld      a,(fh)
         ld      hl,IOBUF
         ld      bc,IOBUF_SIZE
         call    read_to
@@ -154,7 +155,15 @@ games_line:
         ld      a,1
         ld      (games_seen),a
         ret
-.game:  ld      a,(line_over)
+.game:  ld      hl,(line_len)               ; a line (the show's rows count them all)
+        ld      a,h
+        or      l
+        jr      z,.counted0
+        ld      hl,(games_rows)
+        inc     hl
+        ld      (games_rows),hl
+.counted0:
+        ld      a,(line_over)
         or      a
         ret     nz
         ld      hl,(game_count)
@@ -345,6 +354,149 @@ fetch_title:
         ld      (de),a
         ret
 
+; ---- what GAMES.TXT holds, counted (the counts the panel ticks up when the launcher opens)
+
+; cat_games: its folders, each once; cat_patches: its games' lines; cat_enhanced: those with the E badge;
+; cat_cheats: every patch's trainers added up (tools/nxc_launcher.py, catalogue). Each folder's name's hash is kept
+; in NEEDS meanwhile (filled later by the scan or the cache), and two names compared only when their hashes are one.
+count_catalogue:
+        ld      hl,0
+        ld      (cat_games),hl
+        ld      (cat_enhanced),hl
+        ld      (cat_cheats),hl
+        ld      hl,(game_count)
+        ld      (cat_patches),hl
+        ld      hl,0
+.game:  push    hl
+        ld      de,(game_count)
+        or      a
+        sbc     hl,de
+        pop     hl
+        ret     nc
+        push    hl
+        call    fetch_line
+        ld      a,F_BADGES
+        call    field
+.badge: ld      a,(hl)
+        or      a
+        jr      z,.trainers
+        inc     hl
+        cp      'E'
+        jr      nz,.badge
+        ld      hl,(cat_enhanced)
+        inc     hl
+        ld      (cat_enhanced),hl
+.trainers:
+        ld      a,F_TRAINERS
+        call    field
+        ld      de,0
+.digit: ld      a,(hl)
+        call    is_digit
+        jr      nc,.added
+        sub     '0'
+        inc     hl
+        push    hl
+        ld      h,d                         ; DE x 10 + the digit
+        ld      l,e
+        add     hl,hl
+        add     hl,hl
+        add     hl,de
+        add     hl,hl
+        ld      e,a
+        ld      d,0
+        add     hl,de
+        ex      de,hl
+        pop     hl
+        jr      .digit
+.added: ld      hl,(cat_cheats)
+        add     hl,de
+        ld      (cat_cheats),hl
+        ld      a,F_FOLDER                  ; its folder: one not seen before?
+        call    field
+        push    hl
+        ld      de,TBUF
+        call    copy_text
+        pop     hl
+        call    hash16
+        pop     hl
+        push    hl
+        add     hl,hl
+        ld      bc,NEEDS
+        add     hl,bc
+        ld      (hl),e
+        inc     hl
+        ld      (hl),d
+        pop     hl
+        push    hl
+        call    folder_seen
+        jr      z,.next
+        ld      hl,(cat_games)
+        inc     hl
+        ld      (cat_games),hl
+.next:  pop     hl
+        inc     hl
+        jr      .game
+
+; HL: a game; DE its folder's hash, TBUF its folder. Z if an earlier game's folder is the same.
+folder_seen:
+        ld      b,h
+        ld      c,l
+        ld      hl,NEEDS
+.j:     ld      a,b
+        or      c
+        jr      z,.none
+        ld      a,(hl)
+        inc     hl
+        cp      e
+        jr      nz,.n
+        ld      a,(hl)
+        cp      d
+        jr      nz,.n
+        push    hl                          ; the same hash: the names compared
+        push    bc
+        push    de
+        ld      de,NEEDS + 1
+        or      a
+        sbc     hl,de
+        srl     h
+        rr      l                           ; the earlier game
+        call    fetch_line
+        ld      a,F_FOLDER
+        call    field
+        ld      ix,TBUF
+        call    same_exact
+        pop     de
+        pop     bc
+        pop     hl
+        ret     z
+.n:     inc     hl
+        dec     bc
+        jr      .j
+.none:  or      1
+        ret
+
+; HL: a text. DE: its hash (h x 33 + each byte, 16 bits).
+hash16: ld      de,5381
+.c:     ld      a,(hl)
+        or      a
+        ret     z
+        inc     hl
+        push    hl
+        ld      h,d
+        ld      l,e
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        add     hl,de
+        ld      e,a
+        ld      d,0
+        add     hl,de
+        ex      de,hl
+        pop     hl
+        jr      .c
+
 ; ---- NEWS.TXT: "N folder" or "U folder", CRLF lines; the first line for a folder counts. None, no marks.
 
 read_news:
@@ -415,7 +567,8 @@ read_date:
         call    open_read
         ret     c
         ld      (fh),a
-.chunk: ld      a,(fh)
+.chunk: call    ident_tick
+        ld      a,(fh)
         ld      hl,IOBUF
         ld      bc,IOBUF_SIZE
         call    read_to
@@ -540,6 +693,7 @@ scan_all:
         inc     hl
         push    hl
         call    scan_progress
+        call    ident_tick
         pop     hl
         jr      .game
 .done:  ld      hl,(frames)
@@ -601,7 +755,8 @@ scan_game:
         db      F_OPENDIR
         jp      c,note_needs
         ld      (dh),a
-.entry: ld      a,(dh)
+.entry: call    io_safe
+        ld      a,(dh)
         ld      hl,DIRBUF
         push    hl
         pop     ix

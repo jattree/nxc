@@ -50,7 +50,8 @@ sum_start:
         ld      (sum_acc + 2),hl
         ret
 
-; c:/nxc's folders, from one pass over it: folders_n how many (not . and ..), folders_sum the sum of their names, each
+; c:/nxc's folders, from one pass over it: folders_n how many (not . and .., nor nxc's own whose names start with _,
+; such as the loader's build cache, which comes and goes), folders_sum the sum of their names, each
 ; with its 0. 0 and 0 if it cannot be read.
 folders_key:
         call    sum_start
@@ -67,7 +68,9 @@ folders_key:
         db      F_OPENDIR
         jr      c,.end
         ld      (dh),a
-.entry: ld      a,(dh)
+.entry: call    ident_tick
+        call    io_safe
+        ld      a,(dh)
         ld      hl,DIRBUF
         push    hl
         pop     ix
@@ -81,6 +84,8 @@ folders_key:
         jr      z,.entry
         ld      a,(DIRBUF + 1)
         cp      '.'
+        jr      z,.entry
+        cp      '_'                         ; (nxc's own: _games, and the loader's build cache _cache)
         jr      z,.entry
         ld      hl,(folders_n)
         inc     hl
@@ -313,6 +318,7 @@ write_cache:
         ld      hl,IOBUF
         push    hl
         pop     ix
+        call    io_safe
         rst     $08
         db      F_WRITE
         push    af

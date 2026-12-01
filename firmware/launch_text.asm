@@ -14,9 +14,10 @@ t_keys1:        db      1, "ENTER", 2, " play  ", 1, "0", 2, " all  ", 1, "I", 2
 t_keys2:        db      1, "A-Z", 2, " jump  ", 1, "6 7", 2, " move  ", 1, "5 8", 2, " page", 0
 t_none_ready:   db      "No game is ready.", 0
 t_none_ready2:  db      "0 shows them all.", 0
-t_no_game:      db      "no game", 0
-t_no_picture:   db      "no picture", 0
-t_needs:        db      "needs:", 0
+t_game_needed:  db      "Game needed", 0
+t_ready_play:   db      "Ready to play", 0
+t_checking_pic: db      "Checking picture", 0
+t_count_labels: db      "games", 0, 0, "patches", 0, 0, "Enhanced", 0, "colours", 0, "cheats", 0, 0
 t_new:          db      "NEW", 0
 t_updated:      db      "UPDATED", 0
 t_upd:          db      "UPD", 0
@@ -47,10 +48,15 @@ info_lines:
 s_games_txt:    db      "c:/nxc/_games/GAMES.TXT", 0
 s_games_magic:  db      "NXC games 1", 0
 s_news_txt:     db      "c:/nxc/NEWS.TXT", 0
-s_loader:       db      "c:/dot/NEXCLASH", 0
+s_loader:       db      "c:/dot/NXCLOAD", 0
 s_nxc_slash:    db      "c:/nxc/", 0
 s_nxc_dir:      db      "c:/nxc", 0
 s_cache:        db      "c:/nxc/LAUNCH.DAT", 0
+s_show_idx:     db      "c:/nxc/_games/SHOW.IDX", 0
+s_show_pak:     db      "c:/nxc/_games/SHOW/0/00000000.PAK", 0
+s_show_magic:   db      "NXSH"
+t_original:     db      "Original", 0
+t_nexclash:     db      "NexClash", 0
 s_cache_magic:  db      "NXCLDAT1"
 s_handoff:      db      "c:/tmp/nxcgame.bas", 0
 s_plus3dos:     db      "PLUS3DOS", $1a, 1, 0

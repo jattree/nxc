@@ -45,7 +45,8 @@ class NexMachine:
         KEYS[str(_i + 6)] = (0xEF, 4 - _i)
     KEYS["0"] = (0xEF, 0)
 
-    def __init__(self, nex: bytes, regs: dict | None = None, keys=(), iff: bool = False):
+    def __init__(self, nex: bytes, regs: dict | None = None, keys=(), iff: bool = False, speed: int = 0):
+        self.speed = speed                         # NextREG 7 as .nexload leaves it
         self.pages: dict[int, bytearray] = {}
         self.mmu = {0: ROM_PAGE, 1: ROM_PAGE, 2: 10, 3: 11, 4: 4, 5: 5}
         self.selected = 0
@@ -148,7 +149,9 @@ class NexMachine:
         if port & 0xFF == 0xFE:
             return self.keyboard(port >> 8)
         if port == 0x253B:
-            raise AssertionError("the stub read a NextREG")
+            if self.selected != 0x07:              # a packed .nex's stub reads the speed, to put it back
+                raise AssertionError("the stub read a NextREG")
+            return self.nextregs.get(0x07, self.speed)
         return 0xFF
 
     def keyboard(self, row_mask: int) -> int:
@@ -211,7 +214,7 @@ class NexMachine:
         regs = {k: getattr(m, k) for k in ("af", "bc", "de", "hl", "ix", "iy", "sp", "pc", "alt_af", "alt_bc", "alt_de",
                                              "alt_hl", "i", "iff1", "iff2")}
         mem = {b: bytes(self.page(2 * b)) + bytes(self.page(2 * b + 1)) for b in banks}
-        return {"regs": regs, "mmu": dict(self.mmu), "banks": mem}
+        return {"regs": regs, "mmu": dict(self.mmu), "banks": mem, "speed": self.nextregs.get(0x07, self.speed) & 3}
 
     def screen_text(self) -> str:
         """The ULA screen as text: each cell's glyph in the made-up font, or '#' for anything else."""
@@ -240,9 +243,9 @@ def screen_size(header: bytes) -> int:
     return n
 
 
-def start_state(nex: bytes, regs: dict, keys=(), iff=False, bare_header: bytes | None = None) -> tuple[dict, "NexMachine"]:
+def start_state(nex: bytes, regs: dict, keys=(), iff=False, bare_header: bytes | None = None, speed: int = 0) -> tuple[dict, "NexMachine"]:
     """The state at the game's first instruction: for a bare .nex at once; for a menu .nex after its stub, with keys."""
-    machine = NexMachine(nex, regs, keys, iff)
+    machine = NexMachine(nex, regs, keys, iff, speed)
     head = bare_header or nex[:512]
     pc = struct.unpack_from("<H", head, 14)[0]
     machine.final_entry = head[139]

@@ -76,6 +76,7 @@ job_install:
         call    install_patches
         jp      c,failed
 .record:
+        call    copy_clips                  ; the launcher's clips, as the loader: whether the patches came or not
         call    mark_install_record
         ld      hl,rel_id
         call    record_step
@@ -950,6 +951,8 @@ mark_record_others:
         ld      a,(EB+E_FLAGS)
         and     ~IF_OUT
         jr      nc,.flag
+        bit     1,a                         ; IF_GONE: the loader's old name, never kept
+        jr      nz,.flag
         or      IF_OUT
 .flag:
         ld      (EB+E_FLAGS),a
@@ -1006,6 +1009,10 @@ job_update:
         call    set_pa
         call    stat_pa
         jr      nc,.installed
+        ld      hl,c_loader_old             ; (or under its old name)
+        call    set_pa
+        call    stat_pa
+        jr      nc,.installed
         ld      hl,r_no
         ld      de,m_not_installed
         jp      refuse
@@ -1035,6 +1042,11 @@ job_update:
         call    put_menu
         call    update_patches
         jp      c,failed
+        xor     a                           ; the launcher's clips: those the release no longer has, then its own
+        call    drop_clips
+        jp      c,failed
+        call    copy_clips
+        call    update_cache                ; the loader's build cache, if the loader or a patch changed
         call    mark_update_record
         ld      hl,rel_id
         call    record_step
@@ -1643,6 +1655,25 @@ update_summary:
         ld      hl,r_same
 .launcher:
         call    wrap_print
+        ld      a,(r_clips)                 ; and the clips', if the release has any
+        or      a
+        jr      z,.no_clips
+        call    fresh_line
+        ld      a,ATTR_TEXT
+        ld      (cur_attr),a
+        ld      hl,t_clips
+        call    wrap_print
+        ld      a,ATTR_GOOD
+        ld      (cur_attr),a
+        ld      hl,(clips_copied)
+        ld      a,h
+        or      l
+        ld      hl,r_updated
+        jr      nz,.clips
+        ld      hl,r_same
+.clips:
+        call    wrap_print
+.no_clips:
         ld      a,ATTR_TEXT
         ld      (cur_attr),a
         ld      hl,t_new_games
@@ -1738,6 +1769,8 @@ job_remove:
         call    good
         call    check_cfg_remove
         call    load_record_checked
+        call    remove_clips                ; the launcher's clips, as the loader: whether the patches go or not
+        call    drop_cache                  ; the loader's build cache, the same
         ld      a,(del_patches)
         or      a
         call    nz,scan_step
@@ -1758,6 +1791,10 @@ job_remove:
         ld      hl,l_nexclash               ; the loader and its hand-off
         ld      de,c_nexclash
         call    delete_step
+        ld      hl,c_loader_old             ; (and the loader under its old name)
+        call    set_pa
+        call    remove_pa
+        jp      c,failed
         ld      hl,l_hand
         ld      de,c_hand
         call    delete_step
@@ -2344,6 +2381,10 @@ copy_loaders:
         call    set_pb
         call    install_file
         call    install_result
+        ld      hl,c_loader_old             ; c:/dot/NEXCLASH, the loader's name until 26.12.03: gone
+        call    set_pa
+        call    remove_pa
+        jp      c,failed
         ld      hl,l_hand
         call    step
         ld      hl,s_hand

@@ -825,8 +825,14 @@ class Split(Case):
         sizes += [self.symbols["PSTUB_LEN"] + 4]            # then the plain .nex's stub, with the tag
         self.assertEqual(self.symbols["FILE_PSTUB_AT"], H.FIRST_PART + sum(sizes[:-1]))
         sizes.append(self.symbols["rej_size"])                                              # then the known-dumps part, read only to refuse
+        sizes.append(self.symbols["cache_size"])                                            # then the build cache's, read into the menu's page
+        sizes.append(self.symbols["pak_size"])                                              # then the packed .nex's, into a page of its own
+        sizes.append(self.symbols["PAKSTUB_LEN"] + 4)                                       # and its stub, with the tag
         self.assertEqual(len(self.binary), H.FIRST_PART + sum(sizes))
-        self.assertEqual(self.symbols["FILE_REJ_AT"], len(self.binary) - self.symbols["rej_size"])
+        tail = self.symbols["pak_size"] + self.symbols["PAKSTUB_LEN"] + 4
+        self.assertEqual(self.symbols["FILE_REJ_AT"], len(self.binary) - self.symbols["rej_size"] - self.symbols["cache_size"] - tail)
+        self.assertEqual(self.symbols["FILE_CACHE_AT"], len(self.binary) - self.symbols["cache_size"] - tail)
+        self.assertEqual(self.symbols["FILE_PAK_AT"], len(self.binary) - tail)
         at = H.FIRST_PART
         for size in sizes:                                  # the overlay, a tape's three parts, the menu's, the writer's: each ends in the tag
             at += size
@@ -843,7 +849,7 @@ class Split(Case):
             self.assertLessEqual(len(body) + 1, 32, name)
 
     def test_a_cut_or_mixed_file_gives_a_clear_message(self) -> None:
-        said = "NEXCLASH cut or mixed: recopy it"
+        said = ".nxcload cut or mixed: recopy it"
         end = H.FIRST_PART + self.symbols["ov_size"]              # a snapshot reads no further than the overlay
         for name, binary in (("first part only", self.binary[:H.FIRST_PART]), ("cut short", self.binary[:end - 1]), ("cut more", self.binary[:H.FIRST_PART + 100]),
                              ("another's tail", self.binary[:end - 4] + b"XXXX" + self.binary[end:])):
@@ -923,7 +929,7 @@ class Sets(Case):
                     self.assertFalse(failed, message)
                     self.assertEqual(m.clean(), [])
                     self.assertEqual(bytes(m.written[NEX]), want)
-                    self.assertEqual(m.peak_pages, 6 + 3 * bool(n or n2))     # the sets share three pages, however many
+                    self.assertEqual(m.peak_pages, 7 + 3 * bool(n or n2))     # the sets share three pages, however many (and one to pack)
 
     def test_with_a_trainer_on_top(self) -> None:
         m, failed, message = self.go(self.patch2, keys=["1", "3", "4", "enter"])
@@ -1412,9 +1418,9 @@ class LoadingScreen(Case):
         m, failed, message = self.go(patch, keys=["1", "3", "enter"])
         self.assertFalse(failed, message)
         out = bytes(m.written[NEX])
-        self.assertEqual(out, nxc.apply(patch, game=self.game, colours="Painted", chosen=[1]))
+        self.assertEqual(out, nxc.apply_enter(patch, self.game, colours="Painted", chosen=[1]))
         self.assertEqual(out[512:512 + len(screen)], screen)
-        self.assertEqual(m.peak_pages, 9)
+        self.assertEqual(m.peak_pages, 10)
 
     def test_a_tool_refuses_a_set_that_changes_the_screen(self) -> None:
         with tempfile.TemporaryDirectory(dir=TMP) as d:
@@ -1519,7 +1525,7 @@ class LoadingScreen(Case):
             low = next(a for a in range(self.symbols["stack_floor"], 0x4001) if a == 0x4000 or m.m.memory[a] != H.junk(a))
             print(f"\nMeasure, a screen of {name}, {len(screen)} bytes of noise, {sum(len(d) for t, d in nxc.blocks(patch)[1] if t == b'SCR1')} in the patch: "
                   f"from the screen to the end {m.phase_ticks['write_screen'] / 28e6:.3f} s at 28 MHz, no file I/O; pages {m.peak_pages}; stack {0x4000 - low} bytes", flush=True)
-            self.assertEqual(m.peak_pages, 6)
+            self.assertEqual(m.peak_pages, 7)
 
     def test_the_spec_says_what_a_screen_holds(self) -> None:
         spec = (ROOT / "spec" / "NXC-FORMAT.md").read_text()

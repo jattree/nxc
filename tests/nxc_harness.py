@@ -158,7 +158,12 @@ class Launcher:
 
     def __init__(self, binary: bytes, symbols: dict[str, int], card: Card, steps=(), cwd: str = "/",
                  pages: int = 72, total: int | None = 96, reserved=(), gap: int = 30, esp: FakeESP | None = None,
-                 read_only=()) -> None:
+                 read_only=(), opts: int = 0, pokes=None) -> None:
+        if "opts" in symbols:                           # the ident and the counts on start: off unless a test asks;
+            binary = bytearray(binary)                  # pokes: other variables of the launcher's, set as it starts
+            for name, value in dict(pokes or {}, opts=opts).items():
+                binary[FIRST_PART + symbols[name] - 0x8000] = value
+            binary = bytes(binary)
         self.binary = binary
         self.symbols = symbols
         self.card = card
@@ -180,6 +185,7 @@ class Launcher:
         self.integer_vars: dict[int, int] = {}
         self.printed = ""
         self.shots: list[list[bytes]] = []
+        self.regs_at: list[tuple[dict, list]] = []
         self.mems: list[bytes] = []
         self.pages_at: list[dict[int, bytes]] = []
         self.ticks = 0
@@ -378,10 +384,12 @@ class Launcher:
         return [bytes(pages[x >> 5][(x & 31) << 8 | y] for x in range(320)) for y in range(256)]
 
     def snap(self) -> None:
-        """Layer 2 as it is shown now, into shots; memory and the launcher's pages with it, into mems and pages_at."""
+        """Layer 2 as it is shown now, into shots; memory and the launcher's pages with it, into mems and pages_at;
+        the NextREGs and Layer 2's palette, into regs_at."""
         self.shots.append(self.layer2())
         self.mems.append(bytes(self.m.memory))
         self.pages_at.append({p: self.page(p) for p in self.taken})
+        self.regs_at.append((dict(self.nextregs), list(self.palette)))
 
     def var(self, name: str, size: int = 2, at: int = -1) -> int:
         """A variable of the launcher's, as it was at shot `at`."""
@@ -479,6 +487,9 @@ class Launcher:
             if len(name) > NAME_MAX:
                 return 7
         self.calls.append((f"{function:#x}", name or ""))
+        first = self.nextregs.get(0x12, 9) * 2                  # NextZXOS may use a little of what is at 0x6000 for
+        if self.nextregs.get(0x69, 0) & 0x80 and first <= self.mmu[3] < first + 10:
+            self.problems.append(f"call {function:#x} with Layer 2's page {self.mmu[3]} shown at 0x6000")  # a while
         if function == 0x94:
             return "p3ok" if self.p3dos() else "p3fail"     # +3DOS: carry for success
         if function == 0x88:

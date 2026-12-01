@@ -46,7 +46,7 @@ class Loader(T.Base):
             with self.subTest(name=name):
                 m, failed, message = self.run_files({"patch.nxc": PATCH, "notes.txt": b"hello", name: GAME})
                 self.assertFalse(failed, message)
-                self.assertEqual(bytes(m.written[T.NEX]), nxc.apply(PATCH, game=GAME))
+                self.assertEqual(bytes(m.written[T.NEX]), nxc.apply_enter(PATCH, GAME))
                 self.assertEqual(m.clean(), [])
                 self.assertGreater(m.dir_reads, 0)
 
@@ -86,14 +86,14 @@ class Loader(T.Base):
         self.assertEqual(m.dir_reads, 0)
         m, failed, message = self.run_files({"patch.nxc": PATCH, NEEDS: b"short", "renamed.z80": GAME})
         self.assertFalse(failed, message)                       # one of no listed length is passed over
-        self.assertEqual(bytes(m.written[T.NEX]), nxc.apply(PATCH, game=GAME))
+        self.assertEqual(bytes(m.written[T.NEX]), nxc.apply_enter(PATCH, GAME))
 
     def test_the_first_in_the_folder_is_the_one(self) -> None:
         m, failed, message = self.run_files({"patch.nxc": PATCH, "a.z80": wrong_of(GAME), "b.z80": GAME})
         self.assert_refused(m, failed, message, "Wrong game file for this patch")
         m, failed, message = self.run_files({"patch.nxc": PATCH, "a.z80": OTHER, "b.z80": GAME})
         self.assertFalse(failed, message)
-        self.assertEqual(bytes(m.written[T.NEX]), nxc.apply(PATCH, game=OTHER))
+        self.assertEqual(bytes(m.written[T.NEX]), nxc.apply_enter(PATCH, OTHER))
 
     def test_nothing_of_a_listed_length(self) -> None:
         m, failed, message = self.run_files({"patch.nxc": PATCH, "other.z80": b"z" * 999})
@@ -107,7 +107,7 @@ class Loader(T.Base):
     def test_a_patch_at_the_root(self) -> None:
         m, failed, message = self.run_files({"/patch.nxc": PATCH, "/renamed.z80": GAME}, argument='"/patch.nxc"')
         self.assertFalse(failed, message)
-        self.assertEqual(bytes(m.written[T.NEX]), nxc.apply(PATCH, game=GAME))
+        self.assertEqual(bytes(m.written[T.NEX]), nxc.apply_enter(PATCH, GAME))
 
 
 @unittest.skipUnless(nxc is not None, "tools/nxc.py cannot be imported")

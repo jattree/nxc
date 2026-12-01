@@ -507,7 +507,7 @@ tok_is:                                     ; Z if tok is the three letters at H
 ; The browser.cfg line, as tools/setup_card.py's NXC_LINE, and CRLF: each 0x7F is replaced by the Browser with
 ; c:/nextzxos/.
 nxc_line:       db      "NXC:clear 65367:load ",'"',$7f,"snapload.bas",'"',":f$=",'"',"c:/tmp/nexclash.z80",'"'
-                db      ":adj=0:merge ",'"',$7f,"nxchand.bas",'"',":.nexclash ",'"',"|",'"',":cd ",'"',"c:/tmp",'"'
+                db      ":adj=0:merge ",'"',$7f,"nxchand.bas",'"',":.nxcload ",'"',"|",'"',":cd ",'"',"c:/tmp",'"'
                 db      ":goto 0",13,10
 NXC_LINE_LEN    equ     $ - nxc_line
         ASSERT  NXC_LINE_LEN < 256

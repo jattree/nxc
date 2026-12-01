@@ -139,6 +139,10 @@ r_loaders:      db      0
 r_readme:       db      0                   ; RELEASE.TXT lists nxc/README.txt
 loader_copied:  db      0                   ; the loader or its hand-off was written (copy_loaders)
 launcher_copied: db      0
+r_clips:        db      0                   ; the release's clip files (to 255)
+clips_copied:   dw      0
+clips_gone:     dw      0
+dc_all:         db      0
 i_count:        dw      0
 i_nxc:          dw      0
 c_count:        dw      0

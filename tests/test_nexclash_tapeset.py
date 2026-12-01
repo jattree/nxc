@@ -188,7 +188,7 @@ class TapeMemory(T.Base):
         failed, message = m.run('"patch.nxc"')
         self.assertFalse(failed, message)
         self.assertEqual(bytes(m.written[NEX]), bytes(both))
-        self.assertEqual(m.peak_pages, 12)
+        self.assertEqual(m.peak_pages, 13)                     # (and one to pack the .nex, while there is room)
         m = self.machine({"patch.nxc": patch, "game.tap": tap}, keys=["2", "3", "enter"], free_pages=11)
         failed, message = m.run('"patch.nxc"')
         self.assert_refused(m, failed, message, "Needs 96K free RAM")

@@ -221,7 +221,7 @@ class Binary(unittest.TestCase):
         each where its tail's list says; NEXLOAD leaves the file open, its handle at nex_handle."""
         nex = NEX.read_bytes()
         carried = make_release.tail_files(nex)
-        want = {"dot/NEXCLASH": SDCARD / "dot" / "NEXCLASH", "nextzxos/NXCHAND.BAS": SDCARD / "nextzxos" / "NXCHAND.BAS",
+        want = {"dot/NXCLOAD": SDCARD / "dot" / "NEXCLASH", "nextzxos/NXCHAND.BAS": SDCARD / "nextzxos" / "NXCHAND.BAS",
                 "dot/NXC": SDCARD / "dot" / "NXC",
                 "nxc/README.txt": SDCARD / "nxc" / "README.txt",
                 "fogjaw/IDENT.GMS": ROOT / "firmware" / "fogjaw" / "IDENT.GMS",
@@ -476,7 +476,7 @@ class AgainstSetupCard(unittest.TestCase):
         machine = self.install(self.card("a"))
         for label, result in (("NextZXOS card", "OK"), ("Files to install", "OK"), ("browser.cfg", "OK"),
                               ("Room on the card", "OK"), ("Folder c:/dot", "there"), ("Folder c:/nxc", "made"),
-                              ("Folder c:/tmp", "made"), ("dot/NEXCLASH", "copied"), ("nextzxos/NXCHAND.BAS", "copied"),
+                              ("Folder c:/tmp", "made"), ("dot/NXCLOAD", "copied"), ("nextzxos/NXCHAND.BAS", "copied"),
                               ("nxc/README.txt", "copied"), ("browser.cfg backup", "made"), ("NXC line", "added")):
             self.assertEqual(machine.result(label), result, label)
         self.assertIn("Opened from C:/NXC-IN~1/", machine.lines())
@@ -492,7 +492,7 @@ class AgainstSetupCard(unittest.TestCase):
         once = ih.Card(root).tree()
         machine = self.install(root)
         self.assertEqual(ih.Card(root).tree(), once)
-        for label, result in (("Folder c:/nxc", "there"), ("Folder c:/tmp", "there"), ("dot/NEXCLASH", "up to date"),
+        for label, result in (("Folder c:/nxc", "there"), ("Folder c:/tmp", "there"), ("dot/NXCLOAD", "up to date"),
                               ("nextzxos/NXCHAND.BAS", "up to date"), ("browser.cfg backup", "kept"),
                               ("NXC line", "already in")):
             self.assertEqual(machine.result(label), result, label)
@@ -512,15 +512,15 @@ class AgainstSetupCard(unittest.TestCase):
 
     def test_attributes_in_the_way_are_cleared_and_put_back(self):
         root = self.card("a")
-        (root / "DOT" / "NEXCLASH").write_bytes(OLD_NEXCLASH)
+        (root / "DOT" / "NXCLOAD").write_bytes(OLD_NEXCLASH)
         (root / "NEXTZXOS" / "NXCHAND.BAS").write_bytes(b"an older, longer hand-off " * 20)     # cut to the new length
-        attrs = {"DOT/NEXCLASH": ih.RO | ih.SYSTEM | ih.HIDDEN | ih.ARCHIVE, "NEXTZXOS/NXCHAND.BAS": ih.HIDDEN | ih.SYSTEM,
+        attrs = {"DOT/NXCLOAD": ih.RO | ih.SYSTEM | ih.HIDDEN | ih.ARCHIVE, "NEXTZXOS/NXCHAND.BAS": ih.HIDDEN | ih.SYSTEM,
                  "NEXTZXOS/BROWSER.CFG": ih.RO | ih.ARCHIVE}
         machine = self.install(root, attrs=attrs)
         card = machine.card
-        self.assertEqual((root / "DOT" / "NEXCLASH").read_bytes(), (SDCARD / "dot" / "NEXCLASH").read_bytes())
+        self.assertEqual((root / "DOT" / "NXCLOAD").read_bytes(), (SDCARD / "dot" / "NEXCLASH").read_bytes())
         self.assertEqual((root / "NEXTZXOS" / "NXCHAND.BAS").read_bytes(), (SDCARD / "nextzxos" / "NXCHAND.BAS").read_bytes())
-        self.assertEqual(card.attr(card.find("dot/nexclash")), ih.RO | ih.SYSTEM | ih.HIDDEN | ih.ARCHIVE)
+        self.assertEqual(card.attr(card.find("dot/nxcload")), ih.RO | ih.SYSTEM | ih.HIDDEN | ih.ARCHIVE)
         self.assertEqual(card.attr(card.find("nextzxos/nxchand.bas")), ih.HIDDEN | ih.SYSTEM)
         self.assertEqual(card.attr(card.find("nextzxos/browser.cfg")), ih.RO | ih.ARCHIVE)
         self.assertEqual(card.find("nextzxos/browser.cfg").read_bytes(), setup_card.with_nxc_line(CFG))
@@ -545,7 +545,7 @@ class AgainstSetupCard(unittest.TestCase):
         def other_release(root):                    # its loader of another CRC, as another release's would be
             lists = root / REL / "RELEASE.TXT"
             lines = lists.read_bytes().split(b"\r\n")
-            lists.write_bytes(b"\r\n".join(b"00000000" + x[8:] if x.endswith(b" dot/NEXCLASH") else x for x in lines))
+            lists.write_bytes(b"\r\n".join(b"00000000" + x[8:] if x.endswith(b" dot/NXCLOAD") else x for x in lines))
 
         def tmp_is_a_file(root):
             (root / "tmp").write_bytes(b"x")
@@ -675,13 +675,15 @@ class AgainstSetupCard(unittest.TestCase):
 
     def test_opened_from_the_top_of_the_card(self):
         root = self.card("a", release=False)
-        for folder, name in (("dot", "NEXCLASH"), ("nextzxos", "NXCHAND.BAS"), ("dot", "NXC")):
-            shutil.copyfile(SDCARD / folder / name, ih.Card(root).find(folder) / name)
-        lines = [make_release.list_line(p, (SDCARD / p).read_bytes())
-                 for p in ("dot/NEXCLASH", "nextzxos/NXCHAND.BAS", "dot/NXC")]
+        src = {"dot/NXCLOAD": SDCARD / "dot" / "NEXCLASH", "nextzxos/NXCHAND.BAS": SDCARD / "nextzxos" / "NXCHAND.BAS",
+               "dot/NXC": SDCARD / "dot" / "NXC"}                     # (the loader is built as sdcard/dot/NEXCLASH)
+        for p, host in src.items():
+            folder, name = p.split("/")
+            shutil.copyfile(host, ih.Card(root).find(folder) / name)
+        lines = [make_release.list_line(p, host.read_bytes()) for p, host in src.items()]
         (root / "RELEASE.TXT").write_bytes(b"NXC release 2026-11-29 0000000\r\n" + b"".join(lines))
         machine = self.install(root, cwd="C:/")
-        self.assertEqual(machine.result("dot/NEXCLASH"), "up to date")
+        self.assertEqual(machine.result("dot/NXCLOAD"), "up to date")
         self.assertNotIn("Patch folders here", machine.text())
 
 

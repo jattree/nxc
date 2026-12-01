@@ -5,10 +5,12 @@ its tests compare it with. Python 3 and its standard library only.
 - nxcgame_bas: the hand-off file it writes on ENTER, c:/tmp/nxcgame.bas, for the main menu's item to MERGE;
 - read_games: nxc/_games/GAMES.TXT (tools/make_release.py, games_index) as the launcher reads it;
 - ready: whether a game's files are in its folder, by name and length alone, as the loader would find them;
-- news: c:/nxc/NEWS.TXT's marks; loader_date: the date in c:/dot/NEXCLASH;
+- news: c:/nxc/NEWS.TXT's marks; loader_date: the date in c:/dot/NXCLOAD (sdcard/dot/NEXCLASH here);
 - list_title, title_lines, publisher_line, needs_lines: how its texts are cut to fit;
 - picture: a ULA screen box-filtered to 160 x 120 in Layer 2's colours (RGB332), byte for byte as the launcher does;
-- the scan's cache, c:/nxc/LAUNCH.DAT: games_key, folders_key, state_of, cache_bytes, read_cache.
+- the scan's cache, c:/nxc/LAUNCH.DAT: games_key, folders_key, state_of, cache_bytes, read_cache;
+- the show: the tape-style reveal (load_order, rows_done, two_colour), the card for a game with no picture (card,
+  initial, big_glyph), the counts on open (catalogue, count_at), the glow of NEW and UPDATED (glow), the ident.
 
     python3 tools/nxc_launcher.py preview SCREEN.scr OUT.png     the picture a screen gives, four times the size
 """
@@ -20,7 +22,7 @@ LINE_MAX = 1023                 # a longer line of GAMES.TXT is skipped
 GAMES_MAX = 400
 LIST_COLS = 16                  # a title in the list with a NEW or UPDATED mark after it
 LIST_COLS_BARE = 17             # and without one
-PANEL_COLS = 20                 # a line under the picture
+PANEL_COLS = 19                 # a line under the picture (to x 310: clear of a TV's right edge)
 ELLIPSIS = '\x7f'               # the launcher's glyph for a title cut short
 
 
@@ -168,21 +170,21 @@ def title_lines(game):
     return [first] + ([shorten(rest, PANEL_COLS)] if rest else [])
 
 
-def publisher_line(game):
-    """The publisher and year in PANEL_COLS: whole if it fits; else without the comma before the year (", 1986");
+def publisher_line(game, w=PANEL_COLS):
+    """The publisher and year in w columns: whole if it fits; else without the comma before the year (", 1986");
     else with the publisher's last words dropped before it; else cut as shorten cuts."""
     p = game['publisher']
-    if len(p) <= PANEL_COLS:
+    if len(p) <= w:
         return p
     name, comma, year = p.rpartition(', ')
     if comma and year.isdigit() and len(year) <= 4:
-        if len(name) + 1 + len(year) <= PANEL_COLS:
+        if len(name) + 1 + len(year) <= w:
             return name + ' ' + year
         while ' ' in name:
             name = name[:name.rfind(' ')].rstrip(' :,;-/')
-            if name and len(name) + 2 + len(year) <= PANEL_COLS:
+            if name and len(name) + 2 + len(year) <= w:
                 return name + ', ' + year
-    return shorten(p, PANEL_COLS)
+    return shorten(p, w)
 
 
 def wrap_name(name, w=PANEL_COLS):
@@ -253,9 +255,10 @@ def games_key(data):
 
 def folders_key(names):
     """c:/nxc's part: how many folders it has, and the checksum of their names, in its own order, each with a 0 after it
-    (not . and .., nor any other starting with a dot). Files do not count, so that LAUNCH.DAT or NEWS.TXT coming or
-    going changes nothing."""
-    names = [n for n in names if not n.startswith('.')]
+    (not . and .., nor any other starting with a dot, nor nxc's own starting with _: _games, and _cache, the loader's
+    build cache, which comes and goes). Files do not count, so that LAUNCH.DAT or NEWS.TXT coming or going changes
+    nothing."""
+    names = [n for n in names if not n.startswith(('.', '_'))]
     return len(names), sum32(b''.join(n.encode('latin-1') + b'\0' for n in names))
 
 
@@ -334,6 +337,143 @@ def picture(screen):
                     c = [(ULA_LEVEL[p] * (64 - n) + ULA_LEVEL[k] * n + 32) >> 6 for p, k in zip(paper, ink)]
                     rows[cy * 5 + ky][cx * 5 + kx] = c[0] << 5 | c[1] << 2 | c[2] >> 1
     return [bytes(r) for r in rows]
+
+
+def picture_colours():
+    """Every colour a picture can be drawn in: each blend of two of a cell's ULA colours, ink over paper, by any
+    amount N of 64."""
+    out = set()
+    for bright in (1, 2):
+        for ink in range(8):
+            for paper in range(8):
+                k = [bright if ink >> bit & 1 else 0 for bit in (1, 2, 0)]
+                p = [bright if paper >> bit & 1 else 0 for bit in (1, 2, 0)]
+                for n in range(65):
+                    c = [(ULA_LEVEL[a] * (64 - n) + ULA_LEVEL[b] * n + 32) >> 6 for a, b in zip(p, k)]
+                    out.add(c[0] << 5 | c[1] << 2 | c[2] >> 1)
+    return sorted(out)
+
+
+# ---- the panel's motion and cards (the video round)
+
+# The tape-style reveal: a ULA screen loads its bitmap a pixel line at a time, the thirds in turn, in each the first
+# line of its eight character rows, then the second, and so on; then its attributes, a character row at a time. In
+# the panel the bitmap comes in two colours first (black ink on white paper, a screen just cleared), each of a cell's
+# five rows of pixels once the last of the lines it is made of has come, with loading stripes in the rows still to
+# come; then each character row in its own colours. A cursor that moved again within RAPID frames gets its picture
+# in its own colours at once, RAPID_ROWS character rows a frame.
+TWO_COLOUR = 0x38               # white paper, black ink
+ROW_DONE = {1: 0, 3: 1, 4: 2, 6: 3, 7: 4}   # a cell's pixel line: the row of its five that it completes
+PILOT_FRAMES = 10               # red and cyan stripes first, over the whole picture
+LINES_A_FRAME = 4               # pixel lines loaded a frame (192 in all)
+ATTR_ROWS_A_FRAME = 1           # character rows coloured a frame (24 in all)
+RAPID = 25                      # frames between two moves that make them rapid
+RAPID_ROWS = 6
+STRIPE_PILOT = (0xA0, 0x16)     # red, cyan (the ULA's, as RGB332)
+STRIPE_DATA = (0x02, 0xB4)      # blue, yellow
+
+
+def load_order():
+    """The bitmap's pixel lines in the order a tape loads them: (character row, line in it)."""
+    return [(third * 8 + r, line) for third in range(3) for line in range(8) for r in range(8)]
+
+
+def rows_done(lines):
+    """The picture's rows (0-119) that the first `lines` pixel lines of load_order complete."""
+    return {row * 5 + ROW_DONE[line] for row, line in load_order()[:lines] if line in ROW_DONE}
+
+
+def two_colour(screen):
+    """The picture in two colours, as the bitmap shows before its attributes come."""
+    return picture(bytes(screen[:6144]) + bytes([TWO_COLOUR]) * 768)
+
+
+def reveal_frames():
+    """Frames the reveal takes, from its start to the last character row coloured."""
+    return PILOT_FRAMES + -(-192 // LINES_A_FRAME) + -(-24 // ATTR_ROWS_A_FRAME)
+
+
+# The card in the frame for a game with no picture: its initial four times the font's size, its title and publisher
+# beside it, a rule, then what it says: "Game needed" and the files the game still needs (missing()), wrapped, or
+# "Ready to play" (a game that is there with no loading screen), or "Checking picture" while a long keyed check runs.
+CARD_COLS = 13                  # the title and publisher beside the initial
+CARD_FILE_COLS = 18             # a file's name under "Game needed"
+CARD_FILE_ROWS = 6
+INITIAL_SCALE = 4
+CARD_SAYS = {'needed': ('Game needed', 'red'), 'ready': ('Ready to play', 'lime'),
+             'checking': ('Checking picture', 'ivory')}
+
+
+def initial(title):
+    """The card's big letter: the title's first letter or digit, in capitals; ? with none."""
+    for c in title:
+        if c.isascii() and c.isalnum():
+            return c.upper()
+    return '?'
+
+
+def card(game, says, files=()):
+    """The card's texts: (x, y, colour, text), x and y from the picture's top left, and its initial's (x, y, char)."""
+    first, rest = split_line(game['title'], CARD_COLS)
+    out = [(44, 7, 'ivory', first)]
+    if rest:
+        out.append((44, 16, 'ivory', shorten(rest, CARD_COLS)))
+    out.append((44, 28, 'dim', publisher_line(game, CARD_COLS)))
+    text, colour = CARD_SAYS[says]
+    out.append((6, 50, colour, text))
+    if says == 'needed':
+        lines = [l for name, _ in missing(game, files) for l in wrap_name(name, CARD_FILE_COLS)][:CARD_FILE_ROWS]
+        out += [(6, 62 + 9 * k, 'ivory', l) for k, l in enumerate(lines)]
+    return (6, 6, initial(game['title'])), out
+
+
+def big_glyph(columns, scale=INITIAL_SCALE):
+    """A font glyph (8 column bytes, bit 0 the top) as rows of booleans, each pixel scale x scale."""
+    return [[bool(columns[x // scale] >> (y // scale) & 1) for x in range(8 * scale)] for y in range(8 * scale)]
+
+
+# The counts the panel ticks up when the launcher opens, one after another, before the first game's picture.
+COUNT_FRAMES = 20               # each count, from 0
+COUNT_HOLD = 50                 # then held
+COUNT_LABELS = (('games', ''), ('patches', ''), ('Enhanced', 'colours'), ('cheats', ''))
+
+
+def catalogue(games):
+    """(games, patches, patches with Enhanced colours, cheats) of GAMES.TXT: its folders (not those of _), its
+    patches, those with the E badge, and every patch's trainers added up."""
+    games = [g for g in games if not g['folder'].startswith('_')]
+    cheats = sum(int(g['trainers']) for g in games if g['trainers'].isdigit())
+    return len({g['folder'] for g in games}), len(games), sum('E' in g['badges'] for g in games), cheats
+
+
+def count_at(value, frame):
+    """A count as it shows `frame` frames into its tick up."""
+    return value if frame >= COUNT_FRAMES else value * frame // COUNT_FRAMES
+
+
+# NEW and UPDATED glow: palette entries of their own, which no picture makes, each stepped through a ramp of 9-bit
+# colours (RGB333), up and down, a step every GLOW_FRAMES frames.
+G_NEW, G_UPD = 0xB9, 0xF9
+GLOW_FRAMES = 4
+GLOW_NEW = ((5, 7, 0), (5, 7, 0), (5, 7, 1), (6, 7, 1), (6, 7, 2), (6, 7, 3), (7, 7, 3), (7, 7, 4))
+GLOW_UPD = ((5, 5, 4), (5, 5, 4), (6, 6, 4), (6, 6, 5), (7, 7, 5), (7, 7, 6), (7, 7, 6), (7, 7, 7))
+
+
+def glow(frame):
+    """(NEW's colour, UPDATED's) at a frame, as RGB333."""
+    k = frame // GLOW_FRAMES & 15
+    k = k if k < 8 else 15 - k
+    return GLOW_NEW[k], GLOW_UPD[k]
+
+
+# The Fogjaw ident on start: the logo twice its size with GAMES under it, a ring round it where loading stripes run
+# for a moment (red and cyan, then blue and yellow), IDENT_FRAMES in all; any key skips it. It runs while the
+# launcher reads GAMES.TXT, and alongside a first scan; a cached open waits for its end.
+IDENT_FRAMES = 100
+IDENT_PILOT = (8, 28)           # frames of each kind of stripe
+IDENT_DATA = (28, 48)
+IDENT_ART = (108, 36, 104, 88)  # the logo and GAMES: x, y, width, height
+IDENT_RING = 10
 
 
 def rgb(index):

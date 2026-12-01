@@ -1,0 +1,6 @@
+{
+ "version": 1,
+ "about": "Hand picks for tools/show_capture.py, by game name (show_games.json). Any field left out is chosen automatically. reel: start (a frame of the recording, 1 the first), crop [x, y] of the 160x120 inside 256x192 (else it follows the action). wipe: frame, crop. wipe_reel: start, crop. Also skip (frames at the start never used), seconds (a reel's length), stop (frames of the recording read at most) and rzx (another recording).",
+ "games": {
+ }
+}

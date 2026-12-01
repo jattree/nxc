@@ -67,7 +67,7 @@ class Release(unittest.TestCase):
         self.assertEqual(release.name, "nxc-install")
         self.assertEqual(got["INSTALL.NEX"], (ROOT / "firmware" / "INSTALL.NEX").read_bytes())
         carried = make_release.tail_files(got["INSTALL.NEX"])
-        self.assertEqual(carried["dot/NEXCLASH"], (ROOT / "sdcard" / "dot" / "NEXCLASH").read_bytes())
+        self.assertEqual(carried["dot/NXCLOAD"], (ROOT / "sdcard" / "dot" / "NEXCLASH").read_bytes())
         self.assertEqual(carried["nextzxos/NXCHAND.BAS"], (ROOT / "sdcard" / "nextzxos" / "NXCHAND.BAS").read_bytes())
         self.assertEqual(carried["nxc/README.txt"], (ROOT / "sdcard" / "nxc" / "README.txt").read_bytes())
         rows = manifest_rows(ROOT / "patches")
@@ -79,8 +79,10 @@ class Release(unittest.TestCase):
         self.assertEqual(sorted(k for k in got if "/" not in k),
                          ["INSTALL.NEX", "KNOWN.TXT", "README-INSTALL.txt", "RELEASE.TXT"])
         self.assertEqual(sorted(p.name for p in release.iterdir() if p.is_dir()), ["nxc"])
-        self.assertFalse([k for k in got if k.startswith("nxc/") and k.count("/") != 2])    # only patch folders
-        self.assertEqual(len(got), 4 + 1 + 2 * len(rows))                           # and the games index
+        self.assertFalse([k for k in got if k.startswith("nxc/") and k.count("/") != 2 and
+                          not k.startswith("nxc/_games/SHOW/")])                       # only patch folders, and clips
+        show = [k for k in got if k.startswith("nxc/_games/SHOW")]                  # and the launcher's clips
+        self.assertEqual(len(got), 4 + 1 + 2 * len(rows) + len(show))              # and the games index
         self.assertEqual(sorted(p.name for p in (ROOT / "patches").glob("*/*.nxc")),
                          sorted(Path(k).name for k in got if k.endswith(".nxc")))
         self.assertFalse([k for k in got if k.lower().endswith(GAME_TYPES) and k != "INSTALL.NEX"])
@@ -115,7 +117,7 @@ class Release(unittest.TestCase):
             self.assertEqual((int(crc, 16), int(size)), (zlib.crc32(data), len(data)), path)
             self.assertRegex(crc, r"^[0-9a-f]{8}$")
             paths.append(path)
-        self.assertEqual(paths[:4], ["dot/NEXCLASH", "nextzxos/NXCHAND.BAS", "dot/NXC", "nxc/README.txt"])
+        self.assertEqual(paths[:4], ["dot/NXCLOAD", "nextzxos/NXCHAND.BAS", "dot/NXC", "nxc/README.txt"])
         patches = [tuple(p.split("/")[1:]) for p in paths[4:]]
         self.assertEqual(patches, sorted(patches, key=lambda f: (f[0].lower(), f[1].lower())))
         self.assertEqual(sorted(paths[4:]), sorted(k for k in files(release) if k.startswith("nxc/")))
@@ -156,7 +158,7 @@ class Release(unittest.TestCase):
             (root / part).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / part, root / part)
         (root / "sdcard" / "dot" / "NEXCLASH").write_bytes(b"a newer loader")
-        with self.assertRaisesRegex(make_release.Refused, "does not carry dot/NEXCLASH"):
+        with self.assertRaisesRegex(make_release.Refused, "does not carry dot/NXCLOAD"):
             self.build(root=str(root), patches=str(self.fake_patches()), with_history=False)
 
     def test_a_release_folder_of_the_older_kind(self):
@@ -231,6 +233,60 @@ class Release(unittest.TestCase):
             self.assertEqual(make_release.main([str(self.out / "out"), "--no-zip"]), 0)
         self.assertTrue((self.out / "out" / "nxc-install" / "INSTALL.NEX").is_file())
         self.assertFalse((self.out / "out" / "nxc-install.zip").exists())
+
+
+class Show(unittest.TestCase):
+    """The launcher's clips: in every release by default, from show/, listed in RELEASE.TXT; --no-show leaves them out;
+    anything but clip files in show/ stops the build."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR"))
+        self.out = Path(self.dir.name)
+        sys.path.insert(0, str(ROOT / "tools"))
+        import show_pack
+        self.S = show_pack
+        folder, name = manifest_rows(ROOT / "patches")[0][0].split("/")
+        src = self.out / "src"
+        src.mkdir()
+        import json
+        (src / "show.json").write_text(json.dumps({"folder": folder, "patch": name, "type": "reel", "frames": 3,
+                                                   "width": 8, "height": 6}))
+        for i in range(3):
+            show_pack.png_of_frame(str(src / ("%04d.png" % i)), bytes([0x1C] * (8 * i) + [0x02] * (48 - 8 * i)), 8, 6)
+        self.show = self.out / "show"
+        show_pack.encode_sources([str(src)], str(self.show), say=lambda *a: None)
+        self.folder, self.patch = folder, name
+
+    def tearDown(self):
+        self.dir.cleanup()
+
+    def build(self, **kw) -> Path:
+        return Path(make_release.build(str(self.out / "rel"), say=lambda s: None, show_dir=str(self.show), **kw))
+
+    def test_in_the_release_and_its_list(self):
+        release = self.build()
+        games = release / "nxc" / "_games"
+        clip = "SHOW/%s/%s.PAK" % (self.S.letter_of(self.folder), self.S.file_name(self.folder, self.patch))
+        self.assertEqual(sorted(str(p.relative_to(games)) for p in games.rglob("*") if p.is_file()),
+                         ["GAMES.TXT", "SHOW.IDX", clip])
+        listed = {p: (c, size) for p, c, size in make_release.read_list(str(release / "RELEASE.TXT"))[1]}
+        for name in ("SHOW.IDX", clip):
+            data = (games / name).read_bytes()
+            self.assertEqual(listed["nxc/_games/" + name], (zlib.crc32(data), len(data)))
+        with zipfile.ZipFile(str(self.out / "rel" / "nxc-install.zip")) as z:
+            self.assertIn("nxc-install/nxc/_games/SHOW.IDX", z.namelist())
+        head, table, entries, files = self.S.read_pack(str(games), (games / "GAMES.TXT").read_bytes())
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(len(self.S.decode_entry(files[clip], entries[0])), entries[0]["frames"])
+
+    def test_no_show(self):
+        release = self.build(make_zip=False, show=False)
+        self.assertEqual([p.name for p in (release / "nxc" / "_games").iterdir()], ["GAMES.TXT"])
+
+    def test_only_clip_files(self):
+        (self.show / self.folder / "game.z80").write_bytes(b"\0" * 40)
+        with self.assertRaises(make_release.Refused):
+            self.build(make_zip=False)
 
 
 if __name__ == "__main__":
