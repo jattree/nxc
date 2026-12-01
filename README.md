@@ -366,6 +366,8 @@ checking another implementation.
 - [backgrounds/README.md](backgrounds/README.md): a picture behind any game, an experiment that has only run in JNext
 - [docs/TAP1-NOTES.md](docs/TAP1-NOTES.md): tape targets, how to make one, and what was tested
 - [docs/MENU-NOTES.md](docs/MENU-NOTES.md): the menu round: the new menu, a `.nex` that carries it, and what was tested
+- [tools/mods/README.md](tools/mods/README.md): a mod by other people as options on a patch: R-Type 1.2's Music, AY sound
+  effects and Kempston mouse, from Goodboy & Tiboh's R-Type GT mod
 
 ## Credits and licence
 
