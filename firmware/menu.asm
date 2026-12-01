@@ -36,6 +36,9 @@
 ; With MENU_NEEDS (the dot command's own menu only, never a stub), a kind of set
 ; with no sets is an option the machine has too little memory for: it reads N/A,
 ; and its key changes nothing.
+; With MENU_PAD (the dot command's own menu only, never a stub), the routine named
+; draws the menu (menu_draw) and then its own over it, and MENU_IDLE gives in A a
+; key of the includer's, as menu_key would (a joystick's), or 0.
 ;
 ; No Z80N instruction is used, so that it runs on a plain Z80 emulator.
 
@@ -91,16 +94,25 @@ menu_run:
         ld      (MV_ALSO),a
         ld      (MV_ALSO+1),a
         endif
-.draw:  call    menu_draw
+.draw:
+        ifdef MENU_PAD
+        call    MENU_PAD                ; menu_draw, then the includer's own over it
+        else
+        call    menu_draw
+        endif
 .wait:  call    menu_release
 .poll:
         ifdef MENU_IDLE
         call    MENU_IDLE               ; the includer's work while no key is down; keeps IX
         endif
+        ifdef MENU_PAD
+        or      a                       ; A from MENU_IDLE: a key of the includer's (a joystick's), or 0
+        jr      nz,.key
+        endif
         call    menu_key
         or      a
         jr      z,.poll
-        cp      13
+.key:   cp      13
         jr      z,.go
         cp      ' '
         jr      z,.go

@@ -132,12 +132,16 @@ class Machine:
         KEYS[str(_i + 1)] = (0xF7, _i)
         KEYS[str(_i + 6)] = (0xEF, 4 - _i)
     KEYS["0"] = (0xEF, 0)
+    # A joystick on the Kempston port, $1F, as a Mega Drive pad on a Next reads: "pad:fire", "pad:up+fire" and so on
+    # in keys press those buttons, over what the port reads at rest (pad=, $FF for no joystick, $00 a pad with nothing
+    # pressed); "padrest:10" changes that from then on (here, fire held).
+    PAD = {"right": 0x01, "left": 0x02, "down": 0x04, "up": 0x08, "fire": 0x10, "c": 0x20, "a": 0x40, "start": 0x80}
 
     def __init__(self, binary: bytes, symbols: dict[str, int], files: dict[str, bytes], keys=("enter",),
                  free_pages: int = 90, fail_read: int | None = None, os_mode: int = 0,
                  fail_write: int | None = None, fail_create: bool = False, cwd: str = "/",
                  total_pages: int | None = 224, folders: tuple[str, ...] = (),
-                 system_dirs: tuple[str, ...] = ("/tmp",)) -> None:
+                 system_dirs: tuple[str, ...] = ("/tmp",), pad: int = 0xFF, last_pad: int = 0xFF) -> None:
         self.symbols = symbols
         self.files = {name.lower(): bytes(data) for name, data in files.items()}
         self.files.setdefault(ROM_FILE, bytes(FAKE_ROM))
@@ -147,6 +151,8 @@ class Machine:
         self.just_menu = False
         self.menu_attrs: list[list[bytes]] = []
         self.keys = list(keys)
+        self.pad_rest = pad
+        self.at_keys: list[tuple[str, str, list[bytes]]] = []     # each key as it went down, and the screen just before
         self.free_pages = free_pages
         self.fail_read = fail_read
         self.fail_write = fail_write
@@ -169,7 +175,9 @@ class Machine:
         self.deleted: list[str] = []
         self.next_handle = 3
         self.selected = 0
-        self.nextregs = {0x07: 0, 0x15: 0, 0x4B: 0xE3}   # the speed; sprites off, as after a reset; see-through $E3
+        # The speed; sprites off, as after a reset; see-through $E3; user register 0 ($7F), $FF at power on, where NXC
+        # Games leaves $50 when its last key was the joystick's.
+        self.nextregs = {0x07: 0, 0x15: 0, 0x4B: 0xE3, 0x7F: last_pad}
         self.nextregs_at_start = dict(self.nextregs)
         # The sprites, as ports $303B, $57 and $5B leave them (the patching look): 128 of 4 attribute bytes,
         # 64 patterns of 256, and each change of Fogjaw's place with its sprites then (look_log).
@@ -337,6 +345,12 @@ class Machine:
             return self.nextregs.get(self.selected, 0)
         if port & 0xFF == 0xFE:
             return self.keyboard(port >> 8)
+        if port & 0xFF == 0x1F:
+            value = self.pad_rest
+            if self.key_now and self.key_now.startswith("pad:"):
+                for name in self.key_now[4:].split("+"):
+                    value |= self.PAD[name]
+            return value
         return 0xFF
 
     def keyboard(self, row_mask: int) -> int:
@@ -344,6 +358,10 @@ class Machine:
         if self.key_state == "gap" and self.key_count > getattr(self, "key_gap", 6000):
             if self.keys:
                 name = self.keys.pop(0)
+                self.at_keys.append((name, self.ula_text(), self.ula_attrs()))
+                if name.startswith("padrest:"):
+                    self.pad_rest = int(name[8:], 16)
+                    name = ""
                 self.key_now = name
                 self.key_state = "down"
                 self.key_count = 0
@@ -354,7 +372,7 @@ class Machine:
             self.key_state = "gap"
             self.key_count = 0
         value = 0x1F
-        if self.key_now:
+        if self.key_now and not self.key_now.startswith("pad:"):
             for name in self.key_now.split("+"):
                 row, bit = self.KEYS[name]
                 if row_mask & (row ^ 0xFF):
@@ -794,8 +812,8 @@ class Machine:
             out.append("the CPU speed was not restored")
         if self.layer != (0, 0):
             out.append(f"the display mode was not restored: {self.layer}")
-        if self.nextregs != self.nextregs_at_start:
-            out.append(f"NextREGs not restored: {self.nextregs}")
+        if {k: v for k, v in self.nextregs.items() if k != 0x7F} != {k: v for k, v in self.nextregs_at_start.items() if k != 0x7F}:
+            out.append(f"NextREGs not restored: {self.nextregs}")     # $7F: NXC Games' word for the menu, taken
         shown = [n for n, s in enumerate(self.sprites) if s[3] & 0x80]
         if shown:
             out.append(f"sprites left shown: {shown}")
