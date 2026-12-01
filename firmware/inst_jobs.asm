@@ -1408,7 +1408,8 @@ update_patches:
 .folders:
         call    remove_empty_folders
         ret     c
-        jp      progress_end
+        call    progress_end
+        jp      prog_clear                  ; (so that it does not stay up over the steps after it)
 
 ; HL: how many of the release's folders (and nxc/README.txt) have a file to copy, RF_ADD or RF_REP.
 count_changed_groups:

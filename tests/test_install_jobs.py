@@ -500,6 +500,8 @@ class Jobs(unittest.TestCase):
         self.assertEqual(wrote(again), [])
         self.assertIn("Clips: up to date", flat(again))
         self.assertIn("Left alone, not nxc's: 0", flat(again))
+        self.assertEqual([c for c in again.calls if c[0] == "0x9a" and str(c[1]).upper().endswith(".PAK")], [])
+        # (the record has them as the release does, at the card's sizes: not read, so the step takes no time)
         mine = ih.Card(root).find("nxc/_games/SHOW/A") / "MINE.TXT"
         mine.write_bytes(b"the player's")
         machine = self.remove_both(root, False)
