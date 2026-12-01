@@ -329,8 +329,8 @@ class InstallMachine:
                 value |= 0x10
             if self.key_now in self.JOY:
                 value |= self.JOY[self.key_now]
-            mode = (self.nextregs[0x05] >> 6) & 3 | (self.nextregs[0x05] >> 1) & 4
-            return value & 0x3F if mode == 1 else value if mode == 5 else 0
+            from nxc_harness import joystick1                  # (port $1F as joystick 1's mode lets it through)
+            return joystick1(self.nextregs[0x05], value)
         return 0xFF
 
     def keyboard(self, row_mask: int) -> int:

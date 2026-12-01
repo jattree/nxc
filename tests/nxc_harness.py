@@ -52,9 +52,13 @@ JOY = {"joy_right": 1, "joy_left": 2, "joy_down": 4, "joy_up": 8, "joy_fire": 0x
 
 def joystick1(nr05: int, value: int) -> int:
     """Port $1F as joystick 1's mode (NextREG $05: bits 7 and 6, and bit 3 above them) lets it through, as the
-    Next's core does: Kempston 1 (001) bits 0 to 5 only, Mega Drive 1 (101) all eight, any other mode none (a
-    Sinclair or cursor mode gives keys, I/O mode its pins to another device)."""
+    Next's core does (zxnext.vhd's port_1f_hw_en): Kempston 1 (001) bits 0 to 5 only, Mega Drive 1 (101) all eight,
+    any other mode none (a Sinclair or cursor mode gives keys, I/O mode its pins to another device); and with neither
+    joystick in 001 or 101 (joystick 2's mode: bits 5 and 4, and bit 1) the port is not decoded and reads $FF."""
     mode = (nr05 >> 6) & 3 | (nr05 >> 1) & 4
+    other = (nr05 >> 4) & 3 | (nr05 << 1) & 4
+    if mode not in (1, 5) and other not in (1, 5):
+        return 0xFF
     return value & 0x3F if mode == 1 else value if mode == 5 else 0
 
 

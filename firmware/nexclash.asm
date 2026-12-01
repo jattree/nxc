@@ -14980,6 +14980,9 @@ K_C             equ 6
 K_A             equ 7
 K_START         equ 8
 A_PAD           equ $60                     ; BRIGHT, paper green, ink black: a joystick's button
+NR_JOY          equ $05                     ; the joysticks' modes: 1's in bits 7-6 with bit 3 above them; 2's, 50/60 Hz,
+JOY1_BITS       equ $C8                     ; the scandoubler in the rest. Joystick 1 111: I/O mode, its pins another
+JOY1_MD         equ $48                     ; device's; 101: a Mega Drive pad, all 8 bits on port $1F (MD 1)
 
 ; From the menu's idle: the cache's piece once the key is made, then the joystick. mp_key: its key
 ; for the menu, or 0.
@@ -14989,7 +14992,7 @@ pad_idle:
         call    z,ci_step
         xor     a
         ld      (mp_key),a
-        call    scan_pad
+        call    pad_port
         jr      z,.look                     ; no joystick: no button down
         ld      c,a
         ld      a,(pad_seen)
@@ -15176,7 +15179,7 @@ pad_drawn:
         ld      (pad_kbd),a
 .look:  xor     a
         ld      (pad_shown),a               ; menu_draw left no marker
-        call    scan_pad
+        call    pad_port
         jr      z,pad_show
         ld      a,1
         ld      (pad_seen),a
@@ -15324,7 +15327,8 @@ pad_clear:
 ; head, a blank row between sections), then PLAY's and BACK's: PLAY in the blank row after the
 ; lines, BACK in the keys' row; with no such row (ten lines in two sections) both in the keys' row.
 ; The marker on PLAY. It shows from the start when NextREG $7F said, as the command started, that NXC
-; Games' game was chosen with the joystick (nxc_said), or when fire is held; neither acts.
+; Games' game was chosen with the joystick (nxc_said), or when fire is held; neither acts. Joystick 1 set
+; to MD 1 meanwhile (pad_end puts it back), unless it is in I/O mode, when nothing is read.
 pad_first:
         call    md_count
         ld      (pad_n),a
@@ -15363,10 +15367,24 @@ pad_first:
         inc     a
 .k:     ld      (ix+0),a                    ; BACK, in the keys' row
         ld      (pad_k),a
+        ld      a,NR_JOY                    ; joystick 1 as a Mega Drive pad (MD 1) while the menu is up, the
+        call    nr_read                     ; owner's modes kept to put back (pad_end), so that its START, A and C
+        ld      (pad_nr05),a                ; reach port $1F whatever joystick 1 is set to; but not in I/O mode,
+        and     JOY1_BITS                   ; when its pins are another device's: then the joystick is never read
+        cp      JOY1_BITS
+        jr      nz,.md
+        ld      (pad_io),a
+        ret
+.md:    ld      a,(pad_nr05)
+        and     ~JOY1_BITS & $ff
+        or      JOY1_MD
+        ld      e,a
+        ld      a,NR_JOY
+        call    nr_write
         ld      a,(nxc_said)
         cp      LAST_PAD
         jr      z,.view
-        call    scan_pad
+        call    pad_port
         ret     z
         and     $10                         ; fire held
         ret     z
@@ -15381,7 +15399,14 @@ pad_end:
         ld      a,(pad_n)
         or      a
         ret     z
-        call    pad_unmark
+        ld      a,(pad_io)                  ; the owner's joystick modes back, exactly, before the game
+        or      a
+        jr      nz,.mk
+        ld      a,(pad_nr05)
+        ld      e,a
+        ld      a,NR_JOY
+        call    nr_write
+.mk:    call    pad_unmark
         ld      a,(pad_on)
         ld      hl,pad_seen
         or      (hl)
@@ -15402,6 +15427,14 @@ pad_end:
         call    at
         call    attr_addr
         ld      (hl),A_ON
+        ret
+
+; scan_pad, but with joystick 1 in I/O mode nothing is read: no joystick.
+pad_port:
+        ld      a,(pad_io)
+        or      a
+        jp      z,scan_pad
+        xor     a
         ret
 
 ; A: the joystick's buttons down now, from the Kempston port: bit 0 right, 1 left, 2 down, 3 up, 4 fire, 5 to 7 the
@@ -15458,6 +15491,8 @@ pad_acted:      db 0                        ; the joystick asked for the drawing
 pad_n:          db 0                        ; the lines; 0: not looked at yet
 pad_mark:       db 0                        ; the marked item: a line, PLAY (pad_n) or BACK
 pad_k:          db 0                        ; the keys' row
+pad_nr05:       db 0                        ; NextREG $05 as the menu found it, put back at its end
+pad_io:         db 0                        ; joystick 1 in I/O mode: never read
 pad_rows:       ds MENU_LINES_MAX + 2       ; each item's row
 
 ci_magic:       db "NXK2"
