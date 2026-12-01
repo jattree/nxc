@@ -1022,7 +1022,7 @@ draw_scan_bar:
 
 ; ---- the info page
 
-; The credits, as INSTALL.NEX's info page has them; any key returns.
+; The credits, as INSTALL.NEX's info page has them; any key or button pressed returns.
 info_page:
         call    cls
         ld      hl,t_press_any
@@ -1052,11 +1052,7 @@ info_page:
         add     a,10
         ld      (text_y),a
         jr      .line
-.wait:  call    wait_release
-.down:  call    scan_keys
-        or      a
-        jr      z,.down
-        jp      wait_release
+.wait:  jp      key_wait
 
 ; ---- the check for updates (U, or `.nxc check`)
 
@@ -1167,11 +1163,7 @@ check_page:
         ld      a,INFO_KEYS_Y
         ld      bc,L_IVORY
         call    draw_text_at
-        call    wait_release
-.down:  call    scan_keys
-        or      a
-        jr      z,.down
-        jp      wait_release
+        jp      key_wait
 
 ; HL: a line of the check's page, A its row, C its colour: at CHECK_X, on black.
 check_line:
@@ -1179,9 +1171,9 @@ check_line:
         ld      b,L_BLACK
         jp      draw_text_at
 
-; Until no key is down.
+; Until no key is down on the keyboard (BASIC reads no joystick).
 wait_release:
-        call    scan_keys
+        call    scan_board
         or      a
         jr      nz,wait_release
         ret

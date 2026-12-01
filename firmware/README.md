@@ -303,11 +303,15 @@ never is, its palette entry made black, so no pixel is ever transparent and a pi
 as itself. NEW and UPDATED come from
 `c:/nxc/NEWS.TXT` ("N folder" or "U folder", CRLF lines; none, no marks), the footer's date from the first dd.dd.dd and
 0 in `c:/dot/NXCLOAD`. ENTER on a game that is ready writes `c:/tmp/nxcgame.bas` (`nxcgame_bas` in
-`../tools/nxc_launcher.py`) and sets `%G` to 1; SPACE or BREAK sets it to 0; the command waits for every key to be
-let go first, as BASIC would otherwise stop the item's line with BREAK, and NextZXOS then shows its main menu
+`../tools/nxc_launcher.py`) and sets `%G` to 1; SPACE or BREAK sets it to 0; the command waits for every key on the
+keyboard to be let go first, as BASIC would otherwise stop the item's line with BREAK (not for the joystick, which
+BASIC does not read, so a button stuck down cannot hold it), and NextZXOS then shows its main menu
 again (`if %g` with `%G` 0 falls through to it: seen in OverSpec and JNext). I shows the credits, U the check for
 updates, CAPS SHIFT and a letter jumps to that letter, I and U too. `.nxc info` shows the credits alone; `.nxc
-check` the check alone (below); `.nxc update` says not yet.
+check` the check alone (below); `.nxc update` says not yet. A Kempston joystick, or a Mega Drive pad in Kempston
+mode, drives it too: up and down move, left and right page (5 and 8), fire plays (ENTER), and a second button, any
+of bits 5 to 7 (C, A or START on the pad), shows the credits; any key or button goes back from the credits and from
+the check, and skips the ident. The keys' lines have no room for it inside a TV's safe area, so they do not name it.
 
 **Memory.** NextZXOS loads the first 8K, the stub, at 0x2000. On BASIC's stack it asks `IDE_BANK` for four pages and
 copies banks 2 and 0 (pages 4, 5, 0, 1) into them; on a stack in its 8K, interrupts off, it reads part 1, the
@@ -376,6 +380,10 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
   the frame before (with CAPS SHIFT as it was), and the list takes it from the latch, so a tap that starts and ends
   inside a long read or decode is still taken, once; a key held is repeated as before. The interrupt touches no
   paged memory. In OverSpec, ten taps of 8 frames down and 10 up during 3D Stock Car's reel moved the cursor ten.
+  The joystick's buttons are latched each by itself as it goes down, so one held all along (stuck, or held from
+  before) is never a press, stops none of the others, and does not come again when another is let go; a port that
+  reads as no joystick (two opposite directions both down, as $FF has) is none. While a key or button that does not
+  repeat is held, the picture and the clips go on.
 - For a TV's overscan, the keys' last line ends at row 240 (it was 252: the list's rows are 10 apart, not 11, and
   the lines under the frame 9), and text under the frame ends by column 310 (19 columns, not 20); nothing is drawn
   right of 310 or below 240 but the picture and its frame.
