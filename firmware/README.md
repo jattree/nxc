@@ -250,6 +250,19 @@ tail` and a 0, then each file's place from the tail's start and its length, 4 by
 entry with an empty path ends it), which `make_release.py` and `setup_card.py` read. sjasmplus builds it in pages of its
 own (from 96, never banks of the `.nex`), for the places and lengths, and appends the same bytes to `INSTALL.NEX` with
 `OUTPUT "INSTALL.NEX", a` after `SAVENEX CLOSE`, so that the build is still the one command and leaves no other file.
+Between the list and the first file comes, unlisted, what `INSTALL.NEX` says on its screens (`inst_say.asm`, 5K, its
+tag `NXT1` last): see "The text page" below.
+
+**The text page** (`inst_txt.asm`). Its screens' words are not in its banks: they are assembled in the tail at
+addresses 0x2000 to 0x3FFF (the ROM's, which no text is ever read from otherwise) and read at the start, after the
+tail's check, into an 8K page of their own from `IDE_BANK` (`txt_load`: the whole of it read, its tag there). The
+routines that print (`print`, `wrap_print`, `step`, `draw_text_at`, `copy_text`) give each text to `txt` first, which
+copies one of those addresses to `TXTBUF` in bank 2 with the page mapped at 0x6000 for that moment (what was there put
+back), and leaves any other text as it is; the info page copies its lines out whole (`txt_copy`). What it must say
+when that page cannot be read stays in bank 0 (`inst_text.asm`: that `INSTALL.NEX` is not whole, stopped, press any
+key, and the screen's header): with no handle, a file cut before or inside the texts, or the tag not there,
+`txt_fail` says so, draws nothing else, changes nothing, and the next key restarts the Next. A file cut after the texts
+behaves as before (the ident skipped, every job refusing at "Files to install").
 
 At the start, `INSTALL.NEX` checks that NEXLOAD gave the handle, that the file is the length assembled and that the tail
 starts as it should; if not, the ident is skipped and every job refuses at "Files to install" (`INSTALL.NEX is not
@@ -262,7 +275,8 @@ release folder of the older kind, with `dot/`, `nextzxos/`, `nxc/README.txt` and
 either kind writes are the same, as are their lists' lines for those files.
 
 **Memory.** Bank 2 (0x8000) holds the IM2 vectors (at 0x8000, page aligned), the code, its variables, the rest of the
-code (`inst_menus.asm`) and the stack; bank 0 (0xC000) the screen's code, its art, what it says and the CRC-32 tables.
+code (`inst_menus.asm`) and the stack; bank 0 (0xC000) the screen's code, its art, the names it uses, the text page's
+code, `inst_upd.asm` and the CRC-32 tables; what it says is in the text page (above).
 The paths `PA` and `PB` and a folder entry `DIR1` are in bank 5 at 0x4000, over the ULA's screen, where the ident's
 sound plays from: they are not used until it has. An esxDOS call made from code at 0xC000 in another bank came back, in JNext, with
 bank 0 there again, so nothing else is ever mapped there but by the ident, which maps Layer 2 at 0xE000 each time it
@@ -350,10 +364,25 @@ every page back, and sets `%G` with `IDE_INTEGER_VAR`. `M_P3DOS` is never called
 address given to esxDOS from code outside the 8K is in HL and IX both (a dot command's calls take HL). No call to
 NextZXOS is made with a page of Layer 2 at 0x6000 (`io_safe` maps the picture's page there first): NextZXOS may use
 a little of what is at 0x6000 while a call runs, building names in it and putting it back after, and a shown page
-would show it (a column of the Fogjaw ident, for a few frames, until 2026-12-01). Part 1 uses
-0x8000-0xA09A for code, 0xA600-0xBE00 for data and buffers, 0xC000-0xF2D5 for the screen's code, the art and the
-texts (none of INSTALL.NEX's art but the font, title and logo: 2.4K less than including `install_art.asm` whole); the stub's 8K holds the index, the view, a line of the list, the reveal's stripes and the clip's state to 0x3E6C.
-The clips take one more page, the media page, the first time one plays.
+would show it (a column of the Fogjaw ident, for a few frames, until 2026-12-01). Part 1 uses 0x8000-0xA9FF for code
+(the update's task stack at its end), 0xAA00-0xBEFF for data and buffers (the IM2 vectors first, page aligned; the
+key's states and IOBUF last, from the next page boundary), 0xC000-0xFFFB for the screen's code, the art and the texts
+it keeps (none of INSTALL.NEX's art but the font, title and logo); the stub's 8K holds the index, the view, a line of
+the list, the reveal's stripes and the clip's state. The clips take one more page, the media page, the first time one
+plays. What the launcher says on its screens is in part 10's second half (below, "Its texts").
+
+**Its texts** (`launch_txt.asm`). The words the list, the panel, the card, the credits and the update show are in
+part 10's second half (`launch_say.asm`), after the detail part's code and variables, at addresses below 0x2000 (the
+ROM's, which no text is ever read from otherwise; `TXT_AT` 0 and the place in the part). The routines that draw or
+copy a text (`draw_text_at`, `draw_marked`, `str_len`, `copy_text`) give it to `txt` first, which copies one of those
+to `TXTBUF` (bank 0) with the part mapped at 0x4000 for that moment, what was there put back; `txt_nth` finds the
+update's lines by number. The part is read in where it was before (at `DET_OPEN` on a cached open; on the first, when
+the scan's "Looking at the games..." is drawn; for `.nxc check` and `.nxc update`, at their first line), and if it
+cannot be, cut or without its tag, the launcher ends with the stub's own `NXC cut or mixed: recopy it` (or `Not
+enough free RAM`), as nothing could be drawn. Kept in the banks: what is drawn before the part can be had or walked a
+character at a time (the ident's `GAMES`, the counts' labels, NEW, UPDATED, UPD, the cut sets), " of " (drawn for every
+folder the first scan looks at), and the stub's messages. The hand-off file is made in `IOBUF` (`OUTBUF`), free when
+ENTER has been pressed.
 
 **The show** (`launch_card.asm`; the rules in `../tools/nxc_launcher.py`, from "the panel's motion and cards"), for the
 owner's video. One thing moves at a time, in the foreground; the interrupt only counts frames.
@@ -458,7 +487,32 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
 
 **The file.** The stub's 8K; part 1, 32K, ending in `NXL1`; then the update's parts, 8K each from offset 40,960,
 each ending in its own tag (`../spec/UPDATE-PARTS.md`): NET, HASH, VER1, VER2, CHECK, PLAN, PLAN2, APPLY; then the
-launcher's own part 10, DET (favourites, recently played, the detail card and the credits). 112K.
+launcher's own part 10, DET (favourites, recently played, the detail card and the credits, and in its second half
+what the launcher says). 112K.
+
+**Room**, in bytes, as sjasmplus builds it (2026-12-01, branch program-room; the table in `../spec/UPDATE-PARTS.md`
+has each part). Where to put something new: code that draws, or reads GAMES.TXT's lines (mapped at 0x6000), or takes a
+page, stays in part 1; code and data that do neither can go in a part (slot A, as the detail part); a text the screen
+shows goes in `launch_say.asm`.
+
+| Where | Free | What it holds |
+|---|---:|---|
+| stub, 0x2000-0x3EFF | 145 | the stub's code and messages, the games' table, the view, a line, the reveal's and the clip's state |
+| bank 2 code, 0x8000-0xA9FF | 1,062 | the launcher's code but the screen's, the update's task stack |
+| bank 2 data, 0xAA00-0xBEFF | 151 | (before the page boundary the key's states start on) variables, names, paths, a folder entry, IOBUF |
+| bank 0, 0xC000-0xFFFB | 1,088 (+82) | the screen's code, the picture's tables, the art, the texts it keeps, the update's shared area |
+| part 10, slot A | 199 | the detail part's code and variables, then the launcher's texts |
+
+(The +82 in bank 0 is before the page boundary the picture's tables start on: room for code placed before them.)
+
+INSTALL.NEX, the same way: bank 2 103 (the jobs' code, the lists' and the paths' code, the ident's player, the
+variables, `inst_menus.asm`, the stack); bank 0 4,511 (the screen's code, the art and font, the names, the CRC-32
+tables, `inst_clips.asm`, `inst_cache.asm`, `inst_upd.asm`, `inst_txt.asm`). Bank 2 can be freed the same way as bank 0
+was, by moving code to bank 0 now that it has room: `inst_menus.asm` (3.3K, enMenus.cfg's editing, INSTALL and REMOVE
+only), `inst_cfg.asm` (1K) or the ident's player (`inst_ident.asm`, 1.5K, which runs once at the start and could also
+be a page read from the tail like the texts). The art (`install_art.asm`, 4.8K) can follow the texts later: it is read
+inside the drawing loops (every glyph, every picture), so its page would have to be mapped around each one, and the
+texts alone free the room asked for.
 
 **The cache.** Looking at a folder costs NextZXOS a search of `c:/nxc` (66 ms a folder in OverSpec), so the launcher
 keeps what it found in `c:/nxc/LAUNCH.DAT`, which it alone writes (`launch_cache.asm`; `cache_bytes` and `read_cache`

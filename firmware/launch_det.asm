@@ -16,7 +16,9 @@ DET_HEAD_X      equ 16
 DET_BODY_X      equ 32
 DET_HELP_X      equ 48
 DET_GAP         equ 5
-DET_ROOM        equ $2000 - 64              ; the out page's room for lines (an end, and a line, always fit)
+D_HLP           equ $5c00 - 1               ; HLP1's first HELP_READ bytes and a 0, at the out page's top (at 0x4000)
+DET_ROOM        equ D_HLP - $4000 - 64      ; the out page's room for lines below it (an end, and a line, always fit)
+DET_FOOT        equ det_foot + $6000        ; (launch_say.asm's, in this page's second half, as it is while this runs)
 DET_STAGE_MAX   equ 560
 TEXT_READ       equ 252                     ; the menu's part of INF1 (spec, "Text blocks")
 HELP_READ       equ 1024
@@ -942,7 +944,11 @@ det_card:
 .z:     ld      (hl),a
         inc     hl
         djnz    .z
-        ld      (d_hlp),a                   ; (and no help yet)
+        ld      a,(det_page)                ; (and no help yet)
+        call    map2
+        xor     a
+        ld      (D_HLP),a
+        call    d_basic
         ld      de,(d_game)                 ; from GAMES.TXT: the title, publisher, version, first target, path
         call    d_line
         push    hl
@@ -1064,20 +1070,27 @@ walk_patch:
         ld      bc,4
         ldir
         jr      .block
-.hlp:   ld      a,(d_hlp)                   ; (the first)
+.hlp:   ld      a,(d_hlp_got)               ; (the first that has a first byte)
         or      a
         jr      nz,.block
         ld      bc,HELP_READ
         call    .read
-        ld      hl,IOBUF
-        ld      de,d_hlp
         ld      a,b
         or      c
         jr      z,.block
+        push    bc
+        ld      a,(det_page)                ; to the out page's top
+        call    map2
+        pop     bc
+        ld      hl,IOBUF
+        ld      de,D_HLP
         ldir
         xor     a
         ld      (de),a
-        jr      .block
+        ld      a,(D_HLP)
+        ld      (d_hlp_got),a
+        call    d_basic
+        jp      .block
 .trn:   ld      bc,NAME_ROOM + 2
         call    .read
         ld      a,c
@@ -1797,7 +1810,7 @@ with_help:
         ld      hl,dw_line
         call    d_put
         pop     de
-        ld      hl,d_hlp                    ; the help: HLP1's first HELP_READ bytes, in this page
+        ld      hl,D_HLP                    ; the help: HLP1's first HELP_READ bytes, in the out page (mapped)
         ld      bc,HELP_READ
         call    d_value
         ret     c
@@ -1995,7 +2008,7 @@ det_credits:
         ld      hl,(credit_n)
         ld      (det_count),hl
         call    d_basic
-        ld      de,det_foot                 ; "loader 26.12.05  2026-12-01 9712cbf"
+        ld      de,DET_FOOT                 ; "loader 26.12.05  2026-12-01 9712cbf"
         ld      a,(loader_date)
         or      a
         jr      z,.rel
@@ -2028,7 +2041,7 @@ det_credits:
         inc     de
         jr      .k
 .id:    ld      de,(d_rec_e)
-        ld      a,(det_foot)
+        ld      a,(DET_FOOT)
         or      a
         jr      z,.copy
         ld      a,' '
@@ -2153,6 +2166,7 @@ dw_to:          dw      0
 d_cn:           db      0
 d_found:                                    ; (cleared for each card)
 d_blocks:       db      0
+d_hlp_got:      db      0                   ; HLP1 read (its first byte)
 d_inf_at:       ds      8                   ; INF1's place and length in the patch
 d_prf_at:       ds      8
 d_c2:           db      0                   ; SET2 colours, language sets of the sprite build
@@ -2166,7 +2180,6 @@ d_who:          ds      25
 d_cby:          ds      25
 d_found_end:
         ASSERT  d_found_end - d_found < 256
-d_hlp:          ds      HELP_READ + 1
 d_title:        ds      DET_WIDE + 1
 d_pub:          ds      DET_WIDE + 1
 d_ver:          ds      9
@@ -2184,7 +2197,4 @@ d_lineb         equ     d_stage             ; the two files' lines, and the reco
 d_rdbuf         equ     d_stage + 300       ; (read and written, never both at once)
 d_wrbuf         equ     d_rdbuf
         ASSERT  D_LINE_MAX + 1 <= 300 && 300 + RD_SIZE <= DET_STAGE_MAX
-det_end:
-        ASSERT  det_end <= $7ffc, "the detail part is full"
-        ds      $7ffc - $, 0
-        db      "NXD1"
+det_end:                                    ; (the launcher's texts after it: nxc.asm, launch_say.asm)

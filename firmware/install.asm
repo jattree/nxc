@@ -259,6 +259,8 @@ start:
         call    slash_src
         call    tail_check                  ; INSTALL.NEX whole: what it carries can be read
         call    reserve_pages
+        call    txt_load                    ; what it says (inst_txt.asm): without it, only that it cannot
+        jp      c,txt_fail
         call    ident_play
         call    ui_init
 
@@ -421,7 +423,6 @@ ident_play:
         include "inst_cfg.asm"
         include "inst_list.asm"
         include "inst_jobs.asm"
-        include "inst_upd.asm"
         include "inst_ident.asm"
 
 code2_end:
@@ -497,6 +498,8 @@ n = n + 1
         include "inst_menu.asm"
         include "inst_clips.asm"
         include "inst_cache.asm"
+        include "inst_upd.asm"
+        include "inst_txt.asm"
         include "inst_text.asm"
         include "install_art.asm"
 
@@ -539,6 +542,12 @@ tail:
         db      "fogjaw/IDENT.GIN", 0
         dd      0, 0
         db      0
+tl_text:                                    ; what it says (inst_say.asm), at the ROM's addresses (inst_txt.asm)
+        DISP    TXT_AT
+        include "inst_say.asm"
+        db      "NXT1"                      ; (its tag, last)
+txt_disp_end:
+        ENT
 tl_nexclash:    incbin  "../sdcard/dot/NEXCLASH"
 tl_hand:        incbin  "../sdcard/nextzxos/NXCHAND.BAS"
 tl_launcher:    incbin  "../sdcard/dot/NXC"
@@ -548,6 +557,7 @@ tl_gin:         incbin  "fogjaw/IDENT.GIN"
 tail_end:
         OUTEND
 
+tl_text_at      equ     ((($$tl_text) - TAIL_PAGE) << 13) + tl_text - $e000
 tl_nexclash_at  equ     ((($$tl_nexclash) - TAIL_PAGE) << 13) + tl_nexclash - $e000
 tl_hand_at      equ     ((($$tl_hand) - TAIL_PAGE) << 13) + tl_hand - $e000
 tl_launcher_at  equ     ((($$tl_launcher) - TAIL_PAGE) << 13) + tl_launcher - $e000
@@ -555,6 +565,8 @@ tl_readme_at    equ     ((($$tl_readme) - TAIL_PAGE) << 13) + tl_readme - $e000
 tl_gms_at       equ     ((($$tl_gms) - TAIL_PAGE) << 13) + tl_gms - $e000
 tl_gin_at       equ     ((($$tl_gin) - TAIL_PAGE) << 13) + tl_gin - $e000
 tail_len        equ     ((($$tail_end) - TAIL_PAGE) << 13) + tail_end - $e000
+tl_text_len     equ     tl_nexclash_at - tl_text_at
+        ASSERT  tl_text_len <= $2000 && txt_disp_end <= TXT_AT + $2000
 tl_nexclash_len equ     tl_hand_at - tl_nexclash_at
 tl_hand_len     equ     tl_launcher_at - tl_hand_at
 tl_launcher_len equ     tl_readme_at - tl_launcher_at

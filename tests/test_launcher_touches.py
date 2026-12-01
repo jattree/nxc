@@ -494,5 +494,28 @@ class TestCard(TL.Base):
         self.assertEqual(m.integer_vars, {6: 0})
 
 
+class TestTextHalf(TL.Base):
+    """What the launcher says is in part 10's second half (launch_say.asm). With part 10 cut off, or its tag not
+    there, the launcher draws none of it: it ends with the stub's own "NXC cut or mixed: recopy it", every page given
+    back; the list, the credits and the check alike."""
+
+    def test_a_cut_or_mixed_file(self) -> None:
+        part10 = 8192 + 32768 + 8192 * 8
+        cut = self.binary[:part10]
+        notag = self.binary[:-4] + b"NXD0"
+        root, _ = TL.TestEnd.one(self)
+        for name, binary in (("cut", cut), ("no tag", notag)):
+            for argument in (None, "info", "check"):
+                with self.subTest(name, argument=argument):
+                    m = TL.nh.Launcher(binary, self.symbols, TL.Card(root), steps=[("wait", 10), ("key", "space")])
+                    try:
+                        m.start(argument)
+                    except TL.nh.Hung:
+                        self.fail("hung")
+                    self.assertEqual(m.clean(), [])
+                    self.assertEqual(m.error, "NXC cut or mixed: recopy it")
+                    self.assertEqual(m.integer_vars, {6: 0})
+
+
 if __name__ == "__main__":
     unittest.main()

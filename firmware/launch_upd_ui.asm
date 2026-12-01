@@ -61,7 +61,6 @@ s_upd_plan:     db      "c:/nxcupd/PLAN.TXT", 0
 s_upd_plan_new: db      "c:/nxcupd/PLAN.NEW", 0
 s_upd_done:     db      "c:/nxcupd/DONE.TXT", 0
 s_upd_nxc_old:  db      "c:/dot/NXC.OLD", 0
-t_upd_finishing: db     "Finishing the update", 0
 upd_say:        db      0
 upd_fh:         db      0
 
@@ -89,15 +88,10 @@ upd_line:
         jr      z,.copy
         cp      E_UPDATED
         jr      z,.updated
-        ld      b,a                         ; the A'th line of t_upd_lines
+        ld      b,a                         ; the A'th line of t_upd_lines (part 10's)
         ld      hl,t_upd_lines
         or      a
-        jr      z,.put
-.skip:  ld      a,(hl)
-        inc     hl
-        or      a
-        jr      nz,.skip
-        djnz    .skip
+        call    nz,txt_nth
 .put:   call    copy_text
         ld      a,(upd_result)
         cp      E_UP_TO_DATE
@@ -227,49 +221,6 @@ UR_CLIPS        equ 23
 UR_BYTES        equ 25
 ub_first:       db      0
 
-t_u_ready:        db      "Update ready", 0
-t_colon:        db      ": ", 0
-t_comma:        db      ", ", 0
-t_u_game:         db      " game", 0
-t_u_games:        db      " games", 0
-t_launcher_w:   db      "launcher", 0
-t_loader_w:     db      "loader", 0
-t_clips_w:      db      "clips", 0
-t_press_u:      db      ". Press U", 0
-t_says:         db      "updates.fogjaw.com says ", 0
-t_full:         db      "The card is nearly full: ", 0
-t_k_more:       db      " K more needed", 0
-t_wrong_copy:   db      "The site sent a wrong copy of ", 0
-; by E_*, from E_OK
-t_upd_lines:
-        db      0                                           ; E_OK
-        db      "No record: c:/nxc/INSTALLED.TXT", 0
-        db      "No answer from updates.fogjaw.com", 0
-        db      0                                           ; E_STATUS
-        db      "The answer came in pieces", 0
-        db      "The answer has no length", 0
-        db      "A wrong range came back", 0
-        db      "The update is not genuine", 0
-        db      "The site offers an older update", 0
-        db      "The file list is not the one signed", 0
-        db      "The file list is not one", 0
-        db      0                                           ; E_WRONG_COPY
-        db      "A new release needs INSTALL.NEX: see github.com/jattree/nxc", 0
-        db      0                                           ; E_FULL
-        db      "Stopped: press U to go on", 0
-        db      "The card could not be written", 0
-        db      "nxc is not set up on this card: use INSTALL.NEX", 0
-        db      "NXC cut or mixed: recopy it", 0
-        db      "Not enough free RAM", 0
-        db      0                                           ; E_CANCEL
-        db      "Up to date", 0
-        db      0                                           ; E_READY
-        db      "The answer is too long", 0
-        db      "The plan is not one", 0
-        db      "Two files of the release have one name in c:/nxcupd", 0
-        db      0                                           ; E_UPDATED
-        db      "Not in this build yet", 0
-        db      "No update available.", 0                    ; E_NO_UPDATE
 
 ; UBUF drawn at CHECK_X, row A, colour C; a line longer than the screen has room for broken at spaces, the rest on
 ; the rows below.
@@ -432,7 +383,6 @@ upd_draw_banner:
         jp      draw_text_at
 
 upd_banner_on:  db      0
-t_needs_line:   db      "A new release needs INSTALL.NEX: see github.com/jattree/nxc", 0
 upd_bg_done:    db      0
 upd_bg_want:    db      0
 
@@ -541,9 +491,6 @@ upd_heading:
         ld      bc,L_IVORY
         jp      draw_text_at
 t_phases:       dw      t_checking, t_working_out, t_fetching, t_putting
-t_working_out:  db      "Working out what to fetch...", 0
-t_fetching:     db      "Fetching the update...", 0
-t_putting:      db      "Putting it in place...", 0
 up_shown:       db      0
 
 ; "Fetched N K of M K", once the plan has said how much (upd_staged), at CHECK_Y + 12.
@@ -644,13 +591,5 @@ k_of_sum:
 up_t:           dw      0
 upd_updated:    db      0
 s_zero32:       dd      0
-t_fetched:      db      "Fetched ", 0
-t_k_of:         db      " K of ", 0
-t_k_about:      db      " K, about ", 0
-t_min:          db      " min", 0
 up_n:           dw      0
 up_m:           dw      0
-t_updated_to:   db      "Updated to ", 0
-t_upd_new:      db      " new, ", 0
-t_upd_updated:  db      " updated, ", 0
-t_upd_removed:  db      " removed. Open NXC Games again", 0

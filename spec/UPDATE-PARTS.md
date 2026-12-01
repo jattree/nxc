@@ -23,7 +23,7 @@ sjasmplus run that makes `sdcard/dot/NXC`, so a part uses the launcher's labels 
 | 7 | PLAN | 81,920 | slot A, 0x6000 | `NXP1` | `upd_plan.asm` (+ `upd_plan_lib.asm`) | main |
 | 8 | PLAN2 | 90,112 | slot A, 0x6000 | `NXP2` | `upd_plan2.asm` (+ `upd_plan_lib.asm`) | main |
 | 9 | APPLY | 98,304 | slot A, 0x6000 | `NXA1` | `upd_apply.asm` | main |
-| 10 | DET | 106,496 | slot A, 0x6000 | `NXD1` | `launch_det.asm` | launcher (not the update's) |
+| 10 | DET | 106,496 | slot A, 0x6000; its texts below 0x2000 | `NXD1` | `launch_det.asm`, then `launch_say.asm` | launcher (not the update's) |
 
 The file is then 114,688 bytes. Part N (N >= 2) is at offset `40960 + (N - 2) * 8192` (`PART_AT(N)`), 8,192 bytes,
 its tag in its last 4 (0x7FFC in slot A, 0x5FFC in slot B). Until a part's code lands its place holds 8,188 zero
@@ -303,6 +303,32 @@ leaves page 10 at 0x4000 and NC, but `DET_CARD` and `DET_CREDITS` with carry whe
 
 A file is written as FILE.NEW, then FILE.TXT deleted and FILE.NEW renamed to it; FILE.NEW is read when FILE.TXT is
 not there (a cut between the two). A file that is not there, or not one, is as if empty.
+
+**Its second half** is what the launcher says on its screens (`launch_say.asm`), assembled after the detail part's
+code and variables at addresses below 0x2000 (`TXT_AT` 0, and the place in the part): no code runs there and nothing
+calls it. The launcher reads it in its own banks' routines that draw or copy a text (`txt`, `launch_txt.asm`), with
+the part mapped at 0x4000 for a moment; it reads the part in for that if it is not (`upd_load`), and ends with the
+stub's `msg_cut` if it cannot be. The card's help (HLP1) is kept at the out page's top (`D_HLP`, 0x5BFF with
+`det_page` at 0x4000), the card's lines below it. The credits' footer (`det_foot`) is in the second half, written as
+`det_foot + 0x6000` while the part runs.
+
+## Room
+
+Bytes free in each part as sjasmplus builds it (2026-12-01, branch program-room), the zeros before its tag; the
+launcher's banks are in `firmware/README.md`, "Room". A part's code that runs while others are mapped keeps to its own
+page and the shared area; a new part goes at the end.
+
+| Part | Name | Free |
+|---:|---|---:|
+| 2 | NET | 3,916 |
+| 3 | HASH | 5,212 |
+| 4 | VER1 | 1,721 |
+| 5 | VER2 | 4,252 |
+| 6 | CHECK | 2,995 |
+| 7 | PLAN | 3,546 |
+| 8 | PLAN2 | 2,057 |
+| 9 | APPLY | 6,423 |
+| 10 | DET | 199 (after its code, its variables and the launcher's texts) |
 
 ## The launcher's side (`launch_upd.asm`, main)
 

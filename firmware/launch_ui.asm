@@ -288,6 +288,7 @@ draw_text_at:
         ld      (gfg),a
         ld      a,b
         ld      (gbg),a
+        call    txt                         ; (one of part 10's: copied out first)
 .char:  ld      a,(hl)
         or      a
         ret     z
@@ -375,6 +376,7 @@ draw_marked:
         ld      (gfg),a
         xor     a
         ld      (gbg),a
+        call    txt
 .char:  ld      a,(hl)
         or      a
         ret     z
@@ -408,6 +410,7 @@ mark_colours:   db      L_LIME, L_IVORY, L_DIM
 ; The length of the text at HL: BC (to 255). Keeps HL.
 str_len:
         push    hl
+        call    txt
         ld      bc,0
 .c:     ld      a,(hl)
         or      a

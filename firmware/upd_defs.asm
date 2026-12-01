@@ -17,6 +17,7 @@ P_CHECK         equ 6
 P_PLAN          equ 7
 P_PLAN2         equ 8
 P_APPLY         equ 9
+TXT_AT          equ 0                       ; the launcher's texts' addresses: part 10's second half (launch_txt.asm)
 P_DET           equ 10                      ; the launcher's own: favourites, recent, the detail card (launch_det.asm)
 P_LAST          equ 10
 DET_OPEN        equ $6000                   ; the detail part's entries (launch_det.asm)

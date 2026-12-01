@@ -1182,8 +1182,13 @@ det_call:
         call    upd_load
         pop     de
         pop     hl
-        ret     c
-        ld      a,P_DET
+        jr      nc,.call
+        cp      E_CUT                       ; cut, or its tag not there: what the launcher says is in it too
+        scf
+        ret     nz
+        ld      hl,msg_cut
+        jp      launch_fail
+.call:  ld      a,P_DET
         jp      part_call
 det_parts:      db      P_DET, 0
 

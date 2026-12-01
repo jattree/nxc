@@ -439,7 +439,8 @@ class AgainstSetupCard(unittest.TestCase):
         machine = ih.InstallMachine(self.nex, sym, ih.Card(root), keys=["i"])
         with self.assertRaises(ih.Hung):            # waiting for a key to go back
             machine.run()
-        memory, at, y, lines = machine.m.memory, sym["info_lines"], sym["INFO_Y"], []
+        memory = machine.page(machine.m.memory[sym["txt_page"]])          # the text page's (inst_txt.asm)
+        at, y, lines = sym["info_lines"] - sym["TXT_AT"], sym["INFO_Y"], []
         rows = machine.layer2()
         while memory[at] != 0xFF:
             y += memory[at]
@@ -576,6 +577,29 @@ class AgainstSetupCard(unittest.TestCase):
                 machine = self.install(root, **kw)
                 self.assertIn("Stopped. Nothing was changed.", machine.text())
                 self.assertIn(message, flat(machine))
+                self.assertEqual(ih.Card(root).tree(), before)
+                self.assertEqual(wrote(machine), [])
+
+    def test_a_text_page_that_cannot_be_read(self):
+        """What INSTALL.NEX says is in its tail (inst_say.asm), read into a page at the start. A file cut inside it, or
+        its tag not there, or no handle: it says so in bank 0's own words (that INSTALL.NEX is not whole, stopped),
+        draws no menu and nothing else, changes nothing, and the next key restarts the Next."""
+        nex = self.nex
+        at = self.symbols["tl_text_at"] + 512 + 2 * 16384
+        tag = at + self.symbols["tl_text_len"] - 4
+        self.assertEqual(nex[tag:tag + 4], b"NXT1")
+        cases = {"cut in it": nex[:at + 1000], "cut before it": nex[:at], "no tag": nex[:tag] + b"NXT0" + nex[tag + 4:],
+                 "no handle": nex[:140] + bytes(2) + nex[142:]}
+        for name, data in cases.items():
+            with self.subTest(name):
+                root = self.card(name.replace(" ", "_"))
+                before = ih.Card(root).tree()
+                machine = self.install(root, nex=data)
+                said = machine.text()
+                self.assertIn("INSTALL.NEX is not whole: the files it carries are missing.", flat(machine))
+                self.assertIn("Stopped. Nothing was changed.", said)
+                self.assertNotIn("THIS CARD", said)
+                self.assertTrue(flat(machine).rstrip().endswith("Press any key to restart the Next."), flat(machine))
                 self.assertEqual(ih.Card(root).tree(), before)
                 self.assertEqual(wrote(machine), [])
 

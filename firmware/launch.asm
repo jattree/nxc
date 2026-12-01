@@ -632,7 +632,7 @@ code2_end:
 
 ; ---- bank 2's data: variables, buffers NextZXOS is given, IM2 vectors, the stack
 
-B2_DATA         equ     $a600
+B2_DATA         equ     $aa00
         include "launch_vars.asm"
 b2_end:
         ASSERT  b2_end <= STACK_TOP - 256, "bank 2's data runs into the stack"
@@ -649,6 +649,7 @@ b2_end:
         include "launcher_art.asm"
         include "launch_upd_ui.asm"
         include "launch_upd0.asm"
+        include "launch_txt.asm"
 
 code0_end:
         ASSERT  code0_end <= PART_TAG_AT, "bank 0 is full"

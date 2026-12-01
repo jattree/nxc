@@ -237,6 +237,8 @@ ftab:           ds      F_PAGES
 pages1:         ds      SINGLE_PAGES
 rel_id:         ds      ID_MAX + 1
 inst_id:        ds      ID_MAX + 1
+txt_page:       db      0                   ; the text page (inst_txt.asm)
+TXTBUF:         ds      TXT_MAX + 1         ; a text of it, copied out
 SRC:            ds      272                 ; the folder INSTALL.NEX was opened from
 EB:             ds      32
 STATBUF:        ds      16

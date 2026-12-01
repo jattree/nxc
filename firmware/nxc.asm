@@ -801,3 +801,10 @@ stub_stack      equ     $4000
         include "launch_det.asm"
         ENDMODULE
         ent
+        disp    TXT_AT + det.det_end - $6000 ; and in its second half, what the launcher says (launch_txt.asm)
+        include "launch_say.asm"
+say_end:
+        ent
+        ASSERT  say_end - TXT_AT <= $1ffc, "part 10 is full"
+        ds      $1ffc - (say_end - TXT_AT), 0
+        db      "NXD1"

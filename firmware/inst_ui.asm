@@ -282,6 +282,7 @@ draw_text_at:
         ld      (gfg),a
         xor     a
         ld      (gbg),a
+        call    txt                         ; (one of the text page's: copied out first)
 .char:
         ld      a,(hl)
         or      a
@@ -498,15 +499,18 @@ scroll:
         ret
 
 print:                                      ; the text at HL, as it is
-        ld      a,(hl)
+        call    txt
+.char:  ld      a,(hl)
         or      a
         ret     z
         call    putc
         inc     hl
-        jr      print
+        jr      .char
 
 ; The text at HL, a word at a time: a word that would not fit on the line starts the next. 10 is a new line.
 wrap_print:
+        call    txt
+wrap_go:
         ld      a,(hl)
         or      a
         ret     z
@@ -514,7 +518,7 @@ wrap_print:
         jr      nz,.not_nl
         call    newline
         inc     hl
-        jr      wrap_print
+        jr      wrap_go
 .not_nl:
         cp      ' '
         jr      nz,.word
@@ -527,7 +531,7 @@ wrap_print:
         call    putc
 .skip:
         inc     hl
-        jr      wrap_print
+        jr      wrap_go
 .word:
         push    hl
         ld      c,0
@@ -557,17 +561,18 @@ wrap_print:
 .chars:
         ld      a,(hl)
         or      a
-        jr      z,wrap_print
+        jr      z,wrap_go
         cp      ' '
-        jr      z,wrap_print
+        jr      z,wrap_go
         cp      10
-        jr      z,wrap_print
+        jr      z,wrap_go
         call    putc
         inc     hl
         jr      .chars
 
 ; A step's line: up to LABEL_W characters of the text at HL, then dots to RESULT_AT, where its result goes.
 step:
+        call    txt
         call    fresh_line
         ld      a,ATTR_TEXT
         ld      (cur_attr),a

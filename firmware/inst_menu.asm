@@ -308,7 +308,11 @@ info_page:
         call    cls
         ld      a,INFO_Y
         ld      (opt_y),a
-        ld      hl,info_lines
+        ld      hl,info_lines               ; (the text page's: a copy walked, in PB)
+        ld      de,PB
+        ld      bc,info_lines_end - info_lines
+        call    txt_copy
+        ld      hl,PB
 .line:
         ld      a,(hl)                      ; the rows down from the line before, $FF at the end
         cp      $ff
@@ -342,53 +346,6 @@ info_page:
         ld      c,C_IVORY
         call    draw_text_at
         jp      wait_key
-
-; Each line: the rows down from the line before, its colour, its left column, its text. The words are the owner's;
-; a line too long for the screen goes on in the next, further in, its words as they were.
-info_lines:
-        db      0, C_LIME
-        dw      16
-        db      ".nxc",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "loader, installer, launcher:",0
-        db      LINE_H, C_IVORY
-        dw      48
-        db      "Jon Attree",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "each patch: its author, shown on",0
-        db      LINE_H, C_IVORY
-        dw      48
-        db      "its own menu",0
-        db      LINE_H + 5, C_LIME
-        dw      16
-        db      "NexClash toolkit",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "Dean Woodyatt (Bleugh.biz),",0
-        db      LINE_H, C_IVORY
-        dw      48
-        db      "with Jon Attree",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "bleughb/nexclash, GPL-3.0-or-later",0
-        db      LINE_H + 5, C_IVORY
-        dw      16
-        db      "Font: Press Start 2P",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "Copyright 2012 The Press Start 2P",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "Project Authors (cody@zone38.net),",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "SIL Open Font License 1.1",0
-        db      LINE_H + 5, C_LIME
-        dw      16
-        db      "Fogjaw Games",0
-        db      $ff
 
 options:
         dw      img_install, t_opt_install
