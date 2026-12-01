@@ -542,24 +542,28 @@ each ending in its own tag (`../spec/UPDATE-PARTS.md`): NET, HASH, VER1, VER2, C
 launcher's own part 10, DET (favourites, recently played, the detail card and the credits), and part 11, SAY (what
 the launcher says, `NXS1`). 120K.
 
-**Room**, in bytes, as sjasmplus builds it (2026-12-01, branch program-room; the table in `../spec/UPDATE-PARTS.md`
-has each part). Where to put something new: code that draws, or reads GAMES.TXT's lines (mapped at 0x6000), or takes a
+**Room**, in bytes, as sjasmplus builds it (2026-12-01, branch pad-everywhere with loader-pad; the table in
+`../spec/UPDATE-PARTS.md` has each part). Where to put something new: code that draws, or reads GAMES.TXT's lines (mapped at 0x6000), or takes a
 page, stays in part 1; code and data that do neither can go in a part (slot A, as the detail part); a text the screen
 shows goes in `launch_say.asm`.
 
 | Where | Free | What it holds |
 |---|---:|---|
-| stub, 0x2000-0x3EFF | 145 | the stub's code and messages, the games' table, the view, a line, the reveal's and the clip's state |
-| bank 2 code, 0x8000-0xA9FF | 1,062 | the launcher's code but the screen's, the update's task stack |
-| bank 2 data, 0xAA00-0xBEFF | 151 | (before the page boundary the key's states start on) variables, names, paths, a folder entry, IOBUF |
-| bank 0, 0xC000-0xFFFB | 1,088 (+82) | the screen's code, the picture's tables, the art, the texts it keeps, the update's shared area |
-| part 10, slot A | 199 | the detail part's code and variables, then the launcher's texts |
+| stub, 0x2000-0x3EFF | 139 | the stub's code and messages, the games' table, the view, a line, the reveal's and the clip's state |
+| bank 2 code, 0x8000-0xA9FF | 335 | the launcher's code but the screen's, the actions box (`launch_box.asm`), the update's task stack |
+| bank 2 data, 0xAA00-0xBEFF | 142 | (before the page boundary the key's states start on) variables, names, paths, a folder entry, IOBUF |
+| bank 0, 0xC000-0xFFFB | 455 (+136) | the screen's code, the box's drawing, the picture's tables, the art and arrows, the texts it keeps, the update's shared area |
+| part 10, slot A | 1,701 | the detail part's code and variables |
+| part 11 | 6,321 | the launcher's texts |
 
-(The +82 in bank 0 is before the page boundary the picture's tables start on: room for code placed before them.)
+(The +136 in bank 0 is before the page boundary the picture's tables start on: room for code placed before them.
+Before the pad, 2026-12-01 on program-room: stub 145, bank 2 code 1,062, data 151, bank 0 1,088 (+82), part 10 199
+with the texts in it.)
 
-INSTALL.NEX, the same way: bank 2 103 (the jobs' code, the lists' and the paths' code, the ident's player, the
-variables, `inst_menus.asm`, the stack); bank 0 4,511 (the screen's code, the art and font, the names, the CRC-32
-tables, `inst_clips.asm`, `inst_cache.asm`, `inst_upd.asm`, `inst_txt.asm`). Bank 2 can be freed the same way as bank 0
+INSTALL.NEX, the same way: bank 2 63 (the jobs' code, the lists' and the paths' code, the ident's player, the
+variables, `inst_menus.asm`, the stack); bank 0 3,795 (the screen's code, the pad's (`inst_pad.asm`), the art, font
+and arrows, the names, the CRC-32 tables, `inst_clips.asm`, `inst_cache.asm`, `inst_upd.asm`, `inst_txt.asm`); before
+the pad 103 and 4,511; the text page has 2,989 of its 8K free (3,185 before). Bank 2 can be freed the same way as bank 0
 was, by moving code to bank 0 now that it has room: `inst_menus.asm` (3.3K, enMenus.cfg's editing, INSTALL and REMOVE
 only), `inst_cfg.asm` (1K) or the ident's player (`inst_ident.asm`, 1.5K, which runs once at the start and could also
 be a page read from the tail like the texts). The art (`install_art.asm`, 4.8K) can follow the texts later: it is read

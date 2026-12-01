@@ -319,21 +319,22 @@ ends with the stub's `msg_cut` if it cannot be.
 
 ## Room
 
-Bytes free in each part as sjasmplus builds it (2026-12-01, branch program-room), the zeros before its tag; the
+Bytes free in each part as sjasmplus builds it (2026-12-01, branch pad-everywhere), the zeros before its tag; the
 launcher's banks are in `firmware/README.md`, "Room". A part's code that runs while others are mapped keeps to its own
 page and the shared area; a new part goes at the end.
 
 | Part | Name | Free |
 |---:|---|---:|
-| 2 | NET | 3,916 |
+| 2 | NET | 3,908 |
 | 3 | HASH | 5,212 |
 | 4 | VER1 | 1,721 |
 | 5 | VER2 | 4,252 |
-| 6 | CHECK | 2,995 |
+| 6 | CHECK | 2,989 |
 | 7 | PLAN | 3,546 |
 | 8 | PLAN2 | 2,057 |
 | 9 | APPLY | 6,423 |
-| 10 | DET | 199 (after its code, its variables and the launcher's texts) |
+| 10 | DET | 1,701 (after its code and variables) |
+| 11 | SAY | 6,321 (after the launcher's texts) |
 
 ## The launcher's side (`launch_upd.asm`, main)
 
