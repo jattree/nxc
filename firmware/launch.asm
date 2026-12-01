@@ -107,6 +107,8 @@ launch_leave:
         ld      a,(cache_dirty)             ; what the pass found so far, kept
         or      a
         call    nz,write_cache
+        ld      hl,show_fh                  ; SHOW.IDX
+        call    close_at
         di
         call    pic_close
         ld      a,$69                       ; nothing shown while its pages go (the stub puts the display back)
@@ -388,6 +390,8 @@ key_map:
 
 ; A move: rapid if it came within RAPID frames of the one before (its picture then comes at once).
 note_move:
+        ld      hl,$ffff                    ; a clip that failed may be tried again
+        ld      (show_bad),hl
         ld      hl,(frames)
         ld      de,(last_move)
         ld      (last_move),hl
@@ -410,8 +414,19 @@ idle:
         jp      nz,intro_step
         ld      a,(pic_state)
         cp      PS_REVEAL
-        call    nz,glow_tick
-        ld      hl,(frames)
+        call    c,glow_tick
+        ld      a,(pic_state)               ; a clip at its loop: the pass over the folders a turn
+        cp      PS_SHOW
+        jr      nz,.rest
+        ld      a,(show_bgturn)
+        or      a
+        jr      z,.rest
+        dec     a
+        ld      (show_bgturn),a
+        ld      a,(bg_on)
+        or      a
+        jp      nz,bg_step
+.rest:  ld      hl,(frames)
         ld      de,(moved_at)
         or      a
         sbc     hl,de
@@ -429,6 +444,7 @@ idle:
         include "launch_fs.asm"
         include "launch_games.asm"
         include "launch_cache.asm"
+        include "launch_show.asm"
         include "launch_key.asm"
 
 ; ---- the network part (net.asm, part 2)

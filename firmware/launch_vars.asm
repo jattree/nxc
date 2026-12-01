@@ -176,8 +176,6 @@ OUTBUF:         ds      128 + 3 + 7 + 260 + 3 + 262 + 1
 CELLROW:        ds      8 * 32 + 32         ; a row of cells: its 8 lines, then its attributes
 cell_mask:      db      $1f                 ; the rows of each cell's five drawn (bit 0 the top)
 cell_rm:        db      0
-STRIPES:        ds      PIC_H               ; loading stripes: each row's colour, 0 to leave it
-rv_done:        ds      PIC_H               ; the reveal: each row of the picture loaded
 rv_line:        db      0                   ; pixel lines loaded, in a tape's order
 rv_attr:        db      0                   ; character rows coloured
 rv_pilot:       db      0                   ; frames of the pilot's stripes left
@@ -219,6 +217,19 @@ ident_t0:       dw      0
 ident_last:     db      0
 ident_held:     db      0
 ident_ring:     db      0
+games_rows:     dw      0                   ; GAMES.TXT's lines after its first
+show_ok:        db      0                   ; SHOW.IDX: 0 not read yet, 1 good, 2 not to be used
+show_fh:        db      0                   ; it, open while the launcher runs
+show_ch:        db      0                   ; the playing clip's chunk
+show_page:      db      0                   ; the media page
+show_len:       ds      4
+show_head:      ds      SH_HEAD
+show_at:        ds      4
+show_try:       ds      SH_ENTRY
+show_rec:       ds      5                   ; a record's head
+show_bad:       dw      $ffff               ; a game whose clip failed
+zx_mem:         db      0                   ; the ZX0 decoder: 0 a patch's stream, 1 memory
+zx_limit:       dw      -PIC_END
         ALIGN   256
 S_WORK:         ds      256                 ; the state being made
 S_BASE:         ds      256                 ; a state kept: the game's, then the master key's

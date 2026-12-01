@@ -249,9 +249,7 @@ reveal_step:
         pop     bc
         djnz    .a
         ret
-.done:  xor     a
-        ld      (pic_state),a
-        ret
+.done:  jp      show_after                  ; the picture shown: then its clip, if it has one
 
 ; The next pixel line of the bitmap, in a tape's order (rv_line: the third in bits 6-7, the line in a character row
 ; in 3-5, the row in the third in 0-2). If it is the last a row of a cell's five pixels is made of, that row of its

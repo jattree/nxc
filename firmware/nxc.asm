@@ -706,6 +706,31 @@ ITEMS:          ds      ITEMS_MAX * ITEM_SIZE
 GPATH:          ds      PATH_SIZE
 PICK:           ds      264
 cwd_now:        ds      PATH_SIZE           ; the folder last made current, as given
+STRIPES:        ds      120                 ; loading stripes: each row's colour, 0 to leave it (launch_card.asm)
+rv_done:        ds      120                 ; the reveal: each row of the picture loaded
+SHOW_E:         ds      32                  ; the clip playing: its entry of SHOW.IDX (launch_show.asm)
+show_rt:        dw      0                   ; SHOW.IDX's row table's place,
+show_et:        dw      0                   ; and its entries'
+show_k:         dw      0
+show_pref:      db      0
+show_n:         db      0
+show_pos:       ds      4                   ; the next record's place in the chunk,
+show_end:       ds      4                   ; and the entry's end
+show_t:         dw      0                   ; when the last frame was shown
+show_have:      db      0                   ; a record read, to be drawn
+show_cont:      db      0                   ; it goes on with the frame of the one before
+show_buf:       db      0                   ; the page its columns are in
+show_zn:        dw      0
+show_ptr:       dw      0
+show_lastx:     db      0
+show_lim:       db      0
+show_ended:     db      0
+show_colh:      db      0
+show_mmu2:      db      0
+show_bgturn:    db      0
+wipe_on:        db      0
+wipe_x:         db      0
+wipe_t:         dw      0
 stub_end:
         ASSERT  stub_end <= $3f00
 stub_stack      equ     $4000

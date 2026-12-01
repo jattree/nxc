@@ -155,7 +155,15 @@ games_line:
         ld      a,1
         ld      (games_seen),a
         ret
-.game:  ld      a,(line_over)
+.game:  ld      hl,(line_len)               ; a line (the show's rows count them all)
+        ld      a,h
+        or      l
+        jr      z,.counted0
+        ld      hl,(games_rows)
+        inc     hl
+        ld      (games_rows),hl
+.counted0:
+        ld      a,(line_over)
         or      a
         ret     nz
         ld      hl,(game_count)

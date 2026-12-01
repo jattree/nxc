@@ -298,8 +298,9 @@ NextREG it changed (speed, Layer 2's bank, mode, clip window and whole first pal
 fallback, interrupt control, MMU3 to MMU7), IM 1 and I, banks 2 and 0 from their copies, the drive and folder, gives
 every page back, and sets `%G` with `IDE_INTEGER_VAR`. `M_P3DOS` is never called on a stack in the 8K, and every
 address given to esxDOS from code outside the 8K is in HL and IX both (a dot command's calls take HL). Part 1 uses
-0x8000-0x96F5 for code, 0xA600-0xBE00 for data and buffers, 0xC000-0xF288 for the screen's code, the art and the
-texts (none of INSTALL.NEX's art but the font, title and logo: 2.4K less than including `install_art.asm` whole); the stub's 8K holds the index, the view and a line of the list to 0x3CF6.
+0x8000-0x9E45 for code, 0xA600-0xBE00 for data and buffers, 0xC000-0xF2CC for the screen's code, the art and the
+texts (none of INSTALL.NEX's art but the font, title and logo: 2.4K less than including `install_art.asm` whole); the stub's 8K holds the index, the view, a line of the list, the reveal's stripes and the clip's state to 0x3E29.
+The clips take one more page, the media page, the first time one plays.
 
 **The show** (`launch_card.asm`; the rules in `../tools/nxc_launcher.py`, from "the panel's motion and cards"), for the
 owner's video. One thing moves at a time, in the foreground; the interrupt only counts frames.
@@ -326,6 +327,21 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
 - NEW and UPDATED, the list's marks and the tag under the frame, are drawn in palette entries of their own, $B9 and
   $F9, which no picture makes; each is stepped up and down a ramp of 9-bit colours, a step every 4 frames (1.3 s a
   cycle): a glow, not a flash. The stub puts the palette back at the end, as before.
+- The clips (`launch_show.asm`; `../spec/SHOW-FORMAT.md`, `../tools/show_pack.py`'s `play` the reference): once a
+  ready game's picture or card has been held 1 s, its clip plays in the panel from `c:/nxc/_games/SHOW.IDX` and its
+  chunk `SHOWnn.PAK`: of its entries the reel, else the wipe reel, the wipe pair or the card. A record at a time is
+  read into the media page (a page taken the first time), its length and check compared; a zx0 record is decoded
+  into the picture's page (idle by then), bounded to it; its columns are drawn with that page mapped at 0x4000 (MMU2,
+  put back at once, before any call to NextZXOS) and Layer 2's at 0x6000. The next record is read as soon as a frame
+  is shown and drawn when its period is up (25 fps in OverSpec for a 160x120 reel). A wipe pair: frame 0, held 1 s;
+  then frame 1's columns as a divider sweeps across, 2 columns a frame, a mark on the frame above and below where it
+  is, "Original" and "NexClash" in place of the publisher under the picture; held; back the same way; and round
+  again. One read or one frame's drawing between key reads, and any move ends it. At each loop the pass over the
+  folders gets four folders' turn, so a clip cannot hide a game file added or removed. SHOW.IDX is read and checked
+  once, the first time it is wanted (its magic, version and sizes, this GAMES.TXT's length and sum, a row for each
+  game, its length and sum), and kept open; not there, damaged, another release's, or a GAMES.TXT line that is not
+  a game (a row would then not be a game's place): no clip at all. A chunk missing or not its length, an entry or a
+  record not right: that game's picture again, and its clip not tried again until the cursor moves.
 - For a TV's overscan, the keys' last line ends at row 240 (it was 252: the list's rows are 10 apart, not 11, and
   the lines under the frame 9), and text under the frame ends by column 310 (19 columns, not 20); nothing is drawn
   right of 310 or below 240 but the picture and its frame.

@@ -52,6 +52,11 @@ s_loader:       db      "c:/dot/NEXCLASH", 0
 s_nxc_slash:    db      "c:/nxc/", 0
 s_nxc_dir:      db      "c:/nxc", 0
 s_cache:        db      "c:/nxc/LAUNCH.DAT", 0
+s_show_idx:     db      "c:/nxc/_games/SHOW.IDX", 0
+s_show_pak:     db      "c:/nxc/_games/SHOW00.PAK", 0
+s_show_magic:   db      "NXSH"
+t_original:     db      "Original", 0
+t_nexclash:     db      "NexClash", 0
 s_cache_magic:  db      "NXCLDAT1"
 s_handoff:      db      "c:/tmp/nxcgame.bas", 0
 s_plus3dos:     db      "PLUS3DOS", $1a, 1, 0

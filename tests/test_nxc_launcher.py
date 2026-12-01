@@ -3,7 +3,7 @@ tools/nxc_launcher.py's rules and tools/nxc.py's decoding: the list and its orde
 jump, all mode and what a game not ready needs, NEW and UPDATED, the loader's date, the info page, the hand-off file
 and %G, the pictures (an offset into the game file, and the patch's own SCR1 behind the keyed check, a set's too), the
 texts cut to fit, only solid colours outside the picture, the scan's cache (c:/nxc/LAUNCH.DAT), the show (the reveal,
-the cards, the counts, the glow, the ident, the TV's safe area), and BASIC's memory,
+the cards, the counts, the glow, the ident, the TV's safe area, the clips against tools/show_pack.py), and BASIC's memory,
 paging, NextREGs, palette and clip as they were after ENTER, BREAK, SPACE, an error and `.nxc info`. Needs sjasmplus
 and the `z80` package.
 
@@ -29,6 +29,7 @@ sys.path.insert(0, str(HERE))
 import nxc  # noqa: E402
 import nxc_launcher as L  # noqa: E402
 import nxc_harness as nh  # noqa: E402
+import show_pack as SP  # noqa: E402
 import launcher_art  # noqa: E402
 from install_harness import Card  # noqa: E402
 
@@ -231,7 +232,8 @@ class TestReady(Base):
         root = self.card([games_line("Alpha", "Alpha", "alpha.z80*100")], {"nxc/Alpha/alpha.z80": b"a" * 100})
         machine = self.run_it(root, [("key", "space")])
         opened = [n for f, n in machine.calls if f == "0x9a"]
-        self.assertEqual(set(opened), {"NEXCLASH", "GAMES.TXT", "NEWS.TXT", "LAUNCH.DAT"})   # (the cache: read, written)
+        self.assertEqual(set(opened) - {"SHOW.IDX"}, {"NEXCLASH", "GAMES.TXT", "NEWS.TXT", "LAUNCH.DAT"})  # (the cache:
+        self.assertNotIn("alpha.z80", opened)                     # read, written; the clips' index, once a panel is drawn)
 
 
 class TestList(Base):
@@ -1017,6 +1019,176 @@ class TestShow(Base):
             outside = {rows[y][x] for y in range(256) for x in range(311, 320)
                        if not (PIC[1] - 2 <= y < PIC[1] + PIC[3] + 2)}
             self.assertEqual(outside, {BLACK}, shot)
+
+
+class TestClips(Base):
+    """The clip player against tools/show_pack.py's play, on tests/vectors/show/: a ready game's card held, then its
+    reel looping frame by frame (a zx0 one too), a card in three records, a wipe pair swept from the original to
+    NexClash and back; no clip for a stale SHOW.IDX, a missing chunk turning off only its own games, a damaged record
+    the game's card again; a key ends a clip; everything put back at the end."""
+    SHOWV = HERE / "vectors" / "show"
+    PS_SHOW = 8
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.games_txt = (self.SHOWV / "GAMES.TXT").read_bytes()
+        self.idx = (self.SHOWV / "SHOW.IDX").read_bytes()
+        _, _, _, self.entries = SP.read_index(self.idx, self.games_txt)
+        data, at = (self.SHOWV / "FRAMES.BIN").read_bytes(), 0
+        self.frames = []
+        for e in self.entries:
+            size = e["width"] * e["height"]
+            self.frames.append([data[at + k * size:at + (k + 1) * size] for k in range(e["frames"])])
+            at += size * e["frames"]
+
+    def show_card(self, idx=None, chunks=None, games_txt=None) -> Path:
+        """The vectors' three games, each there (no loading screen: a card), and their pack."""
+        root = self.card(None)
+        (root / "nxc" / "_games" / "GAMES.TXT").write_bytes(games_txt or self.games_txt)
+        for g in L.read_games(self.games_txt):
+            for name, size in g["targets"][0]:
+                (root / "nxc" / g["folder"]).mkdir(parents=True, exist_ok=True)
+                (root / "nxc" / g["folder"] / name).write_bytes(bytes(size))
+        (root / "nxc" / "_games" / "SHOW.IDX").write_bytes(idx or self.idx)
+        for path in sorted(self.SHOWV.glob("SHOW*.PAK")):
+            data = path.read_bytes() if chunks is None else chunks.get(path.name, path.read_bytes())
+            if data is not None:
+                (root / "nxc" / "_games" / path.name).write_bytes(data)
+        return root
+
+    def panel(self, m, at):
+        rows = m.shots[at]
+        return b"".join(bytes(rows[PIC[1] + y][PIC[0]:PIC[0] + PIC[2]]) for y in range(PIC[3]))
+
+    def shown(self, m, at, k):
+        """Which of entry k's frames the panel shows, as SP.panel places it, or None."""
+        e = self.entries[k]
+        got = self.panel(m, at)
+        for i, f in enumerate(self.frames[k]):
+            if got == SP.panel(f, e):
+                return i
+        return None
+
+    def waiting(self, m, at):
+        """A record read and waiting for its frame's time: the panel then shows a whole frame."""
+        return (m.var("pic_state", 1, at=at) == self.PS_SHOW and m.var("show_have", 1, at=at) and
+                not m.var("show_cont", 1, at=at) and not m.var("wipe_on", 1, at=at))
+
+    def test_a_reel_loops_frame_by_frame(self) -> None:
+        """Alpha's reel (its wipe pair is passed over for it): after the card is held, each frame of play() in turn,
+        round the loop more than once."""
+        root = self.show_card()
+        m = self.run_it(root, [("wait", 1)] * 130 + [("key", "space")], gap=0)
+        seen = []
+        for i in range(130):
+            if self.waiting(m, i):
+                k = self.shown(m, i, 0)
+                if k is None and not seen:
+                    continue                                    # (the key frame still coming)
+                self.assertIsNotNone(k, i)
+                if not seen or seen[-1] != k:
+                    seen.append(k)
+        self.assertGreaterEqual(len(seen), 8)
+        for a, b in zip(seen, seen[1:]):
+            self.assertEqual(b, (a + 1) % 6, seen)
+        self.assertEqual(m.var("show_ok", 1, at=-1), 1)
+        held = next(i for i in range(130) if m.var("pic_state", 1, at=i) == 7)
+        self.check_card(m.shots[held], L.read_games(self.games_txt)[0], "ready")             # the card first
+
+    def test_a_zx0_reel_and_a_card_in_three_records(self) -> None:
+        root = self.show_card()
+        m = self.run_it(root, [("key", "6"), ("key", "6")] + [("wait", 1)] * 140 + [("key", "space")], gap=0)
+        seen = []
+        for i in range(2, 142):
+            if self.waiting(m, i):
+                k = self.shown(m, i, 3)
+                if k is None and not seen:
+                    continue
+                self.assertIsNotNone(k, i)
+                if not seen or seen[-1] != k:
+                    seen.append(k)
+        self.assertGreaterEqual(len(seen), 5)
+        for a, b in zip(seen, seen[1:]):
+            self.assertEqual(b, (a + 1) % 4, seen)
+        b = self.run_it(root, [("key", "6")] + [("wait", 10)] * 12 + [("key", "space")], gap=2)
+        self.assertEqual(self.shown(b, -1, 2), 0)                          # Beta's card, whole,
+        self.assertEqual(b.var("pic_state", 1, at=-1), 0)                  # and then nothing more to do
+
+    def test_a_wipe_pair(self) -> None:
+        """Alpha with only its wipe pair: frame 0, held; frame 1's columns as the divider passes them; held; back to
+        frame 0 the same way; labels under the picture."""
+        idx, chunks = SP.write_pack(self.games_txt, [wipe_entry()])
+        root = self.show_card(idx, {SP.chunk_name(n): d for n, d in chunks.items()} | {"SHOW02.PAK": None,
+                                                                                       "SHOW07.PAK": None})
+        _, _, _, entries = SP.read_index(idx, self.games_txt)
+        e = entries[0]
+        f0, f1 = (SP.panel(f, e) for f in self.frames[1])
+        m = self.run_it(root, [("wait", 3)] * 120 + [("key", "space")], gap=0)
+        states = []
+        for i in range(120):
+            if m.var("pic_state", 1, at=i) != self.PS_SHOW:
+                continue
+            got = self.panel(m, i)
+            cols = [bytes(got[y * 160 + x] for y in range(120)) for x in range(160)]
+            c0 = [bytes(f0[y * 160 + x] for y in range(120)) for x in range(160)]
+            c1 = [bytes(f1[y * 160 + x] for y in range(120)) for x in range(160)]
+            self.assertTrue(all(c in (a, b) for c, a, b in zip(cols, c0, c1)), i)
+            state = "0" if got == f0 else ("1" if got == f1 else "sweep")
+            if not states or states[-1] != state:
+                states.append(state)
+            if state != "0":
+                self.assertEqual(read(m.shots[i], INFO_X, PUB_Y, 8), "Original")
+                self.assertEqual(read(m.shots[i], INFO_RIGHT - 64, PUB_Y, 8), "NexClash")
+        self.assertEqual(states[:5], ["0", "sweep", "1", "sweep", "0"], states)
+
+    def test_no_clip_for_a_stale_index(self) -> None:
+        other = self.games_txt.replace(b"Nobody\t1.0", b"Nobodx\t1.0", 1)
+        root = self.show_card(games_txt=other)
+        m = self.run_it(root, [("wait", 100), ("key", "space")])
+        self.assertEqual(m.var("show_ok", 1, at=-1), 2)
+        self.assertNotEqual(m.var("pic_state", 1, at=-1), self.PS_SHOW)
+
+    def test_a_missing_chunk_and_a_damaged_record(self) -> None:
+        """Gamma's chunk gone: its card stays, Alpha's reel still plays. Alpha's chunk damaged in its first record:
+        its card again, and the clip not tried again while the cursor stays."""
+        root = self.show_card(chunks={"SHOW07.PAK": None})
+        m = self.run_it(root, [("wait", 90), ("key", "6"), ("key", "6"), ("wait", 90), ("key", "space")], gap=2)
+        self.assertEqual(m.var("pic_state", 1, at=1), self.PS_SHOW)          # Alpha's reel
+        self.assertEqual(m.var("show_bad", at=-1), 2)                        # Gamma's: no clip
+        self.assertIn("Ready to play", read(m.shots[-1], PIC[0] + 6, PIC[1] + 50, 14))
+        shutil.rmtree(self.tmp / "card")
+        bad = bytearray((self.SHOWV / "SHOW01.PAK").read_bytes())
+        bad[self.entries[0]["offset"] + 5 + 3] ^= 1
+        root = self.show_card(chunks={"SHOW01.PAK": bytes(bad)})
+        m = self.run_it(root, [("wait", 120), ("key", "space")])
+        self.assertEqual(m.var("show_bad", at=-1), 0)
+        self.assertEqual(m.var("pic_state", 1, at=-1), 0)
+        self.assertIn("Ready to play", read(m.shots[-1], PIC[0] + 6, PIC[1] + 50, 14))
+
+    def test_a_key_ends_it(self) -> None:
+        """A move during a reel: the next game's panel at once, the chunk closed, MMU2 as it was (clean, at the end)."""
+        root = self.show_card()
+        m = self.run_it(root, [("wait", 90), ("key", "6"), ("wait", 4), ("key", "space")], gap=2)
+        self.assertEqual(m.var("pic_state", 1, at=1), self.PS_SHOW)
+        self.assertEqual(m.var("cursor", at=2), 1)
+        self.assertNotEqual(m.var("pic_state", 1, at=2), self.PS_SHOW)
+        self.assertEqual(m.var("show_ch", 1, at=2), 0)
+
+
+def wipe_entry():
+    """Alpha's wipe pair as make_show_vectors.py makes it: one scene, then the same with every seventh pixel green."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("make_show_vectors", HERE / "vectors" / "show" / "make_show_vectors.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    orig = mod.scene(48, 40, 2)
+    new = bytearray(orig)
+    for k in range(0, len(new), 7):
+        new[k] = 0x1C
+    data, loop, largest = SP.encode([orig, bytes(new)], 48, 40)
+    return dict(folder="Alpha (1984)(Nobody)", patch="Alpha (1984)(Nobody).nxc", row=0, type=SP.TYPES["wipe"],
+                flags=SP.E_LOOPS, width=48, height=40, x=56, y=40, frames=2, period=0, build=3, data=data, loop=loop,
+                largest=largest)
 
 
 class TestReference(unittest.TestCase):
