@@ -243,11 +243,30 @@ job_parts_update:       db      P_NET, P_HASH, P_VER1, P_VER2, P_CHECK, P_PLAN, 
 job_parts_recover:      db      P_APPLY, 0
 job_parts_net:          db      P_NET, P_HASH, P_VER1, P_VER2, 0
 
-; From CHECK, once the check behind the list is due: the parts it needs and the data pages. Carry and A an E_* if not.
+; From CHECK, once the check behind the list is due: the parts it needs and the data pages, a yield after each part
+; (8K read: two frames). Carry and A an E_* if not (E_CANCEL if the launcher wants the task to end).
 upd_need:
         ld      hl,job_parts_net
+.part:  ld      a,(hl)
+        or      a
+        jr      z,.data
+        inc     hl
+        push    hl
+        ld      hl,un_one                   ; a list of that one
+        ld      (hl),a
+        or      a                           ; (NC: no data pages yet)
+        call    upd_load
+        pop     hl
+        ret     c
+        call    task_yield
+        jr      nc,.part
+        ld      a,E_CANCEL
+        ret
+.data:  ld      hl,un_none
         scf
         jp      upd_load
+un_one:         db      0
+un_none:        db      0
 
 ; The task's first frame: the job's part, then the end.
 task_main:

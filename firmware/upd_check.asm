@@ -65,7 +65,11 @@ chk_main:
         call    state_write
 .banner:
         jp      ready_result
-.check: call    upd_need                    ; (behind the list, CHECK came alone)
+.check: ld      hl,s_record                 ; no record: no more (and nothing more read)
+        call    file_is
+        ld      a,E_NO_RECORD
+        jp      nz,ck_fail
+        call    upd_need                    ; (behind the list, CHECK came alone)
         jp      c,ck_fail
         call    record_read
         ld      a,(upd_job)                 ; the chip: C 0 background, 1 foreground
