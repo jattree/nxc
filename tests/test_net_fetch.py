@@ -284,7 +284,7 @@ class TestFetch(Base):
                 self.assertEqual(r.result, code)
                 if code == E_STATUS:
                     self.assertEqual(r.var("upd_status"), fault["code"])
-                self.assertEqual(self.card_file(), data[:100] if partial else b"")
+                self.assertEqual(self.card_file(), data[:100] if partial else None)
 
     def test_a_wrong_length_is_a_wrong_copy(self) -> None:
         data = dh.site_file(6000)
@@ -380,30 +380,30 @@ class TestKS3(Base):
     of 8 to 1,456, card writes up to 29 ms. The harness's defaults are those numbers."""
 
     def test_its_numbers(self) -> None:
+        """A GET for each 64K window, one after another; no card call while a piece can come, so nothing lost
+        whatever the card does."""
         data = dh.site_file(1167473)
         esp = fe.SiteESP({PATH: data})
         r = self.fetch(data, esp=esp)
         self.assertEqual(r.result, E_OK)
-        self.assertEqual(self.starts(esp), [None])             # one GET: the hash kept up
+        self.assertEqual(self.card_file(), data)
+        self.assertEqual([(e["first"], e["last"]) for e in esp.log],
+                         [(a, min(a + 65534, len(data) - 1)) for a in range(0, len(data), 65535)])
         self.assertEqual((esp.lost, self.net(r, "n_lost")), (0, 0))
         self.assertLess(esp.fifo_max, 384)                    # never three quarters full (the status's bit 3)
         rate = int(next(l for l in r.printed.split("\n") if "a second" in l).split()[0])
-        self.assertGreater(rate, 11000)
+        self.assertGreater(rate, 9500)
 
-    def test_a_slow_card_goes_on_in_small_gets(self) -> None:
-        """Every card write 60 ms (more than the 44 ms the UART holds): two pieces lost, then each GET no longer
-        than the ring, written once it is in. Slower, but no repeated refetching, and the file right."""
+    def test_a_slow_card_changes_only_the_time(self) -> None:
+        """Every card write 120 ms (more than twice what the UART holds at full speed): still nothing lost, the
+        same GETs, the file right; the writes only add their own time between GETs."""
         data = dh.site_file(150000)
         esp = fe.SiteESP({PATH: data})
-        r = self.fetch(data, esp=esp, slow_writes=lambda k, d: 60)
+        r = self.fetch(data, esp=esp, slow_writes=lambda k, d: 120)
         self.assertEqual(r.result, E_OK)
         self.assertEqual(self.card_file(), data)
-        self.assertEqual(self.net(r, "n_lost"), 2)
-        self.assertEqual(self.net(r, "n_slow"), 1)
-        later = esp.log[3:]
-        self.assertTrue(later and all(e["last"] - e["first"] + 1 <= 3072 for e in later))
-        firsts = [e["first"] or 0 for e in esp.log]
-        self.assertEqual(firsts, sorted(firsts))
+        self.assertEqual((esp.lost, self.net(r, "n_lost")), (0, 0))
+        self.assertEqual(len(esp.log), 3)
 
     def test_a_request_shorter_than_the_last(self) -> None:
         """A plain GET after a longer one with a Range: only its own bytes are sent."""
@@ -420,10 +420,12 @@ class TestOverflow(Base):
     """A client too slow loses bytes in the UART; NET notices (a piece not followed by what should follow it),
     drops that piece and goes on with a Range: the file still right."""
 
-    def test_a_card_write_of_120ms(self) -> None:
+    def test_bytes_lost_cost_their_piece(self) -> None:
+        """A launcher that once holds the CPU 80 ms while an answer comes: the UART overflows, the piece is
+        dropped, and the next GET goes on from the last whole piece."""
         data = dh.site_file(40000)
         esp = fe.SiteESP({PATH: data}, gap_ms=(0, 0))
-        r = self.fetch(data, esp=esp, slow_writes={6: 120})
+        r = self.fetch(data, esp=esp, pokes={"slow_yield": int(80 * fe.MS / 33), "slow_at": 40})
         self.assertGreater(esp.lost, 0)
         self.assertGreaterEqual(self.net(r, "n_lost"), 1)
         self.assertEqual(r.result, E_OK)

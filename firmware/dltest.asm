@@ -59,6 +59,9 @@ bar_step        equ V + 244                 ; 4
 bar_x           equ V + 248                 ; 1
 slow_yield      equ V + 249                 ; 2: a test's slow launcher, loops of 33 T-states each
 cancel_after    equ V + 251                 ; 2: a test's launcher that wants the task to end at this yield
+upd_win         equ V + 253                 ; 1: NET's window: how many pages,
+slow_at         equ V + 254                 ; 2: a test's: slow_yield only at this yield (0: at every one)
+upd_win_pages   equ V + 512 + 256 + 64      ; 8: and which
 GMRBUF          equ V + 256                 ; 256
 MEMBUF          equ V + $600                ; -m: the answer, mem_room long at most
 STACK_TOP       equ $a000
@@ -344,7 +347,18 @@ task_yield:
         scf
         ret
 .count: ld      (cancel_after),hl
-.go:    ld      hl,(slow_yield)             ; (a test's slow launcher)
+.go:    ld      hl,(slow_at)                ; (a test's launcher slow once, at that yield; 0: every time)
+        ld      a,h
+        or      l
+        jr      z,.every
+        dec     hl
+        ld      (slow_at),hl
+        ld      a,h
+        or      l
+        jr      nz,.bar
+        dec     hl                          ; (then never again)
+        ld      (slow_at),hl
+.every: ld      hl,(slow_yield)             ; (a test's slow launcher)
 .slow:  ld      a,h
         or      l
         jr      z,.bar
@@ -432,7 +446,7 @@ cmp32de:
 
 take_pages:
         ld      hl,pages
-        ld      b,3
+        ld      b,PAGES
 .page:  push    bc
         push    hl
         ld      hl,$0001                    ; allocate
@@ -451,7 +465,7 @@ take_pages:
 
 give_pages:
         ld      hl,pages
-        ld      b,3
+        ld      b,PAGES
 .page:  ld      a,(hl)
         or      a
         jr      z,.next
@@ -568,6 +582,12 @@ set_up: ld      a,$54
         ld      hl,PORT
         ld      de,PORTBUF
         call    copy0
+        ld      a,WIN                       ; the window
+        ld      (upd_win),a
+        ld      hl,page_win
+        ld      de,upd_win_pages
+        ld      bc,WIN
+        ldir
         ld      hl,HOSTBUF
         ld      (net.n_host),hl
         ld      hl,PORTBUF
@@ -1035,11 +1055,6 @@ report: ld      de,RES
         ld      hl,(net.n_wmax)
         call    put_lines
         call    nl
-        ld      hl,s_syncs                  ; F_SYNC's longest
-        call    put
-        ld      hl,(net.n_smax)
-        call    put_lines
-        call    nl
         ld      hl,s_flags
         call    put
         ld      a,(net.n_flags)
@@ -1438,10 +1453,13 @@ save_speed:     db      0
 save_mmu:       ds      4
 save_row:       ds      32
 save_int:       ds      4
+PAGES           equ     3 + WIN
+WIN             equ     8                   ; NET's window: 64K
 pages:
 page_net:       db      0
 page_hash:      db      0
 page_vars:      db      0
+page_win:       ds      WIN
 own_handle:     db      0
 fresh:          db      0
 mem:            db      0

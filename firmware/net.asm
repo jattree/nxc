@@ -8,11 +8,16 @@
 ;
 ; The 40 ms rule. The UART keeps 512 bytes and the ESP has no flow control, so at 115200 the UART must be read at
 ; least every 40 ms or bytes are lost. The answer is read as it comes, byte by byte; anything slower (a hash call of
-; 64 bytes or less, 5 ms; a card write of 2K or less; task_yield, once a frame) is done only when the UART holds
-; nothing, one at a time. The body goes into a ring in this page. A +IPD piece is whole only once what follows it is
-; where it should be (CR LF +IPD, or CLOSED); only whole pieces are hashed and written. Bytes lost to an overflow
-; therefore cost the piece they were in and nothing more: the file on the card always ends on a whole piece, and the
-; fetch goes on from its length with a Range. No truncation is ever needed.
+; 64 bytes or less, 5 ms; task_yield, once a frame) is done only when the UART holds nothing, one at a time. No card
+; call is made while a piece can arrive: a real card has taken 63 ms to write 1K (the owner's KS3, 2026-12-01). So
+; each GET asks for no more than a window of RAM holds: upd_win 8K pages (upd_win_pages), mapped one at a time at
+; 0x4000 (MMU2). The body goes into the window and is hashed as it comes (64 bytes at a time copied into this page:
+; HASH is mapped at 0x4000 while it runs); once the answer is all in, the next AT+CIPSTART is sent and, while the
+; connection is made (nothing can arrive before the request), the window is written to the file and the file closed.
+; A +IPD piece is whole only once what follows it is where it should be (CR LF +IPD, or CLOSED); only whole pieces
+; are kept. Bytes lost to an overflow therefore cost the piece they were in and nothing more: the file on the card
+; always ends on a whole piece, and the fetch goes on from its length with a Range. No truncation is ever needed.
+; MMU2 is put back as it was at net_fetch's entry; NextZXOS is called with page 10 there.
 ;
 ; Stack: 30 bytes or so of its own, and NextZXOS's within the task's 160.
 
@@ -31,23 +36,21 @@ T_QUIET_FG      equ 500                     ; between pieces of an answer
 T_QUIET_BG      equ 250
 TRIES           equ 3                       ; answers in a row that bring nothing: no answer
 HTTP_LINE       equ 100                     ; of a status or header line, kept
-WRITE_MIN       equ 512                     ; the card is written when this much is whole,
-WRITE_MAX       equ 1024                    ; at most this much a call, ending on a sector (512) when it can
-HASH_MAX        equ 64                      ; and hashed 64 bytes a call
-SLOW_RANGE      equ 3072                    ; a slow card's GET: no more than the ring holds
+HASH_MAX        equ 64                      ; hashed 64 bytes a call
+WIN_BASE        equ $4000                   ; the window's page, mapped at 0x4000
+NR_MMU2_REG     equ $52
 LPF_50          equ 312                     ; lines a frame, for the write times
 
 END_CLOSED      equ 1                       ; r_end: how an answer ended
 END_LOST        equ 2
 END_QUIET       equ 3
-END_FULL        equ 4                       ; the ring full, the hash behind: ended by choice
+END_FULL        equ 4                       ; the window full (an answer longer than asked): ended here
 
 F_OPEN          equ $9a
 F_CLOSE         equ $9b
 F_READ          equ $9d
 F_WRITE         equ $9e
 F_SEEK          equ $9f
-F_SYNC          equ $9c
 F_STAT          equ $ac
 F_UNLINK        equ $ad
 MODE_READ       equ $01
@@ -73,6 +76,7 @@ open:   ld      (n_sp),sp
         ld      (n_handle),a
         ld      (n_echo),a
         ld      (n_up),a
+        ld      (r_sink),a
         IFDEF   UPD_TEST
         call    site_txt
         ENDIF
@@ -202,18 +206,29 @@ fail:   ld      sp,(n_sp)
         ld      (n_unwind),a
         xor     a
         ld      (upd_rx),a
+        ld      a,(r_sink)                  ; page 10 at 0x4000 for NextZXOS
+        or      a
+        call    nz,page10
         ld      a,(n_conn)
         or      a
         call    nz,hang_up
-        ld      a,(n_handle)
-        or      a
-        jr      z,.done
-        ld      a,(n_code)
-        cp      E_CARD
-        call    nz,write_all
         call    file_close
-.done:  xor     a
+        ld      a,(n_code)                  ; what is whole in the window written (not if the card failed, nor
+        cp      E_CARD                      ; from inside a write)
+        jr      z,.done
+        ld      a,(n_flushing)
+        or      a
+        jr      nz,.done
+        ld      a,(r_sink)
+        or      a
+        call    nz,flush
+.done:  call    file_close
+        xor     a
         ld      (n_unwind),a
+        ld      (n_flushing),a
+        ld      a,(r_sink)
+        or      a
+        call    nz,mmu2_back
         ld      a,(n_code)
         ret
 
@@ -244,50 +259,66 @@ get_mem:
 ; ---- GET into a file
 
 ; upd_url into upd_file, upd_size long, its hash upd_hash (spec/UPDATE-PROTOCOL.md, "The fetch"): what the file holds
-; is kept and hashed again, the rest asked for with a Range; a 200 to a Range begins the file again; three answers in
-; a row that bring nothing: E_NO_ANSWER; whole, its hash against upd_hash, and if wrong, the file fetched once more
-; from its start. A: E_*; on E_OK the file is whole and right (the caller renames it). upd_got follows the file.
+; is kept and hashed again, the rest asked for with a Range, a window at a time; a 200 to a Range begins the file
+; again; three answers in a row that bring nothing: E_NO_ANSWER; whole, its hash against upd_hash, and if wrong, the
+; file fetched once more from its start. A: E_*; on E_OK the file is whole and right (the caller renames it).
+; upd_got follows the file on the card. The window: upd_win pages (1 to 8) at upd_win_pages.
 fetch:  ld      (n_sp),sp
+        ld      a,NR_MMU2_REG               ; MMU2 as it is, for the end; page 10 there meanwhile
+        call    nr_get
+        ld      (n_mmu2),a
         ld      a,1
         ld      (r_sink),a
+        call    page10
+        ld      a,(upd_win)                 ; the window: its pages, and the GET's most, 8K a page less one
+        or      a
+        ld      a,E_NO_RAM
+        jp      z,fail
+        ld      a,(upd_win)
+        cp      9
+        ld      a,E_NO_RAM
+        jp      nc,fail
+        ld      a,(upd_win)
+        add     a,a
+        add     a,a
+        add     a,a
+        add     a,a
+        add     a,a
+        ld      h,a
+        ld      l,0
+        dec     hl
+        ld      (n_win),hl
         xor     a
         ld      (n_wrong),a
-        ld      (n_slow),a
-        ld      (n_losses),a
+        ld      (n_flushing),a
 .again: xor     a
         ld      (n_restart),a
         ld      (n_empty),a
+        ld      hl,0                        ; the window empty
+        ld      (c_cnt),hl
+        ld      (f_cnt),hl
+        ld      (h_cnt),hl
         call    file_length                 ; HAVE: the file's length, or 0
         ld      hl,upd_size                 ; longer than the file should be: begun again
         ld      de,got
         call    cmp32
         jr      nc,.fits
         call    file_delete
-        ld      hl,0
-        ld      (got),hl
-        ld      (got + 2),hl
 .fits:  call    hash_init
-        call    rehash                      ; what is there, hashed again
+        call    catch_up                    ; what is there, hashed again
         call    show_got
-.next:  ld      hl,got                      ; all there?
+.next:  call    have                        ; all come? (the card's, and the window's not yet written)
+        ld      hl,n_have
         ld      de,upd_size
         call    cmp32
         jr      z,.whole
-        call    file_open
-        ld      hl,got                      ; a Range when the file has some, or the card is slow: HAVE-LAST
-        call    is_zero32
-        ld      a,(n_slow)
-        jr      z,.r
-        ld      a,1
-.r:     ld      (n_ranged),a
-        ld      hl,(got)
+        ld      hl,(n_have)
         ld      (n_before),hl
-        ld      hl,(got + 2)
+        ld      hl,(n_have + 2)
         ld      (n_before + 2),hl
-        call    request                     ; (carry: no connection: nothing came)
-        call    write_all
-        call    file_close
-        ld      hl,got                      ; did it bring anything?
+        call    request                     ; (the window written while it connects; carry: nothing came)
+        call    have
+        ld      hl,n_have                   ; did it bring anything?
         ld      de,n_before
         call    cmp32
         jr      nz,.came
@@ -301,7 +332,8 @@ fetch:  ld      (n_sp),sp
 .came:  xor     a
         ld      (n_empty),a
         jr      .next
-.whole: ld      de,DIGEST
+.whole: call    flush                       ; the last window written, all of it hashed
+        ld      de,DIGEST
         ld      hl,h_final
         call    hash_call
         ld      hl,DIGEST
@@ -313,6 +345,7 @@ fetch:  ld      (n_sp),sp
         inc     hl
         inc     de
         djnz    .cmp
+        call    mmu2_back
         xor     a
         ret
 .wrong: call    file_delete
@@ -325,6 +358,20 @@ fetch:  ld      (n_sp),sp
         ld      hl,n_wrongs
         inc     (hl)
         jp      .again
+
+; n_have: the bytes of the file that have come: on the card, and whole in the window not yet written.
+have:   ld      hl,got
+        ld      de,n_have
+        ld      bc,4
+        ldir
+        ld      hl,(c_cnt)
+        ld      de,(f_cnt)
+        or      a
+        sbc     hl,de
+        ld      b,h
+        ld      c,l
+        ld      hl,n_have
+        jp      add32_bc
 
 ; got: the length of upd_file on the card, 0 if it is not there.
 file_length:
@@ -351,6 +398,9 @@ file_delete:
         ld      hl,0
         ld      (got),hl
         ld      (got + 2),hl
+        ld      (c_cnt),hl                  ; and nothing in the window
+        ld      (f_cnt),hl
+        ld      (h_cnt),hl
         jp      show_got
 
 ; upd_file open to write at got: created (or emptied) when got is 0, otherwise opened at its end.
@@ -406,11 +456,16 @@ name_in:
         pop     ix
         ret
 
-; The file's got bytes through the hash again, read into the ring a piece at a time (a restart's or a BREAK's .PRT).
-rehash: ld      hl,(got)
-        ld      (n_left),hl
-        ld      hl,(got + 2)
-        ld      (n_left + 2),hl
+; The file's bytes from hashed to got through the hash, read into this page's buffer a piece at a time (a restart's or
+; a BREAK's .PRT: the hash starts again with the fetch).
+catch_up:
+        ld      hl,got
+        ld      de,n_left
+        ld      bc,4
+        ldir
+        ld      hl,n_left
+        ld      de,hashed
+        call    sub32
         ld      hl,n_left
         call    is_zero32
         ret     z
@@ -419,12 +474,20 @@ rehash: ld      hl,(got)
         ld      a,'*'
         rst     $08
         db      F_OPEN
-        jr      c,file_open.bad
+        jp      c,file_open.bad
         ld      (n_handle),a
+        ld      de,(hashed)
+        ld      bc,(hashed + 2)
+        ld      hl,0                        ; from the start: L, or IXL
+        push    hl
+        pop     ix
+        rst     $08
+        db      F_SEEK
+        jp      c,file_open.bad
 .read:  ld      hl,n_left
         call    is_zero32
         jr      z,.done
-        ld      bc,RING_SIZE                ; the ring's size, or what is left
+        ld      bc,BUF_SIZE                 ; the buffer's size, or what is left
         ld      hl,(n_left + 2)
         ld      a,h
         or      l
@@ -434,20 +497,20 @@ rehash: ld      hl,(got)
         sbc     hl,bc
         jr      nc,.full
         ld      bc,(n_left)
-.full:  ld      hl,RING_START
+.full:  ld      hl,BUF
         push    hl
         pop     ix
         ld      a,(n_handle)
         rst     $08
         db      F_READ
-        jr      c,file_open.bad
+        jp      c,file_open.bad
         ld      a,b
         or      c
-        jr      z,file_open.bad
+        jp      z,file_open.bad
         ld      (n_put),bc
         ld      hl,n_left                   ; less to read
         call    sub32_bc
-        ld      de,RING_START
+        ld      de,BUF
 .hash:  ld      hl,(n_put)
         ld      a,h
         or      l
@@ -465,8 +528,10 @@ rehash: ld      hl,(got)
         push    bc
         ld      hl,h_update
         call    hash_call
-        call    tick
         pop     bc
+        ld      hl,hashed
+        call    add32_bc
+        call    tick
         pop     hl
         add     hl,bc
         ex      de,hl
@@ -476,6 +541,9 @@ rehash: ld      hl,(got)
 ; ---- the hash, part 3
 
 hash_init:
+        ld      hl,0
+        ld      (hashed),hl
+        ld      (hashed + 2),hl
         ld      hl,h_init
 ; HL: an entry of HASH; DE, BC as it takes them.
 hash_call:
@@ -497,19 +565,19 @@ request:
         call    copy_text
         ld      hl,s_crlf
         call    copy_text
+        push    de
+        call    ranged
+        pop     de
         ld      a,(n_ranged)
         or      a
         jr      z,.close
         ld      hl,s_range                  ; Range: bytes=HAVE-LAST
         call    copy_text
-        ld      hl,got
+        ld      hl,n_have
         call    dec32
         ld      a,'-'
         ld      (de),a
         inc     de
-        push    de
-        call    last
-        pop     de
         ld      hl,n_last
         call    dec32
         ld      hl,s_crlf
@@ -538,6 +606,9 @@ request:
         call    uart_text
         ld      hl,s_crlf
         call    uart_text
+        ld      a,(r_sink)                  ; while it connects (nothing can come before the request): the last
+        or      a                           ; window written
+        call    nz,flush
         ld      hl,T_CONNECT_FG
         ld      a,(n_fg)
         or      a
@@ -579,8 +650,35 @@ request:
         scf
         ret
 
-; n_last: the last byte to ask for: the file's last; on a slow card no further than SLOW_RANGE from got, so that an
-; answer fits the ring and is written to the card only once it has all come.
+; n_ranged: into a file, a Range (from n_have to n_last) unless the whole file from its start fits the window; into
+; memory, none.
+ranged: xor     a
+        ld      (n_ranged),a
+        ld      a,(r_sink)
+        or      a
+        ret     z
+        call    last
+        ld      a,1
+        ld      (n_ranged),a
+        ld      hl,n_have
+        call    is_zero32
+        ret     nz
+        ld      hl,n_last
+        ld      de,n_left
+        ld      bc,4
+        ldir
+        ld      hl,n_left
+        ld      bc,1
+        call    add32_bc                    ; LAST + 1 the size: all of it
+        ld      hl,n_left
+        ld      de,upd_size
+        call    cmp32
+        ret     nz
+        xor     a
+        ld      (n_ranged),a
+        ret
+
+; n_last: the last byte to ask for: the file's last, or the window's worth from n_have if that is less.
 last:   ld      hl,upd_size
         ld      de,n_last
         ld      bc,4
@@ -588,16 +686,16 @@ last:   ld      hl,upd_size
         ld      hl,n_last
         ld      bc,1
         call    sub32_bc
-        ld      a,(n_slow)
-        or      a
-        ret     z
-        ld      hl,got
+        ld      hl,n_have
         ld      de,n_left
         ld      bc,4
         ldir
         ld      hl,n_left
-        ld      bc,SLOW_RANGE - 1
+        ld      bc,(n_win)
         call    add32_bc
+        ld      hl,n_left
+        ld      bc,1
+        call    sub32_bc
         ld      hl,n_left
         ld      de,n_last
         call    cmp32
@@ -729,20 +827,16 @@ answer: xor     a
         jr      nz,.q
         ld      hl,T_QUIET_BG
 .q:     ld      (r_quiet),hl
-        ld      a,(r_sink)                  ; the ring, empty
+        ld      a,(r_sink)                  ; the window, empty (written while the connection was made)
         or      a
         jr      z,.poll
-        ld      hl,RING_START
-        ld      (w_ptr),hl
-        ld      (c_ptr),hl
-        ld      (h_ptr),hl
-        ld      (f_ptr),hl
         ld      hl,0
         ld      (w_cnt),hl
         ld      (c_cnt),hl
         ld      (h_cnt),hl
         ld      (f_cnt),hl
-        ld      hl,RING_SIZE
+        call    win_w
+        ld      hl,(n_win)
         ld      (r_room),hl
 .poll:  ld      bc,UART_TX
         in      a,(c)
@@ -772,7 +866,7 @@ answer: xor     a
         ld      a,(r_end)
         or      a
         jr      z,.poll
-        ret
+        jr      .end
 .flag:  ld      hl,n_flags
         or      (hl)
         ld      (hl),a
@@ -784,10 +878,13 @@ answer: xor     a
         ld      a,(r_end)
         or      a
         jr      z,.poll
-        ret
+.end:   ld      a,(r_sink)                  ; page 10 at 0x4000 again
+        or      a
+        ret     z
+        jp      page10
 
-; The body's bytes of a piece into the ring, as many as wait, no more than the piece, the body and the ring's room
-; hold: about 95 T-states a byte.
+; The body's bytes of a piece into the window, as many as wait, no more than the piece, the body and the window's
+; room hold: about 95 T-states a byte; the next page mapped at each 8K.
 run_in: ld      hl,(p_left)
         ld      de,(r_room)
         call    min_hl_de
@@ -851,16 +948,25 @@ run_in: ld      hl,(p_left)
         ld      a,h
         or      l
         ret     nz
-        jp      ring_full
+        ld      a,(b_done)                  ; (the body's end at the window's: as it should be)
+        or      a
+        ret     nz
+        jp      win_full
 .page:  inc     h
         ld      a,h
-        cp      high RING_END
+        cp      high (WIN_BASE + $2000)
         jr      nz,.on
-        ld      h,high RING_START
+        push    bc                          ; the next page
+        ld      a,(w_page)
+        inc     a
+        ld      (w_page),a
+        call    win_map
+        pop     bc
+        ld      h,high WIN_BASE
         jr      .on
 
-; The UART empty: one thing that takes time, the slowest first in need. Once a frame: the quiet time counted, the
-; longest gap kept, tick. Otherwise 64 bytes hashed, or 1K to 2K written, of what is whole.
+; The UART empty: one thing that takes time. Once a frame: the quiet time counted, the longest gap kept, tick.
+; Otherwise 64 whole bytes hashed (the card is written only after the answer).
 idle:   ld      hl,(frames)
         ld      de,(n_tick)
         or      a
@@ -872,43 +978,6 @@ idle:   ld      hl,(frames)
         ld      a,(r_sink)
         or      a
         ret     z
-        ld      a,(n_sync)                  ; an F_SYNC due
-        or      a
-        jp      nz,sync_unit
-        ld      a,(n_slow)                  ; a slow card: hashed only, written after the answer
-        or      a
-        jr      nz,.hash_only
-        ld      hl,(c_cnt)                  ; not yet written
-        ld      de,(f_cnt)
-        or      a
-        sbc     hl,de
-        push    hl
-        ld      hl,(c_cnt)                  ; not yet hashed
-        ld      de,(h_cnt)
-        or      a
-        sbc     hl,de
-        pop     de
-        ex      de,hl                       ; HL unwritten, DE unhashed
-        or      a
-        sbc     hl,de
-        add     hl,de
-        jr      c,.hash                     ; the card behind the hash, and 1K to write: written
-        ld      bc,WRITE_MIN
-        sbc     hl,bc
-        jp      nc,write_unit
-        add     hl,bc
-.hash:  ex      de,hl                       ; 64 to hash: hashed
-        ld      bc,HASH_MAX
-        or      a
-        sbc     hl,bc
-        jp      nc,hash_unit
-        ex      de,hl                       ; or 1K to write
-        ld      bc,WRITE_MIN
-        or      a
-        sbc     hl,bc
-        jp      nc,write_unit
-        ret
-.hash_only:
         ld      hl,(c_cnt)
         ld      de,(h_cnt)
         or      a
@@ -1153,8 +1222,6 @@ confirm:
 .ring:  ld      a,(r_sink)
         or      a
         ret     z
-        ld      hl,(w_ptr)
-        ld      (c_ptr),hl
         ld      hl,(w_cnt)
         ld      (c_cnt),hl
         ret
@@ -1162,31 +1229,26 @@ confirm:
 ; Bytes were lost: the piece under way is dropped from the ring, the answer ends.
 lost:   ld      hl,n_lost
         inc     (hl)
-        ld      hl,n_losses                 ; two in a fetch: the card (or the launcher) is too slow to write
-        inc     (hl)                        ; while bytes come: from then on each GET is no longer than the
-        ld      a,(hl)                      ; ring, written once it is all in
-        cp      2
-        jr      c,.few
-        ld      a,(r_sink)
-        ld      (n_slow),a
-.few:
         ld      de,n_lostseen
         call    keep_tail
         ld      de,n_first
         call    keep_tail
         ld      a,END_LOST
         ld      (r_end),a
-; What came since the last whole piece, dropped from the ring.
+; What came since the last whole piece, dropped from the window.
 drop:   xor     a
         ld      (p_after),a
         ld      a,(r_sink)
         or      a
         ret     z
-        ld      hl,(c_ptr)
-        ld      (w_ptr),hl
         ld      hl,(c_cnt)
         ld      (w_cnt),hl
-        jp      room
+        ex      de,hl
+        ld      hl,(n_win)
+        or      a
+        sbc     hl,de
+        ld      (r_room),hl
+        jp      win_w
 
 ; DE: 11 bytes, the first a flag. If it is 0, the bytes that followed the last piece kept there, and the flag set.
 keep_tail:
@@ -1201,42 +1263,50 @@ keep_tail:
         ldir
         ret
 
-; The ring has no room for the next byte. The card behind: written, as often as it takes. The hash behind (the
-; site sends faster than the Z80 hashes): the answer is ended here, what is not whole dropped, so that the hash
-; catches up before the next GET goes on with a Range; nothing is lost but the connection's time.
-ring_full:
-        ld      hl,(w_cnt)
-        ld      de,(h_cnt)
-        or      a
-        sbc     hl,de
-        push    hl
-        ld      hl,(w_cnt)
-        ld      de,(f_cnt)
-        or      a
-        sbc     hl,de
-        pop     de
-        or      a
-        sbc     hl,de                       ; (w - f) - (w - h)
-        jr      c,.end
-        ld      hl,(c_cnt)                  ; the card's: written, if anything whole waits
-        ld      de,(f_cnt)
-        or      a
-        sbc     hl,de
-        jr      z,.end
-        call    write_any
-        ld      hl,(r_room)
-        ld      a,h
-        or      l
-        ret     nz
-        jr      ring_full
-.end:   ld      hl,n_full
+; The window is full: the answer is longer than was asked (a 200 to a Range, of a file larger than the window):
+; ended here, what is not whole dropped.
+win_full:
+        ld      hl,n_full
         inc     (hl)
         call    drop
         ld      a,END_FULL
         ld      (r_end),a
         ret
 
-; Up to 64 whole bytes hashed (to the ring's end at most).
+; A: a page of the window (0 to upd_win - 1): mapped at 0x4000. Keeps HL, DE.
+win_map:
+        push    hl
+        push    de
+        ld      e,a
+        ld      d,0
+        ld      hl,upd_win_pages
+        add     hl,de
+        ld      e,(hl)
+        ld      a,NR_MMU2_REG
+        call    nr_put
+        pop     de
+        pop     hl
+        ret
+
+; The page of w_cnt mapped, w_page and w_ptr at it.
+win_w:  ld      hl,(w_cnt)
+; HL: a place in the window. Its page mapped (w_page); HL its address.
+win_at: ld      a,h
+        rlca
+        rlca
+        rlca
+        and     7
+        ld      (w_page),a
+        call    win_map
+        ld      a,h
+        and     $1f
+        or      high WIN_BASE
+        ld      h,a
+        ld      (w_ptr),hl
+        ret
+
+; Up to 64 whole bytes hashed: copied from the window (to its page's end at most) into this page, as HASH runs at
+; 0x4000 itself; the page of w_cnt mapped again after.
 hash_unit:
         ld      hl,(c_cnt)
         ld      de,(h_cnt)
@@ -1244,80 +1314,109 @@ hash_unit:
         sbc     hl,de
         ld      de,HASH_MAX
         call    min_hl_de
-        ld      de,(h_ptr)
-        call    to_end
+        ld      hl,(h_cnt)                  ; no further than the page's end
+        ld      a,h
+        and     $1f
+        ld      h,a
+        ex      de,hl
+        ld      hl,$2000
+        or      a
+        sbc     hl,de
+        ld      d,b
+        ld      e,c
+        call    min_hl_de
         ld      a,b
         or      c
         ret     z
         push    bc
+        ld      hl,(w_ptr)                  ; (w_ptr and w_page kept for after)
+        push    hl
+        ld      a,(w_page)
+        push    af
+        ld      hl,(h_cnt)
+        call    win_at
+        ld      de,HBUF64
+        pop     af
+        pop     hl
+        pop     bc
+        push    bc
+        push    hl
+        push    af
+        ld      hl,(w_ptr)
+        ldir
+        pop     af
+        ld      (w_page),a
+        call    win_map
+        pop     hl
+        ld      (w_ptr),hl
+        pop     bc
+        push    bc
+        ld      de,HBUF64
         ld      hl,h_update
         call    hash_call
         pop     bc
-        ld      hl,(h_ptr)
-        call    ring_add
-        ld      (h_ptr),hl
         ld      hl,(h_cnt)
         add     hl,bc
         ld      (h_cnt),hl
-        jp      room
+        ld      hl,hashed
+        jp      add32_bc
 
-; Up to 2K whole bytes written to the file (to the ring's end at most), got and upd_got after them.
-; Up to 1K whole bytes written, ending where the file's sectors end, so that a write is whole sectors (no sector read
-; first) and short: the UART fills while NextZXOS writes, 44 ms at most at 115200, and a card has taken 29 ms for 2K.
-; write_any: what there is, however it ends (a full ring, the end of an answer).
-write_unit:
-        ld      a,1
-        jr      write_go
-write_any:
-        xor     a
-write_go:
-        ld      (n_align),a
-        ld      hl,(c_cnt)
+; The window's whole bytes not yet written: hashed (not while a failure is cleaned up: the next fetch hashes the file
+; again), then written to the file at its end, 3K at a time through this page's buffer, page 10 at 0x4000 for each
+; F_WRITE, and the file closed. got and upd_got after each write.
+flush:  ld      a,1
+        ld      (n_flushing),a
+        ld      a,(n_unwind)
+        or      a
+        jr      nz,.write
+.hash:  ld      hl,(c_cnt)
+        ld      de,(h_cnt)
+        or      a
+        sbc     hl,de
+        jr      z,.write
+        call    hash_unit
+        call    tick
+        jr      .hash
+.write: ld      hl,(c_cnt)
         ld      de,(f_cnt)
         or      a
         sbc     hl,de
-        ld      de,WRITE_MAX
+        jp      z,.done
+        ld      a,(n_handle)
+        or      a
+        call    z,file_open
+        ld      hl,(c_cnt)                  ; this time: what is left, 3K at most, to the page's end at most
+        ld      de,(f_cnt)
+        or      a
+        sbc     hl,de
+        ld      de,BUF_SIZE
+        call    min_hl_de
+        ld      hl,(f_cnt)
+        ld      a,h
+        and     $1f
+        ld      h,a
+        ex      de,hl
+        ld      hl,$2000
+        or      a
+        sbc     hl,de
+        ld      d,b
+        ld      e,c
         call    min_hl_de
         push    bc
-        ld      de,(f_ptr)
-        call    to_end
-        pop     hl
-        or      a                           ; the ring's end first: as much as there is, aligned or not
-        sbc     hl,bc
-        jr      nz,.sized
-        ld      a,(n_align)
-        or      a
-        jr      z,.sized
-        ld      a,(got + 1)                 ; to the next sector's start: 512 less got's place in its sector
-        and     1
-        ld      d,a
-        ld      a,(got)
-        ld      e,a
-        ld      hl,512
-        or      a
-        sbc     hl,de
-        ex      de,hl                       ; DE: to the boundary, 1 to 512
-        ld      h,b
-        ld      l,c
-        or      a
-        sbc     hl,de
-        ret     c                           ; not that much yet: later
-        ld      l,0                         ; and whole sectors after it
-        res     0,h
-        add     hl,de
-        ld      b,h
-        ld      c,l
-.sized: ld      a,b
-        or      c
-        ret     z
+        ld      hl,(f_cnt)                  ; copied into this page
+        call    win_at
+        ld      de,BUF
+        pop     bc
         push    bc
+        ldir
+        call    page10
         call    line_now
         ld      (n_l0),hl
         ld      hl,(frames)
         ld      (n_f0),hl
         pop     bc
         push    bc
-        ld      hl,(f_ptr)
+        ld      hl,BUF
         push    hl
         pop     ix
         ld      a,(n_handle)
@@ -1342,102 +1441,57 @@ write_go:
 .time:  ld      hl,(n_writes)
         inc     hl
         ld      (n_writes),hl
-        ld      a,1
-        ld      (n_yield),a
         pop     bc
-        ld      hl,(f_ptr)
-        call    ring_add
-        ld      (f_ptr),hl
         ld      hl,(f_cnt)
         add     hl,bc
         ld      (f_cnt),hl
         ld      hl,got
         call    add32_bc
         call    show_got
-        ld      hl,n_unsynced               ; every 64K the file's length made lasting (F_SYNC: sync_unit), so
-        ld      a,(hl)                      ; that a power cut keeps what came (its directory entry is otherwise
-        add     a,b                         ; written at the close)
-        ld      (hl),a
-        jr      nc,room
-        ld      (hl),0
-        ld      a,1
-        ld      (n_sync),a
-        jr      room
+        call    tick
+        jp      .write
+.done:  call    page10
+        call    file_close                  ; the file's length made lasting
+        xor     a
+        ld      (n_flushing),a
+        ret
 .bad:   ld      a,E_CARD
         jp      fail
 
-; F_SYNC, a unit of its own (the UART empty first), its time kept.
-sync_unit:
-        xor     a
-        ld      (n_sync),a
-        call    line_now
-        ld      (n_l0),hl
-        ld      hl,(frames)
-        ld      (n_f0),hl
-        ld      a,(n_handle)
-        rst     $08
-        db      F_SYNC
-        jr      c,write_go.bad
-        call    since
-        ld      de,(n_smax)
-        or      a
-        sbc     hl,de
-        jr      c,.time
-        add     hl,de
-        ld      (n_smax),hl
-.time:  ld      a,1
-        ld      (n_yield),a
+; Page 10 at 0x4000 (for NextZXOS, and between answers); mmu2_back: the page net_fetch found there.
+page10: ld      e,BASIC_MMU2
+        jr      mmu2_e
+mmu2_back:
+        ld      a,(n_mmu2)
+        ld      e,a
+mmu2_e: ld      a,NR_MMU2_REG
+; NextREG A = E; nr_get: A = NextREG A.
+nr_put: push    bc
+        ld      bc,$243b
+        out     (c),a
+        inc     b
+        out     (c),e
+        pop     bc
+        ret
+nr_get: push    bc
+        ld      bc,$243b
+        out     (c),a
+        inc     b
+        in      a,(c)
+        pop     bc
         ret
 
-; All that is whole in the ring hashed and written (after an answer, and before a failure is returned: then not
-; hashed, as the next fetch hashes the file again).
-write_all:
-        ld      a,(r_sink)
+; HL - DE (32-bit, in memory) into HL's.
+sub32:  ld      b,4
         or      a
-        ret     z
-        ld      a,(n_unwind)
-        or      a
-        jr      nz,.write
-.hash:  ld      hl,(c_cnt)
-        ld      de,(h_cnt)
-        or      a
-        sbc     hl,de
-        jr      z,.write
-        call    hash_unit
-        jr      .hash
-.write: ld      a,(n_handle)
-        or      a
-        ret     z
-        ld      hl,(c_cnt)
-        ld      de,(f_cnt)
-        or      a
-        sbc     hl,de
-        ret     z
-        call    write_any
-        call    tick
-        jr      .write
-
-; r_room: what the ring can still take, its size less what is in it since the slower of the hash and the card.
-room:   ld      hl,(w_cnt)
-        ld      de,(h_cnt)
-        or      a
-        sbc     hl,de
-        push    hl
-        ld      hl,(w_cnt)
-        ld      de,(f_cnt)
-        or      a
-        sbc     hl,de
-        pop     de
-        or      a
-        sbc     hl,de
-        add     hl,de
-        jr      nc,.used
-        ex      de,hl
-.used:  ex      de,hl
-        ld      hl,RING_SIZE
-        or      a
-        sbc     hl,de
-        ld      (r_room),hl
+.b:     ld      a,(de)
+        ld      c,a
+        ld      a,(hl)
+        sbc     a,c
+        ld      (hl),a
+        inc     hl
+        inc     de
+        djnz    .b
         ret
 
 ; HL, DE: BC the smaller.
@@ -1449,34 +1503,6 @@ min_hl_de:
         ex      de,hl
 .hl:    ld      b,h
         ld      c,l
-        ret
-
-; DE: a place in the ring, BC a count. BC no more than reaches the ring's end.
-to_end: ld      hl,RING_END
-        or      a
-        sbc     hl,de
-        or      a
-        sbc     hl,bc
-        ret     nc
-        add     hl,bc
-        ld      b,h
-        ld      c,l
-        ret
-
-; HL: a place in the ring, BC a count. HL that far on, round to the start at the end.
-ring_add:
-        add     hl,bc
-        push    de
-        ld      de,RING_END
-        or      a
-        sbc     hl,de
-        jr      nc,.round
-        add     hl,de
-        pop     de
-        ret
-.round: ld      de,RING_START
-        add     hl,de
-        pop     de
         ret
 
 ; HL: the raster line now (NextREG $1E, $1F), counted from n_lint, the line where the frame interrupt comes.
@@ -1709,16 +1735,19 @@ head_end:
         jp      nz,.copy
         ld      a,(n_ranged)                ; to a Range: the file begun again, once
         or      a
-        jr      z,.body
+        jp      z,.body
         ld      a,(n_restart)
         or      a
         jp      nz,.range
         inc     a
         ld      (n_restart),a
+        call    page10                      ; (page 10 for NextZXOS, the window's first page after)
         call    file_close
         call    file_delete
-        call    file_open
         call    hash_init
+        ld      hl,0
+        ld      (w_cnt),hl
+        call    win_w
         jr      .body
 .s206:  ld      a,(r_sink)                  ; (into memory: only 200)
         or      a
@@ -1736,8 +1765,8 @@ head_end:
         ld      de,upd_size
         call    cmp32
         jr      nz,.copy
-        ld      hl,c_first                  ; FIRST what the file holds,
-        ld      de,got
+        ld      hl,c_first                  ; FIRST what has come,
+        ld      de,n_have
         call    cmp32
         jr      nz,.range
         ld      hl,c_last                   ; LAST the size less one,
@@ -1749,7 +1778,7 @@ head_end:
         ld      bc,4
         ldir
         ld      hl,n_left
-        ld      de,got
+        ld      de,n_have
         call    add32
         ld      hl,n_left
         ld      bc,1
@@ -2209,11 +2238,11 @@ n_last:         ds      4
 n_left:         ds      4
 n_put:          dw      0
 n_l0:           dw      0
-n_unsynced:     db      0                   ; 256-byte units written since the last F_SYNC
-n_sync:         db      0                   ; an F_SYNC due
-n_slow:         db      0                   ; the card too slow to write while bytes come
-n_losses:       db      0                   ; losses in this fetch
-n_align:        db      0
+n_mmu2:         db      0                   ; MMU2 at net_fetch's entry
+n_win:          dw      0                   ; a GET's most: the window, 8K a page, less one
+n_flushing:     db      0
+n_have:         ds      4                   ; the file's bytes come: on the card, and whole in the window
+hashed:         ds      4                   ; the file's bytes through the hash
 n_lint:         dw      0                   ; the line where the frame interrupt comes,
 n_lpf:          dw      LPF_50              ; and the lines in a frame
 n_f0:           dw      0
@@ -2263,13 +2292,11 @@ c_len:          ds      4
 c_first:        ds      4
 c_last:         ds      4
 c_total:        ds      4
-w_ptr:          dw      0                   ; the ring: where the next byte goes,
+w_page:         db      0                   ; the window: the page mapped for the next byte,
+w_ptr:          dw      0                   ; where it goes,
 w_cnt:          dw      0
-c_ptr:          dw      0                   ; the end of what is whole,
 c_cnt:          dw      0
-h_ptr:          dw      0                   ; hashed,
 h_cnt:          dw      0
-f_ptr:          dw      0                   ; and written
 f_cnt:          dw      0
 wf_list:        dw      0
 wf_time:        dw      0
@@ -2280,14 +2307,14 @@ N32:            ds      4
 NUMBUF:         ds      8
 STATBUF:        ds      11
 DIGEST:         ds      32
+HBUF64:         ds      HASH_MAX            ; 64 bytes of the window, for HASH
 HBUF:           ds      HTTP_LINE + 1
 REQ:            ds      48 + 40 + 40 + 40
 net_end:
 
-RING_START      equ     (net_end + 255) & $ff00
-RING_END        equ     $7f00
-RING_SIZE       equ     RING_END - RING_START
-        ASSERT  RING_SIZE >= 3072, "the network part's ring is too small"
+BUF             equ     (net_end + 255) & $ff00      ; the card's reads and writes go through this
+BUF_SIZE        equ     $7f00 - BUF
+        ASSERT  BUF_SIZE >= 2048, "the network part's buffer is too small"
 
         ENDMODULE
 
