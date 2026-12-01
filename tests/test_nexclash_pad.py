@@ -5,8 +5,9 @@ values; START plays, C goes back, A shows the marked line's help. A button count
 NXC Games, or a stuck one, does nothing. A port that reads as no joystick ($FF, $1F) does nothing, and the menu is as
 before; a pad at rest has the keys' row name its buttons too. NextREG $7F at $50 (NXC Games' last key was the pad's)
 opens the menu in the pad's view; $50 or $4C (a game NXC Games started) has BREAK, C and BACK end the command with no
-error and %X 3, for NXC Games to start again. NextREG $7F is read once at the start and put back to $FF. The keyboard
-works as before throughout.
+error and %X 3, for NXC Games to start again. NextREG $7F is read once at the start and put back to $FF. While the menu
+is up joystick 1 is a Mega Drive pad (NextREG $05, MD 1), whatever the owner set it to, and put back after; in I/O mode
+it is left alone and never read. The keyboard works as before throughout.
 """
 from __future__ import annotations
 
@@ -270,6 +271,31 @@ class Pad(T.Base):
         self.assertEqual(m.clean(), [])
         self.assertEqual(m.nextregs[0x7F], 0xFF)
 
+    def test_joystick_1_a_mega_drive_pad_while_the_menu_is_up(self):
+        # Joystick 1 in any mode (the owner's cards: cursor keys, $81) is MD 1 while the menu is up, its other bits as
+        # they were, so START (bit 7, which only MD 1 passes) plays; NextREG $05 exactly as it was after.
+        for modes in (0x81, 0x85, 0x40, 0x00, 0x5B, 0x13):
+            with self.subTest(modes=hex(modes)):
+                m, failed, message = self.run_menu(["pad:up", "pad:start"], joy_modes=modes)
+                self.assertFalse(failed, message)
+                self.assertEqual(bytes(m.written[NEX]), nxc.apply_enter(PATCH, GAME))
+                self.assertEqual(m.joy_at_keys, [(modes & 0x37) | 0x48] * 2)
+                self.assertEqual(m.nextregs[0x05], modes)
+        # A cancel puts it back too.
+        m, failed, message = self.run_menu(["pad:c"], joy_modes=0x81)
+        self.assertEqual((failed, message), (True, CANCELLED))
+        self.assertEqual(m.nextregs[0x05], 0x81)
+        # I/O mode (joystick 1 111): its pins are another device's. Left alone and never read: the keyboard's menu as
+        # before, even with NXC Games' $50.
+        m, failed, message = self.run_menu(["pad:fire", "pad:start", "1", "enter"], pad=0x00, last_pad=0x50, joy_modes=0xC9)
+        self.assertFalse(failed, message)
+        self.assertEqual(bytes(m.written[NEX]), nxc.apply_enter(PATCH, GAME, chosen=["1"]))
+        self.assertEqual(m.pad_reads, 0)
+        self.assertEqual(m.joy_at_keys, [0xC9] * 4)
+        self.assertEqual(m.nextregs[0x05], 0xC9)
+        for i in range(4):
+            self.assert_keyboard_view(*self.view(m, i), keys_row=KEYS_TODAY)
+
     def test_negative_controls(self):
         # Loaders broken on purpose, each caught by what the tests above check.
         def broken(replace, keys, **options):
@@ -300,6 +326,13 @@ class Pad(T.Base):
         out     (c),a
 """, "")], ["caps+space"], last_pad=0x50)
         self.assertEqual(m.nextregs[0x7F], 0x50, "a loader that leaves NextREG $7F passed")
+        # NextREG $05 left at MD 1: the game would not get the owner's joystick.
+        m, _, _ = broken([("""        ld      a,(pad_nr05)
+        ld      e,a
+        ld      a,NR_JOY
+        call    nr_write
+""", "")], ["caps+space"], joy_modes=0x81)
+        self.assertNotEqual(m.nextregs[0x05], 0x81, "a loader that leaves joystick 1 in MD 1 passed")
         # BREAK from NXC Games as from the Browser: Cancelled.
         m, failed, message = broken([("""        jr      z,.back
         cp      LAST_KEYS

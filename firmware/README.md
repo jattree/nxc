@@ -242,7 +242,7 @@ hidden or only system comes back as both.
 
 **What INSTALL.NEX carries.** After its two banks (2 and 0, 32K) come the files every release has the same: the loader
 `dot/NXCLOAD` (`dot/NEXCLASH` there), its hand-off `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from `../sdcard/`, the nxc folder's
-`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 838,767 bytes. NEXLOAD loads
+`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 838,824 bytes. NEXLOAD loads
 only the banks and, as the header's bytes 140 and 141 ask, leaves the file open and writes its handle to `nex_handle`;
 everything after the banks is read through that handle (`inst_own.asm`), from offset 33,280, and never loaded as banks,
 as the ident alone is more than a 1MB Next could spare. That part, the tail, starts with a list of what it holds (`NXC
@@ -595,6 +595,11 @@ nothing until it is let go, and a stuck one never acts.
   keys' row, each naming its keys, `ENTER/START` and `BREAK/C` (ten lines in two sections leave no blank row: both share
   the keys' row, half each, with room only for `START` and `C`, or `ENTER` and `BREAK` once a key was used last). The joystick's buttons are named in black on bright green, the keyboard's keys as before.
 - The numbered lines keep their numbers, and every key works as before throughout.
+- While the menu is up, joystick 1 is a Mega Drive pad on port $1F (NextREG $05 mode 101, MD 1), whatever it is set to
+  (the owner's cards have it on cursor keys, which give port $1F nothing; Kempston 1 gives it no A or START), its other
+  bits as they were; NextREG $05 is put back exactly as the menu ends, so that the game gets the joystick as set, as NXC
+  Games and `INSTALL.NEX` do. In I/O mode (111, its pins another device's) it is left alone and never read: no joystick
+  in the menu, and no joystick's view for NXC Games' $50.
 - At the end, the rows it drew are blanked again for `Patching...`, which goes in the keys' row as before.
 
 **Back to NXC Games (from 26.12.06).** As NXC Games starts a game it leaves in NextREG $7F how the game was chosen,

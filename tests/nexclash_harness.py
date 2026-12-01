@@ -141,7 +141,8 @@ class Machine:
                  free_pages: int = 90, fail_read: int | None = None, os_mode: int = 0,
                  fail_write: int | None = None, fail_create: bool = False, cwd: str = "/",
                  total_pages: int | None = 224, folders: tuple[str, ...] = (),
-                 system_dirs: tuple[str, ...] = ("/tmp",), pad: int = 0xFF, last_pad: int = 0xFF) -> None:
+                 system_dirs: tuple[str, ...] = ("/tmp",), pad: int = 0xFF, last_pad: int = 0xFF,
+                 joy_modes: int = 0x81) -> None:
         self.symbols = symbols
         self.files = {name.lower(): bytes(data) for name, data in files.items()}
         self.files.setdefault(ROM_FILE, bytes(FAKE_ROM))
@@ -152,6 +153,8 @@ class Machine:
         self.menu_attrs: list[list[bytes]] = []
         self.keys = list(keys)
         self.pad_rest = pad
+        self.pad_reads = 0
+        self.joy_at_keys: list[int] = []        # NextREG $05 as each key went down
         self.at_keys: list[tuple[str, str, list[bytes]]] = []     # each key as it went down, and the screen just before
         self.free_pages = free_pages
         self.fail_read = fail_read
@@ -177,7 +180,8 @@ class Machine:
         self.selected = 0
         # The speed; sprites off, as after a reset; see-through $E3; user register 0 ($7F), $FF at power on, where NXC
         # Games leaves $50 when its last key was the joystick's.
-        self.nextregs = {0x07: 0, 0x15: 0, 0x4B: 0xE3, 0x7F: last_pad}
+        # NextREG $05, the joysticks' modes: the owner's cards have joystick 1 on cursor keys, the scandoubler on ($81).
+        self.nextregs = {0x05: joy_modes, 0x07: 0, 0x15: 0, 0x4B: 0xE3, 0x7F: last_pad}
         self.nextregs_at_start = dict(self.nextregs)
         # The sprites, as ports $303B, $57 and $5B leave them (the patching look): 128 of 4 attribute bytes,
         # 64 patterns of 256, and each change of Fogjaw's place with its sprites then (look_log).
@@ -346,11 +350,18 @@ class Machine:
         if port & 0xFF == 0xFE:
             return self.keyboard(port >> 8)
         if port & 0xFF == 0x1F:
+            # Decoded only with a joystick in Kempston 1 (001) or MD 1 (101) mode (zxnext.vhd's port_1f_hw_en); the pad
+            # is joystick 1's: all 8 bits in MD 1, bits 0 to 5 in Kempston 1, none in any other mode.
+            self.pad_reads += 1
+            nr05 = self.nextregs.get(0x05, 0)
+            left, right = nr05 >> 6 | (nr05 >> 1 & 4), (nr05 >> 4 & 3) | (nr05 << 1 & 4)
+            if left not in (1, 5) and right not in (1, 5):
+                return 0xFF
             value = self.pad_rest
             if self.key_now and self.key_now.startswith("pad:"):
                 for name in self.key_now[4:].split("+"):
                     value |= self.PAD[name]
-            return value
+            return value & {5: 0xFF, 1: 0x3F}.get(left, 0)
         return 0xFF
 
     def keyboard(self, row_mask: int) -> int:
@@ -359,6 +370,7 @@ class Machine:
             if self.keys:
                 name = self.keys.pop(0)
                 self.at_keys.append((name, self.ula_text(), self.ula_attrs()))
+                self.joy_at_keys.append(self.nextregs.get(0x05))
                 if name.startswith("padrest:"):
                     self.pad_rest = int(name[8:], 16)
                     name = ""
