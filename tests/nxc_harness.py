@@ -4,7 +4,8 @@ file left open for M_GETHANDLE; a host folder as the card (install_harness.Card:
 characters at most, F_CHDIR, long names from F_READDIR); IDE_BANK (total, alloc, reserve, free; pages from a 1MB
 Next's top, 0 to 23 NextZXOS's), IDE_INTEGER_VAR; RST $10's printing; the MMU's eight slots of 8K pages, Layer 2's
 first palette and clip window through NextREGs; the frame interrupt 50 times a second of 28 MHz in the Next's IM2
-mode; the keyboard and a Kempston joystick by time. An address given to esxDOS from the launcher (above 0x4000) must
+mode, which holds one that comes while interrupts are off until they are on again (zxnext.vhd's im2 peripheral: the
+frame's is not a pulse in that mode); the keyboard and a Kempston joystick by time. An address given to esxDOS from the launcher (above 0x4000) must
 be in HL and IX both, as it runs as part of a dot command (HL) but a program would give IX; M_P3DOS is never called
 on a stack in the dot command's 8K, nor RST $10. BASIC's memory, paging, NextREGs, palette and clip are recorded at
 the start and checked at the end (clean())."""
@@ -193,6 +194,7 @@ class Launcher:
         self.pages_at: list[dict[int, bytes]] = []
         self.ticks = 0
         self.next_frame = FRAME
+        self.held = False                                # a frame's interrupt waiting for interrupts to be on
         self.key_now: tuple | None = None
         self.key_until = 0
         self.next_step_at = None                         # from the launcher's first look at the keys
@@ -364,12 +366,16 @@ class Launcher:
             return value
         return 0xFF
 
-    def interrupt(self) -> None:
+    def interrupt(self) -> bool:
+        """The frame's interrupt. False while it waits: in the Next's IM2 mode, with interrupts off; True once taken, or
+        gone (off at NextREG $C4; outside IM2, BASIC's IM 1, which has no handler here and is not modelled)."""
         m = self.m
-        if not m.iff1 or not self.nextregs.get(0xC4, 0) & 1:
-            return
+        if not self.nextregs.get(0xC4, 0) & 1:
+            return True
         if m._Z80State__int_mode.tolist()[0] != 2 or not self.nextregs.get(0xC0, 0) & 1:
-            return                                       # BASIC's IM 1 has no handler here: not modelled
+            return True
+        if not m.iff1:
+            return False
         table = m.i << 8 | (self.nextregs[0xC0] & 0xE0) | 11 << 1
         if m.halted:
             m.halted = False
@@ -379,6 +385,7 @@ class Launcher:
         m.memory[m.sp] = m.pc & 0xFF
         m.memory[(m.sp + 1) & 0xFFFF] = m.pc >> 8
         m.pc = m.memory[table] | m.memory[table + 1] << 8
+        return True
 
     # ---- what it does
 
@@ -654,7 +661,7 @@ class Launcher:
         while True:
             if self.ticks > limit:
                 raise Hung(f"no return after {self.ticks} T-states, at {m.pc:#06x}; steps left {self.steps}")
-            run_for = max(1, min(FRAME, self.next_frame - self.ticks))
+            run_for = 1 if self.held else max(1, min(FRAME, self.next_frame - self.ticks))
             m.ticks_to_stop = run_for
             m.run()
             self.ticks += run_for - m.ticks_to_stop
@@ -662,9 +669,12 @@ class Launcher:
             if self.ticks >= self.next_frame and m.pc not in (0x0008, 0x0010, RETURN_AT):
                 if not m.int_disabled:
                     self.next_frame += FRAME
-                    self.interrupt()
+                    self.held = not self.interrupt()     # (one more while one waits is the same one)
                     continue
                 self.next_frame = self.ticks + 1
+            elif self.held and m.pc not in (0x0008, 0x0010, RETURN_AT) and not m.int_disabled:
+                self.held = not self.interrupt()         # taken once interrupts are on, after the instruction that
+                continue                                 # turned them on
             if m.pc == RETURN_AT:
                 break
             if m.pc == 0x0008:

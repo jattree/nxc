@@ -1310,7 +1310,9 @@ class TestClips(Base):
     def test_every_tap_moves_once(self) -> None:
         """Taps of 8 frames down and 10 up, during Gamma's zx0 reel and on through the list's games: each moves the
         cursor exactly once, down then up; and a tap of one frame, inside a frame's decoding and drawing, is taken
-        too (the frame latches it)."""
+        too (the frame latches it). The first of those comes, as the timing now falls, while key_get has interrupts
+        off to take the latch: the Next's IM2 mode holds the frame's interrupt until they are on, a few T-states, and
+        the key is still down then."""
         root = self.show_card()
         taps = [("key", "6", 8), ("wait", 10)] * 2
         m = self.run_it(root, taps + [("wait", 200)] + [("key", "7", 8), ("wait", 10)] * 2 + [("wait", 200)] +

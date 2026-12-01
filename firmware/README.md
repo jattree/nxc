@@ -383,7 +383,11 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
   The joystick's buttons are latched each by itself as it goes down, so one held all along (stuck, or held from
   before) is never a press, stops none of the others, and does not come again when another is let go; a port that
   reads as no joystick (two opposite directions both down, as $FF has) is none. While a key or button that does not
-  repeat is held, the picture and the clips go on.
+  repeat is held, the picture and the clips go on. Interrupts are off only for a few instructions at a time (key_get
+  taking the latch, the interrupt itself); a frame's interrupt that comes then is held by the Next's IM2 mode until
+  they are on again (zxnext.vhd's im2 peripheral; OverSpec does the same), so no frame's keys go unread. The harness
+  holds it too; until 2026-12-01 it lost it, and a one-frame tap whose frame came in key_get's few instructions was
+  missed there, never on a Next.
 - For a TV's overscan, the keys' last line ends at row 240 (it was 252: the list's rows are 10 apart, not 11, and
   the lines under the frame 9), and text under the frame ends by column 310 (19 columns, not 20); nothing is drawn
   right of 310 or below 240 but the picture and its frame.
