@@ -21,6 +21,7 @@
 ; launcher (S) last.
 
 OUT_MAX         equ 540                     ; a line written: a step's path is at most the card's two names
+OB_FIXED        equ $ff                     ; an object's source: the top byte, for one of the loader's three
 RP_MAX          equ 256                     ; a path looked for (the list's are at most 240)
 
         jp      plan_emit                   ; 0x6000: from PLAN
@@ -201,6 +202,14 @@ fixed_step:
         jr      nz,.s
         djnz    .s
 .p:     ld      (ob_path),hl
+        ld      a,(fs_i)                    ; (its hash in fx_dig)
+        ld      l,a
+        ld      h,0
+        ld      (ob_src),hl
+        ld      h,OB_FIXED
+        ld      l,h
+        ld      (ob_src + 2),hl
+        ld      hl,(ob_path)
         call    need
         ld      hl,(ob_path)
         ld      a,'S'
@@ -368,11 +377,16 @@ row_need:
         ldir
         ld      hl,(rw_path)
         ld      (ob_path),hl
+        ld      hl,ln_at                    ; (its line's place in FILES.TXT)
+        ld      de,ob_src
+        ld      bc,4
+        ldir
         ; (on to need)
 
-; The object DIG (its hash), ob_size long, the list's ob_path: needed by a step (Plan.need). nm_src: NAME.OBJ, its
-; name in c:/nxcupd. Its first use: its line in OBJS.STG, and its bytes counted in upd_staged if NAME.OBJ is not
-; there yet. E_SAME_NAME if another object has its name; plan.written counts it each time.
+; The object DIG (its hash), ob_size long, the list's ob_path, from ob_src (its line's place in FILES.TXT, or one of
+; the loader's three): needed by a step (Plan.need). nm_src: NAME.OBJ, its name in c:/nxcupd. Its first use: its
+; line in OBJS.STG, and its bytes counted in upd_staged if NAME.OBJ is not there yet. An object of that name already:
+; the same if its whole hash is (read again from where it came), else E_SAME_NAME. plan.written counts it each time.
 need:   ld      hl,pw_written
         ld      de,ob_size
         call    add32
@@ -396,8 +410,8 @@ need:   ld      hl,pw_written
         ld      de,DIG
         call    same4
         jr      nz,.on
-        call    same4
         pop     hl
+        call    same_obj
         jp      z,d_off
         ld      a,E_SAME_NAME
         jp      pl_end
@@ -418,7 +432,10 @@ need:   ld      hl,pw_written
         ld      (obj_n),bc
         ex      de,hl
         ld      hl,DIG
-        ld      bc,8
+        ld      bc,4
+        ldir
+        ld      hl,ob_src
+        ld      bc,4
         ldir
         call    d_off
         ld      de,OUTB                     ; HASH SIZE PATH
@@ -450,6 +467,58 @@ need:   ld      hl,pw_written
         ld      hl,pw_staged
         ld      de,ob_size
         jp      add32
+
+; HL: an object of the table (its name DIG's). Z if its whole hash is DIG's: fx_dig's for one of the loader's three,
+; else read again from its line of FILES.TXT.
+same_obj:
+        ld      de,4
+        add     hl,de
+        ld      de,so_at
+        ld      bc,4
+        ldir
+        call    d_off
+        ld      a,(so_at + 3)
+        cp      OB_FIXED
+        jr      nz,.list
+        ld      a,(so_at)
+        add     a,a
+        add     a,a
+        add     a,a
+        add     a,a
+        add     a,a
+        ld      e,a
+        ld      d,0
+        ld      hl,fx_dig
+        add     hl,de
+        jr      .cmp
+.list:  ld      hl,s_files_txt
+        call    open_read
+        jp      c,card_fail
+        ld      (h_c1),a
+        ld      hl,so_at
+        call    seek_to
+        jp      c,card_fail
+        ld      a,(h_c1)
+        ld      hl,OUTB
+        ld      bc,64
+        call    read_to
+        jp      c,card_fail
+        ld      hl,h_c1
+        call    hclose
+        ld      hl,OUTB
+        ld      de,OUTB + 64
+        ld      b,32
+        call    hex_bytes
+        ld      hl,OUTB + 64
+.cmp:   ld      de,DIG
+        ld      b,32
+.c:     ld      a,(de)
+        cp      (hl)
+        ret     nz
+        inc     hl
+        inc     de
+        djnz    .c
+        ret
 
 ; The record's line for the list's line in LB: its CRC, its size, its path.
 rec_line:
@@ -1343,6 +1412,8 @@ cf_len:         dw      0
 cf_st:          db      0
 ob_size:        ds      4                   ; an object's size,
 ob_path:        dw      0                   ; path,
+ob_src:         ds      4                   ; where its hash is,
+so_at:          ds      4
 DIG:            ds      32                  ; hash
 nm_src:         ds      13                  ; and name, NAME.OBJ
 TOPB:           ds      4                   ; c:/nxc's name on the card
