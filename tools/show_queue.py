@@ -138,6 +138,10 @@ def played_frames(replay):
     return show_played.picture_count(replay) if replay else 0
 
 
+def redo_path(a):
+    return os.path.join(a.work, 'queue', 'redo.json')
+
+
 def state_path(a):
     return os.path.join(a.work, 'queue', 'state.json')
 
@@ -191,6 +195,13 @@ def main(argv=None):
     a = main_args(ap, argv)
     games = games_of(a)
     st = load_state(a)
+    redo = redo_path(a)                             # takes he wants again: {"redo": {name: why}}
+    again = {}
+    if os.path.isfile(redo):
+        with open(redo) as f:
+            again = json.load(f).get('redo', {})
+    for n in again:
+        st['played'].pop(n, None)
     todo = [g for g in queue_of(a, games) if g['name'] not in st['played'] and g['game'] and
             (not a.only or g['name'] in a.only or g['folder'] in a.only)]
     if a.list:
@@ -219,6 +230,10 @@ def main(argv=None):
         st['played'][g['name']] = {'capture': cap, 'replay': replay, 'pictures': n,
                                    'when': time.strftime('%Y-%m-%d %H:%M')}
         save_state(a, st)
+        if again.pop(g['name'], None) is not None:
+            with open(redo + '.part', 'w') as f:
+                json.dump({'redo': again}, f, indent=1)
+            os.replace(redo + '.part', redo)
         subprocess.Popen([sys.executable, os.path.join(HERE, 'show_played.py'), g['name']],
                          stdout=open(os.path.join(cap, 'cut.log'), 'w'), stderr=subprocess.STDOUT)
     say('the queue is done')
