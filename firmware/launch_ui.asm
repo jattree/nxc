@@ -58,7 +58,13 @@ ui_init:
         call    nr_write
         ld      a,$44
         call    nr_write
-        call    cls
+        xor     a                           ; NEW's and UPDATED's glow, at its first step
+        call    glow_set
+        ld      hl,0                        ; all black (each screen draws its own)
+        xor     a
+        ld      bc,320
+        ld      de,0
+        call    rect
         ld      a,$69                       ; Layer 2 on, once it is black
         ld      e,$80
         jp      nr_write

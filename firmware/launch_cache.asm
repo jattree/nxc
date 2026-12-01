@@ -67,7 +67,8 @@ folders_key:
         db      F_OPENDIR
         jr      c,.end
         ld      (dh),a
-.entry: ld      a,(dh)
+.entry: call    ident_tick
+        ld      a,(dh)
         ld      hl,DIRBUF
         push    hl
         pop     ix

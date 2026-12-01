@@ -17,7 +17,9 @@ PS_START        equ 1                       ; pic_state: the folder looked at ag
 PS_GAME         equ 2                       ; the game's file or files absorbed
 PS_FIND         equ 3                       ; the target whose key wrap opens
 PS_CHECK        equ 4                       ; the keyed check over the patch
-PS_SCREEN       equ 5                       ; SCR1 decoded, then drawn
+PS_SCREEN       equ 5                       ; SCR1 decoded
+PS_REVEAL       equ 6                       ; the picture revealed, a frame at a time (launch_card.asm)
+CHECK_AFTER     equ 10                      ; frames of work on a patch's picture before the card says so
 PIC_CHUNK       equ $2000                   ; read at a time into the picture's page
 FILE_HEADER     equ 38
 TARGET_FIXED    equ 30
@@ -27,6 +29,27 @@ PIC_END         equ $6000 + SCREEN_SIZE
 
 pic_step:
         ld      a,(pic_state)
+        cp      PS_GAME                     ; a patch's picture taking a while: its card says "Checking picture"
+        jr      c,.go
+        cp      PS_SCREEN
+        jr      nc,.go
+        ld      a,(pic_carded)
+        or      a
+        jr      nz,.go
+        ld      hl,(frames)
+        ld      de,(pic_t0)
+        or      a
+        sbc     hl,de
+        ld      a,(check_after)
+        ld      e,a
+        ld      d,0
+        sbc     hl,de
+        jr      c,.go
+        ld      a,ST_CHECKING
+        call    draw_card
+        ld      a,1
+        ld      (pic_carded),a
+.go:    ld      a,(pic_state)
         dec     a
         jp      z,pic_start
         dec     a
@@ -35,10 +58,16 @@ pic_step:
         jp      z,pic_find
         dec     a
         jp      z,pic_check
-        jp      pic_screen
+        dec     a
+        jp      z,pic_screen
+        jp      reveal_step
 
 ; The cursor's game: its files found as the loader would find them, then the way its picture is made.
 pic_start:
+        ld      hl,(frames)
+        ld      (pic_t0),hl
+        xor     a
+        ld      (pic_carded),a
         ld      hl,(pic_game)
         call    recheck                     ; (LINE, PICK, pick_set)
         ret     c                           ; its folder has changed: the panel is drawn again, from the start
@@ -358,15 +387,16 @@ pic_screen:
         inc     hl
         jr      .zero
 
-; The screen in the picture's page, drawn; nothing more to do.
+; The screen in the picture's page: revealed.
 pic_show:
         call    pic_close
-        jp      pic_draw
+        jp      reveal_begin
 
-; No picture to be had: the placeholder.
+; No picture to be had: the game's card.
 pic_none:
         call    pic_close
-        jp      pic_nothing
+        ld      a,ST_READY
+        jp      draw_card
 
 ; The picture's files closed and its work dropped.
 pic_close:

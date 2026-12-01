@@ -248,9 +248,10 @@ back at its own resolution after the menu, on the info page and after a job and 
 
 ## .NXC: the NXC Games launcher
 
-`nxc.asm`, with the `launch*.asm` files and `net.asm` it includes, `install_art.asm` (as it is) and `launcher_art.asm`
-(`../tools/launcher_art.py` makes it from `../assets/fogjaw/`), assembles to `../sdcard/dot/NXC`, the dot command
-`.nxc`, which the main menu's "NXC Games" item runs:
+`nxc.asm`, with the `launch*.asm` files and `net.asm` it includes and `launcher_art.asm` (`../tools/launcher_art.py`
+makes it from `../assets/fogjaw/`, with the font, the `.nxc` title and the logo copied as they are from
+`install_art.asm`, and none of INSTALL.NEX's other art), assembles to `../sdcard/dot/NXC`, the dot command `.nxc`,
+which the main menu's "NXC Games" item runs:
 
 ```
 sjasmplus --nologo --raw=sdcard/dot/NXC firmware/nxc.asm
@@ -263,15 +264,16 @@ NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/t
 ```
 
 `.nxc` lists the games `c:/nxc/_games/GAMES.TXT` names (`../tools/make_release.py`, `games_index`) in its order, A to
-Z, those whose files are in their folders first (0 shows them all, the others dim, and one not ready says what it
-needs: the files not found of the target with the fewest missing, the first of them on a tie). Ready is by name and length alone, as the loader finds a game: any file in the
+Z, those whose files are in their folders first (0 shows them all, the others dim, and one not ready has a card that
+says what it needs: the files not found of the target with the fewest missing, the first of them on a tie). Ready is by name and length alone, as the loader finds a game: any file in the
 folder of the length of a target of one file, or every file of a set by its name, in any case, at its own length; a
 `.sna` target does not count, and a folder whose name starts with `_` is never a game. No game file is read at the
 start, and after the first time the folders are not looked at before the list either (the cache, below). The highlighted game's loading picture comes once the cursor has rested 0.3 s, a piece at a time between key
 reads, so any key abandons it: `build_screen` an offset, 6,912 bytes of the game file (a set's first); `nex`, the
 patch's SCR1, decoded only once the game has unlocked the patch and the keyed check over the whole patch has passed,
 as the loader does it (its key code and its ZX0 decoder are copied from `nexclash.asm`). Each 8x8 cell becomes 5x5
-pixels, box-filtered in Layer 2's own colours (`../tools/nxc_launcher.py`, `picture`). Round Layer 2, where a TV
+pixels, box-filtered in Layer 2's own colours (`../tools/nxc_launcher.py`, `picture`), and comes in as a tape would
+load it (the show, below). Round Layer 2, where a TV
 shows a border beyond the Next's 320x256, NextREG $4A is black, as INSTALL.NEX has it (until 2026-12-02 it was $E3,
 the transparent colour, which the owner's KS3 showed as a magenta border); the transparent colour, NextREG $14, is
 $05, which no picture can be drawn in (no blend of a cell's two ULA colours gives it: `picture_colours`) and the art
@@ -296,8 +298,37 @@ NextREG it changed (speed, Layer 2's bank, mode, clip window and whole first pal
 fallback, interrupt control, MMU3 to MMU7), IM 1 and I, banks 2 and 0 from their copies, the drive and folder, gives
 every page back, and sets `%G` with `IDE_INTEGER_VAR`. `M_P3DOS` is never called on a stack in the 8K, and every
 address given to esxDOS from code outside the 8K is in HL and IX both (a dot command's calls take HL). Part 1 uses
-0x8000-0x9581 for code, 0xA600-0xBD00 for data and buffers, 0xC000-0xF5B7 for the screen's code, the art and the
-texts; the stub's 8K holds the index, the view and a line of the list to 0x3CF6.
+0x8000-0x96F5 for code, 0xA600-0xBE00 for data and buffers, 0xC000-0xF288 for the screen's code, the art and the
+texts (none of INSTALL.NEX's art but the font, title and logo: 2.4K less than including `install_art.asm` whole); the stub's 8K holds the index, the view and a line of the list to 0x3CF6.
+
+**The show** (`launch_card.asm`; the rules in `../tools/nxc_launcher.py`, from "the panel's motion and cards"), for the
+owner's video. One thing moves at a time, in the foreground; the interrupt only counts frames.
+
+- The Fogjaw ident on start: the logo twice its size with GAMES under it, loading stripes in a ring round it for a
+  moment (red and cyan, then blue and yellow), 2 s in all; it runs while GAMES.TXT is read and alongside a first scan
+  (whose "Looking at the games..." comes under it), and a cached open waits for its end. Any key skips it, and is not
+  taken by the list. `.nxc info` and `.nxc check` have none.
+- The counts, when the list first shows: games (GAMES.TXT's folders), patches, those with Enhanced colours (the E
+  badge) and cheats (every patch's trainers added up), each ticked up in the panel in turn, in the count's big digits,
+  then held; then the cursor's own panel. Any key ends them, and is taken as itself.
+- The picture comes in as a tape loads a screen: loading stripes over the panel (the pilot), then the bitmap in two
+  colours, a pixel line at a time in the Spectrum's order (the thirds, in each the first line of its eight character
+  rows, then the second...), each of a cell's five rows of pixels once the last of its lines has come, blue and yellow
+  stripes in the rows still to come; then each character row in its own colours. The stripes are inside the frame and
+  stop when the bitmap is in. A frame's work at a time between key reads; any move cancels it. A move within 0.5 s of
+  the one before is rapid: its picture comes in its own colours at once, six character rows a frame.
+- A patch's picture whose work runs past 0.2 s (its keyed check: 3D Stock Car's, 5.4 s) shows the game's card with
+  "Checking picture" until the picture comes.
+- A game with no picture has a card in the frame: its initial four times the font's size, solid, its title and
+  publisher beside it, a rule, then "Game needed" and every file it needs, wrapped, for a game not ready (at most six
+  lines), or "Ready to play" for one that is there with no loading screen (Gauntlet, Manic Miner, Quazatron, Turrican
+  II: no screen field) or whose picture cannot be made.
+- NEW and UPDATED, the list's marks and the tag under the frame, are drawn in palette entries of their own, $B9 and
+  $F9, which no picture makes; each is stepped up and down a ramp of 9-bit colours, a step every 4 frames (1.3 s a
+  cycle): a glow, not a flash. The stub puts the palette back at the end, as before.
+- For a TV's overscan, the keys' last line ends at row 240 (it was 252: the list's rows are 10 apart, not 11, and
+  the lines under the frame 9), and text under the frame ends by column 310 (19 columns, not 20); nothing is drawn
+  right of 310 or below 240 but the picture and its frame.
 
 **The file.** The stub's 8K; part 1, 32K, ending in `NXL1`; part 2, the network, 8K at offset 40,960, run at 0x6000,
 ending in `NXN1`: 48K. A downloader and a signature verifier go after part 2, from offset 49,152, in 8K parts read and
@@ -356,7 +387,10 @@ loader's date 17, NEWS.TXT 10, the pass over `c:/nxc` 13, LAUNCH.DAT 9, each nam
 pass behind the list starts once the first game's picture is done (3D Stock Car's, the slowest) and ends 17 s after
 the list (20 s); Firelord's tape removed showed 7.9 s after the list (9.4 s) and Gauntlet's added 8.3 s (9.8 s), games
 46 and 51 of 145; a picture from an offset 3 frames; Cobra's SCR1 (a small patch) 23 frames (28); 3D Stock Car's, the largest
-patch, 1.17 MB, 280 frames, 5.6 s (336, 6.7 s), the keyed check over all of it; the check 1.9 s up to date and 5 s
+patch, 1.17 MB, 280 frames, 5.6 s (336, 6.7 s), the keyed check over all of it. The show, in OverSpec on the private
+release (every game's file there): a cold open's list 667 frames after the command starts, the ident in the first
+100; a cached open's 111, the ident to its end; the counts 130 frames, then 3D Stock Car's card "Checking picture"
+for 272 frames, then its reveal 128 frames (2.6 s); another picture's reveal 128; after rapid moves, 20; the check 1.9 s up to date and 5 s
 with the release's list, in OverSpec on this computer's network.
 
 ## The Fogjaw ident

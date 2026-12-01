@@ -126,11 +126,7 @@ row_bg:         db      0
 row_fg:         db      0
 drawn_cursor:   dw      0
 keep_game:      dw      0
-needs_draw:     db      0
 needs_rows:     db      0
-needs_y:        db      0
-needs_step:     db      0
-needs_most:     db      0
 needs_t:        db      0
 needs_mask:     db      0
 lines_sum:      db      0                   ; lines_of sums what it reads (GAMES.TXT)
@@ -178,6 +174,51 @@ NAMEBUF:        ds      PATH_SIZE           ; a name NextZXOS is given
 DIRBUF:         ds      DIR_SIZE
 OUTBUF:         ds      128 + 3 + 7 + 260 + 3 + 262 + 1
 CELLROW:        ds      8 * 32 + 32         ; a row of cells: its 8 lines, then its attributes
+cell_mask:      db      $1f                 ; the rows of each cell's five drawn (bit 0 the top)
+cell_rm:        db      0
+STRIPES:        ds      PIC_H               ; loading stripes: each row's colour, 0 to leave it
+rv_done:        ds      PIC_H               ; the reveal: each row of the picture loaded
+rv_line:        db      0                   ; pixel lines loaded, in a tape's order
+rv_attr:        db      0                   ; character rows coloured
+rv_pilot:       db      0                   ; frames of the pilot's stripes left
+rv_t:           db      0                   ; the frame last worked in
+rv_p:           db      0
+rv_k:           db      0
+rapid:          db      0                   ; the last move came quickly after the one before
+last_move:      dw      0
+st_roll:        db      0                   ; stripes
+st_seed:        db      1
+st_n:           dw      0
+st_hi:          db      0
+st_y:           db      0
+st_h:           db      0
+st_org:         db      0
+card_st:        db      0
+gscale:         db      1
+bn_x:           dw      0
+bn_y:           db      0
+tag_col:        db      0
+pub_w:          db      0
+nl_w:           db      0
+pic_t0:         dw      0                   ; when the picture's work began
+pic_carded:     db      0                   ; its card says "Checking picture"
+check_after:    db      CHECK_AFTER
+opts:           db      OPT_IDENT | OPT_INTRO   ; the ident and the counts (the test harness turns them off)
+intro_on:       db      0                   ; the counts when the launcher opens
+intro_k:        db      0
+intro_tk:       dw      0
+intro_v:        dw      0
+cat_games:      dw      0                   ; GAMES.TXT's counts, in this order (intro_value)
+cat_patches:    dw      0
+cat_enhanced:   dw      0
+cat_cheats:     dw      0
+glow_at:        db      $ff
+ident_on:       db      0                   ; the Fogjaw ident
+ident_shown:    db      0
+ident_t0:       dw      0
+ident_last:     db      0
+ident_held:     db      0
+ident_ring:     db      0
         ALIGN   256
 S_WORK:         ds      256                 ; the state being made
 S_BASE:         ds      256                 ; a state kept: the game's, then the master key's

@@ -2,7 +2,8 @@
 tools/nxc_launcher.py's rules and tools/nxc.py's decoding: the list and its order, the ready rule, paging, the letter
 jump, all mode and what a game not ready needs, NEW and UPDATED, the loader's date, the info page, the hand-off file
 and %G, the pictures (an offset into the game file, and the patch's own SCR1 behind the keyed check, a set's too), the
-texts cut to fit, only solid colours outside the picture, the scan's cache (c:/nxc/LAUNCH.DAT), and BASIC's memory,
+texts cut to fit, only solid colours outside the picture, the scan's cache (c:/nxc/LAUNCH.DAT), the show (the reveal,
+the cards, the counts, the glow, the ident, the TV's safe area), and BASIC's memory,
 paging, NextREGs, palette and clip as they were after ENTER, BREAK, SPACE, an error and `.nxc info`. Needs sjasmplus
 and the `z80` package.
 
@@ -35,10 +36,14 @@ HAVE = shutil.which("sjasmplus") is not None and nh.z80 is not None
 VEC = HERE / "vectors" / "launcher"
 SET = HERE / "vectors"
 LIME, IVORY, DIM, RED, DARK, BLACK = 0xBC, 0xFF, 0x70, 0xE8, 0x24, 0x00
-SOLID = {BLACK, LIME, IVORY, DIM, RED, DARK}
+GLOW_NEW, GLOW_UPD = L.G_NEW, L.G_UPD              # NEW's and UPDATED's own entries, which glow
+SOLID = {BLACK, LIME, IVORY, DIM, RED, DARK, GLOW_NEW, GLOW_UPD}
+COLOURS = {"lime": LIME, "ivory": IVORY, "dim": DIM, "red": RED}
 PIC = (158, 60, 160, 120)                       # the picture: x, y, width, height
-LIST_X, LIST_Y, ROW_H, ROWS = 10, 59, 11, 15
-INFO_X, INFO_Y = 158, 185
+LIST_X, LIST_Y, ROW_H, ROWS = 10, 59, 10, 15
+INFO_X, INFO_Y, INFO_RIGHT = 158, 184, 310
+PUB_Y, VERSION_Y = INFO_Y + 18, INFO_Y + 27         # the publisher's line, the version's
+KEYS1_Y, KEYS2_Y, DATE_RIGHT, INFO_KEYS_Y = 224, 233, 310, 229
 G_READY, G_NEW, G_UPDATED = 1, 2, 4
 
 
@@ -55,6 +60,37 @@ def font() -> dict[bytes, str]:
 
 
 FONT = font()
+GLYPHS = {c: g for g, c in FONT.items()}
+
+
+def art(name: str) -> tuple[int, int, bytes]:
+    """An image of launcher_art.asm: (width, height, its bytes)."""
+    text = (ROOT / "firmware" / "launcher_art.asm").read_text()
+    head, body = text.split("\n%s:" % name)[1].split("\n", 1)
+    w, h = (int(v) for v in re.findall(r"\d+", head)[:2])
+    return w, h, bytes(int(v, 16) for v in re.findall(r"\$([0-9a-f]{2})", body.split("\n\n")[0]))
+
+
+DIGITS = {d: art("img_d" + d) for d in "0123456789"}
+
+
+def big_number(text: str) -> list[list[bool]]:
+    """A number in the count's big digits: its columns, each of booleans down."""
+    out = []
+    for d in text:
+        w, h, data = DIGITS[d]
+        per = (h + 3) // 4
+        out += [[bool(data[x * per + y // 4] >> (2 * (y % 4)) & 3) for y in range(h)] for x in range(w)]
+    return out
+
+
+def logo_x2() -> list[list[int]]:
+    """The logo twice its size: its rows of colours (four bits a pixel, 1 lime, 2 ivory, a column at a time)."""
+    w, h, data = art("img_logo")
+    per = (h + 1) // 2
+    px = [[(data[x * per + y // 2] >> (4 * (y % 2))) & 15 for y in range(h)] for x in range(w)]
+    colour = lambda v: LIME if v == 1 else (IVORY if v >= 2 else BLACK)
+    return [[colour(px[x // 2][y // 2]) for x in range(2 * w)] for y in range(2 * h)]
 
 
 def read(rows: list[bytes], x: int, y: int, n: int = 40) -> str:
@@ -125,6 +161,20 @@ class Base(unittest.TestCase):
             for i, rows in enumerate(machine.shots):
                 save_png(Path(os.environ["NXC_SCREENS"]) / ("%s-%02d.png" % (self.id().split(".")[-1], i)), rows)
         return machine
+
+    def check_card(self, rows, game, says, files=()) -> None:
+        """The card in the frame as tools/nxc_launcher.py's card has it: each text, in its colour, and the initial,
+        the font's glyph four times its size, lime on black."""
+        (ix, iy, ch), texts = L.card(game, says, files)
+        for x, y, colour, text in texts:
+            self.assertEqual(read(rows, PIC[0] + x, PIC[1] + y, len(text) + 1), text, (game["title"], says))
+            self.assertIn(COLOURS[colour], {rows[PIC[1] + y + r][PIC[0] + x + c] for r in range(8) for c in range(8)})
+        last = max(y for _, y, _, _ in texts)
+        self.assertEqual(read(rows, PIC[0] + 6, PIC[1] + last + 9, 18), "")       # nothing more
+        glyph = L.big_glyph(GLYPHS[ch])
+        for y in range(32):
+            got = [rows[PIC[1] + iy + y][PIC[0] + ix + x] for x in range(32)]
+            self.assertEqual(got, [LIME if on else BLACK for on in glyph[y]], (ch, y))
 
     def flags(self, machine: nh.Launcher, count: int) -> list[int]:
         """Each game's flags in game_tab, in the dot command's 8K, which keeps them after the run."""
@@ -237,9 +287,8 @@ class TestList(Base):
         self.assertEqual(m.var("cursor", at=3), 1)
         missing = games[1]
         self.assertFalse(L.ready(missing, []))
-        want = L.needs_lines(missing)
-        self.assertEqual([read(rows, INFO_X, INFO_Y + 9 * k, 20) for k in range(len(want))], want)
-        self.assertEqual(read(rows, 158 + (160 - 56) // 2, 116, 7), "no game")
+        self.check_card(rows, missing, "needed")
+        self.assertEqual(read(rows, INFO_X, INFO_Y, 20), L.title_lines(missing)[0])
         self.assertEqual({rows[y][9] for y in range(LIST_Y + ROW_H, LIST_Y + ROW_H + 8)}, {LIME})   # the bar on it
         self.assertEqual(m.var("view_n", at=5), 4)                         # 0 again: only the ready
         self.assertEqual(m.var("cursor", at=5), 1)                         # the next ready one after it
@@ -267,11 +316,9 @@ class TestList(Base):
             there = [(p.name, p.stat().st_size) for p in (root / "nxc" / g["folder"]).glob("*")] \
                 if (root / "nxc" / g["folder"]).is_dir() else []
             self.assertEqual([n for n, _ in L.missing(g, there)], want_names[k], g["title"])
-            want = L.needs_lines(g, there)
             rows = m.shots[3 + k]
             self.assertEqual(m.var("cursor", at=3 + k), k)
-            self.assertEqual([read(rows, INFO_X, INFO_Y + 9 * r, 20) for r in range(len(want))], want, g["title"])
-            self.assertEqual(read(rows, INFO_X, INFO_Y + 9 * len(want), 20), "")
+            self.check_card(rows, g, "needed", there)
 
     def test_nothing_ready(self) -> None:
         root = self.card([games_line("Alpha", "Alpha", "alpha.z80*100")])
@@ -290,16 +337,18 @@ class TestList(Base):
         self.assertEqual(L.news(news), {"Bravo": "N", "Charlie": "U", "Nobody": "N"})
         self.assertEqual(self.flags(m, 3), [G_READY, G_READY | G_NEW, G_READY | G_UPDATED])
         rows = m.shots[2]
-        self.assertEqual(read(rows, 318 - 26 + 1, INFO_Y + 29, 3), "NEW")
+        self.assertEqual(read(rows, INFO_RIGHT - 26 + 1, VERSION_Y, 3), "NEW")
         mark = bytes(sum(1 << r for r in range(8) if rows[LIST_Y + ROW_H + r][140 + c] == BLACK) for c in range(8))
         self.assertEqual(mark, launcher_art.icon_bytes(launcher_art.ICONS["icon_new"]))     # black on the bar
-        self.assertEqual({rows[LIST_Y + 2 * ROW_H + 3][c] for c in range(141, 147)} & {IVORY}, {IVORY})   # U, ivory
+        self.assertEqual({rows[LIST_Y + 2 * ROW_H + 3][c] for c in range(141, 147)} & {GLOW_UPD}, {GLOW_UPD})  # U
+        self.assertEqual({rows[VERSION_Y][INFO_RIGHT - 1]}, {GLOW_NEW})                     # NEW's box, glowing
 
 
 class TestTexts(Base):
     def test_the_release_cut_to_fit(self) -> None:
-        """Every title of the release's index in the list, in all mode, page after page, and what each first game of a
-        page needs, under its frame or in it, as tools/nxc_launcher.py cuts them; no game files, so none is ready."""
+        """Every title of the release's index in the list, in all mode, page after page, and each first game of a
+        page's card (what it needs) and its lines under the frame, as tools/nxc_launcher.py cuts them; no game files,
+        so none is ready."""
         rel = self.tmp / "rel"
         subprocess.run([sys.executable, str(ROOT / "tools" / "make_release.py"), str(rel), "--no-zip", "--no-history"],
                        check=True, capture_output=True)
@@ -316,15 +365,9 @@ class TestTexts(Base):
             want = [L.list_title(g) for g in games[top:top + 15]]
             self.assertEqual(list_rows(rows)[:len(want)], want, "page %d" % p)
             g = games[m.var("cursor", at=2 + p)]
-            need = L.needs_lines(g)
-            if len(need) <= 5:
-                got = [read(rows, INFO_X, INFO_Y + 9 * k, 20) for k in range(len(need))]
-            else:
-                got = [read(rows, INFO_X, 62 + 10 * k, 20) for k in range(min(len(need), 12))]
-                need = need[:12]
-                self.assertEqual(read(rows, INFO_X, INFO_Y, 20), L.title_lines(g)[0])
-                self.assertEqual(read(rows, INFO_X, INFO_Y + 19, 20), L.publisher_line(g))
-            self.assertEqual(got, need, g["title"])
+            self.check_card(rows, g, "needed")
+            self.assertEqual(read(rows, INFO_X, INFO_Y, 20), L.title_lines(g)[0])
+            self.assertEqual(read(rows, INFO_X, PUB_Y, 20), L.publisher_line(g))
 
     def test_the_panel(self) -> None:
         """Title in two lines, publisher and year, version, badges and trainers, as cut to fit."""
@@ -336,11 +379,11 @@ class TestTexts(Base):
         rows = m.shots[1]
         g = L.read_games((root / "nxc" / "_games" / "GAMES.TXT").read_bytes())[0]
         lines = L.title_lines(g)
-        self.assertEqual(lines, ["The Quite Remarkably", "Long Title of a Game"])
+        self.assertEqual(lines, ["The Quite", "Remarkably Long" + L.ELLIPSIS])
         self.assertEqual([read(rows, INFO_X, INFO_Y + 9 * k, 20) for k in range(2)], lines)
-        self.assertEqual(read(rows, INFO_X, INFO_Y + 19, 20), "Mastertronic, 1986")
-        self.assertEqual(read(rows, INFO_X, INFO_Y + 29, 9), "v12345678")
-        self.assertEqual(read(rows, 318 - 26 + 1, INFO_Y + 29, 3), "UPD")
+        self.assertEqual(read(rows, INFO_X, PUB_Y, 20), "Mastertronic, 1986")
+        self.assertEqual(read(rows, INFO_X, VERSION_Y, 9), "v12345678")
+        self.assertEqual(read(rows, INFO_RIGHT - 26 + 1, VERSION_Y, 3), "UPD")
         self.assertEqual(read(rows, LIST_X, LIST_Y, 16), L.list_title(g, True))
 
 
@@ -431,13 +474,13 @@ class TestInfo(Base):
             self.assertEqual(read(rows, x, y, (320 - x) // 8), text)
             self.assertIn(colour, {rows[y + r][x + c] for r in range(8) for c in range(8)})
             y += 10
-        self.assertEqual(read(rows, 64, 236, 24), "Press any key to go back")
+        self.assertEqual(read(rows, 64, INFO_KEYS_Y, 24), "Press any key to go back")
 
     def test_i_in_the_launcher(self) -> None:
         root = TestEnd.one(self)[0]
         m = self.run_it(root, [("wait", 10), ("key", "i"), ("wait", 10), ("key", "x"), ("wait", 10), ("key", "space")])
         self.check_page(m.shots[2])
-        self.assertEqual(read(m.shots[4], 8, 234, 37), "ENTER play  0 all  I info  BREAK menu")
+        self.assertEqual(read(m.shots[4], 8, KEYS1_Y, 37), "ENTER play  0 all  I info  BREAK menu")
         self.assertEqual(m.integer_vars, {6: 0})
 
     def test_dot_nxc_info(self) -> None:
@@ -455,13 +498,13 @@ class TestScreen(Base):
         rows = m.shots[1]
         date = L.loader_date((ROOT / "sdcard" / "dot" / "NEXCLASH").read_bytes())
         self.assertRegex(date, r"^\d\d\.\d\d\.\d\d$")              # (the loader's own: 26.12.02 now)
-        self.assertEqual(read(rows, 8, 234, 37), "ENTER play  0 all  I info  BREAK menu")
-        self.assertEqual(read(rows, 8, 245, 28), "A-Z jump  6 7 move  5 8 page")
-        self.assertEqual(read(rows, 312 - 64, 245, 8), date)
+        self.assertEqual(read(rows, 8, KEYS1_Y, 37), "ENTER play  0 all  I info  BREAK menu")
+        self.assertEqual(read(rows, 8, KEYS2_Y, 28), "A-Z jump  6 7 move  5 8 page")
+        self.assertEqual(read(rows, DATE_RIGHT - 64, KEYS2_Y, 8), date)
         shutil.rmtree(self.tmp / "card")
         root = self.card([games_line("A", "A", "a.z80*1")], loader=False)
         m = self.run_it(root, [("wait", 10), ("key", "space")])
-        self.assertEqual(read(m.shots[1], 248, 245, 8), "")
+        self.assertEqual(read(m.shots[1], DATE_RIGHT - 64, KEYS2_Y, 8), "")
 
     def test_black_round_the_screen_and_nothing_transparent(self) -> None:
         """What a TV shows round the Next's 320x256 is NextREG $4A where every layer is transparent: black, as
@@ -509,6 +552,9 @@ class TestPicture(Base):
         n = int.from_bytes(piece[1:3], "little")
         return nxc.unzx0(st.block(b"SCR1", 0)(piece[3:]), n).ljust(6912, b"\0")
 
+    def vector_game(self, root):
+        return L.read_games((root / "nxc" / "_games" / "GAMES.TXT").read_bytes())[0]
+
     def one(self, patch_name, files, screen):
         line = games_line("Vector", "Vec", ";".join("%s*%d" % (n, len(d)) for n, d in files), name="v.nxc",
                           screen=screen)
@@ -519,7 +565,7 @@ class TestPicture(Base):
     def test_nex_one_file(self) -> None:
         game = (VEC / "launcher_game.z80").read_bytes()
         root = self.one("launcher_nex.nxc", [("launcher_game.z80", game)], "nex")
-        m = self.run_it(root, [("wait", 60), ("key", "space")])
+        m = self.run_it(root, [("wait", 140), ("key", "space")])
         want = self.scr1((VEC / "launcher_nex.nxc").read_bytes(), game)
         self.assertEqual(self.screen_page(m), want)
         self.assertEqual(self.picture_of(m), L.picture(want))
@@ -527,14 +573,14 @@ class TestPicture(Base):
     def test_nex_a_set(self) -> None:
         a, b = (SET / "tapeset_a.tap").read_bytes(), (SET / "tapeset_b.tzx").read_bytes()
         root = self.one("launcher_set.nxc", [("tapeset_a.tap", a), ("tapeset_b.tzx", b)], "nex")
-        m = self.run_it(root, [("wait", 60), ("key", "space")])
+        m = self.run_it(root, [("wait", 140), ("key", "space")])
         want = self.scr1((VEC / "launcher_set.nxc").read_bytes(), nxc.FileSet([a, b], [nxc.KIND_TAP, nxc.KIND_TZX]))
         self.assertEqual(self.picture_of(m), L.picture(want))
 
     def test_an_offset_into_the_game_file(self) -> None:
         game = (VEC / "launcher_game.z80").read_bytes()
         root = self.one("launcher_off.nxc", [("MY GAME.Z80", game)], "1000")      # found by its length
-        m = self.run_it(root, [("wait", 40), ("key", "space")])
+        m = self.run_it(root, [("wait", 120), ("key", "space")])
         self.assertEqual(self.picture_of(m), L.picture(game[1000:1000 + 6912]))
 
     def test_a_wrong_file_gives_no_picture(self) -> None:
@@ -543,8 +589,7 @@ class TestPicture(Base):
         game[5000] ^= 1
         root = self.one("launcher_nex.nxc", [("launcher_game.z80", bytes(game))], "nex")
         m = self.run_it(root, [("wait", 60), ("key", "space")])
-        rows = m.shots[-1]
-        self.assertEqual(read(rows, 158 + 40, 116, 10), "no picture")
+        self.check_card(m.shots[-1], self.vector_game(root), "ready")
 
     def test_a_damaged_patch_gives_no_picture(self) -> None:
         game = (VEC / "launcher_game.z80").read_bytes()
@@ -554,7 +599,7 @@ class TestPicture(Base):
         d[-10] ^= 0x40                                       # in SCR1's stream: the check fails before it is decoded
         p.write_bytes(bytes(d))
         m = self.run_it(root, [("wait", 60), ("key", "space")])
-        self.assertEqual(read(m.shots[-1], 158 + 40, 116, 10), "no picture")
+        self.check_card(m.shots[-1], self.vector_game(root), "ready")
 
     def test_a_key_abandons_the_work(self) -> None:
         """Moving away while the picture is made, and back: the work starts again, and the picture is right."""
@@ -740,6 +785,240 @@ class TestCache(Base):
             self.assertEqual(m.integer_vars, {6: 1})
 
 
+
+class TestShow(Base):
+    """The video round: the picture revealed as a tape loads it (and at once after a rapid move), "Checking picture"
+    while a long keyed check runs, a card for a game with no picture, the counts ticked up when the launcher opens,
+    NEW and UPDATED glowing, the Fogjaw ident on start, and nothing in the edges a TV cuts off."""
+    PS_REVEAL = 6
+    STRIPES_PILOT, STRIPES_DATA = set(L.STRIPE_PILOT), set(L.STRIPE_DATA)
+
+    def offset_card(self, titles=("Vector",)):
+        """Games with the same picture, 6,912 bytes at 1000 into their game file."""
+        game = (VEC / "launcher_game.z80").read_bytes()
+        lines, files = [], {}
+        for k, t in enumerate(titles):
+            folder = "Vec%d" % k
+            lines.append(games_line(t, folder, "g.z80*%d" % len(game), name="v.nxc", screen="1000"))
+            files["nxc/%s/v.nxc" % folder] = (VEC / "launcher_off.nxc").read_bytes()
+            files["nxc/%s/g.z80" % folder] = game
+        return self.card(lines, files), game[1000:1000 + 6912]
+
+    def panel(self, m, at):
+        rows = m.shots[at]
+        return [bytes(rows[PIC[1] + y][PIC[0]:PIC[0] + PIC[2]]) for y in range(PIC[3])]
+
+    def test_the_tape_reveal(self) -> None:
+        """The pilot's red and cyan stripes over it all; then the bitmap in two colours, each row of pixels once the
+        lines it is made of have come in a tape's order, blue and yellow stripes in the rows still to come; then each
+        character row in its own colours; at the end the picture as tools/nxc_launcher.py makes it."""
+        root, screen = self.offset_card()
+        m = self.run_it(root, [("wait", 2)] * 110 + [("key", "space")], gap=0)
+        two, final = L.two_colour(screen), L.picture(screen)
+        seen = set()
+        base = self.symbols["rv_done"]
+        for i in range(110):
+            if m.var("pic_state", 1, at=i) != self.PS_REVEAL:
+                continue
+            pilot, line, attr = (m.var(v, 1, at=i) for v in ("rv_pilot", "rv_line", "rv_attr"))
+            rows = self.panel(m, i)
+            done = {r for r in range(120) if m.mems[i][base + r]}
+            if line == 0 and pilot < L.PILOT_FRAMES - 1:                    # (a frame's painting done)
+                seen.add("pilot")
+                self.assertEqual({c for row in rows for c in row} - self.STRIPES_PILOT, set(), i)
+            elif 0 < line < 192:
+                seen.add("bitmap")
+                self.assertTrue(L.rows_done(max(0, line - L.LINES_A_FRAME)) <= done <= L.rows_done(line), i)
+                for r in range(120):
+                    if r in done:
+                        self.assertEqual(rows[r], two[r], (i, r))
+                    else:                                       # stripes, or (being drawn) the two colours
+                        stripes = self.STRIPES_DATA | self.STRIPES_PILOT
+                        self.assertTrue(all(c in stripes or c == t for c, t in zip(rows[r], two[r])), (i, r))
+            elif line == 192 and attr > 1:
+                seen.add("attributes")
+                for r in range(120):
+                    if r // 5 < attr - 1:
+                        self.assertEqual(rows[r], final[r], (i, r))
+                    elif r // 5 >= attr:
+                        self.assertEqual(rows[r], two[r], (i, r))
+        self.assertEqual(seen, {"pilot", "bitmap", "attributes"})
+        self.assertEqual(self.panel(m, -1), final)
+        self.assertEqual(m.var("pic_state", 1, at=-1), 0)
+        self.assertEqual(L.reveal_frames(), 10 + 48 + 24)
+
+    def test_rapid_moves_skip_the_reveal(self) -> None:
+        """A move within RAPID frames of the one before: the picture comes in its own colours at once, no stripes."""
+        root, screen = self.offset_card(("Alpha", "Bravo", "Charlie"))
+        m = self.run_it(root, [("wait", 40), ("key", "6", 2), ("key", "6", 2), ("wait", 2)] + [("wait", 2)] * 20 +
+                        [("key", "space")], gap=2)
+        self.assertEqual(m.var("rapid", 1, at=3), 1)
+        self.assertEqual(m.var("cursor", at=4), 2)
+        final = L.picture(screen)
+        for i in range(4, 24):
+            if m.var("pic_state", 1, at=i) == self.PS_REVEAL:
+                self.assertEqual((m.var("rv_pilot", 1, at=i), m.var("rv_line", 1, at=i)), (0, 192))
+        self.assertEqual(self.panel(m, -1), final)
+        one = self.run_it(root, [("wait", 40), ("key", "6", 2), ("wait", 30), ("key", "space")], gap=2)
+        self.assertEqual(one.var("rapid", 1, at=2), 0)                     # one move after a rest: revealed
+
+    def test_checking_picture(self) -> None:
+        """A patch's picture whose keyed check takes a while: its card says "Checking picture" first (here at once:
+        the harness's check is quick), then the picture is revealed over it."""
+        game = (VEC / "launcher_game.z80").read_bytes()
+        root = TestPicture.one(self, "launcher_nex.nxc", [("launcher_game.z80", game)], "nex")
+        g = TestPicture.vector_game(self, root)
+        m = self.run_it(root, [("wait", 2)] * 30 + [("key", "space")], gap=0, pokes={"check_after": 0})
+        carded = [i for i in range(30) if m.var("pic_carded", 1, at=i) and m.var("pic_state", 1, at=i) in (2, 3, 4)]
+        self.assertTrue(carded)
+        self.check_card(m.shots[carded[0]], g, "checking")
+
+    def test_a_card_for_no_picture(self) -> None:
+        """A game that is there with no loading screen (no screen field): its card says "Ready to play"; one not
+        ready, what it needs (TestList)."""
+        root = self.card([games_line("Manic Miner", "Manic", "manic.z80*49", publisher="Bug-Byte, 1983")],
+                         {"nxc/Manic/manic.z80": bytes(49)})
+        m = self.run_it(root, [("wait", 30), ("key", "space")])
+        g = L.read_games((root / "nxc" / "_games" / "GAMES.TXT").read_bytes())[0]
+        self.check_card(m.shots[1], g, "ready")
+        self.assertEqual(L.initial("3D Stock Car"), "3")
+        self.assertEqual(L.initial("(The) Arc"), "T")
+
+    def count_shown(self, rows, k) -> str:
+        """Count k as the panel shows it, read back against the big digits."""
+        y = PIC[1] + 8 + 28 * k
+        end = PIC[0] + 68
+        for n in range(4, 0, -1):
+            for text in (str(v).rjust(n, "0") for v in range(10 ** (n - 1) if n > 1 else 0, 10 ** n)):
+                cols = big_number(text)
+                if len(cols) > end - PIC[0] - 2:
+                    continue
+                x0 = end - len(cols)
+                if all(rows[y + yy][x0 + x] == (LIME if on else BLACK)
+                       for x, col in enumerate(cols) for yy, on in enumerate(col)) and \
+                        all(rows[y + yy][x] == BLACK for x in range(PIC[0] + 2, x0) for yy in range(len(cols[0]))):
+                    return text
+        return ""
+
+    def test_the_counts_on_open(self) -> None:
+        """Games, patches, Enhanced colours and cheats from GAMES.TXT, ticked up one after another in the panel; held;
+        then the cursor's own panel. A key ends them at once, and is taken as itself."""
+        lines = [games_line("Alpha", "Alpha", "a.z80*10", badges="E", trainers="12"),
+                 games_line("Alpha II", "Alpha", "a2.z80*10", trainers="3"),
+                 games_line("Bravo", "Bravo", "b.z80*10", badges="EB", trainers="0"),
+                 games_line("Charlie", "Charlie", "c.z80*10", badges="L", trainers="")]
+        root = self.card(lines, {"nxc/Alpha/a.z80": bytes(10), "nxc/Bravo/b.z80": bytes(10)})
+        games = L.read_games((root / "nxc" / "_games" / "GAMES.TXT").read_bytes())
+        want = L.catalogue(games)
+        self.assertEqual(want, (3, 4, 2, 15))
+        m = self.run_it(root, [("wait", 4)] * 40 + [("key", "space")], gap=0, opts=2)
+        self.assertEqual([m.var(v, at=-1) for v in ("cat_games", "cat_patches", "cat_enhanced", "cat_cheats")],
+                         list(want))
+        labels = [l for pair in L.COUNT_LABELS for l in pair if l]
+        ended = None
+        for i in range(40):
+            rows = m.shots[i]
+            if not m.var("intro_on", 1, at=i):
+                ended = ended if ended is not None else i
+                continue
+            k = m.var("intro_k", 1, at=i)
+            for j in range(min(k, 4)):
+                self.assertEqual(self.count_shown(rows, j), str(want[j]), (i, j))
+            if k < 4:
+                f = m.var("frames", at=i) - m.var("intro_tk", at=i)
+                options = {str(L.count_at(want[k], f - d)) for d in range(3) if f - d >= 0} | ({""} if f < 3 else set())
+                self.assertIn(self.count_shown(rows, k), options, (i, k, f))
+            else:
+                got = [read(rows, PIC[0] + 76, PIC[1] + 8 + 28 * j + dy, 9) for j, dy in ((0, 4), (1, 4), (2, 0),
+                                                                                          (2, 9), (3, 4))]
+                self.assertEqual(got, labels)
+        self.assertIsNotNone(ended)
+        frames = m.var("frames", at=ended) - m.var("frames", at=0)
+        self.assertGreaterEqual(frames, 4 * L.COUNT_FRAMES + L.COUNT_HOLD)
+        self.assertEqual(read(m.shots[ended + 1], INFO_X, INFO_Y, 20), "Alpha")      # the cursor's own panel
+        k = self.run_it(root, [("wait", 20), ("key", "6"), ("wait", 4), ("key", "space")], opts=2)
+        self.assertEqual((k.var("intro_on", 1, at=2), k.var("cursor", at=2)), (0, 1))
+
+    def test_new_and_updated_glow(self) -> None:
+        """Their marks and tags are drawn in entries of their own, stepped through tools/nxc_launcher.py's ramps."""
+        lines = [games_line("Alpha", "Alpha", "a.z80*10"), games_line("Bravo", "Bravo", "b.z80*10")]
+        files = {"nxc/Alpha/a.z80": bytes(10), "nxc/Bravo/b.z80": bytes(10)}
+        root = self.card(lines, files, news=b"N Alpha\r\nU Bravo\r\n")
+        m = self.run_it(root, [("wait", 4)] * 20 + [("key", "space")], gap=0)
+        as9 = lambda c: (c[0] << 5 | c[1] << 2 | c[2] >> 1, c[2] & 1)
+        seen = set()
+        for i in range(20):
+            palette = m.regs_at[i][1]
+            f = m.var("frames", at=i)
+            options = [tuple(as9(c) for c in L.glow(f - d)) for d in range(0, 5)]
+            self.assertIn((palette[GLOW_NEW], palette[GLOW_UPD]), options, i)
+            seen.add(palette[GLOW_NEW])
+        self.assertGreater(len(seen), 2)
+        self.assertNotIn(GLOW_NEW, set(L.picture_colours()))
+        self.assertNotIn(GLOW_UPD, set(L.picture_colours()))
+        rows = m.shots[5]
+        self.assertIn(GLOW_UPD, {rows[LIST_Y + ROW_H + 3][c] for c in range(141, 147)})     # Bravo's U mark
+
+    def test_the_ident(self) -> None:
+        """On a cold open the logo twice its size and GAMES, the stripes round it for a moment, while the folders are
+        looked at; on a cached open the same, the list after IDENT_FRAMES; a key skips it, and is not taken."""
+        lines = [games_line("Alpha", "Alpha", "a.z80*10"), games_line("Bravo", "Bravo", "b.z80*10")]
+        root = self.card(lines, {"nxc/Alpha/a.z80": bytes(10), "nxc/Bravo/b.z80": bytes(10)})
+        logo = logo_x2()
+        for run in ("cold", "cached"):
+            m = self.run_it(root, [("wait", 4)] * 30 + [("key", "space")], gap=0, opts=1)
+            phases = set()
+            listed = None
+            for i in range(30):
+                rows = m.shots[i]
+                t = m.var("frames", at=i) - m.var("ident_t0", at=i)
+                if m.var("ident_on", 1, at=i):
+                    self.assertEqual([rows[L.IDENT_ART[1] + y][L.IDENT_ART[0]:L.IDENT_ART[0] + 104] for y in range(70)],
+                                     [bytes(r) for r in logo], (run, i))
+                    games_y = L.IDENT_ART[1] + 72
+                    for k, ch in enumerate("GAMES"):
+                        glyph = L.big_glyph(GLYPHS[ch], 2)
+                        x0 = L.IDENT_ART[0] + 10 + 16 * k
+                        self.assertEqual([[rows[games_y + y][x0 + x] for x in range(16)] for y in range(16)],
+                                         [[IVORY if on else BLACK for on in r] for r in glyph])
+                    ring = {rows[L.IDENT_ART[1] - 10 + y][L.IDENT_ART[0] - 10 + x] for y in range(10) for x in range(124)}
+                    if L.IDENT_PILOT[0] + 1 < t < L.IDENT_PILOT[1]:
+                        phases.add("pilot")
+                        self.assertEqual(ring - self.STRIPES_PILOT, set(), (run, t))
+                    elif L.IDENT_DATA[0] + 1 < t < L.IDENT_DATA[1]:
+                        phases.add("data")
+                        self.assertEqual(ring - self.STRIPES_DATA, set(), (run, t))
+                    elif t > L.IDENT_DATA[1] + 1:
+                        phases.add("after")
+                        self.assertEqual(ring, {BLACK}, (run, t))
+                    if run == "cold" and t > L.IDENT_DATA[1] + 1:      # (the scan begun under it)
+                        self.assertEqual(read(rows, 16, 150, 23), "Looking at the games...")
+                elif listed is None and read(rows, 304 - 80, 38, 10) == "of 2 ready":
+                    listed = t
+            self.assertEqual(phases, {"pilot", "data", "after"}, run)
+            self.assertGreaterEqual(listed, L.IDENT_FRAMES, run)
+        m = self.run_it(root, [("wait", 20), ("key", "6"), ("wait", 10), ("wait", 5), ("key", "space")], opts=1, gap=2)
+        self.assertEqual(m.var("ident_on", 1, at=1), 1)
+        self.assertEqual(m.var("ident_on", 1, at=2), 0)                     # skipped,
+        self.assertLess(m.var("frames", at=3) - m.var("ident_t0", at=3), L.IDENT_FRAMES // 2)
+        self.assertEqual(read(m.shots[3], 304 - 80, 38, 10), "of 2 ready")      # the list there at once
+        self.assertEqual(m.var("cursor", at=3), 0)                          # and the key not taken by it
+
+    def test_inside_a_tvs_safe_area(self) -> None:
+        """Nothing below row 240, and nothing right of column 310 but the picture's frame."""
+        title = "Wonderfully Long Title For Wrapping (128K)"
+        lines = [games_line(title, "Long", "long.z80*10", publisher="Extraordinarily Lengthy Publisher, 1987",
+                            version="12345678", badges="EBL", trainers="13")]
+        root = self.card(lines, {"nxc/Long/long.z80": bytes(10)}, news=b"U Long\r\n")
+        m = self.run_it(root, [("wait", 30), ("key", "i"), ("wait", 5), ("key", "x"), ("key", "space")])
+        for shot in (1, 3):
+            rows = m.shots[shot]
+            self.assertEqual({v for row in rows[241:] for v in row}, {BLACK}, shot)
+            outside = {rows[y][x] for y in range(256) for x in range(311, 320)
+                       if not (PIC[1] - 2 <= y < PIC[1] + PIC[3] + 2)}
+            self.assertEqual(outside, {BLACK}, shot)
+
+
 class TestReference(unittest.TestCase):
     """tools/nxc_launcher.py's own rules, by example."""
 
@@ -749,11 +1028,49 @@ class TestReference(unittest.TestCase):
         self.assertEqual(L.shorten("Supercalifragilisticexpialidocious", 10), "Supercali\x7f")
         self.assertEqual(L.shorten("Short", 16), "Short")
 
+    def test_the_reveal(self) -> None:
+        order = L.load_order()
+        self.assertEqual(order[:9], [(r, 0) for r in range(8)] + [(0, 1)])
+        self.assertEqual(order[64], (8, 0))
+        self.assertEqual(len(set(order)), 192)
+        self.assertEqual(L.rows_done(8), set())
+        self.assertEqual(L.rows_done(16), {r * 5 for r in range(8)})
+        self.assertEqual(len(L.rows_done(192)), 120)
+        screen = bytes(range(256)) * 24 + bytes([0x47]) * 768
+        self.assertEqual(L.two_colour(screen), L.picture(screen[:6144] + bytes([0x38]) * 768))
+
+    def test_the_card(self) -> None:
+        g = dict(title="Gauntlet", publisher="Ocean, 1986",
+                 targets=[[("Gauntlet (Side A).tzx", 300), ("Gauntlet (Side B).tzx", 200)]])
+        (x, y, ch), texts = L.card(g, "needed", [("Gauntlet (Side A).tzx", 300)])
+        self.assertEqual(ch, "G")
+        self.assertEqual([t for *_, t in texts], ["Gauntlet", "Ocean, 1986", "Game needed", "Gauntlet (Side",
+                                                  "B).tzx"])
+        (_, _, ch), texts = L.card(g, "needed")
+        self.assertEqual([t for *_, t in texts][3:], ["Gauntlet (Side", "A).tzx", "Gauntlet (Side", "B).tzx"])
+        self.assertEqual([t for *_, t in L.card(g, "ready")[1]], ["Gauntlet", "Ocean, 1986", "Ready to play"])
+        self.assertEqual(L.big_glyph(bytes([1, 0, 0, 0, 0, 0, 0, 128]), 2)[0][:4], [True, True, False, False])
+
+    def test_catalogue_and_counts(self) -> None:
+        games = [dict(folder="A", badges="E", trainers="12"), dict(folder="A", badges="", trainers="3"),
+                 dict(folder="_x", badges="E", trainers="9"), dict(folder="B", badges="BE", trainers="")]
+        self.assertEqual(L.catalogue(games), (2, 3, 2, 15))
+        self.assertEqual([L.count_at(141, f) for f in (0, 10, 19, 20, 99)], [0, 70, 133, 141, 141])
+
+    def test_glow(self) -> None:
+        self.assertEqual(L.glow(0), (L.GLOW_NEW[0], L.GLOW_UPD[0]))
+        self.assertEqual(L.glow(4 * 7)[0], L.GLOW_NEW[7])
+        self.assertEqual(L.glow(4 * 8)[0], L.GLOW_NEW[7])
+        self.assertEqual(L.glow(4 * 15)[0], L.GLOW_NEW[0])
+        self.assertEqual(L.glow(64), L.glow(0))
+
     def test_publisher(self) -> None:
         line = lambda p: L.publisher_line(dict(publisher=p))
         self.assertEqual(line("Mastertronic Added Dimension, 1986"), "Mastertronic, 1986")
-        self.assertEqual(line("Electric Dreams, 1988"), "Electric Dreams 1988")
+        self.assertEqual(line("Electric Dreams, 1988"), "Electric, 1988")
         self.assertEqual(line("Ocean, 1986"), "Ocean, 1986")
+        self.assertEqual(L.publisher_line(dict(publisher="Electric Dreams, 1988"), 20), "Electric Dreams 1988")
+        self.assertEqual(L.publisher_line(dict(publisher="Hewson Consultants, 1986"), L.CARD_COLS), "Hewson, 1986")
 
     def test_missing(self) -> None:
         g = dict(targets=[[("a.tap", 3), ("b.tap", 2)], [("c.z80", 9)]])

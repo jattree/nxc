@@ -8,6 +8,7 @@
 ; Layer 2's, the games list's, and the picture's.
 
 REST            equ 15                      ; frames the cursor rests before its picture is made (0.3 s)
+RAPID           equ 25                      ; frames between two moves that make the second rapid
 REPEAT_DELAY    equ 18
 REPEAT_RATE     equ 3
 SCAN_PROGRESS   equ 50                      ; frames of looking at folders before the progress is shown
@@ -48,6 +49,9 @@ launch_main:
         jp      c,launch_fail
         ld      (pic_page),a
         call    ui_init
+        ld      a,(job)                     ; the list: the Fogjaw ident first, while it reads
+        or      a
+        call    z,ident_start
         call    read_date
         ld      a,(job)
         cp      JOB_INFO
@@ -60,6 +64,7 @@ launch_main:
         jp      launch_back
 .games: call    load_games
         jp      c,launch_fail
+        call    count_catalogue
         call    read_news
         call    folders_key                 ; the cache's key: one pass over c:/nxc
         call    read_cache
@@ -72,7 +77,11 @@ launch_main:
         ld      (bg_on),a
         ld      hl,0
         ld      (bg_next),hl
-.shown: call    count_ready
+.shown: call    ident_wait                  ; (a cached open: the ident to its end, or a key)
+        ld      a,(opts)                    ; the counts in the panel first
+        and     OPT_INTRO
+        ld      (intro_on),a
+        call    count_ready
         xor     a
         ld      (all_mode),a
         call    view_make
@@ -152,6 +161,13 @@ browse:
         call    scan_keys                   ; a key down already (the ENTER that chose the menu's item) waits to
         ld      (held),a                    ; be let go
 .key:   call    key_get
+        push    af                          ; a key ends the counts
+        push    bc
+        ld      a,(intro_on)
+        or      a
+        call    nz,intro_stop
+        pop     bc
+        pop     af
         cp      ACT_CHECK
         jr      z,.update
         dec     a
@@ -181,7 +197,8 @@ browse:
         jr      .by
 .pgup:  ld      hl,-ROWS
 .by:    call    cursor_by
-.moved: call    show_cursor
+.moved: call    note_move
+        call    show_cursor
         jr      .key
 .all:   ld      a,(all_mode)
         xor     1
@@ -369,8 +386,31 @@ scan_keys:
 key_map:
         db      0, "ZXCV", "ASDFG", "QWERT", "12345", "09876", "POIUY", 13, "LKJH", " ", 0, "MNB"
 
-; While no key is down: the picture, a piece at a time, once the cursor has rested.
+; A move: rapid if it came within RAPID frames of the one before (its picture then comes at once).
+note_move:
+        ld      hl,(frames)
+        ld      de,(last_move)
+        ld      (last_move),hl
+        or      a
+        sbc     hl,de
+        ld      de,RAPID
+        sbc     hl,de
+        ld      a,0
+        jr      nc,.slow
+        inc     a
+.slow:  ld      (rapid),a
+        ret
+
+; While no key is down, one thing moving at a time: the counts when the launcher opens; else the cursor's picture,
+; a piece at a time once the cursor has rested, then the pass over the folders; NEW and UPDATED glow but while a
+; picture is revealed.
 idle:
+        ld      a,(intro_on)
+        or      a
+        jp      nz,intro_step
+        ld      a,(pic_state)
+        cp      PS_REVEAL
+        call    nz,glow_tick
         ld      hl,(frames)
         ld      de,(moved_at)
         or      a
@@ -452,8 +492,8 @@ b2_end:
         include "launch_ui.asm"
         include "launch_view.asm"
         include "launch_pic.asm"
+        include "launch_card.asm"
         include "launch_text.asm"
-        include "install_art.asm"
         include "launcher_art.asm"
 
 code0_end:

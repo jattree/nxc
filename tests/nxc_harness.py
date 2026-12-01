@@ -158,7 +158,12 @@ class Launcher:
 
     def __init__(self, binary: bytes, symbols: dict[str, int], card: Card, steps=(), cwd: str = "/",
                  pages: int = 72, total: int | None = 96, reserved=(), gap: int = 30, esp: FakeESP | None = None,
-                 read_only=()) -> None:
+                 read_only=(), opts: int = 0, pokes=None) -> None:
+        if "opts" in symbols:                           # the ident and the counts on start: off unless a test asks;
+            binary = bytearray(binary)                  # pokes: other variables of the launcher's, set as it starts
+            for name, value in dict(pokes or {}, opts=opts).items():
+                binary[FIRST_PART + symbols[name] - 0x8000] = value
+            binary = bytes(binary)
         self.binary = binary
         self.symbols = symbols
         self.card = card
