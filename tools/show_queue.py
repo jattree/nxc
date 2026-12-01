@@ -272,10 +272,23 @@ def main(argv=None):
             with open(redo + '.part', 'w') as f:
                 json.dump({'redo': again}, f, indent=1)
             os.replace(redo + '.part', redo)
-        subprocess.Popen([sys.executable, os.path.join(HERE, 'show_played.py'), g['name']],
-                         stdout=open(os.path.join(cap, 'cut.log'), 'w'), stderr=subprocess.STDOUT)
+        CUTS.append(subprocess.Popen([sys.executable, os.path.join(HERE, 'show_played.py'), g['name']],
+                                     stdout=open(os.path.join(cap, 'cut.log'), 'w'), stderr=subprocess.STDOUT))
+    finish_cuts()
     say('the queue is done')
     return 0
+
+
+CUTS = []                                           # the videos being made in the background
+
+
+def finish_cuts():
+    """Waits for the videos still being made: they run in this program's environment, which goes when it ends."""
+    running = [c for c in CUTS if c.poll() is None]
+    if running:
+        say('finishing the last %d video%s, a moment...' % (len(running), '' if len(running) == 1 else 's'))
+        for c in running:
+            c.wait()
 
 
 if __name__ == '__main__':
@@ -283,4 +296,5 @@ if __name__ == '__main__':
         sys.exit(main())
     except KeyboardInterrupt:
         say('\nstopped: run it again to carry on from here')
+        finish_cuts()
         sys.exit(1)
