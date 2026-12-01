@@ -734,6 +734,9 @@ def run_game(cfg, pick, a, source='patched'):
     DEADLINE = t0 + getattr(a, 'attempt_seconds', ATTEMPT_SECONDS)
     try:
         rzx = os.path.join(a.reference, pick.get('rzx', cfg['rzx']))
+        if not rzx.lower().endswith('.rzx'):        # OverSpec knows a recording by its name (a link's target's, too):
+            shutil.copyfile(rzx, os.path.join(scratch, 'recording.rzx'))     # one without .rzx is copied
+            rzx = os.path.join(scratch, 'recording.rzx')
         length = int(pick.get('seconds', cfg.get('seconds', SECONDS)) * 50)
         say('%s: scanning %s' % (name, os.path.basename(rzx)))
         patched = source != 'original'

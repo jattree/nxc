@@ -35,6 +35,28 @@ REASONS = {                  # the coverage table's reasons, by the words of the
     'stays nearly in step': 'drift', 'never reaches its start': 'start not matched', 'too short': 'recording too short',
     'nxc.py': 'build failed', 'time limit': 'over the time limit', 'recording moves': 'nothing moves'}
 SOURCES = {'enhanced': 'NexClash, Enhanced', 'default': 'NexClash', 'original': 'original game'}
+DRIFT = """
+## Drift: why so many reels show the original game (notes for a later decision, 2026-12-01)
+
+- Our build drifts from its recording in 56 games (34 published builds, 22 toolkit builds), so their reels show the
+  original. The batch replays a recording on our build by holding the recorded keys each frame; the game stays the same
+  only while every random choice and input read lands the same. Many games take random numbers from the Z80's R
+  register (Green Beret reads it in 20 places) or from timing (frame counters, a floating bus read as in Arkanoid's
+  recording). The patch's hooks run extra instructions, so R and the timing move, and enemies part ways within seconds.
+  Setting R to the recording's value at each frame's start was tried on Green Beret and changed nothing: the game reads
+  R after hooks have run within the frame.
+- Port-read replay: feed our build the recording's own input values (each IN, in order) and the original's R at each
+  LD A,R of the game's code, hook code excluded, instead of key states. This is how the toolkit's verifiers keep in
+  lockstep. It needs a replay mode in OverSpec for Next programs (C work); the batch would then need no change. Loops
+  that wait on timing (polling a key or the floating bus) may still read a different number of times.
+- Our build's picture from the original's state, frame by frame: take the original's exact state from the recording each
+  frame, copy its game memory and registers into our build, and let the build draw. Tried in part (only where the build
+  had drifted and stood at the same PC and SP): it rescued stretches of Green Beret, Bomb Jack and Into the Eagle's
+  Nest, but copying the stack broke 3D Stock Car (its hooks keep return addresses there), and a copy is only safe when
+  both stand at the same instruction. Every frame, figures may jump where the build's own sprite tables disagree. An
+  exact picture this way needs each engine's verifier to render its frame: per engine, not generic.
+- Cheapest next step: the OverSpec replay mode above, then run the batch again.
+"""
 
 
 def say(*a):
@@ -112,7 +134,7 @@ def discover(reference, records, work):
             if paths and all(paths):
                 target, also = paths[0], paths[1:]
                 break
-        rzxs, others, named, toolkit = [], [], 0, None
+        rzxs, others, named, toolkit, listed = [], [], 0, None, 0
         title = titles.get((folder, name), folder.split(' (')[0])
         for r in sorted(recs, key=lambda r: not any(isinstance(x, dict) and x.get('md5') in md5s for x in
                                                     record_dumps(r))):     # a record by its dumps first, then by title
@@ -121,9 +143,10 @@ def discover(reference, records, work):
             if exact or same_title(r.get('game') or (r.get('status') or {}).get('title') or '', title):
                 named += 1
                 mine = []
+                listed += sum(1 for x in inputs.get('recordings') or [] if x.get('name', '').lower().endswith('.rzx'))
                 for x in inputs.get('recordings') or []:
-                    p = os.path.join(reference, x['path'])
-                    if p.lower().endswith('.rzx') and os.path.isfile(p):
+                    p = os.path.join(reference, x['path'])          # (a path may lack the .rzx its name has)
+                    if (p.lower().endswith('.rzx') or x.get('name', '').lower().endswith('.rzx')) and os.path.isfile(p):
                         mine.append(p)
                         if p not in rzxs + others:
                             (rzxs if exact else others).append(p)
@@ -131,7 +154,8 @@ def discover(reference, records, work):
         pick = picks.get(folder, picks.get(slug(folder), {}))
         tape = not any(k in ('z80', 'sna') for k in kinds)
         g = {'name': slug(folder), 'folder': folder, 'patch': name, 'title': title, 'kinds': kinds, 'tape': tape,
-             'game': target, 'also': also, 'records': named, 'rzxs': rzxs, 'others': others, 'toolkit': toolkit,
+             'game': target, 'also': also, 'records': named, 'listed': listed, 'rzxs': rzxs, 'others': others,
+             'toolkit': toolkit,
              'enhanced': pick.get('enhanced', enhanced_args(patch)),
              'pick': pick, 'patch_md5': hashlib.md5(patch).hexdigest()}
         if pick.get('rzx'):
@@ -220,7 +244,7 @@ def why_not(g):
     if not g['records']:
         return 'no record'
     if not g['rzxs'] and not g['others']:
-        return 'recordings missing from the reference files'
+        return 'recordings missing from the reference files' if g['listed'] else 'its record has no RZX recording'
     return None
 
 
@@ -400,7 +424,7 @@ def coverage(games, states, pack_total):
                                                                                            key=lambda kv: -kv[1])) or 'none'),
             '', '| Patch | Reel from | Reel | Still wipe | Live wipe | Size | Video | Note |',
             '|---|---|---|---|---|---|---|---|']
-    return '\n'.join(head + rows) + '\n', reasons, sources
+    return '\n'.join(head + rows) + '\n' + DRIFT, reasons, sources
 
 
 # ---- a video a game, for editing: the loading screen loading with its bars, then the 5 seconds of play
