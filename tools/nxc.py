@@ -2015,27 +2015,38 @@ def with_pak(f, game):
     out += [[PKS_TAG, d] for d in pks_blocks(st, bl)]
     return seal(f[:CHECK_AT], out, st)
 
-def pak_layout(packable, lengths, tail_end):
+def pak_spare(header, m0):
+    """The banks the packed .nex may keep streams in besides its own (spec, "A packed .nex"), highest first: those from 8
+    below the highest the build lists that it does not list, but M0 and the two lowest others (a chunk's pages may be
+    there, pak_chunks)."""
+    holes = [b for b in range(8, 112) if not header[18 + b] and b != m0]
+    top = max(b for b in range(112) if header[18 + b])
+    return sorted((b for b in holes[2:] if b < top), reverse=True)
+
+def pak_layout(packable, lengths, tail_end, spare=()):
     """Where each packed bank's stream lies: ({bank: (region, offset)}, [banks that must be written whole]). The streams
-    are placed from the highest bank down, each whole and right-aligned in what is left of the current region, which must
-    be above its own bank: first M0's second page (region None, room up to tail_end), then the packable banks from the
-    top, 16K each. When it does not fit, the region moves down to the next bank that is not written whole; when that would
-    be the stream's own bank, that bank is written whole, and the room is left as it was for the streams below it."""
+    are placed from the highest bank down, each whole and right-aligned in what is left of the first region opened that
+    has the room (since 26.12.04; before, only the last one opened). The regions are opened in this order, as they are
+    needed: M0's second page (region None, room up to tail_end), the spare banks (pak_spare, which no stream is decoded
+    into, so any bank's stream may be there), then the packable banks from the top, 16K each, which must be above the
+    stream's own bank: when the next would be that bank or below, the bank is written whole, and that region is not
+    opened."""
     order = sorted(packable, reverse=True)
-    regions = [None] + order
-    r = 0; end = tail_end; placed = {}; raw = []
+    seq = [None] + list(spare) + order
+    room = {}; opened = []; nxt = 0; placed = {}; raw = []
     for b in order:
         n = lengths[b]
         if not n: continue
-        rr, ee = r, end
-        while True:
-            reg = regions[rr]
-            if reg is not None and reg <= b:
+        r = next((r for r in opened if room[r] >= n), 'none')
+        while r == 'none':
+            while nxt < len(seq) and seq[nxt] in raw: nxt += 1
+            if nxt == len(seq) or (seq[nxt] is not None and seq[nxt] not in spare and seq[nxt] <= b):
                 raw.append(b); break
-            if ee >= n:
-                placed[b] = (reg, ee - n); r, end = rr, ee - n; break
-            rr += 1; ee = BANK
-            while regions[rr] in raw: rr += 1
+            r = seq[nxt]; nxt += 1
+            opened.append(r); room[r] = tail_end if r is None else BANK
+            if room[r] < n: r = 'none'
+        else:
+            room[r] -= n; placed[b] = (r, room[r])
     return placed, raw
 
 def pak_m0(header, m0, ram_top, shadow):
@@ -2102,12 +2113,13 @@ def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), 
     tail_end = BANK - PAK_TAIL
     if shadow and lo >= PAK_TAIL: tail_end = min(tail_end, lo - PAK_TAIL)
     pieces = {b: streams[b] + chunks.get(b, b'') for b in packable}
-    placed, raw = pak_layout(packable, {b: len(pieces[b]) for b in packable}, tail_end)
+    spare = pak_spare(header, m0)
+    placed, raw = pak_layout(packable, {b: len(pieces[b]) for b in packable}, tail_end, spare)
     packed = [b for b in packable if b not in raw]
     if not any(b in chunks for b in packed): scratch = []
     regions = {reg for reg, _ in placed.values() if reg is not None}
     left_out = [b for b in packed if b not in regions]
-    if not left_out: return None
+    if len(left_out) <= len(regions & set(spare)): return None
     stub = bytearray(open(PAK_STUB, 'rb').read())
     listing = bytearray((len(packed),))
     for b in packed:
@@ -2140,6 +2152,7 @@ def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), 
         if reg is not None: region_bank[reg][o:o + len(pieces[b])] = pieces[b]
     out_header = bytearray(header)
     for b in left_out: out_header[18 + b] = 0
+    for b in regions: out_header[18 + b] = 1
     out_header[18 + m0] = 1
     out_header[9] = sum(out_header[18:18 + 112])
     out_header[139] = m0

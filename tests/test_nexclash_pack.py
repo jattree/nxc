@@ -261,6 +261,23 @@ class Packed(unittest.TestCase):
                 self.assertEqual(a, b)
         self.assertEqual(self.listing(want)[1], (30, 31, 42))
 
+    def test_streams_in_a_spare_bank(self) -> None:
+        # Banks 25 to 27 not in the build either, below its highest: 27 and on down keep streams of banks above them,
+        # listed, never decoded into; 14 is M0 and 15 and 21 stay free for a chunk's pages.
+        patch, game = made_up(extra=[b for b in range(8, 40) if b not in (14, 15, 21, 25, 26, 27)])
+        patch = nxc.with_pak(patch, game)
+        for keys in ("", "3"):
+            with self.subTest(keys=keys):
+                m, failed, message = self.run_it(patch, keys, game=game, total_pages=80)
+                self.assertFalse(failed, message)
+                want = nxc.apply_packed(patch, game, ram_top=39, **self.choices(keys))
+                self.assertEqual(bytes(m.written[NEX]), want)
+                self.assertEqual([b for b in (14, 15, 21, 25, 26, 27) if want[18 + b]], [14, 27])
+                bare = nxc.apply(patch, game=game, **self.choices(keys))
+                a, _ = N.start_state(bare, REGS)
+                b, _ = N.start_state(want, REGS, bare_header=bare[:512])
+                self.assertEqual(a, b)
+
     def test_shadow_and_jump(self) -> None:
         for pc, sp in ((0xDE00, 0xDFFE), (0xC000, 0xFFFE), (0xC123, 0x0000)):
             with self.subTest(pc=hex(pc), sp=hex(sp)):

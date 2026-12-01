@@ -3917,7 +3917,7 @@ nexclash_chosen:
         jr      .emit
 .patch: call    decode_patch_bank
         jr      .emit
-.m0:    ld      ix,PK_AT+12                 ; not listed: M0, the packed .nex's stub, if it is here
+.m0:    ld      ix,PK_AT+12                 ; not listed: M0, or a spare bank with streams
         call    pak_call
         jr      .next
 .emit:  ld      a,1
@@ -12715,46 +12715,126 @@ pk_plan:
         ld      (pk_pak),a                  ; (made 0 again below if a bank left out has no entry)
 .layout:                                    ; pk_layout: from the top down, M0's room first
         call    pk_sets
-        ld      a,112                       ; M0's second page, above every bank, wherever M0 is
-        ld      (pk_r),a
-        ld      hl,(pk_tail_end)
-        ld      (pk_room),hl
+        ld      hl,HDR+18+111               ; the highest bank the build lists
+        ld      a,111
+.tp:    ld      b,(hl)
+        inc     b
+        dec     b
+        jr      nz,.tpd
+        dec     hl
+        dec     a
+        jr      nz,.tp
+.tpd:   ld      (pk_top),a
+        ld      hl,pk_res                   ; the two lowest it does not list but M0, as a chunk's
+        ld      (hl),$ff                    ; pages may be there: not spare
+        inc     hl
+        ld      (hl),$ff
+        dec     hl
+        ld      c,2
+        ld      a,8
+.rs:    call    pk_unl
+        jr      nz,.rn
+        ld      (hl),a
+        inc     hl
+        dec     c
+        jr      z,.rsd
+.rn:    inc     a
+        cp      112
+        jr      c,.rs
+.rsd:   ld      a,1                         ; after M0's room, the spare banks (since 26.12.04)
+        ld      (pk_sp),a
+        ld      a,112                       ; M0's second page, above every bank, wherever M0 is:
+        ld      (pk_r),a                    ; the first region opened
+        ld      hl,pk_open
+        ld      (hl),a
+        inc     hl
+        ld      de,(pk_tail_end)
+        ld      (hl),e
+        inc     hl
+        ld      (hl),d
+        ld      a,1
+        ld      (pk_nopen),a
         ld      b,112
 .lb:    ld      a,b
         dec     a
         ld      (cur_bank),a
         push    bc
         call    pk_cand
-        jr      z,.lnext
+        jp      z,.lnext
         call    bank_index_entry
         ld      c,(ix+4)
         ld      b,(ix+5)
         call    pk_plus                     ; and its chunk's after it
         ld      a,b
         or      c
-        jr      z,.lnext                    ; no stream: nothing to place
-        ld      a,(pk_r)                    ; the room as it is, should this one be written whole
-        ld      (pk_r0),a
-        ld      hl,(pk_room)
-        ld      (pk_room0),hl
-.try:   ld      a,(cur_bank)
-        ld      hl,pk_r
-        cp      (hl)
-        jr      nc,.raw                     ; the room has come down to this bank
-        ld      hl,(pk_room)
+        jp      z,.lnext                    ; no stream: nothing to place
+        ld      hl,pk_open                  ; the first region opened with the room (since 26.12.04;
+        ld      a,(pk_nopen)                ; before, only the last)
+        ld      d,a
+.fo:    push    hl
+        inc     hl
+        ld      a,(hl)
+        inc     hl
+        ld      h,(hl)
+        ld      l,a
         or      a
         sbc     hl,bc
-        jr      c,.down
-        ld      (pk_room),hl                ; placed: its region and offset
-        ex      de,hl
-        push    de
-        call    pk_place
-        pop     de
+        jr      nc,.put
+        pop     hl
+        inc     hl
+        inc     hl
+        inc     hl
+        dec     d
+        jr      nz,.fo
+        ld      a,(pk_r)                    ; none: the next opened, unless that is this bank or one
+        ld      (pk_r0),a                   ; below it (none left: 0)
+        ld      a,(pk_sp)
+        ld      (pk_sp0),a
+        call    .below
+        ld      a,(pk_sp)
+        or      a
+        jr      nz,.new
+        ld      a,(cur_bank)
+        ld      hl,pk_r
+        cp      (hl)
+        jr      nc,.raw
+.new:   ld      a,(pk_nopen)                ; at the list's end, 16K
+        ld      l,a
+        ld      h,0
+        ld      d,h
+        ld      e,l
+        add     hl,hl
+        add     hl,de
+        ld      de,pk_open
+        add     hl,de
+        inc     a
+        ld      (pk_nopen),a
         ld      a,(pk_r)
+        ld      (hl),a
+        inc     hl
+        ld      (hl),low BANK_SIZE
+        inc     hl
+        ld      (hl),high BANK_SIZE
+        dec     hl
+        dec     hl
+        ld      d,1
+        jr      .fo
+.put:   ex      de,hl                       ; placed: DE its offset, the room left
+        pop     hl
+        ld      a,(hl)
+        inc     hl
+        ld      (hl),e
+        inc     hl
+        ld      (hl),d
         cp      112
         jr      c,.rg
         ld      a,(pk_m0)
-.rg:    ld      (hl),a
+.rg:    push    af
+        push    de
+        call    pk_place
+        pop     de
+        pop     af
+        ld      (hl),a                      ; its region and offset
         inc     hl
         ld      (hl),e
         inc     hl
@@ -12763,17 +12843,15 @@ pk_plan:
         cp      (hl)
         call    nz,pk_mark_region
         jr      .lnext
-.raw:   ld      a,(cur_bank)                ; written whole, and the room as it was for those below
-        call    pk_mark
+.raw:   ld      a,(pk_sp0)                  ; written whole, and that region not opened
+        ld      (pk_sp),a
         ld      a,(pk_r0)
         ld      (pk_r),a
-        ld      hl,(pk_room0)
-        ld      (pk_room),hl
-        jr      .lnext
-.down:  call    .below
-        jr      .try
+        ld      a,(cur_bank)
+        call    pk_mark
 .lnext: pop     bc
-        djnz    .lb
+        dec     b
+        jp      nz,.lb
         ld      hl,pk_list                  ; the list, lowest first: those still to be had, and those left out
         ld      (hl),0
         inc     hl
@@ -12880,6 +12958,12 @@ pk_plan:
         ld      a,(pk_nleft)                ; nothing left out: not worth it
         or      a
         ret     z
+        call    pk_nspare                   ; nor as many spare banks written as left out
+        ld      hl,pk_nleft
+        cp      (hl)
+        ret     nc
+        ld      (pk_nsp),a
+        ld      hl,(pk_lend)
         ld      de,PAKSTUB_LEN - pk_list    ; (the list follows the stub in M0)
         add     hl,de                       ; HL: the list's end in M0
         ld      (pk_lend),hl
@@ -12931,13 +13015,26 @@ pk_plan:
         ld      (fcrc_on),a                 ; for the cache: its CRC is not known until a later start's
         ret                                 ; menu works it out (ci_*)
 
-; The next region below the one at pk_r: the next bank down that can be packed. Keeps BC, cur_bank.
+; The next region below the one at pk_r: the next spare bank down, then from the top the next bank
+; down that can be packed. Keeps BC, cur_bank.
 .below: push    bc
         ld      a,(cur_bank)
         push    af
         ld      hl,BANK_SIZE
         ld      (pk_room),hl
+        ld      a,(pk_sp)
+        or      a
         ld      a,(pk_r)
+        jr      z,.bl
+.sp:    dec     a
+        cp      8
+        jr      c,.spd
+        call    pk_spare
+        jr      nz,.sp
+        jr      .none
+.spd:   xor     a                           ; no more: the banks from the top
+        ld      (pk_sp),a
+        ld      a,112
 .bl:    or      a
         jr      z,.none
         dec     a
@@ -13276,6 +13373,60 @@ pk_skip:
 ; otherwise the lowest from 8 the build does not list, after the entry bank in .nex order when the
 ; shadow is used, as its bytes are the entry bank's and M0 is written in its own place. Carry when
 ; there is one, in pk_m0.
+; Z when bank A is one the build does not list, and not M0. Keeps A, BC, DE.
+pk_unl: push    hl
+        push    de
+        ld      e,a
+        ld      d,0
+        ld      hl,HDR+18
+        add     hl,de
+        ld      d,(hl)
+        ld      hl,pk_m0
+        cp      (hl)
+        jr      z,.no
+        inc     d
+        dec     d
+        jr      .out
+.no:    or      a                           ; (A from 8: NZ)
+.out:   pop     de
+        pop     hl
+        ret
+
+; Z when bank A (from 8) is spare: below the highest the build lists, not listed, not M0 nor one of
+; the two lowest others (pk_res). Keeps A, BC, DE.
+pk_spare:
+        push    hl
+        ld      hl,pk_top
+        cp      (hl)
+        jr      nc,.no
+        ld      hl,pk_res
+        cp      (hl)
+        jr      z,.no
+        inc     hl
+        cp      (hl)
+        jr      z,.no
+        pop     hl
+        jr      pk_unl
+.no:    pop     hl
+        or      a
+        ret
+
+; A = how many spare banks hold streams.
+pk_nspare:
+        ld      bc,$6808                    ; 104 banks from 8
+        ld      d,0
+.n:     ld      a,c
+        call    pk_spare
+        jr      nz,.x
+        ld      a,c
+        call    pk_is_region
+        jr      z,.x
+        inc     d
+.x:     inc     c
+        djnz    .n
+        ld      a,d
+        ret
+
 pk_m0pick:
         ld      a,(pk_m0)
         call    pk_on_next
@@ -13853,8 +14004,12 @@ pk_m0turn:
         ld      a,(cur_bank)
         ld      hl,pk_m0
         cp      (hl)
-        ret     nz
-        call    pk_zero
+        jr      z,.m0
+        call    pk_is_region                ; a spare bank: its streams
+        ret     z
+        ld      a,(cur_bank)
+        jp      pk_region
+.m0:    call    pk_zero
         rst     $08
         db      M_GETHANDLE
         ld      hl,pk_stub_at
@@ -13966,8 +14121,11 @@ pk_end: ld      a,(pk_on)
         ld      de,HDR
         ld      bc,512
         ldir
-        ld      a,(pk_nleft)                ; the length the check sees: the bare .nex's
+        ld      a,(pk_nsp)                  ; the length the check sees: the bare .nex's, those
+        ld      b,a                         ; left out and not M0 nor the spare banks written
+        ld      a,(pk_nleft)
         dec     a
+        sub     b
         ld      h,a
         ld      l,0
         srl     h
@@ -14016,8 +14174,15 @@ pk_header:
         ld      hl,pk_left
         call    pk_bit
         pop     hl
-        jr      z,.lst
+        jr      z,.reg
         ld      (hl),0
+        jr      .lst
+.reg:   push    hl                          ; a region, a spare bank's too, listed
+        ld      a,d
+        call    pk_is_region
+        pop     hl
+        jr      z,.lst
+        ld      (hl),1
 .lst:   ld      a,(hl)
         or      a
         jr      z,.nl
@@ -14069,7 +14234,6 @@ pk_src          equ pak_end + 25            ; 2
 pk_s            equ pak_end + 27            ; 4
 pk_t            equ pak_end + 31            ; 4
 pk_r0           equ pak_end + 35
-pk_room0        equ pak_end + 36            ; 2
 pk_ram          equ pak_end + 38            ; ram_total, from the cache's part
 pk_bigk         equ pak_end + 39            ; the chosen SET3's slot, or 255, from the cache's part
 pk_got          equ pak_end + 40            ; SLOTS: a PKS1 taken for each
@@ -14085,7 +14249,14 @@ pk_shadow       equ pk_cks + 13 * 112       ; 16
 pk_list         equ pk_shadow + 16          ; 1 + 6 x 112: the list, as the stub takes it
 pk_table        equ pk_list + 1 + 6 * 112   ; 1 + 9 x 112: PAK1, decrypted
 pk_seen         equ pk_table + 1 + 9 * 112  ; 14: the banks a PKS1 block has given
-pk_vars_end     equ pk_seen + 14
+pk_top          equ pk_seen + 14            ; the highest bank the build lists
+pk_res          equ pk_top + 1              ; 2: the two lowest it does not list but M0 (255: none)
+pk_sp           equ pk_res + 2              ; the regions are still the spare banks (pk_spare)
+pk_sp0          equ pk_sp + 1
+pk_nsp          equ pk_sp + 2               ; how many spare banks hold streams
+pk_nopen        equ pk_nsp + 1
+pk_open         equ pk_nopen + 1            ; 3 x 113: the regions opened, in order: bank (112: M0's), room
+pk_vars_end     equ pk_open + 3 * 113
         assert  pk_vars_end <= PK_AT + $2000, "the packed part's tables run out of its page"
         display "packed part: ", /d, pak_size, ", with its tables: ", /d, pk_vars_end - PK_AT, " of 8192"
         ent
@@ -14098,8 +14269,8 @@ PAKSTUB_LEN     equ $ - pakstub_file
 ; read a piece at a time (4K, about 18 ms at 28 MHz with its CRC, and the card's time) and its CRC run, with the bytes its
 ; .KEY's POKEs replaced put back as built, as c_verify does at ENTER. At the end, what it found goes
 ; into the menu's page (CI_RES, C_IDLE as the cache's part sees it): 1, the .KEY's own CRC, the .nex's
-; CRC. A packed .nex's CRC is first worked out here, on a start after the one that built it: until it
-; is, the cache does not trust it, and builds it again (c_look). In a page of its own (mp_cache_in),
+; CRC. A packed .nex's CRC is first worked out here, on a start after the one that built it, or at
+; that start's ENTER if the menu had not finished (c_verify). In a page of its own (mp_cache_in),
 ; mapped at 0x6000 while it works (mp_cmap), with its own CRC tables, as the I/O page's are not made
 ; until ENTER. Its name and paths as the cache's part makes them (c_setup, c_path).
 CI_AT           equ $6000

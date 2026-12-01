@@ -595,6 +595,7 @@ class PackVectors(unittest.TestCase):
         self.assertEqual(hashlib.md5(patch).hexdigest(), v["patch_md5"])
         packed = nxc.apply_packed(patch, self.game, ram_top=v["ram_top"])
         self.assertEqual(packed[139], 14)
+        self.assertEqual([b for b in (14, 15, 21, 27) if packed[18 + b]], [14, 27])    # M0, and a spare bank's streams
         self.assertEqual(self.digest(packed), v["expected"]["nothing"]["packed"])
         self.assertEqual(self.digest(nxc.apply_packed(patch, self.game, ram_top=v["ram_top"], colours="Red")), v["expected"]["Red"]["packed"])
 
