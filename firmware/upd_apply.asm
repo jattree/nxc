@@ -15,7 +15,7 @@
 AP_TAG_AT       equ $7ffc
 AP_PIECE        equ $1000                   ; a copy's piece
 AP_HALF         equ $0800                   ; a comparison's: as much of each file
-AP_LINE_MAX     equ 290                     ; a line of the plan: its letter, its source and a path to 240 and more
+AP_LINE_MAX     equ 255                     ; a step's line at most: its letter, a staged file and a path to 240
 AP_PBUF_SIZE    equ 512                     ; the plan, read a piece at a time
 AP_NAME2        equ NAMEBUF + 300           ; F_RENAME's new name
 AP_F_MKDIR      equ $aa
@@ -24,14 +24,16 @@ AP_F_STAT       equ $ac
 AP_F_UNLINK     equ $ad
 AP_F_RENAME     equ $b0
 PD              equ 1                       ; ap_match's codes: a digit,
-PH              equ 2                       ; one of 0-9 a-f
+PH              equ 2                       ; one of 0-9 a-f,
+PX              equ 3                       ; one of 0-9 A-F
 
         jp      apply_open                  ; 0x6000
         jp      apply_run                   ; 0x6003
 
 ; The recovery at each open (UJ_RECOVER), as start(): c:/dot/NXC.OLD deleted (the launcher replaced last time); then
-; a committed plan finished, or else a DONE.TXT and PLAN.NEW of one never committed deleted. A: E_OK, E_PLAN
-; (PLAN.TXT is not a plan: nothing more is changed), E_CARD or E_CANCEL.
+; a committed plan finished; or else, with DONE.TXT there, a clean-up cut short done again; or else the PLAN.NEW of a
+; plan never committed deleted. A: E_OK, E_PLAN (PLAN.TXT is not a plan: nothing more is changed), E_CARD or
+; E_CANCEL.
 apply_open:
         push    ix
         push    iy
@@ -42,8 +44,12 @@ apply_open:
         call    ap_apply
         jr      nc,ap_ok
         ld      hl,s_ap_done
-        call    ap_unlink_full
-        ld      hl,s_ap_plan_new
+        call    ap_name_full
+        call    ap_stat
+        jr      nz,.new
+        call    ap_clean
+        jr      ap_ok
+.new:   ld      hl,s_ap_plan_new
         call    ap_unlink_full
 ap_ok:  xor     a
         ; (on to ap_end)
@@ -198,47 +204,62 @@ ap_is_end:
         djnz    .c
         ret
 
-; Z if the line is a step: D, R, C or S, a space, its source (no space in it), a space, a path (printable ASCII).
+; Z if the line is a step, as read_plan's STEP_RE has it: D or R and -, or C or S and a staged file (8 of 0-9 A-F
+; and .OBJ, or 1 to 8 of A-Z and .STG), then a path of 1 to 240 of printable ASCII.
 ap_check_step:
         ld      hl,AP_LINE
         ld      a,(hl)
+        inc     hl
+        ld      de,pat_dash
         cp      'D'
-        jr      z,.letter
+        jr      z,.match
         cp      'R'
-        jr      z,.letter
+        jr      z,.match
         cp      'C'
-        jr      z,.letter
+        jr      z,.staged
         cp      'S'
         ret     nz
+.staged:
+        push    hl
+        ld      de,pat_obj                  ; " ", an .OBJ's name, " "
+        call    ap_match
+        pop     de
+        jr      z,.path
+        ex      de,hl                       ; or " ", 1 to 8 of A-Z, ".STG "
+        ld      a,(hl)
+        cp      ' '
+        jr      nz,.no
+        ld      b,9
 .letter:
         inc     hl
         ld      a,(hl)
-        cp      ' '
+        cp      'A'
+        jr      c,.stg
+        cp      'Z' + 1
+        jr      nc,.stg
+        djnz    .letter
+        jr      .no
+.stg:   ld      a,b
+        cp      9
+        jr      z,.no
+        ld      de,pat_stg
+.match: call    ap_match
         ret     nz
-        inc     hl
-        ld      a,(hl)
+.path:  ld      b,241
+.char:  ld      a,(hl)
+        or      a
+        jr      z,.end
         cp      ' '
-        jr      z,.no                       ; (no source)
-.src:   cp      '!'
         jr      c,.no
         cp      '~' + 1
         jr      nc,.no
         inc     hl
-        ld      a,(hl)
-        cp      ' '
-        jr      nz,.src
-        inc     hl
-        ld      a,(hl)
-        or      a
-        jr      z,.no                       ; (no path)
-.path:  cp      ' '
-        jr      c,.no
-        cp      '~' + 1
-        jr      nc,.no
-        inc     hl
-        ld      a,(hl)
-        or      a
-        jr      nz,.path
+        djnz    .char
+        jr      .no                         ; (more than 240)
+.end:   ld      a,b
+        cp      241
+        jr      z,.no                       ; (none)
+        xor     a
         ret
 .no:    or      1
         ret
@@ -262,7 +283,7 @@ ap_line:
         jp      z,ap_not_plan
         ld      (de),a
         inc     de
-        ld      hl,AP_LINE + AP_LINE_MAX
+        ld      hl,AP_LINE + AP_LINE_MAX + 1    ; (and its CR)
         or      a
         sbc     hl,de
         jp      c,ap_not_plan
@@ -320,7 +341,7 @@ ap_get:
         pop     hl
         ret
 
-; Z if the text at HL begins as the pattern at DE says (PD and PH, the rest themselves); HL after it.
+; Z if the text at HL begins as the pattern at DE says (PD, PH and PX, the rest themselves); HL after it.
 ap_match:
         ld      a,(de)
         or      a
@@ -330,6 +351,8 @@ ap_match:
         jr      z,.digit
         cp      PH
         jr      z,.hex
+        cp      PX
+        jr      z,.upper
         cp      (hl)
         ret     nz
 .one:   inc     hl
@@ -345,6 +368,13 @@ ap_match:
         jr      c,.one
 .no:    or      1
         ret
+.upper: call    ap_digit
+        jr      nc,.one
+        cp      'A'
+        jr      c,.no
+        cp      'F' + 1
+        jr      c,.one
+        jr      .no
 
 ; NC if (HL) is a digit; A: it.
 ap_digit:
@@ -590,9 +620,9 @@ ap_mkdirs:
 
 ; ---- c:/nxcupd cleared
 
-; As clean(): PLAN.TXT first, so that nothing is taken again; then, as the folder lists them, DONE.TXT, PLAN.NEW,
-; FILES.TXT, KNOWN.TXT and every .OBJ, .PRT and .STG. Their names are gathered a bufferful at a time, then deleted with
-; the folder closed.
+; As clean(): PLAN.TXT first, so that nothing is taken again; then, as the folder lists them, PLAN.NEW, FILES.TXT,
+; KNOWN.TXT and every .OBJ, .PRT and .STG; DONE.TXT last, so that a cut before it leaves it for the next open to
+; clean up again. The names are gathered a bufferful at a time, then deleted with the folder closed.
 ap_clean:
         ld      hl,s_ap_plan
         call    ap_unlink_full
@@ -667,7 +697,8 @@ ap_clean:
 .again: ld      a,(ap_more)
         or      a
         jp      nz,.pass
-        ret
+        ld      hl,s_ap_done
+        jp      ap_unlink_full
 
 ; Z if the entry's name is one clean() deletes, without regard to case.
 ap_staged:
@@ -888,10 +919,13 @@ s_ap_launcher:  db      "dot/NXC", 0
 s_ap_new:       db      "NEW", 0
 s_ap_old:       db      "OLD", 0
 s_ap_end:       db      "end", 0
-s_ap_staged:    db      "DONE.TXT", 0, "PLAN.NEW", 0, "FILES.TXT", 0, "KNOWN.TXT", 0, 0
+s_ap_staged:    db      "PLAN.NEW", 0, "FILES.TXT", 0, "KNOWN.TXT", 0, 0
                 db      ".OBJ", 0, ".PRT", 0, ".STG", 0, 0
 pat_plan:       db      "NXC plan 1 ", PD, PD, PD, PD, "-", PD, PD, "-", PD, PD, " "
                 db      PH, PH, PH, PH, PH, PH, PH, 0
+pat_dash:       db      " - ", 0
+pat_obj:        db      " ", PX, PX, PX, PX, PX, PX, PX, PX, ".OBJ ", 0
+pat_stg:        db      ".STG ", 0
 
 ; ---- variables and buffers
 
@@ -913,7 +947,7 @@ ap_tick:        db      0
 ap_len:         ds      4
 ap_len2:        ds      4
 AP_STATBUF:     ds      16
-AP_LINE:        ds      AP_LINE_MAX + 1
+AP_LINE:        ds      AP_LINE_MAX + 2
 AP_PBUF:        ds      AP_PBUF_SIZE
 AP_DIRENT       equ     AP_PBUF             ; (the plan is closed when the folder is read)
         ASSERT  AP_PBUF_SIZE >= DIR_SIZE

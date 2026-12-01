@@ -598,6 +598,11 @@ intro_step:
         ret     z
         ld      (intro_v),hl
         push    hl
+        ld      a,(frames)                  ; begun just after a frame's tick, so that the clear and the digits are
+        ld      b,a                         ; done well inside one frame and the count is never shown blank
+.sync:  ld      a,(frames)
+        cp      b
+        jr      z,.sync
         call    intro_y
         push    af
         ld      hl,PIC_X + 2

@@ -487,7 +487,7 @@ def show_clips(show_dir):
     out = []
     for folder in sorted(os.listdir(show_dir), key=lambda f: (f.lower(), f)):
         top = os.path.join(show_dir, folder)
-        if folder == 'README.txt' and os.path.isfile(top):
+        if folder in ('README.txt', 'COVERAGE.md') and os.path.isfile(top):
             continue
         if not os.path.isdir(top) or os.path.islink(top):
             raise Wrong('%s: only patch folders belong in %s' % (folder, show_dir))
@@ -809,8 +809,10 @@ def release_pack(games_txt, show_dir, out_dir, say=print):
         return []
     idx, files = write_pack(games_txt, entries)
     head, table, read = read_index(idx, games_txt)
-    for e in read:
-        decode_entry(files[card_path(e)], e)
+    for e in read:                              # each clip has been played in full by read_clip: its bytes suffice
+        data = files[card_path(e)]
+        if not file_ok(e, data) or sum32(data[e['offset']:e['offset'] + e['length']]) != e['sum']:
+            raise Wrong('%s is not as SHOW.IDX names it' % card_path(e))
     for path, data in [('SHOW.IDX', idx)] + sorted(files.items()):
         full = os.path.join(out_dir, *path.split('/'))
         os.makedirs(os.path.dirname(full), exist_ok=True)

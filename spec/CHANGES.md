@@ -1,0 +1,61 @@
+# Format changes
+
+Each change to the `.nxc` format or to what a reader writes, newest first, so that every reader (the dot command, `tools/nxc.py`,
+OverSpec's) can keep in step. Each entry says what changed, what a reader needs (an `OPT1` level or flag bit, or nothing),
+whether a stub binary or its hand-off changed, and which test vectors cover it. The vectors in `tests/vectors` carry their
+own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
+`tools/nxc.py`.
+
+## 26.12.03: the colours line that starts ON (`INF1` `colours_on`)
+
+- **What:** an optional `INF1` key, `colours_on`, 1 to 16 characters, for a patch whose colours line offers exactly one
+  set (a `SET2`, not a `SET3`). With it the line takes that name and reads `[ ON]` with no set chosen and `[OFF]` with the
+  set chosen. The builds do not change: the set is still the line's state 1. An optional `HLP1` key, also `colours_on`, is
+  the line's help under the new name (the `colours` help otherwise). In the menu's description the colours line's string
+  for no set chosen (flags bit 3) is the single byte 1, which `menu.asm` with `MENU_LANG` shows this way round.
+  Spec: "INF1" (`colours_on`), "HLP1", "The menu" (the description).
+- **Reader needs:** no `OPT1` level and no flag. A reader that does not know the key shows `colours_label`'s name the
+  usual way round. A writer gives `colours_label` the set's own name (Bubble Bobble: `One colour`), so an older reader
+  reads `One colour [OFF]`, which is true.
+- **Stubs:** `firmware/nxcstub3.bin` changed (`menu.asm`'s `md_value` reads the byte 1). The description's form and the
+  hand-off did not change. `nxcstub.bin` and `nxcstub2.bin` are byte for byte as before.
+- **Vectors:** `vectors_pack.json` (`description`, `menu_nex`), with `vector_pack.nxc` and `pack_game.z80`.
+- **Patches:** Bubble Bobble 1.0 re-saved with `colours_on=Enhanced colours` and its help. Every build is byte for byte
+  as before.
+
+## 26.12.03: the clash-fix-off plain `.nex`'s stub turns DivMMC automap off in NextReg `$0A`
+
+- **What:** the plain `.nex` (spec, "Clash fix off") now clears NextReg `$0A` bit 4 as well as `$06` bit 4. `$0A` bit 4 is
+  DivMMC automap from core 3.01.10, and NextZXOS leaves it on. The other bits of each register are kept.
+  Spec: "Clash fix off", step 1.
+- **Reader needs:** nothing new to read. A reader that writes the plain `.nex` writes the new stub bytes.
+- **Stubs:** `firmware/plain_stub.bin` changed (463 bytes, was 453), and so did `tools/nxc.py`'s `PLAIN_STUB`. Its place,
+  its header at 0x200 and its hand-off (the tail) are unchanged.
+- **Vectors:** `vectors_tape.json` and `vectors_tapeset.json`, `fix off` digests (with `tape.tap`, `tape.tzx`,
+  `tapeset_a.tap`, `tapeset_b.tzx`).
+
+## 26.12.03: `PKS1`, and the packed `.nex`'s stub applies a chosen set
+
+- **What:** an optional block, `PKS1`, one for each `SET2` with a chunk on a `BNK1` bank: the stream index in the clear,
+  then, encrypted under `PKS1` with that index, a count and 9 bytes for each such chunk (the bank, the term of the bytes
+  the chunk changes, and the CRC-32 of its decrypted stream). In a packed `.nex` a bank whose only chosen chunk has an
+  entry is left out too. Its chunk's stream follows the bank's stream, and the stub decodes it into two banks from 8 up
+  that the build does not list, then writes its bytes where its bitmap says. Spec: "PKS1", "A packed .nex".
+- **Reader needs:** no `OPT1` level and no flag. A reader that does not know `PKS1` skips it and writes that bank whole,
+  as it did before. `tools/nxc.py pak` adds `PKS1` with `PAK1`.
+- **Stubs:** `firmware/pakstub.bin` changed (676 bytes). It now has 10 parameter bytes, the last three being the chunk's
+  pages, and its list has 6 bytes per entry (bank, page, stream offset, chunk offset). Its hand-off is unchanged.
+- **Vectors:** `vectors_pack.json` (`PKS1` plaintext, and the `Red` and `Smooth` choices).
+
+## 26.12.03: `PAK1` and the packed `.nex`
+
+- **What:** an optional block, `PAK1`: for each `BNK1` bank, its CRC term and its stream's CRC-32. On ENTER with the fix on,
+  the dot command writes a packed `.nex`. Each `BNK1` bank that no offered trainer changes (and that is not the entry
+  bank) is left out of it, and the bank's stream lies in a bank above it or in M0, whose stub decodes the streams and
+  starts the build as `.nexload` would. Every bank a trainer the menu offers changes, chosen or not, is written whole.
+  Spec: "PAK1", "A packed .nex". `tools/nxc.py PATCH GAME --bare --packed` writes the same file.
+- **Reader needs:** no `OPT1` level and no flag. The bare `.nex` is still a correct output. A reader that writes the
+  packed one must write exactly the layout the spec gives.
+- **Stubs:** new, `firmware/pakstub.asm` / `pakstub.bin`. Its entry, shadow and hand-off are `nxcstub`'s.
+- **Vectors:** `vectors_pack.json` (`PAK1` plaintext, and each choice's bare and packed `.nex`), with `vector_pack.nxc`
+  and `pack_game.z80`.

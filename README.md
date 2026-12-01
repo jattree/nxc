@@ -178,7 +178,7 @@ game, so it is for your own use: share the `.nxc`, never the `.nex`.
 
 ## The patches
 
-[`patches/`](patches/) holds the 145 patches made so far, for 141 games, one folder per game, each played through the real loader in
+[`patches/`](patches/) holds the 146 patches made so far, for 142 games, one folder per game, each played through the real loader in
 JNext. Each has a `.nfo` naming the exact game file it needs, what it changes, its cheats, its credits and how it
 was tested. None of them carries game code.
 
@@ -284,7 +284,8 @@ python tools/make_nfo.py Out2.nxc
 ```
 
 `set` sets any one field of `INF1` or `PRF1`, keeping the patch's key, and refuses one it doesn't know or a value that
-breaks a limit: `notes`, `enhanced` (what the colour set looks like; `enhanced_N` for set N of several), `changes`
+breaks a limit: `colours_on` (for a patch whose default is the richer look and whose one colour set is the plainer: the
+colours line's name, then reading ON with no set chosen; keep `colours_label` the set's own name for older loaders), `notes`, `enhanced` (what the colour set looks like; `enhanced_N` for set N of several), `changes`
 (`1.1: what changed | 1.2: ...`), `tested` (who played it, where, when), `credit`, the menu's names, and `PRF1`'s proofs,
 `pace` among them (`ORIGINAL`, `SLOWDOWN REMOVED` or `TURBO`, with `pace_measured` such as `the first room: +0.15%`).
 `''` removes a field. None of them changes what the patch builds. `make_nfo.py` writes the `.nfo` from the patch alone.
@@ -352,7 +353,8 @@ checking another implementation.
 - [docs/BUILDING-A-NEX.md](docs/BUILDING-A-NEX.md): building a .nex from a patch on a PC, step by step
 - [spec/NXC-FORMAT.md](spec/NXC-FORMAT.md): the format
 - [spec/SHOW-FORMAT.md](spec/SHOW-FORMAT.md): the launcher's gameplay clips and clash wipes: the pack every release
-  carries, how `tools/show_capture.py` makes them from our recordings and `tools/show_pack.py` packs them
+  carries, how `tools/show_batch.py` makes them from our recordings for the whole catalogue (`show/COVERAGE.md` says
+  which game has what) and `tools/show_pack.py` packs them
 - [docs/COLOUR-STANDARD.md](docs/COLOUR-STANDARD.md): how colours are chosen: the Next's standard 256-colour palette, and how many colours a figure can use
 - [firmware/README.md](firmware/README.md): the loader and its setup
 - [tools/setup_card.py](tools/setup_card.py): the card setup, its update and its removal, from a computer

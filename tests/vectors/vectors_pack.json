@@ -1,0 +1,101 @@
+{
+ "comment": "Made by make_pack_vectors.py from synthetic bytes. Nothing here comes from any game.",
+ "nonce": "505152535455565758595a5b5c5d5e5f",
+ "master_key": "d0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+ "patch_md5": "466b27eb437293b17ba81bbcdcc10273",
+ "files": {
+  "pack_game.z80": {
+   "md5": "b8cd64324b40303341c0f8923a44a4b7",
+   "length": 104286
+  }
+ },
+ "menu_keys": "1 Lives (bank 30), 2 the clash fix, 3 the colours line (Red: banks 9, 20 and 2; INF1 colours_on 'Default look'), 4 Smooth (bank 12, all zeros in the build, so no stream of its own)",
+ "ram_top": 111,
+ "plaintext": {
+  "PAK1": "200854edcd40a702a57c09c024c144bfa42b400ad947d352c358bb5a0b806446e4275161470c00000000000000000d9d74300a55a640ba0e5aa3ee7afffa49240f105daf50412ca543108d12e0c91d0e97491160ff0087f79e0dbb12a630dba3c93a767e13000000000000000014ed741be177b20f6f15ed9a382c45a7d1c41671f6f02dae52ba8f17c2b51696277ab6fc1800cfc2628c117ce81904005f424b75c2e11a00000000000000001b80408fa97b2234941c4edebe514c72a44e1dd4fd22c91fdbd54b1e44dbcebf991369401f25010d57a17291c320833b1da0b63b83f5210000000000000000224d54c52d0fb682cc2369c27a06ab8a54ea2425e1e28f0733828e25d9c90b6aa98c432326c279c75799996e1127e51a81a166aa7c70",
+  "PKS1": {
+   "0": "0209a6b5cd534b45d11f14218726f4794ace79",
+   "1": "010c39853b60ff8e340c"
+  }
+ },
+ "expected": {
+  "nothing": {
+   "bare": {
+    "length": 655872,
+    "crc32": "7dc42507",
+    "md5": "42ca87fad71d87464a0550a2becd03be"
+   },
+   "packed": {
+    "length": 262656,
+    "crc32": "f9813ad9",
+    "md5": "1ea53aa9bb789cdad7e8633a77a40cc9"
+   }
+  },
+  "Red": {
+   "bare": {
+    "length": 655872,
+    "crc32": "bd880056",
+    "md5": "0b4b8996212a8b261a4c9888df5bf028"
+   },
+   "packed": {
+    "length": 279040,
+    "crc32": "f3bbd2cf",
+    "md5": "f94720252f22a46b5a49da9d6cd7b916"
+   }
+  },
+  "Smooth": {
+   "bare": {
+    "length": 655872,
+    "crc32": "fc47f1f1",
+    "md5": "d6f29a83b07118982e6afe557890d95b"
+   },
+   "packed": {
+    "length": 262656,
+    "crc32": "d72d6be3",
+    "md5": "67f26fde3879bb0a323cc813e90d4836"
+   }
+  },
+  "Red and Smooth": {
+   "bare": {
+    "length": 655872,
+    "crc32": "3c0bd4a0",
+    "md5": "c2b8d5c35a09e16192fe8d73d601f35d"
+   },
+   "packed": {
+    "length": 279040,
+    "crc32": "87601580",
+    "md5": "3bb8ec264aab5178d3cf5b687253d4d8"
+   }
+  },
+  "Lives": {
+   "bare": {
+    "length": 655872,
+    "crc32": "c9444ff4",
+    "md5": "123d8a85c9267e5acd7d33580236473b"
+   },
+   "packed": {
+    "length": 262656,
+    "crc32": "8a20a272",
+    "md5": "cd4ea1fb310f2718058470d31f9e0ebd"
+   }
+  },
+  "Red and Lives": {
+   "bare": {
+    "length": 655872,
+    "crc32": "09086aa5",
+    "md5": "977867e8e57b440e40345ba3bbce6e1c"
+   },
+   "packed": {
+    "length": 279040,
+    "crc32": "410e987f",
+    "md5": "3a212a892bec7caf40e6b3cf7ad20d2d"
+   }
+  }
+ },
+ "description": "0dff044d414445205550005465737465722c20323032360000000000004c697665730000010100436f6c6f757220636c61736820666978000002000144656661756c74206c6f6f6b0000526564000100030000536d6f6f74680000000000ffffffffffffffffff00",
+ "menu_nex": {
+  "length": 688640,
+  "crc32": "9fb8c71d",
+  "md5": "4074e7040cd969fe428883c0dfc44e9b"
+ }
+}

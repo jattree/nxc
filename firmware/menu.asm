@@ -27,7 +27,9 @@
 ; With MENU_LANG, flags bit 3: each kind of set's line has one more string after
 ;   its sets' names, its value with no set chosen, such as the game's own
 ;   language; with one, the line names the chosen set even when it has only one
-;   (spec, "The menu"). Empty: [OFF] and [ ON] as before.
+;   (spec, "The menu"). Empty: [OFF] and [ ON] as before. The one byte 1 (INF1's
+;   colours_on): no name, but the line reads [ ON] with no set chosen and [OFF]
+;   with its one set.
 ; With MENU_LOADER (the dot command's own menu only, never a stub), the string
 ; there, MENU_LOADER_LEN characters, the command's date, ends the footer's upper
 ; bar before its stripes, so a player can tell which .NEXCLASH is running.
@@ -949,7 +951,13 @@ md_value:
         ld      a,3
         ret
         ifdef MENU_LANG
-.own:   dec     hl                      ; the state
+.own:   ld      a,(de)                  ; 1: [ ON] with no set chosen, [OFF] with its set
+        dec     a
+        jr      nz,.named
+        call    .state
+        xor     1
+        ret
+.named: dec     hl                      ; the state
         ld      a,(hl)
         or      a
         jr      nz,.pick                ; a set chosen: its name

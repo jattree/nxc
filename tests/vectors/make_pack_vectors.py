@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Writes the packed .nex vectors in this folder (spec, "PAK1", "PKS1", "A packed .nex", and INF1's colours_on), from the
+made-up 128K game of tests/test_nexclash_pack.py: nothing in them comes from any game. The same output every time, from
+fixed bytes standing in for the fresh random key and nonce. Needs the zx0 compressor; checking them does not.
+
+    python tests/vectors/make_pack_vectors.py
+"""
+import hashlib, json, sys, zlib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent.parent / "tools"))
+sys.path.insert(0, str(HERE.parent))
+import nxc  # noqa: E402
+import test_nexclash_pack as P  # noqa: E402
+
+NONCE = bytes(range(0x50, 0x60))
+MASTER = bytes(range(0xD0, 0xE0))
+# keys pressed on the menu (1 Lives, 2 the fix, 3 the colours line, 4 Smooth) and what nxc.py is given for them
+CHOICES = {"nothing": {}, "Red": dict(colours="Red"), "Smooth": dict(toggles=["Smooth"]), "Red and Smooth": dict(colours="Red", toggles=["Smooth"]),
+           "Lives": dict(chosen=[1]), "Red and Lives": dict(colours="Red", chosen=[1])}
+
+
+def digest(data):
+    return dict(length=len(data), crc32="%08x" % zlib.crc32(data), md5=hashlib.md5(data).hexdigest())
+
+
+def main() -> None:
+    patch, game = P.made_up(nonce=NONCE, master=MASTER, info=dict(colours_label="Red", colours_on="Default look"))
+    patch = nxc.with_pak(patch, game)
+    (HERE / "pack_game.z80").write_bytes(game)
+    (HERE / "vector_pack.nxc").write_bytes(patch)
+    st = nxc.check_key(patch, game)[0]
+    bl = nxc.blocks(patch)[1]
+    pks = {d[0]: st.block(nxc.PKS_TAG, d[0])(d[1:]).hex() for t, d in bl if t == nxc.PKS_TAG}
+    plain = {"PAK1": st.block(nxc.PAK_TAG)(dict(bl)[nxc.PAK_TAG]).hex(), "PKS1": {str(k): v for k, v in pks.items()}}
+    expected = {}
+    for name, kw in CHOICES.items():
+        bare = nxc.apply(patch, game=game, **kw)
+        packed = nxc.apply_packed(patch, game, **kw)
+        expected[name] = dict(bare=digest(bare), packed=digest(packed))
+    desc, _ = nxc.menu_description(patch)
+    vectors = dict(comment="Made by make_pack_vectors.py from synthetic bytes. Nothing here comes from any game.",
+                   nonce=NONCE.hex(), master_key=MASTER.hex(), patch_md5=hashlib.md5(patch).hexdigest(),
+                   files={"pack_game.z80": dict(md5=hashlib.md5(game).hexdigest(), length=len(game))},
+                   menu_keys="1 Lives (bank 30), 2 the clash fix, 3 the colours line (Red: banks 9, 20 and 2; INF1 colours_on 'Default look'), "
+                             "4 Smooth (bank 12, all zeros in the build, so no stream of its own)",
+                   ram_top=nxc.NEXT_2MB, plaintext=plain, expected=expected,
+                   description=desc.hex(), menu_nex=digest(nxc.apply_menu(patch, game)))
+    (HERE / "vectors_pack.json").write_text(json.dumps(vectors, indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    main()

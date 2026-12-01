@@ -214,7 +214,7 @@ class Apply(unittest.TestCase):
                 self.assertEqual(self.result(m), E_OK)
                 self.assertEqual(diff(tree(root), tree(self.opened(card))), [])
                 self.assertEqual(sorted(p.name for p in (root / "nxcupd").iterdir()),
-                                 ["STATE.TXT", "U1.TXT"] if name == "older" else ["U1.TXT"])
+                                 ["STATE.TXT", "U1.TXT"])
                 self.assertEqual((root / "DOT" / "NXC.OLD").read_bytes(), self.old_launcher)
                 self.assertEqual((root / "DOT" / "NXC").read_bytes(), self.new_launcher)
                 self.assertFalse((root / "nxc" / "Gamma (1986)(C)").exists())
@@ -255,18 +255,35 @@ class Apply(unittest.TestCase):
                                                                        "NXCLOAD").read_bytes())
 
     def test_an_uncommitted_plan_and_an_old_launcher_are_cleared(self):
+        """PLAN.NEW alone: a plan never committed, deleted, what was fetched kept for U to go on with."""
         card = self.fresh(self.new_card)
         stage = card / "nxcupd"
         (stage / "PLAN.TXT").rename(stage / "PLAN.NEW")
-        (stage / "DONE.TXT").write_bytes(b"...")
         (card / "DOT" / "NXC.OLD").write_bytes(b"the launcher before")
         root = self.fresh(card)
         self.open_z80(root)
         self.assertEqual(diff(tree(root), tree(self.opened(card))), [])
         self.assertFalse((root / "DOT" / "NXC.OLD").exists())
-        self.assertFalse((root / "nxcupd" / "DONE.TXT").exists())
         self.assertFalse((root / "nxcupd" / "PLAN.NEW").exists())
-        self.assertTrue(any(p.suffix == ".OBJ" for p in (root / "nxcupd").iterdir()))      # kept: not committed
+        self.assertTrue(any(p.suffix == ".OBJ" for p in (root / "nxcupd").iterdir()))
+
+    def test_a_clean_up_cut_short_is_done_again(self):
+        """DONE.TXT with no PLAN.TXT: the plan was taken and the clean-up cut short; it is made again, DONE.TXT last."""
+        card = self.fresh(self.opened(self.new_card))
+        stage = card / "nxcupd"
+        for name in ("0A1B2C3D.OBJ", "NEWS.STG", "FILES.TXT", "PLAN.NEW", "DONE.TXT"):
+            (stage / name).write_bytes(b"left")
+        root = self.fresh(card)
+        m = self.launcher(root)
+        deleted = []
+        m.fail = lambda launcher, function, name: deleted.append(name) if function == F_UNLINK else None
+        m.start("info")
+        self.assertEqual(m.clean(), [])
+        self.assertEqual(diff(tree(root), tree(self.opened(card))), [])
+        self.assertEqual(sorted(p.name for p in (root / "nxcupd").iterdir()), ["STATE.TXT", "U1.TXT"])
+        self.assertEqual(deleted[-1], "DONE.TXT")
+        self.assertEqual(sorted(deleted), sorted(["NXC.OLD", "0A1B2C3D.OBJ", "NEWS.STG", "FILES.TXT", "PLAN.NEW",
+                                                  "DONE.TXT"]))
 
     # ---- the launcher's own file
 
@@ -294,15 +311,39 @@ class Apply(unittest.TestCase):
                "an empty line": b"\r\n".join(lines[:3] + [b""] + lines[3:]),
                "no source": b"\r\n".join(lines[:3] + [b"D  nxc/x"] + lines[3:]),
                "a line too long": b"\r\n".join(lines[:3] + [b"D - nxc/" + b"x" * 300] + lines[3:]),
+               "a path of 241": b"\r\n".join(lines[:3] + [b"D - nxc/" + b"x" * 237] + lines[3:]),
+               "a D with a source": b"\r\n".join(lines[:3] + [b"D 0A1B2C3D.OBJ nxc/x"] + lines[3:]),
+               "a C from -": b"\r\n".join(lines[:3] + [b"C - nxc/x"] + lines[3:]),
+               "a C from a file not staged": b"\r\n".join(lines[:3] + [b"C INSTALL.NEX nxc/x"] + lines[3:]),
+               "an .OBJ in lower case": b"\r\n".join(lines[:3] + [b"C 0a1b2c3d.OBJ nxc/x"] + lines[3:]),
+               "an .STG of nine": b"\r\n".join(lines[:3] + [b"S ABCDEFGHI.STG nxc/x"] + lines[3:]),
+               "a 0 in a path": b"\r\n".join(lines[:3] + [b"D - nxc/\0x"] + lines[3:]),
                "empty": b""}
         for name, data in bad.items():
             with self.subTest(name):
                 card = self.fresh(self.new_card)
                 (card / "nxcupd" / "PLAN.TXT").write_bytes(data)
+                self.assertIsNone(ref.read_plan(ref.HostCard(str(card))))       # the reference's word too
                 root = self.fresh(card)
                 m = self.open_z80(root)
                 self.assertEqual(self.result(m), E_PLAN)
                 self.assertEqual(diff(tree(root), tree(card)), [])
+
+    def test_the_longest_lines_are_a_plans(self):
+        """A path of 240 and a staged name of eight letters are a plan's (STEP_RE): taken as the reference takes
+        them."""
+        card = self.fresh(self.new_card)
+        stage = card / "nxcupd"
+        lines = (stage / "PLAN.TXT").read_bytes().split(b"\r\n")
+        (stage / "ABCDEFGH.STG").write_bytes(b"a staged file")
+        long = "nxc/%s/%s" % ("F" * 117, "y" * 118)                 # (each name within NextZXOS's 193)
+        (stage / "PLAN.TXT").write_bytes(b"\r\n".join(lines[:3] + [b"D - nxc/" + b"x" * 236,
+                                                                     b"C ABCDEFGH.STG " + long.encode()] + lines[3:]))
+        self.assertIsNotNone(ref.read_plan(ref.HostCard(str(card))))
+        root = self.fresh(card)
+        self.assertEqual(self.result(self.open_z80(root)), E_OK)
+        self.assertEqual(diff(tree(root), tree(self.opened(card))), [])
+        self.assertEqual((root / long).read_bytes(), b"a staged file")
 
     # ---- power cuts
 
@@ -319,7 +360,7 @@ class Apply(unittest.TestCase):
     def cut_everywhere(self, card: Path, run: bool) -> tuple[int, int]:
         """A cut at each esxDOS call of the apply that changes the card (a file being written loses what it had not
         closed), then the launcher opened again: the card as the reference's start() leaves the same cut card, byte
-        for byte, and outside c:/nxcupd as the update leaves it (c:/dot/NXC.OLD aside, the next open's). Returns the
+        for byte, and as the update leaves it, c:/nxcupd too (c:/dot/NXC.OLD aside, the next open's). Returns the
         cuts made and the different cards they left."""
         total = [0]
 
@@ -328,7 +369,7 @@ class Apply(unittest.TestCase):
         m = self.launcher(self.fresh(card), run)
         m.fail = count
         m.start("info")
-        done = tree(self.applied(card) if run else self.opened(card), skip="nxcupd")
+        done = tree(self.applied(card) if run else self.opened(card))
         done.pop("DOT/NXC.OLD")
         seen = set()
         for k in range(total[0]):
@@ -356,7 +397,7 @@ class Apply(unittest.TestCase):
             twin = self.opened(root)
             self.assertEqual(self.result(self.open_z80(root)), E_OK, "cut %d" % k)
             self.assertEqual(diff(tree(root), tree(twin)), [], "cut %d" % k)
-            now = tree(root, skip="nxcupd")
+            now = tree(root)
             now.pop("DOT/NXC.OLD", None)
             self.assertEqual(diff(now, done), [], "cut %d" % k)
             shutil.rmtree(root)
