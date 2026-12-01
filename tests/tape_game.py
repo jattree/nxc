@@ -134,9 +134,9 @@ def start_z80(banks: dict[int, bytes], packed: bool = False) -> bytes:
     return out
 
 
-def build(banks: dict[int, bytes], blocks: list[bytes], order) -> tuple[bytes, list[int]]:
-    """The .nex: the start's banks with hooks in banks 5 and 2, start-up code in bank 10, and in bank 20 both level blocks
-    with a few bytes of the engine's. Returns it and the extra banks taken from the tape."""
+def build(banks: dict[int, bytes], blocks: list[bytes], order, at: int = 20) -> tuple[bytes, list[int]]:
+    """The .nex: the start's banks with hooks in banks 5 and 2, start-up code in bank 10, and in bank at (20) both level
+    blocks with a few bytes of the engine's. Returns it and the extra banks taken from the tape."""
     out = dict(banks)
     five = bytearray(out[5])
     five[0x1F10:0x1F18] = noise(b"a hook", 8)
@@ -149,7 +149,7 @@ def build(banks: dict[int, bytes], blocks: list[bytes], order) -> tuple[bytes, l
     extra[0:2000] = blocks[5][1:2001]
     extra[0x1000:0x1000 + 2500] = blocks[6][1:2501]
     extra[0x3F00:0x3F10] = noise(b"engine", 16)
-    out[20] = bytes(extra)
+    out[at] = bytes(extra)
     head = bytearray(512)
     head[0:8] = b"NextV1.2"
     head[9] = len(out)
@@ -157,4 +157,6 @@ def build(banks: dict[int, bytes], blocks: list[bytes], order) -> tuple[bytes, l
     head[139] = 10
     for b in out:
         head[18 + b] = 1
-    return bytes(head) + b"".join(out[b] for b in order if b in out), [20]
+    if at > 47:
+        head[8] = 1
+    return bytes(head) + b"".join(out[b] for b in order if b in out), [at]

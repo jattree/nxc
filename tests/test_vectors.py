@@ -168,8 +168,42 @@ def spec_data_blocks(tape: bytes, tzx: bool) -> list:
     return out
 
 
-def spec_start_snapshot(tape: bytes, tzx: bool, table: bytes) -> bytes:
-    """The clash fix off's .z80, built from the table as the spec says."""
+PLAIN_STUB = ROOT / "firmware" / "plain_stub.bin"
+
+
+def spec_plain_nex(header: bytes, banks: dict) -> bytes:
+    """The plain .nex, as the spec's "Clash fix off" says: the table's banks and the stub's bank, in .nex order."""
+    stub_bank = 10 if 10 not in banks else min(b for b in range(8, 112) if b not in banks)
+    stub = bytearray(16384)
+    code = PLAIN_STUB.read_bytes()
+    stub[:len(code)] = code
+    stub[0x200:0x200 + 55] = header
+    listed = dict(banks)
+    listed[stub_bank] = stub
+    order = [b for b in (5, 2, 0, 1, 3, 4, 6, 7) if b in listed] + sorted(b for b in listed if b > 7)
+    head = bytearray(512)
+    head[:8] = b"NextV1.2"
+    head[8] = 1 if max(listed) > 47 else 0
+    head[9] = len(listed)
+    head[11] = ((1 if header[12] == 255 else header[12]) >> 1) & 7
+    head[12:16] = (0xDFFE).to_bytes(2, "little") + (0xC000).to_bytes(2, "little")
+    for b in listed:
+        head[18 + b] = 1
+    head[135:138] = bytes((3, 0, 0))
+    head[139] = stub_bank
+    return bytes(head) + b"".join(bytes(listed[b]) for b in order)
+
+
+def spec_fix_off(header: bytes, banks: dict, is128: bool) -> bytes:
+    """The clash fix off: the plain .nex if the table makes a bank above 7, else the .z80 of whole pages."""
+    if any(b > 7 for b in banks):
+        return spec_plain_nex(header, banks)
+    pages = [(3 + b, b) for b in range(8)] if is128 else [(8, 5), (4, 2), (5, 0)]
+    return header + b"".join(b"\xff\xff" + bytes((p,)) + bytes(banks[b]) for p, b in pages)
+
+
+def spec_start_snapshot(tape: bytes, tzx: bool, table: bytes, fix_off: bool = False) -> bytes:
+    """The clash fix off's .z80, built from the table as the spec says (or, with fix_off, what the fix off writes)."""
     blocks = spec_data_blocks(tape, tzx)
     header, i = table[:55], 59
     is128 = header[34] == 3
@@ -187,6 +221,8 @@ def spec_start_snapshot(tape: bytes, tzx: bool, table: bytes) -> bytes:
         banks.setdefault(b, bytearray(16384))[o:o + n] = table[i + 5:i + 5 + n]
         i += 5 + n
     assert i == len(table)
+    if fix_off:
+        return spec_fix_off(header, banks, is128)
     pages = [(3 + b, b) for b in range(8)] if is128 else [(8, 5), (4, 2), (5, 0)]
     return header + b"".join(b"\xff\xff" + bytes((p,)) + bytes(banks[b]) for p, b in pages)
 
@@ -249,7 +285,9 @@ class TapeSpecAgainstVectors(unittest.TestCase):
         self.assertEqual(table[:55].hex(), self.v["plaintext"]["start header"])
         for name, tape in self.tapes.items():
             made = spec_start_snapshot(tape, name.endswith(".tzx"), table)
-            self.assertEqual("%08x" % zlib.crc32(made), self.v["plaintext"]["start crc32"])
+            self.assertEqual("%08x" % zlib.crc32(made), self.v["plaintext"]["start crc32"])   # the CRC: the .z80 form
+            made = spec_start_snapshot(tape, name.endswith(".tzx"), table, fix_off=True)
+            self.assertEqual(made[:8], b"NextV1.2")                                             # bank 20: the plain .nex
             self.assertEqual("%08x" % zlib.crc32(made), self.v["expected"]["fix off"]["crc32"])
             self.assertEqual(hashlib.md5(made).hexdigest(), self.v["expected"]["fix off"]["md5"])
 
@@ -258,7 +296,7 @@ class TapeSpecAgainstVectors(unittest.TestCase):
         self.assertEqual(self.patch[e["data_offset"]:e["data_offset"] + 3], bytes((1, 1, 20)))
 
 
-def spec_set_start_snapshot(tapes: list, table: bytes) -> bytes:
+def spec_set_start_snapshot(tapes: list, table: bytes, fix_off: bool = False) -> bytes:
     """The clash fix off's .z80 for a target of several files: a copy's block field is the file's index (bits 12 to 14) above
     the data block's number in that file (bits 0 to 9), as the spec says."""
     blocks = [spec_data_blocks(t, z) for t, z in tapes]
@@ -279,6 +317,8 @@ def spec_set_start_snapshot(tapes: list, table: bytes) -> bytes:
         banks.setdefault(b, bytearray(16384))[o:o + n] = table[i + 5:i + 5 + n]
         i += 5 + n
     assert i == len(table)
+    if fix_off:
+        return spec_fix_off(header, banks, is128)
     pages = [(3 + b, b) for b in range(8)] if is128 else [(8, 5), (4, 2), (5, 0)]
     return header + b"".join(b"\xff\xff" + bytes((p,)) + bytes(banks[b]) for p, b in pages)
 
@@ -357,7 +397,7 @@ class TapeSetSpecAgainstVectors(unittest.TestCase):
         self.assertEqual([list(x) for x in spec_data_blocks(self.a, False)], self.v["data_blocks"]["tapeset_a.tap"])
         self.assertEqual([list(x) for x in spec_data_blocks(self.b, True)], self.v["data_blocks"]["tapeset_b.tzx"])
         table = bytes.fromhex(self.v["table"])
-        made = spec_set_start_snapshot([(self.a, False), (self.b, True)], table)
+        made = spec_set_start_snapshot([(self.a, False), (self.b, True)], table, fix_off=True)
         self.assertEqual(hashlib.md5(made).hexdigest(), self.v["expected"]["fix off"]["md5"])
         self.assertEqual(sorted({c[0] >> 12 for c in self.v["copies"]}), [0, 1])
 
@@ -387,7 +427,8 @@ class TapeToolAgainstVectors(unittest.TestCase):
         self.assertEqual(self.digest(nxc.original_with_pokes(p, self.tzx, [])), want["fix off from the tzx"])
         self.assertEqual(self.digest(nxc.original_with_pokes(p, self.tap, [1])), want["fix off with a trainer"])
         start = nxc.snapshot_of((VECTORS / "tape_start.z80").read_bytes(), nxc.KIND_Z80)
-        self.assertEqual(nxc.snapshot_of(nxc.original_with_pokes(p, self.tap, []), nxc.KIND_Z80).banks, start.banks)
+        plain = nxc.nex_banks(nxc.original_with_pokes(p, self.tap, []))               # bank 20: the plain .nex
+        self.assertEqual({b: bytes(plain[b]) for b in start.banks}, {b: bytes(d) for b, d in start.banks.items()})
 
     def test_the_tools_table(self) -> None:
         k = nxc.key_state(bytes.fromhex(self.v["nonce"]), bytes.fromhex(self.v["master_key"]))
