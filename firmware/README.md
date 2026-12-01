@@ -262,7 +262,12 @@ start, and after the first time the folders are not looked at before the list ei
 reads, so any key abandons it: `build_screen` an offset, 6,912 bytes of the game file (a set's first); `nex`, the
 patch's SCR1, decoded only once the game has unlocked the patch and the keyed check over the whole patch has passed,
 as the loader does it (its key code and its ZX0 decoder are copied from `nexclash.asm`). Each 8x8 cell becomes 5x5
-pixels, box-filtered in Layer 2's own colours (`../tools/nxc_launcher.py`, `picture`). NEW and UPDATED come from
+pixels, box-filtered in Layer 2's own colours (`../tools/nxc_launcher.py`, `picture`). Round Layer 2, where a TV
+shows a border beyond the Next's 320x256, NextREG $4A is black, as INSTALL.NEX has it (until 2026-12-02 it was $E3,
+the transparent colour, which the owner's KS3 showed as a magenta border); the transparent colour, NextREG $14, is
+$05, which no picture can be drawn in (no blend of a cell's two ULA colours gives it: `picture_colours`) and the art
+never is, its palette entry made black, so no pixel is ever transparent and a picture's bright magenta, $E3, shows
+as itself. NEW and UPDATED come from
 `c:/nxc/NEWS.TXT` ("N folder" or "U folder", CRLF lines; none, no marks), the footer's date from the first dd.dd.dd and
 0 in `c:/dot/NEXCLASH`. ENTER on a game that is ready writes `c:/tmp/nxcgame.bas` (`nxcgame_bas` in
 `../tools/nxc_launcher.py`) and sets `%G` to 1; SPACE or BREAK sets it to 0; the command waits for every key to be

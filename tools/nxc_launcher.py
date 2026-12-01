@@ -336,6 +336,21 @@ def picture(screen):
     return [bytes(r) for r in rows]
 
 
+def picture_colours():
+    """Every colour a picture can be drawn in: each blend of two of a cell's ULA colours, ink over paper, by any
+    amount N of 64."""
+    out = set()
+    for bright in (1, 2):
+        for ink in range(8):
+            for paper in range(8):
+                k = [bright if ink >> bit & 1 else 0 for bit in (1, 2, 0)]
+                p = [bright if paper >> bit & 1 else 0 for bit in (1, 2, 0)]
+                for n in range(65):
+                    c = [(ULA_LEVEL[a] * (64 - n) + ULA_LEVEL[b] * n + 32) >> 6 for a, b in zip(p, k)]
+                    out.add(c[0] << 5 | c[1] << 2 | c[2] >> 1)
+    return sorted(out)
+
+
 def rgb(index):
     """An RGB332 index as the Next shows it with its default palette (the ninth bit the OR of blue's two), but for
     0xFF, which the launcher makes ivory (7, 7, 6), the colour of its text."""
