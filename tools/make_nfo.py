@@ -153,12 +153,18 @@ def nfo(d, base):
         names = [e['name'].decode('ascii', 'replace') for e in colours]
         o.append('')
         need = ['%s (needs a 2MB Next)' % n if e.get('big') and e['top'] > nxc.NEXT_1MB else n for e, n in zip(colours, names)]
-        para('Colours', 'Default (the game\'s own) plus: ' + ', '.join(need) + ', chosen on the menu, off by default.', o)
+        dflt = inf.get('colours_default', '').rstrip('.')      # what the default look is, when it is not the game's own
+        head = 'Default: %s. Also: ' % dflt if dflt else 'Default (the game\'s own) plus: '
+        on = nxc.colours_on(d)                                  # its line reads ON with no set chosen
+        if on:
+            para('Colours', '%s: on by default; off gives the %s look.' % (on, names[0].lower().replace(' ', '-')), o)
+        else:
+            para('Colours', head + ', '.join(need) + ', chosen on the menu, off by default.', o)
         src = (inf.get('credit', '').split('; ', 1) + [''])[1]
         for e, name in zip(colours, names):
             look = inf.get('enhanced_%d' % e['choice'], '')
             if look:
-                para('Enhanced' if len(colours) == 1 else name[:11], look + (' Source: ' + src + '.' if src else ' A painted set, colourist not named.'), o)
+                para('Enhanced' if len(colours) == 1 and not on else name[:11], look + (' Source: ' + src + '.' if src else ' A painted set, colourist not named.'), o)
     pace = pace_line(prf)
     if pace:
         o.append('')

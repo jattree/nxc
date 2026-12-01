@@ -241,7 +241,9 @@ class Machine:
         # apply_pokes keeps, in the POKEs' table, each byte it replaces (for the build cache).
         pokes = "apply_pokes" in self.symbols and self.symbols["apply_pokes"] <= pc < self.symbols.get("magic_bnk1", 0) \
             and 0xA200 <= addr < 0xA400
-        if not (decoding and 0xA000 <= addr < 0xB000) and not header and not pokes:
+        # The packed part puts the packed .nex's header in HDR at its end, for the build cache's places of the POKEs.
+        packed = "pk_header" in self.symbols and self.symbols["pk_end"] <= pc < self.symbols["pk_header"] and 0xA000 <= addr < 0xA200
+        if not (decoding and 0xA000 <= addr < 0xB000) and not header and not pokes and not packed:
             self.bad_writes.append((self.m.pc, addr, value))
         self.m.memory[addr] = value
 
