@@ -39,16 +39,24 @@ def assemble(*defines: str) -> tuple[bytes, dict[str, int]]:
 
 
 class DotRun(nh.Launcher):
-    """One run of DLTEST. esp: a fake_esp.SiteESP. write_ms: each card write's time beyond its bytes; slow_writes:
-    {the write's number (from 0): its extra ms}. pokes: {symbol: 16-bit value} set in the stand-in's page as NET
-    starts (slow_yield, a slow launcher)."""
+    """One run of DLTEST. esp: a fake_esp.SiteESP (its waits set the CPU's speed against the wire and the clock).
+    The card as the owner's KS3 showed it (2026-12-01: 906 writes of 2K, the longest 28.6 ms): a write takes 1 ms
+    and 205K a second, every 16th 8 ms more and every 128th 17 ms more; an F_SYNC 10 ms, every 4th 17 ms more.
+    write_ms: each write's time beyond its bytes; slow_writes: {the write's number (from 0): its extra ms}, or a
+    function of the number; pokes: {symbol: 16-bit value} set in the stand-in's page as NET starts (slow_yield, a
+    slow launcher; cancel_after)."""
 
     def __init__(self, binary, symbols, card, esp, steps=(), write_ms=1.0, slow_writes=None, pokes=None,
-                 **kw) -> None:
+                 card_spikes=True, **kw) -> None:
         super().__init__(binary, symbols, card, steps=steps, esp=None, **kw)
         self.sesp = esp
+        self.frame = int(nh.FRAME / esp.waits)
+        self.ms = esp.ms
+        self.t_per_byte = int(137 / esp.waits)
+        self.t_line = self.frame / 312
+        self.card_spikes = card_spikes
         self.write_ms = write_ms
-        self.slow_writes = dict(slow_writes or {})
+        self.slow_writes = slow_writes if callable(slow_writes) else dict(slow_writes or {}).get
         self.n_writes = 0
         self.write_times: list[int] = []
         self.word_pokes = dict(pokes or {})
@@ -93,7 +101,7 @@ class DotRun(nh.Launcher):
         if port == 0x143B:
             return self.sesp.read(self.now())
         if port == 0x253B and self.selected in (0x1E, 0x1F):
-            line = int(self.now() // T_LINE) % 312
+            line = int(self.now() // self.t_line) % 312
             return line >> 8 if self.selected == 0x1E else line & 255
         return super().input(port)
 
@@ -155,7 +163,7 @@ class DotRun(nh.Launcher):
             handle = next(h for h in range(1, 256) if h not in self.handles)
             self.handles[handle] = ["file", path, bytearray(path.read_bytes()), 0, 0x0A]
             m.a = handle
-            self.ticks += 2 * MS
+            self.ticks += 2 * self.ms
             return None
         if function == 0x9C:                                 # F_SYNC: the file as written so far, on the card
             entry = self.handles.get(m.a)
@@ -164,17 +172,19 @@ class DotRun(nh.Launcher):
                 return 13
             entry[1].write_bytes(bytes(entry[2]))
             self.syncs += 1
-            self.ticks += 3 * MS
+            self.ticks += int((10 + (17 if self.card_spikes and self.syncs % 4 == 0 else 0)) * self.ms)
             return None
         if function == 0x9E:                                 # F_WRITE: its time
-            n = m.bc
-            extra = self.slow_writes.get(self.n_writes, 0)
-            t = int(self.write_ms * MS + n * T_PER_BYTE + extra * MS)
+            n, k = m.bc, self.n_writes
+            extra = self.slow_writes(k, 0) or 0
+            if self.card_spikes:
+                extra += (8 if k % 16 == 15 else 0) + (17 if k % 128 == 127 else 0)
+            t = int(self.write_ms * self.ms + n * self.t_per_byte + extra * self.ms)
             self.write_times.append(t)
             self.n_writes += 1
             self.ticks += t
         if function == 0x9D:
-            self.ticks += m.bc * T_PER_BYTE // 2 + MS // 2
+            self.ticks += m.bc * self.t_per_byte // 2 + self.ms // 2
         return super().esxdos(function)
 
     # ---- running
@@ -207,7 +217,7 @@ class DotRun(nh.Launcher):
             if self.break_at is not None and self.ticks >= self.break_at:
                 self.key_now, self.key_from, self.key_until = ("key", "caps+space"), self.ticks, self.ticks + 10 * nh.FRAME
                 self.break_at = None
-            self.run_for = max(1, min(FRAME, self.next_frame - self.ticks, 100 if self.pending else FRAME))
+            self.run_for = max(1, min(self.frame, self.next_frame - self.ticks, 100 if self.pending else self.frame))
             m.ticks_to_stop = self.run_for
             self.in_run = True
             m.run()
@@ -215,13 +225,13 @@ class DotRun(nh.Launcher):
             self.ticks += self.run_for - m.ticks_to_stop
             self.step_due()
             if self.ticks >= self.next_frame:              # the frame interrupt, held by the Next's IM2 mode
-                while self.ticks >= self.next_frame + FRAME:        # (frames in a NextZXOS call: counted there)
-                    self.next_frame += FRAME
+                while self.ticks >= self.next_frame + self.frame:   # (frames in a NextZXOS call: counted there)
+                    self.next_frame += self.frame
                     if m.i == 0x80 and self.nextregs.get(0xC0, 0) & 1:
                         v = (m.memory[frames_at] | m.memory[frames_at + 1] << 8) + 1
                         m.memory[frames_at] = v & 255
                         m.memory[frames_at + 1] = (v >> 8) & 255
-                self.next_frame += FRAME
+                self.next_frame += self.frame
                 self.pending = True
             if self.pending and m.iff1 and not m.int_disabled and m.pc not in (0x0008, 0x0010, nh.RETURN_AT):
                 self.pending = False

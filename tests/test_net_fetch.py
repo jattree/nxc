@@ -101,8 +101,11 @@ class Base(unittest.TestCase):
     def fetch(self, data: bytes, args: str = "-k", esp: fe.SiteESP | None = None, **kw) -> "dh.DotRun":
         esp = esp or fe.SiteESP({PATH: data})
         r = dh.DotRun(dh.with_file(BINARY, SYMBOLS, data), SYMBOLS, Card(self.tmp / "card"), esp, **kw)
-        r.start(f"{args} {URL}", 600)
+        r.start(f"{args} {URL}", 1200)
         self.assertEqual(r.clean(), [])
+        known = (b"AT", b"ATE0", b"ATE1", b"AT+CIPMUX=0", b"AT+GMR", b"AT+UART_CUR?", b"AT+CIPCLOSE")
+        for c in esp.commands:                               # nothing but whole commands (no stray bytes)
+            self.assertTrue(c in known or c.startswith((b"AT+CIPSTART=", b"AT+CIPSEND=")), c)
         r.esp_ = esp
         r.result = r.m.memory[SYMBOLS["r_fetch"]]
         return r
@@ -369,6 +372,48 @@ class TestReference(Base):
                     self.assertEqual(self.card_file(), want)
         finally:
             server.shutdown()
+            server.server_close()
+
+
+class TestKS3(Base):
+    """The owner's KS3 on updates.fogjaw.com (2026-12-01): the wire at its full speed (11,518 bytes a second), pieces
+    of 8 to 1,456, card writes up to 29 ms. The harness's defaults are those numbers."""
+
+    def test_its_numbers(self) -> None:
+        data = dh.site_file(1167473)
+        esp = fe.SiteESP({PATH: data})
+        r = self.fetch(data, esp=esp)
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.starts(esp), [None])             # one GET: the hash kept up
+        self.assertEqual((esp.lost, self.net(r, "n_lost")), (0, 0))
+        self.assertLess(esp.fifo_max, 384)                    # never three quarters full (the status's bit 3)
+        rate = int(next(l for l in r.printed.split("\n") if "a second" in l).split()[0])
+        self.assertGreater(rate, 11000)
+
+    def test_a_slow_card_goes_on_in_small_gets(self) -> None:
+        """Every card write 60 ms (more than the 44 ms the UART holds): two pieces lost, then each GET no longer
+        than the ring, written once it is in. Slower, but no repeated refetching, and the file right."""
+        data = dh.site_file(150000)
+        esp = fe.SiteESP({PATH: data})
+        r = self.fetch(data, esp=esp, slow_writes=lambda k, d: 60)
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.card_file(), data)
+        self.assertEqual(self.net(r, "n_lost"), 2)
+        self.assertEqual(self.net(r, "n_slow"), 1)
+        later = esp.log[3:]
+        self.assertTrue(later and all(e["last"] - e["first"] + 1 <= 3072 for e in later))
+        firsts = [e["first"] or 0 for e in esp.log]
+        self.assertEqual(firsts, sorted(firsts))
+
+    def test_a_request_shorter_than_the_last(self) -> None:
+        """A plain GET after a longer one with a Range: only its own bytes are sent."""
+        data = dh.site_file(9000)
+        self.put(data[:4000])
+        esp = fe.SiteESP({PATH: data}, faults=[{"kind": "corrupt", "at": 6000}])
+        r = self.fetch(data, esp=esp)
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.starts(esp), [4000, None])
+        self.assertEqual(esp.requests_raw[1], b"GET /f.bin HTTP/1.1\r\nHost: 10.0.0.2\r\nConnection: close\r\n\r\n")
 
 
 class TestOverflow(Base):

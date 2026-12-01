@@ -34,9 +34,13 @@ from collections import deque
 from pathlib import Path
 
 CPU = 28_000_000
-WAITS = 1.23                            # core 3.0.5's wait state at 28 MHz: the Z80 does about 1/1.23 of its T-states
+WAITS = 1.1                             # the 28 MHz wait state: the Z80 does about 1/1.1 of its T-states. The wiki's
+                                        # 1.23 for core 3.0.5 is too slow for what the owner's KS3 did (2026-12-01:
+                                        # 1.1 MB at the wire's full speed in one GET, the hash keeping up); 1.23 still
+                                        # works, ending answers to let the hash catch up (tests use both)
 T_BYTE = CPU / WAITS * 10 / 115200      # in the emulator's T-states, which have no waits: so a byte comes sooner
 MS = int(CPU / WAITS) // 1000
+KS3_PIECES = [1456, (8, 1456)]          # the owner's KS3 on updates.fogjaw.com: pieces of 8 to 1,456, 1,021 on average
 FIFO = 512
 NEAR = 384
 
@@ -52,8 +56,11 @@ class Item:
 
 
 class SiteESP:
-    def __init__(self, site, *, pieces=(1460,), gap_ms=(120, 240), ttfb_ms=40, connect_ms=120, seed=1,
-                 echo=True, faults=(), on_request=None) -> None:
+    def __init__(self, site, *, pieces=KS3_PIECES, gap_ms=(0, 0), ttfb_ms=40, connect_ms=120, seed=1,
+                 echo=True, faults=(), on_request=None, waits=WAITS) -> None:
+        self.waits = waits
+        self.t_byte = CPU / waits * 10 / 115200
+        self.ms = int(CPU / waits) // 1000
         self.site = site                        # a folder, or {path: bytes}
         self.pieces = list(pieces)              # sizes, in turn; a (low, high) tuple in it: a random size
         self.gap_ms = gap_ms
@@ -85,7 +92,7 @@ class SiteESP:
         while q:
             item = q[0]
             start = max(item.at, self.wire_t)
-            n = int((now - start) // T_BYTE)
+            n = int((now - start) // self.t_byte)
             if n <= 0:
                 return
             n = min(n, len(item.data) - item.pos)
@@ -97,7 +104,7 @@ class SiteESP:
             self.rx.extend(chunk)
             self.fifo_max = max(self.fifo_max, len(self.rx))
             item.pos += n
-            self.wire_t = start + n * T_BYTE
+            self.wire_t = start + n * self.t_byte
             if item.pos < len(item.data):
                 return
             q.popleft()
@@ -114,7 +121,7 @@ class SiteESP:
         return self.rx.popleft() if self.rx else 0
 
     def send(self, now: float, data: bytes, ms: float = 1, answer: int | None = None) -> float:
-        at = now + ms * MS
+        at = now + ms * self.ms
         self.queue.append(Item(at, bytes(data), answer))
         return at
 
@@ -212,7 +219,7 @@ class SiteESP:
                 first, last = int(a), (int(b) if b else None)
         if self.on_request:
             self.on_request(len(self.log), path, first)
-        entry = {"path": path, "first": first, "last": last, "status": None, "body": 0, "ms": round(now / MS)}
+        entry = {"path": path, "first": first, "last": last, "status": None, "body": 0, "ms": round(now / self.ms)}
         self.log.append(entry)
         if self.fault("silent", path):
             return
@@ -269,7 +276,7 @@ class SiteESP:
             body = body[:cut]
         stream = head_bytes + bytes(body)
         entry["body"] = len(body)
-        t = now + (self.ttfb_ms + 2) * MS
+        t = now + (self.ttfb_ms + 2) * self.ms
         i, k = 0, 0
         while i < len(stream):
             size = self.pieces[k % len(self.pieces)]
@@ -281,10 +288,10 @@ class SiteESP:
             body_to = start + max(0, i + len(piece) - len(head_bytes))
             stall = self.fault("stall", path, lambda at: status in (200, 206) and body_from <= at < body_to)
             if stall:
-                t += stall["ms"] * MS
+                t += stall["ms"] * self.ms
             self.queue.append(Item(t, b"\r\n+IPD,%d:" % len(piece) + piece, self.answer_n))
             i += len(piece)
             lo, hi = self.gap_ms
-            t += self.rng.uniform(lo, hi) * MS
+            t += self.rng.uniform(lo, hi) * self.ms
         if not self.fault("no_close", path):
             self.queue.append(Item(t, b"CLOSED\r\n", self.answer_n, closes=True))

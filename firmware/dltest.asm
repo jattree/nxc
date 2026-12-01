@@ -26,6 +26,7 @@ M_P3DOS         equ $94
 F_OPEN          equ $9a
 F_CLOSE         equ $9b
 F_READ          equ $9d
+F_WRITE         equ $9e
 F_SEEK          equ $9f
 F_MKDIR         equ $aa
 F_STAT          equ $ac
@@ -143,6 +144,7 @@ dot_start:
         call    run
         di
         call    report                      ; (while the pages are still there to read)
+        call    report_file
         call    tidy_file
         ld      hl,save_row                 ; the bottom row as it was
         ld      de,$5ae0
@@ -298,7 +300,7 @@ lines:  call    .next
 
 ; AT+GMR: what the chip says, a second at most, into GMRBUF.
 gmr:    call    net.uart_drain
-        ld      hl,s_gmr
+        ld      hl,s_gmr                    ; (and AT+UART_CUR?: whether a faster UART could be asked for)
         call    net.uart_text
         ld      de,GMRBUF
         ld      hl,(frames)
@@ -644,6 +646,37 @@ file_name:
         pop     ix
         ret
 
+; The report into c:/nxcupd/DLTEST.TXT too, for a computer to read.
+report_file:
+        ld      hl,s_report_file
+        push    hl
+        pop     ix
+        ld      b,$0e                       ; write, create or truncate
+        ld      a,'*'
+        rst     $08
+        db      F_OPEN
+        ret     c
+        push    af
+        ld      hl,RES                      ; its length, to its 0
+        ld      bc,0
+.len:   ld      a,(hl)
+        or      a
+        jr      z,.write
+        inc     hl
+        inc     bc
+        jr      .len
+.write: pop     af
+        push    af
+        ld      hl,RES
+        push    hl
+        pop     ix
+        rst     $08
+        db      F_WRITE
+        pop     af
+        rst     $08
+        db      F_CLOSE
+        ret
+
 ; The file deleted when whole, unless -k.
 tidy_file:
         ld      a,(r_fetch)
@@ -937,9 +970,7 @@ report: ld      de,RES
         call    nl
         ld      hl,s_requests
         call    put
-        ld      a,(net.n_requests)
-        ld      l,a
-        ld      h,0
+        ld      hl,(net.n_requests)
         call    put_dec16
         ld      hl,s_pieces
         call    put
@@ -1002,23 +1033,23 @@ report: ld      de,RES
         ld      hl,s_longest
         call    put
         ld      hl,(net.n_wmax)
-        push    de
-        ld      de,64
-        call    mul16
-        ld      (num),hl
-        ld      (num + 2),de
-        ld      bc,100
-        call    div32
-        pop     de
-        ld      hl,(num)
-        call    put_tenths
-        ld      hl,s_ms
+        call    put_lines
+        call    nl
+        ld      hl,s_syncs                  ; F_SYNC's longest
         call    put
+        ld      hl,(net.n_smax)
+        call    put_lines
         call    nl
         ld      hl,s_flags
         call    put
         ld      a,(net.n_flags)
         call    put_hex
+        ld      hl,s_near
+        call    put
+        ld      hl,(net.n_near)
+        call    put_dec16
+        ld      hl,s_times
+        call    put
         call    nl
         ld      hl,s_after
         call    put
@@ -1035,15 +1066,40 @@ report: ld      de,RES
         ld      (de),a
         ret
 
+; HL: raster lines, at DE as N.N ms (64 us a line).
+put_lines:
+        push    de
+        ld      de,64
+        call    mul16
+        ld      (num),hl
+        ld      (num + 2),de
+        ld      bc,100
+        call    div32
+        pop     de
+        ld      hl,(num)
+        call    put_tenths
+        ld      hl,s_ms
+        jp      put
+
 ; The chip's "AT version:" line, if it gave one.
 gmr_line:
+        ld      bc,s_atv
+        call    find_line
+        ld      bc,s_uartcur
+        call    find_line
+        ret     nz
+        ld      hl,s_no_uartcur
+        jp      put
+; BC: a text. The line of GMRBUF that holds it, at DE (40 characters at most); NZ if there was one.
+find_line:
+        ld      (want_text),bc
         ld      hl,GMRBUF
 .find:  ld      a,(hl)
         or      a
         ret     z
         push    hl
         push    de
-        ld      de,s_atv
+        ld      de,(want_text)
 .m:     ld      a,(de)
         or      a
         jr      z,.found
@@ -1061,11 +1117,14 @@ gmr_line:
         ld      b,40
 .c:     ld      a,(hl)
         cp      ' '
-        jr      c,nl
+        jr      c,.nl
         ld      (de),a
         inc     hl
         inc     de
         djnz    .c
+.nl:    call    nl
+        or      1
+        ret
 nl:     ld      a,13
         ld      (de),a
         inc     de
@@ -1330,8 +1389,11 @@ s_http:         db      "http://"
 s_default:      db      "http://updates.fogjaw.com/nxc/2026-11-30-573c08e/o/64f8787afc2743c7", 0
 s_dir:          db      "c:/nxcupd", 0
 s_file:         db      "c:/nxcupd/DLTEST.PRT", 0
-s_gmr:          db      "AT+GMR", 13, 10, 0
+s_gmr:          db      "AT+GMR", 13, 10, "AT+UART_CUR?", 13, 10, 0
 s_atv:          db      "AT version:", 0
+s_uartcur:      db      "+UART_CUR:", 0
+s_no_uartcur:   db      "AT+UART_CUR? not taken", 13, 0
+s_report_file:  db      "c:/nxcupd/DLTEST.TXT", 0
 s_no_chip:      db      "No answer from the Wi-Fi chip", 13, 0
 s_no_frame:     db      "The frame interrupt did not come", 13, 0
 s_result:       db      "Result: ", 0
@@ -1353,6 +1415,9 @@ s_ms:           db      " ms", 0
 s_writes:       db      "Card writes ", 0
 s_longest:      db      ", longest ", 0
 s_flags:        db      "UART full bits: ", 0
+s_near:         db      ", 3/4 full ", 0
+s_times:        db      " times", 0
+s_syncs:        db      "Longest F_SYNC ", 0
 s_after:        db      "After a piece: ", 0
 s_lostseen:     db      "At a loss: ", 0
 
@@ -1384,6 +1449,7 @@ bg:             db      0
 mem_room:       dw      290
 keep:           db      0
 want:           dw      0
+want_text:      dw      0
 r_open:         db      $ff
 r_fetch:        db      $ff
 t_start:        dw      0

@@ -31,9 +31,10 @@ T_QUIET_FG      equ 500                     ; between pieces of an answer
 T_QUIET_BG      equ 250
 TRIES           equ 3                       ; answers in a row that bring nothing: no answer
 HTTP_LINE       equ 100                     ; of a status or header line, kept
-WRITE_MIN       equ 1024                    ; the card is written when this much is whole,
-WRITE_MAX       equ 2048                    ; at most this much a call
+WRITE_MIN       equ 512                     ; the card is written when this much is whole,
+WRITE_MAX       equ 1024                    ; at most this much a call, ending on a sector (512) when it can
 HASH_MAX        equ 64                      ; and hashed 64 bytes a call
+SLOW_RANGE      equ 3072                    ; a slow card's GET: no more than the ring holds
 LPF_50          equ 312                     ; lines a frame, for the write times
 
 END_CLOSED      equ 1                       ; r_end: how an answer ended
@@ -251,6 +252,8 @@ fetch:  ld      (n_sp),sp
         ld      (r_sink),a
         xor     a
         ld      (n_wrong),a
+        ld      (n_slow),a
+        ld      (n_losses),a
 .again: xor     a
         ld      (n_restart),a
         ld      (n_empty),a
@@ -271,11 +274,11 @@ fetch:  ld      (n_sp),sp
         call    cmp32
         jr      z,.whole
         call    file_open
-        ld      hl,got                      ; a Range when the file has some: HAVE-LAST
+        ld      hl,got                      ; a Range when the file has some, or the card is slow: HAVE-LAST
         call    is_zero32
-        ld      a,0
+        ld      a,(n_slow)
         jr      z,.r
-        inc     a
+        ld      a,1
 .r:     ld      (n_ranged),a
         ld      hl,(got)
         ld      (n_before),hl
@@ -505,13 +508,7 @@ request:
         ld      (de),a
         inc     de
         push    de
-        ld      hl,upd_size                 ; LAST: the size less one
-        ld      de,n_last
-        ld      bc,4
-        ldir
-        ld      hl,n_last
-        ld      bc,1
-        call    sub32_bc
+        call    last
         pop     de
         ld      hl,n_last
         call    dec32
@@ -519,11 +516,14 @@ request:
         call    copy_text
 .close: ld      hl,s_conn_close
         call    copy_text
+        xor     a                           ; (its end: uart_text sends to the 0)
+        ld      (de),a
         ld      hl,-REQ
         add     hl,de
         ld      (n_reqlen),hl
-        ld      hl,n_requests
-        inc     (hl)
+        ld      hl,(n_requests)
+        inc     hl
+        ld      (n_requests),hl
         ld      hl,s_cipclose               ; none left open from before
         call    at_cmd
         ld      a,1
@@ -577,6 +577,35 @@ request:
         ret
 .none:  call    hang_up
         scf
+        ret
+
+; n_last: the last byte to ask for: the file's last; on a slow card no further than SLOW_RANGE from got, so that an
+; answer fits the ring and is written to the card only once it has all come.
+last:   ld      hl,upd_size
+        ld      de,n_last
+        ld      bc,4
+        ldir
+        ld      hl,n_last
+        ld      bc,1
+        call    sub32_bc
+        ld      a,(n_slow)
+        or      a
+        ret     z
+        ld      hl,got
+        ld      de,n_left
+        ld      bc,4
+        ldir
+        ld      hl,n_left
+        ld      bc,SLOW_RANGE - 1
+        call    add32_bc
+        ld      hl,n_left
+        ld      de,n_last
+        call    cmp32
+        ret     nc
+        ld      hl,n_left
+        ld      de,n_last
+        ld      bc,4
+        ldir
         ret
 
 ; AT+CIPCLOSE, whatever comes meanwhile dropped.
@@ -747,6 +776,9 @@ answer: xor     a
 .flag:  ld      hl,n_flags
         or      (hl)
         ld      (hl),a
+        ld      hl,(n_near)                 ; (how often: a test build shows it)
+        inc     hl
+        ld      (n_near),hl
         jr      .go
 .idle:  call    idle
         ld      a,(r_end)
@@ -840,6 +872,12 @@ idle:   ld      hl,(frames)
         ld      a,(r_sink)
         or      a
         ret     z
+        ld      a,(n_sync)                  ; an F_SYNC due
+        or      a
+        jp      nz,sync_unit
+        ld      a,(n_slow)                  ; a slow card: hashed only, written after the answer
+        or      a
+        jr      nz,.hash_only
         ld      hl,(c_cnt)                  ; not yet written
         ld      de,(f_cnt)
         or      a
@@ -869,6 +907,15 @@ idle:   ld      hl,(frames)
         or      a
         sbc     hl,bc
         jp      nc,write_unit
+        ret
+.hash_only:
+        ld      hl,(c_cnt)
+        ld      de,(h_cnt)
+        or      a
+        sbc     hl,de
+        ld      bc,HASH_MAX
+        sbc     hl,bc
+        jp      nc,hash_unit
         ret
 .frame: ld      hl,r_any                    ; anything since the last frame: the quiet time begins again
         ld      a,(hl)
@@ -1115,6 +1162,14 @@ confirm:
 ; Bytes were lost: the piece under way is dropped from the ring, the answer ends.
 lost:   ld      hl,n_lost
         inc     (hl)
+        ld      hl,n_losses                 ; two in a fetch: the card (or the launcher) is too slow to write
+        inc     (hl)                        ; while bytes come: from then on each GET is no longer than the
+        ld      a,(hl)                      ; ring, written once it is all in
+        cp      2
+        jr      c,.few
+        ld      a,(r_sink)
+        ld      (n_slow),a
+.few:
         ld      de,n_lostseen
         call    keep_tail
         ld      de,n_first
@@ -1168,7 +1223,7 @@ ring_full:
         or      a
         sbc     hl,de
         jr      z,.end
-        call    write_unit
+        call    write_any
         ld      hl,(r_room)
         ld      a,h
         or      l
@@ -1207,16 +1262,52 @@ hash_unit:
         jp      room
 
 ; Up to 2K whole bytes written to the file (to the ring's end at most), got and upd_got after them.
+; Up to 1K whole bytes written, ending where the file's sectors end, so that a write is whole sectors (no sector read
+; first) and short: the UART fills while NextZXOS writes, 44 ms at most at 115200, and a card has taken 29 ms for 2K.
+; write_any: what there is, however it ends (a full ring, the end of an answer).
 write_unit:
+        ld      a,1
+        jr      write_go
+write_any:
+        xor     a
+write_go:
+        ld      (n_align),a
         ld      hl,(c_cnt)
         ld      de,(f_cnt)
         or      a
         sbc     hl,de
         ld      de,WRITE_MAX
         call    min_hl_de
+        push    bc
         ld      de,(f_ptr)
         call    to_end
-        ld      a,b
+        pop     hl
+        or      a                           ; the ring's end first: as much as there is, aligned or not
+        sbc     hl,bc
+        jr      nz,.sized
+        ld      a,(n_align)
+        or      a
+        jr      z,.sized
+        ld      a,(got + 1)                 ; to the next sector's start: 512 less got's place in its sector
+        and     1
+        ld      d,a
+        ld      a,(got)
+        ld      e,a
+        ld      hl,512
+        or      a
+        sbc     hl,de
+        ex      de,hl                       ; DE: to the boundary, 1 to 512
+        ld      h,b
+        ld      l,c
+        or      a
+        sbc     hl,de
+        ret     c                           ; not that much yet: later
+        ld      l,0                         ; and whole sectors after it
+        res     0,h
+        add     hl,de
+        ld      b,h
+        ld      c,l
+.sized: ld      a,b
         or      c
         ret     z
         push    bc
@@ -1263,19 +1354,40 @@ write_unit:
         ld      hl,got
         call    add32_bc
         call    show_got
-        ld      hl,n_unsynced               ; every 64K the file's length made lasting (F_SYNC), so that a power
-        ld      a,(hl)                      ; cut keeps what came (its directory entry is otherwise written at
-        add     a,b                         ; the close)
+        ld      hl,n_unsynced               ; every 64K the file's length made lasting (F_SYNC: sync_unit), so
+        ld      a,(hl)                      ; that a power cut keeps what came (its directory entry is otherwise
+        add     a,b                         ; written at the close)
         ld      (hl),a
         jr      nc,room
         ld      (hl),0
-        ld      a,(n_handle)
-        rst     $08
-        db      F_SYNC
-        jr      c,.bad
+        ld      a,1
+        ld      (n_sync),a
         jr      room
 .bad:   ld      a,E_CARD
         jp      fail
+
+; F_SYNC, a unit of its own (the UART empty first), its time kept.
+sync_unit:
+        xor     a
+        ld      (n_sync),a
+        call    line_now
+        ld      (n_l0),hl
+        ld      hl,(frames)
+        ld      (n_f0),hl
+        ld      a,(n_handle)
+        rst     $08
+        db      F_SYNC
+        jr      c,write_go.bad
+        call    since
+        ld      de,(n_smax)
+        or      a
+        sbc     hl,de
+        jr      c,.time
+        add     hl,de
+        ld      (n_smax),hl
+.time:  ld      a,1
+        ld      (n_yield),a
+        ret
 
 ; All that is whole in the ring hashed and written (after an answer, and before a failure is returned: then not
 ; hashed, as the next fetch hashes the file again).
@@ -1301,7 +1413,7 @@ write_all:
         or      a
         sbc     hl,de
         ret     z
-        call    write_unit
+        call    write_any
         call    tick
         jr      .write
 
@@ -1632,20 +1744,18 @@ head_end:
         ld      de,n_last
         call    cmp32
         jr      nz,.range
-        ld      hl,c_total                  ; and the length the difference
-        ld      de,c_len
-        ld      bc,4
-        push    hl
-        push    de
-        ld      hl,c_len
+        ld      hl,c_len                    ; and the length LAST + 1 - FIRST: got + length = LAST + 1
         ld      de,n_left
+        ld      bc,4
         ldir
         ld      hl,n_left
         ld      de,got
         call    add32
-        pop     de
-        pop     hl
-        ld      de,n_left
+        ld      hl,n_left
+        ld      bc,1
+        call    sub32_bc
+        ld      hl,n_left
+        ld      de,n_last
         call    cmp32
         jr      nz,.range
 .body:  ld      hl,(c_len)                  ; the body's length
@@ -2100,12 +2210,16 @@ n_left:         ds      4
 n_put:          dw      0
 n_l0:           dw      0
 n_unsynced:     db      0                   ; 256-byte units written since the last F_SYNC
+n_sync:         db      0                   ; an F_SYNC due
+n_slow:         db      0                   ; the card too slow to write while bytes come
+n_losses:       db      0                   ; losses in this fetch
+n_align:        db      0
 n_lint:         dw      0                   ; the line where the frame interrupt comes,
 n_lpf:          dw      LPF_50              ; and the lines in a frame
 n_f0:           dw      0
 got:            ds      4                   ; the file's bytes on the card
 ; what the fetches saw, for a test build to show (never cleared here)
-n_requests:     db      0
+n_requests:     dw      0
 n_pieces:       dw      0
 n_pmax:         dw      0
 n_pmin:         dw      $ffff
@@ -2117,6 +2231,8 @@ n_flags:        db      0                   ; the UART's bits 2 and 3 (full, nea
 n_gap:          dw      0                   ; frames: the longest with nothing in an answer
 n_wmax:         dw      0                   ; lines: the longest card write
 n_writes:       dw      0
+n_smax:         dw      0                   ; lines: the longest F_SYNC
+n_near:         dw      0                   ; reads of the UART's status with bit 2 or 3 (full, three quarters)
 n_tail:         ds      10                  ; the bytes that followed the last piece's end,
 n_first:        ds      11                  ; the first piece's (a flag, then the bytes),
 n_lostseen:     ds      11                  ; and those of the first piece taken as lost
