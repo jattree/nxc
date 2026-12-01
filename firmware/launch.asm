@@ -49,6 +49,7 @@ launch_main:
         jp      c,launch_fail
         ld      (pic_page),a
         call    ui_init
+        call    upd_at_open                 ; a cut update finished first
         ld      a,(job)                     ; the list: the Fogjaw ident first, while it reads
         or      a
         call    z,ident_start
@@ -59,8 +60,13 @@ launch_main:
         call    info_page
         jp      launch_back
 .check: cp      JOB_CHECK
-        jr      nz,.games
+        jr      nz,.update
         call    check_page
+        jp      launch_back
+.update:
+        cp      JOB_UPDATE
+        jr      nz,.games
+        call    update_page
         jp      launch_back
 .games: call    load_games
         jp      c,launch_fail
@@ -103,6 +109,7 @@ launch_back:
         xor     a
 launch_leave:
         ld      (stub_result),a
+        call    task_stop                   ; a check behind the list ended first
         call    wait_release                ; BASIC must not see BREAK, nor the ENTER that chose
         ld      a,(cache_dirty)             ; what the pass found so far, kept
         or      a
@@ -196,6 +203,7 @@ nop_isr:
 
 browse:
         call    draw_all
+        call    upd_list_shown              ; the update's banner, and its check behind the list
         call    scan_keys                   ; a key down already (the ENTER that chose the menu's item) waits to
         ld      (held),a                    ; be let go, and is no new press
         call    latch_start
@@ -263,7 +271,14 @@ browse:
         call    info_page
         jp      browse
 .update:
-        call    check_page
+        ld      a,(upd_updated)             ; (once a run: the launcher may be another now)
+        or      a
+        jp      nz,.key
+        call    task_stop
+        call    update_page
+        ld      a,(upd_updated)             ; updated: back to the menu, for NXC Games to be opened again
+        or      a
+        jp      nz,launch_back
         jp      browse
 
 ; ---- keys
@@ -529,7 +544,21 @@ note_move:
 ; While no key is down, one thing moving at a time: the counts when the launcher opens; else the cursor's picture,
 ; a piece at a time once the cursor has rested, then the pass over the folders; NEW and UPDATED glow but while a
 ; picture is revealed.
+; The update's check behind the list a turn after the launcher's own; while an answer comes in, its alone.
 idle:
+        ld      a,(upd_rx)
+        or      a
+        jr      nz,.task
+        call    idle_own
+.task:  ld      a,(task_on)
+        or      a
+        jp      nz,upd_bg_tick
+        ld      a,(upd_bg_want)
+        or      a
+        ret     z
+        jp      upd_bg_begin
+
+idle_own:
         ld      a,(intro_on)
         or      a
         jp      nz,intro_step
@@ -568,49 +597,10 @@ idle:
         include "launch_show.asm"
         include "launch_key.asm"
 
-; ---- the network part (net.asm, part 2)
+        include "launch_upd.asm"
 
-; The check for updates, its part read into a page of its own the first time and run at 0x6000: chk_result how
-; it went (C_CUT if the part is not in this file as it should be, C_NO_RAM with no page for it).
-net_run:
-        ld      a,(net_page)
-        or      a
-        jr      nz,.run
-        call    page_take
-        ld      c,C_NO_RAM
-        jr      c,.said
-        ld      (net_page),a
-        call    map3
-        ld      a,(own_handle)              ; part 2, from this file
-        ld      hl,part2_at
-        call    seek_to
-        jr      c,.cut
-        ld      a,(own_handle)
-        ld      hl,$6000
-        ld      bc,$2000
-        call    read_to
-        jr      c,.cut
-        ld      a,b
-        cp      $20
-        jr      nz,.cut
-        ld      hl,NET_TAG_AT
-        ld      de,s_net_tag
-        call    same4
-        jr      nz,.cut
-.run:   ld      a,(net_page)
-        call    map3
-        call    net_entry
-        ld      a,$ff                       ; (0x6000 mapped again when next wanted)
-        ld      (mmu3),a
-        ret
-.cut:   xor     a                           ; read again next time (the page is kept, to be given back)
-        ld      (net_page),a
-        ld      c,C_CUT
-.said:  ld      a,c
-        ld      (chk_result),a
-        ret
-part2_at:       dd      PART2_AT
-C_NO_RAM        equ     14
+TASK_STACK:     ds      TASK_STACK_SIZE     ; the update's task's stack
+TASK_STACK_TOP  equ     $
 
 code2_end:
         ASSERT  code2_end <= B2_DATA, "bank 2's code runs into its data"
@@ -632,6 +622,8 @@ b2_end:
         include "launch_card.asm"
         include "launch_text.asm"
         include "launcher_art.asm"
+        include "launch_upd_ui.asm"
+        include "launch_upd0.asm"
 
 code0_end:
         ASSERT  code0_end <= PART_TAG_AT, "bank 0 is full"

@@ -25,6 +25,11 @@
 ;          those nxc put there, and folders left empty.
 ; QUIT     restarts the Next.
 ;
+; What an update over Wi-Fi left (inst_upd.asm; ../spec/UPDATE-PROTOCOL.md, "INSTALL.NEX and c:/nxcupd"): INSTALL's
+; and UPDATE's first change deletes c:/nxcupd's PLAN.TXT, then its staged files, PLAN.NEW, FILES.TXT and KNOWN.TXT, and
+; DONE.TXT last, keeping STATE.TXT, U1.TXT and the rest; REMOVE refuses while PLAN.TXT is there, and otherwise deletes
+; all of c:/nxcupd first. Every job deletes the temporary names of the update's swaps (c:/dot/NXC.NEW, NXC.OLD, ...).
+;
 ; Each job keeps a record of the files nxc put on the card, c:/nxc/INSTALLED.TXT: "NXC installed" and the release's
 ; id, then each file's CRC-32, size and path, as RELEASE.TXT gives them. A file is nxc's if the record lists it at its
 ; size, or if this release (RELEASE.TXT) or an earlier one (KNOWN.TXT) published a file of its path, size and CRC, so
@@ -416,6 +421,7 @@ ident_play:
         include "inst_cfg.asm"
         include "inst_list.asm"
         include "inst_jobs.asm"
+        include "inst_upd.asm"
         include "inst_ident.asm"
 
 code2_end:

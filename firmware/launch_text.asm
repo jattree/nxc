@@ -63,32 +63,8 @@ s_plus3dos:     db      "PLUS3DOS", $1a, 1, 0
 s_sna:          db      ".SNA"
 s_sna_end:
 s_nxc1:         db      "NXC1"
-s_net_tag:      db      "NXN1"
 t_checking:     db      "Checking for updates...", 0
 t_break_stops:  db      "BREAK stops it", 0
-t_up_to_date:   db      "Up to date", 0
-t_update_avail: db      "Update available:", 0
-t_release_sp:   db      "release ", 0
-t_this_card:    db      "This card: release ", 0
-t_new_sp:       db      " new, ", 0
-t_updated_sp:   db      " updated, ", 0
-t_removed:      db      " removed", 0
-t_says:         db      "updates.fogjaw.com says ", 0
-; what went wrong, by chk_result from C_NO_RECORD
-t_check_errors:
-        db      "No record: c:/nxc/INSTALLED.TXT", 0
-        db      "c:/nxc/INSTALLED.TXT is too long", 0
-        db      "c:/nxc/INSTALLED.TXT is not a record", 0
-        db      "The Wi-Fi chip does not answer", 0
-        db      "Cannot reach updates.fogjaw.com", 0
-        db      "No answer from updates.fogjaw.com", 0
-        db      0                           ; (C_STATUS: t_says and the number)
-        db      "The site does not name a release", 0
-        db      "The release list is not one", 0
-        db      "Stopped", 0
-        db      "The answer came in pieces", 0
-        db      "NXC cut or mixed: recopy it", 0
-        db      "Not enough free RAM", 0
 s_tgt1:         db      "TGT1"
 s_chk1:         db      "CHK1"
 s_scr1:         db      "SCR1"

@@ -24,7 +24,9 @@ job_install:
         call    newline
         call    load_record_checked
 
-        call    make_folders                ; the changes
+        xor     a                           ; the changes: first what an update over Wi-Fi left
+        call    drop_update
+        call    make_folders
         call    copy_loaders
         call    install_readme
         call    backup_cfg
@@ -949,7 +951,8 @@ mark_record_others:
         ld      de,0
         call    ent_find
         ld      a,(EB+E_FLAGS)
-        and     ~IF_OUT
+        res     3,a                         ; (~IF_OUT, keeping ent_find's carry)
+        ASSERT  IF_OUT == 1 << 3
         jr      nc,.flag
         bit     1,a                         ; IF_GONE: the loader's old name, never kept
         jr      nz,.flag
@@ -1035,7 +1038,9 @@ job_update:
         call    good
         call    newline
 
-        call    make_folders                ; the changes
+        xor     a                           ; the changes: first what an update over Wi-Fi left
+        call    drop_update
+        call    make_folders
         call    copy_loaders
         call    backup_cfg
         call    put_line
@@ -1770,6 +1775,9 @@ job_remove:
         call    good
         call    check_cfg_remove
         call    load_record_checked
+        call    check_plan                  ; (an update over Wi-Fi cut short: the launcher's to finish)
+        ld      a,1                         ; c:/nxcupd and the update's temporary names, as the launcher goes
+        call    drop_update
         call    remove_clips                ; the launcher's clips, as the loader: whether the patches go or not
         call    drop_cache                  ; the loader's build cache, the same
         ld      a,(del_patches)

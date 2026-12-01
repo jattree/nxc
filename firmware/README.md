@@ -106,7 +106,7 @@ each patch's author, the NexClash toolkit and its licence, the font's licence, F
   line's bytes the same; and puts NXC Games in the main menu (below). Then it offers to copy the
   release's patch folders to `c:/nxc`: each file the card lacks, or has but not the same, is copied; one the record
   says is there, at the size the card's folder shows, is not read at all, and one with no record is read only for its
-  CRC.
+  CRC. Its first change deletes what an update over Wi-Fi left unfinished (below).
 - **UPDATE** (`--update`): the same setup, but refused if neither `c:/dot/NXCLOAD` nor `c:/dot/NEXCLASH` (its old
   name) is there (INSTALL first); then every
   file in `c:/nxc` and its folders is looked at, and each release file is copied if the card has none there, or copied
@@ -127,7 +127,7 @@ each patch's author, the NexClash toolkit and its licence, the font's licence, F
 - **REMOVE** (`--remove`, `--delete-patches` for Y): asks first whether to delete the patch files too (N or ENTER keeps
   them); then takes every NXC line out of `browser.cfg`, every other line byte for byte as it was, takes the main
   menu's item out (below), deletes `c:/dot/NXCLOAD` (and `c:/dot/NEXCLASH`), `c:/nextzxos/NXCHAND.BAS`,
-  `c:/dot/NXC` and the loader's build cache `c:/nxc/_cache` (Y or N), and
+  `c:/dot/NXC`, the loader's build cache `c:/nxc/_cache` and all of the update's `c:/nxcupd` (Y or N; below), and
   `browser.cfg.bak-pre-nxc` if it is the same as `browser.cfg` then (kept if not); with Y, every file of nxc's in
   `c:/nxc`, the record, `NEWS.TXT`, the launcher's cache `LAUNCH.DAT`, each folder left empty and `c:/nxc` if nothing
   is left in it. `c:/dot` and `c:/tmp` stay: they are NextZXOS's. With N the record stays, without the loader
@@ -142,6 +142,23 @@ the card has not the same, `c:/nxc/_games` made first if need be; UPDATE first d
 release no longer has, then copies the changed ones, and its done screen says `Clips: updated` or `Clips: up to
 date`; REMOVE deletes every one the record or the release names, whether the patches go or not, before it reads the
 card. The update check counts them with the other files, as they are in the record and the release's list.
+
+**What an update over Wi-Fi left** (`inst_upd.asm`, by `setup_card.py`'s `drop_update`; `../spec/UPDATE-PROTOCOL.md`,
+"INSTALL.NEX and c:/nxcupd"): the launcher keeps an update in `c:/nxcupd` and swaps a file in whole beside its
+temporary names, its extension made `NEW` and `OLD`. An offline update supersedes one over Wi-Fi that was not finished,
+which must never then be taken forward over it, so INSTALL and UPDATE, as their first change, once every check has
+passed, delete `c:/nxcupd/PLAN.TXT` first (a cut later in the job leaves no plan for the launcher to take over what the
+job has done), then every `.OBJ`, `.PRT` and `.STG`, `PLAN.NEW`, `FILES.TXT` and `KNOWN.TXT`, and `DONE.TXT` last (a
+cut leaves it, and the launcher's next open cleans up again), as the launcher's own clean-up does. `STATE.TXT` (its
+`seen` is the rollback guard, with `STATE.OLD` while it is replaced), `U1.TXT` and anything else stay, such as a test
+build's `SITE.TXT` and the download test's `DLTEST.TXT`. REMOVE, while `PLAN.TXT` is there (an update cut short),
+refuses and changes nothing (`Wi-Fi update ... cut short`: open NXC Games once to finish it); otherwise, as its first
+change and with Y or N, it deletes every file in `c:/nxcupd`, then the folder. Every job then deletes the temporary
+names where they are files: `c:/dot/NXC.NEW`, `NXC.OLD`, `NXCLOAD.NEW`, `NXCLOAD.OLD`, `c:/nextzxos/NXCHAND.NEW`,
+`NXCHAND.OLD`, `c:/nxc/INSTALLED.NEW`, `INSTALLED.OLD`, `NEWS.NEW` and `NEWS.OLD` (`c:/dot/NXC.OLD` is the launcher
+replaced last time, never the one running). The folder is read with long names, so a name is matched as
+`setup_card.py` matches it, and the step, `Wi-Fi update ... deleted`, is shown only when something was deleted, so a
+job run twice still writes nothing the second time.
 
 **The main menu's item** (`inst_menus.asm`, by `setup_card.py`'s `with_menu_item` and `without_menu_item`): INSTALL and
 UPDATE put `NX_C Games:b.nxc:if %g then ...` (`MENU_ITEM`) in menu 0 of `c:/nextzxos/enMenus.cfg`, right after the
@@ -309,9 +326,9 @@ as itself. NEW and UPDATED come from
 `../tools/nxc_launcher.py`) and sets `%G` to 1; SPACE or BREAK sets it to 0; the command waits for every key on the
 keyboard to be let go first, as BASIC would otherwise stop the item's line with BREAK (not for the joystick, which
 BASIC does not read, so a button stuck down cannot hold it), and NextZXOS then shows its main menu
-again (`if %g` with `%G` 0 falls through to it: seen in OverSpec and JNext). I shows the credits, U the check for
-updates, CAPS SHIFT and a letter jumps to that letter, I and U too. `.nxc info` shows the credits alone; `.nxc
-check` the check alone (below); `.nxc update` says not yet. A Kempston joystick, or a Mega Drive pad in Kempston
+again (`if %g` with `%G` 0 falls through to it: seen in OverSpec and JNext). I shows the credits, U the update over Wi-Fi
+(below), CAPS SHIFT and a letter jumps to that letter, I and U too. `.nxc info` shows the credits alone; `.nxc
+check` the update's check alone and `.nxc update` the update alone, each on a page of its own (below). A Kempston joystick, or a Mega Drive pad in Kempston
 mode, drives it too: up and down move, left and right page (5 and 8), fire plays (ENTER), and a second button, any
 of bits 5 to 7 (C, A or START on the pad), shows the credits; any key or button goes back from the credits and from
 the check, and skips the ident. The keys' lines have no room for it inside a TV's safe area, so they do not name it.
@@ -321,8 +338,10 @@ copies banks 2 and 0 (pages 4, 5, 0, 1) into them; on a stack in its 8K, interru
 launcher, a 32K image, into those pages through MMU3, and runs it at 0x8000 (code that makes esxDOS calls from 0xC000
 must be in bank 0 itself: see "Memory" above). The launcher runs in the Next's IM2 mode with vectors of its own in
 bank 2 and its stack there, and takes, through `IDE_BANK`, ten pages in a row for Layer 2 (reserved from the highest
-it can get, 16K-aligned), one for the picture, one or more for GAMES.TXT's lines (four for 143 games), and one for the
-network part when the check is used: 19 or 20 pages, 160K, on a 1MB Next's 72. At the end the stub puts back every
+it can get, 16K-aligned), one for the picture, one or more for GAMES.TXT's lines (four for 143 games), and for the update
+(below) one page at each open for its check's part, then once a check is due its other parts (four), three data
+pages and up to eight for the network's window, and for U the plan's and the apply's parts too: about 20 pages, 160K,
+with no update work, at most 40 or so during U, on a 1MB Next's 72 (the table of pages taken holds 56). At the end the stub puts back every
 NextREG it changed (speed, Layer 2's bank, mode, clip window and whole first palette, the layers, transparency,
 fallback, interrupt control, MMU3 to MMU7), IM 1 and I, banks 2 and 0 from their copies, the drive and folder, gives
 every page back, and sets `%G` with `IDE_INTEGER_VAR`. `M_P3DOS` is never called on a stack in the 8K, and every
@@ -397,9 +416,8 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
   the lines under the frame 9), and text under the frame ends by column 310 (19 columns, not 20); nothing is drawn
   right of 310 or below 240 but the picture and its frame.
 
-**The file.** The stub's 8K; part 1, 32K, ending in `NXL1`; part 2, the network, 8K at offset 40,960, run at 0x6000,
-ending in `NXN1`: 48K. A downloader and a signature verifier go after part 2, from offset 49,152, in 8K parts read and
-run the same way, so that nothing before them moves.
+**The file.** The stub's 8K; part 1, 32K, ending in `NXL1`; then the update's parts, 8K each from offset 40,960,
+each ending in its own tag (`../spec/UPDATE-PARTS.md`): NET, HASH, VER1, VER2, CHECK, PLAN, PLAN2, APPLY. 104K.
 
 **The cache.** Looking at a folder costs NextZXOS a search of `c:/nxc` (66 ms a folder in OverSpec), so the launcher
 keeps what it found in `c:/nxc/LAUNCH.DAT`, which it alone writes (`launch_cache.asm`; `cache_bytes` and `read_cache`
@@ -420,23 +438,26 @@ key, every folder is looked at first, as before, and the file written at the end
 locked card) the launcher carries on without it. An UPDATE need not delete it: a release changes GAMES.TXT, so the
 key, and the file's format has its own name.
 
-**The check.** `.nxc check`, and U, read `c:/nxc/INSTALLED.TXT` (no record: says so, asks nothing of the network),
-then talk to the Wi-Fi chip over the UART at 115200 (the prescaler from the video timing, as the owner's NXCNET sets
-it; the UART is left at 115200, as `.http` leaves it): AT, its echo off for the while and on again after if it was,
-AT+CIPMUX=0, then for each file AT+CIPSTART to updates.fogjaw.com, AT+CIPSEND and a GET with `Host` and
-`Connection: close`, the answer taken from the chip's `+IPD,N:` pieces until its Content-Length is in or CLOSED, and
-AT+CIPCLOSE. It asks for `nxc/latest`; if its id is not the record's, it reads that release's own `RELEASE.TXT` as it
-comes (32K today; GitHub Pages sends a Content-Length, not chunks), and counts against the record what an UPDATE
-would bring: new files, updated ones (another CRC-32 or size) and removed ones, paths without regard to case. It is
-`RELEASE.TXT` and not `INDEX.TXT`, as `RELEASE.TXT` has the record's form, CRC and size; `INDEX.TXT` has SHA-256
-sums. It writes no file. BREAK stops it at any wait; each failure is one line. It is part 2, read into a page of its
-own the first time; its table of the record's files holds 656, 8 bytes each (the path's hash, and the CRC with the
-size folded in by XOR, so a change to either shows): the release's patches, their notes, the launcher's clips (a file
-a game) and the rest come to about 440 for the whole catalogue.
+**The update over Wi-Fi.** `../spec/UPDATE-PROTOCOL.md` is the protocol and `../tools/nxc_update_ref.py` its
+reference; `../spec/UPDATE-PARTS.md` says how the Z80 side is made: the parts after part 1, read into pages of their
+own as they are wanted and run at 0x6000 (those that talk to the card and the Wi-Fi chip) or 0x4000 (the BLAKE2s hash
+and the Ed25519 verify, which only compute), and a task, a second stack in bank 2, on which the update's work runs
+so that the list goes on answering keys (`launch_upd.asm`: `part_call`, `lib_call`, `task_start`, `task_resume`,
+`task_yield`). At each open, before anything else, a plan left by a cut is finished ("Finishing the update"), the
+launcher replaced last time (`c:/dot/NXC.OLD`) deleted. Once the list has rested a second, the daily check runs behind
+it (CHECK: c:/nxcupd/STATE.TXT says whether it is due; the record; the signed `nxc/u1` from updates.fogjaw.com,
+checked; the release's file list, checked; the banner's counts) and, if a newer release is signed, its banner
+replaces the keys' line: `Update ready: 3 games, launcher. Press U`. A failure says nothing. U, and `.nxc update`,
+make the update on a page of their own: the check again, the plan (PLAN: what INSTALL.NEX's UPDATE would do), the
+room, every file that changed fetched into c:/nxcupd and checked, the commit, the swap with its journal (APPLY), the
+launcher's own file last; "Updated to DATE SHORT: N new, N updated, N removed. Open NXC Games again", and any key goes
+back to the menu, so the new launcher is the one that opens next. `.nxc check` is the check on a page of its own.
+Every line it can end with is in the protocol's "Errors and time limits".
 
 **Tested.** On the Z80 harness (`../tests/nxc_harness.py`: the card a host folder, NextZXOS's calls answered as it
-answers them, a fake Wi-Fi chip), `../tests/test_nxc_launcher.py` and `../tests/test_nxc_check.py` against
-`../tools/nxc_launcher.py` and `../tools/nxc_check.py`. In OverSpec, headless, on its 26.11a card image with the
+answers them, a fake Wi-Fi chip), `../tests/test_nxc_launcher.py` against `../tools/nxc_launcher.py`, and the update's
+`../tests/test_upd_*.py`, `test_net_fetch.py` and `test_update_verify*.py` against `../tools/nxc_update_ref.py` and
+`../tools/nxc_sign.py`. In OverSpec, headless, on its 26.11a card image with the
 release's 143 patches and six games (two by SCR1, one under another name, three tapes by offset), an incomplete tape
 set, NEWS.TXT and the item in the menu: the list, the pictures, all mode, the info page, ENTER on 3D Stock Car to its
 own patch menu (footer 26.11.30), BREAK back to the main menu; and the check against the live site, up to date with a

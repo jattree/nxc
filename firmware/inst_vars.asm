@@ -143,6 +143,8 @@ r_clips:        db      0                   ; the release's clip files (to 255)
 clips_copied:   dw      0
 clip_i:         dw      0
 clips_gone:     dw      0
+upd_all:        db      0                   ; drop_update: 1 for REMOVE, every file of c:/nxcupd
+upd_said:       db      0                   ; its step said
 dc_all:         db      0
 i_count:        dw      0
 i_nxc:          dw      0

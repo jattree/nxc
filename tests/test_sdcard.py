@@ -135,6 +135,27 @@ class SetupCard(unittest.TestCase):
         self.assertIn("no Z80,SNA line", err)
         self.assertEqual(self.cfg(), b"NEX:.nexload |\r\n")
 
+    def test_what_an_update_over_wifi_left(self):
+        """c:/nxcupd (spec/UPDATE-PROTOCOL.md, "INSTALL.NEX and c:/nxcupd"): setting up deletes the update's plan
+        first, DONE.TXT last of the folder's, then the swaps' temporary names, keeping STATE.TXT, U1.TXT and the rest;
+        --dry-run only says so."""
+        stage = self.root / "NXCUPD"
+        stage.mkdir()
+        for name in ("STATE.TXT", "U1.TXT", "SITE.TXT", "DONE.TXT", "1A2B3C4D.OBJ", "PLAN.TXT", "FILES.TXT",
+                     "NEWS.STG"):
+            (stage / name).write_bytes(name.encode())
+        (self.root / "DOT" / "NXC.OLD").write_bytes(b"the launcher replaced last time")
+        before = self.tree()
+        code, out, _ = self.run_it("--dry-run")
+        self.assertEqual((code, self.tree()), (0, before))
+        self.assertIn("would delete %s, of the Wi-Fi update" % (stage / "PLAN.TXT"), out)
+        code, out, err = self.run_it()
+        self.assertEqual(code, 0, err)
+        deleted = [os.path.basename(m) for m in re.findall(r"^delete (.+?), ", out, re.M)]
+        self.assertEqual(deleted, ["PLAN.TXT", "1A2B3C4D.OBJ", "FILES.TXT", "NEWS.STG", "DONE.TXT", "NXC.OLD"])
+        self.assertLess(out.index("NXC.OLD"), out.index("make "))     # before anything else changes
+        self.assertEqual(sorted(os.listdir(stage)), ["SITE.TXT", "STATE.TXT", "U1.TXT"])
+
     def test_lower_case_names_too(self):
         os.rename(self.root / "NEXTZXOS", self.root / "nextzxos")
         os.rename(self.root / "nextzxos" / "BROWSER.CFG", self.root / "nextzxos" / "browser.cfg")
