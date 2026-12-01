@@ -1013,7 +1013,8 @@ trainer the menu offers changes, chosen or not (so that a build kept by a cache 
 not the entry bank, left out of the file, unless a chosen set, toggle or language changes it in a way the stub cannot
 apply (below). Its stream, as the `BNK1` block holds it decrypted, lies instead in a
 bank above it that the file keeps, or in M0, the bank after the most the game needs (`OPT1`'s byte 2, or a chosen
-`SET3`'s), followed by its chunk's stream when a chosen set changes it; M0's stub, `firmware/pakstub.bin` (from
+`SET3`'s) if the Next has it, and otherwise (since 26.12.04) the lowest bank from 8 the build does not list, after the
+entry bank in `.nex` order when the shadow below is used, as that holds the entry bank's bytes; followed by its chunk's stream when a chosen set changes it; M0's stub, `firmware/pakstub.bin` (from
 `firmware/pakstub.asm`), decodes each into its bank, lowest first, fills the rest with zeros, decodes the chunk, if
 any, and writes its bytes where its bitmap says, and starts the build exactly as `.nexload` starts the bare `.nex`, by
 the menu stub's handoff (above). `tools/nxc.py PATCH GAME --bare --packed` writes the same file.
@@ -1036,7 +1037,8 @@ written. So the stub never writes over a stream it has still to read, and the fi
 **The file.** The bare `.nex`'s header, but: each bank left out not listed, M0 listed, byte 9 their count, the entry bank
 (byte 139) M0, byte 8 set if M0, or S2 when the stub applies a chunk, is above 47. The start address is the build's own: M0 has a `JP 0xC000` there, so
 that `.nexload` leaves below the stack what it would for the bare `.nex`. Then the screen, and the banks in `.nex`
-order: the build's own, the regions as above, and M0 last: the stub, its parameters (its last 10 bytes: M0's first 8K
+order: the build's own, the regions as above, and M0 in its own place (last when it is the bank after the most the game
+needs): the stub, its parameters (its last 10 bytes: M0's first 8K
 page, the build's start address and stack pointer, its entry bank's first 8K page, 1 if the shadow is used, and the
 three pages a chunk is decoded to, or zeros when it applies none), the list, a count then for each bank of P that is
 not written whole, lowest first, its bank, the first 8K page its stream is in (a region's first, or M0's second), its
@@ -1044,9 +1046,11 @@ offset there, 0xFFFF for none, and its chunk's stream's offset there, right afte
 both 0xFFFF for a bank with neither; all of that by 0x1D00; the jump; and, with the build's stack in its entry bank, the entry bank's own 16 bytes below it, as the menu stub
 has them. The jump must lie after the list to 0x1D00, or from 0x1E00 to 0x2000; those 16 bytes there too, or in M0's
 second page, the streams then below them; and not on each other. A writer writes the bare `.nex` instead for a build whose header is not `V1.2`,
-passes its file handle on, starts outside its entry bank (below 0xC000) or 1 to 4 bytes into an 8K page, or needs more
-than bank 110, or when M0's room does not allow it; the dot command also when the machine does not have M0, or there is
-no 8K page to spare for its part.
+passes its file handle on, starts outside its entry bank (below 0xC000) or 1 to 4 bytes into an 8K page, or has no bank
+for M0 (on the Next it is for: `tools/nxc.py` takes a 2MB one), or when M0's room does not allow it; the dot command also
+when there is no 8K page to spare for its part. (Until 26.12.04 M0 was always the bank after the most the game needs, so
+a build needing bank 111, as R-Type's, was not packed.) The streams' layout is the same wherever M0 is: its second page
+is the first region, above every bank.
 
 **The check.** Every byte of the bare `.nex` still goes into the CRC checked against `OUT1`'s (and the sets'): the banks
 written whole as before, and each bank of P by its term from `PAK1`, XOR its chunk's from `PKS1` if the stub applies one,

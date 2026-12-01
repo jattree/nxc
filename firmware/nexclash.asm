@@ -98,7 +98,7 @@ NR_MMU4         equ $54
 NR_MMU5         equ $55
 
 LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 3 adds .sna only
-        define  LOADER_DATE "26.12.03"      ; this command's own date, year.month.day: raise it with every change. The
+        define  LOADER_DATE "26.12.04"      ; this command's own date, year.month.day: raise it with every change. The
                                             ; menu shows it at the end of the footer's upper bar, and the refusal
                                             ; for a newer loader names it
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
@@ -3891,7 +3891,7 @@ nexclash_chosen:
 .not_v1:
         ld      a,(cur_bank)
         call    header_has
-        jr      z,.next
+        jr      z,.m0
         ld      ix,PK_AT+3                  ; packed, and done with already
         call    pak_call
         jr      c,.next
@@ -3911,6 +3911,10 @@ nexclash_chosen:
         call    fill_zeros
         jr      .emit
 .patch: call    decode_patch_bank
+        jr      .emit
+.m0:    ld      ix,PK_AT+12                 ; not listed: M0, the packed .nex's stub, if it is here
+        call    pak_call
+        jr      .next
 .emit:  ld      a,1
         call    bank_sets
         ld      hl,WORK
@@ -10956,24 +10960,8 @@ c_look: call    c_setup
         cp      c
         jr      c,.top
         ld      c,a
-.top:   inc     c                           ; M0
-        ld      a,c
-        cp      112
-        ret     nc
-        ld      hl,B_RAM                    ; its second page, on this Next (255: it would not say,
-        ld      a,(hl)                      ; and then only within 1MB)
-        inc     a
-        jr      nz,.known
-        ld      a,c
-        cp      48
-        ret     nc
-        jr      .has
-.known: ld      a,c
-        add     a,a
-        inc     a
-        cp      (hl)
-        ret     nc
-.has:   ld      hl,page_count
+.top:   inc     c                           ; M0, as the packed part takes it (pk_plan)
+        ld      hl,page_count
         ld      a,(hl)
         dec     a
         ld      e,a
@@ -12143,6 +12131,7 @@ pak_start:
         jp      pk_bank
         jp      pk_put
         jp      pk_end
+        jp      pk_m0turn
 
 ; Whether this build is packed, and how: the banks left out, the regions, the list.
 pk_plan:
@@ -12192,6 +12181,8 @@ pk_plan:
         ld      (pk_tail_end),de
         ld      a,c
         ld      (pk_shd),a
+        call    pk_m0pick                   ; M0: none on this Next, the bare .nex
+        ret     nc
         ld      hl,pk_s1                    ; the bitmaps, the places and the chunks clear
         ld      bc,pk_shadow - pk_s1
 .clr:   ld      (hl),0
@@ -12356,7 +12347,7 @@ pk_plan:
         ld      (pk_pak),a                  ; (made 0 again below if a bank left out has no entry)
 .layout:                                    ; pk_layout: from the top down, M0's room first
         call    pk_sets
-        ld      a,(pk_m0)
+        ld      a,112                       ; M0's second page, above every bank, wherever M0 is
         ld      (pk_r),a
         ld      hl,(pk_tail_end)
         ld      (pk_room),hl
@@ -12392,7 +12383,10 @@ pk_plan:
         call    pk_place
         pop     de
         ld      a,(pk_r)
-        ld      (hl),a
+        cp      112
+        jr      c,.rg
+        ld      a,(pk_m0)
+.rg:    ld      (hl),a
         inc     hl
         ld      (hl),e
         inc     hl
@@ -13036,6 +13030,61 @@ pk_fswap:
         djnz    .s
         ret
 
+; M0: the bank after the most the game needs (pk_m0, from the cache's part), if this Next has it;
+; otherwise the lowest from 8 the build does not list, after the entry bank in .nex order when the
+; shadow is used, as its bytes are the entry bank's and M0 is written in its own place. Carry when
+; there is one, in pk_m0.
+pk_m0pick:
+        ld      a,(pk_m0)
+        call    pk_on_next
+        ret     c
+        ld      b,8
+.h:     ld      a,b
+        call    pk_on_next
+        ret     nc
+        ld      hl,HDR+18
+        ld      e,b
+        ld      d,0
+        add     hl,de
+        ld      a,(hl)
+        or      a
+        jr      nz,.n
+        ld      a,(pk_shd)
+        or      a
+        jr      z,.got
+        ld      a,(HDR+139)
+        cp      8
+        jr      c,.got
+        cp      b
+        jr      c,.got
+.n:     inc     b
+        jr      .h
+.got:   ld      a,b
+        ld      (pk_m0),a
+        scf
+        ret
+
+; Carry when bank A is on this Next: below 112, and its second page within ram_total (or, with 255,
+; below 48). Keeps A, B, DE, HL.
+pk_on_next:
+        cp      112
+        ret     nc
+        ld      c,a
+        ld      a,(pk_ram)
+        inc     a
+        ld      a,c
+        jr      nz,.known
+        cp      48
+        ret
+.known: add     a,a
+        inc     a
+        push    hl
+        ld      hl,pk_ram
+        cp      (hl)
+        pop     hl
+        ld      a,c
+        ret
+
 ; Carry when the B bytes at M0 offset HL lie in its free room: after the list to PK_LIST_END, or
 ; from PK_ROOM to the page's end.
 pk_free:
@@ -13552,11 +13601,17 @@ pk_zero:
         ldir
         ret
 
-; After the last bank: M0 (its stub and list, then the streams of its second page), the header put
-; right, and the length the check sees the bare .nex's.
-pk_end: ld      a,(pk_on)
+; In the bank loop, a bank the build does not list: if it is M0, M0 now, in its place in .nex order
+; (pk_m0pick put it after the entry bank when the shadow is used): its stub and list, then the
+; streams of its second page.
+pk_m0turn:
+        ld      a,(pk_on)
         or      a
         ret     z
+        ld      a,(cur_bank)
+        ld      hl,pk_m0
+        cp      (hl)
+        ret     nz
         call    pk_zero
         rst     $08
         db      M_GETHANDLE
@@ -13646,7 +13701,12 @@ pk_end: ld      a,(pk_on)
 .ns:    call    pk_fbuf
         call    write_out
         ld      a,(pk_m0)                   ; the second page: its streams
-        call    pk_region
+        jp      pk_region
+
+; After the last bank: the header put right, and the length the check sees the bare .nex's.
+pk_end: ld      a,(pk_on)
+        or      a
+        ret     z
         call    pk_header
         ld      a,(oh)                      ; at the file's start
         ld      hl,zero32

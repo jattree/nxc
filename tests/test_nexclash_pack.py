@@ -242,6 +242,24 @@ class Packed(unittest.TestCase):
         m, failed, message = self.run_it(patch, game=game)
         self.assertEqual(bytes(m.written[NEX]), nxc.apply(patch, game=game))
 
+    def test_m0_in_a_bank_the_build_does_not_list(self) -> None:
+        # A Next whose highest bank is 39, the build's last: M0 goes in the lowest bank from 8 it does not list (14), in
+        # its own place in .nex order, and the chunks' two banks are the next (15 and 21).
+        patch, game = made_up(extra=[b for b in range(8, 40) if b not in (14, 15, 21)])
+        patch = nxc.with_pak(patch, game)
+        for keys in ("", "3", "13"):
+            with self.subTest(keys=keys):
+                m, failed, message = self.run_it(patch, keys, game=game, total_pages=80)
+                self.assertFalse(failed, message)
+                want = nxc.apply_packed(patch, game, ram_top=39, **self.choices(keys))
+                self.assertEqual(bytes(m.written[NEX]), want)
+                self.assertEqual(want[139], 14)
+                bare = nxc.apply(patch, game=game, **self.choices(keys))
+                a, _ = N.start_state(bare, REGS)
+                b, _ = N.start_state(want, REGS, bare_header=bare[:512])
+                self.assertEqual(a, b)
+        self.assertEqual(self.listing(want)[1], (30, 31, 42))
+
     def test_shadow_and_jump(self) -> None:
         for pc, sp in ((0xDE00, 0xDFFE), (0xC000, 0xFFFE), (0xC123, 0x0000)):
             with self.subTest(pc=hex(pc), sp=hex(sp)):

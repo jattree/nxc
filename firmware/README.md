@@ -428,7 +428,7 @@ then reads `[Spanish]` with no language set chosen and the set's name, such as `
 The command shows the same menu, from the same `menu.asm`, as a `.nex` that carries it (the spec's "The menu"): a blue bar
 with the title and stripes, the publisher in white below, `TRAINER` and `OPTIONS` in yellow, `ON`
 green and `OFF` red, `ENTER play` and `BREAK exit`, the help from `HLP1` of the line last keyed (the number keys are the only keys;
-no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.03`), which is also in its refusal `Needs a .nxcload after 26.12.03` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
+no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.04`), which is also in its refusal `Needs a .nxcload after 26.12.04` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
 (after the tape parts) into the page at 0xA000, with interrupts off, and builds the description there from the patch; the font
 is ROM 3's, read from the card's `C:/MACHINES/NEXT/enNextZX.rom` at 0xFD00, as a dot command cannot see the ROM (without the
 file it stops with `Needs NEXT/enNextZX.rom: no font`). It switches to layer 0 for the menu if the caller is in another, and
@@ -585,9 +585,11 @@ bytes (all 145 published patches, 2026-11-30).
 The packed part (`pak_start`, 3,014 bytes, 7,646 of its page with its tables) is read at ENTER by the cache's part into
 an 8K page `work_begin` takes beyond the build's own when there is one, and runs from it at 0x6000 (`pak_call`), as the
 big part does from the menu's; with no page to spare, a 1MB Next for a game that needs bank 47, SPACE, the fix off, or a
-build that cannot be packed, the bare `.nex` as before. Of the 145 published patches, 139 are packed with nothing
-chosen; R-Type's two need every bank to 111, so M0 has no place above them, BraveStarr passes its file
-handle on, and three (Atom Ant, Into the Eagle's Nest, Silkworm) have only their entry bank to leave out. A packed build is not kept by the cache. Room it took: the overlay 9
+build that cannot be packed, the bare `.nex` as before. Of the 141 published patches with their games to hand, 136 are packed with nothing
+chosen. R-Type's builds need every bank to 111, so since 26.12.04 M0 is the lowest bank they do not list that comes
+after the entry bank (11), written in its own place in `.nex` order (`pk_m0pick`, `pk_m0turn`). BraveStarr passes its
+file handle on. Three (Atom Ant, Into the Eagle's Nest, Silkworm) have only their entry bank to leave out. Renegade
+III's only bank to leave out, 12, is a trainer's, and a trainer's bank is written whole. Room it took: the overlay 9
 bytes for `pak_call` and 34 for its hooks, with `check_result` and `scr_first` moved into the big part to make room;
 tape parts 1 and 3 find their pages from `page_goal`; the page list one longer. Each bank made now also changes the
 border, as a tape's loading stripes do, so a long build looks like loading. Room after it all: 94 bytes up to the menu,
@@ -598,8 +600,8 @@ is read over.
 on ENTER is what `nxc.py` writes, byte for byte, and each packed one, started as `.nexload` starts it
 (`tests/nex_harness.py`), reaches the build's first instruction with every listed bank, the registers, the MMU and the
 speed as the bare `.nex` leaves them. Every published patch with its game to hand, with `PAK1` and `PKS1` and without
-them, with no choice, each set alone, each toggle alone, the first trainer and all together: 1,228 runs, 1,017 packed,
-162 of them with chunks the stub applies, all the same but Quazatron's `Centred view`, whose `OPR1` rule turns on
+them, with no choice, each set alone, each toggle alone, the first trainer and all together: 1,228 runs, 1,065 packed
+(26.12.04, R-Type's among them), 174 of them with chunks the stub applies, all the same but Quazatron's `Centred view`, whose `OPR1` rule turns on
 `Smooth scrolling` too (main's loader does the same). A `PAK1` or `PKS1` whose stream CRC or term is not the patch's is
 refused. A chunk is written whole with no `PKS1`, with a second chunk on its bank, with a trainer's POKE there, and with
 no two banks to spare (`test_chunks_the_stub_does_not_apply`).
@@ -611,6 +613,9 @@ no two banks to spare (`test_chunks_the_stub_does_not_apply`).
 | Hysteria 1.1, ENTER 5 s after the menu | 32.1 s | 12.3 s |
 | Hysteria 1.1, ENTER 1.4 s after the menu | 35.9 s | 13.3 s |
 | Hysteria 1.1 Enhanced | 36.6 s | 16.4 s (23.1 s with its 32 coloured banks written whole) |
+| R-Type 1.1 from its `.tap` (26.12.04), ENTER 0.8 s after the menu | 42.7 s | 33.5 s; started again, 18.9 s |
+
+R-Type's 1,662,208-byte build is 957,696 bytes packed, M0 in bank 11.
 
 Hysteria's 1,678,592-byte build is 335,104 bytes packed, 400,640 with Enhanced, whose 32 chunks on packed banks, 58,283
 bytes of streams, the stub applies (761,088 when those banks were written whole). In the same JNext run as the 16.4 s,

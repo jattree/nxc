@@ -39,6 +39,14 @@ def main() -> None:
         bare = nxc.apply(patch, game=game, **kw)
         packed = nxc.apply_packed(patch, game, **kw)
         expected[name] = dict(bare=digest(bare), packed=digest(packed))
+    # The same game and options with banks 14, 15 and 21 left out of the build, on a Next whose highest bank is 39, the
+    # build's last: M0 in bank 14, the lowest the build does not list, and a chunk's banks 15 and 21.
+    holes, _ = P.made_up(nonce=NONCE, master=MASTER, extra=[b for b in range(8, 40) if b not in (14, 15, 21)])
+    holes = nxc.with_pak(holes, game)
+    (HERE / "vector_pack_m0.nxc").write_bytes(holes)
+    m0 = {"patch_md5": hashlib.md5(holes).hexdigest(), "ram_top": 39, "expected": {}}
+    for name, kw in CHOICES.items():
+        m0["expected"][name] = dict(bare=digest(nxc.apply(holes, game=game, **kw)), packed=digest(nxc.apply_packed(holes, game, ram_top=39, **kw)))
     desc, _ = nxc.menu_description(patch)
     vectors = dict(comment="Made by make_pack_vectors.py from synthetic bytes. Nothing here comes from any game.",
                    nonce=NONCE.hex(), master_key=MASTER.hex(), patch_md5=hashlib.md5(patch).hexdigest(),
@@ -46,7 +54,8 @@ def main() -> None:
                    menu_keys="1 Lives (bank 30), 2 the clash fix, 3 the colours line (Red: banks 9, 20 and 2; INF1 colours_on 'Default look'), "
                              "4 Smooth (bank 12, all zeros in the build, so no stream of its own)",
                    ram_top=nxc.NEXT_2MB, plaintext=plain, expected=expected,
-                   description=desc.hex(), menu_nex=digest(nxc.apply_menu(patch, game)))
+                   description=desc.hex(), menu_nex=digest(nxc.apply_menu(patch, game)),
+                   m0_in_a_bank_not_listed=dict(file="vector_pack_m0.nxc", **m0))
     (HERE / "vectors_pack.json").write_text(json.dumps(vectors, indent=1) + "\n")
 
 

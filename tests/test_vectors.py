@@ -130,7 +130,7 @@ class SpecAgainstVectors(unittest.TestCase):
                 self.assertLess(path.stat().st_size, 200_000, path.name)
         self.assertEqual(sorted(p.name for p in VECTORS.iterdir() if p.is_file()),
                          ["game_v1.z80", "game_v3.z80", "make_pack_vectors.py", "make_tape_vectors.py", "make_vectors.py", "pack_game.z80", "tape.tap",
-                          "tape.tzx", "tape_start.z80", "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector_label.nxc", "vector_pack.nxc",
+                          "tape.tzx", "tape_start.z80", "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector_label.nxc", "vector_pack.nxc", "vector_pack_m0.nxc",
                           "vector_tape.nxc", "vector_tapeset.nxc", "vector_toggle.nxc", "vectors.json", "vectors_label.json", "vectors_pack.json",
                           "vectors_tape.json", "vectors_tapeset.json", "vectors_toggle.json"])
 
@@ -588,6 +588,15 @@ class PackVectors(unittest.TestCase):
                 want = self.v["expected"][name]
                 self.assertEqual(self.digest(nxc.apply(self.patch, game=self.game, **kw)), want["bare"])
                 self.assertEqual(self.digest(nxc.apply_packed(self.patch, self.game, **kw)), want["packed"])
+
+    def test_m0_in_a_bank_not_listed(self) -> None:
+        v = self.v["m0_in_a_bank_not_listed"]
+        patch = (VECTORS / v["file"]).read_bytes()
+        self.assertEqual(hashlib.md5(patch).hexdigest(), v["patch_md5"])
+        packed = nxc.apply_packed(patch, self.game, ram_top=v["ram_top"])
+        self.assertEqual(packed[139], 14)
+        self.assertEqual(self.digest(packed), v["expected"]["nothing"]["packed"])
+        self.assertEqual(self.digest(nxc.apply_packed(patch, self.game, ram_top=v["ram_top"], colours="Red")), v["expected"]["Red"]["packed"])
 
     def test_the_menu(self) -> None:
         desc = bytes.fromhex(self.v["description"])
