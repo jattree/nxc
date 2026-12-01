@@ -35,11 +35,17 @@ def lan_address():
         s.close()
 
 
-def test_build(pub_file, out, defines=('UPD_TEST',)):
-    """NXC assembled from a copy of firmware/ whose upd_key.asm holds the test key: the file at out."""
+def test_build(pub_file, out, defines=('UPD_TEST',), commit='HEAD'):
+    """NXC assembled from firmware/ as the commit has it (the work tree's with commit None), its upd_key.asm made for
+    the test key: the file at out."""
     with tempfile.TemporaryDirectory() as d:
         fw = os.path.join(d, 'firmware')
-        shutil.copytree(os.path.join(ROOT, 'firmware'), fw)
+        if commit:
+            tar = subprocess.run(['git', '-C', ROOT, 'archive', commit, 'firmware', 'sdcard'], check=True,
+                                 capture_output=True).stdout
+            subprocess.run(['tar', '-x', '-C', d], input=tar, check=True)
+        else:
+            shutil.copytree(os.path.join(ROOT, 'firmware'), fw)
         subprocess.run([sys.executable, os.path.join(HERE, 'nxc_sign.py'), 'next-key', '--pub', pub_file, '-o',
                         os.path.join(fw, 'upd_key.asm')], check=True, capture_output=True)
         cmd = ['sjasmplus', '--nologo', '--raw=' + os.path.abspath(out)] + ['-D' + x for x in defines]
