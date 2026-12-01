@@ -7,6 +7,7 @@
 ; check works behind it.
 
 TASK_STACK_SIZE equ 320
+DATA_PAGES      equ 3                       ; for the check's and the plan's tables (upd_dpages)
 
 ; ---- the parts
 
@@ -174,7 +175,22 @@ task_start:
         pop     hl
         jr      nc,.parts
         ret
-.made:  xor     a
+.made:  ld      a,(upd_job)                 ; the data pages, but for a recovery
+        cp      UJ_RECOVER
+        jr      z,.ready
+        ld      hl,upd_dpages
+        ld      b,DATA_PAGES
+.data:  ld      a,(hl)
+        or      a
+        jr      nz,.had
+        call    page_take                   ; (keeps BC, HL)
+        jr      nc,.took
+        ld      a,E_NO_RAM
+        ret
+.took:  ld      (hl),a
+.had:   inc     hl
+        djnz    .data
+.ready: xor     a
         ld      (task_cancel),a
         ld      (upd_result),a
         ld      hl,TASK_STACK_TOP - 2 * 7   ; as task_yield leaves it: its six registers' worth, then where to go
@@ -183,6 +199,8 @@ task_start:
         ld      (TASK_STACK_TOP - 2),de
         ld      a,$ff                       ; (task_main maps what it needs)
         ld      (task_mmu3),a
+        ld      a,BASIC_MMU2
+        ld      (task_mmu2),a
         ld      a,1
         ld      (task_on),a
         or      a
@@ -204,6 +222,8 @@ task_end:                                   ; A: the result
         ld      (upd_result),a
         xor     a
         ld      (task_on),a
+        ld      a,BASIC_MMU2
+        call    map2
         ld      sp,(main_sp)
         ld      a,$ff                       ; (0x6000 mapped again when next wanted)
         ld      (mmu3),a
@@ -229,6 +249,8 @@ task_resume:
         push    af
         ex      af,af'
         ld      (main_sp),sp
+        ld      a,(task_mmu2)
+        call    map2
         ld      a,(task_mmu3)
         inc     a
         jr      z,.sp
@@ -261,6 +283,10 @@ task_yield:
         ld      (task_sp),sp
         ld      a,(mmu3)
         ld      (task_mmu3),a
+        ld      a,(mmu2)                    ; (a data page there: page 10 for the launcher meanwhile)
+        ld      (task_mmu2),a
+        ld      a,BASIC_MMU2
+        call    map2
         ld      sp,(main_sp)
         ld      a,$ff
         ld      (mmu3),a

@@ -5,11 +5,13 @@
 ; NextZXOS: a part copies a name to NAMEBUF, or data to its own page, before a call.
 
 upd_pages:      ds      P_LAST + 1          ; each part's page once read (0: not yet)
+upd_dpages:     ds      DATA_PAGES          ; the data pages, mapped at 0x4000 by CHECK, PLAN and APPLY
 mmu2:           db      BASIC_MMU2          ; what lib_call last put at 0x4000
 task_on:        db      0                   ; a task made and not ended
 task_cancel:    db      0                   ; the launcher wants it to end
 task_sp:        dw      0                   ; its stack, while the launcher runs
-task_mmu3:      db      $ff                 ; its 0x6000 then
+task_mmu3:      db      $ff                 ; its 0x6000 then,
+task_mmu2:      db      BASIC_MMU2          ; and its 0x4000
 main_sp:        dw      0                   ; the launcher's stack, while the task runs
 pl_at:          ds      4
 
