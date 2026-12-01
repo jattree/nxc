@@ -4,6 +4,10 @@
 ; Part of nxc.asm's launcher, in bank 0: the update's shared area, UPD (spec/UPDATE-PARTS.md). Never given to
 ; NextZXOS: a part copies a name to NAMEBUF, or data to its own page, before a call.
 
+MY_PAGES_MAX    equ 48
+
+my_pages:       ds      MY_PAGES_MAX        ; every page the launcher takes, to give back (here, as the update's add to
+                                            ; them: Layer 2 10, the picture, GAMES.TXT up to 8, the clips, the update 12)
 upd_pages:      ds      P_LAST + 1          ; each part's page once read (0: not yet)
 upd_dpages:     ds      DATA_PAGES          ; the data pages, mapped at 0x4000 by CHECK, PLAN and APPLY
 mmu2:           db      BASIC_MMU2          ; what lib_call last put at 0x4000

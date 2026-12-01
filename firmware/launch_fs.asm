@@ -66,6 +66,10 @@ ide_bank:
 
 ; A: a page NextZXOS gives, recorded to be given back. Carry if there is none. Keeps BC, DE, HL.
 page_take:
+        ld      a,(my_count)                ; (no more than the table holds)
+        cp      MY_PAGES_MAX
+        ccf
+        ret     c
         push    hl
         ld      hl,BANK_ALLOC
         call    ide_bank
