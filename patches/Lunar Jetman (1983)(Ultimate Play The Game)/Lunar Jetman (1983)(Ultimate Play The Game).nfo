@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Lunar Jetman
   Publisher   Ultimate, 1983
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -51,20 +51,25 @@
               was white round figures whose ink is not white), so no white
               ring shows on the black play area
               1.4: the loading picture shows while the patch applies
+              1.5: nothing shows in the black columns at the left and right
+              edges of the screen, as in the original: aliens, Jetman and the
+              rover no longer appear there (jattree/nxc#7)
 
   Note        The patch writes the whole alt ROM image (Sinclair's ROM plus
               its hooks), so the ROM's own interrupt code can never run the
               hooks. From 1.2 the figures and the rover share their sprite
               images, uploaded only when no pattern already holds them, and
               the hooks leave R as the original would, so the game's random
-              numbers are the original's. Known issues: about 0.4% slower than
-              the original (replay pace, the same game on both sides: +0.37%
-              to +0.57% over three recordings, up to +1.8% in the quietest
-              third of game updates); 1.0 was about 14% slower, the unreleased
-              1.1 about 4%. Missing: the cheats are unplayed by a person; not
-              reached in testing: the alien base, the missile's flight, the
-              rover carrying items and later levels; real Next hardware
-              untested.
+              numbers are the original's. From 1.5 the sprites are clipped to
+              the play area, columns 1 to 30: the original keeps columns 0 and
+              31 black on black, so nothing it draws there shows. Known
+              issues: about 0.4% slower than the original (replay pace, the
+              same game on both sides: +0.37% to +0.57% over three recordings,
+              up to +1.8% in the quietest third of game updates); 1.0 was
+              about 14% slower, the unreleased 1.1 about 4%. Missing: the
+              cheats are unplayed by a person; not reached in testing: the
+              alien base, the missile's flight, the rover carrying items and
+              later levels.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -82,45 +87,32 @@
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      1.4 played by the owner in OverSpec, 2026-11-21: approved; Tang
-              FPGA board: loads and plays; 1.2 played by the owner in JNext
-              1.1.104, 2026-11-07: approved; 1.1 never released; 1.0 played by
-              Jon Attree in JNext through the real loader, 2026-11-04
+  Tested      1.5, 2026-11-30: rebuilt and verified (below), OverSpec from
+              this menu; checked by the owner in OverSpec, 2026-12-01: good;
+              not yet played on a Next. 1.4 played by the owner in OverSpec,
+              2026-11-21: approved; Tang FPGA board: loads and plays; 1.2
+              played by the owner in JNext 1.1.104, 2026-11-07: approved; 1.1
+              never released; 1.0 played by Jon Attree in JNext through the
+              real loader, 2026-11-04
 
-  Replay      IDENTICAL on 3 recordings from the title, 22,090 frames, default
-              and Enhanced (1.2): at every hook call (155,561: h_new, h_tnew,
-              h_clr, h_eo, h_teo, h_cls, h_msg) original and patched code run
+  Replay      1.5 (2026-12-01): IDENTICAL on 3 recordings from the title,
+              22,090 frames, default and Enhanced, with every sprite pixel one
+              the original shows: none in its black-on-black columns 0 and 31
+              (one screen set-up shows them for one frame in the original,
+              counted), the sprite clip window modelled from the set-up; 25 of
+              25 negatives detected (new: a clip window at the whole display).
+              Earlier (1.2): at every hook call original and patched code run
               from the same state to the same point, registers with R and 48K
-              memory compared (dead stack aside), slots 4 and 5 restored, the
-              patched ROM modelled as the Next fills it (NextZXOS's ROM3
-              first, then the build's writes); at all 21,398 IM 1 interrupts
-              the alt ROM image's handler run against the original's, no hook
-              code reached; at every interrupt outside the plot code each
-              object's sprite ink equals the pixels its own XOR stores put on
-              the original screen (35,595 object checks), palette offset equal
-              to the object's colour at every draw, sprite attributes modelled
-              through NEXTREG and port 0x57, patterns through 0x303B / 0x5B;
-              the shared pattern pool checked full and churning (2,500 random
-              calls over all 222 figure graphics and the rover frames, some
-              hidden and shown again: every shown sprite shows its graphic's
-              tiles); 15 of 15 negatives detected on the default and 8 of 8 on
-              Enhanced (new: tile ids moved, a pattern reused while shown, R
-              one off, a live instruction NOPed); every 32nd screen read
-              checked from the read to the line routine's end against the
-              original, registers with R and memory outside the bitmap equal;
-              Enhanced tiles checked against their default tiles; the shipped
-              build starts at the file's own decrypter, proven in the
-              simulator to reach the verified start state apart from 16 bytes
-              of ROM keyboard and frame variables and dead stack
+              memory compared; at every IM 1 the alt ROM image's handler run
+              against the original's; each object's sprite ink equal to the
+              pixels its own XOR stores put on the original screen; the shared
+              pattern pool checked full and churning
 
-  Emulator    JNext 1.1.104 headless through the real loader on a private copy
-              of the NextZXOS v2.09 card (1.2, 2026-11-08): menu v1.2, loading
-              screen, game selection, play with Jetman, aliens, items and the
-              rover as sprites, game over and the Hall of Fame, default and
-              Enhanced; /tmp/NEXCLASH.NEX equal to the bare build each time.
-              Earlier (1.0, 2026-11-04): the alt ROM image dumped in JNext
-              equals the modelled Sinclair-plus-hooks image; walking pace
-              equal to the plain build
+  Emulator    OverSpec headless from this menu (1.5, 2026-12-01): one minute
+              of flying with the same keys for 1.4 and 1.5: 1.4 shows sprite
+              pixels in the screen's outer columns in 12 of 119 pictures, 1.5
+              in none. Earlier: JNext 1.1.104 headless through the real loader
+              (1.2, 2026-11-08), default and Enhanced
 
   Coverage    random play with infinite lives on 3 recordings: walking,
               flying, firing, aliens of the first levels, bombs, the rover
@@ -134,7 +126,10 @@
               whole alt ROM image from 2026-11-04: the previous build differs
               only in the alt ROM fill (stub) and the image's low half
 
-  Hardware    none
+  Hardware    ZX Spectrum Next: 1.4 played by a player (jattree/nxc#7) and on
+              the owner's KS3: objects showed in the black columns at the
+              screen's left and right edges, where the original shows nothing;
+              1.5 not yet on a Next
 
   Nothing here claims a result on real hardware unless the line above says so.
 
