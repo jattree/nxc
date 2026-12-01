@@ -2047,15 +2047,20 @@ def apply_enter(f, game, chosen=None, colours=None, language=None, toggles=(), r
     return apply_packed(f, game, chosen, colours, language, toggles, ram_top) or \
         apply(f, game=game, colours=colours, chosen=chosen, language=language, toggles=toggles, ram_top=ram_top)
 
-def pak_chunks(f, st, info, header, m0, ram_top, chosen):
+def pak_trainer_banks(f, ram_top):
+    """The banks any trainer the menu offers changes, chosen or not: a packed .nex writes them whole, so that a build kept
+    by the dot command's cache can take any of them later."""
+    shown = sum(1 for line in menu_lines(f, NEXT_2MB if ram_top is None else ram_top) if line[0] == 0)
+    return {b for b, _, _ in chosen_pokes(f, list(range(1, shown + 1)))}
+
+def pak_chunks(f, st, info, header, m0, ram_top, pokes):
     """({bank: its chunk's stream} for each BNK1 bank the stub can apply a chosen set's chunk to, the two banks its pages
-    for a chunk are in): one chunk on the bank, of a set that is not a SET3 and has a PKS1 entry for it, no trainer's POKE
-    there, and two banks from 8 up that the build does not list, besides M0, on this Next."""
+    for a chunk are in): one chunk on the bank, of a set that is not a SET3 and has a PKS1 entry for it, not a bank a
+    trainer changes (pokes), and two banks from 8 up that the build does not list, besides M0, on this Next."""
     pks = pks_of(f, st, {e['stream'] for e in info['sets']})
     count = {}
     for e in info['sets']:
         for b in e['streams']: count[b] = count.get(b, 0) + 1
-    pokes = {b for b, _, _ in chosen_pokes(f, chosen)}
     out = {b: s for e in info['sets'] if not e.get('big') for b, s in e['streams'].items()
            if count[b] == 1 and b in pks.get(e['stream'], {}) and b not in pokes and b in info['streams']}
     top = NEXT_2MB if ram_top is None else ram_top
@@ -2064,9 +2069,10 @@ def pak_chunks(f, st, info, header, m0, ram_top, chosen):
 
 def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), ram_top=None, bare=None):
     """The packed .nex (spec, "A packed .nex") for these choices, or None when the build is not packed and the bare .nex
-    is the one. The bare .nex with each BNK1 bank no trainer changes left out, and no chosen set either unless it is
-    one the stub applies (pak_chunks), its stream lying instead, decrypted, in a bank above it or in M0 (option_top + 1),
-    followed by its chunk's stream, whose stub decodes them before it starts the build."""
+    is the one. The bare .nex with each BNK1 bank no trainer the menu offers changes (pak_trainer_banks) left out, and no
+    chosen set either unless it is one the stub applies (pak_chunks), its stream lying instead, decrypted, in a bank
+    above it or in M0 (option_top + 1), followed by its chunk's stream, whose stub decodes them before it starts the
+    build."""
     info = {}
     full = apply(f, game=game, colours=colours, chosen=chosen, language=language, toggles=toggles, ram_top=ram_top, info=info)
     if bare is not None and bare != full: raise Wrong('not the bare .nex for these choices')
@@ -2075,8 +2081,9 @@ def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), 
     m0 = info['top'] + 1
     if pak_refusal(header, m0, sp, pc) or (ram_top is not None and m0 > ram_top): return None
     streams = info['streams']
-    chunks, scratch = pak_chunks(f, info['opened'][0], info, header, m0, ram_top, chosen)
-    packable = sorted(b for b in streams if (b not in info['touched'] or b in chunks) and b != header[139])   # the entry bank whole
+    pokes = pak_trainer_banks(f, ram_top)
+    chunks, scratch = pak_chunks(f, info['opened'][0], info, header, m0, ram_top, pokes)
+    packable = sorted(b for b in streams if (b not in info['touched'] or b in chunks) and b not in pokes and b != header[139])   # the entry bank whole
     lo = ((sp - STUB_SHADOW) & 0xFFFF) - 0xC000; shadow = lo >= 0
     hi = lo + STUB_SHADOW
     tail_end = BANK - PAK_TAIL

@@ -992,8 +992,9 @@ The fixed footer changes no patch and no description: it is in `firmware/menu.as
 ## A packed .nex
 
 What the dot command writes on ENTER, with the clash fix on, when it can: the bare `.nex`, with each `BNK1` bank that no
-chosen trainer changes, and that is not the entry bank, left out of the file, unless a chosen set, toggle or language
-changes it in a way the stub cannot apply (below). Its stream, as the `BNK1` block holds it decrypted, lies instead in a
+trainer the menu offers changes, chosen or not (so that a build kept by a cache can take any of them later), and that is
+not the entry bank, left out of the file, unless a chosen set, toggle or language changes it in a way the stub cannot
+apply (below). Its stream, as the `BNK1` block holds it decrypted, lies instead in a
 bank above it that the file keeps, or in M0, the bank after the most the game needs (`OPT1`'s byte 2, or a chosen
 `SET3`'s), followed by its chunk's stream when a chosen set changes it; M0's stub, `firmware/pakstub.bin` (from
 `firmware/pakstub.asm`), decodes each into its bank, lowest first, fills the rest with zeros, decodes the chunk, if

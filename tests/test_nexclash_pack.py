@@ -300,5 +300,61 @@ class Packed(unittest.TestCase):
                     self.assertEqual(a, b)
 
 
+@T.needs_tools
+@unittest.skipUnless(T.ZX0_TOOL.exists(), "the zx0 compressor is missing: set NXC_ZX0_DIR")
+class PackedCache(unittest.TestCase):
+    """The build cache keeps a packed .nex: its .KEY holds the file's own length and CRC, as written, and any trainer goes
+    in at a later start, as every bank a trainer changes is written whole."""
+    CACHE = "$/nxc/_cache/"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.binary, cls.symbols = H.assemble()
+        patch, cls.game = made_up()
+        cls.pak = nxc.with_pak(patch, cls.game)
+
+    def start(self, card, keys="", built=None):
+        m = H.Machine(self.binary, self.symbols, card, keys=list(keys) + ["enter"], total_pages=224,
+                      system_dirs=("/tmp", "/nxc"))
+        failed, message = m.run('"patch.nxc"')
+        self.assertFalse(failed, message)
+        self.assertEqual(m.clean(), [])
+        if built is not None:
+            self.assertEqual(NEX in m.created, built, "built" if built else "not built")
+        after = {k: bytes(v) for k, v in m.files.items()}
+        after.update({k: bytes(v) for k, v in m.written.items()})
+        return m, after
+
+    def want(self, keys):
+        return nxc.apply_packed(self.pak, self.game, **Packed.choices(None, keys))
+
+    def test_a_packed_build_is_kept(self) -> None:
+        card = {"patch.nxc": self.pak, "game.z80": self.game}
+        m1, card = self.start(card, built=True)
+        self.assertEqual(card[NEX], self.want(""))
+        self.assertLess(len(card[NEX]), len(nxc.apply(self.pak, game=self.game)))
+        for keys in ("", "1", "", "1"):                         # the trainer on bank 30, written whole, put in and out
+            with self.subTest(keys=keys):
+                m2, card = self.start(card, keys, built=False)
+                self.assertEqual(card[NEX], self.want(keys))
+                self.assertLess(m2.ticks, m1.ticks)
+        for keys, built in (("3", True), ("3", False), ("31", False), ("", True)):   # Red: its chunks the stub's
+            with self.subTest(keys=keys):
+                _, card = self.start(card, keys, built=built)
+                self.assertEqual(card[NEX], self.want(keys))
+
+    def test_a_damaged_packed_build_is_not_used(self) -> None:
+        card = {"patch.nxc": self.pak, "game.z80": self.game}
+        _, card = self.start(card, built=True)
+        head = card[NEX][:512]
+        listed = [b for b in range(112) if head[18 + b]]
+        for at in (100, 512 + 16384 * (len(listed) - 2) + 9000, len(card[NEX]) - 1):   # the header, a region, M0
+            with self.subTest(at=at):
+                bad = dict(card)
+                b = bytearray(bad[NEX]); b[at] ^= 1; bad[NEX] = bytes(b)
+                _, after = self.start(bad, "1", built=True)
+                self.assertEqual(after[NEX], self.want("1"))
+
+
 if __name__ == "__main__":
     unittest.main()
