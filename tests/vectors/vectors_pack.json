@@ -27,8 +27,8 @@
    },
    "packed": {
     "length": 262656,
-    "crc32": "f9813ad9",
-    "md5": "1ea53aa9bb789cdad7e8633a77a40cc9"
+    "crc32": "271237f4",
+    "md5": "5bb0cd8a3ab7f467c7f6e8d70f9af209"
    }
   },
   "Red": {
@@ -38,9 +38,9 @@
     "md5": "0b4b8996212a8b261a4c9888df5bf028"
    },
    "packed": {
-    "length": 279040,
-    "crc32": "f3bbd2cf",
-    "md5": "f94720252f22a46b5a49da9d6cd7b916"
+    "length": 262656,
+    "crc32": "6a993a1e",
+    "md5": "08652fc25719e0c6cdf71fdc6fe0fbee"
    }
   },
   "Smooth": {
@@ -51,8 +51,8 @@
    },
    "packed": {
     "length": 262656,
-    "crc32": "d72d6be3",
-    "md5": "67f26fde3879bb0a323cc813e90d4836"
+    "crc32": "738a91bd",
+    "md5": "1b749f9914831ae3e7764a7fa5971bf1"
    }
   },
   "Red and Smooth": {
@@ -62,9 +62,9 @@
     "md5": "c2b8d5c35a09e16192fe8d73d601f35d"
    },
    "packed": {
-    "length": 279040,
-    "crc32": "87601580",
-    "md5": "3bb8ec264aab5178d3cf5b687253d4d8"
+    "length": 262656,
+    "crc32": "f525a22b",
+    "md5": "8e18d2c40fed270258206e8ca9969974"
    }
   },
   "Lives": {
@@ -75,8 +75,8 @@
    },
    "packed": {
     "length": 262656,
-    "crc32": "8a20a272",
-    "md5": "cd4ea1fb310f2718058470d31f9e0ebd"
+    "crc32": "54b3af5f",
+    "md5": "f2ae041d7e902200ea0bdbf339977609"
    }
   },
   "Red and Lives": {
@@ -86,9 +86,9 @@
     "md5": "977867e8e57b440e40345ba3bbce6e1c"
    },
    "packed": {
-    "length": 279040,
-    "crc32": "410e987f",
-    "md5": "3a212a892bec7caf40e6b3cf7ad20d2d"
+    "length": 262656,
+    "crc32": "1938a2b5",
+    "md5": "5600b80e3e8414e6fed672b30cda5df0"
    }
   }
  },
@@ -100,79 +100,79 @@
  },
  "m0_in_a_bank_not_listed": {
   "file": "vector_pack_m0.nxc",
-  "patch_md5": "bbba3e6edaa880ee76784b702aecaef8",
+  "patch_md5": "faa86666eb8c894ada64e1fbbf26c414",
   "ram_top": 39,
   "expected": {
    "nothing": {
     "bare": {
-     "length": 606720,
-     "crc32": "71f764fb",
-     "md5": "35b25109928451c1ca5bc1c43296e51c"
+     "length": 590336,
+     "crc32": "9edd7adc",
+     "md5": "8ad67c758197ab4d2e48b4f957c6b71e"
     },
     "packed": {
      "length": 262656,
-     "crc32": "c404d597",
-     "md5": "a78c1fd7f36ca4211cbea96d164428d5"
+     "crc32": "794bed3f",
+     "md5": "f087e5458b992113553350e208cf8145"
     }
    },
    "Red": {
     "bare": {
-     "length": 606720,
-     "crc32": "27fe036a",
-     "md5": "ee0d9ce3b2632b17fe6cfd7e90fa103f"
+     "length": 590336,
+     "crc32": "2dad7103",
+     "md5": "ad0ea73edfacf8bcbd09f19bd270808a"
     },
     "packed": {
      "length": 262656,
-     "crc32": "59efa9eb",
-     "md5": "1d42e61d5a172b1740004e551356bd89"
+     "crc32": "ad5b25e1",
+     "md5": "61a0201b32d42127506ede03379737d5"
     }
    },
    "Smooth": {
     "bare": {
-     "length": 606720,
-     "crc32": "59348170",
-     "md5": "93a793611385ccf786ee05d60de0d941"
+     "length": 590336,
+     "crc32": "70429b01",
+     "md5": "214b542062ebcd784f9e9c5767957aba"
     },
     "packed": {
      "length": 262656,
-     "crc32": "0bbf372f",
-     "md5": "119454fa4dc53c2270232529e580874a"
+     "crc32": "c8f6ee33",
+     "md5": "5ed409f38a910ec6370d70d3e35b3b7e"
     }
    },
    "Red and Smooth": {
     "bare": {
-     "length": 606720,
-     "crc32": "0f3de6e1",
-     "md5": "021c4b1ae10f85b41b5c9787bc998f50"
+     "length": 590336,
+     "crc32": "c33290de",
+     "md5": "d9f1f71bf8ac1df008181a2fdb7089ca"
     },
     "packed": {
      "length": 262656,
-     "crc32": "0f573b18",
-     "md5": "4a87f3b21fac651424eb4a28a87e420f"
+     "crc32": "9a94ae8e",
+     "md5": "14b2647a5d1faf09e0707d82a71935f4"
     }
    },
    "Lives": {
     "bare": {
-     "length": 606720,
-     "crc32": "c5770e08",
-     "md5": "b1fa0698138bee64f59cf65cb1e4947f"
+     "length": 590336,
+     "crc32": "2a5d102f",
+     "md5": "ce389e045ff8f801addf83c774d870b8"
     },
     "packed": {
      "length": 262656,
-     "crc32": "8f50d2db",
-     "md5": "69491fa236be30f1ec71b716d8ec89c0"
+     "crc32": "b0ee119a",
+     "md5": "4866d4e651335325bf5cfdb6c25a6849"
     }
    },
    "Red and Lives": {
     "bare": {
-     "length": 606720,
-     "crc32": "937e6999",
-     "md5": "82a796e4dcdd3c8e7311b609e0feb16f"
+     "length": 590336,
+     "crc32": "992d1bf0",
+     "md5": "9ee71c3b7447052c13292f4c2a4c9783"
     },
     "packed": {
      "length": 262656,
-     "crc32": "12bbaea7",
-     "md5": "9ad06c6de58ebbbe75069fd95604758b"
+     "crc32": "64fed944",
+     "md5": "598c7e5c832a9d09753fb49a6cbead13"
     }
    }
   }

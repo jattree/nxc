@@ -603,6 +603,19 @@ of the top in the runs measured; on the Z80 harness 30, with several dumps and w
 A loading screen needs no more: it goes through the 16K for a bank, a piece at a time. The largest, 92,928 bytes of noise with
 every type at once, takes 1.8 s from the screen's start to the end on a 98K build, at 28 MHz with no file I/O.
 
+## Walks over the patch's blocks, noted once
+
+Each step of a walk over the patch's blocks (`walk_next`) is a seek and an 8-byte read, about 6 ms in JNext, and the
+checks before a build walked the whole file four or five times (R-Type's 117 blocks: about 2.5 s). Since 26.12.04, when
+the packed part is in its page, the cache's part sets `walk_tag` to $FF, and the next walk, the bank index's
+(`load_bank_index`), goes through the packed part (`pk_walk`), which reads the file as before and notes each `SCR1`,
+`PAK1` and `PKS1` block's place and length (48 at most, in its page; more and nothing is noted). The screen's check
+(`check_screen`), its writing (`write_screen`) and the packed part's `PAK1` and `PKS1` walks then go through the notes
+(`pk_wscr`, `pk_wbeg`): one seek to each block they want, and none for the rest. Without the packed part's page, every
+walk reads the file as before. It cost 13 bytes in the resident part and 7 each in the overlay and the big part (two
+small rewrites there paid some back), and 33 in the cache's part. Tested on the Z80 harness: the same files, and far
+fewer seeks (`test_nexclash_pack.py`'s `test_the_first_walk_noted`, against a loader that does not note them).
+
 ## The launcher's rescue, and a patch for a newer loader
 
 Since 26.12.04, as the menu starts, if `c:/dot/NXC` is not there and `c:/dot/NXC.NEW` is, as a power cut between NXC
@@ -648,8 +661,7 @@ cached `.nex` is used only if its `.KEY` is whole (its own CRC-32), of this key,
 read through during the menu with this `.KEY`, its CRC the `.KEY`'s, or for a packed one not known yet, which the
 menu's CRC then becomes, the `.KEY` written again (so a packed build is checked from its second start on); otherwise it
 is read through now (8K at a time into the second work page, `c_verify`): a bare one checked, a packed one whose CRC is
-still not known given the CRC found, the `.KEY` written again, as reading it costs less than building it again (R-Type's
-958K). With the file not read at ENTER, the bytes at the trainers' POKEs are read one by
+still not known given the CRC found, the `.KEY` written again, as reading it costs less than building it again. With the file not read at ENTER, the bytes at the trainers' POKEs are read one by
 one (`c_cnotes`). A packed one's own header is read first, for where the POKEs go (and the build's put back should the
 entry not stand). Anything else, a `.nex` cut short,
 a byte changed, a `.KEY` or `INDEX.DAT` damaged or gone, and the entry is dropped and the game built again. SPACE's
@@ -680,8 +692,8 @@ two patches taking turns at `/tmp`; the cap; SPACE; a card without `/nxc`.
 
 Since 26.12.03, ENTER with the clash fix on writes the packed `.nex` when the build can be packed (spec, "A packed
 `.nex`"; `tools/nxc.py PATCH GAME --bare --packed` writes the same): each `BNK1` bank that no trainer the menu offers
-changes, chosen or not, and that is not the entry bank, is left out of the file, and its stream, decrypted, lies in a bank above it or in M0, the bank
-after the most the game needs, whose stub (`pakstub.asm`, 676 bytes) decodes them at 28 MHz as the game starts and then
+changes, chosen or not, and that is not the entry bank, is left out of the file, and its stream, decrypted, lies in a bank above it, in a spare bank the
+build does not list (since 26.12.04), or in M0, the bank after the most the game needs, whose stub (`pakstub.asm`, 676 bytes) decodes them at 28 MHz as the game starts and then
 starts it as `.nexload` would. A bank a chosen set, language or toggle changes is left out too when its chunk is the only
 one there, of a set that is not the `SET3`, and the patch's `PKS1` for that set gives it: the chunk's stream, decrypted,
 follows the bank's, and the stub decodes it into the two lowest banks from 8 up the build does not list (besides M0) and
@@ -692,6 +704,12 @@ for 16K, `pk_cols`), XOR its chunk's term from `PKS1`, or, without `PAK1`, by de
 bank's stream written has its CRC-32 checked, and each chunk's always. `tools/nxc.py pak PATCH GAME -o OUT` adds `PAK1`
 and the `PKS1` blocks to a patch; every build is the same, and run again on a patch that has them, it writes the same
 bytes (all 145 published patches, 2026-11-30).
+
+Since 26.12.04 a stream goes in the first region opened with room for it (`pk_open`), and the build's spare banks, from 8
+below its highest that it does not list but M0 and the two lowest others, are regions before the banks of P
+(`pk_spare`); a spare bank with streams is written in its own place (`pk_m0turn`). R-Type had 21 banks written whole,
+each decoded by the command (3.3 s of its 13.5 s on the harness, the decode and their CRC): now none, and its packed
+`.nex` is 843K, not 958K. Hysteria's is 319K, not 335K.
 
 The packed part (`pak_start`, 3,014 bytes, 7,646 of its page with its tables) is read at ENTER by the cache's part into
 an 8K page `work_begin` takes beyond the build's own when there is one, and runs from it at 0x6000 (`pak_call`), as the

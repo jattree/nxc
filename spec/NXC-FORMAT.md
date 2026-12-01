@@ -1026,18 +1026,25 @@ on this Next, that the build does not list, besides M0: the lowest two, S1 and S
 other bank a chosen set changes is written whole, as before.
 
 **Where the streams go.** The banks that can be packed, P, are taken from the top down. Each stream is placed whole,
-right-aligned in what is left of the current region, which must be above its own bank: first M0's second page (to
-0x2000 in it, or to where the shadow below starts if that lies there), then each bank of P from the top, 16K each; when
-it does not fit, the region moves down to the next bank of P not written whole, and when that would be the stream's own
-bank, that bank is written whole instead, and the room is left as it was for the streams below it. A bank of P that holds a stream is kept in the file, holding
-the streams it was given at their offsets and zeros elsewhere; it is decoded in its turn, after every stream in it has
-been, as those are all of banks below it. Every other bank of P is left out. When no bank is left out, the bare `.nex` is
-written. So the stub never writes over a stream it has still to read, and the file is still written in `.nex` order.
+right-aligned in what is left of the first region opened that has the room for it. Regions are opened in this order,
+each only when no region opened has the room: M0's second page (to 0x2000 in it, or to where the shadow below starts if
+that lies there), opened first; then the spare banks, highest first, 16K each; then each bank of P from the top, 16K
+each, which must be above the stream's own bank: when the next would be that bank or one below it, that bank is written
+whole instead, and that region is not opened. The spare banks are those from 8 below the highest bank the build lists
+that it does not list, but M0 and the two lowest others (where S1 and S2 are when the stub applies a chunk); no stream is
+decoded into them, so any bank's stream may be in one. A bank of P that holds a stream is kept in the file, holding the
+streams it was given at their offsets and zeros elsewhere; it is decoded in its turn, after every stream in it has been,
+as those are all of banks below it. A spare bank that holds a stream is listed and kept in the file the same way, and
+never decoded into. Every other bank of P is left out. When no bank is left out, or no more than spare banks are kept,
+the bare `.nex` is written. So the stub never writes over a stream it has still to read, and the file is still written
+in `.nex` order. (Until 26.12.04 there were no spare banks, and a stream went only in the last region opened: R-Type's
+packed `.nex` was 958K with 21 banks written whole, and is 843K with none.)
 
-**The file.** The bare `.nex`'s header, but: each bank left out not listed, M0 listed, byte 9 their count, the entry bank
+**The file.** The bare `.nex`'s header, but: each bank left out not listed, M0 and the spare banks kept listed, byte 9
+their count, the entry bank
 (byte 139) M0, byte 8 set if M0, or S2 when the stub applies a chunk, is above 47. The start address is the build's own: M0 has a `JP 0xC000` there, so
 that `.nexload` leaves below the stack what it would for the bare `.nex`. Then the screen, and the banks in `.nex`
-order: the build's own, the regions as above, and M0 in its own place (last when it is the bank after the most the game
+order: the build's own, the regions as above (a spare bank in its own place), and M0 in its own place (last when it is the bank after the most the game
 needs): the stub, its parameters (its last 10 bytes: M0's first 8K
 page, the build's start address and stack pointer, its entry bank's first 8K page, 1 if the shadow is used, and the
 three pages a chunk is decoded to, or zeros when it applies none), the list, a count then for each bank of P that is

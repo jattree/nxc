@@ -39,9 +39,10 @@ def main() -> None:
         bare = nxc.apply(patch, game=game, **kw)
         packed = nxc.apply_packed(patch, game, **kw)
         expected[name] = dict(bare=digest(bare), packed=digest(packed))
-    # The same game and options with banks 14, 15 and 21 left out of the build, on a Next whose highest bank is 39, the
-    # build's last: M0 in bank 14, the lowest the build does not list, and a chunk's banks 15 and 21.
-    holes, _ = P.made_up(nonce=NONCE, master=MASTER, extra=[b for b in range(8, 40) if b not in (14, 15, 21)])
+    # The same game and options with banks 14, 15, 21 and 27 left out of the build, on a Next whose highest bank is 39,
+    # the build's last: M0 in bank 14, the lowest the build does not list, a chunk's banks 15 and 21, and streams kept in
+    # bank 27, a spare bank.
+    holes, _ = P.made_up(nonce=NONCE, master=MASTER, extra=[b for b in range(8, 40) if b not in (14, 15, 21, 27)])
     holes = nxc.with_pak(holes, game)
     (HERE / "vector_pack_m0.nxc").write_bytes(holes)
     m0 = {"patch_md5": hashlib.md5(holes).hexdigest(), "ram_top": 39, "expected": {}}

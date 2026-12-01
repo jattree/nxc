@@ -6,6 +6,27 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.04: spare banks keep streams, and a stream goes in the first region with room
+
+- **What:** two changes to where a packed `.nex` puts the streams.
+  - **Spare banks.** The packed `.nex` may now keep streams in the build's spare banks. These are the banks from 8,
+    below the highest bank the build lists, that the build does not list. M0 is excluded, and so are the two lowest
+    others, where a chunk's pages may go. Spare banks are opened as regions after M0's second page and before the banks
+    of P, highest first. A stream of any bank may go in a spare bank, because no stream is decoded into one. A spare
+    bank that holds streams is listed and written in its own place in `.nex` order.
+  - **First region with room.** A stream now goes in the first region opened that has room for it, not only in the last
+    one opened. A new region is opened only when none has room. A bank of P is still written whole when the next region
+    would be that bank or one below it.
+  - **Packing refused.** A build that keeps as many spare banks as it leaves banks out is not packed.
+  - **Effect:** R-Type's packed `.nex` goes from 958K, with 21 banks written whole and decoded by the dot command, to
+    843K with none written whole. Hysteria's goes from 335K to 319K. Spec: "A packed .nex".
+- **Reader needs:** no `OPT1` level and no flag. Patches are unchanged. A reader that writes packed `.nex` files lays
+  them out this way to write the same bytes. A file laid out the old way is still a valid packed `.nex`, and the stub
+  reads either.
+- **Stubs:** none changed. A list entry's page can already name any bank.
+- **Vectors:** `vectors_pack.json`. Every packed digest changed. `m0_in_a_bank_not_listed`, with `vector_pack_m0.nxc`,
+  now also leaves bank 27 out of the build, so streams are kept in it as a spare bank.
+
 ## 26.12.04: M0 in a bank the build does not list
 
 - **What:** M0, the packed `.nex`'s stub bank, is the bank after the most the game needs when the Next has that bank. When
@@ -16,7 +37,8 @@ own made-up games, so a reader can be checked without anyone's game files; `test
 - **Reader needs:** no `OPT1` level and no flag. A reader that writes packed `.nex` files picks M0 this way.
 - **Stubs:** none changed. `pakstub.bin` already ran from any bank.
 - **Vectors:** `vectors_pack.json`, `m0_in_a_bank_not_listed`, with `vector_pack_m0.nxc` (the same made-up game, with
-  banks 14, 15 and 21 not in the build, on a Next whose highest bank is 39, so M0 is bank 14).
+  banks 14, 15 and 21 not in the build, and since the entry above, 27, on a Next whose highest bank is 39, so M0 is bank
+  14).
 
 ## 26.12.03: the colours line that starts ON (`INF1` `colours_on`)
 
