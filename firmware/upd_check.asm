@@ -164,14 +164,10 @@ net_call:                                   ; HL: an entry of NET's (C, DE, BC a
 ; committed (PLAN.NEW renamed PLAN.TXT), APPLY takes it, STATE.TXT's ready cleared and its seen kept.
 upd_main:
         call    record_read
-        ld      hl,s_loader_card            ; the loader there (or its old name): else INSTALL.NEX
-        call    file_is
-        jr      z,.loader
-        ld      hl,s_loader_old
-        call    file_is
+        ld      hl,s_loader_card            ; the loader there as .nxcload: else INSTALL.NEX (a card with only the
+        call    file_is                     ; old dot/NEXCLASH has a browser.cfg line that calls it)
         ld      a,E_NO_LOADER
         jp      nz,ck_fail
-.loader:
         ld      c,1
         ld      hl,net_open
         call    net_call
@@ -393,14 +389,14 @@ obj_line:
         pop     af
 .got:   or      a
         jp      nz,ck_fail
-        ld      de,NAMEW2                   ; NAME.PRT renamed NAME.OBJ
+        ld      de,NAMEW2                   ; NAME.PRT (kept in NAMEW2) renamed NAME.OBJ (NAMEW3 made so again)
         ld      hl,NAMEW3
         call    copyz
         ld      de,(ow_ext)
         ld      hl,s_obj
         call    copyz
-        ld      hl,NAMEW3
-        ld      de,NAMEW2
+        ld      hl,NAMEW2
+        ld      de,NAMEW3
         call    rename
         ld      a,E_CARD
         jp      c,ck_fail
@@ -2450,7 +2446,6 @@ s_obj_url:      db      "/nxc/o/", 0
 s_obj:          db      ".OBJ", 0
 s_prt:          db      ".PRT", 0
 s_loader_card:  db      "c:/dot/NXCLOAD", 0
-s_loader_old:   db      "c:/dot/NEXCLASH", 0
 s_128k:         dd      128 * 1024
 s_u1:           db      "c:/nxcupd/U1.TXT", 0
 s_u1_stem:      db      "c:/nxcupd/U1", 0
