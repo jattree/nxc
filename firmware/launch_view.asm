@@ -50,6 +50,8 @@ KEYS2_Y         equ 233
 DATE_RIGHT      equ 310
 INFO_TOP        equ 62
 INFO_KEYS_Y     equ 229
+FOOT_TOP        equ KEYS1_Y - 1             ; the footer's lines, with the row a pad button's cap has over them
+FOOT_H          equ KEYS2_Y + 9 - FOOT_TOP
 SCAN_Y          equ 150                     ; "Looking at the games...", under the ident
 ELLIPSIS        equ 127
 
@@ -99,14 +101,20 @@ footer: push    de
         ld      a,KEYS2_Y
         jp      draw_marked
 
-; The list's footer: its first line names the view 0 goes to next.
+; The list's footer, for the keyboard or the pad, whichever was used last: the keyboard's first line names the view 0
+; goes to next. None while the actions box is up (its own).
 list_footer:
-        ld      hl,0                        ; (both lines cleared: the first's length changes)
-        ld      a,KEYS1_Y
-        ld      bc,320
-        ld      de,(KEYS2_Y + 8 - KEYS1_Y) << 8 | L_BLACK
-        call    rect
-        ld      de,SBUF
+        ld      a,(box_on)
+        or      a
+        ret     nz
+        call    foot_clear                  ; (both lines cleared: the first's length changes)
+        ld      a,(dev_pad)
+        or      a
+        jr      z,.keys
+        ld      hl,t_pkeys1
+        ld      de,t_pkeys2
+        jr      footer
+.keys:  ld      de,SBUF
         ld      hl,t_keys1
         call    copy_text
         ld      a,(all_mode)
@@ -131,6 +139,31 @@ list_footer:
         ld      hl,SBUF
         ld      de,t_keys2
         jr      footer
+
+foot_clear:
+        ld      hl,0
+        ld      a,FOOT_TOP
+        ld      bc,320
+        ld      de,FOOT_H << 8 | L_BLACK
+        jp      rect
+
+; The other of keyboard and pad used, in the list (key_get): its footer, or the update's banner, and an empty view's
+; hint, drawn for it.
+hints_new:
+        xor     a
+        ld      (dev_new),a
+        ld      a,(box_on)
+        or      a
+        ret     nz
+        ld      a,(upd_banner_on)
+        or      a
+        jr      z,.foot
+        call    upd_draw_banner
+        jr      .empty
+.foot:  call    list_footer
+.empty: call    view_empty
+        ret     nz
+        jp      draw_list
 
 ; The count, big, and what it counts under it: the ready view's "of N ready", the others' the games they list.
 draw_count:
@@ -333,7 +366,11 @@ draw_row:
         ld      e,a
         ld      d,0
         ld      hl,t_empty
-        add     hl,de
+        ld      a,(dev_pad)                 ; the pad's second lines say where in the actions box
+        or      a
+        jr      z,.lines
+        ld      hl,t_pempty
+.lines: add     hl,de
         ld      a,(hl)
         inc     hl
         ld      h,(hl)
@@ -537,6 +574,30 @@ view_first:
         ld      (top),hl
         ret
 
+; The cursor on the game played last (recently played's first) if the view has it, at the top of its page.
+view_last:
+        ld      hl,DET_LAST
+        call    det_call
+        ld      hl,0
+.find:  push    hl
+        ld      de,(view_n)
+        or      a
+        sbc     hl,de
+        pop     hl
+        ret     nc
+        push    hl
+        call    view_game
+        ld      de,(last_game)
+        or      a
+        sbc     hl,de
+        pop     hl
+        jr      z,.at
+        inc     hl
+        jr      .find
+.at:    ld      (cursor),hl
+        ld      (top),hl
+        jp      fix_top
+
 ; HL: a place in the view. HL: its game.
 view_game:
         add     hl,hl
@@ -726,14 +787,21 @@ draw_panel:
         ld      hl,(view_n)
         ld      a,h
         or      l
-        jp      z,pic_blank
-        call    cur_game
+        jr      nz,.game
+        ld      a,(box_on)                  ; (the actions box over the picture: what is under it only)
+        or      a
+        ret     nz
+        jp      pic_blank
+.game:  call    cur_game
         ld      (pic_game),hl
         call    game_flags
         ld      (row_flags),a
         ld      hl,(pic_game)
         call    fetch_line
         call    targets_prepare
+        ld      a,(box_on)
+        or      a
+        jp      nz,draw_info
         ld      a,(row_flags)
         and     GF_READY
         jr      z,.missing
@@ -1208,7 +1276,7 @@ det_pages:
         ret
 det_vpage:      db      0
 
-; I, or the pad's C: the cursor's game's card.
+; I, or the pad's A (or the actions box's Info card): the cursor's game's card.
 card_show:
         call    view_empty
         ret     z
@@ -1222,7 +1290,7 @@ card_show:
         xor     a
         jr      page_show
 
-; C, or `.nxc info`: the credits.
+; C (or the actions box's Credits), or `.nxc info`: the credits.
 credits_show:
         call    det_pages
         ret     c
@@ -1231,8 +1299,8 @@ credits_show:
         ret     c
         ld      a,1
 ; A: 0 the card, 1 the credits: det_page's lines, a page of them; the card's scroll (6 7, the pad's up and down),
-; page (5 8, left and right) and go to the credits (C, the pad's C); any other key or button goes back, and any at all
-; from the credits.
+; page (5 8, left and right) and go to the credits (C, the pad's A); any other key or button goes back (BREAK, the
+; pad's FIRE or C), and any at all from the credits.
 page_show:
         ld      (pg_mode),a
         ld      hl,0
@@ -1251,7 +1319,7 @@ page_show:
         ld      bc,L_DIM
         call    draw_text_at
         ld      hl,t_press_any
-        ld      de,(320 - 24 * 8) / 2
+        ld      de,(320 - T_PRESS_ANY_W * 8) / 2
         ld      a,KEYS2_Y
         ld      bc,L_IVORY
         call    draw_text_at
@@ -1357,7 +1425,7 @@ page_show:
 .to:    ld      (pg_first),de
         jp      .lines
 
-; F, or the pad's A: the cursor's game a favourite, or not. In the favourites view it goes from it at once, the cursor
+; F, or the actions box's Fav: the cursor's game a favourite, or not. In the favourites view it goes from it at once, the cursor
 ; on the game after it there, or the last.
 fav_key:
         call    view_empty
@@ -1381,10 +1449,13 @@ fav_key:
         call    draw_list
         jp      draw_panel
 
-; 0, or the pad's START: the next view (ready, all, favourites, recent), kept in RECENT.TXT for the next time.
+; 0, or the actions box's View: the next view (ready, all, favourites, recent), kept in RECENT.TXT for the next
+; time; view_step, C 1 or -1: the next or the one before.
 view_next:
+        ld      c,1
+view_step:
         ld      a,(all_mode)
-        inc     a
+        add     a,c
         and     3
         ld      (all_mode),a
         call    view_keep
@@ -1410,11 +1481,8 @@ check_page:
         ld      a,CHECK_Y
         ld      bc,L_IVORY
         call    draw_text_at
-        ld      hl,t_break_stops
-        ld      de,(320 - 14 * 8) / 2
-        ld      a,INFO_KEYS_Y
-        ld      bc,L_DIM
-        call    draw_text_at
+        call    stops_hint
+        call    latch_start                 ; (BREAK, or the pad's FIRE or C, pressed from now stops it)
         ld      a,UJ_CHECK
         call    upd_run
         ld      hl,0                        ; its words gone
@@ -1422,22 +1490,36 @@ check_page:
         ld      bc,320
         ld      de,8 << 8 | L_BLACK
         call    rect
-        ld      hl,0
-        ld      a,INFO_KEYS_Y
-        ld      bc,320
-        ld      de,8 << 8 | L_BLACK
-        call    rect
+        call    stops_clear
         call    upd_banner_set
         call    upd_line                    ; its line, in SBUF; A its colour
         ld      c,a
         ld      a,CHECK_Y
         call    upd_draw
+        call    press_any
+        jp      key_wait
+
+; What stops the check or the update, under it.
+stops_hint:
+        ld      hl,t_break_stops
+        ld      de,(320 - T_STOPS_W * 8) / 2
+        ld      a,INFO_KEYS_Y
+        jp      draw_marked
+
+stops_clear:
+        ld      hl,0
+        ld      a,INFO_KEYS_Y - 1           ; (with its caps' row above it)
+        ld      bc,320
+        ld      de,9 << 8 | L_BLACK
+        jp      rect
+
+; Press any key or button to go back, under the page.
+press_any:
         ld      hl,t_press_any
-        ld      de,(320 - 24 * 8) / 2
+        ld      de,(320 - T_PRESS_ANY_W * 8) / 2
         ld      a,INFO_KEYS_Y
         ld      bc,L_IVORY
-        call    draw_text_at
-        jp      key_wait
+        jp      draw_text_at
 
 check_line:
         ld      de,CHECK_X

@@ -266,8 +266,7 @@ class AgainstSetupCard(unittest.TestCase):
         card = ih.Card(root, attrs)
         machine = ih.InstallMachine(nex or self.nex, self.symbols, card, keys=[job] + list(keys), **kw).run()
         self.assertEqual(machine.clean(), [])
-        self.assertTrue(machine.lines()[-1].startswith("Press any key to restart") or
-                        "Press any key to restart" in machine.text(), machine.text())
+        self.assertIn("Press any key or button to restart", flat(machine), machine.text())
         return machine
 
     def setup_card(self, root: Path, release: Path):
@@ -296,9 +295,9 @@ class AgainstSetupCard(unittest.TestCase):
 
     def remove(self, root: Path, machine=None) -> ih.InstallMachine:
         card = ih.Card(root)
-        out = ih.InstallMachine(self.nex, self.symbols, card, keys=["3", "n", "enter"]).run()
+        out = ih.InstallMachine(self.nex, self.symbols, card, keys=["3", "y", "n", "enter"]).run()
         self.assertEqual(out.clean(), [])
-        self.assertIn("Press any key to restart", out.text())
+        self.assertIn("Press any key or button to restart", flat(out))
         return out
 
     def compare(self, cfg: bytes) -> ih.InstallMachine:
@@ -485,7 +484,7 @@ class AgainstSetupCard(unittest.TestCase):
         self.assertTrue(all(len(line) <= 32 for line in machine.lines()))
         good = [attr for line, attr in machine.printed if line.endswith(" OK")]
         self.assertEqual(set(good), {self.symbols["ATTR_GOOD"]})
-        self.assertIn("Press any key to restart the", machine.screens[-1])
+        self.assertIn("Press any key or button to restart the", " ".join(machine.screens[-1].split()))
 
     def test_twice_is_the_same_as_once(self):
         root = self.card("a")
@@ -599,7 +598,7 @@ class AgainstSetupCard(unittest.TestCase):
                 self.assertIn("INSTALL.NEX is not whole: the files it carries are missing.", flat(machine))
                 self.assertIn("Stopped. Nothing was changed.", said)
                 self.assertNotIn("THIS CARD", said)
-                self.assertTrue(flat(machine).rstrip().endswith("Press any key to restart the Next."), flat(machine))
+                self.assertTrue(flat(machine).rstrip().endswith("Press any key or button to restart the Next."), flat(machine))
                 self.assertEqual(ih.Card(root).tree(), before)
                 self.assertEqual(wrote(machine), [])
 

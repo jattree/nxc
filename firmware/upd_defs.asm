@@ -17,9 +17,10 @@ P_CHECK         equ 6
 P_PLAN          equ 7
 P_PLAN2         equ 8
 P_APPLY         equ 9
-TXT_AT          equ 0                       ; the launcher's texts' addresses: part 10's second half (launch_txt.asm)
+TXT_AT          equ 0                       ; the launcher's texts' addresses: part 11's (launch_txt.asm)
 P_DET           equ 10                      ; the launcher's own: favourites, recent, the detail card (launch_det.asm)
-P_LAST          equ 10
+P_TXT           equ 11                      ; what the launcher says (launch_say.asm)
+P_LAST          equ 11
 DET_OPEN        equ $6000                   ; the detail part's entries (launch_det.asm)
 DET_VIEW        equ $6003
 DET_FAV         equ $6006
@@ -27,6 +28,7 @@ DET_PLAYED      equ $6009
 DET_SAVE        equ $600c
 DET_CARD        equ $600f
 DET_CREDITS     equ $6012
+DET_LAST        equ $6015
 PARTS_END       equ $2000 + $8000 + (P_LAST - 1) * $2000     ; the file's length
 
 ; NET's entries (slot A)

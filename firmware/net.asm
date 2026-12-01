@@ -765,7 +765,8 @@ wait_for:
         inc     c
         jr      .token
 
-; Once a frame: BREAK in the foreground stops (E_STOPPED), and the launcher is given its turn (task_yield; carry: it
+; Once a frame: BREAK in the foreground stops (E_STOPPED), as does the pad's FIRE or C pressed since the page began
+; (stop_pad), and the launcher is given its turn (task_yield; carry: it
 ; wants the task to end, E_CANCEL). Neither while a failure is being cleaned up. Keeps BC, DE, HL.
 tick:   push    hl
         push    de
@@ -790,12 +791,15 @@ tick:   push    hl
         ld      a,$fe                       ; CAPS SHIFT and SPACE
         in      a,($fe)
         rra
-        jr      c,.yield
+        jr      c,.pad
         ld      a,$7f
         in      a,($fe)
         rra
         ld      a,E_STOPPED
         jp      nc,fail
+.pad:   call    stop_pad
+        ld      a,E_STOPPED
+        jp      z,fail
 .yield: call    task_yield
         ld      a,E_CANCEL
         jp      c,fail

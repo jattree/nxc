@@ -278,17 +278,8 @@ draw_menu:
         ld      a,b
         cp      4
         jr      c,.option
-        call    foot_rule                   ; the key help, under a dim rule
-        ld      hl,t_press
-        ld      de,FOOT_X
-        ld      a,FOOT_Y
-        ld      c,C_IVORY
-        call    draw_text_at
-        ld      hl,t_key_i
-        ld      de,FOOT_X + (t_press_i - t_press) * 8
-        ld      a,FOOT_Y
-        ld      c,C_LIME
-        jp      draw_text_at
+        call    foot_rule                   ; the key help, under a dim rule: the keyboard's and the pad's
+        jp      menu_foot
 
 foot_rule:                                  ; a dim rule over the footer
         ld      hl,RULE_X

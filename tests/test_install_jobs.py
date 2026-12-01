@@ -142,7 +142,7 @@ class Jobs(unittest.TestCase):
         machine = ih.InstallMachine(self.nex, self.symbols, ih.Card(root, attrs), keys=list(keys), **kw).run()
         self.assertEqual(machine.clean(), [])
         if not quit:
-            self.assertIn("Press any key to restart", machine.text())
+            self.assertIn("Press any key or button to restart", " ".join(machine.text().split()))
         return machine
 
     def copy(self, root: Path, name: str) -> Path:
@@ -563,7 +563,7 @@ class Jobs(unittest.TestCase):
 
     def remove_both(self, root: Path, delete: bool) -> ih.InstallMachine:
         other = self.copy(root, root.name + "-py")
-        machine = self.run_nex(root, ["3", "y" if delete else "n", "enter"])
+        machine = self.run_nex(root, ["3", "y", "y" if delete else "n", "enter"])
         setup_card.remove(str(other), str(root / REL), delete_patches=delete, say=lambda s: None)
         self.assertEqual(card_tree(root), card_tree(other))
         return machine
@@ -631,9 +631,9 @@ class Jobs(unittest.TestCase):
         for delete in (True, False):
             with self.subTest(delete=delete):
                 root = self.installed_a("twice%d" % delete)
-                self.run_nex(root, ["3", "y" if delete else "n", "enter"])
+                self.run_nex(root, ["3", "y", "y" if delete else "n", "enter"])
                 once = card_tree(root)
-                machine = self.run_nex(root, ["3", "y" if delete else "n", "enter"])
+                machine = self.run_nex(root, ["3", "y", "y" if delete else "n", "enter"])
                 self.assertEqual(card_tree(root), once)
                 self.assertEqual(wrote(machine), [])
 
@@ -655,14 +655,14 @@ class Jobs(unittest.TestCase):
         root = self.installed_a("a")
         ih.Card(root).find("nextzxos/browser.cfg").unlink()
         before = ih.Card(root).tree()
-        machine = self.run_nex(root, ["3", "y", "enter"])
+        machine = self.run_nex(root, ["3", "y", "y", "enter"])
         self.assertIn("Stopped. Nothing was changed.", machine.text())
         self.assertEqual(ih.Card(root).tree(), before)
         self.assertEqual(wrote(machine), [])
 
     def test_remove_then_install_again(self):
         root = self.installed_a("a")
-        self.run_nex(root, ["3", "y", "enter"])
+        self.run_nex(root, ["3", "y", "y", "enter"])
         self.run_nex(root, ["1", "y", "enter"])
         for path, data in PATCHES_A.items():
             self.assertEqual((root / "nxc" / path).read_bytes(), data)
@@ -808,7 +808,7 @@ class Jobs(unittest.TestCase):
                 root = self.installed_a("plan-%d" % delete)
                 put_stage(root)
                 before = ih.Card(root).tree()
-                machine = self.run_nex(root, ["3", "y" if delete else "n", "enter"])
+                machine = self.run_nex(root, ["3", "y", "y" if delete else "n", "enter"])
                 self.assertIn("Stopped. Nothing was changed.", machine.text())
                 self.assertIn("An update over Wi-Fi was cut short. Open NXC Games once to finish it", flat(machine))
                 self.assertEqual(machine.result("Wi-Fi update"), "cut short")

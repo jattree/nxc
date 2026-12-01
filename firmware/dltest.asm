@@ -326,6 +326,11 @@ gmr:    call    net.uart_drain
 
 ; ---- what NET is given by the launcher
 
+; The launcher's pad stops its update (NET's tick asks): here only BREAK does. NZ.
+stop_pad:
+        or      1
+        ret
+
 ; Back to the launcher, which only draws the bar: a cell for each 1/32 of the file. NC: go on.
 task_yield:
         push    hl

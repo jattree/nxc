@@ -196,7 +196,6 @@ OPT_STEP        equ 22
 OPT_KEY_X       equ 20
 OPT_NAME_X      equ 42
 OPT_TEXT_X      equ 136
-FOOT_X          equ 48                      ; "Press 1, 2, 3 or 4    I info", centred
 INFO_Y          equ 62
 JOB_Y           equ 20
 
@@ -501,6 +500,8 @@ n = n + 1
         include "inst_upd.asm"
         include "inst_txt.asm"
         include "inst_text.asm"
+        include "inst_pad.asm"
+        include "pad_art.asm"
         include "install_art.asm"
 
 code0_end:

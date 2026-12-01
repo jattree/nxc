@@ -1,15 +1,15 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Copyright (C) 2026 NextTang contributors
 ;
-; What the launcher says is in part 10's second half (launch_say.asm), at addresses below 0x2000, where no text is
-; ever read from otherwise. The routines that draw or copy a text (draw_text_at, draw_marked, str_len, copy_text) give
+; What the launcher says is in part 11 (launch_say.asm), at addresses below 0x2000, where no text is ever read from
+; otherwise. The routines that draw or copy a text (draw_text_at, draw_marked, str_len, copy_text) give
 ; it to txt first: one of those is copied to TXTBUF with the part mapped at 0x4000 for a moment, the part read in
 ; first if it is not; if it cannot be the launcher ends with the stub's own message, as no text can be drawn:
-; msg_cut (a cut NXC, or its part 10's tag not there), or msg_ram. Part of nxc.asm's launcher, in bank 0.
+; msg_cut (a cut NXC, or its part 11's tag not there), or msg_ram. Part of nxc.asm's launcher, in bank 0.
 
 TXT_MAX         equ 63                      ; a text's characters at most (the longest, t_needs_line, is 59)
 
-; HL: a text. One of part 10's: copied to TXTBUF with its 0, HL then TXTBUF; any other as it is. Keeps BC, DE, and
+; HL: a text. One of part 11's: copied to TXTBUF with its 0, HL then TXTBUF; any other as it is. Keeps BC, DE, and
 ; what is at 0x4000.
 txt:    ld      a,h
         cp      high $2000
@@ -38,7 +38,7 @@ txt:    ld      a,h
         ld      hl,TXTBUF
         ret
 
-; HL: texts one after another in part 10, B: how many to pass (not 0). HL: the next one, as a text's address.
+; HL: texts one after another in part 11, B: how many to pass (not 0). HL: the next one, as a text's address.
 txt_nth:
         push    de
         call    txt_map
@@ -57,14 +57,14 @@ txt_nth:
         pop     de
         ret
 
-; Part 10 mapped at 0x4000, read in first if it is not. A: the page that was there. Keeps BC, HL.
+; Part 11 mapped at 0x4000, read in first if it is not. A: the page that was there. Keeps BC, HL.
 txt_map:
-        ld      a,(upd_pages + P_DET)
+        ld      a,(upd_pages + P_TXT)
         or      a
         jr      nz,.in
         push    bc
         push    hl
-        ld      hl,det_parts
+        ld      hl,txt_parts
         or      a
         call    upd_load
         pop     hl
@@ -85,4 +85,5 @@ txt_map:
         pop     bc
         ret
 
+txt_parts:      db      P_TXT, 0
 TXTBUF:         ds      TXT_MAX + 1

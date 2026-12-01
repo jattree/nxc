@@ -88,7 +88,13 @@ upd_line:
         jr      z,.copy
         cp      E_UPDATED
         jr      z,.updated
-        ld      b,a                         ; the A'th line of t_upd_lines (part 10's)
+        cp      E_STOPPED                   ; (the pad's: Stopped: Update in actions goes on)
+        jr      nz,.nth
+        ld      hl,dev_pad
+        bit     0,(hl)
+        ld      hl,t_stopped_pad
+        jr      nz,.put
+.nth:   ld      b,a                         ; the A'th line of t_upd_lines (part 11's)
         ld      hl,t_upd_lines
         or      a
         call    nz,txt_nth
@@ -198,7 +204,11 @@ upd_banner:
         or      l
         ld      hl,t_clips_w
         call    nz,.word
-        ld      hl,t_press_u
+        ld      hl,t_press_u            ; ". Press U", or the pad's ". Actions: Update"
+        ld      a,(dev_pad)
+        or      a
+        jp      z,copy_text
+        ld      hl,t_pad_u
         jp      copy_text
 .word:  call    .sep
         jp      copy_text
@@ -338,6 +348,9 @@ upd_banner_set:
 ; The banner in the footer's place, lime: its first line where the keys were, the rest under it.
 BANNER_COLS     equ 37
 upd_draw_banner:
+        ld      a,(box_on)                  ; (the actions box's keys there: drawn when it closes)
+        or      a
+        ret     nz
         ld      de,SBUF
         ld      a,(upd_banner_on)
         cp      2
@@ -347,11 +360,7 @@ upd_draw_banner:
         jr      .drawn
 .ready: call    upd_banner
 .drawn:
-        ld      hl,0
-        ld      a,KEYS1_Y
-        ld      bc,320
-        ld      de,(KEYS2_Y + 9 - KEYS1_Y) << 8 | L_BLACK
-        call    rect
+        call    foot_clear
         ld      hl,SBUF
         call    str_len
         ld      a,c
@@ -398,11 +407,8 @@ update_page:
         ld      a,CHECK_Y
         ld      bc,L_IVORY
         call    draw_text_at
-        ld      hl,t_break_stops
-        ld      de,(320 - 14 * 8) / 2
-        ld      a,INFO_KEYS_Y
-        ld      bc,L_DIM
-        call    draw_text_at
+        call    stops_hint
+        call    latch_start                 ; (BREAK, or the pad's FIRE or C, pressed from now stops it)
         ld      hl,0
         ld      (upd_staged),hl
         ld      (upd_staged + 2),hl
@@ -442,11 +448,7 @@ update_page:
         ld      bc,320
         ld      de,(8 + 12) << 8 | L_BLACK
         call    rect
-        ld      hl,0
-        ld      a,INFO_KEYS_Y
-        ld      bc,320
-        ld      de,8 << 8 | L_BLACK
-        call    rect
+        call    stops_clear
         ld      a,(upd_result)
         cp      E_UPDATED
         jr      nz,.line
@@ -456,15 +458,8 @@ update_page:
         ld      c,a
         ld      a,CHECK_Y
         call    upd_draw
-        ld      hl,t_press_any
-        ld      de,(320 - 24 * 8) / 2
-        ld      a,INFO_KEYS_Y
-        ld      bc,L_IVORY
-        call    draw_text_at
-        call    wait_release
-.down:  call    scan_keys
-        or      a
-        jr      z,.down
+        call    press_any
+        call    key_wait                    ; (a key or button pressed from now: the FIRE that stopped it is not)
         jp      wait_release
 
 ; A: U's phase (UP_*), shown as its heading in place of the one before.

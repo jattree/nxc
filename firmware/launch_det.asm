@@ -18,7 +18,7 @@ DET_HELP_X      equ 48
 DET_GAP         equ 5
 D_HLP           equ $5c00 - 1               ; HLP1's first HELP_READ bytes and a 0, at the out page's top (at 0x4000)
 DET_ROOM        equ D_HLP - $4000 - 64      ; the out page's room for lines below it (an end, and a line, always fit)
-DET_FOOT        equ det_foot + $6000        ; (launch_say.asm's, in this page's second half, as it is while this runs)
+DET_FOOT        equ det_foot                ; (launch_text.asm's, in bank 0)
 DET_STAGE_MAX   equ 560
 TEXT_READ       equ 252                     ; the menu's part of INF1 (spec, "Text blocks")
 HELP_READ       equ 1024
@@ -47,6 +47,8 @@ GF_FAV          equ 16                      ; a game's flag: a favourite (launch
         nop
         jr      e_credits                   ; DET_CREDITS: the credits' lines in det_page, det_foot
         nop
+        jr      e_last                      ; DET_LAST: last_game, the game played last ($FFFF: none)
+        nop
 ; Each entry leaves NC, but for the card and the credits with no page for their lines (carry): a file that is not
 ; there, or cannot be written, is as if empty, and the launcher goes on as ever.
 e_open: call    det_open
@@ -65,6 +67,13 @@ e_card: push    de                          ; (NextZXOS may change DE)
         pop     de
         ret     c
         call    det_card
+        jr      e_nc
+e_last: ld      hl,$ffff
+        ld      a,(rc_n)
+        or      a
+        jr      z,.none
+        ld      hl,(rc_list)
+.none:  ld      (last_game),hl
         jr      e_nc
 e_credits:
         call    d_out_begin
@@ -2197,4 +2206,4 @@ d_lineb         equ     d_stage             ; the two files' lines, and the reco
 d_rdbuf         equ     d_stage + 300       ; (read and written, never both at once)
 d_wrbuf         equ     d_rdbuf
         ASSERT  D_LINE_MAX + 1 <= 300 && 300 + RD_SIZE <= DET_STAGE_MAX
-det_end:                                    ; (the launcher's texts after it: nxc.asm, launch_say.asm)
+det_end:

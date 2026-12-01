@@ -64,7 +64,8 @@ job_install:
         call    print_dec
         ld      hl,t_offer2
         call    wrap_print
-        call    ask_yn
+        ld      hl,ask_copy
+        call    ask
         push    af
         call    newline
         call    newline
@@ -1752,9 +1753,17 @@ job_remove:
         call    wrap_print
         call    newline
         call    newline
+        ld      hl,t_ask_remove             ; asked once more, the pad's bar on No: back to the menu
+        call    wrap_print
+        ld      hl,ask_remove
+        call    ask
+        jp      nc,menu
+        call    newline
+        call    newline
         ld      hl,t_ask_patches
         call    wrap_print
-        call    ask_yn
+        ld      hl,ask_patches
+        call    ask
         ld      a,0
         rla
         ld      (del_patches),a

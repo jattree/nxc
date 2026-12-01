@@ -75,6 +75,8 @@ JOB_NOT_YET     equ 2
 JOB_USAGE       equ 3
 JOB_CHECK       equ 4
 JOB_UPDATE      equ 5
+JOB_BACK        equ 6                       ; `.nxc back`: the list again on the game last chosen (NXCHAND.BAS, after
+                                            ; the loader's menu was left: NR $7F)
 RESULT_BACK     equ 0
 RESULT_PLAY     equ 1
 
@@ -282,6 +284,7 @@ parse_args:
 words:  db      "info", 0, JOB_INFO
         db      "check", 0, JOB_CHECK
         db      "update", 0, JOB_UPDATE
+        db      "back", 0, JOB_BACK
         db      0
 
 ; ---- NextREGs
@@ -800,11 +803,14 @@ stub_stack      equ     $4000
         MODULE  det
         include "launch_det.asm"
         ENDMODULE
+        ASSERT  $ <= $7ffc, "part 10 is full"
+        ds      $7ffc - $, 0
+        db      "NXD1"
         ent
-        disp    TXT_AT + det.det_end - $6000 ; and in its second half, what the launcher says (launch_txt.asm)
+        disp    TXT_AT                      ; part 11, NXS1: what the launcher says (launch_txt.asm)
         include "launch_say.asm"
 say_end:
-        ent
-        ASSERT  say_end - TXT_AT <= $1ffc, "part 10 is full"
+        ASSERT  say_end - TXT_AT <= $1ffc, "part 11 is full"
         ds      $1ffc - (say_end - TXT_AT), 0
-        db      "NXD1"
+        db      "NXS1"
+        ent

@@ -7,7 +7,7 @@
 ; ---- what it says
 
 t_stopped:      db      "Stopped. Nothing was changed.",0
-t_restart:      db      "Press any key to restart the Next.",0
+t_restart:      db      "Press any key or button to restart the Next.",0
 s_subtitle:     db      "card setup",0
 t_logo_games:   db      "GAMES",0
 

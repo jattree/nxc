@@ -305,15 +305,15 @@ draw_text_at:
 .same:  ld      (gx),de
         jr      .char
 
-; A: a character at column (gx), row (gy), in colour (gfg) on (gbg); 127 the ellipsis.
+; A: a character at column (gx), row (gy), in colour (gfg) on (gbg); 127 the ellipsis, G_UP to G_RIGHT the pad's
+; arrows (pad_art.asm).
 draw_glyph:
         cp      127
         ld      de,icon_ellipsis
         jr      z,draw_icon
+        jr      nc,.arrow
         cp      32
-        jr      c,.odd
-        cp      127
-        jr      c,.ok
+        jr      nc,.ok
 .odd:   ld      a,'?'
 .ok:    sub     32
         ld      l,a
@@ -322,6 +322,18 @@ draw_glyph:
         add     hl,hl
         add     hl,hl
         ld      de,art_font
+        add     hl,de
+        ex      de,hl
+        jr      draw_icon
+.arrow: cp      G_RIGHT + 1
+        jr      nc,.odd
+        sub     G_UP
+        add     a,a
+        add     a,a
+        add     a,a
+        ld      e,a
+        ld      d,0
+        ld      hl,icon_arrows
         add     hl,de
         ex      de,hl
 ; DE: 8 bytes, a column each, bit 0 the top row, drawn at (gx), (gy) in (gfg) on (gbg).
@@ -368,7 +380,9 @@ icon_at:
         ld      (gbg),a
         jr      draw_icon
 
-; HL: a text with colour marks (1 lime, 2 ivory, 3 dim); DE its column; A its row. On black, from ivory.
+; HL: a text with marks (1 lime, 2 ivory, 3 dim, 4 a pad's button to the next mark: black on a lime cap, which
+; has a row over its glyphs and a column before them, as they have a blank one after and under); DE its column; A
+; its row. On black, from ivory.
 draw_marked:
         ld      (gy),a
         ld      (gx),de
@@ -381,8 +395,10 @@ draw_marked:
         or      a
         ret     z
         inc     hl
-        cp      4
+        cp      5
         jr      nc,.glyph
+        cp      4
+        jr      z,.cap
         push    hl
         ld      hl,mark_colours - 1
         add     a,l
@@ -392,6 +408,32 @@ draw_marked:
         ld      h,a
         ld      a,(hl)
         ld      (gfg),a
+        xor     a
+        ld      (gbg),a
+        pop     hl
+        jr      .char
+.cap:   push    hl
+        ld      bc,1                        ; its width: 8 a glyph to the next mark or the end, and its column
+.w:     ld      a,(hl)
+        cp      5
+        jr      c,.wide
+        inc     hl
+        ld      a,c
+        add     a,8
+        ld      c,a
+        jr      nc,.w
+        inc     b
+        jr      .w
+.wide:  ld      hl,(gx)
+        dec     hl
+        ld      a,(gy)
+        dec     a
+        ld      de,9 << 8 | L_LIME
+        call    rect
+        ld      a,L_BLACK
+        ld      (gfg),a
+        ld      a,L_LIME
+        ld      (gbg),a
         pop     hl
         jr      .char
 .glyph: push    hl

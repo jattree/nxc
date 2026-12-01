@@ -150,13 +150,19 @@ class Card:
 class InstallMachine:
     KEYS = {"enter": (0xBF, 0), "space": (0x7F, 0), "y": (0xDF, 4), "n": (0x7F, 3),
             "1": (0xF7, 0), "2": (0xF7, 1), "3": (0xF7, 2), "4": (0xF7, 3), "i": (0xDF, 2)}
+    # a Kempston joystick's bits (port $1F): FIRE is B on a Mega Drive pad, then C, A and START above it
+    JOY = {"joy_right": 1, "joy_left": 2, "joy_down": 4, "joy_up": 8, "joy_fire": 0x10, "joy_c": 0x20, "joy_a": 0x40,
+           "joy_start": 0x80}
     FRAME = 560_000                     # T-states a frame at 28 MHz, 50 Hz
     PAGES_TOP = 95                      # a 1MB Next's last page
 
     def __init__(self, nex: bytes, symbols: dict[str, int], card: Card, cwd: str = "C:/NXC-IN~1/", keys=("enter",),
                  free_blocks: int = 1_000_000, fail=None, os_ok: bool = True, pages: int | None = None,
-                 ident: bool = False) -> None:
-        """ident: let the ident play to its end; otherwise a key skips it after its first frame."""
+                 ident: bool = False, pad: int = 0xFF, ident_pad: bool = False, pictures: bool = False) -> None:
+        """ident: let the ident play to its end; otherwise a key skips it after its first frame (ident_pad: the
+        pad's FIRE, at its second and third look). keys: "joy_..." a pad's button, the port reading pad with it down;
+        pad: the joystick port at rest ($FF: none there, as a port with nothing behind it may read). pictures: Layer 2
+        kept as each key comes, and at the end (in pictures)."""
         self.symbols = symbols
         self.card = card
         self.cwd = cwd
@@ -185,6 +191,10 @@ class InstallMachine:
         self.reserved: set[int] = set()
         self.freed: list[int] = []
         self.ident = ident
+        self.ident_pad = ident_pad
+        self.keep_pictures = pictures
+        self.pictures: list[list[bytes]] = []
+        self.pad = pad
         self.ident_reads = 0
         self.ctc_sound = False                  # CTC 0 set as the ident's sample clock, its time constant to come
         self.ctc_period = 0                     # its interrupt's period in T-states, while it runs
@@ -312,17 +322,26 @@ class InstallMachine:
         if port == 0x1A3B:                           # CTC 2's down-count
             counted = (self.ticks - self.ctc_start) // 65536 // 256
             return -counted & 0xFF
+        if port & 0xFF == 0x1F:
+            value = self.pad
+            if self.ident_pad and 2 <= self.ident_reads < 4:
+                value |= 0x10
+            if self.key_now in self.JOY:
+                value |= self.JOY[self.key_now]
+            return value
         return 0xFF
 
     def keyboard(self, row_mask: int) -> int:
         at = self.symbols.get("in_key")
         if at is not None and at <= self.m.pc < at + 16:     # the ident's: none, then any key, unless it is to play
             self.ident_reads += 1
-            return 0xFF if self.ident or self.ident_reads == 1 else 0xFE
+            return 0xFF if self.ident or self.ident_pad or self.ident_reads == 1 else 0xFE
         self.key_count += 1
         if self.key_state == "gap" and self.key_count > 6000:
             if self.keys:
                 self.screens.append(self.screen_text())
+                if self.keep_pictures:
+                    self.pictures.append(self.layer2())
                 self.key_now = self.keys.pop(0)
                 self.key_state, self.key_count = "down", 0
             elif self.key_count > 200000:
@@ -331,7 +350,7 @@ class InstallMachine:
         elif self.key_state == "down" and self.key_count > 200:
             self.key_now, self.key_state, self.key_count = None, "gap", 0
         value = 0x1F
-        if self.key_now:
+        if self.key_now and self.key_now not in self.JOY:
             row, bit = self.KEYS[self.key_now]
             if not row_mask & (row ^ 0xFF):
                 value &= ~(1 << bit)
@@ -755,6 +774,8 @@ class InstallMachine:
                     raise Hung(f"stopped at {m.pc:#06x}")
         except Reset:
             self.screens.append(self.screen_text())
+            if self.keep_pictures:
+                self.pictures.append(self.layer2())
         self.card.cur = self.card.root          # for looking at the card afterwards
         return self
 

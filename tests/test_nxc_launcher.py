@@ -48,8 +48,12 @@ KEYS1_Y, KEYS2_Y, DATE_RIGHT, INFO_KEYS_Y = 224, 233, 310, 229
 G_READY, G_NEW, G_UPDATED = 1, 2, 4
 
 
+ARROWS = "\u2191\u2193\u2190\u2192"                  # the pad's four (pad_art.asm): up, down, left, right
+
+
 def font() -> dict[bytes, str]:
-    """install_art.asm's font, and launcher_art.asm's ellipsis, by each glyph's 8 column bytes."""
+    """install_art.asm's font, launcher_art.asm's ellipsis and pad_art.asm's arrows, by each glyph's 8 column bytes;
+    and a space before a pad button's cap, whose left edge is that cell's last column."""
     text = (ROOT / "firmware" / "install_art.asm").read_text()
     body = text.split("art_font:")[1].split("\n\n")[0]
     data = bytes(int(v, 16) for v in re.findall(r"\$([0-9a-f]{2})", body))
@@ -57,6 +61,10 @@ def font() -> dict[bytes, str]:
     art = (ROOT / "firmware" / "launcher_art.asm").read_text()
     ell = art.split("icon_ellipsis:")[1].split("\n\n")[0]
     out[bytes(int(v, 16) for v in re.findall(r"\$([0-9a-f]{2})", ell))] = L.ELLIPSIS
+    pad = (ROOT / "firmware" / "pad_art.asm").read_text().split("icon_arrows:")[1]
+    arrows = bytes(int(v, 16) for v in re.findall(r"\$([0-9a-f]{2})", pad))
+    out.update({arrows[i * 8:i * 8 + 8]: ARROWS[i] for i in range(4)})
+    out[bytes([0xFF] * 7 + [0])] = " "
     return out
 
 
@@ -200,8 +208,8 @@ class TestBuild(Base):
     def test_its_layout(self) -> None:
         """The stub's 8K; part 1, the launcher, 32K for 0x8000-0xFFFF ending in its tag; then the parts of
         spec/UPDATE-PARTS.md, 8K each from offset 40,960, each ending in its own (part 2, the network, first; part 10,
-        the launcher's own detail part, last)."""
-        tags = [b"NXN", b"NXH1", b"NXV1", b"NXV2", b"NXK1", b"NXP1", b"NXP2", b"NXA1", b"NXD1"]
+        the launcher's own detail part, then part 11, what the launcher says, last)."""
+        tags = [b"NXN", b"NXH1", b"NXV1", b"NXV2", b"NXK1", b"NXP1", b"NXP2", b"NXA1", b"NXD1", b"NXS1"]
         self.assertEqual(len(self.binary), 8192 + 32768 + 8192 * len(tags))
         self.assertEqual(self.binary[8192 + 32768 - 4:8192 + 32768], b"NXL1")
         for i, tag in enumerate(tags):
@@ -494,7 +502,7 @@ class TestInfo(Base):
             self.assertEqual(read(rows, x, y, (320 - x) // 8), text)
             self.assertIn(colour, {rows[y + r][x + c] for r in range(8) for c in range(8)})
             y += 10
-        self.assertEqual(read(rows, 64, KEYS2_Y, 24), "Press any key to go back")
+        self.assertEqual(read(rows, 24, KEYS2_Y, 34), "Press any key or button to go back")
 
     def test_c_in_the_launcher(self) -> None:
         """C: the credits (the I page until 26.12.06; I is now the detail card), any key back to the list."""

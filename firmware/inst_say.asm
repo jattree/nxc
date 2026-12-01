@@ -13,6 +13,7 @@ t_update_intro: db      "This brings the card up to this folder's release: new p
                 db      " first, and changes nothing unless every check passes.",0
 t_remove_intro: db      "This takes nxc off the card: the loader, its hand-off and the browser.cfg line. Your own"
                 db      " files are left alone.",0
+t_ask_remove:   db      "Take nxc off this card? Press Y, or N to leave it on.",0
 t_ask_patches:  db      "Delete the patch files nxc put on the card too? Press Y, or N to keep them.",0
 t_from:         db      "Opened from ",0
 t_failed:       db      "That step failed: ",0
@@ -74,10 +75,18 @@ t_opt_install:  db      "set the card up",0
 t_opt_update:   db      "bring it up to date",0
 t_opt_remove:   db      "take nxc off it",0
 t_opt_quit:     db      "restart the Next",0
-t_press:        db      "Press 1, 2, 3 or 4    "
-t_press_i:      db      "I info",0                  ; (its I drawn again in lime)
-t_key_i:        db      "I",0
-t_back:         db      "Press any key to go back",0
+t_menu_keys:    db      1,"1-4",2," or ",4,G_UP,G_DOWN,2," ",4,"FIRE",2," choose  ",1,"I",2," ",4,"A",2," info",0
+t_info_word:    db      "info",0                    ; (its last word: the pad's bar's fifth stop, inst_pad.asm)
+t_ask_keys:     db      1,"Y",2," or ",1,"N",2,", or ",4,G_UP,G_DOWN,2," and ",4,"FIRE",0
+t_key_y:        db      "Y",0
+t_key_n:        db      "N",0
+t_yes_copy:     db      "Yes, copy them",0
+t_no_copy:      db      "No",0
+t_yes_remove:   db      "Yes, take it off",0
+t_no_remove:    db      "No, leave it on",0
+t_yes_delete:   db      "Yes, delete them",0
+t_no_keep:      db      "No, keep them",0
+t_back:         db      "Press any key or button to go back",0
 t_back_end:
 l_card:         db      "NextZXOS card",0
 l_files:        db      "Files to install",0
