@@ -18,8 +18,8 @@ The lists, which INSTALL.NEX and setup_card.py read (CRLF lines, ASCII):
   file's CRC-32 in eight lower-case hex digits, its length in decimal, and its path from the card's top, such as
   nxc/Cobra (1986)(Ocean)/Cobra (1986)(Ocean).nxc. DATE is the date of the repository's last commit (or --date) and
   HASH the first seven hex digits of the SHA-1 of the file lines, so the same files give the same id.
-The launcher's gameplay clips go in every release, in nxc/_games/ beside GAMES.TXT: SHOW.IDX and its chunks
-SHOW00.PAK to SHOW26.PAK, packed by tools/show_pack.py from the clip files in show/ for the games this release lists
+The launcher's gameplay clips go in every release, in nxc/_games/ beside GAMES.TXT: SHOW.IDX and a file for each clip
+in SHOW/<letter>/, packed by tools/show_pack.py from the clip files in show/ for the games this release lists
 (spec/SHOW-FORMAT.md). They hold rendered pixels only. --no-show leaves them out.
 
 - KNOWN.TXT: "NXC known", then a line, in the same form, for each file an earlier release published that this one
@@ -150,7 +150,7 @@ def manifest_rows(text):
 
 
 def expected(patch_list, show=()):
-    """Every file the release holds, by its path in it. show: the clip files' names, in nxc/_games/."""
+    """Every file the release holds, by its path in it. show: the clips' paths from nxc/_games/."""
     files = {'INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN, 'nxc/%s/%s' % GAMES}
     files |= {'nxc/%s/%s' % (GAMES[0], n) for n in show}
     for folder, name in patch_list:
@@ -258,15 +258,18 @@ def list_line(path, data):
 
 def card_files(release):
     """The paths, from the card's top, of the files a release folder puts on a card, in its list's order: the two
-    files and the nxc folder's README, which INSTALL.NEX carries, then each patch folder's files, folders and files in
-    order without regard to case. Only files one folder down in nxc/ are patches."""
+    files and the nxc folder's README, which INSTALL.NEX carries, then each folder's files in nxc/, folders and files in
+    order without regard to case: a patch folder's own, and in _games the games index, the clip files in SHOW/<letter>/
+    and SHOW.IDX after them."""
     out = ['%s/%s' % f for f in FIXED]
     top = os.path.join(release, 'nxc')
     folders = sorted((f for f in os.listdir(top) if os.path.isdir(os.path.join(top, f))), key=str.lower)
     for folder in folders:
-        names = sorted((n for n in os.listdir(os.path.join(top, folder))
-                        if os.path.isfile(os.path.join(top, folder, n))), key=str.lower)
-        out += ['nxc/%s/%s' % (folder, n) for n in names]
+        found = []
+        for here, _, names in os.walk(os.path.join(top, folder)):
+            rel = os.path.relpath(here, top).replace(os.sep, '/')
+            found += ['%s/%s' % (rel, n) for n in names]
+        out += ['nxc/' + p for p in sorted(found, key=lambda p: tuple(x.lower() for x in p.split('/')))]
     return out
 
 
@@ -420,7 +423,8 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
 
 
 def show_files(index, show_dir, games_dir, say=print):
-    """The launcher's clips for this release's GAMES.TXT (index), written into games_dir: their names, [] with none."""
+    """The launcher's clips for this release's GAMES.TXT (index), written into games_dir: their paths from it, [] with
+    none."""
     if not os.path.isdir(show_dir):
         return []
     sys.path.insert(0, HERE)

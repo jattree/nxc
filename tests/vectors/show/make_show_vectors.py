@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Writes the show pack test vectors in this folder from frames made here (nothing in them comes from any game), for the
-launcher's Z80 player to be checked against: GAMES.TXT (three made-up games), SHOW.IDX and its chunks SHOW01.PAK
-(Alpha), SHOW02.PAK (Beta) and SHOW07.PAK (Gamma), and FRAMES.BIN, each entry's frames in index order, W x H bytes each,
-row by row. The zx0 reel needs the zx0 compressor (NXC_ZX0_DIR) to be written; checking the files does not.
+launcher's Z80 player to be checked against: GAMES.TXT (three made-up games), SHOW.IDX and a clip file for each game
+in SHOW/A/, SHOW/B/ and SHOW/G/, and FRAMES.BIN, each entry's frames in index order, W x H bytes each, row by row. The zx0 reel needs the zx0 compressor (NXC_ZX0_DIR) to be written; checking the files does not.
 
     python tests/vectors/show/make_show_vectors.py
 """
@@ -70,20 +69,21 @@ def entries():
 
 def main():
     es = entries()
-    idx, chunks = S.write_pack(GAMES, es)
-    head, ctab, table, read = S.read_index(idx, GAMES)
+    idx, clips = S.write_pack(GAMES, es)
+    head, table, read = S.read_index(idx, GAMES)
     frames = b""
     for e in read:
-        match = next(x for x in es if (x["chunk"], x["offset"]) == (e["chunk"], e["offset"]))
-        assert S.decode_entry(chunks[e["chunk"]], e) == match["frames_list"]
+        match = next(x for x in es if (x["name"], x["offset"]) == (e["name"], e["offset"]))
+        assert S.decode_entry(clips[S.card_path(e)], e) == match["frames_list"]
         frames += b"".join(match["frames_list"])
+    import shutil
     for old in HERE.glob("SHOW*"):
-        old.unlink()
-    files = [("GAMES.TXT", GAMES), ("SHOW.IDX", idx), ("FRAMES.BIN", frames)]
-    files += [(S.chunk_name(n), chunks[n]) for n in sorted(chunks)]
+        shutil.rmtree(old) if old.is_dir() else old.unlink()
+    files = [("GAMES.TXT", GAMES), ("SHOW.IDX", idx), ("FRAMES.BIN", frames)] + sorted(clips.items())
     for name, data in files:
+        (HERE / name).parent.mkdir(parents=True, exist_ok=True)
         (HERE / name).write_bytes(data)
-    print("wrote %s: %d entries in %d chunks" % (HERE, len(read), len(chunks)))
+    print("wrote %s: %d entries in %d game files" % (HERE, len(read), len(clips)))
 
 
 if __name__ == "__main__":

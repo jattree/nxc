@@ -4,10 +4,9 @@ The NXC Games launcher's preview panel can show more than a game's loading pictu
 clash wipe, where the original game's colour clash gives way to the NexClash version of the same moment. Those pictures are
 files in the card's `c:/nxc/_games/`, beside GAMES.TXT:
 
-    SHOW.IDX        the index: which game has what, and where
-    SHOW00.PAK      the chunks: the pictures, a chunk for the games whose patch folder starts with each letter
-    SHOW01.PAK      (01 A, 02 B, ... 26 Z; 00 a digit or anything else), only those that have a clip
-    ...
+    SHOW.IDX                the index: which game has what, and where
+    SHOW/<L>/<NAME>.PAK     a file for each game with clips: <L> its patch folder's first letter, A to Z, or 0 for
+                            anything else; <NAME> 8 hex digits (upper case) of the CRC-32 of "<patch folder>/<patch file>"
 
 Every release carries them, the public one too, and INSTALL.NEX installs, updates and removes them as nxc's own files.
 `tools/show_pack.py` writes them and holds the reference decoder the launcher's player is checked against.
@@ -26,16 +25,25 @@ a recording, a patch, a memory dump or any other file's bytes. Two steps keep it
    decoded and re-encoded, so nothing of the folder's files reaches a clip but the pixels. It writes one clip file per entry
    into the repository's `show/` folder: `show/<patch folder>/<patch name>.<reel|wipe|card|wipe_reel>.shw`.
 2. `show_pack.py pack`, which `make_release.py` runs for every release, takes only those clip files (nothing else may be in
-   `show/`), plays every frame of each before packing it, and writes SHOW.IDX and the chunks.
+   `show/`), plays every frame of each before packing it, and writes SHOW.IDX and the games' files.
+
+### A clip file
+
+`show/<patch folder>/<patch name>.<reel|wipe|card|wipe_reel>.shw`: a 32-byte header, then the entry's data as the game's
+file will hold it. The header: `NXSC`, version 1, type, flags, build, W, H, x, y (a byte each), frames (2), period (1), 0 (1),
+loop (4), largest decoded payload (2), 0 (2), the data's length (4) and `sum32` (4). The packer plays every frame of a
+clip before it packs it.
 
 ## Updates
 
-A release changes GAMES.TXT, so SHOW.IDX, which is bound to it, changes every time; it is small (32 bytes a clip and 2 a game).
-**A chunk is not bound to the catalogue**: it holds its clips in folder order and nothing else, so its bytes, CRC and size stay
-the same from one release to the next until one of its clips changes. UPDATE then copies SHOW.IDX and the chunks whose clips
-changed, not the whole pack. Chunks go by the patch folder's first letter, not by size, so that a new game changes only its own
-letter's chunk, never the ones after it. At most 27 files: the update check reads up to 400 lines and a release had about 300
-files, so a file per game would not fit, and one file would mean copying everything for one new clip.
+A release changes GAMES.TXT, so SHOW.IDX, which is bound to it, changes every time; it is small (48 bytes a clip and 2 a
+game). **A game's file is not bound to the catalogue**: it holds that game's clips and nothing else, under a name made
+from its patch's folder and file, so its bytes, CRC and size stay the same from one release to the next until one of its
+clips changes. UPDATE then copies SHOW.IDX and the files of the games whose clips changed. Over the Next's Wi-Fi (about
+10 KB a second) a game's file is 5 to 30 seconds (40 to 300 KB); a pack in one file, or in a chunk per letter, would cost
+minutes for one new clip. One file per game rather than per clip keeps the release's list within what the launcher's
+update check holds (up to 141 clip files on about 300 others); folders by letter keep each FAT directory to a few dozen
+files.
 
 ## Conventions
 
@@ -60,20 +68,18 @@ low bit dropped.
 | 0 | 4 | `NXSH` |
 | 4 | 1 | version, 1 |
 | 5 | 1 | header size, 32 |
-| 6 | 1 | entry size, 32 |
+| 6 | 1 | entry size, 48 |
 | 7 | 1 | flags: bit 0, some record is zx0-compressed |
 | 8 | 4 | GAMES.TXT's length |
 | 12 | 4 | GAMES.TXT's `sum32` |
 | 16 | 2 | R, the games GAMES.TXT lists (its lines after `NXC games 1`) |
 | 18 | 2 | E, the entries |
-| 20 | 1 | C, the chunks |
-| 21 | 1 | a chunk's record size, 12 |
+| 20 | 2 | 0 |
 | 22 | 1 | panel width, 160 |
 | 23 | 1 | panel height, 120 |
 | 24 | 8 | 0 |
-| 32 | 12C | the chunks, by number: number (1), 0 (3), the file's length (4), the file's `sum32` (4) |
-| 32 + 12C | 2R | for each game, by its line in GAMES.TXT (0 the first after the version line): its first entry's number, 0xFFFF for none |
-| 32 + 12C + 2R | 32E | the entries, by game and then type, at most one of a type |
+| 32 | 2R | for each game, by its line in GAMES.TXT (0 the first after the version line): its first entry's number, 0xFFFF for none |
+| 32 + 2R | 48E | the entries, by game and then type, at most one of a type |
 | end - 4 | 4 | `sum32` of every byte before it |
 
 **SHOW.IDX belongs to one release.** GAMES.TXT's length and `sum32` are the key the launcher keeps in LAUNCH.DAT already (it
@@ -95,40 +101,45 @@ the row table's entry, while the entry's row is that line.
 | 8 | 2 | frames: a reel's frames, 2 for a wipe pair, 1 for a card |
 | 10 | 1 | period: 50 Hz ticks a frame is shown (2 is 25 fps, 4 is 12.5 fps); 0 for a picture that does not move by itself |
 | 11 | 1 | palette entries: 0 (the launcher's palette); version 1 has no other |
-| 12 | 1 | chunk: its number, so its file is SHOW*nn*.PAK |
+| 12 | 1 | the letter of its folder: `A` to `Z`, or `0` |
 | 13 | 1 | build shown: 0 the patch's default, 1 its Enhanced colours, 2 the original, 3 both (a wipe) |
 | 14 | 2 | the largest decoded payload of its records, at most 8,192 |
-| 16 | 4 | offset of its data in the chunk file (16 or more) |
-| 20 | 4 | length of its data |
-| 24 | 4 | `sum32` of its data |
-| 28 | 4 | loop: where playback goes on after the loop record, from the data's start (frame 1's first record); 0 for none |
+| 16 | 8 | its file's name, 8 characters `0`-`9` `A`-`F`: the file is `c:/nxc/_games/SHOW/<letter>/<name>.PAK` |
+| 24 | 4 | the file's length, its header too |
+| 28 | 4 | the file's `sum32` |
+| 32 | 4 | offset of its data in the file (16 or more) |
+| 36 | 4 | length of its data |
+| 40 | 4 | `sum32` of its data |
+| 44 | 4 | loop: where playback goes on after the loop record, from the data's start (frame 1's first record); 0 for none |
 
-x + W is at most 160 and y + H at most 120; the chunk is in the chunk table and the data inside its length. A smaller picture
+x + W is at most 160 and y + H at most 120; the data lies inside the file; the entries of one game name the same file. A smaller picture
 is centred by the packer; the panel round it stays as the launcher left it (black).
 
 The types:
 
 - **Reel**: real play from our recording, the patched build (Enhanced colours where the patch has them), looping.
 - **Wipe pair**: one instant twice, frame 0 the original game, frame 1 NexClash. The launcher draws frame 0, then sweeps a
-  divider across, applying frame 1's columns as the divider passes them (columns come in order of x), and back by the loop
-  record, which is frame 0 again. Labels go outside the picture (under it, in the info area), never on it.
+  divider from left to right, applying frame 1's columns as the divider passes them (columns come in order of x), so
+  NexClash is left of the divider and the original right of it; then back, applying the loop record's columns (frame 0
+  again) from the right. Labels go outside the picture (under it: NexClash at the left, Original at the right), never on
+  it.
 - **Card**: a still picture, one key frame.
-- **Wipe reel**: the wipe made in advance as a reel, both builds playing in step with the divider drawn in, played exactly as a
-  reel. The launcher labels it as a wipe: the original left of the divider, NexClash right.
+- **Wipe reel**: the wipe made in advance as a reel, both builds playing in step with the divider drawn in (two ivory
+  columns between black ones), played exactly as a reel. NexClash is left of the divider and the original right, as in a
+  wipe pair, and the launcher labels it the same way.
 
-## A chunk: SHOW*nn*.PAK
+## A game's file: SHOW/*L*/*NAME*.PAK
 
 | Offset | Size | Field |
 |---|---|---|
 | 0 | 4 | `NXSP` |
 | 4 | 1 | version, 1 |
-| 5 | 1 | its number, nn |
-| 6 | 10 | 0 |
-| 16 | | its entries' data, in folder order (by name without regard to case) |
+| 5 | 11 | 0 |
+| 16 | | its entries' data, one after another, by type |
 
-**A missing chunk turns off only its own titles.** If the chunk file is not there, or its length is not the one SHOW.IDX
-gives, or a record's check fails, the launcher shows the normal panel for that title and the others keep their clips. Tools
-also check the chunk's whole `sum32` (`show_pack.py check`).
+**A missing file turns off only its own game's clips.** If the file is not there, or its length is not the one SHOW.IDX
+gives, or a record's check fails, the launcher shows the normal panel for that title and the others keep their clips.
+Tools also check the file's and each entry's `sum32` (`show_pack.py check`).
 
 ### An entry's data: records
 
@@ -167,11 +178,11 @@ Spans in a column go down the picture and do not overlap; a span ends inside the
 
 ## The player (what the launcher does)
 
-- Read and check SHOW.IDX once, when the panel first wants it (header, chunk table, row table, entries: a few K); keep the
-  header, the chunk table and the row table. No SHOW.IDX, a failed check or another catalogue: the normal panel, and never ask
+- Read and check SHOW.IDX once, when the panel first wants it (header, row table, entries: a few K); keep the header and
+  the row table. No SHOW.IDX, a failed check or another catalogue: the normal panel, and never ask
   again in that run.
-- On a settled game with entries: show its loading picture as now, then the reel (or the wipe). Open its chunk; if it is not
-  there or not the length the table gives, the normal panel for this title.
+- On a settled game with entries: show its loading picture as now, then the reel (or the wipe). Open its file; if it is not
+  there or not the length its entry gives, the normal panel for this title.
 - Each frame: read its record(s) into the media page; check each record's length and check before drawing anything from it; a
   zx0 record is decoded into a second buffer first (the picture page is idle while a reel plays). Then draw its columns.
   Wait for the frame's period before showing the next; a record late from the card holds the picture (never skip a record:
@@ -180,7 +191,8 @@ Spans in a column go down the picture and do not overlap; a span ends inside the
 
 `tools/show_pack.py` is the reference: `play` decodes an entry exactly as above and checks every rule here, so a player that
 gives the same frames from the same bytes is right. `tests/vectors/show/` holds a small pack made from synthetic frames (three
-chunks, a reel, a wipe pair, a card split over three records and a zx0 reel), with every frame it must give in FRAMES.BIN.
+games' files, a reel, a wipe pair, a card split over three records and a zx0 reel), with every frame it must give in
+FRAMES.BIN.
 
 ## Sizes and rates
 
@@ -197,8 +209,14 @@ other frame loses nothing at 25 fps. Records are zx0-compressed with `--zx0` whe
 3. Plays the recording itself in OverSpec for the original's pictures, and the patched build in OverSpec (headless, a new data
    folder each run) from its first instruction, holding the same keys each frame; the frames are OverSpec's whole display,
    the Spectrum's 256x192 cut out 1:1, so the Next's sprites and layers are in them.
-4. Checks the two are at the same instant: every few frames the game's memory (outside the screen, the stack and the bytes
-   the patch changes) is compared between the recording and the patched build. Frames where they differ are never used.
+4. Checks the two are at the same instant: every 10 frames the game's memory (outside the screen, the stack, whole
+   buffers and the bytes the patch changes) is compared between the recording and the patched build. A build can drift
+   from a recording where the game draws on the R register or on timing for its random numbers, which the patch's hooks
+   change. A reel needs only to stay nearly in step (it is real play either way). A wipe's two sides must be in step, so
+   through a wipe's stretch, every 10 frames, a build that has drifted and stands at the original's PC and SP has the
+   original's game memory (not the screen, not the live stack) and registers (not I or the interrupt mode) copied into
+   it, and only an unbroken run of frames that pass the check is used. A recording that starts from another snapshot
+   than the patch's target has the build put at its start the same way, the screen too.
 5. Chooses the clip (the stretch with the most movement, skipping still menus, scene cuts and black screens), a 160x120 crop
    that follows the action, and the wipe's instant (where the original and NexClash differ most around a figure);
    `tools/show_picks.json` replaces any of them by hand.
