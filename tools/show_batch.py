@@ -18,7 +18,7 @@ and builds, which never leave the build machine. Needs SkoolKit 10.1, Pillow, nu
 
     uv run --with skoolkit==10.1 --with pillow --with numpy python3 tools/show_batch.py
 """
-import argparse, concurrent.futures, glob, hashlib, json, os, re, shutil, sys, time, traceback, zlib
+import argparse, concurrent.futures, filecmp, glob, hashlib, json, os, re, shutil, sys, time, traceback, zlib
 from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,7 +27,7 @@ sys.path.insert(0, HERE)
 os.environ.setdefault('NXC_ZX0_DIR', os.path.expanduser('~/Dev_Projects/ZXNext_Tools/ZX0/src'))   # before nxc reads it
 import make_release, nxc, show_pack as S  # noqa: E402
 
-CAPTURE_VERSION = 3          # bump when the capture or the encoder changes what they make: every game is made again
+CAPTURE_VERSION = 5          # bump when the capture or the encoder changes what they make: every game is made again
 TRIES = 3                    # recordings tried for a game, the best first
 MIN_FRAMES = 400             # a recording shorter than this is not tried
 SNAPSHOTS = ('.z80', '.sna')
@@ -36,26 +36,15 @@ REASONS = {                  # the coverage table's reasons, by the words of the
     'nxc.py': 'build failed', 'time limit': 'over the time limit', 'recording moves': 'nothing moves'}
 SOURCES = {'enhanced': 'NexClash, Enhanced', 'default': 'NexClash', 'original': 'original game'}
 DRIFT = """
-## Drift: why so many reels show the original game (notes for a later decision, 2026-12-01)
+## Drift, and the wipes
 
-- Our build drifts from its recording in 56 games (34 published builds, 22 toolkit builds), so their reels show the
-  original. The batch replays a recording on our build by holding the recorded keys each frame; the game stays the same
-  only while every random choice and input read lands the same. Many games take random numbers from the Z80's R
-  register (Green Beret reads it in 20 places) or from timing (frame counters, a floating bus read as in Arkanoid's
-  recording). The patch's hooks run extra instructions, so R and the timing move, and enemies part ways within seconds.
-  Setting R to the recording's value at each frame's start was tried on Green Beret and changed nothing: the game reads
-  R after hooks have run within the frame.
-- Port-read replay: feed our build the recording's own input values (each IN, in order) and the original's R at each
-  LD A,R of the game's code, hook code excluded, instead of key states. This is how the toolkit's verifiers keep in
-  lockstep. It needs a replay mode in OverSpec for Next programs (C work); the batch would then need no change. Loops
-  that wait on timing (polling a key or the floating bus) may still read a different number of times.
-- Our build's picture from the original's state, frame by frame: take the original's exact state from the recording each
-  frame, copy its game memory and registers into our build, and let the build draw. Tried in part (only where the build
-  had drifted and stood at the same PC and SP): it rescued stretches of Green Beret, Bomb Jack and Into the Eagle's
-  Nest, but copying the stack broke 3D Stock Car (its hooks keep return addresses there), and a copy is only safe when
-  both stand at the same instruction. Every frame, figures may jump where the build's own sprite tables disagree. An
-  exact picture this way needs each engine's verifier to render its frame: per engine, not generic.
-- Cheapest next step: the OverSpec replay mode above, then run the batch again.
+- A reel no longer needs our build to stay in step with its recording: it starts from the recording's own state at the
+  clip's first frame and is accepted when it is lively. Drift (random numbers taken from the Z80's R register or from
+  timing, which the patch's hooks move) now only decides where a wipe comes free: a still wipe needs a frame where the
+  build's memory matches the recording's, a live wipe 4 seconds of them.
+- Port-read replay would make wipes free everywhere: feed our build the recording's own input values (each IN, in
+  order) and the original's R at each LD A,R of the game's code, hook code excluded, instead of key states, as the
+  toolkit's verifiers do. It needs a replay mode in OverSpec for Next programs.
 """
 
 
@@ -78,19 +67,38 @@ def md5_file(path, cache):
     return h
 
 
+# The options that change what a game looks like, switched on for its reel with its Enhanced colours: by name, as the
+# patches' menus give them. Not cheats, speed, sound, keys or language, and not those that turn a look back to the
+# original's ("Original colours", "Backdrop off").
+VISUAL_SETS = ('enhanced', 'colour', 'backgrounds', 'painted')
+VISUAL_TOGGLES = ('enhanced colours', 'painted scenery', 'backdrops', 'backdrop', 'jungle floor', 'black outline',
+                  'smooth scrolling', 'smooth scroll', 'centred view', 'mcqueen player')
+
+
 def enhanced_args(patch):
-    """The nxc.py options of a patch's Enhanced colours: a colour set, a set that needs 2 MB, or a toggle; [] for none."""
-    for name in nxc.colour_sets(patch):
-        if 'enhanced' in name.lower():
-            return ['--colours', name]
-    for b in nxc.big_sets(patch):
-        name = b['name'].decode('ascii', 'replace')
-        if 'enhanced' in name.lower():
-            return ['--colours', name, '--ram', '2mb']
+    """The nxc.py options of a patch's whole enhanced look: its Enhanced colour set (one that needs 2 MB too), and every
+    toggle that changes only what is shown; [] for none."""
+    args, big = [], False
+    names = list(nxc.colour_sets(patch))
+    for name in names:
+        if any(w in name.lower() for w in VISUAL_SETS) and 'one colour' not in name.lower():
+            args = ['--colours', name]
+            break
+    if not args:
+        for b in nxc.big_sets(patch):
+            name = b['name'].decode('ascii', 'replace')
+            if b.get('kind') == 1 and any(w in name.lower() for w in VISUAL_SETS):
+                args, big = ['--colours', name], True
+                break
     for name, _ in nxc.toggles_of(patch):
-        if 'enhanced' in name.lower():
-            return ['--toggle', name]
-    return []
+        if name.lower() in VISUAL_TOGGLES:
+            args += ['--toggle', name]
+    return args + (['--ram', '2mb'] if big else [])
+
+
+def options_of(args):
+    """The names of the options an argument list switches on."""
+    return [args[i + 1] for i, x in enumerate(args) if x in ('--colours', '--toggle')]
 
 
 def discover(reference, records, work, dumps=None):
@@ -158,6 +166,7 @@ def discover(reference, records, work, dumps=None):
              'game': target, 'also': also, 'records': named, 'listed': listed, 'rzxs': rzxs, 'others': others,
              'toolkit': toolkit,
              'enhanced': pick.get('enhanced', enhanced_args(patch)),
+             'painted_default': any('one colour' in n.lower() for n in nxc.colour_sets(patch)),
              'pick': pick, 'patch_md5': hashlib.md5(patch).hexdigest()}
         if pick.get('rzx'):
             g['rzxs'] = [os.path.join(reference, pick['rzx'])]
@@ -188,7 +197,7 @@ def toolkit_recipe(r, reference, records, rzxs):
             files.setdefault(x['name'], os.path.abspath(os.path.join(reference, x['path'])))
     enhanced = (outs.get('enhanced') or outs.get('option_enhanced') or {}).get('file')
     default = (outs.get('sprites') or outs.get('default') or {}).get('file')
-    if snap.get('name') not in files or rb.get('cmd') or not (enhanced or default) or not rzxs or any(
+    if snap.get('name') not in files or rb.get('cmd') or not (enhanced or default) or any(
             n not in files for n in rb.get('rzx', [])):
         return None
     sets = (inputs.get('tapes') or [{}])[0].get('files', []) if inputs.get('tapes') else []
@@ -242,10 +251,6 @@ def why_not(g):
     """The reason a game is not even tried, or None: every game with a recording gets a clip, if only of the original."""
     if g['pick'].get('skip'):
         return 'skipped by hand: %s' % g['pick']['skip']
-    if not g['records']:
-        return 'no record'
-    if not g['rzxs'] and not g['others']:
-        return 'recordings missing from the reference files' if g['listed'] else 'its record has no RZX recording'
     return None
 
 
@@ -297,82 +302,159 @@ def remove_clips(folder, patch, keep=()):
         os.rmdir(top)
 
 
+def need_of(g):
+    """What the rule wants the reel to show: our build with Enhanced colours where the patch has them (an Enhanced
+    option, or Enhanced on by default with a one-colour set as the choice, as Bubble Bobble), else our build."""
+    return 'enhanced' if g['enhanced'] or g.get('painted_default') else 'default'
+
+
+def auto_recording(g, a, start):
+    """A recording made by the toolkit's recorder (machine play, `nexclash.py record`) from a start snapshot, for a game
+    whose record has none or only too short ones: kept in WORK and made once."""
+    path = os.path.join(a.work, g['name'], 'machine-played.rzx')
+    if os.path.isfile(path):
+        return path
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tk_dir = os.path.dirname(os.path.dirname(os.path.abspath(a.records)))
+    import subprocess
+    env = dict(os.environ)
+    if (g['toolkit'] or {}).get('rom'):
+        env['NEXCLASH_NEXT_ROM'] = g['toolkit']['rom']
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'show_autorecord.py'), tk_dir, start, path + '.part.rzx',
+                        '3000'], capture_output=True, text=True, cwd=tk_dir, timeout=900, env=env)
+    if r.returncode or not os.path.isfile(path + '.part.rzx'):
+        raise RuntimeError('the toolkit recorder failed: %s' % (r.stderr or r.stdout)[-160:])
+    os.replace(path + '.part.rzx', path)
+    return path
+
+
 def run(g, a):
-    """One game, in a worker: capture with the best recording that stays in step, encode, record the outcome."""
+    """One game, in a worker: a lively reel of our build (Enhanced where the patch has it) by the first route that gives
+    one; the original game is never the reel. Encode, record the outcome."""
     import show_capture as C
     state_path = os.path.join(a.work, 'batch', g['name'] + '.json')
     log_path = os.path.join(a.work, 'batch', g['name'] + '.log')
+    need = need_of(g)
     out = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'title': g['title'], 'key': g['key'],
-           'enhanced': bool(g['enhanced']), 'tries': []}
+           'enhanced': bool(g['enhanced']), 'need': need, 'tries': [], 'after_review': g.get('review'),
+           'options_on': options_of(g['enhanced']) if need == 'enhanced' else []}
     t0 = time.time()
+    if passed(g, a) and not g.get('remade_because'):     # passed while this run was waiting to start it: kept
+        with open(state_path) as f:
+            return dict(json.load(f), review='pass')
+    out['remade_because'] = g.get('remade_because')
     old = sys.stdout
     with open(log_path, 'w') as log:
         sys.stdout = log
         try:
             for path in glob.glob(os.path.join(a.work, 'sources', g['name'] + '.*')):
                 shutil.rmtree(path)
-            reason, result = None, None
-            attempts = []
-            patched = []                            # (source, recording, how the build is made)
-            if g['game'] and not g['tape']:         # the published patch on its own dump
-                recs = order_recordings(g, g['rzxs'] or g['others'])
-                if recs:
-                    if g['enhanced']:                   # Enhanced is worth another recording before the default build
-                        patched += [('enhanced', r, 'patch') for r in recs[:TRIES]]
-                    patched.append(('default', recs[0], 'patch'))
-            elif g['toolkit']:                      # a tape patch, or no dump: the toolkit's build from the record's start
-                tk = g['toolkit']
-                recs = order_recordings(g, tk['rzxs'], start=tk['snapshot'])
-                if recs:
-                    if tk['enhanced']:
-                        patched += [('enhanced', r, 'toolkit') for r in recs[:TRIES]]
-                    if tk['default']:
-                        patched.append(('default', recs[0], 'toolkit'))
-            attempts += patched
-            whole = order_recordings(g, g['rzxs'], True)
-            anyrec = whole + [r for r in order_recordings(g, g['others'], True) if r[0] not in [e[0] for e in whole]]
-            attempts += [('original', r, None) for r in anyrec[:TRIES]]    # the next recording if one cannot be read
-            if not anyrec:
-                reason = 'no recording long enough'
-            for source_try, (rzx, frames, how), made in attempts:
+            recs = order_recordings(g, g['rzxs'] or g['others'], True)
+            usable = [r for r in recs if r[1] >= 400 or r[2] == 'unread']
+            if not usable:                          # none, or too short: the toolkit's recorder plays from a start
+                start = (g['game'] if g['game'] and not g['tape'] else None) or (g['toolkit'] or {}).get('snapshot')
+                if start:
+                    try:
+                        usable = [(auto_recording(g, a, start), 3000, 'machine-played')]
+                        out['recorded'] = True
+                    except Exception as e:
+                        out['tries'].append({'route': 'record a recording', 'error': str(e)[:200]})
+            routes = []
+            own = bool(g['toolkit'])                # the toolkit's build is ours only where it is the published one
+            if own and g['game']:
+                import tempfile
+                scratch = tempfile.mkdtemp(prefix='same-', dir=a.work)
+                try:
+                    same = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'],
+                            'also': g['also'], 'enhanced': g['enhanced'], 'toolkit': g['toolkit']}
+                    own = C.same_build(same, SimpleNamespace(reference='/'), scratch)
+                    if own and need == 'enhanced' and g['toolkit'].get('enhanced') and g['enhanced'] and \
+                            not C.same_build(same, SimpleNamespace(reference='/'), scratch, True):
+                        # its Enhanced build is not the published Enhanced set (Super Tank Simulator): the
+                        # published set's bytes are laid on its default build instead
+                        g = dict(g, toolkit=dict(g['toolkit'], enhanced=None))
+                        out['toolkit_enhanced_differs'] = True
+                except Exception as e:
+                    own = False
+                    out['tries'].append({'route': 'same build', 'error': str(e)[:200]})
+                finally:
+                    shutil.rmtree(scratch, ignore_errors=True)
+                if not own:
+                    out['toolkit_differs'] = True
+            graft = need == 'enhanced' and g['game'] and not g['tape'] and (g['toolkit'] or {}).get('default')
+            # the published build from its own start first; the build from the recording's state at a scene change last
+            if g['game'] and usable:                # the published patch on its game file, a tape's too
+                same = order_recordings(g, [r[0] for r in usable])
+                routes.append(('patch', (same or usable)[0]))
+            if own and g['toolkit'].get(need) and usable:
+                same = order_recordings(g, [r[0] for r in usable], start=g['toolkit']['snapshot'])
+                routes.append(('record', (same or usable)[0]))
+            for r in usable[:TRIES]:
+                if own and (g['toolkit'].get(need) or graft):
+                    routes.append(('snapshot', r))
+            if g['pick'].get('keys') and g['game']:     # start keys found by the finder: our build and a walk
+                routes.insert(0, ('script', (None, 0, 'start keys')))
+            result = None
+            for route, (rzx, frames, how) in routes:
                 cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'], 'rzx': rzx,
-                       'also': g['also'], 'enhanced': g['enhanced'] if source_try == 'enhanced' else []}
-                if made == 'toolkit':
-                    cfg.update(toolkit=g['toolkit'], enhanced=['toolkit'] if source_try == 'enhanced' else [])
+                       'also': g['also'], 'tape': g['tape'], 'need': need, 'enhanced': g['enhanced'] if need == 'enhanced' else [],
+                       'toolkit': g['toolkit']}
                 pick = dict(g['pick'])
                 pick.pop('rzx', None)
                 try:
-                    result = C.run_game(cfg, pick, SimpleNamespace(work=a.work, reference='/', overspec=a.overspec,
-                                                                   attempt_seconds=a.attempt_seconds),
-                                        'original' if source_try == 'original' else 'patched')
-                    out['tries'].append({'source': source_try, 'rzx': os.path.basename(rzx), 'ok': True, 'build': made})
-                    out.update(rzx=os.path.basename(rzx), source=source_try, build=made)
+                    result = C.run_reel(cfg, pick, SimpleNamespace(work=a.work, reference='/', overspec=a.overspec,
+                                                                   attempt_seconds=a.attempt_seconds), route)
+                    out['tries'].append({'route': route, 'rzx': os.path.basename(rzx or 'none'), 'ok': True})
+                    out.update(rzx=os.path.basename(rzx) if rzx else 'start keys and a walk', source=need, route=route,
+                               start=result['start'],
+                               fixed_check=result.get('fixed_check'))
                     break
                 except KeyboardInterrupt:
                     raise
                 except Exception as e:
                     msg = str(e) or type(e).__name__
-                    r = reason_of(msg)
-                    out['tries'].append({'source': source_try, 'rzx': os.path.basename(rzx), 'start': how,
-                                         'build': made, 'error': msg[:200]})
-                    if r is None:
+                    out['tries'].append({'route': route, 'rzx': os.path.basename(rzx or 'none'), 'start': how,
+                                         'error': msg[:300]})
+                    if not isinstance(e, RuntimeError):
                         traceback.print_exc()
-                    reason = r or 'other: %s' % msg[:80]
+            start = (g['game'] if g['game'] and not g['tape'] else None) or (g['toolkit'] or {}).get('snapshot')
+            if result is None and start and not out.get('recorded'):
+                try:                                # none of its recordings gave a reel: a machine-played one
+                    rzx = auto_recording(g, a, start)
+                    out['recorded'] = True
+                    for route in list(dict.fromkeys(r for r, _ in routes)) or ['patch']:
+                        cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'],
+                               'rzx': rzx, 'also': g['also'], 'tape': g['tape'], 'need': need, 'toolkit': g['toolkit'],
+                               'enhanced': g['enhanced'] if need == 'enhanced' else []}
+                        try:
+                            result = C.run_reel(cfg, {}, SimpleNamespace(work=a.work, reference='/', overspec=a.overspec,
+                                                                        attempt_seconds=a.attempt_seconds), route)
+                            out['tries'].append({'route': route, 'rzx': 'machine-played', 'ok': True})
+                            out.update(rzx='machine-played', source=need, route=route, start=result['start'],
+                                       fixed_check=result.get('fixed_check'))
+                            break
+                        except RuntimeError as e:
+                            out['tries'].append({'route': route, 'rzx': 'machine-played', 'error': str(e)[:300]})
+                except Exception as e:
+                    out['tries'].append({'route': 'record a recording', 'error': str(e)[:200]})
             if result is None:
-                out.update(status='skipped' if not reason.startswith('other') else 'failed', reason=reason)
+                out.update(status='failed', reason=failure_reason(g, usable, routes, out['tries']))
                 remove_clips(g['folder'], g['patch'])
             else:
                 srcs = sorted(glob.glob(os.path.join(a.work, 'sources', g['name'] + '.*')))
                 made = S.encode_sources(srcs, os.path.join(ROOT, 'show'), zx0=True, say=say)
                 kinds = {S.TYPE_NAMES[e['type']]: len(e['data']) for _, e, _ in made}
                 remove_clips(g['folder'], g['patch'], keep=kinds)
-                out.update(status='done', clips=kinds, in_step=result.get('in_step'), nearly=result.get('nearly'),
-                           patched_note=None if out['source'] != 'original' else
-                           '; '.join('%s: %s' % (t['source'], t.get('error', '')[:60]) for t in out['tries'][:-1]))
+                out.update(status='done', clips=kinds)
                 try:
                     out['mp4'] = make_mp4(g, out, a)
-                except Exception as e:          # the video is a by-product: the game keeps its clips
+                    out['loading'] = out['opens_with'] == 'loading screen'
+                except Exception as e:
                     out['mp4'] = 'failed: %s' % (str(e) or type(e).__name__)[:80]
+                if not out.get('opens_with'):   # a reel whose video cannot open on its loading or title picture fails
+                    out.update(status='failed', reason='no video with its loading screen (%s)' % out['mp4'][8:],
+                               clips={})
+                    remove_clips(g['folder'], g['patch'])
         except Exception as e:
             traceback.print_exc()
             out.update(status='failed', reason='other: %s' % (str(e) or type(e).__name__)[:120])
@@ -385,47 +467,89 @@ def run(g, a):
     return out
 
 
+def failure_reason(g, usable, routes, tries):
+    """Why a game has no reel of our build, in a few words."""
+    if not usable:
+        return 'no recording, and none could be made'
+    if not routes:
+        if g['tape'] and not g['toolkit']:
+            return 'a tape patch whose record has no build to start from'
+        return 'no build to make: no dump to apply the patch to and no record to build from'
+    last = '; '.join('%s: %s' % (t['route'], t.get('error', '')[:150]) for t in tries if not t.get('ok'))
+    return 'no lively reel (%s)' % last
+def load_exceptions():
+    """The patches allowed, for now, to fall short of the rule, each with its reason (tools/show_exceptions.json)."""
+    path = os.path.join(HERE, 'show_exceptions.json')
+    if not os.path.isfile(path):
+        return {}
+    with open(path) as f:
+        return json.load(f).get('patches', {})
+
+
+SHOULD = {'enhanced': 'Enhanced', 'default': 'our build'}
+
+
 def coverage(games, states, pack_total):
-    """show/COVERAGE.md: a line a patch, and the counts."""
-    rows, reasons, sources = [], {}, {}
+    """show/COVERAGE.md: a line a patch (what the rule wants its reel to show, what it shows, its clips, why not), the
+    counts, and the patches that fall short. -> (text, the patches that fall short and are not excepted)."""
+    exceptions = load_exceptions()
+    rows, short, met = [], [], {'enhanced': 0, 'default': 0}
     for g in sorted(games, key=lambda g: g['folder'].lower()):
         st = states.get(g['name'], {})
         clips = st.get('clips', {})
+        need = need_of(g)
+        shows = SHOULD.get(st.get('source'), '') if st.get('status') == 'done' and clips.get('reel') and \
+            not st.get('held') else ''
+        ok = shows == SHOULD[need]
+        note = ''
+        if ok:
+            met[need] += 1
+            note = ROUTE_NAMES.get(st.get('route'), st.get('route') or '')
+            if st.get('review') == 'pass':
+                note = (note + '; ' if note else '') + 'passed by the owner'
+            if st.get('opens_with') == 'title picture':
+                note = (note + '; ' if note else '') + 'opens on its title picture (the patch has no loading picture)'
+            if st.get('recorded'):
+                note = (note + '; ' if note else '') + 'machine-played recording'
+            if st.get('toolkit_differs'):
+                note = (note + '; ' if note else '') + "the record's own build is not the published one"
+        else:
+            key = g['folder'] if g['folder'] in exceptions else g['patch'] if g['patch'] in exceptions else None
+            note = st.get('reason') or g.get('not_tried') or 'not captured yet'
+            if st.get('held'):
+                note = 'held: its video failed the owner\'s review twice; it needs a key script or another recording'
+            if key:
+                note = 'EXCEPTION: %s (%s)' % (exceptions[key], note)
+            short.append((g['folder'], note, bool(key)))
         size = sum(clips.values())
-        reason = st.get('reason') or g.get('not_tried') or ''
-        if reason.startswith('other: '):
-            reason = reason_of(reason) or reason
-        if st.get('status') == 'done':
-            sources[st['source']] = sources.get(st['source'], 0) + 1
-            reason = ''
-            if st['source'] == 'original':      # why the patched build was not used
-                reason = '; '.join('%s: %s' % (t['source'], reason_of(t.get('error', '')) or 'other')
-                                   for t in st['tries'] if not t.get('ok')) or (
-                    'tape patch, no record snapshot to build from' if g['tape'] else 'no copy of the dump to build from')
-        elif reason:
-            reasons[reason.split(':')[0]] = reasons.get(reason.split(':')[0], 0) + 1
         mp4 = st.get('mp4', '')
-        source = SOURCES.get(st.get('source'), '') + (' (toolkit build)' if st.get('build') == 'toolkit' else '')
-        rows.append('| %s | %s | %s | %s | %s | %s | %s | %s |' % (
-            g['folder'].replace('|', '/'), source if clips else '',
-            'yes' if 'reel' in clips else 'no', 'yes' if 'wipe' in clips else 'no',
-            'yes' if 'wipe_reel' in clips else 'no', '%.0f KB' % (size / 1000) if size else '',
-            'yes' if mp4 and not mp4.startswith('failed') else ('failed' if mp4 else ''), reason))
-    done = [s for s in states.values() if s.get('status') == 'done']
+        rows.append('| %s | %s | %s | %s | %s | %s | %s | %s | %s |' % (
+            g['folder'].replace('|', '/'), SHOULD[need], shows or 'none', 'yes' if 'reel' in clips else 'no',
+            'yes' if 'wipe' in clips else 'no', 'yes' if 'wipe_reel' in clips else 'no',
+            '%.0f KB' % (size / 1000) if size else '', 'yes' if mp4 and not mp4.startswith('failed') else
+            ('failed' if mp4 else ''), note.replace('|', '/')[:300]))
+    failing = [x for x in short if not x[2]]
     head = ['# The launcher\'s clips: coverage', '',
-            'Made by `tools/show_batch.py` (spec/SHOW-FORMAT.md). A row a published patch: where its reel comes from (our '
-            'patched build with its Enhanced colours, the patched build, or the original game as the recording plays '
-            'it), whether it has a reel, a still wipe and a live wipe, the size of its clips, whether its video was made, '
-            'and why it has no clip or why the reel is of the original.', '',
-            '- Patches: %d. With a reel: %d (%s). With a still wipe: %d. With a live wipe: %d.' % (
-                len(games), len(done), ', '.join('%s %d' % (SOURCES[k], v) for k, v in sorted(sources.items())),
-                sum('wipe' in s.get('clips', {}) for s in done), sum('wipe_reel' in s.get('clips', {}) for s in done)),
-            '- The pack in a release: %d bytes (SHOW.IDX and a file a game).' % pack_total,
-            '- Without a clip, by reason: %s.' % (', '.join('%s %d' % kv for kv in sorted(reasons.items(),
-                                                                                           key=lambda kv: -kv[1])) or 'none'),
-            '', '| Patch | Reel from | Reel | Still wipe | Live wipe | Size | Video | Note |',
-            '|---|---|---|---|---|---|---|---|']
-    return '\n'.join(head + rows) + '\n' + DRIFT, reasons, sources
+            'Made by `tools/show_batch.py` (spec/SHOW-FORMAT.md). The rule: a patch with an Enhanced colours option '
+            'has a reel of our build with Enhanced on; any other patch, a reel of our build; the original game is '
+            'never the reel. A row a published patch: what the rule wants ("Should show"), what its reel shows, its '
+            'clips and their size, whether its video was made, and a note: the route its reel came by (drift: our build '
+            'played from its own start on the recording\'s keys; snapshot: built from the recording\'s state at a scene '
+            'change), or why the patch falls short.', '',
+            '- **Meets the rule: %d of %d** (Enhanced shown %d, our build shown %d). Named exceptions: %d. Failing: %d.'
+            % (sum(met.values()), len(games), met['enhanced'], met['default'], sum(1 for x in short if x[2]),
+               len(failing)),
+            '- Still wipes: %d. Live wipes: %d.' % (sum('wipe' in st.get('clips', {}) for st in states.values()),
+                                                   sum('wipe_reel' in st.get('clips', {}) for st in states.values())),
+            '- The pack in a release: %d bytes (SHOW.IDX and a file a game).' % pack_total, '',
+            '| Patch | Should show | Shows | Reel | Still wipe | Live wipe | Size | Video | Note |',
+            '|---|---|---|---|---|---|---|---|---|']
+    lessons = os.path.join(HERE, 'show_reviews.md')
+    if os.path.isfile(lessons):
+        with open(lessons) as f:
+            at = next(i for i, l in enumerate(head) if l.startswith('| Patch |'))
+            head[at:at] = f.read().rstrip('\n').split('\n') + ['', '## The patches', '']
+    return '\n'.join(head + rows) + '\n' + DRIFT, failing, met
 
 
 # ---- a video a game, for editing: the loading screen loading with its bars, then the 5 seconds of play
@@ -483,30 +607,135 @@ def loading_frames(scr):
     return out
 
 
+def blank(screen):
+    """A screen with next to nothing drawn on it: under 3% of its bitmap bytes set, or one attribute everywhere."""
+    return sum(1 for b in screen[:6144] if b) < 0.03 * 6144 or len(set(screen[6144:6912])) < 2
+
+
+def loading_screen(g, st, a):
+    """The game's loading screen, 6,912 bytes, or None: the one the capture kept, else the patch's own (the ULA screen
+    its build holds, which nxc.py shows while patching, or 6,912 bytes at build_screen in the game file), else a
+    loading screen beside its recording. Kept in WORK as loading.scr."""
+    import tempfile
+    import show_capture as C
+    work = os.path.join(a.work, g['name'])
+    keep = os.path.join(work, 'loading.scr')
+    if os.path.isfile(keep) and os.path.getsize(keep) == 6912:
+        with open(keep, 'rb') as f:
+            return f.read()
+    found = []
+    if g['game']:
+        scratch = tempfile.mkdtemp(prefix='scr-', dir=a.work)
+        try:
+            cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'],
+                   'also': g['also'], 'toolkit': None}
+            with open(C.build(cfg, '/', scratch, False), 'rb') as f:
+                d = f.read()
+            if d[10] & 2:
+                found.append(nxc.nex_screen(d))
+        except Exception:
+            pass
+        finally:
+            shutil.rmtree(scratch, ignore_errors=True)
+        if not g['tape']:
+            with open(os.path.join(ROOT, 'patches', g['folder'], g['patch']), 'rb') as f:
+                off = nxc.text_fields(f.read(), b'INF1').get('build_screen', '')
+            if off.isdigit():
+                with open(g['game'], 'rb') as f:
+                    found.append(f.read()[int(off):int(off) + 6912])
+    for rec in g['rzxs'] + g['others'] + [r for r in ((g['toolkit'] or {}).get('inputs') or {}).values()]:
+        near = sorted(glob.glob(os.path.join(os.path.dirname(rec), '*.scr')))
+        near = [p for p in near if os.path.isfile(p) and os.path.getsize(p) == 6912]
+        for p in sorted(near, key=lambda p: 'load' not in os.path.basename(p).lower()):
+            with open(p, 'rb') as f:
+                found.append(f.read())
+    screen = next((x[:6912] for x in found if x and len(x) >= 6912 and not blank(x)), None)
+    if screen:
+        os.makedirs(work, exist_ok=True)
+        with open(keep, 'wb') as f:
+            f.write(screen)
+    return screen
+
+
+def title_picture(g, a):
+    """For a patch with no loading picture: the first settled picture of the game's title or menu, from our build
+    (the published patch on its game file) left to run with no keys: one that is not blank and stays nearly the same
+    (all but 3% of it) for 30 frames. 192x256 indices, or None. Kept in WORK as title.npy."""
+    import numpy as np
+    import tempfile
+    import show_capture as C
+    keep = os.path.join(a.work, g['name'], 'title.npy')
+    if os.path.isfile(keep):
+        return np.load(keep)
+    if not g['game']:
+        return None
+    scratch = tempfile.mkdtemp(prefix='title-', dir=a.work)
+    try:
+        cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'], 'also': g['also'],
+               'toolkit': None, 'enhanced': g['enhanced'] if need_of(g) == 'enhanced' else []}
+        nex = C.build(cfg, '/', scratch, need_of(g) == 'enhanced')
+        o = C.OverSpec(a.overspec, scratch)
+        try:
+            o.text('load', path=nex, stopped=1)
+            o.text('pause')
+            o.text('detach')
+            last, same = None, 0
+            for k in range(1, 6001):
+                o.step(None, None)
+                if k % 10:
+                    continue
+                pic = C.next_screen(o.picture(True))
+                lo, hi = C.cell_sigs(pic)
+                drawn = (lo != hi).sum() >= 40 and (pic == 0).mean() < 0.92
+                same = same + 1 if last is not None and drawn and (pic != last).mean() < 0.03 else 0   # a banner may scroll
+                last = pic
+                if same >= 3:
+                    os.makedirs(os.path.dirname(keep), exist_ok=True)
+                    np.save(keep, pic)
+                    return pic
+        finally:
+            o.close()
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+    return None
+
+
+def master_has_sound(path):
+    """Whether a master holds a sound track."""
+    import subprocess
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=codec_name', '-of',
+                        'csv=p=0', path], capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
 def make_mp4(g, st, a):
     """WORK's frames of the game's reel stretch, full screen, after its loading screen, 3x, 50 fps: the edit's video."""
     import numpy as np
     work = os.path.join(a.work, g['name'])
     d = np.load(os.path.join(work, 'capture.npz'))
-    play = d['nexclash'] if st['source'] != 'original' else d['original']
+    play = d['nexclash']
     lut = np.array([S.rgb_of(i) for i in range(256)], dtype=np.uint8)
-    frames = []
-    scr = os.path.join(work, 'loading.scr')
-    if not os.path.isfile(scr):                                 # the original's: a loading screen beside its recording
-        rec = next((p for p in g['rzxs'] + g['others'] if os.path.basename(p) == st.get('rzx')), None)
-        near = sorted(glob.glob(os.path.join(os.path.dirname(rec), '*.scr'))) if rec else []
-        near = [p for p in near if os.path.getsize(p) == 6912]
-        scr = next((p for p in near if 'load' in os.path.basename(p).lower()), near[0] if near else None)
-    if scr:
-        with open(scr, 'rb') as f:
-            frames += loading_frames(f.read())
+    screen = loading_screen(g, st, a)
+    if screen:                                  # every video opens on the game's loading screen
+        frames = loading_frames(screen)
+        st['opens_with'] = 'loading screen'
+    else:                                       # or, for a patch with none, the game's own title picture
+        title = title_picture(g, a)
+        if title is None:
+            raise RuntimeError('no loading screen and no title picture found')
+        full = np.zeros((240, 320, 3), dtype=np.uint8)
+        full[24:216, 32:288] = lut[title]
+        frames = [full] * len(loading_frames(bytes(6912)))
+        st['opens_with'] = 'title picture'
     for f in play:
         full = np.zeros((240, 320, 3), dtype=np.uint8)
         full[24:216, 32:288] = lut[f]
         frames.append(full)
-    os.makedirs(a.videos, exist_ok=True)
-    name = re.sub(r'[\\/:*?"<>|]', '-', g['video_title']) + '.mp4'
-    path = os.path.join(a.videos, name)
+    name = video_name(g)
+    staging = staging_dir(a)                    # new videos wait here; --deliver moves them into the review folder
+    os.makedirs(staging, exist_ok=True)
+    path = os.path.join(staging, name)
+    reviewed = os.path.join(a.videos, name)
     import subprocess
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '960x720', '-r',
                           '50', '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv444p', '-crf', '14', '-preset', 'fast',
@@ -516,8 +745,33 @@ def make_mp4(g, st, a):
     p.stdin.close()
     if p.wait():
         raise RuntimeError('ffmpeg failed')
-    os.replace(path + '.part.mp4', path)
-    return name + ('' if scr else ' (no loading screen found)')
+    if os.path.isfile(reviewed) and filecmp.cmp(reviewed, path + '.part.mp4', shallow=False):
+        os.remove(path + '.part.mp4')           # the same video as the one under review: nothing to stage
+        st['staged'] = False
+        path = reviewed
+    else:
+        if passed(g, a) and not g.get('remade_because'):
+            os.remove(path + '.part.mp4')
+            raise RuntimeError('passed by the owner while it was being made: kept as he saw it')
+        os.replace(path + '.part.mp4', path)
+        st['staged'] = True
+    master = os.path.join(work, 'master.mkv')
+    if os.path.isfile(master):                  # the stretch at full quality, named after the video
+        folder = os.path.join(os.path.dirname(a.videos), 'masters')
+        os.makedirs(folder, exist_ok=True)
+        keep = os.path.join(folder, name[:-4] + '.mkv')
+        shutil.copyfile(master, keep)
+        info = {}
+        if os.path.isfile(master[:-4] + '.json'):
+            with open(master[:-4] + '.json') as f:
+                info = json.load(f)
+        with open(path, 'rb') as f:
+            st['master'] = {'file': os.path.relpath(keep, os.path.dirname(a.videos)),
+                            'fps': info.get('fps', '875000/17727'), 'frames': info.get('frames'), 'size': '640x512',
+                            'sound': master_has_sound(keep) and 'FLAC, %d Hz, from OverSpec\'s sound export'
+                            % info.get('sample_rate', 44100) or 'still to come',
+                            'mp4_sha256': hashlib.sha256(f.read()).hexdigest()}
+    return name
 
 
 def check_inputs(a, games):
@@ -551,11 +805,247 @@ def check_inputs(a, games):
             len(lost), a.reference, '; '.join(lost)))
 
 
+ROUTE_NAMES = {'snapshot': 'snapshot', 'patch': 'drift, published patch', 'record': 'drift, toolkit build',
+               'script': 'start keys and a walk, published patch'}
+ROUTES = {'script': "our build (the published patch) from its own start, the start keys the finder found, then a "
+                    "scripted walk (no recording)",
+          'snapshot': "our build, built from the recording's own state at the clip's first frame",
+          'patch': "our build (the published patch on its game file) played from its start, left to drift",
+          'record': "our build (the toolkit's, from the record's start snapshot) played from its start, left to drift"}
+
+
+def staging_dir(a):
+    """Where new videos wait, beside the review folder, until they are delivered together."""
+    return os.path.join(os.path.dirname(a.videos), 'staging')
+
+
+def failures(a):
+    """The owner's fail verdicts so far, by video file, one a version of it (its stamp): [(when, reasons, note)]
+    (review/history.jsonl)."""
+    out = {}
+    path = os.path.join(os.path.dirname(a.videos), 'review', 'history.jsonl')
+    if os.path.isfile(path):
+        with open(path) as f:
+            for line in f:
+                try:
+                    v = json.loads(line)
+                except ValueError:
+                    continue
+                if v.get('verdict') == 'fail':
+                    out.setdefault(v.get('file'), {})[v.get('stamp')] = (v.get('when'), v.get('reasons', []),
+                                                                         v.get('note', ''))
+    return {f: list(versions.values()) for f, versions in out.items()}   # a fail a version of the video
+
+
+def find_one(job):
+    """The start-key finder on one game, in a worker: (script, proof, tried)."""
+    import tempfile
+    import show_capture as C
+    g, a = job
+    if not g['game']:
+        return None, None, [{'why': 'no game file to apply the patch to'}]
+    need = need_of(g)
+    cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'], 'also': g['also'],
+           'enhanced': g['enhanced'] if need == 'enhanced' else [], 'toolkit': None}
+    scratch = tempfile.mkdtemp(prefix='start-', dir=a.work)
+    try:
+        nex = C.build(cfg, '/', scratch, need == 'enhanced')
+        return C.find_start(a.overspec, nex, scratch)
+    except Exception as e:
+        return None, None, [{'error': str(e)[:200]}]
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+
+
+def find_starts(a):
+    """--find-start: for each game named (default: the held ones and those with no recording), the start-key finder
+    on our build (the published patch, its whole enhanced look): keys that lead to proven play go into
+    tools/show_picks.json; the rest are reported in staging/start-finder.json with what was tried."""
+    import tempfile
+    import show_capture as C
+    a.work = os.path.abspath(a.work)
+    games = discover(a.reference, a.records, a.work, a.dumps)
+    fails = failures(a)
+    held = {f for f, v in fails.items() if len(v) >= 2 and (verdicts(a).get(f) or {}).get('verdict') != 'pass'}
+    seen = {}
+    for g in sorted(games, key=lambda g: g['folder'].lower()):
+        seen[g['title']] = seen.get(g['title'], 0) + 1
+        g['video_title'] = g['title'] if seen[g['title']] == 1 else '%s (%d)' % (g['title'], seen[g['title']])
+    if a.find_start:
+        todo = [g for g in games if g['name'] in a.find_start or g['folder'] in a.find_start]
+    else:
+        todo = [g for g in games if video_name(g) in held or not (g['rzxs'] or g['others'])]
+    picks_path = os.path.join(HERE, 'show_picks.json')
+    with open(picks_path) as f:
+        picks = json.load(f)
+    report = []
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max(1, a.jobs)) as pool:
+        found = list(pool.map(find_one, [(g, a) for g in todo]))
+    for g, (script, ev, tried) in zip(todo, found):
+        say('%s: %s' % (g['folder'], 'start keys %s' % (script,) if script else 'nothing found (%d tried)' % len(tried)))
+        if script:
+            picks['games'].setdefault(g['folder'], {}).update(keys=[list(x) for x in script], keys_proof=ev)
+        report.append({'patch': g['folder'], 'found': [list(x) for x in script] if script else None, 'proof': ev,
+                       'tried': [{'keys': [x[1] for x in t.get('script', []) if x[0] != 'wait'],
+                                  'why': (t.get('proof') or {}).get('why') or t.get('error') or t.get('why')}
+                                 for t in tried] if not script else len(tried)})
+    with open(picks_path, 'w') as f:
+        json.dump(picks, f, indent=1)
+        f.write('\n')
+    os.makedirs(staging_dir(a), exist_ok=True)
+    with open(os.path.join(staging_dir(a), 'start-finder.json'), 'w') as f:
+        json.dump({'made': time.strftime('%Y-%m-%d %H:%M'), 'games': report}, f, indent=1)
+    say('start keys found for %d of %d' % (sum(1 for r in report if r['found']), len(report)))
+    return 0
+
+
+def deliver(a):
+    """Moves every staged video into the review folder at once, with its entry in videos.json, and empties staging."""
+    staging = staging_dir(a)
+    listed = os.path.join(staging, 'videos.json')
+    if not os.path.isfile(listed):
+        say('nothing staged')
+        return 0
+    with open(listed) as f:
+        rows = json.load(f)['videos']
+    current = os.path.join(a.videos, 'videos.json')
+    old = []
+    if os.path.isfile(current):
+        with open(current) as f:
+            old = json.load(f).get('videos', [])
+    moved = {r['file'] for r in rows}
+    for r in rows:
+        os.replace(os.path.join(staging, r['file']), os.path.join(a.videos, r['file']))
+    merged = [r for r in old if r['file'] not in moved] + rows
+    with open(current + '.part', 'w') as f:
+        json.dump({'made': time.strftime('%Y-%m-%d %H:%M'), 'videos': sorted(merged, key=lambda r: r['title'].lower())},
+                  f, indent=1)
+    os.replace(current + '.part', current)
+    os.remove(listed)
+    say('delivered %d videos to %s' % (len(rows), a.videos))
+    return 0
+
+
+def verdicts(a):
+    """The owner's verdicts on the videos, by file name (the review page's results.json), or {}."""
+    path = os.path.join(os.path.dirname(a.videos), 'review', 'results.json')
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def passed(g, a):
+    """Whether the owner has passed the game's video as it is now."""
+    v = verdicts(a).get(video_name(g)) or {}
+    return v.get('verdict') == 'pass' and v.get('stamp') == stamp_of(os.path.join(a.videos, video_name(g)))
+
+
+def video_name(g):
+    """The file name of a game's video in the videos folder."""
+    return re.sub(r'[\\/:*?"<>|]', '-', g['video_title']) + '.mp4'
+
+
+def stamp_of(path):
+    """A video's version as the review page stamps it: size-mtime."""
+    return '%d-%d' % (os.path.getsize(path), int(os.path.getmtime(path))) if os.path.isfile(path) else None
+
+
+VARIANT = re.compile(r'[-_]add[-_][A-Za-z0-9_]+')
+
+
+def plain_name(name):
+    """A file or record name for a listing, without its variant suffix ("-add-..."), which names how the variant
+    was made rather than what it is."""
+    return VARIANT.sub('', name) if name else name
+
+
+def video_row(g, st):
+    """A video's line in videos.json."""
+    return {'file': st.get('mp4'), 'title': g['title'], 'patch': g['folder'], 'patch_file': g['patch'],
+            'should_show': SHOULD[need_of(g)], 'shows': SHOULD.get(st.get('source'), ''),
+            'route': ROUTE_NAMES.get(st.get('route'), st.get('route') or ''), 'how': ROUTES.get(st.get('route'), ''),
+            'recording': plain_name(st.get('rzx')), 'machine_played': bool(st.get('recorded')),
+            'start_frame': st.get('start'),
+            'has_loading_screen': bool(st.get('loading')), 'opens_with': st.get('opens_with') or '',
+            'fixed_check': st.get('fixed_check'), 'redone_after_review': st.get('after_review'),
+            'options_on': st.get('options_on', []),
+            'remade_because': st.get('remade_because'), 'master': st.get('master'),
+            'reel': 'show/%s/%s' % (g['folder'], S.clip_name(g['patch'], 'reel')),
+            'still_wipe': 'wipe' in st.get('clips', {}), 'live_wipe': 'wipe_reel' in st.get('clips', {})}
+
+
+def videos_list(games, states, a, held):
+    """staging/videos.json: the videos this run made that wait for delivery, and staging/held.json: the games held
+    back (failed twice by the owner, no new way to try them). The review folder is never touched here: nothing in it
+    is removed or replaced until --deliver."""
+    staging = staging_dir(a)
+    rows = []
+    for g in sorted(games, key=lambda g: g['folder'].lower()):
+        st = states.get(g['name'], {})
+        if st.get('status') == 'done' and st.get('staged') and os.path.isfile(os.path.join(staging, st.get('mp4', ''))):
+            rows.append(video_row(g, st))
+    os.makedirs(staging, exist_ok=True)
+    for name, data in (('videos.json', {'made': time.strftime('%Y-%m-%d %H:%M'), 'videos': rows}),
+                       ('held.json', {'made': time.strftime('%Y-%m-%d %H:%M'), 'held': held})):
+        with open(os.path.join(staging, name + '.part'), 'w') as f:
+            json.dump(data, f, indent=1)
+        os.replace(os.path.join(staging, name + '.part'), os.path.join(staging, name))
+    return len(rows)
+
+
+def contact_sheet(games, states, path):
+    """One frame from the middle of every reel, as the launcher shows it, labelled with the game and what it shows
+    ("Enhanced" or "our build"), 2x: for the owner to look over."""
+    from PIL import Image
+    import install_art
+    font = install_art.font_bytes()
+    cells = []
+    for g in sorted(games, key=lambda g: g['folder'].lower()):
+        st = states.get(g['name'], {})
+        clip = os.path.join(ROOT, 'show', g['folder'], S.clip_name(g['patch'], 'reel'))
+        if st.get('status') != 'done' or not os.path.isfile(clip):
+            continue
+        e = S.read_clip(clip)
+        frames = S.play(e['data'], e['width'], e['height'], e['frames'], True)[0]
+        cells.append((g['title'], SHOULD.get(st.get('source'), '?'), frames[len(frames) // 2], e['width'], e['height']))
+    cols, cw, ch = 8, 160 + 12, 120 + 24              # a gap between the cells, two label lines under each
+    sheet = bytearray(cols * cw * ((len(cells) + cols - 1) // cols) * ch)
+    width = cols * cw
+    def text(t, x0, y0, colour):
+        t = t if len(t) <= 20 else t[:19] + '.'
+        for i, c in enumerate(t):
+            code = ord(c) if 32 <= ord(c) < 127 else 63
+            for cx, bits in enumerate(font[(code - 32) * 8:(code - 31) * 8]):
+                for cy in range(8):
+                    if bits >> cy & 1:
+                        sheet[(y0 + cy) * width + x0 + 8 * i + cx] = colour
+    for n, (title, shows, frame, w, h) in enumerate(cells):
+        x0, y0 = (n % cols) * cw, (n // cols) * ch
+        for y in range(h):
+            sheet[(y0 + y) * width + x0:(y0 + y) * width + x0 + w] = frame[y * w:(y + 1) * w]
+        text(title, x0, y0 + 121, 0xFF)
+        text(shows, x0, y0 + 131, 0xBC if shows == 'Enhanced' else 0x1F)
+    rows = len(sheet) // width
+    rgb = bytes(v for i in sheet for v in S.rgb_of(i))
+    Image.frombytes('RGB', (width, rows), rgb).resize((width * 2, rows * 2), Image.NEAREST).save(path)
+    return len(cells)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='show_batch.py', description=__doc__.split('\n\n')[0])
     ap.add_argument('--work', default=os.path.expanduser('~/nxc-show-work'))
     ap.add_argument('--jobs', type=int, default=6)
     ap.add_argument('--only', nargs='*', help='these games (their name or patch folder) only')
+    ap.add_argument('--find-start', nargs='*', metavar='NAME',
+                    help='find start keys by trying (the held games and those with no recording, or these): what '
+                         'works goes into show_picks.json as the game\'s keys, what does not is reported')
+    ap.add_argument('--deliver', action='store_true',
+                    help='move the staged videos into the review folder together, and stop')
+    ap.add_argument('--remake-passed', metavar='WHY',
+                    help='make the --only games again even where the owner has passed their video, saying why '
+                         '(videos.json shows it beside his earlier pass)')
     ap.add_argument('--force', action='store_true', help='capture again even where nothing changed')
     ap.add_argument('--retry-failed', action='store_true', help='try again the games that failed for another reason')
     ap.add_argument('--redo', nargs='*', default=[], metavar='REASON',
@@ -574,6 +1064,10 @@ def main(argv=None):
     ap.add_argument('--overspec', default=os.environ.get('OVERSPEC', os.path.expanduser(
         '~/Dev_Projects/overspec/desktop/overspec')))
     a = ap.parse_args(argv)
+    if a.deliver:
+        return deliver(a)
+    if a.find_start is not None:
+        return find_starts(a)
     a.work = os.path.abspath(a.work)
     os.makedirs(os.path.join(a.work, 'batch'), exist_ok=True)
     games = discover(a.reference, a.records, a.work, a.dumps)
@@ -583,6 +1077,12 @@ def main(argv=None):
         seen[g['title']] = seen.get(g['title'], 0) + 1
         g['video_title'] = g['title'] if seen[g['title']] == 1 else '%s (%d)' % (g['title'], seen[g['title']])
     states, todo = {}, []
+    held, fails = [], failures(a)
+    review = {}
+    results = os.path.join(os.path.dirname(a.videos), 'review', 'results.json')
+    if os.path.isfile(results):                 # the owner's verdicts on the videos (the review page)
+        with open(results) as f:
+            review = json.load(f)
     for g in games:
         g['key'] = key_of(g)
         path = os.path.join(a.work, 'batch', g['name'] + '.json')
@@ -598,6 +1098,26 @@ def main(argv=None):
         fresh = st and st.get('key') == g['key'] and ((st['status'] == 'skipped' and st.get('reason') not in a.redo) or (
             st['status'] == 'done' and all(os.path.isfile(os.path.join(ROOT, 'show', g['folder'], S.clip_name(
                 g['patch'], k))) for k in st.get('clips', {}))) or (st['status'] == 'failed' and not a.retry_failed))
+        verdict = review.get(video_name(g)) or {}
+        if a.remake_passed and a.only and wanted and verdict.get('verdict') == 'pass':
+            g['remade_because'] = a.remake_passed
+        elif st and st.get('status') == 'done' and verdict.get('verdict') == 'pass' and verdict.get('stamp') == stamp_of(
+                os.path.join(a.videos, video_name(g))):
+            states[g['name']] = dict(st, review='pass')     # passed by the owner: never made again
+            continue
+        failed = fails.get(video_name(g), [])
+        if len(failed) >= 2 and not (g['pick'].get('keys') or g['pick'].get('rzx')):
+            held.append({'file': video_name(g), 'patch': g['folder'], 'title': g['title'],     # no third guess
+                         'failed': [{'when': w, 'reasons': r, 'note': n} for w, r, n in failed],
+                         'tried': [{k: t.get(k) for k in ('route', 'rzx', 'error') if t.get(k)}
+                                   for t in (st or {}).get('tries', [])][-6:],
+                         'last_route': (st or {}).get('route'), 'last_start': (st or {}).get('start')})
+            if st:
+                states[g['name']] = dict(st, held=True)
+            continue
+        if verdict.get('verdict') == 'fail' and verdict.get('stamp') == stamp_of(os.path.join(a.videos, video_name(g))):
+            g['review'] = {'reasons': verdict.get('reasons', []), 'note': verdict.get('note', '')}
+            fresh = False                                   # failed by the owner: made again
         if st and (fresh and not a.force or not wanted):
             states[g['name']] = st
         elif wanted:
@@ -628,15 +1148,21 @@ def main(argv=None):
     shutil.rmtree(check, ignore_errors=True)
     names = S.release_pack(games_txt, os.path.join(ROOT, 'show'), check, say=say)
     total = sum(os.path.getsize(os.path.join(check, *n.split('/'))) for n in names)
-    table, reasons, sources = coverage(games, states, total)
+    table, failing, met = coverage(games, states, total)
+    n = videos_list(games, states, a, held)
+    say('staged: %d new videos in %s; held: %d games' % (n, staging_dir(a), len(held)))
+    try:
+        n = contact_sheet(games, states, os.path.join(os.path.dirname(a.videos), 'Reels contact sheet.png'))
+        say('contact sheet: %d reels' % n)
+    except Exception as e:                      # the sheet is for looking at; the run stands without it
+        say('contact sheet failed: %s' % e)
     with open(os.path.join(ROOT, 'show', 'COVERAGE.md'), 'w') as f:
         f.write(table)
-    done = [s for s in states.values() if s.get('status') == 'done']
-    say('reels %d (%s), still wipes %d, live wipes %d; the pack %d bytes; without clips: %s' % (
-        sum('reel' in s['clips'] for s in done), ', '.join('%s %d' % kv for kv in sorted(sources.items())),
-        sum('wipe' in s['clips'] for s in done), sum('wipe_reel' in s['clips'] for s in done), total,
-        ', '.join('%s %d' % kv for kv in sorted(reasons.items(), key=lambda kv: -kv[1]))))
-    return 0
+    say('meets the rule: %d of %d (Enhanced %d, our build %d); the pack %d bytes' % (
+        sum(met.values()), len(games), met['enhanced'], met['default'], total))
+    for folder, why, _ in failing:
+        say('FALLS SHORT: %s: %s' % (folder, why))
+    return 1 if failing else 0
 
 
 if __name__ == '__main__':

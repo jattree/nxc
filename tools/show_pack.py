@@ -488,7 +488,7 @@ def show_clips(show_dir):
     out = []
     for folder in sorted(os.listdir(show_dir), key=lambda f: (f.lower(), f)):
         top = os.path.join(show_dir, folder)
-        if folder in ('README.txt', 'COVERAGE.md') and os.path.isfile(top):
+        if folder in ('README.txt', 'COVERAGE.md', 'BUILD-DIFFERENCES.md') and os.path.isfile(top):
             continue
         if not os.path.isdir(top) or os.path.islink(top):
             raise Wrong('%s: only patch folders belong in %s' % (folder, show_dir))
