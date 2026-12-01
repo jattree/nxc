@@ -1938,15 +1938,12 @@ remove_patches:
         ld      hl,cnt_top
         call    inc16
 .no_record:
-        ld      hl,c_news                   ; the news
-        call    set_pa
-        call    stat_pa
-        jr      c,.no_news
-        call    remove_pa
+        ld      hl,c_news                   ; the news, and the launcher's cache
+        call    delete_top
         ret     c
-        ld      hl,cnt_top
-        call    inc16
-.no_news:
+        ld      hl,c_launch
+        call    delete_top
+        ret     c
         ld      hl,(nxc_entries)            ; c:/nxc, if nothing is left in it
         ld      bc,(cnt_top)
         or      a
@@ -1969,6 +1966,19 @@ remove_patches:
         call    cwd_forget
 .done:
         call    progress_end
+        or      a
+        ret
+
+; The file named at HL, in c:/nxc itself, deleted if it is there, and counted in cnt_top. Carry and A if it cannot be.
+delete_top:
+        call    set_pa
+        call    stat_pa
+        ccf
+        ret     nc
+        call    remove_pa
+        ret     c
+        ld      hl,cnt_top
+        call    inc16
         or      a
         ret
 

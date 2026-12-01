@@ -102,12 +102,13 @@ each patch's author, the NexClash toolkit and its licence, the font's licence, F
   too), as they are nxc's. It writes `c:/nxc/NEWS.TXT` for the launcher's NEW and UPDATED marks: a line `N FOLDER` or
   `U FOLDER` (CR LF) for each game folder it made or changed, in the release's order, unless the one there is the same;
   an UPDATE that brings no game leaves the marks of the last one that did, so UPDATE run twice writes nothing the
-  second time. The scans pass over it, as over the record.
+  second time. The scans pass over it, as over the record and the launcher's cache, `c:/nxc/LAUNCH.DAT`.
 - **REMOVE** (`--remove`, `--delete-patches` for Y): asks first whether to delete the patch files too (N or ENTER keeps
   them); then takes every NXC line out of `browser.cfg`, every other line byte for byte as it was, takes the main
   menu's item out (below), deletes `c:/dot/NEXCLASH`, `c:/nextzxos/NXCHAND.BAS` and `c:/dot/NXC`, and
   `browser.cfg.bak-pre-nxc` if it is the same as `browser.cfg` then (kept if not); with Y, every file of nxc's in
-  `c:/nxc`, the record, `NEWS.TXT`, each folder left empty and `c:/nxc` if nothing is left in it. `c:/dot` and `c:/tmp` stay: they are NextZXOS's. With N the record stays, without the loader
+  `c:/nxc`, the record, `NEWS.TXT`, the launcher's cache `LAUNCH.DAT`, each folder left empty and `c:/nxc` if nothing
+  is left in it. `c:/dot` and `c:/tmp` stay: they are NextZXOS's. With N the record stays, without the loader
   and its hand-off.
 - **QUIT** restarts the Next.
 

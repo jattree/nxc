@@ -335,6 +335,23 @@ class Jobs(unittest.TestCase):
         self.assertIsNone(ih.Card(root).find("dot/NXC"))
         self.assertNotIn(b"dot/NXC", self.record(root))
 
+    def test_the_launchers_cache_is_nxcs(self):
+        """c:/nxc/LAUNCH.DAT, the launcher's: UPDATE leaves it, and counts it as no file of the player's; REMOVE with
+        the patches deletes it, and then c:/nxc, as setup_card.py does."""
+        root = self.installed_a("a")
+        cache = root / "nxc" / "LAUNCH.DAT"
+        cache.write_bytes(b"the launcher's cache")
+        self.to_b(root)
+        machine, summary = self.update_both(root)
+        self.assertEqual(cache.read_bytes(), b"the launcher's cache")
+        self.assertEqual(summary["left alone"], len(MINE))
+        self.assertIn("Left alone, not nxc's: %d" % len(MINE), flat(machine))
+        for name in MINE:                                       # (the player's files go elsewhere for the last part)
+            root.joinpath(*name.split("/")).unlink()
+        machine = self.remove_both(root, True)
+        self.assertFalse(cache.exists())
+        self.assertEqual(sorted(os.listdir(root / "nxc")), ["My Games", "Old Game (1984)(X)"])     # (emptied by hand)
+
     def test_a_file_of_the_players_where_a_new_patch_goes_is_left_alone(self):
         root = self.installed_a("a")
         rid = self.to_b(root)

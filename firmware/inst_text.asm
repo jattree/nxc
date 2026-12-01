@@ -200,6 +200,7 @@ s_nxc_slash:    db      "nxc/",0
 
 c_record:       db      "c:/nxc/INSTALLED.TXT",0
 c_news:         db      "c:/nxc/NEWS.TXT",0
+c_launch:       db      "c:/nxc/LAUNCH.DAT",0
 c_drive:        db      "c:/",0
 s_list:         db      "RELEASE.TXT",0
 s_known:        db      "KNOWN.TXT",0
@@ -214,3 +215,4 @@ k_nxc_slash:    db      "nxc/",0
 k_dot_nxc:      db      ".nxc",0
 k_record_name:  db      "INSTALLED.TXT",0
 k_news_name:    db      "NEWS.TXT",0
+k_launch_name:  db      "LAUNCH.DAT",0

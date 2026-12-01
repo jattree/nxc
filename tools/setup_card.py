@@ -49,6 +49,7 @@ LOADER = ('dot/NEXCLASH', 'nextzxos/NXCHAND.BAS', 'dot/NXC')     # the loader, i
 README = 'nxc/README.txt'
 RECORD = 'INSTALLED.TXT'                    # in c:/nxc
 NEWS = 'NEWS.TXT'                           # in c:/nxc: the games the last job added or changed, for the launcher
+LAUNCH = 'LAUNCH.DAT'                       # in c:/nxc: the launcher's cache of what each game folder holds
 # The NextZXOS main menu's item for the launcher, after Browser in menu 0 of c:/nextzxos/enMenus.cfg: .nxc sets %g to 1
 # when a game is chosen, writing c:/tmp/nxcgame.bas (its folder in d$, its name in p$), and the rest is browser.cfg's
 # NXC line with them.
@@ -333,7 +334,7 @@ def scan(root, release, record):
             for n in inside:
                 if os.path.isfile(os.path.join(host, n)):
                     files.append(CardFile(name, n, os.path.join(host, n), os.path.getsize(os.path.join(host, n))))
-        elif name.lower() not in (RECORD.lower(), NEWS.lower()):
+        elif name.lower() not in (RECORD.lower(), NEWS.lower(), LAUNCH.lower()):
             files.append(CardFile(None, name, host, os.path.getsize(host)))
     for f in files:
         rec = (record or {}).get(f.path.lower())
@@ -679,9 +680,10 @@ def remove(root, source=None, delete_patches=False, dry_run=False, say=print):
             rec = find(root, 'nxc', RECORD)
             if rec is not None:
                 job.do('delete the record %s' % rec, lambda: os.remove(rec))
-            news = find(root, 'nxc', NEWS)
-            if news is not None:
-                job.do('delete %s' % news, lambda: os.remove(news))
+            for own in (NEWS, LAUNCH):
+                path = find(root, 'nxc', own)
+                if path is not None:
+                    job.do('delete %s' % path, lambda p=path: os.remove(p))
             top = find(root, 'nxc')
             if top is not None and os.path.isdir(top):
                 rest = [n for n in os.listdir(top)] if not dry_run else None
