@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       The Simpsons: Bart vs. the Space Mutants
   Publisher   Ocean, 1991
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -29,7 +29,10 @@
               sheet the owner reviewed and edited (Bart, Homer, Moe and the
               others). Off by default. A painted set, colourist not named.
 
-  Changes     1.0: five patches, one a level, Enhanced in the cartoon's
+  Changes     1.3: with the painted graphics off the game still plays every
+              level with no tape: the start holds the same level reader the
+              painted builds use, in memory the game never touches
+              1.0: five patches, one a level, Enhanced in the cartoon's
               colours (a first pass)
               1.2: one patch for the whole tape, all five levels from memory
               with no tape changes, and Enhanced from the sprite sheet the
