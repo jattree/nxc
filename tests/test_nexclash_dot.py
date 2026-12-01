@@ -1483,10 +1483,19 @@ class Choices:
         nop
         nop
 """)],
-        "the output's CRC not checked": [("""        ld      ix,big_check
-        call    big_call
-""", """        ld      ix,big_check
-        nop
+        "the output's CRC not checked": [("""c_done: ld      hl,crc
+        ld      de,want
+        ld      b,4
+.crc:   ld      a,(de)
+        cpl
+        cp      (hl)
+        jr      nz,.wrong
+""", """c_done: ld      hl,crc
+        ld      de,want
+        ld      b,4
+.crc:   ld      a,(de)
+        cpl
+        cp      (hl)
         nop
         nop
 """)],

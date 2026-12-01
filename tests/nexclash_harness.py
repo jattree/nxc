@@ -169,7 +169,16 @@ class Machine:
         self.deleted: list[str] = []
         self.next_handle = 3
         self.selected = 0
-        self.nextregs = {0x07: 0}
+        self.nextregs = {0x07: 0, 0x15: 0, 0x4B: 0xE3}   # the speed; sprites off, as after a reset; see-through $E3
+        self.nextregs_at_start = dict(self.nextregs)
+        # The sprites, as ports $303B, $57 and $5B leave them (the patching look): 128 of 4 attribute bytes,
+        # 64 patterns of 256, and each change of Fogjaw's place with its sprites then (look_log).
+        self.sprites = [[0, 0, 0, 0] for _ in range(128)]
+        self.sprite_at = [0, 0]
+        self.patterns = bytearray(16384)
+        self.pattern_at = 0
+        self.look_page = None
+        self.look_log: list[tuple[int, list[list[int]]]] = []
         self.mmu = dict(HOST_MMU)
         self.pages: dict[int, bytearray] = {}
         self.allocated: list[int] = []
@@ -288,7 +297,26 @@ class Machine:
             self.problems.append("MMU6 or MMU7 was changed")
 
     def output(self, port: int, value: int) -> None:
-        if port == 0x243B:
+        if port == 0x303B:
+            self.sprite_at = [value & 0x7F, 0]
+            self.pattern_at = (value & 0x3F) << 8
+        elif port & 0xFF == 0x57:
+            n, k = self.sprite_at
+            self.sprites[n][k] = value
+            k += 1
+            if k == 4:              # the fifth byte only with bit 6 of the fourth set, which the look never sets
+                if value & 0x40:
+                    self.problems.append("a sprite with a fifth attribute byte")
+                n, k = (n + 1) & 0x7F, 0
+                if n - 1 == self.symbols.get("S_JAW", -1) + 1 and "lk_pos" in self.symbols and self.mmu[3] == self.look_page \
+                        and self.symbols["lk_spr"] <= self.m.pc <= self.symbols["lk_at"]:     # a step drawn, Fogjaw last
+                    a = self.symbols["lk_pos"]
+                    self.look_log.append((self.m.memory[a] | self.m.memory[a + 1] << 8, [list(s) for s in self.sprites]))
+            self.sprite_at = [n, k]
+        elif port & 0xFF == 0x5B:
+            self.patterns[self.pattern_at] = value
+            self.pattern_at = (self.pattern_at + 1) & 0x3FFF
+        elif port == 0x243B:
             self.selected = value
         elif port == 0x253B:
             if 0x50 <= self.selected <= 0x57:
@@ -404,7 +432,11 @@ class Machine:
                     self.key_page = page           # the key's during the menu (pre_alloc), freed at its end: nor this
                 elif not self.overlay_read:
                     self.check_page = page         # the cache's check's during the menu, freed at its end: nor this
+                stack = [m.memory[m.sp + i] | m.memory[m.sp + i + 1] << 8 for i in range(0, 16, 2)]
+                if "big_look_got" in self.symbols and self.symbols["big_look_got"] in stack:
+                    self.look_page = page          # the patching look's, taken last if there is one to spare: nor this
                 self.peak_pages = max(self.peak_pages, len(self.allocated) - (self.menu_page in self.allocated)
+                                      - (self.look_page in self.allocated)
                                       - (self.key_page in self.allocated) - (self.check_page in self.allocated))
                 m.e = page
                 return True
@@ -762,6 +794,11 @@ class Machine:
             out.append("the CPU speed was not restored")
         if self.layer != (0, 0):
             out.append(f"the display mode was not restored: {self.layer}")
+        if self.nextregs != self.nextregs_at_start:
+            out.append(f"NextREGs not restored: {self.nextregs}")
+        shown = [n for n, s in enumerate(self.sprites) if s[3] & 0x80]
+        if shown:
+            out.append(f"sprites left shown: {shown}")
         if self.bad_writes:
             out.append(f"{len(self.bad_writes)} writes out of range, first: pc {self.bad_writes[0][0]:#06x} "
                        f"to {self.bad_writes[0][1]:#06x}")
