@@ -32,7 +32,7 @@ this release or an earlier one published (RELEASE.TXT, KNOWN.TXT).
 --dry-run says what it would do and changes nothing. Names on the card are matched without regard to case, as FAT
 does. The same steps by hand are in README.md, "One-time card setup".
 """
-import argparse, os, shutil, sys, tempfile, zlib
+import argparse, os, shutil, string, sys, tempfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SDCARD = os.path.join(os.path.dirname(HERE), 'sdcard')
@@ -46,6 +46,12 @@ NXC_LINE = (b'NXC:clear 65367:load "\x7fsnapload.bas":f$="c:/tmp/nexclash.z80":a
 BACKUP_SUFFIX = '.bak-pre-nxc'
 COPIED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'))
 LOADER = ('dot/NEXCLASH', 'nextzxos/NXCHAND.BAS', 'dot/NXC')     # the loader, its hand-off and the launcher
+CLIPS = 'nxc/_games/show'                   # the launcher's gameplay clips: SHOW.IDX and SHOW/L/NAME.PAK in c:/nxc/_games,
+                                            # nxc's own as the loader is, put on by INSTALL and UPDATE, off by REMOVE
+
+
+def is_clip(path):
+    return path.lower().startswith(CLIPS)
 README = 'nxc/README.txt'
 RECORD = 'INSTALLED.TXT'                    # in c:/nxc
 NEWS = 'NEWS.TXT'                           # in c:/nxc: the games the last job added or changed, for the launcher
@@ -282,8 +288,12 @@ class Release:
         return make_release.release_file(self.folder, path)
 
     def patches(self):
-        """The list's entries for patch folders, nxc/FOLDER/NAME, in its order."""
-        return [e for e in self.entries if e[0].count('/') == 2 and e[0].lower().startswith('nxc/')]
+        """The list's entries for patch folders, nxc/FOLDER/NAME, in its order: the clips' files are not patches."""
+        return [e for e in self.entries if e[0].count('/') == 2 and e[0].lower().startswith('nxc/') and not is_clip(e[0])]
+
+    def clips(self):
+        """The list's entries for the launcher's clips, in its order."""
+        return [e for e in self.entries if is_clip(e[0])]
 
     def candidates(self, path, size):
         """The CRCs a file of this path and size has if this release or an earlier one published it."""
@@ -320,8 +330,9 @@ class CardFile:
 
 
 def scan(root, release, record):
-    """Every file in c:/nxc and in each folder in it, but the record, each marked as nxc's (with its CRC) or not.
-    Returns (files, {folder: count of entries}) with folders by their card names."""
+    """Every file in c:/nxc and in each folder in it, but the record and the clips (which the jobs see to as the
+    loader's), each marked as nxc's (with its CRC) or not. Returns (files, {folder: count of entries}) with folders by
+    their card names."""
     top = find(root, 'nxc')
     files, entries = [], {}
     if top is None or not os.path.isdir(top):
@@ -332,7 +343,7 @@ def scan(root, release, record):
             inside = sorted(os.listdir(host))
             entries[name] = len(inside)
             for n in inside:
-                if os.path.isfile(os.path.join(host, n)):
+                if os.path.isfile(os.path.join(host, n)) and not is_clip('nxc/%s/%s' % (name, n)):
                     files.append(CardFile(name, n, os.path.join(host, n), os.path.getsize(os.path.join(host, n))))
         elif name.lower() not in (RECORD.lower(), NEWS.lower(), LAUNCH.lower()):
             files.append(CardFile(None, name, host, os.path.getsize(host)))
@@ -396,6 +407,49 @@ class Job:
             if os.path.isfile(dst) and read(dst) == data:
                 self.say('%s is up to date' % dst); continue
             self.do('copy %s/%s to %s' % (folder, name, dst), lambda b=data, d=dst: write_file(d, b))
+
+    def copy_clips(self):
+        """The release's clip files, each copied unless the card's is already the same, whoever put it there (they
+        are nxc's, as the loader is); c:/nxc/_games made for them if need be. Returns how many were written."""
+        n = 0
+        for p, c, size in self.release.clips():
+            dst = place(self.root, *p.split('/'))
+            if os.path.isfile(dst) and os.path.getsize(dst) == size and crc_of(dst) == c:
+                continue
+            data = self.release.read(p)
+
+            def put(d=dst, b=data):
+                os.makedirs(os.path.dirname(d), exist_ok=True)
+                write_file(d, b)
+            self.do('copy %s to %s' % (p, dst), put)
+            n += 1
+        self.say('Clips: %s' % ('updated' if n else 'up to date'))
+        return n
+
+    def drop_clips(self, record, keep=()):
+        """The clip files the record or the release names, but those in keep (paths in lower case), deleted; then the
+        folders c:/nxc/_games/SHOW/0 and A to Z, and SHOW, each deleted if it is left empty."""
+        paths = {p.lower(): p for p, _, _ in self.release.clips()}
+        paths.update({k: e[0] for k, e in (record or {}).items() if is_clip(e[0])})
+        gone = set()
+        for key, p in paths.items():
+            host = find(self.root, *p.split('/'))
+            if key not in keep and host is not None and os.path.isfile(host):
+                self.do('delete %s' % host, lambda h=host: os.remove(h))
+                gone.add(host)
+        show = find(self.root, 'nxc', '_games', 'SHOW')
+        if show is None or not os.path.isdir(show):
+            return
+        left = []
+        for n in sorted(os.listdir(show)):
+            h = os.path.join(show, n)
+            if len(n) == 1 and (n == '0' or n.upper() in string.ascii_uppercase) and os.path.isdir(h) and \
+                    not [x for x in os.listdir(h) if os.path.join(h, x) not in gone]:
+                self.do('delete the empty folder %s' % h, lambda h=h: os.rmdir(h))
+            else:
+                left.append(n)
+        if not left:
+            self.do('delete the empty folder %s' % show, lambda: os.rmdir(show))
 
     def put_line(self, cfg_path, cfg, new):
         backup = cfg_path + BACKUP_SUFFIX
@@ -494,10 +548,11 @@ def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
     job.put_menu_item()
     if patches and rel.patches():
         copy_patches(job, record)
+    job.copy_clips()
     entries = []
     for p, c, n in rel.entries:
         key = p.lower()
-        if p in LOADER:
+        if p in LOADER or is_clip(p):
             entries.append((p, c, n))
         elif key == README.lower():
             card = find(root, 'nxc', 'README.txt')
@@ -560,7 +615,7 @@ def update(root, source=None, dry_run=False, say=print):
         writes, deletes, keep = [], [], []            # writes: (entry, where, a new file)
         wanted = {p.lower() for p, _, _ in rel.entries}
         for p, c, n in rel.entries:
-            if p in LOADER:
+            if p in LOADER or is_clip(p):
                 continue
             f = card.get(p.lower())
             if f is None:
@@ -593,7 +648,9 @@ def update(root, source=None, dry_run=False, say=print):
                 host = find(root, 'nxc', folder)
                 job.do('delete the empty folder %s' % host, lambda h=host: os.rmdir(h))
         written = {e[0].lower() for e, _, _ in writes}
-        job.write_record([e for e in rel.entries if e[0] in LOADER or e[0].lower() in written
+        job.drop_clips(record, keep={e[0].lower() for e in rel.clips()})   # the clips: those gone, then the rest
+        job.copy_clips()
+        job.write_record([e for e in rel.entries if e[0] in LOADER or is_clip(e[0]) or e[0].lower() in written
                           or e[0].lower() in keep])
         kinds = {}
         summary = games(files, deletes, [e[0] for e, _, _ in writes], kinds)
@@ -649,6 +706,7 @@ def remove(root, source=None, delete_patches=False, dry_run=False, say=print):
         cfg = read(cfg_path)
         new = without_nxc_lines(cfg)
         record = load_record(root)
+        job.drop_clips(record)                         # the clips, as the loader: whether the patches go or not
         files, entries = scan(root, job.release, record) if delete_patches else ([], {})
         if new != cfg:
             job.do('take the NXC line out of %s' % cfg_path, lambda: write_atomic(cfg_path, new))
@@ -690,7 +748,7 @@ def remove(root, source=None, delete_patches=False, dry_run=False, say=print):
                 if rest == []:
                     job.do('delete the empty folder %s' % top, lambda: os.rmdir(top))
         elif record is not None:
-            kept = [e for k, e in record.items() if e[0] not in LOADER]
+            kept = [e for k, e in record.items() if e[0] not in LOADER and not is_clip(e[0])]
             path = find(root, 'nxc', RECORD)
             head = make_release.read_list(path)[0]
             want = (head + '\r\n').encode('ascii', 'replace') + b''.join(line(*e) for e in kept)

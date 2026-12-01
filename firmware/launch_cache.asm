@@ -67,7 +67,9 @@ folders_key:
         db      F_OPENDIR
         jr      c,.end
         ld      (dh),a
-.entry: ld      a,(dh)
+.entry: call    ident_tick
+        call    io_safe
+        ld      a,(dh)
         ld      hl,DIRBUF
         push    hl
         pop     ix
@@ -313,6 +315,7 @@ write_cache:
         ld      hl,IOBUF
         push    hl
         pop     ix
+        call    io_safe
         rst     $08
         db      F_WRITE
         push    af

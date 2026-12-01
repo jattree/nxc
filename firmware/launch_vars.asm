@@ -9,6 +9,10 @@ im2_table:                                  ; the Next's vectors 0 to 15 (NextRE
         dw      nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr
         dw      nop_isr, nop_isr, nop_isr, frame_isr, nop_isr, nop_isr, nop_isr, nop_isr
 frames:         dw      0                   ; frame interrupts since the start
+latch_on:       db      0                   ; the frame latches keys (the list is up)
+key_latch:      db      0                   ; a key that went down, not taken yet
+latch_caps:     db      0                   ; CAPS SHIFT with it
+isr_prev:       db      0                   ; the key down at the frame before
 job:            db      0
 mmu3:           db      $ff
 my_count:       db      0
@@ -126,11 +130,7 @@ row_bg:         db      0
 row_fg:         db      0
 drawn_cursor:   dw      0
 keep_game:      dw      0
-needs_draw:     db      0
 needs_rows:     db      0
-needs_y:        db      0
-needs_step:     db      0
-needs_most:     db      0
 needs_t:        db      0
 needs_mask:     db      0
 lines_sum:      db      0                   ; lines_of sums what it reads (GAMES.TXT)
@@ -178,6 +178,62 @@ NAMEBUF:        ds      PATH_SIZE           ; a name NextZXOS is given
 DIRBUF:         ds      DIR_SIZE
 OUTBUF:         ds      128 + 3 + 7 + 260 + 3 + 262 + 1
 CELLROW:        ds      8 * 32 + 32         ; a row of cells: its 8 lines, then its attributes
+cell_mask:      db      $1f                 ; the rows of each cell's five drawn (bit 0 the top)
+cell_rm:        db      0
+rv_line:        db      0                   ; pixel lines loaded, in a tape's order
+rv_attr:        db      0                   ; character rows coloured
+rv_pilot:       db      0                   ; frames of the pilot's stripes left
+rv_t:           db      0                   ; the frame last worked in
+rv_p:           db      0
+rv_k:           db      0
+rapid:          db      0                   ; the last move came quickly after the one before
+last_move:      dw      0
+st_roll:        db      0                   ; stripes
+st_seed:        db      1
+st_n:           dw      0
+st_hi:          db      0
+st_y:           db      0
+st_h:           db      0
+st_org:         db      0
+card_st:        db      0
+gscale:         db      1
+bn_x:           dw      0
+bn_y:           db      0
+tag_col:        db      0
+pub_w:          db      0
+nl_w:           db      0
+pic_t0:         dw      0                   ; when the picture's work began
+pic_carded:     db      0                   ; its card says "Checking picture"
+check_after:    db      CHECK_AFTER
+opts:           db      OPT_IDENT | OPT_INTRO   ; the ident and the counts (the test harness turns them off)
+intro_on:       db      0                   ; the counts when the launcher opens
+intro_k:        db      0
+intro_tk:       dw      0
+intro_v:        dw      0
+cat_games:      dw      0                   ; GAMES.TXT's counts, in this order (intro_value)
+cat_patches:    dw      0
+cat_enhanced:   dw      0
+cat_cheats:     dw      0
+glow_at:        db      $ff
+ident_on:       db      0                   ; the Fogjaw ident
+ident_shown:    db      0
+ident_t0:       dw      0
+ident_last:     db      0
+ident_held:     db      0
+ident_ring:     db      0
+games_rows:     dw      0                   ; GAMES.TXT's lines after its first
+show_ok:        db      0                   ; SHOW.IDX: 0 not read yet, 1 good, 2 not to be used
+show_fh:        db      0                   ; it, open while the launcher runs
+show_ch:        db      0                   ; the playing clip's chunk
+show_page:      db      0                   ; the media page
+show_len:       ds      4
+show_head:      ds      SH_HEAD
+show_at:        ds      4
+show_try:       ds      SH_ENTRY
+show_rec:       ds      5                   ; a record's head
+show_bad:       dw      $ffff               ; a game whose clip failed
+zx_mem:         db      0                   ; the ZX0 decoder: 0 a patch's stream, 1 memory
+zx_limit:       dw      -PIC_END
         ALIGN   256
 S_WORK:         ds      256                 ; the state being made
 S_BASE:         ds      256                 ; a state kept: the game's, then the master key's

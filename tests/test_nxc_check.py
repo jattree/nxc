@@ -147,6 +147,25 @@ class TestCheck(Base):
         self.assertEqual(esp.requests, [C.request("/nxc/latest"), C.request("/nxc/2026-11-30-5085c54/RELEASE.TXT")])
         self.assertNotIn(b"ATE0", esp.commands)                 # its echo was off: left so
 
+    def test_a_release_with_a_clip_file_a_game_fits(self) -> None:
+        """The table holds 656 of the record's files: a release with a clip file for each of 141 games (about 440
+        files) is counted as tools/nxc_check.py counts it; a record of 657 says it is too long."""
+        clips = b"".join(b"%08x %d nxc/_games/SHOW/%s/%08X.PAK\r\n" % (n * 7919, 4000 + n, b"ABCDEFGH"[n % 8:n % 8 + 1], n)
+                         for n in range(141))
+        big = RELEASE + clips
+        self.assertGreater(big.count(b"\r\n"), 430)
+        esp = nh.FakeESP(files={"/nxc/latest": LATEST, "/nxc/%s-%s/RELEASE.TXT" % ID: big}, echo=False)
+        record = older(big)
+        lines, _ = self.page(self.run_check(record, esp))
+        self.assertEqual(lines, self.says(record, esp))
+        self.assertEqual(lines[0], "Update available:")
+        full = b"NXC installed 2026-11-24 1234567\r\n" + b"".join(
+            b"%08x 1 nxc/x/%d.nxc\r\n" % (n, n) for n in range(C.ENTRIES_MAX + 1))
+        esp = nh.FakeESP(files={"/nxc/latest": LATEST, "/nxc/%s-%s/RELEASE.TXT" % ID: big}, echo=False)
+        lines, _ = self.page(self.run_check(full, esp))
+        self.assertEqual(lines, self.says(full, esp))
+        self.assertEqual(lines, ["c:/nxc/INSTALLED.TXT is too long"])
+
     def test_small_pieces(self) -> None:
         """The answer in pieces of 100 bytes, as a slow chip might send it."""
         esp = self.site()

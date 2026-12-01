@@ -820,6 +820,7 @@ load_release:
         xor     a
         ld      (r_loaders),a
         ld      (r_readme),a
+        ld      (r_clips),a
         ld      hl,s_list
         call    src_pa
         ld      hl,add_release
@@ -836,6 +837,15 @@ load_release:
         ret
 
 add_release:
+        ld      hl,(lp_path)                ; a clip file: nxc's own, as the loader is (inst_clips.asm)
+        call    is_clip
+        jr      nz,.not_clip
+        ld      a,RF_LOADER
+        ld      (EB+E_FLAGS),a
+        ld      hl,r_clips
+        inc     (hl)
+        jp      .store
+.not_clip:
         ld      de,k_loader1
         call    path_is
         ld      a,RF_LOADER
@@ -976,6 +986,9 @@ load_record:
         ret
 
 add_record:
+        ld      hl,(lp_path)
+        call    is_clip
+        jr      z,.loader
         ld      de,k_loader1
         call    path_is
         jr      z,.loader
@@ -1218,6 +1231,12 @@ add_card_file:
         ld      (EB+E_HASH),hl
         ld      hl,(hash_want+2)
         ld      (EB+E_HASH+2),hl
+        ld      hl,PC                       ; (a clip file: the jobs see to those as the loader's)
+        call    is_clip
+        jr      nz,.card
+        or      a
+        ret
+.card:
         ld      hl,(scan_folder)
         ld      (EB+E_FOLD),hl
         ld      hl,PC

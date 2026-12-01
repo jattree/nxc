@@ -43,6 +43,7 @@ ide_bank:
         push    hl
         exx
         ld      d,0
+        call    io_safe
         exx                                 ; HL and E for IDE_BANK in the other set now
         ld      de,IDE_BANK
         ld      c,7
@@ -162,6 +163,7 @@ l2_take:
 ; folder and file name together can be longer. If that cannot be done, HL and IX are the whole name, which then fails
 ; as it would have. A folder made current is remembered (cwd_now), as each costs NextZXOS a search. (inst_fs.asm's)
 at:
+        call    io_safe
         ld      (at_name),hl
         push    hl
         pop     ix
@@ -275,18 +277,38 @@ open_read:
         db      F_OPEN
         ret
 
+; Before a call to NextZXOS: no page of Layer 2 at 0x6000, as NextZXOS may use a little of what is there for a
+; while (it builds names in it, and puts it back after, but a TV shows it meanwhile): the picture's page, scratch,
+; instead. Keeps all but F.
+io_safe:
+        push    af
+        push    bc
+        ld      a,(l2_page)
+        ld      b,a
+        ld      a,(mmu3)
+        sub     b
+        cp      L2_PAGES
+        jr      nc,.ok
+        ld      a,(pic_page)
+        call    map3
+.ok:    pop     bc
+        pop     af
+        ret
+
 ; Closes the handle at HL, if it is open, and marks it closed.
 close_at:
         ld      a,(hl)
         or      a
         ret     z
         ld      (hl),0
+        call    io_safe
         rst     $08
         db      F_CLOSE
         ret
 
 ; BC bytes of handle A to HL (HL and IX). BC: how many came. Carry if it failed.
 read_to:
+        call    io_safe
         push    hl
         pop     ix
         rst     $08
@@ -295,6 +317,7 @@ read_to:
 
 ; Seeks handle A to the 32 bits at HL, from the file's start. Carry if it failed.
 seek_to:
+        call    io_safe
         ld      e,(hl)
         inc     hl
         ld      d,(hl)
@@ -311,6 +334,7 @@ seek_to:
 
 ; The length of handle A into the 4 bytes at DE. Carry if it failed.
 length_of:
+        call    io_safe
         push    de
         ld      hl,STATBUF
         push    hl

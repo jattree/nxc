@@ -8,6 +8,7 @@
 ; Layer 2's, the games list's, and the picture's.
 
 REST            equ 15                      ; frames the cursor rests before its picture is made (0.3 s)
+RAPID           equ 25                      ; frames between two moves that make the second rapid
 REPEAT_DELAY    equ 18
 REPEAT_RATE     equ 3
 SCAN_PROGRESS   equ 50                      ; frames of looking at folders before the progress is shown
@@ -48,6 +49,9 @@ launch_main:
         jp      c,launch_fail
         ld      (pic_page),a
         call    ui_init
+        ld      a,(job)                     ; the list: the Fogjaw ident first, while it reads
+        or      a
+        call    z,ident_start
         call    read_date
         ld      a,(job)
         cp      JOB_INFO
@@ -60,6 +64,7 @@ launch_main:
         jp      launch_back
 .games: call    load_games
         jp      c,launch_fail
+        call    count_catalogue
         call    read_news
         call    folders_key                 ; the cache's key: one pass over c:/nxc
         call    read_cache
@@ -72,7 +77,11 @@ launch_main:
         ld      (bg_on),a
         ld      hl,0
         ld      (bg_next),hl
-.shown: call    count_ready
+.shown: call    ident_wait                  ; (a cached open: the ident to its end, or a key)
+        ld      a,(opts)                    ; the counts in the panel first
+        and     OPT_INTRO
+        ld      (intro_on),a
+        call    count_ready
         xor     a
         ld      (all_mode),a
         call    view_make
@@ -98,6 +107,8 @@ launch_leave:
         ld      a,(cache_dirty)             ; what the pass found so far, kept
         or      a
         call    nz,write_cache
+        ld      hl,show_fh                  ; SHOW.IDX
+        call    close_at
         di
         call    pic_close
         ld      a,$69                       ; nothing shown while its pages go (the stub puts the display back)
@@ -135,12 +146,33 @@ int_regs:
         db      $c6,0                       ; no UART interrupts
         db      $ff
 
+; Each frame: the count, and while the list is up a key that went down since the frame before latched (key_latch,
+; latch_caps), so that a press short enough to start and end inside a long read or decode is still taken once.
 frame_isr:
+        push    af
         push    hl
         ld      hl,(frames)
         inc     hl
         ld      (frames),hl
-        pop     hl
+        ld      a,(latch_on)
+        or      a
+        jr      z,.out
+        push    bc
+        push    de
+        call    scan_keys
+        ld      hl,isr_prev
+        cp      (hl)
+        ld      (hl),a
+        jr      z,.kept
+        or      a
+        jr      z,.kept
+        ld      (key_latch),a
+        ld      a,(caps)
+        ld      (latch_caps),a
+.kept:  pop     de
+        pop     bc
+.out:   pop     hl
+        pop     af
 nop_isr:
         ei
         reti
@@ -150,8 +182,22 @@ nop_isr:
 browse:
         call    draw_all
         call    scan_keys                   ; a key down already (the ENTER that chose the menu's item) waits to
-        ld      (held),a                    ; be let go
+        ld      (held),a                    ; be let go, and is no new press
+        di
+        ld      (isr_prev),a
+        xor     a
+        ld      (key_latch),a
+        inc     a
+        ld      (latch_on),a
+        ei
 .key:   call    key_get
+        push    af                          ; a key ends the counts
+        push    bc
+        ld      a,(intro_on)
+        or      a
+        call    nz,intro_stop
+        pop     bc
+        pop     af
         cp      ACT_CHECK
         jr      z,.update
         dec     a
@@ -181,7 +227,8 @@ browse:
         jr      .by
 .pgup:  ld      hl,-ROWS
 .by:    call    cursor_by
-.moved: call    show_cursor
+.moved: call    note_move
+        call    show_cursor
         jr      .key
 .all:   ld      a,(all_mode)
         xor     1
@@ -215,7 +262,16 @@ browse:
 ; Waits for a key, making the picture meanwhile. A: an ACT_ answer (C the letter for ACT_LETTER). The moves repeat
 ; while their key is held.
 key_get:
-.again: call    scan_keys
+.again: di                                  ; a press the frame latched, taken
+        ld      a,(latch_caps)
+        ld      b,a
+        ld      hl,key_latch
+        ld      a,(hl)
+        ld      (hl),0
+        ei
+        or      a
+        jr      nz,.press
+        call    scan_keys                   ; else a key held: repeated if a move; none: the rest
         or      a
         jr      nz,.down
         ld      (held),a
@@ -223,8 +279,11 @@ key_get:
         jr      .again
 .down:  ld      hl,held
         cp      (hl)
-        jr      z,.holding
-        ld      (hl),a
+        jr      nz,.again                   ; (another: the next frame latches it)
+        jr      .holding
+.press: ld      (held),a
+        ld      a,b                         ; CAPS SHIFT as it was then
+        ld      (caps),a
         ld      hl,(frames)
         ld      de,REPEAT_DELAY
         add     hl,de
@@ -369,9 +428,45 @@ scan_keys:
 key_map:
         db      0, "ZXCV", "ASDFG", "QWERT", "12345", "09876", "POIUY", 13, "LKJH", " ", 0, "MNB"
 
-; While no key is down: the picture, a piece at a time, once the cursor has rested.
-idle:
+; A move: rapid if it came within RAPID frames of the one before (its picture then comes at once).
+note_move:
+        ld      hl,$ffff                    ; a clip that failed may be tried again
+        ld      (show_bad),hl
         ld      hl,(frames)
+        ld      de,(last_move)
+        ld      (last_move),hl
+        or      a
+        sbc     hl,de
+        ld      de,RAPID
+        sbc     hl,de
+        ld      a,0
+        jr      nc,.slow
+        inc     a
+.slow:  ld      (rapid),a
+        ret
+
+; While no key is down, one thing moving at a time: the counts when the launcher opens; else the cursor's picture,
+; a piece at a time once the cursor has rested, then the pass over the folders; NEW and UPDATED glow but while a
+; picture is revealed.
+idle:
+        ld      a,(intro_on)
+        or      a
+        jp      nz,intro_step
+        ld      a,(pic_state)
+        cp      PS_REVEAL
+        call    c,glow_tick
+        ld      a,(pic_state)               ; a clip at its loop: the pass over the folders a turn
+        cp      PS_SHOW
+        jr      nz,.rest
+        ld      a,(show_bgturn)
+        or      a
+        jr      z,.rest
+        dec     a
+        ld      (show_bgturn),a
+        ld      a,(bg_on)
+        or      a
+        jp      nz,bg_step
+.rest:  ld      hl,(frames)
         ld      de,(moved_at)
         or      a
         sbc     hl,de
@@ -389,6 +484,7 @@ idle:
         include "launch_fs.asm"
         include "launch_games.asm"
         include "launch_cache.asm"
+        include "launch_show.asm"
         include "launch_key.asm"
 
 ; ---- the network part (net.asm, part 2)
@@ -452,8 +548,8 @@ b2_end:
         include "launch_ui.asm"
         include "launch_view.asm"
         include "launch_pic.asm"
+        include "launch_card.asm"
         include "launch_text.asm"
-        include "install_art.asm"
         include "launcher_art.asm"
 
 code0_end:
