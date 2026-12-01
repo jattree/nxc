@@ -211,6 +211,17 @@ class BuildCache(unittest.TestCase):
         _, card = self.start(card, built=False)
         self.assertEqual(card[NEX], self.want(""))
 
+    def test_the_launcher_rescued(self) -> None:
+        # A power cut between NXC Games' update's two renames of the launcher: c:/dot/NXC gone, NXC.NEW there. Any start
+        # renames it NXC; with NXC there, NXC.NEW is left alone, as with neither.
+        launcher = bytes(range(256)) * 8
+        for files, want in (({"$/dot/nxc.new": launcher}, {"$/dot/nxc": launcher}),
+                            ({"$/dot/nxc": b"old", "$/dot/nxc.new": launcher}, {"$/dot/nxc": b"old", "$/dot/nxc.new": launcher}),
+                            ({"$/dot/nxc": b"old"}, {"$/dot/nxc": b"old"}), ({}, {})):
+            with self.subTest(files=sorted(files)):
+                m, card = self.start(self.card(**files), system_dirs=("/tmp", "/nxc", "/dot"))
+                self.assertEqual({k: v for k, v in card.items() if k.startswith("$/dot/")}, want)
+
     def test_no_nxc_folder(self) -> None:
         _, card = self.start(self.card(), "1", system_dirs=("/tmp",), built=True)
         self.assertEqual(card[NEX], self.want("1"))

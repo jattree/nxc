@@ -176,6 +176,7 @@ class Machine:
         self.ever_allocated: list[int] = []
         self.peak_pages = 0
         self.key_page = None
+        self.check_page = None
         self.layer = (0, 0)
         self.width = 8
         self.integer_vars: dict[int, int] = {}
@@ -312,7 +313,7 @@ class Machine:
 
     def keyboard(self, row_mask: int) -> int:
         self.key_count += 1
-        if self.key_state == "gap" and self.key_count > 6000:
+        if self.key_state == "gap" and self.key_count > getattr(self, "key_gap", 6000):
             if self.keys:
                 name = self.keys.pop(0)
                 self.key_now = name
@@ -399,10 +400,12 @@ class Machine:
                 self.allocated.append(page)
                 if not self.overlay_read and self.menu_page is None:
                     self.menu_page = page          # the menu's own, before the menu: not counted in peak_pages
-                elif not self.overlay_read:
+                elif not self.overlay_read and self.key_page is None:
                     self.key_page = page           # the key's during the menu (pre_alloc), freed at its end: nor this
+                elif not self.overlay_read:
+                    self.check_page = page         # the cache's check's during the menu, freed at its end: nor this
                 self.peak_pages = max(self.peak_pages, len(self.allocated) - (self.menu_page in self.allocated)
-                                      - (self.key_page in self.allocated))
+                                      - (self.key_page in self.allocated) - (self.check_page in self.allocated))
                 m.e = page
                 return True
             if reason == 3:

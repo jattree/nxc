@@ -2038,6 +2038,16 @@ def pak_layout(packable, lengths, tail_end):
             while regions[rr] in raw: rr += 1
     return placed, raw
 
+def pak_m0(header, m0, ram_top, shadow):
+    """M0, the bank of the packed .nex's stub: m0, the bank after the most the game needs, if the Next has it; otherwise
+    the lowest from 8 the build does not list, after the entry bank in .nex order when the shadow is used (its bytes are
+    the entry bank's, and M0 is written in its own place); None for none (spec, "A packed .nex")."""
+    top = NEXT_2MB if ram_top is None else ram_top
+    if m0 <= top: return m0
+    for b in range(8, top + 1):
+        if not header[18 + b] and (not shadow or header[139] < 8 or b > header[139]): return b
+    return None
+
 def pak_refusal(header, m0, sp, pc):
     """Why a build is not packed, or None: then the bare .nex is written."""
     why = menu_refusal(header, m0)
@@ -2075,15 +2085,14 @@ def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), 
     """The packed .nex (spec, "A packed .nex") for these choices, or None when the build is not packed and the bare .nex
     is the one. The bare .nex with each BNK1 bank no trainer the menu offers changes (pak_trainer_banks) left out, and no
     chosen set either unless it is one the stub applies (pak_chunks), its stream lying instead, decrypted, in a bank
-    above it or in M0 (option_top + 1), followed by its chunk's stream, whose stub decodes them before it starts the
-    build."""
+    above it or in M0 (pak_m0), followed by its chunk's stream, whose stub decodes them before it starts the build."""
     info = {}
     full = apply(f, game=game, colours=colours, chosen=chosen, language=language, toggles=toggles, ram_top=ram_top, info=info)
     if bare is not None and bare != full: raise Wrong('not the bare .nex for these choices')
     header = bytearray(full[:512])
     sp, pc = struct.unpack_from('<HH', header, 12)
-    m0 = info['top'] + 1
-    if pak_refusal(header, m0, sp, pc) or (ram_top is not None and m0 > ram_top): return None
+    m0 = pak_m0(header, info['top'] + 1, ram_top, ((sp - STUB_SHADOW) & 0xFFFF) >= 0xC000)
+    if m0 is None or pak_refusal(header, m0, sp, pc): return None
     streams = info['streams']
     pokes = pak_trainer_banks(f, ram_top)
     chunks, scratch = pak_chunks(f, info['opened'][0], info, header, m0, ram_top, pokes)

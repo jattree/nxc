@@ -75,8 +75,11 @@ class RType(T.Base):
                     game = paths[0].read_bytes()
                 else:
                     game = nxc.FileSet([p.read_bytes() for p in paths], [nxc.kind_of_name(str(p)) for p in paths])
-                self.assertEqual(got, nxc.apply(self.patch, game=game))
-                self.assertEqual(hashlib.md5(got).hexdigest(), self.want)
+                bare = nxc.apply(self.patch, game=game)
+                self.assertEqual(got, nxc.apply_enter(self.patch, game))           # packed, since 26.12.04, its stub in
+                self.assertEqual(got[139], 11)                                     # bank 11, which the build does not list
+                self.assertLess(len(got), len(bare))
+                self.assertEqual(hashlib.md5(bare).hexdigest(), self.want)
 
     def test_a_known_bad_dump_is_refused_with_its_reason(self) -> None:
         m, failed, message, paths = self.run_case("known bad")

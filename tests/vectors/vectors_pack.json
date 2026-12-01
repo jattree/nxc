@@ -97,5 +97,84 @@
   "length": 688640,
   "crc32": "9fb8c71d",
   "md5": "4074e7040cd969fe428883c0dfc44e9b"
+ },
+ "m0_in_a_bank_not_listed": {
+  "file": "vector_pack_m0.nxc",
+  "patch_md5": "bbba3e6edaa880ee76784b702aecaef8",
+  "ram_top": 39,
+  "expected": {
+   "nothing": {
+    "bare": {
+     "length": 606720,
+     "crc32": "71f764fb",
+     "md5": "35b25109928451c1ca5bc1c43296e51c"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "c404d597",
+     "md5": "a78c1fd7f36ca4211cbea96d164428d5"
+    }
+   },
+   "Red": {
+    "bare": {
+     "length": 606720,
+     "crc32": "27fe036a",
+     "md5": "ee0d9ce3b2632b17fe6cfd7e90fa103f"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "59efa9eb",
+     "md5": "1d42e61d5a172b1740004e551356bd89"
+    }
+   },
+   "Smooth": {
+    "bare": {
+     "length": 606720,
+     "crc32": "59348170",
+     "md5": "93a793611385ccf786ee05d60de0d941"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "0bbf372f",
+     "md5": "119454fa4dc53c2270232529e580874a"
+    }
+   },
+   "Red and Smooth": {
+    "bare": {
+     "length": 606720,
+     "crc32": "0f3de6e1",
+     "md5": "021c4b1ae10f85b41b5c9787bc998f50"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "0f573b18",
+     "md5": "4a87f3b21fac651424eb4a28a87e420f"
+    }
+   },
+   "Lives": {
+    "bare": {
+     "length": 606720,
+     "crc32": "c5770e08",
+     "md5": "b1fa0698138bee64f59cf65cb1e4947f"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "8f50d2db",
+     "md5": "69491fa236be30f1ec71b716d8ec89c0"
+    }
+   },
+   "Red and Lives": {
+    "bare": {
+     "length": 606720,
+     "crc32": "937e6999",
+     "md5": "82a796e4dcdd3c8e7311b609e0feb16f"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "12bbaea7",
+     "md5": "9ad06c6de58ebbbe75069fd95604758b"
+    }
+   }
+  }
  }
 }

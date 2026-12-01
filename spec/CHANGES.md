@@ -6,6 +6,18 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.04: M0 in a bank the build does not list
+
+- **What:** M0, the packed `.nex`'s stub bank, is the bank after the most the game needs when the Next has that bank. When
+  it does not (a build that needs bank 111, such as R-Type, or a 1MB Next), M0 is now the lowest bank from 8 that the
+  build does not list. When the shadow is used, that bank must come after the entry bank in `.nex` order. M0 is written in
+  its own place in `.nex` order. The layout is unchanged: M0's second page is the first region, above every bank.
+  Spec: "A packed .nex".
+- **Reader needs:** no `OPT1` level and no flag. A reader that writes packed `.nex` files picks M0 this way.
+- **Stubs:** none changed. `pakstub.bin` already ran from any bank.
+- **Vectors:** `vectors_pack.json`, `m0_in_a_bank_not_listed`, with `vector_pack_m0.nxc` (the same made-up game, with
+  banks 14, 15 and 21 not in the build, on a Next whose highest bank is 39, so M0 is bank 14).
+
 ## 26.12.03: the colours line that starts ON (`INF1` `colours_on`)
 
 - **What:** an optional `INF1` key, `colours_on`, 1 to 16 characters, for a patch whose colours line offers exactly one

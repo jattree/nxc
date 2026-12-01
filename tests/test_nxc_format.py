@@ -753,6 +753,8 @@ class SeveralDumps(Case):
         failed, message = m.run('"patch.nxc"')
         self.assert_refused(m, failed, message, LEVEL)
         self.assertEqual(m.opened, ["patch.nxc"])
+        # on the screen first, longer than NextZXOS shows an error: where to get a newer loader
+        self.assertIn("This patch needs a newer loader.\rPress U in NXC Games to update.\r", m.printed.decode("latin-1"))
         added = nxc.add_target(only_sna, sna(self.banks), self.game, nxc.KIND_Z80, dict(file="game.z80"))
         self.assertEqual(dict(nxc.blocks(added)[1])[b"OPT1"][:2], b"\x01\0")
         self.assertEqual(nxc.original_with_pokes(only_sna, sna(self.banks), [1])[27 + 16384 + 16000], 0xAB)
@@ -828,8 +830,9 @@ class Split(Case):
         sizes.append(self.symbols["cache_size"])                                            # then the build cache's, read into the menu's page
         sizes.append(self.symbols["pak_size"])                                              # then the packed .nex's, into a page of its own
         sizes.append(self.symbols["PAKSTUB_LEN"] + 4)                                       # and its stub, with the tag
+        sizes.append(self.symbols["ci_size"])                                               # then the cache's check, in the menu
         self.assertEqual(len(self.binary), H.FIRST_PART + sum(sizes))
-        tail = self.symbols["pak_size"] + self.symbols["PAKSTUB_LEN"] + 4
+        tail = self.symbols["pak_size"] + self.symbols["PAKSTUB_LEN"] + 4 + self.symbols["ci_size"]
         self.assertEqual(self.symbols["FILE_REJ_AT"], len(self.binary) - self.symbols["rej_size"] - self.symbols["cache_size"] - tail)
         self.assertEqual(self.symbols["FILE_CACHE_AT"], len(self.binary) - self.symbols["cache_size"] - tail)
         self.assertEqual(self.symbols["FILE_PAK_AT"], len(self.binary) - tail)
@@ -1189,7 +1192,7 @@ class Memory(Case):
         said = "Needs more RAM: turn fix off"
         m, failed, message = self.go(needs_more, total_pages=96)
         self.assert_refused(m, failed, message, said)
-        self.assertEqual(m.ever_allocated, [m.menu_page, m.key_page])   # the menu's page and the key's alone
+        self.assertEqual(m.ever_allocated, [m.menu_page, m.key_page, m.check_page])   # the menu's page, the key's and the cache check's alone
         # A 2MB machine plays it. The bank that just fits a 1MB machine plays on one.
         m, failed, message = self.go(needs_more, total_pages=224)
         self.assertFalse(failed, message)
