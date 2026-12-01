@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Impossamole
   Publisher   Gremlin Graphics, 1990
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -23,7 +23,12 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Changes     1.0: Monty, the enemies, their shots and every other figure the
+  Changes     1.1: with the colour clash fix off, the game runs from the patch
+              alone, with no tape steps: the start the patch builds holds a
+              small level loader of the patch's own that copies every level
+              from memory filled from your tape, with no START TAPE. The fixed
+              game is byte for byte 1.0's.
+              1.0: Monty, the enemies, their shots and every other figure the
               game draws are Next hardware sprites, each in the game's own
               colour for it, with no outlines; they still go behind the
               bushes, trees and posts the original puts in front of them, and
@@ -52,13 +57,15 @@
               the title with the last score; pace in JNext +0.51% and -0.87%
               (two input seeds), no flicker, a 15-minute soak clean; all eight
               cheat combinations rebuild exactly; OverSpec from this menu.
-              Checked by the owner in OverSpec, 2026-11-30: good.
+              Checked by the owner in OverSpec, 2026-11-30: good. 1.1 not yet
+              on hardware.
 
   Replay      Five level sections and a game-over run: every sprite pixel, the
               ULA and memory against the original
 
   Emulator    JNext pace, flicker and 15-minute soak; OverSpec from the nxc
-              menu
+              menu. 1.1 with the fix off (the plain .nex) in JNext,
+              2026-12-01: plays with no tape, two levels loaded from memory.
 
   Coverage    All five levels, scroll steps, level loads, game over, title
 
