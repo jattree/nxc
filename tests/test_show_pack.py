@@ -122,60 +122,92 @@ class Index(unittest.TestCase):
         src = [write_source(self.tmp / "a", self.reel, 64, 48),
                write_source(self.tmp / "b", [self.reel[0], self.reel[5]], 64, 48, type="wipe", build="both",
                             folder="Beta (1985)(Nobody)", patch="Beta (1985)(Nobody).nxc")]
-        self.idx, self.pak = S.pack(GAMES, [str(s) for s in src], str(self.tmp / "out"), say=lambda *a: None)
+        self.show = self.tmp / "show"
+        S.encode_sources([str(x) for x in src], str(self.show), say=lambda *a: None)
+        self.out = self.tmp / "out"
+        self.names = S.release_pack(GAMES, str(self.show), str(self.out), say=lambda *a: None)
+        self.idx = (self.out / "SHOW.IDX").read_bytes()
+        self.chunks = {int(n[4:6]): (self.out / n).read_bytes() for n in self.names[1:]}
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
 
     def test_reads_back(self):
-        head, table, entries = S.read_index(self.idx, self.pak, GAMES)
-        self.assertEqual((head["rows"], head["entries"]), (2, 2))
+        self.assertEqual(self.names, ["SHOW.IDX", "SHOW01.PAK", "SHOW02.PAK"])
+        head, chunks, table, entries = S.read_index(self.idx, GAMES)
+        self.assertEqual((head["rows"], head["entries"], sorted(chunks)), (2, 2, [1, 2]))
         self.assertEqual(table, [0, 1])
         reel = S.entries_for(table, entries, 0)[0]
-        self.assertEqual((reel["x"], reel["y"]), ((160 - 64) // 2, (120 - 48) // 2))
-        self.assertEqual(reel["period"], 2)
-        self.assertIn(S.decode_entry(self.pak, reel), (self.reel[0::2], self.reel[1::2]))
+        self.assertEqual((reel["x"], reel["y"], reel["period"], reel["chunk"]), (48, 36, 2, 1))
+        self.assertIn(S.decode_entry(self.chunks[1], reel), (self.reel[0::2], self.reel[1::2]))
         wipe = S.entries_for(table, entries, 1)[0]
-        self.assertEqual(S.decode_entry(self.pak, wipe), [self.reel[0], self.reel[5]])
+        self.assertEqual(S.decode_entry(self.chunks[2], wipe), [self.reel[0], self.reel[5]])
+
+    def test_a_chunk_does_not_depend_on_the_catalogue(self):
+        other = GAMES + b"Gamma\tGamma (1986)(Nobody)\tGamma (1986)(Nobody).nxc\t\t\t\t\t0\tg*1\r\n"
+        S.release_pack(other, str(self.show), str(self.tmp / "out2"), say=lambda *a: None)
+        for n in self.names[1:]:
+            self.assertEqual((self.tmp / "out2" / n).read_bytes(), (self.out / n).read_bytes())
+        self.assertNotEqual((self.tmp / "out2" / "SHOW.IDX").read_bytes(), self.idx)
+
+    def test_a_missing_or_wrong_chunk_turns_off_only_its_titles(self):
+        (self.out / "SHOW02.PAK").unlink()
+        head, chunks, table, entries, files = S.read_pack(str(self.out), GAMES)
+        self.assertIsNone(files[2])
+        self.assertIsNotNone(files[1])
+        S.decode_entry(files[1], entries[0])
+        (self.out / "SHOW02.PAK").write_bytes(self.chunks[2] + b"\0")
+        self.assertIsNone(S.read_pack(str(self.out), GAMES)[4][2])
+        (self.out / "SHOW02.PAK").write_bytes(self.chunks[1])
+        self.assertIsNone(S.read_pack(str(self.out), GAMES)[4][2])
 
     def test_damage_anywhere_is_found(self):
         for k in range(0, len(self.idx), 3):
             bad = bytearray(self.idx)
             bad[k] ^= 0x40
             with self.assertRaises(S.Wrong):
-                S.read_index(bytes(bad), self.pak, GAMES)
-        for k in range(S.PAK_HEADER, len(self.pak), 97):
-            bad = bytearray(self.pak)
+                S.read_index(bytes(bad), GAMES)
+        head, chunks, table, entries = S.read_index(self.idx, GAMES)
+        for k in range(0, len(self.chunks[1]), 97):
+            bad = bytearray(self.chunks[1])
             bad[k] ^= 1
-            with self.assertRaises(S.Wrong):
-                S.read_index(self.idx, bytes(bad), GAMES)
+            self.assertFalse(S.chunk_ok(1, bytes(bad), chunks))
+        e = entries[0]
+        bad = bytearray(self.chunks[1])
+        bad[e["offset"] + 40] ^= 1
+        with self.assertRaises(S.Wrong):
+            S.decode_entry(bytes(bad), e)
 
-    def test_stale_or_cut_pack_is_refused(self):
+    def test_stale_or_cut_index_is_refused(self):
         with self.assertRaises(S.Wrong):
-            S.read_index(self.idx, self.pak, GAMES + b"Gamma\tG\tG.nxc\t\t\t\t\t0\tg*1\r\n")
+            S.read_index(self.idx, GAMES + b"Gamma\tG\tG.nxc\t\t\t\t\t0\tg*1\r\n")
         with self.assertRaises(S.Wrong):
-            S.read_index(self.idx, self.pak[:-1], GAMES)
-        with self.assertRaises(S.Wrong):
-            S.read_index(self.idx[:-5] + self.idx[-4:], self.pak, GAMES)
+            S.read_index(self.idx[:-5] + self.idx[-4:], GAMES)
 
     def reseal(self, idx: bytearray) -> bytes:
         return bytes(idx[:-4]) + struct.pack("<I", S.sum32(bytes(idx[:-4])))
 
     def test_bounds_with_good_checksums(self):
-        base = S.IDX_HEADER + 2 * 2
-        for field, offset, value in (("offset past the pak", 12, 0x7FFFFFF0), ("length past the pak", 16, 0x10000000),
+        base = S.IDX_HEADER + S.CHUNK_REC * 2 + 2 * 2
+        for field, offset, value in (("offset past the chunk", 16, 0x7FFFFFF0), ("length past the chunk", 20, 0x10000000),
                                      ("width past the panel", 4, 161), ("x past the panel", 6, 120),
-                                     ("row past the table", 0, 9), ("loop past the data", 24, 0x7FFFFFF0),
-                                     ("unknown type", 2, 9)):
+                                     ("row past the table", 0, 9), ("loop past the data", 28, 0x7FFFFFF0),
+                                     ("unknown type", 2, 9), ("a chunk not in the table", 12, 5),
+                                     ("offset inside the header", 16, 3)):
             bad = bytearray(self.idx)
-            size = 4 if offset in (12, 16, 24) else (2 if offset == 0 else 1)
+            size = 4 if offset in (16, 20, 24, 28) else (2 if offset == 0 else 1)
             bad[base + offset:base + offset + size] = value.to_bytes(size, "little")
             with self.assertRaises(S.Wrong, msg=field):
-                S.read_index(self.reseal(bad), self.pak, GAMES)
+                S.read_index(self.reseal(bad), GAMES)
+        rows_at = S.IDX_HEADER + S.CHUNK_REC * 2
         bad = bytearray(self.idx)
-        bad[S.IDX_HEADER:S.IDX_HEADER + 2] = (1).to_bytes(2, "little")
+        bad[rows_at:rows_at + 2] = (1).to_bytes(2, "little")
         with self.assertRaises(S.Wrong, msg="row table"):
-            S.read_index(self.reseal(bad), self.pak, GAMES)
+            S.read_index(self.reseal(bad), GAMES)
+        bad = bytearray(self.idx)
+        bad[S.IDX_HEADER] = 30
+        with self.assertRaises(S.Wrong, msg="chunk number"):
+            S.read_index(self.reseal(bad), GAMES)
 
     def test_bad_payloads(self):
         w, h = 8, 8
@@ -191,6 +223,15 @@ class Index(unittest.TestCase):
         with self.assertRaises(S.Wrong):
             list(S.iter_records(rec))
 
+    def test_clip_files(self):
+        clip = next(self.show.glob("*/*.reel.shw"))
+        S.read_clip(str(clip))
+        raw = bytearray(clip.read_bytes())
+        raw[-3] ^= 1
+        clip.write_bytes(bytes(raw))
+        with self.assertRaises(S.Wrong):
+            S.read_clip(str(clip))
+
 
 class Allowlist(unittest.TestCase):
     def setUp(self):
@@ -202,11 +243,11 @@ class Allowlist(unittest.TestCase):
 
     def refused(self, path: Path):
         with self.assertRaises(S.Wrong):
-            S.pack(GAMES, [str(path)], str(self.tmp / "out"), say=lambda *a: None)
+            S.encode_sources([str(path)], str(self.tmp / "show"), say=lambda *a: None)
 
-    def test_a_good_source_packs(self):
-        S.pack(GAMES, [str(write_source(self.tmp / "ok", self.frames, 16, 16))], str(self.tmp / "out"),
-               say=lambda *a: None)
+    def test_a_good_source_encodes(self):
+        S.encode_sources([str(write_source(self.tmp / "ok", self.frames, 16, 16))], str(self.tmp / "show"),
+                         say=lambda *a: None)
 
     def test_game_files_and_anything_else_refused(self):
         for i, (name, data) in enumerate((("game.z80", b"\0" * 30), ("game.rzx", b"RZX!"), ("x.tzx", b"ZXTape!"),
@@ -223,8 +264,8 @@ class Allowlist(unittest.TestCase):
             self.refused(src)
 
     def test_fields_colours_sizes_folders(self):
-        src = write_source(self.tmp / "f", self.frames, 16, 16, snapshot="x.z80")
-        self.refused(src)
+        self.refused(write_source(self.tmp / "f", self.frames, 16, 16, snapshot="x.z80"))
+        self.refused(write_source(self.tmp / "p", self.frames, 16, 16, folder="../escape"))
         src = write_source(self.tmp / "c", self.frames, 16, 16)
         S.write_png(str(src / "0001.png"), 16, 16, [bytes((1, 2, 3)) * 16] * 16)     # not a colour the Next makes
         self.refused(src)
@@ -234,28 +275,38 @@ class Allowlist(unittest.TestCase):
         src = write_source(self.tmp / "d", self.frames, 16, 16)
         (src / "more").mkdir()
         self.refused(src)
-        src = write_source(self.tmp / "big", [bytes(161 * 4)], 161, 4)
-        self.refused(src)
-        src = write_source(self.tmp / "n", self.frames, 16, 16, frames=4)
-        self.refused(src)
+        self.refused(write_source(self.tmp / "big", [bytes(161 * 4)], 161, 4))
+        self.refused(write_source(self.tmp / "n", self.frames, 16, 16, frames=4))
+
+    def test_the_release_packs_only_clip_files(self):
+        show = self.tmp / "show"
+        S.encode_sources([str(write_source(self.tmp / "ok", self.frames, 16, 16))], str(show), say=lambda *a: None)
+        folder = next(show.iterdir())
+        for name, data in (("game.z80", b"\0" * 30), ("Alpha (1984)(Nobody).rzx", b"RZX!"), ("notes.txt", b"x"),
+                           ("x.reel.shw", b"RZX!" + bytes(60))):
+            (folder / name).write_bytes(data)
+            with self.assertRaises(S.Wrong, msg=name):
+                S.release_pack(GAMES, str(show), str(self.tmp / "out"), say=lambda *a: None)
+            (folder / name).unlink()
+        (show / "loose.z80").write_bytes(b"\0")
+        with self.assertRaises(S.Wrong):
+            S.release_pack(GAMES, str(show), str(self.tmp / "out"), say=lambda *a: None)
 
 
 class Vectors(unittest.TestCase):
     def test_committed_vectors_decode_to_their_frames(self):
         games = (VECTORS / "GAMES.TXT").read_bytes()
-        idx, pak = (VECTORS / "SHOW.IDX").read_bytes(), (VECTORS / "SHOW.PAK").read_bytes()
+        head, chunks, table, entries, files = S.read_pack(str(VECTORS), games)
         frames = (VECTORS / "FRAMES.BIN").read_bytes()
-        head, table, entries = S.read_index(idx, pak, games)
         at = 0
         for e in entries:
-            for f in S.decode_entry(pak, e):
+            for f in S.decode_entry(files[e["chunk"]], e):
                 n = e["width"] * e["height"]
                 self.assertEqual(f, frames[at:at + n])
                 at += n
         self.assertEqual(at, len(frames))
         self.assertTrue(head["flags"] & S.P_ZX0)
-        kinds = {S.TYPE_NAMES[e["type"]] for e in entries}
-        self.assertEqual(kinds, {"reel", "wipe", "card"})
+        self.assertEqual({S.TYPE_NAMES[e["type"]] for e in entries}, {"reel", "wipe", "card"})
 
 
 if __name__ == "__main__":

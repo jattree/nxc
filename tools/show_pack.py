@@ -1,25 +1,27 @@
 #!/usr/bin/env python3
-"""The NXC Games launcher's show pack: gameplay reels, clash wipes and cards for the preview panel, in two files on the
-card, c:/nxc/_games/SHOW.IDX and SHOW.PAK (spec/SHOW-FORMAT.md). This is the encoder, the packer and the reference
-decoder the launcher's Z80 player is checked against. Python 3 and its standard library only (zx0 compression, when
-asked for, uses the compressor nxc.py uses: NXC_ZX0_DIR).
+"""The NXC Games launcher's show pack: gameplay reels, clash wipes and cards for the preview panel, as files on the card
+in c:/nxc/_games/: SHOW.IDX and the chunks SHOW00.PAK to SHOW26.PAK (spec/SHOW-FORMAT.md). This is the encoder, the
+packer and the reference decoder the launcher's Z80 player is checked against. Python 3 and its standard library only
+(zx0 compression, when asked for, uses the compressor nxc.py uses: NXC_ZX0_DIR).
 
-    show_pack.py pack SOURCE_DIR... --games GAMES.TXT -o OUT_DIR [--zx0] [--rate auto|25|12.5] [--budget KIB]
-    show_pack.py check OUT_DIR --games GAMES.TXT
-    show_pack.py info OUT_DIR
-    show_pack.py decode OUT_DIR --row N -o PNG_DIR      (every frame of the row's entries, as the player shows them)
+    show_pack.py encode SOURCE_DIR... [-o show/] [--zx0] [--rate auto|25|12.5] [--budget KIB]
+    show_pack.py pack --games GAMES.TXT -o OUT_DIR [--show show/]
+    show_pack.py check|info DIR [--games GAMES.TXT]
+    show_pack.py decode DIR --row N -o PNG_DIR [--scale 2]     (every frame of a game's clips, as the launcher shows them)
 
-A SOURCE_DIR is one entry's rendered frames, as tools/show_capture.py writes them: show.json and 0000.png, 0001.png
-and so on, nothing else. The packer takes only those: pixels in the Next's colours and a few named fields. Game files,
-snapshots, recordings and memory dumps are refused by name and by content, and nothing from a source reaches the pack
-but the pixels, re-encoded.
+Two steps. `encode` turns a SOURCE_DIR, one entry's rendered frames as tools/show_capture.py writes them (show.json and
+0000.png, 0001.png and so on, nothing else), into a clip file in the repository's show/ folder. `pack`, which
+make_release.py runs for every release, puts the clips of the games GAMES.TXT lists into SHOW.IDX and the chunks. Only
+rendered frames are taken: pixels in the Next's colours and a few named fields. Game files, snapshots, recordings and
+memory dumps are refused by name and by content, and nothing from a source reaches a clip but the pixels, re-encoded.
 """
-import argparse, json, os, struct, sys, zlib
+import argparse, json, os, re, struct, sys, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-IDX_MAGIC, PAK_MAGIC, VERSION = b'NXSH', b'NXSP', 1
-IDX_HEADER, ENTRY_SIZE, PAK_HEADER = 32, 32, 16
+IDX_MAGIC, CHUNK_MAGIC, CLIP_MAGIC, VERSION = b'NXSH', b'NXSP', b'NXSC', 1
+IDX_HEADER, ENTRY_SIZE, CHUNK_HEADER, CHUNK_REC, CLIP_HEADER = 32, 32, 16, 12, 32
+BUDGET = 64 * 1024                          # bytes a second a reel may read at 25 fps, else it is made 12.5
 PANEL_W, PANEL_H = 160, 120                 # the launcher's picture (firmware/launch_view.asm PIC_W, PIC_H)
 RECORD_MAX = 8192                           # a record, its header too, fits one 8K media page
 DECODED_MAX = 8192                          # and a zx0 record's decoded payload another
@@ -45,7 +47,7 @@ GAME_EXTENSIONS = ('.z80', '.sna', '.szx', '.slt', '.tap', '.tzx', '.pzx', '.csw
                    '.scr', '.bin', '.rom', '.dsk', '.trd', '.scl', '.mgt', '.img', '.mdr', '.sav', '.jns', '.dck',
                    '.mem', '.dump', '.raw', '.zip', '.gz', '.7z', '.rar')
 GAME_SIGNATURES = (b'RZX!', b'NXC1', b'Next', b'ZXTape!', b'ZXST', b'MV - CPC', b'EXTENDED', b'PK\x03\x04',
-                   b'\x1f\x8b', b'NXSH', b'NXSP')
+                   b'\x1f\x8b', b'NXSH', b'NXSP', b'NXSC')
 
 
 class Wrong(Exception):
@@ -430,80 +432,175 @@ def play(data, w, h, frames, loops):
     return shown, loop_at
 
 
-# ---- the index and the pack
+# ---- clips: one entry's encoded data, kept in the repository under show/ so that every release can carry it
+
+def clip_bytes(e):
+    """A clip file (.shw): a 32-byte header, then the entry's data, as the pack will hold it."""
+    data = e['data']
+    return CLIP_MAGIC + struct.pack('<BBBBBBBBHBBIHHII', VERSION, e['type'], e['flags'], e['build'], e['width'],
+                                    e['height'], e['x'], e['y'], e['frames'], e['period'], 0, e['loop'], e['largest'],
+                                    0, len(data), sum32(data)) + data
+
+
+def clip_name(patch, kind):
+    return '%s.%s.shw' % (patch[:-4], kind)
+
+
+def read_clip(path):
+    """A clip file -> its entry fields and data, decoded in full first: Wrong unless every frame plays."""
+    with open(path, 'rb') as f:
+        raw = f.read()
+    if len(raw) < CLIP_HEADER or raw[:4] != CLIP_MAGIC:
+        raise Wrong('%s is not a clip' % path)
+    (ver, kind, flags, build, w, h, x, y, frames, period, _, loop, largest, _, length, total) = struct.unpack_from(
+        '<BBBBBBBBHBBIHHII', raw, 4)
+    data = raw[CLIP_HEADER:]
+    if ver != VERSION or kind not in TYPE_NAMES or len(data) != length or sum32(data) != total:
+        raise Wrong('%s: version %d, type %d, or its data is damaged' % (path, ver, kind))
+    if not (0 < w and x + w <= PANEL_W and 0 < h and y + h <= PANEL_H) or build not in BUILDS.values():
+        raise Wrong('%s: %dx%d at %d,%d, build %d' % (path, w, h, x, y, build))
+    if flags & ~(E_LOOPS | E_ZX0):
+        raise Wrong('%s: flags %02x' % (path, flags))
+    e = {'type': kind, 'flags': flags, 'build': build, 'width': w, 'height': h, 'x': x, 'y': y, 'frames': frames,
+         'period': period, 'loop': loop, 'largest': largest, 'data': data}
+    play(data, w, h, frames, bool(flags & E_LOOPS))
+    check_loop(data, e)
+    if largest != max(decoded_size(r) for r in iter_records(data)):
+        raise Wrong('%s: its largest payload is not %d' % (path, largest))
+    return e
+
+
+def check_loop(data, e):
+    """The loop offset is frame 1's first record."""
+    if e['flags'] & E_LOOPS and e['frames'] > 1:
+        ends = [off for off, flags, p in iter_records(data) if not flags & R_MORE]
+        first = next(off for off, flags, p in iter_records(data) if off > ends[0])
+        if first != e['loop']:
+            raise Wrong('loop offset %d, frame 1 is at %d' % (e['loop'], first))
+    elif e['loop']:
+        raise Wrong('a loop offset without a loop')
+
+
+def show_clips(show_dir):
+    """The clips under show_dir: [(folder, patch, kind, path)]. Refuses anything there but patch folders holding
+    clip files named for their patch: the release packs only these."""
+    out = []
+    for folder in sorted(os.listdir(show_dir), key=lambda f: (f.lower(), f)):
+        top = os.path.join(show_dir, folder)
+        if folder == 'README.txt' and os.path.isfile(top):
+            continue
+        if not os.path.isdir(top) or os.path.islink(top):
+            raise Wrong('%s: only patch folders belong in %s' % (folder, show_dir))
+        for name in sorted(os.listdir(top)):
+            m = re.fullmatch(r'(.+)\.(reel|wipe|card|wipe_reel)\.shw', name)
+            if not m or not os.path.isfile(os.path.join(top, name)):
+                raise Wrong('%s/%s is not a clip file' % (folder, name))
+            out.append((folder, m.group(1) + '.nxc', m.group(2), os.path.join(top, name)))
+    return out
+
+
+# ---- the index and the chunks
+
+def chunk_of(folder):
+    """The chunk a game's clips go in: 1 to 26 for a folder starting A to Z, 0 for any other start."""
+    c = folder[:1].upper()
+    return ord(c) - 64 if 'A' <= c <= 'Z' else 0
+
+
+def chunk_name(n):
+    return 'SHOW%02d.PAK' % n
+
 
 def entry_bytes(e):
-    return struct.pack('<HBBBBBBHBBIIIIHBB', e['row'], e['type'], e['flags'], e['width'], e['height'], e['x'], e['y'],
-                       e['frames'], e['period'], e['palette'], e['offset'], e['length'], e['sum'], e['loop'],
-                       e['largest'], e['build'], 0)
+    return struct.pack('<HBBBBBBHBBBBHIIII', e['row'], e['type'], e['flags'], e['width'], e['height'], e['x'], e['y'],
+                       e['frames'], e['period'], 0, e['chunk'], e['build'], e['largest'], e['offset'], e['length'],
+                       e['sum'], e['loop'])
 
 
-ENTRY_FIELDS = ('row', 'type', 'flags', 'width', 'height', 'x', 'y', 'frames', 'period', 'palette', 'offset', 'length',
-                'sum', 'loop', 'largest', 'build', 'reserved')
+ENTRY_FIELDS = ('row', 'type', 'flags', 'width', 'height', 'x', 'y', 'frames', 'period', 'palette', 'chunk', 'build',
+                'largest', 'offset', 'length', 'sum', 'loop')
 
 
 def write_pack(games_txt, entries):
-    """entries: [{row, type, flags, width, height, x, y, frames, period, build, data, loop, largest}] -> (idx, pak)."""
+    """entries: [{folder, patch, row, type, flags, width, height, x, y, frames, period, build, data, loop, largest}]
+    -> (SHOW.IDX, {chunk number: its file}). A chunk holds its clips in folder order, and nothing about the
+    catalogue, so its bytes stay the same from release to release while its clips do."""
     rows = len(catalogue(games_txt))
+    chunks = {}
+    for e in sorted(entries, key=lambda e: (e['folder'].lower(), e['folder'], e['patch'], e['type'])):
+        n = e['chunk'] = chunk_of(e['folder'])
+        body = chunks.setdefault(n, bytearray(CHUNK_MAGIC + bytes((VERSION, n)) + bytes(CHUNK_HEADER - 6)))
+        e.update(offset=len(body), length=len(e['data']), sum=sum32(e['data']))
+        body += e['data']
     entries = sorted(entries, key=lambda e: (e['row'], e['type']))
-    pak = bytearray(PAK_MAGIC + bytes((VERSION, 0, 0, 0)) + struct.pack('<II', len(games_txt), sum32(games_txt)))
     table, flags = [NO_ENTRY] * rows, 0
     for i, e in enumerate(entries):
         if table[e['row']] == NO_ENTRY:
             table[e['row']] = i
-        e.update(offset=len(pak), length=len(e['data']), sum=sum32(e['data']), palette=0)
-        pak += e['data']
+        if i and (entries[i - 1]['row'], entries[i - 1]['type']) == (e['row'], e['type']):
+            raise Wrong('%s: two clips of one type' % e['folder'])
         if e['flags'] & E_ZX0:
             flags |= P_ZX0
-    head = IDX_MAGIC + struct.pack('<BBBBIIHHIIBBH', VERSION, IDX_HEADER, ENTRY_SIZE, flags, len(games_txt),
-                                   sum32(games_txt), rows, len(entries), len(pak), sum32(pak), PANEL_W, PANEL_H, 0)
-    idx = head + struct.pack('<%dH' % rows, *table) + b''.join(entry_bytes(e) for e in entries)
-    return idx + struct.pack('<I', sum32(idx)), bytes(pak)
+    head = IDX_MAGIC + struct.pack('<BBBBIIHHBBBB8x', VERSION, IDX_HEADER, ENTRY_SIZE, flags, len(games_txt),
+                                   sum32(games_txt), rows, len(entries), len(chunks), CHUNK_REC, PANEL_W, PANEL_H)
+    ctab = b''.join(struct.pack('<B3xII', n, len(chunks[n]), sum32(chunks[n])) for n in sorted(chunks))
+    idx = head + ctab + struct.pack('<%dH' % rows, *table) + b''.join(entry_bytes(e) for e in entries)
+    return idx + struct.pack('<I', sum32(idx)), {n: bytes(b) for n, b in chunks.items()}
 
 
-def read_index(idx, pak, games_txt=None):
-    """Check a pack pair as the launcher must before it uses it -> (header dict, rows table, entries). Wrong if the pair
-    is damaged, of another version, or (games_txt given) made for another catalogue."""
+def read_index(idx, games_txt=None):
+    """Check SHOW.IDX as the launcher must before it uses it -> (header, chunk table {n: (length, sum32)}, row table,
+    entries). Wrong if it is damaged, of another version, or (games_txt given) made for another catalogue: then the
+    launcher shows no clip at all."""
     if len(idx) < IDX_HEADER + 4 or idx[:4] != IDX_MAGIC:
         raise Wrong('SHOW.IDX: not a show index')
     if struct.unpack_from('<I', idx, len(idx) - 4)[0] != sum32(idx[:-4]):
         raise Wrong('SHOW.IDX: its checksum fails')
-    (ver, hsize, esize, flags, glen, gsum, rows, count, plen, psum, pw, ph, _) = struct.unpack_from(
-        '<BBBBIIHHIIBBH', idx, 4)
-    if ver != VERSION or hsize != IDX_HEADER or esize != ENTRY_SIZE:
-        raise Wrong('SHOW.IDX: version %d, sizes %d/%d' % (ver, hsize, esize))
-    if len(idx) != IDX_HEADER + 2 * rows + ENTRY_SIZE * count + 4:
-        raise Wrong('SHOW.IDX: %d bytes for %d rows and %d entries' % (len(idx), rows, count))
+    ver, hsize, esize, flags, glen, gsum, rows, count, nchunks, crec, pw, ph = struct.unpack_from('<BBBBIIHHBBBB', idx, 4)
+    if ver != VERSION or hsize != IDX_HEADER or esize != ENTRY_SIZE or crec != CHUNK_REC or (pw, ph) != (PANEL_W,
+                                                                                                         PANEL_H):
+        raise Wrong('SHOW.IDX: version %d, sizes %d/%d/%d' % (ver, hsize, esize, crec))
+    rt = IDX_HEADER + CHUNK_REC * nchunks
+    if len(idx) != rt + 2 * rows + ENTRY_SIZE * count + 4:
+        raise Wrong('SHOW.IDX: %d bytes for %d chunks, %d rows and %d entries' % (len(idx), nchunks, rows, count))
     if games_txt is not None and (glen, gsum) != (len(games_txt), sum32(games_txt)):
         raise Wrong('SHOW.IDX: made for another GAMES.TXT (stale)')
-    if len(pak) != plen or pak[:4] != PAK_MAGIC or pak[4] != VERSION:
-        raise Wrong('SHOW.PAK: not the one SHOW.IDX was made with')
-    if struct.unpack_from('<II', pak, 8) != (glen, gsum):
-        raise Wrong('SHOW.PAK: made for another GAMES.TXT')
-    table = list(struct.unpack_from('<%dH' % rows, idx, IDX_HEADER))
-    entries, base = [], IDX_HEADER + 2 * rows
+    chunks = {}
+    for k in range(nchunks):
+        n, length, total = struct.unpack_from('<B3xII', idx, IDX_HEADER + k * CHUNK_REC)
+        if n > 26 or n in chunks or length < CHUNK_HEADER:
+            raise Wrong('SHOW.IDX: chunk %d' % n)
+        chunks[n] = (length, total)
+    table = list(struct.unpack_from('<%dH' % rows, idx, rt))
+    entries, base = [], rt + 2 * rows
     for i in range(count):
-        e = dict(zip(ENTRY_FIELDS, struct.unpack_from('<HBBBBBBHBBIIIIHBB', idx, base + i * ENTRY_SIZE)))
-        if e['row'] >= rows or e['type'] not in TYPE_NAMES:
-            raise Wrong('entry %d: row %d, type %d' % (i, e['row'], e['type']))
+        e = dict(zip(ENTRY_FIELDS, struct.unpack_from('<HBBBBBBHBBBBHIIII', idx, base + i * ENTRY_SIZE)))
+        if e['row'] >= rows or e['type'] not in TYPE_NAMES or e['chunk'] not in chunks:
+            raise Wrong('entry %d: row %d, type %d, chunk %d' % (i, e['row'], e['type'], e['chunk']))
+        if i and (entries[-1]['row'], entries[-1]['type']) >= (e['row'], e['type']):
+            raise Wrong('entry %d: out of order' % i)
         if not (0 < e['width'] and e['x'] + e['width'] <= pw and 0 < e['height'] and e['y'] + e['height'] <= ph):
             raise Wrong('entry %d: %dx%d at %d,%d leaves the panel' % (i, e['width'], e['height'], e['x'], e['y']))
-        if e['offset'] < PAK_HEADER or e['offset'] + e['length'] > plen or e['loop'] > e['length']:
-            raise Wrong('entry %d: its bytes leave SHOW.PAK' % i)
+        if e['offset'] < CHUNK_HEADER or e['offset'] + e['length'] > chunks[e['chunk']][0] or e['loop'] > e['length']:
+            raise Wrong('entry %d: its bytes leave %s' % (i, chunk_name(e['chunk'])))
         if e['largest'] > DECODED_MAX or e['palette'] or e['flags'] & ~(E_LOOPS | E_ZX0 | E_PALETTE):
             raise Wrong('entry %d: largest %d, palette %d, flags %02x' % (i, e['largest'], e['palette'], e['flags']))
-        if sum32(pak[e['offset']:e['offset'] + e['length']]) != e['sum']:
-            raise Wrong('entry %d: its checksum fails' % i)
         entries.append(e)
     for r, first in enumerate(table):
         if first != NO_ENTRY and (first >= count or entries[first]['row'] != r or
                                   (first and entries[first - 1]['row'] == r)):
             raise Wrong('row %d: its first entry is wrong' % r)
-    if psum != sum32(pak):
-        raise Wrong('SHOW.PAK: its checksum fails')
-    head = {'version': ver, 'flags': flags, 'games_length': glen, 'games_sum': gsum, 'rows': rows, 'entries': count,
-            'pak_length': plen, 'panel': (pw, ph)}
-    return head, table, entries
+    if sorted({e['row'] for e in entries}) != [r for r, f in enumerate(table) if f != NO_ENTRY]:
+        raise Wrong('the row table misses a game')
+    head = {'version': ver, 'flags': flags, 'games_length': glen, 'games_sum': gsum, 'rows': rows, 'entries': count}
+    return head, chunks, table, entries
+
+
+def chunk_ok(n, data, chunks):
+    """Whether a chunk file is the one SHOW.IDX names (the launcher: its length; tools: its sum too). A chunk that is
+    not turns off the clips of the titles in it, and only theirs."""
+    return (data is not None and n in chunks and len(data) == chunks[n][0] and sum32(data) == chunks[n][1]
+            and data[:4] == CHUNK_MAGIC and data[4] == VERSION and data[5] == n)
 
 
 def entries_for(table, entries, row):
@@ -519,16 +616,30 @@ def entries_for(table, entries, row):
     return out
 
 
-def decode_entry(pak, e):
-    """An entry's frames, checked as the player checks them."""
-    data = pak[e['offset']:e['offset'] + e['length']]
-    shown, loop_at = play(data, e['width'], e['height'], e['frames'], bool(e['flags'] & E_LOOPS))
-    if e['flags'] & E_LOOPS and e['frames'] > 1:
-        ends = [off for off, flags, p in iter_records(data) if not flags & R_MORE]
-        first = next(off for off, flags, p in iter_records(data) if off > ends[0])     # frame 1's first record
-        if first != e['loop']:
-            raise Wrong('loop offset %d, frame 1 is at %d' % (e['loop'], first))
+def decode_entry(chunk, e):
+    """An entry's frames from its chunk file, checked as the player checks them."""
+    data = chunk[e['offset']:e['offset'] + e['length']]
+    if sum32(data) != e['sum']:
+        raise Wrong('entry of row %d: its checksum fails' % e['row'])
+    shown, _ = play(data, e['width'], e['height'], e['frames'], bool(e['flags'] & E_LOOPS))
+    check_loop(data, e)
     return shown
+
+
+def read_pack(folder, games_txt=None):
+    """A pack as the launcher finds it on a card: (header, chunks table, row table, entries, {n: chunk bytes or None
+    when missing or not the one named}). Raises Wrong only for SHOW.IDX itself."""
+    with open(os.path.join(folder, 'SHOW.IDX'), 'rb') as f:
+        head, chunks, table, entries = read_index(f.read(), games_txt)
+    files = {}
+    for n in chunks:
+        path = os.path.join(folder, chunk_name(n))
+        data = None
+        if os.path.isfile(path):
+            with open(path, 'rb') as f:
+                data = f.read()
+        files[n] = data if chunk_ok(n, data, chunks) else None
+    return head, chunks, table, entries, files
 
 
 def panel(frame, e, back=0):
@@ -560,9 +671,10 @@ def check_source(path):
     if 'show.json' not in names:
         raise Wrong('%s: no show.json' % path)
     try:
-        meta = json.load(open(os.path.join(path, 'show.json')))
+        with open(os.path.join(path, 'show.json')) as f:
+            meta = json.load(f)
     except ValueError as e:
-        raise Wrong('%s: show.json: %s' % (path, e))
+        raise Wrong('%s: show.json: %s' % (path, e)) from None
     if not isinstance(meta, dict):
         raise Wrong('%s: show.json is not an object' % path)
     for k, v in meta.items():
@@ -571,8 +683,10 @@ def check_source(path):
     for k in ('folder', 'patch', 'type', 'frames', 'width', 'height'):
         if k not in meta:
             raise Wrong('%s: show.json needs %s' % (path, k))
-    if meta['type'] not in TYPES or meta.get('build', 'default') not in BUILDS:
-        raise Wrong('%s: type %r, build %r' % (path, meta['type'], meta.get('build')))
+    if meta['type'] not in TYPES or meta.get('build', 'default') not in BUILDS or not meta['patch'].endswith('.nxc'):
+        raise Wrong('%s: type %r, build %r, patch %r' % (path, meta['type'], meta.get('build'), meta['patch']))
+    if '/' in meta['folder'] + meta['patch'] or '\\' in meta['folder'] + meta['patch'] or meta['folder'][:1] in '._':
+        raise Wrong('%s: folder %r' % (path, meta['folder']))
     if not (0 < meta['width'] <= PANEL_W and 0 < meta['height'] <= PANEL_H and 0 < meta['frames'] <= 4000):
         raise Wrong('%s: %dx%d, %d frames' % (path, meta['width'], meta['height'], meta['frames']))
     want = {'show.json'} | {'%04d.png' % i for i in range(meta['frames'])}
@@ -593,19 +707,17 @@ def distinct(frames):
 
 
 def pick_rate(frames, w, h, fps, rate, budget, zx0):
-    """Source frames at fps -> (period in 50 Hz ticks, the frames kept, data, loop, largest). 'auto': 25 fps when
-    its bytes a second are within budget, else 12.5; of each, the phase that shows the most changes."""
+    """Source frames at fps -> (period in 50 Hz ticks, the frames kept, data, loop, largest, bytes a second).
+    'auto': 25 fps when its bytes a second are within budget, else 12.5; of each, the phase that shows the most
+    changes."""
     tries = []
     for period in ((2, 4) if rate == 'auto' else ({25: 2, 12.5: 4, 50: 1}[float(rate)],)):
         step = max(1, period * fps // 50)
         best = None
         for phase in range(step):
             kept = frames[phase::step]
-            if not kept:
-                continue
-            score = distinct(kept)
-            if best is None or score > best[0]:
-                best = (score, kept)
+            if kept and (best is None or distinct(kept) > best[0]):
+                best = (distinct(kept), kept)
         kept = best[1]
         data, loop, largest = encode(kept, w, h, True, zx0)
         per_s = len(data) * 50 / (period * len(kept))
@@ -615,88 +727,106 @@ def pick_rate(frames, w, h, fps, rate, budget, zx0):
     return tries[-1]
 
 
-def build_entries(games_txt, sources, rate='auto', budget=64 * 1024, zx0=False, say=print):
-    """Source folders -> pack entries (and a report line each). A source for a game GAMES.TXT does not list is left
-    out, with a line saying so."""
-    rows = catalogue(games_txt)
+def encode_source(path, rate='auto', budget=BUDGET, zx0=False):
+    """A source folder -> (its show.json fields, the entry: data and fields, bytes a second)."""
+    meta, frames = load_source(path)
+    w, h, kind = meta['width'], meta['height'], TYPES[meta['type']]
+    if kind in (TYPES['reel'], TYPES['wipe_reel']):
+        period, kept, data, loop, largest, per_s = pick_rate(frames, w, h, meta.get('fps', 50), meta.get('rate', rate),
+                                                             budget, zx0)
+        flags = E_LOOPS
+    elif kind == TYPES['wipe']:
+        if len(frames) != 2:
+            raise Wrong('%s: a wipe is two frames, the original and NexClash' % path)
+        kept, period, flags, per_s = frames, 0, E_LOOPS, 0
+        data, loop, largest = encode(frames, w, h, True, zx0)
+    else:
+        kept, period, flags, per_s = frames[:1], 0, 0, 0
+        data, loop, largest = encode(kept, w, h, False, zx0)
+    if any(r[1] & R_ZX0 for r in iter_records(data)):
+        flags |= E_ZX0
+    if play(data, w, h, len(kept), bool(flags & E_LOOPS))[0] != kept:
+        raise Wrong('%s: the decoder does not give back the frames' % path)
+    e = {'type': kind, 'flags': flags, 'width': w, 'height': h, 'x': meta.get('x', (PANEL_W - w) // 2),
+         'y': meta.get('y', (PANEL_H - h) // 2), 'frames': len(kept), 'period': period,
+         'build': BUILDS[meta.get('build', 'default')], 'data': data, 'loop': loop, 'largest': largest}
+    return meta, e, per_s
+
+
+def encode_sources(sources, show_dir, rate='auto', budget=BUDGET, zx0=False, say=print):
+    """Source folders -> clip files in show_dir/<folder>/ (the repository's show/). -> [(path, entry, bytes a s)]."""
     out = []
     for path in sources:
-        meta, frames = load_source(path)
-        key = (meta['folder'], meta['patch'])
-        if key not in rows:
-            say('left out %s: %s/%s is not in GAMES.TXT' % (path, *key))
-            continue
-        w, h, kind = meta['width'], meta['height'], TYPES[meta['type']]
-        if kind in (TYPES['reel'], TYPES['wipe_reel']):
-            period, kept, data, loop, largest, per_s = pick_rate(frames, w, h, meta.get('fps', 50),
-                                                                 meta.get('rate', rate), budget, zx0)
-            flags, count = E_LOOPS, len(kept)
-        elif kind == TYPES['wipe']:
-            if len(frames) != 2:
-                raise Wrong('%s: a wipe is two frames, the original and NexClash' % path)
-            data, loop, largest = encode(frames, w, h, True, zx0)
-            period, flags, count, per_s = 0, E_LOOPS, 2, 0
-        else:
-            data, loop, largest = encode(frames[:1], w, h, False, zx0)
-            period, flags, count, per_s = 0, 0, 1, 0
-        if any(r[1] & R_ZX0 for r in iter_records(data)):
-            flags |= E_ZX0
-        e = {'row': rows[key], 'type': kind, 'flags': flags, 'width': w, 'height': h,
-             'x': meta.get('x', (PANEL_W - w) // 2), 'y': meta.get('y', (PANEL_H - h) // 2), 'frames': count,
-             'period': period, 'build': BUILDS[meta.get('build', 'default')], 'data': data, 'loop': loop,
-             'largest': largest, 'name': meta['folder'], 'per_s': per_s}
-        shown = play(data, w, h, count, bool(flags & E_LOOPS))[0]
-        if kind in (TYPES['reel'], TYPES['wipe_reel']):
-            if shown != kept:
-                raise Wrong('%s: the decoder does not give back the frames' % path)
-        elif shown != frames[:count]:
-            raise Wrong('%s: the decoder does not give back the frames' % path)
+        meta, e, per_s = encode_source(path, rate, budget, zx0)
+        folder = os.path.join(show_dir, meta['folder'])
+        os.makedirs(folder, exist_ok=True)
+        name = os.path.join(folder, clip_name(meta['patch'], meta['type']))
+        with open(name + '.part', 'wb') as f:
+            f.write(clip_bytes(e))
+        os.replace(name + '.part', name)
+        read_clip(name)
         say('%-44s %-9s %3dx%-3d %4d frames %5s fps %8d bytes %6.1f KiB/s largest %d' % (
-            meta['folder'][:44], meta['type'], w, h, count, '%g' % (50 / period) if period else '-', len(data),
-            per_s / 1024, largest))
-        out.append(e)
+            meta['folder'][:44], meta['type'], e['width'], e['height'], e['frames'],
+            '%g' % (50 / e['period']) if e['period'] else '-', len(e['data']), per_s / 1024, e['largest']))
+        out.append((name, e, per_s))
     return out
 
 
-def pack(games_txt, sources, out_dir, rate='auto', budget=64 * 1024, zx0=False, say=print):
-    """Write out_dir/SHOW.IDX and SHOW.PAK for this GAMES.TXT from the source folders. -> (idx, pak)."""
-    entries = build_entries(games_txt, sources, rate, budget, zx0, say)
-    idx, pak = write_pack(games_txt, entries)
-    read_index(idx, pak, games_txt)
-    for e in read_index(idx, pak, games_txt)[2]:
-        decode_entry(pak, e)
-    for s in GAME_SIGNATURES[:6]:
-        if s in pak[PAK_HEADER:] and s != b'Next':
-            say('note: the bytes %r occur in the pack by chance (pixels)' % s)
+def release_pack(games_txt, show_dir, out_dir, say=print):
+    """The release's pack: the clip files under show_dir for the games this GAMES.TXT lists, as out_dir/SHOW.IDX and
+    SHOWnn.PAK. A clip for a game the catalogue does not list is left out, with a line saying so. -> the names
+    written (none when there is no clip)."""
+    rows = catalogue(games_txt)
+    entries = []
+    for folder, patch, kind, path in show_clips(show_dir):
+        e = read_clip(path)                     # every clip is checked, the ones left out too
+        if e['type'] != TYPES[kind]:
+            raise Wrong('%s: holds a %s' % (path, TYPE_NAMES[e['type']]))
+        if (folder, patch) not in rows:
+            say('show: left out %s (%s is not in this release)' % (os.path.basename(path), folder))
+            continue
+        e.update(folder=folder, patch=patch, row=rows[(folder, patch)])
+        entries.append(e)
+    if not entries:
+        return []
+    idx, chunks = write_pack(games_txt, entries)
+    head, table_c, table, read = read_index(idx, games_txt)
+    for e in read:
+        decode_entry(chunks[e['chunk']], e)
+    names = ['SHOW.IDX'] + [chunk_name(n) for n in sorted(chunks)]
     os.makedirs(out_dir, exist_ok=True)
-    for name, data in (('SHOW.IDX', idx), ('SHOW.PAK', pak)):
+    for name, data in zip(names, [idx] + [chunks[n] for n in sorted(chunks)]):
         with open(os.path.join(out_dir, name + '.part'), 'wb') as f:
             f.write(data)
         os.replace(os.path.join(out_dir, name + '.part'), os.path.join(out_dir, name))
-    say('wrote %s: SHOW.IDX %d bytes, SHOW.PAK %d bytes, %d entries' % (out_dir, len(idx), len(pak), len(entries)))
-    return idx, pak
+    say('show: %d clips for %d games in %d chunks, %d bytes' % (
+        len(entries), len({e['row'] for e in entries}), len(chunks), len(idx) + sum(map(len, chunks.values()))))
+    return names
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='show_pack.py', description=__doc__.split('\n\n')[0])
     sub = ap.add_subparsers(dest='cmd', required=True)
-    p = sub.add_parser('pack')
+    p = sub.add_parser('encode')
     p.add_argument('sources', nargs='+', help='source folders (show.json and frames), or folders of them')
+    p.add_argument('-o', '--out', default=os.path.join(os.path.dirname(HERE), 'show'), help="the clips' folder")
+    p.add_argument('--rate', default='auto', help='auto (default), 25 or 12.5')
+    p.add_argument('--budget', type=float, default=BUDGET / 1024, help='KiB a second a reel may read at 25 fps')
+    p.add_argument('--zx0', action='store_true', help='zx0-compress records where it saves bytes')
+    p = sub.add_parser('pack')
+    p.add_argument('--show', default=os.path.join(os.path.dirname(HERE), 'show'), help="the clips' folder")
     p.add_argument('--games', required=True, help="the release's nxc/_games/GAMES.TXT")
     p.add_argument('-o', '--out', required=True)
-    p.add_argument('--rate', default='auto', help='auto (default), 25 or 12.5')
-    p.add_argument('--budget', type=float, default=64, help='KiB a second a reel may read at 25 fps (default 64)')
-    p.add_argument('--zx0', action='store_true', help='zx0-compress records where it saves bytes')
-    p = sub.add_parser('check')
-    p.add_argument('dir'); p.add_argument('--games', required=True)
-    p = sub.add_parser('info')
-    p.add_argument('dir')
-    p = sub.add_parser('decode')
-    p.add_argument('dir'); p.add_argument('--row', type=int, required=True); p.add_argument('-o', '--out', required=True)
-    p.add_argument('--scale', type=int, default=1)
+    for cmd in ('check', 'info', 'decode'):
+        p = sub.add_parser(cmd)
+        p.add_argument('dir', help='a folder holding SHOW.IDX and its chunks (a release\'s nxc/_games)')
+        p.add_argument('--games', help='GAMES.TXT (default: the one in the folder)')
+        if cmd == 'decode':
+            p.add_argument('--row', type=int, required=True); p.add_argument('-o', '--out', required=True)
+            p.add_argument('--scale', type=int, default=1)
     a = ap.parse_args(argv)
     try:
-        if a.cmd == 'pack':
+        if a.cmd == 'encode':
             srcs = []
             for s in a.sources:
                 if os.path.isfile(os.path.join(s, 'show.json')):
@@ -704,31 +834,47 @@ def main(argv=None):
                 else:
                     srcs.extend(os.path.join(s, d) for d in sorted(os.listdir(s))
                                 if os.path.isfile(os.path.join(s, d, 'show.json')))
-            pack(open(a.games, 'rb').read(), srcs, a.out, a.rate, a.budget * 1024, a.zx0)
+            encode_sources(srcs, a.out, a.rate, a.budget * 1024, a.zx0)
             return 0
-        idx = open(os.path.join(a.dir, 'SHOW.IDX'), 'rb').read()
-        pak = open(os.path.join(a.dir, 'SHOW.PAK'), 'rb').read()
-        games = open(a.games, 'rb').read() if getattr(a, 'games', None) else None
-        head, table, entries = read_index(idx, pak, games)
+        if a.cmd == 'pack':
+            with open(a.games, 'rb') as f:
+                names = release_pack(f.read(), a.show, a.out)
+            print('wrote %s' % ', '.join(names) if names else 'no clips')
+            return 0
+        gpath = a.games or os.path.join(a.dir, 'GAMES.TXT')
+        games = None
+        if os.path.isfile(gpath):
+            with open(gpath, 'rb') as f:
+                games = f.read()
+        head, chunks, table, entries, files = read_pack(a.dir, games)
         if a.cmd == 'check':
+            bad = [chunk_name(n) for n, d in files.items() if d is None]
             for e in entries:
-                decode_entry(pak, e)
-            print('ok: %d entries for %d rows, every frame decodes' % (len(entries), head['rows']))
-        elif a.cmd == 'info':
-            print('SHOW.IDX v%d, %d rows, %d entries, SHOW.PAK %d bytes, GAMES.TXT %d bytes sum %08x' % (
-                head['version'], head['rows'], head['entries'], head['pak_length'], head['games_length'],
-                head['games_sum']))
+                if files[e['chunk']] is not None:
+                    decode_entry(files[e['chunk']], e)
+            print('%s: %d entries for %d games, %d chunks%s' % (
+                'ok' if not bad else 'partial', len(entries), len({e['row'] for e in entries}), len(chunks),
+                '; missing or not as named: ' + ' '.join(bad) if bad else ', every frame decodes'))
+            return 0 if not bad else 2
+        if a.cmd == 'info':
+            print('SHOW.IDX v%d, %d rows, %d entries, GAMES.TXT %d bytes sum %08x' % (
+                head['version'], head['rows'], head['entries'], head['games_length'], head['games_sum']))
+            for n, (length, total) in sorted(chunks.items()):
+                print('%s %9d bytes sum %08x %s' % (chunk_name(n), length, total, 'ok' if files[n] else 'MISSING'))
             for e in entries:
-                print('row %3d %-9s build %d %3dx%-3d at %3d,%-3d %4d frames period %d %7d bytes loop %d largest %d' % (
+                print('row %3d %-9s build %d %3dx%-3d at %3d,%-3d %4d frames period %d %s %7d bytes loop %d largest %d' % (
                     e['row'], TYPE_NAMES[e['type']], e['build'], e['width'], e['height'], e['x'], e['y'],
-                    e['frames'], e['period'], e['length'], e['loop'], e['largest']))
-        else:
-            os.makedirs(a.out, exist_ok=True)
-            for e in entries_for(table, entries, a.row):
-                for i, f in enumerate(decode_entry(pak, e)):
-                    png_of_frame(os.path.join(a.out, '%s_%04d.png' % (TYPE_NAMES[e['type']], i)),
-                                 panel(f, e), PANEL_W, PANEL_H, a.scale)
-            print('wrote %s' % a.out)
+                    e['frames'], e['period'], chunk_name(e['chunk']), e['length'], e['loop'], e['largest']))
+            return 0
+        os.makedirs(a.out, exist_ok=True)
+        for e in entries_for(table, entries, a.row):
+            if files[e['chunk']] is None:
+                print('%s missing: the launcher shows the normal panel' % chunk_name(e['chunk']))
+                continue
+            for i, f in enumerate(decode_entry(files[e['chunk']], e)):
+                png_of_frame(os.path.join(a.out, '%s_%04d.png' % (TYPE_NAMES[e['type']], i)),
+                             panel(f, e), PANEL_W, PANEL_H, a.scale)
+        print('wrote %s' % a.out)
     except (Wrong, OSError) as e:
         print('show_pack: %s' % e, file=sys.stderr)
         return 1

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes the show pack test vectors in this folder from frames made here (nothing in them comes from any game), for the
-launcher's Z80 player to be checked against: GAMES.TXT (three made-up games), SHOW.IDX and SHOW.PAK, and FRAMES.BIN, each
-entry's frames in index order, W x H bytes each, row by row. The zx0 reel needs the zx0 compressor (NXC_ZX0_DIR) to be
-written; checking the files does not.
+launcher's Z80 player to be checked against: GAMES.TXT (three made-up games), SHOW.IDX and its chunks SHOW01.PAK
+(Alpha), SHOW02.PAK (Beta) and SHOW07.PAK (Gamma), and FRAMES.BIN, each entry's frames in index order, W x H bytes each,
+row by row. The zx0 reel needs the zx0 compressor (NXC_ZX0_DIR) to be written; checking the files does not.
 
     python tests/vectors/show/make_show_vectors.py
 """
@@ -43,39 +43,47 @@ def entries():
     out = []
     reel = [scene(32, 24, t) for t in range(6)]
     data, loop, largest = S.encode(reel, 32, 24)
-    out.append(dict(row=0, type=S.TYPES["reel"], flags=S.E_LOOPS, width=32, height=24, x=64, y=48, frames=6,
-                    period=2, build=1, data=data, loop=loop, largest=largest, frames_list=reel))
+    out.append(dict(folder="Alpha (1984)(Nobody)", patch="Alpha (1984)(Nobody).nxc",
+                    row=0, type=S.TYPES["reel"], flags=S.E_LOOPS, width=32, height=24, x=64, y=48,
+                    frames=6, period=2, build=1, data=data, loop=loop, largest=largest, frames_list=reel))
     orig = scene(48, 40, 2)
     new = bytearray(orig)
     for k in range(0, len(new), 7):
         new[k] = 0x1C
     wipe = [orig, bytes(new)]
     data, loop, largest = S.encode(wipe, 48, 40)
-    out.append(dict(row=0, type=S.TYPES["wipe"], flags=S.E_LOOPS, width=48, height=40, x=56, y=40, frames=2,
-                    period=0, build=3, data=data, loop=loop, largest=largest, frames_list=wipe))
+    out.append(dict(folder="Alpha (1984)(Nobody)", patch="Alpha (1984)(Nobody).nxc",
+                    row=0, type=S.TYPES["wipe"], flags=S.E_LOOPS, width=48, height=40, x=56, y=40,
+                    frames=2, period=0, build=3, data=data, loop=loop, largest=largest, frames_list=wipe))
     card = [noise(b"card", 160 * 120)]
     data, loop, largest = S.encode(card, 160, 120, loops=False)
-    out.append(dict(row=1, type=S.TYPES["card"], flags=0, width=160, height=120, x=0, y=0, frames=1,
-                    period=0, build=0, data=data, loop=loop, largest=largest, frames_list=card))
+    out.append(dict(folder="Beta (1985)(Nobody)", patch="Beta (1985)(Nobody).nxc",
+                    row=1, type=S.TYPES["card"], flags=0, width=160, height=120, x=0, y=0,
+                    frames=1, period=0, build=0, data=data, loop=loop, largest=largest, frames_list=card))
     big = [scene(160, 120, t) for t in range(4)]
     data, loop, largest = S.encode(big, 160, 120, zx0=True)
-    out.append(dict(row=2, type=S.TYPES["reel"], flags=S.E_LOOPS | S.E_ZX0, width=160, height=120, x=0, y=0,
-                    frames=4, period=4, build=0, data=data, loop=loop, largest=largest, frames_list=big))
+    out.append(dict(folder="Gamma (1986)(Nobody)", patch="Gamma (1986)(Nobody).nxc",
+                    row=2, type=S.TYPES["reel"], flags=S.E_LOOPS | S.E_ZX0, width=160, height=120,
+                    x=0, y=0, frames=4, period=4, build=0, data=data, loop=loop, largest=largest, frames_list=big))
     return out
 
 
 def main():
     es = entries()
-    idx, pak = S.write_pack(GAMES, es)
-    head, table, read = S.read_index(idx, pak, GAMES)
+    idx, chunks = S.write_pack(GAMES, es)
+    head, ctab, table, read = S.read_index(idx, GAMES)
     frames = b""
     for e in read:
-        match = next(x for x in es if x["offset"] == e["offset"])
-        assert S.decode_entry(pak, e) == match["frames_list"]
+        match = next(x for x in es if (x["chunk"], x["offset"]) == (e["chunk"], e["offset"]))
+        assert S.decode_entry(chunks[e["chunk"]], e) == match["frames_list"]
         frames += b"".join(match["frames_list"])
-    for name, data in (("GAMES.TXT", GAMES), ("SHOW.IDX", idx), ("SHOW.PAK", pak), ("FRAMES.BIN", frames)):
+    for old in HERE.glob("SHOW*"):
+        old.unlink()
+    files = [("GAMES.TXT", GAMES), ("SHOW.IDX", idx), ("FRAMES.BIN", frames)]
+    files += [(S.chunk_name(n), chunks[n]) for n in sorted(chunks)]
+    for name, data in files:
         (HERE / name).write_bytes(data)
-    print("wrote %s: %d entries, SHOW.PAK %d bytes" % (HERE, len(read), len(pak)))
+    print("wrote %s: %d entries in %d chunks" % (HERE, len(read), len(chunks)))
 
 
 if __name__ == "__main__":
