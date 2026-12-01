@@ -181,6 +181,7 @@ class Launcher:
         self.esp = esp
         self.read_only = {n.lower() for n in read_only}     # names the card will not let be written (a full card)
         self.fail = None                                 # fail(launcher, function, name): an error code, "cut", or None
+        self.traps: dict = {}                            # address: fn(launcher), run there in place of the code, then RET
         self.date = None                                 # M_GETDATE's (year, month, day); None: no clock
         self.free_blocks = 1 << 22                       # F_GETFREE: 2GB free
         self.uart_prescaler: list[int] = []
@@ -763,8 +764,14 @@ class Launcher:
                 m.pc = m.memory[m.sp] | m.memory[m.sp + 1] << 8
                 m.sp += 2
                 continue
-            part2 = 0x6000 <= m.pc < 0x8000 and self.mmu[3] in self.taken    # the network part, in its page
-            if m.halted or not (0x2000 <= m.pc < 0x4000 or 0x8000 <= m.pc or part2):
+            if m.pc in self.traps:                       # a test's stand-in for a routine: it, then RET
+                self.traps[m.pc](self)
+                m.pc = m.memory[m.sp] | m.memory[m.sp + 1] << 8
+                m.sp += 2
+                continue
+            part = (0x6000 <= m.pc < 0x8000 and self.mmu[3] in self.taken or      # a part, in its page
+                    0x4000 <= m.pc < 0x6000 and self.mmu[2] in self.taken)
+            if m.halted or not (0x2000 <= m.pc < 0x4000 or 0x8000 <= m.pc or part):
                 raise Hung(f"stopped at {m.pc:#06x}")
         self.error = None
         if m.f & 1:
@@ -777,6 +784,11 @@ class Launcher:
                     break
             self.error = text
         return self
+
+    def trap(self, address: int, fn) -> None:
+        """fn(launcher) runs in place of the code at address, which then returns (RET)."""
+        self.traps[address] = fn
+        self.m.set_breakpoint(address)
 
     def handoff(self) -> bytes | None:
         path = self.card.find("/tmp/nxcgame.bas")
