@@ -40,7 +40,9 @@ The format and tools are by Jon Attree. Built with NexClash by Dean Woodyatt (Bl
 ## One-time card setup
 
 **The easiest way: copy the release folder to your card and open INSTALL.NEX.** The release folder, `nxc-install`,
-holds `INSTALL.NEX`, `README-INSTALL.txt`, the `nxc` folder with every published patch (no game files), and two lists,
+holds `INSTALL.NEX`, `README-INSTALL.txt`, the `nxc` folder with every published patch (no game files) and, in
+`nxc/_games`, the launcher's games index and gameplay clips (`SHOW.IDX`, and a file for each game in `SHOW/`: rendered
+pictures only, [spec/SHOW-FORMAT.md](spec/SHOW-FORMAT.md)), and two lists,
 `RELEASE.TXT` (this release's files) and `KNOWN.TXT` (those of earlier releases). What does not change from one
 release to the next is inside `INSTALL.NEX` itself: the three files it installs (the loader, its hand-off and the
 launcher), the `nxc` folder's `README.txt`, and the Fogjaw ident it plays. Build the folder, and a zip of it, from this repository with
@@ -338,6 +340,8 @@ checking another implementation.
 
 - [docs/BUILDING-A-NEX.md](docs/BUILDING-A-NEX.md): building a .nex from a patch on a PC, step by step
 - [spec/NXC-FORMAT.md](spec/NXC-FORMAT.md): the format
+- [spec/SHOW-FORMAT.md](spec/SHOW-FORMAT.md): the launcher's gameplay clips and clash wipes: the pack every release
+  carries, how `tools/show_capture.py` makes them from our recordings and `tools/show_pack.py` packs them
 - [docs/COLOUR-STANDARD.md](docs/COLOUR-STANDARD.md): how colours are chosen: the Next's standard 256-colour palette, and how many colours a figure can use
 - [firmware/README.md](firmware/README.md): the loader and its setup
 - [tools/setup_card.py](tools/setup_card.py): the card setup, its update and its removal, from a computer

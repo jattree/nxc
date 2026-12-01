@@ -79,7 +79,8 @@ class Release(unittest.TestCase):
         self.assertEqual(sorted(k for k in got if "/" not in k),
                          ["INSTALL.NEX", "KNOWN.TXT", "README-INSTALL.txt", "RELEASE.TXT"])
         self.assertEqual(sorted(p.name for p in release.iterdir() if p.is_dir()), ["nxc"])
-        self.assertFalse([k for k in got if k.startswith("nxc/") and k.count("/") != 2])    # only patch folders
+        self.assertFalse([k for k in got if k.startswith("nxc/") and k.count("/") != 2 and
+                          not k.startswith("nxc/_games/SHOW/")])                       # only patch folders, and clips
         show = [k for k in got if k.startswith("nxc/_games/SHOW")]                  # and the launcher's clips
         self.assertEqual(len(got), 4 + 1 + 2 * len(rows) + len(show))              # and the games index
         self.assertEqual(sorted(p.name for p in (ROOT / "patches").glob("*/*.nxc")),
@@ -254,7 +255,7 @@ class Show(unittest.TestCase):
             show_pack.png_of_frame(str(src / ("%04d.png" % i)), bytes([0x1C] * (8 * i) + [0x02] * (48 - 8 * i)), 8, 6)
         self.show = self.out / "show"
         show_pack.encode_sources([str(src)], str(self.show), say=lambda *a: None)
-        self.folder = folder
+        self.folder, self.patch = folder, name
 
     def tearDown(self):
         self.dir.cleanup()
@@ -265,17 +266,18 @@ class Show(unittest.TestCase):
     def test_in_the_release_and_its_list(self):
         release = self.build()
         games = release / "nxc" / "_games"
-        n = self.S.chunk_of(self.folder)
-        self.assertEqual(sorted(p.name for p in games.iterdir()), ["GAMES.TXT", "SHOW.IDX", self.S.chunk_name(n)])
+        clip = "SHOW/%s/%s.PAK" % (self.S.letter_of(self.folder), self.S.file_name(self.folder, self.patch))
+        self.assertEqual(sorted(str(p.relative_to(games)) for p in games.rglob("*") if p.is_file()),
+                         ["GAMES.TXT", "SHOW.IDX", clip])
         listed = {p: (c, size) for p, c, size in make_release.read_list(str(release / "RELEASE.TXT"))[1]}
-        for name in ("SHOW.IDX", self.S.chunk_name(n)):
+        for name in ("SHOW.IDX", clip):
             data = (games / name).read_bytes()
             self.assertEqual(listed["nxc/_games/" + name], (zlib.crc32(data), len(data)))
         with zipfile.ZipFile(str(self.out / "rel" / "nxc-install.zip")) as z:
             self.assertIn("nxc-install/nxc/_games/SHOW.IDX", z.namelist())
-        head, chunks, table, entries, files = self.S.read_pack(str(games), (games / "GAMES.TXT").read_bytes())
+        head, table, entries, files = self.S.read_pack(str(games), (games / "GAMES.TXT").read_bytes())
         self.assertEqual(len(entries), 1)
-        self.assertEqual(len(self.S.decode_entry(files[n], entries[0])), entries[0]["frames"])
+        self.assertEqual(len(self.S.decode_entry(files[clip], entries[0])), entries[0]["frames"])
 
     def test_no_show(self):
         release = self.build(make_zip=False, show=False)

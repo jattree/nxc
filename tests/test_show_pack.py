@@ -127,39 +127,42 @@ class Index(unittest.TestCase):
         self.out = self.tmp / "out"
         self.names = S.release_pack(GAMES, str(self.show), str(self.out), say=lambda *a: None)
         self.idx = (self.out / "SHOW.IDX").read_bytes()
-        self.chunks = {int(n[4:6]): (self.out / n).read_bytes() for n in self.names[1:]}
+        self.files = {n: (self.out / n).read_bytes() for n in self.names[1:]}
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
 
     def test_reads_back(self):
-        self.assertEqual(self.names, ["SHOW.IDX", "SHOW01.PAK", "SHOW02.PAK"])
-        head, chunks, table, entries = S.read_index(self.idx, GAMES)
-        self.assertEqual((head["rows"], head["entries"], sorted(chunks)), (2, 2, [1, 2]))
+        alpha = "SHOW/A/%s.PAK" % S.file_name("Alpha (1984)(Nobody)", "Alpha (1984)(Nobody).nxc")
+        beta = "SHOW/B/%s.PAK" % S.file_name("Beta (1985)(Nobody)", "Beta (1985)(Nobody).nxc")
+        self.assertEqual(self.names, ["SHOW.IDX", alpha, beta])
+        head, table, entries = S.read_index(self.idx, GAMES)
+        self.assertEqual((head["rows"], head["entries"]), (2, 2))
         self.assertEqual(table, [0, 1])
         reel = S.entries_for(table, entries, 0)[0]
-        self.assertEqual((reel["x"], reel["y"], reel["period"], reel["chunk"]), (48, 36, 2, 1))
-        self.assertIn(S.decode_entry(self.chunks[1], reel), (self.reel[0::2], self.reel[1::2]))
+        self.assertEqual((reel["x"], reel["y"], reel["period"], S.card_path(reel)), (48, 36, 2, alpha))
+        self.assertIn(S.decode_entry(self.files[alpha], reel), (self.reel[0::2], self.reel[1::2]))
         wipe = S.entries_for(table, entries, 1)[0]
-        self.assertEqual(S.decode_entry(self.chunks[2], wipe), [self.reel[0], self.reel[5]])
+        self.assertEqual(S.decode_entry(self.files[beta], wipe), [self.reel[0], self.reel[5]])
 
-    def test_a_chunk_does_not_depend_on_the_catalogue(self):
+    def test_a_clip_file_does_not_depend_on_the_catalogue(self):
         other = GAMES + b"Gamma\tGamma (1986)(Nobody)\tGamma (1986)(Nobody).nxc\t\t\t\t\t0\tg*1\r\n"
         S.release_pack(other, str(self.show), str(self.tmp / "out2"), say=lambda *a: None)
         for n in self.names[1:]:
             self.assertEqual((self.tmp / "out2" / n).read_bytes(), (self.out / n).read_bytes())
         self.assertNotEqual((self.tmp / "out2" / "SHOW.IDX").read_bytes(), self.idx)
 
-    def test_a_missing_or_wrong_chunk_turns_off_only_its_titles(self):
-        (self.out / "SHOW02.PAK").unlink()
-        head, chunks, table, entries, files = S.read_pack(str(self.out), GAMES)
-        self.assertIsNone(files[2])
-        self.assertIsNotNone(files[1])
-        S.decode_entry(files[1], entries[0])
-        (self.out / "SHOW02.PAK").write_bytes(self.chunks[2] + b"\0")
-        self.assertIsNone(S.read_pack(str(self.out), GAMES)[4][2])
-        (self.out / "SHOW02.PAK").write_bytes(self.chunks[1])
-        self.assertIsNone(S.read_pack(str(self.out), GAMES)[4][2])
+    def test_a_missing_or_wrong_file_turns_off_only_its_game(self):
+        alpha, beta = self.names[1:]
+        (self.out / beta).unlink()
+        head, table, entries, files = S.read_pack(str(self.out), GAMES)
+        self.assertIsNone(files[beta])
+        self.assertIsNotNone(files[alpha])
+        S.decode_entry(files[alpha], entries[0])
+        (self.out / beta).write_bytes(self.files[beta] + b"\0")
+        self.assertIsNone(S.read_pack(str(self.out), GAMES)[3][beta])
+        (self.out / beta).write_bytes(self.files[alpha])
+        self.assertIsNone(S.read_pack(str(self.out), GAMES)[3][beta])
 
     def test_damage_anywhere_is_found(self):
         for k in range(0, len(self.idx), 3):
@@ -167,16 +170,14 @@ class Index(unittest.TestCase):
             bad[k] ^= 0x40
             with self.assertRaises(S.Wrong):
                 S.read_index(bytes(bad), GAMES)
-        head, chunks, table, entries = S.read_index(self.idx, GAMES)
-        for k in range(0, len(self.chunks[1]), 97):
-            bad = bytearray(self.chunks[1])
+        head, table, entries = S.read_index(self.idx, GAMES)
+        alpha = self.names[1]
+        for k in range(0, len(self.files[alpha]), 97):
+            bad = bytearray(self.files[alpha])
             bad[k] ^= 1
-            self.assertFalse(S.chunk_ok(1, bytes(bad), chunks))
-        e = entries[0]
-        bad = bytearray(self.chunks[1])
-        bad[e["offset"] + 40] ^= 1
+            self.assertFalse(S.file_ok(entries[0], bytes(bad)))
         with self.assertRaises(S.Wrong):
-            S.decode_entry(bytes(bad), e)
+            S.decode_entry(bytes(bad), entries[0])
 
     def test_stale_or_cut_index_is_refused(self):
         with self.assertRaises(S.Wrong):
@@ -188,25 +189,20 @@ class Index(unittest.TestCase):
         return bytes(idx[:-4]) + struct.pack("<I", S.sum32(bytes(idx[:-4])))
 
     def test_bounds_with_good_checksums(self):
-        base = S.IDX_HEADER + S.CHUNK_REC * 2 + 2 * 2
-        for field, offset, value in (("offset past the chunk", 16, 0x7FFFFFF0), ("length past the chunk", 20, 0x10000000),
+        base = S.IDX_HEADER + 2 * 2
+        for field, offset, value in (("offset past the file", 32, 0x7FFFFFF0), ("length past the file", 36, 0x10000000),
                                      ("width past the panel", 4, 161), ("x past the panel", 6, 120),
-                                     ("row past the table", 0, 9), ("loop past the data", 28, 0x7FFFFFF0),
-                                     ("unknown type", 2, 9), ("a chunk not in the table", 12, 5),
-                                     ("offset inside the header", 16, 3)):
+                                     ("row past the table", 0, 9), ("loop past the data", 44, 0x7FFFFFF0),
+                                     ("unknown type", 2, 9), ("a folder that is not a letter", 12, ord("#")),
+                                     ("offset inside the header", 32, 3), ("a name that is not hex", 16, ord("z"))):
             bad = bytearray(self.idx)
-            size = 4 if offset in (16, 20, 24, 28) else (2 if offset == 0 else 1)
+            size = 4 if offset in (24, 28, 32, 36, 40, 44) else (2 if offset == 0 else 1)
             bad[base + offset:base + offset + size] = value.to_bytes(size, "little")
             with self.assertRaises(S.Wrong, msg=field):
                 S.read_index(self.reseal(bad), GAMES)
-        rows_at = S.IDX_HEADER + S.CHUNK_REC * 2
         bad = bytearray(self.idx)
-        bad[rows_at:rows_at + 2] = (1).to_bytes(2, "little")
+        bad[S.IDX_HEADER:S.IDX_HEADER + 2] = (1).to_bytes(2, "little")
         with self.assertRaises(S.Wrong, msg="row table"):
-            S.read_index(self.reseal(bad), GAMES)
-        bad = bytearray(self.idx)
-        bad[S.IDX_HEADER] = 30
-        with self.assertRaises(S.Wrong, msg="chunk number"):
             S.read_index(self.reseal(bad), GAMES)
 
     def test_bad_payloads(self):
@@ -296,11 +292,11 @@ class Allowlist(unittest.TestCase):
 class Vectors(unittest.TestCase):
     def test_committed_vectors_decode_to_their_frames(self):
         games = (VECTORS / "GAMES.TXT").read_bytes()
-        head, chunks, table, entries, files = S.read_pack(str(VECTORS), games)
+        head, table, entries, files = S.read_pack(str(VECTORS), games)
         frames = (VECTORS / "FRAMES.BIN").read_bytes()
         at = 0
         for e in entries:
-            for f in S.decode_entry(files[e["chunk"]], e):
+            for f in S.decode_entry(files[S.card_path(e)], e):
                 n = e["width"] * e["height"]
                 self.assertEqual(f, frames[at:at + n])
                 at += n
