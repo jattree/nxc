@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Turrican II: The Final Fight
   Publisher   Rainbow Arts, 1991
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -31,7 +31,12 @@
 
   Pace        original
 
-  Changes     1.2: Enhanced colours, a menu choice that starts off: every
+  Changes     1.3: with the colour clash fix off, the game runs from the patch
+              alone, with no tape steps: the start the patch builds holds a
+              small loader of the patch's own that hands the game each level
+              from memory filled from your tape (the game's own tape messages
+              still show). With the fix on the game is byte for byte 1.2's.
+              1.2: Enhanced colours, a menu choice that starts off: every
               figure in the owner's painted colours (370 painted pictures in 7
               palette slices; a 1MB Next is enough); with it off the game is
               1.1's. 1.1: with the fix on the game no longer shows STOP TAPE,
@@ -52,7 +57,8 @@
               Steady speed (off to begin with): the game at 28 MHz with a
               fixed beat per level, the original's pace in quiet scenes, so
               busy scenes no longer slow down. With the fix off you get the
-              original game, which loads each level from the tape. Enhanced
+              original game, its own START TAPE and REWIND messages included,
+              but every level comes from memory: no tape steps. Enhanced
               colours (off to begin with): every figure the painted sheet
               holds in its painted colours (370 pictures, 7 palette slices);
               off, the per-cell colours. No loading picture: the tape has
@@ -78,21 +84,28 @@
               messages against 1.0 (the same game state after it); Steady
               speed against the default build update by update in all 11
               levels; Enhanced colours on every recording against the painted
-              pictures; the cheat with the fix off in lockstep with the
-              archive POKE; pace, flicker and 15-minute soaks in the JNext
-              emulator; OverSpec from this menu. Enhanced colours: every
+              pictures; the cheat with the fix off against the archive POKE at
+              every level change; pace, flicker and 15-minute soaks in the
+              JNext emulator; OverSpec from this menu. Enhanced colours: every
               sprite pixel of all 11 recordings and the route equal to the
               painted pictures (34,886,213 checked, 0 wrong). 1.1 checked by
               the owner in OverSpec, 2026-11-29: good. 1.2 checked by the
-              owner in OverSpec, 2026-11-30: good.
+              owner in OverSpec, 2026-11-30: good. 1.2 played by the owner on
+              a ZX Spectrum Next (KS3): good. 1.3 not yet on hardware; its
+              fix-off start checked against the real tape at every level
+              change, the trainer off and on.
 
   Replay      All 11 levels against the original 128K game with the same
               input, every frame: registers with R and all 128K RAM, every
               sprite picture against an independent reading of the original's
               draws; scripted route from the boot through five tape loads; the
-              fix-off trainer in lockstep with the archive POKE; every level
-              change without the tape messages against 1.0 (the state after it
-              equal, then in lockstep).
+              fix-off start (no tape) against the real tape at every level
+              change, the trainer off and on; every level change without the
+              tape messages against 1.0 (the state after it equal, then in
+              lockstep).
+
+  Emulator    OverSpec and JNext. 1.3 with the fix off (the plain .nex) in
+              JNext, 2026-12-01: reaches level 1.2 with no tape.
 
   Coverage    Worlds 1 to 5 (levels 1.1 to 5.2), title, time out, game over,
               continue, a second game, the ending.
@@ -101,7 +114,8 @@
               test copy (worlds 1 and 2 with the fix) played by the owner,
               good; worlds 3 to 5 checked in emulators only; 1.1 (no tape
               messages, Steady speed) and 1.2 (Enhanced colours) checked in
-              OverSpec only
+              OverSpec only; 1.2 played by the owner on the KS3, good; 1.3 not
+              yet on hardware
 
   Nothing here claims a result on real hardware unless the line above says so.
 
