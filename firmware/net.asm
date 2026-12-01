@@ -1273,7 +1273,8 @@ win_full:
         ld      (r_end),a
         ret
 
-; A: a page of the window (0 to upd_win - 1): mapped at 0x4000. Keeps HL, DE.
+; A: a page of the window (0 to upd_win - 1): mapped at 0x4000 (through the launcher's map2, which keeps its note
+; of what is there: lib_call and task_yield put that back). Keeps HL, DE.
 win_map:
         push    hl
         push    de
@@ -1281,9 +1282,8 @@ win_map:
         ld      d,0
         ld      hl,upd_win_pages
         add     hl,de
-        ld      e,(hl)
-        ld      a,NR_MMU2_REG
-        call    nr_put
+        ld      a,(hl)
+        call    map2
         pop     de
         pop     hl
         ret
@@ -1459,20 +1459,12 @@ flush:  ld      a,1
         jp      fail
 
 ; Page 10 at 0x4000 (for NextZXOS, and between answers); mmu2_back: the page net_fetch found there.
-page10: ld      e,BASIC_MMU2
-        jr      mmu2_e
+page10: ld      a,BASIC_MMU2
+        jp      map2
 mmu2_back:
         ld      a,(n_mmu2)
-        ld      e,a
-mmu2_e: ld      a,NR_MMU2_REG
-; NextREG A = E; nr_get: A = NextREG A.
-nr_put: push    bc
-        ld      bc,$243b
-        out     (c),a
-        inc     b
-        out     (c),e
-        pop     bc
-        ret
+        jp      map2
+; A = NextREG A.
 nr_get: push    bc
         ld      bc,$243b
         out     (c),a

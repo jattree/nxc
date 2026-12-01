@@ -394,33 +394,36 @@ task_yield:
         or      a
         ret
 
-; A: a slot B part (one here: HASH); HL: an entry. Called with HASH at 0x4000, what was there put back after.
+; A: a slot B part (one here: HASH); HL: an entry. As the launcher's: HASH mapped at 0x4000 through map2, called,
+; and then what map2's note says was there put back (so a page mapped at 0x4000 without map2 would not be).
 lib_call:
         ld      (lc_hl),hl
-        push    bc
-        ld      bc,NR_SELECT
-        ld      a,$52
-        out     (c),a
-        inc     b
-        in      a,(c)
+        ld      a,(mmu2)
         ld      (lc_old),a
         ld      a,(page_hash)
-        out     (c),a
-        pop     bc
+        call    map2
         ld      hl,(lc_hl)
         call    .go
         push    af
+        ld      a,(lc_old)
+        call    map2
+        pop     af
+        ret
+.go:    jp      (hl)
+
+; A: the page for 0x4000 (MMU2), as the launcher's map2 (which keeps a note of it). Keeps all.
+map2:   push    af
         push    bc
+        ld      (mmu2),a
         ld      bc,NR_SELECT
         ld      a,$52
         out     (c),a
         inc     b
-        ld      a,(lc_old)
+        ld      a,(mmu2)
         out     (c),a
         pop     bc
         pop     af
         ret
-.go:    jp      (hl)
 
 ; HL, DE: two 32-bit numbers. Carry if HL's is the smaller.
 cmp32de:
@@ -1468,6 +1471,7 @@ mem_room:       dw      290
 keep:           db      0
 want:           dw      0
 want_text:      dw      0
+mmu2:           db      10
 r_open:         db      $ff
 r_fetch:        db      $ff
 t_start:        dw      0

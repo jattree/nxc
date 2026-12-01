@@ -19,6 +19,10 @@ the emulator's.
               copied whole (nxc=OUT/release/nxc-install/nxc: the games, for the list)
     --serve   DIR: that folder served on this computer for the run (tools/upd_test_site.py's OUT/site), in place
               of tools/dltest_serve.py
+    --card    DIR: a host folder's tree put on the card copy too (a card as INSTALL.NEX leaves it: nxc/, dot/...)
+    --extract DIR: JNext, after the run: the card copy's nxc, nxcupd, dot and nextzxos folders copied out to DIR
+              (JNext writes the card copy itself; OverSpec keeps its writes in its own journal)
+    --keep-card IMG: JNext: run on this card copy as it is (a second run after a first, or after a cut), nothing put
     --shots   N: with --command, OverSpec's picture saved every N frames (shot-FRAME.png in the work folder)
     --key     FRAME:KEY[:HOLD]: with --command, a key held HOLD frames (3) from that frame (OverSpec), as many as
               wanted; caps+6 holds both
@@ -162,7 +166,7 @@ def symbols(sym_file):
 
 
 def run_overspec(a, scratch, dltest, sym):
-    files = [("dot/DLTEST", dltest)] + [tuple(p.split("=", 1)) for p in a.put]
+    files = card_files(a, dltest)
     command = a.command or ("dltest" + (" " + a.url if a.url else ""))
     image = card(a.image, scratch, files, command)
     o = OverSpec(a.overspec, scratch)
@@ -215,11 +219,27 @@ def run_overspec(a, scratch, dltest, sym):
     return hit
 
 
+def card_files(a, dltest):
+    files = [("dot/DLTEST", dltest)]
+    if a.card:
+        for name in sorted(os.listdir(a.card)):
+            files.append((name, os.path.join(a.card, name)))
+    return files + [tuple(p.split("=", 1)) for p in a.put]
+
+
 def run_jnext(a, scratch, dltest):
-    files = [("dot/DLTEST", dltest)] + [tuple(p.split("=", 1)) for p in a.put]
     command = a.command or ("dltest" + (" " + a.url if a.url else ""))
-    image = card(a.image or JNEXT_IMAGE, scratch, files, command)
+    if a.keep_card:
+        image = a.keep_card
+        bas = os.path.join(scratch, "autoexec.bas")
+        with open(bas, "wb") as f:
+            f.write(autoexec(["." + c for c in ([command] if isinstance(command, str) else command)]))
+        subprocess.run(["mcopy", "-o", "-i", "%s@@%d" % (image, OFFSET), bas, "::/nextzxos/autoexec.bas"], check=True)
+    else:
+        image = card(a.image or JNEXT_IMAGE, scratch, card_files(a, dltest), command)
     args = [a.jnext, "--headless", "--esp", "--sdcard", image, "--delayed-automatic-exit-frames", str(a.frames)]
+    if a.jnext_debug:                                       # its ESP's every line, in the work folder's jnext.log
+        args += ["--log-level", "info,esp01=debug"]
     if a.shots:                                             # one picture, at that frame
         args += ["--delayed-screenshot", os.path.join(scratch, "shot-%05d.png" % a.shots),
                  "--delayed-screenshot-frames", str(a.shots)]
@@ -229,6 +249,12 @@ def run_jnext(a, scratch, dltest):
         f.write(r.stdout + r.stderr)
     print("\n".join(l for l in (r.stdout + r.stderr).splitlines() if "[esp01]" in l and "info" in l)[-2000:])
     at = "%s@@%d" % (image, OFFSET)
+    print("card:", image)
+    if a.extract:
+        shutil.rmtree(a.extract, ignore_errors=True)
+        os.makedirs(a.extract)
+        for name in ("nxc", "nxcupd", "dot", "nextzxos"):
+            subprocess.run(["mcopy", "-s", "-n", "-i", at, "::/" + name, a.extract], capture_output=True)
     if a.command:                                           # the launcher's: what it left in c:/nxcupd
         print(subprocess.run(["mdir", "-i", at, "::/nxcupd"], capture_output=True, text=True).stdout)
         print(subprocess.run(["mtype", "-i", at, "::/nxcupd/STATE.TXT"], capture_output=True, text=True).stdout)
@@ -250,6 +276,10 @@ def main():
     ap.add_argument("--command", action="append")
     ap.add_argument("--put", action="append", default=[])
     ap.add_argument("--serve")
+    ap.add_argument("--card")
+    ap.add_argument("--extract")
+    ap.add_argument("--keep-card")
+    ap.add_argument("--jnext-debug", action="store_true")
     ap.add_argument("--shots", type=int)
     ap.add_argument("--key", action="append", default=[])
     ap.add_argument("--dltest")
