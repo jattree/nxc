@@ -14,6 +14,10 @@ L_IVORY         equ $ff                     ; #fff9e6: 7, 7, 6 (the palette's on
 L_DIM           equ $70                     ; #6d9200: 3, 4, 0
 L_RED           equ $e8                     ; #ff4924: 7, 2, (1)
 L_DARK          equ $24                     ; #242424: 1, 1, (1)
+L_CLEAR         equ $05                     ; the transparent colour: an index no picture makes (no blend of two ULA
+                                            ; colours gives 0, 1, 1) and the art never uses, its palette entry made
+                                            ; black, so that no pixel is ever transparent and a picture's bright
+                                            ; magenta ($E3) shows as itself
 
 ui_init:
         ld      hl,ui_regs
@@ -46,6 +50,14 @@ ui_init:
         call    nr_write
         inc     d
         jr      nz,.colour
+        ld      a,$40                       ; L_CLEAR: black, so that nothing shows it
+        ld      e,L_CLEAR
+        call    nr_write
+        ld      a,$44
+        ld      e,0
+        call    nr_write
+        ld      a,$44
+        call    nr_write
         call    cls
         ld      a,$69                       ; Layer 2 on, once it is black
         ld      e,$80
@@ -61,8 +73,8 @@ ui_regs:
         db      $18,159
         db      $18,0
         db      $18,255
-        db      $14,$e3                     ; transparent: $E3,
-        db      $4a,$e3                     ; and round it the same, so that a picture's $E3 shows as itself
+        db      $14,L_CLEAR                 ; transparent: a colour nothing is drawn in,
+        db      $4a,0                       ; black round it (the border a TV shows outside the 320x256), as INSTALL.NEX
         db      $15,0                       ; no sprites, the usual order
         db      $6b,0                       ; no tilemap
         db      $68,$80                     ; the ULA off
