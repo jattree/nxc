@@ -134,7 +134,7 @@ def discover(reference, records, work):
             if paths and all(paths):
                 target, also = paths[0], paths[1:]
                 break
-        rzxs, others, named, toolkit = [], [], 0, None
+        rzxs, others, named, toolkit, listed = [], [], 0, None, 0
         title = titles.get((folder, name), folder.split(' (')[0])
         for r in sorted(recs, key=lambda r: not any(isinstance(x, dict) and x.get('md5') in md5s for x in
                                                     record_dumps(r))):     # a record by its dumps first, then by title
@@ -143,6 +143,7 @@ def discover(reference, records, work):
             if exact or same_title(r.get('game') or (r.get('status') or {}).get('title') or '', title):
                 named += 1
                 mine = []
+                listed += sum(1 for x in inputs.get('recordings') or [] if x.get('name', '').lower().endswith('.rzx'))
                 for x in inputs.get('recordings') or []:
                     p = os.path.join(reference, x['path'])          # (a path may lack the .rzx its name has)
                     if (p.lower().endswith('.rzx') or x.get('name', '').lower().endswith('.rzx')) and os.path.isfile(p):
@@ -153,7 +154,8 @@ def discover(reference, records, work):
         pick = picks.get(folder, picks.get(slug(folder), {}))
         tape = not any(k in ('z80', 'sna') for k in kinds)
         g = {'name': slug(folder), 'folder': folder, 'patch': name, 'title': title, 'kinds': kinds, 'tape': tape,
-             'game': target, 'also': also, 'records': named, 'rzxs': rzxs, 'others': others, 'toolkit': toolkit,
+             'game': target, 'also': also, 'records': named, 'listed': listed, 'rzxs': rzxs, 'others': others,
+             'toolkit': toolkit,
              'enhanced': pick.get('enhanced', enhanced_args(patch)),
              'pick': pick, 'patch_md5': hashlib.md5(patch).hexdigest()}
         if pick.get('rzx'):
@@ -242,7 +244,7 @@ def why_not(g):
     if not g['records']:
         return 'no record'
     if not g['rzxs'] and not g['others']:
-        return 'recordings missing from the reference files'
+        return 'recordings missing from the reference files' if g['listed'] else 'its record has no RZX recording'
     return None
 
 
