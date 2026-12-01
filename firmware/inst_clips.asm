@@ -25,7 +25,8 @@ clip_paths:
         ld      hl,PC
         jr      is_clip
 
-; "Clips": the release's clip files, each copied unless the card's is already the same, whoever put it there;
+; "Clips": the release's clip files, each copied unless the card's is already the same, whoever put it there (one the
+; record lists as the release has it, at the card's size, is not read); the bar a file at a time;
 ; its folders made if they are not there. clips_copied: how many were written. Nothing if the release has none.
 copy_clips:
         ld      hl,0
@@ -35,6 +36,15 @@ copy_clips:
         ret     z
         ld      hl,l_clips
         call    step
+        ld      a,(r_clips)                 ; the bar: a clip file at a time
+        ld      l,a
+        ld      h,0
+        ld      (prog_total),hl
+        ld      l,h
+        ld      (prog_total+2),hl
+        ld      (clip_i),hl
+        ld      hl,l_clips
+        call    progress_start
         ld      de,0
 .entry:
         ld      hl,(r_count)
@@ -50,6 +60,12 @@ copy_clips:
         jr      z,.next
         call    clip_paths
         jr      nz,.next
+        ld      hl,(clip_i)
+        inc     hl
+        ld      (clip_i),hl
+        call    progress_count
+        call    clip_recorded               ; the record's, as the release has it, at the card's size: not read
+        jr      z,.next
         ld      hl,PA                       ; PB: the card's; PA: the release folder's
         ld      de,PB
         call    copy_text
@@ -71,6 +87,7 @@ copy_clips:
         pop     de
         jp      failed
 .said:
+        call    progress_end
         ld      hl,(clips_copied)
         ld      a,h
         or      l
@@ -78,6 +95,27 @@ copy_clips:
         jp      z,good
         ld      hl,r_copied
         jp      good
+
+; Z if the record has EB's clip file at the CRC and size the release gives, and the card's file (PA) has that size:
+; it is taken to be the same unread, as a patch file is, so that UPDATE does not read the clips each time.
+clip_recorded:
+        call    find_in_record
+        jr      c,.no
+        ld      de,EB+E_CRC                 ; (E_CRC then E_SIZE, 8 bytes)
+        ld      b,8
+.cmp:   ld      a,(de)
+        cp      (ix+E_CRC)
+        ret     nz
+        inc     de
+        inc     ix
+        djnz    .cmp
+        call    stat_pa
+        jr      c,.no
+        ld      hl,STATBUF+7
+        ld      de,EB+E_SIZE
+        jp      same4
+.no:    or      1
+        ret
 
 ; The clip files the record names (and, A nonzero, the release too: REMOVE) deleted, but with A 0 (UPDATE) those the
 ; release still lists. clips_gone: how many. Carry and A if one cannot be.

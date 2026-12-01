@@ -420,13 +420,17 @@ class Job:
             self.do('delete %s, the loader\'s old name' % old, lambda: os.remove(old))
         return written
 
-    def copy_clips(self):
+    def copy_clips(self, record=None):
         """The release's clip files, each copied unless the card's is already the same, whoever put it there (they
-        are nxc's, as the loader is); c:/nxc/_games made for them if need be. Returns how many were written."""
+        are nxc's, as the loader is), their folders made if need be. One the record lists at the release's CRC and
+        size, at that size on the card, is taken to be the same unread, as a patch file is. Returns how many were
+        written."""
         n = 0
         for p, c, size in self.release.clips():
             dst = place(self.root, *p.split('/'))
-            if os.path.isfile(dst) and os.path.getsize(dst) == size and crc_of(dst) == c:
+            rec = (record or {}).get(p.lower())
+            if os.path.isfile(dst) and os.path.getsize(dst) == size and (rec and rec[1] == c and rec[2] == size or
+                                                                          crc_of(dst) == c):
                 continue
             data = self.release.read(p)
 
@@ -574,7 +578,7 @@ def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
     job.put_menu_item()
     if patches and rel.patches():
         copy_patches(job, record)
-    job.copy_clips()
+    job.copy_clips(record)
     entries = []
     for p, c, n in rel.entries:
         key = p.lower()
@@ -675,7 +679,7 @@ def update(root, source=None, dry_run=False, say=print):
                 job.do('delete the empty folder %s' % host, lambda h=host: os.rmdir(h))
         written = {e[0].lower() for e, _, _ in writes}
         job.drop_clips(record, keep={e[0].lower() for e in rel.clips()})   # the clips: those gone, then the rest
-        job.copy_clips()
+        job.copy_clips(record)
         patch_set = set(rel.patches())
         if [p for p in loaders if p != 'dot/NXC'] or deletes or [e for e, _, _ in writes if e in patch_set]:
             job.drop_cache()                           # the loader or a patch changed: its build cache is stale
