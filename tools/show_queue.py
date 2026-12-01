@@ -59,10 +59,20 @@ def queue_of(a, games):
     return [g for _, g in sorted(out, key=lambda t: (t[0], t[1]['folder'].lower()))]
 
 
+LOOK_LINES = ('Enhanced colours', 'Painted scenery')    # menu lines that are switched on for the video
+
+
 def option_names(g):
     """The patch's menu lines to switch on for the look the video needs, in its own words."""
     names = B.options_of(g['enhanced']) if B.need_of(g) == 'enhanced' else []
-    return ['Enhanced colours' if n.lower() == 'enhanced' else n for n in names]
+    names = ['Enhanced colours' if n.lower() == 'enhanced' else n for n in names]
+    try:                                            # a look line the patch's menu has but no named colour set
+        with open(B.patch_file(g), 'rb') as f:      # (Chase H.Q., Dynamite Dan II): found by its name
+            lines = nxc.menu_lines(f.read())
+        names += [l[1] for l in lines if l[0] != 1 and l[1] in LOOK_LINES and l[1] not in names]
+    except Exception:                               # a patch the tools cannot read: the menu is shown anyway
+        pass
+    return names
 
 
 def options_line(g):
@@ -241,6 +251,8 @@ def main(argv=None):
         st['played'].pop(n, None)
     todo = [g for g in queue_of(a, games) if g['name'] not in st['played'] and g['game'] and
             (not a.only or g['name'] in a.only or g['folder'] in a.only)]
+    here = {g['name'] for g in todo}                # a take he wants again is offered whatever its video's state
+    todo = [g for g in games if g['name'] in again and g['name'] not in here and g['game']] + todo
     if a.list:
         for i, g in enumerate(todo):
             say('%3d. %s | switch on: %s' % (i + 1, g['title'], options_line(g)))
