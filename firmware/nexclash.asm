@@ -168,7 +168,7 @@ poke_mode       equ $A893
 poke_count      equ $A894
 z80_head_len    equ $A895                   ; 2
 sit_len         equ $A897                   ; 2: each table's length, 0: none
-cache_on        equ $A899                   ; the bare .nex is being built for the cache (cache_go)
+cache_on        equ $A899                   ; the bare .nex is being built for the cache (c_look)
 pak_page        equ $A89A                   ; the packed .nex's part's page (pak_call); 0: none
 fcrc_on         equ $A89B                   ; a packed .nex: the cache keeps it with its CRC not yet known
 IO_CLEAR_END    equ $A89C
@@ -246,7 +246,7 @@ name:   ld      hl,cur_fi
 vname   equ     var_at
 var_at  =       var_at + vsize
         endm
-vars            equ $3A1E
+vars            equ $3A1C
 var_at          =   vars
         VAR     patch_path, PATH_SIZE
 game_b          equ patch_path              ; once open, its extension becomes .z80
@@ -261,8 +261,9 @@ game_b          equ patch_path              ; once open, its extension becomes .
         VAR     mapped, 1
         VAR     page_count, 1               ; with the menu's page, all_pages[0]
         VAR     all_pages, 1
-        VAR     page_list, PAGES + SET_PAGES + TAPE_PAGES + 1 ; WORK x 2, I/O, sites x 3, the sets' x 3, a tape's x 3,
-                                            ; then the packed .nex's, when it was had
+        VAR     page_list, PAGES + SET_PAGES + TAPE_PAGES + 2 ; WORK x 2, I/O, sites x 3, the sets' x 3, a tape's x 3,
+                                            ; then the packed .nex's, when it was had; then the look's,
+                                            ; while its part is read in (big_look)
         VAR     menu_route, 1               ; 1: the .nex written carries its menu
         VAR     ph, 1                       ; handles; 0: not open
         VAR     gh, 1
@@ -340,6 +341,7 @@ game_kind       equ target_kinds
         VAR     b_off, 2
         VAR     cur_n, 1
         VAR     cur_stream, 1
+        VAR     look_page, 1                ; the patching look's page (lk_*); 0: none
         display "variables end ", /h, var_at
         assert  var_at == rc4_s, "the variables must end where the key state starts"
 ; Only up to the menu, or scratch until a key state is made, so these can lie in it.
@@ -951,7 +953,7 @@ after_os:
         or      a
         ret     z
         di
-        ret
+        jp      look_end                    ; each call to NextZXOS a step for the patching look
 
 ; Exactly BC bytes from the patch to HL.
 read_patch:
@@ -1037,10 +1039,15 @@ call_mode_bc0:
 call_mode:
         exx
         ld      de,IDE_MODE
-        ld      c,7
+p3dos:  ld      c,7
         rst     $08
         db      M_P3DOS
         ret
+; IDE_BANK through M_P3DOS: HL the reason, E the page to free, as M_P3DOS takes them in the other set.
+ide_bank:
+        exx
+        ld      de,IDE_BANK
+        jr      p3dos
 
 ; The three slots from the three bytes at HL.
 map3:   ld      a,NR_MMU3
@@ -1074,7 +1081,8 @@ close_at:
 
 ; Close everything, delete an unfinished output, free the pages, put the
 ; display and speed back.
-finish: ld      hl,gh
+finish: call    look_end                    ; the patching look's sprites put away, its page freed
+        ld      hl,gh
         call    close_at
         ld      hl,ph
         call    close_at
@@ -1102,11 +1110,7 @@ finish: ld      hl,gh
         ld      e,(hl)
         ld      d,0
         ld      hl,BANK_FREE
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    ide_bank
         jr      .keep
 .free_done:
         call    mode_off
@@ -1236,6 +1240,8 @@ msg_level:      db "Needs a .nxcload after "     ; 31 characters with the date, 
 ov_start_at:
 
 ; ================================================ only up to the menu
+
+        ret                                 ; look_end, as the overlay has it here: no look before the menu
 
 ; Everything before the menu, on the caller's stack and paging.
 start_menu:
@@ -2777,11 +2783,7 @@ need_top:
 ; list, so that the .nex writer can take the stub and the description from it, and is freed with
 ; the rest. Carry from the part: BREAK.
 menu:   ld      hl,0                        ; ZX memory, total: a SET3 needing more is shown, not offered
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    ide_bank
 ram_answer:
         ld      a,e
         jr      c,.known
@@ -2797,11 +2799,7 @@ ram_answer:
         ld      a,1
         ld      (big_off),a
 .fits:  ld      hl,BANK_ALLOC
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    ide_bank
         ld      hl,msg_ram_menu
         jp      nc,fail_hl
         ld      a,e
@@ -2886,11 +2884,7 @@ check_ram:
         or      a
         ret     nz
         ld      hl,0                        ; ZX memory, total
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    ide_bank
         ret     nc
         call    need_top
         inc     a
@@ -3131,11 +3125,7 @@ pre_call:
 ; With the menu's page: one more for this. None to be had: unlock does it all.
 pre_alloc:
         ld      hl,BANK_ALLOC
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    ide_bank
         ld      a,PS_OFF
         jr      nc,.none
         ld      a,e
@@ -3771,11 +3761,7 @@ pre_keep:
         ld      e,a
         ld      d,0
         ld      hl,BANK_FREE
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    ide_bank
         ret
 .copy:  ld      hl,PRE_BASE
         ld      de,rc4_s
@@ -3796,6 +3782,23 @@ first_end:
 
         disp    ov_start_at
 ov_start:
+
+; The patching look's one entry (lk_go), when it has a page: from after_os, a step of the build;
+; from finish, the end. At the overlay's start, where the part before the menu has a RET. Keeps BC,
+; DE, HL and IX; A 1, NZ, NC, as after_os leaves them.
+look_end:
+        ld      a,(look_page)
+        or      a
+        jr      nz,.go
+        inc     a
+        ret
+.go:    push    bc
+        push    ix
+        ld      ix,LK_AT
+        call    big_call_a
+        pop     ix
+        pop     bc
+        ret
 
 ; ------------------------------------------------------------ the routes
 
@@ -3864,8 +3867,8 @@ nexclash_chosen:
         call    big_call
         xor     a
         call    load_pokes
-        xor     a                           ; the cache: a build kept from before starts from here,
-        call    cache_go                    ; once the patch is checked; otherwise on to the build
+        ld      ix,big_cache                ; the cache: a build kept from before starts from here,
+        call    big_call                    ; once the patch is checked; otherwise on to the build
         ld      ix,load_bank_index
         call    big_call
         call    part_parse
@@ -3873,9 +3876,7 @@ nexclash_chosen:
         ld      a,$ff
         call    sites_walk                  ; check the whole table
         call    map_iopage
-        ld      ix,all_banks_available
-        call    big_call
-        ld      ix,check_screen
+        ld      ix,all_banks_available      ; and check_screen after it
         call    big_call
         call    check_sets
         ld      ix,PK_AT                    ; packed, if it can be
@@ -3952,12 +3953,8 @@ nexclash_chosen:
         or      a
         call    nz,menu_nex
         call    close_out                   ; length and CRC, or no file
-        ld      ix,big_check
-        call    big_call
-        ld      a,3                         ; kept for the next start with these choices
-        call    cache_go
-        ld      a,1
-        ld      (oh_done),a
+        ld      ix,C_AT+3                   ; checked, and kept for the next start with these choices
+        call    big_call                    ; (c_done; A 1)
         jp      done
 
 ; The bank in WORK into the file: or, packed, nothing, or what its region holds.
@@ -3968,15 +3965,6 @@ pak_put:
         ld      bc,BANK_SIZE
         jp      nc,write_out
         ret
-
-; The cache's part (A 0: at ENTER; 3: after a build), run from the menu's page as the big part is;
-; at ENTER the big part reads it in first (big_cache).
-cache_go:
-        ld      ix,C_AT+3
-        or      a
-        jr      nz,.go
-        ld      ix,big_cache
-.go:    jp      big_call
 
 ; The part that writes the menu banks, read in over the game's part, which is done with.
 menu_nex:
@@ -3990,12 +3978,8 @@ menu_nex:
         jp      z80_part_at
 file_mnx_at:    dd FILE_MNX_AT
 
-; Each bank made changes the border, as a tape's loading stripes do, and adds a dot to the build
-; screen (big_scr_first, scr_say). The game's .nex sets its own border.
+; Each bank made adds a dot to the build screen (big_scr_first, scr_say).
 scr_bank:
-        ld      a,(cur_bank)
-        and     7
-        out     ($fe),a
         ld      a,(scr_show)
         or      a
         ret     z
@@ -4321,7 +4305,9 @@ work_begin:
         ld      bc,IO_CLEAR_END-BANK_INDEX-1
         ld      (hl),0
         ldir
-        jp      crc_make
+        call    crc_make
+        ld      ix,big_look                 ; the patching look, in a page of its own if there is one
+        jp      big_call
 .none:  ld      a,(page_goal)               ; 6, 9, 12 or 15 pages: the message for that many
         sub     PAGES
         ld      e,a
@@ -4335,11 +4321,7 @@ work_begin:
         jp      fail_hl
 .one:   push    bc
         ld      hl,BANK_ALLOC
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    ide_bank
         ld      a,e
         pop     bc
         ret     nc
@@ -4389,9 +4371,7 @@ done:   ld      (handoff),a
         ld      bc,HANDOFF_VAR
         exx
         ld      de,IDE_INTEGER_VAR
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    p3dos
         push    af
         ld      a,(interrupts)
         or      a
@@ -7982,11 +7962,7 @@ p_ram:  inc     a
         add     a,a
         push    af
         ld      hl,0                        ; ZX memory, total, as check_ram asks
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    ide_bank
         di
         pop     bc
         jr      nc,.fits                    ; it would not say
@@ -8869,11 +8845,7 @@ mp_cache_in:
         cp      2
         ret     nz
         ld      hl,BANK_ALLOC
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    ide_bank
         ret     nc
         ld      a,e
         ld      (mp_cpage),a
@@ -8936,11 +8908,7 @@ mp_cache_out:
         ld      e,a
         ld      d,0
         ld      hl,BANK_FREE
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    ide_bank
         call    after_os
         ld      a,2
         ld      (page_count),a
@@ -9728,8 +9696,7 @@ all_banks_available:
 .ok:    pop     bc
         inc     c
         djnz    .b
-        ret
-
+                                            ; on into check_screen
 check_screen:
         call    screen_size
         ld      a,(scr_left+2)              ; chunks = size / 16384, rounded up
@@ -9812,30 +9779,6 @@ check_screen:
         jp      nz,bad_patch
         ret
 
-; The running CRC and out_len against the CRC and length OUT1 and the sets give (here for room).
-big_check:
-        ld      hl,crc
-        ld      de,want
-        ld      b,4
-.crc:   ld      a,(de)
-        cpl
-        cp      (hl)
-        jr      nz,.wrong
-        inc     hl
-        inc     de
-        djnz    .crc
-        ld      hl,out_len
-        ld      b,4
-.len:   ld      a,(de)
-        cp      (hl)
-        jr      nz,.wrong
-        inc     hl
-        inc     de
-        djnz    .len
-        ret
-.wrong: ld      hl,msg_bad_result
-        jp      fail_hl
-
 ; INF1's build_screen: a screen the player's own game file holds as it is, 6912 bytes at the
 ; offset given, such as a tape's SCREEN$ block. It is read straight to the display at ENTER,
 ; before the game is checked; Z when it is, for Patching on its last line, with a dot for each
@@ -9861,7 +9804,31 @@ big_scr_first:
         xor     a
         ret
 
-; The cache's part read into this page over the menu's code, which is done with, and run (cache_go).
+; The patching look (lk_*): one more page, the last taken, its part read into it at 0xA000 and
+; started at 0x6000 (lk_init), which notes the page in look_page; with none to be had, no look.
+; (Here for room.)
+big_look:
+        call    work_begin.one              ; in all_pages while its part is read in, so that a refusal
+big_look_got:                               ; frees it
+        ret     nc
+        push    af
+        call    map_slot5
+        rst     $08
+        db      M_GETHANDLE
+        ld      hl,b_look_at
+        call    seek_file
+        ld      hl,LK_AT+$4000
+        ld      bc,look_size
+        call    load_part
+        call    map_iopage
+        ld      hl,page_count               ; then the look's own (look_page), which it frees itself
+        dec     (hl)
+        pop     af
+        ld      ix,LK_AT+3
+        jp      big_call_a
+b_look_at:      dd FILE_LOOK_AT
+
+; The cache's part read into this page over the menu's code, which is done with, and run (c_look).
 big_cache:
         rst     $08
         db      M_GETHANDLE
@@ -10329,16 +10296,20 @@ mnx_set:
         ld      b,SET_PAGES
 .al:    push    bc
         ld      hl,BANK_ALLOC
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
+        call    ide_bank
         ld      a,e
         pop     bc
+        jr      c,.got
+        ld      a,(look_page)               ; none: the patching look's page given up for it, if it has one
+        or      a
         ld      hl,msg_ram_set
-        jp      nc,fail_hl
-        ld      hl,page_count
+        jp      z,fail_hl
+        push    bc
+        ld      ix,LK_AT+6
+        call    big_call_a
+        pop     bc
+        jr      .al
+.got:   ld      hl,page_count
         ld      e,(hl)
         inc     (hl)
         ld      d,0
@@ -11037,7 +11008,7 @@ FILE_REJ_AT     equ FILE_PSTUB_AT + PSTUB_LEN + 4
 
 ; ============================================= the build cache, read in at ENTER and after a build
 ; The last bare .nex built for each patch is kept, so that the next start with the same choices loads
-; it at once (cache_go, at ENTER, once every check of the build has passed: the keyed check, the
+; it at once (c_look, at ENTER, once every check of the build has passed: the keyed check, the
 ; header, the sites, the sets' CRCs, the POKEs). It lives on the system drive, as /tmp does, in
 ; /nxc/_cache: NNNNNNNN.NEX, the .nex as built without the trainers' POKEs, and NNNNNNNN.KEY, what it
 ; was built from, NNNNNNNN being the CRC-32 of the patch's file name in capitals. The key is this
@@ -11090,7 +11061,34 @@ C_CHUNK         equ $2000
         disp    C_AT
 cache_start:
         jp      c_look
-        jp      c_keep
+        jp      c_done
+
+; After the build, its file closed: the running CRC and out_len against the CRC and length OUT1 and
+; the sets give, then kept for the cache, and done. A 1, for %X.
+c_done: ld      hl,crc
+        ld      de,want
+        ld      b,4
+.crc:   ld      a,(de)
+        cpl
+        cp      (hl)
+        jr      nz,.wrong
+        inc     hl
+        inc     de
+        djnz    .crc
+        ld      hl,out_len
+        ld      b,4
+.len:   ld      a,(de)
+        cp      (hl)
+        jr      nz,.wrong
+        inc     hl
+        inc     de
+        djnz    .len
+        call    c_keep
+        ld      a,1
+        ld      (oh_done),a
+        ret
+.wrong: ld      hl,msg_bad_result
+        jp      fail_hl
 
 ; At ENTER. A hit: the .nex at /tmp, its trainers in, %X 1. Otherwise on into the build (cache_on:
 ; apply_pokes keeps the bytes the trainers replace, for the .KEY).
@@ -12523,6 +12521,17 @@ pak_start:
         jp      pk_m0turn
         jp      pk_walk
         jp      pk_wscr
+        jp      pk_count
+
+; For the patching look (lk_arm), as the file is made: the packed .nex's count of banks, or 0 when the
+; .nex is not packed. PK_BUF is free then.
+pk_count:
+        ld      a,(pk_on)
+        or      a
+        ret     z
+        call    pk_header
+        ld      a,(PK_BUF+9)
+        ret
 
 ; Whether this build is packed, and how: the banks left out, the regions, the list.
 pk_plan:
@@ -14901,7 +14910,870 @@ ci_kc           equ ci_end + 20             ; 2: where the .KEY's own CRC is
         assert  CI_PATH + 32 <= CI_AT + $2000, "the cache check's buffers run out of its page"
         display "cache check part: ", /d, ci_size
         ent
+
+; ============================================= the patching look, read at ENTER into a page of its own
+; While the build runs, the game's loading screen stays in the middle, the border around it is black,
+; and hardware sprites lie over the border (NextReg $15 bits 0 and 1; with its bit 5 clear there is no
+; clip window over the border): 64 dots round a ring, (16,16) to (304,240), 1,024 long clockwise
+; from its top left, one every 16, red, orange, yellow, green, cyan, blue and magenta in turn, the
+; last back at the start, 7x7 and cream; Fogjaw, the studio's mascot, 32x16 in two sprites, going
+; round it and eating them, his jaw open, half shut, shut, half shut, so that each dot gets a bite,
+; turned or mirrored on each side to face the way he goes; and behind him the word PaTcHiNg (then
+; pAtChInG) in the menu's font, lime and cream in turn, turning the corners with him. His place is the
+; build's progress: the length of the file written against the length it will have (OUT1's, less
+; 16K for each bank packing leaves out; the plain .nex's or the .z80's), at each other call to
+; NextZXOS half again of the way to where the next write will put him, never back; the last dot
+; eaten when the file is closed. A start from the build cache, which writes no file, goes round once
+; at its end, quickly. look_end runs lk_go from after_os, at each call to NextZXOS while the build's
+; pages are in, and from finish, where the sprites are hidden, NextReg $15 put back and this page
+; given back. The palette is not touched: the default sprite palette's index is its colour, RRRGGGBB,
+; and see-through is whatever NextReg $4B says.
+LK_AT           equ WORK                    ; run from its page at 0x6000 (look_end)
+LK_RING         equ 1024
+LK_LIME         equ $DC
+LK_CREAM        equ $FF
+LK_WAIT         equ 4307                    ; about 4 ms at 28 MHz, for each 16 of the quick lap
+SPR_SLOT        equ $303B
+SPR_ATTR        equ $57
+SPR_PATT        equ $5B
+NR_SPRITES      equ $15
+NR_SPR_TRANS    equ $4B
+P_LAST          equ 7                       ; patterns: the seven dots' colours, the last dot,
+P_JAW           equ 8                       ; Fogjaw's three frames, each its trail half then its face half,
+P_LETTER        equ 14                      ; the sixteen letters in lime, then in cream
+S_TAIL          equ 64                      ; sprites: the dots 0-63, the tail's eight letters, then Fogjaw's
+S_JAW           equ 72                      ; two halves, on top
+lk_stub_at      equ fix_label               ; in the 8K, free after the menu: where this page is given back
+        disp    LK_AT
+look_start:
+        jp      lk_go
+        jp      lk_init
+        jp      lk_quit
+
+; Started by big_look as the build starts, from its own page at 0x6000: the page noted for look_end,
+; the patterns made, every sprite hidden, then the dots and Fogjaw at the start.
+lk_init:
+        ld      a,NR_MMU3
+        call    lk_nr_read
+        ld      (look_page),a
+        ld      a,NR_SPRITES
+        call    lk_nr_read
+        ld      (lk_nr15),a
+        ld      a,NR_SPR_TRANS
+        call    lk_nr_read
+        ld      (lk_pal),a
+        ld      a,(all_pages)               ; the letters from the menu's font, its page at 0x8000 for it
+        ld      e,a
+        ld      a,NR_MMU4
+        call    nr_write
+        ld      hl,lk_word
+        ld      de,lk_glyphs
+        ld      b,16
+.g:     push    bc
+        push    hl
+        ld      l,(hl)
+        ld      h,0
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        ld      bc,MP_FONT - MP_AT + $8000 - 32 * 8
+        add     hl,bc
+        ld      bc,8
+        ldir
+        pop     hl
+        inc     hl
+        pop     bc
+        djnz    .g
+        ld      a,(page_list+1)
+        ld      e,a
+        ld      a,NR_MMU4
+        call    nr_write
+        xor     a                           ; the patterns, from 0
+        ld      bc,SPR_SLOT
+        out     (c),a
+        ld      ix,lk_dot_cols              ; the dots: 3x3, the last 7x7
+        ld      b,8
+.d:     ld      h,(ix+0)
+        inc     ix
+        ld      de,$0703
+        dec     b
+        jr      nz,.ds
+        ld      de,$0507
+.ds:    inc     b
+        push    bc
+        call    lk_square
+        pop     bc
+        djnz    .d
+        ld      hl,lk_art                   ; Fogjaw: two bits a pixel
+        ld      de,6 * 64
+.a:     ld      c,(hl)
+        inc     hl
+        ld      b,4
+.p:     xor     a
+        rl      c
+        rla
+        rl      c
+        rla
+        push    hl
+        ld      hl,lk_pal
+        add     a,l
+        ld      l,a
+        jr      nc,.pn
+        inc     h
+.pn:    ld      a,(hl)
+        pop     hl
+        out     (SPR_PATT),a
+        djnz    .p
+        dec     de
+        ld      a,d
+        or      e
+        jr      nz,.a
+        ld      a,LK_LIME                   ; the letters, lime then cream
+        call    lk_letters
+        ld      a,LK_CREAM
+        call    lk_letters
+        ld      a,(lk_nr15)                 ; sprites on, over the border, no clip window there, sprite
+        and     $9c                         ; 127 on top; LoRes and the layers' order as they were
+        or      3
+        ld      e,a
+        ld      a,NR_SPRITES
+        call    nr_write
+        xor     a                           ; the border black
+        out     ($fe),a
+        ld      hl,0
+        ld      (lk_pos),hl
+        call    lk_hide_all
+        ld      (lk_armed),a                ; (A 0)
+        ld      (lk_eaten),a
+        ld      b,a                         ; each dot in its place
+.dot:   ld      a,b
+        inc     a
+        ld      l,a
+        ld      h,0
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl                       ; 16 x (n + 1)
+        res     2,h                         ; 1,024 is the start
+        push    bc
+        call    lk_at
+        pop     bc
+        push    af
+        ld      a,b
+        inc     a
+        ld      c,7                         ; its colour: (n + 1) mod 7, or the last
+.m:     sub     c
+        jr      nc,.m
+        add     a,c
+        ld      d,a
+        ld      a,b
+        cp      63
+        ld      a,d
+        jr      c,.nl
+        ld      a,P_LAST
+.nl:    or      $80
+        ld      d,a
+        ld      c,0
+        pop     af
+        call    lk_spr_c
+        inc     b
+        ld      a,b
+        cp      64
+        jr      c,.dot
+        jp      lk_draw
+
+; A 16x16 pattern: colour H on the square E wide from row and column D, see-through elsewhere.
+lk_square:
+        ld      a,(lk_pal)
+        ld      l,a
+        ld      c,SPR_PATT
+        xor     a
+.y:     push    af
+        sub     d
+        cp      e
+        ld      b,16
+        jr      nc,.edge                    ; a row outside it
+        ld      b,d
+.a:     out     (c),l
+        djnz    .a
+        ld      b,e
+.c:     out     (c),h
+        djnz    .c
+        ld      a,16
+        sub     d
+        sub     e
+        ld      b,a
+.edge:  out     (c),l
+        djnz    .edge
+        pop     af
+        inc     a
+        cp      16
+        jr      c,.y
+        ret
+
+; The sixteen letters' patterns in colour A: each 8x8 in the middle of its 16x16.
+lk_letters:
+        ld      h,a
+        ld      a,(lk_pal)
+        ld      l,a
+        ld      c,SPR_PATT
+        ld      ix,lk_glyphs
+        ld      d,16
+.l:     ld      b,64                        ; rows 0-3
+.t:     out     (c),l
+        djnz    .t
+        ld      e,8                         ; rows 4-11, the glyph's in columns 4-11
+.r:     ld      b,4
+.a:     out     (c),l
+        djnz    .a
+        ld      a,(ix+0)
+        inc     ix
+        ld      b,8
+.bit:   rla
+        jr      c,.on
+        out     (c),l
+        djnz    .bit
+        jr      .rd
+.on:    out     (c),h
+        djnz    .bit
+.rd:    ld      b,4
+.z:     out     (c),l
+        djnz    .z
+        dec     e
+        jr      nz,.r
+        ld      b,64                        ; rows 12-15
+.u:     out     (c),l
+        djnz    .u
+        dec     d
+        jr      nz,.l
+        ret
+
+; Every sprite hidden.
+lk_hide_all:
+        xor     a
+        ld      bc,SPR_SLOT
+        out     (c),a
+        ld      b,a                         ; 128 x 4 bytes
+.h:     out     (SPR_ATTR),a
+        out     (SPR_ATTR),a
+        djnz    .h
+        ret
+
+; NextReg A's value.
+lk_nr_read:
+        ld      bc,NR_SELECT
+        out     (c),a
+        inc     b
+        in      a,(c)
+        ret
+
+; Sprite B: its top left HL, A, its flags C (mirrors and rotation), D its pattern with bit 7 for
+; shown (0: hidden); lk_spr_c with HL, A its middle. Keeps BC, DE.
+lk_spr_c:
+        push    de
+        ld      de,-8
+        add     hl,de
+        pop     de
+        sub     8
+lk_spr: push    bc
+        push    af
+        ld      a,b
+        ld      bc,SPR_SLOT
+        out     (c),a
+        ld      a,l
+        out     (SPR_ATTR),a
+        pop     af
+        out     (SPR_ATTR),a
+        pop     bc
+        ld      a,h
+        and     1
+        or      c
+        out     (SPR_ATTR),a
+        ld      a,d
+        out     (SPR_ATTR),a
+        ret
+
+; The ring's point HL along (0 to 1,023, a corner on the side before it): HL its x, A its y, C its
+; side, 0 the top, 1 the right, 2 the bottom, 3 the left.
+lk_at:  ld      c,0
+        ld      de,289
+        or      a
+        sbc     hl,de
+        jr      nc,.r
+        add     hl,de
+        ld      de,16
+        add     hl,de
+        ld      a,16
+        ret
+.r:     inc     c
+        ld      de,224
+        or      a
+        sbc     hl,de
+        jr      nc,.b
+        add     hl,de
+        ld      a,l
+        add     a,17
+        ld      hl,304
+        ret
+.b:     inc     c
+        ld      de,288
+        or      a
+        sbc     hl,de
+        jr      nc,.l
+        add     hl,de
+        ex      de,hl
+        ld      hl,303
+        or      a
+        sbc     hl,de
+        ld      a,240
+        ret
+.l:     inc     c
+        ld      a,239
+        sub     l
+        ld      hl,16
+        ret
+
+; Everything at the place lk_pos: the dots passed hidden, Fogjaw there, the word behind him; at
+; 1,024, the lap done, none of them.
+lk_draw:
+        ld      hl,(lk_pos)                 ; dot n (from 1) is passed when 16n <= the place + 4
+        ld      de,4
+        add     hl,de
+        ld      b,4
+.s:     srl     h
+        rr      l
+        djnz    .s
+        ld      a,l
+        cp      65
+        jr      c,.n
+        ld      a,64
+.n:     ld      c,a
+        ld      a,(lk_eaten)
+.e:     cp      c
+        jr      nc,.ed
+        ld      b,a                         ; dot n is sprite n - 1
+        ld      d,0
+        push    af
+        call    lk_spr
+        pop     af
+        inc     a
+        jr      .e
+.ed:    ld      (lk_eaten),a
+        ld      hl,(lk_pos)
+        ld      de,LK_RING
+        or      a
+        sbc     hl,de
+        jr      c,.on
+        ld      b,S_TAIL                    ; the lap done: Fogjaw and the word gone
+        ld      d,0
+.off:   call    lk_spr
+        inc     b
+        ld      a,b
+        cp      S_JAW + 2
+        jr      c,.off
+        ret
+.on:    xor     a                           ; the word: letter k (0 the nearest) at the place - 22 - 10k
+.t:     ld      (lk_k),a
+        add     a,S_TAIL
+        ld      b,a
+        ld      a,(lk_k)
+        ld      e,a
+        add     a,a
+        add     a,a
+        add     a,e
+        add     a,a
+        add     a,22
+        ld      e,a
+        ld      d,0
+        ld      hl,(lk_pos)
+        or      a
+        sbc     hl,de
+        jr      c,.th                       ; not on the ring yet (D 0: hidden)
+        call    lk_at
+        push    af
+        push    hl
+        ld      hl,lk_lflags
+        ld      e,c
+        ld      d,0
+        add     hl,de
+        ld      c,(hl)
+        ld      a,(lk_pos)                  ; lime or cream by k and the place, rippling
+        rrca
+        rrca
+        rrca
+        ld      e,a
+        ld      a,(lk_k)
+        add     a,e
+        and     1
+        rlca
+        rlca
+        rlca
+        rlca
+        ld      e,a
+        ld      a,(lk_pos)                  ; the case by the place
+        and     $20
+        rrca
+        rrca
+        add     a,e
+        ld      e,a
+        ld      a,(lk_k)                    ; the word's last letter nearest him
+        cpl
+        and     7
+        add     a,e
+        add     a,P_LETTER + $80
+        ld      d,a
+        pop     hl
+        pop     af
+        call    lk_spr_c
+        jr      .tn
+.th:    call    lk_spr
+.tn:    ld      a,(lk_k)
+        inc     a
+        cp      8
+        jr      c,.t
+        ld      hl,(lk_pos)                 ; Fogjaw: his jaw by his place, a bite for each 16
+        ld      a,l
+        rrca
+        rrca
+        and     3
+        ld      e,a
+        ld      d,0
+        push    hl
+        ld      hl,lk_jaws
+        add     hl,de
+        ld      a,(hl)
+        add     a,a
+        add     a,P_JAW + $80
+        ld      (lk_pat),a
+        pop     hl
+        call    lk_at
+        ld      (lk_x),hl
+        ld      (lk_y),a
+        ld      a,c                         ; his side's flags, then his trail's place and his face's
+        add     a,a
+        add     a,a
+        add     a,c
+        ld      e,a
+        ld      d,0
+        ld      hl,lk_jside
+        add     hl,de
+        ld      c,(hl)
+        inc     hl
+        ld      (lk_ptr),hl
+        ld      a,(lk_pat)
+        ld      d,a
+        ld      b,S_JAW
+        call    lk_half
+        inc     d
+        inc     b
+        jp      lk_half
+
+; Half of Fogjaw: sprite B, flags C, pattern D, at his place and the next two bytes at (lk_ptr).
+lk_half:
+        push    de
+        ld      hl,(lk_ptr)
+        ld      e,(hl)
+        inc     hl
+        ld      a,(hl)
+        inc     hl
+        ld      (lk_ptr),hl
+        push    af
+        ld      a,e
+        rla
+        sbc     a,a
+        ld      d,a
+        ld      hl,(lk_x)
+        add     hl,de
+        pop     af
+        ld      e,a
+        ld      a,(lk_y)
+        add     a,e
+        pop     de
+        jp      lk_spr
+
+; From look_end: from after_os, a step of the build; from finish (the pages out), the end. On its own
+; stack in this page; BC and IX look_end keeps, HL and DE this. Nothing here uses the other registers
+; or IY but the last steps (lk_stub), at the end.
+lk_go:  ld      (lk_sp),sp
+        ld      sp,lk_stack
+        push    hl
+        push    de
+        ld      a,(mapped)
+        or      a
+        jr      z,lk_end
+        call    lk_tick
+        call    lk_pops
+        ld      sp,(lk_sp)
+        ld      a,1                         ; as after_os leaves them
+        or      a
+        ret
+lk_pops:
+        pop     hl                          ; (the return)
+        pop     de
+        ex      (sp),hl                     ; HL back, the return on the stack
+        ret
+
+; The end: a run that hands over finishes the lap first, quickly (a start from the cache); then every
+; sprite hidden, NextReg $15 as it was, and this page given back from the 8K.
+lk_end: ld      a,(handoff)
+        or      a
+        call    nz,lk_lap
+        call    lk_pops
+        ld      sp,(lk_sp)
+; Its page wanted for the build (mnx_set, a menu .nex's sets on a Next with no more): the same, at once.
+lk_quit:
+        call    lk_hide_all
+        ld      a,(lk_nr15)
+        ld      e,a
+        ld      a,NR_SPRITES
+        call    nr_write
+        ld      hl,lk_stub
+        ld      de,lk_stub_at
+        ld      bc,lk_stub_end - lk_stub
+        ldir
+        jp      lk_stub_at
+
+; The rest of the lap, 16 at a time, about 4 ms each.
+lk_lap: ld      hl,(lk_pos)
+        ld      de,LK_RING
+        or      a
+        sbc     hl,de
+        ret     nc
+.step:  ld      hl,(lk_pos)
+        ld      de,16
+        add     hl,de
+        ld      de,LK_RING
+        or      a
+        sbc     hl,de
+        jr      c,.in
+        ld      hl,0
+.in:    add     hl,de
+        ld      (lk_pos),hl
+        call    lk_draw
+        ld      bc,LK_WAIT
+.w:     dec     bc
+        ld      a,b
+        or      c
+        jr      nz,.w
+        jr      lk_lap
+
+; Copied to the 8K and run there, on the caller's stack: this page out of 0x6000 (the caller's page there,
+; as finish runs after unmap; big_call_a then puts back the page that was there), and given back.
+lk_stub:
+        ld      a,(mmu3)
+        ld      e,a
+        ld      a,NR_MMU3
+        call    nr_write
+        ld      a,(look_page)
+        ld      e,a
+        ld      d,0
+        ld      hl,BANK_FREE
+        call    ide_bank
+        xor     a
+        ld      (look_page),a
+        inc     a
+        ret
+lk_stub_end:
+        assert  lk_stub_end - lk_stub <= FIX_LABEL_MAX + COLOURS_LABEL_MAX + 2, "the look's last steps run out of the labels' room"
+
+; A step of the build (after_os): where the file written so far puts Fogjaw.
+lk_tick:
+        ld      a,(oh)
+        or      a
+        jr      nz,.open
+        ld      a,(lk_armed)
+        or      a
+        ret     z                           ; no file made yet
+        ld      hl,LK_RING                  ; the file closed: the lap done
+        jr      lk_to
+.open:  ld      a,(lk_armed)
+        or      a
+        jr      nz,.armed
+        call    lk_arm
+        ret     nc
+.armed: ld      hl,out_len                  ; written since the last step?
+        ld      de,lk_len
+        ld      b,4
+.c:     ld      a,(de)
+        cp      (hl)
+        jr      nz,.w
+        inc     hl
+        inc     de
+        djnz    .c
+        ld      hl,(lk_next)                ; no: half again of the way to the next write's place
+        ld      de,(lk_pos)
+        or      a
+        sbc     hl,de
+        ret     c
+        srl     h
+        rr      l
+        add     hl,de
+        jr      lk_to
+.w:     ld      hl,(out_len)                ; yes: that write's length the next one's, at most 16K,
+        ld      de,(lk_len)
+        or      a
+        sbc     hl,de
+        ld      a,h
+        or      l
+        jr      z,.big
+        push    hl
+        ld      de,16385
+        or      a
+        sbc     hl,de
+        pop     hl
+        jr      c,.st
+.big:   ld      hl,16384
+.st:    ld      (lk_step),hl
+        call    lk_mark                     ; and this one's place
+lk_to:  ld      de,(lk_pos)                 ; HL: a place, taken only when it is further on
+        or      a
+        sbc     hl,de
+        ret     c
+        ret     z
+        add     hl,de
+        ld      (lk_pos),hl
+        jp      lk_draw
+
+; out_len noted, the next write's place worked out; HL its own.
+lk_mark:
+        ld      hl,out_len
+        ld      de,lk_len
+        ld      bc,4
+        ldir
+        ld      hl,lk_len
+        ld      de,lk_n
+        ld      bc,4
+        ldir
+        ld      de,(lk_step)
+        ld      hl,(lk_n)
+        add     hl,de
+        ld      (lk_n),hl
+        jr      nc,.nc
+        ld      hl,(lk_n+2)
+        inc     hl
+        ld      (lk_n+2),hl
+.nc:    call    lk_frac
+        ld      (lk_next),hl
+        ld      hl,lk_len
+        ld      de,lk_n
+        ld      bc,4
+        ldir
+                                            ; on into lk_frac
+; lk_n's place on the ring against lk_total: HL, 0 to 1,023.
+lk_frac:
+        call    lk_less
+        ld      hl,1023
+        ret     nc
+        ld      hl,0
+        ld      a,10
+.bit:   push    af
+        add     hl,hl
+        push    hl
+        ld      hl,lk_n
+        sla     (hl)
+        inc     hl
+        rl      (hl)
+        inc     hl
+        rl      (hl)
+        inc     hl
+        rl      (hl)
+        call    lk_less
+        jr      c,.lt
+        ld      hl,lk_n
+        ld      de,lk_total
+        ld      b,4
+        or      a
+.s:     ld      a,(de)
+        ld      c,a
+        ld      a,(hl)
+        sbc     a,c
+        ld      (hl),a
+        inc     hl
+        inc     de
+        djnz    .s
+        pop     hl
+        inc     hl
+        jr      .nx
+.lt:    pop     hl
+.nx:    pop     af
+        dec     a
+        jr      nz,.bit
+        ret
+
+; Carry when lk_n is below lk_total.
+lk_less:
+        ld      hl,lk_n
+        ld      de,lk_total
+        ld      b,4
+        or      a
+.c:     ld      a,(de)
+        ld      c,a
+        ld      a,(hl)
+        sbc     a,c
+        inc     hl
+        inc     de
+        djnz    .c
+        ret
+
+; The file just made (create_out's call to NextZXOS): the length it will have. NC when the I/O page
+; is not in, to try again at the next step.
+lk_arm: ld      a,NR_MMU5
+        call    lk_nr_read
+        ld      hl,page_list+2
+        cp      (hl)
+        jr      z,.in
+        or      a
+        ret
+.in:    ld      hl,(out_name)
+        ld      de,z80_out_name
+        or      a
+        sbc     hl,de
+        jr      z,.z80
+        ld      a,(ver_original)
+        or      a
+        jr      nz,.plain
+        ld      hl,want+4                   ; NexClash's .nex: OUT1's length,
+        ld      de,lk_total
+        ld      bc,4
+        ldir
+        ld      (lk_sp2),sp                 ; less 16K for each bank packing leaves out (pk_count, on the
+        ld      sp,(lk_sp)                  ; 8K's stack, as the packed part's page goes where this is)
+        ld      ix,PK_AT+21
+        call    pak_call
+        ld      sp,(lk_sp2)
+        or      a
+        jr      z,.set
+        ld      b,a
+        ld      a,(HDR+9)
+        sub     b
+        jr      c,.set
+        ld      c,a                         ; x 16K: bits 0-1 into byte 1, the rest into byte 2
+        and     3
+        rrca
+        rrca
+        ld      e,a
+        ld      a,c
+        srl     a
+        srl     a
+        ld      d,a
+        ld      hl,lk_total+1
+        ld      a,(hl)
+        sub     e
+        ld      (hl),a
+        inc     hl
+        ld      a,(hl)
+        sbc     a,d
+        ld      (hl),a
+        inc     hl
+        ld      a,(hl)
+        sbc     a,0
+        ld      (hl),a
+        jr      .set
+.plain: ld      a,(HDR+9)                   ; the plain .nex: its header and its banks
+        ld      c,a
+        and     3
+        rrca
+        rrca
+        add     a,2
+        ld      (lk_total+1),a
+        ld      a,c
+        srl     a
+        srl     a
+        ld      (lk_total+2),a
+        xor     a
+        ld      (lk_total),a
+        ld      (lk_total+3),a
+        jr      .set
+.z80:   ld      hl,lk_z48                   ; the .z80: its header and its pages, three or eight
+        ld      a,(z80_128)
+        or      a
+        jr      z,.z
+        ld      hl,lk_z128
+.z:     ld      de,lk_total
+        ld      bc,4
+        ldir
+.set:   ld      a,1
+        ld      (lk_armed),a
+        ld      hl,16384
+        ld      (lk_step),hl
+        call    lk_mark
+        scf
+        ret
+
+lk_z48:         dd 3 * (BANK_SIZE + 3) + 87
+lk_z128:        dd 8 * (BANK_SIZE + 3) + 87
+lk_pal:         db 0, LK_LIME, LK_CREAM     ; see-through (NextReg $4B's), lime, cream
+lk_dot_cols:    db $E0, $F0, $FC, $1C, $1F, $13, $E7, LK_CREAM ; red, orange, yellow, green, cyan, blue,
+                                            ; magenta ($E3 is see-through), the last
+lk_word:        db "PaTcHiNgpAtChInG"
+lk_jaws:        db 0, 1, 2, 1               ; open, half, shut, half
+lk_jside:       db $00, -16, -8, 0, -8      ; each side: the flags, the trail's place, the face's
+                db $02, -8, -16, -8, 0      ; down: turned clockwise
+                db $08, 0, -8, -16, -8      ; along the bottom: mirrored
+                db $0e, -8, 0, -8, -16      ; up: turned the other way
+lk_lflags:      db $00, $02, $0c, $0e       ; the letters: upright, turned, upside down, turned back
+; Fogjaw at 32x16, from the logo (assets/fogjaw/fogjaw-logo.png, as the owner's mock-up took it):
+; open, half shut, shut, each its left half then its right, 16x16 at two bits a pixel (0 see-through,
+; 1 lime, 2 cream), four pixels a byte, the first in the top bits.
+lk_art:
+                                            ; open, left half
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$05
+        db      $00,$00,$00,$15,$00,$00,$10,$55,$00,$00,$05,$55,$00,$00,$00,$01
+        db      $00,$15,$00,$15,$00,$00,$50,$55,$00,$01,$55,$55,$05,$05,$55,$55
+        db      $01,$55,$55,$55,$00,$55,$41,$55,$00,$00,$05,$54,$00,$00,$00,$00
+                                            ; open, right half
+        db      $00,$40,$00,$00,$15,$54,$00,$00,$55,$55,$00,$00,$55,$55,$00,$00
+        db      $55,$55,$54,$00,$55,$55,$54,$00,$55,$50,$55,$40,$55,$58,$15,$00
+        db      $55,$55,$55,$40,$55,$55,$00,$00,$54,$00,$28,$28,$50,$28,$28,$28
+        db      $54,$28,$28,$15,$55,$55,$55,$55,$15,$55,$55,$54,$01,$55,$55,$50
+                                            ; half, left half
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$05
+        db      $00,$00,$00,$15,$00,$00,$10,$55,$00,$00,$05,$55,$00,$00,$00,$01
+        db      $00,$15,$00,$15,$00,$00,$50,$55,$00,$01,$55,$55,$05,$05,$55,$55
+        db      $01,$55,$55,$55,$00,$55,$41,$55,$00,$00,$05,$54,$00,$00,$00,$00
+                                            ; half, right half
+        db      $00,$40,$00,$00,$15,$54,$00,$00,$55,$55,$00,$00,$55,$55,$00,$00
+        db      $55,$55,$54,$00,$55,$55,$54,$00,$55,$50,$55,$40,$55,$58,$15,$00
+        db      $55,$55,$55,$40,$55,$55,$00,$00,$54,$00,$28,$28,$50,$29,$55,$55
+        db      $55,$55,$55,$55,$55,$55,$55,$54,$15,$55,$55,$40,$00,$00,$00,$00
+                                            ; shut, left half
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$05
+        db      $00,$00,$00,$15,$00,$00,$10,$55,$00,$00,$05,$55,$00,$00,$00,$01
+        db      $00,$15,$00,$15,$00,$00,$50,$55,$00,$01,$55,$55,$05,$05,$55,$55
+        db      $01,$55,$55,$55,$00,$55,$41,$55,$00,$00,$05,$54,$00,$00,$00,$00
+                                            ; shut, right half
+        db      $00,$40,$00,$00,$15,$54,$00,$00,$55,$55,$00,$00,$55,$55,$00,$00
+        db      $55,$55,$54,$00,$55,$55,$54,$00,$55,$50,$55,$40,$55,$58,$15,$00
+        db      $55,$55,$55,$40,$55,$55,$68,$A0,$55,$55,$55,$54,$55,$55,$55,$55
+        db      $55,$55,$55,$54,$55,$55,$55,$50,$15,$55,$54,$00,$00,$00,$00,$00
+        db      "NXQ1"
+look_part_end:
+look_size       equ look_part_end - look_start
+; Not read from the file: the page's memory after the part.
+lk_nr15         equ look_part_end           ; NextReg $15 as it was
+lk_col          equ look_part_end + 1        ; (spare)
+lk_armed        equ look_part_end + 2       ; the file's length to come is known
+lk_eaten        equ look_part_end + 3       ; dots hidden
+lk_y            equ look_part_end + 4
+lk_pat          equ look_part_end + 5
+lk_k            equ look_part_end + 6
+lk_pos          equ look_part_end + 8       ; 2: Fogjaw's place, 0 to 1,024
+lk_x            equ look_part_end + 10      ; 2
+lk_ptr          equ look_part_end + 12      ; 2
+lk_step         equ look_part_end + 14      ; 2: the last write's length, at most 16K
+lk_next         equ look_part_end + 16      ; 2: where the next write would put him
+lk_sp           equ look_part_end + 18      ; 2: the stack lk_go came in on
+lk_sp2          equ look_part_end + 20      ; 2
+lk_len          equ look_part_end + 24      ; 4: out_len at the last step
+lk_n            equ look_part_end + 28      ; 4
+lk_total        equ look_part_end + 32      ; 4: the file's length to come
+lk_glyphs       equ look_part_end + 36      ; 128: PaTcHiNg, then pAtChInG
+lk_stack        equ LK_AT + $2000           ; down from the page's end
+        assert  lk_glyphs + 128 + 64 <= lk_stack, "the look's part runs into its stack"
+        display "look part: ", /d, look_size, " (", /d, lk_glyphs + 128 - LK_AT, " with its variables) of 8192"
+        ent
 FILE_CIDLE_AT   equ FILE_PAKSTUB_AT + PAKSTUB_LEN + 4
+FILE_LOOK_AT    equ FILE_CIDLE_AT + ci_size
 FILE_PAK_AT     equ FILE_CACHE_AT + cache_size
 FILE_PAKSTUB_AT equ FILE_PAK_AT + pak_size
 
