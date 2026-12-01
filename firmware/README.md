@@ -40,8 +40,21 @@ the start state is written as a `.z80` of whole pages to `/tmp/NEXCLASH.Z80`, an
 makes a bank above 7 for a 128K start (a 48K start keeps the `.z80`: the spec's "Clash fix off") and the start leaves the stub's tail a place (`p_room`, as `nxc.py`'s `plain_room`: 88 zero bytes at
 0x5B00, POKEs in, or room below the start's SP; New Zealand Story and Rick Dangerous 2 have neither and keep the `.z80`), it is
 written instead as the plain `.nex` (the spec's "Clash fix off") to `/tmp/NEXCLASH.NEX`, and `%x`
-is 1: the start's banks, the extra ones, and a stub bank whose 453-byte stub (`plain_stub.asm`, kept in the dot file after the
+is 1: the start's banks, the extra ones, and a stub bank whose 463-byte stub (`plain_stub.asm`, kept in the dot file after the
 third part and read in only for this) sets the start state. A machine without its highest bank gets `Needs more RAM`.
+
+Since 26.12.03 the stub turns DivMMC's automap off in NextReg `$0A` bit 4, where cores from 3.01.10 keep it and NextZXOS
+leaves it on, as well as in `$06` bit 4, its place before, which was all it cleared: with automap on, each interrupt paged
+DivMMC over the ROM under the game, so a game that reads its keys through the ROM saw none (Bubble Bobble's controls menu,
+fix off). The toolkit's start-up code does the same for fix-on builds. It changes the fix-off build of the 9 published
+patches whose fix off is the plain `.nex`: Cisco Heat, Darkman, Double Dragon, Gauntlet, Impossamole, R-Type (5 tapes),
+Seymour at the Movies, The Simpsons: Bart vs the Space Mutants and Turrican II; each one's build on the Z80 harness, with no
+trainer and with the first, is byte for byte what `nxc.py` writes (Darkman's first trainer is refused with the fix off, as
+before). `test_nxc_tape.py` runs the stub on the Z80 model from NextZXOS's `$0A` (0x11) to the game's first instruction:
+`$0A` is 0x01 there, and with the stub before it 0x11. In JNext (1.3.5, its stock 26.11 card, through the Browser, the
+fix turned off on the menu), R-Type from its `.tap`, Gauntlet from its two `.tzx` and Seymour at the Movies from its `.tzx`
+each reached the game's first instruction with automap off (the stub before it: on, checked with Seymour), and each took
+keys: R-Type into play, Gauntlet past its credits, Seymour into the first room. Not run on a Next.
 
 Measured on the Z80 harness at 28 MHz, with no file I/O: The New Zealand Story (a 178,176-byte `.tap`, a 147,968-byte `.nex`)
 takes 2.75 s from Enter to the output being made, nearly all of it the tape absorbed for the key, then 0.90 s to write the `.nex`,

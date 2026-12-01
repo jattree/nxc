@@ -24,7 +24,11 @@ HD              equ STUB_HEAD
 stub:   di
         ld      sp,STUB_SP
         nextreg 7,0                         ; 3.5MHz
-        ld      a,6                         ; DivMMC automatic paging off, and its memory out
+        ld      a,$0A                       ; DivMMC automap off: NextReg $0A bit 4 from core
+        call    nr_get                      ; 3.01.10, which NextZXOS leaves on,
+        and     $EF
+        nextreg $0A,a
+        ld      a,6                         ; and $06 bit 4, its place before; its memory out
         call    nr_get
         and     $EF
         nextreg 6,a
