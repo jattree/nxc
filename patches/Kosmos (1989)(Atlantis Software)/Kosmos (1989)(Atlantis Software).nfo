@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Kosmos
   Publisher   Atlantis Software, 1989
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -53,6 +53,9 @@
               .tap, [a].tap and [a3].tap of the newest TOSEC set; its .tzx and
               .tap are also ZXDB's) as well as 1.0's snapshot; every one gives
               exactly the 1.0 game.
+              1.2: aliens stay inside the play area's frame, as in the
+              original, and a killed alien no longer stays frozen outside it
+              (reported by Nuno, jattree/nxc#16)
 
   Note        TOSEC 2025-03-13 names these files. Older TOSEC sets call the
               publisher Atlantis Software and number the [a] tapes
@@ -81,25 +84,27 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
-              good. 1.1, 2026-11-30: the same game, rebuilt byte for byte from
-              each of the eight accepted files with all 16 cheat choices,
-              through the real loader on its Z80 test machine and in OverSpec
-              from this menu with each file beside it.
+              good (1.0). 1.2, 2026-11-30: rebuilt from each of the eight
+              accepted files with all 16 cheat choices, and in OverSpec from
+              this menu with each file beside it; checked by the owner in
+              OverSpec, 2026-11-30: good; not yet played on a Next.
 
   Replay      The whole archive recording (55,747 frames) with zero errors and
-              every attribute read equal; 623 of 634 figure moves on the
-              original frame (the other 11 end within 1.8 ms of a frame edge);
-              pace within 0.53% of the original; soak and flicker clean. 1.1
-              makes the same game byte for byte from every accepted file, and
-              the verify ran again for it.
+              every attribute read equal; every sprite pixel is one the
+              original shows, none outside the play area's frame; 615 of 634
+              figure moves on the original frame (the other 19 end within 1.8
+              ms of a frame edge); pace within 0.3% of the original; flicker
+              clean.
 
-  Emulator    OverSpec and JNext. 1.1: OverSpec headless from this menu with
-              each accepted file beside it: the same menu, loading picture,
-              title and play from all eight.
+  Emulator    OverSpec and JNext. 1.2: the archive recording replayed on
+              OverSpec's core (aliens at the frame, a killed alien and a room
+              change look as in the original), and OverSpec headless from this
+              menu with each accepted file beside it; pace and flicker in
+              JNext.
 
   Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.0 played
-              by the owner, good. 1.1 makes the same game; its new files have
-              not yet been loaded on a Next.
+              by the owner, good. A player saw 1.1 show aliens beyond the
+              frame on a KS2; 1.2 has not yet been loaded on a Next.
 
   Nothing here claims a result on real hardware unless the line above says so.
 
