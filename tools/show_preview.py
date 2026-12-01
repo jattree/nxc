@@ -6,10 +6,10 @@ its reel looping, of each wipe style, and an MP4 of the whole launcher screen wi
 
 The reels and the live wipe are decoded from the pack that make_release.py would build from show/ (show_pack.py's
 reference decoder: what the player must show, frame for frame, each held its period). The other wipe styles come from
-the same-instant frames tools/show_capture.py kept in WORK. The loading picture is drawn as the launcher draws it
+the same-instant frames tools/show_batch.py kept in WORK. The loading picture is drawn as the launcher draws it
 (nxc_launcher.py picture). Needs Pillow, numpy and ffmpeg.
 """
-import argparse, json, os, subprocess, sys
+import argparse, glob, json, os, subprocess, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -110,7 +110,8 @@ def main(argv=None):
     ap.add_argument('--work', required=True)
     ap.add_argument('--show', default=os.path.join(ROOT, 'show'))
     ap.add_argument('--background', default=os.path.expanduser('~/nxc-test/INSTALL.NEX/34-launcher-all.png'))
-    ap.add_argument('--mockup', default='3d_stock_car_championship', help='the game the launcher screen shows')
+    ap.add_argument('--mockup', default='3d_stock_car_championship_1988_firebird_software',
+                    help='the game the launcher screen shows (its name in WORK/batch)')
     a = ap.parse_args(argv)
     import make_release
     games_txt = make_release.games_index(os.path.join(ROOT, 'patches'), make_release.published(os.path.join(ROOT,
@@ -124,8 +125,12 @@ def main(argv=None):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     rows = S.catalogue(games_txt)
-    with open(os.path.join(HERE, 'show_games.json')) as f:
-        games = [g for g in json.load(f)['games'] if not a.names or g['name'] in a.names]
+    games = []
+    for path in sorted(glob.glob(os.path.join(a.work, 'batch', '*.json'))):       # the games show_batch.py made
+        with open(path) as f:
+            st = json.load(f)
+        if st.get('status') == 'done' and (not a.names or st['name'] in a.names or st['folder'] in a.names):
+            games.append({'name': st['name'], 'folder': st['folder'], 'patch': st['patch']})
     os.makedirs(a.out, exist_ok=True)
     report, mock = [], {}
     for g in games:

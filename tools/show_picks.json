@@ -1,6 +1,6 @@
 {
  "version": 1,
- "about": "Hand picks for tools/show_capture.py, by game name (show_games.json). Any field left out is chosen automatically. reel: start (a frame of the recording, 1 the first), crop [x, y] of the 160x120 inside 256x192 (else it follows the action). wipe: frame, crop. wipe_reel: start, crop. Also skip (frames at the start never used), seconds (a reel's length), stop (frames of the recording read at most) and rzx (another recording).",
+ "about": "Hand picks for tools/show_batch.py, keyed by the patch folder (or the batch's name for it). Anything left out is chosen automatically. reel: {start: a frame of the recording, 1 the first; crop: [x, y] of the 160x120 inside 256x192, else it follows the action}. rzx: the recording to use, under the reference folder. enhanced: the nxc.py options of the build to try first ([] for the patch's default build). skip_frames: frames at the recording's start never used. stop: frames of the recording read at most. skip: a reason, and the game is not tried.",
  "games": {
  }
 }
