@@ -89,10 +89,11 @@ No game files are included, ever. You need your own copy of each game.
    folder. The .nfo beside each patch names the game file it needs and
    its MD5. Any name will do.
 
-4. Choose NXC Games in the main menu (or type .nxc): it lists the games
-   whose files are on the card, each with its loading screen; press 0
-   for all of them, with what a missing one needs. Choosing a .nxc in
-   the Browser works too.
+4. Choose NXC Games in the main menu: it lists the games whose files
+   are on the card, each with its loading screen; press 0 for all of
+   them, with what a missing one needs, and U to ask the updates site
+   (over the Next's Wi-Fi) whether there is a newer release. Choosing a
+   .nxc in the Browser works too.
 
 A new release
   Copy its folder to the card, open its INSTALL.NEX and choose UPDATE.

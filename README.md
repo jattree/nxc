@@ -57,9 +57,10 @@ launcher), the `nxc` folder's `README.txt`, and the Fogjaw ident it plays. Build
    `nextzxos/enMenus.cfg`, below), and makes the `nxc` and `tmp` folders. A file it writes over keeps its attributes: a read-only one is made writable for the copy,
    then read-only again. It then offers to copy the patch folders to `nxc/` on the card. Press Y: a file already there
    and the same is skipped, and your game files are left alone. A bar shows how far it has got and the time left.
-4. Put your own copy of each game beside its `.nxc`, as below. Then choose **NXC Games** in the main menu (or type
-   `.nxc`): it lists the games whose files are there, with each one's loading screen, and starts the one you choose
-   as the Browser would.
+4. Put your own copy of each game beside its `.nxc`, as below. Then choose **NXC Games** in the main menu: it lists
+   the games whose files are there, with each one's loading screen, and starts the one you choose as the Browser
+   would. In it, I shows who made what and U asks the updates site whether there is a newer release (also
+   `.nxc info` and `.nxc check`, typed in NextBASIC).
 
 **The main menu's item.** INSTALL adds one line to menu 0 of `nextzxos/enMenus.cfg`, right after Browser, and keeps
 the file as `enMenus.cfg.bak-pre-nxc` the first time; a card with no `enMenus.cfg`, or one without a main menu, gets
