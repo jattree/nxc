@@ -24,9 +24,10 @@ own made-up games, so a reader can be checked without anyone's game files; `test
   - **Effect:** of the published patches, only Chase H.Q.'s builds change, those with a `SET3` option chosen. They list
     every bank to 109, M0 is 110 and 111 is the only bank left. With `Speed` (or `Orig. pace`) chosen, the packed `.nex`
     is 548,096 bytes, from 1,334,528: 78 banks left out (30 before), 65 chunks by the stub (none before), and of the
-    patch's own and the `SET3`'s banks only the entry bank written whole (68 before). Every other published build, with
-    no choice, each set, each toggle, the first trainer or all together, on a 2MB or a 1MB Next, is as before.
-    Spec: "A packed .nex".
+    patch's own and the `SET3`'s banks only the entry bank written whole (68 before). In JNext, ENTER to the game with
+    `Speed`: 33.7 s before, 18.0 s now; started again, 15.9 s and 11.5 s. Every other published build, with no choice,
+    each set, each toggle, the first trainer or all together, on a 2MB or a 1MB Next, is as before. Spec: "A packed
+    .nex".
 - **Reader needs:** no `OPT1` level and no flag. Patches are unchanged. A reader that writes packed `.nex` files picks the
   three pages, and gives M0's second page no streams, this way to write the same bytes. A file written the old way is
   still a valid packed `.nex`.
@@ -56,7 +57,10 @@ own made-up games, so a reader can be checked without anyone's game files; `test
     until the entry above), and one is Space Harrier's bank 13, written whole as no region above it has room. Space
     Harrier Enhanced, whose `SET3` adds one bank and colours 32 of the patch's own, goes from 597,248 bytes packed to
     285,952. Dizzy (the Ultimate Cartoon Adventure) Enhanced goes from 367,872 to 236,800. The 35 options' files are
-    10,886,144 bytes in all, from 11,787,264.
+    10,886,144 bytes in all, from 11,787,264. In JNext, ENTER to the game, first start and started again: Space Harrier
+    Enhanced 17.2 s and 3.0 s before, 10.5 s and 4.5 s now (the stub's 30 more chunks each start); the 34 patches with
+    their heaviest option, first starts 288.0 s in all before, 255.1 s with both 26.12.05 changes, started again 104.6 s
+    and 102.4 s.
 - **Reader needs:** no `OPT1` level and no flag. Patches with the wider block build the same files, byte for byte, as
   before, with every reader before this one.
   - The 26.12.04 dot command writes a `SET3`'s chunk on a bank of the base whole before it reads `PKS1` (`pk_head`), so

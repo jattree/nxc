@@ -663,6 +663,21 @@ was the stub's: with `Speed` its packed `.nex` was 1,334,528 bytes with 68 of it
 with only the entry bank whole and 65 chunks by the stub. No other published build changes. Room it took: the packed
 part 66 bytes (3,565, 7,960 of its page with its tables); nothing else.
 
+| JNext, ENTER to the game, the `SET3` chosen | 26.12.04 | 26.12.05 |
+|---|---|---|
+| Space Harrier Enhanced, first start | 17.2 s (597,248 bytes) | 10.5 s (285,952) |
+| Space Harrier Enhanced, started again | 3.0 s | 4.5 s |
+| Chase H.Q. Speed, first start | 33.7 s (1,334,528 bytes) | 18.0 s (548,096) |
+| Chase H.Q. Speed, started again | 15.9 s | 11.5 s |
+| Dizzy (the Ultimate Cartoon Adventure) Enhanced, first start | 9.8 s | 7.3 s |
+| All 34 published patches with a `SET3`, its heaviest option, first starts | 288.0 s | 255.1 s |
+| The same, started again | 104.6 s | 102.4 s |
+
+Every one of the 34 starts first as fast or faster (Atom Ant, Into the Eagle's Nest and Silkworm are unchanged: their
+`SET3`'s only chunk on a `BNK1` bank is on the entry bank). Started again, the build the cache keeps pays the stub's work
+each time: Space Harrier's stub now applies 30 more chunks, 1.5 s more, and Dizzy's 11 more, 0.3 s; the others are
+within 0.1 s of before.
+
 The packed part (`pak_start`, 3,014 bytes, 7,646 of its page with its tables) is read at ENTER by the cache's part into
 an 8K page `work_begin` takes beyond the build's own when there is one, and runs from it at 0x6000 (`pak_call`), as the
 big part does from the menu's; with no page to spare, a 1MB Next for a game that needs bank 47, SPACE, the fix off, or a
