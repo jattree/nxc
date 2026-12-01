@@ -454,7 +454,7 @@ class TestScreen(Base):
         m = self.run_it(root, [("wait", 10), ("key", "space")])
         rows = m.shots[1]
         date = L.loader_date((ROOT / "sdcard" / "dot" / "NEXCLASH").read_bytes())
-        self.assertEqual(date, "26.11.30")
+        self.assertRegex(date, r"^\d\d\.\d\d\.\d\d$")              # (the loader's own: 26.12.01 now)
         self.assertEqual(read(rows, 8, 234, 37), "ENTER play  0 all  I info  BREAK menu")
         self.assertEqual(read(rows, 8, 245, 28), "A-Z jump  6 7 move  5 8 page")
         self.assertEqual(read(rows, 312 - 64, 245, 8), date)
