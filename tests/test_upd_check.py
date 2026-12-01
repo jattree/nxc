@@ -267,6 +267,42 @@ class Check(unittest.TestCase):
         line, got, stand, m = self.both(None, self.site())
         self.assertEqual(got, E["NO_RECORD"])
 
+    def update(self, rec, site, extra=None):
+        """`.nxc update` on the Z80 and the reference's update() on a twin card: the line, the result, the card."""
+        a, b = self.card("ref", rec, extra), self.card("z80", rec, extra)
+        try:
+            line = ref.update(ref.HostCard(str(a)), FakeSite(dict(site)), PUB, say=lambda *x: None)
+        except ref.Failed as e:
+            line = str(e)
+        stand = Stand(site, self.symbols)
+        m = nh.Launcher(self.binary, self.symbols, Card(b), steps=[("wait", 40)] * 12 + [("key", "space")])
+        stand.install(m)
+        m.start("update")
+        self.assertEqual(m.clean(), [])
+        return line, m.var("upd_result", 1), a, b
+
+    def test_update_needs_the_loader(self) -> None:
+        line, got, a, b = self.update(record(OLD, {}), self.site())
+        self.assertEqual((line, got), ("nxc is not set up on this card: use INSTALL.NEX", 16))
+        self.assertEqual(self.tree(b), self.tree(a))
+
+    def test_update_up_to_date(self) -> None:
+        line, got, a, b = self.update(record(NEW, {}), self.site(), {"dot/NXCLOAD": b"loader"})
+        self.assertEqual((line, got), ("Up to date", E["UP_TO_DATE"]))
+        self.assertEqual(self.tree(b), self.tree(a))
+
+    def test_update_up_to_the_plan(self) -> None:
+        """Until PLAN lands: the check's steps made, U1.TXT and FILES.TXT kept, STATE.TXT not written, then PLAN."""
+        if self.binary[40960 + 5 * 8192:40960 + 5 * 8192 + 2] != bytes((0x3E, 26)):
+            self.skipTest("PLAN is built")
+        b = self.card("z80", record(OLD, {}), {"dot/NXCLOAD": b"loader"})
+        stand = Stand(self.site(), self.symbols)
+        m = nh.Launcher(self.binary, self.symbols, Card(b), steps=[("wait", 40)] * 12 + [("key", "space")])
+        stand.install(m)
+        m.start("update")
+        self.assertEqual(m.var("upd_result", 1), 26)                       # E_NOT_YET, from PLAN's stand-in
+        self.assertEqual(sorted(p.name for p in (b / "nxcupd").iterdir()), ["FILES.TXT", "U1.TXT"])
+
     def test_clips_and_loader(self) -> None:
         """The banner's other counts: the loader or its hand-off changed, each clip changed or gone."""
         old = {"dot/NXCLOAD": b"loader 1", "nxc/_games/SHOW.IDX": b"idx 1", "nxc/_games/SHOW01.PAK": b"pak 1"}
