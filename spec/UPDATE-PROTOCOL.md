@@ -2,9 +2,11 @@
 
 **Status: version 1, made 2026-11-30. The computer's side is built and tested: `tools/make_release.py` (the file
 list), `tools/nxc_sign.py` (keys, signing, Ed25519), `tools/pages_site.py` and `.github/workflows/pages.yml` (the
-site), and `tools/nxc_update_ref.py`, the reference client, which does what the Next is to do against a site on the
-same computer. The Next's side (the launcher's check, downloader, verifier and apply) is to be built to this text and
-checked against the reference. Nothing here has run on a Next.**
+site), and `tools/nxc_update_ref.py`, the reference client. The Next's side is built (`spec/UPDATE-PARTS.md`: NET,
+HASH, VER1, VER2, CHECK, PLAN, PLAN2, APPLY in c:/dot/NXC) and checked against the reference on the Z80 harness,
+card for card, with a power cut at every card write. On real hardware so far: the owner's KS3 fetched 1.1 MB from
+updates.fogjaw.com at 11.5K a second with nothing lost (DLTEST). In OverSpec: the check, against a site on the same
+computer signed with a test key. Still to run on the KS3: the check and U.**
 
 The goal, in the owner's words: "we dont want people to get stuck on old versions. so we need to make the update as
 simple and automatic as possible."
