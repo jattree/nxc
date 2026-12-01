@@ -29,7 +29,12 @@ read_state:
         ld      hl,c_nexclash
         call    set_pa
         call    stat_pa
+        jr      nc,.loader
+        ld      hl,c_loader_old             ; (or under its old name)
+        call    set_pa
+        call    stat_pa
         jr      c,.cfg
+.loader:
         ld      a,1
         ld      (have_loader),a
 .cfg:

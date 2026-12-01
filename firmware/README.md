@@ -67,7 +67,9 @@ run on a Next.
 `../sdcard/` holds these files laid out as a card's root, and `../tools/setup_card.py SDCARD_ROOT` does every step below,
 as `INSTALL.NEX` does on the Next itself (below; the top-level README, "One-time card setup", has all three ways). By hand:
 
-- `NEXCLASH` goes in `C:/DOT/`, `NXCHAND.BAS` in `C:/NEXTZXOS/`. `C:/TMP/` must exist, as it does on the standard card.
+- The loader goes in `C:/DOT/` as `NXCLOAD` (run as `.nxcload`, since 26.12.03; built here as `../sdcard/dot/NEXCLASH`,
+  its file name in the repository), `NXCHAND.BAS` in `C:/NEXTZXOS/`. `C:/TMP/` must exist, as it does on the standard
+  card. The loader writes to `/tmp/NEXCLASH.NEX` and `/tmp/NEXCLASH.Z80`, names that stay.
 - The patch goes beside the player's game, named `NAME.nxc`. The game is looked for under each name in the patch's `TGT1`
   blocks, then as `NAME.z80`, and must have the length of one that the patch lists. If none of those is there with a
   listed length, the folder is read (`F_OPENDIR`, `F_READDIR`, 8.3 names) for the first file of a listed length,
@@ -80,7 +82,7 @@ as `INSTALL.NEX` does on the Next itself (below; the top-level README, "One-time
   the Browser replaces with `c:/nextzxos/`):
 
 ```
-NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nexclash "|":cd "c:/tmp":goto 0
+NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nxcload "|":cd "c:/tmp":goto 0
 ```
 
 ## INSTALL.NEX: the card setup on the Next
@@ -104,8 +106,9 @@ each patch's author, the NexClash toolkit and its licence, the font's licence, F
   line's bytes the same; and puts NXC Games in the main menu (below). Then it offers to copy the
   release's patch folders to `c:/nxc`: each file the card lacks, or has but not the same, is copied; one the record
   says is there, at the size the card's folder shows, is not read at all, and one with no record is read only for its
-  CRC.
-- **UPDATE** (`--update`): the same setup, but refused if `c:/dot/NEXCLASH` is not there (INSTALL first); then every
+  CRC. Its first change deletes what an update over Wi-Fi left unfinished (below).
+- **UPDATE** (`--update`): the same setup, but refused if neither `c:/dot/NXCLOAD` nor `c:/dot/NEXCLASH` (its old
+  name) is there (INSTALL first); then every
   file in `c:/nxc` and its folders is looked at, and each release file is copied if the card has none there, or copied
   over one of nxc's with another CRC or size; each of nxc's that the release no longer has is deleted, and a folder
   that held only those, and is empty after, is deleted too. It says how many games (folders) are new, updated and
@@ -115,15 +118,47 @@ each patch's author, the NexClash toolkit and its licence, the font's licence, F
   too), as they are nxc's. It writes `c:/nxc/NEWS.TXT` for the launcher's NEW and UPDATED marks: a line `N FOLDER` or
   `U FOLDER` (CR LF) for each game folder it made or changed, in the release's order, unless the one there is the same;
   an UPDATE that brings no game leaves the marks of the last one that did, so UPDATE run twice writes nothing the
-  second time. The scans pass over it, as over the record and the launcher's cache, `c:/nxc/LAUNCH.DAT`.
+  second time. The scans pass over it, as over the record and the launcher's cache, `c:/nxc/LAUNCH.DAT`. The
+  loader's build cache, `c:/nxc/_cache` (its `INDEX.DAT` and a `.NEX` and `.KEY` a build), is neither the record's
+  nor the player's: the scans pass over it, and UPDATE deletes every file in it, then the folder, when the loader,
+  its hand-off or any patch file changed, as its builds are then stale; otherwise it stays. Every job installs the
+  loader as `c:/dot/NXCLOAD` and deletes `c:/dot/NEXCLASH`, its name until 26.12.03, with its record line, and the
+  NXC line and the main menu's item call `.nxcload`, so an old card comes out right after one UPDATE.
 - **REMOVE** (`--remove`, `--delete-patches` for Y): asks first whether to delete the patch files too (N or ENTER keeps
   them); then takes every NXC line out of `browser.cfg`, every other line byte for byte as it was, takes the main
-  menu's item out (below), deletes `c:/dot/NEXCLASH`, `c:/nextzxos/NXCHAND.BAS` and `c:/dot/NXC`, and
+  menu's item out (below), deletes `c:/dot/NXCLOAD` (and `c:/dot/NEXCLASH`), `c:/nextzxos/NXCHAND.BAS`,
+  `c:/dot/NXC`, the loader's build cache `c:/nxc/_cache` and all of the update's `c:/nxcupd` (Y or N; below), and
   `browser.cfg.bak-pre-nxc` if it is the same as `browser.cfg` then (kept if not); with Y, every file of nxc's in
   `c:/nxc`, the record, `NEWS.TXT`, the launcher's cache `LAUNCH.DAT`, each folder left empty and `c:/nxc` if nothing
   is left in it. `c:/dot` and `c:/tmp` stay: they are NextZXOS's. With N the record stays, without the loader
   and its hand-off.
 - **QUIT** restarts the Next.
+
+**The launcher's clips** (`inst_clips.asm`, by `setup_card.py`'s `copy_clips` and `drop_clips`): `c:/nxc/_games/SHOW.IDX`
+and `SHOWnn.PAK` (`../spec/SHOW-FORMAT.md`), which `RELEASE.TXT` lists with the rest, are nxc's own as the loader is:
+their release entries and record lines are flagged as the loader's, so the record keeps them as the release's and the
+scans pass over them (never counted as the player's, never deleted as a patch). INSTALL, with Y or N, copies each one
+the card has not the same, `c:/nxc/_games` made first if need be; UPDATE first deletes each the record names that the
+release no longer has, then copies the changed ones, and its done screen says `Clips: updated` or `Clips: up to
+date`; REMOVE deletes every one the record or the release names, whether the patches go or not, before it reads the
+card. The update check counts them with the other files, as they are in the record and the release's list.
+
+**What an update over Wi-Fi left** (`inst_upd.asm`, by `setup_card.py`'s `drop_update`; `../spec/UPDATE-PROTOCOL.md`,
+"INSTALL.NEX and c:/nxcupd"): the launcher keeps an update in `c:/nxcupd` and swaps a file in whole beside its
+temporary names, its extension made `NEW` and `OLD`. An offline update supersedes one over Wi-Fi that was not finished,
+which must never then be taken forward over it, so INSTALL and UPDATE, as their first change, once every check has
+passed, delete `c:/nxcupd/PLAN.TXT` first (a cut later in the job leaves no plan for the launcher to take over what the
+job has done), then every `.OBJ`, `.PRT` and `.STG`, `PLAN.NEW`, `FILES.TXT` and `KNOWN.TXT`, and `DONE.TXT` last (a
+cut leaves it, and the launcher's next open cleans up again), as the launcher's own clean-up does. `STATE.TXT` (its
+`seen` is the rollback guard, with `STATE.OLD` while it is replaced), `U1.TXT` and anything else stay, such as a test
+build's `SITE.TXT` and the download test's `DLTEST.TXT`. REMOVE, while `PLAN.TXT` is there (an update cut short),
+refuses and changes nothing (`Wi-Fi update ... cut short`: open NXC Games once to finish it); otherwise, as its first
+change and with Y or N, it deletes every file in `c:/nxcupd`, then the folder. Every job then deletes the temporary
+names where they are files: `c:/dot/NXC.NEW`, `NXC.OLD`, `NXCLOAD.NEW`, `NXCLOAD.OLD`, `c:/nextzxos/NXCHAND.NEW`,
+`NXCHAND.OLD`, `c:/nxc/INSTALLED.NEW`, `INSTALLED.OLD`, `NEWS.NEW` and `NEWS.OLD` (`c:/dot/NXC.OLD` is the launcher
+replaced last time, never the one running). The folder is read with long names, so a name is matched as
+`setup_card.py` matches it, and the step, `Wi-Fi update ... deleted`, is shown only when something was deleted, so a
+job run twice still writes nothing the second time.
 
 **The main menu's item** (`inst_menus.asm`, by `setup_card.py`'s `with_menu_item` and `without_menu_item`): INSTALL and
 UPDATE put `NX_C Games:b.nxc:if %g then ...` (`MENU_ITEM`) in menu 0 of `c:/nextzxos/enMenus.cfg`, right after the
@@ -141,7 +176,7 @@ was none before, and the backup if it is then the same. So REMOVE leaves `enMenu
 INSTALL, or gone again. The new file is written whole and swapped in as `browser.cfg` is (`replace_file`, with
 `enMenus.cfg.nxc-new` and `.nxc-old`). `.nxc` (the launcher) sets `%g` to 1 when a game is chosen and writes
 `c:/tmp/nxcgame.bas`, a BASIC file with no lines and two variables, the game's folder in `d$` and its patch in `p$`,
-which the item merges before `.$ nexclash p$`, the Browser's own hand-off with them.
+which the item merges before `.$ nxcload p$`, the Browser's own hand-off with them.
 
 **The record.** Each job leaves `c:/nxc/INSTALLED.TXT`: `NXC installed` and the release's id, then a line for each
 file nxc put on the card, as `RELEASE.TXT` gives it: its CRC-32 in eight hex digits, its size, its path from the
@@ -206,7 +241,7 @@ hidden or only system comes back as both.
   and its folder the current one (`F_CHDIR`), and passes only the last part.
 
 **What INSTALL.NEX carries.** After its two banks (2 and 0, 32K) come the files every release has the same: the loader
-`dot/NEXCLASH`, its hand-off `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from `../sdcard/`, the nxc folder's
+`dot/NXCLOAD` (`dot/NEXCLASH` there), its hand-off `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from `../sdcard/`, the nxc folder's
 `README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 775,283 bytes. NEXLOAD loads
 only the banks and, as the header's bytes 140 and 141 ask, leaves the file open and writes its handle to `nex_handle`;
 everything after the banks is read through that handle (`inst_own.asm`), from offset 33,280, and never loaded as banks,
@@ -245,16 +280,20 @@ info page says who made what. Every glyph is one solid colour on black: no anti-
 scaling the Next's picture smeared both (the owner's KS3 over HDMI, 2026-11-30: the credits, then in Rubik with grey
 edges, and the grey labels). So the headings are one bit a pixel with a pixel more between their letters than the font
 has, the labels, the descriptions and the key help are ivory (its I lime), the dots from a step to its result dim lime, and the logo
-is in its own three colours, each pixel the one that covers most of it, with its GAMES line written under it in
-the font, as the picture's own was 3 pixels tall and a row of dots on the KS3's TV. They are drawn from `install_art.asm`, which
+is in its own three colours, each pixel the one that covers most of it, drawn at the size it is shown (52 wide in the
+headers, one picture pixel a screen pixel), with FOGJAW reduced a letter at a time and its letters a pixel apart, each
+keeping its holes, so that it reads as the owner's name and not FDGJMW (his KS3, 2026-12-01; `install_art.py` checks
+it, as `tests/test_logo_art.py` does), and its GAMES line written under it in the font, as the picture's own was 3
+pixels tall and a row of dots on the KS3's TV. They are drawn from `install_art.asm`, which
 `../tools/install_art.py` makes from `../assets/fogjaw/` (it needs Pillow); `tests/test_install_nex.py` reads Layer 2
 back at its own resolution after the menu, on the info page and after a job and finds no other colour.
 
 ## .NXC: the NXC Games launcher
 
-`nxc.asm`, with the `launch*.asm` files and `net.asm` it includes, `install_art.asm` (as it is) and `launcher_art.asm`
-(`../tools/launcher_art.py` makes it from `../assets/fogjaw/`), assembles to `../sdcard/dot/NXC`, the dot command
-`.nxc`, which the main menu's "NXC Games" item runs:
+`nxc.asm`, with the `launch*.asm` files and `net.asm` it includes and `launcher_art.asm` (`../tools/launcher_art.py`
+makes it from `../assets/fogjaw/`, with the font, the `.nxc` title and the logo copied as they are from
+`install_art.asm`, and none of INSTALL.NEX's other art), assembles to `../sdcard/dot/NXC`, the dot command `.nxc`,
+which the main menu's "NXC Games" item runs:
 
 ```
 sjasmplus --nologo --raw=sdcard/dot/NXC firmware/nxc.asm
@@ -263,44 +302,122 @@ sjasmplus --nologo --raw=sdcard/dot/NXC firmware/nxc.asm
 The item, in `c:/nextzxos/enMenus.cfg`, menu 0, after Browser:
 
 ```
-NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nexclash p$:cd "c:/tmp":goto 0
+NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:cd "c:/tmp":goto 0
 ```
 
 `.nxc` lists the games `c:/nxc/_games/GAMES.TXT` names (`../tools/make_release.py`, `games_index`) in its order, A to
-Z, those whose files are in their folders first (0 shows them all, the others dim, and one not ready says what it
-needs: the files not found of the target with the fewest missing, the first of them on a tie). Ready is by name and length alone, as the loader finds a game: any file in the
+Z, those whose files are in their folders first (0 shows them all, the others dim, and one not ready has a card that
+says what it needs: the files not found of the target with the fewest missing, the first of them on a tie). Ready is by name and length alone, as the loader finds a game: any file in the
 folder of the length of a target of one file, or every file of a set by its name, in any case, at its own length; a
 `.sna` target does not count, and a folder whose name starts with `_` is never a game. No game file is read at the
 start, and after the first time the folders are not looked at before the list either (the cache, below). The highlighted game's loading picture comes once the cursor has rested 0.3 s, a piece at a time between key
 reads, so any key abandons it: `build_screen` an offset, 6,912 bytes of the game file (a set's first); `nex`, the
 patch's SCR1, decoded only once the game has unlocked the patch and the keyed check over the whole patch has passed,
 as the loader does it (its key code and its ZX0 decoder are copied from `nexclash.asm`). Each 8x8 cell becomes 5x5
-pixels, box-filtered in Layer 2's own colours (`../tools/nxc_launcher.py`, `picture`). NEW and UPDATED come from
+pixels, box-filtered in Layer 2's own colours (`../tools/nxc_launcher.py`, `picture`), and comes in as a tape would
+load it (the show, below). Round Layer 2, where a TV
+shows a border beyond the Next's 320x256, NextREG $4A is black, as INSTALL.NEX has it (until 2026-12-02 it was $E3,
+the transparent colour, which the owner's KS3 showed as a magenta border); the transparent colour, NextREG $14, is
+$05, which no picture can be drawn in (no blend of a cell's two ULA colours gives it: `picture_colours`) and the art
+never is, its palette entry made black, so no pixel is ever transparent and a picture's bright magenta, $E3, shows
+as itself. NEW and UPDATED come from
 `c:/nxc/NEWS.TXT` ("N folder" or "U folder", CRLF lines; none, no marks), the footer's date from the first dd.dd.dd and
-0 in `c:/dot/NEXCLASH`. ENTER on a game that is ready writes `c:/tmp/nxcgame.bas` (`nxcgame_bas` in
-`../tools/nxc_launcher.py`) and sets `%G` to 1; SPACE or BREAK sets it to 0; the command waits for every key to be
-let go first, as BASIC would otherwise stop the item's line with BREAK, and NextZXOS then shows its main menu
-again (`if %g` with `%G` 0 falls through to it: seen in OverSpec and JNext). I shows the credits, U the check for
-updates, CAPS SHIFT and a letter jumps to that letter, I and U too. `.nxc info` shows the credits alone; `.nxc
-check` the check alone (below); `.nxc update` says not yet.
+0 in `c:/dot/NXCLOAD`. ENTER on a game that is ready writes `c:/tmp/nxcgame.bas` (`nxcgame_bas` in
+`../tools/nxc_launcher.py`) and sets `%G` to 1; SPACE or BREAK sets it to 0; the command waits for every key on the
+keyboard to be let go first, as BASIC would otherwise stop the item's line with BREAK (not for the joystick, which
+BASIC does not read, so a button stuck down cannot hold it), and NextZXOS then shows its main menu
+again (`if %g` with `%G` 0 falls through to it: seen in OverSpec and JNext). I shows the credits, U the update over Wi-Fi
+(below), CAPS SHIFT and a letter jumps to that letter, I and U too. `.nxc info` shows the credits alone; `.nxc
+check` the update's check alone and `.nxc update` the update alone, each on a page of its own (below). A Kempston joystick, or a Mega Drive pad in Kempston
+mode, drives it too: up and down move, left and right page (5 and 8), fire plays (ENTER), and a second button, any
+of bits 5 to 7 (C, A or START on the pad), shows the credits; any key or button goes back from the credits and from
+the check, and skips the ident. The keys' lines have no room for it inside a TV's safe area, so they do not name it.
 
 **Memory.** NextZXOS loads the first 8K, the stub, at 0x2000. On BASIC's stack it asks `IDE_BANK` for four pages and
 copies banks 2 and 0 (pages 4, 5, 0, 1) into them; on a stack in its 8K, interrupts off, it reads part 1, the
 launcher, a 32K image, into those pages through MMU3, and runs it at 0x8000 (code that makes esxDOS calls from 0xC000
 must be in bank 0 itself: see "Memory" above). The launcher runs in the Next's IM2 mode with vectors of its own in
 bank 2 and its stack there, and takes, through `IDE_BANK`, ten pages in a row for Layer 2 (reserved from the highest
-it can get, 16K-aligned), one for the picture, one or more for GAMES.TXT's lines (four for 143 games), and one for the
-network part when the check is used: 19 or 20 pages, 160K, on a 1MB Next's 72. At the end the stub puts back every
+it can get, 16K-aligned), one for the picture, one or more for GAMES.TXT's lines (four for 143 games), and for the update
+(below) one page at each open for its check's part, then once a check is due its other parts (four), three data
+pages and up to eight for the network's window, and for U the plan's and the apply's parts too: about 20 pages, 160K,
+with no update work, at most 40 or so during U, on a 1MB Next's 72 (the table of pages taken holds 56). At the end the stub puts back every
 NextREG it changed (speed, Layer 2's bank, mode, clip window and whole first palette, the layers, transparency,
 fallback, interrupt control, MMU3 to MMU7), IM 1 and I, banks 2 and 0 from their copies, the drive and folder, gives
 every page back, and sets `%G` with `IDE_INTEGER_VAR`. `M_P3DOS` is never called on a stack in the 8K, and every
-address given to esxDOS from code outside the 8K is in HL and IX both (a dot command's calls take HL). Part 1 uses
-0x8000-0x9581 for code, 0xA600-0xBD00 for data and buffers, 0xC000-0xF5B7 for the screen's code, the art and the
-texts; the stub's 8K holds the index, the view and a line of the list to 0x3CF6.
+address given to esxDOS from code outside the 8K is in HL and IX both (a dot command's calls take HL). No call to
+NextZXOS is made with a page of Layer 2 at 0x6000 (`io_safe` maps the picture's page there first): NextZXOS may use
+a little of what is at 0x6000 while a call runs, building names in it and putting it back after, and a shown page
+would show it (a column of the Fogjaw ident, for a few frames, until 2026-12-01). Part 1 uses
+0x8000-0xA09A for code, 0xA600-0xBE00 for data and buffers, 0xC000-0xF2D5 for the screen's code, the art and the
+texts (none of INSTALL.NEX's art but the font, title and logo: 2.4K less than including `install_art.asm` whole); the stub's 8K holds the index, the view, a line of the list, the reveal's stripes and the clip's state to 0x3E6C.
+The clips take one more page, the media page, the first time one plays.
 
-**The file.** The stub's 8K; part 1, 32K, ending in `NXL1`; part 2, the network, 8K at offset 40,960, run at 0x6000,
-ending in `NXN1`: 48K. A downloader and a signature verifier go after part 2, from offset 49,152, in 8K parts read and
-run the same way, so that nothing before them moves.
+**The show** (`launch_card.asm`; the rules in `../tools/nxc_launcher.py`, from "the panel's motion and cards"), for the
+owner's video. One thing moves at a time, in the foreground; the interrupt only counts frames.
+
+- The Fogjaw ident on start: the logo 104 wide, drawn at that size (one picture pixel a screen pixel, packed as runs
+  of a colour a column at a time, 683 bytes), with GAMES under it in the font, each letter under the picture's own;
+  loading stripes in a ring round it for a
+  moment (red and cyan, then blue and yellow), 2 s in all; it runs while GAMES.TXT is read and alongside a first scan
+  (whose "Looking at the games..." comes under it), and a cached open waits for its end. Any key skips it, and is not
+  taken by the list. `.nxc info` and `.nxc check` have none.
+- The counts, when the list first shows: games (GAMES.TXT's folders), patches, those with Enhanced colours (the E
+  badge) and cheats (every patch's trainers added up), each ticked up in the panel in turn, in the count's big digits,
+  then held; then the cursor's own panel. Any key ends them, and is taken as itself.
+- The picture comes in as a tape loads a screen: loading stripes over the panel (the pilot), then the bitmap in two
+  colours, a pixel line at a time in the Spectrum's order (the thirds, in each the first line of its eight character
+  rows, then the second...), each of a cell's five rows of pixels once the last of its lines has come, blue and yellow
+  stripes in the rows still to come; then each character row in its own colours. The stripes are inside the frame and
+  stop when the bitmap is in. A frame's work at a time between key reads; any move cancels it. A move within 0.5 s of
+  the one before is rapid: its picture comes in its own colours at once, six character rows a frame.
+- A patch's picture whose work runs past 0.2 s (its keyed check: 3D Stock Car's, 5.4 s) shows the game's card with
+  "Checking picture" until the picture comes.
+- A game with no picture has a card in the frame: its initial four times the font's size, solid, its title and
+  publisher beside it, a rule, then "Game needed" and every file it needs, wrapped, for a game not ready (at most six
+  lines), or "Ready to play" for one that is there with no loading screen (Gauntlet, Manic Miner, Quazatron, Turrican
+  II: no screen field) or whose picture cannot be made.
+- NEW and UPDATED, the list's marks and the tag under the frame, are drawn in palette entries of their own, $B9 and
+  $F9, which no picture makes; each is stepped up and down a ramp of 9-bit colours, a step every 4 frames (1.3 s a
+  cycle): a glow, not a flash. The stub puts the palette back at the end, as before.
+- The clips (`launch_show.asm`; `../spec/SHOW-FORMAT.md`, `../tools/show_pack.py`'s `read_pack` and `play` the
+  reference): once a ready game's picture or card has been held 1 s, its clips play in the panel, from
+  `c:/nxc/_games/SHOW.IDX` and the game's own file, `SHOW/<letter>/<name>.PAK` as its entry names it. A game with a
+  reel and a wipe shows the wipe once (a wipe pair: frame 0 held 1 s, swept to NexClash, held 1 s; else a wipe reel's
+  one round), then its reel, looping from then on; any other game its reel, wipe pair, wipe reel or card, looping. A
+  record at a time is read into the media page (a page taken the first time), its length and check compared; a zx0
+  record is decoded into the picture's page (idle by then), bounded to it; its columns are drawn with that page mapped
+  at 0x4000 (MMU2, put back at once, before any call to NextZXOS) and Layer 2's at 0x6000. The next record is read as
+  soon as a frame is shown and drawn when its period is up (25 fps in OverSpec for the release's 160x120 zx0 reels).
+  A wipe pair swept: frame 1's columns as a divider passes them from the left, 2 columns a frame, NexClash left of it
+  and the original right, a mark on the frame above and below where it is; looping (a wipe pair alone), held, then
+  the loop record's columns (frame 0 again) as it sweeps back from the right, its records (a frame may take several)
+  from the last; "NexClash" and "Original" in place of the publisher under the picture during a wipe, the game's own
+  lines again for its reel. One read or one frame's drawing between key reads, and any move ends it. At each loop the
+  pass over the folders gets four folders' turn, so a clip cannot hide a game file added or removed. SHOW.IDX is read
+  and checked once, the first time it is wanted (its magic, version and sizes, this GAMES.TXT's length and sum, a row
+  for each game, its length and sum), and kept open; not there, damaged, another release's, or a GAMES.TXT line that
+  is not a game (a row would then not be a game's place): no clip at all. A game's file missing or not the length its
+  entries give, an entry or a record not right: that game's picture again, and its clips not tried again until the
+  cursor moves; the other games keep theirs.
+- Keys while the list is up: the frame interrupt reads the keyboard each frame and latches a key that went down since
+  the frame before (with CAPS SHIFT as it was), and the list takes it from the latch, so a tap that starts and ends
+  inside a long read or decode is still taken, once; a key held is repeated as before. The interrupt touches no
+  paged memory. In OverSpec, ten taps of 8 frames down and 10 up during 3D Stock Car's reel moved the cursor ten.
+  The joystick's buttons are latched each by itself as it goes down, so one held all along (stuck, or held from
+  before) is never a press, stops none of the others, and does not come again when another is let go; a port that
+  reads as no joystick (two opposite directions both down, as $FF has) is none. While a key or button that does not
+  repeat is held, the picture and the clips go on. Interrupts are off only for a few instructions at a time (key_get
+  taking the latch, the interrupt itself); a frame's interrupt that comes then is held by the Next's IM2 mode until
+  they are on again (zxnext.vhd's im2 peripheral; OverSpec does the same), so no frame's keys go unread. The harness
+  holds it too; until 2026-12-01 it lost it, and a one-frame tap whose frame came in key_get's few instructions was
+  missed there, never on a Next.
+- For a TV's overscan, the keys' last line ends at row 240 (it was 252: the list's rows are 10 apart, not 11, and
+  the lines under the frame 9), and text under the frame ends by column 310 (19 columns, not 20); nothing is drawn
+  right of 310 or below 240 but the picture and its frame.
+
+**The file.** The stub's 8K; part 1, 32K, ending in `NXL1`; then the update's parts, 8K each from offset 40,960,
+each ending in its own tag (`../spec/UPDATE-PARTS.md`): NET, HASH, VER1, VER2, CHECK, PLAN, PLAN2, APPLY. 104K.
 
 **The cache.** Looking at a folder costs NextZXOS a search of `c:/nxc` (66 ms a folder in OverSpec), so the launcher
 keeps what it found in `c:/nxc/LAUNCH.DAT`, which it alone writes (`launch_cache.asm`; `cache_bytes` and `read_cache`
@@ -321,21 +438,26 @@ key, every folder is looked at first, as before, and the file written at the end
 locked card) the launcher carries on without it. An UPDATE need not delete it: a release changes GAMES.TXT, so the
 key, and the file's format has its own name.
 
-**The check.** `.nxc check`, and U, read `c:/nxc/INSTALLED.TXT` (no record: says so, asks nothing of the network),
-then talk to the Wi-Fi chip over the UART at 115200 (the prescaler from the video timing, as the owner's NXCNET sets
-it; the UART is left at 115200, as `.http` leaves it): AT, its echo off for the while and on again after if it was,
-AT+CIPMUX=0, then for each file AT+CIPSTART to updates.fogjaw.com, AT+CIPSEND and a GET with `Host` and
-`Connection: close`, the answer taken from the chip's `+IPD,N:` pieces until its Content-Length is in or CLOSED, and
-AT+CIPCLOSE. It asks for `nxc/latest`; if its id is not the record's, it reads that release's own `RELEASE.TXT` as it
-comes (32K today; GitHub Pages sends a Content-Length, not chunks), and counts against the record what an UPDATE
-would bring: new files, updated ones (another CRC-32 or size) and removed ones, paths without regard to case. It is
-`RELEASE.TXT` and not `INDEX.TXT`, as `RELEASE.TXT` has the record's form, CRC and size, so the compare is exact;
-`INDEX.TXT` has SHA-256 sums. It writes no file. BREAK stops it at any wait; each failure is one line. It is part 2,
-read into a page of its own the first time; its table of the record's files holds 400.
+**The update over Wi-Fi.** `../spec/UPDATE-PROTOCOL.md` is the protocol and `../tools/nxc_update_ref.py` its
+reference; `../spec/UPDATE-PARTS.md` says how the Z80 side is made: the parts after part 1, read into pages of their
+own as they are wanted and run at 0x6000 (those that talk to the card and the Wi-Fi chip) or 0x4000 (the BLAKE2s hash
+and the Ed25519 verify, which only compute), and a task, a second stack in bank 2, on which the update's work runs
+so that the list goes on answering keys (`launch_upd.asm`: `part_call`, `lib_call`, `task_start`, `task_resume`,
+`task_yield`). At each open, before anything else, a plan left by a cut is finished ("Finishing the update"), the
+launcher replaced last time (`c:/dot/NXC.OLD`) deleted. Once the list has rested a second, the daily check runs behind
+it (CHECK: c:/nxcupd/STATE.TXT says whether it is due; the record; the signed `nxc/u1` from updates.fogjaw.com,
+checked; the release's file list, checked; the banner's counts) and, if a newer release is signed, its banner
+replaces the keys' line: `Update ready: 3 games, launcher. Press U`. A failure says nothing. U, and `.nxc update`,
+make the update on a page of their own: the check again, the plan (PLAN: what INSTALL.NEX's UPDATE would do), the
+room, every file that changed fetched into c:/nxcupd and checked, the commit, the swap with its journal (APPLY), the
+launcher's own file last; "Updated to DATE SHORT: N new, N updated, N removed. Open NXC Games again", and any key goes
+back to the menu, so the new launcher is the one that opens next. `.nxc check` is the check on a page of its own.
+Every line it can end with is in the protocol's "Errors and time limits".
 
 **Tested.** On the Z80 harness (`../tests/nxc_harness.py`: the card a host folder, NextZXOS's calls answered as it
-answers them, a fake Wi-Fi chip), `../tests/test_nxc_launcher.py` and `../tests/test_nxc_check.py` against
-`../tools/nxc_launcher.py` and `../tools/nxc_check.py`. In OverSpec, headless, on its 26.11a card image with the
+answers them, a fake Wi-Fi chip), `../tests/test_nxc_launcher.py` against `../tools/nxc_launcher.py`, and the update's
+`../tests/test_upd_*.py`, `test_net_fetch.py` and `test_update_verify*.py` against `../tools/nxc_update_ref.py` and
+`../tools/nxc_sign.py`. In OverSpec, headless, on its 26.11a card image with the
 release's 143 patches and six games (two by SCR1, one under another name, three tapes by offset), an incomplete tape
 set, NEWS.TXT and the item in the menu: the list, the pictures, all mode, the info page, ENTER on 3D Stock Car to its
 own patch menu (footer 26.11.30), BREAK back to the main menu; and the check against the live site, up to date with a
@@ -355,7 +477,10 @@ loader's date 17, NEWS.TXT 10, the pass over `c:/nxc` 13, LAUNCH.DAT 9, each nam
 pass behind the list starts once the first game's picture is done (3D Stock Car's, the slowest) and ends 17 s after
 the list (20 s); Firelord's tape removed showed 7.9 s after the list (9.4 s) and Gauntlet's added 8.3 s (9.8 s), games
 46 and 51 of 145; a picture from an offset 3 frames; Cobra's SCR1 (a small patch) 23 frames (28); 3D Stock Car's, the largest
-patch, 1.17 MB, 280 frames, 5.6 s (336, 6.7 s), the keyed check over all of it; the check 1.9 s up to date and 5 s
+patch, 1.17 MB, 280 frames, 5.6 s (336, 6.7 s), the keyed check over all of it. The show, in OverSpec on the private
+release (every game's file there): a cold open's list 667 frames after the command starts, the ident in the first
+100; a cached open's 111, the ident to its end; the counts 130 frames, then 3D Stock Car's card "Checking picture"
+for 272 frames, then its reveal 128 frames (2.6 s); another picture's reveal 128; after rapid moves, 20; the check 1.9 s up to date and 5 s
 with the release's list, in OverSpec on this computer's network.
 
 ## The Fogjaw ident
@@ -388,8 +513,8 @@ A dot command cannot start another, so the line does it, in this order, for thes
 JNext:
 
 1. The snapshot loader is loaded first, with `f$` set, as the card's own `Z80,SNA` line does. `LOAD` clears NextBASIC's
-   integer variables, so `.nexclash`, which leaves its answer in `%x`, has to come after it.
-2. `.nexclash` runs. A refusal stops the line there with its message. `%x` is 1 for a `.nex`, 2 for a `.z80`.
+   integer variables, so `.nxcload`, which leaves its answer in `%x`, has to come after it.
+2. `.nxcload` runs. A refusal stops the line there with its message. `%x` is 1 for a `.nex`, 2 for a `.z80`.
 3. `cd "c:/tmp"`: `.nexload` takes its name unquoted, and a `:` ends an unquoted argument, so it cannot be given a drive.
 4. `goto 0` runs `NXCHAND.BAS`'s one merged line, `IF %x=1 THEN CLS:.nexload nexclash.nex`; otherwise line 1 of the snapshot
    loader follows, with `f$` as set.

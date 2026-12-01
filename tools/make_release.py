@@ -5,7 +5,8 @@ one release to the next is inside INSTALL.NEX itself, after its banks (firmware/
 and its hand-off that it installs, the nxc folder's README, and the Fogjaw ident it plays. Python 3 and its standard
 library only.
 
-    python3 tools/make_release.py OUT_DIR [--name nxc-install] [--no-zip] [--date YYYY-MM-DD] [--no-history]
+    python3 tools/make_release.py OUT_DIR [--name nxc-install] [--no-zip] [--date YYYY-MM-DD] [--no-history] [--no-show]
+                                          [--sign KEY_FILE]
 
 It writes OUT_DIR/nxc-install/ and OUT_DIR/nxc-install.zip. The published patches are those patches/manifest.tsv lists,
 each checked against the MD5 there. No game file is ever included: only the files named here go in, and the finished
@@ -18,24 +19,38 @@ The lists, which INSTALL.NEX and setup_card.py read (CRLF lines, ASCII):
   file's CRC-32 in eight lower-case hex digits, its length in decimal, and its path from the card's top, such as
   nxc/Cobra (1986)(Ocean)/Cobra (1986)(Ocean).nxc. DATE is the date of the repository's last commit (or --date) and
   HASH the first seven hex digits of the SHA-1 of the file lines, so the same files give the same id.
+The launcher's gameplay clips go in every release, in nxc/_games/ beside GAMES.TXT: SHOW.IDX and a file for each clip
+in SHOW/<letter>/, packed by tools/show_pack.py from the clip files in show/ for the games this release lists
+(spec/SHOW-FORMAT.md). They hold rendered pixels only. --no-show leaves them out.
+
 - KNOWN.TXT: "NXC known", then a line, in the same form, for each file an earlier release published that this one
   does not have in that form: every .nxc that patches/manifest.tsv listed at any commit, its .nfo, and the nxc
   folder's README.txt, from the repository's history. A card set up before INSTALL.NEX kept a record has its own
   files recognised by these.
+
+For updates over Wi-Fi (spec/UPDATE-PROTOCOL.md) a release also has a file list, FILES.TXT, which the updates site
+holds and the release folder does not: every file above, each with its BLAKE2s-256 (files_list). --sign KEY_FILE
+signs it (tools/nxc_sign.py): OUT_DIR/nxc-update.txt is the announcement the site serves as nxc/u1.
 """
-import argparse, hashlib, os, shutil, subprocess, sys, time, zipfile, zlib
+import argparse, hashlib, os, re, shutil, subprocess, sys, time, zipfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 NAME = 'nxc-install'
 INSTALL_NEX = os.path.join('firmware', 'INSTALL.NEX')
-FIXED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'), ('nxc', 'README.txt'))  # sdcard/'s, in INSTALL.NEX
+FIXED = (('dot', 'NXCLOAD'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'), ('nxc', 'README.txt'))  # sdcard/'s, in INSTALL.NEX
+SOURCE = {('dot', 'NXCLOAD'): ('dot', 'NEXCLASH')}  # the loader is installed as .nxcload; its file here keeps its name
+CARRIED_BEFORE = {'dot/NEXCLASH'}           # what an older INSTALL.NEX carried under another name: still read from it
 PATCH_TYPES = ('.nxc', '.nfo')
 LIST = 'RELEASE.TXT'
 KNOWN = 'KNOWN.TXT'
 IDENT = (('fogjaw', 'IDENT.GIN'), ('fogjaw', 'IDENT.GMS'))          # firmware/fogjaw/'s, in INSTALL.NEX
 TAIL_MAGIC = b'NXC tail\0'
 GAMES = ('_games', 'GAMES.TXT')     # in nxc/: the games index the launcher reads, a folder of its own (games_index)
+FILES = 'FILES.TXT'                 # the signed file list: on the updates site, not in the release folder
+RELEASE_ONLY = ('INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN)   # in the release folder, not put on a card
+ANNOUNCE = 'nxc-update.txt'         # beside the zip: the signed announcement (--sign)
+PATH_MAX = 240
 
 README = """\
 NXC patches for the ZX Spectrum Next
@@ -58,7 +73,7 @@ No game files are included, ever. You need your own copy of each game.
    After the ident (any key skips it) it shows what is on the card and
    what this folder offers, and four choices (I shows who made what):
 
-   INSTALL  copies the loader (dot/NEXCLASH), its hand-off
+   INSTALL  copies the loader (dot/NXCLOAD), its hand-off
             (nextzxos/NXCHAND.BAS) and the launcher (dot/NXC), keeps a
             copy of nextzxos/browser.cfg as browser.cfg.bak-pre-nxc, adds
             one line to browser.cfg, puts NXC Games in the main menu after
@@ -145,9 +160,10 @@ def manifest_rows(text):
     return [line.rstrip('\r\n').split('\t') for line in text.splitlines()[1:] if line.strip()]
 
 
-def expected(patch_list):
-    """Every file the release holds, by its path in it."""
+def expected(patch_list, show=()):
+    """Every file the release holds, by its path in it. show: the clips' paths from nxc/_games/."""
     files = {'INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN, 'nxc/%s/%s' % GAMES}
+    files |= {'nxc/%s/%s' % (GAMES[0], n) for n in show}
     for folder, name in patch_list:
         for ext in PATCH_TYPES:
             files.add('nxc/%s/%s' % (folder, name[:-4] + ext))
@@ -220,11 +236,13 @@ def release_file(release, path):
     """The bytes of a release file: the release folder's, or else, for a file INSTALL.NEX carries, its. None if it
     has neither (a folder from before INSTALL.NEX carried them has its own)."""
     host = os.path.join(release, *path.split('/'))
+    if not os.path.isfile(host) and tuple(path.split('/')) in SOURCE:      # (sdcard/: the loader's own file name)
+        host = os.path.join(release, *SOURCE[tuple(path.split('/'))])
     if os.path.isfile(host):
         with open(host, 'rb') as g:
             return g.read()
     nex = os.path.join(release, 'INSTALL.NEX')
-    if path in {'%s/%s' % f for f in FIXED} and os.path.isfile(nex):
+    if (path in {'%s/%s' % f for f in FIXED} or path in CARRIED_BEFORE) and os.path.isfile(nex):
         with open(nex, 'rb') as g:
             return tail_files(g.read()).get(path)
     return None
@@ -235,7 +253,7 @@ def check_tail(nex_path, root=ROOT):
     with open(nex_path, 'rb') as g:
         have = tail_files(g.read())
     for folder, fname in FIXED + IDENT:
-        src = os.path.join(root, 'sdcard' if (folder, fname) in FIXED else 'firmware', folder, fname)
+        src = os.path.join(root, 'sdcard' if (folder, fname) in FIXED else 'firmware', *SOURCE.get((folder, fname), (folder, fname)))
         if not os.path.isfile(src):
             raise Refused('%s is missing' % src)
         with open(src, 'rb') as g:
@@ -253,15 +271,18 @@ def list_line(path, data):
 
 def card_files(release):
     """The paths, from the card's top, of the files a release folder puts on a card, in its list's order: the two
-    files and the nxc folder's README, which INSTALL.NEX carries, then each patch folder's files, folders and files in
-    order without regard to case. Only files one folder down in nxc/ are patches."""
+    files and the nxc folder's README, which INSTALL.NEX carries, then each folder's files in nxc/, folders and files in
+    order without regard to case: a patch folder's own, and in _games the games index, the clip files in SHOW/<letter>/
+    and SHOW.IDX after them."""
     out = ['%s/%s' % f for f in FIXED]
     top = os.path.join(release, 'nxc')
     folders = sorted((f for f in os.listdir(top) if os.path.isdir(os.path.join(top, f))), key=str.lower)
     for folder in folders:
-        names = sorted((n for n in os.listdir(os.path.join(top, folder))
-                        if os.path.isfile(os.path.join(top, folder, n))), key=str.lower)
-        out += ['nxc/%s/%s' % (folder, n) for n in names]
+        found = []
+        for here, _, names in os.walk(os.path.join(top, folder)):
+            rel = os.path.relpath(here, top).replace(os.sep, '/')
+            found += ['%s/%s' % (rel, n) for n in names]
+        out += ['nxc/' + p for p in sorted(found, key=lambda p: tuple(x.lower() for x in p.split('/')))]
     return out
 
 
@@ -325,6 +346,57 @@ def read_list(path):
     return head, out
 
 
+# ---- the file list for updates over Wi-Fi
+
+def check_path(path, card):
+    """Refuses a path the update client would refuse: plain printable ASCII, '/' between parts, no part empty, '.' or
+    '..', no character FAT forbids, at most PATH_MAX; on the card, under nxc/ or one of the files INSTALL.NEX
+    carries."""
+    parts = path.split('/')
+    bad = not path or len(path) > PATH_MAX or not all(32 <= ord(c) < 127 for c in path) or \
+        any(c in path for c in '\\:*?"<>|') or any(p in ('', '.', '..') or p != p.strip() for p in parts)
+    if not bad and card:
+        bad = not (path.startswith('nxc/') or path in ['%s/%s' % f for f in FIXED])
+    if bad:
+        raise Refused('%r cannot go in the file list' % path)
+
+
+def files_list(release):
+    """FILES.TXT for a release folder (CRLF lines, ASCII): "NXC files 1 DATE SHORT", then a line for each file of
+    RELEASE.TXT, in its order, "HASH CRC SIZE c PATH" (its BLAKE2s-256 in 64 hex digits, CRC-32 in 8, length in
+    decimal, c for a file the card gets, its path from the card's top), then the same with r for each file the release
+    folder holds that no card gets: INSTALL.NEX, README-INSTALL.txt, RELEASE.TXT and KNOWN.TXT. Each file's bytes are
+    checked against RELEASE.TXT. No two different files may share the first 16 hex digits of their hash (the site's
+    name for them) or the first 8 (the update client's, on the card)."""
+    head, entries = read_list(os.path.join(release, LIST))
+    if not re.fullmatch(r'NXC release \d{4}-\d\d-\d\d [0-9a-f]{7}', head):
+        raise Refused('%s is not a release list' % os.path.join(release, LIST))
+    out = [('NXC files 1 %s\r\n' % head[len('NXC release '):]).encode()]
+    names = {}
+    rows = [(p, 'c', release_file(release, p), c, n) for p, c, n in entries]
+    for p in RELEASE_ONLY:
+        host = os.path.join(release, p)
+        if not os.path.isfile(host):
+            raise Refused('%s is missing' % host)
+        with open(host, 'rb') as g:
+            data = g.read()
+        rows.append((p, 'r', data, zlib.crc32(data), len(data)))
+    seen = set()
+    for path, kind, data, crc, size in rows:
+        check_path(path, kind == 'c')
+        if path.lower() in seen:
+            raise Refused('%s is in the release twice' % path)
+        seen.add(path.lower())
+        if data is None or zlib.crc32(data) != crc or len(data) != size:
+            raise Refused('%s is not the file RELEASE.TXT lists' % path)
+        digest = hashlib.blake2s(data).hexdigest()
+        for short in (digest[:16], digest[:8]):         # the site's name for it, and the Next's in c:/nxcupd
+            if names.setdefault(short, digest) != digest:
+                raise Refused('two files of the release share the name %s' % short)
+        out.append(b'%s %08x %d %s %s\r\n' % (digest.encode(), crc, size, kind.encode(), path.encode('ascii')))
+    return b''.join(out)
+
+
 def history(root=ROOT):
     """(path, crc, size) of every file a release could have published, from the repository's history: each .nxc
     patches/manifest.tsv listed at any commit, with its .nfo, and sdcard/nxc/README.txt. Empty outside a repository."""
@@ -365,8 +437,10 @@ def history(root=ROOT):
     return {(path, sums[blob][0], sums[blob][1]) for path, blob in want}
 
 
-def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print, date=None, with_history=True):
-    """Builds out_dir/name/ (and out_dir/name.zip). Returns the folder's path."""
+def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print, date=None, with_history=True,
+          show=True, show_dir=None):
+    """Builds out_dir/name/ (and out_dir/name.zip), with the clips in show_dir (default root/show) unless show is
+    false. Returns the folder's path."""
     patches = patches or os.path.join(root, 'patches')
     nex = os.path.join(root, INSTALL_NEX)
     if not os.path.isfile(nex):
@@ -388,15 +462,18 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
             f = fname[:-4] + ext
             shutil.copyfile(os.path.join(patches, folder, f), os.path.join(release, 'nxc', folder, f))
     os.makedirs(os.path.join(release, 'nxc', GAMES[0]))
+    index = games_index(os.path.join(release, 'nxc'), patch_list)
     with open(os.path.join(release, 'nxc', *GAMES), 'wb') as g:
-        g.write(games_index(os.path.join(release, 'nxc'), patch_list))
+        g.write(index)
+    clips = show_files(index, show_dir or os.path.join(root, 'show'), os.path.join(release, 'nxc', GAMES[0]),
+                       say) if show else []
     rid = write_lists(release, date, history(root) if with_history else (), root)
     found = set()
     for top, _, files in os.walk(release):
         for f in files:
             found.add(os.path.relpath(os.path.join(top, f), release).replace(os.sep, '/'))
-    if found != expected(patch_list):
-        raise Refused('the release holds something it should not: %s' % sorted(found ^ expected(patch_list)))
+    if found != expected(patch_list, clips):
+        raise Refused('the release holds something it should not: %s' % sorted(found ^ expected(patch_list, clips)))
     if make_zip:
         archive = os.path.join(out_dir, name + '.zip')
         with zipfile.ZipFile(archive + '.part', 'w', zipfile.ZIP_DEFLATED) as z:
@@ -409,6 +486,35 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
     return release
 
 
+def show_files(index, show_dir, games_dir, say=print):
+    """The launcher's clips for this release's GAMES.TXT (index), written into games_dir: their paths from it, [] with
+    none."""
+    if not os.path.isdir(show_dir):
+        return []
+    sys.path.insert(0, HERE)
+    import show_pack
+    try:
+        return show_pack.release_pack(index, show_dir, games_dir, say)
+    except show_pack.Wrong as e:
+        raise Refused('show: %s' % e) from None
+
+
+def sign_release(release, out, key_file=None, key_env=None, seq=None, needs=None):
+    """Writes the signed announcement of a release folder (tools/nxc_sign.py). Returns its bytes."""
+    sys.path.insert(0, HERE)
+    import nxc_sign
+    try:
+        seed = nxc_sign.read_key(key_file, key_env)
+        rid = read_list(os.path.join(release, LIST))[0][len('NXC release '):]
+        data = nxc_sign.announce(seed, seq or nxc_sign.seq_now(), rid, files_list(release), needs or nxc_sign.NEEDS)
+    except nxc_sign.Refused as e:
+        raise Refused(str(e)) from None
+    with open(out, 'wb') as g:
+        g.write(data)
+    print('signed: %s' % out)
+    return data
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='make_release.py', description='Build the folder and zip a player copies to '
                                  'a Next\'s SD card.')
@@ -417,10 +523,15 @@ def main(argv=None):
     ap.add_argument('--no-zip', action='store_true', help='write the folder only')
     ap.add_argument('--date', help='the date in the release\'s id (default: the last commit\'s)')
     ap.add_argument('--no-history', action='store_true', help='leave KNOWN.TXT empty (no earlier releases)')
+    ap.add_argument('--no-show', action='store_true', help="leave the launcher's gameplay clips out")
+    ap.add_argument('--sign', metavar='KEY_FILE', help='sign it for updates over Wi-Fi: write OUT_DIR/%s' % ANNOUNCE)
     a = ap.parse_args(argv)
     try:
         os.makedirs(a.out, exist_ok=True)
-        build(a.out, a.name, make_zip=not a.no_zip, date=a.date, with_history=not a.no_history)
+        release = build(a.out, a.name, make_zip=not a.no_zip, date=a.date, with_history=not a.no_history,
+                        show=not a.no_show)
+        if a.sign:
+            sign_release(release, os.path.join(a.out, ANNOUNCE), a.sign)
     except (Refused, OSError) as e:
         print('Refused: %s' % e, file=sys.stderr)
         return 1

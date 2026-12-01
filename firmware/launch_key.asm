@@ -17,7 +17,11 @@ PS_START        equ 1                       ; pic_state: the folder looked at ag
 PS_GAME         equ 2                       ; the game's file or files absorbed
 PS_FIND         equ 3                       ; the target whose key wrap opens
 PS_CHECK        equ 4                       ; the keyed check over the patch
-PS_SCREEN       equ 5                       ; SCR1 decoded, then drawn
+PS_SCREEN       equ 5                       ; SCR1 decoded
+PS_REVEAL       equ 6                       ; the picture revealed, a frame at a time (launch_card.asm)
+PS_SHOW_WAIT    equ 7                       ; the picture held, then its clip (launch_show.asm)
+PS_SHOW         equ 8                       ; the clip playing
+CHECK_AFTER     equ 10                      ; frames of work on a patch's picture before the card says so
 PIC_CHUNK       equ $2000                   ; read at a time into the picture's page
 FILE_HEADER     equ 38
 TARGET_FIXED    equ 30
@@ -27,6 +31,27 @@ PIC_END         equ $6000 + SCREEN_SIZE
 
 pic_step:
         ld      a,(pic_state)
+        cp      PS_GAME                     ; a patch's picture taking a while: its card says "Checking picture"
+        jr      c,.go
+        cp      PS_SCREEN
+        jr      nc,.go
+        ld      a,(pic_carded)
+        or      a
+        jr      nz,.go
+        ld      hl,(frames)
+        ld      de,(pic_t0)
+        or      a
+        sbc     hl,de
+        ld      a,(check_after)
+        ld      e,a
+        ld      d,0
+        sbc     hl,de
+        jr      c,.go
+        ld      a,ST_CHECKING
+        call    draw_card
+        ld      a,1
+        ld      (pic_carded),a
+.go:    ld      a,(pic_state)
         dec     a
         jp      z,pic_start
         dec     a
@@ -35,10 +60,20 @@ pic_step:
         jp      z,pic_find
         dec     a
         jp      z,pic_check
-        jp      pic_screen
+        dec     a
+        jp      z,pic_screen
+        dec     a
+        jp      z,reveal_step
+        dec     a
+        jp      z,show_start
+        jp      show_step
 
 ; The cursor's game: its files found as the loader would find them, then the way its picture is made.
 pic_start:
+        ld      hl,(frames)
+        ld      (pic_t0),hl
+        xor     a
+        ld      (pic_carded),a
         ld      hl,(pic_game)
         call    recheck                     ; (LINE, PICK, pick_set)
         ret     c                           ; its folder has changed: the panel is drawn again, from the start
@@ -358,20 +393,24 @@ pic_screen:
         inc     hl
         jr      .zero
 
-; The screen in the picture's page, drawn; nothing more to do.
+; The screen in the picture's page: revealed.
 pic_show:
         call    pic_close
-        jp      pic_draw
+        jp      reveal_begin
 
-; No picture to be had: the placeholder.
+; No picture to be had: the game's card, then its clip if it has one.
 pic_none:
         call    pic_close
-        jp      pic_nothing
+        ld      a,ST_READY
+        call    draw_card
+        jp      show_after
 
 ; The picture's files closed and its work dropped.
 pic_close:
         xor     a
         ld      (pic_state),a
+        ld      hl,show_ch                  ; (a clip's chunk)
+        call    close_at
         ld      hl,pic_gh
         call    close_at
         ld      hl,pic_fh
@@ -771,12 +810,38 @@ pic_zx_fail:
         di
         ld      sp,(zx_sp)
         ei
-        jp      pic_none
+        ld      a,(zx_mem)
+        or      a
+        jp      z,pic_none
+        xor     a
+        ld      (zx_mem),a
+        call    show_mmu2_back
+        jp      show_fail
+
+; HL: a ZX0 stream in memory, DE: where it goes (0x6000 on), never past 0x8000. DE: its end.
+zx0_mem:
+        ld      a,1
+        ld      (zx_mem),a
+        ld      (zx_sp),sp
+        push    hl
+        ld      hl,-$8000
+        ld      (zx_limit),hl
+        pop     hl
+        call    zx0_from
+        xor     a
+        ld      (zx_mem),a
+        ret
 
 ; A = the next byte of the stream, through S_WORK; HL its place. BC and DE kept. A short last read is put at the
 ; buffer's end, so that the stream ends where the file does.
 pic_get:
-        ld      a,h
+        ld      a,(zx_mem)                  ; from memory: as it is
+        or      a
+        jr      z,.file
+        ld      a,(hl)
+        inc     hl
+        ret
+.file:  ld      a,h
         cp      high ZBUF_END
         jr      nz,.have
         push    bc
@@ -805,13 +870,13 @@ pic_get:
         ld      a,(pic_fh)
         call    read_to
         pop     de
-        jr      c,pic_zx_fail
+        jp      c,pic_zx_fail
         ld      a,b
         cp      d
-        jr      nz,pic_zx_fail
+        jp      nz,pic_zx_fail
         ld      a,c
         cp      e
-        jr      nz,pic_zx_fail
+        jp      nz,pic_zx_fail
         pop     hl
         push    hl
         push    bc
@@ -834,9 +899,14 @@ pic_get:
 
 ; ZX0, standard format version 2, from pic_get to DE, never outside the screen at 0x6000.
 pic_zx0:
+        ld      hl,-PIC_END
+        ld      (zx_limit),hl
+        ld      hl,ZBUF_END                 ; empty: the first byte reads
+zx0_from:
+        push    hl
         ld      hl,$ffff
         ld      (zx_last),hl
-        ld      hl,ZBUF_END                 ; empty: the first byte reads
+        pop     hl
         ld      bc,0
         ld      a,$80
 .literals:
@@ -917,7 +987,7 @@ pic_zx0:
         or      c
         jp      z,pic_zx_fail
         push    hl
-        ld      hl,-PIC_END
+        ld      hl,(zx_limit)
         add     hl,de
         add     hl,bc
         jr      nc,.fits

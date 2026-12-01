@@ -4,7 +4,8 @@ file left open for M_GETHANDLE; a host folder as the card (install_harness.Card:
 characters at most, F_CHDIR, long names from F_READDIR); IDE_BANK (total, alloc, reserve, free; pages from a 1MB
 Next's top, 0 to 23 NextZXOS's), IDE_INTEGER_VAR; RST $10's printing; the MMU's eight slots of 8K pages, Layer 2's
 first palette and clip window through NextREGs; the frame interrupt 50 times a second of 28 MHz in the Next's IM2
-mode; the keyboard and a Kempston joystick by time. An address given to esxDOS from the launcher (above 0x4000) must
+mode, which holds one that comes while interrupts are off until they are on again (zxnext.vhd's im2 peripheral: the
+frame's is not a pulse in that mode); the keyboard and a Kempston joystick by time. An address given to esxDOS from the launcher (above 0x4000) must
 be in HL and IX both, as it runs as part of a dot command (HL) but a program would give IX; M_P3DOS is never called
 on a stack in the dot command's 8K, nor RST $10. BASIC's memory, paging, NextREGs, palette and clip are recorded at
 the start and checked at the end (clean())."""
@@ -44,11 +45,17 @@ KEYS = {"caps": (0xFE, 0), "z": (0xFE, 1), "x": (0xFE, 2), "c": (0xFE, 3), "v": 
         "p": (0xDF, 0), "o": (0xDF, 1), "i": (0xDF, 2), "u": (0xDF, 3), "y": (0xDF, 4),
         "enter": (0xBF, 0), "l": (0xBF, 1), "k": (0xBF, 2), "j": (0xBF, 3), "h": (0xBF, 4),
         "space": (0x7F, 0), "sym": (0x7F, 1), "m": (0x7F, 2), "n": (0x7F, 3), "b": (0x7F, 4)}
-JOY = {"joy_up": 8, "joy_down": 4}
+# A Kempston joystick's bits: fire is B on a Mega Drive pad, then C, A and START above it
+JOY = {"joy_right": 1, "joy_left": 2, "joy_down": 4, "joy_up": 8, "joy_fire": 0x10, "joy_c": 0x20, "joy_a": 0x40,
+       "joy_start": 0x80}
 
 
 class Hung(AssertionError):
     pass
+
+
+class PowerCut(Exception):
+    """A test's power cut at an esxDOS call: the card keeps what was on it before that call."""
 
 
 class FakeESP:
@@ -158,19 +165,31 @@ class Launcher:
 
     def __init__(self, binary: bytes, symbols: dict[str, int], card: Card, steps=(), cwd: str = "/",
                  pages: int = 72, total: int | None = 96, reserved=(), gap: int = 30, esp: FakeESP | None = None,
-                 read_only=()) -> None:
+                 read_only=(), opts: int = 0, pokes=None, pad: int = 0) -> None:
+        if "opts" in symbols:                           # the ident and the counts on start: off unless a test asks;
+            binary = bytearray(binary)                  # pokes: other variables of the launcher's, set as it starts
+            for name, value in dict(pokes or {}, opts=opts).items():
+                binary[FIRST_PART + symbols[name] - 0x8000] = value
+            binary = bytes(binary)
         self.binary = binary
         self.symbols = symbols
         self.card = card
         card.cur = card.find(cwd) or card.root
         self.steps = list(steps)
         self.gap = gap
+        self.pad = pad                                  # joystick bits down all along (a stuck button; 0xFF: no joystick)
         self.total = total
         top = (total or 96) - 1
         self.free_pages = [p for p in range(top, 23, -1) if p not in reserved][:pages]
         self.taken: list[int] = []
         self.esp = esp
         self.read_only = {n.lower() for n in read_only}     # names the card will not let be written (a full card)
+        self.fail = None                                 # fail(launcher, function, name): an error code, "cut", or None
+        self.traps: dict = {}                            # address: fn(launcher), run there in place of the code, then RET
+        self.muls: set[int] = set()                      # where a MUL D,E may be (mul_at): done here
+        self.mul_count = 0
+        self.date = None                                 # M_GETDATE's (year, month, day); None: no clock
+        self.free_blocks = 1 << 22                       # F_GETFREE: 2GB free
         self.uart_prescaler: list[int] = []
         self.bank_calls: list[tuple[int, int]] = []
         self.peak = 0
@@ -180,10 +199,12 @@ class Launcher:
         self.integer_vars: dict[int, int] = {}
         self.printed = ""
         self.shots: list[list[bytes]] = []
+        self.regs_at: list[tuple[dict, list]] = []
         self.mems: list[bytes] = []
         self.pages_at: list[dict[int, bytes]] = []
         self.ticks = 0
         self.next_frame = FRAME
+        self.held = False                                # a frame's interrupt waiting for interrupts to be on
         self.key_now: tuple | None = None
         self.key_until = 0
         self.next_step_at = None                         # from the launcher's first look at the keys
@@ -237,6 +258,8 @@ class Launcher:
             self.store[page] = bytearray(m.memory[other * 0x2000:(other + 1) * 0x2000])
         m.set_memory_block(slot * 0x2000, bytes(self.store.setdefault(page, bytearray(0x2000))))
         self.mmu[slot] = page
+        if slot == 2 and self.muls:
+            self.arm_muls()
         for s in range(2, 8):                                # slots showing one page: a write to one is a write to all
             shared = self.mmu.count(self.mmu[s]) > 1
             if shared != (s in self.aliased):
@@ -348,17 +371,23 @@ class Launcher:
                 return 0
             return self.esp.rx.pop(0)
         if port & 0xFF == 0x1F:
-            if self.key_now and self.key_now[0] == "key" and self.key_now[1] in JOY:
-                return JOY[self.key_now[1]]
-            return 0
+            value = self.pad
+            if self.key_now and self.key_now[0] in ("key", "hold"):
+                for name in self.key_now[1].split("+"):
+                    value |= JOY.get(name, 0)
+            return value
         return 0xFF
 
-    def interrupt(self) -> None:
+    def interrupt(self) -> bool:
+        """The frame's interrupt. False while it waits: in the Next's IM2 mode, with interrupts off; True once taken, or
+        gone (off at NextREG $C4; outside IM2, BASIC's IM 1, which has no handler here and is not modelled)."""
         m = self.m
-        if not m.iff1 or not self.nextregs.get(0xC4, 0) & 1:
-            return
+        if not self.nextregs.get(0xC4, 0) & 1:
+            return True
         if m._Z80State__int_mode.tolist()[0] != 2 or not self.nextregs.get(0xC0, 0) & 1:
-            return                                       # BASIC's IM 1 has no handler here: not modelled
+            return True
+        if not m.iff1:
+            return False
         table = m.i << 8 | (self.nextregs[0xC0] & 0xE0) | 11 << 1
         if m.halted:
             m.halted = False
@@ -368,6 +397,7 @@ class Launcher:
         m.memory[m.sp] = m.pc & 0xFF
         m.memory[(m.sp + 1) & 0xFFFF] = m.pc >> 8
         m.pc = m.memory[table] | m.memory[table + 1] << 8
+        return True
 
     # ---- what it does
 
@@ -378,10 +408,12 @@ class Launcher:
         return [bytes(pages[x >> 5][(x & 31) << 8 | y] for x in range(320)) for y in range(256)]
 
     def snap(self) -> None:
-        """Layer 2 as it is shown now, into shots; memory and the launcher's pages with it, into mems and pages_at."""
+        """Layer 2 as it is shown now, into shots; memory and the launcher's pages with it, into mems and pages_at;
+        the NextREGs and Layer 2's palette, into regs_at."""
         self.shots.append(self.layer2())
         self.mems.append(bytes(self.m.memory))
         self.pages_at.append({p: self.page(p) for p in self.taken})
+        self.regs_at.append((dict(self.nextregs), list(self.palette)))
 
     def var(self, name: str, size: int = 2, at: int = -1) -> int:
         """A variable of the launcher's, as it was at shot `at`."""
@@ -470,15 +502,24 @@ class Launcher:
         m = self.m
         card = self.card
         name = None
-        if function in (0x9A, 0xA3, 0xA9):
+        if function in (0x9A, 0xA3, 0xA9, 0xAA, 0xAB, 0xAC, 0xAD, 0xB0):
             at = self.address("a name")
             self.buffer(at, 1, "a name")
             name = self.string(at)
             if m.a != ord("*"):
                 self.problems.append(f"call {function:#x} on drive {m.a:#x}")
-            if len(name) > NAME_MAX:
+            if len(name) > NAME_MAX or function == 0xB0 and len(self.string(m.de)) > NAME_MAX:
                 return 7
         self.calls.append((f"{function:#x}", name or ""))
+        if self.fail:                                    # a test's failure or power cut at this call
+            code = self.fail(self, function, name)
+            if code == "cut":
+                raise PowerCut(function, name)
+            if code:
+                return code
+        first = self.nextregs.get(0x12, 9) * 2                  # NextZXOS may use a little of what is at 0x6000 for
+        if self.nextregs.get(0x69, 0) & 0x80 and first <= self.mmu[3] < first + 10:
+            self.problems.append(f"call {function:#x} with Layer 2's page {self.mmu[3]} shown at 0x6000")  # a while
         if function == 0x94:
             return "p3ok" if self.p3dos() else "p3fail"     # +3DOS: carry for success
         if function == 0x88:
@@ -502,6 +543,72 @@ class Launcher:
             if path is None or not path.is_dir():
                 return 5
             card.cur = path
+            return None
+        if function == 0x8E:                             # M_GETDATE: the RTC, if the test gives one
+            if self.date is None:
+                return 1
+            y, mo, d = self.date
+            m.bc = (y - 1980) << 9 | mo << 5 | d
+            m.de = 12 << 11
+            return None
+        if function == 0xB1:                             # F_GETFREE: 512-byte blocks free
+            m.bc, m.de = self.free_blocks >> 16, self.free_blocks & 0xFFFF
+            return None
+        if function == 0xAC:                             # F_STAT, as install_harness has it
+            path = card.find(name)
+            if path is None:
+                return 5
+            if path.is_dir():
+                return 7
+            at = m.de
+            self.buffer(at, 11, "F_STAT's buffer")
+            m.set_memory_block(at, b"*\x81" + bytes((FILE_ATTR,)) + bytes(4) + path.stat().st_size.to_bytes(4, "little"))
+            return None
+        if function == 0xAA:                             # F_MKDIR: refused if the name is there
+            if card.find(name) is not None:
+                return 18
+            folder, leaf = card.parent_and_name(name)
+            if folder is None:
+                return 5
+            (folder / leaf).mkdir()
+            return None
+        if function == 0xAB:                             # F_RMDIR: only an empty folder
+            path = card.find(name)
+            if path is None:
+                return 5
+            if not path.is_dir():
+                return 7
+            if any(path.iterdir()):
+                return 9
+            if card.cur == path or path in card.cur.parents:
+                return 8
+            path.rmdir()
+            return None
+        if function == 0xAD:                             # F_UNLINK
+            path = card.find(name)
+            if path is None:
+                return 5
+            if path.is_dir():
+                return 7
+            if any(e[0] == "file" and e[1] == path for e in self.handles.values()):
+                self.problems.append(f"F_UNLINK of {name}, which is open")
+            path.unlink()
+            return None
+        if function == 0xB0:                             # F_RENAME: refused if the new name is there
+            to = self.string(m.de)
+            self.calls[-1] = (self.calls[-1][0], name + " -> " + to)
+            path = card.find(name)
+            if path is None:
+                return 5
+            if card.find(to) is not None:
+                return 18
+            folder, leaf = card.parent_and_name(to)
+            if folder is None:
+                return 5
+            path.rename(folder / leaf)
+            for e in self.handles.values():              # an open file renamed: its handle reads on
+                if e[0] == "file" and e[1] == path:
+                    e[1] = folder / leaf
             return None
         if function == 0x9A:
             mode = m.b
@@ -638,17 +745,31 @@ class Launcher:
         while True:
             if self.ticks > limit:
                 raise Hung(f"no return after {self.ticks} T-states, at {m.pc:#06x}; steps left {self.steps}")
-            run_for = max(1, min(FRAME, self.next_frame - self.ticks))
+            run_for = 1 if self.held else max(1, min(FRAME, self.next_frame - self.ticks))
             m.ticks_to_stop = run_for
             m.run()
             self.ticks += run_for - m.ticks_to_stop
+            if m.pc in self.muls:
+                if m.memory[m.pc] == 0xED and m.memory[m.pc + 1] == 0x30:
+                    m.de = m.d * m.e                     # MUL D,E (Z80N): 8 T-states, the flags kept
+                    m.pc += 2
+                    self.ticks += 8
+                    self.mul_count += 1
+                else:                                    # another page's code there: run it (run() stays put)
+                    m.ticks_to_stop = 100
+                    m.step_over_breakpoint()
+                    self.ticks += 100 - m.ticks_to_stop
+                continue
             self.step_due()
             if self.ticks >= self.next_frame and m.pc not in (0x0008, 0x0010, RETURN_AT):
                 if not m.int_disabled:
                     self.next_frame += FRAME
-                    self.interrupt()
+                    self.held = not self.interrupt()     # (one more while one waits is the same one)
                     continue
                 self.next_frame = self.ticks + 1
+            elif self.held and m.pc not in (0x0008, 0x0010, RETURN_AT) and not m.int_disabled:
+                self.held = not self.interrupt()         # taken once interrupts are on, after the instruction that
+                continue                                 # turned them on
             if m.pc == RETURN_AT:
                 break
             if m.pc == 0x0008:
@@ -673,8 +794,14 @@ class Launcher:
                 m.pc = m.memory[m.sp] | m.memory[m.sp + 1] << 8
                 m.sp += 2
                 continue
-            part2 = 0x6000 <= m.pc < 0x8000 and self.mmu[3] in self.taken    # the network part, in its page
-            if m.halted or not (0x2000 <= m.pc < 0x4000 or 0x8000 <= m.pc or part2):
+            if m.pc in self.traps:                       # a test's stand-in for a routine: it, then RET
+                self.traps[m.pc](self)
+                m.pc = m.memory[m.sp] | m.memory[m.sp + 1] << 8
+                m.sp += 2
+                continue
+            part = (0x6000 <= m.pc < 0x8000 and self.mmu[3] in self.taken or      # a part, in its page
+                    0x4000 <= m.pc < 0x6000 and self.mmu[2] in self.taken)
+            if m.halted or not (0x2000 <= m.pc < 0x4000 or 0x8000 <= m.pc or part):
                 raise Hung(f"stopped at {m.pc:#06x}")
         self.error = None
         if m.f & 1:
@@ -687,6 +814,26 @@ class Launcher:
                     break
             self.error = text
         return self
+
+    def mul_at(self, addresses) -> None:
+        """MUL D,E done at each address while the page there holds one (the z80 package has none): VER1's field
+        (tests/upd_build.py's muls())."""
+        self.muls = set(addresses)
+        self.arm_muls()
+
+    def arm_muls(self) -> None:
+        """A breakpoint at each MUL D,E address that holds one now (slot B's page changes)."""
+        m = self.m
+        for address in self.muls:
+            if m.memory[address] == 0xED and m.memory[address + 1] == 0x30:
+                m.set_breakpoint(address)
+            else:
+                m.clear_breakpoint(address)
+
+    def trap(self, address: int, fn) -> None:
+        """fn(launcher) runs in place of the code at address, which then returns (RET)."""
+        self.traps[address] = fn
+        self.m.set_breakpoint(address)
 
     def handoff(self) -> bytes | None:
         path = self.card.find("/tmp/nxcgame.bas")

@@ -65,6 +65,34 @@ MINE = {
 }
 
 
+# c:/nxcupd as an update over Wi-Fi leaves it (spec/UPDATE-PROTOCOL.md): what INSTALL and UPDATE keep (the check's
+# state, with its copy kept while it is replaced, the last announcement, and the owner's own: a test build's SITE.TXT,
+# the download test's report, a name whose extension only starts with OBJ), what they delete (DONE.TXT last), and the
+# committed plan (deleted first)
+STAGE_KEPT = {"STATE.TXT": b"NXC update state 1\r\nseen 20261204153000\r\n", "STATE.OLD": b"NXC update state 1\r\n",
+              "U1.TXT": b"the last genuine announcement", "SITE.TXT": b"10.0.4.20 8080\r\n",
+              "DLTEST.TXT": b"the download test's report", "notes.objects": b"not an .OBJ"}
+STAGE_DROPPED = {"FILES.TXT": b"its list", "KNOWN.TXT": b"KNOWN.TXT", "1A2B3C4D.OBJ": b"a fetched file",
+                 "0f1e2d3c.obj": b"another, in lower case", "5E6F7A8B.PRT": b"a file being fetched",
+                 "RECORD.STG": b"NXC installed 2026-12-04 abcd123\r\n", "NEWS.STG": b"N Game\r\n",
+                 "A.B.STG": b"a name with two dots", "PLAN.NEW": b"NXC plan 1 2026-12-04 abcd123\r\n",
+                 "DONE.TXT": b"..."}
+STAGE_PLAN = {"PLAN.TXT": b"NXC plan 1 2026-12-04 abcd123\r\nD - nxc/x\r\nend\r\n"}
+# the temporary names of the update's swaps, beside the files it swaps in whole
+TEMPS = {path: b"left by an update cut short: " + path.encode() for path in setup_card.temp_names()}
+
+
+def put_stage(root: Path, plan: bool = True, temps: bool = True) -> None:
+    """c:/nxcupd with a file of every kind (PLAN.TXT too if plan), and every temporary name of the swaps if temps."""
+    stage = root / "nxcupd"
+    stage.mkdir(exist_ok=True)
+    for name, data in {**STAGE_KEPT, **STAGE_DROPPED, **(STAGE_PLAN if plan else {})}.items():
+        (stage / name).write_bytes(data)
+    for path, data in TEMPS.items() if temps else ():
+        folder = ih.Card(root).find(path.rsplit("/", 1)[0])
+        (folder / path.rsplit("/", 1)[1]).write_bytes(data)
+
+
 def put_release(root: Path, patches: dict[str, bytes], known: bytes = b"") -> str:
     """The release folder on the card, holding these patches (any before it replaced). Returns its id."""
     rel = root / REL
@@ -271,20 +299,20 @@ class Jobs(unittest.TestCase):
                         self.assertEqual((root / "nxc" / path).read_bytes(), data)
 
     def loader_on(self, root: Path, data: bytes, recorded: bytes) -> None:
-        """The card's c:/dot/NEXCLASH made data, and its record's line for it that of recorded."""
-        ih.Card(root).find("dot/NEXCLASH").write_bytes(data)
+        """The card's c:/dot/NXCLOAD made data, and its record's line for it that of recorded."""
+        ih.Card(root).find("dot/NXCLOAD").write_bytes(data)
         record = root / "nxc" / "INSTALLED.TXT"
-        line = make_release.list_line("dot/NEXCLASH", recorded).rstrip(b"\r\n")
-        record.write_bytes(b"\r\n".join(line if x.endswith(b" dot/NEXCLASH") else x
+        line = make_release.list_line("dot/NXCLOAD", recorded).rstrip(b"\r\n")
+        record.write_bytes(b"\r\n".join(line if x.endswith(b" dot/NXCLOAD") else x
                                          for x in record.read_bytes().split(b"\r\n")))
 
     def check_loader_updated(self, root: Path, machine: ih.InstallMachine) -> None:
         """The release's loader on the card and in its record, and the done screen saying it was updated; UPDATE
         again then writes nothing and says it is up to date."""
         loader = (SDCARD / "dot" / "NEXCLASH").read_bytes()
-        self.assertEqual(ih.Card(root).find("dot/NEXCLASH").read_bytes(), loader)
-        self.assertIn(make_release.list_line("dot/NEXCLASH", loader), self.record(root))
-        self.assertEqual(machine.result("dot/NEXCLASH"), "copied")
+        self.assertEqual(ih.Card(root).find("dot/NXCLOAD").read_bytes(), loader)
+        self.assertIn(make_release.list_line("dot/NXCLOAD", loader), self.record(root))
+        self.assertEqual(machine.result("dot/NXCLOAD"), "copied")
         self.assertIn("Loader: updated", flat(machine))
         again = self.run_nex(root, ["2", "enter"])
         self.assertEqual(wrote(again), [])
@@ -309,7 +337,7 @@ class Jobs(unittest.TestCase):
     def test_update_says_the_loader_is_up_to_date(self):
         root = self.installed_a("a")
         machine = self.run_nex(root, ["2", "enter"])
-        self.assertEqual(machine.result("dot/NEXCLASH"), "up to date")
+        self.assertEqual(machine.result("dot/NXCLOAD"), "up to date")
         self.assertIn("Loader: up to date", flat(machine))
 
     def test_update_brings_the_launcher_to_the_release(self):
@@ -352,6 +380,140 @@ class Jobs(unittest.TestCase):
         self.assertFalse(cache.exists())
         self.assertEqual(sorted(os.listdir(root / "nxc")), ["My Games", "Old Game (1984)(X)"])     # (emptied by hand)
 
+    def old_names(self, root: Path) -> None:
+        """The card as the releases before 26.12.03 left it: the loader as c:/dot/NEXCLASH, its record line so, and
+        the NXC line and the main menu's item calling .nexclash."""
+        card = ih.Card(root)
+        loader = card.find("dot/NXCLOAD")
+        loader.rename(loader.with_name("NEXCLASH"))
+        record = root / "nxc" / "INSTALLED.TXT"
+        record.write_bytes(record.read_bytes().replace(b" dot/NXCLOAD\r\n", b" dot/NEXCLASH\r\n"))
+        for path, new, old in (("nextzxos/browser.cfg", b'.nxcload "|"', b'.nexclash "|"'),
+                               ("nextzxos/enMenus.cfg", b".$ nxcload p$", b".$ nexclash p$")):
+            f = card.find(path)
+            data = f.read_bytes()
+            self.assertIn(new, data)
+            f.write_bytes(data.replace(new, old))
+
+    def check_new_names(self, root: Path) -> None:
+        card = ih.Card(root)
+        self.assertIsNone(card.find("dot/NEXCLASH"))
+        self.assertEqual(card.find("dot/NXCLOAD").read_bytes(), (SDCARD / "dot" / "NEXCLASH").read_bytes())
+        self.assertEqual(card.find("nextzxos/browser.cfg").read_bytes(), setup_card.with_nxc_line(CFG))
+        self.assertIn(setup_card.MENU_ITEM, card.find("nextzxos/enMenus.cfg").read_bytes())
+        self.assertNotIn(b"nexclash p$", card.find("nextzxos/enMenus.cfg").read_bytes())
+        self.assertNotIn(b" dot/NEXCLASH\r\n", self.record(root))
+        self.assertIn(b" dot/NXCLOAD\r\n", self.record(root))
+
+    def test_an_old_card_comes_out_right_after_one_update(self):
+        """A card from before 26.12.03 (the loader as c:/dot/NEXCLASH, the NXC line and the menu item calling
+        .nexclash): one UPDATE installs c:/dot/NXCLOAD and deletes c:/dot/NEXCLASH, puts in the new line and item,
+        and records the new name only; the next UPDATE writes nothing. INSTALL over such a card, and REMOVE from one,
+        each as setup_card.py does it."""
+        root = self.installed_a("old")
+        self.old_names(root)
+        machine, _ = self.update_both(root)
+        self.assertIn("Loader: updated", flat(machine))
+        self.check_new_names(root)
+        self.assertEqual(wrote(self.run_nex(root, ["2", "enter"])), [])
+        root = self.installed_a("old-install")
+        self.old_names(root)
+        other = self.copy(root, root.name + "-py")
+        self.run_nex(root, ["1", "y", "enter"])
+        setup_card.setup(str(other), source=str(root / REL), patches=True, say=lambda s: None)
+        self.assertEqual(card_tree(root), card_tree(other))
+        self.check_new_names(root)
+        for answer in (False, True):
+            root = self.installed_a("old-remove-%s" % answer)
+            self.old_names(root)
+            self.remove_both(root, answer)
+            self.assertIsNone(ih.Card(root).find("dot/NEXCLASH"))
+            self.assertIsNone(ih.Card(root).find("dot/NXCLOAD"))
+            if not answer:
+                self.assertNotIn(b"NEXCLASH", self.record(root))
+
+    def cache_on(self, root: Path) -> dict:
+        """The loader's build cache, c:/nxc/_cache, as the loader leaves it: its index and a build's two files."""
+        cache = root / "nxc" / "_cache"
+        cache.mkdir()
+        files = {"INDEX.DAT": b"the index", "1A2B3C4D.NEX": b"a build" * 100, "1A2B3C4D.KEY": b"its key"}
+        for name, data in files.items():
+            (cache / name).write_bytes(data)
+        return files
+
+    def test_the_loaders_build_cache(self):
+        """c:/nxc/_cache is neither the record's nor the player's: the scans pass over it (never left alone, never a
+        game); UPDATE leaves it when nothing changed and deletes it when the loader or a patch file changed; REMOVE
+        deletes it with Y and with N. Each as setup_card.py does it."""
+        root = self.installed_a("cache")
+        files = self.cache_on(root)
+        machine, summary = self.update_both(root)
+        self.assertEqual(wrote(machine), [])
+        self.assertEqual({p.name: p.read_bytes() for p in (root / "nxc" / "_cache").iterdir()}, files)
+        self.assertIn("Left alone, not nxc's: %d" % summary["left alone"], flat(machine))
+        self.assertEqual(summary["left alone"], len(MINE))                  # (the player's, not the cache's)
+        self.loader_on(root, OLD_LOADER, recorded=OLD_LOADER)           # the loader changed: the cache goes
+        machine, _ = self.update_both(root)
+        self.assertIsNone(ih.Card(root).find("nxc/_cache"))
+        self.assertEqual(machine.result("Build cache"), "deleted")
+        self.cache_on(root)
+        put_release(root, PATCHES_B, known=known_lines(PATCHES_A))     # patch files changed: the cache goes
+        self.update_both(root)
+        self.assertIsNone(ih.Card(root).find("nxc/_cache"))
+        for answer in (False, True):
+            root = self.installed_a("cache-remove-%s" % answer)
+            self.cache_on(root)
+            machine = self.remove_both(root, answer)
+            self.assertIsNone(ih.Card(root).find("nxc/_cache"))
+            self.assertEqual(machine.result("Build cache"), "deleted")
+
+    def test_the_launchers_clips(self):
+        """c:/nxc/_games/SHOW.IDX and SHOW/L/NAME.PAK, the launcher's gameplay clips (a file a game), are nxc's own as
+        the loader is: INSTALL copies them with or without the patches, making their folders, and records them;
+        UPDATE copies only the changed ones and deletes one the release no longer has and its folder, left empty,
+        saying "Clips: updated" (and "up to date" the next time, writing nothing); REMOVE deletes them and their
+        folders whether the patches go or not, but a folder holding a file of the player's. Each as setup_card.py."""
+        clips_a = {"_games/SHOW.IDX": b"index a", "_games/SHOW/0/1234ABCD.PAK": b"game 3",
+                   "_games/SHOW/A/0000000A.PAK": b"game a", "_games/SHOW/D/0000000D.PAK": b"game d"}
+        clips_b = {"_games/SHOW.IDX": b"index b, longer", "_games/SHOW/0/1234ABCD.PAK": b"game 3",
+                   "_games/SHOW/A/0000000A.PAK": b"game a, changed", "_games/SHOW/G/0000000G.PAK": b"game g"}
+        for answer in ("y", "n"):
+            with self.subTest(answer=answer):
+                root = self.stock("i" + answer)
+                put_release(root, {**PATCHES_A, **clips_a})
+                other = self.copy(root, root.name + "-py")
+                self.run_nex(root, ["1", answer, "enter"])
+                setup_card.setup(str(other), source=str(root / REL), patches=answer == "y", say=lambda s: None)
+                self.assertEqual(card_tree(root), card_tree(other))
+                for path, data in clips_a.items():
+                    self.assertEqual((ih.Card(root).find("nxc/" + path)).read_bytes(), data)
+                    self.assertIn(make_release.list_line("nxc/" + path, data), self.record(root))
+        root = self.base / "iy"
+        put_release(root, {**PATCHES_B, **clips_b}, known=known_lines(PATCHES_A))
+        machine, _ = self.update_both(root)
+        self.assertIn("Clips: updated", flat(machine))
+        self.assertIsNone(ih.Card(root).find("nxc/_games/SHOW/D"))
+        self.assertEqual(ih.Card(root).find("nxc/_games/SHOW/G/0000000G.PAK").read_bytes(), b"game g")
+        copied = [c for c in wrote(machine) if c[0] == "0x9a+w" and c[1].upper().endswith((".PAK", ".IDX"))]
+        self.assertEqual(sorted(c[1].upper() for c in copied), ["0000000A.PAK", "0000000G.PAK", "SHOW.IDX"])
+        again = self.run_nex(root, ["2", "enter"])
+        self.assertEqual(wrote(again), [])
+        self.assertIn("Clips: up to date", flat(again))
+        self.assertIn("Left alone, not nxc's: 0", flat(again))
+        self.assertEqual([c for c in again.calls if c[0] == "0x9a" and str(c[1]).upper().endswith(".PAK")], [])
+        # (the record has them as the release does, at the card's sizes: not read, so the step takes no time)
+        mine = ih.Card(root).find("nxc/_games/SHOW/A") / "MINE.TXT"
+        mine.write_bytes(b"the player's")
+        machine = self.remove_both(root, False)
+        self.assertEqual(machine.result("Clips"), "deleted")
+        self.assertEqual([p.name for p in ih.Card(root).find("nxc/_games/SHOW").iterdir()], ["A"])
+        self.assertEqual([p.name for p in ih.Card(root).find("nxc/_games/SHOW/A").iterdir()], ["MINE.TXT"])
+        self.assertNotIn(b"SHOW", self.record(root))
+        root = self.base / "in"
+        self.remove_both(root, True)
+        self.assertIsNone(ih.Card(root).find("nxc/_games/SHOW.IDX"))
+        self.assertIsNone(ih.Card(root).find("nxc/_games/SHOW"))
+
     def test_a_file_of_the_players_where_a_new_patch_goes_is_left_alone(self):
         root = self.installed_a("a")
         rid = self.to_b(root)
@@ -377,7 +539,7 @@ class Jobs(unittest.TestCase):
             (root / REL / "RELEASE.TXT").unlink()
 
         def not_installed(root):
-            (root / "DOT" / "NEXCLASH").unlink()
+            (root / "DOT" / "NXCLOAD").unlink()
 
         cases = [
             ("no RELEASE.TXT", no_list, {}, "RELEASE.TXT is missing"),
@@ -419,21 +581,21 @@ class Jobs(unittest.TestCase):
         self.assertIn("Patch files deleted: 12", flat(machine))
         self.assertIn("Left alone, not nxc's: %d" % len(MINE), flat(machine))
         self.assertEqual(machine.result("NXC line"), "taken out")
-        self.assertEqual(machine.result("dot/NEXCLASH"), "deleted")
+        self.assertEqual(machine.result("dot/NXCLOAD"), "deleted")
         self.assertEqual(machine.result("browser.cfg backup"), "deleted")
 
     def test_remove_keeping_the_patches(self):
         root = self.installed_a("a")
         self.remove_both(root, False)
         self.assertEqual(ih.Card(root).find("nextzxos/browser.cfg").read_bytes(), CFG)
-        self.assertIsNone(ih.Card(root).find("dot/NEXCLASH"))
+        self.assertIsNone(ih.Card(root).find("dot/NXCLOAD"))
         self.assertIsNone(ih.Card(root).find("nextzxos/NXCHAND.BAS"))
         self.assertIsNone(ih.Card(root).find("nextzxos/browser.cfg.bak-pre-nxc"))
         for path, data in PATCHES_A.items():
             self.assertEqual((root / "nxc" / path).read_bytes(), data)
         self.check_mine(root)
         record = self.record(root)
-        self.assertNotIn(b"NEXCLASH", record)
+        self.assertNotIn(b"NXCLOAD", record)
         self.assertNotIn(b"NXCHAND", record)
         self.assertIn(b"nxc/Same (1985)(Y)/Same.nxc", record)
 
@@ -514,6 +676,147 @@ class Jobs(unittest.TestCase):
         for path, data in big.items():
             self.assertEqual((root / "nxc" / path).read_bytes(), data)
 
+    # ---- what an update over Wi-Fi left: c:/nxcupd and the temporary names
+
+    def check_dropped(self, root: Path, machine: ih.InstallMachine, plan: bool) -> None:
+        """c:/nxcupd as INSTALL and UPDATE leave it, every temporary name gone, and the order: PLAN.TXT deleted first,
+        before anything else changes, and DONE.TXT last of c:/nxcupd's, before the temporary names."""
+        self.assertEqual({p.name: p.read_bytes() for p in (root / "nxcupd").iterdir()}, STAGE_KEPT)
+        for path in TEMPS:
+            self.assertIsNone(ih.Card(root).find(path), path)
+        self.assertEqual(machine.result("Wi-Fi update"), "deleted")
+        dropped = len(STAGE_DROPPED) + plan
+        first = wrote(machine)[:dropped + len(TEMPS)]
+        self.assertEqual({c[0] for c in first}, {"0xad"})
+        names = [c[1] for c in first]
+        if plan:
+            self.assertEqual(names[0], "PLAN.TXT")
+        self.assertEqual(sorted(n.upper() for n in names[:dropped]),
+                         sorted(n.upper() for n in {**STAGE_DROPPED, **(STAGE_PLAN if plan else {})}))
+        self.assertEqual(names[dropped - 1], "DONE.TXT")
+        self.assertEqual(names[dropped:], [p.rsplit("/", 1)[1] for p in TEMPS])
+
+    def test_install_and_update_drop_an_update_over_wifi_not_finished(self):
+        """An offline update supersedes one over Wi-Fi not finished: INSTALL (Y or N) and UPDATE, as their first change,
+        delete its plan, then every .OBJ, .PRT and .STG, PLAN.NEW, FILES.TXT and KNOWN.TXT, and DONE.TXT last, keeping
+        STATE.TXT, U1.TXT and the rest; and the swaps' temporary names. With PLAN.TXT (an update cut short after its
+        commit) and without (one cut before it, or a clean-up cut short). Each as setup_card.py does it; run again,
+        nothing is written."""
+        for job, keys in (("install-y", ["1", "y", "enter"]), ("install-n", ["1", "n", "enter"]),
+                          ("update", ["2", "enter"])):
+            for plan in (True, False):
+                with self.subTest(job=job, plan=plan):
+                    root = self.installed_a("%s-%d" % (job, plan))
+                    self.to_b(root)
+                    put_stage(root, plan=plan)
+                    other = self.copy(root, root.name + "-py")
+                    machine = self.run_nex(root, keys)
+                    if job == "update":
+                        setup_card.update(str(other), str(root / REL), say=lambda s: None)
+                    else:
+                        setup_card.setup(str(other), source=str(root / REL), patches=job == "install-y",
+                                         say=lambda s: None)
+                    self.assertEqual(card_tree(root), card_tree(other))
+                    self.check_dropped(root, machine, plan)
+                    again = self.run_nex(root, keys)
+                    self.assertEqual(wrote(again), [])
+                    self.assertIsNone(again.result("Wi-Fi update"))
+
+    def test_the_temporary_names_alone(self):
+        """No c:/nxcupd, and each temporary name on its own: UPDATE deletes it, as setup_card.py does. The launcher's
+        window (c:/dot/NXC renamed NXC.OLD, NXC.NEW not yet NXC): UPDATE puts the launcher back from the zip and
+        deletes both."""
+        base = self.installed_a("temps")
+        for path, data in TEMPS.items():
+            with self.subTest(path=path):
+                root = self.copy(base, "temp-" + path.replace("/", "-"))
+                folder = ih.Card(root).find(path.rsplit("/", 1)[0])
+                (folder / path.rsplit("/", 1)[1]).write_bytes(data)
+                machine, _ = self.update_both(root)
+                self.assertIsNone(ih.Card(root).find(path))
+                self.assertFalse((root / "nxcupd").exists())
+                self.assertEqual(machine.result("Wi-Fi update"), "deleted")
+                self.assertEqual(wrote(machine), [("0xad", path.rsplit("/", 1)[1])])
+        root = self.copy(base, "window")
+        launcher = ih.Card(root).find("dot/NXC")
+        launcher.rename(launcher.with_name("NXC.OLD"))
+        (launcher.parent / "NXC.NEW").write_bytes(b"the new launcher")
+        machine, _ = self.update_both(root)
+        self.assertEqual(ih.Card(root).find("dot/NXC").read_bytes(), (SDCARD / "dot" / "NXC").read_bytes())
+        self.assertIsNone(ih.Card(root).find("dot/NXC.OLD"))
+        self.assertIsNone(ih.Card(root).find("dot/NXC.NEW"))
+        self.assertEqual(machine.result("dot/NXC"), "copied")
+
+    def test_read_only_leftovers_are_deleted_too(self):
+        root = self.installed_a("ro")
+        self.to_b(root)
+        put_stage(root)
+        other = self.copy(root, "ro-py")
+        attrs = {"nxcupd/PLAN.TXT": ih.RO | ih.ARCHIVE, "nxcupd/DONE.TXT": ih.RO | ih.HIDDEN | ih.SYSTEM,
+                 "nxcupd/1A2B3C4D.OBJ": ih.RO, "dot/NXC.OLD": ih.RO | ih.ARCHIVE}
+        self.run_nex(root, ["2", "enter"], attrs=attrs)
+        setup_card.update(str(other), str(root / REL), say=lambda s: None)
+        self.assertEqual(card_tree(root), card_tree(other))
+        self.assertEqual({p.name for p in (root / "nxcupd").iterdir()}, set(STAGE_KEPT))
+
+    def test_a_leftover_that_cannot_be_deleted_stops_the_job(self):
+        """A file of c:/nxcupd that cannot be found again by its name, or deleted: the job stops there with the error,
+        and never looks for it again and again."""
+        for function, code in ((0xAC, 5), (0xAD, 8)):
+            with self.subTest(function=hex(function)):
+                root = self.installed_a("stuck-%x" % function)
+                put_stage(root, plan=False, temps=False)
+                machine = self.run_nex(root, ["2", "enter"], fail=lambda f, name, function=function, code=code:
+                                       code if (f, name) == (function, "1A2B3C4D.OBJ") else None)
+                self.assertEqual(machine.result("Wi-Fi update"), "FAILED")
+                self.assertIn("That step failed", flat(machine))
+                self.assertTrue((root / "nxcupd" / "1A2B3C4D.OBJ").exists())
+
+    def test_remove_refuses_while_an_update_is_cut_short(self):
+        """c:/nxcupd/PLAN.TXT: an update committed and not finished, which the launcher finishes the next time it opens.
+        REMOVE says to open NXC Games once, and changes nothing, with Y or N; setup_card.py --remove refuses too."""
+        for delete in (True, False):
+            with self.subTest(delete=delete):
+                root = self.installed_a("plan-%d" % delete)
+                put_stage(root)
+                before = ih.Card(root).tree()
+                machine = self.run_nex(root, ["3", "y" if delete else "n", "enter"])
+                self.assertIn("Stopped. Nothing was changed.", machine.text())
+                self.assertIn("An update over Wi-Fi was cut short. Open NXC Games once to finish it", flat(machine))
+                self.assertEqual(machine.result("Wi-Fi update"), "cut short")
+                self.assertEqual(ih.Card(root).tree(), before)
+                self.assertEqual(wrote(machine), [])
+                with self.assertRaisesRegex(setup_card.Refused, "cut short"):
+                    setup_card.remove(str(root), str(root / REL), delete_patches=delete, say=lambda s: None)
+                self.assertEqual(ih.Card(root).tree(), before)
+
+    def test_remove_deletes_all_of_nxcupd(self):
+        """Without PLAN.TXT, REMOVE deletes every file in c:/nxcupd, then the folder, and the temporary names, whether
+        the patches go or not, as setup_card.py does; with them, the card is a stock one with the player's files. A
+        folder in c:/nxcupd (none of the update's) keeps it, with what is in it."""
+        for delete in (True, False):
+            with self.subTest(delete=delete):
+                root = self.installed_a("upd-%d" % delete)
+                put_stage(root, plan=False)
+                machine = self.remove_both(root, delete)
+                self.assertIsNone(ih.Card(root).find("nxcupd"))
+                for path in TEMPS:
+                    self.assertIsNone(ih.Card(root).find(path), path)
+                self.assertEqual(machine.result("Wi-Fi update"), "deleted")
+                if delete:
+                    self.assertEqual(card_tree(root), self.stock_tree())
+        root = self.installed_a("upd-empty")
+        (root / "nxcupd").mkdir()
+        machine = self.remove_both(root, True)
+        self.assertIsNone(ih.Card(root).find("nxcupd"))
+        self.assertEqual(machine.result("Wi-Fi update"), "deleted")
+        root = self.installed_a("upd-folder")
+        put_stage(root, plan=False, temps=False)
+        (root / "nxcupd" / "Mine").mkdir()
+        (root / "nxcupd" / "Mine" / "a.txt").write_bytes(b"the player's")
+        self.remove_both(root, True)
+        self.assertEqual(sorted(p.name for p in (root / "nxcupd").rglob("*")), ["Mine", "a.txt"])
+
     # ---- INSTALL's record, and the menu
 
     def test_install_keeps_a_record_as_setup_card_does(self):
@@ -525,6 +828,20 @@ class Jobs(unittest.TestCase):
         lines = (root / REL / "RELEASE.TXT").read_bytes().split(b"\r\n", 1)
         self.assertEqual(self.record(root), lines[0].replace(b"release", b"installed") + b"\r\n" + lines[1])
         self.assertEqual(machine.result("Record"), "made")
+
+    def test_install_keeps_the_records_lines_the_release_has_not(self):
+        """INSTALL of release B over a card at A, with Y or N: the record keeps A's lines for the paths B has not, as
+        setup_card.py keeps them, so that UPDATE later knows those files as nxc's."""
+        for answer in ("y", "n"):
+            with self.subTest(answer=answer):
+                root = self.installed_a("keep-" + answer)
+                self.to_b(root)
+                other = self.copy(root, root.name + "-py")
+                self.run_nex(root, ["1", answer, "enter"])
+                setup_card.setup(str(other), source=str(root / REL), patches=answer == "y", say=lambda s: None)
+                self.assertEqual(card_tree(root), card_tree(other))
+                self.assertIn(make_release.list_line("nxc/Old Game (1984)(X)/Old Game.nxc",
+                                                     PATCHES_A["Old Game (1984)(X)/Old Game.nxc"]), self.record(root))
 
     def test_install_twice_writes_nothing_and_reads_no_patch(self):
         root = self.stock("a")

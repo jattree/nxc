@@ -24,3 +24,6 @@ tests/vectors/__pycache__/
 !sdcard/**
 # The card setup on the Next, as the release carries it (checked against firmware/install.asm by tests/test_install_nex.py).
 !firmware/INSTALL.NEX
+# Release signing keys never go in this repo (tools/nxc_sign.py keeps the private key in ~/.config/nxc).
+*.key
+release-signing*

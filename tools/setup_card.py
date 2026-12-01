@@ -14,7 +14,7 @@ older release that holds them); without it, the first form takes them from this 
 --update and --remove from a release built from this repository. Setting up (the first form):
 
 1. checks it is a NextZXOS card: NEXTZXOS/BROWSER.CFG and MACHINES/NEXT/ENNEXTZX.ROM are there;
-2. copies the loader, DOT/NEXCLASH, and its hand-off, NEXTZXOS/NXCHAND.BAS, overwriting those two files and nothing
+2. copies the loader, DOT/NXCLOAD (its name until 26.12.03, DOT/NEXCLASH, deleted), and its hand-off, NEXTZXOS/NXCHAND.BAS, overwriting those two files and nothing
    else, and NXC/README.txt if the card has none;
 3. keeps a copy of BROWSER.CFG as BROWSER.CFG.bak-pre-nxc, the first time only;
 4. adds the NXC line to BROWSER.CFG just before the first Z80,SNA line, or replaces the NXC line already there;
@@ -29,10 +29,16 @@ was), and with --delete-patches the patch files nxc put there too. Neither ever 
 card: a file is nxc's if NXC/INSTALLED.TXT lists it with its size, or if its name, size and CRC are those of a file
 this release or an earlier one published (RELEASE.TXT, KNOWN.TXT).
 
+What an update over Wi-Fi left (NXCUPD/, spec/UPDATE-PROTOCOL.md, "INSTALL.NEX and c:/nxcupd"): setting up and
+--update, as their first change, delete its unfinished update (PLAN.TXT first, then every .OBJ, .PRT and .STG, PLAN.NEW,
+FILES.TXT and KNOWN.TXT, and DONE.TXT last), keeping STATE.TXT, U1.TXT and the rest; --remove deletes all of NXCUPD/,
+and refuses, changing nothing, while PLAN.TXT is there. Each deletes the update's temporary names where it finds them
+(DOT/NXC.NEW, NXC.OLD, ...).
+
 --dry-run says what it would do and changes nothing. Names on the card are matched without regard to case, as FAT
 does. The same steps by hand are in README.md, "One-time card setup".
 """
-import argparse, os, shutil, sys, tempfile, zlib
+import argparse, os, shutil, string, sys, tempfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SDCARD = os.path.join(os.path.dirname(HERE), 'sdcard')
@@ -42,10 +48,18 @@ import make_release  # noqa: E402
 # The browser.cfg line, as firmware/README.md's "Card setup" gives it: each 0x7F byte is replaced by the Browser
 # with c:/nextzxos/. CRLF ends it, as it ends every line of the card's own file.
 NXC_LINE = (b'NXC:clear 65367:load "\x7fsnapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "\x7fnxchand.bas":'
-            b'.nexclash "|":cd "c:/tmp":goto 0')
+            b'.nxcload "|":cd "c:/tmp":goto 0')
 BACKUP_SUFFIX = '.bak-pre-nxc'
-COPIED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'))
-LOADER = ('dot/NEXCLASH', 'nextzxos/NXCHAND.BAS', 'dot/NXC')     # the loader, its hand-off and the launcher
+COPIED = (('dot', 'NXCLOAD'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'))
+LOADER = ('dot/NXCLOAD', 'nextzxos/NXCHAND.BAS', 'dot/NXC')      # the loader, its hand-off and the launcher
+OLD_LOADER = 'dot/NEXCLASH'                  # the loader's name until 26.12.03: deleted, and out of the record
+CACHE = '_cache'                            # c:/nxc/_cache, the loader's build cache: derived, nobody's files
+CLIPS = 'nxc/_games/show'                   # the launcher's gameplay clips: SHOW.IDX and SHOW/L/NAME.PAK in c:/nxc/_games,
+                                            # nxc's own as the loader is, put on by INSTALL and UPDATE, off by REMOVE
+
+
+def is_clip(path):
+    return path.lower().startswith(CLIPS)
 README = 'nxc/README.txt'
 RECORD = 'INSTALLED.TXT'                    # in c:/nxc
 NEWS = 'NEWS.TXT'                           # in c:/nxc: the games the last job added or changed, for the launcher
@@ -54,10 +68,23 @@ LAUNCH = 'LAUNCH.DAT'                       # in c:/nxc: the launcher's cache of
 # when a game is chosen, writing c:/tmp/nxcgame.bas (its folder in d$, its name in p$), and the rest is browser.cfg's
 # NXC line with them.
 MENU_ITEM = (b'NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:'
-             b'merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nexclash p$:cd "c:/tmp":goto 0')
+             b'merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:cd "c:/tmp":goto 0')
 MENU_ITEMS_MAX = 10                         # NextZXOS takes 1 to 10 items in a menu
 MENU_MAX = 8192                             # INSTALL.NEX reads enMenus.cfg into one 8K page: a bigger one is left alone
 ROOM = 128 * 1024                           # free space every job wants beyond what it writes
+# c:/nxcupd, the Wi-Fi update's own folder (spec/UPDATE-PROTOCOL.md): its plan, what marks the plan's steps done, and
+# what else of an update INSTALL and UPDATE delete (with every .OBJ, .PRT and .STG); STATE.TXT, U1.TXT and the rest stay
+STAGE, STAGE_PLAN, STAGE_DONE = 'nxcupd', 'PLAN.TXT', 'DONE.TXT'
+STAGE_NAMES = ('PLAN.NEW', 'FILES.TXT', 'KNOWN.TXT')
+STAGE_KINDS = ('.OBJ', '.PRT', '.STG')
+# the files the update swaps in whole, each beside its temporary names: its extension made NEW and OLD
+SWAPPED = ('dot/NXC', 'dot/NXCLOAD', 'nextzxos/NXCHAND.BAS', 'nxc/INSTALLED.TXT', 'nxc/NEWS.TXT')
+
+
+def temp_names():
+    """The update's temporary names, as tools/nxc_update_ref.py's temp_name makes them: dot/NXC.NEW, dot/NXC.OLD,
+    dot/NXCLOAD.NEW, ... nxc/NEWS.OLD."""
+    return [p.split('.')[0] + '.' + ext for p in SWAPPED for ext in ('NEW', 'OLD')]
 
 
 class Refused(Exception):
@@ -282,8 +309,12 @@ class Release:
         return make_release.release_file(self.folder, path)
 
     def patches(self):
-        """The list's entries for patch folders, nxc/FOLDER/NAME, in its order."""
-        return [e for e in self.entries if e[0].count('/') == 2 and e[0].lower().startswith('nxc/')]
+        """The list's entries for patch folders, nxc/FOLDER/NAME, in its order: the clips' files are not patches."""
+        return [e for e in self.entries if e[0].count('/') == 2 and e[0].lower().startswith('nxc/') and not is_clip(e[0])]
+
+    def clips(self):
+        """The list's entries for the launcher's clips, in its order."""
+        return [e for e in self.entries if is_clip(e[0])]
 
     def candidates(self, path, size):
         """The CRCs a file of this path and size has if this release or an earlier one published it."""
@@ -320,19 +351,22 @@ class CardFile:
 
 
 def scan(root, release, record):
-    """Every file in c:/nxc and in each folder in it, but the record, each marked as nxc's (with its CRC) or not.
-    Returns (files, {folder: count of entries}) with folders by their card names."""
+    """Every file in c:/nxc and in each folder in it, but the record and the clips (which the jobs see to as the
+    loader's), each marked as nxc's (with its CRC) or not. Returns (files, {folder: count of entries}) with folders by
+    their card names."""
     top = find(root, 'nxc')
     files, entries = [], {}
     if top is None or not os.path.isdir(top):
         return files, entries
     for name in sorted(os.listdir(top)):
         host = os.path.join(top, name)
+        if os.path.isdir(host) and name.lower() == CACHE:
+            continue                            # (the loader's build cache: the jobs see to it)
         if os.path.isdir(host):
             inside = sorted(os.listdir(host))
             entries[name] = len(inside)
             for n in inside:
-                if os.path.isfile(os.path.join(host, n)):
+                if os.path.isfile(os.path.join(host, n)) and not is_clip('nxc/%s/%s' % (name, n)):
                     files.append(CardFile(name, n, os.path.join(host, n), os.path.getsize(os.path.join(host, n))))
         elif name.lower() not in (RECORD.lower(), NEWS.lower(), LAUNCH.lower()):
             files.append(CardFile(None, name, host, os.path.getsize(host)))
@@ -391,11 +425,113 @@ class Job:
                 self.do('make %s' % os.path.join(self.root, folder), lambda f=folder: os.makedirs(os.path.join(self.root, f)))
 
     def copy_loader(self):
+        """The loader, its hand-off and the launcher, each copied unless the card's is the same; the loader under its
+        old name deleted. Returns the paths written."""
+        written = []
         for folder, name in COPIED:
             data = self.release.read('%s/%s' % (folder, name)); dst = place(self.root, folder, name)
             if os.path.isfile(dst) and read(dst) == data:
                 self.say('%s is up to date' % dst); continue
             self.do('copy %s/%s to %s' % (folder, name, dst), lambda b=data, d=dst: write_file(d, b))
+            written.append('%s/%s' % (folder, name))
+        old = find(self.root, *OLD_LOADER.split('/'))
+        if old is not None and os.path.isfile(old):
+            self.do('delete %s, the loader\'s old name' % old, lambda: os.remove(old))
+        return written
+
+    def copy_clips(self, record=None):
+        """The release's clip files, each copied unless the card's is already the same, whoever put it there (they
+        are nxc's, as the loader is), their folders made if need be. One the record lists at the release's CRC and
+        size, at that size on the card, is taken to be the same unread, as a patch file is. Returns how many were
+        written."""
+        n = 0
+        for p, c, size in self.release.clips():
+            dst = place(self.root, *p.split('/'))
+            rec = (record or {}).get(p.lower())
+            if os.path.isfile(dst) and os.path.getsize(dst) == size and (rec and rec[1] == c and rec[2] == size or
+                                                                          crc_of(dst) == c):
+                continue
+            data = self.release.read(p)
+
+            def put(d=dst, b=data):
+                os.makedirs(os.path.dirname(d), exist_ok=True)
+                write_file(d, b)
+            self.do('copy %s to %s' % (p, dst), put)
+            n += 1
+        self.say('Clips: %s' % ('updated' if n else 'up to date'))
+        return n
+
+    def drop_clips(self, record, keep=None):
+        """The clip files the record or the release names, but those in keep (paths in lower case: UPDATE's), deleted;
+        then the folders c:/nxc/_games/SHOW/0 and A to Z, and SHOW, each deleted if it is left empty (in UPDATE only
+        if a clip file went)."""
+        paths = {p.lower(): p for p, _, _ in self.release.clips()}
+        paths.update({k: e[0] for k, e in (record or {}).items() if is_clip(e[0])})
+        gone = set()
+        for key, p in paths.items():
+            host = find(self.root, *p.split('/'))
+            if key not in (keep or ()) and host is not None and os.path.isfile(host):
+                self.do('delete %s' % host, lambda h=host: os.remove(h))
+                gone.add(host)
+        if keep is not None and not gone:
+            return
+        show = find(self.root, 'nxc', '_games', 'SHOW')
+        if show is None or not os.path.isdir(show):
+            return
+        left = []
+        for n in sorted(os.listdir(show)):
+            h = os.path.join(show, n)
+            if len(n) == 1 and (n == '0' or n.upper() in string.ascii_uppercase) and os.path.isdir(h) and \
+                    not [x for x in os.listdir(h) if os.path.join(h, x) not in gone]:
+                self.do('delete the empty folder %s' % h, lambda h=h: os.rmdir(h))
+            else:
+                left.append(n)
+        if not left:
+            self.do('delete the empty folder %s' % show, lambda: os.rmdir(show))
+
+    def drop_cache(self):
+        """c:/nxc/_cache, the loader's build cache: each file in it deleted, then the folder if that leaves it empty.
+        Returns how many files."""
+        top = find(self.root, 'nxc', CACHE)
+        if top is None or not os.path.isdir(top):
+            return 0
+        names = sorted(os.listdir(top))
+        files = [n for n in names if os.path.isfile(os.path.join(top, n))]
+        for n in files:
+            self.do('delete %s' % os.path.join(top, n), lambda h=os.path.join(top, n): os.remove(h))
+        if len(files) == len(names):
+            self.do('delete the folder %s' % top, lambda: os.rmdir(top))
+        return len(files)
+
+    def plan_cut_short(self):
+        """Is c:/nxcupd/PLAN.TXT there: an update over Wi-Fi committed and not yet finished?"""
+        path = find(self.root, STAGE, STAGE_PLAN)
+        return path is not None and os.path.isfile(path)
+
+    def drop_update(self, everything=False):
+        """What an update over Wi-Fi left. INSTALL's and UPDATE's (as their first change, so that an update cut short
+        is never taken forward over theirs): c:/nxcupd's PLAN.TXT first, then every .OBJ, .PRT and .STG, PLAN.NEW,
+        FILES.TXT and KNOWN.TXT, and DONE.TXT last, so that a cut leaves DONE.TXT for the launcher to clean up again, as
+        its own clean-up does; STATE.TXT, U1.TXT and the rest stay. REMOVE's (everything): every file in c:/nxcupd,
+        then the folder if that leaves it empty. Then the temporary names, wherever one is a file."""
+        top = find(self.root, STAGE)
+        if top is not None and os.path.isdir(top):
+            names = sorted(os.listdir(top))
+            files = [n for n in names if os.path.isfile(os.path.join(top, n))]
+            if not everything:
+                key = lambda n: n.upper()
+                files = ([n for n in files if key(n) == STAGE_PLAN] +
+                         [n for n in files if key(n).endswith(STAGE_KINDS) or key(n) in STAGE_NAMES] +
+                         [n for n in files if key(n) == STAGE_DONE])
+            for n in files:
+                host = os.path.join(top, n)
+                self.do('delete %s, of the Wi-Fi update' % host, lambda h=host: os.remove(h))
+            if everything and len(files) == len(names):
+                self.do('delete the folder %s' % top, lambda: os.rmdir(top))
+        for p in temp_names():
+            host = find(self.root, *p.split('/'))
+            if host is not None and os.path.isfile(host):
+                self.do('delete %s, left by an update cut short' % host, lambda h=host: os.remove(h))
 
     def put_line(self, cfg_path, cfg, new):
         backup = cfg_path + BACKUP_SUFFIX
@@ -481,6 +617,7 @@ def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
     job.check_folders()
     job.check_room(0)
     record = load_record(root)
+    job.drop_update()
     job.make_folders()
     job.copy_loader()
     readme = place(root, 'nxc', 'README.txt')
@@ -494,10 +631,11 @@ def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
     job.put_menu_item()
     if patches and rel.patches():
         copy_patches(job, record)
+    job.copy_clips(record)
     entries = []
     for p, c, n in rel.entries:
         key = p.lower()
-        if p in LOADER:
+        if p in LOADER or is_clip(p):
             entries.append((p, c, n))
         elif key == README.lower():
             card = find(root, 'nxc', 'README.txt')
@@ -514,7 +652,7 @@ def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
             entries.append((p, c, n))
         elif record and key in record:
             entries.append((p, record[key][1], record[key][2]))
-    entries += [e for k, e in (record or {}).items() if k not in rel.by_path]
+    entries += [e for k, e in (record or {}).items() if k not in rel.by_path and k != OLD_LOADER.lower()]
     job.write_record(entries)
     return job.done
 
@@ -552,7 +690,7 @@ def update(root, source=None, dry_run=False, say=print):
         cfg = read(cfg_path)
         new = with_nxc_line(cfg)
         job.check_folders()
-        if find(root, 'dot', 'NEXCLASH') is None:
+        if find(root, 'dot', 'NXCLOAD') is None and find(root, *OLD_LOADER.split('/')) is None:
             raise Refused('nxc is not on this card yet: set it up first (without --update)')
         record = load_record(root)
         files, entries = scan(root, rel, record)
@@ -560,7 +698,7 @@ def update(root, source=None, dry_run=False, say=print):
         writes, deletes, keep = [], [], []            # writes: (entry, where, a new file)
         wanted = {p.lower() for p, _, _ in rel.entries}
         for p, c, n in rel.entries:
-            if p in LOADER:
+            if p in LOADER or is_clip(p):
                 continue
             f = card.get(p.lower())
             if f is None:
@@ -575,8 +713,9 @@ def update(root, source=None, dry_run=False, say=print):
             if f.ours and f.path.lower() not in wanted:
                 deletes.append(f)
         job.check_room(sum(e[2] for e, _, _ in writes))
+        job.drop_update()
         job.make_folders()
-        job.copy_loader()
+        loaders = job.copy_loader()
         job.put_line(cfg_path, cfg, new)
         job.put_menu_item()
         left = {}                                     # entries left in each folder something was deleted from
@@ -593,7 +732,12 @@ def update(root, source=None, dry_run=False, say=print):
                 host = find(root, 'nxc', folder)
                 job.do('delete the empty folder %s' % host, lambda h=host: os.rmdir(h))
         written = {e[0].lower() for e, _, _ in writes}
-        job.write_record([e for e in rel.entries if e[0] in LOADER or e[0].lower() in written
+        job.drop_clips(record, keep={e[0].lower() for e in rel.clips()})   # the clips: those gone, then the rest
+        job.copy_clips(record)
+        patch_set = set(rel.patches())
+        if [p for p in loaders if p != 'dot/NXC'] or deletes or [e for e, _, _ in writes if e in patch_set]:
+            job.drop_cache()                           # the loader or a patch changed: its build cache is stale
+        job.write_record([e for e in rel.entries if e[0] in LOADER or is_clip(e[0]) or e[0].lower() in written
                           or e[0].lower() in keep])
         kinds = {}
         summary = games(files, deletes, [e[0] for e, _, _ in writes], kinds)
@@ -649,11 +793,17 @@ def remove(root, source=None, delete_patches=False, dry_run=False, say=print):
         cfg = read(cfg_path)
         new = without_nxc_lines(cfg)
         record = load_record(root)
+        if job.plan_cut_short():
+            raise Refused('an update over Wi-Fi was cut short (%s): open NXC Games once to finish it, then take nxc '
+                          'off' % find(root, STAGE, STAGE_PLAN))
+        job.drop_update(everything=True)               # c:/nxcupd and the temporary names, as the launcher goes
+        job.drop_clips(record)                         # the clips, as the loader: whether the patches go or not
+        job.drop_cache()                               # the loader's build cache, the same
         files, entries = scan(root, job.release, record) if delete_patches else ([], {})
         if new != cfg:
             job.do('take the NXC line out of %s' % cfg_path, lambda: write_atomic(cfg_path, new))
         job.take_menu_item()
-        for folder, name in COPIED:
+        for folder, name in COPIED + (tuple(OLD_LOADER.split('/')),):
             path = find(root, folder, name)
             if path is not None and os.path.isfile(path):
                 job.do('delete %s' % path, lambda p=path: os.remove(p))
@@ -690,7 +840,7 @@ def remove(root, source=None, delete_patches=False, dry_run=False, say=print):
                 if rest == []:
                     job.do('delete the empty folder %s' % top, lambda: os.rmdir(top))
         elif record is not None:
-            kept = [e for k, e in record.items() if e[0] not in LOADER]
+            kept = [e for k, e in record.items() if e[0] not in LOADER and k != OLD_LOADER.lower() and not is_clip(e[0])]
             path = find(root, 'nxc', RECORD)
             head = make_release.read_list(path)[0]
             want = (head + '\r\n').encode('ascii', 'replace') + b''.join(line(*e) for e in kept)
