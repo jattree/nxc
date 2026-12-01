@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Super Tank Simulator
   Publisher   Code Masters, 1989
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -49,6 +49,7 @@
               colours (the owner's painted sheet) and Military scenery (the
               approved recolour of the scenery, the panel and the score
               strip).
+              1.2: Tape-free play with the clash fix off.
 
 -- MENU ----------------------------------------------------------------------
   Toggle  Infinite lives
@@ -81,7 +82,10 @@
               frames reproduced in all 49,152 pixels. Pace within 0.4% of the
               original, flicker and a 15-minute soak clean in OverSpec. 1.0
               checked by the owner in OverSpec, 2026-11-30: good. 1.1 played
-              by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good.
+              by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good. 1.2
+              retains the tested 1.1 fixed builds. The locked 128K plain start
+              reached tank gameplay in OverSpec. No 1.2 physical hardware
+              test.
 
   Replay      super_tank_simulator-bot.rzx and super_tank_simulator-
               hiscore.rzx: every hook event IDENTICAL for the default build
@@ -95,8 +99,9 @@
   Emulator    OverSpec (1.1: pace, flicker, soak, captures from this menu);
               1.0 also JNext.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1 played
-              by the owner, good
+  Hardware    1.1: ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1
+              played by the owner, good. 1.2 has not been tested on a physical
+              Next.
 
   Nothing here claims a result on real hardware unless the line above says so.
 
