@@ -4,15 +4,17 @@ TEST key (never the release key), laid out as the updates site and served on thi
 launcher, NXCT, that trusts only that test key and asks this computer in place of updates.fogjaw.com
 (c:/nxcupd/SITE.TXT, read by test builds only).
 
-    python3 tools/upd_test_site.py OUT_DIR [--port 8080] [--no-serve]
+    python3 tools/upd_test_site.py OUT_DIR [--port 8080] [--no-serve] [--change N] [--serve-only]
 
 OUT_DIR gets: NXCT (copy it to c:/dot/NXCT on the Next and run `.nxct check`, or `.nxct` for the list), SITE.TXT (copy
 it to c:/nxcupd/SITE.TXT: this computer's address and port), site/ (what is served), release/ (the release built).
-Then it serves site/ until Ctrl+C, with byte ranges, as GitHub Pages does.
+Then it serves site/ until Ctrl+C, with byte ranges, as GitHub Pages does. With --change N, for a test of U: the card is
+first brought to release A by INSTALL.NEX's UPDATE from OUT_DIR/release/nxc-install.zip, and the site offers release B,
+the same but for N .nfo files with a line added (a few K to fetch, a small plan, nothing a game needs).
 
 The test key is fixed and public (TEST_SEED below), so a test build can be checked again later; a release build holds
 only keys/release-public.txt, and nothing signed with this key is accepted by it."""
-import argparse, hashlib, os, shutil, socket, subprocess, sys, tempfile
+import argparse, datetime, hashlib, os, shutil, socket, subprocess, sys, tempfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -52,7 +54,33 @@ def test_build(pub_file, out, defines=('UPD_TEST',), commit='HEAD'):
         subprocess.run(cmd + [os.path.join(fw, 'nxc.asm')], check=True, capture_output=True, cwd=fw)
 
 
-def build(out, port, address=None):
+def derive(a_folder, b_folder, n):
+    """Release B from release A's folder: n of its .nfo files changed (a line added), RELEASE.TXT given their CRCs and
+    sizes and a later id (A's date a day on, a short hash of the change). B's id."""
+    shutil.copytree(a_folder, b_folder)
+    head, entries = make_release.read_list(os.path.join(b_folder, make_release.LIST))
+    date, short = head[len('NXC release '):].split()
+    nfos = [p for p, _, _ in entries if p.lower().endswith('.nfo')][:n]
+    changed = {}
+    for p in nfos:
+        host = os.path.join(b_folder, *p.split('/'))
+        with open(host, 'rb') as g:
+            data = g.read() + b'updated_by=a test of the update over Wi-Fi\r\n'
+        with open(host, 'wb') as g:
+            g.write(data)
+        changed[p] = (zlib.crc32(data), len(data))
+    day = (datetime.date.fromisoformat(date) + datetime.timedelta(days=1)).isoformat()
+    rid = '%s %s' % (day, hashlib.sha1(('%s %d' % (short, n)).encode()).hexdigest()[:7])
+    lines = ['NXC release %s' % rid]
+    for p, c, size in entries:
+        c, size = changed.get(p, (c, size))
+        lines.append('%08x %d %s' % (c, size, p))
+    with open(os.path.join(b_folder, make_release.LIST), 'wb') as g:
+        g.write(('\r\n'.join(lines) + '\r\n').encode('ascii'))
+    return rid, nfos
+
+
+def build(out, port, address=None, change=0):
     os.makedirs(out, exist_ok=True)
     out = os.path.abspath(out)
     rel = os.path.join(out, 'release')
@@ -62,12 +90,18 @@ def build(out, port, address=None):
         subprocess.run(['git', '-C', ROOT, 'worktree', 'add', '--detach', tree, 'HEAD'], check=True,
                        capture_output=True)
         try:
-            subprocess.run([sys.executable, os.path.join(tree, 'tools', 'make_release.py'), rel, '--no-zip'],
-                           check=True, capture_output=True)
+            subprocess.run([sys.executable, os.path.join(tree, 'tools', 'make_release.py'), rel],
+                           check=True, capture_output=True)       # (its zip: INSTALL.NEX's UPDATE to release A)
         finally:
             subprocess.run(['git', '-C', ROOT, 'worktree', 'remove', '--force', tree], capture_output=True)
     folder = os.path.join(rel, make_release.NAME)
     rid = make_release.read_list(os.path.join(folder, make_release.LIST))[0][len('NXC release '):]
+    if change:                                              # the site offers B; A's folder, to install from, stays
+        b_folder = os.path.join(out, 'release-b', make_release.NAME)
+        shutil.rmtree(os.path.dirname(b_folder), ignore_errors=True)
+        rid, nfos = derive(folder, b_folder, change)
+        folder = b_folder
+        print('release B %s: %s changed' % (rid, ', '.join(nfos)))
     pub = os.path.join(out, 'test-public.txt')
     with open(pub, 'w') as g:
         g.write(nxc_sign.public_key(TEST_SEED).hex() + '\n')
@@ -91,9 +125,15 @@ def main(argv=None):
     ap.add_argument('--port', type=int, default=8080)
     ap.add_argument('--address', help='this computer\'s address on the Next\'s network (default: found)')
     ap.add_argument('--no-serve', action='store_true')
+    ap.add_argument('--change', type=int, default=0, metavar='N',
+                    help='offer release B: this release (A, in OUT_DIR/release, with its zip) with N .nfo files changed')
+    ap.add_argument('--serve-only', action='store_true', help='serve OUT_DIR/site as it is, building nothing')
     a = ap.parse_args(argv)
-    rid, address = build(a.out, a.port, a.address)
-    print('release %s, signed with the TEST key; the test launcher: %s' % (rid, os.path.join(a.out, 'NXCT')))
+    if a.serve_only:
+        address = a.address or lan_address()
+    else:
+        rid, address = build(a.out, a.port, a.address, a.change)
+        print('release %s, signed with the TEST key; the test launcher: %s' % (rid, os.path.join(a.out, 'NXCT')))
     print('c:/nxcupd/SITE.TXT on the Next: %s %d' % (address, a.port))
     if a.no_serve:
         return 0
