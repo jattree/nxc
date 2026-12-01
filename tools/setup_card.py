@@ -442,17 +442,20 @@ class Job:
         self.say('Clips: %s' % ('updated' if n else 'up to date'))
         return n
 
-    def drop_clips(self, record, keep=()):
-        """The clip files the record or the release names, but those in keep (paths in lower case), deleted; then the
-        folders c:/nxc/_games/SHOW/0 and A to Z, and SHOW, each deleted if it is left empty."""
+    def drop_clips(self, record, keep=None):
+        """The clip files the record or the release names, but those in keep (paths in lower case: UPDATE's), deleted;
+        then the folders c:/nxc/_games/SHOW/0 and A to Z, and SHOW, each deleted if it is left empty (in UPDATE only
+        if a clip file went)."""
         paths = {p.lower(): p for p, _, _ in self.release.clips()}
         paths.update({k: e[0] for k, e in (record or {}).items() if is_clip(e[0])})
         gone = set()
         for key, p in paths.items():
             host = find(self.root, *p.split('/'))
-            if key not in keep and host is not None and os.path.isfile(host):
+            if key not in (keep or ()) and host is not None and os.path.isfile(host):
                 self.do('delete %s' % host, lambda h=host: os.remove(h))
                 gone.add(host)
+        if keep is not None and not gone:
+            return
         show = find(self.root, 'nxc', '_games', 'SHOW')
         if show is None or not os.path.isdir(show):
             return

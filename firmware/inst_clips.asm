@@ -157,7 +157,13 @@ drop_clips:
 .release:
         ld      a,(dc_all)
         or      a
-        jr      z,drop_clip_folders
+        jr      nz,.all
+        ld      hl,(clips_gone)             ; UPDATE: the folders only if a clip file went (each try costs a call)
+        ld      a,h
+        or      l
+        ret     z
+        jr      drop_clip_folders
+.all:
         ld      de,0
 .rel:
         ld      hl,(r_count)
