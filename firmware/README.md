@@ -106,7 +106,7 @@ each patch's author, the NexClash toolkit and its licence, the font's licence, F
   line's bytes the same; and puts NXC Games in the main menu (below). Then it offers to copy the
   release's patch folders to `c:/nxc`: each file the card lacks, or has but not the same, is copied; one the record
   says is there, at the size the card's folder shows, is not read at all, and one with no record is read only for its
-  CRC.
+  CRC. Its first change deletes what an update over Wi-Fi left unfinished (below).
 - **UPDATE** (`--update`): the same setup, but refused if neither `c:/dot/NXCLOAD` nor `c:/dot/NEXCLASH` (its old
   name) is there (INSTALL first); then every
   file in `c:/nxc` and its folders is looked at, and each release file is copied if the card has none there, or copied
@@ -127,7 +127,7 @@ each patch's author, the NexClash toolkit and its licence, the font's licence, F
 - **REMOVE** (`--remove`, `--delete-patches` for Y): asks first whether to delete the patch files too (N or ENTER keeps
   them); then takes every NXC line out of `browser.cfg`, every other line byte for byte as it was, takes the main
   menu's item out (below), deletes `c:/dot/NXCLOAD` (and `c:/dot/NEXCLASH`), `c:/nextzxos/NXCHAND.BAS`,
-  `c:/dot/NXC` and the loader's build cache `c:/nxc/_cache` (Y or N), and
+  `c:/dot/NXC`, the loader's build cache `c:/nxc/_cache` and all of the update's `c:/nxcupd` (Y or N; below), and
   `browser.cfg.bak-pre-nxc` if it is the same as `browser.cfg` then (kept if not); with Y, every file of nxc's in
   `c:/nxc`, the record, `NEWS.TXT`, the launcher's cache `LAUNCH.DAT`, each folder left empty and `c:/nxc` if nothing
   is left in it. `c:/dot` and `c:/tmp` stay: they are NextZXOS's. With N the record stays, without the loader
@@ -142,6 +142,23 @@ the card has not the same, `c:/nxc/_games` made first if need be; UPDATE first d
 release no longer has, then copies the changed ones, and its done screen says `Clips: updated` or `Clips: up to
 date`; REMOVE deletes every one the record or the release names, whether the patches go or not, before it reads the
 card. The update check counts them with the other files, as they are in the record and the release's list.
+
+**What an update over Wi-Fi left** (`inst_upd.asm`, by `setup_card.py`'s `drop_update`; `../spec/UPDATE-PROTOCOL.md`,
+"INSTALL.NEX and c:/nxcupd"): the launcher keeps an update in `c:/nxcupd` and swaps a file in whole beside its
+temporary names, its extension made `NEW` and `OLD`. An offline update supersedes one over Wi-Fi that was not finished,
+which must never then be taken forward over it, so INSTALL and UPDATE, as their first change, once every check has
+passed, delete `c:/nxcupd/PLAN.TXT` first (a cut later in the job leaves no plan for the launcher to take over what the
+job has done), then every `.OBJ`, `.PRT` and `.STG`, `PLAN.NEW`, `FILES.TXT` and `KNOWN.TXT`, and `DONE.TXT` last (a
+cut leaves it, and the launcher's next open cleans up again), as the launcher's own clean-up does. `STATE.TXT` (its
+`seen` is the rollback guard, with `STATE.OLD` while it is replaced), `U1.TXT` and anything else stay, such as a test
+build's `SITE.TXT` and the download test's `DLTEST.TXT`. REMOVE, while `PLAN.TXT` is there (an update cut short),
+refuses and changes nothing (`Wi-Fi update ... cut short`: open NXC Games once to finish it); otherwise, as its first
+change and with Y or N, it deletes every file in `c:/nxcupd`, then the folder. Every job then deletes the temporary
+names where they are files: `c:/dot/NXC.NEW`, `NXC.OLD`, `NXCLOAD.NEW`, `NXCLOAD.OLD`, `c:/nextzxos/NXCHAND.NEW`,
+`NXCHAND.OLD`, `c:/nxc/INSTALLED.NEW`, `INSTALLED.OLD`, `NEWS.NEW` and `NEWS.OLD` (`c:/dot/NXC.OLD` is the launcher
+replaced last time, never the one running). The folder is read with long names, so a name is matched as
+`setup_card.py` matches it, and the step, `Wi-Fi update ... deleted`, is shown only when something was deleted, so a
+job run twice still writes nothing the second time.
 
 **The main menu's item** (`inst_menus.asm`, by `setup_card.py`'s `with_menu_item` and `without_menu_item`): INSTALL and
 UPDATE put `NX_C Games:b.nxc:if %g then ...` (`MENU_ITEM`) in menu 0 of `c:/nextzxos/enMenus.cfg`, right after the

@@ -161,8 +161,9 @@ Until a public key is in the repository, the workflow publishes the site as befo
 
 ## On the Next: `c:/nxcupd`
 
-Everything the client keeps is in its own folder at the card's top, outside `c:/nxc`, so that today's INSTALL,
-UPDATE and REMOVE, and the launcher's own scan of `c:/nxc`, never see it. Names are 8.3.
+Everything the client keeps is in its own folder at the card's top, outside `c:/nxc`, so that the scans of `c:/nxc`
+by INSTALL.NEX's jobs and by the launcher never see it (INSTALL.NEX sees to it apart: "INSTALL.NEX and `c:/nxcupd`",
+below). Names are 8.3.
 
 | File | What |
 |---|---|
@@ -361,18 +362,29 @@ Browser; or INSTALL.NEX's UPDATE puts the launcher back from the zip.
 
 ## INSTALL.NEX and `c:/nxcupd`
 
-Today's INSTALL, UPDATE and REMOVE never look at `c:/nxcupd`, so they need no change for the update to work. When
-INSTALL.NEX is next changed (and `tools/setup_card.py` with it, its model):
+INSTALL.NEX (`firmware/inst_upd.asm`) and `tools/setup_card.py`, its model (`drop_update`), see to what an update over
+Wi-Fi leaves:
 
-- **INSTALL and UPDATE** delete `PLAN.TXT`, `PLAN.NEW`, `DONE.TXT` and every `.OBJ`, `.PRT` and `.STG` in
-  `c:/nxcupd` after they finish: an offline update supersedes an online one that was not finished, which must never
-  then be taken forward over it. They keep `STATE.TXT` and `U1.TXT` (`seen` is the rollback guard), and delete the
-  temporary names of the swap where they find them: `c:/dot/NXC.NEW`, `NXC.OLD`, `NXCLOAD.NEW`, `NXCLOAD.OLD`,
-  `c:/nextzxos/NXCHAND.NEW`, `NXCHAND.OLD`, `c:/nxc/INSTALLED.NEW`, `INSTALLED.OLD`, `NEWS.NEW`, `NEWS.OLD`.
-- **REMOVE**, whatever the answer to deleting the patches, deletes all of `c:/nxcupd` and those temporary names, as
-  the launcher is gone. If `PLAN.TXT` is there (an update cut short), it first says to open NXC Games once to finish
-  it, and changes nothing.
-- Until then, REMOVE leaves `c:/nxcupd` behind: at most a staged update's size, harmless.
+- **INSTALL and UPDATE**, as their first change (every check passed), delete `PLAN.TXT` first, then every `.OBJ`, `.PRT`
+  and `.STG`, `PLAN.NEW`, `FILES.TXT` and `KNOWN.TXT`, and `DONE.TXT` last, in `c:/nxcupd`: an offline update
+  supersedes an online one that was not finished, which must never then be taken forward over it. `PLAN.TXT` goes
+  before anything else changes, so that a cut later in the job leaves no plan for the next open to take over what the
+  job has done (deleted at the job's end, a cut just before it would let the next open take the old plan over the
+  new release); a cut in the clean-up leaves `DONE.TXT`, and the next open cleans up again (recovery, step 3). It is
+  the launcher's own clean-up, with `PLAN.TXT` deleted untaken. They keep `STATE.TXT` and `U1.TXT` (`seen` is the
+  rollback guard; `STATE.OLD` too, while it is being replaced) and anything else, such as a test build's `SITE.TXT`
+  and the download test's `DLTEST.TXT`. `FILES.TXT` and `KNOWN.TXT` go: they describe an update that was superseded,
+  and a check fetches the list again only for a release newer than the card's. They delete the temporary names of the
+  swap where they find them: `c:/dot/NXC.NEW`, `NXC.OLD`, `NXCLOAD.NEW`, `NXCLOAD.OLD`, `c:/nextzxos/NXCHAND.NEW`,
+  `NXCHAND.OLD`, `c:/nxc/INSTALLED.NEW`, `INSTALLED.OLD`, `NEWS.NEW`, `NEWS.OLD` (`c:/dot/NXC.OLD` is the launcher
+  replaced last time, and no launcher runs while INSTALL.NEX does). UPDATE's scan of `c:/nxc` comes before them, so it
+  counts one of `c:/nxc`'s left there among the files it left alone. `STATE.TXT` is not rewritten, so its `ready` can
+  still offer the release just installed until the next daily check.
+- **REMOVE**: if `PLAN.TXT` is there (an update cut short), it says to open NXC Games once to finish it (`Wi-Fi
+  update ... cut short`), and changes nothing. Otherwise, as its first change and whatever the answer to deleting the
+  patches, it deletes every file in `c:/nxcupd`, then the folder (left if something else, a folder, is in it), and
+  those temporary names, as the launcher is gone. A card whose launcher cannot finish the plan (`The plan is not one`,
+  or no `c:/dot/NXC`) is taken off by UPDATE first, which drops the plan, then REMOVE.
 
 ## Errors and time limits
 

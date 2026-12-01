@@ -29,6 +29,12 @@ was), and with --delete-patches the patch files nxc put there too. Neither ever 
 card: a file is nxc's if NXC/INSTALLED.TXT lists it with its size, or if its name, size and CRC are those of a file
 this release or an earlier one published (RELEASE.TXT, KNOWN.TXT).
 
+What an update over Wi-Fi left (NXCUPD/, spec/UPDATE-PROTOCOL.md, "INSTALL.NEX and c:/nxcupd"): setting up and
+--update, as their first change, delete its unfinished update (PLAN.TXT first, then every .OBJ, .PRT and .STG, PLAN.NEW,
+FILES.TXT and KNOWN.TXT, and DONE.TXT last), keeping STATE.TXT, U1.TXT and the rest; --remove deletes all of NXCUPD/,
+and refuses, changing nothing, while PLAN.TXT is there. Each deletes the update's temporary names where it finds them
+(DOT/NXC.NEW, NXC.OLD, ...).
+
 --dry-run says what it would do and changes nothing. Names on the card are matched without regard to case, as FAT
 does. The same steps by hand are in README.md, "One-time card setup".
 """
@@ -66,6 +72,19 @@ MENU_ITEM = (b'NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snaploa
 MENU_ITEMS_MAX = 10                         # NextZXOS takes 1 to 10 items in a menu
 MENU_MAX = 8192                             # INSTALL.NEX reads enMenus.cfg into one 8K page: a bigger one is left alone
 ROOM = 128 * 1024                           # free space every job wants beyond what it writes
+# c:/nxcupd, the Wi-Fi update's own folder (spec/UPDATE-PROTOCOL.md): its plan, what marks the plan's steps done, and
+# what else of an update INSTALL and UPDATE delete (with every .OBJ, .PRT and .STG); STATE.TXT, U1.TXT and the rest stay
+STAGE, STAGE_PLAN, STAGE_DONE = 'nxcupd', 'PLAN.TXT', 'DONE.TXT'
+STAGE_NAMES = ('PLAN.NEW', 'FILES.TXT', 'KNOWN.TXT')
+STAGE_KINDS = ('.OBJ', '.PRT', '.STG')
+# the files the update swaps in whole, each beside its temporary names: its extension made NEW and OLD
+SWAPPED = ('dot/NXC', 'dot/NXCLOAD', 'nextzxos/NXCHAND.BAS', 'nxc/INSTALLED.TXT', 'nxc/NEWS.TXT')
+
+
+def temp_names():
+    """The update's temporary names, as tools/nxc_update_ref.py's temp_name makes them: dot/NXC.NEW, dot/NXC.OLD,
+    dot/NXCLOAD.NEW, ... nxc/NEWS.OLD."""
+    return [p.split('.')[0] + '.' + ext for p in SWAPPED for ext in ('NEW', 'OLD')]
 
 
 class Refused(Exception):
@@ -477,6 +496,36 @@ class Job:
             self.do('delete the folder %s' % top, lambda: os.rmdir(top))
         return len(files)
 
+    def plan_cut_short(self):
+        """Is c:/nxcupd/PLAN.TXT there: an update over Wi-Fi committed and not yet finished?"""
+        path = find(self.root, STAGE, STAGE_PLAN)
+        return path is not None and os.path.isfile(path)
+
+    def drop_update(self, everything=False):
+        """What an update over Wi-Fi left. INSTALL's and UPDATE's (as their first change, so that an update cut short
+        is never taken forward over theirs): c:/nxcupd's PLAN.TXT first, then every .OBJ, .PRT and .STG, PLAN.NEW,
+        FILES.TXT and KNOWN.TXT, and DONE.TXT last, so that a cut leaves DONE.TXT for the launcher to clean up again, as
+        its own clean-up does; STATE.TXT, U1.TXT and the rest stay. REMOVE's (everything): every file in c:/nxcupd,
+        then the folder if that leaves it empty. Then the temporary names, wherever one is a file."""
+        top = find(self.root, STAGE)
+        if top is not None and os.path.isdir(top):
+            names = sorted(os.listdir(top))
+            files = [n for n in names if os.path.isfile(os.path.join(top, n))]
+            if not everything:
+                key = lambda n: n.upper()
+                files = ([n for n in files if key(n) == STAGE_PLAN] +
+                         [n for n in files if key(n).endswith(STAGE_KINDS) or key(n) in STAGE_NAMES] +
+                         [n for n in files if key(n) == STAGE_DONE])
+            for n in files:
+                host = os.path.join(top, n)
+                self.do('delete %s, of the Wi-Fi update' % host, lambda h=host: os.remove(h))
+            if everything and len(files) == len(names):
+                self.do('delete the folder %s' % top, lambda: os.rmdir(top))
+        for p in temp_names():
+            host = find(self.root, *p.split('/'))
+            if host is not None and os.path.isfile(host):
+                self.do('delete %s, left by an update cut short' % host, lambda h=host: os.remove(h))
+
     def put_line(self, cfg_path, cfg, new):
         backup = cfg_path + BACKUP_SUFFIX
         if find(self.root, 'nextzxos', os.path.basename(backup)) is None:
@@ -561,6 +610,7 @@ def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
     job.check_folders()
     job.check_room(0)
     record = load_record(root)
+    job.drop_update()
     job.make_folders()
     job.copy_loader()
     readme = place(root, 'nxc', 'README.txt')
@@ -656,6 +706,7 @@ def update(root, source=None, dry_run=False, say=print):
             if f.ours and f.path.lower() not in wanted:
                 deletes.append(f)
         job.check_room(sum(e[2] for e, _, _ in writes))
+        job.drop_update()
         job.make_folders()
         loaders = job.copy_loader()
         job.put_line(cfg_path, cfg, new)
@@ -735,6 +786,10 @@ def remove(root, source=None, delete_patches=False, dry_run=False, say=print):
         cfg = read(cfg_path)
         new = without_nxc_lines(cfg)
         record = load_record(root)
+        if job.plan_cut_short():
+            raise Refused('an update over Wi-Fi was cut short (%s): open NXC Games once to finish it, then take nxc '
+                          'off' % find(root, STAGE, STAGE_PLAN))
+        job.drop_update(everything=True)               # c:/nxcupd and the temporary names, as the launcher goes
         job.drop_clips(record)                         # the clips, as the loader: whether the patches go or not
         job.drop_cache()                               # the loader's build cache, the same
         files, entries = scan(root, job.release, record) if delete_patches else ([], {})
