@@ -459,6 +459,7 @@ update_page:
         ld      a,CHECK_Y
         call    upd_draw
         call    press_any
+        call    wait_release
         call    key_wait                    ; (a key or button pressed from now: the FIRE that stopped it is not)
         jp      wait_release
 

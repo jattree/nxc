@@ -18,6 +18,7 @@ hold_on:        db      0                   ; FIRE timed (the list: latch_list)
 fire_st:        db      0                   ; 1: FIRE down and timed from fire_t, 2: its hold taken
 fire_t:         dw      0
 dev_pad:        db      0                   ; 1: the pad was used last, 0: the keyboard (as the launcher starts)
+pad_off:        db      0                   ; joystick 1 in I/O mode: no pad read (pad_mode)
 dev_new:        db      0                   ; dev_pad changed: the hints that name keys to draw again
 box_on:         db      0                   ; the actions box is up (launch_box.asm)
 last_game:      dw      0                   ; the game played last, $FFFF none (DET_LAST)

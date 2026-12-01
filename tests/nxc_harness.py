@@ -50,6 +50,14 @@ JOY = {"joy_right": 1, "joy_left": 2, "joy_down": 4, "joy_up": 8, "joy_fire": 0x
        "joy_start": 0x80}
 
 
+def joystick1(nr05: int, value: int) -> int:
+    """Port $1F as joystick 1's mode (NextREG $05: bits 7 and 6, and bit 3 above them) lets it through, as the
+    Next's core does: Kempston 1 (001) bits 0 to 5 only, Mega Drive 1 (101) all eight, any other mode none (a
+    Sinclair or cursor mode gives keys, I/O mode its pins to another device)."""
+    mode = (nr05 >> 6) & 3 | (nr05 >> 1) & 4
+    return value & 0x3F if mode == 1 else value if mode == 5 else 0
+
+
 class Hung(AssertionError):
     pass
 
@@ -165,7 +173,7 @@ class Launcher:
 
     def __init__(self, binary: bytes, symbols: dict[str, int], card: Card, steps=(), cwd: str = "/",
                  pages: int = 72, total: int | None = 96, reserved=(), gap: int = 30, esp: FakeESP | None = None,
-                 read_only=(), opts: int = 0, pokes=None, pad: int = 0) -> None:
+                 read_only=(), opts: int = 0, pokes=None, pad: int = 0, nr05: int = 0x81) -> None:
         if "opts" in symbols:                           # the ident and the counts on start: off unless a test asks;
             binary = bytearray(binary)                  # pokes: other variables of the launcher's, set as it starts
             for name, value in dict(pokes or {}, opts=opts).items():
@@ -178,6 +186,8 @@ class Launcher:
         self.steps = list(steps)
         self.gap = gap
         self.pad = pad                                  # joystick bits down all along (a stuck button; 0xFF: no joystick)
+        self.nr05 = nr05                                # NextREG $05 as the card's configuration set it: joystick 1's mode
+                                                        # (0x81: cursor and the scandoubler, as the owner's cards have it)
         self.total = total
         top = (total or 96) - 1
         self.free_pages = [p for p in range(top, 23, -1) if p not in reserved][:pages]
@@ -231,6 +241,7 @@ class Launcher:
             m.set_memory_block(slot * 0x2000, bytes(self.store[self.mmu[slot]]))
         m.set_memory_block(RETURN_AT, bytes((0x76, 0xED, 0x56, 0xC3)) + LOAD_AT.to_bytes(2, "little"))   # HALT; IM 1, JP
         self.basic = {page: bytes(m.memory[slot * 0x2000:(slot + 1) * 0x2000]) for slot, page in enumerate(self.mmu) if slot >= 2}
+        self.nextregs[0x05] = self.nr05
         self.basic_regs = dict(self.nextregs)
         self.basic_palette = list(self.palette)
         self.basic_clip = list(self.clip)
@@ -375,7 +386,7 @@ class Launcher:
             if self.key_now and self.key_now[0] in ("key", "hold"):
                 for name in self.key_now[1].split("+"):
                     value |= JOY.get(name, 0)
-            return value
+            return joystick1(self.nextregs.get(0x05, 0), value)
         return 0xFF
 
     def interrupt(self) -> bool:

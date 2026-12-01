@@ -245,6 +245,7 @@ start:
         ld      a,7
         out     ($fe),a
         call    int_init
+        call    pad_mode                    ; (joystick 1 in Mega Drive mode until the Next restarts)
         xor     a
         ld      (cwd_now),a
         ld      a,'*'                       ; first, before anything changes it: the folder INSTALL.NEX was

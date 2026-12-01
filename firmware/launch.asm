@@ -48,6 +48,7 @@ launch_main:
         ld      a,$ff                       ; what is at 0x6000 is not known
         ld      (mmu3),a
         call    int_init
+        call    pad_mode
         call    l2_take
         ld      hl,msg_ram
         jp      c,launch_fail
@@ -585,9 +586,33 @@ scan_keys:
         call    scan_pad
         jr      pad_code
 
+; Joystick 1 in Mega Drive mode while the launcher is up (NextREG $05, mode 101), so that a Mega Drive pad's A and
+; START reach port $1F with its directions, FIRE and C, whatever the card's configuration set (Kempston masks the
+; port to bits 0 to 5; Sinclair and cursor modes give keys, not the port); the stub puts $05 back as it was, so a game
+; and NextZXOS get the owner's mode. In I/O mode (111: its pins another device's) it is left alone, and no pad read.
+pad_mode:
+        ld      a,$05
+        call    nr_read
+        ld      e,a
+        and     $c8                         ; joystick 1's mode: bits 7 and 6, and bit 3 above them
+        cp      $c8
+        jr      z,.io
+        ld      a,e
+        and     $37                         ; joystick 2's, 50/60 Hz and the scandoubler as they are
+        or      $48                         ; 101
+        ld      e,a
+        ld      a,$05
+        jp      nr_write
+.io:    ld      (pad_off),a
+        ret
+
 ; A: the joystick's buttons down now, from the Kempston port: bit 0 right, 1 left, 2 down, 3 up, 4 fire, 5 to 7 the
-; others of a Mega Drive pad. 0 for a port that reads as no joystick: both of two opposite directions ($FF too).
+; others of a Mega Drive pad. 0 for a port that reads as no joystick: both of two opposite directions ($FF too), or
+; when joystick 1 is in I/O mode (pad_off).
 scan_pad:
+        ld      a,(pad_off)
+        or      a
+        jr      nz,.none
         in      a,($1f)
         ld      e,a
         and     $03

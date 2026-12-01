@@ -315,6 +315,35 @@ class TestBox(Base):
         self.assertEqual(m.integer_vars, {6: 0})
 
 
+class TestJoystickMode(Base):
+    """Joystick 1's mode (NextREG $05) as the card's configuration set it: a Mega Drive pad's A and START reach port
+    $1F only in Mega Drive mode, so the launcher puts joystick 1 in it while it is up, whatever it was (cursor, as the
+    owner's cards have it; Kempston; a Sinclair mode), and puts $05 back exactly as it was at its end, 50/60 Hz and the
+    scandoubler untouched; in I/O mode it leaves it alone and reads no pad."""
+
+    def test_every_mode(self) -> None:
+        for nr05 in (0x81, 0x85, 0x41, 0x01, 0x49):           # cursor, cursor at 60 Hz, Kempston 1, Sinclair 2, MD 1
+            with self.subTest(nr05=hex(nr05)):
+                shutil.rmtree(self.tmp / "card", ignore_errors=True)
+                root, _ = self.one()
+                m = self.run_it(root, [("wait", 10), ("key", "joy_start"), ("wait", 10), ("key", "joy_c"),
+                                       ("wait", 10), ("key", "joy_a"), ("wait", 10), ("key", "space"), ("wait", 10),
+                                       ("key", "space")], nr05=nr05)
+                self.assertEqual(box(m.shots[2])[0], "Info card  I")                    # START arrived
+                self.assertEqual(read(m.shots[6], 16, 62, 10), "Alpha Game")            # and A
+                self.assertEqual(m.nextregs[0x05], nr05)                                # put back
+                self.assertEqual(m.integer_vars, {6: 0})
+
+    def test_io_mode(self) -> None:
+        root, _ = self.one()
+        m = self.run_it(root, [("wait", 10), ("key", "joy_start"), ("wait", 10), ("key", "joy_fire"), ("wait", 10),
+                               ("key", "space")], nr05=0xC9, pad=0)
+        self.assertEqual(box(m.shots[2]), [])
+        self.assertEqual(read(m.shots[2], 8, KEYS1_Y, 37), KEYBOARD_1)
+        self.assertIsNone(m.handoff())
+        self.assertEqual(m.nextregs[0x05], 0xC9)
+
+
 class TestNoJoystick(Base):
     """No joystick ($FF), opposite directions ($1F) and FIRE stuck down ($10): nothing by itself on the list, the
     card, the credits or the check's page, and the keys work."""

@@ -19,9 +19,44 @@ MENU_INFO_X     equ MENU_FOOT_X + 27 * 8    ; its "info", the bar's fifth stop
 
 ; ---- the pad
 
+; Joystick 1 in Mega Drive mode while INSTALL.NEX is up (NextREG $05, mode 101, as the launcher's pad_mode), so that a
+; Mega Drive pad's A and START reach port $1F whatever the card's configuration set; pad_mode_back puts $05 back as it
+; was before the Next restarts. In I/O mode (111: its pins another device's) it is left alone, and no pad read.
+pad_mode:
+        ld      bc,NR_SELECT
+        ld      a,$05
+        out     (c),a
+        inc     b
+        in      a,(c)
+        ld      (nr05_was),a
+        ld      e,a
+        and     $c8                         ; joystick 1's mode: bits 7 and 6, and bit 3 above them
+        cp      $c8
+        jr      z,.io
+        ld      a,e
+        and     $37                         ; joystick 2's, 50/60 Hz and the scandoubler as they are
+        or      $48                         ; 101
+        out     (c),a
+        ret
+.io:
+        ld      (pad_off),a
+        ret
+
+pad_mode_back:
+        ld      bc,NR_SELECT
+        ld      a,$05
+        out     (c),a
+        inc     b
+        ld      a,(nr05_was)
+        out     (c),a
+        ret
+
 ; A: the joystick's buttons down now, from the Kempston port: bit 0 right, 1 left, 2 down, 3 up, 4 FIRE, 5 C, 6 A,
-; 7 START. 0 for a port that reads as no joystick: both of two opposite directions ($FF too).
+; 7 START. 0 for a port that reads as no joystick: both of two opposite directions ($FF too), or in I/O mode.
 scan_pad:
+        ld      a,(pad_off)
+        or      a
+        jr      nz,.none
         in      a,($1f)
         ld      e,a
         and     $03

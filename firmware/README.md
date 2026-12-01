@@ -377,7 +377,13 @@ own, as a dot command after it on the same line was not run. From the Browser th
 
 **The pad** (`launch.asm`, `launch_box.asm`, `launch_box0.asm`, `pad_art.asm`). Port $1F, as the loader reads it
 (`scan_pad`, `pad_code`: bit 0 right, 1 left, 2 down, 3 up, 4 FIRE, 5 C, 6 A, 7 START; none for $FF or two opposite
-directions; each button a press as it goes down, so one held from before or stuck down never is). In the list up and
+directions; each button a press as it goes down, so one held from before or stuck down never is). A Mega Drive pad's A
+and START reach the port only in Mega Drive mode (Kempston 1 masks it to bits 0 to 5; a Sinclair or cursor mode gives
+keys, not the port; the owner's cards set cursor, `joystick1=2` in `machines/next/CONFIG.INI`), so while the launcher
+is up joystick 1 is in Mega Drive mode (`pad_mode`: NextREG $05's bits 7 and 6, and bit 3, made 101; joystick 2's,
+50/60 Hz and the scandoubler left as they are) and the stub puts $05 back exactly as it was with the other NextREGs, so
+the loader, a game and NextZXOS get the owner's mode; in I/O mode (111) it is left alone and no pad is read.
+INSTALL.NEX does the same (`inst_pad.asm`), $05 put back just before the Next restarts. In the list up and
 down move (held, they glide and repeat), left and right page, FIRE plays as it is let go, and held `HOLD_FRAMES` (25,
 half a second) it opens the actions box and plays nothing; the pad's START opens the box at once, its A the detail
 card, its C goes back to the main menu, as BREAK. **The actions box**, over the picture: a line each, Update now

@@ -2735,6 +2735,7 @@ restart:
         call    wrap_print
         call    wait_key
 reset:
+        call    pad_mode_back               ; (joystick 1's mode as the card's configuration had it)
         di
         ld      bc,NR_SELECT                ; NextREG 2, bit 0: soft reset
         ld      a,$02

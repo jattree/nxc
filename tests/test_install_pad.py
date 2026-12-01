@@ -156,6 +156,20 @@ class Pad(unittest.TestCase):
         self.assertEqual(menu_bar(m.pictures[7]), 4)
         self.assertEqual(TL.read(m.pictures[8], 24, FOOT_Y, 34), "Press any key or button to go back")
 
+    def test_joystick_mode(self):
+        """Joystick 1 in Mega Drive mode while INSTALL.NEX is up, so the pad's A arrives whatever the card set (cursor,
+        as the owner's cards have it); NextREG $05 put back as it was before the Next restarts. In I/O mode, no pad."""
+        for nr05 in (0x81, 0x41, 0x05):
+            with self.subTest(nr05=hex(nr05)):
+                root = self.stock("mode%d" % nr05)
+                m = self.run_nex(root, ["joy_a", "joy_fire", "4"], quit=True, nr05=nr05)
+                self.assertEqual(TL.read(m.pictures[1], 24, FOOT_Y, 34), "Press any key or button to go back")
+                self.assertEqual(m.nextregs[0x05], nr05)
+        root = self.stock("modeio")
+        m = self.run_nex(root, ["joy_a", "4"], quit=True, nr05=0xC9)
+        self.assertEqual(TL.read(m.pictures[1], (320 - 31 * 8) // 2, FOOT_Y, 31), MENU_FOOT)   # (no info page)
+        self.assertEqual(m.nextregs[0x05], 0xC9)
+
     def test_nothing_acts_by_itself(self):
         """No joystick, opposite directions, FIRE stuck down: each job by the keyboard as without a pad, no bar."""
         for pad in (0xFF, 0x1F, 0x10):

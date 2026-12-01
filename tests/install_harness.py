@@ -158,7 +158,8 @@ class InstallMachine:
 
     def __init__(self, nex: bytes, symbols: dict[str, int], card: Card, cwd: str = "C:/NXC-IN~1/", keys=("enter",),
                  free_blocks: int = 1_000_000, fail=None, os_ok: bool = True, pages: int | None = None,
-                 ident: bool = False, pad: int = 0xFF, ident_pad: bool = False, pictures: bool = False) -> None:
+                 ident: bool = False, pad: int = 0xFF, ident_pad: bool = False, pictures: bool = False,
+                 nr05: int = 0x81) -> None:
         """ident: let the ident play to its end; otherwise a key skips it after its first frame (ident_pad: the
         pad's FIRE, at its second and third look). keys: "joy_..." a pad's button, the port reading pad with it down;
         pad: the joystick port at rest ($FF: none there, as a port with nothing behind it may read). pictures: Layer 2
@@ -183,7 +184,7 @@ class InstallMachine:
         self.screen_at = 0                     # where the screen now shown starts in printed
         self.screens: list[str] = []
         self.key_state, self.key_count, self.key_now = "gap", 0, None
-        self.nextregs: dict[int, int] = {}
+        self.nextregs: dict[int, int] = {0x05: nr05}           # joystick 1's mode as the card set it (nxc_harness)
         self.selected = 0
         self.ticks = 0
         self.next_frame = self.FRAME
@@ -328,7 +329,8 @@ class InstallMachine:
                 value |= 0x10
             if self.key_now in self.JOY:
                 value |= self.JOY[self.key_now]
-            return value
+            mode = (self.nextregs[0x05] >> 6) & 3 | (self.nextregs[0x05] >> 1) & 4
+            return value & 0x3F if mode == 1 else value if mode == 5 else 0
         return 0xFF
 
     def keyboard(self, row_mask: int) -> int:

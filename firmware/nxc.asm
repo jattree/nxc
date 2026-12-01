@@ -694,7 +694,7 @@ saved_43        equ     $ + 1
         db      $43, 0
 saved_40        equ     $ + 1
         db      $40, 0, $12, 0, $14, 0, $15, 0, $16, 0, $17, 0, $4a, 0, $68, 0, $69, 0, $6b, 0
-        db      $70, 0, $71, 0, $c0, 0, $c4, 0, $c5, 0, $c6, 0
+        db      $70, 0, $71, 0, $c0, 0, $c4, 0, $c5, 0, $c6, 0, $05, 0     ; ($05: joystick 1's mode, pad_mode)
 saved_mmu       equ     $ + 1
         db      NR_MMU3, 0, NR_MMU3 + 1, 0, NR_MMU3 + 2, 0, NR_MMU3 + 3, 0, NR_MMU3 + 4, 0
         db      $ff
