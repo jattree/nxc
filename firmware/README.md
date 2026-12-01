@@ -242,7 +242,7 @@ hidden or only system comes back as both.
 
 **What INSTALL.NEX carries.** After its two banks (2 and 0, 32K) come the files every release has the same: the loader
 `dot/NXCLOAD` (`dot/NEXCLASH` there), its hand-off `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from `../sdcard/`, the nxc folder's
-`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 775,283 bytes. NEXLOAD loads
+`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 838,769 bytes. NEXLOAD loads
 only the banks and, as the header's bytes 140 and 141 ask, leaves the file open and writes its handle to `nex_handle`;
 everything after the banks is read through that handle (`inst_own.asm`), from offset 33,280, and never loaded as banks,
 as the ident alone is more than a 1MB Next could spare. That part, the tail, starts with a list of what it holds (`NXC
@@ -552,8 +552,8 @@ then reads `[Spanish]` with no language set chosen and the set's name, such as `
 
 The command shows the same menu, from the same `menu.asm`, as a `.nex` that carries it (the spec's "The menu"): a blue bar
 with the title and stripes, the publisher in white below, `TRAINER` and `OPTIONS` in yellow, `ON`
-green and `OFF` red, `ENTER play` and `BREAK exit`, the help from `HLP1` of the line last keyed (the number keys are the only keys;
-no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.05`), which is also in its refusal `Needs a .nxcload after 26.12.05` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
+green and `OFF` red, `ENTER play` and `BREAK exit`, the help from `HLP1` of the line last keyed (on the keyboard the number keys are the
+only keys, with no cursor and no highlight; the command's own menu also takes a joystick, below), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.06`), which is also in its refusal `Needs a .nxcload after 26.12.06` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
 (after the tape parts) into the page at 0xA000, with interrupts off, and builds the description there from the patch; the font
 is ROM 3's, read from the card's `C:/MACHINES/NEXT/enNextZX.rom` at 0xFD00, as a dot command cannot see the ROM (without the
 file it stops with `Needs NEXT/enNextZX.rom: no font`). It switches to layer 0 for the menu if the caller is in another, and
@@ -571,6 +571,38 @@ once the bare banks are done; it decodes each set a chunk at a time in three pag
 three more), writes M0 and the data, and puts the header, the stub's count and the lines' offsets in place by seeking back
 (the output is opened for reading too, to take the 16 bytes below the build's stack from it). A build that cannot carry a
 menu is refused with `No menu .nex: press ENTER`.
+
+**The joystick (from 26.12.06).** The command's own menu also works from a joystick or a Mega Drive pad on the
+Kempston port, $1F, so that a player holding one in NXC Games need not reach for the keyboard (the owner, 2026-12-01). A
+`.nex`'s menu does not: the stubs are unchanged. The port is read as NXC Games and the installer read it (`launch.asm`'s
+`scan_pad` and `pad_code`, the same code): bit 0 right, 1 left, 2 down, 3 up, 4 FIRE, 5 C, 6 A, 7 START; a port that reads
+both of two opposite directions ($FF, nothing there; $1F) is no joystick, and nothing on it acts. A button counts only when
+it goes down after being seen up, so the fire that chose the game in NXC Games, still held as the menu starts, does
+nothing until it is let go, and a stuck one never acts.
+
+- Up and down move a marker (the line's paper blue) over the numbered lines, then two more, `PLAY` and under it `BACK`,
+  round again. The menu opens with it on `PLAY`, so in NXC Games fire, let go, fire starts the game with the choices
+  as they were saved.
+- FIRE on a line does what its number key does, rules and the "Also" rows included; on `PLAY` what ENTER does, on `BACK`
+  what BREAK does. Left and right step a line of more than two values (colour sets, languages) back and on, where its key
+  would change it (the main line on; from off only with room for one more); on any other line they do what fire does, and
+  on `PLAY` and `BACK` nothing. START plays, C goes back, and A shows the marked line's help as its key does, changing
+  nothing (no help: nothing).
+- The marker, `PLAY` and `BACK` show from the first press, or from the start when NextREG $7F holds $50 (NXC Games puts it
+  there when its last key was the joystick's; the command puts $FF back, whatever it read) or fire is held; neither acts.
+  Until then the menu is the keyboard's, as before, but for its keys' row: once the port reads as a joystick it names
+  both, `ENTER/FIRE play   BREAK/C back`. With the marker, `PLAY` goes in the blank row after the lines and `BACK` in the
+  keys' row, each naming its keys, `ENTER/START` and `BREAK/C` (ten lines in two sections leave no blank row: both share
+  the keys' row, half each, with room only for `START` and `C`, or `ENTER` and `BREAK` once a key was used last). The joystick's buttons are named in black on bright green, the keyboard's keys as before.
+- The numbered lines keep their numbers, and every key works as before throughout.
+- At the end, the rows it drew are blanked again for `Patching...`, which goes in the keys' row as before.
+
+The code is in the build cache check's page (`pad_idle` and after, in the `ci_*` part), read in with it at each menu
+start (`mp_cache_in`) and mapped at 0x6000 the same way; the menu's part has only a hook: `menu.asm`'s `MENU_PAD` (here
+`mp_draw`, the menu drawn and then the joystick's own over it), MENU_IDLE (`mp_idle`) giving the key the joystick chose,
+which the menu then takes as the keyboard's, and `mp_cache_out` taking the marker off at the end (`pad_end`). Without that
+page (almost no free RAM) there is no joystick in the menu, and NextREG $7F is left as it was. No other place in the
+command waits for a key: its refusals and the cache's results go back to NextZXOS as an error, with nothing to press.
 
 **Memory.** The menu's page is held from before the menu to the end, so every route needs 8K more than before; the RAM
 messages still name what the rebuild itself needs on top of it. The menu `.nex` needs no more pages than the bare one, but

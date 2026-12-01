@@ -1563,26 +1563,41 @@ class Choices:
         nop
         call    map_std
 """)],
+        # These two change the menu's part, which has room for no more code (MP_DESC_ROOM): each takes the room it needs
+        # from code the run never reaches. At ENTER the colours' choice is forgotten; the SET3 check SPACE makes (no SET3
+        # here) gives up its 5 bytes for it.
         "Enter forgets the choices": [(""".route: ld      a,(mp_key)
         or      a
         ret     z
+        ld      a,(big_seen)                ; this loader writes no menu .nex for a patch with a SET3
+        or      a
+        ret     nz
 """, """.route: ld      a,(mp_key)
         or      a
         jr      nz,.rt
-        xor     a
         ld      (set_choices),a
         ret
 .rt:
 """)],
-        "the choice lost with the fix": [(""".fix:   ld      de,(MV_DESC)
-""", """.fix:   push    hl
-        ld      a,(MV_SEL)
-        inc     a
-        call    md_line
+        # Turning the fix on or off sets the line after it (the colours) off. The check for a fix fixed on (not here)
+        # gives up its 7 bytes; md_skip.st is md_skip from a record's state, and B is 0 at .fix, after md_line.
+        "the choice lost with the fix": [("""        inc     hl
         inc     hl
-        ld      (hl),0
+        ld      c,(hl)                  ; the number of sets' names
+""", """        inc     hl
+.st:    inc     hl
+        ld      c,(hl)                  ; the number of sets' names
+"""), (""".fix:   ld      de,(MV_DESC)
+        ld      a,(de)
+        rra
+        ret     c                       ; fixed on
+        jr      .flip
+""", """.fix:   push    hl
+        call    md_skip.st
+        inc     hl
+        ld      (hl),b
         pop     hl
-        ld      de,(MV_DESC)
+        jr      .flip
 """)],
     }
 
