@@ -130,7 +130,7 @@ class SpecAgainstVectors(unittest.TestCase):
                 self.assertLess(path.stat().st_size, 200_000, path.name)
         self.assertEqual(sorted(p.name for p in VECTORS.iterdir() if p.is_file()),
                          ["game_v1.z80", "game_v3.z80", "make_pack_vectors.py", "make_tape_vectors.py", "make_vectors.py", "pack_game.z80", "tape.tap",
-                          "tape.tzx", "tape_start.z80", "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector_label.nxc", "vector_pack.nxc", "vector_pack_m0.nxc",
+                          "tape.tzx", "tape_start.z80", "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector_label.nxc", "vector_pack.nxc", "vector_pack_m0.nxc", "vector_pack_set3.nxc",
                           "vector_tape.nxc", "vector_tapeset.nxc", "vector_toggle.nxc", "vectors.json", "vectors_label.json", "vectors_pack.json",
                           "vectors_tape.json", "vectors_tapeset.json", "vectors_toggle.json"])
 
@@ -546,7 +546,8 @@ if __name__ == "__main__":
 @unittest.skipUnless(nxc is not None, "tools/nxc.py cannot be imported")
 class PackVectors(unittest.TestCase):
     """vectors_pack.json (make_pack_vectors.py): PAK1 and PKS1 decrypted, as the spec lays them out; each choice's bare and
-    packed .nex; the menu's description with INF1's colours_on (the colours line's byte 1); the menu .nex."""
+    packed .nex; the menu's description with INF1's colours_on (the colours line's byte 1); the menu .nex; and a SET3's
+    PKS1 and its choices (since 26.12.04)."""
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -598,6 +599,36 @@ class PackVectors(unittest.TestCase):
         self.assertEqual([b for b in (14, 15, 21, 27) if packed[18 + b]], [14, 27])    # M0, and a spare bank's streams
         self.assertEqual(self.digest(packed), v["expected"]["nothing"]["packed"])
         self.assertEqual(self.digest(nxc.apply_packed(patch, self.game, ram_top=v["ram_top"], colours="Red")), v["expected"]["Red"]["packed"])
+
+    def test_a_set3_chosen(self) -> None:
+        # Its PKS1: an entry for each bank it adds that its chunk is on, the term of that bank over zeros with the chunk
+        # applied, and the CRC-32 of the chunk's stream; and each choice's bare and packed .nex.
+        v = self.v["set3"]
+        patch = (VECTORS / v["file"]).read_bytes()
+        self.assertEqual(hashlib.md5(patch).hexdigest(), v["patch_md5"])
+        st, bl = nxc.check_key(patch, self.game)[:2]
+        d = next(x for t, x in bl if t == nxc.PKS_TAG and x[0] == v["stream"])
+        pks = bytes.fromhex(v["PKS1"])
+        self.assertEqual(st.block(nxc.PKS_TAG, v["stream"])(d[1:]), pks)
+        e = next(x for x in nxc.big_sets(patch) if x["stream"] == v["stream"])
+        streams = {}
+        chunks = dict(nxc.read_set(st, e, streams)[1])
+        self.assertEqual(len(pks), 1 + 9 * pks[0])
+        for i in range(pks[0]):
+            b, term, crc = struct.unpack_from("<BII", pks, 1 + 9 * i)
+            self.assertIn(b, v["added"])
+            bank = bytearray(16384)
+            for place, o in enumerate(nxc.chunk_offsets(chunks[b]), nxc.BITMAP):
+                bank[o] = chunks[b][place]
+            self.assertEqual(term, zlib.crc32(bytes(bank), 0xFFFFFFFF) ^ 0xFFFFFFFF)
+            self.assertEqual(crc, zlib.crc32(streams[b]))
+        for name, kw in (("nothing", {}), ("Enhanced", dict(colours="Enhanced")),
+                         ("Enhanced and Smooth", dict(colours="Enhanced", toggles=["Smooth"])),
+                         ("Enhanced and Lives", dict(colours="Enhanced", chosen=[1]))):
+            with self.subTest(name):
+                want = v["expected"][name]
+                self.assertEqual(self.digest(nxc.apply(patch, game=self.game, **kw)), want["bare"])
+                self.assertEqual(self.digest(nxc.apply_packed(patch, self.game, **kw)), want["packed"])
 
     def test_the_menu(self) -> None:
         desc = bytes.fromhex(self.v["description"])

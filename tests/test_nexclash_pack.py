@@ -1,8 +1,9 @@
 """The packed .nex (spec, "A packed .nex", "PAK1"): what the .NEXCLASH dot command writes on ENTER, on the Z80 harness,
 is what tools/nxc.py writes with --bare --packed, byte for byte; and that file, started as .nexload starts it
 (tests/nex_harness.py), reaches the build's first instruction in exactly the state the bare .nex does: every bank its
-header lists, the registers, the MMU. With PAK1 and without; with a set, a toggle and a trainer chosen; the bare .nex
-when it cannot be packed; a PAK1 whose values are not the patch's refused. On a game made here, and on Hysteria when
+header lists, the registers, the MMU. With PAK1 and without; with a set, a toggle and a trainer chosen; with a SET3
+chosen, its chunks on the banks it adds by the stub, one such bank holding its own chunk's stream; the bare .nex when it
+cannot be packed; a PAK1 or PKS1 whose values are not the patch's refused. On a game made here, and on Hysteria when
 its game is to hand. Needs the zx0 compressor (NXC_ZX0_DIR)."""
 from __future__ import annotations
 
@@ -28,10 +29,15 @@ HYS_PATCH = T.ROOT / "patches" / HYS / (HYS + ".nxc")
 HYS_GAME = Path(os.environ.get("NXC_HYSTERIA", "/home/jon/nxc-test/Hysteria 1.1 test/%s.z80" % HYS))
 
 
-def made_up(seed=5, pc=0xC000, sp=0xDFFE, extra=range(8, 40), toggle_bank=12, info=None, **make):
+BIG_ADDED = {40: "runs", 41: 9000, 42: 16384, 43: "zeros", 44: "runs", 45: 12000}
+
+
+def made_up(seed=5, pc=0xC000, sp=0xDFFE, extra=range(8, 40), toggle_bank=12, info=None, big=False, **make):
     """(patch, game): a 128K game made here, with banks the patch adds: most runs of a few bytes (small streams), some
     noise (written whole), some all zeros, some 5,000 bytes of noise (streams that fill regions); a colour set on banks 9
-    and 20 and the game's, a toggle on 12 (all zeros, so no stream of its own), a trainer on 30."""
+    and 20 and the game's, a toggle on 12 (all zeros, so no stream of its own), a trainer on 30. With big, the colour set
+    is Enhanced instead, a SET3 that also adds banks 40 to 45 (BIG_ADDED): runs (small chunks), 9,000 and 12,000 bytes of
+    noise (chunks of 9K and 12K), 16,384 (a chunk over 16K) and zeros (no chunk)."""
     rng = random.Random(seed)
     banks = {b: T.random_bank(rng, b) for b in range(8)}
     game = T.snapshot_paged(banks, 54, 4)
@@ -64,12 +70,27 @@ def made_up(seed=5, pc=0xC000, sp=0xDFFE, extra=range(8, 40), toggle_bank=12, in
             o = 512 + 16384 * [x for x in nxc.ORDER if head[18 + x]].index(b) + at
             painted[o:o + 40] = bytes(rng.randrange(256) for _ in range(40))
         (tmp / "red.nex").write_bytes(bytes(painted))
+        colours = {"Red": str(tmp / "red.nex")}
+        if big:
+            more = bytearray(painted[:512])
+            added = b""
+            for b, what in sorted(BIG_ADDED.items()):
+                more[18 + b] = 1
+                if what == "zeros":
+                    added += bytes(16384)
+                elif what == "runs":
+                    added += bytes((b * 5 + (i >> 8)) & 255 for i in range(16384))
+                else:
+                    added += bytes(rng.randrange(1, 256) for _ in range(what)).ljust(16384, b"\0")
+            more[9] += len(BIG_ADDED)
+            (tmp / "enhanced.nex").write_bytes(bytes(more) + painted[512:] + added)
+            colours = {"Enhanced": str(tmp / "enhanced.nex")}
         toggled = bytearray(nex)
         o = 512 + 16384 * [x for x in nxc.ORDER if head[18 + x]].index(toggle_bank) + 77
         toggled[o:o + 8] = b"TOGGLED!"
         (tmp / "t.nex").write_bytes(bytes(toggled))
         patch, _ = nxc.make(str(tmp / "game.z80"), str(tmp / "out.nex"), dict(title="Made Up", file="game.z80", length=len(game)),
-                            dict(build="test", publisher="Tester, 2026", **(info or {})), colours={"Red": str(tmp / "red.nex")},
+                            dict(build="test", publisher="Tester, 2026", **(info or {})), colours=colours,
                             toggles={"Smooth": (str(tmp / "t.nex"), False)},
                             trainer_blocks=[nxc.trn1("Lives", [(30, 0x0123, 0xAB)])], rules=[], **make)
     return patch, game
@@ -356,6 +377,131 @@ class Packed(unittest.TestCase):
                     a, _ = N.start_state(bare, REGS)
                     b, _ = N.start_state(want, REGS, bare_header=bare[:512])
                     self.assertEqual(a, b)
+
+
+@T.needs_tools
+@unittest.skipUnless(T.ZX0_TOOL.exists(), "the zx0 compressor is missing: set NXC_ZX0_DIR")
+class PackedSet3(unittest.TestCase):
+    """A chosen SET3's chunks on the banks it adds (since 26.12.04): each one's PKS1 entry lets the stub apply it over
+    zeros, the bank having no stream of its own, and a bank no region has room for holds its own chunk's stream. The
+    made-up game with Enhanced (made_up(big=True)): banks 40 to 45 added, 45's chunk (12K) in itself."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.binary, cls.symbols = H.assemble()
+        cls.patch, cls.game = made_up(big=True)
+        cls.pak = nxc.with_pak(cls.patch, cls.game)
+        # Lines: 1 Lives, 2 the fix, 3 Enhanced colours (the SET3), 4 Smooth
+        assert [l[1] for l in nxc.menu_lines(cls.patch)] == ["Lives", "Colour clash fix", "Enhanced colours", "Smooth"]
+        assert nxc.big_sets(cls.patch)[0]["added"] == sorted(BIG_ADDED)
+
+    def choices(self, keys):
+        return dict(chosen=[1] if "1" in keys else None, colours="Enhanced" if "3" in keys else None,
+                    toggles=["Smooth"] if "4" in keys else ())
+
+    def check(self, patch, keys, **options):
+        """The loader's file against nxc.py's, and the packed one started against the bare one. The packed file."""
+        options.setdefault("total_pages", 224)
+        top = {224: None, 96: nxc.NEXT_1MB}[options["total_pages"]]
+        m = H.Machine(self.binary, self.symbols, {"patch.nxc": patch, "game.z80": self.game}, keys=list(keys) + ["enter"],
+                      **options)
+        failed, message = m.run('"patch.nxc"')
+        self.assertFalse(failed, message)
+        self.assertEqual(m.clean(), [])
+        bare = nxc.apply(patch, game=self.game, ram_top=top, **self.choices(keys))
+        want = nxc.apply_packed(patch, self.game, ram_top=top, **self.choices(keys))
+        self.assertIsNotNone(want)
+        self.assertEqual(bytes(m.written[NEX]), want)
+        a, _ = N.start_state(bare, REGS)
+        b, _ = N.start_state(want, REGS, bare_header=bare[:512])
+        self.assertEqual(a, b)
+        return want
+
+    def test_the_set3_chosen(self) -> None:
+        st, bl = nxc.check_key(self.pak, self.game)[:2]
+        pks_only = nxc.seal(self.pak[:nxc.CHECK_AT], [[t, d] for t, d in bl if t != nxc.PAK_TAG], st)   # its banks decoded
+        for name, patch in (("PAK1", self.pak), ("none", self.patch), ("PKS1 alone", pks_only)):
+            for keys in ("3", "34", "13", "134"):
+                with self.subTest(patch=name, keys=keys):
+                    self.check(patch, keys)
+
+    def test_its_banks_by_the_stub(self) -> None:
+        # 40, 41, 44 and 45 by the stub, each its chunk alone; 45, which no region had room for, holds its own chunk's
+        # stream; 42 (a chunk over 16K) and 43 (zeros, no chunk) whole, and so are 9 and 20, the SET3's chunks on BNK1
+        # banks. M0 is 46, the chunk's pages 47 and 48.
+        for keys in ("3", "34"):
+            with self.subTest(keys=keys):
+                got = self.check(self.pak, keys)
+                entries, pages = Packed.listing(None, got)
+                for b in (40, 41, 44, 45):
+                    self.assertEqual(entries[b][1], 0xFFFF)
+                    self.assertNotEqual(entries[b][2], 0xFFFF)
+                self.assertEqual(entries[45][0], 2 * 45)
+                self.assertTrue(got[18 + 45])
+                for b in (42, 43, 9, 20):
+                    self.assertNotIn(b, entries)
+                    self.assertTrue(got[18 + b])
+                self.assertEqual(pages, (94, 95, 96))
+                if "4" in keys:
+                    self.assertNotEqual(entries[12][2], 0xFFFF)              # Smooth's too, a SET2's
+
+    def test_its_pks1(self) -> None:
+        # An entry for each bank it adds that its chunk is on, none for a bank of the base; the term of the bank with
+        # the chunk over zeros, and the CRC-32 of the chunk's stream.
+        st, bl = nxc.check_key(self.pak, self.game)[:2]
+        e = nxc.big_sets(self.pak)[0]
+        streams = {}
+        chunks = dict(nxc.read_set(st, e, streams)[1])
+        d = next(x for t, x in bl if t == nxc.PKS_TAG and x[0] == e["stream"])
+        x = nxc.parse_pak(st.block(nxc.PKS_TAG, e["stream"])(d[1:]))
+        self.assertEqual(sorted(x), [40, 41, 42, 44, 45])
+        self.assertTrue({9, 20} <= set(chunks))
+        for b, (term, crc) in x.items():
+            bank = bytearray(16384)
+            for place, o in enumerate(nxc.chunk_offsets(chunks[b]), nxc.BITMAP):
+                bank[o] = chunks[b][place]
+            self.assertEqual(term, zlib.crc32(bytes(bank), 0xFFFFFFFF) ^ 0xFFFFFFFF)
+            self.assertEqual(crc, zlib.crc32(streams[b]))
+
+    def test_without_its_pks1(self) -> None:
+        # A patch from before 26.12.04's nxc.py pak: no PKS1 for the SET3, so every bank it adds is written whole.
+        st, bl = nxc.check_key(self.pak, self.game)[:2]
+        e = nxc.big_sets(self.pak)[0]
+        old = nxc.seal(self.pak[:nxc.CHECK_AT], [[t, d] for t, d in bl if not (t == nxc.PKS_TAG and d[0] == e["stream"])], st)
+        got = self.check(old, "34")
+        entries, _ = Packed.listing(None, got)
+        self.assertFalse(any(b in entries for b in BIG_ADDED))
+        self.assertNotEqual(entries[12][2], 0xFFFF)
+
+    def test_on_a_1mb_next(self) -> None:
+        # Its banks to 45 fit a 1MB Next, M0 46 and 47 free: one bank for a chunk's pages, not two, so no chunk by the stub.
+        got = self.check(self.pak, "3", total_pages=96)
+        entries, pages = Packed.listing(None, got)
+        self.assertFalse(any(b in entries for b in BIG_ADDED))
+        self.assertEqual(pages, (0, 0, 0))
+
+    def test_a_forged_pks1_is_refused(self) -> None:
+        # The SET3's PKS1 under the patch's own key: bank 45's stream CRC wrong, then its term.
+        st, bl = nxc.check_key(self.pak, self.game)[:2]
+        e = nxc.big_sets(self.pak)[0]
+        for what in ("stream", "term"):
+            with self.subTest(what=what):
+                out = []
+                for tg, d in bl:
+                    if tg == nxc.PKS_TAG and d[0] == e["stream"]:
+                        x = nxc.parse_pak(st.block(nxc.PKS_TAG, d[0])(d[1:]))
+                        t, c = x[45]
+                        x[45] = (t, c ^ 1) if what == "stream" else (t ^ 1, c)
+                        d = d[:1] + st.block(nxc.PKS_TAG, d[0])(nxc.pak_bytes(x))
+                    out.append([tg, d])
+                forged = nxc.seal(self.pak[:nxc.CHECK_AT], out, st)
+                m = H.Machine(self.binary, self.symbols, {"patch.nxc": forged, "game.z80": self.game}, keys=["3", "enter"],
+                              total_pages=224)
+                failed, message = m.run('"patch.nxc"')
+                self.assertTrue(failed)
+                self.assertIn(message, ("Patch damaged: get it again", "Rebuild failed: patch damaged"))
+                self.assertNotIn(NEX, m.written)
+                self.assertEqual(m.clean(), [])
 
 
 @T.needs_tools
