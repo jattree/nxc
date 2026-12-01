@@ -761,11 +761,11 @@ stub_stack      equ     $4000
 
 ; =============================================================================================== the update's parts
 
-; Until a part's code lands, its place holds a stand-in of the same size: every entry answers E_CUT.
+; Until a part's code lands, its place holds a stand-in of the same size: every entry answers E_NOT_YET.
         MACRO   UPD_STANDIN tag
         disp    $6000
         DUP     16
-        ld      a,E_CUT
+        ld      a,E_NOT_YET
         ret
         EDUP
         ds      $2000 - 16 * 3 - 4, 0

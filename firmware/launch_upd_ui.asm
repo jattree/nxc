@@ -262,6 +262,9 @@ t_upd_lines:
         db      0                                           ; E_READY
         db      "The answer is too long", 0
         db      "The plan is not one", 0
+        db      "Two files of the release have one name in c:/nxcupd", 0
+        db      0                                           ; E_UPDATED
+        db      "Not in this build yet", 0
 
 ; UBUF drawn at CHECK_X, row A, colour C; a line longer than the screen has room for broken at spaces, the rest on
 ; the rows below.

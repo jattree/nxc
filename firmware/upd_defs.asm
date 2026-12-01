@@ -74,3 +74,4 @@ E_LONG          equ 22                      ; upd_url
 E_PLAN          equ 23
 E_SAME_NAME     equ 24
 E_UPDATED       equ 25                      ; upd_counts, the release in upd_u1
+E_NOT_YET       equ 26                      ; a part still a stand-in
