@@ -429,8 +429,9 @@ back to the menu, so the new launcher is the one that opens next. `.nxc check` i
 Every line it can end with is in the protocol's "Errors and time limits".
 
 **Tested.** On the Z80 harness (`../tests/nxc_harness.py`: the card a host folder, NextZXOS's calls answered as it
-answers them, a fake Wi-Fi chip), `../tests/test_nxc_launcher.py` and `../tests/test_nxc_check.py` against
-`../tools/nxc_launcher.py` and `../tools/nxc_check.py`. In OverSpec, headless, on its 26.11a card image with the
+answers them, a fake Wi-Fi chip), `../tests/test_nxc_launcher.py` against `../tools/nxc_launcher.py`, and the update's
+`../tests/test_upd_*.py`, `test_net_fetch.py` and `test_update_verify*.py` against `../tools/nxc_update_ref.py` and
+`../tools/nxc_sign.py`. In OverSpec, headless, on its 26.11a card image with the
 release's 143 patches and six games (two by SCR1, one under another name, three tapes by offset), an incomplete tape
 set, NEWS.TXT and the item in the menu: the list, the pictures, all mode, the info page, ENTER on 3D Stock Car to its
 own patch menu (footer 26.11.30), BREAK back to the main menu; and the check against the live site, up to date with a
