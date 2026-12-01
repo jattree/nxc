@@ -86,6 +86,7 @@ An extra block must never be required to play. A patch that truly needs more tha
 | `HLP1` | no, once | no | Help for the menu's lines |
 | `OPR1` | no, once | no | Which options go together, with no limit of two at once |
 | `SET3` | no, zero or more, all of one kind | yes, after its name, its banks, its table's indices and the heads of its chunks | A choice that needs more memory than the base: banks of its own, and the most memory the game needs with it |
+| `REJ1` | no, once | no | Dumps known not to work, and why |
 
 A second `OPT1`, `INF1`, `OUT1`, `NEX1` or `SIT1` is damage at once, however many there are.
 
@@ -117,9 +118,12 @@ Exactly 3 bytes. Byte 0: the loader level this patch needs. Byte 1: flags, each 
 | Bit 0 | Read tape targets, with `TAP1` | It has no snapshot target (`.z80` or `.sna`) at all |
 | Bit 1 | Read targets of several tape files, below | Every target it has is a set of files |
 | Bit 2 | Keep to `OPR1`'s rules | A reader without `OPR1`, holding two at once, could make a combination its rules forbid that it would not refuse: see "OPR1" |
-| Bits 3 to 7 | Reserved, 0 | |
+| Bit 3 | Read byte maps in a `TAP1` table, below | A `TAP1` table it has holds byte maps |
+| Bits 4 to 7 | Reserved, 0 | |
 
 A patch with only tape targets that does not set bit 0 is damage, and so is one whose targets are all sets of files that does not set bit 1. A patch that also accepts the game in one file leaves bit 1 clear, since a loader without sets can use that entry. Tapes are a flag and not a level because levels are a ladder, each including those below, and a loader that reads tapes need not read `.sna` or write snapshots. A loader older than this flag sees it set and refuses, as it should; one that skipped it would find no target it could read, and say the same.
+
+Bit 3 is the same kind of promise. A loader that cannot read byte maps would refuse a table holding them as damage, after the player has chosen, and say the wrong thing; with the bit it refuses at once and says it needs a newer loader. A writer sets bit 3 when, and only when, a table holds byte maps. A reader does not check that against the tables, as they are encrypted and it decides whether it can go on before it opens one: a loader that reads maps reads a table with them or without them alike.
 
 | Level | Means the loader can | A patch must say it when |
 |---|---|---|
@@ -130,7 +134,7 @@ A patch with only tape targets that does not set bit 0 is damage, and so is one 
 
 A loader that is shown a patch of its level or below can do all of it. `SCR1` makes a level necessary rather than optional because a loader that skipped it would write a wrong `.nex`: a patch with a `SCR1` that says level 1 is damage. A `.sna` target in a patch that also has a `.z80` target does not raise the level, as a level 1 or 2 loader skips the entry and uses the others. The level is worked out from the snapshot targets alone, so a patch with only tapes is level 1, or 2 with a `SCR1`, and sets bit 0; a tape in a patch that has a snapshot target too raises nothing, as a loader that cannot read tapes skips the entry.
 
-`tools/nxc.py` is level 3 and reads tapes, sets of them included, and keeps to `OPR1`. `firmware/nexclash.asm` is level 2 and reads tapes, sets of them included, and keeps to `OPR1`. Both refuse level 4. `SET2` raises no level: it is an extra, so a loader that does not know it skips it and offers no such line, and the game still plays.
+`tools/nxc.py` is level 3 and reads tapes, sets of them included, byte maps included, and keeps to `OPR1`. `firmware/nexclash.asm` is level 2 and reads tapes, sets of them included, byte maps included, and keeps to `OPR1`. Both refuse level 4. `SET2` raises no level: it is an extra, so a loader that does not know it skips it and offers no such line, and the game still plays.
 
 **Memory.** Byte 2 lets a loader on a smaller machine refuse rather than start a game that breaks. A writer works it out from the `.nex`: the highest bank the header lists, or 48 if the header's byte 8 asks for 1792K, whichever is higher. That is all the file shows: a build may use banks at run time that it does not load, such as Layer 2 buffers, so an author may raise it, and nothing can lower it. A reader refuses a value below a bank the header lists.
 
@@ -162,6 +166,7 @@ A reader skips an entry of a kind it does not know, or cannot read, for finding 
 - `md5`: required of a writer, 32 lower-case hexadecimal digits of the whole file. It is there to tell a person which file is wanted, and lets a reader on a PC find the file under another name (step 3 of "Applying a patch"). It unlocks nothing, so a reader may use instead the key wrap, which only that file passes.
 - `title`: optional. A loader's menu shows the first one in the file.
 - `zxdb_entry`: optional. Absent if ZXDB does not list the file.
+- `source`: optional, for the `.nfo` only: where a player gets the file (or, for a set, its files), such as `TOSEC, ZXDB`, `TOSEC` or `not in TOSEC or ZXDB`. A loader ignores it.
 
 **A set of files.** A release whose game is on several tapes, such as a side A and a side B, is one entry naming every file. Its kind has bit 7 set over the first file's kind (0x83 or 0x84); offset 2 is the first file's length, as for any entry, so a reader finds a set's first file as it finds a single one. Then, after the key wrap:
 
@@ -592,14 +597,26 @@ Every tape target is in exactly one `TAP1`, and a `TAP1` names only tape targets
 | 10 each | A copy: 2 bytes data block, 3 bytes offset in that block's bytes, 2 bytes length (1 to 16,384), 1 byte bank, 2 bytes offset in the bank. Of the data block field, bits 0 to 9 are the block's number in its file and bits 12 to 14 the file's place in a set, 0 for the first; bits 10, 11 and 15 are 0. For a single file, then, the field is the block's number, as it always was |
 | 2 | The number of sites |
 | each | A site: 1 byte bank, 2 bytes offset, 2 bytes length (at least 1), then that many bytes |
+| 2 | Only if the table goes on: the number of byte maps, at least 1 |
+| each | A byte map: 2 bytes copy number, 1 byte n, the number of steps (1 to 8), then n steps of 2 bytes, an operation and its value |
 
 and nothing after them. The header holds the start's registers, IFF1 and IFF2, interrupt mode, border, 7FFD, the last register selected on port 0xFFFD and the 16 AY registers (bytes 38 to 54), where a `.z80` file has them. Bytes a build does not use still count in the CRC.
 
-A reader refuses as damage: a table that is not exactly those fields; a header breaking its rules; a copy with bits 10, 11 or 15 of its block field set, or naming a file past the target's last; a copy naming a data block past its file's, or past the first 1,024, or whose offset plus length passes that block's end; a copy or site whose bank is 112 or above, whose length is out of range, or whose offset plus length passes 16,384; and copies, or sites, out of order. Each of the two lists goes through banks in `.nex` order, and within a bank by rising offset, with no two of one list overlapping. A copy and a site may overlap, and then the site wins.
+A reader refuses as damage: a table that is not exactly those fields; a header breaking its rules; a copy with bits 10, 11 or 15 of its block field set, or naming a file past the target's last; a copy naming a data block past its file's, or past the first 1,024, or whose offset plus length passes that block's end; a copy or site whose bank is 112 or above, whose length is out of range, or whose offset plus length passes 16,384; copies, or sites, out of order; and a byte map list with no maps, a map whose copy number is not above the last map's or not below the number of copies, or with no steps or more than 8, or a step that is not one of those below. Each of the two lists goes through banks in `.nex` order, and within a bank by rising offset, with no two of one list overlapping. A copy and a site may overlap, and then the site wins.
 
-**The banks.** The machine's banks (0 to 7 for 128K; 5, 2 and 0 for 48K), and any other bank a copy or site names, start as 16,384 zeros. The copies are made, in order, then the sites. The machine's banks are then the game's memory at the start; another bank is an **extra bank**. Building the `.nex`, an extra bank its header does not list is damage, since it would never be used and readers could differ over whether it matters; the clash fix off uses only the machine's banks, and does not read the header. A reader works out the CRC below before it uses a bank, and refuses a mismatch as damage.
+**Byte maps.** Some tape loaders decode each byte as they load it: Speedlock, for one, stores `e` and loads `(e XOR K) + 0x11`, then XORs the loaded code with another constant before it runs. Such a tape does not hold the game's bytes, only the same bytes each turned by one fixed function, so a plain copy cannot take them and the writer would carry them all as sites. A byte map says, for one copy, which function: each byte the copy takes from the tape goes through the map's steps, in order, before it is stored in the bank. Copies are numbered from 0 in the table's order, and the maps go by rising copy number, so a reader building the copies in order needs one cursor into them. A copy with no map takes its bytes as they are.
 
-**What it holds of the game.** The copies say where things go, and the bytes come from the player's tape. The sites hold what is not on the tape: the screen as drawn, variables, the stack, and tables the game's code made when it ran, which are derived from the game. **A writer takes from the tape every run of 16 bytes or more of the start that the tape holds, wherever it holds it, and carries only the rest.** So a table holds none of the tape's code or data as it is, and no more than the 24,576 bytes a snapshot patch's `SIT1` may. `tools/nxc.py` also refuses more than 8,192 bytes of sites unless told otherwise: a start state the tape does not hold is a sign of a packed or encrypted tape, whose unpacked form is the game, and a plain copy recipe is not for those.
+| Operation | Step | Does to the byte v |
+|---|---|---|
+| 1 | XOR | v XOR value |
+| 2 | ADD | (v + value) mod 256 |
+| 3 | Rotate left | v rotated left by value bits, 1 to 7, as `RLC` that many times |
+
+Any other operation, or a rotation of 0 or above 7, is damage. Every step turns the 256 byte values into themselves, so a map does too; it can only be described by its steps, at most 8 of 2 bytes each, and never as a table of values. A map so holds a loader's constants and nothing of the game, and the bytes still come from the player's tape: `0x11`, an XOR key and an ADD are all a Speedlock tape needs. A writer finds the maps by lining blocks up with the start, as a byte map keeps which bytes are equal, and fitting the steps to them (`nxc.py tape-maps`); `--tape-map BLOCK=STEPS` gives them to `make` and `add-target`. A map applies to a copy, not a block, so two copies from one block may take it through different maps, as a loader that decodes the two halves of a block with different keys needs; a writer looks for the start in each block both as it is and through its map. **What maps do not cover:** a cipher that depends on the byte's place or on bytes before it, such as a running key or a checksum fed back, and any packer, such as RLE or LZ, which changes the number of bytes. A tape needing one of those is still not a tape target. A later version may add other steps or decoders under a new flag; these three are fixed.
+
+**The banks.** The machine's banks (0 to 7 for 128K; 5, 2 and 0 for 48K), and any other bank a copy or site names, start as 16,384 zeros. The copies are made, in order, each through its byte map if it has one, then the sites. The machine's banks are then the game's memory at the start; another bank is an **extra bank**. Building the `.nex`, an extra bank its header does not list is damage, since it would never be used and readers could differ over whether it matters; the clash fix off uses only the machine's banks, and does not read the header. A reader works out the CRC below before it uses a bank, and refuses a mismatch as damage.
+
+**What it holds of the game.** The copies say where things go, and the bytes come from the player's tape. The sites hold what is not on the tape: the screen as drawn, variables, the stack, and tables the game's code made when it ran, which are derived from the game. **A writer takes from the tape every run of 16 bytes or more of the start that the tape holds, wherever it holds it, and carries only the rest.** So a table holds none of the tape's code or data as it is, and no more than the 24,576 bytes a snapshot patch's `SIT1` may. `tools/nxc.py` also refuses more than 8,192 bytes of sites unless told otherwise: a start state the tape does not hold is a sign of a packed or encrypted tape, whose unpacked form is the game, and a plain copy recipe is not for those. A tape whose loader only maps each byte by a fixed function is the exception: with its byte maps given, its bytes are taken from it as from a plain tape, and the sites are what they would be.
 
 **Where the build starts** is the writer's choice, usually a `.z80` taken in an emulator from that tape, and the build is made from that `.z80`. The fewer of its bytes that are not on the tape, the better. For The New Zealand Story in JNext (128K), with this format's writer: at the jump into the main code, 5,151 bytes in 312 sites; at "LEVEL 1-1 READY", after the first world loads and before play, 3,813 bytes in 101 sites, with 68,367 bytes in 125 copies; in play, 6,536.
 
@@ -760,7 +777,7 @@ None found: say which file is needed, and that the one there is wrong if one was
 
 **Outputs and inputs.** The loader writes to fixed names, `/tmp/NEXCLASH.NEX` and `/tmp/NEXCLASH.Z80`, on the system drive, whichever the choice. It must not be reading one of those: making the output would truncate its own input. Before it reads a patch or a game, it asks NextZXOS for the file's folder (`F_GETCWD` with A=0xFF), which gives one form, such as `C:/TMP/`, for `/tmp/x`, `c:\tmp\x`, `tmp/x` from the root, `x` from `/tmp` and any path through `..`; and compares the folder, then the name after the last `/`, `\` or `:`, without regard to case, and ignoring dots and spaces at the name's end, which FAT drops. Either output name in that folder is refused for a patch or a game, whichever route is chosen. A folder NextZXOS will not resolve is refused too. It only ever deletes an output it has created. Being in `/tmp` under another name, or under that name on another drive, is fine.
 
-**The clash fix off with a trainer on** writes the game as a `.z80` of whole pages with the POKEs in place, under the game's own header (version 1 becomes version 2), after the checks of step 4. With no trainer it is the game file itself, found as in step 3, with no further check at all, as `nxc.py --original` is, unless it was found under another name: then it is checked first, as step 3 says. `tools/nxc.py` writes the same for a `.z80`, and for a `.sna` keeps its layout, with the POKEs in place in each copy of a bank. **A tape**, trainer or not, is checked as in steps 4 and 5 and written as its start, as `TAP1` says.
+**The clash fix off with a trainer on** writes the game as a `.z80` of whole pages with the POKEs in place, under the game's own header (version 1 becomes version 2), after the checks of step 4. With no trainer it is the game file itself, found as in step 3, with no further check at all, unless it was found under another name: then it is checked first, as step 3 says. A file of no listed length is never handed over: it is refused as in step 3, with `REJ1`'s message for a dump known not to work. `nxc.py --original` checks the file it is given, or the set given with `--also`, as one found under another name, and refuses it, writing nothing, if it does not unlock the patch. `tools/nxc.py` writes the same for a `.z80`, and for a `.sna` keeps its layout, with the POKEs in place in each copy of a bank. **A tape**, trainer or not, is checked as in steps 4 and 5 and written as its start, as `TAP1` says.
 
 ## The menu
 
@@ -826,6 +843,33 @@ An optional text block, in the clear, covered by the check value as every block 
 
 A value is 1 to 64 printable ASCII characters, shown as two rows of 32, the first 32 then the rest, as they are: a reader does not wrap. `nxc.py help` wraps a text at the last space before column 33 by padding with spaces, and refuses one that is then longer than 64, an unknown key, or a `trainer_N` or `toggle_N` past the patch's last. A reader reads at most the first 1,024 bytes of the block; a line cut off there counts as absent. A longer value shows its first 64. Changing help keeps the nonce and key, like `credit`, and needs the game, as any change to a patch does.
 
+### REJ1: dumps known not to work
+
+An optional block, in the clear, covered by the check value as every block is, and skipped by a reader that does not know it, so it raises no level and sets no flag. It names dumps of the game that cannot be patch targets, such as a copy cut short or a faulty master, so that a player is told why rather than only that the file is wrong. It unlocks nothing, holds no byte of a dump and is never needed to play.
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 1 | n, the number of entries, 1 to 32 |
+| 1 | 26 + m each | The entries, one after another |
+
+Each entry:
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 1 | Kind, as in `TGT1`: 1 `.z80`, 2 `.sna`, 3 `.tap`, 4 `.tzx` |
+| 1 | 4 | The file's length in bytes |
+| 5 | 4 | CRC-32 of the whole file, as `OUT1`'s |
+| 9 | 16 | MD5 of the whole file |
+| 25 | 1 | m, the message's length, 1 to 64 |
+| 26 | m | The message: printable ASCII, 0x20 to 0x7E |
+
+**A message is at most 64 characters**, shown as two rows of 32 as help is (see "HLP1"): a reader does not wrap, and a writer refuses a longer one. n out of range, a kind other than 1 to 4, m out of range, a byte outside 0x20 to 0x7E, an entry that runs past the block, or any byte left after the last entry is damage, and so is a second `REJ1`.
+
+A reader consults `REJ1` only when no `TGT1` entry takes the file, before its plain refusal. An entry matches a file of its length whose MD5 **or** CRC-32 is the entry's: a reader checks the length first, and then whichever digest it has, so a loader with only CRC-32 need not compute MD5. On a match it shows the message, and still refuses. For a set, the first file is the one a loader has; a reader on a PC may test every file it was given.
+
+A writer refuses an entry for a dump that a target accepts (the same kind, length and MD5 as a target's first file), and one named twice by kind, length and MD5. Changing the entries keeps the nonce and key, like `credit`, and needs the game, as any change to a patch does.
+
+**Support.** `tools/nxc.py` writes it (`make --reject DUMP=MESSAGE`, `nxc.py reject PATCH GAME -o OUT --dump DUMP=MESSAGE ... [--clear]`), lists it, and shows the message instead of its refusal. `firmware/nexclash.asm` reads it on every refusal of the game file, before the menu, after it, or from a tape's part: a part of 771 bytes read from the dot file, outside its first 8K, only then. It checks every rule above, then looks through the patch's folder (8.3 names) for any file, whatever its name, of an entry's length, works out that file's CRC-32 and, on a match, shows `This dump is known not to work` with the entry's message above it; otherwise the plain refusal as before. It does not compute MD5.
 ## A .nex that carries its menu
 
 A rebuilt game must stay usable without this project. So the **default** output of both `nxc.py` and the dot command is a `.nex` with the menu in it: when it starts, on any Next or emulator that runs a `.nex` through `.nexload` or its own `.nex` loader, it shows the menu above, with every trainer, every set and every toggle the patch offers, applies the choices to the game's memory in place, from data carried in the file, and starts the game. **With choices X the game starts in exactly the state the `.nex` written by a reader for choices X starts in:** the same bytes in every bank the game's header lists, the same CPU registers but R, the same IFF, IM and I, the same MMU and the same stack. A writer offers a **bare** `.nex`, the one this document defined before, with the choices fixed when it is made: `nxc.py --bare`.

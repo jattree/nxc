@@ -147,11 +147,11 @@ class SetLoader(T.Base):
 """, "")])
         self.assertTrue(failed, "a loader keying only the first file passed")
         # Lengths of the further files not checked: a short side B goes on until the key says it is wrong, unnamed.
-        m, failed, message = self.control([("""        ld      hl,msg_wrong_game
-        jp      nz,fail_hl
-        xor     a
-        ld      (need_name),a""", """        xor     a
-        ld      (need_name),a""")], files={A: self.a, B: self.b[:-1]})
+        m, failed, message = self.control([("""        jr      z,.same
+        ld      a,1
+        ld      (seen_wrong),a
+        jp      rej_go
+.same:  xor     a""", """.same:  xor     a""")], files={A: self.a, B: self.b[:-1]})
         self.assertNotIn(B, m.printed.decode("latin-1"))
 
     def control(self, replace, files=None, keys=("enter",)):

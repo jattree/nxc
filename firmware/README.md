@@ -3,7 +3,7 @@
 `nexclash.asm` is a NextZXOS dot command. Given a `.nxc` patch and the player's own copy of the game, it shows a menu and
 rebuilds the NexClash `.nex`, with enhanced colours if chosen, or hands over the game itself, with any trainers chosen. The patch format is in
 `../spec/NXC-FORMAT.md`; `../tools/nxc.py` is the reference it matches byte for byte. It is level 2 in `OPT1`'s terms:
-`.z80` games and loading screens; and it reads `.tap` and `.tzx` games through `TAP1`, so takes `OPT1`'s tape flag. Built with NexClash by
+`.z80` games and loading screens; and it reads `.tap` and `.tzx` games through `TAP1`, byte maps included, so takes `OPT1`'s tape and byte-map flags. Built with NexClash by
 Dean Woodyatt (Bleugh.biz, `bleughb/nexclash`, GPL-3.0-or-later); this command is GPL-3.0-or-later too. Its ZX0 decoder is
 derived from dzx0_standard by Einar Saukas and Urusergi (BSD-3-Clause).
 
@@ -28,11 +28,14 @@ python tools/nxc.py handoff-bas -o NXCHAND.BAS
 
 A `.tap` or `.tzx` target is read through its `TAP1` table, as the spec says, with the same checks as `tools/nxc.py` and the same
 refusals. In order, after the game unlocks the patch: the table is decoded into its three pages and checked whole (the start
-state's header; every copy's block, length, bank and order; every site; nothing left over); then the tape is walked from its
+state's header; every copy's block, length, bank and order; every site; any byte maps, each naming a copy above the last one's,
+with 1 to 8 steps that are all XOR, ADD or a rotation by 1 to 7; nothing left over); then the tape is walked from its
 start, a block's head at a time, as far as the highest data block a copy names, and each copy is given its place in the file,
 in the table itself; then every bank the start state has is built once and its CRC compared with the table's; building the
 `.nex`, an extra bank the header does not list is refused. A bank is then built when it is needed: zeros, each copy read from
-the tape straight into it, then the table's sites. A tape is never handed over as it is: with the clash fix off, trainer or not,
+the tape straight into it and, if the table gives it a byte map, each step of the map run over its bytes in the bank, then the
+table's sites. The maps are found for each copy by walking the list from its start, which `tap_maps` (two spare bytes after the
+table's bank bits, over the nonce) keeps from the first part to the third; they are few, so this costs nothing that shows. A tape is never handed over as it is: with the clash fix off, trainer or not,
 the start state is written as a `.z80` of whole pages to `/tmp/NEXCLASH.Z80`, and `%x` is 2 as for a snapshot.
 
 Measured on the Z80 harness at 28 MHz, with no file I/O: The New Zealand Story (a 178,176-byte `.tap`, a 147,968-byte `.nex`)
@@ -270,7 +273,7 @@ then reads `[Spanish]` with no language set chosen and the set's name, such as `
 The command shows the same menu, from the same `menu.asm`, as a `.nex` that carries it (the spec's "The menu"): a blue bar
 with the title and stripes, the publisher in white below, `TRAINER` and `OPTIONS` in yellow, `ON`
 green and `OFF` red, `ENTER play` and `BREAK exit`, the help from `HLP1` of the line last keyed (the number keys are the only keys;
-no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.11.30`), which is also in its refusal `Needs a .NEXCLASH after 26.11.30` (NextZXOS shows 32 characters of a command's error: the loader before said `Patch needs a newer .NEXCLASH`), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
+no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.01`), which is also in its refusal `Needs a .NEXCLASH after 26.12.01` (NextZXOS shows 32 characters of a command's error: the loader before said `Patch needs a newer .NEXCLASH`), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
 (after the tape parts) into the page at 0xA000, with interrupts off, and builds the description there from the patch; the font
 is ROM 3's, read from the card's `C:/MACHINES/NEXT/enNextZX.rom` at 0xFD00, as a dot command cannot see the ROM (without the
 file it stops with `Needs NEXT/enNextZX.rom: no font`). It switches to layer 0 for the menu if the caller is in another, and
@@ -317,16 +320,19 @@ Copy the three files as above with the game and `Cobra.nxc` into one folder, sel
 ## Memory
 
 8K for the command, loaded in steps, then variables, buffers and a 154-byte stack. NextZXOS loads the file's first
-8,192 bytes at 0x2000, and leaves the file open after them. That part is resident code, 1,547 bytes, with 5,076 bytes used only up
+8,192 bytes at 0x2000, and leaves the file open after them. That part is resident code, 1,525 bytes, with 5,067 bytes used only up
 to the menu after it, then padding. After the menu, with `M_GETHANDLE`, the next 5,065 bytes are read in over what
-was only for the menu: the code every route shares, then, from 0x3539, 1,179 bytes that read a snapshot, behind a table of five
-jumps. For a tape, three parts that follow in the file are read in their turn over the snapshot's: the first, 916 bytes, finds and
-checks the table and keys a set's further files; the second, 896 bytes, walks the tape (a set's files one after another); the
-third, 571 bytes, builds the banks and writes the clash fix off. The slot holds 1,254. Code run once that has no room
+was only for the menu: the code every route shares, then, from 0x3523, 1,179 bytes that read a snapshot, behind a table of five
+jumps. For a tape, three parts that follow in the file are read in their turn over the snapshot's: the first, 1,044 bytes, finds and
+checks the table, byte maps included, and keys a set's further files; the second, 896 bytes, walks the tape (a set's files one
+after another); the third, 749 bytes, builds the banks, applies the byte maps and writes the clash fix off. The slot holds 1,276. Code run once that has no room
 there runs from the menu's page mapped at 0x6000 (`big_call`): the `SET3` code, `check_screen`, `all_banks_available` and
 `load_bank_index`. A set's names are kept, after its files
 are found, in the patch path's buffer, and each part opens the one it needs with gh, so only one game file is open at a time. A short or mismatched file, at any
-part, gets a message and does nothing. Plus six 8K pages
+part, gets a message and does nothing. Every refusal of the game file, at any of those points, reads one more part over
+the slot, 771 bytes from the end of the file, which checks the patch's `REJ1` (dumps known not to work): it looks through the
+patch's folder for a file of an entry's length, whatever its name, works out its CRC-32 and, if it is an entry's, shows
+`This dump is known not to work` with the entry's message above it; its variables lie in the trainers' table. Plus six 8K pages
 from `IDE_BANK`, paged at MMU3 to MMU5 with interrupts off and the stack in the 8K: two for the bank being built, one for
 the file buffer and tables, three for the site table, three more for each set chosen, and three for a tape's table,
 so 48K, or 72K with one set or a tape, or 96K with two sets or a set and a tape. A tape and two sets need 120K, and the refusal for

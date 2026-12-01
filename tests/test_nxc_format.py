@@ -311,10 +311,15 @@ class OneValidationRoute(Case):
                     self.assert_no_decompression(call)
 
     def test_original_with_no_trainer_is_the_file_itself_unchecked(self) -> None:
-        self.assertEqual(nxc.original_with_pokes(self.patch, b"not the game", None), b"not the game")
         self.assertEqual(nxc.original_with_pokes(self.patch, self.game, []), self.game)
-        with self.assertRaises(nxc.Wrong):
-            nxc.original_with_pokes(self.patch, b"not the game", [1])
+        other = bytes(len(self.game))                       # a target's length is all a loader asks of a file under its name
+        self.assertEqual(nxc.original_with_pokes(self.patch, other, None), other)
+        with self.assertRaises(nxc.Wrong):                  # named, or found under another name: checked
+            nxc.original_with_pokes(self.patch, other, None, checked=True)
+        self.assertEqual(nxc.original_with_pokes(self.patch, self.game, None, checked=True), self.game)
+        for chosen in (None, [1]):                          # no target's length: refused, never handed back
+            with self.subTest(chosen=chosen), self.assertRaises(nxc.Wrong):
+                nxc.original_with_pokes(self.patch, b"not the game", chosen)
 
     def test_short_files_and_empty_blocks_are_clean_refusals(self) -> None:
         for data in (b"", b"N", b"NXC1", b"NXC1\x01", b"NXC1\x01\0", self.patch[:37], self.patch[:39]):
@@ -817,7 +822,9 @@ class Split(Case):
         self.assertGreater(len(self.binary), H.FIRST_PART)
         sizes = [self.symbols[n] for n in ("ov_size", "tape1_size", "tape2_size", "tape3_size", "mp_size", "mnx_size")]
         sizes += [self.symbols[n] + 4 for n in ("STUB1_LEN", "STUB2_LEN", "STUB3_LEN")]     # then the three stubs, each with the tag
+        sizes.append(self.symbols["rej_size"])                                              # then the known-dumps part, read only to refuse
         self.assertEqual(len(self.binary), H.FIRST_PART + sum(sizes))
+        self.assertEqual(self.symbols["FILE_REJ_AT"], len(self.binary) - self.symbols["rej_size"])
         at = H.FIRST_PART
         for size in sizes:                                  # the overlay, a tape's three parts, the menu's, the writer's: each ends in the tag
             at += size
