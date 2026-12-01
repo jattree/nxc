@@ -39,13 +39,14 @@ LPF_50          equ 312                     ; lines a frame, for the write times
 END_CLOSED      equ 1                       ; r_end: how an answer ended
 END_LOST        equ 2
 END_QUIET       equ 3
-END_FULL        equ 4                       ; the caller's room (get_mem)
+END_FULL        equ 4                       ; the ring full, the hash behind: ended by choice
 
 F_OPEN          equ $9a
 F_CLOSE         equ $9b
 F_READ          equ $9d
 F_WRITE         equ $9e
 F_SEEK          equ $9f
+F_SYNC          equ $9c
 F_STAT          equ $ac
 F_UNLINK        equ $ad
 MODE_READ       equ $01
@@ -59,9 +60,10 @@ MODE_NEW        equ $0e                     ; write, create or truncate
         jp      get_mem
         jp      fetch
 
-; A: 0 background, 1 foreground. The UART at 115200, the chip there (AT, twice a second apart), its echo noted and
+; C: 0 background, 1 foreground (part_call has A and HL). The UART at 115200, the chip there (AT, twice a second apart), its echo noted and
 ; turned off, one connection at a time. A: E_OK, or E_NO_ANSWER (no chip).
 open:   ld      (n_sp),sp
+        ld      a,c
         and     1
         ld      (n_fg),a
         xor     a
@@ -537,7 +539,13 @@ wait_for:
         xor     a
         ret
 .byte:  call    tail_add
-        ld      hl,(wf_list)
+        cp      10                          ; (every text ends in LF, '>' or 'D')
+        jr      z,.check
+        cp      '>'
+        jr      z,.check
+        cp      'D'
+        jr      nz,.poll
+.check: ld      hl,(wf_list)
         ld      c,1
 .token: ld      a,(hl)
         or      a
@@ -640,11 +648,25 @@ answer: xor     a
         jr      z,.idle
         and     $0c                         ; the buffer full or near: noted
         jr      nz,.flag
-.read:  ld      b,high UART_RX
+.go:    ld      a,(p_state)                 ; the body's bytes of a piece, into the ring: a run at a time
+        cp      2
+        jr      nz,.read
+        ld      a,(h_state)
+        cp      2
+        jr      nz,.read
+        ld      a,(b_done)
+        or      a
+        jr      nz,.read
+        ld      a,(r_sink)
+        or      a
+        jr      z,.read
+        call    run_in
+        jr      .next
+.read:  ld      b,high UART_RX              ; anything else a byte at a time
         in      a,(c)
-        ld      hl,r_any
-        ld      (hl),h
         call    byte
+.next:  ld      hl,r_any
+        ld      (hl),h
         ld      a,(r_end)
         or      a
         jr      z,.poll
@@ -652,12 +674,85 @@ answer: xor     a
 .flag:  ld      hl,n_flags
         or      (hl)
         ld      (hl),a
-        jr      .read
+        jr      .go
 .idle:  call    idle
         ld      a,(r_end)
         or      a
         jr      z,.poll
         ret
+
+; The body's bytes of a piece into the ring, as many as wait, no more than the piece, the body and the ring's room
+; hold: about 95 T-states a byte.
+run_in: ld      hl,(p_left)
+        ld      de,(r_room)
+        call    min_hl_de
+        ld      h,b
+        ld      l,c
+        ld      a,(b_left + 2)
+        ld      e,a
+        ld      a,(b_left + 3)
+        or      e
+        jr      nz,.most
+        ld      de,(b_left)
+        call    min_hl_de
+        ld      h,b
+        ld      l,c
+.most:  ex      de,hl                       ; DE: how many at most, 1 or more
+        push    de
+        ld      hl,(w_ptr)
+        ld      bc,UART_TX
+.b:     in      a,(c)
+        rra
+        jr      nc,.out
+        ld      b,high UART_RX
+        in      a,(c)
+        ld      b,high UART_TX
+        ld      (hl),a
+        inc     l
+        jr      z,.page
+.on:    dec     de
+        ld      a,d
+        or      e
+        jr      nz,.b
+.out:   ld      (w_ptr),hl
+        pop     hl                          ; BC: how many came
+        or      a
+        sbc     hl,de
+        ld      b,h
+        ld      c,l
+        ld      hl,(w_cnt)
+        add     hl,bc
+        ld      (w_cnt),hl
+        ld      hl,(r_room)
+        or      a
+        sbc     hl,bc
+        ld      (r_room),hl
+        ld      hl,(p_left)
+        or      a
+        sbc     hl,bc
+        ld      (p_left),hl
+        ld      hl,b_left
+        call    sub32_bc
+        ld      hl,b_left
+        call    is_zero32
+        jr      nz,.piece
+        inc     a
+        ld      (b_done),a
+.piece: ld      hl,(p_left)
+        ld      a,h
+        or      l
+        call    z,piece_end
+        ld      hl,(r_room)
+        ld      a,h
+        or      l
+        ret     nz
+        jp      ring_full
+.page:  inc     h
+        ld      a,h
+        cp      high RING_END
+        jr      nz,.on
+        ld      h,high RING_START
+        jr      .on
 
 ; The UART empty: one thing that takes time, the slowest first in need. Once a frame: the quiet time counted, the
 ; longest gap kept, tick. Otherwise 64 bytes hashed, or 1K to 2K written, of what is whole.
@@ -672,19 +767,34 @@ idle:   ld      hl,(frames)
         ld      a,(r_sink)
         or      a
         ret     z
-        ld      hl,(c_cnt)                  ; 64 to hash?
-        ld      de,(h_cnt)
-        or      a
-        sbc     hl,de
-        ld      de,HASH_MAX
-        sbc     hl,de
-        jp      nc,hash_unit
-        ld      hl,(c_cnt)                  ; 1K to write?
+        ld      hl,(c_cnt)                  ; not yet written
         ld      de,(f_cnt)
         or      a
         sbc     hl,de
-        ld      de,WRITE_MIN
+        push    hl
+        ld      hl,(c_cnt)                  ; not yet hashed
+        ld      de,(h_cnt)
+        or      a
         sbc     hl,de
+        pop     de
+        ex      de,hl                       ; HL unwritten, DE unhashed
+        or      a
+        sbc     hl,de
+        add     hl,de
+        jr      c,.hash                     ; the card behind the hash, and 1K to write: written
+        ld      bc,WRITE_MIN
+        sbc     hl,bc
+        jp      nc,write_unit
+        add     hl,bc
+.hash:  ex      de,hl                       ; 64 to hash: hashed
+        ld      bc,HASH_MAX
+        or      a
+        sbc     hl,bc
+        jp      nc,hash_unit
+        ex      de,hl                       ; or 1K to write
+        ld      bc,WRITE_MIN
+        or      a
+        sbc     hl,bc
         jp      nc,write_unit
         ret
 .frame: ld      hl,r_any                    ; anything since the last frame: the quiet time begins again
@@ -843,30 +953,9 @@ byte:   ld      c,a
         jr      z,.body
         call    head_byte
         jr      .count
-.body:  ld      a,(b_done)
+.body:  ld      a,(b_done)                  ; (the ring's: run_in)
         or      a
         jr      nz,.count
-        ld      a,(r_sink)
-        or      a
-        jr      z,.mem
-        ld      hl,(w_ptr)                  ; into the ring
-        ld      (hl),c
-        inc     hl
-        ld      a,h
-        cp      high RING_END
-        jr      nz,.w
-        ld      hl,RING_START
-.w:     ld      (w_ptr),hl
-        ld      hl,(w_cnt)
-        inc     hl
-        ld      (w_cnt),hl
-        ld      hl,(r_room)
-        dec     hl
-        ld      (r_room),hl
-        ld      a,h
-        or      l
-        call    z,ring_full
-        jr      .left
 .mem:   ld      hl,(r_room)                 ; into the caller's memory
         ld      a,h
         or      l
@@ -902,7 +991,10 @@ byte:   ld      c,a
         ld      a,h
         or      l
         ret     nz
-        ld      (p_state),a                 ; its end: what follows it must be in place
+; A piece's end: what follows it must be in place.
+piece_end:
+        xor     a
+        ld      (p_state),a
         ld      (p_tok),a
         ld      hl,n_tail
         ld      b,10
@@ -981,28 +1073,40 @@ keep_tail:
         ldir
         ret
 
-; The ring has no room for the next byte: what is whole hashed and written until it has. If nothing in it is whole,
-; the piece is longer than the ring can hold: taken as lost.
+; The ring has no room for the next byte. The card behind: written, as often as it takes. The hash behind (the
+; site sends faster than the Z80 hashes): the answer is ended here, what is not whole dropped, so that the hash
+; catches up before the next GET goes on with a Range; nothing is lost but the connection's time.
 ring_full:
-        ld      hl,(c_cnt)
+        ld      hl,(w_cnt)
         ld      de,(h_cnt)
         or      a
         sbc     hl,de
-        jr      z,.hashed
-        call    hash_unit
-        jr      .again
-.hashed:
-        ld      hl,(c_cnt)
+        push    hl
+        ld      hl,(w_cnt)
         ld      de,(f_cnt)
         or      a
         sbc     hl,de
-        jp      z,lost
+        pop     de
+        or      a
+        sbc     hl,de                       ; (w - f) - (w - h)
+        jr      c,.end
+        ld      hl,(c_cnt)                  ; the card's: written, if anything whole waits
+        ld      de,(f_cnt)
+        or      a
+        sbc     hl,de
+        jr      z,.end
         call    write_unit
-.again: ld      hl,(r_room)
+        ld      hl,(r_room)
         ld      a,h
         or      l
         ret     nz
         jr      ring_full
+.end:   ld      hl,n_full
+        inc     (hl)
+        call    drop
+        ld      a,END_FULL
+        ld      (r_end),a
+        ret
 
 ; Up to 64 whole bytes hashed (to the ring's end at most).
 hash_unit:
@@ -1043,8 +1147,10 @@ write_unit:
         or      c
         ret     z
         push    bc
-        call    clock
-        ld      (n_w0),hl
+        call    line_now
+        ld      (n_l0),hl
+        ld      hl,(frames)
+        ld      (n_f0),hl
         pop     bc
         push    bc
         ld      hl,(f_ptr)
@@ -1062,10 +1168,7 @@ write_unit:
         cp      e
         jr      nz,.bad
         push    de
-        call    clock                       ; how long it took: the longest kept, in lines
-        ld      de,(n_w0)
-        or      a
-        sbc     hl,de
+        call    since                       ; how long it took: the longest kept, in lines
         ld      de,(n_wmax)
         or      a
         sbc     hl,de
@@ -1087,6 +1190,16 @@ write_unit:
         ld      hl,got
         call    add32_bc
         call    show_got
+        ld      hl,n_unsynced               ; every 64K the file's length made lasting (F_SYNC), so that a power
+        ld      a,(hl)                      ; cut keeps what came (its directory entry is otherwise written at
+        add     a,b                         ; the close)
+        ld      (hl),a
+        jr      nc,room
+        ld      (hl),0
+        ld      a,(n_handle)
+        rst     $08
+        db      F_SYNC
+        jr      c,.bad
         jr      room
 .bad:   ld      a,E_CARD
         jp      fail
@@ -1181,42 +1294,68 @@ ring_add:
         pop     de
         ret
 
-; HL: the time in raster lines, frames x 312 + the line (for the longest card write; wraps, differences only).
-clock:  ld      hl,(frames)
-        push    hl
-        ld      bc,$243b
+; HL: the raster line now (NextREG $1E, $1F), counted from n_lint, the line where the frame interrupt comes.
+line_now:
+        call    .raw
+        ld      de,(n_lint)
+        or      a
+        sbc     hl,de
+        ret     nc
+        ld      de,(n_lpf)
+        add     hl,de
+        ret
+.raw:   ld      bc,$243b
         ld      a,$1e
         out     (c),a
         inc     b
-        in      d,(c)
+        in      a,(c)
+        and     1
+        ld      h,a
         dec     b
         ld      a,$1f
         out     (c),a
         inc     b
-        in      e,(c)
-        ld      a,d
-        and     1
-        ld      d,a
-        pop     hl
-        push    de
-        ld      d,h                         ; x 312: x 256 + x 32 + x 16 + x 8
-        ld      e,l
-        add     hl,hl
-        add     hl,hl
-        add     hl,hl
-        push    hl                          ; x 8
-        add     hl,hl
-        push    hl                          ; x 16
-        add     hl,hl                       ; x 32
-        pop     bc
-        add     hl,bc
-        pop     bc
-        add     hl,bc
+        in      l,(c)
+        ret
+
+; HL: lines since n_l0 and n_f0 (frames), exact when n_lint and n_lpf are the video timing's (a test build measures
+; them; otherwise to a frame or so).
+since:  call    line_now
+        ld      de,(n_l0)
+        or      a
+        sbc     hl,de                       ; the lines' difference, signed
+        push    hl
+        ld      hl,(frames)
+        ld      de,(n_f0)
+        or      a
+        sbc     hl,de
         ld      a,h
-        add     a,e
-        ld      h,a
-        pop     de
+        or      a
+        jr      nz,.long
+        or      l
+        pop     hl
+        jr      nz,.frames
+        bit     7,h                         ; within a frame: round the line count
+        ret     z
+        ld      de,(n_lpf)
         add     hl,de
+        ret
+.frames:
+        ld      b,a
+        ex      de,hl
+        ld      hl,0
+.f:     push    de
+        ld      de,(n_lpf)
+        add     hl,de
+        pop     de
+        djnz    .f
+        add     hl,de
+        bit     7,h
+        ret     z
+.zero:  ld      hl,0
+        ret
+.long:  pop     hl
+        ld      hl,$ffff
         ret
 
 show_got:
@@ -1886,7 +2025,11 @@ n_before:       ds      4
 n_last:         ds      4
 n_left:         ds      4
 n_put:          dw      0
-n_w0:           dw      0
+n_l0:           dw      0
+n_unsynced:     db      0                   ; 256-byte units written since the last F_SYNC
+n_lint:         dw      0                   ; the line where the frame interrupt comes,
+n_lpf:          dw      LPF_50              ; and the lines in a frame
+n_f0:           dw      0
 got:            ds      4                   ; the file's bytes on the card
 ; what the fetches saw, for a test build to show (never cleared here)
 n_requests:     db      0
@@ -1895,6 +2038,7 @@ n_pmax:         dw      0
 n_pmin:         dw      $ffff
 n_lost:         db      0
 n_quiets:       db      0
+n_full:         db      0                   ; answers ended as the hash was behind
 n_wrongs:       db      0
 n_flags:        db      0                   ; the UART's bits 2 and 3 (full, near full), as seen
 n_gap:          dw      0                   ; frames: the longest with nothing in an answer

@@ -34,8 +34,9 @@ from collections import deque
 from pathlib import Path
 
 CPU = 28_000_000
-T_BYTE = CPU * 10 / 115200
-MS = CPU // 1000
+WAITS = 1.23                            # core 3.0.5's wait state at 28 MHz: the Z80 does about 1/1.23 of its T-states
+T_BYTE = CPU / WAITS * 10 / 115200      # in the emulator's T-states, which have no waits: so a byte comes sooner
+MS = int(CPU / WAITS) // 1000
 FIFO = 512
 NEAR = 384
 
@@ -208,7 +209,7 @@ class SiteESP:
                 first, last = int(a), (int(b) if b else None)
         if self.on_request:
             self.on_request(len(self.log), path, first)
-        entry = {"path": path, "first": first, "last": last, "status": None, "body": 0}
+        entry = {"path": path, "first": first, "last": last, "status": None, "body": 0, "ms": round(now / MS)}
         self.log.append(entry)
         if self.fault("silent", path):
             return

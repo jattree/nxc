@@ -36,8 +36,9 @@ NR_ACCESS       equ $253b
 
 ; the fourth page, at 0x8000: the IM2 table, the interrupt, the launcher's fields as NET knows them, the stack
 VPAGE           equ $8000
-IM2_TABLE       equ $8000                   ; 257 bytes of $81
-ISR_AT          equ $8181
+IM2_TABLE       equ $8000                   ; the Next's vectors 0 to 15 (hardware IM2, NextREG $C0: from 0)
+NOP_ISR_AT      equ $8100
+ISR_AT          equ $8110
 V               equ $8200
 frames          equ V + 0                   ; 2
 upd_rx          equ V + 2                   ; 1
@@ -100,15 +101,41 @@ dot_start:
         ld      a,$55
         call    nr_read
         ld      (save_mmu + 3),a
-        ld      a,$07                       ; 28 MHz
+        ld      hl,save_int                 ; the interrupt's NextREGs
+        ld      de,int_regs
+.ints:  ld      a,(de)
+        cp      $ff
+        jr      z,.speed
+        push    hl
+        push    de
+        call    nr_read
+        pop     de
+        pop     hl
+        ld      (hl),a
+        inc     hl
+        inc     de
+        inc     de
+        jr      .ints
+.speed: ld      a,$07                       ; 28 MHz
         ld      e,3
         call    nr_write
         call    load_parts
         jp      c,parts_bad
         call    set_up                      ; the fourth page at 0x8000, the fields
-        ld      a,$80                       ; the frame interrupt, IM2
+        ld      a,$80                       ; the frame interrupt: the Next's IM2 mode, as the launcher has it
         ld      i,a
-        im      2
+        ld      hl,int_regs
+.reg:   ld      a,(hl)
+        inc     hl
+        cp      $ff
+        jr      z,.im2
+        ld      e,(hl)
+        inc     hl
+        push    hl
+        call    nr_write
+        pop     hl
+        jr      .reg
+.im2:   im      2
         ld      sp,STACK_TOP
         ei
         call    run
@@ -148,7 +175,22 @@ finish:
         ld      hl,save_speed
         ld      e,(hl)
         call    nr_write
-        ld      sp,(entry_sp)
+        ld      hl,save_int                 ; the interrupt's NextREGs as they were
+        ld      de,int_regs
+.ints:  ld      a,(de)
+        cp      $ff
+        jr      z,.back
+        push    hl
+        push    de
+        ld      e,(hl)
+        call    nr_write
+        pop     de
+        pop     hl
+        inc     hl
+        inc     de
+        inc     de
+        jr      .ints
+.back:  ld      sp,(entry_sp)
         call    give_pages
         ld      hl,RES
         call    print0
@@ -173,9 +215,10 @@ stub_ei:
 
 ; ---- the run, on the fourth page's stack with the interrupt on
 
-run:    ld      hl,(frames)
+run:    call    lines                       ; the video timing, for the card writes' times
+        ld      hl,(frames)
         ld      (t_start),hl
-        ld      a,1                         ; foreground: BREAK stops it
+        ld      c,1                         ; foreground: BREAK stops it
         call    net_open
         ld      (r_open),a
         or      a
@@ -190,6 +233,38 @@ run:    ld      hl,(frames)
         ld      hl,(frames)
         ld      (t_end),hl
         jp      net_close
+
+; The line the frame interrupt comes at, and the lines in a frame: the largest line seen in the frame after.
+lines:  call    .next
+        call    net.line_now.raw
+        ld      (net.n_lint),hl
+        ld      hl,0
+        ld      (lpf_max),hl
+        ld      hl,(frames)
+        ld      (lpf_f),hl
+.max:   call    net.line_now.raw
+        ld      de,(lpf_max)
+        or      a
+        sbc     hl,de
+        add     hl,de
+        jr      c,.less
+        ld      (lpf_max),hl
+.less:  ld      hl,(frames)
+        ld      de,(lpf_f)
+        or      a
+        sbc     hl,de
+        jr      z,.max
+        ld      hl,(lpf_max)
+        inc     hl
+        ld      (net.n_lpf),hl
+        ret
+.next:  ld      hl,(frames)                 ; to the next frame
+.wait:  ld      de,(frames)
+        or      a
+        sbc     hl,de
+        add     hl,de
+        jr      z,.wait
+        ret
 
 ; AT+GMR: what the chip says, a second at most, into GMRBUF.
 gmr:    call    net.uart_drain
@@ -420,11 +495,21 @@ set_up: ld      a,$54
         ld      bc,$1fff
         ld      (hl),0
         ldir
-        ld      hl,IM2_TABLE
-        ld      de,IM2_TABLE + 1
-        ld      bc,256
-        ld      (hl),high ISR_AT
-        ldir
+        ld      hl,IM2_TABLE            ; every vector a plain return but the frame's
+        ld      b,16
+.vec:   ld      (hl),low NOP_ISR_AT
+        inc     hl
+        ld      (hl),high NOP_ISR_AT
+        inc     hl
+        djnz    .vec
+        ld      hl,ISR_AT
+        ld      (IM2_TABLE + 11 * 2),hl
+        ld      hl,$4ded                    ; ei, reti
+        ld      (NOP_ISR_AT + 1),hl
+        ld      a,$fb
+        ld      (NOP_ISR_AT),a
+        ld      a,$4d
+        ld      (NOP_ISR_AT + 2),a
         ld      hl,isr
         ld      de,ISR_AT
         ld      bc,isr_end - isr
@@ -541,6 +626,13 @@ isr:    push    af
         ei
         reti
 isr_end:
+
+int_regs:
+        db      $c0,%00000001               ; hardware IM2, vectors from 0
+        db      $c4,%00000001               ; the ULA's frame interrupt
+        db      $c5,0                       ; no CTC interrupts
+        db      $c6,0                       ; no UART interrupts
+        db      $ff
 
 nr_write:                                   ; NextREG A = E
         ld      bc,NR_SELECT
@@ -1219,6 +1311,7 @@ entry_sp:       dw      0
 save_speed:     db      0
 save_mmu:       ds      4
 save_row:       ds      32
+save_int:       ds      4
 pages:
 page_net:       db      0
 page_hash:      db      0
@@ -1234,6 +1327,8 @@ t_open:         dw      0
 t_fetch:        dw      0
 t_end:          dw      0
 t_gmr:          dw      0
+lpf_max:        dw      0
+lpf_f:          dw      0
 frames_used:    dw      0
 had:            ds      4
 fetched:        ds      4
@@ -1256,30 +1351,8 @@ stub_stack      equ     $3ff0
         include "net.asm"
         ent
 
-; ---- HASH, 8K at 0x4000: BLAKE2s-256 behind the jump table of upd_defs.asm (pointers in DE)
+; ---- HASH, part 3 of c:/dot/NXC (crypto's upd_hash.asm), 8K at 0x4000
 
         disp    $4000
-hash_part:
-        jp      blake2s_init
-        jp      .update
-        jp      blake2s_final
-        jp      .save
-        jp      .load
-.update:
-        ex      de,hl
-        jp      blake2s_update
-.save:  ld      hl,blake2s_state
-        ld      bc,H_STATE_SIZE
-        ldir
-        ret
-.load:  ex      de,hl
-        ld      de,blake2s_state
-        ld      bc,H_STATE_SIZE
-        ldir
-        ret
-        include "crypto/blake2s.asm"
-hash_end:
-        ASSERT  hash_end <= $5ffc, "HASH is full"
-        ds      $5ffc - $, 0
-        db      "NXH1"
+        include "upd_hash.asm"
         ent

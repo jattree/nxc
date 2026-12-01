@@ -13,12 +13,13 @@ import tempfile
 from pathlib import Path
 
 import nxc_harness as nh
-from fake_esp import MS
+from fake_esp import MS, WAITS
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "firmware" / "dltest.asm"
-T_PER_BYTE = 137                       # a card write, T-states a byte (205K a second at 28 MHz)
-T_LINE = nh.FRAME / 312
+FRAME = int(nh.FRAME / WAITS)          # 20 ms in the emulator's T-states (no waits), as fake_esp counts time
+T_PER_BYTE = int(137 / WAITS)          # a card write, a byte (205K a second, as INSTALL.NEX measured)
+T_LINE = FRAME / 312
 
 
 def assemble() -> tuple[bytes, dict[str, int]]:
@@ -50,12 +51,16 @@ class DotRun(nh.Launcher):
         self.word_pokes = dict(pokes or {})
         self.in_run = False
         self.run_for = 0
+        self.last_look = 0
+        self.longest_look = (0, 0, 0)                    # the longest between two looks at the UART: T, PC, when
+        self.pending = False
+        self.syncs = 0
         self.allocated: list[int] = []                   # DLTEST's pages: NET's, HASH's, the stand-in's
 
     def p3dos(self) -> bool:
-        reason = self.m.alt_l
+        reason, bank = self.m.alt_l, self.m.de == 0x01BD
         ok = super().p3dos()
-        if ok and reason == 1 and self.m.de == 0x01BD:
+        if ok and reason == 1 and bank:
             self.allocated.append(self.m.e)
         return ok
 
@@ -66,7 +71,13 @@ class DotRun(nh.Launcher):
 
     def input(self, port: int) -> int:
         if port == 0x133B:
-            return self.sesp.status(self.now())
+            now = self.now()
+            gap = now - self.last_look
+            self.last_look = now
+            a = self.symbols["upd_rx"]                 # (while an answer comes)
+            if gap > self.longest_look[0] and self.mmu[4] in self.taken and self.m.memory[a]:
+                self.longest_look = (gap, self.m.pc, now)
+            return self.sesp.status(now)
         if port == 0x143B:
             return self.sesp.read(self.now())
         if port == 0x253B and self.selected in (0x1E, 0x1F):
@@ -79,21 +90,6 @@ class DotRun(nh.Launcher):
             self.sesp.write(self.now(), value)
             return
         super().output(port, value)
-
-    def interrupt(self) -> None:
-        """IM2 as DLTEST sets it (no hardware IM2 mode): the vector at I x 256 + 0xFF."""
-        m = self.m
-        if not m.iff1 or m._Z80State__int_mode.tolist()[0] != 2:
-            return
-        table = m.i << 8 | 0xFF
-        if m.halted:
-            m.halted = False
-            m.pc = (m.pc + 1) & 0xFFFF
-        m.iff1 = m.iff2 = 0
-        m.sp = (m.sp - 2) & 0xFFFF
-        m.memory[m.sp] = m.pc & 0xFF
-        m.memory[(m.sp + 1) & 0xFFFF] = m.pc >> 8
-        m.pc = m.memory[table] | m.memory[(table + 1) & 0xFFFF] << 8
 
     # ---- NextZXOS
 
@@ -149,6 +145,15 @@ class DotRun(nh.Launcher):
             m.a = handle
             self.ticks += 2 * MS
             return None
+        if function == 0x9C:                                 # F_SYNC: the file as written so far, on the card
+            entry = self.handles.get(m.a)
+            if entry is None or entry[0] != "file":
+                self.problems.append(f"F_SYNC on handle {m.a}")
+                return 13
+            entry[1].write_bytes(bytes(entry[2]))
+            self.syncs += 1
+            self.ticks += 3 * MS
+            return None
         if function == 0x9E:                                 # F_WRITE: its time
             n = m.bc
             extra = self.slow_writes.get(self.n_writes, 0)
@@ -187,25 +192,26 @@ class DotRun(nh.Launcher):
                     m.memory[a] = value & 255
                     m.memory[a + 1] = value >> 8
                 poked = True
-            self.run_for = max(1, min(nh.FRAME, self.next_frame - self.ticks))
+            self.run_for = max(1, min(FRAME, self.next_frame - self.ticks, 100 if self.pending else FRAME))
             m.ticks_to_stop = self.run_for
             self.in_run = True
             m.run()
             self.in_run = False
             self.ticks += self.run_for - m.ticks_to_stop
             self.step_due()
-            if self.ticks >= self.next_frame and m.pc not in (0x0008, 0x0010, nh.RETURN_AT):
-                while self.ticks >= self.next_frame + nh.FRAME:     # frames that passed in a NextZXOS call
-                    self.next_frame += nh.FRAME
-                    if m.iff1 and m.i == 0x80:
+            if self.ticks >= self.next_frame:              # the frame interrupt, held by the Next's IM2 mode
+                while self.ticks >= self.next_frame + FRAME:        # (frames in a NextZXOS call: counted there)
+                    self.next_frame += FRAME
+                    if m.i == 0x80 and self.nextregs.get(0xC0, 0) & 1:
                         v = (m.memory[frames_at] | m.memory[frames_at + 1] << 8) + 1
                         m.memory[frames_at] = v & 255
                         m.memory[frames_at + 1] = (v >> 8) & 255
-                if not m.int_disabled:
-                    self.next_frame += nh.FRAME
-                    self.interrupt()
-                    continue
-                self.next_frame = self.ticks + 1
+                self.next_frame += FRAME
+                self.pending = True
+            if self.pending and m.iff1 and not m.int_disabled and m.pc not in (0x0008, 0x0010, nh.RETURN_AT):
+                self.pending = False
+                self.interrupt()
+                continue
             if m.pc == nh.RETURN_AT:
                 break
             if m.pc == 0x0008:
