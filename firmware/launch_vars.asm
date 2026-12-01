@@ -14,6 +14,14 @@ key_latch:      db      0                   ; a key that went down, not taken ye
 latch_caps:     db      0                   ; CAPS SHIFT with it
 isr_prev:       db      0                   ; the key down at the frame before
 pad_prev:       db      0                   ; the joystick's buttons down at the frame before
+hold_on:        db      0                   ; FIRE timed (the list: latch_list)
+fire_st:        db      0                   ; 1: FIRE down and timed from fire_t, 2: its hold taken
+fire_t:         dw      0
+dev_pad:        db      0                   ; 1: the pad was used last, 0: the keyboard (as the launcher starts)
+pad_off:        db      0                   ; joystick 1 in I/O mode: no pad read (pad_mode)
+dev_new:        db      0                   ; dev_pad changed: the hints that name keys to draw again
+box_on:         db      0                   ; the actions box is up (launch_box.asm)
+last_game:      dw      0                   ; the game played last, $FFFF none (DET_LAST)
 job:            db      0
 mmu3:           db      $ff
 my_count:       db      0
@@ -121,6 +129,22 @@ row_flags:      db      0
 row_bg:         db      0
 row_fg:         db      0
 drawn_cursor:   dw      0
+bar_y:          db      0                   ; the bar's top row on the screen as drawn, bar_to where it goes (glide)
+bar_to:         db      0
+glide_frame:    db      0
+glide_row:      db      0
+row_split:      db      0                   ; draw_row: the bar over a part of the row, split_top to split_end - 1
+split_top:      db      0
+split_end:      db      0
+gsplit:         db      0                   ; draw_icon: split there
+glint_x:        dw      0                   ; the glint's left column, 0 while none runs
+glint_at:       dw      0                   ; the frame the next starts
+glint_frame:    db      0
+det_page:       db      0                   ; the detail part's lines (launch_det.asm), for page_show
+det_count:      dw      0                   ; how many
+pg_mode:        db      0                   ; page_show: 0 the card, 1 the credits
+pg_first:       dw      0                   ; the card's first line shown
+
 keep_game:      dw      0
 needs_rows:     db      0
 needs_t:        db      0
@@ -168,7 +192,6 @@ target_have:    ds      TARGETS_MAX
 PA:             ds      PATH_SIZE
 NAMEBUF:        ds      PATH_SIZE           ; a name NextZXOS is given
 DIRBUF:         ds      DIR_SIZE
-OUTBUF:         ds      128 + 3 + 7 + 260 + 3 + 262 + 1
 CELLROW:        ds      8 * 32 + 32         ; a row of cells: its 8 lines, then its attributes
 cell_mask:      db      $1f                 ; the rows of each cell's five drawn (bit 0 the top)
 cell_rm:        db      0
@@ -231,6 +254,8 @@ S_WORK:         ds      256                 ; the state being made
 S_BASE:         ds      256                 ; a state kept: the game's, then the master key's
 IOBUF_SIZE      equ     $0800
 IOBUF:          ds      IOBUF_SIZE          ; ending on a page
+OUTBUF          equ     IOBUF               ; the hand-off file being made (write_handoff, at the end: IOBUF is free then)
+        ASSERT  128 + 3 + 7 + 260 + 3 + 262 + 1 <= IOBUF_SIZE
 ZBUF_END        equ     $
 ZBUF_SIZE       equ     $0400
 ZBUF            equ     ZBUF_END - ZBUF_SIZE

@@ -1241,10 +1241,13 @@ add_card_file:
         ld      (EB+E_HASH),hl
         ld      hl,(hash_want+2)
         ld      (EB+E_HASH+2),hl
-        ld      hl,PC                       ; (a clip file: the jobs see to those as the loader's)
-        call    is_clip
+        ld      hl,PC                       ; (a clip file: the jobs see to those as the loader's; the launcher's
+        call    is_clip                     ; lists, REMOVE as it takes the launcher)
+        jr      z,.own
+        ld      hl,PC
+        call    is_list
         jr      nz,.card
-        or      a
+.own:   or      a
         ret
 .card:
         ld      hl,(scan_folder)

@@ -150,8 +150,10 @@ def shorten(t, w):
     return t
 
 
-def list_title(game, marked=False):
-    return shorten(game['title'], LIST_COLS if marked else LIST_COLS_BARE)
+def list_title(game, marked=False, fav=False):
+    """A title in the list: a column less with NEW's or UPDATED's mark after it, two less for a favourite (its mark
+    left of where NEW's goes, with it or not)."""
+    return shorten(game['title'], LIST_COLS_BARE - 2 if fav else LIST_COLS if marked else LIST_COLS_BARE)
 
 
 def split_line(t, w):
@@ -230,6 +232,236 @@ def needs_lines(game, files=()):
     out = ['needs:']
     for n, _ in missing(game, files):
         out += wrap_name(n)
+    return out
+
+
+# ---- favourites, recently played, the view (c:/nxc/_games/FAVS.TXT and RECENT.TXT; launch_det.asm)
+
+FAVS_NAME, RECENT_NAME = 'nxc/_games/FAVS.TXT', 'nxc/_games/RECENT.TXT'
+FAVS_MAGIC, RECENT_MAGIC = b'NXC favourites 1', b'NXC recent 1'
+RECENT_MAX = 10
+D_LINE_MAX = 255                    # a line's bytes kept
+VIEWS = ('ready', 'all', 'favs', 'recent')          # 0 steps through them, in this order
+
+
+def game_key(game):
+    """A game as the two files name it: its folder and its patch, a tab between."""
+    return '%s\t%s' % (game['folder'], game['name'])
+
+
+def read_list(data, magic, games, recent=False):
+    """FAVS.TXT or RECENT.TXT as the launcher reads it: lines ended by LF, every CR left out, the first D_LINE_MAX
+    bytes of each kept; the first its magic, else none. RECENT.TXT's second line the view it keeps ("view N", N 0 to
+    3; another N, view 0), and if it is not "view " at all, no games either. Then [game index] of the lines naming a
+    game GAMES.TXT has (a line naming none, or a game twice, passed over; RECENT_MAX at most for RECENT.TXT). Not
+    there: none, view 0."""
+    if data is None:
+        return [], 0
+    lines = data.split(b'\n')
+    if lines[-1] == b'':
+        lines.pop()                                     # (after the last LF: no line)
+    lines = [l.replace(b'\r', b'')[:D_LINE_MAX] for l in lines]
+    if not lines or lines[0] != magic:
+        return [], 0
+    view, rest = 0, lines[1:]
+    if recent:
+        if not rest or rest[0][:5] != b'view ':
+            return [], 0
+        if rest[0][5:] in (b'0', b'1', b'2', b'3'):
+            view = int(rest[0][5:])
+        rest = rest[1:]
+    keys = {game_key(g).encode('latin-1'): i for i, g in enumerate(games)}
+    out = []
+    for line in rest:
+        i = keys.get(line)
+        if i is not None and i not in out:
+            out.append(i)
+            if recent and len(out) == RECENT_MAX:
+                break
+    return out, view
+
+
+def favs_bytes(games, favs):
+    """FAVS.TXT for the games favs (indexes), in the list's order."""
+    return FAVS_MAGIC + b'\r\n' + b''.join(game_key(games[i]).encode('latin-1') + b'\r\n' for i in sorted(favs))
+
+
+def recent_bytes(games, recent, view):
+    """RECENT.TXT: the view, then the games recent names, newest first."""
+    return (RECENT_MAGIC + b'\r\nview %d\r\n' % view +
+            b''.join(game_key(games[i]).encode('latin-1') + b'\r\n' for i in recent))
+
+
+def played(recent, i):
+    """recent with game i started: at the top, once, at most RECENT_MAX."""
+    return ([i] + [x for x in recent if x != i])[:RECENT_MAX]
+
+
+def view_games(games, view, ready, favs, recent):
+    """The games a view lists, as indexes: ready (those ready), all, favourites (in the list's order), recent (newest
+    first)."""
+    if view == 0:
+        return [i for i in range(len(games)) if i in ready]
+    if view == 1:
+        return list(range(len(games)))
+    if view == 2:
+        return sorted(favs)
+    return list(recent)
+
+
+# ---- the patch's detail card (I) and the credits (C): lines as the launcher's info page draws them
+
+HEAD_X, BODY_X, HELP_X = 16, 32, 48     # a heading's column, a line's, a help line's
+CARD_COLS = 34                          # a line's characters from BODY_X (to column 304)
+HEAD_GAP = 5                            # the rows above a heading, more than a line's 10
+LIME, IVORY, DIM, RED = 0xBC, 0xFF, 0x70, 0xE8
+TEXT_READ = 252                         # what the menu reads of INF1 (spec, "Text blocks")
+HELP_READ, HELP_MAX = 1024, 64
+NAME_MAX = 25                           # a trainer's or a toggle's name (tools/nxc.py TRAINER_NAME_MAX, SET_NAME_MAX)
+FIX_LABEL, COLOURS_LABEL = 'Colour clash fix', 'Enhanced colours'
+NOTHING = 'Nothing more is known of this patch.'      # (36: one line)
+
+
+def printable(v):
+    return ''.join(chr(c) if 32 <= c < 127 else '?' for c in v)
+
+
+def wrap(text, cols=CARD_COLS):
+    """text in lines of at most cols: a word that would cross the end starts the next line; a word longer than a line
+    is cut at its end. Spaces between words as they were, but at a break."""
+    out, line = [], ''
+    for word in text.split(' '):
+        while len(word) > cols:
+            if line:
+                out.append(line)
+                line = ''
+            out.append(word[:cols])
+            word = word[cols:]
+        if not line:
+            line = word
+        elif len(line) + 1 + len(word) <= cols:
+            line += ' ' + word
+        else:
+            out.append(line)
+            line = word
+    if line:
+        out.append(line)
+    return out
+
+
+def nxc_blocks(data):
+    """The patch's blocks, (tag, data), as the launcher walks them: from byte 38 while a block fits in the file."""
+    out, i = [], 38
+    while i + 8 <= len(data):
+        tag, n = data[i:i + 4], struct.unpack_from('<I', data, i + 4)[0]
+        if i + 8 + n > len(data):
+            break
+        out.append((tag, data[i + 8:i + 8 + n]))
+        i += 8 + n
+    return out
+
+
+def text_fields(body, limit=None):
+    """key=value lines (each ended by a newline) as a dict, the first of a key taken; with limit, only lines that end
+    within it."""
+    if limit is not None:
+        body = body[:limit]
+    out, start = {}, 0
+    while True:
+        end = body.find(b'\n', start)
+        if end < 0:
+            return out
+        k, eq, v = body[start:end].partition(b'=')
+        if eq and k not in out:
+            out[k] = v
+        start = end + 1
+
+
+def menu_names(blocks, inf_menu):
+    """The patch menu's option lines as the loader names them, in its order: [(name, help key)] for the main line,
+    the colours line, the language line and the toggles; and the trainers' names, as many as the menu shows."""
+    sets2 = [(d[1], d[3], d[5:5 + d[4]]) for t, d in blocks if t == b'SET2' and len(d) >= 5]
+    sets3 = [(d[1], d[3], d[5:5 + d[4]]) for t, d in blocks if t == b'SET3' and len(d) >= 5]
+    big = [e for e in sets3 if e[1] == 1 and e[0] in (1, 2)]
+    big = [e for e in big if e[0] == big[0][0]] if big else []
+    def offered(kind):
+        b = [e for e in big if e[0] == kind]
+        return b if b else [e for e in sets2 if e[0] == kind and e[1] == 1]
+    out = [(printable(inf_menu.get(b'fix_label', b'')[:25]) or FIX_LABEL, 'fix')]
+    colours = offered(1)
+    if colours:
+        on = printable(inf_menu.get(b'colours_on', b'')[:16]) if len(colours) == 1 else ''
+        name = on or printable(inf_menu.get(b'colours_label', b'')[:16]) or COLOURS_LABEL
+        out.append((name, 'colours_on' if on else 'colours'))
+    if offered(2):
+        out.append(('Language', 'language'))
+    toggles = [e for e in sets2 if e[0] in (3, 4) and e[1] == 1][:4]
+    out += [(printable(e[2][:NAME_MAX]), 'toggle_%d' % (n + 1)) for n, e in enumerate(toggles)]
+    trainers = [printable(d[2:2 + d[1]][:NAME_MAX]) for t, d in blocks if t == b'TRN1' and len(d) >= 3]
+    room = min(8, 10 - len(out))
+    return out, trainers[:room]
+
+
+def detail_lines(data, game, ready):
+    """The detail card of a game's patch (data: its .nxc, or None if it cannot be read), as (column, colour, gap,
+    text) lines: title; publisher and version; who made it and its date (the newest of PRF1's *_when); the game file
+    and whether it is ready; what it changes; the options and cheats as its menu names them, each with its help; how
+    it was tested; its changes, newest first; its credits."""
+    out = [(HEAD_X, LIME, 0, game['title'][:36])]
+    pub, ver = game['publisher'], ('v' + game['version']) if game['version'] else ''
+    room = 36 - len(ver) - (1 if ver else 0)
+    out.append((HEAD_X, IVORY, 0, pub[:room].ljust(room) + (' ' + ver if ver else '')))
+    blocks = nxc_blocks(data) if data else []
+    inf = dict(blocks).get(b'INF1', b'')
+    fields, menu = text_fields(inf), text_fields(inf, TEXT_READ)
+    prf = text_fields(dict(blocks).get(b'PRF1', b''))
+    dates = [v[:10] for k, v in prf.items() if k.endswith(b'_when') and len(v) >= 10]
+    date = printable(max(dates)) if dates else ''
+    who = printable(fields.get(b'patch_by', b'')[:24])
+    line = ('Patch: ' + who) if who else ''
+    line = line[:36 - len(date) - 1] if date else line
+    if line or date:
+        out.append((HEAD_X, IVORY, 0, line.ljust(36 - len(date)) + date if date else line))
+    if not blocks:
+        out.append((HEAD_X, IVORY, HEAD_GAP, NOTHING))
+        return out
+    out.append((HEAD_X, LIME, HEAD_GAP, 'Game file'))
+    for name, _ in (game['targets'][0] if game['targets'] else []):
+        out += [(BODY_X, IVORY, 0, x) for x in wrap(printable(name.encode('latin-1')))]
+    out.append((BODY_X, LIME, 0, 'Ready to play') if ready else (BODY_X, RED, 0, 'Game needed'))
+    def section(title, text):
+        if text:
+            out.append((HEAD_X, LIME, HEAD_GAP, title))
+            out.extend((BODY_X, IVORY, 0, x) for x in wrap(printable(text)))
+    section('What it changes', fields.get(b'notes', b''))
+    helps = text_fields(dict(blocks).get(b'HLP1', b''), HELP_READ)
+    options, trainers = menu_names(blocks, menu)
+    def with_help(name, key):
+        out.append((BODY_X, IVORY, 0, name))
+        h = printable(helps.get(key.encode(), b'')[:HELP_MAX])
+        out.extend((HELP_X, DIM, 0, x.rstrip()) for x in (h[:32], h[32:]) if x.strip())
+    out.append((HEAD_X, LIME, HEAD_GAP, 'Options'))
+    for name, key in options:
+        with_help(name, key)
+    if trainers:
+        out.append((HEAD_X, LIME, HEAD_GAP, 'Cheats'))
+        for n, name in enumerate(trainers):
+            with_help('%d %s' % (n + 1, name), 'trainer_%d' % (n + 1))
+    section('Tested', fields.get(b'tested', b''))
+    changes = [c for c in fields.get(b'changes', b'').split(b' | ') if c]
+    if changes:
+        out.append((HEAD_X, LIME, HEAD_GAP, 'Changes'))
+        for c in reversed(changes):
+            out.extend((BODY_X, IVORY, 0, x) for x in wrap(printable(c)))
+    credit = fields.get(b'credit', b'')
+    colours_by = printable(fields.get(b'colours_by', b'')[:24])
+    if who or colours_by or credit:
+        out.append((HEAD_X, LIME, HEAD_GAP, 'Credits'))
+        if who:
+            out.append((BODY_X, IVORY, 0, 'Patch: ' + who))
+        if colours_by:
+            out.append((BODY_X, IVORY, 0, 'Colours: ' + colours_by))
+        out.extend((BODY_X, IVORY, 0, x) for x in wrap(printable(credit)))
     return out
 
 

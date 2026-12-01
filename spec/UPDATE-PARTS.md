@@ -23,8 +23,10 @@ sjasmplus run that makes `sdcard/dot/NXC`, so a part uses the launcher's labels 
 | 7 | PLAN | 81,920 | slot A, 0x6000 | `NXP1` | `upd_plan.asm` (+ `upd_plan_lib.asm`) | main |
 | 8 | PLAN2 | 90,112 | slot A, 0x6000 | `NXP2` | `upd_plan2.asm` (+ `upd_plan_lib.asm`) | main |
 | 9 | APPLY | 98,304 | slot A, 0x6000 | `NXA1` | `upd_apply.asm` | main |
+| 10 | DET | 106,496 | slot A, 0x6000 | `NXD1` | `launch_det.asm` | launcher (not the update's) |
+| 11 | SAY | 114,688 | read at 0x4000 a text at a time; below 0x2000 | `NXS1` | `launch_say.asm` | launcher (not the update's) |
 
-The file is then 106,496 bytes. Part N (N >= 2) is at offset `40960 + (N - 2) * 8192` (`PART_AT(N)`), 8,192 bytes,
+The file is then 122,880 bytes. Part N (N >= 2) is at offset `40960 + (N - 2) * 8192` (`PART_AT(N)`), 8,192 bytes,
 its tag in its last 4 (0x7FFC in slot A, 0x5FFC in slot B). Until a part's code lands its place holds 8,188 zero
 bytes and its tag, so offsets never move. A later part goes at the end.
 
@@ -279,6 +281,60 @@ read again if another object has the same name) and what PLAN hands PLAN2, at 0x
 PLAN.NEW, RECORD.STG and NEWS.STG are written before the fetch, not at the commit as the reference writes them: a cut
 before the commit leaves them in c:/nxcupd (the next open deletes PLAN.NEW; U writes them again), and nothing outside
 c:/nxcupd is changed until the commit, as the protocol asks.
+
+## DET, part 10 (slot A, the launcher's own)
+
+Not the update's: what the launcher's banks have no room for, loaded and called as the update's parts are (`upd_load`,
+`part_call`, by `det_call` in `launch_view.asm`), between keys, never while the update's task holds slot A.
+Favourites and recently played (c:/nxc/_games/FAVS.TXT and RECENT.TXT), the favourites and recent views, and the
+lines of the detail card (I, the pad's A) and of the credits (C, `.nxc info`), which the launcher's pager draws from
+`det_page`. `tools/nxc_launcher.py` is the reference. Its pages, `det_page` (the lines) and `det_vpage` (a patch's
+INF1 and PRF1, read whole), are taken by the launcher before it is called, as for every slot A part. Each entry
+leaves page 10 at 0x4000 and NC, but `DET_CARD` and `DET_CREDITS` with carry when there is no page for the lines.
+
+| Entry | At | In | Out |
+|---|---|---|---|
+| `DET_OPEN` | 0x6000 | | FAVS.TXT and RECENT.TXT read (`read_list`): `GF_FAV` in `game_tab`, the recent list, `all_mode` |
+| `DET_VIEW` | 0x6003 | `all_mode` 2 or 3 | `VIEW`, `view_n`: the favourites, or the recent games |
+| `DET_FAV` | 0x6006 | DE a game | its `GF_FAV` the other way, FAVS.TXT written (`favs_bytes`) |
+| `DET_PLAYED` | 0x6009 | DE a game | first in the recent list (`played`), RECENT.TXT written (`recent_bytes`) |
+| `DET_SAVE` | 0x600C | | RECENT.TXT written: the view, the list |
+| `DET_CARD` | 0x600F | DE a game | its card's lines in `det_page` (`detail_lines`), `det_count` |
+| `DET_CREDITS` | 0x6012 | | the credits' lines in `det_page`, `det_foot` (the loader's date, the release from INSTALLED.TXT) |
+| `DET_LAST` | 0x6015 | | `last_game`: the recent list's first, the game played last ($FFFF: none), for `.nxc back` |
+
+A file is written as FILE.NEW, then FILE.TXT deleted and FILE.NEW renamed to it; FILE.NEW is read when FILE.TXT is
+not there (a cut between the two). A file that is not there, or not one, is as if empty.
+
+The card's help (HLP1) is kept at the out page's top (`D_HLP`, 0x5BFF with `det_page` at 0x4000), the card's lines
+below it. The credits' footer (`det_foot`) is in the launcher's bank 0.
+
+## SAY, part 11 (the launcher's own)
+
+What the launcher says on its screens (`launch_say.asm`), assembled at addresses below 0x2000 (`TXT_AT` 0): no code
+runs there and nothing calls it. Until 2026-12-01 it was part 10's second half, which then had no room for the pad's
+words. The launcher reads it in its own banks' routines that draw or copy a text (`txt`, `launch_txt.asm`), with the
+part mapped at 0x4000 for a moment; it reads the part in for that if it is not (`upd_load`, a page of its own), and
+ends with the stub's `msg_cut` if it cannot be.
+
+## Room
+
+Bytes free in each part as sjasmplus builds it (2026-12-01, branch pad-everywhere), the zeros before its tag; the
+launcher's banks are in `firmware/README.md`, "Room". A part's code that runs while others are mapped keeps to its own
+page and the shared area; a new part goes at the end.
+
+| Part | Name | Free |
+|---:|---|---:|
+| 2 | NET | 3,908 |
+| 3 | HASH | 5,212 |
+| 4 | VER1 | 1,721 |
+| 5 | VER2 | 4,252 |
+| 6 | CHECK | 2,989 |
+| 7 | PLAN | 3,546 |
+| 8 | PLAN2 | 2,057 |
+| 9 | APPLY | 6,423 |
+| 10 | DET | 1,701 (after its code and variables) |
+| 11 | SAY | 6,321 (after the launcher's texts) |
 
 ## The launcher's side (`launch_upd.asm`, main)
 

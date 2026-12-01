@@ -754,7 +754,7 @@ class SeveralDumps(Case):
         self.assert_refused(m, failed, message, LEVEL)
         self.assertEqual(m.opened, ["patch.nxc"])
         # on the screen first, longer than NextZXOS shows an error: where to get a newer loader
-        self.assertIn("This patch needs a newer loader.\rPress U in NXC Games to update.\r", m.printed.decode("latin-1"))
+        self.assertIn("This patch needs a newer loader.\rNXC Games: U, or actions: Update\r", m.printed.decode("latin-1"))
         added = nxc.add_target(only_sna, sna(self.banks), self.game, nxc.KIND_Z80, dict(file="game.z80"))
         self.assertEqual(dict(nxc.blocks(added)[1])[b"OPT1"][:2], b"\x01\0")
         self.assertEqual(nxc.original_with_pokes(only_sna, sna(self.banks), [1])[27 + 16384 + 16000], 0xAB)

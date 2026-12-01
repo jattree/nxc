@@ -25,9 +25,10 @@ older release that holds them); without it, the first form takes them from this 
 --update brings the card up to the release: the two files and the line as above, then each patch file that is new or
 changed copied, and each one nxc put there that the release no longer has deleted, with a folder deleted only once it
 is empty. --remove takes the loader, the hand-off and the NXC line off the card (every other line of BROWSER.CFG as it
-was), and with --delete-patches the patch files nxc put there too. Neither ever touches a file nxc did not put on the
-card: a file is nxc's if NXC/INSTALLED.TXT lists it with its size, or if its name, size and CRC are those of a file
-this release or an earlier one published (RELEASE.TXT, KNOWN.TXT).
+was), and the launcher's favourites and recently played (NXC/_GAMES/FAVS.TXT and RECENT.TXT, and their .NEW), and
+with --delete-patches the patch files nxc put there too. Neither ever touches a file nxc did not put on the card: a
+file is nxc's if NXC/INSTALLED.TXT lists it with its size, or if its name, size and CRC are those of a file this
+release or an earlier one published (RELEASE.TXT, KNOWN.TXT). --update leaves the launcher's lists as they are.
 
 What an update over Wi-Fi left (NXCUPD/, spec/UPDATE-PROTOCOL.md, "INSTALL.NEX and c:/nxcupd"): setting up and
 --update, as their first change, delete its unfinished update (PLAN.TXT first, then every .OBJ, .PRT and .STG, PLAN.NEW,
@@ -60,6 +61,15 @@ CLIPS = 'nxc/_games/show'                   # the launcher's gameplay clips: SHO
 
 def is_clip(path):
     return path.lower().startswith(CLIPS)
+
+
+LISTS = ('nxc/_games/favs.txt', 'nxc/_games/favs.new', 'nxc/_games/recent.txt', 'nxc/_games/recent.new')
+# the launcher's favourites and recently played (tools/nxc_launcher.py), its own as NEWS.TXT is: the scans pass over
+# them, UPDATE leaves them, REMOVE deletes them with the launcher
+
+
+def is_list(path):
+    return path.lower() in LISTS
 README = 'nxc/README.txt'
 RECORD = 'INSTALLED.TXT'                    # in c:/nxc
 NEWS = 'NEWS.TXT'                           # in c:/nxc: the games the last job added or changed, for the launcher
@@ -366,7 +376,8 @@ def scan(root, release, record):
             inside = sorted(os.listdir(host))
             entries[name] = len(inside)
             for n in inside:
-                if os.path.isfile(os.path.join(host, n)) and not is_clip('nxc/%s/%s' % (name, n)):
+                if os.path.isfile(os.path.join(host, n)) and not is_clip('nxc/%s/%s' % (name, n)) and \
+                        not is_list('nxc/%s/%s' % (name, n)):
                     files.append(CardFile(name, n, os.path.join(host, n), os.path.getsize(os.path.join(host, n))))
         elif name.lower() not in (RECORD.lower(), NEWS.lower(), LAUNCH.lower()):
             files.append(CardFile(None, name, host, os.path.getsize(host)))
@@ -502,6 +513,13 @@ class Job:
         if len(files) == len(names):
             self.do('delete the folder %s' % top, lambda: os.rmdir(top))
         return len(files)
+
+    def drop_lists(self):
+        """The launcher's lists (LISTS), each deleted where it is there."""
+        for path in LISTS:
+            host = find(self.root, *path.split('/'))
+            if host is not None and os.path.isfile(host):
+                self.do('delete %s' % host, lambda h=host: os.remove(h))
 
     def plan_cut_short(self):
         """Is c:/nxcupd/PLAN.TXT there: an update over Wi-Fi committed and not yet finished?"""
@@ -799,6 +817,7 @@ def remove(root, source=None, delete_patches=False, dry_run=False, say=print):
         job.drop_update(everything=True)               # c:/nxcupd and the temporary names, as the launcher goes
         job.drop_clips(record)                         # the clips, as the loader: whether the patches go or not
         job.drop_cache()                               # the loader's build cache, the same
+        job.drop_lists()                               # the launcher's favourites and recently played, the same
         files, entries = scan(root, job.release, record) if delete_patches else ([], {})
         if new != cfg:
             job.do('take the NXC line out of %s' % cfg_path, lambda: write_atomic(cfg_path, new))

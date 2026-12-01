@@ -61,7 +61,6 @@ s_upd_plan:     db      "c:/nxcupd/PLAN.TXT", 0
 s_upd_plan_new: db      "c:/nxcupd/PLAN.NEW", 0
 s_upd_done:     db      "c:/nxcupd/DONE.TXT", 0
 s_upd_nxc_old:  db      "c:/dot/NXC.OLD", 0
-t_upd_finishing: db     "Finishing the update", 0
 upd_say:        db      0
 upd_fh:         db      0
 
@@ -89,15 +88,16 @@ upd_line:
         jr      z,.copy
         cp      E_UPDATED
         jr      z,.updated
-        ld      b,a                         ; the A'th line of t_upd_lines
+        cp      E_STOPPED                   ; (the pad's: Stopped: Update in actions goes on)
+        jr      nz,.nth
+        ld      hl,dev_pad
+        bit     0,(hl)
+        ld      hl,t_stopped_pad
+        jr      nz,.put
+.nth:   ld      b,a                         ; the A'th line of t_upd_lines (part 11's)
         ld      hl,t_upd_lines
         or      a
-        jr      z,.put
-.skip:  ld      a,(hl)
-        inc     hl
-        or      a
-        jr      nz,.skip
-        djnz    .skip
+        call    nz,txt_nth
 .put:   call    copy_text
         ld      a,(upd_result)
         cp      E_UP_TO_DATE
@@ -204,7 +204,11 @@ upd_banner:
         or      l
         ld      hl,t_clips_w
         call    nz,.word
-        ld      hl,t_press_u
+        ld      hl,t_press_u            ; ". Press U", or the pad's ". Actions: Update"
+        ld      a,(dev_pad)
+        or      a
+        jp      z,copy_text
+        ld      hl,t_pad_u
         jp      copy_text
 .word:  call    .sep
         jp      copy_text
@@ -227,49 +231,6 @@ UR_CLIPS        equ 23
 UR_BYTES        equ 25
 ub_first:       db      0
 
-t_u_ready:        db      "Update ready", 0
-t_colon:        db      ": ", 0
-t_comma:        db      ", ", 0
-t_u_game:         db      " game", 0
-t_u_games:        db      " games", 0
-t_launcher_w:   db      "launcher", 0
-t_loader_w:     db      "loader", 0
-t_clips_w:      db      "clips", 0
-t_press_u:      db      ". Press U", 0
-t_says:         db      "updates.fogjaw.com says ", 0
-t_full:         db      "The card is nearly full: ", 0
-t_k_more:       db      " K more needed", 0
-t_wrong_copy:   db      "The site sent a wrong copy of ", 0
-; by E_*, from E_OK
-t_upd_lines:
-        db      0                                           ; E_OK
-        db      "No record: c:/nxc/INSTALLED.TXT", 0
-        db      "No answer from updates.fogjaw.com", 0
-        db      0                                           ; E_STATUS
-        db      "The answer came in pieces", 0
-        db      "The answer has no length", 0
-        db      "A wrong range came back", 0
-        db      "The update is not genuine", 0
-        db      "The site offers an older update", 0
-        db      "The file list is not the one signed", 0
-        db      "The file list is not one", 0
-        db      0                                           ; E_WRONG_COPY
-        db      "A new release needs INSTALL.NEX: see github.com/jattree/nxc", 0
-        db      0                                           ; E_FULL
-        db      "Stopped: press U to go on", 0
-        db      "The card could not be written", 0
-        db      "nxc is not set up on this card: use INSTALL.NEX", 0
-        db      "NXC cut or mixed: recopy it", 0
-        db      "Not enough free RAM", 0
-        db      0                                           ; E_CANCEL
-        db      "Up to date", 0
-        db      0                                           ; E_READY
-        db      "The answer is too long", 0
-        db      "The plan is not one", 0
-        db      "Two files of the release have one name in c:/nxcupd", 0
-        db      0                                           ; E_UPDATED
-        db      "Not in this build yet", 0
-        db      "No update available.", 0                    ; E_NO_UPDATE
 
 ; UBUF drawn at CHECK_X, row A, colour C; a line longer than the screen has room for broken at spaces, the rest on
 ; the rows below.
@@ -387,6 +348,9 @@ upd_banner_set:
 ; The banner in the footer's place, lime: its first line where the keys were, the rest under it.
 BANNER_COLS     equ 37
 upd_draw_banner:
+        ld      a,(box_on)                  ; (the actions box's keys there: drawn when it closes)
+        or      a
+        ret     nz
         ld      de,SBUF
         ld      a,(upd_banner_on)
         cp      2
@@ -396,11 +360,7 @@ upd_draw_banner:
         jr      .drawn
 .ready: call    upd_banner
 .drawn:
-        ld      hl,0
-        ld      a,KEYS1_Y
-        ld      bc,320
-        ld      de,(KEYS2_Y + 9 - KEYS1_Y) << 8 | L_BLACK
-        call    rect
+        call    foot_clear
         ld      hl,SBUF
         call    str_len
         ld      a,c
@@ -432,7 +392,6 @@ upd_draw_banner:
         jp      draw_text_at
 
 upd_banner_on:  db      0
-t_needs_line:   db      "A new release needs INSTALL.NEX: see github.com/jattree/nxc", 0
 upd_bg_done:    db      0
 upd_bg_want:    db      0
 
@@ -448,11 +407,8 @@ update_page:
         ld      a,CHECK_Y
         ld      bc,L_IVORY
         call    draw_text_at
-        ld      hl,t_break_stops
-        ld      de,(320 - 14 * 8) / 2
-        ld      a,INFO_KEYS_Y
-        ld      bc,L_DIM
-        call    draw_text_at
+        call    stops_hint
+        call    latch_start                 ; (BREAK, or the pad's FIRE or C, pressed from now stops it)
         ld      hl,0
         ld      (upd_staged),hl
         ld      (upd_staged + 2),hl
@@ -492,11 +448,7 @@ update_page:
         ld      bc,320
         ld      de,(8 + 12) << 8 | L_BLACK
         call    rect
-        ld      hl,0
-        ld      a,INFO_KEYS_Y
-        ld      bc,320
-        ld      de,8 << 8 | L_BLACK
-        call    rect
+        call    stops_clear
         ld      a,(upd_result)
         cp      E_UPDATED
         jr      nz,.line
@@ -506,15 +458,9 @@ update_page:
         ld      c,a
         ld      a,CHECK_Y
         call    upd_draw
-        ld      hl,t_press_any
-        ld      de,(320 - 24 * 8) / 2
-        ld      a,INFO_KEYS_Y
-        ld      bc,L_IVORY
-        call    draw_text_at
+        call    press_any
         call    wait_release
-.down:  call    scan_keys
-        or      a
-        jr      z,.down
+        call    key_wait                    ; (a key or button pressed from now: the FIRE that stopped it is not)
         jp      wait_release
 
 ; A: U's phase (UP_*), shown as its heading in place of the one before.
@@ -541,9 +487,6 @@ upd_heading:
         ld      bc,L_IVORY
         jp      draw_text_at
 t_phases:       dw      t_checking, t_working_out, t_fetching, t_putting
-t_working_out:  db      "Working out what to fetch...", 0
-t_fetching:     db      "Fetching the update...", 0
-t_putting:      db      "Putting it in place...", 0
 up_shown:       db      0
 
 ; "Fetched N K of M K", once the plan has said how much (upd_staged), at CHECK_Y + 12.
@@ -644,13 +587,5 @@ k_of_sum:
 up_t:           dw      0
 upd_updated:    db      0
 s_zero32:       dd      0
-t_fetched:      db      "Fetched ", 0
-t_k_of:         db      " K of ", 0
-t_k_about:      db      " K, about ", 0
-t_min:          db      " min", 0
 up_n:           dw      0
 up_m:           dw      0
-t_updated_to:   db      "Updated to ", 0
-t_upd_new:      db      " new, ", 0
-t_upd_updated:  db      " updated, ", 0
-t_upd_removed:  db      " removed. Open NXC Games again", 0

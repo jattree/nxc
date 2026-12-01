@@ -6,7 +6,7 @@
 ; stream (tools/fogjaw_ident.py), shown from two Layer 2 buffers in turn, keyframe k built in the hidden one, a chunk
 ; a frame, while k-1 shows; IDENT.GMS is its sound, 8-bit at 15,625 Hz, which CTC 0's interrupt plays from a ring at
 ; 0x4000 that each frame tops up from the sound's pages. Both are in INSTALL.NEX's tail; the pictures are read from
-; it as they play, through in_handle. Any key skips it.
+; it as they play, through in_handle. Any key or button skips it.
 ;
 ; MMU7 is its window on Layer 2, mapped each time it is used, as an esxDOS call can put bank 0 back at 0xC000; the
 ; palette stream and a chunk are in pages from NextZXOS, mapped at 0x6000, which ident_play has had for it. While it
@@ -123,6 +123,7 @@ ident_main:
         xor     a
         ld      (in_acc),a
         ld      (in_keyup),a
+        call    pad_arm                     ; (a button held from before is no press)
         call    in_prepare_a                ; key 0, before the first frame
 .k0:
         call    in_work
@@ -195,7 +196,7 @@ in_regs:
         db      $18,255
         db      $ff
 
-; NZ for a key pressed after all were up.
+; NZ for a key pressed after all were up, or a button pressed (pad_press).
 in_key:
         xor     a
         in      a,($fe)
@@ -208,8 +209,7 @@ in_key:
 .up:
         ld      a,1
         ld      (in_keyup),a
-        xor     a
-        ret
+        jp      pad_press                   ; (NZ: a button pressed, as the launcher's ident takes one)
 
 ; NZ at 60 Hz (NextREG 5, bit 2).
 in_is_60hz:

@@ -154,7 +154,7 @@ part_read:
         scf
         ret
 
-part_tags:      db      "NXN2", "NXH1", "NXV1", "NXV2", "NXK1", "NXP1", "NXP2", "NXA1"
+part_tags:      db      "NXN2", "NXH1", "NXV1", "NXV2", "NXK1", "NXP1", "NXP2", "NXA1", "NXD1", "NXS1"
 
 ; A: a slot A part, HL: an entry in it. Maps it at 0x6000, calls HL, maps back what was there. BC, DE, IX, IY go in
 ; as they are; AF, BC, DE, HL come back as the callee leaves them. The part must have been loaded (task_start).

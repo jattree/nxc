@@ -2167,7 +2167,7 @@ yield:  push    af
 .stop:  ld      a,E_CANCEL
         jp      ck_fail
 
-; In the foreground, BREAK (CAPS SHIFT and SPACE) stops it.
+; In the foreground, BREAK (CAPS SHIFT and SPACE) stops it, or the pad's FIRE or C pressed since the page began.
 stop_key:
         ld      a,(upd_job)
         or      a
@@ -2175,12 +2175,14 @@ stop_key:
         ld      a,$fe
         in      a,($fe)
         rra
-        ret     c
+        jr      c,.pad
         ld      a,$7f
         in      a,($fe)
         rra
-        ret     c
-        ld      a,E_STOPPED
+        jr      nc,.stop
+.pad:   call    stop_pad
+        ret     nz
+.stop:  ld      a,E_STOPPED
         jp      ck_fail
 
 ; ---- texts and numbers

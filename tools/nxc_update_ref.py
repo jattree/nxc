@@ -47,6 +47,7 @@ LOADER = ('dot/NXCLOAD', 'nextzxos/NXCHAND.BAS', 'dot/NXC')    # the loader, its
 LAUNCHER = 'dot/NXC'
 OLD_LOADER = 'dot/NEXCLASH'             # the loader's name until 26.12.03: deleted, and out of the record
 CACHE = 'nxc/_cache'                    # the loader's build cache: nobody's, cleared when the loader or a patch changes
+PIECE = 1460                            # a body goes to the card in pieces of this many bytes (Site.give)
 CLIPS = 'nxc/_games/show'               # the launcher's clips (SHOW.IDX, SHOWnn.PAK): nxc's own, as the loader is
 SHOW = 'nxc/_games/SHOW'                # their folders, SHOW/<letter>/: UPDATE removes one a clip going empties
 KNOWN_KINDS = ('.nxc', '.nfo')          # the only files KNOWN.TXT lists, with nxc/README.txt
@@ -400,27 +401,32 @@ class Site:
                 raise Failed('%s says %d' % (HOST, status))
             if on_head is not None:
                 on_head(status, start, total)
-            got = 0
+            got, held = 0, body[:length]                # given to sink; come but not given yet
             while True:
-                piece = body[:length - got]
-                if cut is not None and got + len(piece) >= cut:
-                    piece = piece[:cut - got]
-                    if piece:
-                        sink(piece)
-                    self.log[n][2] += len(piece)
+                if cut is not None and got + len(held) >= cut:
+                    self.give(sink, held[:cut - got], n)
                     raise Dropped(path)
-                if piece:
-                    sink(piece)
-                    got += len(piece)
-                    self.log[n][2] += len(piece)
+                whole = len(held) if got + len(held) >= length else len(held) // PIECE * PIECE
+                if whole:
+                    self.give(sink, held[:whole], n)
+                    got, held = got + whole, held[whole:]
                 if got >= length:
                     return status, start, total
                 try:
-                    body = s.recv(1460)
+                    more = s.recv(1460)
                 except OSError:
-                    body = b''
-                if not body:
+                    more = b''
+                if not more:
+                    self.give(sink, held, n)
                     raise Dropped(path)
+                held += more[:length - got - len(held)]
+
+    def give(self, sink, data, n):
+        """data to sink PIECE bytes at a time, counted from the body's start, so the card's writes (and a test's cut
+        at each) are the same in every run, whatever pieces the network brought the body in."""
+        for i in range(0, len(data), PIECE):
+            sink(data[i:i + PIECE])
+            self.log[n][2] += len(data[i:i + PIECE])
 
     @staticmethod
     def parse_head(head):
