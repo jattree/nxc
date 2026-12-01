@@ -65,7 +65,9 @@ class SetLoader(T.Base):
         for keys, chosen in ((["2", "enter"], []), (["1", "2", "enter"], [1])):
             with self.subTest(keys=keys):
                 m, failed, message = self.go(keys=keys)
-                self.made_it(m, failed, message, Z80, nxc.original_with_pokes(self.patch, self.game, chosen))
+                want = nxc.original_with_pokes(self.patch, self.game, chosen)
+                self.made_it(m, failed, message, T.fix_off_name(want), want)
+                self.assertEqual(list(m.written), [T.fix_off_name(want)])
 
     def test_another_release_as_a_full_set(self) -> None:
         blocks = G.data_blocks()
