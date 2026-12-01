@@ -94,15 +94,23 @@ def capture(a, g, cap, n_left):
     writes the replay, plays it back to verify it, and exits 0, or 1 with the reason on stderr.
     -> (the replay, or None, and why not)."""
     patch = game_folder(a, g)
-    replay = os.path.join(cap, 'replay.rzx')
+    replay = os.path.join(cap, 'replay.next-reel')
     say('[%d left] %s | switch on: %s | play, then close the window' % (n_left, g['title'], options_line(g)))
     # his own OverSpec settings (keys, joystick, window); the flag leaves his resume points alone
-    r = subprocess.run([a.overspec, '--record-next-replay', replay, patch, '--quit-with-game'],
-                       stderr=subprocess.PIPE, text=True)
-    if r.returncode == 0 and os.path.isfile(replay):
+    p = subprocess.Popen([a.overspec, '--record-next-replay', replay, patch], stderr=subprocess.PIPE, text=True)
+    last = said = ''
+    for line in p.stderr:                       # after the window closes OverSpec checks the replay: say so
+        line = line.strip()
+        if line:
+            last = line
+        if line.startswith('OverSpec:'):
+            said = line[len('OverSpec:'):].strip()
+            if 'checking the Next replay' in line:
+                say('  checking the recording, a moment...')
+    p.wait()
+    if p.returncode == 0 and os.path.isfile(replay):
         return replay, None
-    why = (r.stderr or '').strip().splitlines()
-    return None, why[-1] if why else 'OverSpec ended with %d' % r.returncode
+    return None, said or last or 'OverSpec ended with %d' % p.returncode
 
 
 def play(a, g, n_left):
