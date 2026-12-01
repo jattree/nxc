@@ -6,6 +6,7 @@ and its hand-off that it installs, the nxc folder's README, and the Fogjaw ident
 library only.
 
     python3 tools/make_release.py OUT_DIR [--name nxc-install] [--no-zip] [--date YYYY-MM-DD] [--no-history]
+                                          [--sign KEY_FILE]
 
 It writes OUT_DIR/nxc-install/ and OUT_DIR/nxc-install.zip. The published patches are those patches/manifest.tsv lists,
 each checked against the MD5 there. No game file is ever included: only the files named here go in, and the finished
@@ -22,8 +23,12 @@ The lists, which INSTALL.NEX and setup_card.py read (CRLF lines, ASCII):
   does not have in that form: every .nxc that patches/manifest.tsv listed at any commit, its .nfo, and the nxc
   folder's README.txt, from the repository's history. A card set up before INSTALL.NEX kept a record has its own
   files recognised by these.
+
+For updates over Wi-Fi (spec/UPDATE-PROTOCOL.md) a release also has a file list, FILES.TXT, which the updates site
+holds and the release folder does not: every file above, each with its BLAKE2s-256 (files_list). --sign KEY_FILE
+signs it (tools/nxc_sign.py): OUT_DIR/nxc-update.txt is the announcement the site serves as nxc/u1.
 """
-import argparse, hashlib, os, shutil, subprocess, sys, time, zipfile, zlib
+import argparse, hashlib, os, re, shutil, subprocess, sys, time, zipfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -36,6 +41,10 @@ KNOWN = 'KNOWN.TXT'
 IDENT = (('fogjaw', 'IDENT.GIN'), ('fogjaw', 'IDENT.GMS'))          # firmware/fogjaw/'s, in INSTALL.NEX
 TAIL_MAGIC = b'NXC tail\0'
 GAMES = ('_games', 'GAMES.TXT')     # in nxc/: the games index the launcher reads, a folder of its own (games_index)
+FILES = 'FILES.TXT'                 # the signed file list: on the updates site, not in the release folder
+RELEASE_ONLY = ('INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN)   # in the release folder, not put on a card
+ANNOUNCE = 'nxc-update.txt'         # beside the zip: the signed announcement (--sign)
+PATH_MAX = 240
 
 README = """\
 NXC patches for the ZX Spectrum Next
@@ -325,6 +334,57 @@ def read_list(path):
     return head, out
 
 
+# ---- the file list for updates over Wi-Fi
+
+def check_path(path, card):
+    """Refuses a path the update client would refuse: plain printable ASCII, '/' between parts, no part empty, '.' or
+    '..', no character FAT forbids, at most PATH_MAX; on the card, under nxc/ or one of the files INSTALL.NEX
+    carries."""
+    parts = path.split('/')
+    bad = not path or len(path) > PATH_MAX or not all(32 <= ord(c) < 127 for c in path) or \
+        any(c in path for c in '\\:*?"<>|') or any(p in ('', '.', '..') or p != p.strip() for p in parts)
+    if not bad and card:
+        bad = not (path.startswith('nxc/') or path in ['%s/%s' % f for f in FIXED])
+    if bad:
+        raise Refused('%r cannot go in the file list' % path)
+
+
+def files_list(release):
+    """FILES.TXT for a release folder (CRLF lines, ASCII): "NXC files 1 DATE SHORT", then a line for each file of
+    RELEASE.TXT, in its order, "HASH CRC SIZE c PATH" (its BLAKE2s-256 in 64 hex digits, CRC-32 in 8, length in
+    decimal, c for a file the card gets, its path from the card's top), then the same with r for each file the release
+    folder holds that no card gets: INSTALL.NEX, README-INSTALL.txt, RELEASE.TXT and KNOWN.TXT. Each file's bytes are
+    checked against RELEASE.TXT. No two different files may share the first 16 hex digits of their hash (the site's
+    name for them) or the first 8 (the update client's, on the card)."""
+    head, entries = read_list(os.path.join(release, LIST))
+    if not re.fullmatch(r'NXC release \d{4}-\d\d-\d\d [0-9a-f]{7}', head):
+        raise Refused('%s is not a release list' % os.path.join(release, LIST))
+    out = [('NXC files 1 %s\r\n' % head[len('NXC release '):]).encode()]
+    names = {}
+    rows = [(p, 'c', release_file(release, p), c, n) for p, c, n in entries]
+    for p in RELEASE_ONLY:
+        host = os.path.join(release, p)
+        if not os.path.isfile(host):
+            raise Refused('%s is missing' % host)
+        with open(host, 'rb') as g:
+            data = g.read()
+        rows.append((p, 'r', data, zlib.crc32(data), len(data)))
+    seen = set()
+    for path, kind, data, crc, size in rows:
+        check_path(path, kind == 'c')
+        if path.lower() in seen:
+            raise Refused('%s is in the release twice' % path)
+        seen.add(path.lower())
+        if data is None or zlib.crc32(data) != crc or len(data) != size:
+            raise Refused('%s is not the file RELEASE.TXT lists' % path)
+        digest = hashlib.blake2s(data).hexdigest()
+        for short in (digest[:16], digest[:8]):         # the site's name for it, and the Next's in c:/nxcupd
+            if names.setdefault(short, digest) != digest:
+                raise Refused('two files of the release share the name %s' % short)
+        out.append(b'%s %08x %d %s %s\r\n' % (digest.encode(), crc, size, kind.encode(), path.encode('ascii')))
+    return b''.join(out)
+
+
 def history(root=ROOT):
     """(path, crc, size) of every file a release could have published, from the repository's history: each .nxc
     patches/manifest.tsv listed at any commit, with its .nfo, and sdcard/nxc/README.txt. Empty outside a repository."""
@@ -409,6 +469,22 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
     return release
 
 
+def sign_release(release, out, key_file=None, key_env=None, seq=None, needs=None):
+    """Writes the signed announcement of a release folder (tools/nxc_sign.py). Returns its bytes."""
+    sys.path.insert(0, HERE)
+    import nxc_sign
+    try:
+        seed = nxc_sign.read_key(key_file, key_env)
+        rid = read_list(os.path.join(release, LIST))[0][len('NXC release '):]
+        data = nxc_sign.announce(seed, seq or nxc_sign.seq_now(), rid, files_list(release), needs or nxc_sign.NEEDS)
+    except nxc_sign.Refused as e:
+        raise Refused(str(e)) from None
+    with open(out, 'wb') as g:
+        g.write(data)
+    print('signed: %s' % out)
+    return data
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='make_release.py', description='Build the folder and zip a player copies to '
                                  'a Next\'s SD card.')
@@ -417,10 +493,13 @@ def main(argv=None):
     ap.add_argument('--no-zip', action='store_true', help='write the folder only')
     ap.add_argument('--date', help='the date in the release\'s id (default: the last commit\'s)')
     ap.add_argument('--no-history', action='store_true', help='leave KNOWN.TXT empty (no earlier releases)')
+    ap.add_argument('--sign', metavar='KEY_FILE', help='sign it for updates over Wi-Fi: write OUT_DIR/%s' % ANNOUNCE)
     a = ap.parse_args(argv)
     try:
         os.makedirs(a.out, exist_ok=True)
-        build(a.out, a.name, make_zip=not a.no_zip, date=a.date, with_history=not a.no_history)
+        release = build(a.out, a.name, make_zip=not a.no_zip, date=a.date, with_history=not a.no_history)
+        if a.sign:
+            sign_release(release, os.path.join(a.out, ANNOUNCE), a.sign)
     except (Refused, OSError) as e:
         print('Refused: %s' % e, file=sys.stderr)
         return 1
