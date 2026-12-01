@@ -7,7 +7,8 @@ its tests compare it with. Python 3 and its standard library only.
 - ready: whether a game's files are in its folder, by name and length alone, as the loader would find them;
 - news: c:/nxc/NEWS.TXT's marks; loader_date: the date in c:/dot/NEXCLASH;
 - list_title, title_lines, publisher_line, needs_lines: how its texts are cut to fit;
-- picture: a ULA screen box-filtered to 160 x 120 in Layer 2's colours (RGB332), byte for byte as the launcher does.
+- picture: a ULA screen box-filtered to 160 x 120 in Layer 2's colours (RGB332), byte for byte as the launcher does;
+- the scan's cache, c:/nxc/LAUNCH.DAT: games_key, folders_key, state_of, cache_bytes, read_cache.
 
     python3 tools/nxc_launcher.py preview SCREEN.scr OUT.png     the picture a screen gives, four times the size
 """
@@ -228,6 +229,84 @@ def needs_lines(game, files=()):
     for n, _ in missing(game, files):
         out += wrap_name(n)
     return out
+
+
+# ---- the scan's cache, c:/nxc/LAUNCH.DAT
+
+CACHE_MAGIC = b'NXCLDAT1'           # its format, version 1
+CACHE_NAME = 'nxc/LAUNCH.DAT'
+
+
+def sum32(data, a=0, b=0):
+    """The launcher's checksum: two 16-bit sums, a of the bytes and b of a after each, as b << 16 | a."""
+    for x in data:
+        a = (a + x) & 0xFFFF
+        b = (b + a) & 0xFFFF
+    return b << 16 | a
+
+
+def games_key(data):
+    """GAMES.TXT's part of the key: its length and the checksum of all of it (the launcher reads it all anyway, and
+    a change anywhere in it may be a game's)."""
+    return len(data), sum32(data)
+
+
+def folders_key(names):
+    """c:/nxc's part: how many folders it has, and the checksum of their names, in its own order, each with a 0 after it
+    (not . and .., nor any other starting with a dot). Files do not count, so that LAUNCH.DAT or NEWS.TXT coming or
+    going changes nothing."""
+    names = [n for n in names if not n.startswith('.')]
+    return len(names), sum32(b''.join(n.encode('latin-1') + b'\0' for n in names))
+
+
+def state_of(game, files):
+    """A game's state as the launcher keeps it: (ready, target, files missing as bits) for files (name, length) in
+    its folder; the target is the one missing() names, its bits (a target of one file always its one bit), or 0 and
+    all bits with none the loader reads."""
+    have = {(n.lower(), s) for n, s in files}
+    best, target, mask = 255, 0, 0xFF
+    for i, t in enumerate(game['targets'][:32]):
+        if not readable(t):
+            continue
+        bits = 1 if len(t) == 1 else sum(1 << k for k, (n, s) in enumerate(t) if (n.lower(), s) not in have)
+        if bin(bits).count('1') < best:
+            best, target, mask = bin(bits).count('1'), i, bits
+    return int(ready(game, files)), target, mask
+
+
+def cache_bytes(gkey, fkey, states):
+    """LAUNCH.DAT: the magic, GAMES.TXT's length and checksum, the folders' count and checksum, the games' count, each
+    game's state (flags, bit 0 ready; target; missing bits), then the checksum of all before it. Little-endian."""
+    body = CACHE_MAGIC + struct.pack('<IIHIH', gkey[0], gkey[1], fkey[0], fkey[1], len(states))
+    body += b''.join(bytes((r, t, m)) for r, t, m in states)
+    return body + struct.pack('<I', sum32(body))
+
+
+def read_cache(data, gkey, fkey, count):
+    """The states LAUNCH.DAT holds if it is whole and its key is this card's (GAMES.TXT and c:/nxc's folders as they
+    are now, as many games); None otherwise, and then the launcher looks at every folder before it shows the list."""
+    if data is None or len(data) < 28 or data[:8] != CACHE_MAGIC:
+        return None
+    if struct.unpack_from('<I', data, len(data) - 4)[0] != sum32(data[:-4]):
+        return None
+    g_len, g_hash, f_count, f_hash, n = struct.unpack_from('<IIHIH', data, 8)
+    if (g_len, g_hash) != tuple(gkey) or (f_count, f_hash) != tuple(fkey) or n != count or len(data) != 28 + 3 * n:
+        return None
+    return [tuple(data[24 + 3 * i:27 + 3 * i]) for i in range(n)]
+
+
+def open_states(games, cached, folders):
+    """(shown, after): the states the list opens with, and those once the launcher has looked at every folder again
+    in its own time. cached: read_cache's answer; folders: {folder: [(name, length)]} as the card is now. With no
+    cache the list waits for the scan, so both are the scan's."""
+    now = [state_of(g, folders.get(g['folder'], [])) for g in games]
+    return (cached if cached is not None else now), now
+
+
+def enter_plays(game, files):
+    """ENTER hands the game over only if its folder, looked at again then, has it: a game file gone since the cache
+    was written is caught."""
+    return ready(game, files)
 
 
 # ---- the picture

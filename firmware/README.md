@@ -252,7 +252,7 @@ Z, those whose files are in their folders first (0 shows them all, the others di
 needs: the files not found of the target with the fewest missing, the first of them on a tie). Ready is by name and length alone, as the loader finds a game: any file in the
 folder of the length of a target of one file, or every file of a set by its name, in any case, at its own length; a
 `.sna` target does not count, and a folder whose name starts with `_` is never a game. No game file is read at the
-start. The highlighted game's loading picture comes once the cursor has rested 0.3 s, a piece at a time between key
+start, and after the first time the folders are not looked at before the list either (the cache, below). The highlighted game's loading picture comes once the cursor has rested 0.3 s, a piece at a time between key
 reads, so any key abandons it: `build_screen` an offset, 6,912 bytes of the game file (a set's first); `nex`, the
 patch's SCR1, decoded only once the game has unlocked the patch and the keyed check over the whole patch has passed,
 as the loader does it (its key code and its ZX0 decoder are copied from `nexclash.asm`). Each 8x8 cell becomes 5x5
@@ -276,12 +276,31 @@ NextREG it changed (speed, Layer 2's bank, mode, clip window and whole first pal
 fallback, interrupt control, MMU3 to MMU7), IM 1 and I, banks 2 and 0 from their copies, the drive and folder, gives
 every page back, and sets `%G` with `IDE_INTEGER_VAR`. `M_P3DOS` is never called on a stack in the 8K, and every
 address given to esxDOS from code outside the 8K is in HL and IX both (a dot command's calls take HL). Part 1 uses
-0x8000-0x91EA for code, 0xA600-0xBD00 for data and buffers, 0xC000-0xF176 for the screen's code, the art and the
+0x8000-0x9581 for code, 0xA600-0xBD00 for data and buffers, 0xC000-0xF5B7 for the screen's code, the art and the
 texts; the stub's 8K holds the index, the view and a line of the list to 0x3CF6.
 
 **The file.** The stub's 8K; part 1, 32K, ending in `NXL1`; part 2, the network, 8K at offset 40,960, run at 0x6000,
 ending in `NXN1`: 48K. A downloader and a signature verifier go after part 2, from offset 49,152, in 8K parts read and
 run the same way, so that nothing before them moves.
+
+**The cache.** Looking at a folder costs NextZXOS a search of `c:/nxc` (66 ms a folder in OverSpec), so the launcher
+keeps what it found in `c:/nxc/LAUNCH.DAT`, which it alone writes (`launch_cache.asm`; `cache_bytes` and `read_cache`
+in `../tools/nxc_launcher.py`): `NXCLDAT1`, its format; GAMES.TXT's length and checksum; how many folders `c:/nxc` has
+and the checksum of their names in the card's order, from one pass over `c:/nxc`; the number of games; 3 bytes a game,
+ready, and the target and files that the needs text names; then the checksum of all before it, little-endian. The
+checksum is two 16-bit sums, of the bytes and of the first sum after each byte (Fletcher's, 32 bits). It is over all
+of GAMES.TXT, not its first 8K: the launcher reads all of it anyway to make the list, the sums cost about 5 frames for
+30K at 28 MHz, and a change anywhere in it can be a game's. Files in `c:/nxc` are not in the key, so NEWS.TXT, INSTALLED.TXT and
+LAUNCH.DAT itself coming and going change nothing. With the key the card's, the list is shown at once from the file;
+then, while the cursor rests and once its picture is done, every game's folder is looked at again, one between key
+reads, as the pictures are made; a game that has changed has its mark, the count and the list put right, the cursor
+kept on its game (in the list of those ready, at the same row), and at the end of the pass, or when the launcher is
+left before it, the file is written again if anything changed. The cursor's game is looked at again when its picture
+starts, and ENTER looks at the game's folder once more before the hand-off, so a game file removed since the file was
+written is caught there. With no file, one not whole (its length, its checksum), of another format, or with another
+key, every folder is looked at first, as before, and the file written at the end. If it cannot be written (a full or
+locked card) the launcher carries on without it. An UPDATE need not delete it: a release changes GAMES.TXT, so the
+key, and the file's format has its own name.
 
 **The check.** `.nxc check`, and U, read `c:/nxc/INSTALLED.TXT` (no record: says so, asks nothing of the network),
 then talk to the Wi-Fi chip over the UART at 115200 (the prescaler from the video timing, as the owner's NXCNET sets
@@ -302,11 +321,21 @@ release's 143 patches and six games (two by SCR1, one under another name, three 
 set, NEWS.TXT and the item in the menu: the list, the pictures, all mode, the info page, ENTER on 3D Stock Car to its
 own patch menu (footer 26.11.30), BREAK back to the main menu; and the check against the live site, up to date with a
 record of the current release, and 2 new, 3 updated, 1 removed with an older one, as `nxc_check.py` says, from the
-launcher and from NextBASIC. In JNext 1.3.5 on its stock 26.11 card, the same up to the patch menu, and BREAK. Not on a Next.
+launcher and from NextBASIC. In JNext 1.3.5 on its stock 26.11 card, the same up to the patch menu, and BREAK. The
+cache, with the release's 145 games in 141 folders: in both, the first open writes LAUNCH.DAT byte for byte as
+`nxc_launcher.py` makes it of that card, a later open (after BREAK, in the same session) uses it and looks at no
+game's folder before the list, the pass behind the list finds nothing and writes nothing; with a tape added to
+Gauntlet and Firelord's tape removed on the card between opens, the pass finds both and writes the file again, as the
+reference makes it. Not on a Next.
 
 **Times**, in OverSpec (JNext): looking at 143 folders 534 frames, 10.7 s (635, 12.7 s), nearly all of it NextZXOS
 finding each folder in `c:/nxc` (66 ms a folder; by 8.3 name it is no faster), with a progress bar after the first
-second; a picture from an offset 3 frames; Cobra's SCR1 (a small patch) 23 frames (28); 3D Stock Car's, the largest
+second. With 145 games in 141 folders, from the command's start to the list: the first open 648 frames, 13 s (764,
+15.3 s, of which writing LAUNCH.DAT 19 frames); a later open 79 frames, 1.6 s (94, 1.9 s: GAMES.TXT 39 frames, the
+loader's date 17, NEWS.TXT 10, the pass over `c:/nxc` 13, LAUNCH.DAT 9, each name in `c:/nxc` a search of it). The
+pass behind the list starts once the first game's picture is done (3D Stock Car's, the slowest) and ends 17 s after
+the list (20 s); Firelord's tape removed showed 7.9 s after the list (9.4 s) and Gauntlet's added 8.3 s (9.8 s), games
+46 and 51 of 145; a picture from an offset 3 frames; Cobra's SCR1 (a small patch) 23 frames (28); 3D Stock Car's, the largest
 patch, 1.17 MB, 280 frames, 5.6 s (336, 6.7 s), the keyed check over all of it; the check 1.9 s up to date and 5 s
 with the release's list, in OverSpec on this computer's network.
 

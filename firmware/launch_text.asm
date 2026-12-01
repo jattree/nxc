@@ -49,6 +49,9 @@ s_games_magic:  db      "NXC games 1", 0
 s_news_txt:     db      "c:/nxc/NEWS.TXT", 0
 s_loader:       db      "c:/dot/NEXCLASH", 0
 s_nxc_slash:    db      "c:/nxc/", 0
+s_nxc_dir:      db      "c:/nxc", 0
+s_cache:        db      "c:/nxc/LAUNCH.DAT", 0
+s_cache_magic:  db      "NXCLDAT1"
 s_handoff:      db      "c:/tmp/nxcgame.bas", 0
 s_plus3dos:     db      "PLUS3DOS", $1a, 1, 0
 s_sna:          db      ".SNA"

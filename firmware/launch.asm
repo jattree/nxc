@@ -61,8 +61,18 @@ launch_main:
 .games: call    load_games
         jp      c,launch_fail
         call    read_news
-        call    scan_all
-        call    count_ready
+        call    folders_key                 ; the cache's key: one pass over c:/nxc
+        call    read_cache
+        jr      nc,.cached
+        call    scan_all                    ; none, or not this card's: every folder, then the cache
+        call    write_cache
+        jr      .shown
+.cached:
+        ld      a,1                         ; from the cache: every folder again, while the cursor rests
+        ld      (bg_on),a
+        ld      hl,0
+        ld      (bg_next),hl
+.shown: call    count_ready
         xor     a
         ld      (all_mode),a
         call    view_make
@@ -85,6 +95,9 @@ launch_back:
 launch_leave:
         ld      (stub_result),a
         call    wait_release                ; BASIC must not see BREAK, nor the ENTER that chose
+        ld      a,(cache_dirty)             ; what the pass found so far, kept
+        or      a
+        call    nz,write_cache
         di
         call    pic_close
         ld      a,$69                       ; nothing shown while its pages go (the stub puts the display back)
@@ -183,10 +196,16 @@ browse:
         call    game_flags
         and     GF_READY
         jr      z,.key
+        call    pic_close                   ; its folder looked at once more: a file gone since is caught
+        call    cur_game
+        call    recheck
+        ld      a,(scan_ready)
+        or      a
+        jp      z,.key
         jp      launch_play
 .info:  call    pic_close
         call    info_page
-        jr      browse
+        jp      browse
 .update:
         call    check_page
         jp      browse
@@ -352,9 +371,6 @@ key_map:
 
 ; While no key is down: the picture, a piece at a time, once the cursor has rested.
 idle:
-        ld      a,(pic_state)
-        or      a
-        ret     z
         ld      hl,(frames)
         ld      de,(moved_at)
         or      a
@@ -362,10 +378,17 @@ idle:
         ld      de,REST
         sbc     hl,de
         ret     c
-        jp      pic_step
+        ld      a,(pic_state)               ; the cursor's picture first, then the pass over the folders
+        or      a
+        jp      nz,pic_step
+        ld      a,(bg_on)
+        or      a
+        ret     z
+        jp      bg_step
 
         include "launch_fs.asm"
         include "launch_games.asm"
+        include "launch_cache.asm"
         include "launch_key.asm"
 
 ; ---- the network part (net.asm, part 2)

@@ -38,7 +38,21 @@ lines_of:
         ld      a,b
         or      c
         jr      z,.end
+        ld      a,(lines_sum)               ; GAMES.TXT: its length and sum, the cache's key
+        or      a
+        jr      z,.lines
+        push    bc
         ld      hl,IOBUF
+        call    sum_add
+        pop     bc
+        push    bc
+        ld      hl,work32
+        call    set32
+        ld      hl,games_len
+        ld      de,work32
+        call    add32
+        pop     bc
+.lines: ld      hl,IOBUF
 .byte:  ld      a,(hl)
         inc     hl
         push    hl
@@ -104,9 +118,22 @@ load_games:
         ld      l,a
         ld      (game_count),hl
         ld      (text_off),hl
+        ld      (games_len),hl
+        ld      (games_len + 2),hl
+        call    sum_start
+        ld      a,1
+        ld      (lines_sum),a
         ld      hl,s_games_txt
         ld      de,games_line
         call    lines_of
+        push    af
+        xor     a
+        ld      (lines_sum),a
+        ld      hl,sum_acc
+        ld      de,games_sum
+        ld      bc,4
+        ldir
+        pop     af
         ld      hl,msg_no_list
         ret     c
         ld      a,(games_seen)              ; its first line was right

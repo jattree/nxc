@@ -17,6 +17,7 @@ RULE_W          equ 288
 RULE_Y          equ 52
 COUNT_RIGHT     equ 304
 COUNT_Y         equ 12
+COUNT_CLEAR_X   equ 168                     ; the count's place, to the header's right edge
 OF_Y            equ 38
 BAR_X           equ 8
 BAR_W           equ 140
@@ -611,6 +612,8 @@ count_ready:
 
 draw_panel:
         call    pic_close
+        ld      hl,(frames)                 ; the cursor rests from now
+        ld      (moved_at),hl
         ld      hl,FRAME_X                  ; under the frame, cleared
         ld      a,INFO_Y - 2
         ld      bc,FRAME_W
@@ -666,6 +669,59 @@ draw_panel:
         ld      a,1
         ld      (needs_draw),a
         jp      needs_walk
+
+; Game rc_game has changed (recheck): the count, the list and the panel put right. Ready or not changed: in the list of
+; those ready the view is made again, the cursor on its game (or the next, or the last) at the same row. The panel
+; again if the cursor's game is another now, or is the one that changed.
+bg_changed:
+        call    cur_game_or_none
+        ld      (rc_before),hl
+        ld      a,(scan_ready)
+        ld      hl,rc_ready
+        cp      (hl)
+        jr      z,.panel
+        call    count_ready
+        ld      hl,COUNT_CLEAR_X
+        ld      a,COUNT_Y
+        ld      bc,320 - COUNT_CLEAR_X
+        ld      de,(OF_Y + 8 - COUNT_Y) << 8 | L_BLACK
+        call    rect
+        call    draw_count
+        ld      a,(all_mode)
+        or      a
+        jr      nz,.list
+        ld      hl,(cursor)                 ; its row
+        ld      de,(top)
+        or      a
+        sbc     hl,de
+        ld      (rc_row),hl
+        call    view_keep
+        ld      hl,(cursor)
+        ld      de,(rc_row)
+        or      a
+        sbc     hl,de
+        jr      nc,.top
+        ld      hl,0
+.top:   ld      (top),hl
+        call    fix_top
+.list:  call    draw_list
+.panel: call    cur_game_or_none
+        ld      de,(rc_before)
+        or      a
+        sbc     hl,de
+        jp      nz,draw_panel
+        ld      hl,(rc_game)
+        or      a
+        sbc     hl,de
+        jp      z,draw_panel
+        ret
+
+; HL: the cursor's game, or $FFFF with none.
+cur_game_or_none:
+        ld      hl,$ffff
+        call    view_empty
+        ret     z
+        jp      cur_game
 
 ; Under the frame, from LINE: the title in two lines, the publisher and year, the version, badges and trainers, and
 ; NEW or UPDATED at the right.

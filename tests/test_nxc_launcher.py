@@ -2,8 +2,9 @@
 tools/nxc_launcher.py's rules and tools/nxc.py's decoding: the list and its order, the ready rule, paging, the letter
 jump, all mode and what a game not ready needs, NEW and UPDATED, the loader's date, the info page, the hand-off file
 and %G, the pictures (an offset into the game file, and the patch's own SCR1 behind the keyed check, a set's too), the
-texts cut to fit, only solid colours outside the picture, and BASIC's memory, paging, NextREGs, palette and clip as
-they were after ENTER, BREAK, SPACE, an error and `.nxc info`. Needs sjasmplus and the `z80` package.
+texts cut to fit, only solid colours outside the picture, the scan's cache (c:/nxc/LAUNCH.DAT), and BASIC's memory,
+paging, NextREGs, palette and clip as they were after ENTER, BREAK, SPACE, an error and `.nxc info`. Needs sjasmplus
+and the `z80` package.
 
 What is on the screen is read back from Layer 2 cell by cell against the font (install_art.asm's), as a player sees it.
 The screens are written as PNGs if NXC_SCREENS names a folder.
@@ -180,8 +181,7 @@ class TestReady(Base):
         root = self.card([games_line("Alpha", "Alpha", "alpha.z80*100")], {"nxc/Alpha/alpha.z80": b"a" * 100})
         machine = self.run_it(root, [("key", "space")])
         opened = [n for f, n in machine.calls if f == "0x9a"]
-        self.assertEqual(opened, ["NEXCLASH", "GAMES.TXT", "NEWS.TXT"][:len(opened)])
-        self.assertNotIn("alpha.z80", opened)
+        self.assertEqual(set(opened), {"NEXCLASH", "GAMES.TXT", "NEWS.TXT", "LAUNCH.DAT"})   # (the cache: read, written)
 
 
 class TestList(Base):
@@ -553,6 +553,176 @@ class TestPicture(Base):
         self.assertEqual(self.picture_of(m), L.picture(want))
 
 
+class TestCache(Base):
+    """c:/nxc/LAUNCH.DAT, the scan's cache: written as tools/nxc_launcher.py has it, used only when its key is the
+    card's, every folder looked at again behind the list, ENTER's own look, and a card that cannot take it."""
+    TAP_A, TAP_B = b"A" * 300, b"B" * 200
+
+    def setup_card(self) -> Path:
+        lines = [
+            games_line("Alpha", "Alpha", "alpha.z80*100"),
+            games_line("Bravo", "Bravo", "bravo.z80*110"),                     # its file another length
+            games_line("Charlie", "Charlie", "c1.tap*300;c2.tap*200"),
+            games_line("Delta", "Delta", "d1.tap*300;d2.tap*200|d.z80*50"),    # a tape missing
+            games_line("Echo", "Echo", "echo.z80*120"),
+            games_line("Foxtrot", "Foxtrot", "fox.z80*130"),                   # no folder
+        ]
+        files = {"nxc/Alpha/alpha.z80": bytes(100), "nxc/Bravo/bravo.z80": bytes(109),
+                 "nxc/Charlie/c1.tap": self.TAP_A, "nxc/Charlie/c2.tap": self.TAP_B,
+                 "nxc/Delta/d1.tap": self.TAP_A, "nxc/Echo/echo.z80": bytes(120)}
+        return self.card(lines, files)
+
+    def expected(self, root: Path):
+        """LAUNCH.DAT as the reference makes it of the card as it is, and each game's state."""
+        data = (root / "nxc" / "_games" / "GAMES.TXT").read_bytes()
+        games = [g for g in L.read_games(data) if not g["folder"].startswith("_")]
+        nxc = root / "nxc"
+        folders = [n for n in sorted(os.listdir(nxc)) if (nxc / n).is_dir()]
+
+        def files(g):
+            d = nxc / g["folder"]
+            return [(f.name, f.stat().st_size) for f in sorted(d.iterdir()) if f.is_file()] if d.is_dir() else []
+
+        states = [L.state_of(g, files(g)) for g in games]
+        return L.cache_bytes(L.games_key(data), L.folders_key(folders), states), games, states
+
+    def looked_at(self, m: nh.Launcher, before: bool = True) -> list[str]:
+        """The folders opened before the list was there to see (or after)."""
+        calls = m.calls[:m.first_look] if before else m.calls[m.first_look:]
+        return [n for f, n in calls if f == "0xa3"]
+
+    def cache_opens(self, m: nh.Launcher) -> int:
+        return sum(1 for f, n in m.calls if f == "0x9a" and n == "LAUNCH.DAT")
+
+    def flags_at(self, m: nh.Launcher, count: int, at: int) -> list[int]:
+        base = self.symbols["game_tab"]
+        return [m.mems[at][base + 4 * i + 3] & G_READY for i in range(count)]
+
+    def cursor_game(self, m: nh.Launcher, at: int = -1) -> int:
+        """The cursor's game at shot `at`: VIEW's entry at the cursor."""
+        place = self.symbols["VIEW"] + 2 * m.var("cursor", at=at)
+        return int.from_bytes(m.mems[at][place:place + 2], "little")
+
+    def test_written_as_the_reference_has_it(self) -> None:
+        """The first open looks at every folder before it shows the list, and writes the cache at the end of that."""
+        root = self.setup_card()
+        m = self.run_it(root, [("wait", 10), ("key", "space")])
+        want, games, states = self.expected(root)
+        self.assertEqual([r for r, _, _ in states], [1, 0, 1, 0, 1, 0])
+        self.assertEqual(states[3], (0, 0, 2))                  # Delta: its first set, the second tape
+        self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), want)
+        self.assertEqual(self.looked_at(m), ["nxc"] + [g["folder"] for g in games])
+        self.assertEqual(self.cache_opens(m), 2)               # looked for, then written
+
+    def test_a_later_open_shows_the_list_from_it(self) -> None:
+        """With the key the card's: one pass over c:/nxc, no game's folder, before the list; then every folder behind
+        it, and the cache not written again when nothing has changed."""
+        root = self.setup_card()
+        self.run_it(root, [("wait", 10), ("key", "space")])
+        first = (root / "nxc" / "LAUNCH.DAT").read_bytes()
+        m = self.run_it(root, [("wait", 60), ("key", "space")], gap=1)
+        _, games, _ = self.expected(root)
+        self.assertEqual(self.looked_at(m), ["nxc"])
+        self.assertEqual(self.flags_at(m, 6, 0), [1, 0, 1, 0, 1, 0])
+        self.assertEqual(m.var("ready_count", at=0), 3)
+        self.assertTrue({g["folder"] for g in games if g["folder"] != "Foxtrot"} <= set(self.looked_at(m, False)))
+        self.assertEqual(self.cache_opens(m), 1)               # read, not written
+        self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), first)
+
+    def test_not_used_when_not_the_cards(self) -> None:
+        """GAMES.TXT changed (same length), a folder added or renamed, or the file cut, damaged or of another
+        format: every folder is looked at before the list, and the cache written again as it should be."""
+        def games_changed(root):
+            p = root / "nxc" / "_games" / "GAMES.TXT"
+            p.write_bytes(p.read_bytes().replace(b"Somebody, 1987", b"Somebody, 1988", 1))
+
+        def cut(root):
+            p = root / "nxc" / "LAUNCH.DAT"
+            p.write_bytes(p.read_bytes()[:-1])
+
+        def flipped(root):
+            p = root / "nxc" / "LAUNCH.DAT"
+            data = bytearray(p.read_bytes())
+            data[24 + 3 * 1] ^= 1                              # Bravo ready, and the sum not
+            p.write_bytes(bytes(data))
+
+        def magic(root):
+            p = root / "nxc" / "LAUNCH.DAT"
+            p.write_bytes(b"NXCLDAT2" + p.read_bytes()[8:])
+
+        cases = {
+            "GAMES.TXT": games_changed,
+            "a folder added": lambda root: (root / "nxc" / "Zulu").mkdir(),
+            "a folder renamed": lambda root: (root / "nxc" / "Bravo").rename(root / "nxc" / "Bravp"),
+            "cut short": cut,
+            "damaged": flipped,
+            "another format": magic,
+            "empty": lambda root: (root / "nxc" / "LAUNCH.DAT").write_bytes(b""),
+        }
+        for name, change in cases.items():
+            with self.subTest(name):
+                root = self.setup_card()
+                self.run_it(root, [("wait", 10), ("key", "space")])
+                change(root)
+                m = self.run_it(root, [("wait", 10), ("key", "space")])
+                want, games, _ = self.expected(root)
+                self.assertEqual(self.looked_at(m), ["nxc"] + [g["folder"] for g in games])
+                self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), want)
+                shutil.rmtree(self.tmp / "card")
+
+    def test_the_pass_behind_the_list(self) -> None:
+        """A game file added and one removed between opens: the list opens as the cache has it, then the pass puts
+        both right, the cursor kept on its game, and writes the cache again; the screen then is the one a full scan
+        gives."""
+        root = self.setup_card()
+        self.run_it(root, [("wait", 10), ("key", "space")])
+        (root / "nxc" / "Bravo" / "bravo.z80").write_bytes(bytes(110))     # Bravo ready now, above the cursor
+        (root / "nxc" / "Delta" / "d2.tap").write_bytes(self.TAP_B)        # Delta too
+        (root / "nxc" / "Echo" / "echo.z80").unlink()                       # Echo not
+        m = self.run_it(root, [("key", "6"), ("wait", 90), ("key", "space")], gap=1)
+        want, _, states = self.expected(root)
+        self.assertEqual([r for r, _, _ in states], [1, 1, 1, 1, 0, 0])
+        self.assertEqual(self.flags_at(m, 6, 0), [1, 0, 1, 0, 1, 0])        # the cache's
+        self.assertEqual(self.flags_at(m, 6, 2), [1, 1, 1, 1, 0, 0])        # the card's
+        self.assertEqual(m.var("ready_count", at=2), 4)
+        self.assertEqual(self.cursor_game(m, 1), 2)                        # Charlie,
+        self.assertEqual(self.cursor_game(m, 2), 2)                        # still
+        self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), want)
+        self.assertEqual(self.cache_opens(m), 2)
+        fresh = self.tmp / "fresh"                                         # the same card with no cache
+        shutil.copytree(root, fresh)
+        (fresh / "nxc" / "LAUNCH.DAT").unlink()
+        full = self.run_it(fresh, [("key", "6"), ("key", "6"), ("wait", 90), ("key", "space")], gap=1)
+        self.assertEqual(self.cursor_game(full, 3), 2)
+        self.assertEqual(full.shots[3], m.shots[2])
+
+    def test_enter_looks_at_the_folder(self) -> None:
+        """ENTER, before the pass has come to the game: its folder looked at once more; a file gone since the cache
+        was written keeps the game here, and the list says so. Its files there: played."""
+        root = self.setup_card()
+        self.run_it(root, [("wait", 10), ("key", "space")])
+        (root / "nxc" / "Alpha" / "alpha.z80").unlink()
+        m = self.run_it(root, [("key", "enter"), ("wait", 10), ("key", "space")], gap=1)
+        self.assertIsNone(m.handoff())
+        self.assertEqual(m.integer_vars, {6: 0})
+        self.assertEqual(self.looked_at(m, False)[0], "Alpha")
+        self.assertEqual(self.flags_at(m, 6, 1)[0], 0)
+        self.assertEqual(m.var("ready_count", at=1), 2)
+        m = self.run_it(root, [("key", "enter")], gap=1)                   # Charlie first now
+        self.assertEqual(self.looked_at(m, False)[0], "Charlie")
+        self.assertEqual(m.integer_vars, {6: 1})
+        self.assertIn(b"c:/nxc/Charlie", m.handoff())
+
+    def test_a_card_that_cannot_take_it(self) -> None:
+        """LAUNCH.DAT cannot be written (a full or locked card): the launcher works as it would without it."""
+        root = self.setup_card()
+        for _ in range(2):
+            m = self.run_it(root, [("wait", 10), ("key", "enter")], read_only=("LAUNCH.DAT",))
+            self.assertFalse((root / "nxc" / "LAUNCH.DAT").exists())
+            self.assertEqual(self.looked_at(m)[1:], [g["folder"] for g in self.expected(root)[1]])
+            self.assertEqual(m.integer_vars, {6: 1})
+
+
 class TestReference(unittest.TestCase):
     """tools/nxc_launcher.py's own rules, by example."""
 
@@ -588,6 +758,84 @@ class TestReference(unittest.TestCase):
         self.assertEqual(L.loader_date(b"xx126.11.30\0"), "26.11.30")
         self.assertEqual(L.loader_date(b"26.11.30 26.11.31\0"), "26.11.31")
         self.assertIsNone(L.loader_date(b"26.11.3"))
+
+
+class TestCacheReference(unittest.TestCase):
+    """tools/nxc_launcher.py's rules for LAUNCH.DAT."""
+    LINES = ["Alpha\tAlpha\talpha.nxc\tSomebody, 1987\t1.0\t\t\t0\talpha.z80*100",
+             "Delta\tDelta\tdelta.nxc\tSomebody, 1987\t1.0\t\t\t0\td1.tap*300;d2.tap*200|d.z80*50"]
+
+    def games(self):
+        data = ("\r\n".join([L.GAMES_MAGIC] + self.LINES) + "\r\n").encode()
+        return data, L.read_games(data)
+
+    def test_sum32(self) -> None:
+        self.assertEqual(L.sum32(b""), 0)
+        self.assertEqual(L.sum32(b"abc"), (97 + 195 + 294) << 16 | 294)
+        self.assertEqual(L.sum32(b"\xff" * 300), ((255 * 300 * 301 // 2) & 0xFFFF) << 16 | (255 * 300) & 0xFFFF)
+
+    def test_folders_key(self) -> None:
+        self.assertEqual(L.folders_key([".", "..", "Alpha", "_games"]), L.folders_key(["Alpha", "_games"]))
+        self.assertEqual(L.folders_key(["Alpha", "_games"]), (2, L.sum32(b"Alpha\0_games\0")))
+        self.assertNotEqual(L.folders_key(["Alpha", "Bravo"]), L.folders_key(["Alpha", "Bravp"]))
+
+    def test_key_match(self) -> None:
+        data, games = self.games()
+        states = [(1, 0, 1), (0, 0, 2)]
+        blob = L.cache_bytes(L.games_key(data), L.folders_key(["Alpha", "Delta"]), states)
+        self.assertEqual(len(blob), 28 + 3 * 2)
+        self.assertEqual(L.read_cache(blob, L.games_key(data), L.folders_key(["Alpha", "Delta"]), 2), states)
+
+    def test_key_mismatch(self) -> None:
+        data, games = self.games()
+        gk, fk = L.games_key(data), L.folders_key(["Alpha", "Delta"])
+        blob = L.cache_bytes(gk, fk, [(1, 0, 1), (0, 0, 2)])
+        other = data.replace(b"1987", b"1988", 1)
+        self.assertEqual(len(other), len(data))
+        self.assertIsNone(L.read_cache(blob, L.games_key(other), fk, 2))
+        self.assertIsNone(L.read_cache(blob, gk, L.folders_key(["Alpha", "Delta", "Zulu"]), 2))
+        self.assertIsNone(L.read_cache(blob, gk, L.folders_key(["Alpha", "Delte"]), 2))
+        self.assertIsNone(L.read_cache(blob, gk, fk, 3))
+
+    def test_damaged(self) -> None:
+        data, games = self.games()
+        gk, fk = L.games_key(data), L.folders_key(["Alpha", "Delta"])
+        blob = L.cache_bytes(gk, fk, [(1, 0, 1), (0, 0, 2)])
+        flipped = bytearray(blob)
+        flipped[25] ^= 1
+        for bad in (None, b"", blob[:-1], blob[:20], bytes(flipped), b"NXCLDAT2" + blob[8:], blob + b"\0"):
+            self.assertIsNone(L.read_cache(bad, gk, fk, 2))
+
+    def test_the_pass_finds_a_file_added_and_one_removed(self) -> None:
+        data, games = self.games()
+        before = {"Alpha": [("alpha.z80", 100)], "Delta": [("d1.tap", 300)]}
+        after = {"Alpha": [], "Delta": [("d1.tap", 300), ("D2.TAP", 200)]}
+        cached = [L.state_of(g, before[g["folder"]]) for g in games]
+        self.assertEqual(cached, [(1, 0, 1), (0, 0, 2)])
+        shown, now = L.open_states(games, cached, after)
+        self.assertEqual(shown, cached)                         # the list opens as the cache has it,
+        self.assertEqual(now, [(0, 0, 1), (1, 0, 0)])           # then the pass puts both right
+        shown, now = L.open_states(games, None, after)
+        self.assertEqual(shown, now)                            # with none, the scan's from the start
+
+    def test_state_of(self) -> None:
+        _, games = self.games()
+        delta = games[1]
+        self.assertEqual(L.state_of(delta, []), (0, 1, 1))                # the single misses fewer
+        self.assertEqual(L.state_of(delta, [("d1.tap", 300)]), (0, 0, 2))  # a tie: the first
+        self.assertEqual(L.state_of(delta, [("d.z80", 50)]), (1, 1, 1))   # the single: ready, its one bit
+        self.assertEqual(L.state_of({"targets": [[("x.sna", 49179)]]}, []), (0, 0, 0xFF))
+        for files in ([], [("d1.tap", 300)], [("d1.tap", 300), ("d2.tap", 200)], [("d.z80", 50)]):
+            r, t, mask = L.state_of(delta, files)
+            self.assertEqual(bool(r), L.ready(delta, files))
+            if not r:
+                self.assertEqual([delta["targets"][t][k] for k in range(8) if mask >> k & 1], L.missing(delta, files))
+
+    def test_enter_checks_the_folder(self) -> None:
+        _, games = self.games()
+        alpha = games[0]
+        self.assertTrue(L.enter_plays(alpha, [("ALPHA.Z80", 100)]))
+        self.assertFalse(L.enter_plays(alpha, []))              # gone since the cache was written
 
 
 if __name__ == "__main__":

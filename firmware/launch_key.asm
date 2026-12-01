@@ -40,7 +40,8 @@ pic_step:
 ; The cursor's game: its files found as the loader would find them, then the way its picture is made.
 pic_start:
         ld      hl,(pic_game)
-        call    scan_game                   ; (LINE, PICK, pick_set)
+        call    recheck                     ; (LINE, PICK, pick_set)
+        ret     c                           ; its folder has changed: the panel is drawn again, from the start
         ld      a,(scan_ready)
         or      a
         jp      z,pic_none

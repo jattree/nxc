@@ -157,7 +157,8 @@ class Launcher:
     frames held) or ("wait", frames); before each a picture of Layer 2 is kept in `shots`."""
 
     def __init__(self, binary: bytes, symbols: dict[str, int], card: Card, steps=(), cwd: str = "/",
-                 pages: int = 72, total: int | None = 96, reserved=(), gap: int = 30, esp: FakeESP | None = None) -> None:
+                 pages: int = 72, total: int | None = 96, reserved=(), gap: int = 30, esp: FakeESP | None = None,
+                 read_only=()) -> None:
         self.binary = binary
         self.symbols = symbols
         self.card = card
@@ -169,6 +170,7 @@ class Launcher:
         self.free_pages = [p for p in range(top, 23, -1) if p not in reserved][:pages]
         self.taken: list[int] = []
         self.esp = esp
+        self.read_only = {n.lower() for n in read_only}     # names the card will not let be written (a full card)
         self.uart_prescaler: list[int] = []
         self.bank_calls: list[tuple[int, int]] = []
         self.peak = 0
@@ -185,6 +187,7 @@ class Launcher:
         self.key_now: tuple | None = None
         self.key_until = 0
         self.next_step_at = None                         # from the launcher's first look at the keys
+        self.first_look = None
         self.selected = 0
         self.nextregs = {0x07: 0, 0x12: 9, 0x13: 12, 0x14: 0xE3, 0x15: 0x01, 0x16: 0, 0x17: 0, 0x40: 0, 0x43: 0,
                          0x4A: 0, 0x68: 0, 0x69: 0, 0x6B: 0, 0x70: 0, 0x71: 0, 0xC0: 0, 0xC4: 1, 0xC5: 0, 0xC6: 0}
@@ -326,6 +329,7 @@ class Launcher:
         if port & 0xFF == 0xFE:
             if self.next_step_at is None:
                 self.next_step_at = self.ticks + self.gap * FRAME
+                self.first_look = len(self.calls)        # the calls made before the list was there to see
             value = 0x1F
             if self.key_now and self.key_now[0] in ("key", "hold"):
                 names = self.key_now[1].split("+")
@@ -509,6 +513,8 @@ class Launcher:
                     return 7
                 data = bytearray(path.read_bytes())
             elif mode == 0x0E:
+                if name.rsplit("/", 1)[-1].lower() in self.read_only:
+                    return 24
                 if path is None:
                     folder, leaf = card.parent_and_name(name)
                     if folder is None:

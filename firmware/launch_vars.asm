@@ -133,6 +133,21 @@ needs_step:     db      0
 needs_most:     db      0
 needs_t:        db      0
 needs_mask:     db      0
+lines_sum:      db      0                   ; lines_of sums what it reads (GAMES.TXT)
+sum_acc:        ds      4                   ; the sums: a, then b
+games_len:      ds      4                   ; GAMES.TXT's length,
+games_sum:      ds      4                   ; and sum (in this order: write_cache)
+folders_n:      dw      0                   ; c:/nxc's folders,
+folders_sum:    ds      4                   ; and the sum of their names
+cache_len:      dw      0
+cache_dirty:    db      0                   ; a change the cache does not have yet
+bg_on:          db      0                   ; the pass over the folders after the cache
+bg_next:        dw      0
+rc_game:        dw      0                   ; recheck's game,
+rc_ready:       db      0                   ; and what it was
+rc_needs:       dw      0
+rc_before:      dw      0
+rc_row:         dw      0
 nb_count:       db      0                   ; note_needs: the fewest missing so far,
 nb_t:           db      0                   ; its target
 nb_mask:        db      0                   ; and its files
