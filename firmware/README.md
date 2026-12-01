@@ -508,6 +508,19 @@ of the top in the runs measured; on the Z80 harness 30, with several dumps and w
 A loading screen needs no more: it goes through the 16K for a bank, a piece at a time. The largest, 92,928 bytes of noise with
 every type at once, takes 1.8 s from the screen's start to the end on a 98K build, at 28 MHz with no file I/O.
 
+## Walks over the patch's blocks, noted once
+
+Each step of a walk over the patch's blocks (`walk_next`) is a seek and an 8-byte read, about 6 ms in JNext, and the
+checks before a build walked the whole file four or five times (R-Type's 117 blocks: about 2.5 s). Since 26.12.04, when
+the packed part is in its page, the cache's part sets `walk_tag` to $FF, and the next walk, the bank index's
+(`load_bank_index`), goes through the packed part (`pk_walk`), which reads the file as before and notes each `SCR1`,
+`PAK1` and `PKS1` block's place and length (48 at most, in its page; more and nothing is noted). The screen's check
+(`check_screen`), its writing (`write_screen`) and the packed part's `PAK1` and `PKS1` walks then go through the notes
+(`pk_wscr`, `pk_wbeg`): one seek to each block they want, and none for the rest. Without the packed part's page, every
+walk reads the file as before. It cost 13 bytes in the resident part and 7 each in the overlay and the big part (two
+small rewrites there paid some back), and 33 in the cache's part. Tested on the Z80 harness: the same files, and far
+fewer seeks (`test_nexclash_pack.py`'s `test_the_first_walk_noted`, against a loader that does not note them).
+
 ## The launcher's rescue, and a patch for a newer loader
 
 Since 26.12.04, as the menu starts, if `c:/dot/NXC` is not there and `c:/dot/NXC.NEW` is, as a power cut between NXC

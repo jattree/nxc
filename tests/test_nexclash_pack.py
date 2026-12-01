@@ -261,6 +261,28 @@ class Packed(unittest.TestCase):
                 self.assertEqual(a, b)
         self.assertEqual(self.listing(want)[1], (30, 31, 42))
 
+    def test_the_first_walk_noted(self) -> None:
+        # The bank index's walk notes SCR1, PAK1 and PKS1 for the packed part, so the screen's check and the PAK1 and
+        # PKS1 walks seek straight to them: the same files, far fewer seeks than a loader that does not note them.
+        patch = nxc.with_pak(self.patch, self.game)
+        unnoted, _ = H.assemble([("""        dec     a
+        ld      (walk_tag),a
+""", "")])
+        for keys in ("", "3"):
+            with self.subTest(keys=keys):
+                seeks = []
+                for binary, symbols in ((self.binary, self.symbols), (unnoted, _)):
+                    m = H.Machine(binary, symbols, {"patch.nxc": patch, "game.z80": self.game}, keys=list(keys) + ["enter"],
+                                  total_pages=224)
+                    calls = []
+                    esxdos = m.esxdos
+                    m.esxdos = lambda code, m=m, calls=calls, esxdos=esxdos: (calls.append(code), esxdos(code))[1]
+                    failed, message = m.run('"patch.nxc"')
+                    self.assertFalse(failed, message)
+                    self.assertEqual(bytes(m.written[NEX]), nxc.apply_packed(patch, self.game, **self.choices(keys)))
+                    seeks.append(calls.count(0x9F))
+                self.assertLess(seeks[0] + 2 * len(nxc.blocks(patch)[1]) - 10, seeks[1], seeks)
+
     def test_streams_in_a_spare_bank(self) -> None:
         # Banks 25 to 27 not in the build either, below its highest: 27 and on down keep streams of banks above them,
         # listed, never decoded into; 14 is M0 and 15 and 21 stay free for a chunk's pages.

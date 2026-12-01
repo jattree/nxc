@@ -190,7 +190,7 @@ SMALLBUF_END_HI equ $3F
 SMALLBUF_SIZE   equ $0100
 TEXT_MAX        equ 252
 stack_top       equ $4000
-stack_floor     equ $3F77                   ; 137 of stack (64 the most measured)
+stack_floor     equ $3F78                   ; 136 of stack (64 the most measured)
 rc4_s           equ $3D00                   ; aligned
 statbuf         equ smallbuf                ; read at once, and nothing else is there
 rc4_base        equ $AA00                   ; in the I/O page
@@ -411,6 +411,8 @@ var_at          =   $3F00
         VAR     pre_step, 1                 ; the key during the menu (pre_alloc sets it): how far
         VAR     pre_page, 1                 ; its page
         VAR     pre_caller, 2               ; the caller's stack, while on the 8K's (pre_call)
+        VAR     walk_tag, 1                 ; 0: walks read the file; $FF: the packed part notes the
+                                            ; blocks; a tag's second byte: it walks those it noted
         assert  var_at <= stack_floor, "the variables run into the stack"
 
 ; ================================================================= resident
@@ -493,8 +495,16 @@ walk_begin:
 
 ; The next block's tag and length into tagbuf, its place into blk_pos and
 ; blk_len, the file at its data. Z at the end of the file. Anything that does
-; not fit in the file is damage.
+; not fit in the file is damage. Since 26.12.04 the packed part notes the blocks
+; the bank index's walk finds, and later walks for SCR1, PAK1 or PKS1 go through
+; its notes (pk_walk), as each step here is a seek and a read, about 6 ms.
 walk_next:
+        ld      a,(walk_tag)
+        or      a
+        jr      z,walk_file
+        ld      ix,PK_AT+15                 ; (IX not kept)
+        jp      pak_call
+walk_file:
         ld      hl,psize
         ld      de,left
         call    copy4
@@ -1246,6 +1256,7 @@ start_menu:
         ld      (entry_sp),sp
         xor     a                           ; one game file, until a set is found
         ld      (set_n),a
+        ld      (walk_tag),a                ; walks read the file
         ld      a,KIND_Z80
         ld      (readable_kind),a
         ld      a,1                         ; slot 0 colours, slot 1 language, until the menu says
@@ -4088,6 +4099,8 @@ write_screen:
         xor     a
 .chunk: ld      (scr_now),a
         call    walk_begin
+        ld      ix,PK_AT+18                 ; the SCR1 blocks the first walk noted (none walk after)
+        call    pak_call
 .find:  call    walk_next
         jp      z,bad_patch
         ld      de,magic_scr1
@@ -4103,8 +4116,7 @@ write_screen:
         jr      nz,.find
         ld      hl,blk_pos
         ld      de,three
-        call    add32
-        ld      hl,blk_len
+        call    add32                       ; (HL then at blk_len, which follows blk_pos)
         ld      de,three
         call    sub32
         ld      de,WORK
@@ -8897,19 +8909,14 @@ mp_idle:
 
 ; The routine at IX with the check's page at 0x6000 (from pre_call: the stack in the 8K).
 mp_cmap:
-        ld      bc,$243b
         ld      a,NR_MMU3
-        out     (c),a
-        inc     b
-        in      a,(c)
+        call    nr_read
         push    af
         ld      a,(mp_cpage)
-        ld      e,a
-        ld      a,NR_MMU3
-        call    nr_write
+        call    .set
         call    .go
         pop     af
-        ld      e,a
+.set:   ld      e,a
         ld      a,NR_MMU3
         jp      nr_write
 .go:    jp      (ix)
@@ -9742,6 +9749,8 @@ check_screen:
         xor     a
         ld      (scr_mask),a
         call    walk_begin
+        ld      ix,PK_AT+18                 ; the SCR1 blocks the first walk noted
+        call    pak_call
 .next:  call    walk_next
         jr      z,.end
         ld      de,magic_scr1
@@ -11204,6 +11213,12 @@ c_look: call    c_setup
         jr      z,.nb
         ld      a,(B_KIND)
 .nb:    ld      (pk_bigk+$2000),a
+        xor     a                           ; the next walk, the bank index's, noted (pk_walk)
+        ld      (pk_nok+$2000),a
+        ld      (pk_nn+$2000),a
+        ld      (pk_nfull+$2000),a
+        dec     a
+        ld      (walk_tag),a
         ld      a,(page_list+1)
         ld      e,a
         ld      a,NR_MMU4
@@ -12500,6 +12515,8 @@ pak_start:
         jp      pk_put
         jp      pk_end
         jp      pk_m0turn
+        jp      pk_walk
+        jp      pk_wscr
 
 ; Whether this build is packed, and how: the banks left out, the regions, the list.
 pk_plan:
@@ -12674,6 +12691,8 @@ pk_plan:
         cp      SLOTS
         jr      c,.slot
         call    walk_begin                  ; PAK1
+        ld      hl,pk_tag
+        call    pk_wbeg
 .w:     call    walk_next
         jr      z,.layout
         ld      de,pk_tag
@@ -12714,6 +12733,8 @@ pk_plan:
         ld      a,1
         ld      (pk_pak),a                  ; (made 0 again below if a bank left out has no entry)
 .layout:                                    ; pk_layout: from the top down, M0's room first
+        xor     a                           ; (the PAK1 walk may have stopped at it)
+        ld      (walk_tag),a
         call    pk_sets
         ld      hl,HDR+18+111               ; the highest bank the build lists
         ld      a,111
@@ -13117,6 +13138,8 @@ pk_sets:
         djnz    .any
         ret
 .walk:  call    walk_begin
+        ld      hl,pks_tag
+        call    pk_wbeg
 .w:     call    walk_next
         jp      z,.end
         ld      de,pks_tag
@@ -13373,6 +13396,125 @@ pk_skip:
 ; otherwise the lowest from 8 the build does not list, after the entry bank in .nex order when the
 ; shadow is used, as its bytes are the entry bank's and M0 is written in its own place. Carry when
 ; there is one, in pk_m0.
+; walk_next while walk_tag is not 0. $FF: the file's next block, a SCR1, PAK1 or PKS1 noted, and at
+; the end the notes whole unless there were too many; otherwise the next noted block with that tag.
+pk_walk:
+        ld      a,(walk_tag)
+        inc     a
+        jr      nz,.noted
+        call    walk_file
+        jr      z,.end
+        ld      hl,pk_ntags
+        ld      b,3
+.t:     push    bc
+        push    hl
+        ld      de,tagbuf
+        call    same_tag
+        pop     hl
+        pop     bc
+        jr      z,.note
+        inc     hl
+        inc     hl
+        inc     hl
+        inc     hl
+        djnz    .t
+.nz:    or      1
+        ret
+.note:  ld      a,(pk_nn)
+        cp      PK_NOTES
+        jr      c,.room
+        ld      (pk_nfull),a
+        jr      .nz
+.room:  inc     a
+        ld      (pk_nn),a
+        dec     a
+        ld      l,a
+        ld      h,0
+        ld      d,h
+        ld      e,l
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        add     hl,de
+        ld      de,pk_notes
+        add     hl,de
+        ex      de,hl
+        ld      a,(tagbuf+1)
+        ld      (de),a
+        inc     de
+        ld      hl,blk_pos                  ; and blk_len after it
+        ld      bc,8
+        ldir
+        jr      .nz
+.end:   ld      (walk_tag),a                ; (0)
+        ld      a,(pk_nfull)
+        or      a
+        ld      a,1
+        jr      z,.ok
+        xor     a
+.ok:    ld      (pk_nok),a
+        xor     a
+        ret
+.noted: ld      hl,(pk_nat)
+.e:     ld      a,(pk_nlt)
+        or      a
+        jr      z,.over
+        dec     a
+        ld      (pk_nlt),a
+        ld      a,(walk_tag)
+        cp      (hl)
+        inc     hl
+        jr      z,.this
+        ld      de,8
+        add     hl,de
+        jr      .e
+.this:  ld      de,blk_pos
+        ld      bc,8
+        ldir
+        ld      (pk_nat),hl
+        ld      hl,(pk_ntp)                 ; as walk_file leaves it: the tag and length, the place
+        ld      de,tagbuf                   ; after it, the file at its data
+        ld      bc,4
+        ldir
+        ld      hl,blk_len
+        ld      bc,4
+        ldir
+        ld      hl,blk_pos
+        ld      de,pos
+        ld      bc,4
+        ldir
+        ld      hl,pos
+        ld      de,blk_len
+        call    add32
+        ld      hl,blk_pos
+        call    seek_patch
+        or      1
+        ret
+.over:  xor     a
+        ld      (walk_tag),a
+        ret
+
+; After walk_begin: a walk over the noted SCR1 blocks, if the notes are whole (for check_screen and
+; write_screen, through pak_call).
+pk_wscr:
+        ld      hl,magic_scr1
+; The same for the tag at HL.
+pk_wbeg:
+        ld      a,(pk_nok)
+        or      a
+        ret     z
+        ld      (pk_ntp),hl
+        inc     hl
+        ld      a,(hl)
+        ld      (walk_tag),a
+        ld      a,(pk_nn)
+        ld      (pk_nlt),a
+        ld      hl,pk_notes
+        ld      (pk_nat),hl
+        ret
+
+pk_ntags:       db "SCR1PAK1PKS1"
+
 ; Z when bank A is one the build does not list, and not M0. Keeps A, BC, DE.
 pk_unl: push    hl
         push    de
@@ -14256,7 +14398,15 @@ pk_sp0          equ pk_sp + 1
 pk_nsp          equ pk_sp + 2               ; how many spare banks hold streams
 pk_nopen        equ pk_nsp + 1
 pk_open         equ pk_nopen + 1            ; 3 x 113: the regions opened, in order: bank (112: M0's), room
-pk_vars_end     equ pk_open + 3 * 113
+pk_nok          equ pk_open + 3 * 113       ; the notes are whole (pk_walk)
+pk_nfull        equ pk_nok + 1              ; there were more than PK_NOTES
+pk_nn           equ pk_nok + 2              ; how many
+pk_ntp          equ pk_nok + 3              ; 2: a noted walk's tag,
+pk_nlt          equ pk_nok + 5              ; the notes still to look at,
+pk_nat          equ pk_nok + 6              ; 2: and the next
+pk_notes        equ pk_nok + 8              ; PK_NOTES x 9: the tag's second byte, the data's place, its length
+PK_NOTES        equ 48
+pk_vars_end     equ pk_notes + 9 * PK_NOTES
         assert  pk_vars_end <= PK_AT + $2000, "the packed part's tables run out of its page"
         display "packed part: ", /d, pak_size, ", with its tables: ", /d, pk_vars_end - PK_AT, " of 8192"
         ent
