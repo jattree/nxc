@@ -273,6 +273,9 @@ def main(argv=None):
                 break
             say('  %s. Play it again? [Y/n] ' % (why or 'only %.1f seconds were recorded, at least %.1f are needed'
                                                  % (n / 25, LEAST / 25)), end='')
+            if not sys.stdin.isatty():                # started for him, with no terminal to answer in
+                say('(offered again the next time the queue runs)')
+                break
             if input().strip().lower() not in ('', 'y', 'yes'):
                 break
         if not replay or n < LEAST:
