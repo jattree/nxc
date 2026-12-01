@@ -9,8 +9,9 @@
 ;   blake2s_final   DE -> 32 bytes for the hash. Then blake2s_init again before the next.
 ;
 ; Every register but IX, IY and the alternate set may change. Interrupts may be on or off: the compression turns them
-; off while it borrows SP (about 4 ms at 28 MHz) and puts them back as they were. An update compresses one block for
-; each 64 bytes, so a call with 64 bytes or fewer compresses at most once. All of the hash's state is the 106 bytes at
+; off while it borrows SP, a round at a time (10K T-states, under 0.5 ms at 28 MHz), and puts them back as they were.
+; An update compresses one block (115K T-states, 4.1 ms, 5.1 ms with the 28 MHz wait state) for each 64 bytes, so a
+; call with 64 bytes or fewer compresses at most once. All of the hash's state is the 106 bytes at
 ; blake2s_state (BLAKE2S_STATE_SIZE), which can be saved and put back to go on later: h, the 64-bit count of the bytes
 ; compressed, the last-block flag, the count in the buffer and the buffer.
 ;
@@ -360,8 +361,18 @@ bl_compress:
         G       BV3, BV4, BV9, BV14
         ld      hl,bl_rounds
         dec     (hl)
-        jp      nz,.round
+        jr      z,.last
+        ld      (bl_sigp),sp                ; between rounds a waiting interrupt is taken, on the real stack
         ld      sp,(bl_sp)
+        ld      a,(bl_irq)
+        or      a
+        jr      z,.still
+        ei
+        nop
+        di
+.still: ld      sp,(bl_sigp)
+        jp      .round
+.last:  ld      sp,(bl_sp)
         ld      a,(bl_irq)                  ; interrupts back as they were
         or      a
         jr      z,.di
@@ -413,6 +424,8 @@ bl_n:   db      0                           ; the bytes in the buffer, 0 to 64
 bl_m:   block   64                          ; the buffer, and the block the kernel compresses
 blake2s_state_end:
 bl_sp:  dw      0
+bl_sigp:
+        dw      0
 bl_irq: db      0
 bl_rounds:
         db      0

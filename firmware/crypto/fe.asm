@@ -13,10 +13,13 @@
 ; unrolled pairs. Interrupts must be off: SP is borrowed. Every register changes, IX, IY and the alternate set too.
 ; Uses MUL D,E (Z80N), which leaves the flags alone.
 ;
-; Build: sjasmplus --nologo --raw=fe.bin fe.asm
+; Build alone: sjasmplus --nologo --raw=fe.bin fe.asm (at 0x8000). In a larger build, define CRYPTO_LIB and include it
+; where it is to go: its page of work space is aligned to 256 bytes.
 
         opt     --zxnext
+        IFNDEF  CRYPTO_LIB
         org     $8000
+        ENDIF
 
 FE_PAIR         equ 17                      ; bytes of code per pair of products
 

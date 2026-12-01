@@ -1,7 +1,8 @@
 """firmware/crypto/blake2s.asm, the update protocol's file hash: BLAKE2s-256 streaming (blake2s_init, blake2s_update,
 blake2s_final) on the Z80 harness, against RFC 7693's vector and Python's hashlib over many lengths and every kind of
-split, with interrupts on and a frame interrupt firing, and the state saved and put back. Prints its speed at 28 MHz,
-with and without the wait state, and its sizes."""
+split, with interrupts on and a frame interrupt firing, and the state saved and put back. Then the launcher's part 3,
+HASH (firmware/upd_hash.asm), at 0x4000 through its jump table as spec/UPDATE-PARTS.md has it. Prints its speed at
+28 MHz, with and without the wait state, and its sizes."""
 from __future__ import annotations
 
 import hashlib
@@ -103,9 +104,14 @@ class Blake2sStream(unittest.TestCase):
         """A frame interrupt every 20,000 T-states, its handler pushing six words: the same hashes, and interrupts on
         after every call (the harness checks)."""
         data = bytes(self.rng.getrandbits(8) for _ in range(1500))
+        self.k.latency = 0
         self.check(data, every=20_000)
         self.assertGreater(self.k.interrupts, 0)
         self.check(data, [1, 63, 64, 1000, 372], every=7_001)
+        self.check(data, [64] * 23 + [28], every=3_001)
+        off = self.k.latency * 1.25 / H.MHZ / 1000
+        REPORT["longest with interrupts off"] = f"{self.k.latency:,} T-states, {off:.2f} ms with the waits"
+        self.assertLess(off, 1.0)
 
     def test_the_state_saved_and_put_back(self):
         """The 106 bytes at blake2s_state, put back after another hash, go on where they left off."""
@@ -147,12 +153,56 @@ class Blake2sStream(unittest.TestCase):
         REPORT["T-states a byte, 64-byte calls"] = f"{per_byte:.0f}"
         REPORT["at 28 MHz"] = f"{H.MHZ * 1e6 / per_byte / 1024:.1f} KB/s, with the wait state " \
                               f"{H.MHZ * 1e6 / (per_byte * waits) / 1024:.1f} KB/s"
+        ms = call_most / H.MHZ / 1000
         REPORT["one 64-byte call (one block compressed)"] = \
-            f"{call_most:,} T-states, {call_most / H.MHZ / 1000:.2f} ms, with waits {call_most * waits / H.MHZ / 1000:.2f} ms"
+            f"{call_most:,} T-states, {ms:.2f} ms, with waits {ms * waits:.2f} ms"
         REPORT["a 1-byte call that compresses nothing"] = f"{one} T-states"
         REPORT["code, tables, RAM"] = f"{s['BLAKE2S_CODE']}, {s['BLAKE2S_TABLES']}, {s['BLAKE2S_RAM']} bytes " \
                                       f"(the state {s['BLAKE2S_STATE_SIZE']} of it)"
         self.assertLess(per_byte * waits, 2_430, "keeps up with 115200 baud's wire rate")
+
+
+@unittest.skipUnless(H.HAVE_ALL, H.WHY_NOT)
+class HashPart(unittest.TestCase):
+    """Part 3 in slot B: h_init, h_update (DE = data, BC = length), h_final (DE), h_save (DE), h_load (DE)."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.p = H.Parts(["upd_hash.asm"], [3])
+        cls.rng = random.Random(3)
+
+    def test_the_part(self):
+        page = self.p.page(3)
+        self.assertEqual(len(page), 8192)
+        self.assertEqual(page[-4:], b"NXH1")
+        s = self.p.symbols
+        self.assertEqual([s[n] for n in ("h_init", "h_update", "h_final", "h_save", "h_load")],
+                         [0x4000 + 3 * i for i in range(5)])
+        self.assertEqual(s["H_STATE_SIZE"], s["BLAKE2S_STATE_SIZE"])
+        REPORT["part 3, HASH"] = f"{s['uh_end'] - 0x4000} of 8,188 bytes used"
+
+    def test_hashes_through_the_table(self):
+        """64-byte calls and odd ones, as NET makes them, with a frame interrupt; the state saved part way, another
+        hash made, the state put back and the first finished."""
+        p = self.p
+        data_at, state_at, out_at = 0x8000, 0xC000, 0xC100
+        for n in (0, 1, 64, 65, 300, 4097):
+            data = bytes(self.rng.getrandbits(8) for _ in range(n))
+            p.write(data_at, data)
+            p.call("h_init", every=30_000)
+            at = 0
+            while at < n:
+                take = min(n - at, self.rng.choice([64, 64, 1, 17, 63]))
+                p.call("h_update", de=data_at + at, bc=take, every=30_000)
+                self.assertEqual(p.m.hl, data_at + at + take)
+                at += take
+                if at == n // 2:
+                    p.call("h_save", de=state_at)
+                    p.call("h_init")
+                    p.call("h_update", de=data_at, bc=min(n, 64))
+                    p.call("h_load", de=state_at)
+            p.call("h_final", de=out_at, every=30_000)
+            self.assertEqual(p.read(out_at, 32), hashlib.blake2s(data).digest(), f"{n} bytes")
 
 
 if __name__ == "__main__":

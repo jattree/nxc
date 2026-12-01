@@ -6,7 +6,6 @@
 
 SLOT_A          equ $6000                   ; I/O parts, MMU3
 SLOT_B          equ $4000                   ; computing parts, MMU2
-NR_MMU2         equ $52
 BASIC_MMU2      equ 10                      ; page 10, BASIC's, at 0x4000 whenever NextZXOS is called
 
 ; the parts after part 1: part N at PART2_AT + (N - 2) * 8K, 8K each, their tags in their last 4 bytes

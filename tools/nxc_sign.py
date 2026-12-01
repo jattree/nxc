@@ -7,6 +7,7 @@ Ed25519 itself (RFC 8032), written out here so that the tools need only Python 3
     python3 tools/nxc_sign.py announce RELEASE_DIR -o FILE [--key FILE | --key-env NAME] [--seq N] [--needs N]
     python3 tools/nxc_sign.py verify ANNOUNCE --pub FILE [--release RELEASE_DIR]
     python3 tools/nxc_sign.py cost                                 the Next's verify, counted in field operations
+    python3 tools/nxc_sign.py next-key --pub FILE -o FILE.asm      the key and tables for the launcher's verify
 
 The private key file (default ~/.config/nxc/release-signing.key) is made with mode 600 in a folder of mode 700, never
 inside a git work tree, and never over an existing file. --key-env reads the same 64 hex digits from an environment
@@ -266,6 +267,119 @@ def next_verify(tables, pub, message, sig, f=None):
     return (y | (x & 1) << 255).to_bytes(32, 'little') == sig[:32]
 
 
+# ---- the verify the Z80 runs (firmware/crypto/ed25519.asm): the same tables idea, cut in parts, signed digits
+
+SPLIT = 2                       # each scalar in SPLIT parts of 256 / SPLIT bits: a table for each part's power of two
+WNAF = 5                        # signed odd digits below 16: 8 points a table
+
+
+def wnaf(n, w=WNAF):
+    """n's digits from the bottom, each 0 or odd and below 2^(w-1) either way, nonzero ones at least w apart."""
+    out = []
+    while n:
+        d = 0
+        if n & 1:
+            d = n & (1 << w) - 1
+            if d >= 1 << w - 1:
+                d -= 1 << w
+            n -= d
+        out.append(d)
+        n >>= 1
+    return out
+
+
+def split_tables(pub, split=SPLIT):
+    """The tables of the Z80's verify: for each part c of a scalar, the odd multiples 1, 3, .. 15 of 2^(c*256/split)
+    times B, then the same of -A; each point as niels() has it. split * 2 tables of 8 points, 96 bytes each. Refuses
+    a key that is not a point of the group B makes (a key of small order would let anything through)."""
+    a = _decode(pub)
+    if a is None:
+        raise Refused('the public key is not a point')
+    if _encode(_times(L, a)) != _encode(ZERO) or _encode(a) == _encode(ZERO):
+        raise Refused('the public key is not of order L')
+    minus_a = ((P - a[0]) % P, a[1], 1, (P - a[3]) % P)
+    out = []
+    for base in (B, minus_a):
+        p = base
+        for _ in range(split):
+            twice, q, table = _add(p, p), p, []
+            for _ in range(8):
+                table.append(niels(q))
+                q = _add(q, twice)
+            out.append(table)
+            for _ in range(256 // split):
+                p = _add(p, p)
+    return out
+
+
+def split_verify(tables, pub, message, sig, split=SPLIT, f=None):
+    """The verify the Z80 runs, step for step, on the tables of split_tables: S and k each cut in split parts, each
+    part in signed odd digits (wnaf), one doubling a bit position and a table point for each digit, the doublings' and
+    additions' T made only when an addition needs it, one inversion at the end. The same answers as verify()."""
+    f = f or Counted()
+    if len(sig) != 64:
+        return False
+    s = int.from_bytes(sig[32:], 'little')
+    if s >= L:
+        return False
+    k = _h(sig[:32], pub, message) % L
+    bits = 256 // split
+    digits = [wnaf(v >> bits * c & (1 << bits) - 1) for v in (s, k) for c in range(split)]
+    x, y, z, t = 0, 1, 1, 0                         # the sum, from zero
+    e = h = None                                    # T is e * h when t is None
+    started = False
+    for pos in range(bits, -1, -1):
+        if started:                                 # doubled: 4 squares, 3 multiplies
+            a, b, c = f.sq(x), f.sq(y), f.sq(z)
+            c = f.add(c, c)
+            h = f.add(a, b)
+            e = f.sub(h, f.sq(f.add(x, y)))
+            g = f.sub(a, b)
+            ff = f.add(c, g)
+            x, y, z, t = f.mul(e, ff), f.mul(g, h), f.mul(ff, g), None
+        for j, ds in enumerate(digits):
+            d = ds[pos] if pos < len(ds) else 0
+            if not d:
+                continue
+            ypx, ymx, t2d = tables[j][abs(d) >> 1]
+            if d < 0:                               # minus the point: y+x and y-x change places, 2dxy changes sign
+                ypx, ymx, t2d = ymx, ypx, (P - t2d) % P
+            if t is None:
+                t = f.mul(e, h)
+            a = f.mul(f.sub(y, x), ymx)             # plus a table point: 6 multiplies
+            b = f.mul(f.add(y, x), ypx)
+            c = f.mul(t, t2d)
+            dd = f.add(z, z)
+            e, ff, g, h = f.sub(b, a), f.sub(dd, c), f.add(dd, c), f.add(b, a)
+            x, y, z, t = f.mul(e, ff), f.mul(g, h), f.mul(ff, g), None
+            started = True
+    zi = _invert(f, z)
+    x, y = f.mul(x, zi), f.mul(y, zi)
+    return (y | (x & 1) << 255).to_bytes(32, 'little') == sig[:32]
+
+
+def z80_key(pub, split=SPLIT):
+    """The key block the Z80's verify (firmware/upd_ver.asm) reads: the 32-byte key, then its tables (split_tables),
+    each number 32 bytes little-endian: the B tables then the -A tables."""
+    out = bytearray(pub)
+    for table in split_tables(pub, split):
+        for point in table:
+            for v in point:
+                out += v.to_bytes(32, 'little')
+    return bytes(out)
+
+
+def z80_key_source(pub, split=SPLIT):
+    """z80_key as assembler source: firmware/upd_key.asm, which VER1 (firmware/upd_ver.asm) includes."""
+    data = z80_key(pub, split)
+    lines = ['; The update key and its tables for firmware/upd_ver.asm (VER1), made by tools/nxc_sign.py next-key',
+             '; (public key %s, %d parts). Do not edit.' % (pub.hex(), split),
+             'ED_KEY_SPLIT equ %d' % split]
+    for at in range(0, len(data), 16):
+        lines.append('        db      ' + ','.join('$%02x' % b for b in data[at:at + 16]))
+    return '\n'.join(lines) + '\n'
+
+
 # ---- keys
 
 def in_git_tree(path):
@@ -400,6 +514,10 @@ def main(argv=None):
     v.add_argument('--pub', required=True)
     v.add_argument('--release')
     sub.add_parser('cost', help="count the field operations of the Next's verify")
+    n = sub.add_parser('next-key', help="the key and its tables as the launcher's verify reads them, as source")
+    n.add_argument('--pub', required=True, help='the public key file (64 hex digits)')
+    n.add_argument('-o', '--out', required=True)
+    n.add_argument('--split', type=int, default=SPLIT, choices=(1, 2, 4))
     args = ap.parse_args(argv)
     try:
         if args.cmd == 'keygen':
@@ -447,6 +565,16 @@ def main(argv=None):
             f = Counted()
             assert next_verify(next_tables(pub), pub, message, sign(seed, message), f)
             print('one verify: %(mul)d multiplies, %(sq)d squares, %(add)d adds, %(sub)d subtracts' % f.ops)
+            for split in (1, 2, 4):
+                f = Counted()
+                assert split_verify(split_tables(pub, split), pub, message, sign(seed, message), split, f)
+                print('the Z80 verify in %d parts, %d bytes of tables: %d multiplies, %d squares, %d adds, %d subtracts'
+                      % (split, split * 2 * 8 * 96, f.ops['mul'], f.ops['sq'], f.ops['add'], f.ops['sub']))
+        elif args.cmd == 'next-key':
+            text = z80_key_source(read_public(args.pub), args.split)
+            with open(args.out, 'w') as g:
+                g.write(text)
+            print('%s written' % args.out)
     except (Refused, OSError) as e:
         print('Refused: %s' % e, file=sys.stderr)
         return 1
