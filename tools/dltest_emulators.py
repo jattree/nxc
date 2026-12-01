@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""DLTEST (firmware/dltest.asm) in OverSpec, headless, with its ESP8266 on this computer's network: NextZXOS booted
-from a private copy of a card image with DLTEST in c:/dot and an autoexec.bas that runs it, against
-tools/dltest_serve.py on this computer or the live site. The report DLTEST prints is read from its memory at its end
-(a breakpoint where it prints) and printed here; frames are the emulator's.
+"""DLTEST (firmware/dltest.asm) in OverSpec or JNext, headless, each with its emulated ESP8266 on this computer's
+network: NextZXOS booted from a private copy of a card image with DLTEST in c:/dot and an autoexec.bas that runs it,
+against tools/dltest_serve.py on this computer or the live site. OverSpec: the report is read from DLTEST's memory at
+its end (a breakpoint where it prints). JNext: from c:/nxcupd/DLTEST.TXT on the card copy after the run. Frames are
+the emulator's.
 
-    python3 tools/dltest_emulators.py overspec [--url URL] [--dltest FILE] [--frames N]
+    python3 tools/dltest_emulators.py overspec|jnext [--url URL|live] [--dltest FILE] [--frames N]
 
-    --image   the card image (default: OverSpec's verified 26.11a working image), never changed: a copy is made
-    --rom     the FPGA boot ROM (default: JNext's roms/nextboot.rom)
+    overspec  OverSpec --headless --mcp --esp-wifi --esp-wifi-local, the card 26.11a (classic/BOOT.md)
+    jnext     jnext --headless --esp --sdcard COPY --delayed-automatic-exit-frames N, its own roms/ image
+    --image   the card image (default: the emulator's own, above), never changed: a copy is made
+    --rom     the FPGA boot ROM (OverSpec; default: JNext's roms/nextboot.rom)
     --url     what .dltest is given; default the 1 MB test file of tools/dltest_serve.py, started here for the run
               ("live": no URL, the 1.1 MB object on updates.fogjaw.com)
     --command the dot command line instead (a test build of the launcher: "nxct check", say)
@@ -30,6 +33,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMAGE = os.path.expanduser("~/Downloads/overspec-next-reference/26.11a/cspect-next-1gb-fat32s16.img")
 ROM = os.path.expanduser("~/Dev_Projects/ZXNext_Tools/jnext/roms/nextboot.rom")
 OVERSPEC = os.environ.get("OVERSPEC", os.path.expanduser("~/Dev_Projects/overspec/desktop/overspec"))
+JNEXT = os.environ.get("JNEXT", os.path.expanduser("~/.local/bin/jnext"))
+JNEXT_IMAGE = os.path.expanduser("~/Dev_Projects/ZXNext_Tools/jnext/roms/nextzxos-1gb-fat32fix.img")
 OFFSET = 63 * 512                       # the image's FAT partition
 
 
@@ -172,10 +177,28 @@ def run_overspec(a, scratch, dltest, sym):
     return hit
 
 
+def run_jnext(a, scratch, dltest):
+    files = [("dot/DLTEST", dltest)] + [tuple(p.split("=", 1)) for p in a.put]
+    command = a.command or ("dltest" + (" " + a.url if a.url else ""))
+    image = card(a.image or JNEXT_IMAGE, scratch, files, command)
+    args = [a.jnext, "--headless", "--esp", "--sdcard", image, "--delayed-automatic-exit-frames", str(a.frames)]
+    print(" ".join(args))
+    r = subprocess.run(args, capture_output=True, text=True, timeout=3600)
+    with open(os.path.join(scratch, "jnext.log"), "w") as f:
+        f.write(r.stdout + r.stderr)
+    print("\n".join(l for l in (r.stdout + r.stderr).splitlines() if "[esp01]" in l and "info" in l)[-2000:])
+    at = "%s@@%d" % (image, OFFSET)
+    report = subprocess.run(["mtype", "-i", at, "::/nxcupd/DLTEST.TXT"], capture_output=True, text=True).stdout
+    print("--- DLTEST's report (c:/nxcupd/DLTEST.TXT) ---")
+    print(report.replace("\r", "\n") or "(none: DLTEST did not finish in %d frames)" % a.frames)
+    return bool(report)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("emulator", choices=("overspec",))
-    ap.add_argument("--image", default=IMAGE)
+    ap.add_argument("emulator", choices=("overspec", "jnext"))
+    ap.add_argument("--image")
+    ap.add_argument("--jnext", default=JNEXT)
     ap.add_argument("--rom", default=ROM)
     ap.add_argument("--overspec", default=OVERSPEC)
     ap.add_argument("--url")
@@ -211,7 +234,11 @@ def main():
         a.url = None
     try:
         t = time.time()
-        ok = run_overspec(a, scratch, dltest, sym)
+        if a.emulator == "jnext":
+            ok = run_jnext(a, scratch, dltest)
+        else:
+            a.image = a.image or IMAGE
+            ok = run_overspec(a, scratch, dltest, sym)
         print("(%.0f s of this computer's time; the work folder %s)" % (time.time() - t, scratch))
     finally:
         if server:
