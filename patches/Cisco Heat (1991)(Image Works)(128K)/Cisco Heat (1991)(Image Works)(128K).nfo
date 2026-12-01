@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cisco Heat
   Publisher   Image Works, 1991
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -25,7 +25,11 @@
 
   Pace        original
 
-  Changes     1.2: the player's car is solid: road lines, posts and other cars
+  Changes     1.3: with the colour fix off the game now plays all five stages
+              and the end with no tape: our own stage loader in the start
+              reads each stage from memory, as the fix on does (nexclash,
+              2026-12-01)
+              1.2: the player's car is solid: road lines, posts and other cars
               behind it no longer show through it (the original draws it with
               no mask; inside its outline the road's own colour shows, as in
               the original where nothing is behind it). 1.1: keeps the CPU
