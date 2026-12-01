@@ -54,10 +54,18 @@ def test_build(pub_file, out, defines=('UPD_TEST',), commit='HEAD'):
 
 def build(out, port, address=None):
     os.makedirs(out, exist_ok=True)
+    out = os.path.abspath(out)
     rel = os.path.join(out, 'release')
     shutil.rmtree(rel, ignore_errors=True)
-    subprocess.run([sys.executable, os.path.join(HERE, 'make_release.py'), rel, '--no-zip'], check=True,
-                   capture_output=True)
+    with tempfile.TemporaryDirectory() as d:                 # the release as the commit has it, not the work tree
+        tree = os.path.join(d, 'tree')
+        subprocess.run(['git', '-C', ROOT, 'worktree', 'add', '--detach', tree, 'HEAD'], check=True,
+                       capture_output=True)
+        try:
+            subprocess.run([sys.executable, os.path.join(tree, 'tools', 'make_release.py'), rel, '--no-zip'],
+                           check=True, capture_output=True)
+        finally:
+            subprocess.run(['git', '-C', ROOT, 'worktree', 'remove', '--force', tree], capture_output=True)
     folder = os.path.join(rel, make_release.NAME)
     rid = make_release.read_list(os.path.join(folder, make_release.LIST))[0][len('NXC release '):]
     pub = os.path.join(out, 'test-public.txt')
