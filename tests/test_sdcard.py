@@ -79,7 +79,7 @@ class SetupCard(unittest.TestCase):
     def test_sets_up_a_card(self):
         code, out, err = self.run_it()
         self.assertEqual(code, 0, err)
-        self.assertEqual((self.root / "DOT" / "NEXCLASH").read_bytes(), (SDCARD / "dot" / "NEXCLASH").read_bytes())
+        self.assertEqual((self.root / "DOT" / "NXCLOAD").read_bytes(), (SDCARD / "dot" / "NEXCLASH").read_bytes())
         self.assertEqual((self.root / "NEXTZXOS" / "NXCHAND.BAS").read_bytes(), nxc.handoff_bas())
         self.assertEqual((self.root / "DOT" / "OTHER").read_bytes(), b"left alone")
         self.assertTrue((self.root / "nxc").is_dir())

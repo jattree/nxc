@@ -10,16 +10,19 @@
 ;          c:/nextzxos/browser.cfg and c:/machines/next/enNextZX.rom are there, that the release's files and its list
 ;          (RELEASE.TXT) are as they should be, that browser.cfg can take the NXC line, that c:/dot,
 ;          c:/nxc and c:/tmp are folders or missing, and that the card has room; then makes those folders, copies
-;          NEXCLASH to c:/dot and NXCHAND.BAS to c:/nextzxos unless each is already the same, nxc/README.txt to c:/nxc
+;          the loader to c:/dot/NXCLOAD (deleting c:/dot/NEXCLASH, its name until 26.12.03) and NXCHAND.BAS to
+;          c:/nextzxos unless each is already the same, nxc/README.txt to c:/nxc
 ;          if that has none, keeps browser.cfg as browser.cfg.bak-pre-nxc the first time only, and puts the NXC line
 ;          in by setup_card.py's rules (in place of the NXC line already there, any others dropped, or else just
 ;          before the first Z80,SNA line, every other line kept as it was). Then it offers to copy the release's patch
 ;          folders to c:/nxc, each file that is missing or not the same.
 ; UPDATE   the same setup, then the card's patch files brought to the release's: new ones copied, changed ones
-;          replaced, and those nxc put there that the release no longer has deleted, a folder only once empty.
+;          replaced, and those nxc put there that the release no longer has deleted, a folder only once empty; the
+;          loader's build cache, c:/nxc/_cache, emptied if the loader or a patch file changed.
 ; REMOVE   asks whether to delete the patch files too, then takes the NXC line out of browser.cfg (every other line
-;          as it was), deletes c:/dot/NEXCLASH and c:/nextzxos/NXCHAND.BAS, and the browser.cfg backup if it is
-;          the same as browser.cfg now; with the patch files, those nxc put there, and folders left empty.
+;          as it was), deletes c:/dot/NXCLOAD (and c:/dot/NEXCLASH), c:/nextzxos/NXCHAND.BAS, the loader's build cache
+;          c:/nxc/_cache, and the browser.cfg backup if it is the same as browser.cfg now; with the patch files,
+;          those nxc put there, and folders left empty.
 ; QUIT     restarts the Next.
 ;
 ; Each job keeps a record of the files nxc put on the card, c:/nxc/INSTALLED.TXT: "NXC installed" and the release's
@@ -137,7 +140,7 @@ F_BEFORE        equ 26
 F_DEL           equ 28
 F_ADD           equ 30
 
-RF_LOADER       equ 1                       ; R flags: dot/NEXCLASH or nextzxos/NXCHAND.BAS
+RF_LOADER       equ 1                       ; R flags: dot/NXCLOAD, nextzxos/NXCHAND.BAS, dot/NXC, a clip file
 RF_README       equ 2                       ; nxc/README.txt
 RF_PATCH        equ 4                       ; nxc/FOLDER/NAME
 RF_OUT          equ 8                       ; in the record
@@ -151,6 +154,7 @@ CF_NEEDK        equ 4                       ; read, and KNOWN.TXT to be asked
 CF_DEL          equ 8                       ; to be deleted
 CF_WANT         equ 16                      ; the release has a file there
 IF_LOADER       equ 1                       ; I flags
+IF_GONE         equ 2                       ; dot/NEXCLASH, the loader's old name: never kept
 IF_OUT          equ 8
 FF_TOUCHED      equ 1                       ; F flags: something deleted in it
 
@@ -486,6 +490,7 @@ n = n + 1
         include "inst_ui.asm"
         include "inst_menu.asm"
         include "inst_clips.asm"
+        include "inst_cache.asm"
         include "inst_text.asm"
         include "install_art.asm"
 
@@ -515,7 +520,7 @@ TAIL_AT         equ     512 + 2 * $4000     ; in INSTALL.NEX: after its header a
 tail:
         db      "NXC tail", 0
         dd      tl_nexclash_at, tl_nexclash_len
-        db      "dot/NEXCLASH", 0
+        db      "dot/NXCLOAD", 0                ; (sdcard/dot/NEXCLASH, installed as .nxcload)
         dd      tl_hand_at, tl_hand_len
         db      "nextzxos/NXCHAND.BAS", 0
         dd      tl_launcher_at, tl_launcher_len

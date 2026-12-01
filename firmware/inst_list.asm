@@ -997,7 +997,13 @@ add_record:
         jr      z,.loader
         ld      de,k_loader3
         call    path_is
+        jr      z,.loader
+        ld      de,k_loader_old             ; the loader's old name: neither kept nor the player's
+        call    path_is
         jr      nz,.other
+        ld      a,IF_LOADER | IF_GONE
+        ld      (EB+E_FLAGS),a
+        jr      .other
 .loader:
         ld      a,IF_LOADER
         ld      (EB+E_FLAGS),a
@@ -1103,6 +1109,10 @@ scan_top:
         ld      a,(DIR1)
         and     FAT_DIR
         jr      z,.file
+        ld      ix,DIR1+1                   ; the loader's build cache: not a game's, nobody's files
+        ld      hl,k_cache_name
+        call    same_text
+        jp      z,.entry
         ld      hl,PC                       ; a folder: nxc/NAME, its hash
         ld      de,k_nxc_slash
         ex      de,hl
@@ -1132,11 +1142,11 @@ scan_top:
         jr      c,.fail
         inc     de
         ld      (f_count),de
-        jr      .entry
+        jp      .entry
 .file:
         ld      a,(scan_files)
         or      a
-        jr      z,.entry
+        jp      z,.entry
         ld      ix,DIR1+1
         ld      hl,k_record_name
         call    same_text

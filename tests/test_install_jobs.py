@@ -271,20 +271,20 @@ class Jobs(unittest.TestCase):
                         self.assertEqual((root / "nxc" / path).read_bytes(), data)
 
     def loader_on(self, root: Path, data: bytes, recorded: bytes) -> None:
-        """The card's c:/dot/NEXCLASH made data, and its record's line for it that of recorded."""
-        ih.Card(root).find("dot/NEXCLASH").write_bytes(data)
+        """The card's c:/dot/NXCLOAD made data, and its record's line for it that of recorded."""
+        ih.Card(root).find("dot/NXCLOAD").write_bytes(data)
         record = root / "nxc" / "INSTALLED.TXT"
-        line = make_release.list_line("dot/NEXCLASH", recorded).rstrip(b"\r\n")
-        record.write_bytes(b"\r\n".join(line if x.endswith(b" dot/NEXCLASH") else x
+        line = make_release.list_line("dot/NXCLOAD", recorded).rstrip(b"\r\n")
+        record.write_bytes(b"\r\n".join(line if x.endswith(b" dot/NXCLOAD") else x
                                          for x in record.read_bytes().split(b"\r\n")))
 
     def check_loader_updated(self, root: Path, machine: ih.InstallMachine) -> None:
         """The release's loader on the card and in its record, and the done screen saying it was updated; UPDATE
         again then writes nothing and says it is up to date."""
         loader = (SDCARD / "dot" / "NEXCLASH").read_bytes()
-        self.assertEqual(ih.Card(root).find("dot/NEXCLASH").read_bytes(), loader)
-        self.assertIn(make_release.list_line("dot/NEXCLASH", loader), self.record(root))
-        self.assertEqual(machine.result("dot/NEXCLASH"), "copied")
+        self.assertEqual(ih.Card(root).find("dot/NXCLOAD").read_bytes(), loader)
+        self.assertIn(make_release.list_line("dot/NXCLOAD", loader), self.record(root))
+        self.assertEqual(machine.result("dot/NXCLOAD"), "copied")
         self.assertIn("Loader: updated", flat(machine))
         again = self.run_nex(root, ["2", "enter"])
         self.assertEqual(wrote(again), [])
@@ -309,7 +309,7 @@ class Jobs(unittest.TestCase):
     def test_update_says_the_loader_is_up_to_date(self):
         root = self.installed_a("a")
         machine = self.run_nex(root, ["2", "enter"])
-        self.assertEqual(machine.result("dot/NEXCLASH"), "up to date")
+        self.assertEqual(machine.result("dot/NXCLOAD"), "up to date")
         self.assertIn("Loader: up to date", flat(machine))
 
     def test_update_brings_the_launcher_to_the_release(self):
@@ -351,6 +351,93 @@ class Jobs(unittest.TestCase):
         machine = self.remove_both(root, True)
         self.assertFalse(cache.exists())
         self.assertEqual(sorted(os.listdir(root / "nxc")), ["My Games", "Old Game (1984)(X)"])     # (emptied by hand)
+
+    def old_names(self, root: Path) -> None:
+        """The card as the releases before 26.12.03 left it: the loader as c:/dot/NEXCLASH, its record line so, and
+        the NXC line and the main menu's item calling .nexclash."""
+        card = ih.Card(root)
+        loader = card.find("dot/NXCLOAD")
+        loader.rename(loader.with_name("NEXCLASH"))
+        record = root / "nxc" / "INSTALLED.TXT"
+        record.write_bytes(record.read_bytes().replace(b" dot/NXCLOAD\r\n", b" dot/NEXCLASH\r\n"))
+        for path, new, old in (("nextzxos/browser.cfg", b'.nxcload "|"', b'.nexclash "|"'),
+                               ("nextzxos/enMenus.cfg", b".$ nxcload p$", b".$ nexclash p$")):
+            f = card.find(path)
+            data = f.read_bytes()
+            self.assertIn(new, data)
+            f.write_bytes(data.replace(new, old))
+
+    def check_new_names(self, root: Path) -> None:
+        card = ih.Card(root)
+        self.assertIsNone(card.find("dot/NEXCLASH"))
+        self.assertEqual(card.find("dot/NXCLOAD").read_bytes(), (SDCARD / "dot" / "NEXCLASH").read_bytes())
+        self.assertEqual(card.find("nextzxos/browser.cfg").read_bytes(), setup_card.with_nxc_line(CFG))
+        self.assertIn(setup_card.MENU_ITEM, card.find("nextzxos/enMenus.cfg").read_bytes())
+        self.assertNotIn(b"nexclash p$", card.find("nextzxos/enMenus.cfg").read_bytes())
+        self.assertNotIn(b" dot/NEXCLASH\r\n", self.record(root))
+        self.assertIn(b" dot/NXCLOAD\r\n", self.record(root))
+
+    def test_an_old_card_comes_out_right_after_one_update(self):
+        """A card from before 26.12.03 (the loader as c:/dot/NEXCLASH, the NXC line and the menu item calling
+        .nexclash): one UPDATE installs c:/dot/NXCLOAD and deletes c:/dot/NEXCLASH, puts in the new line and item,
+        and records the new name only; the next UPDATE writes nothing. INSTALL over such a card, and REMOVE from one,
+        each as setup_card.py does it."""
+        root = self.installed_a("old")
+        self.old_names(root)
+        machine, _ = self.update_both(root)
+        self.assertIn("Loader: updated", flat(machine))
+        self.check_new_names(root)
+        self.assertEqual(wrote(self.run_nex(root, ["2", "enter"])), [])
+        root = self.installed_a("old-install")
+        self.old_names(root)
+        other = self.copy(root, root.name + "-py")
+        self.run_nex(root, ["1", "y", "enter"])
+        setup_card.setup(str(other), source=str(root / REL), patches=True, say=lambda s: None)
+        self.assertEqual(card_tree(root), card_tree(other))
+        self.check_new_names(root)
+        for answer in (False, True):
+            root = self.installed_a("old-remove-%s" % answer)
+            self.old_names(root)
+            self.remove_both(root, answer)
+            self.assertIsNone(ih.Card(root).find("dot/NEXCLASH"))
+            self.assertIsNone(ih.Card(root).find("dot/NXCLOAD"))
+            if not answer:
+                self.assertNotIn(b"NEXCLASH", self.record(root))
+
+    def cache_on(self, root: Path) -> dict:
+        """The loader's build cache, c:/nxc/_cache, as the loader leaves it: its index and a build's two files."""
+        cache = root / "nxc" / "_cache"
+        cache.mkdir()
+        files = {"INDEX.DAT": b"the index", "1A2B3C4D.NEX": b"a build" * 100, "1A2B3C4D.KEY": b"its key"}
+        for name, data in files.items():
+            (cache / name).write_bytes(data)
+        return files
+
+    def test_the_loaders_build_cache(self):
+        """c:/nxc/_cache is neither the record's nor the player's: the scans pass over it (never left alone, never a
+        game); UPDATE leaves it when nothing changed and deletes it when the loader or a patch file changed; REMOVE
+        deletes it with Y and with N. Each as setup_card.py does it."""
+        root = self.installed_a("cache")
+        files = self.cache_on(root)
+        machine, summary = self.update_both(root)
+        self.assertEqual(wrote(machine), [])
+        self.assertEqual({p.name: p.read_bytes() for p in (root / "nxc" / "_cache").iterdir()}, files)
+        self.assertIn("Left alone, not nxc's: %d" % summary["left alone"], flat(machine))
+        self.assertEqual(summary["left alone"], len(MINE))                  # (the player's, not the cache's)
+        self.loader_on(root, OLD_LOADER, recorded=OLD_LOADER)           # the loader changed: the cache goes
+        machine, _ = self.update_both(root)
+        self.assertIsNone(ih.Card(root).find("nxc/_cache"))
+        self.assertEqual(machine.result("Build cache"), "deleted")
+        self.cache_on(root)
+        put_release(root, PATCHES_B, known=known_lines(PATCHES_A))     # patch files changed: the cache goes
+        self.update_both(root)
+        self.assertIsNone(ih.Card(root).find("nxc/_cache"))
+        for answer in (False, True):
+            root = self.installed_a("cache-remove-%s" % answer)
+            self.cache_on(root)
+            machine = self.remove_both(root, answer)
+            self.assertIsNone(ih.Card(root).find("nxc/_cache"))
+            self.assertEqual(machine.result("Build cache"), "deleted")
 
     def test_the_launchers_clips(self):
         """c:/nxc/_games/SHOW.IDX and SHOW/L/NAME.PAK, the launcher's gameplay clips (a file a game), are nxc's own as
@@ -422,7 +509,7 @@ class Jobs(unittest.TestCase):
             (root / REL / "RELEASE.TXT").unlink()
 
         def not_installed(root):
-            (root / "DOT" / "NEXCLASH").unlink()
+            (root / "DOT" / "NXCLOAD").unlink()
 
         cases = [
             ("no RELEASE.TXT", no_list, {}, "RELEASE.TXT is missing"),
@@ -464,21 +551,21 @@ class Jobs(unittest.TestCase):
         self.assertIn("Patch files deleted: 12", flat(machine))
         self.assertIn("Left alone, not nxc's: %d" % len(MINE), flat(machine))
         self.assertEqual(machine.result("NXC line"), "taken out")
-        self.assertEqual(machine.result("dot/NEXCLASH"), "deleted")
+        self.assertEqual(machine.result("dot/NXCLOAD"), "deleted")
         self.assertEqual(machine.result("browser.cfg backup"), "deleted")
 
     def test_remove_keeping_the_patches(self):
         root = self.installed_a("a")
         self.remove_both(root, False)
         self.assertEqual(ih.Card(root).find("nextzxos/browser.cfg").read_bytes(), CFG)
-        self.assertIsNone(ih.Card(root).find("dot/NEXCLASH"))
+        self.assertIsNone(ih.Card(root).find("dot/NXCLOAD"))
         self.assertIsNone(ih.Card(root).find("nextzxos/NXCHAND.BAS"))
         self.assertIsNone(ih.Card(root).find("nextzxos/browser.cfg.bak-pre-nxc"))
         for path, data in PATCHES_A.items():
             self.assertEqual((root / "nxc" / path).read_bytes(), data)
         self.check_mine(root)
         record = self.record(root)
-        self.assertNotIn(b"NEXCLASH", record)
+        self.assertNotIn(b"NXCLOAD", record)
         self.assertNotIn(b"NXCHAND", record)
         self.assertIn(b"nxc/Same (1985)(Y)/Same.nxc", record)
 

@@ -52,7 +52,8 @@ launcher), the `nxc` folder's `README.txt`, and the Fogjaw ident it plays. Build
 2. On the Next, open the Browser, go into `nxc-install` and choose `INSTALL.NEX`. After the Fogjaw ident (any key skips
    it), it shows what the card has and what the folder offers, and four choices; I shows who made what.
 3. **1 INSTALL** checks the card first, and if anything is wrong it changes nothing and says what to do. Then it does
-   what the computer script below does, showing each step and its result: it copies `dot/NEXCLASH`,
+   what the computer script below does, showing each step and its result: it copies the loader `dot/NXCLOAD`
+   (deleting `dot/NEXCLASH`, its name until 26.12.03),
    `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from inside itself to the card, keeps `browser.cfg` as
    `browser.cfg.bak-pre-nxc` the first time, adds the NXC line to `browser.cfg` (writing a new file and then swapping it
    in, so the file is never left half written), puts **NXC Games** in the NextZXOS main menu, after Browser (in
@@ -102,11 +103,12 @@ repository (the loader, its hand-off and the launcher from the `INSTALL.NEX` in 
 is an older release that holds them), and `--patches` copies its patch folders too; `--update` and `--remove` (with `--delete-patches`) do what
 UPDATE and REMOVE do, with the same results, byte for byte.
 
-**By hand.** Copy what is in [`sdcard/`](sdcard/) to the top of the card: `dot/NEXCLASH`, `dot/NXC`,
+**By hand.** Copy what is in [`sdcard/`](sdcard/) to the top of the card: `dot/NEXCLASH` (as `dot/NXCLOAD`, the
+loader's installed name since 26.12.03; delete an old `dot/NEXCLASH`), `dot/NXC`,
 `nextzxos/NXCHAND.BAS` and the `nxc` folder. Then add this line to `nextzxos/browser.cfg`, just before the first line that starts `Z80,SNA`:
 
 ```
-NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nexclash "|":cd "c:/tmp":goto 0
+NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nxcload "|":cd "c:/tmp":goto 0
 ```
 
 Each `<7F>` is one byte, 0x7F, not four characters, and the file uses Windows (CRLF) line endings. The simplest way to
@@ -115,7 +117,7 @@ the original file first. For the main menu's item, copy `nextzxos/enMenus-exampl
 there is none, and add this line after `B_rowser:i10` in its first menu (`=0`):
 
 ```
-NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nexclash p$:cd "c:/tmp":goto 0
+NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:cd "c:/tmp":goto 0
 ```
 
 ## Play a game

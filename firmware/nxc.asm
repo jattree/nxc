@@ -2,7 +2,7 @@
 ; Copyright (C) 2026 NextTang contributors
 ;
 ; .NXC, the NXC Games launcher: a NextZXOS dot command (c:/dot/NXC) that lists the games the card has .nxc patches
-; for, shows each one's loading picture, and hands the one chosen to the loader (.NEXCLASH) through the main menu's
+; for, shows each one's loading picture, and hands the one chosen to the loader (.nxcload) through the main menu's
 ; "NXC Games" item:
 ;
 ;   .nxc            the launcher; %G is 1 when a game was chosen, with c:/tmp/nxcgame.bas written for the item to
@@ -12,7 +12,7 @@
 ;   .nxc update     for a later round: says so, %G untouched
 ;
 ; The list comes from c:/nxc/_games/GAMES.TXT (tools/make_release.py), the NEW and UPDATED marks from
-; c:/nxc/NEWS.TXT, the date in the footer from c:/dot/NEXCLASH. A game is ready when its files are in its folder, by
+; c:/nxc/NEWS.TXT, the date in the footer from c:/dot/NXCLOAD. A game is ready when its files are in its folder, by
 ; name and length alone, as the loader finds them. tools/nxc_launcher.py holds every rule as a reference, and
 ; tests/test_nxc_launcher.py runs this file on a Z80 emulator against it.
 ;
@@ -30,7 +30,7 @@
 ; into a page of its own and runs at 0x6000. Each ends in its tag. Parts to come (the downloader, the signature
 ; verifier) go after it, from PART3_AT, in 8K pages run the same way, so that nothing here moves.
 ;
-; The loader's own rules (spec/NXC-FORMAT.md, "The keys and streams", "The keyed check") come from .NEXCLASH
+; The loader's own rules (spec/NXC-FORMAT.md, "The keys and streams", "The keyed check") come from the loader
 ; (firmware/nexclash.asm), whose key-during-the-menu code (pre_*) the picture copies; its ZX0 decoder is derived
 ; from dzx0_standard by Einar Saukas and Urusergi (BSD-3-Clause, https://github.com/einar-saukas/ZX0). The screen's
 ; routines and the pages and names code are copied from INSTALL.NEX (inst_ui.asm, inst_fs.asm), and its art

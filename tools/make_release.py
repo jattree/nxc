@@ -33,7 +33,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 NAME = 'nxc-install'
 INSTALL_NEX = os.path.join('firmware', 'INSTALL.NEX')
-FIXED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'), ('nxc', 'README.txt'))  # sdcard/'s, in INSTALL.NEX
+FIXED = (('dot', 'NXCLOAD'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'), ('nxc', 'README.txt'))  # sdcard/'s, in INSTALL.NEX
+SOURCE = {('dot', 'NXCLOAD'): ('dot', 'NEXCLASH')}  # the loader is installed as .nxcload; its file here keeps its name
 PATCH_TYPES = ('.nxc', '.nfo')
 LIST = 'RELEASE.TXT'
 KNOWN = 'KNOWN.TXT'
@@ -62,7 +63,7 @@ No game files are included, ever. You need your own copy of each game.
    After the ident (any key skips it) it shows what is on the card and
    what this folder offers, and four choices (I shows who made what):
 
-   INSTALL  copies the loader (dot/NEXCLASH), its hand-off
+   INSTALL  copies the loader (dot/NXCLOAD), its hand-off
             (nextzxos/NXCHAND.BAS) and the launcher (dot/NXC), keeps a
             copy of nextzxos/browser.cfg as browser.cfg.bak-pre-nxc, adds
             one line to browser.cfg, puts NXC Games in the main menu after
@@ -225,6 +226,8 @@ def release_file(release, path):
     """The bytes of a release file: the release folder's, or else, for a file INSTALL.NEX carries, its. None if it
     has neither (a folder from before INSTALL.NEX carried them has its own)."""
     host = os.path.join(release, *path.split('/'))
+    if not os.path.isfile(host) and tuple(path.split('/')) in SOURCE:      # (sdcard/: the loader's own file name)
+        host = os.path.join(release, *SOURCE[tuple(path.split('/'))])
     if os.path.isfile(host):
         with open(host, 'rb') as g:
             return g.read()
@@ -240,7 +243,7 @@ def check_tail(nex_path, root=ROOT):
     with open(nex_path, 'rb') as g:
         have = tail_files(g.read())
     for folder, fname in FIXED + IDENT:
-        src = os.path.join(root, 'sdcard' if (folder, fname) in FIXED else 'firmware', folder, fname)
+        src = os.path.join(root, 'sdcard' if (folder, fname) in FIXED else 'firmware', *SOURCE.get((folder, fname), (folder, fname)))
         if not os.path.isfile(src):
             raise Refused('%s is missing' % src)
         with open(src, 'rb') as g:

@@ -48,7 +48,7 @@ info_lines:
 s_games_txt:    db      "c:/nxc/_games/GAMES.TXT", 0
 s_games_magic:  db      "NXC games 1", 0
 s_news_txt:     db      "c:/nxc/NEWS.TXT", 0
-s_loader:       db      "c:/dot/NEXCLASH", 0
+s_loader:       db      "c:/dot/NXCLOAD", 0
 s_nxc_slash:    db      "c:/nxc/", 0
 s_nxc_dir:      db      "c:/nxc", 0
 s_cache:        db      "c:/nxc/LAUNCH.DAT", 0

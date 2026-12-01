@@ -137,13 +137,13 @@ class Base(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def card(self, lines, files=None, news=None, loader=True, magic=L.GAMES_MAGIC) -> Path:
-        """A card: c:/dot/NEXCLASH, c:/tmp, c:/nxc/_games/GAMES.TXT of the lines given, and files {path: bytes}."""
+        """A card: c:/dot/NXCLOAD, c:/tmp, c:/nxc/_games/GAMES.TXT of the lines given, and files {path: bytes}."""
         root = self.tmp / "card"
         (root / "dot").mkdir(parents=True)
         (root / "tmp").mkdir()
         (root / "nxc" / "_games").mkdir(parents=True)
         if loader:
-            shutil.copy(ROOT / "sdcard" / "dot" / "NEXCLASH", root / "dot" / "NEXCLASH")
+            shutil.copy(ROOT / "sdcard" / "dot" / "NEXCLASH", root / "dot" / "NXCLOAD")
         if lines is not None:
             (root / "nxc" / "_games" / "GAMES.TXT").write_bytes("\r\n".join([magic] + list(lines) + [""]).encode("latin-1"))
         for path, data in (files or {}).items():
@@ -232,7 +232,7 @@ class TestReady(Base):
         root = self.card([games_line("Alpha", "Alpha", "alpha.z80*100")], {"nxc/Alpha/alpha.z80": b"a" * 100})
         machine = self.run_it(root, [("key", "space")])
         opened = [n for f, n in machine.calls if f == "0x9a"]
-        self.assertEqual(set(opened) - {"SHOW.IDX"}, {"NEXCLASH", "GAMES.TXT", "NEWS.TXT", "LAUNCH.DAT"})  # (the cache:
+        self.assertEqual(set(opened) - {"SHOW.IDX"}, {"NXCLOAD", "GAMES.TXT", "NEWS.TXT", "LAUNCH.DAT"})  # (the cache:
         self.assertNotIn("alpha.z80", opened)                     # read, written; the clips' index, once a panel is drawn)
 
 
@@ -1327,7 +1327,7 @@ class TestCacheReference(unittest.TestCase):
 
     def test_folders_key(self) -> None:
         self.assertEqual(L.folders_key([".", "..", "Alpha", "_games"]), L.folders_key(["Alpha", "_games"]))
-        self.assertEqual(L.folders_key(["Alpha", "_games"]), (2, L.sum32(b"Alpha\0_games\0")))
+        self.assertEqual(L.folders_key(["Alpha", "_games", "_cache"]), (1, L.sum32(b"Alpha\0")))   # (nxc's own: not)
         self.assertNotEqual(L.folders_key(["Alpha", "Bravo"]), L.folders_key(["Alpha", "Bravp"]))
 
     def test_key_match(self) -> None:

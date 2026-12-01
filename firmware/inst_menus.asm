@@ -1035,6 +1035,6 @@ w_browser:      db      "i10",0
 ; (its folder in d$, its patch in p$); the rest is browser.cfg's NXC line with them.
 menu_item:      db      "NX_C Games:b.nxc:if %g then clear 65367:load ",'"',"c:/nextzxos/snapload.bas",'"'
                 db      ":f$=",'"',"c:/tmp/nexclash.z80",'"',":adj=0:merge ",'"',"c:/nextzxos/nxchand.bas",'"'
-                db      ":merge ",'"',"c:/tmp/nxcgame.bas",'"',":cd d$:.$ nexclash p$:cd ",'"',"c:/tmp",'"',":goto 0"
+                db      ":merge ",'"',"c:/tmp/nxcgame.bas",'"',":cd d$:.$ nxcload p$:cd ",'"',"c:/tmp",'"',":goto 0"
 MENU_ITEM_LEN   equ     $ - menu_item
         ASSERT  MENU_ITEM_LEN + 2 <= LINE_MAX

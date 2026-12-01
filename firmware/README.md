@@ -54,7 +54,9 @@ run on a Next.
 `../sdcard/` holds these files laid out as a card's root, and `../tools/setup_card.py SDCARD_ROOT` does every step below,
 as `INSTALL.NEX` does on the Next itself (below; the top-level README, "One-time card setup", has all three ways). By hand:
 
-- `NEXCLASH` goes in `C:/DOT/`, `NXCHAND.BAS` in `C:/NEXTZXOS/`. `C:/TMP/` must exist, as it does on the standard card.
+- The loader goes in `C:/DOT/` as `NXCLOAD` (run as `.nxcload`, since 26.12.03; built here as `../sdcard/dot/NEXCLASH`,
+  its file name in the repository), `NXCHAND.BAS` in `C:/NEXTZXOS/`. `C:/TMP/` must exist, as it does on the standard
+  card. The loader writes to `/tmp/NEXCLASH.NEX` and `/tmp/NEXCLASH.Z80`, names that stay.
 - The patch goes beside the player's game, named `NAME.nxc`. The game is looked for under each name in the patch's `TGT1`
   blocks, then as `NAME.z80`, and must have the length of one that the patch lists. If none of those is there with a
   listed length, the folder is read (`F_OPENDIR`, `F_READDIR`, 8.3 names) for the first file of a listed length,
@@ -67,7 +69,7 @@ as `INSTALL.NEX` does on the Next itself (below; the top-level README, "One-time
   the Browser replaces with `c:/nextzxos/`):
 
 ```
-NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nexclash "|":cd "c:/tmp":goto 0
+NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nxcload "|":cd "c:/tmp":goto 0
 ```
 
 ## INSTALL.NEX: the card setup on the Next
@@ -92,7 +94,8 @@ each patch's author, the NexClash toolkit and its licence, the font's licence, F
   release's patch folders to `c:/nxc`: each file the card lacks, or has but not the same, is copied; one the record
   says is there, at the size the card's folder shows, is not read at all, and one with no record is read only for its
   CRC.
-- **UPDATE** (`--update`): the same setup, but refused if `c:/dot/NEXCLASH` is not there (INSTALL first); then every
+- **UPDATE** (`--update`): the same setup, but refused if neither `c:/dot/NXCLOAD` nor `c:/dot/NEXCLASH` (its old
+  name) is there (INSTALL first); then every
   file in `c:/nxc` and its folders is looked at, and each release file is copied if the card has none there, or copied
   over one of nxc's with another CRC or size; each of nxc's that the release no longer has is deleted, and a folder
   that held only those, and is empty after, is deleted too. It says how many games (folders) are new, updated and
@@ -102,10 +105,16 @@ each patch's author, the NexClash toolkit and its licence, the font's licence, F
   too), as they are nxc's. It writes `c:/nxc/NEWS.TXT` for the launcher's NEW and UPDATED marks: a line `N FOLDER` or
   `U FOLDER` (CR LF) for each game folder it made or changed, in the release's order, unless the one there is the same;
   an UPDATE that brings no game leaves the marks of the last one that did, so UPDATE run twice writes nothing the
-  second time. The scans pass over it, as over the record and the launcher's cache, `c:/nxc/LAUNCH.DAT`.
+  second time. The scans pass over it, as over the record and the launcher's cache, `c:/nxc/LAUNCH.DAT`. The
+  loader's build cache, `c:/nxc/_cache` (its `INDEX.DAT` and a `.NEX` and `.KEY` a build), is neither the record's
+  nor the player's: the scans pass over it, and UPDATE deletes every file in it, then the folder, when the loader,
+  its hand-off or any patch file changed, as its builds are then stale; otherwise it stays. Every job installs the
+  loader as `c:/dot/NXCLOAD` and deletes `c:/dot/NEXCLASH`, its name until 26.12.03, with its record line, and the
+  NXC line and the main menu's item call `.nxcload`, so an old card comes out right after one UPDATE.
 - **REMOVE** (`--remove`, `--delete-patches` for Y): asks first whether to delete the patch files too (N or ENTER keeps
   them); then takes every NXC line out of `browser.cfg`, every other line byte for byte as it was, takes the main
-  menu's item out (below), deletes `c:/dot/NEXCLASH`, `c:/nextzxos/NXCHAND.BAS` and `c:/dot/NXC`, and
+  menu's item out (below), deletes `c:/dot/NXCLOAD` (and `c:/dot/NEXCLASH`), `c:/nextzxos/NXCHAND.BAS`,
+  `c:/dot/NXC` and the loader's build cache `c:/nxc/_cache` (Y or N), and
   `browser.cfg.bak-pre-nxc` if it is the same as `browser.cfg` then (kept if not); with Y, every file of nxc's in
   `c:/nxc`, the record, `NEWS.TXT`, the launcher's cache `LAUNCH.DAT`, each folder left empty and `c:/nxc` if nothing
   is left in it. `c:/dot` and `c:/tmp` stay: they are NextZXOS's. With N the record stays, without the loader
@@ -137,7 +146,7 @@ was none before, and the backup if it is then the same. So REMOVE leaves `enMenu
 INSTALL, or gone again. The new file is written whole and swapped in as `browser.cfg` is (`replace_file`, with
 `enMenus.cfg.nxc-new` and `.nxc-old`). `.nxc` (the launcher) sets `%g` to 1 when a game is chosen and writes
 `c:/tmp/nxcgame.bas`, a BASIC file with no lines and two variables, the game's folder in `d$` and its patch in `p$`,
-which the item merges before `.$ nexclash p$`, the Browser's own hand-off with them.
+which the item merges before `.$ nxcload p$`, the Browser's own hand-off with them.
 
 **The record.** Each job leaves `c:/nxc/INSTALLED.TXT`: `NXC installed` and the release's id, then a line for each
 file nxc put on the card, as `RELEASE.TXT` gives it: its CRC-32 in eight hex digits, its size, its path from the
@@ -202,7 +211,7 @@ hidden or only system comes back as both.
   and its folder the current one (`F_CHDIR`), and passes only the last part.
 
 **What INSTALL.NEX carries.** After its two banks (2 and 0, 32K) come the files every release has the same: the loader
-`dot/NEXCLASH`, its hand-off `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from `../sdcard/`, the nxc folder's
+`dot/NXCLOAD` (`dot/NEXCLASH` there), its hand-off `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from `../sdcard/`, the nxc folder's
 `README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 775,283 bytes. NEXLOAD loads
 only the banks and, as the header's bytes 140 and 141 ask, leaves the file open and writes its handle to `nex_handle`;
 everything after the banks is read through that handle (`inst_own.asm`), from offset 33,280, and never loaded as banks,
@@ -260,7 +269,7 @@ sjasmplus --nologo --raw=sdcard/dot/NXC firmware/nxc.asm
 The item, in `c:/nextzxos/enMenus.cfg`, menu 0, after Browser:
 
 ```
-NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nexclash p$:cd "c:/tmp":goto 0
+NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:cd "c:/tmp":goto 0
 ```
 
 `.nxc` lists the games `c:/nxc/_games/GAMES.TXT` names (`../tools/make_release.py`, `games_index`) in its order, A to
@@ -280,7 +289,7 @@ $05, which no picture can be drawn in (no blend of a cell's two ULA colours give
 never is, its palette entry made black, so no pixel is ever transparent and a picture's bright magenta, $E3, shows
 as itself. NEW and UPDATED come from
 `c:/nxc/NEWS.TXT` ("N folder" or "U folder", CRLF lines; none, no marks), the footer's date from the first dd.dd.dd and
-0 in `c:/dot/NEXCLASH`. ENTER on a game that is ready writes `c:/tmp/nxcgame.bas` (`nxcgame_bas` in
+0 in `c:/dot/NXCLOAD`. ENTER on a game that is ready writes `c:/tmp/nxcgame.bas` (`nxcgame_bas` in
 `../tools/nxc_launcher.py`) and sets `%G` to 1; SPACE or BREAK sets it to 0; the command waits for every key to be
 let go first, as BASIC would otherwise stop the item's line with BREAK, and NextZXOS then shows its main menu
 again (`if %g` with `%G` 0 falls through to it: seen in OverSpec and JNext). I shows the credits, U the check for
@@ -453,8 +462,8 @@ A dot command cannot start another, so the line does it, in this order, for thes
 JNext:
 
 1. The snapshot loader is loaded first, with `f$` set, as the card's own `Z80,SNA` line does. `LOAD` clears NextBASIC's
-   integer variables, so `.nexclash`, which leaves its answer in `%x`, has to come after it.
-2. `.nexclash` runs. A refusal stops the line there with its message. `%x` is 1 for a `.nex`, 2 for a `.z80`.
+   integer variables, so `.nxcload`, which leaves its answer in `%x`, has to come after it.
+2. `.nxcload` runs. A refusal stops the line there with its message. `%x` is 1 for a `.nex`, 2 for a `.z80`.
 3. `cd "c:/tmp"`: `.nexload` takes its name unquoted, and a `:` ends an unquoted argument, so it cannot be given a drive.
 4. `goto 0` runs `NXCHAND.BAS`'s one merged line, `IF %x=1 THEN CLS:.nexload nexclash.nex`; otherwise line 1 of the snapshot
    loader follows, with `f$` as set.

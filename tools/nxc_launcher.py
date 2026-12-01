@@ -5,7 +5,7 @@ its tests compare it with. Python 3 and its standard library only.
 - nxcgame_bas: the hand-off file it writes on ENTER, c:/tmp/nxcgame.bas, for the main menu's item to MERGE;
 - read_games: nxc/_games/GAMES.TXT (tools/make_release.py, games_index) as the launcher reads it;
 - ready: whether a game's files are in its folder, by name and length alone, as the loader would find them;
-- news: c:/nxc/NEWS.TXT's marks; loader_date: the date in c:/dot/NEXCLASH;
+- news: c:/nxc/NEWS.TXT's marks; loader_date: the date in c:/dot/NXCLOAD (sdcard/dot/NEXCLASH here);
 - list_title, title_lines, publisher_line, needs_lines: how its texts are cut to fit;
 - picture: a ULA screen box-filtered to 160 x 120 in Layer 2's colours (RGB332), byte for byte as the launcher does;
 - the scan's cache, c:/nxc/LAUNCH.DAT: games_key, folders_key, state_of, cache_bytes, read_cache;
@@ -255,9 +255,10 @@ def games_key(data):
 
 def folders_key(names):
     """c:/nxc's part: how many folders it has, and the checksum of their names, in its own order, each with a 0 after it
-    (not . and .., nor any other starting with a dot). Files do not count, so that LAUNCH.DAT or NEWS.TXT coming or
-    going changes nothing."""
-    names = [n for n in names if not n.startswith('.')]
+    (not . and .., nor any other starting with a dot, nor nxc's own starting with _: _games, and _cache, the loader's
+    build cache, which comes and goes). Files do not count, so that LAUNCH.DAT or NEWS.TXT coming or going changes
+    nothing."""
+    names = [n for n in names if not n.startswith(('.', '_'))]
     return len(names), sum32(b''.join(n.encode('latin-1') + b'\0' for n in names))
 
 

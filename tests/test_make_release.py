@@ -67,7 +67,7 @@ class Release(unittest.TestCase):
         self.assertEqual(release.name, "nxc-install")
         self.assertEqual(got["INSTALL.NEX"], (ROOT / "firmware" / "INSTALL.NEX").read_bytes())
         carried = make_release.tail_files(got["INSTALL.NEX"])
-        self.assertEqual(carried["dot/NEXCLASH"], (ROOT / "sdcard" / "dot" / "NEXCLASH").read_bytes())
+        self.assertEqual(carried["dot/NXCLOAD"], (ROOT / "sdcard" / "dot" / "NEXCLASH").read_bytes())
         self.assertEqual(carried["nextzxos/NXCHAND.BAS"], (ROOT / "sdcard" / "nextzxos" / "NXCHAND.BAS").read_bytes())
         self.assertEqual(carried["nxc/README.txt"], (ROOT / "sdcard" / "nxc" / "README.txt").read_bytes())
         rows = manifest_rows(ROOT / "patches")
@@ -117,7 +117,7 @@ class Release(unittest.TestCase):
             self.assertEqual((int(crc, 16), int(size)), (zlib.crc32(data), len(data)), path)
             self.assertRegex(crc, r"^[0-9a-f]{8}$")
             paths.append(path)
-        self.assertEqual(paths[:4], ["dot/NEXCLASH", "nextzxos/NXCHAND.BAS", "dot/NXC", "nxc/README.txt"])
+        self.assertEqual(paths[:4], ["dot/NXCLOAD", "nextzxos/NXCHAND.BAS", "dot/NXC", "nxc/README.txt"])
         patches = [tuple(p.split("/")[1:]) for p in paths[4:]]
         self.assertEqual(patches, sorted(patches, key=lambda f: (f[0].lower(), f[1].lower())))
         self.assertEqual(sorted(paths[4:]), sorted(k for k in files(release) if k.startswith("nxc/")))
@@ -158,7 +158,7 @@ class Release(unittest.TestCase):
             (root / part).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / part, root / part)
         (root / "sdcard" / "dot" / "NEXCLASH").write_bytes(b"a newer loader")
-        with self.assertRaisesRegex(make_release.Refused, "does not carry dot/NEXCLASH"):
+        with self.assertRaisesRegex(make_release.Refused, "does not carry dot/NXCLOAD"):
             self.build(root=str(root), patches=str(self.fake_patches()), with_history=False)
 
     def test_a_release_folder_of_the_older_kind(self):
