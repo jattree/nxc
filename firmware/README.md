@@ -415,7 +415,7 @@ then reads `[Spanish]` with no language set chosen and the set's name, such as `
 The command shows the same menu, from the same `menu.asm`, as a `.nex` that carries it (the spec's "The menu"): a blue bar
 with the title and stripes, the publisher in white below, `TRAINER` and `OPTIONS` in yellow, `ON`
 green and `OFF` red, `ENTER play` and `BREAK exit`, the help from `HLP1` of the line last keyed (the number keys are the only keys;
-no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.03`), which is also in its refusal `Needs a .NEXCLASH after 26.12.03` (NextZXOS shows 32 characters of a command's error: the loader before said `Patch needs a newer .NEXCLASH`), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
+no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.03`), which is also in its refusal `Needs a .nxcload after 26.12.03` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
 (after the tape parts) into the page at 0xA000, with interrupts off, and builds the description there from the patch; the font
 is ROM 3's, read from the card's `C:/MACHINES/NEXT/enNextZX.rom` at 0xFD00, as a dot command cannot see the ROM (without the
 file it stops with `Needs NEXT/enNextZX.rom: no font`). It switches to layer 0 for the menu if the caller is in another, and
@@ -546,7 +546,7 @@ above it or in M0, the bank after the most the game needs, whose stub (`pakstub.
 as the game starts and then starts it as `.nexload` would. The file is still written in `.nex` order, and the build's CRC
 is still the bare `.nex`'s, checked against `OUT1`'s: a bank left out goes into it by its term from the patch's optional
 `PAK1` block (a fixed step for 16K, `pk_cols`), or, without `PAK1`, by decoding it as before; with `PAK1` each stream
-written has its CRC-32 checked. `tools/nxc.py pak PATCH GAME -o OUT` adds `PAK1` to a patch; every build is the same.
+written has its CRC-32 checked. `tools/nxc.py pak PATCH GAME -o OUT` adds `PAK1` to a patch; every build is the same, and run again on a patch that has it, it writes the same bytes (all 145 published patches, 2026-11-30).
 
 The packed part (`pak_start`, 1,908 bytes, 3,798 of its page with its tables) is read at ENTER by the cache's part into
 an 8K page `work_begin` takes beyond the build's own when there is one, and runs from it at 0x6000 (`pak_call`), as the

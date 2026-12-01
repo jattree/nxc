@@ -145,8 +145,8 @@ The loader stops with a message.
 | `Needs this game file:` and a name | The dump the patch wants, by the name the `.nfo` gives. Your copy can have any name, but must be that dump, in the patch's folder. |
 | `Game file is damaged` | Copy the game to the card again. |
 | `Patch damaged: get it again` or `Not a .nxc file` | Copy the `.nxc` again. |
-| `Patch needs a newer .NEXCLASH`, or from a loader of 2026-11-30 on `Needs a .NEXCLASH after 26.11.30` (the date of the one on the card) | Update this repository and run the card setup again. The date at the end of the patch menu's blue bar is the loader's. |
-| `NEXCLASH cut or mixed: recopy it` | Run the card setup again. |
+| `Patch needs a newer .NEXCLASH`, from a loader of 2026-11-30 on `Needs a .NEXCLASH after 26.11.30`, or from 2026-12-03 on `Needs a .nxcload after 26.12.03` (the date of the one on the card) | Update this repository and run the card setup again. The date at the end of the patch menu's blue bar is the loader's. |
+| `.nxcload cut or mixed: recopy it` (before 2026-12-03, `NEXCLASH cut or mixed: recopy it`) | Run the card setup again. |
 | `Needs NEXT/enNextZX.rom: no font` | The card is missing `machines/next/enNextZX.rom`. Use a standard NextZXOS card. |
 | `Cannot write to /tmp` | The card needs a `tmp` folder at its top, and room for the game. |
 | `Needs more RAM: turn fix off` | The rebuilt game needs more memory than this Next has. With the clash fix off, the original game still plays. |
@@ -275,7 +275,8 @@ python tools/nxc.py credit Game.nxc Game.z80 -o Out.nxc --patch-by "Your Name" -
 python tools/nxc.py version Game.nxc Game.z80 1.1 -o Out.nxc
 python tools/nxc.py help Game.nxc Game.z80 -o Out.nxc --line "trainer_1=Lives stay at three." --line "fix=The sprite build."
 python tools/nxc.py set Game.nxc Game.z80 notes "No outlines on the figures: my choice for this game." -o Out.nxc
-python tools/make_nfo.py Out.nxc
+python tools/nxc.py pak Out.nxc Game.z80 -o Out2.nxc
+python tools/make_nfo.py Out2.nxc
 ```
 
 `set` sets any one field of `INF1` or `PRF1`, keeping the patch's key, and refuses one it doesn't know or a value that
@@ -283,6 +284,13 @@ breaks a limit: `notes`, `enhanced` (what the colour set looks like; `enhanced_N
 (`1.1: what changed | 1.2: ...`), `tested` (who played it, where, when), `credit`, the menu's names, and `PRF1`'s proofs,
 `pace` among them (`ORIGINAL`, `SLOWDOWN REMOVED` or `TURBO`, with `pace_measured` such as `the first room: +0.15%`).
 `''` removes a field. None of them changes what the patch builds. `make_nfo.py` writes the `.nfo` from the patch alone.
+
+`pak` adds `PAK1`, which lets the loader (from 26.12.03) write a packed `.nex` that unpacks itself, so a game starts
+sooner the first time; without it the loader writes the whole `.nex` as before. Run it on every patch you publish, as the
+last step once its banks are final (after `make`, and after anything else that makes the banks again). It is safe to run
+again: it drops any `PAK1` the patch has and works one out afresh, so a patch that already has one comes out byte for byte
+the same, and running it over a whole folder of patches changes only those without one. A tape set needs its other
+tapes with `--also`, as for the other commands. It changes no build.
 
 `version` sets the patch's own version, up to 8 characters such as `1.1`, which the menu shows as `v1.1` at the right
 of its `Patch:` row; give it a new one each time you change a published patch. `''` removes it.

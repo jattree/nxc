@@ -248,7 +248,7 @@ class TapeLoader(T.Base):
                 self.made_it(m, failed, message, NEX, nex)
 
     def test_a_cut_or_mixed_file_stops_before_anything_is_written(self) -> None:
-        said = "NEXCLASH cut or mixed: recopy it"
+        said = ".nxcload cut or mixed: recopy it"
         one = H.FIRST_PART + self.symbols["ov_size"]
         two = one + self.symbols["tape1_size"]
         menu_at = self.symbols["FILE_MENU_AT"]         # the menu's part, then the menu .nex's writer, follow the tape parts

@@ -849,7 +849,7 @@ class Split(Case):
             self.assertLessEqual(len(body) + 1, 32, name)
 
     def test_a_cut_or_mixed_file_gives_a_clear_message(self) -> None:
-        said = "NEXCLASH cut or mixed: recopy it"
+        said = ".nxcload cut or mixed: recopy it"
         end = H.FIRST_PART + self.symbols["ov_size"]              # a snapshot reads no further than the overlay
         for name, binary in (("first part only", self.binary[:H.FIRST_PART]), ("cut short", self.binary[:end - 1]), ("cut more", self.binary[:H.FIRST_PART + 100]),
                              ("another's tail", self.binary[:end - 4] + b"XXXX" + self.binary[end:])):

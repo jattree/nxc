@@ -1218,8 +1218,8 @@ msg_needs:      db "Needs this game file:",13 | $80
 msg_game_bad:   db "Game file is damage", 'd' | $80
 msg_long:       db "File name too lon", 'g' | $80
 msg_alias:      db "Input has the /tmp output's nam", 'e' | $80
-msg_overlay:    db "NEXCLASH cut or mixed: recopy i", 't' | $80
-msg_level:      db "Needs a .NEXCLASH after "    ; 32 characters with the date, as NextZXOS shows no more
+msg_overlay:    db ".nxcload cut or mixed: recopy i", 't' | $80
+msg_level:      db "Needs a .nxcload after "     ; 31 characters with the date, as NextZXOS shows no more than 32
                 dc LOADER_DATE
 
 ov_start_at:
@@ -3014,7 +3014,7 @@ str_dot:        db ".",0
 str_fix:        db "Colour clash fix",0
 str_enhanced:   db "Enhanced colours",0
 str_language:   db "Language",0
-msg_usage:      db ".NEXCLASH ",34,"GAME.nxc",34,13
+msg_usage:      db ".nxcload ",34,"GAME.nxc",34,13
                 db "Rebuilds NexClash's game from a",13
                 db "patch and your own copy.",13
                 db "Built with NexClash by Dean",13

@@ -125,6 +125,11 @@ class Packed(unittest.TestCase):
                 with self.subTest(patch=name, keys=keys):
                     self.check(patch, keys)
 
+    def test_pak_again_is_the_same(self) -> None:
+        # `nxc.py pak` is run over every patch at a release, so a patch that has PAK1 must come out unchanged.
+        self.assertNotEqual(self.pak, self.patch)
+        self.assertEqual(nxc.with_pak(self.pak, self.game), self.pak)
+
     def test_pak1_decodes_nothing_it_leaves_out(self) -> None:
         with_pak = self.check(self.pak)
         without = self.check(self.patch)
