@@ -522,9 +522,10 @@ class TestInfo(Base):
 
 class TestPad(Base):
     """A Kempston joystick, or a Mega Drive pad in Kempston mode: up and down move, left and right page, fire plays, as
-    ENTER does, and a second button (C, A or START) opens the info page; any button goes back from it. Each button is
-    taken by itself, so one held all along (stuck, or held from before) neither acts nor stops the rest, and a port
-    that reads as no joystick (all bits set) is none."""
+    ENTER does (as it is let go: tests/test_launcher_pad.py has the rest, the actions box among it); a Mega Drive pad's
+    A opens the detail card, its C goes back, its START opens the actions box; any button goes back from the credits.
+    Each button is taken by itself, so one held all along (stuck, or held from before) neither acts nor stops the
+    rest, and a port that reads as no joystick (all bits set) is none."""
     WANT = TestInfo.WANT
 
     def test_moves_and_pages(self) -> None:
@@ -550,17 +551,17 @@ class TestPad(Base):
         self.assertEqual(m.integer_vars, {6: 0})
 
     def test_a_pads_other_buttons(self) -> None:
-        """A Mega Drive pad's C opens the detail card (and there, the credits), its A makes the game a favourite (and
-        not), its START steps to the next view: what I, F and 0 do."""
+        """A Mega Drive pad's A opens the detail card (and there, the credits), its START the actions box, its C
+        closes the box and goes back to the menu from the list: what I, C and BREAK do."""
         root, _ = TestEnd.one(self)
-        m = self.run_it(root, [("wait", 10), ("key", "joy_c"), ("wait", 10), ("key", "joy_c"), ("wait", 10),
-                               ("key", "joy_c"), ("wait", 10), ("key", "joy_a"), ("wait", 10), ("key", "joy_a"),
-                               ("wait", 10), ("key", "joy_start"), ("wait", 10), ("key", "space")])
+        m = self.run_it(root, [("wait", 10), ("key", "joy_a"), ("wait", 10), ("key", "joy_a"), ("wait", 10),
+                               ("key", "joy_c"), ("wait", 10), ("key", "joy_start"), ("wait", 10), ("key", "joy_c"),
+                               ("wait", 10), ("key", "joy_c")])
         self.assertEqual(read(m.shots[2], 16, 62, 10), "Alpha Game")               # the card
         TestInfo.check_page(self, m.shots[4])                                      # its credits
-        self.assertEqual(read(m.shots[6], 8, KEYS1_Y, 37), "ENTER play 0 all F fav BREAK menu")
-        self.assertEqual([(m.var("game_tab", 4, at=i) >> 24) & 16 for i in (8, 10)], [16, 0])
-        self.assertEqual(m.var("all_mode", 1, at=12), 1)
+        self.assertEqual(read(m.shots[6], 8, KEYS1_Y, 37), "FIRE play  hold FIRE or START actions")
+        self.assertEqual(read(m.shots[8], PIC[0] + 8, PIC[1] + 9, 9), "Info card")  # the actions box
+        self.assertEqual(read(m.shots[10], 8, KEYS1_Y, 37), "FIRE play  hold FIRE or START actions")
         self.assertEqual(m.integer_vars, {6: 0})
 
     def test_fire_goes_back_from_the_info_page_and_does_not_play(self) -> None:
@@ -568,7 +569,7 @@ class TestPad(Base):
         m = self.run_it(root, [("wait", 10), ("key", "i"), ("wait", 10), ("key", "joy_fire", 20), ("wait", 30),
                                ("key", "space")])
         self.assertEqual(read(m.shots[2], 16, 62, 10), "Alpha Game")               # the detail card
-        self.assertEqual(read(m.shots[4], 8, KEYS1_Y, 37), "ENTER play 0 all F fav BREAK menu")
+        self.assertEqual(read(m.shots[4], 8, KEYS1_Y, 37), "FIRE play  hold FIRE or START actions")
         self.assertIsNone(m.handoff())
         self.assertEqual(m.integer_vars, {6: 0})
 
@@ -584,16 +585,16 @@ class TestPad(Base):
         self.assertIsNone(m.handoff())
 
     def test_a_button_held_all_along(self) -> None:
-        """START down from before the command to its end: it never steps the view, the picture is still made while
-        it is down, and the other buttons (C, the detail card), then the play and its wait for the keys to be let go,
-        all work."""
+        """START down from before the command to its end: it never opens the actions box, the picture is still made
+        while it is down, and the other buttons (A, the detail card), then the play and its wait for the keys to be
+        let go, all work."""
         game = (VEC / "launcher_game.z80").read_bytes()
         root = TestPicture.one(self, "launcher_off.nxc", [("MY GAME.Z80", game)], "1000")
         gt = root / "nxc" / "_games" / "GAMES.TXT"
         gt.write_bytes(gt.read_bytes() + (games_line("Zulu", "Zulu", "z.z80*10") + "\r\n").encode())
         (root / "nxc" / "Zulu").mkdir()
         (root / "nxc" / "Zulu" / "z.z80").write_bytes(bytes(10))
-        steps = [("wait", 120), ("key", "joy_down"), ("wait", 10), ("key", "joy_up"), ("wait", 120), ("key", "joy_c"),
+        steps = [("wait", 120), ("key", "joy_down"), ("wait", 10), ("key", "joy_up"), ("wait", 120), ("key", "joy_a"),
                  ("wait", 10), ("key", "joy_fire"), ("wait", 10), ("key", "joy_fire")]
         m = self.run_it(root, steps, pad=0x80)
         want = L.picture(game[1000:1000 + 6912])
@@ -604,7 +605,8 @@ class TestPad(Base):
         self.assertEqual(TestPicture.picture_of(self, m, 5), want)           # (START alone again: no press)
         self.assertEqual(read(m.shots[6], 16, 62, 6), "Vector")                    # the detail card
         self.assertEqual(m.var("all_mode", 1, at=8), 0)
-        self.assertEqual(read(m.shots[8], 8, KEYS1_Y, 37), "ENTER play 0 all F fav BREAK menu")
+        self.assertEqual(m.var("box_on", 1, at=8), 0)
+        self.assertEqual(read(m.shots[8], 8, KEYS1_Y, 37), "FIRE play  hold FIRE or START actions")
         g = L.read_games(gt.read_bytes())[0]
         self.assertEqual(m.handoff(), L.handoff_for(g))
         self.assertEqual(m.integer_vars, {6: 1})

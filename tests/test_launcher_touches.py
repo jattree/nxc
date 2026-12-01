@@ -359,7 +359,7 @@ def strip_block(data: bytes, tag: bytes) -> bytes:
 
 class TestCard(TL.Base):
     """I (or the pad's C): the detail card of the cursor's game's patch, as detail_lines has it, line for line, in
-    part 10's page and on the screen; 6 7 scroll it, 5 8 page it; C goes on to the credits. (0 first: the all view,
+    part 10's page and on the screen; 6 7 scroll it, 5 8 page it; C goes on to the credits (the pad's own keys beside them). (0 first: the all view,
     where a game not ready is too.)"""
     WANT = TL.TestInfo.WANT
 
@@ -395,8 +395,8 @@ class TestCard(TL.Base):
             if text.strip():
                 self.assertIn(colour, {rows[y + r][x + c] for r in range(8) for c in range(8 * len(text))}, text)
             y += 10
-        self.assertEqual(read(rows, 8, KEYS1_Y, 37), "6 7 scroll 5 8 page C credits")
-        self.assertEqual(read(rows, 8, KEYS2_Y, 37), "BREAK back")
+        self.assertEqual(read(rows, 8, KEYS1_Y, 37), "6 7 \u2191\u2193 scroll 5 8 \u2190\u2192 page")       # the keys and the pad's
+        self.assertEqual(read(rows, 8, KEYS2_Y, 37), "C A credits BREAK FIRE C back")
 
     def card_of(self, root, ready=False):
         m = self.run_it(root, [("key", "0"), ("wait", 10), ("key", "i"), ("wait", 30), ("wait", 1), ("key", "x"),
