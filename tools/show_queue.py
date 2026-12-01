@@ -55,11 +55,15 @@ def queue_of(a, games):
     return [g for _, g in sorted(out, key=lambda t: (t[0], t[1]['folder'].lower()))]
 
 
+def option_names(g):
+    """The patch's menu lines to switch on for the look the video needs, in its own words."""
+    names = B.options_of(g['enhanced']) if B.need_of(g) == 'enhanced' else []
+    return ['Enhanced colours' if n.lower() == 'enhanced' else n for n in names]
+
+
 def options_line(g):
     """What to switch on in the patch's menu, in its own words."""
-    names = B.options_of(g['enhanced']) if B.need_of(g) == 'enhanced' else []
-    if any(n.lower() == 'enhanced' for n in names):
-        names = ['Enhanced colours' if n.lower() == 'enhanced' else n for n in names]
+    names = option_names(g)
     return ', '.join(names) if names else 'nothing (the clash fix is on already)'
 
 
@@ -88,31 +92,57 @@ def overspec_records(a):
     return '--record-next-replay' in (r.stdout + r.stderr)
 
 
+def overspec_presets(a):
+    """Whether the queue starts each game with its look already on: this OverSpec has --patch-options, the way
+    was tested here (the marker file), and the owner did not ask for the menu."""
+    if a.menu or not os.path.isfile(os.path.join(a.work, 'queue', 'presets-ok')):
+        return False
+    r = subprocess.run([a.overspec, '--help'], capture_output=True, text=True)
+    return '--patch-options' in (r.stdout + r.stderr)
+
+
 def capture(a, g, cap, n_left):
     """His play of one game as an exact Next replay: the one function to change when the way of recording changes.
-    OverSpec opens the patch (its menu, then the game) in a window with --record-next-replay; when he closes it, it
-    writes the replay, plays it back to verify it, and exits 0, or 1 with the reason on stderr.
-    -> (the replay, or None, and why not)."""
+    OverSpec opens the patch in a window with --record-next-replay; when he closes it, it writes the replay, plays
+    it back to verify it, and exits 0, or 1 with the reason on stderr. With --patch-options the patch is built
+    with the look the video needs and no menu is shown; if OverSpec refuses the names, the menu is shown instead.
+    -> (the replay or None, why not, the options OverSpec says it built with or None)."""
     patch = game_folder(a, g)
     replay = os.path.join(cap, 'replay.next-reel')
-    say('[%d left] %s | switch on: %s | play, then close the window' % (n_left, g['title'], options_line(g)))
-    # his own OverSpec settings (keys, joystick, window); the flag leaves his resume points alone
-    # --quit-with-game: leaving the game for OverSpec's library ends the take as closing the window does
-    p = subprocess.Popen([a.overspec, '--record-next-replay', replay, patch, '--quit-with-game'],
-                         stderr=subprocess.PIPE, text=True)
-    last = said = ''
-    for line in p.stderr:                       # after the window closes OverSpec checks the replay: say so
-        line = line.strip()
-        if line:
-            last = line
-        if line.startswith('OverSpec:'):
-            said = line[len('OverSpec:'):].strip()
-            if 'checking the Next replay' in line:
-                say('  checking the recording, a moment...')
-    p.wait()
-    if p.returncode == 0 and os.path.isfile(replay):
-        return replay, None
-    return None, said or last or 'OverSpec ended with %d' % p.returncode
+    names = option_names(g)
+    for preset in ([True, False] if a.presets else [False]):
+        cmd = [a.overspec, '--record-next-replay', replay]
+        if preset:
+            cmd += ['--patch-options', ','.join(names)]
+            say('[%d left] %s | starts with: %s | play, then close the window'
+                % (n_left, g['title'], ', '.join(names) if names else 'the clash fix'))
+        else:
+            say('[%d left] %s | switch on: %s | play, then close the window' % (n_left, g['title'], options_line(g)))
+        # his own OverSpec settings (keys, joystick, window); the flag leaves his resume points alone
+        # --quit-with-game: leaving the game for OverSpec's library ends the take as closing the window does
+        p = subprocess.Popen(cmd + [patch, '--quit-with-game'], stderr=subprocess.PIPE, text=True)
+        last = said = ''
+        built = refused = None
+        for line in p.stderr:                   # after the window closes OverSpec checks the replay: say so
+            line = line.strip()
+            if line:
+                last = line
+            if line.startswith('OverSpec:'):
+                said = line[len('OverSpec:'):].strip()
+                if said.startswith('patch options:'):
+                    built = said[len('patch options:'):].strip()
+                elif said.startswith('--patch-options:'):
+                    refused = said[len('--patch-options:'):].strip()
+                elif 'checking the Next replay' in line:
+                    say('  checking the recording, a moment...')
+        p.wait()
+        if preset and p.returncode == 1 and refused:
+            say('  the look could not be set for you (%s): here is the menu' % refused)
+            continue
+        if p.returncode == 0 and os.path.isfile(replay):
+            return replay, None, built
+        return None, said or last or 'OverSpec ended with %d' % p.returncode, built
+    return None, 'OverSpec did not start the game', None
 
 
 def play(a, g, n_left):
@@ -121,14 +151,15 @@ def play(a, g, n_left):
     stamp = time.strftime('%Y%m%d-%H%M%S')
     cap = os.path.join(a.work, 'queue', 'captures', '%s-%s' % (g['name'], stamp))
     os.makedirs(cap, exist_ok=True)
-    replay, why = capture(a, g, cap, n_left)
+    replay, why, built = capture(a, g, cap, n_left)
     if replay:                                  # the source of everything made from his play: kept for good
         keep = os.path.join(os.path.dirname(a.videos), 'replays', '%s-%s' % (B.video_name(g)[:-4], stamp))
         shutil.copytree(cap, keep, dirs_exist_ok=True)
         replay = os.path.join(keep, os.path.basename(replay))
     with open(os.path.join(cap, 'capture.json'), 'w') as f:
         json.dump({'game': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'title': g['title'],
-                   'options': options_line(g), 'replay': replay, 'why_not': why, 'closed': time.time()}, f, indent=1)
+                   'options': options_line(g), 'built_with': built, 'replay': replay, 'why_not': why,
+                   'closed': time.time()}, f, indent=1)
     return cap, replay, why
 
 
@@ -192,6 +223,8 @@ def main(argv=None):
     ap.add_argument('--only', nargs='*', help='these games only (name or patch folder)')
     ap.add_argument('--list', action='store_true', help='what is left, in order')
     ap.add_argument('--cut', action='store_true', help='cut what has been played into staging, and stop')
+    ap.add_argument('--menu', action='store_true', help='show each patch menu (to switch on cheats, say) instead of\n'
+                    'starting the game with its look already on')
     a = main_args(ap, argv)
     games = games_of(a)
     st = load_state(a)
@@ -215,6 +248,7 @@ def main(argv=None):
         say('This OverSpec cannot record a Next replay from the command line yet (--record-next-replay): the queue '
             'waits for it.')
         return 2
+    a.presets = overspec_presets(a)
     for i, g in enumerate(todo):
         while True:
             cap, replay, why = play(a, g, len(todo) - i)
