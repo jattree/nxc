@@ -1,0 +1,96 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Rick Dangerous 2
+  Publisher   Micro Style, 1990
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Rick Dangerous 2 (1990)(Micro Style).tap
+  MD5         c17a9e368a24030bd625458d39112910
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). the game's own code
+  unchanged but for the seven draw stores (now loads of the same T-states),
+  the hook sites and the level loader's call (the levels from memory)
+
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+  Enhanced    Every figure painted pixel by pixel in the approved colours (one
+              16-colour palette); off by default. A painted set, colourist not
+              named.
+
+  Pace        original (-0.33% measured in JNext 1.3.5)
+
+  Changes     1.0: first release, the colour clash fix (Rick, enemies, shots,
+              bombs, blasts and objects as sprites), the approved colours and
+              the Enhanced colours line, the five levels served from memory
+              with the tape messages and key waits gone, eight trainers
+
+  Note        Moving figures as hardware sprites, one colour each by kind (the
+              approved colours), black lines kept; Enhanced colours paints
+              every figure pixel by pixel. Scenery, HUD and text unchanged.
+              Levels come from memory: no tape messages.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Infinite ammo
+   3  Infinite bombs
+   4  255 ammo and bombs
+   5  Immune to enemies
+   6  Immune to moving objects
+   7  Immune to bomb blasts
+   8  Immunity
+
+  archive POK checked in the code and in play (Lives = 255 dropped: the level
+  start wraps it to 0 lives), plus Immunity (new)
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Micro Style, 1990, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash differential verification on every recording of the RZX
+              archive (all five levels) and a game from the title to GAME
+              OVER, in both colour modes; pace in JNext within 0.7% on levels
+              1 and 5, +3.3% to +4.8% on levels 2 and 3 where the original
+              itself runs out of time; 15 minutes of play in OverSpec in both
+              modes. 1.0 played by the owner on a ZX Spectrum Next (KS3),
+              2026-11-30: good.
+
+  Replay      six recordings in lockstep, the default and the Enhanced colours
+              (113,127 frames each: the RZX archive's five levels to their
+              tape loads, a game played to GAME OVER and a new game):
+              registers, RAM, every copier's picture against ULA + sprites
+              (45,227,202 sprite pixels; Enhanced: each in its painted
+              colour), figure colours; the four level loads without the tape
+              equal the original's state after the fire press
+
+  Emulator    OverSpec headless: the lightning screen (frame interrupts and AY
+              writes by frame), 15-minute soak (no freeze), both colour modes;
+              JNext 1.3.5: pace and flicker (300 frames), both modes: no
+              freeze, loop, crash or flicker
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.0 played
+              by the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

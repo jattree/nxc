@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Super Tank Simulator
   Publisher   Code Masters, 1989
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -25,20 +25,30 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
+  Enhanced    The owner's painted figures: olive tanks, camouflaged aircraft,
+              soldiers and guns in military colours, shaded explosions. Off by
+              default. A painted set, colourist not named.
 
-  Changes     1.0: every figure the game draws is a Next hardware sprite in
-              its own colour, from the owner's sheet: your tank and its shots
-              bright cyan, the enemy tanks red, gun emplacements and mines
-              magenta, the aircraft, the helicopter and the enemy shells
-              bright magenta, road vehicles and shields green, the tracked
-              tank, soldiers, the smart bomb and explosions yellow, the jeep
-              red, the detector and gunsight cyan, the transport white, with
-              their black lines and see-through holes kept (the original gave
-              them the colour of the ground under them). Menu choices, all off
-              by default: Enhanced colours (the owner's painted sheet: olive
-              tanks, camouflaged aircraft, shaded explosions) and Military
-              scenery (the approved recolour of the desert, the base, the
-              fortress, the panel and the score strip).
+  Pace        original (+0.33% measured in OverSpec, headless, the original
+              renderer against the build in lockstep (the same input at every
+              update))
+
+  Changes     1.1: a new menu choice, Painted scenery, off by default: the
+              owner's painting on the Next's own picture layer behind the play
+              (the desert's sand, roads, tyre tracks and brick walls, the
+              front view's hills and woodland, the blue fortress), scrolling
+              with the game, with the panel and the score strip painted too.
+              The figures stay as they are, in Enhanced colours when chosen;
+              titles, messages and the front view's hit flash show as the game
+              draws them. It takes Military scenery's place on the menu, which
+              holds four choices.
+              1.0: every figure the game draws is a Next hardware sprite in
+              its own colour from the owner's sheet, black lines and see-
+              through holes kept (the original gave them the colour of the
+              ground under them). Menu choices, all off by default: Enhanced
+              colours (the owner's painted sheet) and Military scenery (the
+              approved recolour of the scenery, the panel and the score
+              strip).
 
 -- MENU ----------------------------------------------------------------------
   Toggle  Infinite lives
@@ -62,27 +72,31 @@
               recordings (16,063 frames: the desert, the front view, the blue
               fortress, three deaths, GAME OVER, the title, a new game and the
               high-score entry) with every figure plot, shot and shown picture
-              pixel-exact (14,219 plots, 1,081 shots, 2,694 shown pictures);
-              pace within 1.3% of the original in JNext, flicker and a
-              15-minute soak clean; OverSpec from this menu. Checked by the
-              owner in OverSpec, 2026-11-30: good.
+              pixel-exact (14,219 plots, 1,081 shots, 2,694 shown pictures).
+              Painted scenery, alone and with Enhanced colours: every tile
+              draw, scroll, character and wipe of both recordings mirrored
+              exactly (95,520 tile draws, 919 scrolls, 2,695 blits), the
+              painted play area standing for the game's own picture in every
+              painted pixel at every blit, and the owner's three mock-up
+              frames reproduced in all 49,152 pixels. Pace within 0.4% of the
+              original, flicker and a 15-minute soak clean in OverSpec. 1.0
+              checked by the owner in OverSpec, 2026-11-30: good. 1.1 played
+              by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good.
 
-  Replay      super_tank_simulator-bot.rzx attr ok 4, bend ok 2345, clr hid
-              every sprite 13, clr ok 13, figures shown 13960, frames 13117,
-              plot at the bottom edge (bytes from 0x6F40 not compared, never
-              shown) 141, plot ok 12942, plot pictures exact 12942, shot ok
-              1024, shot pictures exact 1024, shown pictures exact 2345, wipe
-              hid every sprite 11, wipe ok 11 -> IDENTICAL
-              super_tank_simulator-hiscore.rzx attr ok 1, b2 ok 1, bend ok
-              348, clr hid every sprite 6, clr ok 6, figures shown 1333,
-              frames 2946, plot at the bottom edge (bytes from 0x6F40 not
-              compared, never shown) 78, plot ok 1277, plot pictures exact
-              1277, shot ok 57, shot pictures exact 57, shown pictures exact
-              349, wipe hid every sprite 6, wipe ok 6 -> IDENTICAL
+  Replay      super_tank_simulator-bot.rzx and super_tank_simulator-
+              hiscore.rzx: every hook event IDENTICAL for the default build
+              (1.0's counts) and for Painted scenery alone and with Enhanced:
+              bot tile draws 81,396, moves 550, band shifts 360, characters
+              851, blits 2,346 (274 hit flashes), wipes 11; hiscore tile draws
+              14,124, moves 9, characters 507, blits 348, a menu copy, wipes
+              6; the queue, the shadow and both Layer 2 buffers equal to the
+              model after every event
 
-  Emulator    OverSpec and JNext.
+  Emulator    OverSpec (1.1: pace, flicker, soak, captures from this menu);
+              1.0 also JNext.
 
-  Hardware    Not yet run on a Spectrum Next; checked by the owner in OverSpec
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1 played
+              by the owner, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 

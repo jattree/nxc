@@ -17,7 +17,7 @@ nxc = T.nxc
 NEX, Z80 = T.NEX, T.Z80
 TMP = os.environ.get("TMPDIR")
 DAMAGED = "Patch damaged: get it again"
-LEVEL = "Patch needs a newer .NEXCLASH"
+LEVEL = T.LEVEL
 WRONG = "Wrong game file for this patch"
 GAME_BAD = "Game file is damaged"
 

@@ -1,8 +1,8 @@
 """firmware/install.asm, INSTALL.NEX: the card setup on the Next itself, checked against tools/setup_card.py.
 
 Each test sets up a card as a host folder, runs INSTALL.NEX on the Z80 harness (tests/install_harness.py) from a release
-folder on it, and runs setup_card.py on a copy of the same card: the two must leave the same files, byte for byte,
-or both refuse and change nothing.
+folder on it, choosing INSTALL at its menu, and runs setup_card.py on a copy of the same card: the two must leave the
+same files, byte for byte, or both refuse and change nothing. UPDATE and REMOVE are in test_install_jobs.py.
 """
 from __future__ import annotations
 
@@ -18,9 +18,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SDCARD = ROOT / "sdcard"
+NEX = ROOT / "firmware" / "INSTALL.NEX"
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(HERE))
 import setup_card  # noqa: E402
+import make_release  # noqa: E402
 import install_harness as ih  # noqa: E402
 
 HAVE_ASM = shutil.which("sjasmplus") is not None
@@ -72,8 +74,23 @@ def random_cfg(rng: random.Random) -> bytes:
     return out[:-rng.randint(0, 2)] if out and rng.random() < 0.3 else out
 
 
+def write_lists(rel: Path, date: str = "2026-11-29", known: bytes = b"") -> str:
+    """RELEASE.TXT for the files a release folder holds now and those its INSTALL.NEX carries, as make_release.py
+    writes it, and KNOWN.TXT with the lines given. Returns the release's id."""
+    lines = []
+    for path in make_release.card_files(str(rel)) if (rel / "nxc").is_dir() else []:
+        data = make_release.release_file(str(rel), path)
+        if data is not None:
+            lines.append(make_release.list_line(path, data))
+    rid = make_release.release_id(lines, date)
+    (rel / "RELEASE.TXT").write_bytes(b"NXC release %s\r\n" % rid.encode() + b"".join(lines))
+    (rel / "KNOWN.TXT").write_bytes(b"NXC known\r\n" + known)
+    return rid
+
+
 def make_card(root: Path, cfg: bytes = CFG, release: bool = True) -> None:
-    """The card test_sdcard.py uses, and the release folder on it."""
+    """The card test_sdcard.py uses, and the release folder on it: INSTALL.NEX, which carries the loader, its
+    hand-off and the nxc folder's README, an nxc folder for patches, and the lists."""
     (root / "NEXTZXOS").mkdir(parents=True)
     (root / "NEXTZXOS" / "BROWSER.CFG").write_bytes(cfg)
     (root / "MACHINES" / "NEXT").mkdir(parents=True)
@@ -82,14 +99,32 @@ def make_card(root: Path, cfg: bytes = CFG, release: bool = True) -> None:
     (root / "DOT" / "OTHER").write_bytes(b"left alone")
     if release:
         rel = root / REL
-        for folder, name in (("dot", "NEXCLASH"), ("nextzxos", "NXCHAND.BAS"), ("nxc", "README.txt")):
-            (rel / folder).mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(SDCARD / folder / name, rel / folder / name)
+        (rel / "nxc").mkdir(parents=True)
+        shutil.copyfile(NEX, rel / "INSTALL.NEX")
+        write_lists(rel)
 
 
 def add_patch(root: Path, folder: str, name: str, data: bytes) -> None:
     (root / REL / "nxc" / folder).mkdir(parents=True, exist_ok=True)
     (root / REL / "nxc" / folder / name).write_bytes(data)
+
+
+def save_png(path: Path, rows: list[bytes], scale: int = 3) -> None:
+    """Layer 2's palette indices as a PNG in the colours install_art.py gives them, each pixel scale x scale."""
+    import struct, zlib
+    art = (ROOT / "firmware" / "install_art.asm").read_text()
+    block = art.split("art_palette:", 1)[1].split("art_font:", 1)[0]
+    pal = bytes(int(b[1:], 16) for line in block.split() for b in line.split(",") if b.startswith("$"))
+    rgb = []
+    for i in range(0, len(pal), 2):
+        r, g, b = pal[i] >> 5, pal[i] >> 2 & 7, (pal[i] & 3) << 1 | pal[i + 1] & 1
+        rgb.append(bytes((r * 255 // 7, g * 255 // 7, b * 255 // 7)))
+    raw = b"".join(b"\0" + b"".join(rgb[i] * scale if i < len(rgb) else b"\xff\0\xff" * scale for i in row)
+                   for row in rows for _ in range(scale))
+    chunk = lambda kind, data: struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 320 * scale, 256 * scale, 8, 2, 0,
+                                                                         0, 0)) + chunk(b"IDAT", zlib.compress(raw))
+                     + chunk(b"IEND", b""))
 
 
 WRITES = {"0x9a+w", "0xaa", "0xad", "0xaf", "0xb0"}       # F_OPEN for writing, F_MKDIR, F_UNLINK, F_CHMOD, F_RENAME
@@ -114,10 +149,30 @@ class Binary(unittest.TestCase):
             self.assertEqual((Path(d) / "INSTALL.NEX").read_bytes(), (ROOT / "firmware" / "INSTALL.NEX").read_bytes())
 
     def test_it_holds_setup_cards_line(self):
-        nex = (ROOT / "firmware" / "INSTALL.NEX").read_bytes()
+        nex = NEX.read_bytes()
         self.assertEqual(nex.count(LINE), 1)
         self.assertEqual(nex[:4], b"Next")
-        self.assertEqual([b for b in range(112) if nex[18 + b]], [2])     # bank 2 only: its code and its buffers
+        # bank 2: its code, variables and stack; bank 0: the screen's code, its art and what it says
+        self.assertEqual([b for b in range(112) if nex[18 + b]], [0, 2])
+
+    def test_it_carries_what_does_not_change(self):
+        """After its banks: the loader, its hand-off and the nxc folder's README as sdcard/ has them, and the ident,
+        each where its tail's list says; NEXLOAD leaves the file open, its handle at nex_handle."""
+        nex = NEX.read_bytes()
+        carried = make_release.tail_files(nex)
+        want = {"dot/NEXCLASH": SDCARD / "dot" / "NEXCLASH", "nextzxos/NXCHAND.BAS": SDCARD / "nextzxos" / "NXCHAND.BAS",
+                "nxc/README.txt": SDCARD / "nxc" / "README.txt",
+                "fogjaw/IDENT.GMS": ROOT / "firmware" / "fogjaw" / "IDENT.GMS",
+                "fogjaw/IDENT.GIN": ROOT / "firmware" / "fogjaw" / "IDENT.GIN"}
+        self.assertEqual(sorted(carried), sorted(want))
+        for path, host in want.items():
+            self.assertEqual(carried[path], host.read_bytes(), path)
+        self.assertTrue(nex.endswith(want["fogjaw/IDENT.GIN"].read_bytes()))    # the ident's pictures last
+        self.assertEqual(nex[512 + 2 * 16384:][:9], make_release.TAIL_MAGIC)
+        if HAVE_ALL:
+            _, symbols = ih.assemble()
+            self.assertEqual(int.from_bytes(nex[140:142], "little"), symbols["nex_handle"])
+            self.assertEqual(symbols["TAIL_AT"], 512 + 2 * 16384)
 
 
 @unittest.skipUnless(HAVE_ALL, "needs sjasmplus and the z80 package")
@@ -140,17 +195,21 @@ class AgainstSetupCard(unittest.TestCase):
         make_card(root, cfg, release)
         return root
 
-    def install(self, root: Path, keys=("enter",), attrs=None, **kw) -> ih.InstallMachine:
+    def install(self, root: Path, keys=("enter",), attrs=None, job="1", nex=None, **kw) -> ih.InstallMachine:
+        """INSTALL.NEX run from the card's release folder (its lists written for what it holds now), the job chosen at
+        its menu, then the keys given."""
+        if (root / REL / "nxc").is_dir() and any(p.is_dir() for p in (root / REL / "nxc").iterdir()):
+            write_lists(root / REL)                 # (patches added since the card was made)
         card = ih.Card(root, attrs)
-        machine = ih.InstallMachine(self.nex, self.symbols, card, keys=list(keys), **kw).run()
+        machine = ih.InstallMachine(nex or self.nex, self.symbols, card, keys=[job] + list(keys), **kw).run()
         self.assertEqual(machine.clean(), [])
         self.assertTrue(machine.lines()[-1].startswith("Press any key to restart") or
                         "Press any key to restart" in machine.text(), machine.text())
         return machine
 
-    def setup_card(self, root: Path):
+    def setup_card(self, root: Path, release: Path):
         try:
-            setup_card.setup(str(root), say=lambda s: None)
+            setup_card.setup(str(root), source=str(release), say=lambda s: None)
             return None
         except setup_card.Refused as e:
             return str(e)
@@ -161,7 +220,7 @@ class AgainstSetupCard(unittest.TestCase):
         a, b = self.card("a%d" % n, cfg), self.card("b%d" % n, cfg, release=False)
         before = ih.Card(a).tree()
         machine = self.install(a)
-        refused = self.setup_card(b)
+        refused = self.setup_card(b, a / REL)
         if refused:
             self.assertIn("Stopped. Nothing was changed.", machine.text())
             self.assertEqual(ih.Card(a).tree(), before)
@@ -171,6 +230,41 @@ class AgainstSetupCard(unittest.TestCase):
             self.assertEqual(ih.Card(a).tree(skip=REL), ih.Card(b).tree())
             self.assertEqual(ih.Card(a).find("nextzxos/browser.cfg").read_bytes(), setup_card.with_nxc_line(cfg))
         return machine
+
+    def test_the_ident_plays_from_install_nex_itself(self):
+        """To its end: its pictures read through the handle NEXLOAD left open, to the end of INSTALL.NEX, which is never
+        closed; its sound read into pages first and the ring at 0x4000 filled from them; every page it had given back,
+        and MMU7 bank 0's again (clean())."""
+        root = self.card("a")
+        machine = ih.InstallMachine(self.nex, self.symbols, ih.Card(root), keys=["4"], ident=True).run()
+        self.assertEqual(machine.clean(), [])
+        self.assertGreater(machine.ident_reads, 300)                  # a key looked for each frame, about 6 s
+        self.assertEqual(machine.handles[machine.nex_handle][3], len(self.nex))
+        self.assertEqual(len(machine.freed), 1 + 3 + 12)              # a chunk's, the palette's, the sound's
+        gms = make_release.tail_files(self.nex)["fogjaw/IDENT.GMS"]
+        played = bytes(machine.samples)                                # CTC 0's interrupt, 15,625 times a second
+        self.assertEqual(played[:len(gms) - 8], gms[8:])               # every sample, through all 12 pages
+        self.assertEqual(set(played[len(gms) - 8:]), {0x80})           # then silence to the ident's end
+
+    def test_every_glyph_is_one_colour(self):
+        """Text a TV can scale without smearing it: on the menu and at a job's end, at the Next's own resolution, no
+        pixel of a heading is a shade between black and its colour, and the small text, the credits too, is in the
+        font, in ivory or lime. The pictures are written for a look as PNGs if NXC_SCREENS names a folder."""
+        sym = self.symbols
+        solid = {sym[c] for c in ("C_BLACK", "C_LIME", "C_IVORY", "C_RED", "C_DIM", "C_DARK")}
+        solid |= {sym["R_LIME"], sym["R_LIME"] + 3, sym["R_IVORY"], sym["R_IVORY"] + 3}      # a heading: its ends only
+        solid |= {sym["R_LOGO"], sym["R_LOGO"] + 1, sym["R_LOGO"] + 2}                       # the logo: its three
+        root = self.card("a")
+        for name, keys in (("menu", ["4"]), ("install-done", ["1", "enter"])):
+            with self.subTest(name):
+                machine = ih.InstallMachine(self.nex, self.symbols, ih.Card(root), keys=keys).run()
+                rows = machine.layer2()
+                used = set().union(*map(set, rows))
+                self.assertEqual(used - solid, set())
+                credit = {i for row in rows[sym["CREDITS_Y"]:sym["CREDITS_Y"] + 2 * sym["LINE_H"]] for i in row}
+                self.assertEqual(credit, {sym["C_BLACK"], sym["C_IVORY"]})
+                if os.environ.get("NXC_SCREENS"):
+                    save_png(Path(os.environ["NXC_SCREENS"]) / ("install-nex-%s.png" % name), rows)
 
     def test_every_rule_for_browser_cfg(self):
         for name, cfg in VARIANTS.items():
@@ -258,8 +352,10 @@ class AgainstSetupCard(unittest.TestCase):
         def no_cfg(root):
             (root / "NEXTZXOS" / "BROWSER.CFG").unlink()
 
-        def no_files(root):
-            (root / REL / "dot" / "NEXCLASH").unlink()
+        def other_release(root):                    # its loader of another CRC, as another release's would be
+            lists = root / REL / "RELEASE.TXT"
+            lines = lists.read_bytes().split(b"\r\n")
+            lists.write_bytes(b"\r\n".join(b"00000000" + x[8:] if x.endswith(b" dot/NEXCLASH") else x for x in lines))
 
         def tmp_is_a_file(root):
             (root / "tmp").write_bytes(b"x")
@@ -271,7 +367,10 @@ class AgainstSetupCard(unittest.TestCase):
             ("not NextZXOS", None, {"os_ok": False}, "This needs NextZXOS"),
             ("no ROM", no_rom, {}, "enNextZX.rom is missing"),
             ("no browser.cfg", no_cfg, {}, "browser.cfg is missing, so"),
-            ("no files beside it", no_files, {}, "Copy the whole release folder"),
+            ("INSTALL.NEX cut short", None, {"nex": self.nex[:-1000]}, "INSTALL.NEX is not whole"),
+            ("INSTALL.NEX given no handle", None, {"nex": self.nex[:140] + bytes(2) + self.nex[142:]},
+             "INSTALL.NEX is not whole"),
+            ("RELEASE.TXT of another release", other_release, {}, "not from the same release"),
             ("no Z80,SNA line", lambda r: (r / "NEXTZXOS" / "BROWSER.CFG").write_bytes(b"NEX:.nexload |\r\n"), {},
              "no Z80,SNA line"),
             ("c:/tmp is a file", tmp_is_a_file, {}, "A file is in the way of the folder c:/tmp"),
@@ -372,7 +471,8 @@ class AgainstSetupCard(unittest.TestCase):
         self.assertEqual((nxc / "Newer (1985)(Y)" / "Newer.z80").read_bytes(), b"the player's own game")
         self.assertEqual((nxc / "New (1986)(Z)[128K]" / "New [a2].nxc").read_bytes(), b"new patch")
         named = lambda leaf: [c for c in machine.calls if c[1] == leaf]
-        self.assertEqual(named("Same.nxc"), [("0x9a", "Same.nxc")] * 2)     # each opened once to compare, no more
+        # the card's copy read once to check it against the list's CRC, the release's not at all
+        self.assertEqual(named("Same.nxc"), [("0x9a", "Same.nxc")])
         self.assertEqual(named("New [a2].nxc"), [("0x9a", "New [a2].nxc"), ("0x9a+w", "New [a2].nxc")])
         self.assertEqual(machine.card.find("nxc/Same (1984)(X)/Same.nxc").read_bytes(), b"same patch")
 
@@ -381,12 +481,14 @@ class AgainstSetupCard(unittest.TestCase):
         add_patch(root, "Game (1984)(X)", "Game.nxc", b"patch")
         machine = self.install(root, keys=("n", "enter"))
         self.assertIn("The patches were not copied.", machine.text())
-        self.assertEqual(sorted(p.name for p in (root / "nxc").iterdir()), ["README.txt"])
+        self.assertEqual(sorted(p.name for p in (root / "nxc").iterdir()), ["INSTALLED.TXT", "README.txt"])
 
     def test_opened_from_the_top_of_the_card(self):
         root = self.card("a", release=False)
         for folder, name in (("dot", "NEXCLASH"), ("nextzxos", "NXCHAND.BAS")):
             shutil.copyfile(SDCARD / folder / name, ih.Card(root).find(folder) / name)
+        lines = [make_release.list_line(p, (SDCARD / p).read_bytes()) for p in ("dot/NEXCLASH", "nextzxos/NXCHAND.BAS")]
+        (root / "RELEASE.TXT").write_bytes(b"NXC release 2026-11-29 0000000\r\n" + b"".join(lines))
         machine = self.install(root, cwd="C:/")
         self.assertEqual(machine.result("dot/NEXCLASH"), "up to date")
         self.assertNotIn("Patch folders here", machine.text())
