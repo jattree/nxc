@@ -32,6 +32,11 @@ job_install:
         call    put_menu
         call    newline
         ld      hl,t_done
+        ld      a,(mn_plan)                 ; (NXC Games not in the main menu: the Browser alone)
+        cp      MN_FULL
+        jr      c,.done
+        ld      hl,t_done_browser
+.done:
         call    wrap_print
         call    newline
         call    newline
@@ -1624,6 +1629,20 @@ update_summary:
         ld      hl,r_same
 .loader:
         call    wrap_print
+        call    fresh_line                  ; and the launcher's
+        ld      a,ATTR_TEXT
+        ld      (cur_attr),a
+        ld      hl,t_launcher
+        call    wrap_print
+        ld      a,ATTR_GOOD
+        ld      (cur_attr),a
+        ld      hl,r_updated
+        ld      a,(launcher_copied)
+        or      a
+        jr      nz,.launcher
+        ld      hl,r_same
+.launcher:
+        call    wrap_print
         ld      a,ATTR_TEXT
         ld      (cur_attr),a
         ld      hl,t_new_games
@@ -1741,6 +1760,9 @@ job_remove:
         call    delete_step
         ld      hl,l_hand
         ld      de,c_hand
+        call    delete_step
+        ld      hl,l_launcher
+        ld      de,c_launcher
         call    delete_step
         call    remove_backup
         ld      a,(del_patches)
@@ -2319,7 +2341,24 @@ copy_loaders:
         ld      hl,c_hand
         call    set_pb
         call    install_file
-        jp      install_result
+        call    install_result
+        ld      a,(loader_copied)           ; the launcher, said apart
+        push    af
+        xor     a
+        ld      (loader_copied),a
+        ld      hl,l_launcher
+        call    step
+        ld      hl,s_launcher
+        call    src_pa
+        ld      hl,c_launcher
+        call    set_pb
+        call    install_file
+        call    install_result
+        ld      a,(loader_copied)
+        ld      (launcher_copied),a
+        pop     af
+        ld      (loader_copied),a
+        ret
 
 install_result:                             ; install_file's result as a step's, and loader_copied
         jp      c,failed

@@ -312,6 +312,29 @@ class Jobs(unittest.TestCase):
         self.assertEqual(machine.result("dot/NEXCLASH"), "up to date")
         self.assertIn("Loader: up to date", flat(machine))
 
+    def test_update_brings_the_launcher_to_the_release(self):
+        """The launcher, c:/dot/NXC, as the loader: put on by INSTALL and recorded, an older one replaced by UPDATE,
+        which says "Launcher: updated" and the next time "up to date"; a card without one gets it; REMOVE deletes it."""
+        launcher = (SDCARD / "dot" / "NXC").read_bytes()
+        root = self.installed_a("a")
+        self.assertEqual(ih.Card(root).find("dot/NXC").read_bytes(), launcher)
+        self.assertIn(make_release.list_line("dot/NXC", launcher), self.record(root))
+        ih.Card(root).find("dot/NXC").write_bytes(b"an older launcher")
+        machine, _ = self.update_both(root)
+        self.assertEqual(machine.result("dot/NXC"), "copied")
+        self.assertIn("Loader: up to date Launcher: updated", flat(machine))
+        self.assertEqual(ih.Card(root).find("dot/NXC").read_bytes(), launcher)
+        again = self.run_nex(root, ["2", "enter"])
+        self.assertEqual(wrote(again), [])
+        self.assertIn("Launcher: up to date", flat(again))
+        ih.Card(root).find("dot/NXC").unlink()                  # (a card an earlier release set up)
+        machine, _ = self.update_both(root)
+        self.assertEqual(machine.result("dot/NXC"), "copied")
+        machine = self.remove_both(root, False)
+        self.assertEqual(machine.result("dot/NXC"), "deleted")
+        self.assertIsNone(ih.Card(root).find("dot/NXC"))
+        self.assertNotIn(b"dot/NXC", self.record(root))
+
     def test_a_file_of_the_players_where_a_new_patch_goes_is_left_alone(self):
         root = self.installed_a("a")
         rid = self.to_b(root)

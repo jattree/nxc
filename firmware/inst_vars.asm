@@ -138,6 +138,7 @@ r_bytes:        dd      0
 r_loaders:      db      0
 r_readme:       db      0                   ; RELEASE.TXT lists nxc/README.txt
 loader_copied:  db      0                   ; the loader or its hand-off was written (copy_loaders)
+launcher_copied: db      0
 i_count:        dw      0
 i_nxc:          dw      0
 c_count:        dw      0

@@ -517,6 +517,8 @@ tail:
         db      "dot/NEXCLASH", 0
         dd      tl_hand_at, tl_hand_len
         db      "nextzxos/NXCHAND.BAS", 0
+        dd      tl_launcher_at, tl_launcher_len
+        db      "dot/NXC", 0
         dd      tl_readme_at, tl_readme_len
         db      "nxc/README.txt", 0
         dd      tl_gms_at, tl_gms_len
@@ -527,6 +529,7 @@ tail:
         db      0
 tl_nexclash:    incbin  "../sdcard/dot/NEXCLASH"
 tl_hand:        incbin  "../sdcard/nextzxos/NXCHAND.BAS"
+tl_launcher:    incbin  "../sdcard/dot/NXC"
 tl_readme:      incbin  "../sdcard/nxc/README.txt"
 tl_gms:         incbin  "fogjaw/IDENT.GMS"
 tl_gin:         incbin  "fogjaw/IDENT.GIN"
@@ -535,12 +538,14 @@ tail_end:
 
 tl_nexclash_at  equ     ((($$tl_nexclash) - TAIL_PAGE) << 13) + tl_nexclash - $e000
 tl_hand_at      equ     ((($$tl_hand) - TAIL_PAGE) << 13) + tl_hand - $e000
+tl_launcher_at  equ     ((($$tl_launcher) - TAIL_PAGE) << 13) + tl_launcher - $e000
 tl_readme_at    equ     ((($$tl_readme) - TAIL_PAGE) << 13) + tl_readme - $e000
 tl_gms_at       equ     ((($$tl_gms) - TAIL_PAGE) << 13) + tl_gms - $e000
 tl_gin_at       equ     ((($$tl_gin) - TAIL_PAGE) << 13) + tl_gin - $e000
 tail_len        equ     ((($$tail_end) - TAIL_PAGE) << 13) + tail_end - $e000
 tl_nexclash_len equ     tl_hand_at - tl_nexclash_at
-tl_hand_len     equ     tl_readme_at - tl_hand_at
+tl_hand_len     equ     tl_launcher_at - tl_hand_at
+tl_launcher_len equ     tl_readme_at - tl_launcher_at
 tl_readme_len   equ     tl_gms_at - tl_readme_at
 tl_gms_len      equ     tl_gin_at - tl_gms_at
 tl_gin_len      equ     tail_len - tl_gin_at

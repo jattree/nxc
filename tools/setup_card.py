@@ -44,8 +44,8 @@ import make_release  # noqa: E402
 NXC_LINE = (b'NXC:clear 65367:load "\x7fsnapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "\x7fnxchand.bas":'
             b'.nexclash "|":cd "c:/tmp":goto 0')
 BACKUP_SUFFIX = '.bak-pre-nxc'
-COPIED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'))
-LOADER = ('dot/NEXCLASH', 'nextzxos/NXCHAND.BAS')
+COPIED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'))
+LOADER = ('dot/NEXCLASH', 'nextzxos/NXCHAND.BAS', 'dot/NXC')     # the loader, its hand-off and the launcher
 README = 'nxc/README.txt'
 RECORD = 'INSTALLED.TXT'                    # in c:/nxc
 NEWS = 'NEWS.TXT'                           # in c:/nxc: the games the last job added or changed, for the launcher

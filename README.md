@@ -42,26 +42,38 @@ The format and tools are by Jon Attree. Built with NexClash by Dean Woodyatt (Bl
 **The easiest way: copy the release folder to your card and open INSTALL.NEX.** The release folder, `nxc-install`,
 holds `INSTALL.NEX`, `README-INSTALL.txt`, the `nxc` folder with every published patch (no game files), and two lists,
 `RELEASE.TXT` (this release's files) and `KNOWN.TXT` (those of earlier releases). What does not change from one
-release to the next is inside `INSTALL.NEX` itself: the two files it installs, the `nxc` folder's `README.txt`, and the
-Fogjaw ident it plays. Build the folder, and a zip of it, from this repository with
+release to the next is inside `INSTALL.NEX` itself: the three files it installs (the loader, its hand-off and the
+launcher), the `nxc` folder's `README.txt`, and the Fogjaw ident it plays. Build the folder, and a zip of it, from this repository with
 `python3 tools/make_release.py OUT_DIR`. Then:
 
 1. Copy the whole `nxc-install` folder to the top of the card.
 2. On the Next, open the Browser, go into `nxc-install` and choose `INSTALL.NEX`. After the Fogjaw ident (any key skips
-   it), it shows what the card has and what the folder offers, and four choices.
+   it), it shows what the card has and what the folder offers, and four choices; I shows who made what.
 3. **1 INSTALL** checks the card first, and if anything is wrong it changes nothing and says what to do. Then it does
-   what the computer script below does, showing each step and its result: it copies `dot/NEXCLASH` and
-   `nextzxos/NXCHAND.BAS` from inside itself to the card, keeps `browser.cfg` as `browser.cfg.bak-pre-nxc` the first time, adds the NXC line to
-   `browser.cfg` (writing a new file and then swapping it in, so the file is never left half written), and makes the
-   `nxc` and `tmp` folders. A file it writes over keeps its attributes: a read-only one is made writable for the copy,
+   what the computer script below does, showing each step and its result: it copies `dot/NEXCLASH`,
+   `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from inside itself to the card, keeps `browser.cfg` as
+   `browser.cfg.bak-pre-nxc` the first time, adds the NXC line to `browser.cfg` (writing a new file and then swapping it
+   in, so the file is never left half written), puts **NXC Games** in the NextZXOS main menu, after Browser (in
+   `nextzxos/enMenus.cfg`, below), and makes the `nxc` and `tmp` folders. A file it writes over keeps its attributes: a read-only one is made writable for the copy,
    then read-only again. It then offers to copy the patch folders to `nxc/` on the card. Press Y: a file already there
    and the same is skipped, and your game files are left alone. A bar shows how far it has got and the time left.
-4. Put your own copy of each game beside its `.nxc`, as below.
+4. Put your own copy of each game beside its `.nxc`, as below. Then choose **NXC Games** in the main menu (or type
+   `.nxc`): it lists the games whose files are there, with each one's loading screen, and starts the one you choose
+   as the Browser would.
+
+**The main menu's item.** INSTALL adds one line to menu 0 of `nextzxos/enMenus.cfg`, right after Browser, and keeps
+the file as `enMenus.cfg.bak-pre-nxc` the first time; a card with no `enMenus.cfg`, or one without a main menu, gets
+the main menu from the card's own `enMenus-example.cfg`. Your other items stay as they are. A main menu that already
+has ten items, the most NextZXOS takes, is left alone, and INSTALL says so: the Browser still opens every `.nxc`.
+REMOVE takes the line out again and leaves `enMenus.cfg` byte for byte as it was before INSTALL, or gone again if
+there was none.
 
 **A new release:** copy its folder to the card and choose **2 UPDATE**. It adds the new patches, replaces the changed
 ones, and deletes the ones the release no longer has (a game's level patches made into one, a patch renamed), then
-says how many games are new, updated and removed. **3 REMOVE** takes nxc off the card: the loader, its hand-off and the
-NXC line (every other line of `browser.cfg` as it was), and, if you say so, the patch files too. Neither ever changes or
+says how many games are new, updated and removed, and whether the loader and the launcher were updated; the launcher
+marks the new and updated games. **3 REMOVE** takes nxc off the card: the loader, its hand-off, the launcher, the NXC
+line (every other line of `browser.cfg` as it was) and the main menu's item, and, if you say so, the patch files
+too. Neither ever changes or
 deletes a file of yours: each job keeps a list of the files nxc put on the card, `nxc/INSTALLED.TXT`, and a file it
 did not put there (or that you have changed) is left alone, as is a folder until it is empty. A card set up before
 there was that list is handled the same way: its files are recognised by name, size and CRC from the release's lists.
@@ -79,16 +91,16 @@ python3 tools/setup_card.py /Volumes/NEXT      # macOS
 python3 tools/setup_card.py /media/you/NEXT    # Linux
 ```
 
-Add `--dry-run` first to see what it would do. It checks the card is a NextZXOS card, copies two files, keeps a copy
-of `browser.cfg` as `browser.cfg.bak-pre-nxc`, adds one line to `browser.cfg`, makes the `nxc` folder, and keeps the
-same list of what it put there as `INSTALL.NEX` does. Run it again any time, for example after updating this
+Add `--dry-run` first to see what it would do. It checks the card is a NextZXOS card, copies three files, keeps a copy
+of `browser.cfg` as `browser.cfg.bak-pre-nxc`, adds one line to `browser.cfg` and the main menu's item to
+`enMenus.cfg`, makes the `nxc` folder, and keeps the same list of what it put there as `INSTALL.NEX` does. Run it again any time, for example after updating this
 repository: it changes only what is out of date. `--release DIR` takes the files from a release folder instead of this
-repository (the loader and its hand-off from the `INSTALL.NEX` in it, or from the folder itself if it is an older
-release that holds them), and `--patches` copies its patch folders too; `--update` and `--remove` (with `--delete-patches`) do what
+repository (the loader, its hand-off and the launcher from the `INSTALL.NEX` in it, or from the folder itself if it
+is an older release that holds them), and `--patches` copies its patch folders too; `--update` and `--remove` (with `--delete-patches`) do what
 UPDATE and REMOVE do, with the same results, byte for byte.
 
-**By hand.** Copy what is in [`sdcard/`](sdcard/) to the top of the card: `dot/NEXCLASH`, `nextzxos/NXCHAND.BAS` and
-the `nxc` folder. Then add this line to `nextzxos/browser.cfg`, just before the first line that starts `Z80,SNA`:
+**By hand.** Copy what is in [`sdcard/`](sdcard/) to the top of the card: `dot/NEXCLASH`, `dot/NXC`,
+`nextzxos/NXCHAND.BAS` and the `nxc` folder. Then add this line to `nextzxos/browser.cfg`, just before the first line that starts `Z80,SNA`:
 
 ```
 NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nexclash "|":cd "c:/tmp":goto 0
@@ -96,7 +108,12 @@ NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7
 
 Each `<7F>` is one byte, 0x7F, not four characters, and the file uses Windows (CRLF) line endings. The simplest way to
 get both right is to copy the first `Z80,SNA` line, which already has those bytes, and edit the copy. Keep a copy of
-the original file first.
+the original file first. For the main menu's item, copy `nextzxos/enMenus-example.cfg` to `nextzxos/enMenus.cfg` if
+there is none, and add this line after `B_rowser:i10` in its first menu (`=0`):
+
+```
+NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nexclash p$:cd "c:/tmp":goto 0
+```
 
 ## Play a game
 

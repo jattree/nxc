@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 NAME = 'nxc-install'
 INSTALL_NEX = os.path.join('firmware', 'INSTALL.NEX')
-FIXED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('nxc', 'README.txt'))   # sdcard/'s, in INSTALL.NEX
+FIXED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'), ('nxc', 'README.txt'))  # sdcard/'s, in INSTALL.NEX
 PATCH_TYPES = ('.nxc', '.nfo')
 LIST = 'RELEASE.TXT'
 KNOWN = 'KNOWN.TXT'
@@ -56,21 +56,27 @@ No game files are included, ever. You need your own copy of each game.
 
 2. On the Next, open the Browser, go into {name} and choose INSTALL.NEX.
    After the ident (any key skips it) it shows what is on the card and
-   what this folder offers, and four choices:
+   what this folder offers, and four choices (I shows who made what):
 
-   INSTALL  copies the loader (dot/NEXCLASH) and its hand-off
-            (nextzxos/NXCHAND.BAS), keeps a copy of nextzxos/browser.cfg
-            as browser.cfg.bak-pre-nxc, adds one line to browser.cfg, and
-            makes the nxc and tmp folders. Then it offers to copy the patch
-            folders to the card's nxc folder: press Y.
+   INSTALL  copies the loader (dot/NEXCLASH), its hand-off
+            (nextzxos/NXCHAND.BAS) and the launcher (dot/NXC), keeps a
+            copy of nextzxos/browser.cfg as browser.cfg.bak-pre-nxc, adds
+            one line to browser.cfg, puts NXC Games in the main menu after
+            Browser (nextzxos/enMenus.cfg, kept first as
+            enMenus.cfg.bak-pre-nxc), and makes the nxc and tmp folders.
+            Then it offers to copy the patch folders to the card's nxc
+            folder: press Y. A main menu that has ten items already is
+            left alone: the Browser still opens every .nxc.
    UPDATE   brings a card set up from an older release up to this one:
-            the loader and its hand-off replaced by this release's, new
-            patches added, changed ones replaced, and the ones this release
-            no longer has removed. It says "Loader: updated" (or "up to
-            date"), then how many games are new, updated and removed.
-   REMOVE   takes nxc off the card: the loader, the hand-off and the
-            browser.cfg line. It asks first whether to delete the patch
-            files too (N keeps them).
+            the loader, its hand-off and the launcher replaced by this
+            release's, new patches added, changed ones replaced, and the
+            ones this release no longer has removed. It says "Loader:
+            updated" and "Launcher: updated" (or "up to date"), then how
+            many games are new, updated and removed.
+   REMOVE   takes nxc off the card: the loader, the hand-off, the
+            launcher, the browser.cfg line and the main menu's item
+            (enMenus.cfg as it was before INSTALL). It asks first whether
+            to delete the patch files too (N keeps them).
    QUIT     restarts the Next.
 
    Each checks the card first, and if anything is wrong it changes
@@ -83,7 +89,10 @@ No game files are included, ever. You need your own copy of each game.
    folder. The .nfo beside each patch names the game file it needs and
    its MD5. Any name will do.
 
-4. Choose a .nxc in the Browser to play.
+4. Choose NXC Games in the main menu (or type .nxc): it lists the games
+   whose files are on the card, each with its loading screen; press 0
+   for all of them, with what a missing one needs. Choosing a .nxc in
+   the Browser works too.
 
 A new release
   Copy its folder to the card, open its INSTALL.NEX and choose UPDATE.
@@ -147,7 +156,7 @@ def expected(patch_list):
 # ---- the games index
 
 def games_index(release_nxc, patch_list):
-    """nxc/_games/GAMES.TXT, for the launcher (c:/dot/NXCGAMES), so that it need not open every patch to list them.
+    """nxc/_games/GAMES.TXT, for the launcher (c:/dot/NXC), so that it need not open every patch to list them.
     ASCII, CRLF lines: "NXC games 1" (the format's version), then one line for each patch, by title without regard to case, its fields
     separated by tabs: title, folder, patch file, publisher, version, screen (build_screen: nex, an offset, or empty),
     badges (E colour sets or colour toggles, B a set that needs more memory, L languages), trainers (how many), and

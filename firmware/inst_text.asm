@@ -19,7 +19,8 @@ t_failed:       db      "That step failed: ",0
 t_failed2:      db      " The steps above it are done, and browser.cfg is never left half written. Check that the"
                 db      " card is not full or locked, then open INSTALL.NEX again.",0
 t_error:        db      "NextZXOS error ",0
-t_done:         db      "Done. Choose a .nxc in the Browser to play it.",0
+t_done:         db      "Done. Choose NXC Games in the main menu, or a .nxc in the Browser, to play.",0
+t_done_browser: db      "Done. Choose a .nxc in the Browser to play it.",0
 t_update:       db      "A NextZXOS update can replace browser.cfg. If .nxc files stop opening after one, open"
                 db      " INSTALL.NEX again: it puts the line back.",0
 t_restart:      db      "Press any key to restart the Next.",0
@@ -46,6 +47,7 @@ t_reading:      db      "Checking files set up before records",0
 t_updating:     db      "Updating the patches",0
 t_deleting:     db      "Deleting the patch files",0
 t_loader:       db      "Loader: ",0
+t_launcher:     db      "Launcher: ",0
 t_new_games:    db      "New games: ",0
 t_updated_games: db     "Updated games: ",0
 t_removed_games: db     "Removed games: ",0
@@ -88,6 +90,8 @@ l_room:         db      "Room on the card",0
 l_folder:       db      "Folder ",0
 l_nexclash:     db      "dot/NEXCLASH",0
 l_hand:         db      "nextzxos/NXCHAND.BAS",0
+l_launcher      equ     k_loader3
+s_launcher      equ     k_loader3
 l_readme:       db      "nxc/README.txt",0
 l_backup:       db      "browser.cfg backup",0
 l_line:         db      "NXC line",0
@@ -184,6 +188,7 @@ c_nxc:          db      "c:/nxc",0
 c_tmp:          db      "c:/tmp",0
 c_nexclash:     db      "c:/dot/NEXCLASH",0
 c_hand:         db      "c:/nextzxos/NXCHAND.BAS",0
+c_launcher:     db      "c:/dot/NXC",0
 c_readme:       db      "c:/nxc/README.txt",0
 c_nxc_slash:    db      "c:/nxc/",0
 c_root:         db      "C:/",0
@@ -203,6 +208,7 @@ k_installed:    db      "NXC installed ",0
 k_known:        db      "NXC known",0
 k_loader1:      db      "dot/NEXCLASH",0
 k_loader2:      db      "nextzxos/NXCHAND.BAS",0
+k_loader3:      db      "dot/NXC",0
 k_readme:       db      "nxc/README.txt",0
 k_nxc_slash:    db      "nxc/",0
 k_dot_nxc:      db      ".nxc",0

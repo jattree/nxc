@@ -111,14 +111,14 @@ class Release(unittest.TestCase):
         paths = []
         for line in body:
             crc, size, path = line.decode().split(" ", 2)
-            data = make_release.release_file(str(release), path)     # (the first three: those INSTALL.NEX carries)
+            data = make_release.release_file(str(release), path)     # (the first four: those INSTALL.NEX carries)
             self.assertEqual((int(crc, 16), int(size)), (zlib.crc32(data), len(data)), path)
             self.assertRegex(crc, r"^[0-9a-f]{8}$")
             paths.append(path)
-        self.assertEqual(paths[:3], ["dot/NEXCLASH", "nextzxos/NXCHAND.BAS", "nxc/README.txt"])
-        patches = [tuple(p.split("/")[1:]) for p in paths[3:]]
+        self.assertEqual(paths[:4], ["dot/NEXCLASH", "nextzxos/NXCHAND.BAS", "dot/NXC", "nxc/README.txt"])
+        patches = [tuple(p.split("/")[1:]) for p in paths[4:]]
         self.assertEqual(patches, sorted(patches, key=lambda f: (f[0].lower(), f[1].lower())))
-        self.assertEqual(sorted(paths[3:]), sorted(k for k in files(release) if k.startswith("nxc/")))
+        self.assertEqual(sorted(paths[4:]), sorted(k for k in files(release) if k.startswith("nxc/")))
         again = self.out / "again"
         again.mkdir()
         other = Path(make_release.build(str(again), say=lambda s: None, make_zip=False, date="2026-11-29"))

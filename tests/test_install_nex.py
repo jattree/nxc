@@ -222,6 +222,7 @@ class Binary(unittest.TestCase):
         nex = NEX.read_bytes()
         carried = make_release.tail_files(nex)
         want = {"dot/NEXCLASH": SDCARD / "dot" / "NEXCLASH", "nextzxos/NXCHAND.BAS": SDCARD / "nextzxos" / "NXCHAND.BAS",
+                "dot/NXC": SDCARD / "dot" / "NXC",
                 "nxc/README.txt": SDCARD / "nxc" / "README.txt",
                 "fogjaw/IDENT.GMS": ROOT / "firmware" / "fogjaw" / "IDENT.GMS",
                 "fogjaw/IDENT.GIN": ROOT / "firmware" / "fogjaw" / "IDENT.GIN"}
@@ -411,6 +412,7 @@ class AgainstSetupCard(unittest.TestCase):
         root = self.card("a", menus=CUSTOM)
         machine = self.install(root)
         self.assertEqual(machine.result("Main menu"), "added")
+        self.assertIn("Done. Choose NXC Games in the main menu, or a .nxc in the Browser, to play.", flat(machine))
         lines = ih.Card(root).find("nextzxos/enMenus.cfg").read_bytes().split(b"\r\n")
         self.assertEqual(lines[:6], [b"=0", b"My Next", b"G_ames:bLOAD \"c:/games/menu.bas\"", b"B_rowser:i10", ITEM,
                                      b"N_extBASIC:i0"])
@@ -425,6 +427,7 @@ class AgainstSetupCard(unittest.TestCase):
         machine = self.install(root)
         self.assertEqual(machine.result("Main menu"), "not added")
         self.assertIn("The NextZXOS main menu has 10 items, the most it takes, so NXC Games is not in it.", flat(machine))
+        self.assertIn("Done. Choose a .nxc in the Browser to play it.", flat(machine))
         self.assertEqual(ih.Card(root).find("nextzxos/enMenus.cfg").read_bytes(), menus)
         self.assertIsNone(ih.Card(root).find("nextzxos/enMenus.cfg.bak-pre-nxc"))
 
@@ -672,9 +675,10 @@ class AgainstSetupCard(unittest.TestCase):
 
     def test_opened_from_the_top_of_the_card(self):
         root = self.card("a", release=False)
-        for folder, name in (("dot", "NEXCLASH"), ("nextzxos", "NXCHAND.BAS")):
+        for folder, name in (("dot", "NEXCLASH"), ("nextzxos", "NXCHAND.BAS"), ("dot", "NXC")):
             shutil.copyfile(SDCARD / folder / name, ih.Card(root).find(folder) / name)
-        lines = [make_release.list_line(p, (SDCARD / p).read_bytes()) for p in ("dot/NEXCLASH", "nextzxos/NXCHAND.BAS")]
+        lines = [make_release.list_line(p, (SDCARD / p).read_bytes())
+                 for p in ("dot/NEXCLASH", "nextzxos/NXCHAND.BAS", "dot/NXC")]
         (root / "RELEASE.TXT").write_bytes(b"NXC release 2026-11-29 0000000\r\n" + b"".join(lines))
         machine = self.install(root, cwd="C:/")
         self.assertEqual(machine.result("dot/NEXCLASH"), "up to date")
