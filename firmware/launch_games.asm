@@ -755,7 +755,8 @@ scan_game:
         db      F_OPENDIR
         jp      c,note_needs
         ld      (dh),a
-.entry: ld      a,(dh)
+.entry: call    io_safe
+        ld      a,(dh)
         ld      hl,DIRBUF
         push    hl
         pop     ix

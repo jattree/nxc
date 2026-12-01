@@ -297,8 +297,11 @@ network part when the check is used: 19 or 20 pages, 160K, on a 1MB Next's 72. A
 NextREG it changed (speed, Layer 2's bank, mode, clip window and whole first palette, the layers, transparency,
 fallback, interrupt control, MMU3 to MMU7), IM 1 and I, banks 2 and 0 from their copies, the drive and folder, gives
 every page back, and sets `%G` with `IDE_INTEGER_VAR`. `M_P3DOS` is never called on a stack in the 8K, and every
-address given to esxDOS from code outside the 8K is in HL and IX both (a dot command's calls take HL). Part 1 uses
-0x8000-0xA068 for code, 0xA600-0xBE00 for data and buffers, 0xC000-0xF2D5 for the screen's code, the art and the
+address given to esxDOS from code outside the 8K is in HL and IX both (a dot command's calls take HL). No call to
+NextZXOS is made with a page of Layer 2 at 0x6000 (`io_safe` maps the picture's page there first): NextZXOS may use
+a little of what is at 0x6000 while a call runs, building names in it and putting it back after, and a shown page
+would show it (a column of the Fogjaw ident, for a few frames, until 2026-12-01). Part 1 uses
+0x8000-0xA09A for code, 0xA600-0xBE00 for data and buffers, 0xC000-0xF2D5 for the screen's code, the art and the
 texts (none of INSTALL.NEX's art but the font, title and logo: 2.4K less than including `install_art.asm` whole); the stub's 8K holds the index, the view, a line of the list, the reveal's stripes and the clip's state to 0x3E6C.
 The clips take one more page, the media page, the first time one plays.
 

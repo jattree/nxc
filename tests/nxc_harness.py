@@ -487,6 +487,9 @@ class Launcher:
             if len(name) > NAME_MAX:
                 return 7
         self.calls.append((f"{function:#x}", name or ""))
+        first = self.nextregs.get(0x12, 9) * 2                  # NextZXOS may use a little of what is at 0x6000 for
+        if self.nextregs.get(0x69, 0) & 0x80 and first <= self.mmu[3] < first + 10:
+            self.problems.append(f"call {function:#x} with Layer 2's page {self.mmu[3]} shown at 0x6000")  # a while
         if function == 0x94:
             return "p3ok" if self.p3dos() else "p3fail"     # +3DOS: carry for success
         if function == 0x88:

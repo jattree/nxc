@@ -1006,6 +1006,27 @@ class TestShow(Base):
         self.assertEqual(read(m.shots[3], 304 - 80, 38, 10), "of 2 ready")      # the list there at once
         self.assertEqual(m.var("cursor", at=3), 0)                          # and the key not taken by it
 
+    def test_the_ident_touches_nothing_else(self) -> None:
+        """Through the whole ident, cold and cached, Layer 2 outside it (the logo, GAMES and the ring; and on a cold
+        open the scan's lines under it) stays black: no call to NextZXOS is made with a page of Layer 2 at 0x6000,
+        where NextZXOS may write for a while (the harness counts that as a problem: clean())."""
+        lines = [games_line("Alpha", "Alpha", "a.z80*10"), games_line("Bravo", "Bravo", "b.z80*10")]
+        root = self.card(lines, {"nxc/Alpha/a.z80": bytes(10), "nxc/Bravo/b.z80": bytes(10)})
+        x0, y0 = L.IDENT_ART[0] - L.IDENT_RING, L.IDENT_ART[1] - L.IDENT_RING
+        x1, y1 = x0 + L.IDENT_ART[2] + 2 * L.IDENT_RING, y0 + L.IDENT_ART[3] + 2 * L.IDENT_RING
+        for run in ("cold", "cached"):
+            m = self.run_it(root, [("wait", 1)] * 110 + [("key", "space")], gap=0, opts=1)
+            looked = 0
+            for i in range(110):
+                if not m.var("ident_on", 1, at=i):
+                    continue
+                looked += 1
+                rows = m.shots[i]
+                stray = {(x, y) for y in range(256) for x in range(320) if rows[y][x] != BLACK and
+                         not (x0 <= x < x1 and y0 <= y < y1) and not (run == "cold" and 150 <= y < 182)}
+                self.assertEqual(stray, set(), (run, i))
+            self.assertGreater(looked, 80, run)
+
     def test_inside_a_tvs_safe_area(self) -> None:
         """Nothing below row 240, and nothing right of column 310 but the picture's frame."""
         title = "Wonderfully Long Title For Wrapping (128K)"
@@ -1074,9 +1095,11 @@ class TestClips(Base):
         return None
 
     def waiting(self, m, at):
-        """A record read and waiting for its frame's time: the panel then shows a whole frame."""
+        """A record read and waiting for its frame's time, which has not come: the panel then shows a whole frame."""
+        period = m.mems[at][self.symbols["SHOW_E"] + 10]
         return (m.var("pic_state", 1, at=at) == self.PS_SHOW and m.var("show_have", 1, at=at) and
-                not m.var("show_cont", 1, at=at) and not m.var("wipe_on", 1, at=at))
+                not m.var("show_cont", 1, at=at) and not m.var("wipe_on", 1, at=at) and
+                m.var("frames", at=at) - m.var("show_t", at=at) < period)
 
     def reel_order(self, m, k, shots, start=0):
         """Entry k's frames as the shots waiting for a frame show them, from the first: each the one after the last."""

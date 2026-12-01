@@ -68,6 +68,7 @@ folders_key:
         jr      c,.end
         ld      (dh),a
 .entry: call    ident_tick
+        call    io_safe
         ld      a,(dh)
         ld      hl,DIRBUF
         push    hl
@@ -314,6 +315,7 @@ write_cache:
         ld      hl,IOBUF
         push    hl
         pop     ix
+        call    io_safe
         rst     $08
         db      F_WRITE
         push    af
