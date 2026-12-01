@@ -357,6 +357,13 @@ class Check(unittest.TestCase):
         line, m, stand = self.bg(None, date=(2025, 12, 5))       # a clock out of range: none
         self.assertIn("get /nxc/u1", stand.calls)
 
+    def test_behind_the_list_a_release_that_needs_install_nex(self) -> None:
+        import test_nxc_launcher as TL
+        line, m, stand = self.bg(None, site=self.site(needs=2))
+        self.assertEqual(line, "A new release needs INSTALL.NEX: see github.com/jattree/nxc")
+        self.assertEqual(TL.read(m.shots[-1], 8, TL.KEYS1_Y, 38), "A new release needs INSTALL.NEX: see")
+        self.assertEqual(TL.read(m.shots[-1], 8, TL.KEYS2_Y, 38), "github.com/jattree/nxc")
+
     def test_behind_the_list_says_nothing_on_failure(self) -> None:
         import test_nxc_launcher as TL
         line, m, stand = self.bg(None, site=self.site(seed=bytes(32)))
