@@ -353,13 +353,15 @@ class Jobs(unittest.TestCase):
         self.assertEqual(sorted(os.listdir(root / "nxc")), ["My Games", "Old Game (1984)(X)"])     # (emptied by hand)
 
     def test_the_launchers_clips(self):
-        """c:/nxc/_games/SHOW.IDX and SHOWnn.PAK, the launcher's gameplay clips, are nxc's own as the loader is:
-        INSTALL copies them with or without the patches and records them; UPDATE copies only the changed ones and
-        deletes one the release no longer has, saying "Clips: updated" (and "up to date" the next time, writing
-        nothing); REMOVE deletes them whether the patches go or not. Each as setup_card.py does it."""
-        clips_a = {"_games/SHOW.IDX": b"index a", "_games/SHOW00.PAK": b"chunk 0", "_games/SHOW04.PAK": b"chunk d"}
-        clips_b = {"_games/SHOW.IDX": b"index b, longer", "_games/SHOW00.PAK": b"chunk 0",
-                   "_games/SHOW07.PAK": b"chunk g"}
+        """c:/nxc/_games/SHOW.IDX and SHOW/L/NAME.PAK, the launcher's gameplay clips (a file a game), are nxc's own as
+        the loader is: INSTALL copies them with or without the patches, making their folders, and records them;
+        UPDATE copies only the changed ones and deletes one the release no longer has and its folder, left empty,
+        saying "Clips: updated" (and "up to date" the next time, writing nothing); REMOVE deletes them and their
+        folders whether the patches go or not, but a folder holding a file of the player's. Each as setup_card.py."""
+        clips_a = {"_games/SHOW.IDX": b"index a", "_games/SHOW/0/1234ABCD.PAK": b"game 3",
+                   "_games/SHOW/A/0000000A.PAK": b"game a", "_games/SHOW/D/0000000D.PAK": b"game d"}
+        clips_b = {"_games/SHOW.IDX": b"index b, longer", "_games/SHOW/0/1234ABCD.PAK": b"game 3",
+                   "_games/SHOW/A/0000000A.PAK": b"game a, changed", "_games/SHOW/G/0000000G.PAK": b"game g"}
         for answer in ("y", "n"):
             with self.subTest(answer=answer):
                 root = self.stock("i" + answer)
@@ -375,22 +377,25 @@ class Jobs(unittest.TestCase):
         put_release(root, {**PATCHES_B, **clips_b}, known=known_lines(PATCHES_A))
         machine, _ = self.update_both(root)
         self.assertIn("Clips: updated", flat(machine))
-        self.assertIsNone(ih.Card(root).find("nxc/_games/SHOW04.PAK"))
-        self.assertEqual(ih.Card(root).find("nxc/_games/SHOW07.PAK").read_bytes(), b"chunk g")
-        copied = [c for c in wrote(machine) if c[0] == "0x9a+w" and c[1].upper().startswith("SHOW")]
-        self.assertEqual(sorted(c[1].upper() for c in copied), ["SHOW.IDX", "SHOW07.PAK"])   # not SHOW00, the same
+        self.assertIsNone(ih.Card(root).find("nxc/_games/SHOW/D"))
+        self.assertEqual(ih.Card(root).find("nxc/_games/SHOW/G/0000000G.PAK").read_bytes(), b"game g")
+        copied = [c for c in wrote(machine) if c[0] == "0x9a+w" and c[1].upper().endswith((".PAK", ".IDX"))]
+        self.assertEqual(sorted(c[1].upper() for c in copied), ["0000000A.PAK", "0000000G.PAK", "SHOW.IDX"])
         again = self.run_nex(root, ["2", "enter"])
         self.assertEqual(wrote(again), [])
         self.assertIn("Clips: up to date", flat(again))
         self.assertIn("Left alone, not nxc's: 0", flat(again))
+        mine = ih.Card(root).find("nxc/_games/SHOW/A") / "MINE.TXT"
+        mine.write_bytes(b"the player's")
         machine = self.remove_both(root, False)
         self.assertEqual(machine.result("Clips"), "deleted")
-        self.assertEqual([p.name for p in ih.Card(root).find("nxc/_games").iterdir()], ["GAMES.TXT"]
-                         if (ih.Card(root).find("nxc/_games") / "GAMES.TXT").exists() else [])
+        self.assertEqual([p.name for p in ih.Card(root).find("nxc/_games/SHOW").iterdir()], ["A"])
+        self.assertEqual([p.name for p in ih.Card(root).find("nxc/_games/SHOW/A").iterdir()], ["MINE.TXT"])
         self.assertNotIn(b"SHOW", self.record(root))
         root = self.base / "in"
         self.remove_both(root, True)
         self.assertIsNone(ih.Card(root).find("nxc/_games/SHOW.IDX"))
+        self.assertIsNone(ih.Card(root).find("nxc/_games/SHOW"))
 
     def test_a_file_of_the_players_where_a_new_patch_goes_is_left_alone(self):
         root = self.installed_a("a")

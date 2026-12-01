@@ -201,7 +201,7 @@ s_nxc_slash:    db      "nxc/",0
 c_record:       db      "c:/nxc/INSTALLED.TXT",0
 c_news:         db      "c:/nxc/NEWS.TXT",0
 c_launch:       db      "c:/nxc/LAUNCH.DAT",0
-c_games_dir:    db      "c:/nxc/_games",0
+c_show_dir:     db      "c:/nxc/_games/SHOW",0
 l_clips:        db      "Clips",0
 t_clips:        db      "Clips: ",0
 c_drive:        db      "c:/",0

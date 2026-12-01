@@ -32,7 +32,7 @@ this release or an earlier one published (RELEASE.TXT, KNOWN.TXT).
 --dry-run says what it would do and changes nothing. Names on the card are matched without regard to case, as FAT
 does. The same steps by hand are in README.md, "One-time card setup".
 """
-import argparse, os, shutil, sys, tempfile, zlib
+import argparse, os, shutil, string, sys, tempfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SDCARD = os.path.join(os.path.dirname(HERE), 'sdcard')
@@ -46,7 +46,7 @@ NXC_LINE = (b'NXC:clear 65367:load "\x7fsnapload.bas":f$="c:/tmp/nexclash.z80":a
 BACKUP_SUFFIX = '.bak-pre-nxc'
 COPIED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'))
 LOADER = ('dot/NEXCLASH', 'nextzxos/NXCHAND.BAS', 'dot/NXC')     # the loader, its hand-off and the launcher
-CLIPS = 'nxc/_games/show'                   # the launcher's gameplay clips: SHOW.IDX and SHOWnn.PAK in c:/nxc/_games,
+CLIPS = 'nxc/_games/show'                   # the launcher's gameplay clips: SHOW.IDX and SHOW/L/NAME.PAK in c:/nxc/_games,
                                             # nxc's own as the loader is, put on by INSTALL and UPDATE, off by REMOVE
 
 
@@ -427,13 +427,29 @@ class Job:
         return n
 
     def drop_clips(self, record, keep=()):
-        """The clip files the record or the release names, but those in keep (paths in lower case), deleted."""
+        """The clip files the record or the release names, but those in keep (paths in lower case), deleted; then the
+        folders c:/nxc/_games/SHOW/0 and A to Z, and SHOW, each deleted if it is left empty."""
         paths = {p.lower(): p for p, _, _ in self.release.clips()}
         paths.update({k: e[0] for k, e in (record or {}).items() if is_clip(e[0])})
+        gone = set()
         for key, p in paths.items():
             host = find(self.root, *p.split('/'))
             if key not in keep and host is not None and os.path.isfile(host):
                 self.do('delete %s' % host, lambda h=host: os.remove(h))
+                gone.add(host)
+        show = find(self.root, 'nxc', '_games', 'SHOW')
+        if show is None or not os.path.isdir(show):
+            return
+        left = []
+        for n in sorted(os.listdir(show)):
+            h = os.path.join(show, n)
+            if len(n) == 1 and (n == '0' or n.upper() in string.ascii_uppercase) and os.path.isdir(h) and \
+                    not [x for x in os.listdir(h) if os.path.join(h, x) not in gone]:
+                self.do('delete the empty folder %s' % h, lambda h=h: os.rmdir(h))
+            else:
+                left.append(n)
+        if not left:
+            self.do('delete the empty folder %s' % show, lambda: os.rmdir(show))
 
     def put_line(self, cfg_path, cfg, new):
         backup = cfg_path + BACKUP_SUFFIX

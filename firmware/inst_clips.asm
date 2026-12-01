@@ -2,10 +2,11 @@
 ; Copyright (C) 2026 NextTang contributors
 ;
 ; INSTALL.NEX and the launcher's gameplay clips, by tools/setup_card.py's copy_clips and drop_clips: c:/nxc/_games's
-; SHOW.IDX and SHOWnn.PAK, which RELEASE.TXT lists. They are nxc's own as the loader is (their R entries and their
-; record lines flagged so): INSTALL and UPDATE copy each one the card has not the same, UPDATE deletes those the
-; release no longer has, REMOVE deletes them all whether the patches go or not, and the scans pass over them. Part of
-; install.asm.
+; SHOW.IDX and SHOW/L/NAME.PAK (a file a game, L its folder's first letter or 0), which RELEASE.TXT lists. They are
+; nxc's own as the loader is (their R entries and their record lines flagged so): INSTALL and UPDATE copy each one the
+; card has not the same, making its folders; UPDATE deletes those the release no longer has, REMOVE deletes them all
+; whether the patches go or not, each then deleting the folders SHOW/0 and SHOW/A to Z, and SHOW, that are left empty;
+; and the scans pass over them. Part of install.asm.
 
 ; Z if the path at HL is a clip file's, nxc/_games/show..., without regard to case. Keeps nothing.
 is_clip:
@@ -25,7 +26,7 @@ clip_paths:
         jr      is_clip
 
 ; "Clips": the release's clip files, each copied unless the card's is already the same, whoever put it there;
-; c:/nxc/_games made first if it is not there. clips_copied: how many were written. Nothing if the release has none.
+; its folders made if they are not there. clips_copied: how many were written. Nothing if the release has none.
 copy_clips:
         ld      hl,0
         ld      (clips_copied),hl
@@ -34,16 +35,6 @@ copy_clips:
         ret     z
         ld      hl,l_clips
         call    step
-        ld      hl,c_games_dir              ; c:/nxc/_games, if it is not there
-        call    set_pa
-        call    dir_exists_pa
-        jr      nc,.there
-        call    pa_at
-        ld      a,'*'
-        rst     8
-        db      F_MKDIR
-        jp      c,failed
-.there:
         ld      de,0
 .entry:
         ld      hl,(r_count)
@@ -64,6 +55,8 @@ copy_clips:
         call    copy_text
         ld      hl,PC
         call    src_pa
+        call    clip_folders
+        jr      c,.fail
         call    install_file
         jr      c,.fail
         or      a
@@ -126,13 +119,13 @@ drop_clips:
 .release:
         ld      a,(dc_all)
         or      a
-        ret     z
+        jr      z,drop_clip_folders
         ld      de,0
 .rel:
         ld      hl,(r_count)
         or      a
         sbc     hl,de
-        ret     z
+        jr      z,drop_clip_folders
         push    de
         ld      hl,rtab
         call    ent_load
@@ -161,6 +154,92 @@ drop_clips:
         ld      hl,clips_gone
         call    inc16
         or      a
+        ret
+
+; The clips' folders c:/nxc/_games/SHOW/0 and A to Z, then SHOW, each deleted if it is empty: none of them if there is
+; no SHOW. NC.
+drop_clip_folders:
+        ld      hl,c_show_dir
+        call    set_pb
+        call    pb_at
+        ld      a,'*'
+        ld      b,0
+        rst     8
+        db      F_OPENDIR
+        ccf
+        ret     nc                          ; (no SHOW)
+        rst     8
+        db      F_CLOSE
+        ld      a,'0'
+.letter:
+        push    af
+        ld      hl,c_show_dir
+        call    set_pb                      ; (DE on its 0)
+        ld      a,'/'
+        ld      (de),a
+        inc     de
+        pop     af
+        push    af
+        ld      (de),a
+        inc     de
+        xor     a
+        ld      (de),a
+        call    pb_rmdir
+        pop     af
+        cp      '0'
+        jr      nz,.next
+        ld      a,'A' - 1
+.next:  inc     a
+        cp      'Z' + 1
+        jr      nz,.letter
+        ld      hl,c_show_dir
+        call    set_pb
+pb_rmdir:                                   ; the folder named at PB deleted if it is there and empty; NC
+        call    pb_at
+        ld      a,'*'
+        rst     8
+        db      F_RMDIR
+        call    cwd_forget
+        or      a
+        ret
+
+; The folders of the path at PB, after its "c:/", each made if it is not there. Carry and A if one cannot be.
+clip_folders:
+        ld      hl,PB + 3
+.scan:  ld      a,(hl)
+        or      a
+        ret     z
+        inc     hl
+        cp      '/'
+        jr      nz,.scan
+        dec     hl
+        ld      (hl),0
+        push    hl
+        call    pb_folder
+        pop     hl
+        ld      (hl),'/'
+        ret     c
+        inc     hl
+        jr      .scan
+
+pb_folder:                                  ; the folder named at PB made if it is not there
+        call    pb_at
+        ld      a,'*'
+        ld      b,0
+        rst     8
+        db      F_OPENDIR
+        jr      c,.make
+        rst     8
+        db      F_CLOSE
+        or      a
+        ret
+.make:  call    pb_at
+        ld      a,'*'
+        rst     8
+        db      F_MKDIR
+        push    af
+        call    cwd_forget
+        pop     af
         ret
 
 ; "Clips" in REMOVE: every clip file the record or the release names deleted, whether the patches go or not.

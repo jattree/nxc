@@ -19,7 +19,7 @@ ID_RE = re.compile(rb'^(\d{4}-\d\d-\d\d)-([0-9a-f]{7})$')
 FILES_RE = re.compile(rb'^\d+ files$')
 BYTES_RE = re.compile(rb'^\d+ bytes$')
 ENTRY_RE = re.compile(rb'^([0-9a-f]{8}) (\d+) (.+)$')
-ENTRIES_MAX = 400                   # the most the Next's table holds (firmware/net.asm)
+ENTRIES_MAX = 656                   # the most the Next's table holds (firmware/net.asm)
 NO_ANSWER = 'No answer from %s' % HOST
 
 

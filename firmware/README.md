@@ -377,9 +377,11 @@ AT+CIPMUX=0, then for each file AT+CIPSTART to updates.fogjaw.com, AT+CIPSEND an
 AT+CIPCLOSE. It asks for `nxc/latest`; if its id is not the record's, it reads that release's own `RELEASE.TXT` as it
 comes (32K today; GitHub Pages sends a Content-Length, not chunks), and counts against the record what an UPDATE
 would bring: new files, updated ones (another CRC-32 or size) and removed ones, paths without regard to case. It is
-`RELEASE.TXT` and not `INDEX.TXT`, as `RELEASE.TXT` has the record's form, CRC and size, so the compare is exact;
-`INDEX.TXT` has SHA-256 sums. It writes no file. BREAK stops it at any wait; each failure is one line. It is part 2,
-read into a page of its own the first time; its table of the record's files holds 400.
+`RELEASE.TXT` and not `INDEX.TXT`, as `RELEASE.TXT` has the record's form, CRC and size; `INDEX.TXT` has SHA-256
+sums. It writes no file. BREAK stops it at any wait; each failure is one line. It is part 2, read into a page of its
+own the first time; its table of the record's files holds 656, 8 bytes each (the path's hash, and the CRC with the
+size folded in by XOR, so a change to either shows): the release's patches, their notes, the launcher's clips (a file
+a game) and the rest come to about 440 for the whole catalogue.
 
 **Tested.** On the Z80 harness (`../tests/nxc_harness.py`: the card a host folder, NextZXOS's calls answered as it
 answers them, a fake Wi-Fi chip), `../tests/test_nxc_launcher.py` and `../tests/test_nxc_check.py` against
