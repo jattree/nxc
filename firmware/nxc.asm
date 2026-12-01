@@ -795,4 +795,8 @@ stub_stack      equ     $4000
         ent
         UPD_STANDIN "NXP1"                  ; part 7, PLAN, run at 0x6000
         UPD_STANDIN "NXP2"                  ; part 8, PLAN2, run at 0x6000
-        UPD_STANDIN "NXA1"                  ; part 9, APPLY, run at 0x6000
+        disp    $6000                       ; part 9, APPLY (its labels its own)
+        MODULE  apply
+        include "upd_apply.asm"
+        ENDMODULE
+        ent
