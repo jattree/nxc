@@ -407,7 +407,8 @@ def build(cfg, ref, work, colours):
     if cfg.get('toolkit'):
         return toolkit_build(cfg, work, colours)
     out = os.path.join(work, '%s_%s.nex' % (cfg['name'], 'enhanced' if colours else 'default'))
-    args = [sys.executable, os.path.join(HERE, 'nxc.py'), os.path.join(ROOT, 'patches', cfg['folder'], cfg['patch']),
+    patch = os.path.join(cfg.get('patch_dir') or os.path.join(ROOT, 'patches'), cfg['folder'], cfg['patch'])
+    args = [sys.executable, os.path.join(HERE, 'nxc.py'), patch,
             os.path.join(ref, cfg['game'])] + ['--also=' + os.path.join(ref, t) for t in cfg.get('also', [])]
     args += ['--bare', '-o', out] + (cfg.get('enhanced', []) if colours else [])
     r = subprocess.run(args, capture_output=True, text=True)
@@ -765,7 +766,8 @@ def loading_picture(nex, cfg, ref, work):
         d = f.read()
     screen = nxc.nex_screen(d) if d[10] & 2 else None
     if screen is None and cfg.get('game'):
-        with open(os.path.join(ROOT, 'patches', cfg['folder'], cfg['patch']), 'rb') as f:
+        with open(os.path.join(cfg.get('patch_dir') or os.path.join(ROOT, 'patches'), cfg['folder'], cfg['patch']),
+                  'rb') as f:
             off = nxc.text_fields(f.read(), b'INF1').get('build_screen', '')
         if off.isdigit():
             with open(os.path.join(ref, cfg['game']), 'rb') as f:
@@ -1487,7 +1489,7 @@ def find_start(os_bin, nex, scratch, frames=500):
         o.close()
 
 
-def script_reel(cfg, a, script, scratch, length, need):
+def script_reel(cfg, a, script, scratch, length, need, start=None, seen=None):
     """Our build from its own start, the start script, then the walk: the stretch of the walk with the busiest play
     that the play proof accepts; a second, identical run captures it frame by frame with its master. -> result."""
     nex = build(dict(cfg, toolkit=None), a.reference, scratch, need == 'enhanced')
@@ -1505,12 +1507,15 @@ def script_reel(cfg, a, script, scratch, length, need):
             walk(o, span, sprites=spr, pics=pics)
         finally:
             o.close()
-    pics, spr = {}, {}
-    run(pics, spr)
-    wins = drift_windows(pics, length, before_play=0, sprites=spr, dirs=walk_dirs(0, span))
-    if not wins:
-        raise RuntimeError('the walk after the start keys shows no 5 seconds of proven play')
-    s0 = wins[0]
+    if start:                                   # a stretch given by hand (show_picks.json reel.start)
+        s0 = start
+    else:
+        pics, spr = {}, {}
+        run(pics, spr)
+        wins = drift_windows(pics, length, before_play=0, sprites=spr, dirs=walk_dirs(0, span))
+        if not wins:
+            raise RuntimeError('the walk after the start keys shows no 5 seconds of proven play')
+        s0 = wins[0]
     full, spr2 = {}, {}
     base = os.path.join(scratch, 'master-script')
     o = OverSpec(a.overspec, scratch)
@@ -1546,6 +1551,8 @@ def script_reel(cfg, a, script, scratch, length, need):
     pics2 = [full[k] for k in frames]
     ok, why = lively(pics2)
     proof = in_play(spr2, s0, length, walk_dirs(0, s0 + length))
+    if seen:                                    # a stretch someone has looked at and passed as play (show_picks.json)
+        proof = (True, dict(proof[1], why=None, seen_as_play=seen))
     if not ok or not proof[0]:
         raise RuntimeError('the walk\'s stretch from frame %d: %s' % (s0, why if not ok else proof[1].get('why')))
     return pics2, frames, proof[1], base + '.mkv'
@@ -1566,7 +1573,9 @@ def run_reel(cfg, pick, a, route):
         if route == 'script':                       # no recording: the start keys found, then the walk
             length = int(pick.get('seconds', SECONDS) * 50)
             say('%s: script route, %s build, keys %s' % (name, need, pick['keys']))
-            pics, frames, proof, master = script_reel(cfg, a, [tuple(x) for x in pick['keys']], scratch, length, need)
+            pics, frames, proof, master = script_reel(cfg, a, [tuple(x) for x in pick['keys']], scratch, length, need,
+                                                      (pick.get('reel') or {}).get('start'),
+                                                      (pick.get('reel') or {}).get('seen_as_play'))
             info = write_reel(cfg, a, name, pics, frames, need, 'OverSpec, our build from its start, the start keys %s, '
                               'then a scripted walk, frames %d-%d' % (pick['keys'], frames[0], frames[-1]))
             keep_master(master, a, name)

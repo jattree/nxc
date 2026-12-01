@@ -71,8 +71,8 @@ def md5_file(path, cache):
 # patches' menus give them. Not cheats, speed, sound, keys or language, and not those that turn a look back to the
 # original's ("Original colours", "Backdrop off").
 VISUAL_SETS = ('enhanced', 'colour', 'backgrounds', 'painted')
-VISUAL_TOGGLES = ('enhanced colours', 'painted scenery', 'backdrops', 'backdrop', 'jungle floor', 'black outline',
-                  'smooth scrolling', 'smooth scroll', 'centred view', 'mcqueen player')
+VISUAL_TOGGLES = ('enhanced colours', 'painted scenery', 'backdrops', 'backdrop', 'jungle floor', 'smooth scrolling',
+                  'smooth scroll', 'centred view', 'mcqueen player')     # Black outline stays off: the owner's look
 
 
 def enhanced_args(patch):
@@ -99,6 +99,33 @@ def enhanced_args(patch):
 def options_of(args):
     """The names of the options an argument list switches on."""
     return [args[i + 1] for i, x in enumerate(args) if x in ('--colours', '--toggle')]
+
+
+PUBLISHED = None     # --published: a folder of patches as published (jattree/nxc main), for versions ours lack
+
+
+def patch_list():
+    """(folder, file, the patches folder it is in) of each patch: this branch's, but where --published holds another
+    version of one (its INF1 version), or one this branch lacks, the published file."""
+    mine = os.path.join(ROOT, 'patches')
+    out = [(f, n, mine) for f, n in make_release.published(mine)]
+    if not PUBLISHED:
+        return out
+    def version(d, f, n):
+        with open(os.path.join(d, f, n), 'rb') as h:
+            return nxc.text_fields(h.read(), b'INF1').get('version')
+    have = {(f, n): i for i, (f, n, _) in enumerate(out)}
+    for f, n in make_release.published(PUBLISHED):
+        if (f, n) not in have:
+            out.append((f, n, PUBLISHED))
+        elif version(PUBLISHED, f, n) != version(mine, f, n):
+            out[have[(f, n)]] = (f, n, PUBLISHED)
+    return out
+
+
+def patch_file(x):
+    """The patch file of a game (or a capture's cfg)."""
+    return os.path.join(x.get('patch_dir') or os.path.join(ROOT, 'patches'), x['folder'], x['patch'])
 
 
 def discover(reference, records, work, dumps=None):
@@ -130,10 +157,10 @@ def discover(reference, records, work, dumps=None):
         os.path.join(ROOT, 'patches'), make_release.published(os.path.join(ROOT, 'patches'))).decode().split('\r\n')[1:]
         if line)}
     games = []
-    for folder, name in make_release.published(os.path.join(ROOT, 'patches')):
-        with open(os.path.join(ROOT, 'patches', folder, name), 'rb') as f:
+    for folder, name, pdir in patch_list():
+        with open(os.path.join(pdir, folder, name), 'rb') as f:
             patch = f.read()
-        with open(os.path.join(ROOT, 'patches', folder, name[:-4] + '.nfo'), errors='replace') as f:
+        with open(os.path.join(pdir, folder, name[:-4] + '.nfo'), errors='replace') as f:
             md5s = re.findall(r'MD5\s+([0-9a-f]{32})', f.read())
         kinds = sorted({n.rsplit('.', 1)[-1].lower() for t in nxc.targets(patch) for n, _, _ in t['files']})
         target, also = None, []
@@ -167,7 +194,8 @@ def discover(reference, records, work, dumps=None):
              'toolkit': toolkit,
              'enhanced': pick.get('enhanced', enhanced_args(patch)),
              'painted_default': any('one colour' in n.lower() for n in nxc.colour_sets(patch)),
-             'pick': pick, 'patch_md5': hashlib.md5(patch).hexdigest()}
+             'pick': pick, 'patch_md5': hashlib.md5(patch).hexdigest(),
+             'patch_dir': None if pdir == os.path.join(ROOT, 'patches') else pdir}
         if pick.get('rzx'):
             g['rzxs'] = [os.path.join(reference, pick['rzx'])]
         games.append(g)
@@ -365,7 +393,8 @@ def run(g, a):
                 import tempfile
                 scratch = tempfile.mkdtemp(prefix='same-', dir=a.work)
                 try:
-                    same = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'],
+                    same = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'],
+                            'patch_dir': g.get('patch_dir'), 'game': g['game'],
                             'also': g['also'], 'enhanced': g['enhanced'], 'toolkit': g['toolkit']}
                     own = C.same_build(same, SimpleNamespace(reference='/'), scratch)
                     if own and need == 'enhanced' and g['toolkit'].get('enhanced') and g['enhanced'] and \
@@ -396,7 +425,8 @@ def run(g, a):
                 routes.insert(0, ('script', (None, 0, 'start keys')))
             result = None
             for route, (rzx, frames, how) in routes:
-                cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'], 'rzx': rzx,
+                cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'patch_dir': g.get('patch_dir'),
+                       'game': g['game'], 'rzx': rzx,
                        'also': g['also'], 'tape': g['tape'], 'need': need, 'enhanced': g['enhanced'] if need == 'enhanced' else [],
                        'toolkit': g['toolkit']}
                 pick = dict(g['pick'])
@@ -423,7 +453,8 @@ def run(g, a):
                     rzx = auto_recording(g, a, start)
                     out['recorded'] = True
                     for route in list(dict.fromkeys(r for r, _ in routes)) or ['patch']:
-                        cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'],
+                        cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'patch_dir': g.get('patch_dir'),
+                       'game': g['game'],
                                'rzx': rzx, 'also': g['also'], 'tape': g['tape'], 'need': need, 'toolkit': g['toolkit'],
                                'enhanced': g['enhanced'] if need == 'enhanced' else []}
                         try:
@@ -627,7 +658,8 @@ def loading_screen(g, st, a):
     if g['game']:
         scratch = tempfile.mkdtemp(prefix='scr-', dir=a.work)
         try:
-            cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'],
+            cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'patch_dir': g.get('patch_dir'),
+                       'game': g['game'],
                    'also': g['also'], 'toolkit': None}
             with open(C.build(cfg, '/', scratch, False), 'rb') as f:
                 d = f.read()
@@ -638,7 +670,7 @@ def loading_screen(g, st, a):
         finally:
             shutil.rmtree(scratch, ignore_errors=True)
         if not g['tape']:
-            with open(os.path.join(ROOT, 'patches', g['folder'], g['patch']), 'rb') as f:
+            with open(patch_file(g), 'rb') as f:
                 off = nxc.text_fields(f.read(), b'INF1').get('build_screen', '')
             if off.isdigit():
                 with open(g['game'], 'rb') as f:
@@ -671,7 +703,8 @@ def title_picture(g, a):
         return None
     scratch = tempfile.mkdtemp(prefix='title-', dir=a.work)
     try:
-        cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'], 'also': g['also'],
+        cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'patch_dir': g.get('patch_dir'),
+                       'game': g['game'], 'also': g['also'],
                'toolkit': None, 'enhanced': g['enhanced'] if need_of(g) == 'enhanced' else []}
         nex = C.build(cfg, '/', scratch, need_of(g) == 'enhanced')
         o = C.OverSpec(a.overspec, scratch)
@@ -806,7 +839,7 @@ def check_inputs(a, games):
 
 
 ROUTE_NAMES = {'snapshot': 'snapshot', 'patch': 'drift, published patch', 'record': 'drift, toolkit build',
-               'script': 'start keys and a walk, published patch'}
+               'script': 'start keys and a walk, published patch', 'played': 'played by the owner'}
 ROUTES = {'script': "our build (the published patch) from its own start, the start keys the finder found, then a "
                     "scripted walk (no recording)",
           'snapshot': "our build, built from the recording's own state at the clip's first frame",
@@ -845,7 +878,8 @@ def find_one(job):
     if not g['game']:
         return None, None, [{'why': 'no game file to apply the patch to'}]
     need = need_of(g)
-    cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'], 'also': g['also'],
+    cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'patch_dir': g.get('patch_dir'),
+                       'game': g['game'], 'also': g['also'],
            'enhanced': g['enhanced'] if need == 'enhanced' else [], 'toolkit': None}
     scratch = tempfile.mkdtemp(prefix='start-', dir=a.work)
     try:
@@ -899,15 +933,20 @@ def find_starts(a):
     return 0
 
 
-def deliver(a):
-    """Moves every staged video into the review folder at once, with its entry in videos.json, and empties staging."""
+def deliver(a, only=()):
+    """Moves the staged videos (all, or the files named) into the review folder at once, with their entries in
+    videos.json; what is not moved stays staged."""
     staging = staging_dir(a)
     listed = os.path.join(staging, 'videos.json')
     if not os.path.isfile(listed):
         say('nothing staged')
         return 0
     with open(listed) as f:
-        rows = json.load(f)['videos']
+        staged = json.load(f)['videos']
+    rows = [r for r in staged if not only or r['file'] in only]
+    if only and len(rows) != len(set(only)):
+        say('not staged: %s' % ', '.join(sorted(set(only) - {r['file'] for r in rows})))
+        return 1
     current = os.path.join(a.videos, 'videos.json')
     old = []
     if os.path.isfile(current):
@@ -921,7 +960,10 @@ def deliver(a):
         json.dump({'made': time.strftime('%Y-%m-%d %H:%M'), 'videos': sorted(merged, key=lambda r: r['title'].lower())},
                   f, indent=1)
     os.replace(current + '.part', current)
-    os.remove(listed)
+    left = [r for r in staged if r['file'] not in moved]
+    with open(listed + '.part', 'w') as f:
+        json.dump({'made': time.strftime('%Y-%m-%d %H:%M'), 'videos': left}, f, indent=1)
+    os.replace(listed + '.part', listed)
     say('delivered %d videos to %s' % (len(rows), a.videos))
     return 0
 
@@ -1038,14 +1080,14 @@ def main(argv=None):
     ap.add_argument('--work', default=os.path.expanduser('~/nxc-show-work'))
     ap.add_argument('--jobs', type=int, default=6)
     ap.add_argument('--only', nargs='*', help='these games (their name or patch folder) only')
+    ap.add_argument('--published', metavar='DIR',
+                    help='a patches folder as published (jattree/nxc main): a patch there in another version, or one '
+                         'this branch lacks, is taken from it')
     ap.add_argument('--find-start', nargs='*', metavar='NAME',
                     help='find start keys by trying (the held games and those with no recording, or these): what '
                          'works goes into show_picks.json as the game\'s keys, what does not is reported')
-    ap.add_argument('--deliver', action='store_true',
-                    help='move the staged videos into the review folder together, and stop')
-    ap.add_argument('--remake-passed', metavar='WHY',
-                    help='make the --only games again even where the owner has passed their video, saying why '
-                         '(videos.json shows it beside his earlier pass)')
+    ap.add_argument('--deliver', nargs='*', metavar='FILE',
+                    help='move the staged videos (all, or these files) into the review folder together, and stop')
     ap.add_argument('--force', action='store_true', help='capture again even where nothing changed')
     ap.add_argument('--retry-failed', action='store_true', help='try again the games that failed for another reason')
     ap.add_argument('--redo', nargs='*', default=[], metavar='REASON',
@@ -1064,8 +1106,10 @@ def main(argv=None):
     ap.add_argument('--overspec', default=os.environ.get('OVERSPEC', os.path.expanduser(
         '~/Dev_Projects/overspec/desktop/overspec')))
     a = ap.parse_args(argv)
-    if a.deliver:
-        return deliver(a)
+    global PUBLISHED
+    PUBLISHED = os.path.abspath(a.published) if a.published else None
+    if a.deliver is not None:
+        return deliver(a, a.deliver)
     if a.find_start is not None:
         return find_starts(a)
     a.work = os.path.abspath(a.work)
@@ -1099,14 +1143,15 @@ def main(argv=None):
             st['status'] == 'done' and all(os.path.isfile(os.path.join(ROOT, 'show', g['folder'], S.clip_name(
                 g['patch'], k))) for k in st.get('clips', {}))) or (st['status'] == 'failed' and not a.retry_failed))
         verdict = review.get(video_name(g)) or {}
-        if a.remake_passed and a.only and wanted and verdict.get('verdict') == 'pass':
-            g['remade_because'] = a.remake_passed
-        elif st and st.get('status') == 'done' and verdict.get('verdict') == 'pass' and verdict.get('stamp') == stamp_of(
+        if st and st.get('status') == 'done' and verdict.get('verdict') == 'pass' and verdict.get('stamp') == stamp_of(
                 os.path.join(a.videos, video_name(g))):
-            states[g['name']] = dict(st, review='pass')     # passed by the owner: never made again
+            states[g['name']] = dict(st, review='pass')     # passed by the owner: final, never made again
+            continue
+        if st and st.get('route') == 'played' and st.get('status') == 'done':
+            states[g['name']] = st                          # the owner's own play: the batch never remakes it
             continue
         failed = fails.get(video_name(g), [])
-        if len(failed) >= 2 and not (g['pick'].get('keys') or g['pick'].get('rzx')):
+        if len(failed) >= 2 and not (g['pick'].get('keys') or g['pick'].get('rzx') or g['pick'].get('remake')):
             held.append({'file': video_name(g), 'patch': g['folder'], 'title': g['title'],     # no third guess
                          'failed': [{'when': w, 'reasons': r, 'note': n} for w, r, n in failed],
                          'tried': [{k: t.get(k) for k in ('route', 'rzx', 'error') if t.get(k)}
@@ -1118,6 +1163,8 @@ def main(argv=None):
         if verdict.get('verdict') == 'fail' and verdict.get('stamp') == stamp_of(os.path.join(a.videos, video_name(g))):
             g['review'] = {'reasons': verdict.get('reasons', []), 'note': verdict.get('note', '')}
             fresh = False                                   # failed by the owner: made again
+        if g['pick'].get('remake'):
+            g['remade_because'] = g['pick']['remake']
         if st and (fresh and not a.force or not wanted):
             states[g['name']] = st
         elif wanted:

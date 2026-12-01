@@ -96,3 +96,23 @@ or share the play screen's frame. What changed:
   on with it, and videos.json lists them (`options_on`): Painted scenery, Backgrounds, Backdrop(s), Jungle floor, Black
   outline, Smooth scroll(ing), Centred view, McQueen player, Enhanced colours. Options that turn a look back to the
   original's ("Original colours", "Backdrop off"), cheats, speed, sound and keys stay off.
+
+### For later: reels in step with the recording, by construction (2026-12-01)
+
+The play proofs were guesses about our build's picture. One route needs no guess: run our build through the whole
+recording in step with the original, and the frames of any stretch are recorded play. Done once, for Alien Highway:
+
+- The toolkit's `alien_highway_replay` compiles OverSpec's own Next core (the pinned classic source in the reference
+  set, `overspec-classic.zip`) with observers. It runs our build, fed the original's port reads, and checks it against
+  the original at every frame. The published Alien Highway build is byte for byte the record's verified sprites
+  build.
+- A frame dump was added to its probe: after each frame, the core's 320x240 frame buffer for the chosen recorded
+  frames. All 53,962 recorded frames ran in step (0 register errors, 0 RAM errors, 0 wrong pixels), and the 250 frames
+  from frame 2,922 are Alien Highway in play with our sprites. It needs a C compile and a run of a minute or two.
+- It does not generalise as it stands. Most records verify a different way: each hook call is paired with the
+  original from the same state in SkoolKit's simulator, which never holds our whole build's machine. The records whose
+  verifiers use the same compiled core are Alien Highway, BraveStarr, Double Dragon, Comando Tracer, Cauldron II,
+  Heartbroken, Hysteria, Impossamole, Kosmos, Renegade III, Turrican II, Trantor, Gunfright, North Star and Hard
+  Drivin'. Each needs its own wiring: the patched sites and the hooks' page. A game that takes random numbers from R
+  needs the recording's R values too. The probe has no sound yet.
+- The driver is kept outside the repository (~/nxc-show-work/stepreplay/ah_reel.py) until this route is taken up.
