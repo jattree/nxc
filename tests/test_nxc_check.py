@@ -217,6 +217,12 @@ class TestCheck(Base):
                                                               ("key", "x")))
         self.assertEqual(self.page(m)[0], ["Stopped"])
 
+    def test_fire_goes_back(self) -> None:
+        """The joystick's fire, as any key, ends the page; a button held all along does not."""
+        m = self.run_check(record_of(RELEASE), self.site(), steps=(("wait", 400), ("key", "joy_fire")), pad=0x80)
+        self.assertEqual(self.page(m)[0], ["Up to date", "release 2026-11-30 5085c54"])
+        self.assertEqual(m.integer_vars, {6: 0})
+
     def test_u_in_the_launcher(self) -> None:
         esp = self.site()
         lines = [T.games_line("Alpha", "Alpha", "a.z80*10")]
