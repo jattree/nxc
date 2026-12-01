@@ -552,8 +552,11 @@ idle:
         call    idle_own
 .task:  ld      a,(task_on)
         or      a
+        jp      nz,upd_bg_tick
+        ld      a,(upd_bg_want)
+        or      a
         ret     z
-        jp      upd_bg_tick
+        jp      upd_bg_begin
 
 idle_own:
         ld      a,(intro_on)

@@ -325,11 +325,26 @@ upd_list_shown:
         ld      a,(job)
         or      a                           ; JOB_LAUNCH only
         ret     nz
-        ld      a,(upd_bg_done)
+        ld      a,(upd_bg_done)             ; begun once the list has rested a second (upd_bg_begin)
         or      a
         ret     nz
         inc     a
         ld      (upd_bg_done),a
+        ld      (upd_bg_want),a
+        ret
+
+; From idle, while the check behind the list is wanted and not begun: begun once the cursor has rested a second, so
+; the list, its first picture and the keys come first.
+upd_bg_begin:
+        ld      hl,(frames)
+        ld      de,(moved_at)
+        or      a
+        sbc     hl,de
+        ld      de,50
+        sbc     hl,de
+        ret     c
+        xor     a
+        ld      (upd_bg_want),a
         ld      a,UJ_CHECK_BG
         jp      task_start                  ; (no page, or a part not whole: no check, nothing said)
 
@@ -405,6 +420,7 @@ upd_draw_banner:
 
 upd_banner_on:  db      0
 upd_bg_done:    db      0
+upd_bg_want:    db      0
 
 ; ---- U: the update, as a page of its own
 

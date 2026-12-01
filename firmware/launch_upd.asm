@@ -284,8 +284,8 @@ task_end:                                   ; A: the result
         ld      a,BASIC_MMU2
         call    map2
         ld      sp,(main_sp)
-        ld      a,$ff                       ; (0x6000 mapped again when next wanted)
-        ld      (mmu3),a
+        ld      a,(pic_page)                ; the picture's page at 0x6000 for the launcher (never Layer 2's,
+        call    map3                        ; which the task's part_call may have put back)
         call    task_back
         scf
         ret
@@ -347,8 +347,8 @@ task_yield:
         ld      a,BASIC_MMU2
         call    map2
         ld      sp,(main_sp)
-        ld      a,$ff
-        ld      (mmu3),a
+        ld      a,(pic_page)                ; (as at the task's end)
+        call    map3
         call    task_back
         or      a
         ret
