@@ -1,0 +1,29 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 NextTang contributors
+;
+; Part of nxc.asm's launcher, in bank 0: the update's shared area, UPD (spec/UPDATE-PARTS.md). Never given to
+; NextZXOS: a part copies a name to NAMEBUF, or data to its own page, before a call.
+
+upd_pages:      ds      P_LAST + 1          ; each part's page once read (0: not yet)
+mmu2:           db      BASIC_MMU2          ; what lib_call last put at 0x4000
+task_on:        db      0                   ; a task made and not ended
+task_cancel:    db      0                   ; the launcher wants it to end
+task_sp:        dw      0                   ; its stack, while the launcher runs
+task_mmu3:      db      $ff                 ; its 0x6000 then
+main_sp:        dw      0                   ; the launcher's stack, while the task runs
+pl_at:          ds      4
+
+upd_job:        db      0                   ; UJ_*
+upd_result:     db      0                   ; E_*
+upd_status:     dw      0                   ; the HTTP status, for E_STATUS
+upd_num:        ds      4                   ; for E_FULL
+upd_name:       ds      64                  ; for E_WRONG_COPY
+upd_rx:         db      0                   ; NET: an answer is coming in
+upd_url:        ds      48                  ; NET's input: the site's path
+upd_file:       ds      32                  ; the card file to fetch into
+upd_size:       ds      4                   ; its length
+upd_hash:       ds      32                  ; its BLAKE2s-256
+upd_got:        ds      4                   ; NET's output: bytes of it on the card
+upd_u1:         ds      290                 ; the announcement
+upd_ready:      ds      40                  ; STATE.TXT's ready line's fields
+upd_seen:       ds      14                  ; STATE.TXT's seen

@@ -744,6 +744,8 @@ stub_end:
 stub_stack      equ     $4000
         ds      $4000 - $, 0                ; the first 8K, as NextZXOS loads it
 
+        include "upd_defs.asm"
+
 ; =============================================================================================== part 1, the launcher
 
         disp    $8000
@@ -755,3 +757,25 @@ stub_stack      equ     $4000
         disp    $6000
         include "net.asm"
         ent
+
+; =============================================================================================== the update's parts
+
+; Until a part's code lands, its place holds a stand-in of the same size: every entry answers E_CUT.
+        MACRO   UPD_STANDIN tag
+        disp    $6000
+        DUP     16
+        ld      a,E_CUT
+        ret
+        EDUP
+        ds      $2000 - 16 * 3 - 4, 0
+        db      tag
+        ent
+        ENDM
+
+        UPD_STANDIN "NXH1"                  ; part 3, HASH, run at 0x4000
+        UPD_STANDIN "NXV1"                  ; part 4, VER1, run at 0x4000
+        UPD_STANDIN "NXV2"                  ; part 5, VER2, run at 0x4000
+        UPD_STANDIN "NXK1"                  ; part 6, CHECK, run at 0x6000
+        UPD_STANDIN "NXP1"                  ; part 7, PLAN, run at 0x6000
+        UPD_STANDIN "NXP2"                  ; part 8, PLAN2, run at 0x6000
+        UPD_STANDIN "NXA1"                  ; part 9, APPLY, run at 0x6000
