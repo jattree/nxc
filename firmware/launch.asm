@@ -60,8 +60,13 @@ launch_main:
         call    info_page
         jp      launch_back
 .check: cp      JOB_CHECK
-        jr      nz,.games
+        jr      nz,.update
         call    check_page
+        jp      launch_back
+.update:
+        cp      JOB_UPDATE
+        jr      nz,.games
+        call    update_page
         jp      launch_back
 .games: call    load_games
         jp      c,launch_fail
@@ -257,8 +262,14 @@ browse:
         call    info_page
         jp      browse
 .update:
+        ld      a,(upd_updated)             ; (once a run: the launcher may be another now)
+        or      a
+        jp      nz,.key
         call    task_stop
-        call    check_page
+        call    update_page
+        ld      a,(upd_updated)             ; updated: back to the menu, for NXC Games to be opened again
+        or      a
+        jp      nz,launch_back
         jp      browse
 
 ; ---- keys

@@ -75,9 +75,9 @@ upd_run:
         jr      nc,.go
         ret
 
-; upd_result as its line (spec/UPDATE-PROTOCOL.md, "Errors and time limits"), in SBUF. A: its colour.
+; upd_result as its line (spec/UPDATE-PROTOCOL.md, "Errors and time limits"), in UBUF. A: its colour.
 upd_line:
-        ld      de,SBUF
+        ld      de,UBUF
         ld      a,(upd_result)
         cp      E_READY
         jr      z,.ready
@@ -87,6 +87,8 @@ upd_line:
         jr      z,.full
         cp      E_WRONG_COPY
         jr      z,.copy
+        cp      E_UPDATED
+        jr      z,.updated
         ld      b,a                         ; the A'th line of t_upd_lines
         ld      hl,t_upd_lines
         or      a
@@ -134,6 +136,32 @@ upd_line:
 .cut:   ld      a,L_RED
         ret
 .ready: call    upd_banner
+        ld      a,L_LIME
+        ret
+.updated:                                   ; Updated to DATE SHORT: N new, N updated, N removed. Open NXC Games again
+        ld      hl,t_updated_to
+        call    copy_text
+        ld      hl,upd_u1 + 42
+        ld      bc,18
+        ldir
+        ld      a,':'
+        ld      (de),a
+        inc     de
+        ld      a,' '
+        ld      (de),a
+        inc     de
+        ld      hl,(upd_counts)
+        call    dec_text
+        ld      hl,t_upd_new
+        call    copy_text
+        ld      hl,(upd_counts + 2)
+        call    dec_text
+        ld      hl,t_upd_updated
+        call    copy_text
+        ld      hl,(upd_counts + 4)
+        call    dec_text
+        ld      hl,t_upd_removed
+        call    copy_text
         ld      a,L_LIME
         ret
 
@@ -235,42 +263,51 @@ t_upd_lines:
         db      "The answer is too long", 0
         db      "The plan is not one", 0
 
-; SBUF drawn at CHECK_X, row A, colour C; a line longer than the screen has room for broken at a space, the rest
-; on the row below.
+; UBUF drawn at CHECK_X, row A, colour C; a line longer than the screen has room for broken at spaces, the rest on
+; the rows below.
 UPD_COLS        equ (320 - CHECK_X) / 8 - 1
 upd_draw:
         ld      (ud_y),a
         ld      a,c
         ld      (ud_c),a
-        ld      hl,SBUF
+        ld      hl,UBUF
+.line:  ld      (ud_at),hl
         call    str_len
         ld      a,c
         cp      UPD_COLS + 1
-        jr      c,.one
-        ld      hl,SBUF + UPD_COLS          ; the last space that fits
+        jr      c,.last
+        ld      de,UPD_COLS                 ; the last space that fits
+        add     hl,de
 .back:  ld      a,(hl)
         cp      ' '
         jr      z,.cut
         dec     hl
-        ld      a,l
-        cp      low SBUF
+        push    hl
+        ld      de,(ud_at)
+        or      a
+        sbc     hl,de
+        pop     hl
         jr      nz,.back
-        jr      .one
+        jr      .last                       ; (no space: as it is)
 .cut:   ld      (hl),0
         inc     hl
         push    hl
-        call    .one
+        call    .draw
         pop     hl
-        ld      de,SBUF
-        call    copy_text
         ld      a,(ud_y)
         add     a,12
         ld      (ud_y),a
-.one:   ld      hl,SBUF
+        jr      .line
+.last:
+.draw:  ld      hl,(ud_at)
+        ld      de,CHECK_X
         ld      a,(ud_c)
         ld      c,a
+        ld      b,L_BLACK
         ld      a,(ud_y)
-        jp      check_line
+        jp      draw_text_at
+ud_at:          dw      0
+UBUF:           ds      128
 ud_y:           db      0
 ud_c:           db      0
 
@@ -365,3 +402,166 @@ upd_draw_banner:
 
 upd_banner_on:  db      0
 upd_bg_done:    db      0
+
+; ---- U: the update, as a page of its own
+
+; The task UJ_UPDATE in the foreground: what it is doing, and once the plan is made how much is fetched of how much;
+; then its line. Any key returns. Updated: upd_updated, so U is not offered again in this run.
+update_page:
+        call    pic_close
+        call    cls
+        ld      hl,t_checking
+        ld      de,CHECK_X
+        ld      a,CHECK_Y
+        ld      bc,L_IVORY
+        call    draw_text_at
+        ld      hl,t_break_stops
+        ld      de,(320 - 14 * 8) / 2
+        ld      a,INFO_KEYS_Y
+        ld      bc,L_DIM
+        call    draw_text_at
+        ld      hl,0
+        ld      (upd_staged),hl
+        ld      (upd_staged + 2),hl
+        ld      (upd_done),hl
+        ld      (upd_done + 2),hl
+        ld      (upd_got),hl
+        ld      (upd_got + 2),hl
+        ld      a,UJ_UPDATE
+        call    task_start
+        jr      nc,.go
+        ld      (upd_result),a
+        jr      .end
+.go:    ld      hl,(frames)
+        ld      (up_t),hl
+.run:   call    task_resume
+        jr      c,.end
+        ld      hl,(frames)                 ; the progress, twice a second
+        ld      de,(up_t)
+        or      a
+        sbc     hl,de
+        ld      de,25
+        sbc     hl,de
+        jr      c,.run
+        ld      hl,(frames)
+        ld      (up_t),hl
+        call    upd_progress
+        jr      .run
+.end:   ld      hl,0                        ; its words gone
+        ld      a,CHECK_Y
+        ld      bc,320
+        ld      de,(8 + 12) << 8 | L_BLACK
+        call    rect
+        ld      hl,0
+        ld      a,INFO_KEYS_Y
+        ld      bc,320
+        ld      de,8 << 8 | L_BLACK
+        call    rect
+        ld      a,(upd_result)
+        cp      E_UPDATED
+        jr      nz,.line
+        ld      (upd_updated),a
+.line:  call    upd_banner_set
+        call    upd_line
+        ld      c,a
+        ld      a,CHECK_Y
+        call    upd_draw
+        ld      hl,t_press_any
+        ld      de,(320 - 24 * 8) / 2
+        ld      a,INFO_KEYS_Y
+        ld      bc,L_IVORY
+        call    draw_text_at
+        call    wait_release
+.down:  call    scan_keys
+        or      a
+        jr      z,.down
+        jp      wait_release
+
+; "Fetched N K of M K", once the plan has said how much (upd_staged), at CHECK_Y + 12.
+upd_progress:
+        ld      hl,upd_staged
+        ld      a,(hl)
+        inc     hl
+        or      (hl)
+        inc     hl
+        or      (hl)
+        inc     hl
+        or      (hl)
+        ret     z
+        ld      de,SBUF
+        ld      hl,t_fetched
+        call    copy_text
+        ld      hl,upd_done                 ; the objects whole, and of the one coming
+        ld      bc,upd_got
+        call    k_of_sum
+        call    dec_text
+        ld      hl,t_k_of
+        call    copy_text
+        ld      hl,upd_staged
+        ld      bc,s_zero32
+        call    k_of_sum
+        call    dec_text
+        ld      hl,t_k
+        call    copy_text
+        ld      hl,0
+        ld      a,CHECK_Y + 12
+        ld      bc,320
+        push    de
+        ld      de,8 << 8 | L_BLACK
+        call    rect
+        pop     de
+        ld      hl,SBUF
+        ld      de,CHECK_X
+        ld      a,CHECK_Y + 12
+        ld      bc,L_DIM
+        jp      draw_text_at
+
+; HL, BC: two 32-bit numbers. HL: their sum / 1024 (16 bits: to 64 MB). Keeps DE.
+k_of_sum:
+        push    de
+        push    hl
+        ld      h,b
+        ld      l,c
+        ld      e,(hl)
+        inc     hl
+        ld      d,(hl)
+        inc     hl
+        ld      c,(hl)
+        inc     hl
+        ld      b,(hl)                      ; BCDE: the second
+        pop     hl
+        ld      a,(hl)
+        add     a,e
+        inc     hl
+        ld      a,(hl)                      ; (the low byte only carries)
+        adc     a,d
+        ld      d,a
+        inc     hl
+        ld      a,(hl)
+        adc     a,c
+        ld      c,a
+        inc     hl
+        ld      a,(hl)
+        adc     a,b
+        ld      b,a                         ; BCD: the sum's top three bytes, / 256
+        srl     b
+        rr      c
+        rr      d
+        srl     b
+        rr      c
+        rr      d                           ; / 1024: CD
+        ld      h,c
+        ld      l,d
+        pop     de
+        ret
+
+up_t:           dw      0
+upd_updated:    db      0
+s_zero32:       dd      0
+t_fetched:      db      "Fetched ", 0
+t_k_of:         db      " K of ", 0
+t_k:            db      " K", 0
+t_updated_to:   db      "Updated to ", 0
+t_upd_new:      db      " new, ", 0
+t_upd_updated:  db      " updated, ", 0
+t_upd_removed:  db      " removed. Open NXC Games again", 0

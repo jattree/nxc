@@ -33,6 +33,7 @@ F_UNLINK        equ $ad
 F_RENAME        equ $b0
 F_MKDIR         equ $aa
 M_GETDATE       equ $8e
+F_GETFREE       equ $b1
 
         jp      chk_main                    ; +0: UJ_CHECK_BG, UJ_CHECK, UJ_UPDATE (the check)
 
@@ -43,6 +44,9 @@ chk_main:
         ld      (ck_fh),a
         call    today
         call    state_read
+        ld      a,(upd_job)
+        cp      UJ_UPDATE
+        jp      z,upd_main
         ld      a,(upd_job)
         or      a                           ; UJ_CHECK_BG: only if due
         jr      nz,.check
@@ -146,6 +150,306 @@ net_end:
 net_call:                                   ; HL: an entry of NET's (C, DE, BC as it takes them)
         ld      a,P_NET
         jp      part_call
+
+;  ---- U: the update (nxc_update_ref.update)
+
+; The check's steps again (no STATE.TXT written until the end), then PLAN works out the plan (PLAN.NEW, RECORD.STG,
+; NEWS.STG, OBJS.STG: what to fetch), the room, each object fetched (NET) as NAME.PRT and renamed NAME.OBJ, the plan
+; committed (PLAN.NEW renamed PLAN.TXT), APPLY takes it, STATE.TXT's ready cleared and its seen kept.
+upd_main:
+        call    record_read
+        ld      hl,s_loader_card            ; the loader there (or its old name): else INSTALL.NEX
+        call    file_is
+        jr      z,.loader
+        ld      hl,s_loader_old
+        call    file_is
+        ld      a,E_NO_LOADER
+        jp      nz,ck_fail
+.loader:
+        ld      c,1
+        ld      hl,net_open
+        call    net_call
+        or      a
+        jp      nz,ck_fail
+        ld      a,1
+        ld      (ck_net),a
+        call    get_u1
+        call    is_current
+        ld      a,E_UP_TO_DATE
+        jp      z,ck_fail
+        ld      a,(upd_u1 + 151)
+        cp      '0'
+        jr      nz,.needs
+        ld      a,(upd_u1 + 152)
+        cp      '1' + 1
+        jr      c,.files
+.needs: ld      a,E_NEEDS
+        jp      ck_fail
+.files: call    files_get
+        ld      a,P_PLAN                    ; the plan
+        ld      hl,SLOT_A
+        call    part_call
+        or      a
+        jp      nz,ck_fail
+        call    room
+        call    stage_dir
+        xor     a                           ; each object
+        ld      hl,s_objs
+        ld      de,obj_line
+        call    lines
+        ld      a,E_CARD
+        jp      c,ck_fail
+        call    net_end
+        ld      hl,s_done                   ; the commit
+        call    unlink
+        ld      hl,s_plan_new
+        ld      de,s_plan_txt
+        call    rename
+        ld      a,E_CARD
+        jp      c,ck_fail
+        ld      a,P_APPLY                   ; the apply
+        ld      hl,SLOT_A + 3
+        call    part_call
+        or      a
+        jp      nz,ck_fail
+        call    state_read                  ; seen kept (the larger), ready cleared
+        ld      hl,st_seen
+        ld      de,upd_u1 + 18
+        ld      b,14
+        call    cmp_text
+        jr      nc,.seen
+        ld      hl,upd_u1 + 18
+        ld      de,st_seen
+        ld      bc,14
+        ldir
+.seen:  xor     a
+        ld      (st_ready_on),a
+        call    state_write
+        ld      a,E_UPDATED
+        ret
+
+; Z if the file HL names is there.
+file_is:
+        call    open_r
+        jr      c,.no
+        rst     $08
+        db      F_CLOSE
+        xor     a
+        ret
+.no:    or      1
+        ret
+
+; The card's room: free, the bytes still to fetch, the bytes the steps write and 128K more; E_FULL if not.
+room:   call    d_off
+        ld      a,'*'
+        rst     $08
+        db      F_GETFREE
+        ret     c                           ; (not known: on, as the card will say)
+        ld      a,b                         ; 512-byte blocks: 4 GB or more is room enough
+        or      a
+        ret     nz
+        ld      a,c
+        and     $80
+        ret     nz
+        ld      h,c                         ; bytes: blocks x 512, into rm_free
+        ld      l,d
+        ld      a,e
+        sla     a
+        rl      l
+        rl      h
+        ld      (rm_free + 1),a
+        ld      (rm_free + 2),hl
+        xor     a
+        ld      (rm_free),a
+        ld      hl,rm_need                  ; staged + written + 128K
+        ld      de,upd_staged
+        call    set32_from
+        ld      hl,rm_need
+        ld      de,upd_written
+        call    add32_
+        ld      hl,rm_need
+        ld      de,s_128k
+        call    add32_
+        ld      hl,rm_need                  ; need - free: none left, room
+        ld      de,rm_free
+        call    sub32_
+        ret     c
+        ld      hl,rm_need                  ; (as much free as needed: room)
+        call    is_zero32_
+        ret     z
+        ld      b,10                        ; K = (need - free) / 1024 + 1
+        ld      hl,(rm_need + 2)
+        ld      de,(rm_need)
+.sh:    srl     h
+        rr      l
+        rr      d
+        rr      e
+        djnz    .sh
+        inc     de
+        ld      a,d
+        or      e
+        jr      nz,.nc
+        inc     hl
+.nc:    ld      (upd_num),de
+        ld      (upd_num + 2),hl
+        ld      a,E_FULL
+        jp      ck_fail
+
+; A line of OBJS.STG: "HASH SIZE PATH", an object the plan needs. Fetched unless NAME.OBJ is there already.
+obj_line:
+        ld      a,(ck_over)
+        or      a
+        jp      nz,.bad
+        ld      hl,LINEB
+        ld      de,upd_hash
+        ld      b,32
+.h:     push    bc
+        call    hex_byte
+        pop     bc
+        ld      (de),a
+        inc     de
+        djnz    .h
+        inc     hl                          ; (a space)
+        call    number32
+        jp      nz,.bad
+        ld      (upd_size),de
+        ld      (upd_size + 2),bc
+        inc     hl
+        ld      (e_path),hl
+        ld      de,upd_url                  ; /nxc/o/ and the hash's first 16 digits
+        ld      hl,s_obj_url
+        call    copy0
+        ld      hl,LINEB
+        ld      bc,16
+        ldir
+        xor     a
+        ld      (de),a
+        ld      de,NAMEW3                   ; c:/nxcupd/ and its first 8, in capitals
+        ld      hl,s_stage_slash
+        call    copy0
+        ld      hl,LINEB
+        ld      b,8
+.n:     ld      a,(hl)
+        cp      'a'
+        jr      c,.d
+        sub     $20
+.d:     ld      (de),a
+        inc     hl
+        inc     de
+        djnz    .n
+        ld      (ow_ext),de
+        ld      hl,s_obj
+        call    copyz
+        ld      hl,NAMEW3                   ; there already: done
+        call    file_is
+        jr      z,.done
+        ld      hl,upd_size                 ; nothing in it: made empty
+        call    is_zero32_
+        jr      nz,.fetch
+        ld      hl,NAMEW3
+        call    esx_name
+        ld      a,'*'
+        ld      b,MODE_CREATE
+        rst     $08
+        db      F_OPEN
+        ld      a,E_CARD
+        jp      c,ck_fail
+        rst     $08
+        db      F_CLOSE
+        jr      .done
+.fetch: ld      de,(ow_ext)                 ; NAME.PRT, for NET
+        ld      hl,s_prt
+        call    copyz
+        ld      hl,NAMEW3
+        ld      de,upd_file
+        call    copyz
+        ld      hl,net_fetch
+        call    net_call
+        cp      E_WRONG_COPY
+        jr      nz,.got
+        push    af                          ; its name: the path's last
+        ld      hl,(e_path)
+        ld      d,h
+        ld      e,l
+.last:  ld      a,(hl)
+        inc     hl
+        or      a
+        jr      z,.named
+        cp      '/'
+        jr      nz,.last
+        ld      d,h
+        ld      e,l
+        jr      .last
+.named: ex      de,hl
+        ld      de,upd_name
+        ld      bc,63
+        call    copy_max
+        pop     af
+.got:   or      a
+        jp      nz,ck_fail
+        ld      de,NAMEW2                   ; NAME.PRT renamed NAME.OBJ
+        ld      hl,NAMEW3
+        call    copyz
+        ld      de,(ow_ext)
+        ld      hl,s_obj
+        call    copyz
+        ld      hl,NAMEW3
+        ld      de,NAMEW2
+        call    rename
+        ld      a,E_CARD
+        jp      c,ck_fail
+.done:  ld      hl,upd_done
+        ld      de,upd_size
+        jp      add32_
+.bad:   ld      a,E_PLAN
+        jp      ck_fail
+
+; HL's text to DE, at most BC characters, and a 0.
+copy_max:
+        ld      a,(hl)
+        or      a
+        jr      z,.end
+        ld      (de),a
+        inc     hl
+        inc     de
+        dec     bc
+        ld      a,b
+        or      c
+        jr      nz,copy_max
+.end:   xor     a
+        ld      (de),a
+        ret
+
+; HL, DE: 32-bit numbers. HL's = DE's.
+set32_from:
+        ex      de,hl
+        ld      bc,4
+        ldir
+        ret
+
+; HL's 32 bits less DE's, into HL's; carry if DE's was larger.
+sub32_: ld      b,4
+        or      a
+.c:     ld      a,(de)
+        ld      c,a
+        ld      a,(hl)
+        sbc     a,c
+        ld      (hl),a
+        inc     hl
+        inc     de
+        djnz    .c
+        ret
+
+; Z if the 32 bits at HL are 0.
+is_zero32_:
+        ld      a,(hl)
+        inc     hl
+        or      (hl)
+        inc     hl
+        or      (hl)
+        inc     hl
+        or      (hl)
+        ret
 
 ; ---- the clock
 
@@ -2131,6 +2435,17 @@ copy0:  ld      a,(hl)
 ; ---- texts
 
 s_state:        db      "c:/nxcupd/STATE", 0
+s_objs:         db      "c:/nxcupd/OBJS.STG", 0
+s_done:         db      "c:/nxcupd/DONE.TXT", 0
+s_plan_new:     db      "c:/nxcupd/PLAN.NEW", 0
+s_plan_txt:     db      "c:/nxcupd/PLAN.TXT", 0
+s_stage_slash:  db      "c:/nxcupd/", 0
+s_obj_url:      db      "/nxc/o/", 0
+s_obj:          db      ".OBJ", 0
+s_prt:          db      ".PRT", 0
+s_loader_card:  db      "c:/dot/NXCLOAD", 0
+s_loader_old:   db      "c:/dot/NEXCLASH", 0
+s_128k:         dd      128 * 1024
 s_u1:           db      "c:/nxcupd/U1.TXT", 0
 s_u1_stem:      db      "c:/nxcupd/U1", 0
 s_files:        db      "c:/nxcupd/FILES", 0
@@ -2235,6 +2550,10 @@ rp_stem:        dw      0
 DECBUF:         ds      11
 NAMEW:          ds      40
 NAMEW2:         ds      40
+NAMEW3:         ds      40
+ow_ext:         dw      0
+rm_free:        ds      4
+rm_need:        ds      4
 LINEB:          ds      CK_LINE_MAX + 1
 SBUF:           ds      302
 IOB:            ds      CK_IOB_SIZE
