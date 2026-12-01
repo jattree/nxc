@@ -121,6 +121,17 @@ row_flags:      db      0
 row_bg:         db      0
 row_fg:         db      0
 drawn_cursor:   dw      0
+bar_y:          db      0                   ; the bar's top row on the screen as drawn, bar_to where it goes (glide)
+bar_to:         db      0
+glide_frame:    db      0
+glide_row:      db      0
+row_split:      db      0                   ; draw_row: the bar over a part of the row, split_top to split_end - 1
+split_top:      db      0
+split_end:      db      0
+gsplit:         db      0                   ; draw_icon: split there
+glint_x:        dw      0                   ; the glint's left column, 0 while none runs
+glint_at:       dw      0                   ; the frame the next starts
+glint_frame:    db      0
 keep_game:      dw      0
 needs_rows:     db      0
 needs_t:        db      0

@@ -144,6 +144,7 @@ digit_image:
 
 draw_all:
         call    cls
+        call    glint_reset
         call    draw_count
         ld      hl,t_keys1
         ld      de,t_keys2
@@ -159,6 +160,7 @@ draw_all:
 
 ; Every row of the list, and its scroll bar.
 draw_list:
+        call    bar_snap                    ; the list drawn whole: the bar where the cursor is (no glide)
         ld      b,0
 .row:   push    bc
         ld      a,b
@@ -189,23 +191,84 @@ draw_row:
         ld      hl,(top)
         add     hl,de
         ld      (row_at),hl
-        ld      de,(cursor)
-        or      a
-        sbc     hl,de
-        ld      a,L_BLACK
-        jr      nz,.bar
+        xor     a                           ; the bar where bar_y has it: all of the row, none, or a part
+        ld      (row_split),a
         call    view_empty
+        ld      a,L_BLACK
+        jr      z,.bar                      ; (no game in the view: no bar)
+        ld      a,(row_y)
+        dec     a
+        ld      b,a                         ; the row's top, as a bar's
+        ld      a,(bar_y)
+        sub     b
         ld      a,L_LIME
-        jr      nz,.bar
-        xor     a
+        jr      z,.bar
+        ld      a,(bar_y)
+        sub     b
+        jr      nc,.below
+        neg                                 ; the bar above the row's top: its last rows in it
+        cp      ROW_H
+        ld      a,L_BLACK
+        jr      nc,.bar
+        ld      a,b
+        ld      (split_top),a
+        ld      a,(bar_y)
+        add     a,ROW_H
+        ld      (split_end),a
+        jr      .split
+.below: cp      ROW_H                       ; below it: its first rows in the row
+        ld      a,L_BLACK
+        jr      nc,.bar
+        ld      a,(bar_y)
+        ld      (split_top),a
+        ld      a,b
+        add     a,ROW_H
+        ld      (split_end),a
+.split: ld      a,1
+        ld      (row_split),a
+        xor     a                           ; (L_BLACK)
 .bar:   ld      (row_bg),a
         ld      e,a
-        ld      d,10
+        ld      a,(row_split)
+        or      a
+        jr      nz,.parts
+        ld      d,ROW_H
         ld      hl,BAR_X
         ld      a,(row_y)
         dec     a
         ld      bc,BAR_W
         call    rect
+        jr      .whole
+.parts: ld      a,(split_end)               ; the bar's part lime, the rest black: each pixel written once
+        ld      hl,split_top
+        sub     (hl)
+        ld      d,a
+        ld      e,L_LIME
+        ld      hl,BAR_X
+        ld      a,(split_top)
+        ld      bc,BAR_W
+        call    rect
+        ld      a,(row_y)
+        dec     a
+        ld      b,a                         ; the row's top
+        ld      a,(split_top)
+        cp      b
+        jr      z,.under
+        sub     b                           ; black above the bar's part
+        ld      d,a
+        ld      a,b
+        jr      .black
+.under: ld      a,b                         ; black under it
+        add     a,ROW_H
+        ld      hl,split_end
+        sub     (hl)
+        ld      d,a
+        ld      a,(split_end)
+.black: ld      e,L_BLACK
+        ld      hl,BAR_X
+        ld      bc,BAR_W
+        call    rect
+.whole:
         ld      hl,(row_at)                 ; a game there?
         ld      de,(view_n)
         or      a
@@ -249,12 +312,16 @@ draw_row:
         ld      c,L_DIM
 .fg:    ld      a,c
         ld      (row_fg),a
+        ld      a,(row_split)               ; across the bar's edge: draw_icon_split, glyph by glyph
+        ld      (gsplit),a
         ld      hl,SBUF
         ld      de,LIST_X
         ld      a,(row_bg)
         ld      b,a
         ld      a,(row_y)
         call    draw_text_at
+        xor     a
+        ld      (gsplit),a
         ld      a,(row_flags)               ; its mark: NEW's glow or UPDATED's, black on the bar
         and     GF_NEW | GF_UPDATED
         ret     z
@@ -269,9 +336,14 @@ draw_row:
         jr      z,.put
         ld      c,L_BLACK
 .put:   ld      b,a
+        ld      a,(row_split)
+        ld      (gsplit),a
         ld      hl,MARK_X
         ld      a,(row_y)
-        jp      icon_at
+        call    icon_at
+        xor     a
+        ld      (gsplit),a
+        ret
 
 ; The scroll bar: a dark track, a lime thumb its share of it, where the page is.
 draw_scroll:
@@ -335,19 +407,7 @@ show_cursor:
         jr      z,.rows
         call    draw_list
         jp      draw_panel
-.rows:  ld      hl,(drawn_cursor)
-        ld      de,(top)
-        or      a
-        sbc     hl,de
-        ld      a,l
-        call    draw_row
-        ld      hl,(cursor)
-        ld      (drawn_cursor),hl
-        ld      de,(top)
-        or      a
-        sbc     hl,de
-        ld      a,l
-        call    draw_row
+.rows:  call    bar_move                    ; the same page: the bar glides there (launch_touch.asm)
         jp      draw_panel
 
 ; ---- the view: the games the list shows

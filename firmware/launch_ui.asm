@@ -325,6 +325,9 @@ draw_glyph:
         ex      de,hl
 ; DE: 8 bytes, a column each, bit 0 the top row, drawn at (gx), (gy) in (gfg) on (gbg).
 draw_icon:
+        ld      a,(gsplit)                  ; a row the gliding bar covers a part of (launch_touch.asm)
+        or      a
+        jp      nz,draw_icon_split
         ld      hl,(gx)
         ld      b,8
 .col:   push    bc

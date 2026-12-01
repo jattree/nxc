@@ -546,6 +546,8 @@ note_move:
 ; picture is revealed.
 ; The update's check behind the list a turn after the launcher's own; while an answer comes in, its alone.
 idle:
+        call    glide_tick                  ; the bar's glide and the rule's glint, a step a frame (launch_touch.asm)
+        call    glint_tick
         ld      a,(upd_rx)
         or      a
         jr      nz,.task
@@ -598,6 +600,7 @@ idle_own:
         include "launch_key.asm"
 
         include "launch_upd.asm"
+        include "launch_touch.asm"
 
 TASK_STACK:     ds      TASK_STACK_SIZE     ; the update's task's stack
 TASK_STACK_TOP  equ     $
@@ -618,6 +621,7 @@ b2_end:
 
         include "launch_ui.asm"
         include "launch_view.asm"
+        include "launch_touch0.asm"
         include "launch_pic.asm"
         include "launch_card.asm"
         include "launch_text.asm"

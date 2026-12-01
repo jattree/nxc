@@ -412,6 +412,17 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
   they are on again (zxnext.vhd's im2 peripheral; OverSpec does the same), so no frame's keys go unread. The harness
   holds it too; until 2026-12-01 it lost it, and a one-frame tap whose frame came in key_get's few instructions was
   missed there, never on a Next.
+- The bar glides (`launch_touch.asm`): a move of one or two rows on the same page moves the cursor at once (the panel,
+  the picture and the keys all go by it, as before) and the lime bar follows it, half the way a frame and at least 3
+  rows, so it is there in 3 frames for a row and keeps up with a held key's repeat (every 3 frames after 18): a key
+  held 30 frames still moves the cursor 5 rows, 60 frames 15, as before (`tests/test_launcher_touches.py`). A row the
+  bar is part way over is drawn with that part lime and the title's pixels black there, ivory or dim elsewhere
+  (`draw_icon_split`), each pixel written once. A page, a letter jump of more than two rows, a new view or the list
+  drawn whole snaps the bar to the cursor's row.
+- The glint (`launch_touch0.asm`): every 6 s with the list up, a highlight 8 columns wide (cream at its middle, a
+  pale lime, $DD, either side) runs along the header's lime rule, its two rows only, 6 columns a frame from column 16
+  to 304, the rule put back behind it; nothing else on the screen changes, nothing is drawn in the border, and it
+  waits while an answer comes in over Wi-Fi.
 - For a TV's overscan, the keys' last line ends at row 240 (it was 252: the list's rows are 10 apart, not 11, and
   the lines under the frame 9), and text under the frame ends by column 310 (19 columns, not 20); nothing is drawn
   right of 310 or below 240 but the picture and its frame.
