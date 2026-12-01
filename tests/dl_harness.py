@@ -55,6 +55,7 @@ class DotRun(nh.Launcher):
         self.longest_look = (0, 0, 0)                    # the longest between two looks at the UART: T, PC, when
         self.pending = False
         self.syncs = 0
+        self.break_at: int | None = None                 # T-states: BREAK pressed then, held 10 frames
         self.allocated: list[int] = []                   # DLTEST's pages: NET's, HASH's, the stand-in's
 
     def p3dos(self) -> bool:
@@ -192,6 +193,9 @@ class DotRun(nh.Launcher):
                     m.memory[a] = value & 255
                     m.memory[a + 1] = value >> 8
                 poked = True
+            if self.break_at is not None and self.ticks >= self.break_at:
+                self.key_now, self.key_from, self.key_until = ("key", "caps+space"), self.ticks, self.ticks + 10 * nh.FRAME
+                self.break_at = None
             self.run_for = max(1, min(FRAME, self.next_frame - self.ticks, 100 if self.pending else FRAME))
             m.ticks_to_stop = self.run_for
             self.in_run = True
@@ -249,6 +253,16 @@ class DotRun(nh.Launcher):
         page, base = (self.allocated[0], 0x6000) if a < 0x8000 else (self.allocated[2], 0x8000)
         data = self.page(page)
         return int.from_bytes(data[a - base:a - base + size], "little")
+
+
+def with_file(binary: bytes, symbols: dict[str, int], data: bytes) -> bytes:
+    """DLTEST made to expect this file for a URL given (its size and BLAKE2s-256 in place of the 1 MB test file's)."""
+    import hashlib
+    b = bytearray(binary)
+    at = symbols["lan_want"] - 0x2000
+    b[at:at + 4] = len(data).to_bytes(4, "little")
+    b[at + 4:at + 36] = hashlib.blake2s(data).digest()
+    return bytes(b)
 
 
 def site_file(n: int, seed: int = 1) -> bytes:

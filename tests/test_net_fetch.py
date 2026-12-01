@@ -1,0 +1,361 @@
+"""NET, the update's network part (firmware/net.asm, part 2 of c:/dot/NXC), on the Z80 harness through DLTEST
+(firmware/dltest.asm), against the fake Wi-Fi chip by time (tests/fake_esp.py): bytes at 115200 into a 512-byte
+receive buffer that drops what overflows, with the 28 MHz wait state counted, card writes taking the time they take
+on a Next. spec/UPDATE-PROTOCOL.md, "The fetch", and spec/UPDATE-PARTS.md, "NET, part 2": the file on the card byte
+for byte, the hash checked as the bytes come, a Range from the file's length after anything that ends an answer
+early, no byte fetched twice, every failure's code, BREAK keeping what came. Needs sjasmplus and the `z80` package.
+"""
+from __future__ import annotations
+
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "tools"))
+try:
+    import z80  # noqa: F401
+except ImportError:
+    z80 = None
+
+import fake_esp as fe  # noqa: E402
+
+E_OK, E_NO_ANSWER, E_STATUS, E_PIECES, E_NO_LENGTH, E_RANGE = 0, 2, 3, 4, 5, 6
+E_WRONG_COPY, E_STOPPED, E_LONG = 11, 14, 22
+PATH = "/f.bin"
+URL = "http://10.0.0.2" + PATH
+PRT = ("nxcupd", "DLTEST.PRT")
+READY = shutil.which("sjasmplus") is not None and z80 is not None
+if READY:
+    import dl_harness as dh
+    from install_harness import Card
+    BINARY, SYMBOLS = dh.assemble()
+
+
+class TestFakeESP(unittest.TestCase):
+    """The fake chip itself: the wire's time, the buffer's overflow, the site's answers."""
+
+    def test_wire_and_buffer(self) -> None:
+        esp = fe.SiteESP({})
+        esp.send(0, bytes(600), ms=0)
+        self.assertEqual(esp.status(fe.T_BYTE * 10 + 1) & 1, 1)
+        self.assertEqual(len(esp.rx), 10)                    # ten bytes in ten byte times
+        esp.advance(fe.T_BYTE * 600 + 1)                     # nobody reads: 512 kept, the rest lost
+        self.assertEqual((len(esp.rx), esp.lost), (512, 88))
+        self.assertEqual(esp.status(fe.T_BYTE * 600 + 2) & 12, 12)
+
+    def answer(self, esp: fe.SiteESP, request: bytes) -> bytes:
+        """What the chip sends for a request, read as it comes, the +IPD pieces' bytes joined."""
+        esp.connected = True
+        esp.request = bytearray(request)
+        esp.sent(0)
+        raw, t = bytearray(), 0.0
+        while esp.queue or esp.rx:
+            t += fe.T_BYTE
+            while esp.status(t) & 1:
+                raw.append(esp.read(t))
+        raw = bytes(raw)
+        self.assertEqual(esp.lost, 0)
+        self.assertTrue(raw.endswith(b"CLOSED\r\n"))
+        out, i = b"", 0
+        while True:
+            i = raw.find(b"+IPD,", i)
+            if i < 0:
+                return out
+            j = raw.index(b":", i)
+            n = int(raw[i + 5:j])
+            out += raw[j + 1:j + 1 + n]
+            i = j + 1 + n
+
+    def test_range(self) -> None:
+        esp = fe.SiteESP({PATH: bytes(range(256)) * 4}, pieces=[100])
+        got = self.answer(esp, b"GET /f.bin HTTP/1.1\r\nRange: bytes=1000-1023\r\n\r\n")
+        head, _, body = got.partition(b"\r\n\r\n")
+        self.assertTrue(head.startswith(b"HTTP/1.1 206 Partial Content"))
+        self.assertIn(b"Content-Range: bytes 1000-1023/1024", head)
+        self.assertIn(b"Content-Length: 24", head)
+        self.assertEqual(body, (bytes(range(256)) * 4)[1000:])
+        self.assertGreater(len(head), 600)                    # about GitHub Pages' 700
+
+
+@unittest.skipUnless(READY, "needs sjasmplus and the z80 package")
+class Base(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp())
+        (self.tmp / "card").mkdir()
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def card_file(self) -> bytes | None:
+        p = self.tmp / "card" / PRT[0] / PRT[1]
+        return p.read_bytes() if p.exists() else None
+
+    def put(self, data: bytes) -> None:
+        (self.tmp / "card" / PRT[0]).mkdir(exist_ok=True)
+        (self.tmp / "card" / PRT[0] / PRT[1]).write_bytes(data)
+
+    def fetch(self, data: bytes, args: str = "-k", esp: fe.SiteESP | None = None, **kw) -> "dh.DotRun":
+        esp = esp or fe.SiteESP({PATH: data})
+        r = dh.DotRun(dh.with_file(BINARY, SYMBOLS, data), SYMBOLS, Card(self.tmp / "card"), esp, **kw)
+        r.start(f"{args} {URL}", 600)
+        self.assertEqual(r.clean(), [])
+        r.esp_ = esp
+        r.result = r.m.memory[SYMBOLS["r_fetch"]]
+        return r
+
+    def net(self, r, name: str, size: int = 1) -> int:
+        return r.var("net." + name, size)
+
+    def starts(self, esp: fe.SiteESP) -> list:
+        return [e["first"] for e in esp.log]
+
+
+class TestFetch(Base):
+    def test_whole_file_no_byte_lost(self) -> None:
+        data = dh.site_file(40000)
+        r = self.fetch(data)
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.card_file(), data)
+        self.assertEqual(self.starts(r.esp_), [None])         # one GET, no Range: nothing on the card before
+        self.assertEqual(r.esp_.lost, 0)
+        self.assertLess(r.esp_.fifo_max, 512)
+        self.assertEqual(self.net(r, "n_lost"), 0)
+        self.assertIn("Result: OK, hash right", r.printed)
+        self.assertEqual(r.var("upd_got", 4), len(data))
+
+    def test_the_40ms_rule_at_the_wires_speed(self) -> None:
+        """The site as fast as the wire, pieces of every size, card writes of 30 ms now and then: nothing lost."""
+        data = dh.site_file(60000)
+        for kw in ({"gap_ms": (0, 0)}, {"gap_ms": (0, 0), "pieces": [(1, 1460)]}, {"gap_ms": (0, 5), "pieces": [(500, 2920)]}):
+            with self.subTest(**{k: str(v) for k, v in kw.items()}):
+                shutil.rmtree(self.tmp / "card" / "nxcupd", ignore_errors=True)
+                esp = fe.SiteESP({PATH: data}, seed=3, **kw)
+                r = self.fetch(data, esp=esp, slow_writes={i: 25 for i in range(0, 60, 7)})
+                self.assertEqual(r.result, E_OK)
+                self.assertEqual(self.card_file(), data)
+                self.assertEqual(esp.lost, 0)
+                self.assertEqual(self.net(r, "n_lost"), 0)
+                gap, pc, _ = r.longest_look
+                self.assertLess(gap, fe.FIFO * fe.T_BYTE)       # read before 512 bytes could come (44 ms)
+                firsts = self.starts(esp)
+                self.assertEqual(firsts, sorted(firsts, key=lambda f: f or 0))
+
+    def test_resume_from_a_partial_file(self) -> None:
+        data = dh.site_file(30000)
+        self.put(data[:12345])
+        r = self.fetch(data)
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.card_file(), data)
+        self.assertEqual(self.starts(r.esp_), [12345])        # Range from the file's length, its bytes hashed again
+        self.assertEqual(r.esp_.log[0]["last"], len(data) - 1)
+        self.assertEqual(r.esp_.log[0]["body"], len(data) - 12345)
+
+    def test_a_partial_file_longer_than_the_file(self) -> None:
+        data = dh.site_file(5000)
+        self.put(dh.site_file(6000))
+        r = self.fetch(data)
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.card_file(), data)
+        self.assertEqual(self.starts(r.esp_), [None])
+
+    def test_a_whole_partial_file_is_only_checked(self) -> None:
+        data = dh.site_file(3000)
+        self.put(data)
+        r = self.fetch(data)
+        self.assertEqual((r.result, r.esp_.log), (E_OK, []))
+
+    def test_drops_go_on_from_the_byte_they_ended_at(self) -> None:
+        """A connection that ends at any byte: the next GET asks from exactly there; no byte comes twice."""
+        data = dh.site_file(24000)
+        cuts = [1, 1459, 1460, 5000, 9999, 16384, 23999]
+        esp = fe.SiteESP({PATH: data}, faults=[{"kind": "drop", "at": c} for c in cuts])
+        r = self.fetch(data, esp=esp)
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.card_file(), data)
+        self.assertEqual(self.starts(esp), [None] + cuts)
+        self.assertEqual(sum(e["body"] for e in esp.log), len(data))      # no byte fetched twice
+
+    def test_three_empty_answers_are_no_answer(self) -> None:
+        data = dh.site_file(8000)
+        for kind in ("silent", "refuse"):
+            with self.subTest(kind=kind):
+                shutil.rmtree(self.tmp / "card" / "nxcupd", ignore_errors=True)
+                esp = fe.SiteESP({PATH: data}, faults=[{"kind": "drop", "at": 3000},
+                                                       {"kind": kind, "times": 3, "from": 1}])
+                r = self.fetch(data, esp=esp)
+                self.assertEqual(r.result, E_NO_ANSWER)
+                self.assertEqual(self.card_file(), data[:3000])  # what came is kept, as fetch_part keeps it
+                self.assertEqual(r.var("upd_got", 4), 3000)
+
+    def test_two_empty_answers_then_one(self) -> None:
+        data = dh.site_file(8000)
+        esp = fe.SiteESP({PATH: data}, faults=[{"kind": "drop", "at": 3000}, {"kind": "silent", "times": 2, "from": 1}])
+        r = self.fetch(data, esp=esp)
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.starts(esp), [None, 3000, 3000, 3000])
+
+    def test_quiet_and_a_short_stall(self) -> None:
+        data = dh.site_file(12000)
+        esp = fe.SiteESP({PATH: data}, faults=[{"kind": "stall", "at": 4000, "ms": 4000}])
+        r = self.fetch(data, esp=esp)                         # 4 s: waited for (10 s in the foreground)
+        self.assertEqual((r.result, self.starts(esp)), (E_OK, [None]))
+        shutil.rmtree(self.tmp / "card" / "nxcupd")
+        esp = fe.SiteESP({PATH: data}, faults=[{"kind": "stall", "at": 4000, "ms": 12000}])
+        r = self.fetch(data, esp=esp)                         # 12 s: quiet, gone on with a Range
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.card_file(), data)
+        self.assertEqual(len(esp.log), 2)
+        self.assertEqual(self.net(r, "n_quiets"), 1)
+        self.assertLessEqual(esp.log[1]["first"], 4000)
+
+    def test_background_waits_are_shorter(self) -> None:
+        data = dh.site_file(12000)
+        esp = fe.SiteESP({PATH: data}, faults=[{"kind": "stall", "at": 4000, "ms": 7000}])
+        r = self.fetch(data, args="-k -b", esp=esp)           # 7 s: past the background's 5 s
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(len(esp.log), 2)
+
+    def test_a_wrong_copy_is_fetched_once_more(self) -> None:
+        data = dh.site_file(10000)
+        esp = fe.SiteESP({PATH: data}, faults=[{"kind": "corrupt", "at": 7777}])
+        r = self.fetch(data, esp=esp)
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.card_file(), data)
+        self.assertEqual(self.starts(esp), [None, None])      # deleted, then from its start
+        esp = fe.SiteESP({PATH: data}, faults=[{"kind": "corrupt", "at": 5, "times": 2}])
+        shutil.rmtree(self.tmp / "card" / "nxcupd")
+        r = self.fetch(data, esp=esp)
+        self.assertEqual(r.result, E_WRONG_COPY)
+        self.assertIsNone(self.card_file())
+
+    def test_a_200_to_a_range_begins_again_once(self) -> None:
+        data = dh.site_file(9000)
+        self.put(data[:4000])
+        esp = fe.SiteESP({PATH: data}, faults=[{"kind": "ignore_range"}])
+        r = self.fetch(data, esp=esp)
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.card_file(), data)
+        self.put(data[:4000])
+        esp = fe.SiteESP({PATH: data}, faults=[{"kind": "ignore_range", "times": 0}, {"kind": "drop", "at": 2000}])
+        r = self.fetch(data, esp=esp)                         # a second 200 to a Range in one fetch
+        self.assertEqual(r.result, E_RANGE)
+
+    def test_answers_that_cannot_be_used(self) -> None:
+        data = dh.site_file(6000)
+        cases = [({"kind": "wrong_range"}, E_RANGE, True), ({"kind": "wrong_total"}, E_WRONG_COPY, True),
+                 ({"kind": "chunked"}, E_PIECES, False), ({"kind": "no_length"}, E_NO_LENGTH, False),
+                 ({"kind": "status", "code": 404}, E_STATUS, False), ({"kind": "status", "code": 503}, E_STATUS, True)]
+        for fault, code, partial in cases:
+            with self.subTest(fault=str(fault)):
+                shutil.rmtree(self.tmp / "card" / "nxcupd", ignore_errors=True)
+                if partial:
+                    self.put(data[:100])
+                esp = fe.SiteESP({PATH: data}, faults=[fault])
+                r = self.fetch(data, esp=esp)
+                self.assertEqual(r.result, code)
+                if code == E_STATUS:
+                    self.assertEqual(r.var("upd_status"), fault["code"])
+                self.assertEqual(self.card_file(), data[:100] if partial else b"")
+
+    def test_a_wrong_length_is_a_wrong_copy(self) -> None:
+        data = dh.site_file(6000)
+        esp = fe.SiteESP({PATH: data + b"x"})
+        r = self.fetch(data, esp=esp)
+        self.assertEqual(r.result, E_WRONG_COPY)
+
+
+class TestOverflow(Base):
+    """A client too slow loses bytes in the UART; NET notices (a piece not followed by what should follow it),
+    drops that piece and goes on with a Range: the file still right."""
+
+    def test_a_card_write_of_120ms(self) -> None:
+        data = dh.site_file(40000)
+        esp = fe.SiteESP({PATH: data}, gap_ms=(0, 0))
+        r = self.fetch(data, esp=esp, slow_writes={6: 120})
+        self.assertGreater(esp.lost, 0)
+        self.assertGreaterEqual(self.net(r, "n_lost"), 1)
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.card_file(), data)
+
+    def test_a_launcher_slow_to_give_back(self) -> None:
+        data = dh.site_file(20000)
+        esp = fe.SiteESP({PATH: data}, gap_ms=(0, 0))
+        r = self.fetch(data, esp=esp, pokes={"slow_yield": int(15 * fe.MS / 33)})
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(self.card_file(), data)
+
+    def test_far_too_slow_gives_up(self) -> None:
+        data = dh.site_file(20000)
+        esp = fe.SiteESP({PATH: data}, gap_ms=(0, 0))
+        r = self.fetch(data, esp=esp, pokes={"slow_yield": int(60 * fe.MS / 33)})
+        self.assertEqual(r.result, E_NO_ANSWER)
+        got = self.card_file() or b""
+        self.assertEqual(got, data[:len(got)])                # only whole pieces reached the card
+
+
+class TestBreak(Base):
+    def test_break_keeps_what_came_and_the_next_run_goes_on(self) -> None:
+        """BREAK at every request of a fetch that takes several: each time the file holds whole pieces only, and
+        the run after asks for exactly the rest; in the end the file is right and no byte came twice."""
+        data = dh.site_file(20000)
+        cuts = [3000, 7000, 12000, 16000]
+        for k in range(len(cuts) + 1):
+            with self.subTest(request=k):
+                shutil.rmtree(self.tmp / "card" / "nxcupd", ignore_errors=True)
+                faults = [{"kind": "drop", "at": c} for c in cuts]
+                esp = fe.SiteESP({PATH: data}, faults=faults)
+                runs = {}
+
+                def hook(n, path, first, k=k):
+                    if n == k:
+                        runs["r"].break_at = runs["r"].ticks + int(0.2 * dh.FRAME * 50)
+
+                esp.on_request = hook
+                r = dh.DotRun(dh.with_file(BINARY, SYMBOLS, data), SYMBOLS, Card(self.tmp / "card"), esp)
+                runs["r"] = r
+                r.start(f"-k {URL}", 600)
+                self.assertEqual(r.clean(), [])
+                self.assertEqual(r.m.memory[SYMBOLS["r_fetch"]], E_STOPPED)
+                kept = self.card_file() or b""
+                self.assertEqual(kept, data[:len(kept)])
+                self.assertEqual(r.var("upd_got", 4), len(kept))
+                esp2 = fe.SiteESP({PATH: data}, faults=[f for f in faults if f["at"] > len(kept)])
+                r2 = self.fetch(data, esp=esp2)
+                self.assertEqual(r2.result, E_OK)
+                self.assertEqual(self.card_file(), data)
+                self.assertEqual(esp2.log[0]["first"], len(kept) or None)
+
+
+class TestMemory(Base):
+    def test_into_memory(self) -> None:
+        u1 = bytes(range(32, 127)) * 3 + b"0123"           # 289 bytes, as the announcement
+        r = self.fetch(u1, args="-m")
+        self.assertEqual(r.result, E_OK)
+        self.assertEqual(r.var("upd_got"), 289)
+        mem = r.page(r.allocated[2])[dh_membuf():dh_membuf() + 289]
+        self.assertEqual(mem, u1)
+        self.assertIsNone(self.card_file())
+
+    def test_too_long_for_its_room(self) -> None:
+        r = self.fetch(bytes(291), args="-m")
+        self.assertEqual(r.result, E_LONG)
+
+    def test_its_failures(self) -> None:
+        for fault, code in (({"kind": "status", "code": 404}, E_STATUS), ({"kind": "chunked"}, E_PIECES),
+                            ({"kind": "silent"}, E_NO_ANSWER), ({"kind": "drop", "at": 100}, E_NO_ANSWER)):
+            with self.subTest(fault=str(fault)):
+                esp = fe.SiteESP({PATH: bytes(289)}, faults=[fault])
+                r = self.fetch(bytes(289), args="-m", esp=esp)
+                self.assertEqual(r.result, code)
+
+
+def dh_membuf() -> int:
+    return SYMBOLS["MEMBUF"] - 0x8000
+
+
+if __name__ == "__main__":
+    unittest.main()

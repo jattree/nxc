@@ -56,8 +56,9 @@ lc_old          equ V + 239                 ; 1
 bar_next        equ V + 240                 ; 4: got at which the bar's next cell is drawn
 bar_step        equ V + 244                 ; 4
 bar_x           equ V + 248                 ; 1
-slow_yield      equ V + 249                 ; 2: a test's slow launcher, loops of 26 T-states each
+slow_yield      equ V + 249                 ; 2: a test's slow launcher, loops of 33 T-states each
 GMRBUF          equ V + 256                 ; 256
+MEMBUF          equ V + $600                ; -m: the answer, mem_room long at most
 STACK_TOP       equ $a000
 
         org     $2000
@@ -218,8 +219,12 @@ stub_ei:
 run:    call    lines                       ; the video timing, for the card writes' times
         ld      hl,(frames)
         ld      (t_start),hl
-        ld      c,1                         ; foreground: BREAK stops it
-        call    net_open
+        ld      c,1                         ; foreground: BREAK stops it (-b: the background's waits, no BREAK)
+        ld      a,(bg)
+        or      a
+        jr      z,.open
+        dec     c
+.open:  call    net_open
         ld      (r_open),a
         or      a
         ret     nz
@@ -228,8 +233,18 @@ run:    call    lines                       ; the video timing, for the card wri
         call    gmr
         ld      hl,(frames)
         ld      (t_fetch),hl
-        call    net_fetch
+        ld      a,(mem)
+        or      a
+        jr      z,.file
+        ld      de,MEMBUF                   ; -m: into memory, as the check takes u1
+        ld      bc,(mem_room)
+        call    net_get_mem
         ld      (r_fetch),a
+        ld      (upd_got),bc
+        jr      .done
+.file:  call    net_fetch
+        ld      (r_fetch),a
+.done:
         ld      hl,(frames)
         ld      (t_end),hl
         jp      net_close
@@ -671,12 +686,20 @@ parse_args:
         inc     hl
         cp      'f'
         jr      z,.f
+        cp      'm'
+        jr      z,.m
+        cp      'b'
+        jr      z,.b
         cp      'k'
         scf
         ret     nz
         ld      (keep),a
         jr      .word
 .f:     ld      (fresh),a
+        jr      .word
+.m:     ld      (mem),a
+        jr      .word
+.b:     ld      (bg),a
         jr      .word
 .given: ld      de,URLBUF                   ; a URL: to the next space or the end
 .c:     call    .end
@@ -1261,7 +1284,8 @@ print0: ld      a,(hl)
 ; ---- texts and the files' sizes and hashes
 
 s_title:        db      "NXC download test", 13, "fetching", ' ' | $80
-s_usage:        db      ".dltest [-f] [-k] [URL]", 13, "-f begin again, -k keep the file", 13
+s_usage:        db      ".dltest [-f] [-k] [-m] [-b] [URL]", 13, "-f begin again, -k keep the file", 13
+                db      "-m into memory, -b background", 13
                 db      "no URL: a 1.1 MB file from", 13, "updates.fogjaw.co", 'm' | $80
 s_no_ram:       db      "Not enough free RA", 'M' | $80
 s_cut:          db      "DLTEST is cut: copy it again", 13, 0
@@ -1318,6 +1342,9 @@ page_hash:      db      0
 page_vars:      db      0
 own_handle:     db      0
 fresh:          db      0
+mem:            db      0
+bg:             db      0
+mem_room:       dw      290
 keep:           db      0
 want:           dw      0
 r_open:         db      $ff
