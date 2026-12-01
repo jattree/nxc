@@ -121,6 +121,7 @@ Not given to NextZXOS: a part copies a name into `NAMEBUF` (or data into its own
 | `upd_size` | 4 | NET's input: the file's length, little-endian |
 | `upd_hash` | 32 | NET's input: its BLAKE2s-256 |
 | `upd_got` | 4 | NET's output, as it goes: bytes of the file on the card |
+| `upd_win`, `upd_win_pages` | 1, 8 | NET's window: 1 to 8 pages (taken with the data pages), each answer received into them at 0x4000 and written to the card only once it is all in, so no card call happens while the UART fills |
 | `upd_u1` | 290 | the announcement, as NET's `net_get_mem` got it |
 | `upd_ready` | 40 | the banner's fields, as STATE.TXT's `ready` line |
 | `upd_seen` | 14 | STATE.TXT's `seen` |

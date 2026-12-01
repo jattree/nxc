@@ -363,7 +363,7 @@ upd_bg_tick:
         xor     a
         ret
 
-; upd_banner_on from upd_result: on for E_READY, off for an answer that says there is none.
+; upd_banner_on from upd_result: 1 for E_READY, 2 for E_NEEDS (its line in the banner's place), 0 for up to date.
 upd_banner_set:
         ld      a,(upd_result)
         cp      E_READY
@@ -373,6 +373,7 @@ upd_banner_set:
         ld      b,0
         jr      z,.set
         cp      E_NEEDS
+        ld      b,2
         ret     nz
 .set:   ld      a,b
         ld      (upd_banner_on),a
@@ -382,7 +383,14 @@ upd_banner_set:
 BANNER_COLS     equ 37
 upd_draw_banner:
         ld      de,SBUF
-        call    upd_banner
+        ld      a,(upd_banner_on)
+        cp      2
+        jr      nz,.ready
+        ld      hl,t_needs_line
+        call    copy_text
+        jr      .drawn
+.ready: call    upd_banner
+.drawn:
         ld      hl,0
         ld      a,KEYS1_Y
         ld      bc,320
@@ -419,6 +427,7 @@ upd_draw_banner:
         jp      draw_text_at
 
 upd_banner_on:  db      0
+t_needs_line:   db      "A new release needs INSTALL.NEX: see github.com/jattree/nxc", 0
 upd_bg_done:    db      0
 upd_bg_want:    db      0
 

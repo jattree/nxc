@@ -1,0 +1,429 @@
+"""PLAN and PLAN2, parts 7 and 8 of c:/dot/NXC (firmware/upd_plan.asm, upd_plan2.asm): the update's plan on the Z80
+harness, as `.nxc update` makes it, against tools/nxc_update_ref.py's update() on a twin card. The chip (NET, part 2)
+and the signature (VER1, part 4) are stood in for by Python (the harness's traps) against a site laid out by
+pages_site.py; CHECK, HASH, PLAN, PLAN2 and APPLY run as they are. The whole card byte for byte after U; with APPLY
+made to return at once, c:/nxcupd's PLAN.TXT, RECORD.STG and NEWS.STG against the reference's write_plan and the
+games counted against plan.games; a power cut at every change U makes to the card, the launcher opened again (its
+recovery) and U again, the card as the reference leaves it. Needs sjasmplus and the `z80` package.
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import shutil
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import update_fixtures as F  # noqa: E402
+import nxc_harness as nh  # noqa: E402
+from install_harness import Card  # noqa: E402
+from test_nxc_update_ref import GAMES, fake_patches  # noqa: E402
+
+ref = F.ref
+HAVE = shutil.which("sjasmplus") is not None and nh.z80 is not None
+NET_AT, VER_AT = 40960, 40960 + 2 * 8192            # parts 2 and 4 in the file
+APPLY_AT = 40960 + 7 * 8192                          # part 9
+E_OK, E_STATUS, E_WRONG_COPY, E_UPDATED = 0, 3, 11, 25
+F_OPEN, F_CLOSE, F_WRITE, F_MKDIR, F_RMDIR, F_UNLINK, F_RENAME = 0x9A, 0x9B, 0x9E, 0xAA, 0xAB, 0xAD, 0xB0
+MODE_CREATE = 0x0E
+CANARY = 0xA5
+
+
+def build(apply: bool = True) -> tuple[bytes, dict[str, int]]:
+    """NXC as built, NET and VER1 stand-ins whose entries jump to places the test traps; the task's stack marked, to
+    see how deep it goes. apply False: APPLY's apply_run returns E_OK at once."""
+    binary, symbols = nh.assemble()
+    b = bytearray(binary)
+    net = bytearray(8192)
+    for k in range(4):
+        net[3 * k:3 * k + 3] = bytes((0xC3,)) + (0x7F00 + 3 * k).to_bytes(2, "little")
+    net[-4:] = b"NXN2"
+    b[NET_AT:NET_AT + 8192] = net
+    for k in range(2):
+        b[VER_AT + 3 * k:VER_AT + 3 * k + 3] = bytes((0xC3,)) + (0x5F00 + 3 * k).to_bytes(2, "little")
+    if not apply:
+        b[APPLY_AT + 3:APPLY_AT + 6] = bytes((0xAF, 0xC9, 0x00))            # xor a; ret
+    at = nh.FIRST_PART + symbols["TASK_STACK"] - 0x8000
+    b[at:at + 320] = bytes([CANARY]) * 320
+    return bytes(b), symbols
+
+
+class FolderSite:
+    """A site folder as pages_site.py lays it out, read as the reference reads the site (whole answers)."""
+
+    def __init__(self, root: Path) -> None:
+        self.root = root
+        self.got: list[str] = []
+
+    def get(self, path, limit=1 << 20):
+        self.got.append(path)
+        return (self.root / path.lstrip("/")).read_bytes()
+
+    def stream(self, path, sink, first=None, last=None, on_head=None):
+        data = self.get(path)
+        if on_head is not None:
+            on_head(206 if first else 200, first or 0, len(data))
+        sink(data[first or 0:])
+        return 200, first or 0, len(data)
+
+
+class Stand:
+    """NET and VER1 for the Z80, from the same site folder: net_fetch writes the file the site holds, whole."""
+
+    def __init__(self, site: Path, symbols: dict[str, int]) -> None:
+        self.site = site
+        self.s = symbols
+        self.fetched: list[str] = []
+
+    def install(self, launcher: nh.Launcher) -> None:
+        for k, fn in enumerate((self.net_open, self.net_close, self.net_get_mem, self.net_fetch)):
+            launcher.trap(0x7F00 + 3 * k, fn)
+        launcher.trap(0x5F00, self.v_start)
+        launcher.trap(0x5F03, self.v_step)
+        launcher.trap(self.s["wait_release"], self.key_at_end)
+
+    def key_at_end(self, l):
+        """In place of wait_release: a key pressed in a moment (U's page waits for one at its end)."""
+        l.steps = [("key", "space")]
+        l.next_step_at = l.ticks + nh.FRAME
+
+    def data(self, l, name):
+        path = l.string(self.s[name])
+        host = self.site / path.lstrip("/")
+        return path, (host.read_bytes() if host.is_file() else None)
+
+    def net_open(self, l):
+        l.m.a = 0
+
+    def net_close(self, l):
+        pass
+
+    def net_get_mem(self, l):
+        m = l.m
+        path, data = self.data(l, "upd_url")
+        if data is None:
+            m.a = E_STATUS
+            m.set_memory_block(self.s["upd_status"], (404).to_bytes(2, "little"))
+            return
+        m.set_memory_block(m.de, data[:m.bc])
+        m.bc = min(len(data), m.bc)
+        m.a = 0
+
+    def net_fetch(self, l):
+        m = l.m
+        path, data = self.data(l, "upd_url")
+        into = l.string(self.s["upd_file"])
+        size = int.from_bytes(bytes(m.memory[self.s["upd_size"]:self.s["upd_size"] + 4]), "little")
+        want = bytes(m.memory[self.s["upd_hash"]:self.s["upd_hash"] + 32])
+        self.fetched.append(path)
+        if data is None:
+            m.a = E_STATUS
+            return
+        if len(data) != size or hashlib.blake2s(data).digest() != want:
+            m.a = E_WRONG_COPY
+            return
+        folder, leaf = l.card.parent_and_name(into)
+        (folder / leaf).write_bytes(data)
+        m.a = 0
+
+    def v_start(self, l):
+        self.u1 = bytes(l.m.memory[l.m.de:l.m.de + 289])
+        l.m.a = 0
+
+    def v_step(self, l):
+        f = F.nxc_sign.parse_announcement(self.u1)
+        l.m.a = 1 if f and F.nxc_sign.verify(F.TEST_PUB, f["body"], f["sig"]) else 2
+
+
+def tree(root: Path, skip=()) -> dict[str, bytes | None]:
+    """Every file and folder under root by its path as written (case and all), each file's bytes."""
+    out = {}
+    for p in sorted(root.rglob("*")):
+        rel = str(p.relative_to(root)).replace(os.sep, "/")
+        if rel in skip:
+            continue
+        out[rel] = p.read_bytes() if p.is_file() else None
+    return out
+
+
+def diff(a: dict, b: dict) -> list[str]:
+    return sorted(k for k in set(a) | set(b) if a.get(k, 0) != b.get(k, 0))
+
+
+def changes(launcher: nh.Launcher, function: int) -> bool:
+    """Does this esxDOS call change the card: F_OPEN to write, F_WRITE and F_CLOSE of a file open to write, F_UNLINK,
+    F_RENAME, F_MKDIR, F_RMDIR."""
+    m = launcher.m
+    if function in (F_UNLINK, F_RENAME, F_MKDIR, F_RMDIR):
+        return True
+    if function == F_OPEN:
+        return m.b == MODE_CREATE
+    if function in (F_WRITE, F_CLOSE):
+        e = launcher.handles.get(m.a)
+        return e is not None and e[0] == "file" and e[4] == MODE_CREATE
+    return False
+
+
+class Committed(Exception):
+    pass
+
+
+@unittest.skipUnless(HAVE, "needs sjasmplus and the z80 package")
+class Plan(unittest.TestCase):
+    """tests/test_nxc_update_ref.py's small card: five games, R0 on the card, the player's games beside Alpha's and
+    Beta's patches. R1: Alpha changed, Beta and Gamma gone (Beta's folder keeps the player's game, Gamma's is left
+    empty), Epsilon new, a new loader and launcher, three clip files. R2 (from R1): Delta changed, a clip changed, one
+    gone, one new."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = F.TempDir()
+        w = cls.tmp.path
+        cls.binary, cls.symbols = build()
+        cls.binary_noapply, _ = build(apply=False)
+        patches = fake_patches(w / "p0", {g: g.encode() + b" v1" for g in GAMES})
+        cls.r0 = Path(F.make_release.build(str(w / "r0"), patches=str(patches), make_zip=False, say=F.quiet,
+                                           date="2026-12-01", with_history=False))
+        cls.r1 = w / "r1" / "nxc-install"
+        shutil.copytree(cls.r0, cls.r1)
+        loader, launcher = F.carried(cls.r0, "dot/NXCLOAD"), F.carried(cls.r0, "dot/NXC")
+        cls.r1_id = F.remake(cls.r1, "2026-12-02", loader=loader[:-6] + b"26.12.9", launcher=launcher + bytes(8192),
+                             clips={"SHOW.IDX": b"NXSH idx 1", "SHOW01.PAK": F.clip_bytes(1, 1, 3000),
+                                    "SHOW05.PAK": F.clip_bytes(5, 1, 2000)},
+                             patches={"Alpha (1984)(A)/Alpha (1984)(A).nxc": b"Alpha v2, longer",
+                                      "Epsilon (1990)(F)/Epsilon (1990)(F).nxc": b"Epsilon v1",
+                                      "Epsilon (1990)(F)/Epsilon (1990)(F).nfo": b"nfo of Epsilon"},
+                             drop=["Beta (1985)(B)", "Gamma (1986)(C)"])
+        cls.r2 = w / "r2" / "nxc-install"
+        shutil.copytree(cls.r1, cls.r2)
+        cls.r2_id = F.remake(cls.r2, "2026-12-03", clips={"SHOW.IDX": b"NXSH idx 2",
+                                                          "SHOW01.PAK": F.clip_bytes(1, 2, 3100),
+                                                          "SHOW07.PAK": F.clip_bytes(7, 1, 1500)},
+                             drop_clips=["SHOW05.PAK"], patches={"Delta (1987)(D)/Delta (1987)(D).nxc": b"Delta v2"})
+        cls.card0 = F.fake_card(w / "card0")
+        F.install(cls.card0, cls.r0)
+        F.add_games(cls.card0, ["Alpha (1984)(A)", "Beta (1985)(B)"])
+        cls.site1 = F.site_for(cls.r1, w / "site1", "20261202100000")
+        cls.site2 = F.site_for(cls.r2, w / "site2", "20261203100000")
+        cls.n = 0
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def fresh(self, card: Path) -> Path:
+        Plan.n += 1
+        out = self.tmp.path / ("run%d" % Plan.n)
+        shutil.copytree(card, out)
+        return out
+
+    # ---- the two clients
+
+    def ref_update(self, card: Path, site: Path) -> tuple[Path, str]:
+        out = self.fresh(card)
+        line = ref.update(ref.HostCard(str(out)), FolderSite(site), F.TEST_PUB, say=F.quiet)
+        return out, line
+
+    def ref_plan(self, card: Path, site: Path):
+        """The reference's card at its commit (PLAN.TXT, RECORD.STG, NEWS.STG written), and its plan."""
+        out = self.fresh(card)
+        plans = []
+        orig_write, orig_apply = ref.write_plan, ref.apply
+
+        def keep(c, plan):
+            plans.append(plan)
+            return orig_write(c, plan)
+
+        def stop(c, say=print):
+            raise Committed()
+        ref.write_plan, ref.apply = keep, stop
+        try:
+            ref.update(ref.HostCard(str(out)), FolderSite(site), F.TEST_PUB, say=F.quiet)
+        except Committed:
+            pass
+        finally:
+            ref.write_plan, ref.apply = orig_write, orig_apply
+        return out, plans[0]
+
+    def launcher(self, root: Path, site: Path, binary: bytes | None = None) -> tuple[nh.Launcher, Stand]:
+        m = nh.Launcher(binary or self.binary, self.symbols, Card(root), steps=[])
+        stand = Stand(site, self.symbols)
+        stand.install(m)
+        return m, stand
+
+    def z80_update(self, card: Path, site: Path, binary: bytes | None = None, copy: bool = True):
+        root = self.fresh(card) if copy else card
+        m, stand = self.launcher(root, site, binary)
+        m.start("update", limit_seconds=600)
+        self.assertEqual(m.clean(), [])
+        return root, m, stand
+
+    def depth(self, m: nh.Launcher) -> int:
+        low, top = self.symbols["TASK_STACK"], self.symbols["TASK_STACK_TOP"]
+        mem = m.mems[-1]
+        return top - next(a for a in range(low, top) if mem[a] != CANARY)
+
+    def result(self, m: nh.Launcher) -> int:
+        return m.var("upd_result", 1)
+
+    def same_update(self, card: Path, site: Path, line_has: str | None = None):
+        """U on the Z80 and the reference's update() on twin cards: the same card after, byte for byte. Then the plan
+        alone (APPLY made to return): the same plan, record and news, and the games counted."""
+        want, line = self.ref_update(card, site)
+        got, m, stand = self.z80_update(card, site)
+        if line_has:
+            self.assertIn(line_has, line)
+        self.assertEqual(self.result(m), E_UPDATED if line.startswith("Updated") else self.result(m))
+        self.assertEqual(diff(tree(got), tree(want)), [])
+        self.assertLessEqual(self.depth(m), 160)
+        staged, plan = self.ref_plan(card, site)
+        got2, m2, _ = self.z80_update(card, site, self.binary_noapply)
+        for name in ("PLAN.TXT", "RECORD.STG", "NEWS.STG"):
+            a, b = staged / "nxcupd" / name, got2 / "nxcupd" / name
+            self.assertEqual(b.read_bytes() if b.exists() else None, a.read_bytes() if a.exists() else None, name)
+        counts = [m2.var("upd_counts", 6) >> (16 * i) & 0xFFFF for i in range(3)]
+        self.assertEqual(counts, [plan.games[k] for k in ("new", "updated", "removed")])
+        written = m2.var("upd_written", 4)
+        self.assertEqual(written, plan.written)
+        objs = (got2 / "nxcupd" / "OBJS.STG").read_bytes().decode().split("\r\n")[:-1]
+        order = sorted(plan.objects, key=lambda k: [s[1] for s in plan.steps].index(k + ".OBJ"))
+        self.assertEqual(objs, ["%s %d %s" % (plan.objects[k][0].hex(), plan.objects[k][1], plan.objects[k][2])
+                                for k in order])
+        return want, got, plan, m
+
+    # ---- the cards
+
+    def test_the_small_card(self):
+        """New, updated and removed games, the player's game left in Beta's folder, Gamma's folder removed once
+        empty, the loader and hand-off swapped, the launcher last, the clips."""
+        want, got, plan, m = self.same_update(self.card0, self.site1, "1 new, 1 updated, 2 removed")
+        kinds = {s[0] for s in plan.steps}
+        self.assertEqual(kinds, {"S", "D", "C", "R"})
+        self.assertTrue((got / "nxc" / "Beta (1985)(B)" / "My own copy 1.z80").exists())
+        self.assertFalse((got / "nxc" / "Gamma (1986)(C)").exists())
+        self.assertTrue((got / "DOT" / "NXC.OLD").exists())
+
+    def test_clips_gone_and_changed(self):
+        """On from R1 to R2: a clip changed, one gone, one new, a patch changed."""
+        r1, _ = self.ref_update(self.card0, self.site1)
+        ref.start(ref.HostCard(str(r1)), say=F.quiet)
+        want, got, plan, m = self.same_update(r1, self.site2)
+        self.assertIn(("D", "-", "nxc/_games/SHOW05.PAK"), plan.steps)
+
+    def test_news_the_same_is_not_written(self):
+        """A card whose NEWS.TXT is already the news the update has: no NEWS.STG, no step for it."""
+        _, plan = self.ref_plan(self.card0, self.site1)
+        self.assertIsNotNone(plan.news)
+        card = self.fresh(self.card0)
+        (card / "nxc" / "NEWS.TXT").write_bytes(plan.news)
+        want, got, plan2, m = self.same_update(card, self.site1)
+        self.assertIsNone(plan2.news)
+
+    def test_a_card_that_needs_known_txt(self):
+        """Delta's patch not in the record and not the list's: KNOWN.TXT says it is nxc's, fetched for it."""
+        card = self.fresh(self.card0)
+        rec = card / "nxc" / "INSTALLED.TXT"
+        rec.write_bytes(b"".join(l for l in rec.read_bytes().splitlines(keepends=True)
+                                 if b"Delta (1987)(D).nxc" not in l))
+        (card / "nxc" / "Delta (1987)(D)" / "Delta (1987)(D).nxc").write_bytes(b"Delta v0")
+        r = self.tmp.path / "rk" / "nxc-install"
+        shutil.copytree(self.r1, r)
+        F.remake(r, "2026-12-05", patches={"Delta (1987)(D)/Delta (1987)(D).nxc": b"Delta v2"})
+        known = (r / "KNOWN.TXT").read_bytes()
+        (r / "KNOWN.TXT").write_bytes(known + b"%08x %d nxc/Delta (1987)(D)/Delta (1987)(D).nxc\r\n" % (
+            F.make_release.zlib.crc32(b"Delta v0"), len(b"Delta v0")))
+        site = F.site_for(r, self.tmp.path / "sk", "20261205100000")
+        want, got, plan, m = self.same_update(card, site)
+        self.assertEqual((got / "nxc" / "Delta (1987)(D)" / "Delta (1987)(D).nxc").read_bytes(), b"Delta v2")
+        rows = ref.parse_files(F.make_release.files_list(str(r)), plan.release)
+        known = ref.object_path(next(h for h, _, _, k, p in rows if p == "KNOWN.TXT"))
+        _, m, stand = self.z80_update(card, site)
+        self.assertIn(known, stand.fetched)
+
+    def test_known_txt_only_when_needed(self):
+        got, m, stand = self.z80_update(self.card0, self.site1)
+        self.assertFalse(any("KNOWN" in p for p in stand.fetched))
+        rows = ref.parse_files(F.make_release.files_list(str(self.r1)), self.r1_id)
+        known = ref.object_path(next(h for h, _, _, k, p in rows if p == "KNOWN.TXT"))
+        self.assertNotIn(known, stand.fetched)
+
+    def test_the_loaders_build_cache(self):
+        card = self.fresh(self.card0)
+        cache = card / "nxc" / "_cache"
+        cache.mkdir()
+        (cache / "A1B2C3D4.BIN").write_bytes(b"a build" * 100)
+        (cache / "INDEX.DAT").write_bytes(b"an index")
+        want, got, plan, m = self.same_update(card, self.site1)
+        self.assertFalse((got / "nxc" / "_cache").exists())
+
+    def test_a_loader_left_under_its_old_name(self):
+        card = self.fresh(self.card0)
+        F.with_old_loader(card)
+        want, got, plan, m = self.same_update(card, self.site1)
+        self.assertEqual(plan.steps[1], ("D", "-", "DOT/NEXCLASH"))
+        self.assertFalse((got / "DOT" / "NEXCLASH").exists())
+
+    def test_a_players_file_where_a_patch_goes(self):
+        card = self.fresh(self.card0)
+        mine = card / "nxc" / "Epsilon (1990)(F)"
+        mine.mkdir()
+        (mine / "Epsilon (1990)(F).nxc").write_bytes(b"the player's own")
+        want, got, plan, m = self.same_update(card, self.site1)
+        self.assertEqual((got / "nxc" / "Epsilon (1990)(F)" / "Epsilon (1990)(F).nxc").read_bytes(),
+                         b"the player's own")
+
+    def test_a_folder_of_another_case(self):
+        """A new game's folder there already, spelt otherwise: the plan writes into the card's own."""
+        card = self.fresh(self.card0)
+        (card / "nxc" / "EPSILON (1990)(F)").mkdir()
+        want, got, plan, m = self.same_update(card, self.site1)
+        self.assertTrue(any(s[2].startswith("nxc/EPSILON (1990)(F)/") for s in plan.steps))
+
+    # ---- power cuts
+
+    def test_a_power_cut_at_every_change_of_u(self):
+        """A cut at each esxDOS call of U that changes the card, the launcher opened again (its recovery) and U again:
+        the card as the reference's update() leaves it (c:/dot/NXC.OLD aside: the next open's)."""
+        want, _ = self.ref_update(self.card0, self.site1)
+        done = tree(want, skip=("DOT/NXC.OLD",))
+        total = [0]
+
+        def count(launcher, function, name):
+            total[0] += changes(launcher, function)
+        m, _ = self.launcher(self.fresh(self.card0), self.site1)
+        m.fail = count
+        m.start("update", limit_seconds=600)
+        seen = set()
+        for k in range(total[0]):
+            root = self.fresh(self.card0)
+            m, _ = self.launcher(root, self.site1)
+            n = [0]
+
+            def cut(launcher, function, name, k=k):
+                if changes(launcher, function):
+                    n[0] += 1
+                    if n[0] > k:
+                        return "cut"
+                return None
+            m.fail = cut
+            with self.assertRaises(nh.PowerCut):
+                m.start("update", limit_seconds=600)
+            host = ref.HostCard(str(root))
+            if not host.exists("dot/NXC"):
+                self.assertTrue(ref.rescue_launcher(host), k)
+            key = hashlib.sha256(repr(sorted(tree(root).items())).encode()).digest()
+            if key in seen:
+                shutil.rmtree(root)
+                continue
+            seen.add(key)
+            self.z80_update(root, self.site1, copy=False)
+            self.assertEqual(diff(tree(root, skip=("DOT/NXC.OLD",)), done), [], "cut %d" % k)
+            shutil.rmtree(root)
+        print("\nU on the small card: %d cuts, %d cards" % (total[0], len(seen)), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
