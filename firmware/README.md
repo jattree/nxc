@@ -249,7 +249,7 @@ NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/t
 
 `.nxc` lists the games `c:/nxc/_games/GAMES.TXT` names (`../tools/make_release.py`, `games_index`) in its order, A to
 Z, those whose files are in their folders first (0 shows them all, the others dim, and one not ready says what it
-needs: the files of its first target). Ready is by name and length alone, as the loader finds a game: any file in the
+needs: the files not found of the target with the fewest missing, the first of them on a tie). Ready is by name and length alone, as the loader finds a game: any file in the
 folder of the length of a target of one file, or every file of a set by its name, in any case, at its own length; a
 `.sna` target does not count, and a folder whose name starts with `_` is never a game. No game file is read at the
 start. The highlighted game's loading picture comes once the cursor has rested 0.3 s, a piece at a time between key

@@ -567,12 +567,12 @@ scan_game:
         call    copy_text
         pop     hl
         call    at
-        ret     c
+        jp      c,note_needs                ; no folder: all it needs
         ld      a,'*'
         ld      b,DIR_LFN
         rst     $08
         db      F_OPENDIR
-        ret     c
+        jp      c,note_needs
         ld      (dh),a
 .entry: ld      a,(dh)
         ld      hl,DIRBUF
@@ -601,6 +601,7 @@ scan_game:
         jr      .entry
 .end:   ld      hl,dh
         call    close_at
+        call    note_needs
         ld      a,(single_seen)             ; ready: a file of one target's length, or a whole set
         or      a
         jr      nz,.ready
@@ -636,6 +637,75 @@ scan_game:
         ret
 .ready: ld      a,GF_READY
         ld      (scan_ready),a
+        ret
+
+; What the game (cur_line) needs, into NEEDS: of the targets this loader reads, the one with the fewest files not
+; found (the first of them on a tie), and those files as bits; a target of one file misses its one file (were it
+; there, the game would be ready). None read: target 0, all its files. tools/nxc_launcher.py, missing.
+note_needs:
+        ld      a,$ff
+        ld      (nb_count),a
+        ld      (nb_mask),a
+        xor     a
+        ld      (nb_t),a
+        ld      a,(target_n)
+        or      a
+        jr      z,.store
+        ld      b,a
+        ld      c,0
+.t:     push    bc
+        ld      b,0
+        ld      hl,target_files
+        add     hl,bc
+        ld      a,(hl)
+        or      a
+        jr      z,.next                     ; not one this loader reads
+        ld      b,a                         ; D: a bit for each of its files
+        ld      e,a
+        xor     a
+.all:   scf
+        rla
+        djnz    .all
+        ld      d,a
+        ld      a,e
+        cp      1
+        ld      a,d                         ; one file: missing
+        jr      z,.miss
+        ld      b,0
+        ld      hl,target_have
+        add     hl,bc
+        ld      a,(hl)
+        cpl
+        and     d                           ; a set: its files not found
+.miss:  ld      d,a
+        ld      e,0                         ; how many
+        ld      b,8
+.n:     rrca
+        jr      nc,.n0
+        inc     e
+.n0:    djnz    .n
+        ld      a,(nb_count)                ; fewer than any before: this one
+        cp      e
+        jr      c,.next
+        jr      z,.next
+        ld      a,e
+        ld      (nb_count),a
+        ld      a,c
+        ld      (nb_t),a
+        ld      a,d
+        ld      (nb_mask),a
+.next:  pop     bc
+        inc     c
+        djnz    .t
+.store: ld      hl,(cur_line)               ; NEEDS: the target, its files' bits
+        add     hl,hl
+        ld      de,NEEDS
+        add     hl,de
+        ld      a,(nb_t)
+        ld      (hl),a
+        inc     hl
+        ld      a,(nb_mask)
+        ld      (hl),a
         ret
 
 ; The targets of LINE's accepts as items, ITEM_SIZE each: target, its file, length, name in LINE (ended by '*'); and
