@@ -23,8 +23,9 @@ sjasmplus run that makes `sdcard/dot/NXC`, so a part uses the launcher's labels 
 | 7 | PLAN | 81,920 | slot A, 0x6000 | `NXP1` | `upd_plan.asm` (+ `upd_plan_lib.asm`) | main |
 | 8 | PLAN2 | 90,112 | slot A, 0x6000 | `NXP2` | `upd_plan2.asm` (+ `upd_plan_lib.asm`) | main |
 | 9 | APPLY | 98,304 | slot A, 0x6000 | `NXA1` | `upd_apply.asm` | main |
+| 10 | DET | 106,496 | slot A, 0x6000 | `NXD1` | `launch_det.asm` | launcher (not the update's) |
 
-The file is then 106,496 bytes. Part N (N >= 2) is at offset `40960 + (N - 2) * 8192` (`PART_AT(N)`), 8,192 bytes,
+The file is then 114,688 bytes. Part N (N >= 2) is at offset `40960 + (N - 2) * 8192` (`PART_AT(N)`), 8,192 bytes,
 its tag in its last 4 (0x7FFC in slot A, 0x5FFC in slot B). Until a part's code lands its place holds 8,188 zero
 bytes and its tag, so offsets never move. A later part goes at the end.
 
@@ -279,6 +280,29 @@ read again if another object has the same name) and what PLAN hands PLAN2, at 0x
 PLAN.NEW, RECORD.STG and NEWS.STG are written before the fetch, not at the commit as the reference writes them: a cut
 before the commit leaves them in c:/nxcupd (the next open deletes PLAN.NEW; U writes them again), and nothing outside
 c:/nxcupd is changed until the commit, as the protocol asks.
+
+## DET, part 10 (slot A, the launcher's own)
+
+Not the update's: what the launcher's banks have no room for, loaded and called as the update's parts are (`upd_load`,
+`part_call`, by `det_call` in `launch_view.asm`), between keys, never while the update's task holds slot A.
+Favourites and recently played (c:/nxc/_games/FAVS.TXT and RECENT.TXT), the favourites and recent views, and the
+lines of the detail card (I, the pad's C) and of the credits (C, `.nxc info`), which the launcher's pager draws from
+`det_page`. `tools/nxc_launcher.py` is the reference. Its pages, `det_page` (the lines) and `det_vpage` (a patch's
+INF1 and PRF1, read whole), are taken by the launcher before it is called, as for every slot A part. Each entry
+leaves page 10 at 0x4000 and NC, but `DET_CARD` and `DET_CREDITS` with carry when there is no page for the lines.
+
+| Entry | At | In | Out |
+|---|---|---|---|
+| `DET_OPEN` | 0x6000 | | FAVS.TXT and RECENT.TXT read (`read_list`): `GF_FAV` in `game_tab`, the recent list, `all_mode` |
+| `DET_VIEW` | 0x6003 | `all_mode` 2 or 3 | `VIEW`, `view_n`: the favourites, or the recent games |
+| `DET_FAV` | 0x6006 | DE a game | its `GF_FAV` the other way, FAVS.TXT written (`favs_bytes`) |
+| `DET_PLAYED` | 0x6009 | DE a game | first in the recent list (`played`), RECENT.TXT written (`recent_bytes`) |
+| `DET_SAVE` | 0x600C | | RECENT.TXT written: the view, the list |
+| `DET_CARD` | 0x600F | DE a game | its card's lines in `det_page` (`detail_lines`), `det_count` |
+| `DET_CREDITS` | 0x6012 | | the credits' lines in `det_page`, `det_foot` (the loader's date, the release from INSTALLED.TXT) |
+
+A file is written as FILE.NEW, then FILE.TXT deleted and FILE.NEW renamed to it; FILE.NEW is read when FILE.TXT is
+not there (a cut between the two). A file that is not there, or not one, is as if empty.
 
 ## The launcher's side (`launch_upd.asm`, main)
 

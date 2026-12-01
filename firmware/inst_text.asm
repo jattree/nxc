@@ -226,6 +226,7 @@ k_record_name:  db      "INSTALLED.TXT",0
 k_news_name:    db      "NEWS.TXT",0
 k_launch_name:  db      "LAUNCH.DAT",0
 k_clip:         db      "nxc/_games/show",0
+k_games_dir:    db      "nxc/_games/",0
 
 c_upd:          db      "c:/nxcupd",0          ; the Wi-Fi update's folder (inst_upd.asm)
 k_plan:         db      "PLAN.TXT",0

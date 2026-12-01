@@ -9,11 +9,6 @@ t_games:        db      "games", 0
 t_of:           db      "of ", 0
 t_ready:        db      " ready", 0
 t_of_space:     db      " of ", 0
-; the footer: 1 lime, 2 ivory
-t_keys1:        db      1, "ENTER", 2, " play  ", 1, "0", 2, " all  ", 1, "I", 2, " info  ", 1, "BREAK", 2, " menu", 0
-t_keys2:        db      1, "A-Z", 2, " jump  ", 1, "6 7", 2, " move  ", 1, "5 8", 2, " page", 0
-t_none_ready:   db      "No game is ready.", 0
-t_none_ready2:  db      "0 shows them all.", 0
 t_game_needed:  db      "Game needed", 0
 t_ready_play:   db      "Ready to play", 0
 t_checking_pic: db      "Checking picture", 0
@@ -25,25 +20,6 @@ t_strip:        db      " :,;-/.", 0
 t_strip_pub:    db      " :,;-/", 0
 t_looking:      db      "Looking at the games...", 0
 t_press_any:    db      "Press any key to go back", 0
-
-; The info page, as INSTALL.NEX's: each line its column, colour and the gap above it (rows are 10 apart), then its
-; text; a column of 0 ends it.
-info_lines:
-        db      16, L_LIME, 0, ".nxc", 0
-        db      32, L_IVORY, 0, "loader, installer, launcher:", 0
-        db      48, L_IVORY, 0, "Jon Attree", 0
-        db      32, L_IVORY, 0, "each patch: its author, shown on", 0
-        db      48, L_IVORY, 0, "its own menu", 0
-        db      16, L_LIME, 5, "NexClash toolkit", 0
-        db      32, L_IVORY, 0, "Dean Woodyatt (Bleugh.biz),", 0
-        db      48, L_IVORY, 0, "with Jon Attree", 0
-        db      32, L_IVORY, 0, "bleughb/nexclash, GPL-3.0-or-later", 0
-        db      16, L_IVORY, 5, "Font: Press Start 2P", 0
-        db      32, L_IVORY, 0, "Copyright 2012 The Press Start 2P", 0
-        db      32, L_IVORY, 0, "Project Authors (cody@zone38.net),", 0
-        db      32, L_IVORY, 0, "SIL Open Font License 1.1", 0
-        db      16, L_LIME, 5, "Fogjaw Games", 0
-        db      0
 
 s_games_txt:    db      "c:/nxc/_games/GAMES.TXT", 0
 s_games_magic:  db      "NXC games 1", 0

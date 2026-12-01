@@ -306,8 +306,8 @@ NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/t
 ```
 
 `.nxc` lists the games `c:/nxc/_games/GAMES.TXT` names (`../tools/make_release.py`, `games_index`) in its order, A to
-Z, those whose files are in their folders first (0 shows them all, the others dim, and one not ready has a card that
-says what it needs: the files not found of the target with the fewest missing, the first of them on a tie). Ready is by name and length alone, as the loader finds a game: any file in the
+Z, those whose files are in their folders first (0 steps to the next view: all of them, the others dim, then the
+favourites, then those played lately, then the ready ones again; and one not ready has a card that says what it needs: the files not found of the target with the fewest missing, the first of them on a tie). Ready is by name and length alone, as the loader finds a game: any file in the
 folder of the length of a target of one file, or every file of a set by its name, in any case, at its own length; a
 `.sna` target does not count, and a folder whose name starts with `_` is never a game. No game file is read at the
 start, and after the first time the folders are not looked at before the list either (the cache, below). The highlighted game's loading picture comes once the cursor has rested 0.3 s, a piece at a time between key
@@ -321,17 +321,19 @@ the transparent colour, which the owner's KS3 showed as a magenta border); the t
 $05, which no picture can be drawn in (no blend of a cell's two ULA colours gives it: `picture_colours`) and the art
 never is, its palette entry made black, so no pixel is ever transparent and a picture's bright magenta, $E3, shows
 as itself. NEW and UPDATED come from
-`c:/nxc/NEWS.TXT` ("N folder" or "U folder", CRLF lines; none, no marks), the footer's date from the first dd.dd.dd and
-0 in `c:/dot/NXCLOAD`. ENTER on a game that is ready writes `c:/tmp/nxcgame.bas` (`nxcgame_bas` in
+`c:/nxc/NEWS.TXT` ("N folder" or "U folder", CRLF lines; none, no marks), the credits' date from the first dd.dd.dd
+and 0 in `c:/dot/NXCLOAD`. ENTER on a game that is ready writes `c:/tmp/nxcgame.bas` (`nxcgame_bas` in
 `../tools/nxc_launcher.py`) and sets `%G` to 1; SPACE or BREAK sets it to 0; the command waits for every key on the
 keyboard to be let go first, as BASIC would otherwise stop the item's line with BREAK (not for the joystick, which
 BASIC does not read, so a button stuck down cannot hold it), and NextZXOS then shows its main menu
-again (`if %g` with `%G` 0 falls through to it: seen in OverSpec and JNext). I shows the credits, U the update over Wi-Fi
-(below), CAPS SHIFT and a letter jumps to that letter, I and U too. `.nxc info` shows the credits alone; `.nxc
-check` the update's check alone and `.nxc update` the update alone, each on a page of its own (below). A Kempston joystick, or a Mega Drive pad in Kempston
-mode, drives it too: up and down move, left and right page (5 and 8), fire plays (ENTER), and a second button, any
-of bits 5 to 7 (C, A or START on the pad), shows the credits; any key or button goes back from the credits and from
-the check, and skips the ident. The keys' lines have no room for it inside a TV's safe area, so they do not name it.
+again (`if %g` with `%G` 0 falls through to it: seen in OverSpec and JNext). I shows the highlighted game's detail
+card, F makes it a favourite (or not), C shows the credits, U the update over Wi-Fi (below), CAPS SHIFT and a
+letter jumps to that letter, I, F, C and U too. `.nxc info` shows the credits alone; `.nxc check` the update's check
+alone and `.nxc update` the update alone, each on a page of its own (below). A Kempston joystick, or a Mega Drive pad
+in Kempston mode, drives it too: up and down move, left and right page (5 and 8), fire plays (ENTER), and on a Mega
+Drive pad C is I (the detail card), A is F (a favourite) and START is 0 (the next view); any key or button goes back
+from the credits and from the check, and skips the ident. With a one-button joystick, the keyboard does the rest.
+The keys' lines have no room for the pad inside a TV's safe area, so they do not name it.
 
 **Memory.** NextZXOS loads the first 8K, the stub, at 0x2000. On BASIC's stack it asks `IDE_BANK` for four pages and
 copies banks 2 and 0 (pages 4, 5, 0, 1) into them; on a stack in its 8K, interrupts off, it reads part 1, the
@@ -415,7 +417,8 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
 - The bar glides (`launch_touch.asm`): a move of one or two rows on the same page moves the cursor at once (the panel,
   the picture and the keys all go by it, as before) and the lime bar follows it, half the way a frame and at least 3
   rows, so it is there in 3 frames for a row and keeps up with a held key's repeat (every 3 frames after 18): a key
-  held 30 frames still moves the cursor 5 rows, 60 frames 15, as before (`tests/test_launcher_touches.py`). A row the
+  held 30 frames still moves the cursor 5 rows, 60 frames 15, as before (`tests/test_launcher_touches.py`). It goes
+  on while the key is still down (key_get gives it its frames between the repeats). A row the
   bar is part way over is drawn with that part lime and the title's pixels black there, ivory or dim elsewhere
   (`draw_icon_split`), each pixel written once. A page, a letter jump of more than two rows, a new view or the list
   drawn whole snaps the bar to the cursor's row.
@@ -423,12 +426,39 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
   pale lime, $DD, either side) runs along the header's lime rule, its two rows only, 6 columns a frame from column 16
   to 304, the rule put back behind it; nothing else on the screen changes, nothing is drawn in the border, and it
   waits while an answer comes in over Wi-Fi.
+- Favourites and recently played (`launch_det.asm`, part 10, `../spec/UPDATE-PARTS.md`): F, or the pad's A, marks the
+  highlighted game a favourite, a heart left of where NEW's mark goes (its title a column shorter to clear it), and
+  again takes the mark off; in the favourites view the game goes from it at once and the cursor goes to the game
+  after it there, or the one before when it was the last. ENTER on a game puts it first among those played lately
+  (ten at most, newest first). 0 steps ready, all, favourites, recent; the footer's first line names the view 0 goes
+  to next, and the count says which this is ("of N ready", games, favourites, played lately); an empty view shows
+  its two lines ("No favourites yet" / "F marks a game.", "Nothing played" / "from here yet."). The view is kept for
+  the next time. The lists are `c:/nxc/_games/FAVS.TXT` ("NXC favourites 1", then a line "FOLDER<tab>PATCH" for each,
+  in the list's order) and `RECENT.TXT` ("NXC recent 1", "view N", then the games, newest first), CRLF lines, read at
+  the open and written whole at each change as `.NEW`, then the `.TXT` deleted and the `.NEW` renamed (a `.NEW` alone
+  is read in its place). One that is not there or not one is as if empty; a line naming no game GAMES.TXT has is
+  passed over, and gone at the next write. INSTALL.NEX's UPDATE and the update over Wi-Fi leave them; REMOVE deletes
+  them (`../tools/setup_card.py`, `LISTS`). `../tools/nxc_launcher.py` is the reference: `read_list`, `favs_bytes`,
+  `recent_bytes`, `played`, `view_games`.
+- The detail card (`launch_det.asm`): I, or the pad's C, shows the highlighted game's patch on a page of its own, as
+  `../tools/nxc_launcher.py`'s `detail_lines` has it, line for line: the title; the publisher, the version at the
+  right; "Patch: " and who made it, the newest date of PRF1's `*_when` at the right (none, no date); the game file
+  and whether it is ready; what the patch changes (INF1's notes); its options and cheats by the names the patch menu
+  gives them (an option that starts on as the menu names it), each with its help in dim; how it was tested; its
+  changes, newest first; its credits. A patch that cannot be read has one line, "Nothing more is known of this
+  patch." 6 and 7 (the pad's down and up) scroll it a line, 5 and 8 (left and right) a page; C (the pad's C) goes on
+  to the credits; any other key goes back to the list. The credits are today's lines, the loader's date and the
+  release from INSTALLED.TXT on the first footer line ("loader 26.12.05  2026-12-01 9712cbf"). The part's pages, one
+  for the lines and one for the patch's INF1 and PRF1, are taken by the launcher before it calls the part. While an
+  answer comes in over Wi-Fi, a key that needs the part (I, F, 0, C, ENTER) waits for it, the update's task running
+  meanwhile, as the picture does.
 - For a TV's overscan, the keys' last line ends at row 240 (it was 252: the list's rows are 10 apart, not 11, and
   the lines under the frame 9), and text under the frame ends by column 310 (19 columns, not 20); nothing is drawn
   right of 310 or below 240 but the picture and its frame.
 
 **The file.** The stub's 8K; part 1, 32K, ending in `NXL1`; then the update's parts, 8K each from offset 40,960,
-each ending in its own tag (`../spec/UPDATE-PARTS.md`): NET, HASH, VER1, VER2, CHECK, PLAN, PLAN2, APPLY. 104K.
+each ending in its own tag (`../spec/UPDATE-PARTS.md`): NET, HASH, VER1, VER2, CHECK, PLAN, PLAN2, APPLY; then the
+launcher's own part 10, DET (favourites, recently played, the detail card and the credits). 112K.
 
 **The cache.** Looking at a folder costs NextZXOS a search of `c:/nxc` (66 ms a folder in OverSpec), so the launcher
 keeps what it found in `c:/nxc/LAUNCH.DAT`, which it alone writes (`launch_cache.asm`; `cache_bytes` and `read_cache`

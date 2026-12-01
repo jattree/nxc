@@ -796,3 +796,8 @@ stub_stack      equ     $4000
         include "upd_apply.asm"
         ENDMODULE
         ent
+        disp    $6000                       ; part 10, NXD1: the launcher's own (favourites, the views, the card)
+        MODULE  det
+        include "launch_det.asm"
+        ENDMODULE
+        ent

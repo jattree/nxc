@@ -1780,6 +1780,7 @@ job_remove:
         call    drop_update
         call    remove_clips                ; the launcher's clips, as the loader: whether the patches go or not
         call    drop_cache                  ; the loader's build cache, the same
+        call    drop_lists                  ; the launcher's favourites and recently played, the same
         ld      a,(del_patches)
         or      a
         call    nz,scan_step
@@ -1846,6 +1847,26 @@ job_remove:
         call    newline
 .finish:
         jp      finish_removed
+
+; REMOVE: the launcher's lists, c:/nxc/_games/ and each of k_lists' names, deleted where they are there.
+drop_lists:
+        ld      de,k_lists
+.name:  push    de
+        ld      hl,c_drive
+        call    set_pa
+        ld      hl,k_games_dir
+        call    copy_text
+        pop     hl
+        call    copy_text                   ; (HL after the name's 0: the next)
+        push    hl
+        call    remove_pa
+        pop     de
+        jp      c,failed
+        ld      a,(de)
+        or      a
+        jr      nz,.name
+        ret
+k_lists:        db      "favs.txt",0,"favs.new",0,"recent.txt",0,"recent.new",0,0    ; (is_list's too)
 
 ; A step that deletes the file named at DE (HL its label): "deleted", or "not there".
 delete_step:

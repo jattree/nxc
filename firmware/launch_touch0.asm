@@ -18,8 +18,17 @@ glint_reset:
 
 glint_tick:
         ld      a,(upd_rx)                  ; an answer coming in over Wi-Fi: nothing else meanwhile
-        or      a
-        ret     nz
+        ld      hl,wipe_on                  ; nor while a wipe sweeps, which has a frame's time to itself: one
+        or      (hl)                        ; running put away
+        jr      z,.free
+        ld      hl,(glint_x)
+        ld      a,h
+        or      l
+        ret     z
+        ld      c,L_LIME
+        call    glint_draw
+        jp      glint_reset
+.free:
         ld      a,(frames)
         ld      hl,glint_frame
         cp      (hl)

@@ -584,6 +584,34 @@ class Jobs(unittest.TestCase):
         self.assertEqual(machine.result("dot/NXCLOAD"), "deleted")
         self.assertEqual(machine.result("browser.cfg backup"), "deleted")
 
+    LISTS = {"nxc/_games/FAVS.TXT": b"NXC favourites 1\r\n", "nxc/_games/recent.txt": b"NXC recent 1\r\nview 2\r\n",
+             "nxc/_games/FAVS.NEW": b"NXC favourites 1\r\n", "nxc/_games/RECENT.NEW": b""}
+
+    def test_the_launchers_lists(self):
+        """The launcher's favourites and recently played, with their .NEW (any case): UPDATE passes over them and
+        leaves them as they are (not counted as the player's); REMOVE deletes them, the patches kept or not, as
+        setup_card.py does."""
+        root = self.installed_a("lists")
+        add_mine(root)
+        for path, data in self.LISTS.items():
+            root.joinpath(*path.split("/")).write_bytes(data)
+        self.to_b(root)
+        machine, summary = self.update_both(root)
+        for path, data in self.LISTS.items():
+            self.assertEqual(root.joinpath(*path.split("/")).read_bytes(), data, path)
+        self.assertEqual(summary["left alone"], len(MINE))
+        self.assertIn("Left alone, not nxc's: %d" % len(MINE), flat(machine))
+        for delete in (True, False):
+            with self.subTest(delete=delete):
+                card = self.copy(root, "lists%d" % delete)
+                machine = self.remove_both(card, delete)
+                for path in self.LISTS:
+                    self.assertIsNone(ih.Card(card).find(path), path)
+                if delete:
+                    self.assertIn("Left alone, not nxc's: %d" % len(MINE), flat(machine))
+                    self.assertTrue((card / "nxc" / "notes.txt").exists())
+                    self.assertIsNone(ih.Card(card).find("nxc/_games"))
+
     def test_remove_keeping_the_patches(self):
         root = self.installed_a("a")
         self.remove_both(root, False)

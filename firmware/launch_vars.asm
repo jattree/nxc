@@ -132,6 +132,38 @@ gsplit:         db      0                   ; draw_icon: split there
 glint_x:        dw      0                   ; the glint's left column, 0 while none runs
 glint_at:       dw      0                   ; the frame the next starts
 glint_frame:    db      0
+det_page:       db      0                   ; the detail part's lines (launch_det.asm), for page_show
+det_count:      dw      0                   ; how many
+det_foot:       ds      40
+pg_mode:        db      0                   ; page_show: 0 the card, 1 the credits
+pg_first:       dw      0                   ; the card's first line shown
+
+; (texts the list's footer, its count, its empty views and the card's footer use: here, as bank 0 is full)
+; the footer: 1 lime, 2 ivory. Its first line names the view 0 goes to next (list_footer), a space between each
+; key's group, as two would not leave room for the longest inside a TV's safe area.
+t_keys1:        db      1, "ENTER", 2, " play ", 1, "0", 2, " ", 0
+t_keys1b:       db      " ", 1, "F", 2, " fav ", 1, "BREAK", 2, " menu", 0
+t_keys2:        db      1, "A-Z", 2, " jump ", 1, "6 7", 2, " move ", 1, "5 8", 2, " page ", 1, "I", 2, " info", 0
+t_next_view:    dw      t_view_all, t_view_favs, t_view_recent, t_view_ready  ; by all_mode, the next
+t_view_ready:   db      "ready", 0
+t_view_all:     db      "all", 0
+t_view_favs:    db      "favs", 0
+t_view_recent:  db      "recent", 0
+t_counts:       dw      t_games, t_cnt_favs, t_cnt_recent                    ; the count's word, all_mode 1 to 3
+t_cnt_favs:     db      "favourites", 0
+t_cnt_recent:   db      "played lately", 0
+t_empty:        dw      t_none_ready, t_none_ready2, t_none_ready, t_none_ready2, t_no_favs, t_no_favs2
+                dw      t_no_recent, t_no_recent2                             ; an empty view's two lines
+t_none_ready:   db      "No game is ready.", 0
+t_none_ready2:  db      "0 shows them all.", 0
+t_no_favs:      db      "No favourites yet", 0
+t_no_favs2:     db      "F marks a game.", 0
+t_no_recent:    db      "Nothing played", 0
+t_no_recent2:   db      "from here yet.", 0
+t_card1:        db      1, "6 7", 2, " scroll ", 1, "5 8", 2, " page ", 1, "C", 2, " credits", 0
+t_card2:        db      1, "BREAK", 2, " back", 0
+icon_fav:       db      $0e, $1f, $3f, $7e, $7e, $3f, $1f, $0e     ; a heart: a favourite's mark
+                  ; the credits page's first footer line: the loader's date, the release
 keep_game:      dw      0
 needs_rows:     db      0
 needs_t:        db      0

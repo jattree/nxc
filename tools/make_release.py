@@ -89,9 +89,10 @@ No game files are included, ever. You need your own copy of each game.
             updated" and "Launcher: updated" (or "up to date"), then how
             many games are new, updated and removed.
    REMOVE   takes nxc off the card: the loader, the hand-off, the
-            launcher, the browser.cfg line and the main menu's item
-            (enMenus.cfg as it was before INSTALL). It asks first whether
-            to delete the patch files too (N keeps them).
+            launcher, the browser.cfg line, the main menu's item
+            (enMenus.cfg as it was before INSTALL) and the launcher's
+            favourites and recently played. It asks first whether to
+            delete the patch files too (N keeps them).
    QUIT     restarts the Next.
 
    Each checks the card first, and if anything is wrong it changes
@@ -105,10 +106,12 @@ No game files are included, ever. You need your own copy of each game.
    its MD5. Any name will do.
 
 4. Choose NXC Games in the main menu: it lists the games whose files
-   are on the card, each with its loading screen; press 0 for all of
-   them, with what a missing one needs, and U to ask the updates site
-   (over the Next's Wi-Fi) whether there is a newer release. Choosing a
-   .nxc in the Browser works too.
+   are on the card, each with its loading screen. 0 steps through the
+   views: all of them (with what a missing one needs), favourites,
+   played lately, then the ready ones again. F makes a game a
+   favourite, I shows its patch's details, C who made what, and U asks
+   the updates site (over the Next's Wi-Fi) whether there is a newer
+   release. Choosing a .nxc in the Browser works too.
 
 A new release
   Copy its folder to the card, open its INSTALL.NEX and choose UPDATE.

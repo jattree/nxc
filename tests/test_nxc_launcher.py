@@ -177,7 +177,8 @@ class Base(unittest.TestCase):
         (ix, iy, ch), texts = L.card(game, says, files)
         for x, y, colour, text in texts:
             self.assertEqual(read(rows, PIC[0] + x, PIC[1] + y, len(text) + 1), text, (game["title"], says))
-            self.assertIn(COLOURS[colour], {rows[PIC[1] + y + r][PIC[0] + x + c] for r in range(8) for c in range(8)})
+            if text:                                                    # (a publisher line may be empty)
+                self.assertIn(COLOURS[colour], {rows[PIC[1] + y + r][PIC[0] + x + c] for r in range(8) for c in range(8)})
         last = max(y for _, y, _, _ in texts)
         self.assertEqual(read(rows, PIC[0] + 6, PIC[1] + last + 9, 18), "")       # nothing more
         glyph = L.big_glyph(GLYPHS[ch])
@@ -198,8 +199,9 @@ class TestBuild(Base):
 
     def test_its_layout(self) -> None:
         """The stub's 8K; part 1, the launcher, 32K for 0x8000-0xFFFF ending in its tag; then the parts of
-        spec/UPDATE-PARTS.md, 8K each from offset 40,960, each ending in its own (part 2, the network, first)."""
-        tags = [b"NXN", b"NXH1", b"NXV1", b"NXV2", b"NXK1", b"NXP1", b"NXP2", b"NXA1"]
+        spec/UPDATE-PARTS.md, 8K each from offset 40,960, each ending in its own (part 2, the network, first; part 10,
+        the launcher's own detail part, last)."""
+        tags = [b"NXN", b"NXH1", b"NXV1", b"NXV2", b"NXK1", b"NXP1", b"NXP2", b"NXA1", b"NXD1"]
         self.assertEqual(len(self.binary), 8192 + 32768 + 8192 * len(tags))
         self.assertEqual(self.binary[8192 + 32768 - 4:8192 + 32768], b"NXL1")
         for i, tag in enumerate(tags):
@@ -244,7 +246,8 @@ class TestReady(Base):
         machine = self.run_it(root, [("key", "space")])
         opened = [n for f, n in machine.calls if f == "0x9a"]
         update = {"NXC.OLD", "c:/nxcupd/PLAN.TXT", "c:/nxcupd/PLAN.NEW", "c:/nxcupd/DONE.TXT",   # the update's look first,
-                  "c:/nxcupd/STATE.TXT", "c:/nxcupd/STATE.OLD", "c:/nxc/INSTALLED.TXT"}    # and its check behind the list
+                  "c:/nxcupd/STATE.TXT", "c:/nxcupd/STATE.OLD", "c:/nxc/INSTALLED.TXT",    # and its check behind the list;
+                  "FAVS.TXT", "FAVS.NEW", "RECENT.TXT", "RECENT.NEW"}                       # favourites, recently played
         self.assertEqual(set(opened) - {"SHOW.IDX"} - update, {"NXCLOAD", "GAMES.TXT", "NEWS.TXT", "LAUNCH.DAT"})  # (the cache:
         self.assertNotIn("alpha.z80", opened)                     # read, written; the clips' index, once a panel is drawn)
 
@@ -281,7 +284,7 @@ class TestList(Base):
         lines, files = self.many(40)
         root = self.card(lines, files)
         titles = [l.split("\t")[0] for l in lines]
-        steps = [("wait", 10), ("key", "m"), ("key", "c"), ("key", "z"), ("key", "caps+i"), ("key", "space")]
+        steps = [("wait", 10), ("key", "m"), ("key", "caps+c"), ("key", "z"), ("key", "caps+i"), ("key", "space")]
         m = self.run_it(root, steps)
         for shot, letter in ((2, "M"), (3, "C"), (4, "Z"), (5, "I")):
             at = m.var("cursor", at=shot)
@@ -293,7 +296,8 @@ class TestList(Base):
         lines, files = self.many(12, ready_every=3)
         root = self.card(lines, files)
         games = L.read_games((root / "nxc" / "_games" / "GAMES.TXT").read_bytes())
-        steps = [("wait", 10), ("key", "0"), ("key", "6"), ("wait", 5), ("key", "0"), ("key", "space")]
+        steps = [("wait", 10), ("key", "0"), ("key", "6"), ("wait", 5), ("key", "0"), ("key", "0"), ("key", "0"),
+                 ("key", "space")]
         m = self.run_it(root, steps)
         self.assertEqual(m.var("view_n", at=1), 4)
         self.assertEqual(m.var("view_n", at=2), 12)
@@ -305,8 +309,10 @@ class TestList(Base):
         self.check_card(rows, missing, "needed")
         self.assertEqual(read(rows, INFO_X, INFO_Y, 20), L.title_lines(missing)[0])
         self.assertEqual({rows[y][9] for y in range(LIST_Y + ROW_H, LIST_Y + ROW_H + 8)}, {LIME})   # the bar on it
-        self.assertEqual(m.var("view_n", at=5), 4)                         # 0 again: only the ready
-        self.assertEqual(m.var("cursor", at=5), 1)                         # the next ready one after it
+        self.assertEqual([m.var("all_mode", 1, at=i) for i in (5, 6, 7)], [2, 3, 0])   # favourites, recent, ready
+        self.assertEqual([m.var("view_n", at=i) for i in (5, 6)], [0, 0])            # (none yet)
+        self.assertEqual(m.var("view_n", at=7), 4)                         # 0 round again: only the ready
+        self.assertEqual(m.var("cursor", at=7), 1)                         # the next ready one after it
 
     def test_needs_only_what_is_missing(self) -> None:
         """A game not ready lists only the files not found, as ready finds them, of the target with the fewest missing
@@ -488,13 +494,14 @@ class TestInfo(Base):
             self.assertEqual(read(rows, x, y, (320 - x) // 8), text)
             self.assertIn(colour, {rows[y + r][x + c] for r in range(8) for c in range(8)})
             y += 10
-        self.assertEqual(read(rows, 64, INFO_KEYS_Y, 24), "Press any key to go back")
+        self.assertEqual(read(rows, 64, KEYS2_Y, 24), "Press any key to go back")
 
-    def test_i_in_the_launcher(self) -> None:
+    def test_c_in_the_launcher(self) -> None:
+        """C: the credits (the I page until 26.12.06; I is now the detail card), any key back to the list."""
         root = TestEnd.one(self)[0]
-        m = self.run_it(root, [("wait", 10), ("key", "i"), ("wait", 10), ("key", "x"), ("wait", 10), ("key", "space")])
+        m = self.run_it(root, [("wait", 10), ("key", "c"), ("wait", 10), ("key", "x"), ("wait", 10), ("key", "space")])
         self.check_page(m.shots[2])
-        self.assertEqual(read(m.shots[4], 8, KEYS1_Y, 37), "ENTER play  0 all  I info  BREAK menu")
+        self.assertEqual(read(m.shots[4], 8, KEYS1_Y, 37), "ENTER play 0 all F fav BREAK menu")
         self.assertEqual(m.integer_vars, {6: 0})
 
     def test_dot_nxc_info(self) -> None:
@@ -534,23 +541,26 @@ class TestPad(Base):
         self.assertIsNone(m.handoff())
         self.assertEqual(m.integer_vars, {6: 0})
 
-    def test_a_second_button_opens_the_info_page(self) -> None:
-        for button in ("joy_c", "joy_a", "joy_start"):
-            with self.subTest(button):
-                shutil.rmtree(self.tmp / "card", ignore_errors=True)
-                root, _ = TestEnd.one(self)
-                m = self.run_it(root, [("wait", 10), ("key", button), ("wait", 10), ("key", button), ("wait", 10),
-                                       ("key", "space")])
-                TestInfo.check_page(self, m.shots[2])
-                self.assertEqual(read(m.shots[4], 8, KEYS1_Y, 37), "ENTER play  0 all  I info  BREAK menu")
-                self.assertEqual(m.integer_vars, {6: 0})
+    def test_a_pads_other_buttons(self) -> None:
+        """A Mega Drive pad's C opens the detail card (and there, the credits), its A makes the game a favourite (and
+        not), its START steps to the next view: what I, F and 0 do."""
+        root, _ = TestEnd.one(self)
+        m = self.run_it(root, [("wait", 10), ("key", "joy_c"), ("wait", 10), ("key", "joy_c"), ("wait", 10),
+                               ("key", "joy_c"), ("wait", 10), ("key", "joy_a"), ("wait", 10), ("key", "joy_a"),
+                               ("wait", 10), ("key", "joy_start"), ("wait", 10), ("key", "space")])
+        self.assertEqual(read(m.shots[2], 16, 62, 10), "Alpha Game")               # the card
+        TestInfo.check_page(self, m.shots[4])                                      # its credits
+        self.assertEqual(read(m.shots[6], 8, KEYS1_Y, 37), "ENTER play 0 all F fav BREAK menu")
+        self.assertEqual([(m.var("game_tab", 4, at=i) >> 24) & 16 for i in (8, 10)], [16, 0])
+        self.assertEqual(m.var("all_mode", 1, at=12), 1)
+        self.assertEqual(m.integer_vars, {6: 0})
 
     def test_fire_goes_back_from_the_info_page_and_does_not_play(self) -> None:
         root, _ = TestEnd.one(self)
         m = self.run_it(root, [("wait", 10), ("key", "i"), ("wait", 10), ("key", "joy_fire", 20), ("wait", 30),
                                ("key", "space")])
-        TestInfo.check_page(self, m.shots[2])
-        self.assertEqual(read(m.shots[4], 8, KEYS1_Y, 37), "ENTER play  0 all  I info  BREAK menu")
+        self.assertEqual(read(m.shots[2], 16, 62, 10), "Alpha Game")               # the detail card
+        self.assertEqual(read(m.shots[4], 8, KEYS1_Y, 37), "ENTER play 0 all F fav BREAK menu")
         self.assertIsNone(m.handoff())
         self.assertEqual(m.integer_vars, {6: 0})
 
@@ -566,8 +576,9 @@ class TestPad(Base):
         self.assertIsNone(m.handoff())
 
     def test_a_button_held_all_along(self) -> None:
-        """START down from before the command to its end: it never opens the info page, the picture is still made
-        while it is down, and the other buttons, then the play and its wait for the keys to be let go, all work."""
+        """START down from before the command to its end: it never steps the view, the picture is still made while
+        it is down, and the other buttons (C, the detail card), then the play and its wait for the keys to be let go,
+        all work."""
         game = (VEC / "launcher_game.z80").read_bytes()
         root = TestPicture.one(self, "launcher_off.nxc", [("MY GAME.Z80", game)], "1000")
         gt = root / "nxc" / "_games" / "GAMES.TXT"
@@ -583,8 +594,9 @@ class TestPad(Base):
         self.assertEqual(m.var("cursor", at=2), 1)
         self.assertEqual(m.var("cursor", at=4), 0)
         self.assertEqual(TestPicture.picture_of(self, m, 5), want)           # (START alone again: no press)
-        TestInfo.check_page(self, m.shots[6])
-        self.assertEqual(read(m.shots[8], 8, KEYS1_Y, 37), "ENTER play  0 all  I info  BREAK menu")
+        self.assertEqual(read(m.shots[6], 16, 62, 6), "Vector")                    # the detail card
+        self.assertEqual(m.var("all_mode", 1, at=8), 0)
+        self.assertEqual(read(m.shots[8], 8, KEYS1_Y, 37), "ENTER play 0 all F fav BREAK menu")
         g = L.read_games(gt.read_bytes())[0]
         self.assertEqual(m.handoff(), L.handoff_for(g))
         self.assertEqual(m.integer_vars, {6: 1})
@@ -611,13 +623,15 @@ class TestScreen(Base):
         rows = m.shots[1]
         date = L.loader_date((ROOT / "sdcard" / "dot" / "NEXCLASH").read_bytes())
         self.assertRegex(date, r"^\d\d\.\d\d\.\d\d$")              # (the loader's own: 26.12.03 now)
-        self.assertEqual(read(rows, 8, KEYS1_Y, 37), "ENTER play  0 all  I info  BREAK menu")
-        self.assertEqual(read(rows, 8, KEYS2_Y, 28), "A-Z jump  6 7 move  5 8 page")
-        self.assertEqual(read(rows, DATE_RIGHT - 64, KEYS2_Y, 8), date)
+        self.assertEqual(read(rows, 8, KEYS1_Y, 37), "ENTER play 0 all F fav BREAK menu")
+        self.assertEqual(read(rows, 8, KEYS2_Y, 37), "A-Z jump 6 7 move 5 8 page I info")
+        credits = [("wait", 10), ("key", "c"), ("wait", 10), ("key", "x"), ("wait", 10), ("key", "space")]
+        m = self.run_it(root, credits)                                     # the date: on the credits page
+        self.assertEqual(read(m.shots[2], 8, KEYS1_Y, 16), "loader " + date)
         shutil.rmtree(self.tmp / "card")
         root = self.card([games_line("A", "A", "a.z80*1")], loader=False)
-        m = self.run_it(root, [("wait", 10), ("key", "space")])
-        self.assertEqual(read(m.shots[1], DATE_RIGHT - 64, KEYS2_Y, 8), "")
+        m = self.run_it(root, credits)
+        self.assertNotIn("loader", read(m.shots[2], 8, KEYS1_Y, 37))
 
     def test_black_round_the_screen_and_nothing_transparent(self) -> None:
         """What a TV shows round the Next's 320x256 is NextREG $4A where every layer is transparent: black, as
@@ -1247,7 +1261,11 @@ class TestClips(Base):
             d = 0
             while d < 160 and col(got, d) == col(f1, d):
                 d += 1
-            self.assertTrue(all(col(got, x) == col(f0, x) for x in range(d, 160)), i)
+            bad = [x for x in range(d, 160) if col(got, x) != col(f0, x)]
+            if bad and bad[-1] < d + 8 and all(g in (a, b) for x in bad
+                                               for g, a, b in zip(col(got, x), col(f0, x), col(f1, x))):
+                continue                    # (a picture taken while the divider's next columns were drawn: passed over)
+            self.assertFalse(bad, i)
             state = "0" if got == f0 else ("1" if got == f1 else "sweep")
             if not states or states[-1] != state:
                 states.append(state)

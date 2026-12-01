@@ -89,7 +89,7 @@ cls:    ld      hl,0                        ; black, all 256 rows
         ld      de,1 << 8 | L_DIM
         jp      rect
 
-; The footer: HL, DE its two lines (with colour marks), the loader's date at the right of the second.
+; The footer: HL, DE its two lines (with colour marks). (The loader's date is on the credits page, C.)
 footer: push    de
         ld      de,KEYS_X
         ld      a,KEYS1_Y
@@ -97,22 +97,59 @@ footer: push    de
         pop     hl
         ld      de,KEYS_X
         ld      a,KEYS2_Y
-        call    draw_marked
-        ld      hl,loader_date
-        ld      a,(hl)
-        or      a
-        ret     z
-        ld      de,DATE_RIGHT
-        ld      a,KEYS2_Y
-        ld      c,L_DIM
-        jp      text_right
+        jp      draw_marked
 
-; The count of ready games, big, and "of N ready" under it.
+; The list's footer: its first line names the view 0 goes to next.
+list_footer:
+        ld      hl,0                        ; (both lines cleared: the first's length changes)
+        ld      a,KEYS1_Y
+        ld      bc,320
+        ld      de,(KEYS2_Y + 8 - KEYS1_Y) << 8 | L_BLACK
+        call    rect
+        ld      de,SBUF
+        ld      hl,t_keys1
+        call    copy_text
+        ld      a,(all_mode)
+        add     a,a
+        ld      e,a
+        ld      d,0
+        ld      hl,t_next_view
+        add     hl,de
+        ld      a,(hl)
+        inc     hl
+        ld      h,(hl)
+        ld      l,a
+        ld      de,SBUF
+.end:   ld      a,(de)                      ; (after what is there)
+        or      a
+        jr      z,.add
+        inc     de
+        jr      .end
+.add:   call    copy_text
+        ld      hl,t_keys1b
+        call    copy_text
+        ld      hl,SBUF
+        ld      de,t_keys2
+        jr      footer
+
+; The count, big, and what it counts under it: the ready view's "of N ready", the others' the games they list.
 draw_count:
+        ld      hl,COUNT_CLEAR_X            ; (what was there cleared: the view may have changed)
+        ld      a,COUNT_Y
+        ld      bc,320 - COUNT_CLEAR_X
+        ld      de,(OF_Y + 8 - COUNT_Y) << 8 | L_BLACK
+        call    rect
+        ld      a,(all_mode)
+        or      a
         ld      hl,(ready_count)
-        ld      de,COUNT_RIGHT
+        jr      z,.big
+        ld      hl,(view_n)
+.big:   ld      de,COUNT_RIGHT
         ld      a,COUNT_Y
         call    big_number
+        ld      a,(all_mode)
+        or      a
+        jr      nz,.word
         ld      de,SBUF                     ; "of N ready"
         ld      hl,t_of
         call    copy_text
@@ -121,6 +158,17 @@ draw_count:
         ld      hl,t_ready
         call    copy_text
         ld      hl,SBUF
+        jr      .say
+.word:  add     a,a                         ; "games", "favourites", "played lately"
+        ld      e,a
+        ld      d,0
+        ld      hl,t_counts - 2
+        add     hl,de
+        ld      a,(hl)
+        inc     hl
+        ld      h,(hl)
+        ld      l,a
+.say:
         ld      de,COUNT_RIGHT
         ld      a,OF_Y
         ld      c,L_IVORY
@@ -146,9 +194,7 @@ draw_all:
         call    cls
         call    glint_reset
         call    draw_count
-        ld      hl,t_keys1
-        ld      de,t_keys2
-        call    footer
+        call    list_footer
         ld      hl,FRAME_X                  ; the picture's frame
         ld      a,FRAME_Y
         ld      bc,FRAME_W
@@ -274,15 +320,24 @@ draw_row:
         or      a
         sbc     hl,de
         jr      c,.game
-        call    view_empty                  ; none: with nothing ready, say how to see them all
+        call    view_empty                  ; none: the view's two lines (nothing ready, no favourites, none played)
         ret     nz
         ld      a,(row_at)
-        ld      hl,t_none_ready
-        or      a
-        jr      z,.say
-        dec     a
-        ret     nz
-        ld      hl,t_none_ready2
+        cp      2
+        ret     nc
+        ld      b,a
+        ld      a,(all_mode)
+        add     a,a
+        add     a,b
+        add     a,a
+        ld      e,a
+        ld      d,0
+        ld      hl,t_empty
+        add     hl,de
+        ld      a,(hl)
+        inc     hl
+        ld      h,(hl)
+        ld      l,a
 .say:   ld      de,LIST_X
         ld      a,(row_y)
         ld      bc,L_DIM
@@ -294,12 +349,16 @@ draw_row:
         ld      (row_flags),a
         ld      hl,(row_game)
         call    fetch_title
-        ld      a,(row_flags)
+        ld      a,(row_flags)               ; a column less for NEW's or UPDATED's mark; two for a favourite's,
+        ld      b,LIST_COLS_BARE - 2        ; left of where NEW's goes, with it or not
+        bit     4,a                         ; GF_FAV
+        jr      nz,.cols
+        ld      b,LIST_COLS_BARE
         and     GF_NEW | GF_UPDATED
-        ld      a,LIST_COLS_BARE
         jr      z,.cols
-        dec     a
-.cols:  ld      hl,TBUF
+        dec     b
+.cols:  ld      a,b
+        ld      hl,TBUF
         call    shorten
         ld      a,(row_bg)                  ; black on the bar; ivory if ready, dim if not
         or      a
@@ -322,7 +381,24 @@ draw_row:
         call    draw_text_at
         xor     a
         ld      (gsplit),a
-        ld      a,(row_flags)               ; its mark: NEW's glow or UPDATED's, black on the bar
+        ld      a,(row_flags)               ; a favourite: its mark, lime (black on the bar), left of NEW's place
+        and     GF_FAV
+        jr      z,.news
+        ld      a,(row_bg)
+        ld      b,a
+        or      a
+        ld      c,L_LIME
+        jr      z,.fc
+        ld      c,L_BLACK
+.fc:    ld      a,(row_split)
+        ld      (gsplit),a
+        ld      de,icon_fav
+        ld      hl,MARK_X - 8
+        ld      a,(row_y)
+        call    icon_at
+        xor     a
+        ld      (gsplit),a
+.news:  ld      a,(row_flags)               ; its mark: NEW's glow or UPDATED's, black on the bar
         and     GF_NEW | GF_UPDATED
         ret     z
         ld      de,icon_new
@@ -414,7 +490,12 @@ show_cursor:
 
 ; VIEW: every game, or those ready; view_n how many.
 view_make:
-        ld      hl,0
+        ld      a,(all_mode)                ; favourites, recent: the detail part's
+        cp      2
+        jr      c,.list
+        ld      hl,DET_VIEW
+        jp      det_call
+.list:  ld      hl,0
         ld      (view_n),hl
         ld      ix,VIEW
 .game:  push    hl
@@ -472,13 +553,14 @@ cur_game:
         ld      hl,(cursor)
         jr      view_game
 
-; With all_mode changed: the view made again, the cursor on the same game, or the next one there, or the last.
+; With all_mode changed: the view made again, the cursor on the same game, or the next one there, or the last (from
+; an empty view, the game the cursor was on before it).
 view_keep:
-        ld      hl,$ffff
-        call    view_empty
-        call    nz,cur_game
+        call    view_empty                  ; (an empty view: the game kept from the view before it)
+        jr      z,.kept
+        call    cur_game
         ld      (keep_game),hl
-        call    view_make
+.kept:  call    view_make
         ld      hl,0
 .find:  push    hl
         ld      de,(view_n)
@@ -937,10 +1019,10 @@ needs_walk:
 .bit:   rrca
         djnz    .bit
         jr      nc,.next
-        ld      l,(ix+6)                    ; its name, to its '*'
-        ld      h,(ix+7)
-        ld      de,TBUF
-        ld      b,TITLE_MAX
+        ld      l,(ix+6)                    ; its name, to its '*' (NAMEBUF: a name may be longer than a title,
+        ld      h,(ix+7)                    ; and the card has room for 6 lines of it)
+        ld      de,NAMEBUF
+        ld      b,255
 .c:     ld      a,(hl)
         cp      '*'
         jr      z,.named
@@ -950,7 +1032,7 @@ needs_walk:
         djnz    .c
 .named: xor     a
         ld      (de),a
-        ld      hl,TBUF
+        ld      hl,NAMEBUF
 .wrap:  push    ix
         call    name_line                   ; SBUF: a line; HL: the rest
         push    hl
@@ -1080,28 +1162,132 @@ draw_scan_bar:
         ld      bc,L_DIM
         jp      draw_text_at
 
-; ---- the info page
+; ---- the detail card (I) and the credits (C): lines the detail part (launch_det.asm) makes, drawn here
 
-; The credits, as INSTALL.NEX's info page has them; any key or button pressed returns.
-info_page:
+PG_BOTTOM       equ FOOT_RULE_Y - 9         ; the last row a line may start on
+PG_ROWS         equ 13                      ; lines a page moves (5, 8)
+
+; HL: an entry of the detail part (DET_*), DE: a game. The part read in the first time. Carry if it cannot be. While
+; an answer comes in over Wi-Fi it waits, the update's task running meanwhile (idle), as the picture does.
+det_call:
+        push    hl
+        push    de
+.rx:    ld      a,(upd_rx)
+        or      a
+        jr      z,.go
+        call    idle
+        jr      .rx
+.go:    ld      hl,det_parts
+        or      a
+        call    upd_load
+        pop     de
+        pop     hl
+        ret     c
+        ld      a,P_DET
+        jp      part_call
+det_parts:      db      P_DET, 0
+
+; The detail part's two pages, taken once (a part in slot A takes none, spec/UPDATE-PARTS.md): det_page for the
+; lines of the card or the credits, det_vpage for a patch's values. Carry if there is not the memory.
+det_pages:
+        ld      hl,det_page
+        call    .one
+        ret     c
+        ld      hl,det_vpage
+.one:   ld      a,(hl)
+        or      a
+        ret     nz
+        call    page_take
+        ret     c
+        ld      (hl),a
+        ret
+det_vpage:      db      0
+
+; I, or the pad's C: the cursor's game's card.
+card_show:
+        call    view_empty
+        ret     z
+        call    det_pages
+        ret     c
+        call    cur_game
+        ex      de,hl
+        ld      hl,DET_CARD
+        call    det_call
+        ret     c
+        xor     a
+        jr      page_show
+
+; C, or `.nxc info`: the credits.
+credits_show:
+        call    det_pages
+        ret     c
+        ld      hl,DET_CREDITS
+        call    det_call
+        ret     c
+        ld      a,1
+; A: 0 the card, 1 the credits: det_page's lines, a page of them; the card's scroll (6 7, the pad's up and down),
+; page (5 8, left and right) and go to the credits (C, the pad's C); any other key or button goes back, and any at all
+; from the credits.
+page_show:
+        ld      (pg_mode),a
+        ld      hl,0
+        ld      (pg_first),hl
         call    cls
+        ld      a,(pg_mode)
+        or      a
+        jr      nz,.cfoot
+        ld      hl,t_card1
+        ld      de,t_card2
+        call    footer
+        jr      .lines
+.cfoot: ld      hl,det_foot
+        ld      de,KEYS_X
+        ld      a,KEYS1_Y
+        ld      bc,L_DIM
+        call    draw_text_at
         ld      hl,t_press_any
         ld      de,(320 - 24 * 8) / 2
-        ld      a,INFO_KEYS_Y
+        ld      a,KEYS2_Y
         ld      bc,L_IVORY
         call    draw_text_at
-        ld      hl,info_lines
-        ld      a,INFO_TOP
+.lines: ld      hl,0                        ; the lines' place cleared
+        ld      a,INFO_TOP - 1
+        ld      bc,320
+        ld      de,(FOOT_RULE_Y - INFO_TOP) << 8 | L_BLACK
+        call    rect
+        ld      a,(det_page)
+        call    map2
+        ld      hl,$4000
+        ld      bc,(pg_first)
+.skip:  ld      a,b                         ; past pg_first of them
+        or      c
+        jr      z,.drawn
+        ld      a,(hl)
+        or      a
+        jr      z,.done
+        inc     hl
+        inc     hl
+        inc     hl
+        xor     a
+        push    bc
+        ld      bc,0
+        cpir
+        pop     bc
+        dec     bc
+        jr      .skip
+.drawn: ld      a,INFO_TOP
         ld      (text_y),a
 .line:  ld      e,(hl)                      ; its column (0: the end), colour and the gap before it
         ld      a,e
         or      a
-        jr      z,.wait
+        jr      z,.done
         inc     hl
         ld      c,(hl)
         inc     hl
         ld      a,(text_y)
         add     a,(hl)
+        cp      PG_BOTTOM + 1
+        jr      nc,.done
         ld      (text_y),a
         inc     hl
         ld      d,0
@@ -1112,7 +1298,97 @@ info_page:
         add     a,10
         ld      (text_y),a
         jr      .line
-.wait:  jp      key_wait
+.done:  ld      a,BASIC_MMU2
+        call    map2
+.key:   call    key_wait
+        di                                  ; the key, as key_get takes it
+        ld      a,(latch_caps)
+        ld      (caps),a
+        ld      hl,key_latch
+        ld      a,(hl)
+        ld      (hl),0
+        ei
+        call    key_action
+        ld      b,a
+        ld      a,(pg_mode)
+        or      a
+        ret     nz                          ; the credits: any key back
+        ld      a,b
+        ld      hl,(pg_first)
+        ld      de,1
+        cp      ACT_DOWN
+        jr      z,.down
+        cp      ACT_PGDN
+        ld      de,PG_ROWS
+        jr      z,.down
+        ld      de,-1
+        cp      ACT_UP
+        jr      z,.up
+        cp      ACT_PGUP
+        ld      de,-PG_ROWS
+        jr      z,.up
+        cp      ACT_INFO
+        jr      z,.credits
+        cp      ACT_CREDITS
+        ret     nz
+.credits:
+        call    credits_show
+        ret
+.down:  add     hl,de                       ; not past the last line
+        ex      de,hl
+        ld      hl,(det_count)
+        dec     hl
+        or      a
+        sbc     hl,de
+        jr      nc,.to
+        add     hl,de
+        ex      de,hl
+        jr      .to
+.up:    add     hl,de
+        ex      de,hl
+        bit     7,d
+        jr      z,.to
+        ld      de,0
+.to:    ld      (pg_first),de
+        jp      .lines
+
+; F, or the pad's A: the cursor's game a favourite, or not. In the favourites view it goes from it at once, the cursor
+; on the game after it there, or the last.
+fav_key:
+        call    view_empty
+        ret     z
+        call    cur_game
+        ex      de,hl
+        ld      hl,DET_FAV
+        call    det_call
+        ret     c
+        ld      a,(all_mode)
+        cp      2
+        jr      z,.view
+        ld      hl,(cursor)                 ; its row, with its mark or without
+        ld      de,(top)
+        or      a
+        sbc     hl,de
+        ld      a,l
+        jp      draw_row
+.view:  call    view_keep
+        call    draw_count
+        call    draw_list
+        jp      draw_panel
+
+; 0, or the pad's START: the next view (ready, all, favourites, recent), kept in RECENT.TXT for the next time.
+view_next:
+        ld      a,(all_mode)
+        inc     a
+        and     3
+        ld      (all_mode),a
+        call    view_keep
+        call    draw_count
+        call    list_footer
+        call    draw_list
+        call    draw_panel
+        ld      hl,DET_SAVE
+        jp      det_call
 
 ; ---- the check for updates (U, or `.nxc check`)
 

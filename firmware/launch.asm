@@ -16,6 +16,7 @@ SCAN_PROGRESS   equ 50                      ; frames of looking at folders befor
 GF_READY        equ 1                       ; a game's flags
 GF_NEW          equ 2
 GF_UPDATED      equ 4
+GF_FAV          equ 16                      ; a favourite (launch_det.asm)
 
 ACT_DOWN        equ 1                       ; key_get's answers
 ACT_UP          equ 2
@@ -27,6 +28,8 @@ ACT_INFO        equ 7
 ACT_BACK        equ 8
 ACT_LETTER      equ 9                       ; the letter in C
 ACT_CHECK       equ 10
+ACT_FAV         equ 11                      ; F: a favourite, or not
+ACT_CREDITS     equ 12                      ; C: the credits
 
 STACK_TOP       equ $c000
 
@@ -57,7 +60,7 @@ launch_main:
         ld      a,(job)
         cp      JOB_INFO
         jr      nz,.check
-        call    info_page
+        call    credits_show
         jp      launch_back
 .check: cp      JOB_CHECK
         jr      nz,.update
@@ -90,6 +93,8 @@ launch_main:
         call    count_ready
         xor     a
         ld      (all_mode),a
+        ld      hl,DET_OPEN                 ; favourites, recently played and the view, as they were left
+        call    det_call
         call    view_make
         call    view_first
         jp      browse
@@ -216,7 +221,11 @@ browse:
         pop     bc
         pop     af
         cp      ACT_CHECK
-        jr      z,.update
+        jp      z,.update
+        cp      ACT_FAV
+        jr      z,.fav
+        cp      ACT_CREDITS
+        jr      z,.credits
         dec     a
         jr      z,.down
         dec     a
@@ -247,13 +256,14 @@ browse:
 .moved: call    note_move
         call    show_cursor
         jr      .key
-.all:   ld      a,(all_mode)
-        xor     1
-        ld      (all_mode),a
-        call    view_keep                   ; the same game where it can be
-        call    draw_list
-        call    draw_panel
-        jr      .key
+.all:   call    view_next                   ; the next view, the same game where it can be
+        jp      .key
+.fav:   call    fav_key
+        jp      .key
+.credits:
+        call    pic_close
+        call    credits_show
+        jp      browse
 .play:  call    view_empty
         jr      z,.key
         call    cur_game
@@ -266,9 +276,13 @@ browse:
         ld      a,(scan_ready)
         or      a
         jp      z,.key
+        call    cur_game                    ; first in recently played
+        ex      de,hl
+        ld      hl,DET_PLAYED
+        call    det_call
         jp      launch_play
 .info:  call    pic_close
-        call    info_page
+        call    card_show
         jp      browse
 .update:
         ld      a,(upd_updated)             ; (once a run: the launcher may be another now)
@@ -327,7 +341,7 @@ key_get:
         ld      de,(repeat_at)
         or      a
         sbc     hl,de
-        jp      m,.again
+        jp      m,.glide                    ; (the bar glides on while the move's key is down)
         ld      hl,(frames)
         ld      de,REPEAT_RATE
         add     hl,de
@@ -337,6 +351,9 @@ key_get:
         or      a
         jr      z,.again
         ret
+.glide: call    glide_tick
+        call    glint_tick
+        jp      .again
 
 ; NZ unless the key A is a move: 5 6 7 8 or the joystick's directions. A is lost.
 is_move:
@@ -383,7 +400,7 @@ key_action:
         ld      c,a
         or      a
         ret     z
-        cp      K_FIRE2 + 1                 ; the joystick's, by table
+        cp      K_VIEW + 1                  ; the joystick's, by table
         jr      nc,.key
         ld      hl,pad_acts - 1
         ld      e,a
@@ -418,21 +435,21 @@ key_action:
         cp      ' '
         ld      a,ACT_BACK
         ret     z
-        ld      a,c
-        cp      'I'
-        jr      nz,.u
+        ld      hl,cmd_keys                 ; I, U, F, C without CAPS SHIFT (with it, they jump)
+.cmd:   ld      a,(hl)
+        or      a
+        jr      z,.ch
+        inc     hl
+        cp      c
+        ld      a,(hl)
+        inc     hl
+        jr      nz,.cmd
+        ld      b,a
         ld      a,(caps)
         or      a
-        ld      a,ACT_INFO
+        ld      a,b
         ret     z
-        ld      a,c
-.u:     cp      'U'                         ; and U, the check for updates
-        jr      nz,.letter
-        ld      a,(caps)
-        or      a
-        ld      a,ACT_CHECK
-        ret     z
-        ld      a,c
+.ch:    ld      a,c
 .letter:
         cp      'A'
         jr      c,.none
@@ -443,10 +460,12 @@ key_action:
 .none:  xor     a
         ret
 
-; The joystick's actions, K_UP to K_FIRE2: fire plays, as ENTER; left and right page, as 5 and 8; a second button
-; (C, A or START on a Mega Drive pad) is I, the info page.
+cmd_keys:       db      'I', ACT_INFO, 'U', ACT_CHECK, 'F', ACT_FAV, 'C', ACT_CREDITS, 0
+
+; The joystick's actions, K_UP to K_VIEW: fire plays, as ENTER; left and right page, as 5 and 8; a Mega Drive pad's
+; C is I, the detail card, its A is F, a favourite, and its START is 0, the next view.
 pad_acts:
-        db      ACT_UP, ACT_DOWN, ACT_PGUP, ACT_PGDN, ACT_PLAY, ACT_INFO
+        db      ACT_UP, ACT_DOWN, ACT_PGUP, ACT_PGDN, ACT_PLAY, ACT_INFO, ACT_FAV, ACT_ALL
 
 ; A: the key held now (0: none): a letter in capitals, a digit, 13 ENTER, ' ' SPACE (BREAK too), or else the
 ; joystick's (pad_code); caps: CAPS SHIFT is held.
@@ -455,7 +474,9 @@ K_DOWN          equ 2
 K_LEFT          equ 3
 K_RIGHT         equ 4
 K_FIRE          equ 5
-K_FIRE2         equ 6
+K_FIRE2         equ 6                       ; C on a Mega Drive pad
+K_FAV           equ 7                       ; A
+K_VIEW          equ 8                       ; START
 scan_keys:
         call    scan_board
         or      a
@@ -493,7 +514,7 @@ pad_code:
         jr      z,.try
         ret
 pad_bits:
-        db      8,K_UP, 4,K_DOWN, 2,K_LEFT, 1,K_RIGHT, $10,K_FIRE, $e0,K_FIRE2, 0
+        db      8,K_UP, 4,K_DOWN, 2,K_LEFT, 1,K_RIGHT, $10,K_FIRE, $20,K_FIRE2, $40,K_FAV, $80,K_VIEW, 0
 
 ; A: the key down on the keyboard now (0: none), as scan_keys. The first found, rows in turn.
 scan_board:
