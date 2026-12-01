@@ -20,7 +20,8 @@ the emulator's.
     --serve   DIR: that folder served on this computer for the run (tools/upd_test_site.py's OUT/site), in place
               of tools/dltest_serve.py
     --shots   N: with --command, OverSpec's picture saved every N frames (shot-FRAME.png in the work folder)
-    --key     FRAME:KEY: with --command, a key pressed at that frame (OverSpec), as many as wanted
+    --key     FRAME:KEY[:HOLD]: with --command, a key held HOLD frames (3) from that frame (OverSpec), as many as
+              wanted; caps+6 holds both
 
 The launcher's check in OverSpec, as the KS3 will run it (tools/upd_test_site.py OUT --no-serve first):
 
@@ -168,11 +169,12 @@ def run_overspec(a, scratch, dltest, sym):
     try:
         print(o.text("nextzxos", image=image, rom=a.rom))
         if a.command:                                       # a command of the launcher's: pictures by frames
-            keys = sorted((int(k.split(":")[0]), k.split(":")[1]) for k in a.key)
+            keys = sorted((int(k.split(":")[0]), k.split(":")[1], int((k.split(":") + ["3"])[2])) for k in a.key)
             frame, step = 0, a.shots or 100
             while frame < a.frames:
-                while keys and keys[0][0] <= frame:
-                    o.text("keys", keys=[keys.pop(0)[1]], frames=3)
+                while keys and keys[0][0] <= frame:                 # FRAME:KEY[:HOLD]; caps+6: both held
+                    _, key, hold = keys.pop(0)
+                    o.text("keys", keys=key.split("+"), frames=hold)
                 o.text("run", frames=step)
                 frame += step
                 if a.shots:

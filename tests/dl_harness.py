@@ -40,8 +40,9 @@ def assemble(*defines: str) -> tuple[bytes, dict[str, int]]:
 
 class DotRun(nh.Launcher):
     """One run of DLTEST. esp: a fake_esp.SiteESP (its waits set the CPU's speed against the wire and the clock).
-    The card as the owner's KS3 showed it (2026-12-01: 906 writes of 2K, the longest 28.6 ms): a write takes 1 ms
-    and 205K a second, every 16th 8 ms more and every 128th 17 ms more; an F_SYNC 10 ms, every 4th 17 ms more.
+    The card as the owner's KS3 showed it (2026-12-01: 906 writes of 2K, the longest 28.6 ms; then 1,209 of 1K, the
+    longest 62.8 ms, an F_SYNC 33 ms): a write takes 1 ms and 205K a second, every 16th 8 ms more, about one in 13
+    55 ms more and one in 97 80 ms more; an F_SYNC 10 ms, every 4th 23 ms more.
     write_ms: each write's time beyond its bytes; slow_writes: {the write's number (from 0): its extra ms}, or a
     function of the number; pokes: {symbol: 16-bit value} set in the stand-in's page as NET starts (slow_yield, a
     slow launcher; cancel_after)."""
@@ -172,13 +173,13 @@ class DotRun(nh.Launcher):
                 return 13
             entry[1].write_bytes(bytes(entry[2]))
             self.syncs += 1
-            self.ticks += int((10 + (17 if self.card_spikes and self.syncs % 4 == 0 else 0)) * self.ms)
+            self.ticks += int((10 + (23 if self.card_spikes and self.syncs % 4 == 0 else 0)) * self.ms)
             return None
         if function == 0x9E:                                 # F_WRITE: its time
             n, k = m.bc, self.n_writes
             extra = self.slow_writes(k, 0) or 0
             if self.card_spikes:
-                extra += (8 if k % 16 == 15 else 0) + (17 if k % 128 == 127 else 0)
+                extra += (8 if k % 16 == 15 else 0) + (55 if k * 7919 % 13 == 6 else 0) + (80 if k % 97 == 50 else 0)
             t = int(self.write_ms * self.ms + n * self.t_per_byte + extra * self.ms)
             self.write_times.append(t)
             self.n_writes += 1
