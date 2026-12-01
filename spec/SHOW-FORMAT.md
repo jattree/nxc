@@ -208,21 +208,28 @@ other frame loses nothing at 25 fps. Records are zx0-compressed with `--zx0` whe
 `tools/show_batch.py`, on the build machine, for every published patch whose game has a recording among the reference
 files (by the patch's target dump, or else by the game's title), with no choice made by hand:
 
-1. Tries, in order, and keeps the first that works: the patch's build with its Enhanced colours (where it has them), the
-   patch's default build, and the original game straight from the recording, which always works. Each attempt has a time
-   limit (4 minutes), and the run has one (6 hours by default).
-2. For a build: applies the patch to the reference copy of the game (`nxc.py --bare`), reads from the RZX with SkoolKit
-   which keys the game found held each frame, and drives the build in OverSpec (headless, a new data folder each run)
-   from its first instruction with those keys. Its pictures are OverSpec's whole display, the Spectrum's 256x192 cut out
-   1:1, so the Next's sprites and layers are in them.
+1. Tries, in order, and keeps the first that works: our build with its Enhanced colours (where it has them), our default
+   build, and the original game straight from the recording, which always works. Each attempt has a time limit
+   (4 minutes), and the run has one (6 hours by default).
+2. Our build is the published patch applied to the reference copy of its dump (`nxc.py --bare`), where that dump is a
+   snapshot. A tape patch's build starts at the tape's loader, so it never meets a recording made after the load; for
+   it, and for a game whose dump is not among the reference files, our build is the toolkit's own, from the start
+   snapshot of the game's record (the record's rebuild recipe, `nexclash.py auto --no-nxc`, seconds, the same bytes the
+   record verified). The batch reads from the RZX with SkoolKit which keys the game found held each frame, and drives
+   the build in OverSpec (headless, a new data folder each run) from its first instruction with those keys. Its
+   pictures are OverSpec's whole display, the Spectrum's 256x192 cut out 1:1, so the Next's sprites and layers are in
+   them.
 3. Checks the build stays with the recording: every 10 frames the game's memory (outside the screen, the stack, whole
    buffers and the bytes the patch changes) is compared with the recording's. A build can drift where the game draws on
    the R register or on timing for its random numbers, which the patch's hooks change. The reel needs a stretch that
-   stays close; otherwise the next attempt is taken.
+   stays close; a build that never matches (more than 256 bytes always differ) or drifts everywhere gives way to the
+   next attempt.
 4. Chooses the busiest 5 seconds (the most movement, no still menus, scene cuts or black screens) and a 160x120 crop
    that follows the action. The wipes come only where they fall out for free: frames of that stretch exactly in step
    with the recording, whose own pictures OverSpec plays alongside.
 5. Encodes the game's clips into `show/` and writes `show/COVERAGE.md`: a line a patch, where its reel came from, its
    clips and sizes, and why it has none. `tools/show_picks.json` may give a game another stretch, recording or build.
 
-It is safe to stop and run again: a game whose inputs have not changed is not captured again.
+It is safe to stop and run again: a game whose inputs have not changed is not captured again. It stops when the records'
+checkout is behind its remote (a stale checkout would read as games with no recording), and lists every published patch
+no record names and every one whose recordings are not among the reference files.

@@ -27,7 +27,7 @@ sys.path.insert(0, HERE)
 os.environ.setdefault('NXC_ZX0_DIR', os.path.expanduser('~/Dev_Projects/ZXNext_Tools/ZX0/src'))   # before nxc reads it
 import make_release, nxc, show_pack as S  # noqa: E402
 
-CAPTURE_VERSION = 2          # bump when the capture or the encoder changes what they make: every game is made again
+CAPTURE_VERSION = 3          # bump when the capture or the encoder changes what they make: every game is made again
 TRIES = 3                    # recordings tried for a game, the best first
 MIN_FRAMES = 400             # a recording shorter than this is not tried
 SNAPSHOTS = ('.z80', '.sna')
@@ -105,19 +105,34 @@ def discover(reference, records, work):
         with open(os.path.join(ROOT, 'patches', folder, name[:-4] + '.nfo'), errors='replace') as f:
             md5s = re.findall(r'MD5\s+([0-9a-f]{32})', f.read())
         kinds = sorted({n.rsplit('.', 1)[-1].lower() for t in nxc.targets(patch) for n, _, _ in t['files']})
-        target = next((by_md5[m] for m in md5s if m in by_md5 and by_md5[m].lower().endswith(SNAPSHOTS)), None)
-        rzxs, others = [], []
+        target, also = None, []
+        have = [by_md5[m] for m in md5s if m in by_md5]
+        for t in nxc.targets(patch):                # the first target whose every file is among the reference files
+            paths = [next((p for p in have if os.path.getsize(p) == size), None) for _, _, size in t['files']]
+            if paths and all(paths):
+                target, also = paths[0], paths[1:]
+                break
+        rzxs, others, named, toolkit = [], [], 0, None
         title = titles.get((folder, name), folder.split(' (')[0])
-        for r in recs:
-            exact = ((r.get('inputs') or {}).get('snapshot') or {}).get('md5') in md5s
+        for r in sorted(recs, key=lambda r: not any(isinstance(x, dict) and x.get('md5') in md5s for x in
+                                                    record_dumps(r))):     # a record by its dumps first, then by title
+            inputs = r.get('inputs') or {}
+            exact = any(isinstance(x, dict) and x.get('md5') in md5s for x in record_dumps(r))
             if exact or same_title(r.get('game') or (r.get('status') or {}).get('title') or '', title):
-                for x in (r.get('inputs') or {}).get('recordings') or []:
+                named += 1
+                mine = []
+                for x in inputs.get('recordings') or []:
                     p = os.path.join(reference, x['path'])
-                    if p.lower().endswith('.rzx') and os.path.isfile(p) and p not in rzxs + others:
-                        (rzxs if exact else others).append(p)
+                    if p.lower().endswith('.rzx') and os.path.isfile(p):
+                        mine.append(p)
+                        if p not in rzxs + others:
+                            (rzxs if exact else others).append(p)
+                toolkit = toolkit or toolkit_recipe(r, reference, records, mine)
         pick = picks.get(folder, picks.get(slug(folder), {}))
-        g = {'name': slug(folder), 'folder': folder, 'patch': name, 'title': title, 'kinds': kinds, 'game': target,
-             'rzxs': rzxs, 'others': others, 'enhanced': pick.get('enhanced', enhanced_args(patch)),
+        tape = not any(k in ('z80', 'sna') for k in kinds)
+        g = {'name': slug(folder), 'folder': folder, 'patch': name, 'title': title, 'kinds': kinds, 'tape': tape,
+             'game': target, 'also': also, 'records': named, 'rzxs': rzxs, 'others': others, 'toolkit': toolkit,
+             'enhanced': pick.get('enhanced', enhanced_args(patch)),
              'pick': pick, 'patch_md5': hashlib.md5(patch).hexdigest()}
         if pick.get('rzx'):
             g['rzxs'] = [os.path.join(reference, pick['rzx'])]
@@ -127,6 +142,49 @@ def discover(reference, records, work):
         if g['name'] in shared:
             g['name'] = '%s_%06x' % (g['name'][:48], zlib.crc32(g['patch'].encode('utf-8')) & 0xFFFFFF)
     return games
+
+
+def record_dumps(r):
+    """A record's input files: its snapshot, recordings (and data files) and the files of its tape sets."""
+    inputs = r.get('inputs') or {}
+    tapes = [f for t in inputs.get('tapes') or [] if isinstance(t, dict) for f in t.get('files', [])]
+    return [inputs.get('snapshot')] + list(inputs.get('recordings') or []) + tapes
+
+
+def toolkit_recipe(r, reference, records, rzxs):
+    """A record's rebuild recipe for the toolkit's own build from its start snapshot, or None: its snapshot and the
+    recordings the recipe names must be among the reference files, and the record must name an Enhanced or a default
+    build (not only the plain one)."""
+    inputs, rb, outs = r.get('inputs') or {}, r.get('rebuild') or {}, r.get('outputs') or {}
+    snap = inputs.get('snapshot') or {}
+    files = {}
+    for x in record_dumps(r):
+        if isinstance(x, dict) and x.get('name') and x.get('path') and os.path.isfile(os.path.join(reference, x['path'])):
+            files.setdefault(x['name'], os.path.abspath(os.path.join(reference, x['path'])))
+    enhanced = (outs.get('enhanced') or outs.get('option_enhanced') or {}).get('file')
+    default = (outs.get('sprites') or outs.get('default') or {}).get('file')
+    if snap.get('name') not in files or rb.get('cmd') or not (enhanced or default) or not rzxs or any(
+            n not in files for n in rb.get('rzx', [])):
+        return None
+    sets = (inputs.get('tapes') or [{}])[0].get('files', []) if inputs.get('tapes') else []
+    if any(f.get('name') not in files for f in sets):
+        return None                             # the record builds from its tapes, and one is not among the files
+    return {'record': r['name'], 'dir': os.path.dirname(os.path.dirname(os.path.abspath(records))),
+            'snapshot': files[snap['name']], 'snapshot_name': snap['name'], 'inputs': files,
+            'args': list(rb.get('args', [])), 'rzx': list(rb.get('rzx', [])), 'decisions': rb.get('decisions'),
+            'tapes': [f['name'] for f in sets], 'rom': next_rom(reference),
+            'enhanced': enhanced, 'default': default, 'rzxs': rzxs}
+
+
+def next_rom(reference):
+    """NextZXOS's ROM for the toolkit's builds that model it ($NEXCLASH_NEXT_ROM, else one among the reference files)."""
+    if os.environ.get('NEXCLASH_NEXT_ROM'):
+        return os.environ['NEXCLASH_NEXT_ROM']
+    for top in (reference, os.path.join(os.path.dirname(reference), 'specnext', 'reference')):
+        hits = sorted(glob.glob(os.path.join(top, '*', 'enNextZX.rom')))
+        if hits:
+            return hits[0]
+    return None
 
 
 def same_title(a, b):
@@ -147,8 +205,11 @@ def load_picks():
 def key_of(g):
     """What a game's outcome depends on: if none of it changed, the batch does not capture it again."""
     parts = {'version': S.VERSION, 'capture': CAPTURE_VERSION, 'patch': g['patch_md5'], 'enhanced': g['enhanced'],
-             'pick': g['pick'], 'game': g['game'] and (g['game'], os.path.getsize(g['game'])),
-             'rzxs': [(p, os.path.getsize(p)) for p in g['rzxs'] + g['others']]}
+             'pick': g['pick'], 'game': g['game'] and (g['game'], os.path.getsize(g['game']), g['also']),
+             'rzxs': [(p, os.path.getsize(p)) for p in g['rzxs'] + g['others']],
+             'toolkit': g['toolkit'] and (g['tape'] or not g['game']) and [
+                 g['toolkit']['record'], g['toolkit']['args'], g['toolkit']['decisions'],
+                 os.path.getsize(g['toolkit']['snapshot']), g['toolkit']['tapes'], bool(g['toolkit']['rom'])]}
     return hashlib.sha1(json.dumps(parts, sort_keys=True).encode()).hexdigest()
 
 
@@ -156,19 +217,22 @@ def why_not(g):
     """The reason a game is not even tried, or None: every game with a recording gets a clip, if only of the original."""
     if g['pick'].get('skip'):
         return 'skipped by hand: %s' % g['pick']['skip']
+    if not g['records']:
+        return 'no record'
     if not g['rzxs'] and not g['others']:
-        return 'no recording'
+        return 'recordings missing from the reference files'
     return None
 
 
-def order_recordings(g, paths, whole=False):
+def order_recordings(g, paths, whole=False, start=None):
     """Recordings, those that start where the game's build does first, then the longest: [(path, frames, how)]. A build
     plays a recording's first part only; the original (whole) plays all its parts."""
     import numpy as np
     import skoolkit.rzxplay as rp
     from skoolkit.snapshot import Snapshot
     import show_capture as C
-    target = C.target_state(g['game']) if g['game'] else None
+    start = start or (g['game'] if g['game'] and not g['tape'] else None)
+    target = C.target_state(start) if start else None
     out = []
     for p in paths:
         try:
@@ -224,27 +288,40 @@ def run(g, a):
                 shutil.rmtree(path)
             reason, result = None, None
             attempts = []
-            exact = order_recordings(g, g['rzxs']) if g['game'] else []
-            if exact:
-                if g['enhanced']:
-                    attempts.append(('enhanced', exact[0]))
-                attempts.append(('default', exact[0]))
-            whole = order_recordings(g, g['rzxs'], True) if g['game'] else []
+            patched = []                            # (source, recording, how the build is made)
+            if g['game'] and not g['tape']:         # the published patch on its own dump
+                recs = order_recordings(g, g['rzxs'] or g['others'])
+                if recs:
+                    if g['enhanced']:
+                        patched.append(('enhanced', recs[0], 'patch'))
+                    patched.append(('default', recs[0], 'patch'))
+            elif g['toolkit']:                      # a tape patch, or no dump: the toolkit's build from the record's start
+                tk = g['toolkit']
+                recs = order_recordings(g, tk['rzxs'], start=tk['snapshot'])
+                if recs:
+                    if tk['enhanced']:
+                        patched.append(('enhanced', recs[0], 'toolkit'))
+                    if tk['default']:
+                        patched.append(('default', recs[0], 'toolkit'))
+            attempts += patched
+            whole = order_recordings(g, g['rzxs'], True)
             anyrec = whole + [r for r in order_recordings(g, g['others'], True) if r[0] not in [e[0] for e in whole]]
-            attempts += [('original', r) for r in anyrec[:TRIES]]          # the next recording if one cannot be read
+            attempts += [('original', r, None) for r in anyrec[:TRIES]]    # the next recording if one cannot be read
             if not anyrec:
                 reason = 'no recording long enough'
-            for source_try, (rzx, frames, how) in attempts:
+            for source_try, (rzx, frames, how), made in attempts:
                 cfg = {'name': g['name'], 'folder': g['folder'], 'patch': g['patch'], 'game': g['game'], 'rzx': rzx,
-                       'enhanced': g['enhanced'] if source_try == 'enhanced' else []}
+                       'also': g['also'], 'enhanced': g['enhanced'] if source_try == 'enhanced' else []}
+                if made == 'toolkit':
+                    cfg.update(toolkit=g['toolkit'], enhanced=['toolkit'] if source_try == 'enhanced' else [])
                 pick = dict(g['pick'])
                 pick.pop('rzx', None)
                 try:
                     result = C.run_game(cfg, pick, SimpleNamespace(work=a.work, reference='/', overspec=a.overspec,
                                                                    attempt_seconds=a.attempt_seconds),
                                         'original' if source_try == 'original' else 'patched')
-                    out['tries'].append({'source': source_try, 'rzx': os.path.basename(rzx), 'ok': True})
-                    out.update(rzx=os.path.basename(rzx), source=source_try)
+                    out['tries'].append({'source': source_try, 'rzx': os.path.basename(rzx), 'ok': True, 'build': made})
+                    out.update(rzx=os.path.basename(rzx), source=source_try, build=made)
                     break
                 except KeyboardInterrupt:
                     raise
@@ -252,7 +329,7 @@ def run(g, a):
                     msg = str(e) or type(e).__name__
                     r = reason_of(msg)
                     out['tries'].append({'source': source_try, 'rzx': os.path.basename(rzx), 'start': how,
-                                         'error': msg[:200]})
+                                         'build': made, 'error': msg[:200]})
                     if r is None:
                         traceback.print_exc()
                     reason = r or 'other: %s' % msg[:80]
@@ -298,12 +375,14 @@ def coverage(games, states, pack_total):
             reason = ''
             if st['source'] == 'original':      # why the patched build was not used
                 reason = '; '.join('%s: %s' % (t['source'], reason_of(t.get('error', '')) or 'other')
-                                   for t in st['tries'] if not t.get('ok')) or 'no copy of the game to build from'
+                                   for t in st['tries'] if not t.get('ok')) or (
+                    'tape patch, no record snapshot to build from' if g['tape'] else 'no copy of the dump to build from')
         elif reason:
             reasons[reason.split(':')[0]] = reasons.get(reason.split(':')[0], 0) + 1
         mp4 = st.get('mp4', '')
+        source = SOURCES.get(st.get('source'), '') + (' (toolkit build)' if st.get('build') == 'toolkit' else '')
         rows.append('| %s | %s | %s | %s | %s | %s | %s | %s |' % (
-            g['folder'].replace('|', '/'), SOURCES.get(st.get('source'), '') if clips else '',
+            g['folder'].replace('|', '/'), source if clips else '',
             'yes' if 'reel' in clips else 'no', 'yes' if 'wipe' in clips else 'no',
             'yes' if 'wipe_reel' in clips else 'no', '%.0f KB' % (size / 1000) if size else '',
             'yes' if mp4 and not mp4.startswith('failed') else ('failed' if mp4 else ''), reason))
@@ -416,6 +495,37 @@ def make_mp4(g, st, a):
     return name + ('' if scr else ' (no loading screen found)')
 
 
+def check_inputs(a, games):
+    """Stops the run when the records are behind their remote: a stale checkout would read as games with no recording.
+    Lists the published patches no record names, which is how a stale checkout shows itself too."""
+    import subprocess
+    git = ['git', '-C', a.records]
+    top = subprocess.run(git + ['rev-parse', '--show-toplevel'], capture_output=True, text=True)
+    if top.returncode:
+        say('WARNING: %s is not in a Git checkout: cannot tell whether its records are current' % a.records)
+    else:
+        fetched = subprocess.run(git + ['fetch', '-q'], capture_output=True, text=True, timeout=120)
+        if fetched.returncode:
+            say('WARNING: could not fetch the records\' remote (%s): they may be behind' % fetched.stderr.strip()[:120])
+        behind = subprocess.run(git + ['rev-list', '--count', 'HEAD..@{u}'], capture_output=True, text=True)
+        if behind.returncode:
+            say('WARNING: the records checkout %s has no upstream branch: cannot tell whether it is current' % (
+                top.stdout.strip()))
+        elif int(behind.stdout.strip() or 0):
+            say('STALE: the records checkout %s is %s commits behind its remote. Pull it first (git -C %s pull '
+                '--ff-only), or give --allow-stale.' % (top.stdout.strip(), behind.stdout.strip(), top.stdout.strip()))
+            if not a.allow_stale:
+                sys.exit(2)
+    none = [g['folder'] for g in games if not g['records']]
+    if none:
+        say('WARNING: %d published patches have no record in %s (if one should, the records may be stale): %s' % (
+            len(none), a.records, '; '.join(none)))
+    lost = [g['folder'] for g in games if g['records'] and not g['rzxs'] and not g['others']]
+    if lost:
+        say('WARNING: %d patches have a record whose recordings are not among the reference files %s: %s' % (
+            len(lost), a.reference, '; '.join(lost)))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='show_batch.py', description=__doc__.split('\n\n')[0])
     ap.add_argument('--work', default=os.path.expanduser('~/nxc-show-work'))
@@ -426,6 +536,7 @@ def main(argv=None):
     ap.add_argument('--redo', nargs='*', default=[], metavar='REASON',
                     help='capture again the games skipped for these reasons (such as "recording too short")')
     ap.add_argument('--hours', type=float, default=6, help='start no game after this many hours (default 6)')
+    ap.add_argument('--allow-stale', action='store_true', help='run even when the records are behind their remote')
     ap.add_argument('--attempt-seconds', type=int, default=240, help='give up an attempt after this long (default 240)')
     ap.add_argument('--videos', default=os.path.expanduser('~/nxc-test/Launcher clips preview/all'),
                     help='where the video a game goes')
@@ -439,6 +550,7 @@ def main(argv=None):
     a.work = os.path.abspath(a.work)
     os.makedirs(os.path.join(a.work, 'batch'), exist_ok=True)
     games = discover(a.reference, a.records, a.work)
+    check_inputs(a, games)
     seen = {}
     for g in sorted(games, key=lambda g: g['folder'].lower()):
         seen[g['title']] = seen.get(g['title'], 0) + 1
@@ -463,7 +575,7 @@ def main(argv=None):
             states[g['name']] = st
         elif wanted:
             todo.append(g)
-    say('%d patches: %d without a recording, %d up to date, %d to capture' % (
+    say('%d patches: %d without a recording to use, %d up to date, %d to capture' % (
         len(games), sum(1 for g in games if g['not_tried']), len(states), len(todo)))
     stop_at = time.time() + a.hours * 3600
     with concurrent.futures.ProcessPoolExecutor(max_workers=max(1, a.jobs)) as pool:

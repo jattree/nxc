@@ -103,7 +103,8 @@ def rgb_of(i):
 
 def read_png(path):
     """-> (width, height, list of (r, g, b) rows of pixels as bytes, 3 a pixel). Refuses anything else."""
-    data = open(path, 'rb').read()
+    with open(path, 'rb') as f:
+        data = f.read()
     if data[:8] != b'\x89PNG\r\n\x1a\n':
         raise Wrong('%s is not a PNG' % path)
     i, idat, plte, ihdr = 8, b'', None, None
