@@ -129,9 +129,10 @@ class SpecAgainstVectors(unittest.TestCase):
             if path.is_file():
                 self.assertLess(path.stat().st_size, 200_000, path.name)
         self.assertEqual(sorted(p.name for p in VECTORS.iterdir() if p.is_file()),
-                         ["game_v1.z80", "game_v3.z80", "make_tape_vectors.py", "make_vectors.py", "tape.tap", "tape.tzx", "tape_start.z80",
-                          "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector_label.nxc", "vector_tape.nxc", "vector_tapeset.nxc", "vector_toggle.nxc",
-                          "vectors.json", "vectors_label.json", "vectors_tape.json", "vectors_tapeset.json", "vectors_toggle.json"])
+                         ["game_v1.z80", "game_v3.z80", "make_pack_vectors.py", "make_tape_vectors.py", "make_vectors.py", "pack_game.z80", "tape.tap",
+                          "tape.tzx", "tape_start.z80", "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector_label.nxc", "vector_pack.nxc",
+                          "vector_tape.nxc", "vector_tapeset.nxc", "vector_toggle.nxc", "vectors.json", "vectors_label.json", "vectors_pack.json",
+                          "vectors_tape.json", "vectors_tapeset.json", "vectors_toggle.json"])
 
 
 # A tape walker and bank builder written from the spec's words and tables alone, with nothing from the tool.
@@ -540,3 +541,59 @@ class ToolAgainstVectors(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(nxc is not None, "tools/nxc.py cannot be imported")
+class PackVectors(unittest.TestCase):
+    """vectors_pack.json (make_pack_vectors.py): PAK1 and PKS1 decrypted, as the spec lays them out; each choice's bare and
+    packed .nex; the menu's description with INF1's colours_on (the colours line's byte 1); the menu .nex."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.v = json.loads((VECTORS / "vectors_pack.json").read_text())
+        cls.patch = (VECTORS / "vector_pack.nxc").read_bytes()
+        cls.game = (VECTORS / "pack_game.z80").read_bytes()
+
+    def digest(self, data: bytes) -> dict:
+        return dict(length=len(data), crc32="%08x" % zlib.crc32(data), md5=hashlib.md5(data).hexdigest())
+
+    def test_the_files(self) -> None:
+        self.assertEqual(hashlib.md5(self.patch).hexdigest(), self.v["patch_md5"])
+        self.assertEqual(hashlib.md5(self.game).hexdigest(), self.v["files"]["pack_game.z80"]["md5"])
+
+    def test_pak1_and_pks1_as_the_spec_lays_them_out(self) -> None:
+        st, bl = nxc.check_key(self.patch, self.game)[:2]
+        pak = bytes.fromhex(self.v["plaintext"]["PAK1"])
+        self.assertEqual(st.block(nxc.PAK_TAG)(dict(bl)[nxc.PAK_TAG]), pak)
+        self.assertEqual(len(pak), 1 + 9 * pak[0])
+        whole = {}
+        for t, d in bl:
+            if t == b"BNK1":
+                b, n = struct.unpack_from("<BH", d)
+                stream = st.block(b"BNK1", b)(d[3:]) if n else b""
+                whole[b] = ((nxc.unzx0(stream, n) if n else b"").ljust(16384, b"\0"), stream)
+        for i in range(pak[0]):
+            b, term, crc = struct.unpack_from("<BII", pak, 1 + 9 * i)
+            self.assertEqual(term, zlib.crc32(whole[b][0], 0xFFFFFFFF) ^ 0xFFFFFFFF)   # from 0, not inverted
+            self.assertEqual(crc, zlib.crc32(whole[b][1]))
+        for stream, data in self.v["plaintext"]["PKS1"].items():
+            d = next(x for t, x in bl if t == nxc.PKS_TAG and x[0] == int(stream))
+            self.assertEqual(st.block(nxc.PKS_TAG, int(stream))(d[1:]).hex(), data)
+
+    def test_each_choice(self) -> None:
+        for name, kw in (("nothing", {}), ("Red", dict(colours="Red")), ("Smooth", dict(toggles=["Smooth"])),
+                         ("Red and Smooth", dict(colours="Red", toggles=["Smooth"])), ("Lives", dict(chosen=[1])),
+                         ("Red and Lives", dict(colours="Red", chosen=[1]))):
+            with self.subTest(name):
+                want = self.v["expected"][name]
+                self.assertEqual(self.digest(nxc.apply(self.patch, game=self.game, **kw)), want["bare"])
+                self.assertEqual(self.digest(nxc.apply_packed(self.patch, self.game, **kw)), want["packed"])
+
+    def test_the_menu(self) -> None:
+        desc = bytes.fromhex(self.v["description"])
+        self.assertEqual(nxc.menu_description(self.patch)[0], desc)
+        self.assertTrue(desc[0] & 8)                                                   # the flags' bit 3
+        self.assertIn(b"Default look\0", desc)
+        self.assertIn(b"Red\0\x01\0", desc)                                          # the colours line's byte 1
+        self.assertEqual(self.digest(nxc.apply_menu(self.patch, self.game)), self.v["menu_nex"])
+

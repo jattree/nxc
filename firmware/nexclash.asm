@@ -8035,6 +8035,7 @@ mp_k_fix:       db "fix=",0
 mp_k_colours:   db "colours=",0
 mp_k_language:  db "language=",0
 mp_k_own:       db "game_language_name=",0
+mp_k_con:       db "colours_on=",0
 
 mp_main:
         ld      hl,big_seen                 ; what the walk found of a SET3, for the big part after the menu
@@ -8177,6 +8178,7 @@ mp_main:
         call    mp_inf
         call    mp_version
         call    mp_own_in
+        call    mp_con_in
 ; Each line: kind, state, sets, name, help, the sets' names, and with the flags' bit 3 a kind of set's name
 ; for no set chosen.
         ld      a,(trainer_count)
@@ -8262,7 +8264,11 @@ mp_main:
         or      a
         ld      hl,str_language
         jr      nz,.kl
-        ld      hl,colours_label            ; INF1's name for the colours line, if it has one
+        ld      hl,mp_con                   ; INF1's name for the colours line, if it has one:
+        ld      a,(hl)                      ; colours_on's, then colours_label's
+        or      a
+        jr      nz,.kl
+        ld      hl,colours_label
         ld      a,(hl)
         or      a
         jr      nz,.kl
@@ -8275,10 +8281,22 @@ mp_main:
         jr      .kx
 .kq:    ld      a,(cur_kind)
         or      a
-        ld      hl,mp_k_colours
-        jr      z,.kh
         ld      hl,mp_k_language
+        jr      nz,.kh
+        ld      a,(mp_con)                  ; colours_on: HLP1's help for it, if there is one
+        or      a
+        jr      z,.kc
+        push    de
+        ld      hl,mp_k_con
+        call    mp_help
+        pop     hl
+        ld      a,(hl)
+        or      a
+        jr      nz,.kg
+        ex      de,hl
+.kc:    ld      hl,mp_k_colours
 .kh:    call    mp_help
+.kg:
         ld      a,(cur_kind)
         ld      c,a
         ld      b,0
@@ -8299,7 +8317,7 @@ mp_main:
 .kn:    ld      a,(cur_kind)
         inc     a
         cp      KINDS
-        jr      c,.kd
+        jp      c,.kd
         ld      a,(tg_count)                ; each toggle
         or      a
         jr      z,.ptrs
@@ -8719,8 +8737,32 @@ mp_own_in:
 .no:    pop     de
         ret
 
+; INF1's colours_on, with a colours line of one set (spec, "INF1"): its name for that line at mp_con,
+; which then reads [ ON] with no set chosen and [OFF] with its set, and the flags' bit 3 set; mp_con
+; empty without it, or with it empty.
+mp_con_in:
+        xor     a
+        ld      (mp_con),a
+        ld      a,(set_counts)
+        dec     a
+        ret     nz
+        push    de
+        ld      de,mp_k_con
+        call    text_find
+        jr      c,.no
+        ld      a,b
+        or      c
+        jr      z,.no
+        ld      de,mp_con
+        ld      a,COLOURS_LABEL_MAX
+        call    copy_text
+        ld      hl,MP_DESC
+        set     3,(hl)
+.no:    pop     de
+        ret
+
 ; With the flags' bit 3, the line of kind cur_kind's name for no set chosen at DE: the game's
-; language for the language line, empty for colours; DE past its zero.
+; language for the language line, empty for colours, or the byte 1 with colours_on; DE past its zero.
 mp_own_out:
         ld      a,(MP_DESC)
         bit     3,a
@@ -8729,7 +8771,14 @@ mp_own_out:
         or      a
         ld      hl,mp_own
         jr      nz,.c
+        ld      a,(mp_con)                  ; colours: empty, or 1 for colours_on's line
+        or      a
+        jr      z,.z
+        ld      a,1
         ld      (de),a
+        inc     de
+        xor     a
+.z:     ld      (de),a
         inc     de
         ret
 .c:     ld      a,(hl)
@@ -9627,7 +9676,8 @@ mp_keybuf       equ mp_end + 9              ; 12
 mp_ok           equ mp_end + 21             ; 2: a rule's option, its kind and choice
 mp_optp         equ mp_end + 23             ; 2: and where it is
 mp_own          equ mp_end + 25             ; LANG_NAME_MAX + 1: the game's language, for the language line
-MENU_RAM        equ mp_own + LANG_NAME_MAX + 1 ; MENU_RAM_SIZE
+mp_con          equ mp_own + LANG_NAME_MAX + 1 ; COLOURS_LABEL_MAX + 1: colours_on's name for the colours line
+MENU_RAM        equ mp_con + COLOURS_LABEL_MAX + 1 ; MENU_RAM_SIZE
 MP_FONT         equ MENU_RAM + MENU_RAM_SIZE ; 768
 MP_HELP         equ MP_FONT + 768           ; HELP_READ
 MP_DESC         equ MP_HELP + HELP_READ

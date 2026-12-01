@@ -56,7 +56,7 @@ BIG_TAG = b'SET3'; BIG_CARRIER_INDEX = 254; BIG_TABLE_INDEX = 253   # an option 
 BIG_KINDS = (KIND_COLOURS, KIND_LANGUAGE); NEXT_1MB = 47; NEXT_2MB = 111   # what a SET3 may be, in this version; the highest 16K bank of each Next
 NEEDS_HELP = 'Needs a 2MB Next'                     # the help a reader shows on the line of an option the machine has too little memory for
 TEXT_READ = 252; CREDIT_NAME = 32  # what a loader reads of INF1, and keeps of a name
-FIX_LABEL = 'Colour clash fix'; FIX_LABEL_MAX = 25; COLOURS_LABEL = 'Enhanced colours'; COLOURS_LABEL_MAX = 16; MENU_KEYS = ('publisher', 'patch_by', 'colours_by', 'fix_label', 'colours_label', 'version', 'game_language_name', 'build_screen')   # the main line's name without INF1's fix_label
+FIX_LABEL = 'Colour clash fix'; FIX_LABEL_MAX = 25; COLOURS_LABEL = 'Enhanced colours'; COLOURS_LABEL_MAX = 16; MENU_KEYS = ('publisher', 'patch_by', 'colours_by', 'fix_label', 'colours_label', 'version', 'game_language_name', 'build_screen', 'colours_on')   # the main line's name without INF1's fix_label
 VERSION_MAX = 8; DESC_FIXED = 1; DESC_VERSION = 2; DESC_RULES = 4; DESC_LANG = 8   # INF1's version, shown as v and it; the description's flags
 LANGUAGE_NAME_MAX = 12   # INF1's game_language_name: the Language line's value with no language set chosen, as a set's name is cut
 RULES_TAG = b'OPR1'; RULES_MAX = 32; RULE_SIZE = 5; RULE_EXCLUDES = 1; RULE_NEEDS = 2; RULE_MENU_ONLY = 0x80   # OPR1: which options go together
@@ -1109,9 +1109,13 @@ def make(z80, nex, target, info, nonce=None, level=None, rom=0, proof=None, colo
     info = {**{k: info[k] for k in MENU_KEYS if k in info}, **{k: v for k, v in info.items() if k not in MENU_KEYS}}   # what the menu shows, first
     if info.get('fix_label') not in (None, ''): check_fix_label(info['fix_label'])
     if info.get('colours_label') not in (None, ''): check_fix_label(info['colours_label'], 'colours label', COLOURS_LABEL_MAX)
+    if info.get('colours_on') not in (None, ''):
+        check_fix_label(info['colours_on'], 'colours on', COLOURS_LABEL_MAX)
+        if len(colours or {}) != 1: raise Wrong('colours_on is for a patch whose colours line offers one colour set, not a SET3')
     if info.get('version') not in (None, ''): check_version(info['version'])
     if not fix_label_seen(text(info), info.get('fix_label')): raise Wrong('fix_label must end within the first %d bytes of INF1' % TEXT_READ)
     if not fix_label_seen(text(info), info.get('colours_label'), b'colours_label'): raise Wrong('colours_label must end within the first %d bytes of INF1' % TEXT_READ)
+    if not fix_label_seen(text(info), info.get('colours_on'), b'colours_on'): raise Wrong('colours_on must end within the first %d bytes of INF1' % TEXT_READ)
     if not fix_label_seen(text(info), info.get('version'), b'version'): raise Wrong('version must end within the first %d bytes of INF1' % TEXT_READ)
     if info.get('game_language_name') not in (None, ''): check_language_name(info['game_language_name'])
     if not fix_label_seen(text(info), info.get('game_language_name'), b'game_language_name'): raise Wrong('game_language_name must end within the first %d bytes of INF1' % TEXT_READ)
@@ -2239,7 +2243,7 @@ def menu_lines(f, ram_top=None):
     fill what the main line, the kinds and the toggles leave of ten, at most TRAINERS_SHOWN. ram_top: a menu .nex for a
     machine whose highest 16K bank that is leaves out a SET3 option that needs more, as a reader before SET3 does; None
     keeps it."""
-    kinds = [(KIND_NAMES_SET[k], colours_label(f) if k == KIND_COLOURS else 'Language', [e for e in offered(f, k, big=True) if fits(f, e, ram_top)])
+    kinds = [(KIND_NAMES_SET[k], (colours_on(f) or colours_label(f)) if k == KIND_COLOURS else 'Language', [e for e in offered(f, k, big=True) if fits(f, e, ram_top)])
              for k in (KIND_COLOURS, KIND_LANGUAGE)]
     kinds = [x for x in kinds if x[2]]
     tg = [e for e in sets(f) if e['kind'] in TOGGLE_KINDS and e['base'] == BASE_SPRITE][:TOGGLES_MAX]
@@ -2254,13 +2258,13 @@ def set_help(f, game, texts):
     """The patch with HLP1 holding texts, {key: text}, each wrapped as wrap_help does; an empty text removes its key, and
     no keys left removes the block. The same nonce and encrypted blocks, with a new check value."""
     st, bl = check_key(f, game)[:2]
-    keys = {k for _, _, k, _ in menu_lines(f)} | {'colours', 'language', 'fix'}
+    keys = {k for _, _, k, _ in menu_lines(f)} | {'colours', 'language', 'fix', 'colours_on'}
     have = dict(help_texts(f))
     for k, v in texts.items():
         if k not in keys: raise Wrong('this patch has no menu line %s' % k)
         if v: have[k] = wrap_help(v)
         else: have.pop(k, None)
-    order = [k for _, _, k, _ in menu_lines(f) if k in have]
+    order = [k for _, _, k_, _ in menu_lines(f) for k in ([k_, 'colours_on'] if k_ == 'colours' else [k_]) if k in have]   # colours_on's after colours'
     body = b''.join(b'%s=%s\n' % (k.encode(), have[k].encode()) for k in order)
     if len(body) > HELP_READ: raise Wrong('the help must end within the first %d bytes of its block' % HELP_READ)
     out = [[t, d] for t, d in bl if t != HELP_TAG]
@@ -2315,7 +2319,8 @@ def menu_description(f, st=None, presets=None, ram_top=None):
     colours = (inf1_value(f, 'colours_by') or b'') if any(k == 2 and key == 'colours' for k, _, key, _ in lines) else b''
     ver = inf1_value(f, 'version') or b''; rules = rules_of(f)
     own = game_language_name(f) if any(k == 2 and key == 'language' for k, _, key, _ in lines) else ''
-    d = bytearray((DESC_FIXED | (DESC_VERSION if ver else 0) | (DESC_RULES if rules is not None else 0) | (DESC_LANG if own else 0),
+    inv = colours_on(f) if any(k == 2 and key == 'colours' for k, _, key, _ in lines) else ''   # its line [ ON] with no set
+    d = bytearray((DESC_FIXED | (DESC_VERSION if ver else 0) | (DESC_RULES if rules is not None else 0) | (DESC_LANG if own or inv else 0),
                    MENU_HOLD if rules is None else NO_CAP, len(lines)))
     for v, n in ((title.upper() if isinstance(title, bytes) else title.encode().upper(), MENU_TITLE), (pub, MENU_ROW), (colours, CREDIT_NAME), (inf1_value(f, 'patch_by') or b'', CREDIT_NAME)):
         d += menu_text(v, n) + b'\0'
@@ -2323,10 +2328,12 @@ def menu_description(f, st=None, presets=None, ram_top=None):
     data = bytearray(); where = []
     for i, (kind, name, key, payload) in enumerate(lines):
         d += bytes((kind, 1 if kind == 1 else (presets or {}).get(i, 0), len(payload) if kind == 2 else 0))
-        d += menu_text(name.encode(), 25) + b'\0' + menu_text(helps.get(key, '').encode(), HELP_MAX) + b'\0'
+        help_ = (inv and key == 'colours' and helps.get('colours_on')) or helps.get(key, '')
+        d += menu_text(name.encode(), 25) + b'\0' + menu_text(help_.encode(), HELP_MAX) + b'\0'
         if kind == 2:
             for e in payload: d += menu_text(e['name'], 25) + b'\0'
-            if own: d += (own.encode() if key == 'language' else b'') + b'\0'   # only with its flag, so a patch without one has the description it had
+            if own or inv:      # only with its flag, so a patch without one has the description it had; 1: colours_on's line
+                d += (own.encode() if key == 'language' else b'\x01' if inv and key == 'colours' else b'') + b'\0'
         if kind == 1 or (st is None and kind != 0): where.append(NO_DATA); continue
         where.append(len(data))
         if kind == 0:
@@ -2437,6 +2444,19 @@ def colours_label(f):
     if not v: return COLOURS_LABEL
     return ''.join(chr(c) if 32 <= c < 127 else '?' for c in v[:COLOURS_LABEL_MAX])
 
+def colours_on(f):
+    """INF1's colours_on as a loader reads it (spec, "INF1"), for a patch whose colours line offers one set: the line's
+    name, the line then reading [ ON] with no set chosen and [OFF] with its set; '' when it is absent, empty or cut off,
+    or the line offers other than one set."""
+    if len(offered(f, KIND_COLOURS, big=True)) != 1: return ''
+    v = inf1_value(f, 'colours_on') or b''
+    return ''.join(chr(c) if 32 <= c < 127 else '?' for c in v[:COLOURS_LABEL_MAX])
+
+def check_colours_on(f):
+    """Wrong unless the patch's colours line offers exactly one set, a SET2, as colours_on needs."""
+    if len(offered(f, KIND_COLOURS, big=True)) != 1 or big_offered(f, KIND_COLOURS):
+        raise Wrong('colours_on is for a patch whose colours line offers one colour set, not a SET3')
+
 def check_language_name(v):
     if not isinstance(v, str) or not 1 <= len(v) <= LANGUAGE_NAME_MAX or not v.isascii() or not v.isprintable():
         raise Wrong("the game's language name is 1 to %d printable ASCII characters, as the Language line shows it: %r" % (LANGUAGE_NAME_MAX, v))
@@ -2515,7 +2535,7 @@ def set_version(f, game, version):
     return seal(f[:CHECK_AT], out, st)
 
 NOTE_MAX = 1024     # INF1's notes, enhanced_N, changes and tested: one line each, for the .nfo
-INFO_KEYS = ('publisher', 'patch_by', 'colours_by', 'fix_label', 'colours_label', 'version', 'game_language_name', 'build_screen', 'build', 'nex_md5', 'nexclash', 'credit',
+INFO_KEYS = ('publisher', 'patch_by', 'colours_by', 'fix_label', 'colours_label', 'version', 'game_language_name', 'build_screen', 'colours_on', 'build', 'nex_md5', 'nexclash', 'credit',
              'game_language', 'language_codes', 'text_by', 'trainers_played', 'cheats_source', 'notes', 'changes', 'tested', 'colours_default')   # and enhanced_N
 NOTE_KEYS = ('notes', 'changes', 'tested')
 PACE_TARGETS = {'ORIGINAL': 'original', 'SLOWDOWN REMOVED': 'slowdown removed', 'TURBO': 'turbo'}
@@ -2562,7 +2582,7 @@ def check_field(key, value):
         return
     if '\n' in value or not value.isascii() or not value.isprintable(): raise Wrong('%s must be one line of printable ASCII' % key)
     if key == 'fix_label': check_fix_label(value)
-    elif key == 'colours_label': check_fix_label(value, 'colours label', COLOURS_LABEL_MAX)
+    elif key in ('colours_label', 'colours_on'): check_fix_label(value, key.replace('_', ' '), COLOURS_LABEL_MAX)
     elif key == 'version': check_version(value)
     elif key == 'build_screen' and value != 'nex' and not (value.isdigit() and len(value) <= 5 and int(value) < 65536): raise Wrong('build_screen is the offset in the game file of a 6912-byte screen, 0 to 65535, or nex (the patch holds a ULA loading screen)')
     elif key == 'game_language_name': check_language_name(value)
@@ -2592,6 +2612,7 @@ def set_field(f, game, key, value):
     would end them past the first TEXT_READ bytes, where a loader would not see them; another field goes after them."""
     block_tag, key = field_place(f, key)
     check_field(key, value)
+    if key == 'colours_on' and value: check_colours_on(f)
     st, bl = check_key(f, game)[:2]
     if key == 'build_screen' and value == 'nex': check_ula_screen(bl)
     new = b'%s=%s\n' % (key.encode(), value.encode()) if value else b''
@@ -2774,7 +2795,7 @@ def run(argv):
         ap = argparse.ArgumentParser(prog='nxc.py help', description="Set the menu's help text for its lines (HLP1).")
         ap.add_argument('patch'); ap.add_argument('game'); ap.add_argument('-o', '--output', required=True)
         ap.add_argument('--also', action='append', default=[], metavar='TAPE', help='a further file of the game, for a set of tapes; repeatable, in order')
-        ap.add_argument('--line', action='append', default=[], metavar='KEY=TEXT', help='fix, colours, language, trainer_N or toggle_N, then its help, up to two rows of %d; an empty TEXT removes it; repeatable' % MENU_ROW)
+        ap.add_argument('--line', action='append', default=[], metavar='KEY=TEXT', help='fix, colours, colours_on, language, trainer_N or toggle_N, then its help, up to two rows of %d; an empty TEXT removes it; repeatable' % MENU_ROW)
         a = ap.parse_args(argv[1:])
         refuse_same(a.output, a.patch, a.game, *a.also)
         texts = {}
@@ -3002,7 +3023,8 @@ def run(argv):
     ap.add_argument('--ram', choices=('1mb', '2mb'), help='the Next it is for: an option that needs more memory is refused, and a menu .nex leaves it out; by default nothing is checked and a menu .nex keeps every option')
     a = ap.parse_args(argv); f = read_file(a.patch)
     ram_top = {None: None, '1mb': NEXT_1MB, '2mb': NEXT_2MB}[a.ram]
-    print('colour sets:', ', '.join(['(default)'] + colour_sets(f) + [e['name'].decode('ascii', 'replace') for e in big_offered(f, KIND_COLOURS)]))
+    if colours_on(f): print('colour sets: (default) %s, on; %s, with %s off' % (colours_on(f), colour_sets(f)[0], colours_on(f)))
+    else: print('colour sets:', ', '.join(['(default)'] + colour_sets(f) + [e['name'].decode('ascii', 'replace') for e in big_offered(f, KIND_COLOURS)]))
     for e in big_offered(f):
         print('%s: %s, its own banks %s' % (e['name'].decode('ascii', 'replace'), memory_text(option_top(f, e)), ','.join(map(str, e['added'])) or 'none'))
     if languages(f): print('languages:', ', '.join(['%s (default)' % game_language_name(f) if game_language_name(f) else '(default)'] + languages(f)))

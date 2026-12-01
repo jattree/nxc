@@ -27,7 +27,7 @@ HYS_PATCH = T.ROOT / "patches" / HYS / (HYS + ".nxc")
 HYS_GAME = Path(os.environ.get("NXC_HYSTERIA", "/home/jon/nxc-test/Hysteria 1.1 test/%s.z80" % HYS))
 
 
-def made_up(seed=5, pc=0xC000, sp=0xDFFE, extra=range(8, 40), toggle_bank=12):
+def made_up(seed=5, pc=0xC000, sp=0xDFFE, extra=range(8, 40), toggle_bank=12, info=None, **make):
     """(patch, game): a 128K game made here, with banks the patch adds: most runs of a few bytes (small streams), some
     noise (written whole), some all zeros, some 5,000 bytes of noise (streams that fill regions); a colour set on banks 9
     and 20 and the game's, a toggle on 12 (all zeros, so no stream of its own), a trainer on 30."""
@@ -68,9 +68,9 @@ def made_up(seed=5, pc=0xC000, sp=0xDFFE, extra=range(8, 40), toggle_bank=12):
         toggled[o:o + 8] = b"TOGGLED!"
         (tmp / "t.nex").write_bytes(bytes(toggled))
         patch, _ = nxc.make(str(tmp / "game.z80"), str(tmp / "out.nex"), dict(title="Made Up", file="game.z80", length=len(game)),
-                            dict(build="test", publisher="Tester, 2026"), colours={"Red": str(tmp / "red.nex")},
+                            dict(build="test", publisher="Tester, 2026", **(info or {})), colours={"Red": str(tmp / "red.nex")},
                             toggles={"Smooth": (str(tmp / "t.nex"), False)},
-                            trainer_blocks=[nxc.trn1("Lives", [(30, 0x0123, 0xAB)])], rules=[])
+                            trainer_blocks=[nxc.trn1("Lives", [(30, 0x0123, 0xAB)])], rules=[], **make)
     return patch, game
 
 

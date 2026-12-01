@@ -23,9 +23,8 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Colours     Default: the painted colours. Also: One colour, chosen on the
-              menu, off by default.
-  Enhanced    Each kind of figure in a single colour, its main colour in the
+  Colours     Enhanced colours: on by default; off gives the one-colour look.
+  One colour  Each kind of figure in a single colour, its main colour in the
               owner's painting, with the game's black lines kept. Off by
               default: the painted look is the default. A painted set,
               colourist not named.

@@ -280,7 +280,8 @@ python tools/make_nfo.py Out2.nxc
 ```
 
 `set` sets any one field of `INF1` or `PRF1`, keeping the patch's key, and refuses one it doesn't know or a value that
-breaks a limit: `notes`, `enhanced` (what the colour set looks like; `enhanced_N` for set N of several), `changes`
+breaks a limit: `colours_on` (for a patch whose default is the richer look and whose one colour set is the plainer: the
+colours line's name, then reading ON with no set chosen; keep `colours_label` the set's own name for older loaders), `notes`, `enhanced` (what the colour set looks like; `enhanced_N` for set N of several), `changes`
 (`1.1: what changed | 1.2: ...`), `tested` (who played it, where, when), `credit`, the menu's names, and `PRF1`'s proofs,
 `pace` among them (`ORIGINAL`, `SLOWDOWN REMOVED` or `TURBO`, with `pace_measured` such as `the first room: +0.15%`).
 `''` removes a field. None of them changes what the patch builds. `make_nfo.py` writes the `.nfo` from the patch alone.
