@@ -8,6 +8,7 @@
 
 TASK_STACK_SIZE equ 320
 DATA_PAGES      equ 3                       ; for the check's and the plan's tables (upd_dpages)
+WIN_PAGES       equ 8                       ; NET's window, 64K, mapped at 0x4000 a page at a time (upd_win_pages)
 
 ; ---- the parts
 
@@ -48,7 +49,26 @@ upd_load:
 .took:  ld      (hl),a
 .had:   inc     hl
         djnz    .page
+        ld      a,(upd_win)                 ; NET's window: up to WIN_PAGES, as many as there are (one at least)
         or      a
+        jr      nz,.done
+        ld      hl,upd_win_pages
+        ld      b,WIN_PAGES
+.win:   call    page_take
+        jr      c,.wend
+        ld      (hl),a
+        inc     hl
+        ld      a,(upd_win)
+        inc     a
+        ld      (upd_win),a
+        djnz    .win
+.wend:  ld      a,(upd_win)
+        or      a
+        jr      nz,.done
+        ld      a,E_NO_RAM
+        scf
+        jr      .back
+.done:  or      a
 .back:  push    af                          ; the pages as they were
         ld      a,(pl_mmu2)
         call    map2
