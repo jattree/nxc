@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Turrican II: The Final Fight
   Publisher   Rainbow Arts, 1991
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -31,22 +31,29 @@
 
   Pace        original
 
-  Changes     1.3: with the colour clash fix off, the game runs from the patch
-              alone, with no tape steps: the start the patch builds holds a
-              small loader of the patch's own that hands the game each level
-              from memory filled from your tape (the game's own tape messages
-              still show). With the fix on the game is byte for byte 1.2's.
-              1.2: Enhanced colours, a menu choice that starts off: every
-              figure in the owner's painted colours (370 painted pictures in 7
-              palette slices; a 1MB Next is enough); with it off the game is
-              1.1's. 1.1: with the fix on the game no longer shows STOP TAPE,
-              START TAPE or REWIND, and no longer waits for them: every level
-              comes from memory and unpacks at 28 MHz, saving 5 to 10 seconds
-              at every level change, new game, continue and game over; Steady
-              speed, a menu choice that starts off, keeps busy scenes at the
-              game's quiet speed. 1.0: the cheat works with the clash fix off
-              too; release checks. 0.95-test: worlds 3, 4 and 5 with the clash
-              fix. 0.9-test: worlds 1 and 2; message text over the figures.
+  Changes     1.4: Atari ST music, a menu choice that starts off: the Atari ST
+              score (music Chris Huelsbeck, ST conversion Jochen Hippel) in
+              place of the 128K tune, and music in every level, which the
+              Spectrum game never had: each level plays the tune the ST plays
+              there, on the Next's second AY chip, with the ST's drum samples
+              on the DACs; the game's sound effects stay on the first chip.
+              With it off the game is 1.3's. 1.3: with the colour clash fix
+              off, the game runs from the patch alone, with no tape steps: the
+              start the patch builds holds a small loader of the patch's own
+              that hands the game each level from memory filled from your tape
+              (the game's own tape messages still show). With the fix on the
+              game is byte for byte 1.2's. 1.2: Enhanced colours, a menu
+              choice that starts off: every figure in the owner's painted
+              colours (370 painted pictures in 7 palette slices; a 1MB Next is
+              enough); with it off the game is 1.1's. 1.1: with the fix on the
+              game no longer shows STOP TAPE, START TAPE or REWIND, and no
+              longer waits for them: every level comes from memory and unpacks
+              at 28 MHz, saving 5 to 10 seconds at every level change, new
+              game, continue and game over; Steady speed, a menu choice that
+              starts off, keeps busy scenes at the game's quiet speed. 1.0:
+              the cheat works with the clash fix off too; release checks.
+              0.95-test: worlds 3, 4 and 5 with the clash fix. 0.9-test:
+              worlds 1 and 2; message text over the figures.
 
   Note        All five worlds have the clash fix: the player and the world 3
               ship bright white with black detail, the player's shots and the
@@ -62,7 +69,15 @@
               colours (off to begin with): every figure the painted sheet
               holds in its painted colours (370 pictures, 7 palette slices);
               off, the per-cell colours. No loading picture: the tape has
-              none.
+              none. Atari ST music (off to begin with): the ST score by Chris
+              Huelsbeck, ST conversion by Jochen Hippel (the SNDH archive's
+              rip), 14 of its 29 tunes: the title plays the ST's start of game
+              tune (the ST's own title music is a sampled piece, not on its
+              sound chip), each level the tune the ST plays in it, the end
+              screen the ST's game complete fanfare; the ST's boss and mid-
+              level tunes are not used yet. The music keeps the ST's 50 Hz
+              with the Next's CTC timer, so it runs at the ST's tempo whatever
+              the game's speed.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives and time
@@ -80,20 +95,19 @@
 -- TESTING -------------------------------------------------------------------
   Tested      NexClash differential verification of all 11 levels (every
               recording and a scripted route through time out, game over,
-              continue and a second game); every level change without the tape
-              messages against 1.0 (the same game state after it); Steady
-              speed against the default build update by update in all 11
-              levels; Enhanced colours on every recording against the painted
-              pictures; the cheat with the fix off against the archive POKE at
-              every level change; pace, flicker and 15-minute soaks in the
-              JNext emulator; OverSpec from this menu. Enhanced colours: every
-              sprite pixel of all 11 recordings and the route equal to the
-              painted pictures (34,886,213 checked, 0 wrong). 1.1 checked by
-              the owner in OverSpec, 2026-11-29: good. 1.2 checked by the
-              owner in OverSpec, 2026-11-30: good. 1.2 played by the owner on
-              a ZX Spectrum Next (KS3): good. 1.3 not yet on hardware; its
+              continue and a second game); level changes without the tape
+              messages against 1.0; Steady speed against the default build
+              update by update; Enhanced colours on every recording against
+              the painted pictures (34,886,213 sprite pixels, 0 wrong); pace,
+              flicker and 15-minute soaks in JNext; OverSpec from this menu.
+              1.2 played by the owner on a ZX Spectrum Next (KS3): good. 1.3's
               fix-off start checked against the real tape at every level
-              change, the trainer off and on.
+              change. Atari ST music: all 11 recordings and the route in
+              lockstep with the original with it on (its own memory aside);
+              the second AY after every music tick equal to the converted ST
+              tune; pace -0.46% to +0.58%. 1.4 with Atari ST music played by
+              the owner on a ZX Spectrum Next (KS3), 2026-12-01: the music
+              perfect.
 
   Replay      All 11 levels against the original 128K game with the same
               input, every frame: registers with R and all 128K RAM, every
@@ -102,10 +116,17 @@
               fix-off start (no tape) against the real tape at every level
               change, the trainer off and on; every level change without the
               tape messages against 1.0 (the state after it equal, then in
-              lockstep).
+              lockstep). Atari ST music: all 11 levels and the route with it
+              on, in lockstep with the original (registers with R, all 128K
+              but its banks 1, 3, 4 and 6); the second AY after every music
+              tick equal to the converted ST frames; every Copper drum list a
+              run of a drum sample.
 
   Emulator    OverSpec and JNext. 1.3 with the fix off (the plain .nex) in
-              JNext, 2026-12-01: reaches level 1.2 with no tape.
+              JNext, 2026-12-01: reaches level 1.2 with no tape. 1.4 from this
+              menu in OverSpec with Atari ST music on (and with Steady speed,
+              and with Enhanced colours), 2026-11-30: the title and level 1.1
+              played, the sound exported and measured against the ST's.
 
   Coverage    Worlds 1 to 5 (levels 1.1 to 5.2), title, time out, game over,
               continue, a second game, the ending.
@@ -115,7 +136,8 @@
               good; worlds 3 to 5 checked in emulators only; 1.1 (no tape
               messages, Steady speed) and 1.2 (Enhanced colours) checked in
               OverSpec only; 1.2 played by the owner on the KS3, good; 1.3 not
-              yet on hardware
+              yet on hardware; 1.4 with Atari ST music played by the owner on
+              the KS3, 2026-12-01: perfect
 
   Nothing here claims a result on real hardware unless the line above says so.
 
