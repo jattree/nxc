@@ -22,6 +22,7 @@ except ImportError:
     z80 = None
 
 from install_harness import Card
+from nexclash_harness import short_names
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "firmware" / "nxc.asm"
@@ -236,7 +237,10 @@ class Launcher:
                 self.next_step_at = self.ticks + self.gap * FRAME
             value = 0x1F
             if self.key_now and self.key_now[0] in ("key", "hold"):
-                for name in self.key_now[1].split("+"):
+                names = self.key_now[1].split("+")
+                if len(names) > 1 and self.ticks < self.key_from + FRAME // 2:
+                    names = names[:-1]                   # a shift is held first, as a person does
+                for name in names:
                     if name in KEYS:
                         row, bit = KEYS[name]
                         if not (port >> 8) & (row ^ 0xFF):
@@ -426,13 +430,14 @@ class Launcher:
             path = card.find(name)
             if path is None or not path.is_dir():
                 return 5
-            if m.b != 0x10:
+            if m.b not in (0, 0x10):
                 self.problems.append(f"F_OPENDIR mode {m.b:#x}")
             entries = sorted(os.listdir(path))
+            shorts = short_names(entries)                    # B 0: 8.3 names, in the same order
             listed = [] if path == card.root else [(DIR_ATTR, ".", 0), (DIR_ATTR, "..", 0)]
             for e in entries:
                 size = 0 if (path / e).is_dir() else (path / e).stat().st_size
-                listed.append((DIR_ATTR if (path / e).is_dir() else FILE_ATTR, e, size))
+                listed.append((DIR_ATTR if (path / e).is_dir() else FILE_ATTR, e if m.b & 0x10 else shorts[e], size))
             handle = next(h for h in range(1, 256) if h not in self.handles)
             self.handles[handle] = ["dir", path, listed, 0, m.b]
             m.a = handle
@@ -510,6 +515,7 @@ class Launcher:
         self.snap()
         frames = step[2] if step[0] in ("key", "hold") and len(step) > 2 else (step[1] if step[0] == "wait" else 3)
         self.key_now = step
+        self.key_from = self.ticks
         self.key_until = self.ticks + frames * FRAME
 
     def run(self, argument: str | None = None, limit_seconds: float = 120.0) -> "Launcher":

@@ -25,6 +25,7 @@ at_name:        dw      0
 at_leaf:        dw      0
 at_end:         dw      0
 at_byte:        db      0
+at_drive:       db      0                   ; the default drive as at last made it
 line_call:      dw      0
 line_len:       dw      0
 line_over:      db      0

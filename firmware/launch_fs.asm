@@ -183,13 +183,22 @@ at:
         ld      a,(hl)
         cp      '/'
         ret     nz
+        ld      a,(at_drive)                ; the default drive, unless it is already
+        cp      c
+        jr      z,.drive
         ld      a,c
+        ld      (at_drive),a
         rst     $08
         db      M_GETSETDRV
         ld      hl,(at_name)
         push    hl
         pop     ix
-        ret     c
+        jr      nc,.drive
+        xor     a                           ; (not made: not known)
+        ld      (at_drive),a
+        scf
+        ret
+.drive: ld      hl,(at_name)
         ld      d,h
         ld      e,l
 .scan:  ld      a,(hl)

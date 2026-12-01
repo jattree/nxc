@@ -522,9 +522,18 @@ scan_all:
         ld      (scan_frames),hl
         ret
 
-; HL: games looked at so far. Shown, with a bar, once the looking has taken a second.
+; HL: games looked at so far. Shown, with a bar, once the looking has taken a second: every fourth, and the last.
 scan_progress:
+        ld      a,l
+        and     3
+        jr      z,.due
         push    hl
+        ld      de,(game_count)
+        or      a
+        sbc     hl,de
+        pop     hl
+        ret     nz
+.due:   push    hl
         ld      hl,(frames)
         ld      de,(scan_t0)
         or      a

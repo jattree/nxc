@@ -79,6 +79,7 @@ launch_back:
         xor     a
 launch_leave:
         ld      (stub_result),a
+        call    wait_release                ; BASIC must not see BREAK, nor the ENTER that chose
         di
         call    pic_close
         ld      a,$69                       ; nothing shown while its pages go (the stub puts the display back)
