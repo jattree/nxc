@@ -199,11 +199,33 @@ def wrap_name(name, w=PANEL_COLS):
     return out + [name]
 
 
-def needs_lines(game):
-    """What a game not ready needs: "needs:", then each file of its first target the loader reads, wrapped."""
-    target = next((t for t in game['targets'] if readable(t)), game['targets'][0] if game['targets'] else [])
+def missing(game, files):
+    """The files a game not ready still needs: of the targets the loader reads, the one with the fewest not found
+    (the first of them on a tie), as ready finds them: a target of one file by a file of a listed length, a set's
+    files each by name, without regard to case, and length. None read: the first target, all of it."""
+    singles = {t[0][1] for t in game['targets'] if len(t) == 1 and readable(t)}
+    single_found = any(size in singles for _, size in files)
+    have = {(n.lower(), s) for n, s in files}
+    best = None
+    for t in game['targets']:
+        if not readable(t):
+            continue
+        if len(t) == 1:
+            miss = [] if single_found else list(t)
+        else:
+            miss = [f for f in t if (f[0].lower(), f[1]) not in have]
+        if best is None or len(miss) < len(best):
+            best = miss
+    if best is None:
+        best = list(game['targets'][0]) if game['targets'] else []
+    return best
+
+
+def needs_lines(game, files=()):
+    """What a game not ready needs: "needs:", then each file missing() gives, wrapped. files: (name, length) of each
+    file in its folder."""
     out = ['needs:']
-    for n, _ in target:
+    for n, _ in missing(game, files):
         out += wrap_name(n)
     return out
 

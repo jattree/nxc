@@ -84,3 +84,5 @@ s_tgt1:         db      "TGT1"
 s_chk1:         db      "CHK1"
 s_scr1:         db      "SCR1"
 s_wrap:         db      "NXC1-KEY"
+
+NEEDS:          ds      GAMES_MAX * 2       ; each game: the target it needs least for, its files missing as bits

@@ -132,6 +132,10 @@ needs_y:        db      0
 needs_step:     db      0
 needs_most:     db      0
 needs_t:        db      0
+needs_mask:     db      0
+nb_count:       db      0                   ; note_needs: the fewest missing so far,
+nb_t:           db      0                   ; its target
+nb_mask:        db      0                   ; and its files
 sh_w:           db      0
 pub_src:        dw      0
 pub_year:       db      0

@@ -244,6 +244,35 @@ class TestList(Base):
         self.assertEqual(m.var("view_n", at=5), 4)                         # 0 again: only the ready
         self.assertEqual(m.var("cursor", at=5), 1)                         # the next ready one after it
 
+    def test_needs_only_what_is_missing(self) -> None:
+        """A game not ready lists only the files not found, as ready finds them, of the target with the fewest missing
+        (the first of them on a tie)."""
+        a, b, c = bytes(300), bytes(200), bytes(100)
+        cases = [   # title, accepts, files there
+            ("Alpha", "Alpha (Side A).tzx*300;Alpha (Side B).tzx*200", {"Alpha (Side A).tzx": a}),
+            ("Bravo", "bravo.z80*50|b1.tap*300;b2.tap*200;b3.tap*100", {"b1.tap": a, "b2.tap": b}),
+            ("Charlie", "c1.tap*300;c2.tap*200;c3.tap*100|c4.tap*300;c5.tap*200", {"C5.TAP": b}),
+            ("Delta", "d1.tap*300;d2.tap*200", {"d1.tap": a, "d2.tap": bytes(199)}),
+            ("Echo", "echo.sna*49179", {}),
+            ("Foxtrot", "f1.tap*300;f2.tap*200|f3.tap*300;f4.tap*200", {"f2.tap": b, "f3.tap": a}),
+        ]
+        lines = [games_line(t, t, acc) for t, acc, _ in cases]
+        files = {"nxc/%s/%s" % (t, n): d for t, _, fs in cases for n, d in fs.items()}
+        root = self.card(lines, files)
+        games = L.read_games((root / "nxc" / "_games" / "GAMES.TXT").read_bytes())
+        steps = [("wait", 10), ("key", "0"), ("key", "5")] + [("key", "6")] * (len(cases) - 1) + [("key", "space")]
+        m = self.run_it(root, steps)
+        want_names = [["Alpha (Side B).tzx"], ["bravo.z80"], ["c4.tap"], ["d2.tap"], ["echo.sna"], ["f1.tap"]]
+        for k, g in enumerate(games):
+            there = [(p.name, p.stat().st_size) for p in (root / "nxc" / g["folder"]).glob("*")] \
+                if (root / "nxc" / g["folder"]).is_dir() else []
+            self.assertEqual([n for n, _ in L.missing(g, there)], want_names[k], g["title"])
+            want = L.needs_lines(g, there)
+            rows = m.shots[3 + k]
+            self.assertEqual(m.var("cursor", at=3 + k), k)
+            self.assertEqual([read(rows, INFO_X, INFO_Y + 9 * r, 20) for r in range(len(want))], want, g["title"])
+            self.assertEqual(read(rows, INFO_X, INFO_Y + 9 * len(want), 20), "")
+
     def test_nothing_ready(self) -> None:
         root = self.card([games_line("Alpha", "Alpha", "alpha.z80*100")])
         m = self.run_it(root, [("wait", 10), ("key", "enter"), ("wait", 5), ("key", "space")])
@@ -538,6 +567,13 @@ class TestReference(unittest.TestCase):
         self.assertEqual(line("Mastertronic Added Dimension, 1986"), "Mastertronic, 1986")
         self.assertEqual(line("Electric Dreams, 1988"), "Electric Dreams 1988")
         self.assertEqual(line("Ocean, 1986"), "Ocean, 1986")
+
+    def test_missing(self) -> None:
+        g = dict(targets=[[("a.tap", 3), ("b.tap", 2)], [("c.z80", 9)]])
+        self.assertEqual(L.missing(g, [("A.TAP", 3)]), [("b.tap", 2)])          # a tie: the first
+        self.assertEqual(L.missing(g, [("b.tap", 2)]), [("a.tap", 3)])
+        self.assertEqual(L.missing(g, []), [("c.z80", 9)])                       # the fewest
+        self.assertEqual(L.needs_lines(g, [("a.tap", 3)]), ["needs:", "b.tap"])
 
     def test_wrap_name(self) -> None:
         self.assertEqual(L.wrap_name("Cabal (1988)(Ocean)[128K].z80"), ["Cabal (1988)(Ocean)", "[128K].z80"])

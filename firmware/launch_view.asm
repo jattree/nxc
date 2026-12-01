@@ -843,29 +843,24 @@ info_icon:
         ld      (text_x),hl
         ret
 
-; What a game not ready needs: "needs:", then each file of its first target this loader reads, wrapped. needs_draw
-; 0 counts the rows in needs_rows; 1 draws them from needs_y, needs_step apart, at most needs_most.
+; What a game not ready needs: "needs:", then each file the folder's scan found missing (NEEDS: the target with the
+; fewest, and which of its files), wrapped. needs_draw 0 counts the rows in needs_rows; 1 draws them from needs_y,
+; needs_step apart, at most needs_most.
 needs_walk:
         xor     a
         ld      (needs_rows),a
         ld      hl,t_needs
         ld      c,L_RED
         call    needs_line
-        ld      a,(target_n)                ; the first target read, or the first
-        or      a
-        ret     z
-        ld      b,a
-        ld      c,0
-        ld      hl,target_files
-.t:     ld      a,(hl)
-        or      a
-        jr      nz,.got
-        inc     hl
-        inc     c
-        djnz    .t
-        ld      c,0
-.got:   ld      a,c
+        ld      hl,(pic_game)               ; (the cursor's game)
+        add     hl,hl
+        ld      de,NEEDS
+        add     hl,de
+        ld      a,(hl)
         ld      (needs_t),a
+        inc     hl
+        ld      a,(hl)
+        ld      (needs_mask),a
         ld      ix,ITEMS
         ld      a,(item_n)
         or      a
@@ -875,6 +870,12 @@ needs_walk:
         ld      a,(needs_t)
         cp      (ix+0)
         jr      nz,.next
+        ld      b,(ix+1)                    ; one of the files missing?
+        inc     b
+        ld      a,(needs_mask)
+.bit:   rrca
+        djnz    .bit
+        jr      nc,.next
         ld      l,(ix+6)                    ; its name, to its '*'
         ld      h,(ix+7)
         ld      de,TBUF
