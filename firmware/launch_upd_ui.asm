@@ -497,14 +497,30 @@ upd_progress:
         ld      hl,upd_done                 ; the objects whole, and of the one coming
         ld      bc,upd_got
         call    k_of_sum
+        ld      (up_n),hl
         call    dec_text
         ld      hl,t_k_of
         call    copy_text
         ld      hl,upd_staged
         ld      bc,s_zero32
         call    k_of_sum
+        ld      (up_m),hl
         call    dec_text
-        ld      hl,t_k
+        ld      hl,t_k_about                ; " K, about T min": what is left at 8K a second, 480K a minute
+        call    copy_text
+        push    de
+        ld      hl,(up_m)
+        ld      de,(up_n)
+        or      a
+        sbc     hl,de
+        jr      nc,.left
+        ld      hl,0
+.left:  ld      de,480
+        call    div16
+        inc     hl
+        pop     de
+        call    dec_text
+        ld      hl,t_min
         call    copy_text
         ld      hl,0
         ld      a,CHECK_Y + 12
@@ -563,7 +579,10 @@ upd_updated:    db      0
 s_zero32:       dd      0
 t_fetched:      db      "Fetched ", 0
 t_k_of:         db      " K of ", 0
-t_k:            db      " K", 0
+t_k_about:      db      " K, about ", 0
+t_min:          db      " min", 0
+up_n:           dw      0
+up_m:           dw      0
 t_updated_to:   db      "Updated to ", 0
 t_upd_new:      db      " new, ", 0
 t_upd_updated:  db      " updated, ", 0

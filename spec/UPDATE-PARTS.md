@@ -70,7 +70,9 @@ in the background, and the same code serves U's screen, `.nxc check` and `.nxc u
   uses at most 160 bytes of it, NextZXOS's own use included.
 - `task_start` (the launcher, on its own stack): A = the job (`UJ_CHECK_BG`, `UJ_CHECK`, `UJ_UPDATE`,
   `UJ_RECOVER`). Takes the pages the job's parts need and reads those parts in (each checked by its tag), then starts
-  the task at CHECK's or APPLY's entry. Carry and A = `E_NO_RAM` or `E_CUT` if it cannot.
+  the task at CHECK's or APPLY's entry. Carry and A = `E_NO_RAM` or `E_CUT` if it cannot. Behind the list only CHECK
+  is read (one page at each open); once the check is due CHECK calls `upd_need` (bank 2), which reads NET, HASH,
+  VER1 and VER2 and takes the three data pages, from the task, putting 0x6000 and 0x4000 back as they were.
 - `task_resume` (the launcher): runs the task until it yields or ends. NC: it yielded. Carry: it ended, its result in
   `upd_result` (and the fields below).
 - `task_yield` (a part, on the task's stack): back to the launcher, which runs and later resumes it. Keeps BC, DE,
@@ -252,9 +254,11 @@ announcement and FILES.TXT as above (no STATE.TXT written), then:
 2. The room: F_GETFREE against `upd_staged` + `upd_written` + 128K; `E_FULL` with the K short in `upd_num`.
 3. Each OBJS.STG line: `NAME.OBJ` there, nothing; size 0, an empty `NAME.OBJ`; else `net_fetch` (`/nxc/o/H16` into
    `NAME.PRT`) and the rename to `NAME.OBJ`; `E_WRONG_COPY` with the path's last name in `upd_name`.
-4. The commit: DONE.TXT deleted, PLAN.NEW renamed PLAN.TXT.
-5. `part_call` APPLY's `apply_run`: the steps, then the clean-up (`apply`, `clean`).
-6. STATE.TXT: `seen` the larger, `ready` cleared. `E_UPDATED`, the line from `upd_counts` and the release.
+4. STATE.TXT: `seen` the larger, `ready` cleared, before the commit, so that no cut after the commit leaves a banner
+   offering what is already on the card.
+5. The commit: DONE.TXT deleted, PLAN.NEW renamed PLAN.TXT.
+6. `part_call` APPLY's `apply_run`: the steps, then the clean-up (`apply`, `clean`). `E_UPDATED`, the line from
+   `upd_counts` and the release.
 
 PLAN.NEW, RECORD.STG and NEWS.STG are written before the fetch, not at the commit as the reference writes them: a cut
 before the commit leaves them in c:/nxcupd (the next open deletes PLAN.NEW; U writes them again), and nothing outside
@@ -272,6 +276,12 @@ c:/nxcupd is changed until the commit, as the protocol asks.
 - Leaving the list (ENTER on a game, BREAK, SPACE) with the task running: `task_stop` first.
 
 ## Tests
+
+Helpers: `tests/nxc_harness.py` (`trap()` to stand in for a routine, power cuts by `fail`, MUL D,E by `mul_at()`),
+`tests/upd_build.py` (NXC built with a test key: never the release key), `tests/fake_esp.py` and `tests/dl_harness.py`
+(the chip by time), `tools/upd_test_site.py` (a test-key NXCT and a signed site served on this computer, for a Next).
+A run with the real NET over the timed chip is slow on the harness (every look at the UART is a call into Python):
+keep such tests few and their waits short.
 
 - crypto: each slot B part on `tests/crypto_harness.py`, at 0x4000, against hashlib and `nxc_sign.next_verify`
   (genuine, every byte of the signed part changed, every byte of the signature changed), with the frame interrupt

@@ -202,6 +202,19 @@ upd_main:
         ld      a,E_CARD
         jp      c,ck_fail
         call    net_end
+        call    state_read                  ; STATE.TXT before the commit: seen kept (the larger), ready cleared,
+        ld      hl,st_seen                  ; so no cut after it leaves a banner for what is on the card
+        ld      de,upd_u1 + 18
+        ld      b,14
+        call    cmp_text
+        jr      nc,.seen
+        ld      hl,upd_u1 + 18
+        ld      de,st_seen
+        ld      bc,14
+        ldir
+.seen:  xor     a
+        ld      (st_ready_on),a
+        call    state_write
         ld      hl,s_done                   ; the commit
         call    unlink
         ld      hl,s_plan_new
@@ -214,19 +227,6 @@ upd_main:
         call    part_call
         or      a
         jp      nz,ck_fail
-        call    state_read                  ; seen kept (the larger), ready cleared
-        ld      hl,st_seen
-        ld      de,upd_u1 + 18
-        ld      b,14
-        call    cmp_text
-        jr      nc,.seen
-        ld      hl,upd_u1 + 18
-        ld      de,st_seen
-        ld      bc,14
-        ldir
-.seen:  xor     a
-        ld      (st_ready_on),a
-        call    state_write
         ld      a,E_UPDATED
         ret
 
@@ -342,9 +342,9 @@ obj_line:
         ld      (ow_ext),de
         ld      hl,s_obj
         call    copyz
-        ld      hl,NAMEW3                   ; there already: done
+        ld      hl,NAMEW3                   ; there already: done (and not counted: upd_staged has it not)
         call    file_is
-        jr      z,.done
+        ret     z
         ld      hl,upd_size                 ; nothing in it: made empty
         call    is_zero32_
         jr      nz,.fetch
