@@ -136,7 +136,8 @@ class Machine:
     def __init__(self, binary: bytes, symbols: dict[str, int], files: dict[str, bytes], keys=("enter",),
                  free_pages: int = 90, fail_read: int | None = None, os_mode: int = 0,
                  fail_write: int | None = None, fail_create: bool = False, cwd: str = "/",
-                 total_pages: int | None = 224, folders: tuple[str, ...] = ()) -> None:
+                 total_pages: int | None = 224, folders: tuple[str, ...] = (),
+                 system_dirs: tuple[str, ...] = ("/tmp",)) -> None:
         self.symbols = symbols
         self.files = {name.lower(): bytes(data) for name, data in files.items()}
         self.files.setdefault(ROM_FILE, bytes(FAKE_ROM))
@@ -153,6 +154,9 @@ class Machine:
         self.total_pages = total_pages
         self.cwd = cwd
         self.folders = folders               # subfolders to list, as folders, beside the files
+        self.system_dirs = {"$" + d.lower() for d in system_dirs}   # folders on the system drive ($): /nxc for the cache
+        self.renames: list[tuple[str, str]] = []
+        self.created: list[str] = []
         self.dir_reads = 0
         self.opened: list[str] = []
         self.absorbs = 0
@@ -234,7 +238,10 @@ class Machine:
             or (self.symbols["rc4_xor"] <= pc < self.symbols["rc4_absorb"] and addr >= 0xA800))
         # The menu .nex's writer puts its header right, at the end, in the header's own place.
         header = self.overlay_part == "mnx" and self.symbols["mnx_start"] <= self.m.pc < self.symbols["mnx_end_code"] and 0xA000 <= addr < 0xA200
-        if not (decoding and 0xA000 <= addr < 0xB000) and not header:
+        # apply_pokes keeps, in the POKEs' table, each byte it replaces (for the build cache).
+        pokes = "apply_pokes" in self.symbols and self.symbols["apply_pokes"] <= pc < self.symbols.get("magic_bnk1", 0) \
+            and 0xA200 <= addr < 0xA400
+        if not (decoding and 0xA000 <= addr < 0xB000) and not header and not pokes:
             self.bad_writes.append((self.m.pc, addr, value))
         self.m.memory[addr] = value
 
@@ -461,25 +468,63 @@ class Machine:
             name = self.string(m.hl).lower()
             key = name if m.a != ord("$") else "$" + name
             self.opened.append(key)
-            if m.b & 0x02:
-                if self.fail_create:
+            if m.b & 0x0C:                    # create (or truncate)
+                if self.fail_create or not self.folder_there(key):
                     m.a = 5
                     return True
                 self.written[key] = bytearray()
+                self.created.append(key)
                 handle = self.next_handle
                 self.next_handle += 1
                 self.handles[handle] = [self.written[key], 0, key]
                 m.a = handle
                 return False
-            if key not in self.files:
+            if key not in self.written and key not in self.files and not key.startswith("$"):
                 key = self.by_short_name(key)
-            if key is None:
+            if key is None or (key not in self.written and key not in self.files):
                 m.a = 5
                 return True
+            if m.b & 0x02 and key not in self.written:     # open to write: it becomes one of the outputs
+                self.written[key] = bytearray(self.files.pop(key))
+            data = self.written[key] if key in self.written else self.files[key]
             handle = self.next_handle
             self.next_handle += 1
-            self.handles[handle] = [self.files[key], 0, key]
+            self.handles[handle] = [data, 0, key]
             m.a = handle
+            return False
+        if function == 0xAC:  # F_STAT: 11 bytes, the length at +7
+            name = self.string(m.hl).lower()
+            key = name if m.a != ord("$") else "$" + name
+            data = self.written.get(key, self.files.get(key))
+            if data is None:
+                m.a = 5
+                return True
+            m.set_memory_block(m.de, bytes(7) + len(data).to_bytes(4, "little"))
+            return False
+        if function == 0xB0:  # F_RENAME: refused when the new name is there (error 18), as NextZXOS does
+            old = self.string(m.hl).lower()
+            new = self.string(m.de).lower()
+            if m.a == ord("$"):
+                old, new = "$" + old, "$" + new
+            if old not in self.written and old not in self.files:
+                m.a = 5
+                return True
+            if new in self.written or new in self.files or not self.folder_there(new):
+                m.a = 18
+                return True
+            if any(e[2] == old for e in self.handles.values()):
+                self.problems.append(f"renamed {old} while it is open")
+            data = self.written.pop(old) if old in self.written else bytearray(self.files.pop(old))
+            self.written[new] = data
+            self.renames.append((old, new))
+            return False
+        if function == 0xAA:  # F_MKDIR: refused when it is there, or its parent is not
+            name = "$" + self.string(m.hl).lower().rstrip("/") if m.a == ord("$") else self.string(m.hl).lower()
+            if name in self.system_dirs or any(k.startswith(name + "/") for k in list(self.files) + list(self.written)) \
+                    or not self.folder_there(name):
+                m.a = 18
+                return True
+            self.system_dirs.add(name)
             return False
         if function == 0xA3:  # F_OPENDIR: B 0, 8.3 names; a list of (attributes, name, length) as the folder has them
             if m.b != 0:
@@ -502,7 +547,11 @@ class Machine:
             name = self.string(m.hl).lower()
             key = name if m.a != ord("$") else "$" + name
             self.deleted.append(key)
+            if key not in self.written and key not in self.files and key.startswith("$"):
+                m.a = 5
+                return True
             self.written.pop(key, None)
+            self.files.pop(key, None)
             return False
         entry = self.handles.get(m.a)
         if entry is None:
@@ -563,6 +612,14 @@ class Machine:
         else:
             raise AssertionError(f"esxDOS call {function:#x}")
         return False
+
+    def folder_there(self, key: str) -> bool:
+        """A file on the system drive can be made only in a folder that is there; anything else as before."""
+        if not key.startswith("$"):
+            return True
+        folder = key.rsplit("/", 1)[0]
+        return folder in ("$", "") or folder in self.system_dirs \
+            or any(k.startswith(folder + "/") for k in list(self.files) + list(self.written))
 
     def by_short_name(self, key: str) -> str | None:
         """The file a path names by its 8.3 name, if any."""
@@ -631,7 +688,8 @@ class Machine:
                 self.step()
                 continue
             in_menu_page = self.allocated and ((0xA000 <= m.pc < 0xC000 and self.mmu[5] == self.allocated[0])
-                                               or (0x6000 <= m.pc < 0x8000 and self.mmu[3] == self.allocated[0]))   # the big part (SET3), through big_call
+                                               or (0x6000 <= m.pc < 0x8000 and self.mmu[3] == self.allocated[0])    # the big part (SET3), through big_call
+                                               or (0x6000 <= m.pc < 0x8000 and self.mmu[3] in self.allocated[1:]))  # the packed part, through pak_call
             if m.halted or not (LOAD_AT <= m.pc < LOAD_AT + 0x2000 or in_menu_page):
                 raise Hung(f"stopped at {m.pc:#06x}")
         if last_phase is not None:

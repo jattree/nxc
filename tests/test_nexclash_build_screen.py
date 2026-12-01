@@ -100,7 +100,7 @@ class BuildScreen(T.Base):
             m.m.unmark_addr(address, m.m.WRITE_MARK)
         failed, message = m.run('"patch.nxc"')
         self.assertFalse(failed, message)
-        self.assertEqual(bytes(m.written[T.NEX]), nxc.apply(SHORT_PATCH, game=SHORT_GAME))
+        self.assertEqual(bytes(m.written[T.NEX]), nxc.apply_enter(SHORT_PATCH, SHORT_GAME))
         self.assertEqual(bytes(m.m.memory[0x4000:0x4000 + len(SHORT_GAME) - OFFSET]), SHORT_GAME[OFFSET:])
         self.assertEqual(m.clean(), SYSVARS)
 

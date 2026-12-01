@@ -148,7 +148,7 @@ class TapeLoader(T.Base):
         self.assertEqual(nxc.apply(patch, game=tap, colours="Painted"), painted)
         m, failed, message = self.go(patch, {"game.tap": tap}, keys=["3", "enter"])
         self.made_it(m, failed, message, NEX, painted)
-        self.assertEqual(m.peak_pages, 12)
+        self.assertEqual(m.peak_pages, 13)                     # (and one to pack the .nex, while there is room)
         m, failed, message = self.go(patch, {"game.tap": tap}, keys=["3", "enter"], free_pages=11)
         self.assert_refused(m, failed, message, "Needs 96K free RAM")
 
@@ -248,7 +248,7 @@ class TapeLoader(T.Base):
                 self.made_it(m, failed, message, NEX, nex)
 
     def test_a_cut_or_mixed_file_stops_before_anything_is_written(self) -> None:
-        said = "NEXCLASH cut or mixed: recopy it"
+        said = ".nxcload cut or mixed: recopy it"
         one = H.FIRST_PART + self.symbols["ov_size"]
         two = one + self.symbols["tape1_size"]
         menu_at = self.symbols["FILE_MENU_AT"]         # the menu's part, then the menu .nex's writer, follow the tape parts

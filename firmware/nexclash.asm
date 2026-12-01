@@ -78,6 +78,9 @@ F_OPENDIR       equ $a3
 F_READDIR       equ $a4
 F_GETCWD        equ $a8
 F_UNLINK        equ $ad
+F_MKDIR         equ $aa
+F_STAT          equ $ac
+F_RENAME        equ $b0
 FA_READ         equ $01
 FA_CREATE       equ $0f                     ; read and write, create or truncate
 
@@ -95,7 +98,7 @@ NR_MMU4         equ $54
 NR_MMU5         equ $55
 
 LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 3 adds .sna only
-        define  LOADER_DATE "26.12.02"      ; this command's own date, year.month.day: raise it with every change. The
+        define  LOADER_DATE "26.12.03"      ; this command's own date, year.month.day: raise it with every change. The
                                             ; menu shows it at the end of the footer's upper bar, and the refusal
                                             ; for a newer loader names it
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
@@ -165,6 +168,8 @@ poke_mode       equ $A893
 poke_count      equ $A894
 z80_head_len    equ $A895                   ; 2
 sit_len         equ $A897                   ; 2: each table's length, 0: none
+cache_on        equ $A899                   ; the bare .nex is being built for the cache (cache_go)
+pak_page        equ $A89A                   ; the packed .nex's part's page (pak_call); 0: none
 IO_CLEAR_END    equ $A89B
 v1_end          equ $A89C                   ; 4
 head            equ $A8A0                   ; the .z80's first 32 bytes
@@ -240,7 +245,7 @@ name:   ld      hl,cur_fi
 vname   equ     var_at
 var_at  =       var_at + vsize
         endm
-vars            equ $3A1F
+vars            equ $3A1E
 var_at          =   vars
         VAR     patch_path, PATH_SIZE
 game_b          equ patch_path              ; once open, its extension becomes .z80
@@ -255,7 +260,8 @@ game_b          equ patch_path              ; once open, its extension becomes .
         VAR     mapped, 1
         VAR     page_count, 1               ; with the menu's page, all_pages[0]
         VAR     all_pages, 1
-        VAR     page_list, PAGES + SET_PAGES + TAPE_PAGES ; WORK x 2, I/O, sites x 3, the sets' x 3, a tape's x 3
+        VAR     page_list, PAGES + SET_PAGES + TAPE_PAGES + 1 ; WORK x 2, I/O, sites x 3, the sets' x 3, a tape's x 3,
+                                            ; then the packed .nex's, when it was had
         VAR     menu_route, 1               ; 1: the .nex written carries its menu
         VAR     ph, 1                       ; handles; 0: not open
         VAR     gh, 1
@@ -1212,8 +1218,8 @@ msg_needs:      db "Needs this game file:",13 | $80
 msg_game_bad:   db "Game file is damage", 'd' | $80
 msg_long:       db "File name too lon", 'g' | $80
 msg_alias:      db "Input has the /tmp output's nam", 'e' | $80
-msg_overlay:    db "NEXCLASH cut or mixed: recopy i", 't' | $80
-msg_level:      db "Needs a .NEXCLASH after "    ; 32 characters with the date, as NextZXOS shows no more
+msg_overlay:    db ".nxcload cut or mixed: recopy i", 't' | $80
+msg_level:      db "Needs a .nxcload after "     ; 31 characters with the date, as NextZXOS shows no more than 32
                 dc LOADER_DATE
 
 ov_start_at:
@@ -3008,7 +3014,7 @@ str_dot:        db ".",0
 str_fix:        db "Colour clash fix",0
 str_enhanced:   db "Enhanced colours",0
 str_language:   db "Language",0
-msg_usage:      db ".NEXCLASH ",34,"GAME.nxc",34,13
+msg_usage:      db ".nxcload ",34,"GAME.nxc",34,13
                 db "Rebuilds NexClash's game from a",13
                 db "patch and your own copy.",13
                 db "Built with NexClash by Dean",13
@@ -3831,7 +3837,9 @@ original_with_trainers:
 
 ; NexClash: the checks, the header, the site table, then each bank.
 nexclash_chosen:
-        call    scr_first
+        ld      ix,big_scr_first
+        call    big_call
+        call    z,scr_bank.say
         call    work_begin
         call    unlock
         ld      ix,load_bank_index
@@ -3851,6 +3859,10 @@ nexclash_chosen:
         call    check_sets
         xor     a
         call    load_pokes
+        xor     a                           ; the cache: a build kept from before, checked, starts
+        call    cache_go                    ; from here; otherwise on to the build
+        ld      ix,PK_AT                    ; packed, if it can be
+        call    pak_call
         ld      hl,nex_out_name
         call    create_out
         ld      hl,$ffff
@@ -3879,6 +3891,9 @@ nexclash_chosen:
         ld      a,(cur_bank)
         call    header_has
         jr      z,.next
+        ld      ix,PK_AT+3                  ; packed, and done with already
+        call    pak_call
+        jr      c,.next
         ld      ix,big_has                  ; a bank a SET3 adds: zeros, then its chunk
         call    big_call
         jr      nz,.zero
@@ -3902,26 +3917,45 @@ nexclash_chosen:
         call    crc_update
         call    scr_bank
         call    apply_pokes
-        ld      hl,WORK
-        ld      bc,BANK_SIZE
-        call    write_out
+        call    pak_put
 .next:  pop     bc
         inc     b
         ld      a,b
         cp      112
         jr      c,.order
         call    sets_left                   ; every chunk of every chosen set taken
+        ld      ix,PK_AT+9                  ; packed: M0, and the header put right
+        call    pak_call
 
         ld      a,(menu_route)              ; the menu, its stub and data after them
         or      a
         call    nz,menu_nex
         call    close_out                   ; length and CRC, or no file
-        ld      hl,crc
-        ld      de,want
-        call    check_result
+        ld      ix,big_check
+        call    big_call
+        ld      a,3                         ; kept for the next start with these choices
+        call    cache_go
         ld      a,1
         ld      (oh_done),a
         jp      done
+
+; The bank in WORK into the file: or, packed, nothing, or what its region holds.
+pak_put:
+        ld      ix,PK_AT+6
+        call    pak_call
+        ld      hl,WORK
+        ld      bc,BANK_SIZE
+        jp      nc,write_out
+        ret
+
+; The cache's part (A 0: at ENTER; 3: after a build), run from the menu's page as the big part is;
+; at ENTER the big part reads it in first (big_cache).
+cache_go:
+        ld      ix,C_AT+3
+        or      a
+        jr      nz,.go
+        ld      ix,big_cache
+.go:    jp      big_call
 
 ; The part that writes the menu banks, read in over the game's part, which is done with.
 menu_nex:
@@ -3935,52 +3969,12 @@ menu_nex:
         jp      z80_part_at
 file_mnx_at:    dd FILE_MNX_AT
 
-; The running CRC at HL and out_len against the CRC and length at DE.
-check_result:
-        ld      b,4
-.crc:   ld      a,(de)
-        cpl
-        cp      (hl)
-        jr      nz,.wrong
-        inc     hl
-        inc     de
-        djnz    .crc
-        ld      hl,out_len
-        ld      b,4
-.len:   ld      a,(de)
-        cp      (hl)
-        jr      nz,.wrong
-        inc     hl
-        inc     de
-        djnz    .len
-        ret
-.wrong: ld      hl,msg_bad_result
-        jp      fail_hl
-
-; INF1's build_screen: a screen the player's own game file holds as it is, 6912 bytes at the
-; offset given, such as a tape's SCREEN$ block. It is read straight to the display at ENTER,
-; before the game is checked, with Patching on its last line; each bank made adds a dot.
-; BASIC's CLS before .nexload then clears to black.
-scr_first:
-        ld      a,(scr_show)                ; 1 only: 2 (nex) is put up at the end of the menu
-        dec     a
-        ret     nz
-        xor     a
-        out     ($fe),a
-        ld      a,7                         ; ATTR_P and BORDCR: white on black
-        ld      ($5c8d),a
-        ld      ($5c48),a
-        ld      a,(gh)
-        ld      hl,scr_at
-        call    seek_file
-        ld      hl,$4000
-        ld      bc,6912
-        ld      a,(gh)                      ; what there is of it: a short file is for unlock to refuse
-        rst     $08
-        db      F_READ
-        call    after_os
-        jr      scr_bank.say
+; Each bank made changes the border, as a tape's loading stripes do, and adds a dot to the build
+; screen (big_scr_first, scr_say). The game's .nex sets its own border.
 scr_bank:
+        ld      a,(cur_bank)
+        and     7
+        out     ($fe),a
         ld      a,(scr_show)
         or      a
         ret     z
@@ -4175,16 +4169,25 @@ header_has:
 ; Run the big part's routine at IX (SET3, and checks made once before any file), from the menu's
 ; page, mapped at 0x6000 for it: WORK holds nothing at these points. The page that was there is put
 ; back. AF, DE and HL come back from the routine.
+; The packed .nex's routine at IX, from its page at 0x6000 the same way; nothing (NC) without one.
+pak_call:
+        ld      a,(pak_page)
+        or      a
+        ret     z
+        jr      big_call_a
 big_call:
+        ld      a,(all_pages)
+big_call_a:
+        push    af
         ld      bc,NR_SELECT
         ld      a,NR_MMU3
         out     (c),a
         inc     b
         in      a,(c)
+        pop     bc                          ; B: the page
         push    af
         push    de
-        ld      a,(all_pages)
-        ld      e,a
+        ld      e,b
         ld      a,NR_MMU3
         call    nr_write
         pop     de
@@ -4277,24 +4280,13 @@ work_begin:
         ld      b,a
 .alloc: ld      a,b
         ld      (page_goal),a
-.more:  push    bc
-        ld      hl,BANK_ALLOC
-        exx
-        ld      de,IDE_BANK
-        ld      c,7
-        rst     $08
-        db      M_P3DOS
-        ld      a,e
-        pop     bc
+.more:  call    .one
         jr      nc,.none
-        ld      hl,page_count
-        ld      e,(hl)
-        inc     (hl)
-        ld      d,0
-        ld      hl,all_pages
-        add     hl,de
-        ld      (hl),a
         djnz    .more
+        ld      a,(ver_original)            ; the bare .nex with the fix on: one more, to pack it, if there is one
+        ld      hl,menu_route
+        or      (hl)
+        call    z,.one
         pop     hl                          ; the return address, to the new stack
         di
         ld      sp,stack_top
@@ -4319,6 +4311,25 @@ work_begin:
         ld      d,(hl)
         ex      de,hl
         jp      fail_hl
+.one:   push    bc
+        ld      hl,BANK_ALLOC
+        exx
+        ld      de,IDE_BANK
+        ld      c,7
+        rst     $08
+        db      M_P3DOS
+        ld      a,e
+        pop     bc
+        ret     nc
+        ld      hl,page_count
+        ld      e,(hl)
+        inc     (hl)
+        ld      d,0
+        ld      hl,all_pages
+        add     hl,de
+        ld      (hl),a
+        scf
+        ret
 ram_msgs:       dw msg_ram                  ; 3 bytes apart, as the pages go up in threes
                 db 0
                 dw msg_ram_set
@@ -5844,7 +5855,7 @@ load_pokes:
         djnz    .check
         ret
 
-; The POKEs of bank (cur_bank) into WORK, over any sets.
+; The POKEs of bank (cur_bank) into WORK, over any sets: once for each bank, as each call swaps.
 apply_pokes:
         ld      a,(poke_count)
         or      a
@@ -5861,7 +5872,10 @@ apply_pokes:
         add     a,high WORK
         ld      d,a
         inc     hl
-        ld      a,(hl)
+        ld      c,(hl)                      ; the table keeps the byte it replaces, for the cache
+        ld      a,(de)                      ; (so a second call puts them back)
+        ld      (hl),a
+        ld      a,c
         ld      (de),a
         inc     hl
         djnz    .p
@@ -6893,8 +6907,8 @@ order_reset:
         ret
 
 tape_base1:
-        ld      a,(page_count)
-        sub     TAPE_PAGES
+        ld      a,(page_goal)               ; the last of the pages asked for (the menu's is all_pages[0])
+        sub     TAPE_PAGES - 1
         ld      e,a
         ld      d,0
         ld      hl,all_pages
@@ -7856,13 +7870,15 @@ p_room:
         call    apply_pokes
         ld      hl,WORK+$1B00
         ld      b,PLAIN_TAIL_LEN
-.z:     ld      a,(hl)
-        or      a
-        jr      nz,.sp
+        xor     a
+.z:     or      (hl)
         inc     hl
         djnz    .z
+        push    af
+        call    apply_pokes                 ; again: the POKEs' table as it was (each call swaps)
+        pop     af
         scf
-        ret
+        ret     z
 .sp:    call    tape_head                   ; the start's SP at smallbuf+8
         ld      hl,(smallbuf+8)
         ld      de,$5B00 + PLAIN_TAIL_LEN + PLAIN_TAIL_GAP
@@ -7935,8 +7951,8 @@ tape_head:
         jp      map_iopage
 
 tape_base2:
-        ld      a,(page_count)
-        sub     TAPE_PAGES
+        ld      a,(page_goal)
+        sub     TAPE_PAGES - 1
         ld      e,a
         ld      d,0
         ld      hl,all_pages
@@ -8984,6 +9000,7 @@ B_K             equ BIGV + 3
 B_M             equ BIGV + 4
 B_NLEN          equ BIGV + 5
 B_STREAM        equ BIGV + 6
+B_RAM           equ BIGV + 8                ; ram_total, as the walk found it
 B_POS           equ BIGV + 9
 B_LEN           equ BIGV + 13
 B_CUR           equ BIGV + 17               ; the set find_any found is the SET3
@@ -9531,6 +9548,67 @@ check_screen:
         cp      c
         jp      nz,bad_patch
         ret
+
+; The running CRC and out_len against the CRC and length OUT1 and the sets give (here for room).
+big_check:
+        ld      hl,crc
+        ld      de,want
+        ld      b,4
+.crc:   ld      a,(de)
+        cpl
+        cp      (hl)
+        jr      nz,.wrong
+        inc     hl
+        inc     de
+        djnz    .crc
+        ld      hl,out_len
+        ld      b,4
+.len:   ld      a,(de)
+        cp      (hl)
+        jr      nz,.wrong
+        inc     hl
+        inc     de
+        djnz    .len
+        ret
+.wrong: ld      hl,msg_bad_result
+        jp      fail_hl
+
+; INF1's build_screen: a screen the player's own game file holds as it is, 6912 bytes at the
+; offset given, such as a tape's SCREEN$ block. It is read straight to the display at ENTER,
+; before the game is checked; Z when it is, for Patching on its last line, with a dot for each
+; bank made (scr_bank). BASIC's CLS before .nexload then clears to black. (Here for room.)
+big_scr_first:
+        ld      a,(scr_show)                ; 1 only: 2 (nex) is put up at the end of the menu
+        dec     a
+        ret     nz
+        xor     a
+        out     ($fe),a
+        ld      a,7                         ; ATTR_P and BORDCR: white on black
+        ld      ($5c8d),a
+        ld      ($5c48),a
+        ld      a,(gh)
+        ld      hl,scr_at
+        call    seek_file
+        ld      hl,$4000
+        ld      bc,6912
+        ld      a,(gh)                      ; what there is of it: a short file is for unlock to refuse
+        rst     $08
+        db      F_READ
+        call    after_os
+        xor     a
+        ret
+
+; The cache's part read into this page over the menu's code, which is done with, and run (cache_go).
+big_cache:
+        rst     $08
+        db      M_GETHANDLE
+        ld      hl,b_cache_at
+        call    seek_file
+        ld      hl,C_AT
+        ld      bc,cache_size
+        call    load_part
+        jp      C_AT
+b_cache_at:     dd FILE_CACHE_AT
 
 big_end:
         ent
@@ -10691,6 +10769,2279 @@ rej_bits        equ rej_name + REJ_NAME     ; 16: 128 bits, one per (length's by
 rej_vars_end    equ rej_bits + 16
         assert  rej_vars_end <= trainer_table + TRAINERS_SHOWN * TRAINER_SIZE, "the known-dumps part's variables overrun the trainers' table"
 FILE_REJ_AT     equ FILE_PSTUB_AT + PSTUB_LEN + 4
+
+; ============================================= the build cache, read in at ENTER and after a build
+; The last bare .nex built for each patch is kept, so that the next start with the same choices loads
+; it at once (cache_go, at ENTER, once every check of the build has passed: the keyed check, the
+; header, the sites, the sets' CRCs, the POKEs). It lives on the system drive, as /tmp does, in
+; /nxc/_cache: NNNNNNNN.NEX, the .nex as built without the trainers' POKEs, and NNNNNNNN.KEY, what it
+; was built from, NNNNNNNN being the CRC-32 of the patch's file name in capitals. The key is this
+; loader's date, the patch's length, nonce and check field, the game's length and target, and every
+; choice but the trainers: a new patch, game, choice or loader builds again. The trainers are applied
+; to the file at each start, and the .KEY lists the bytes they replaced, so that the next start puts
+; them back for its CRC, which must be OUT1's (and the sets'), and the length OUT1's, as a build's;
+; anything else, or a .KEY that is not whole, and the entry is dropped and the game built again.
+; The .nex last started is not in the folder but at /tmp/NEXCLASH.NEX, where .nexload reads it: a
+; start of another patch moves it back (F_RENAME), and a start of the same one finds it there, so a
+; cached start copies nothing. INDEX.DAT lists the entries, the last started first, each with its
+; length and whether it is at /tmp; past CACHE_CAP of .nex files, or CACHE_ENTRIES, the last started
+; longest ago are deleted. Only with /nxc on the card: the folder is made in it, never /nxc itself.
+CACHE_ENTRIES   equ 64
+CACHE_CAP       equ $2000000                ; 32MB of .nex files at most
+KEY_SIZE        equ 8 + 4 + 32 + 4 + 1 + SLOTS
+C_ENT           equ 9                       ; an index entry: name 4, length 4, flags 1 (bit 0: at /tmp, bit 1: gone)
+C_IDX_MOST      equ 5 + C_ENT * CACHE_ENTRIES + 4
+C_UNDO          equ 4 + KEY_SIZE + 4        ; a .KEY: "NXK1", the key, the .nex's length, then the POKEs' count,
+C_KF_MOST       equ C_UNDO + 1 + 4 * POKES_HELD + 4 ; each (chunk, offset 2, byte as built), its CRC
+; In the I/O page's file buffer, which nothing else uses while this part runs.
+C_IDX           equ IOBUF                   ; INDEX.DAT as read
+C_KF            equ IOBUF + $300            ; a .KEY as read
+C_KEY           equ IOBUF + $600            ; the key now
+C_PX            equ IOBUF + $640            ; each chosen POKE: its 16K chunk of the file, its offset there (2),
+                                            ; the byte there, the byte as built
+C_UC            equ IOBUF + $8C0            ; each POKE the .KEY lists: the byte there
+C_PATH          equ IOBUF + $940
+C_NEW           equ IOBUF + $960            ; the entry being started, as written
+c_n             equ IOBUF + $970            ; 2: its entry, in C_IDX or C_NEW; 0: none
+c_l             equ c_n + 2                 ; 2: the entry at /tmp; 0: none
+c_fh            equ c_n + 4
+c_dirty         equ c_n + 5                 ; INDEX.DAT is to be written again
+c_count         equ c_n + 6
+c_pos           equ c_n + 7                 ; the 16K chunk being read
+c_total         equ c_n + 8                 ; 4
+c_len           equ c_n + 12                ; 4
+c_tmp           equ c_n + 16                ; 4
+        assert  C_IDX + C_IDX_MOST <= C_KF && C_KF + C_KF_MOST <= C_KEY && C_KEY + KEY_SIZE <= C_PX
+        assert  C_PX + 5 * POKES_HELD <= C_UC && C_UC + POKES_HELD <= C_PATH && c_tmp + 4 <= IOBUF + IOBUF_SIZE
+C_AT            equ WORK + mp_rom_name - MP_AT ; in the menu's page, mapped at 0x6000 (big_call), over its menu
+C_END           equ WORK + md_line - MP_AT  ; code, which is done with once ENTER is pressed
+C_BUF           equ WORK + $2000            ; the .nex read 8K at a time into WORK's second page
+C_CHUNK         equ $2000
+
+        disp    C_AT
+cache_start:
+        jp      c_look
+        jp      c_keep
+
+; At ENTER. A hit: the .nex at /tmp, its trainers in, %X 1. Otherwise on into the build (cache_on:
+; apply_pokes keeps the bytes the trainers replace, for the .KEY).
+c_look: call    c_setup
+        ld      a,(menu_route)              ; the .nex that carries its menu is not kept: any at /tmp goes back
+        or      a
+        jr      z,.bare
+        ld      hl,0
+        ld      (c_n),hl
+        jr      .park
+.bare:
+        inc     a
+        ld      (cache_on),a
+        ld      hl,(c_n)
+        ld      a,h
+        or      l
+        jr      z,.park
+        call    c_read_key
+        jr      c,.drop
+        call    c_open_nex
+        jr      c,.drop_close
+        call    c_verify
+        jr      c,.drop_close
+        call    c_poke
+        jr      c,.drop_close
+        call    c_close
+        ld      hl,(c_n)
+        call    c_flags
+        jr      nz,.there
+        call    c_park
+        call    c_unpark
+        jr      c,.drop
+.there: call    c_same_undo                 ; the trainers' bytes as before: the .KEY stands
+        call    nz,c_put_key
+        call    c_write_idx
+        ld      a,1
+        jp      done
+.drop_close:
+        call    c_close
+.drop:  ld      hl,(c_n)
+        call    c_drop
+.park:  call    c_park
+        call    c_write_idx
+; The packed .nex's part into its page (work_begin's one more), when the build is the bare .nex and
+; the page was had, with M0, the bank after the most the game needs, if this Next has it.
+        ld      a,(menu_route)
+        or      a
+        ret     nz
+        ld      a,(page_goal)
+        add     a,2
+        ld      hl,page_count
+        cp      (hl)
+        ret     nz
+        ld      a,(ram_bank)                ; OPT1's, or a chosen SET3's need
+        ld      c,a
+        ld      a,(B_SEEN)
+        or      a
+        jr      z,.top
+        ld      a,(B_KIND)
+        ld      e,a
+        ld      d,0
+        ld      hl,set_choices
+        add     hl,de
+        ld      a,(hl)
+        or      a
+        jr      z,.top
+        ld      a,(B_TOP)
+        cp      c
+        jr      c,.top
+        ld      c,a
+.top:   inc     c                           ; M0
+        ld      a,c
+        cp      112
+        ret     nc
+        ld      hl,B_RAM                    ; its second page, on this Next (255: it would not say,
+        ld      a,(hl)                      ; and then only within 1MB)
+        inc     a
+        jr      nz,.known
+        ld      a,c
+        cp      48
+        ret     nc
+        jr      .has
+.known: ld      a,c
+        add     a,a
+        inc     a
+        cp      (hl)
+        ret     nc
+.has:   ld      hl,page_count
+        ld      a,(hl)
+        dec     a
+        ld      e,a
+        ld      d,0
+        ld      hl,all_pages
+        add     hl,de
+        ld      a,(hl)
+        push    bc
+        push    af
+        ld      e,a                         ; at 0x8000 while it is read in
+        ld      a,NR_MMU4
+        call    nr_write
+        rst     $08
+        db      M_GETHANDLE
+        ld      hl,c_pak_at
+        call    seek_file
+        ld      hl,PK_AT+$2000
+        ld      bc,pak_size
+        call    load_part
+        pop     af
+        pop     bc
+        ld      (pak_page),a
+        ld      a,c
+        ld      (pk_m0+$2000),a
+        ld      a,(page_list+1)
+        ld      e,a
+        ld      a,NR_MMU4
+        jp      nr_write
+
+; After a build for the cache, checked: its .KEY and the index. The POKEs are in, as built; their
+; table holds the bytes they replaced (apply_pokes).
+c_keep: ld      a,(cache_on)
+        or      a
+        ret     z
+        call    c_setup
+        call    c_offsets
+        ld      a,(poke_count)
+        or      a
+        jr      z,.none
+        ld      b,a
+        ld      hl,POKES+3
+        ld      de,C_PX+4
+.b:     ld      a,(hl)
+        ld      (de),a
+        inc     hl
+        inc     hl
+        inc     hl
+        inc     hl
+        inc     de
+        inc     de
+        inc     de
+        inc     de
+        inc     de
+        djnz    .b
+        ld      a,(poke_count)              ; at the place of one before it, its byte as built is that one's
+        ld      b,a                         ; (apply_pokes kept what the one before had written)
+        ld      hl,C_PX
+.n:     ld      de,C_PX
+.m:     ld      a,e
+        cp      l
+        jr      z,.nx                       ; (the table is within a page)
+        call    c_same3
+        jr      nz,.mn
+        push    hl
+        push    de
+        ld      a,4
+        call    c_add_a
+        ex      de,hl
+        ld      a,4
+        call    c_add_a
+        ld      a,(hl)
+        ld      (de),a
+        pop     de
+        pop     hl
+        jr      .nx
+.mn:    ex      de,hl
+        ld      a,5
+        call    c_add_a
+        ex      de,hl
+        jr      .m
+.nx:    ld      a,5
+        call    c_add_a
+        djnz    .n
+.none:  ld      hl,(c_n)                    ; one of this name from before goes
+        ld      a,h
+        or      l
+        call    nz,c_drop
+        ld      hl,(c_l)                    ; and any that says it is at /tmp, which this has written over
+        ld      a,h
+        or      l
+        call    nz,c_drop
+        ld      hl,want+4
+        ld      de,C_NEW+4
+        call    copy4
+        ld      a,1
+        ld      (de),a
+        ld      (c_dirty),a
+        ld      hl,C_NEW
+        ld      (c_n),hl
+        call    c_put_key
+        jp      c_write_idx
+
+; The entry's name, the key, INDEX.DAT read (or an empty one, and the folder made), the entry of this
+; name in it (c_n) and the one at /tmp (c_l).
+c_setup:
+        ld      hl,0
+        ld      (c_n),hl
+        ld      (c_l),hl
+        xor     a
+        ld      (c_dirty),a
+        ld      (c_fh),a
+        call    name_start                  ; the name: the patch's file name in capitals, its CRC
+        ld      de,smallbuf
+        push    de
+.nc:    ld      a,(hl)
+        cp      'a'
+        jr      c,.nu
+        cp      'z' + 1
+        jr      nc,.nu
+        sub     32
+.nu:    ld      (de),a
+        inc     hl
+        inc     de
+        or      a
+        jr      nz,.nc
+        ex      de,hl
+        pop     de
+        scf
+        sbc     hl,de
+        ld      b,h
+        ld      c,l
+        ex      de,hl
+        call    c_crc
+        ld      hl,crc
+        ld      de,C_NEW
+        call    copy4
+        ld      hl,c_date                   ; the key
+        ld      de,C_KEY
+        ld      bc,8
+        ldir
+        ld      hl,psize
+        call    copy4
+        push    de
+        ld      hl,c_six                    ; the nonce and the check field
+        call    seek_patch
+        pop     hl
+        push    hl
+        ld      bc,32
+        call    read_patch
+        pop     hl
+        ld      bc,32
+        add     hl,bc
+        ex      de,hl
+        ld      hl,gsize
+        call    copy4
+        ld      a,(tgt_buf)
+        ld      (de),a
+        inc     de
+        ld      hl,set_choices
+        ld      bc,SLOTS
+        ldir
+        call    c_idx_path
+        ld      de,C_IDX
+        ld      bc,C_IDX_MOST
+        call    c_read_file
+        jr      c,.new
+        push    bc
+        ld      hl,C_IDX
+        ld      de,c_magic_i
+        call    same_tag
+        pop     bc
+        jr      nz,.new
+        ld      a,(C_IDX+4)
+        cp      CACHE_ENTRIES + 1
+        jr      nc,.new
+        ld      l,a                         ; its length is 9 (count + 1)
+        ld      h,0
+        inc     hl
+        ld      d,h
+        ld      e,l
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        add     hl,de
+        or      a
+        sbc     hl,bc
+        jr      nz,.new
+        dec     bc
+        dec     bc
+        dec     bc
+        dec     bc
+        ld      hl,C_IDX
+        call    c_check
+        jr      nz,.new
+        ld      a,(C_IDX+4)
+        or      a
+        ret     z
+        ld      b,a
+        ld      hl,C_IDX+5
+.find:  push    hl
+        ld      de,C_NEW
+        call    same_tag
+        pop     hl
+        jr      nz,.not_n
+        ld      (c_n),hl
+.not_n: push    hl
+        call    c_flags
+        pop     hl
+        jr      z,.not_l
+        ld      (c_l),hl
+.not_l: ld      de,C_ENT
+        add     hl,de
+        djnz    .find
+        ret
+.new:   ld      hl,c_magic_i
+        ld      de,C_IDX
+        call    copy4
+        xor     a
+        ld      (de),a
+        call    c_folder                    ; there already, it is refused, as it should be
+        dec     de
+        xor     a
+        ld      (de),a
+        ld      hl,C_PATH
+        ld      a,'$'
+        rst     $08
+        db      F_MKDIR
+        jp      c_di
+
+; NZ when the entry at HL is at /tmp. Keeps BC.
+c_flags:
+        ld      de,8
+        add     hl,de
+        bit     0,(hl)
+        ret
+
+; The entry's .KEY into C_KF: carry unless it is whole, of this key, for a .nex of OUT1's length.
+c_read_key:
+        ld      hl,(c_n)
+        ld      de,c_key_ext
+        call    c_path
+        ld      de,C_KF
+        ld      bc,C_KF_MOST
+        call    c_read_file
+        ret     c
+        push    bc
+        ld      hl,C_KF
+        ld      de,c_magic_k
+        call    same_tag
+        pop     bc
+        jr      nz,c_bad
+        ld      a,(C_KF+C_UNDO)
+        cp      POKES_HELD + 1
+        jr      nc,c_bad
+        ld      l,a
+        ld      h,0
+        add     hl,hl
+        add     hl,hl
+        ld      de,C_UNDO + 1 + 4
+        add     hl,de
+        or      a
+        sbc     hl,bc
+        jr      nz,c_bad
+        dec     bc
+        dec     bc
+        dec     bc
+        dec     bc
+        ld      hl,C_KF
+        call    c_check
+        jr      nz,c_bad
+        ld      hl,C_KF+4
+        ld      de,C_KEY
+        ld      b,KEY_SIZE
+.k:     ld      a,(de)
+        cp      (hl)
+        jr      nz,c_bad
+        inc     hl
+        inc     de
+        djnz    .k
+        ld      de,want+4
+        call    same_tag
+        ret     z
+c_bad:  scf
+        ret
+
+; The entry's .nex open for reading and writing, at /tmp or in the folder: carry unless it is there,
+; of OUT1's length.
+c_open_nex:
+        ld      hl,(c_n)
+        push    hl
+        call    c_flags
+        pop     hl
+        ld      de,c_nex_ext
+        call    z,c_path
+        jr      z,.open
+        ld      hl,nex_out_name
+.open:  ld      a,'$'
+        ld      b,$03
+        rst     $08
+        db      F_OPEN
+        call    c_di
+        ret     c
+        ld      (c_fh),a
+        ld      hl,statbuf
+        rst     $08
+        db      F_FSTAT
+        call    c_di
+        ret     c
+        ld      hl,statbuf+7
+        ld      de,want+4
+        call    same_tag
+        ret     z
+        scf
+        ret
+
+; Where each chosen POKE lies in the .nex: after the header, the screen and the banks the header lists
+; before its own in .nex order. C_PX: its 8K chunk of the file and its offset there.
+c_offsets:
+        call    screen_size
+        ld      a,(poke_count)
+        or      a
+        ret     z
+        ld      b,a
+        ld      hl,POKES
+        ld      ix,C_PX
+.p:     push    bc
+        push    hl
+        ld      c,(hl)                      ; its bank
+        ld      b,0
+        ld      e,b                         ; and how many come before it
+.r:     call    order_bank
+        cp      c
+        jr      z,.at
+        push    de
+        call    header_has
+        pop     de
+        jr      z,.nr
+        inc     e
+.nr:    inc     b
+        jr      .r
+.at:    pop     hl
+        push    hl
+        inc     hl
+        ld      c,(hl)
+        inc     hl
+        ld      b,(hl)
+        ld      hl,512
+        push    bc
+        ld      bc,(scr_left)
+        add     hl,bc
+        pop     bc
+        add     hl,bc
+        ld      a,0                         ; its 8K chunk, and offset there
+        rla
+        sla     h
+        rla
+        sla     h
+        rla
+        sla     h
+        rla
+        srl     h
+        srl     h
+        srl     h
+        add     a,e
+        add     a,e
+        ld      (ix+0),a
+        ld      (ix+1),l
+        ld      (ix+2),h
+        ld      de,5
+        add     ix,de
+        pop     hl
+        ld      de,4
+        add     hl,de
+        pop     bc
+        djnz    .p
+        ret
+
+; The .nex read whole, 8K at a time into C_BUF, its CRC run with the bytes at the .KEY's POKEs put
+; back as built, the bytes at the chosen POKEs noted before and after. Carry: not OUT1's CRC.
+c_verify:
+        call    c_offsets
+        ld      hl,$ffff
+        ld      (crc),hl
+        ld      (crc+2),hl
+        ld      hl,want+4
+        ld      de,c_len
+        call    copy4
+        xor     a
+        ld      (c_pos),a
+.chunk: ld      hl,c_len
+        call    is_zero32
+        jp      z,.end
+        ld      bc,C_CHUNK
+        ld      hl,(c_len+2)
+        ld      a,h
+        or      l
+        jr      nz,.full
+        ld      hl,(c_len)
+        or      a
+        sbc     hl,bc
+        jr      nc,.full
+        ld      bc,(c_len)
+.full:  ld      (c_tmp),bc
+        ld      a,(c_fh)
+        ld      hl,C_BUF
+        rst     $08
+        db      F_READ
+        call    c_di
+        ret     c
+        ld      hl,(c_tmp)
+        or      a
+        sbc     hl,bc
+        jp      nz,c_bad
+        ld      a,3                         ; the chosen: the bytes there
+        call    c_note
+        ld      a,(C_KF+C_UNDO)             ; the .KEY's: the bytes there noted
+        or      a
+        jr      z,.clean
+        ld      b,a
+        ld      hl,C_KF+C_UNDO+1
+        ld      ix,C_UC
+.u:     call    c_addr
+        jr      nz,.un
+        ld      a,(de)
+        ld      (ix+0),a
+.un:    inc     ix
+        inc     hl
+        inc     hl
+        inc     hl
+        inc     hl
+        djnz    .u
+        ld      a,(C_KF+C_UNDO)             ; and put back, the last first
+        ld      b,a
+.back:  dec     hl
+        dec     hl
+        dec     hl
+        dec     hl
+        call    c_addr
+        jr      nz,.bn
+        push    hl
+        inc     hl
+        inc     hl
+        inc     hl
+        ld      a,(hl)
+        ld      (de),a
+        pop     hl
+.bn:    djnz    .back
+.clean: ld      a,4                         ; the chosen: the bytes as built
+        call    c_note
+        ld      bc,(c_tmp)
+        ld      hl,C_BUF
+        call    crc_update
+        ld      hl,0
+        ld      (c_tmp+2),hl
+        ld      hl,c_len
+        ld      de,c_tmp
+        call    sub32
+        ld      hl,c_pos
+        inc     (hl)
+        jp      .chunk
+.end:   ld      hl,crc                      ; OUT1's CRC is the running one, inverted
+        ld      de,want
+        ld      b,4
+.c:     ld      a,(de)
+        cpl
+        cp      (hl)
+        jp      nz,c_bad
+        inc     hl
+        inc     de
+        djnz    .c
+        ret
+
+; Z when the place at HL (chunk, offset 2) is in the chunk read, DE its address in C_BUF. Keeps BC, HL.
+c_addr: ld      a,(c_pos)
+        cp      (hl)
+        ret     nz
+        inc     hl
+        ld      e,(hl)
+        inc     hl
+        ld      a,(hl)
+        add     a,high C_BUF
+        ld      d,a
+        dec     hl
+        dec     hl
+        xor     a
+        ret
+
+; Each chosen POKE in the chunk read: the byte there into its entry's byte A.
+c_note: ld      c,a
+        ld      a,(poke_count)
+        or      a
+        ret     z
+        ld      b,a
+        ld      hl,C_PX
+.p:     call    c_addr
+        jr      nz,.n
+        push    hl
+        ld      a,l
+        add     a,c
+        ld      l,a
+        adc     a,h
+        sub     l
+        ld      h,a
+        ld      a,(de)
+        ld      (hl),a
+        pop     hl
+.n:     ld      de,5
+        add     hl,de
+        djnz    .p
+        ret
+
+; The trainers into the .nex: each POKE the .KEY lists that is not chosen now back as built, and each
+; chosen, the last at its place, its value; only bytes not already so are written. Carry: a write failed.
+c_poke: ld      a,(C_KF+C_UNDO)
+        or      a
+        jr      z,.now
+        ld      b,a
+        ld      hl,C_KF+C_UNDO+1
+        ld      ix,C_UC
+.u:     push    bc
+        ld      a,(poke_count)              ; one chosen now at that place: it is written below
+        ld      b,a
+        inc     b
+        ld      de,C_PX
+        jr      .q
+.qn:    call    c_same3
+        jr      z,.un
+        ld      a,5
+        add     a,e
+        ld      e,a
+        adc     a,d
+        sub     e
+        ld      d,a
+.q:     djnz    .qn
+        push    hl
+        inc     hl
+        inc     hl
+        inc     hl
+        ld      a,(ix+0)
+        cp      (hl)
+        ld      a,(hl)
+        pop     hl
+        call    nz,c_write1
+        jr      c,.fail
+.un:    inc     ix
+        inc     hl
+        inc     hl
+        inc     hl
+        inc     hl
+        pop     bc
+        djnz    .u
+.now:   ld      a,(poke_count)
+        or      a
+        ret     z
+        ld      b,a
+        ld      hl,C_PX
+        ld      ix,POKES
+.p:     push    bc
+        push    hl                          ; a later one at the same place: that one is written
+        ld      d,h
+        ld      e,l
+        jr      .l
+.ln:    ld      a,5
+        add     a,e
+        ld      e,a
+        adc     a,d
+        sub     e
+        ld      d,a
+        call    c_same3
+        jr      z,.skip
+.l:     djnz    .ln
+        ld      a,(ix+3)                    ; its value, if the byte there is not that
+        inc     hl
+        inc     hl
+        inc     hl
+        cp      (hl)
+        pop     hl
+        push    hl
+        call    nz,c_write1
+        jr      c,.fail2
+.skip:  pop     hl
+        ld      de,5
+        add     hl,de
+        ld      de,4
+        add     ix,de
+        pop     bc
+        djnz    .p
+        ret
+.fail2: pop     hl
+.fail:  pop     bc
+        ret
+
+; Z when the 3 bytes at HL and DE are the same. Keeps BC, DE, HL.
+c_same3:
+        push    hl
+        push    de
+        ld      a,(de)
+        cp      (hl)
+        jr      nz,.out
+        inc     hl
+        inc     de
+        ld      a,(de)
+        cp      (hl)
+        jr      nz,.out
+        inc     hl
+        inc     de
+        ld      a,(de)
+        cp      (hl)
+.out:   pop     de
+        pop     hl
+        ret
+
+; HL += A.
+c_add_a:
+        add     a,l
+        ld      l,a
+        ret     nc
+        inc     h
+        ret
+
+; A into the .nex at the place at HL (chunk, offset 2). Carry: it failed. Keeps BC, DE, HL.
+c_write1:
+        push    hl
+        push    de
+        push    bc
+        ld      (c_tmp),a
+        ld      a,(hl)
+        inc     hl
+        ld      e,(hl)
+        inc     hl
+        ld      d,(hl)
+        ld      c,a                         ; chunk x 8K + offset
+        rrca
+        rrca
+        rrca
+        and     $e0
+        or      d
+        ld      d,a
+        srl     c
+        srl     c
+        srl     c
+        ld      b,0
+        ld      a,(c_fh)
+        ld      l,b
+        rst     $08
+        db      F_SEEK
+        call    c_di
+        jr      c,.out
+        ld      a,(c_fh)
+        ld      hl,c_tmp
+        ld      bc,1
+        rst     $08
+        db      F_WRITE
+        call    c_di
+.out:   pop     bc
+        pop     de
+        pop     hl
+        ret
+
+; Z when the chosen POKEs are the .KEY's, place for place, with the same bytes as built.
+c_same_undo:
+        ld      a,(poke_count)
+        ld      hl,C_KF+C_UNDO
+        cp      (hl)
+        ret     nz
+        or      a
+        ret     z
+        ld      b,a
+        inc     hl
+        ld      de,C_PX
+.e:     call    c_same3
+        ret     nz
+        inc     hl
+        inc     hl
+        inc     hl
+        inc     de
+        inc     de
+        inc     de
+        inc     de
+        ld      a,(de)
+        cp      (hl)
+        ret     nz
+        inc     hl
+        inc     de
+        djnz    .e
+        ret
+
+; The entry's .KEY: the key, the .nex's length, each chosen POKE's place and byte as built, the CRC.
+c_put_key:
+        ld      hl,c_magic_k
+        ld      de,C_KF
+        call    copy4
+        ld      hl,C_KEY
+        ld      bc,KEY_SIZE
+        ldir
+        ld      hl,want+4
+        call    copy4
+        ld      a,(poke_count)
+        ld      (de),a
+        inc     de
+        or      a
+        jr      z,.crc
+        ld      b,a
+        ld      hl,C_PX
+.e:     push    bc
+        ld      bc,3
+        ldir
+        inc     hl
+        ldi
+        pop     bc
+        djnz    .e
+.crc:   push    de
+        ld      hl,(c_n)
+        ld      de,c_key_ext
+        call    c_path
+        pop     de
+        ld      hl,C_KF
+        jr      c_write_crc
+
+; INDEX.DAT again: the entry started first, then the rest as they were; any gone, past CACHE_ENTRIES,
+; or past CACHE_CAP of .nex files with those before, dropped. Not written when nothing changed.
+c_write_idx:
+        ld      hl,(c_n)
+        ld      a,(c_dirty)
+        or      a
+        jr      nz,.go
+        ld      a,h
+        or      l
+        ret     z
+        ld      de,C_IDX+5
+        sbc     hl,de                       ; (carry clear from the or)
+        ret     z
+        add     hl,de
+.go:    ld      de,C_BUF+5
+        xor     a
+        ld      (c_count),a
+        ld      (c_total),a
+        ld      (c_total+1),a
+        ld      (c_total+2),a
+        ld      (c_total+3),a
+        ld      a,h
+        or      l
+        call    nz,c_keep_ent
+        ld      a,(C_IDX+4)
+        or      a
+        jr      z,.end
+        ld      b,a
+        ld      hl,C_IDX+5
+.e:     push    bc
+        push    hl
+        ld      bc,(c_n)
+        or      a
+        sbc     hl,bc
+        pop     hl
+        call    nz,c_keep_ent
+        ld      bc,C_ENT
+        add     hl,bc
+        pop     bc
+        djnz    .e
+.end:   ld      a,(c_count)
+        ld      (C_BUF+4),a
+        ld      hl,c_magic_i
+        push    de
+        ld      de,C_BUF
+        call    copy4
+        call    c_idx_path
+        pop     de
+        ld      hl,C_BUF
+; The CRC after the bytes from HL to DE, then them all written to the file C_PATH.
+c_write_crc:
+        push    hl
+        ex      de,hl
+        or      a
+        sbc     hl,de
+        ld      b,h
+        ld      c,l
+        pop     hl
+        push    hl
+        push    bc
+        call    c_crc
+        pop     bc
+        pop     hl
+        push    hl
+        add     hl,bc
+        ex      de,hl
+        ld      hl,crc
+        push    bc
+        call    copy4
+        pop     bc
+        inc     bc
+        inc     bc
+        inc     bc
+        inc     bc
+        pop     de
+        ld      hl,C_PATH
+        push    de
+        push    bc
+        ld      a,'$'
+        ld      b,FA_CREATE
+        rst     $08
+        db      F_OPEN
+        call    c_di
+        pop     bc
+        pop     hl
+        ret     c
+        push    af
+        rst     $08
+        db      F_WRITE
+        call    c_di
+        pop     af
+        jp      c_close_a
+
+; The entry at HL into the index at DE, unless it is gone, or past the most or the cap: then dropped.
+; Keeps BC, HL; DE moves on.
+c_keep_ent:
+        push    bc
+        push    hl
+        push    de
+        call    c_flags
+        bit     1,(hl)
+        pop     de
+        pop     hl
+        push    hl
+        jr      nz,.out
+        push    de
+        push    hl
+        ld      hl,c_total
+        ld      de,c_tmp
+        call    copy4
+        pop     de
+        push    de
+        ld      hl,4
+        add     hl,de
+        ex      de,hl
+        ld      hl,c_tmp
+        call    add32
+        pop     hl
+        pop     de
+        ld      a,(c_count)
+        or      a
+        jr      z,.take                     ; the first is kept, whatever its length
+        cp      CACHE_ENTRIES
+        jr      nc,.drop
+        push    hl
+        push    de
+        ld      de,(c_tmp)
+        ld      bc,(c_tmp+2)
+        ld      hl,c_cap
+        call    below32
+        pop     de
+        pop     hl
+        jr      c,.drop
+.take:  ld      bc,C_ENT
+        ldir
+        ld      hl,c_count
+        inc     (hl)
+        ld      hl,c_tmp
+        push    de
+        ld      de,c_total
+        call    copy4
+        pop     de
+.out:   pop     hl
+        pop     bc
+        ret
+.drop:  call    c_drop
+        jr      .out
+
+; The entry at HL dropped: its .KEY deleted, and its .nex if in the folder (at /tmp it is written over).
+c_drop: push    hl
+        push    de
+        push    bc
+        push    hl
+        ld      de,c_key_ext
+        call    c_path
+        call    c_unlink
+        pop     hl
+        push    hl
+        call    c_flags
+        pop     hl
+        push    hl
+        ld      de,c_nex_ext
+        call    z,c_path
+        call    z,c_unlink
+        pop     hl
+        ld      de,8
+        add     hl,de
+        ld      (hl),2                      ; gone
+        ld      a,1
+        ld      (c_dirty),a
+        sbc     hl,de                       ; (carry clear)
+        ld      de,(c_l)
+        sbc     hl,de
+        jr      nz,.out
+        ld      (c_l),hl
+.out:   pop     bc
+        pop     de
+        pop     hl
+        ret
+
+; The entry at /tmp, if another's, back into the folder, unless /tmp/NEXCLASH.NEX is not its length
+; any more (written over since): then dropped.
+c_park: ld      hl,(c_l)
+        ld      a,h
+        or      l
+        ret     z
+        ld      de,(c_n)
+        sbc     hl,de                       ; (carry clear from the or)
+        ret     z
+        add     hl,de
+        push    hl
+        ld      hl,nex_out_name
+        ld      de,statbuf
+        ld      a,'$'
+        rst     $08
+        db      F_STAT
+        call    c_di
+        pop     hl
+        jr      c,c_drop
+        push    hl
+        ld      de,4
+        add     hl,de
+        ld      de,statbuf+7
+        call    same_tag
+        pop     hl
+        jr      nz,c_drop
+        push    hl
+        ld      de,c_nex_ext
+        call    c_path
+        call    c_unlink                    ; none there, as it should be
+        ld      hl,nex_out_name
+        ld      de,C_PATH
+        ld      a,'$'
+        rst     $08
+        db      F_RENAME
+        call    c_di
+        pop     hl
+        jp      c,c_drop
+        ld      de,8
+        add     hl,de
+        res     0,(hl)
+        ld      hl,0
+        ld      (c_l),hl
+c_dirty1:
+        ld      a,1
+        ld      (c_dirty),a
+        ret
+
+; The entry started, from the folder to /tmp/NEXCLASH.NEX. Carry: it could not be moved.
+c_unpark:
+        ld      hl,nex_out_name
+        call    c_unlink
+        ld      hl,(c_n)
+        ld      de,c_nex_ext
+        call    c_path
+        ld      de,nex_out_name
+        ld      a,'$'
+        rst     $08
+        db      F_RENAME
+        call    c_di
+        ret     c
+        ld      hl,(c_n)
+        call    c_flags
+        set     0,(hl)
+        jr      c_dirty1
+
+; The file at HL into DE, BC at most: BC what was read. Carry when it cannot be read.
+c_read_file:
+        push    de
+        push    bc
+        ld      a,'$'
+        ld      b,FA_READ
+        rst     $08
+        db      F_OPEN
+        call    c_di
+        pop     bc
+        pop     hl
+        ret     c
+        push    af
+        rst     $08
+        db      F_READ
+        call    c_di
+        pop     de
+        push    af
+        ld      a,d
+        push    bc
+        rst     $08
+        db      F_CLOSE
+        call    c_di
+        pop     bc
+        pop     af
+        ret
+
+c_close:
+        ld      hl,c_fh
+        ld      a,(hl)
+        or      a
+        ret     z
+        ld      (hl),0
+c_close_a:
+        rst     $08
+        db      F_CLOSE
+        jr      c_di
+
+c_unlink:
+        ld      a,'$'
+        rst     $08
+        db      F_UNLINK
+; After a call to NextZXOS: interrupts off again, as after_os, keeping the flags.
+c_di:   push    af
+        call    after_os
+        pop     af
+        ret
+
+; The CRC of BC bytes at HL into crc, as it runs (not inverted).
+c_crc:  ld      de,$ffff
+        ld      (crc),de
+        ld      (crc+2),de
+        jp      crc_update
+
+; Z when the 4 bytes after the BC bytes at HL are their CRC.
+c_check:
+        push    hl
+        push    bc
+        call    c_crc
+        pop     bc
+        pop     hl
+        add     hl,bc
+        ld      de,crc
+        jp      same_tag
+
+; C_PATH: the folder, the name at HL in hex, the extension at DE. HL comes back at C_PATH; Z kept.
+c_path: push    af
+        push    de
+        push    hl
+        call    c_folder
+        pop     hl
+        ld      b,4
+.h:     ld      a,(hl)
+        rrca
+        rrca
+        rrca
+        rrca
+        call    .x
+        ld      a,(hl)
+        call    .x
+        inc     hl
+        djnz    .h
+        pop     hl
+        ld      bc,5
+        ldir
+        ld      hl,C_PATH
+        pop     af
+        ret
+.x:     and     15
+        add     a,'0'
+        cp      '9' + 1
+        jr      c,.d
+        add     a,7
+.d:     ld      (de),a
+        inc     de
+        ret
+
+c_idx_path:
+        call    c_folder
+        ld      hl,c_idx_tail
+        ld      bc,10
+        ldir
+        ld      hl,C_PATH
+        ret
+
+; C_PATH = the folder, with its "/"; DE after it.
+c_folder:
+        ld      hl,c_dir
+        ld      de,C_PATH
+        ld      bc,12
+        ldir
+        ret
+
+c_date:         db LOADER_DATE
+c_pak_at:       dd FILE_PAK_AT
+c_six:          dd 6
+c_cap:          dd CACHE_CAP
+c_magic_i:      db "NXI1"
+c_magic_k:      db "NXK1"
+c_nex_ext:      db ".NEX",0
+c_key_ext:      db ".KEY",0
+c_dir:          db "/nxc/_cache/"
+c_idx_tail:     db "INDEX.DAT",0
+        db      "NXQ1"
+cache_end:
+cache_size      equ cache_end - cache_start
+        assert  cache_end <= C_END, "the cache's part runs into the menu's page's code that is still used"
+        display "cache part: ", /d, cache_size, " of ", /d, C_END - C_AT
+        ent
+FILE_CACHE_AT   equ FILE_REJ_AT + rej_size
+
+; ============================================= the packed .nex, read at ENTER into a page of its own
+; With the clash fix on and ENTER, the .nex is written packed when it can be (spec, "A packed .nex"):
+; each BNK1 bank that no chosen set or trainer changes, and that is not the entry bank, is left out of
+; the file, its ZX0 stream lying instead, decrypted, whole, in a bank above it (one the file keeps)
+; or in M0's second page, M0 being the bank after the most the game needs; M0's stub
+; (firmware/pakstub.asm) decodes them before it starts the build as .nexload would. The streams are
+; placed from the top down, each in the first room above its own bank (pk_layout, as nxc.py's
+; pak_layout), so the file is still written in .nex order and nothing waits in memory. The build's
+; CRC is still the bare .nex's, checked against OUT1's as always: a bank left out goes into it by its
+; term from PAK1 (the CRC register after the bank from 0) through a fixed step for 16K, or, without
+; PAK1, by decoding it as before; and with PAK1 each stream written has the CRC-32 PAK1 gives. The
+; page is the one more that work_begin takes when it can; with none, or a build that cannot be
+; packed, the bare .nex is written as before.
+PK_AT           equ WORK                    ; run from its page at 0x6000 (pak_call)
+PK_BUF          equ WORK + $2000            ; a region, or M0, made 8K at a time in WORK's second page
+PK_TAIL         equ $2000                   ; M0's second page: streams
+PK_LIST_END     equ $1D00                   ; M0's first: the stub, its parameters and the list end by here,
+PK_ROOM         equ $1E00                   ; then from here to its end is free
+PK_PARAMS       equ 7
+        disp    PK_AT
+pak_start:
+        jp      pk_plan
+        jp      pk_bank
+        jp      pk_put
+        jp      pk_end
+
+; Whether this build is packed, and how: the banks left out, the regions, the list.
+pk_plan:
+        xor     a
+        ld      (pk_on),a
+        ld      (pk_pak),a
+        ld      a,(pk_m0)                   ; set by the cache's part: 0, no M0 on this machine
+        or      a
+        ret     z
+        ld      a,(menu_route)
+        or      a
+        ret     nz
+        ld      hl,HDR+4                    ; as a menu .nex: V1.2, no handle, room for the handoff,
+        ld      de,pk_v12                   ; and its start in the entry bank
+        call    same_tag
+        ret     nz
+        ld      hl,(HDR+140)
+        ld      a,h
+        or      l
+        ret     nz
+        ld      hl,(HDR+14)
+        ld      a,h
+        cp      $c0
+        ret     c
+        and     $1f
+        jr      nz,.pc
+        ld      a,l
+        dec     a
+        cp      4
+        ret     c
+.pc:    ld      hl,(HDR+12)                 ; the shadow: what .nexload writes below a stack in the entry bank
+        ld      de,-16
+        add     hl,de
+        ld      de,$2000                    ; the room for streams in M0's second page
+        ld      c,0
+        ld      a,h
+        sub     $c0
+        jr      c,.noshd
+        ld      h,a                         ; lo, in M0
+        inc     c
+        cp      $20
+        jr      c,.noshd
+        sub     $20                         ; in its second page: the streams below it
+        ld      d,a
+        ld      e,l
+.noshd: ld      (pk_lo),hl
+        ld      (pk_tail_end),de
+        ld      a,c
+        ld      (pk_shd),a
+        ld      hl,pk_left                  ; the bitmaps and the places clear
+        ld      bc,14 * 3 + 3 * 112
+.clr:   ld      (hl),0
+        inc     hl
+        dec     bc
+        ld      a,b
+        or      c
+        jr      nz,.clr
+        ld      a,(HDR+139)                 ; the entry bank, written whole
+        call    pk_mark
+        ld      a,(poke_count)              ; each chosen trainer's banks
+        or      a
+        jr      z,.sets
+        ld      b,a
+        ld      hl,POKES
+.p:     ld      a,(hl)
+        push    hl
+        call    pk_mark
+        pop     hl
+        inc     hl
+        inc     hl
+        inc     hl
+        inc     hl
+        djnz    .p
+.sets:  xor     a                           ; each chosen set's chunks' banks, from their heads
+.slot:  ld      (cur_kind),a
+        call    rec_of_kind
+        ld      de,blk_pos
+        ld      bc,8
+        ldir
+.chunk: ld      hl,blk_len
+        call    is_zero32
+        jr      z,.ns
+        ld      hl,blk_pos
+        call    seek_patch
+        ld      hl,tagbuf
+        ld      bc,3
+        call    read_patch
+        ld      a,(tagbuf)
+        call    pk_mark
+        ld      hl,(tagbuf+1)
+        ld      de,3
+        add     hl,de
+        ld      (work32),hl
+        ld      hl,0
+        ld      (work32+2),hl
+        ld      hl,blk_pos
+        ld      de,work32
+        call    add32
+        ld      hl,blk_len
+        ld      de,work32
+        call    sub32
+        jp      c,bad_patch
+        jr      .chunk
+.ns:    ld      a,(cur_kind)
+        inc     a
+        cp      SLOTS
+        jr      c,.slot
+        call    walk_begin                  ; PAK1
+.w:     call    walk_next
+        jr      z,.layout
+        ld      de,pk_tag
+        call    tag_is
+        jr      nz,.w
+        ld      hl,(blk_len+2)
+        ld      a,h
+        or      l
+        jr      nz,.layout
+        ld      bc,(blk_len)
+        ld      hl,1 + 9 * 112
+        or      a
+        sbc     hl,bc
+        jr      c,.layout
+        push    bc
+        ld      hl,pk_table
+        call    read_patch
+        ld      de,pk_tag
+        ld      c,0
+        call    stream_open
+        pop     bc
+        push    bc
+        ld      hl,pk_table
+        call    rc4_xor
+        pop     bc
+        ld      a,(pk_table)                ; 1 + 9 n
+        ld      l,a
+        ld      h,0
+        ld      d,h
+        ld      e,l
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        add     hl,de
+        inc     hl
+        sbc     hl,bc
+        jr      nz,.layout
+        ld      a,1
+        ld      (pk_pak),a                  ; (made 0 again below if a bank left out has no entry)
+.layout:                                    ; pk_layout: from the top down, M0's room first
+        ld      a,(pk_m0)
+        ld      (pk_r),a
+        ld      hl,(pk_tail_end)
+        ld      (pk_room),hl
+        ld      b,112
+.lb:    ld      a,b
+        dec     a
+        ld      (cur_bank),a
+        push    bc
+        call    pk_cand
+        jr      z,.lnext
+        call    bank_index_entry
+        ld      c,(ix+4)
+        ld      b,(ix+5)
+        ld      a,b
+        or      c
+        jr      z,.lnext                    ; no stream: nothing to place
+        ld      a,(pk_r)                    ; the room as it is, should this one be written whole
+        ld      (pk_r0),a
+        ld      hl,(pk_room)
+        ld      (pk_room0),hl
+.try:   ld      a,(cur_bank)
+        ld      hl,pk_r
+        cp      (hl)
+        jr      nc,.raw                     ; the room has come down to this bank
+        ld      hl,(pk_room)
+        or      a
+        sbc     hl,bc
+        jr      c,.down
+        ld      (pk_room),hl                ; placed: its region and offset
+        ex      de,hl
+        push    de
+        call    pk_place
+        pop     de
+        ld      a,(pk_r)
+        ld      (hl),a
+        inc     hl
+        ld      (hl),e
+        inc     hl
+        ld      (hl),d
+        ld      hl,pk_m0                    ; a region of its own banks is kept in the file
+        cp      (hl)
+        call    nz,pk_mark_region
+        jr      .lnext
+.raw:   ld      a,(cur_bank)                ; written whole, and the room as it was for those below
+        call    pk_mark
+        ld      a,(pk_r0)
+        ld      (pk_r),a
+        ld      hl,(pk_room0)
+        ld      (pk_room),hl
+        jr      .lnext
+.down:  call    .below
+        jr      .try
+.lnext: pop     bc
+        djnz    .lb
+        ld      hl,pk_list                  ; the list, lowest first: those still to be had, and those left out
+        ld      (hl),0
+        inc     hl
+        xor     a
+        ld      (pk_nleft),a
+        ld      b,112
+        ld      c,0
+.li:    push    bc
+        ld      a,c
+        ld      (cur_bank),a
+        push    hl
+        call    pk_cand
+        pop     hl
+        jr      z,.lin
+        ld      a,(pk_list)
+        inc     a
+        ld      (pk_list),a
+        ld      a,(cur_bank)
+        ld      (hl),a
+        inc     hl
+        push    hl
+        call    pk_place
+        ld      a,(hl)                      ; its region; none: no stream
+        inc     hl
+        ld      e,(hl)
+        inc     hl
+        ld      d,(hl)
+        pop     hl
+        or      a
+        jr      nz,.st
+        ld      de,$ffff
+        jr      .pg
+.st:    ld      b,a
+        add     a,a
+        ld      c,a                         ; its region's first page,
+        ld      a,(pk_m0)
+        cp      b
+        ld      a,c
+        jr      nz,.pg
+        inc     a                           ; or M0's second
+.pg:    ld      (hl),a
+        inc     hl
+        ld      (hl),e
+        inc     hl
+        ld      (hl),d
+        inc     hl
+        push    hl
+        ld      a,(cur_bank)
+        call    pk_is_region
+        jr      nz,.kept
+        ld      hl,pk_nleft
+        inc     (hl)
+        ld      a,(cur_bank)                ; left out
+        ld      hl,pk_left
+        call    pk_set
+        ld      a,(pk_pak)                  ; with PAK1, it must have an entry
+        or      a
+        jr      z,.kept
+        ld      a,(cur_bank)
+        call    pk_entry
+        jr      z,.kept
+        xor     a
+        ld      (pk_pak),a
+.kept:  pop     hl
+.lin:   pop     bc
+        inc     c
+        djnz    .li
+        ld      (pk_lend),hl
+        ld      a,(pk_nleft)                ; nothing left out: not worth it
+        or      a
+        ret     z
+        ld      de,PAKSTUB_LEN - pk_list    ; (the list follows the stub in M0)
+        add     hl,de                       ; HL: the list's end in M0
+        ld      (pk_lend),hl
+        ld      hl,(HDR+14)                 ; the jump to the stub, at the start address in M0
+        ld      a,h
+        and     $3f
+        ld      h,a
+        or      l
+        jr      z,.nojump
+        ld      b,3
+        call    pk_free
+        ret     nc
+.nojump:
+        ld      a,(pk_shd)                  ; and the shadow, if in M0's first page
+        or      a
+        jr      z,.ok
+        ld      hl,(pk_lo)
+        ld      a,h
+        cp      $20
+        jr      nc,.ok
+        ld      b,16
+        call    pk_free
+        ret     nc
+        ld      hl,(HDR+14)                 ; not on the jump: lo + 16 <= jump, or jump + 3 <= lo
+        ld      a,h
+        and     $3f
+        ld      d,a
+        ld      e,l
+        or      l
+        jr      z,.ok
+        ld      hl,(pk_lo)
+        ld      bc,16
+        add     hl,bc
+        or      a
+        sbc     hl,de
+        jr      c,.ok
+        jr      z,.ok
+        ex      de,hl
+        inc     hl
+        inc     hl
+        inc     hl
+        ld      de,(pk_lo)
+        or      a
+        sbc     hl,de
+        jr      c,.ok
+        ret     nz
+.ok:    ld      a,1
+        ld      (pk_on),a
+        xor     a
+        ld      (cache_on),a                ; a packed build is not kept: the cache holds bare ones
+        ret
+
+; The next region below the one at pk_r: the next bank down that can be packed. Keeps BC, cur_bank.
+.below: push    bc
+        ld      a,(cur_bank)
+        push    af
+        ld      hl,BANK_SIZE
+        ld      (pk_room),hl
+        ld      a,(pk_r)
+.bl:    or      a
+        jr      z,.none
+        dec     a
+        ld      (cur_bank),a
+        push    af
+        call    pk_cand
+        pop     bc
+        ld      a,b
+        jr      z,.bl
+.none:  ld      (pk_r),a
+        pop     af
+        ld      (cur_bank),a
+        pop     bc
+        ret
+
+; Carry when the B bytes at M0 offset HL lie in its free room: after the list to PK_LIST_END, or
+; from PK_ROOM to the page's end.
+pk_free:
+        push    hl
+        ld      c,b
+        ld      b,0
+        add     hl,bc
+        ex      de,hl                       ; DE: the end
+        pop     hl
+        push    hl
+        ld      bc,PK_ROOM
+        or      a
+        sbc     hl,bc
+        pop     hl
+        jr      c,.first
+        ld      hl,PK_TAIL                  ; end <= 0x2000
+        or      a
+        sbc     hl,de
+        ccf
+        ret
+.first: ld      bc,(pk_lend)                ; lo >= the list's end, and end <= PK_LIST_END
+        or      a
+        sbc     hl,bc
+        ccf
+        ret     nc
+        ld      hl,PK_LIST_END
+        or      a
+        sbc     hl,de
+        ccf
+        ret
+
+; NZ when bank (cur_bank) can be packed: a BNK1 block (IX at its entry), not marked.
+pk_cand:
+        ld      a,(cur_bank)
+        ld      hl,pk_touch
+        call    pk_bit
+        jp      z,bank_index_entry
+        xor     a
+        ret
+
+; Marked: not packed. A: the bank.
+pk_mark:
+        ld      hl,pk_touch
+        jr      pk_set
+pk_mark_region:
+        ld      hl,pk_regs
+; Bit A of the bitmap at HL set.
+pk_set: call    pk_addr
+        or      (hl)
+        ld      (hl),a
+        ret
+pk_is_region:
+        ld      hl,pk_regs
+; NZ when bit A of the bitmap at HL is set.
+pk_bit: call    pk_addr
+        and     (hl)
+        ret
+pk_addr:
+        push    bc
+        ld      c,a
+        rrca
+        rrca
+        rrca
+        and     15
+        add     a,l
+        ld      l,a
+        adc     a,h
+        sub     l
+        ld      h,a
+        ld      a,c
+        and     7
+        ld      b,a
+        ld      a,$80
+        jr      z,.got
+.sh:    rrca
+        djnz    .sh
+.got:   pop     bc
+        ret
+
+; HL at bank (cur_bank)'s place: region (0: none), offset. Keeps BC.
+pk_place:
+        ld      a,(cur_bank)
+        ld      l,a
+        ld      h,0
+        ld      d,h
+        ld      e,l
+        add     hl,hl
+        add     hl,de
+        ld      de,pk_places
+        add     hl,de
+        ret
+
+; Z, HL at its term, when PAK1 has bank A; NZ when not. Keeps C.
+pk_entry:
+        ld      hl,pk_table
+        ld      b,(hl)
+        inc     b
+        inc     hl
+        jr      .n
+.e:     cp      (hl)
+        inc     hl
+        ret     z
+        ld      de,8
+        add     hl,de
+.n:     djnz    .e
+        or      1
+        ret
+
+; In the bank loop, bank (cur_bank) listed: carry when it is done here. With PAK1 a bank left out,
+; or holding streams, is not built at all: its term from PAK1 goes into the CRC, and the streams of
+; a region are written. Otherwise it is built as before, and pk_put then decides.
+pk_bank:
+        ld      a,(pk_on)
+        or      a
+        ret     z
+        ld      a,(pk_pak)
+        or      a
+        ret     z
+        call    pk_left_or_region
+        ret     z
+        ld      a,(cur_bank)
+        call    pk_entry
+        call    pk_term
+        ld      a,(scr_dots)                ; a dot for it, on the build screen
+        cp      24
+        call    c,scr_bank
+        ld      a,(cur_bank)
+        call    pk_is_region
+        ld      a,(cur_bank)
+        call    nz,pk_region
+        scf
+        ret
+
+; In the bank loop, the bank built in WORK, its CRC run: carry when it is not to be written as it is
+; (left out, or written as its region), NC to write it. The entry bank's bytes below the stack are
+; kept for M0.
+pk_put:
+        ld      a,(pk_on)
+        or      a
+        ret     z
+        ld      a,(cur_bank)
+        ld      hl,HDR+139
+        cp      (hl)
+        call    z,pk_keep_shadow
+        call    pk_left_or_region
+        ret     z
+        ld      a,(cur_bank)
+        call    pk_is_region
+        ld      a,(cur_bank)
+        call    nz,pk_region
+        scf
+        ret
+
+; NZ when bank (cur_bank) is left out or holds streams.
+pk_left_or_region:
+        ld      a,(cur_bank)
+        ld      hl,pk_left
+        call    pk_bit
+        ret     nz
+        ld      a,(cur_bank)
+        jp      pk_is_region
+
+; The entry bank's 16 bytes at the shadow's place, from WORK, as built.
+pk_keep_shadow:
+        ld      a,(pk_shd)
+        or      a
+        ret     z
+        ld      hl,(pk_lo)
+        ld      a,h
+        cp      $20
+        jr      nc,.second
+        ld      a,(page_list)               ; WORK's first page, under this one: at 0x8000 for this
+        call    pk_map4
+        ld      de,$8000
+        add     hl,de
+        call    .copy
+        ld      a,(page_list+1)
+        jr      pk_map4
+.second:
+        ld      de,WORK
+        add     hl,de
+.copy:  ld      de,pk_shadow
+        ld      bc,16
+        ldir
+        ret
+pk_map4:
+        ld      e,a
+        ld      a,NR_MMU4
+        jp      nr_write
+
+; crc = its 16K step, then XOR the 4 bytes at HL: a bank's term after the CRC so far.
+pk_term:
+        push    hl
+        ld      hl,0
+        ld      (pk_t),hl
+        ld      (pk_t+2),hl
+        ld      hl,crc
+        ld      de,pk_cols
+        ld      c,4
+.byte:  ld      a,(hl)
+        inc     hl
+        ld      b,8
+.bit:   rrca
+        jr      nc,.skip
+        push    af
+        push    hl
+        ld      hl,pk_t
+        ld      a,(de)
+        xor     (hl)
+        ld      (hl),a
+        inc     hl
+        inc     de
+        ld      a,(de)
+        xor     (hl)
+        ld      (hl),a
+        inc     hl
+        inc     de
+        ld      a,(de)
+        xor     (hl)
+        ld      (hl),a
+        inc     hl
+        inc     de
+        ld      a,(de)
+        xor     (hl)
+        ld      (hl),a
+        dec     de
+        dec     de
+        dec     de
+        pop     hl
+        pop     af
+.skip:  inc     de
+        inc     de
+        inc     de
+        inc     de
+        djnz    .bit
+        dec     c
+        jr      nz,.byte
+        pop     de                          ; the term
+        ld      hl,crc
+        ld      bc,pk_t
+        ld      a,4
+.x:     push    af
+        ld      a,(bc)
+        ex      de,hl
+        xor     (hl)
+        ex      de,hl
+        ld      (hl),a
+        inc     hl
+        inc     de
+        inc     bc
+        pop     af
+        dec     a
+        jr      nz,.x
+        ret
+
+; The region A (a bank, or M0 for its second page): zeros, and each stream the list puts there at
+; its offset, decrypted from its BNK1 block (with PAK1, its CRC-32 checked), written 8K at a time.
+pk_region:
+        ld      (pk_reg),a
+        ld      a,(cur_bank)
+        push    af
+        call    .go
+        pop     af
+        ld      (cur_bank),a
+        ret
+.go:    ld      a,(pk_reg)
+        ld      b,a
+        add     a,a
+        ld      c,a
+        ld      a,(pk_m0)
+        cp      b
+        ld      a,c
+        ld      hl,BANK_SIZE
+        jr      nz,.bank
+        inc     a
+        ld      hl,$2000
+.bank:  ld      (pk_page),a
+        ld      (pk_rend),hl
+        ld      hl,0
+        ld      (pk_at),hl
+        call    pk_zero
+        ld      hl,pk_list
+        ld      b,(hl)
+        inc     hl
+.e:     push    bc
+        ld      a,(hl)                      ; its bank,
+        ld      (pk_cur),a
+        inc     hl
+        ld      a,(pk_page)                 ; in this region?
+        cp      (hl)
+        inc     hl
+        ld      e,(hl)
+        inc     hl
+        ld      d,(hl)
+        inc     hl
+        push    hl
+        jr      nz,.n
+        ld      a,d
+        inc     a
+        jr      z,.n                        ; (0xFFFF: no stream)
+        call    pk_stream
+.n:     pop     hl
+        pop     bc
+        djnz    .e
+        ld      hl,(pk_rend)                ; zeros to its end
+        ld      (pk_to),hl
+        call    pk_gap
+        ld      hl,(pk_at)                  ; and the rest written
+        ld      a,h
+        and     $1f
+        or      l
+        ret     z
+        jp      pk_flush
+
+; Stream of bank (pk_cur) at offset DE of the region.
+pk_stream:
+        ld      (pk_to),de
+        call    pk_gap
+        ld      a,(pk_cur)
+        ld      (cur_bank),a
+        call    bank_index_entry
+        ld      a,(ix+4)
+        ld      (pk_n),a
+        ld      a,(ix+5)
+        ld      (pk_n+1),a
+        push    ix
+        call    src_patch
+        ld      de,magic_bnk1
+        ld      a,(pk_cur)
+        ld      c,a
+        call    stream_open
+        pop     hl
+        ld      a,(ph)
+        call    src_open
+        ld      (pk_src),hl
+        ld      hl,crc                      ; its own CRC, the build's kept
+        ld      de,pk_s
+        call    copy4
+        ld      hl,$ffff
+        ld      (crc),hl
+        ld      (crc+2),hl
+.piece: ld      hl,(pk_n)
+        ld      a,h
+        or      l
+        jr      z,.done
+        ld      de,(pk_at)                  ; as much as the buffer has room for
+        ld      a,d
+        and     $1f
+        ld      d,a
+        ld      hl,$2000
+        or      a
+        sbc     hl,de
+        ld      bc,(pk_n)
+        or      a
+        sbc     hl,bc
+        jr      nc,.all
+        add     hl,bc
+        ld      b,h
+        ld      c,l
+.all:   ld      hl,PK_BUF
+        add     hl,de
+        ex      de,hl
+        push    de
+        push    bc
+        ld      hl,(pk_src)
+        call    src_copy
+        ld      (pk_src),hl
+        pop     bc
+        pop     hl
+        push    bc
+        call    crc_update
+        pop     bc
+        ld      hl,(pk_n)
+        or      a
+        sbc     hl,bc
+        ld      (pk_n),hl
+        ld      hl,(pk_at)
+        add     hl,bc
+        ld      (pk_at),hl
+        ld      a,h
+        and     $1f
+        or      l
+        call    z,pk_flush
+        jr      .piece
+.done:  ld      a,(pk_pak)                  ; with PAK1: its CRC-32
+        or      a
+        jr      z,.back
+        ld      a,(pk_cur)
+        call    pk_entry
+        inc     hl
+        inc     hl
+        inc     hl
+        inc     hl
+        ld      de,crc
+        ld      b,4
+.c:     ld      a,(de)
+        cpl
+        cp      (hl)
+        jp      nz,bad_patch
+        inc     hl
+        inc     de
+        djnz    .c
+.back:  ld      hl,pk_s
+        ld      de,crc
+        jp      copy4
+
+; Zeros up to offset (pk_to) of the region: the buffer, zero already, flushed at each 8K.
+pk_gap: ld      hl,(pk_to)
+        ld      de,(pk_at)
+        or      a
+        sbc     hl,de
+        ret     z
+        ld      a,d                         ; to the end of this 8K, or less
+        and     $e0
+        add     a,$20
+        ld      d,a
+        ld      e,0
+        ld      hl,(pk_to)
+        or      a
+        sbc     hl,de
+        jr      c,.within
+        ld      (pk_at),de
+        call    pk_flush
+        jr      pk_gap
+.within:
+        ld      hl,(pk_to)
+        ld      (pk_at),hl
+        ret
+
+; The buffer's 8K written, M0's shadow in it if this is M0's second page, then zeros again.
+pk_flush:
+        ld      a,(pk_reg)
+        ld      hl,pk_m0
+        cp      (hl)
+        jr      nz,.w
+        ld      a,(pk_shd)
+        or      a
+        jr      z,.w
+        ld      hl,(pk_lo)
+        ld      a,h
+        sub     $20
+        jr      c,.w
+        ld      h,a
+        ld      de,PK_BUF
+        add     hl,de
+        ex      de,hl
+        ld      hl,pk_shadow
+        ld      bc,16
+        ldir
+.w:     ld      hl,PK_BUF
+        ld      bc,$2000
+        call    write_out
+pk_zero:
+        ld      hl,PK_BUF
+        ld      de,PK_BUF+1
+        ld      bc,$1fff
+        ld      (hl),0
+        ldir
+        ret
+
+; After the last bank: M0 (its stub and list, then the streams of its second page), the header put
+; right, and the length the check sees the bare .nex's.
+pk_end: ld      a,(pk_on)
+        or      a
+        ret     z
+        call    pk_zero
+        rst     $08
+        db      M_GETHANDLE
+        ld      hl,pk_stub_at
+        call    seek_file
+        ld      hl,PK_BUF
+        ld      bc,PAKSTUB_LEN + 4
+        call    load_part
+        ld      hl,PK_BUF+PAKSTUB_LEN       ; the list, over the stub's tag
+        ld      de,pk_list
+        ex      de,hl
+        ld      bc,1 + 4 * 112
+        ldir
+        ld      ix,PK_BUF+PAKSTUB_LEN-PK_PARAMS ; the parameters
+        ld      a,(pk_m0)
+        add     a,a
+        ld      (ix+0),a
+        ld      hl,(HDR+14)
+        ld      (ix+1),l
+        ld      (ix+2),h
+        ld      de,(HDR+12)
+        ld      (ix+3),e
+        ld      (ix+4),d
+        ld      a,(HDR+139)
+        add     a,a
+        ld      (ix+5),a
+        ld      a,(pk_shd)
+        ld      (ix+6),a
+        ld      hl,PK_BUF+PAKSTUB_LEN       ; past the list: zeros (the list's copy took 449)
+        ld      a,(pk_list)
+        ld      e,a
+        ld      d,0
+        ex      de,hl
+        add     hl,hl
+        add     hl,hl
+        inc     hl
+        ex      de,hl
+        add     hl,de
+        ld      bc,PK_BUF+PAKSTUB_LEN+1+4*112
+.z:     ld      a,l
+        cp      c
+        jr      nz,.zz
+        ld      a,h
+        cp      b
+        jr      z,.zd
+.zz:    ld      (hl),0
+        inc     hl
+        jr      .z
+.zd:    ld      hl,(HDR+14)                 ; the jump to the stub, at the start address
+        ld      a,h
+        and     $3f
+        ld      h,a
+        or      l
+        jr      z,.nj
+        ld      de,PK_BUF
+        add     hl,de
+        ld      (hl),$c3
+        inc     hl
+        ld      (hl),low $c000
+        inc     hl
+        ld      (hl),high $c000
+.nj:    ld      a,(pk_shd)                  ; the shadow, if in the first page
+        or      a
+        jr      z,.ns
+        ld      hl,(pk_lo)
+        ld      a,h
+        cp      $20
+        jr      nc,.ns
+        ld      de,PK_BUF
+        add     hl,de
+        ex      de,hl
+        ld      hl,pk_shadow
+        ld      bc,16
+        ldir
+.ns:    ld      hl,PK_BUF
+        ld      bc,$2000
+        call    write_out
+        ld      a,(pk_m0)                   ; the second page: its streams
+        call    pk_region
+        ld      hl,PK_BUF                   ; the header: those left out not listed, M0 listed and the entry
+        ld      de,HDR
+        ex      de,hl
+        ld      bc,512
+        ldir
+        ld      a,(pk_m0)
+        ld      hl,PK_BUF+18
+        ld      e,a
+        ld      d,0
+        add     hl,de
+        ld      (hl),1
+        ld      (PK_BUF+139),a
+        cp      48
+        jr      c,.mb
+        ld      a,1
+        ld      (PK_BUF+8),a
+.mb:    ld      b,112
+        ld      c,0                         ; and the count
+        ld      d,c
+        ld      hl,PK_BUF+18
+.cnt:   push    hl
+        ld      a,d
+        ld      hl,pk_left
+        call    pk_bit
+        pop     hl
+        jr      z,.lst
+        ld      (hl),0
+.lst:   ld      a,(hl)
+        or      a
+        jr      z,.nl
+        inc     c
+.nl:    inc     hl
+        inc     d
+        djnz    .cnt
+        ld      a,c
+        ld      (PK_BUF+9),a
+        ld      a,(oh)                      ; at the file's start
+        ld      hl,zero32
+        call    seek_file
+        ld      a,(oh)
+        ld      hl,PK_BUF
+        ld      bc,512
+        rst     $08
+        db      F_WRITE
+        ld      hl,msg_write
+        jp      c,fail_hl
+        call    after_os
+        ld      a,(pk_nleft)                ; the length the check sees: the bare .nex's
+        dec     a
+        ld      h,a
+        ld      l,0
+        srl     h
+        rr      l
+        srl     h
+        rr      l                           ; (n - 1) x 16K, as 24 bits: H:L x 256 ... 
+        ld      (work32+1),hl
+        xor     a
+        ld      (work32),a
+        ld      (work32+3),a
+        ld      hl,out_len
+        ld      de,work32
+        jp      add32
+
+pk_v12:         db "V1.2"
+pk_tag:         db "PAK1"
+pk_stub_at:     dd FILE_PAKSTUB_AT
+; The CRC register's step over 16,384 zero bytes, a linear map: the register after them for each
+; bit alone (nxc.py: crc_term(bytes(16384), 1 << k)).
+pk_cols:
+        dd      $9D9129BF, $E053553F, $1BD7AC3F, $37AF587E
+        dd      $6F5EB0FC, $DEBD61F8, $660BC5B1, $CC178B62
+        dd      $435E1085, $86BC210A, $D6094455, $77638EEB
+        dd      $EEC71DD6, $06FF3DED, $0DFE7BDA, $1BFCF7B4
+        dd      $37F9EF68, $6FF3DED0, $DFE7BDA0, $64BE7D01
+        dd      $C97CFA02, $4988F245, $9311E48A, $FD52CF55
+        dd      $21D498EB, $43A931D6, $875263AC, $D5D5C119
+        dd      $70DA8473, $E1B508E6, $181B178D, $30362F1A
+        db      "NXQ1"
+pak_end:
+pak_size        equ pak_end - pak_start
+; Not read from the file: the page's memory after the part.
+pk_on           equ pak_end
+pk_pak          equ pak_end + 1
+pk_m0           equ pak_end + 2             ; M0, written by the cache's part when it read this in
+pk_shd          equ pak_end + 3
+pk_nleft        equ pak_end + 4
+pk_r            equ pak_end + 5
+pk_reg          equ pak_end + 6
+pk_page         equ pak_end + 7
+pk_cur          equ pak_end + 8
+pk_lo           equ pak_end + 9             ; 2
+pk_tail_end     equ pak_end + 11            ; 2
+pk_room         equ pak_end + 13            ; 2
+pk_lend         equ pak_end + 15            ; 2
+pk_at           equ pak_end + 17            ; 2
+pk_to           equ pak_end + 19            ; 2
+pk_rend         equ pak_end + 21            ; 2
+pk_n            equ pak_end + 23            ; 2
+pk_src          equ pak_end + 25            ; 2
+pk_s            equ pak_end + 27            ; 4
+pk_t            equ pak_end + 31            ; 4
+pk_r0           equ pak_end + 35
+pk_room0        equ pak_end + 36            ; 2
+pk_left         equ pak_end + 38            ; 14: a bit for each bank left out
+pk_regs         equ pk_left + 14            ; 14: and each holding streams
+pk_touch        equ pk_regs + 14            ; 14: and each not packed
+pk_places       equ pk_touch + 14           ; 3 x 112: each bank's stream's region and offset
+pk_shadow       equ pk_places + 3 * 112     ; 16
+pk_list         equ pk_shadow + 16          ; 1 + 4 x 112: the list, as the stub takes it
+pk_table        equ pk_list + 1 + 4 * 112   ; 1 + 9 x 112: PAK1, decrypted
+pk_vars_end     equ pk_table + 1 + 9 * 112
+        assert  pk_vars_end <= PK_AT + $2000, "the packed part's tables run out of its page"
+        display "packed part: ", /d, pak_size, ", with its tables: ", /d, pk_vars_end - PK_AT, " of 8192"
+        ent
+pakstub_file:   incbin "pakstub.bin"
+PAKSTUB_LEN     equ $ - pakstub_file
+        db      "NXQ1"
+FILE_PAK_AT     equ FILE_CACHE_AT + cache_size
+FILE_PAKSTUB_AT equ FILE_PAK_AT + pak_size
 
 ; The highest the code reaches, whichever part is in: the overlay's end, or the longest tape part's.
         if      tape1_size > tape2_size

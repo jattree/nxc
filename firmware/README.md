@@ -203,7 +203,7 @@ hidden or only system comes back as both.
 
 **What INSTALL.NEX carries.** After its two banks (2 and 0, 32K) come the files every release has the same: the loader
 `dot/NEXCLASH`, its hand-off `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from `../sdcard/`, the nxc folder's
-`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 770,603 bytes. NEXLOAD loads
+`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 775,283 bytes. NEXLOAD loads
 only the banks and, as the header's bytes 140 and 141 ask, leaves the file open and writes its handle to `nex_handle`;
 everything after the banks is read through that handle (`inst_own.asm`), from offset 33,280, and never loaded as banks,
 as the ident alone is more than a 1MB Next could spare. That part, the tail, starts with a list of what it holds (`NXC
@@ -493,7 +493,7 @@ then reads `[Spanish]` with no language set chosen and the set's name, such as `
 The command shows the same menu, from the same `menu.asm`, as a `.nex` that carries it (the spec's "The menu"): a blue bar
 with the title and stripes, the publisher in white below, `TRAINER` and `OPTIONS` in yellow, `ON`
 green and `OFF` red, `ENTER play` and `BREAK exit`, the help from `HLP1` of the line last keyed (the number keys are the only keys;
-no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.02`), which is also in its refusal `Needs a .NEXCLASH after 26.12.02` (NextZXOS shows 32 characters of a command's error: the loader before said `Patch needs a newer .NEXCLASH`), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
+no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.03`), which is also in its refusal `Needs a .nxcload after 26.12.03` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
 (after the tape parts) into the page at 0xA000, with interrupts off, and builds the description there from the patch; the font
 is ROM 3's, read from the card's `C:/MACHINES/NEXT/enNextZX.rom` at 0xFD00, as a dot command cannot see the ROM (without the
 file it stops with `Needs NEXT/enNextZX.rom: no font`). It switches to layer 0 for the menu if the caller is in another, and
@@ -572,6 +572,90 @@ of the top in the runs measured; on the Z80 harness 30, with several dumps and w
 
 A loading screen needs no more: it goes through the 16K for a bank, a piece at a time. The largest, 92,928 bytes of noise with
 every type at once, takes 1.8 s from the screen's start to the end on a 98K build, at 28 MHz with no file I/O.
+
+## The build cache
+
+Since 26.12.03 the last bare `.nex` built for each patch is kept, so that the next start with the same choices loads it
+at once. The cache's part (`cache_go`, "the build cache" in `nexclash.asm`) is read at ENTER into the menu's page, over
+the menu's own code, which is done with by then, and runs there as the big part does. It runs only after every check a
+build makes before its first byte is written: the keyed check over the whole patch, the header, the sites, the sets'
+CRCs and the POKEs' banks, so a damaged patch or the wrong game is refused as before.
+
+**Where.** On the system drive, as `/tmp` is, in `/nxc/_cache` (made in `/nxc` if `/nxc` is there; a card without
+`/nxc` builds every time): `NNNNNNNN.NEX`, the `.nex` as built, and `NNNNNNNN.KEY`, what it was built from, `NNNNNNNN`
+being the CRC-32 of the patch's file name in capitals; one for each patch, the last built. The one started last is not
+in the folder but at `/tmp/NEXCLASH.NEX`, where the hand-off's `.nexload` reads it: a start of another patch moves it
+back first (`F_RENAME`), and a start of the same patch finds it there, so a cached start copies nothing. `INDEX.DAT`
+lists the entries, the last started first, with each `.nex`'s length and whether it is at `/tmp`; past 32MB of `.nex`
+files in all, or 64 entries, those started longest ago are deleted. The hand-off and `browser.cfg` are unchanged.
+
+**The key** is this loader's date, the patch's length, nonce and check field, the game's length and target, and every
+choice but the trainers (each colour set, language and toggle). Any of them changed and the game is built again, once,
+and the entry replaced. **The trainers are not in the key:** the cached `.nex` is the build's own bytes, whose CRC is
+the one `OUT1` and the sets give, and each start writes its chosen POKEs into it (only bytes not already right); the
+`.KEY` lists where they are and the bytes they replaced, so the next start puts those back for its check. A build kept
+for the cache makes the same file as before: `apply_pokes` keeps, in the POKEs' table, each byte it replaces.
+
+**The check.** A cached `.nex` is used only if its `.KEY` is whole (its own CRC-32), of this key, for a file of
+`OUT1`'s length, and the file read whole (8K at a time into the second work page) has the CRC `OUT1` and the sets give,
+with the bytes the `.KEY` lists put back: the check every build's output gets. Anything else, a `.nex` cut short,
+a byte changed, a `.KEY` or `INDEX.DAT` damaged or gone, and the entry is dropped and the game built again. SPACE's
+`.nex` that carries its menu is not kept (one at `/tmp` is moved back first); nor is the clash fix off's output, and a
+plain `.nex` written over `/tmp/NEXCLASH.NEX` there is found by its length, or its CRC, at the next start.
+
+**What it costs.** The overlay 26 bytes (71 free), tape part 3 three (34 free in its slot), the menu's part 24 for
+`big_cache` (1,481 left for the description); the cache's part is 1,923 bytes of the 2,188 of menu code it is read
+over. Not yet in INSTALL.NEX or `setup_card.py` (asked of their branch): REMOVE is to delete `c:/nxc/_cache` and what
+is in it, Y or N, and UPDATE what is in it whenever it updates the loader or adds, updates or removes a patch; their
+scans pass over the folder, as over `_` folders. Stale entries are never used, so until then they only take room.
+
+**Tested** on the Z80 harness (`tests/test_nexclash_cache.py`, with NextZXOS's `F_RENAME`, `F_MKDIR`, `F_STAT` and
+opening a file to write over it answered as the API says): a second start loads the first build with nothing written;
+trainers on and off between starts with no build, each what `nxc.py` makes; a colour set, a toggle, another patch
+under the same name, another dump of the game and another loader date each build once; each kind of damage refused;
+two patches taking turns at `/tmp`; the cap; SPACE; a card without `/nxc`.
+
+## The packed .nex
+
+Since 26.12.03, ENTER with the clash fix on writes the packed `.nex` when the build can be packed (spec, "A packed
+`.nex`"; `tools/nxc.py PATCH GAME --bare --packed` writes the same): each `BNK1` bank that no chosen set, toggle or
+trainer changes, and that is not the entry bank, is left out of the file, and its stream, decrypted, lies in a bank
+above it or in M0, the bank after the most the game needs, whose stub (`pakstub.asm`, 581 bytes) decodes them at 28 MHz
+as the game starts and then starts it as `.nexload` would. The file is still written in `.nex` order, and the build's CRC
+is still the bare `.nex`'s, checked against `OUT1`'s: a bank left out goes into it by its term from the patch's optional
+`PAK1` block (a fixed step for 16K, `pk_cols`), or, without `PAK1`, by decoding it as before; with `PAK1` each stream
+written has its CRC-32 checked. `tools/nxc.py pak PATCH GAME -o OUT` adds `PAK1` to a patch; every build is the same, and run again on a patch that has it, it writes the same bytes (all 145 published patches, 2026-11-30).
+
+The packed part (`pak_start`, 1,908 bytes, 3,798 of its page with its tables) is read at ENTER by the cache's part into
+an 8K page `work_begin` takes beyond the build's own when there is one, and runs from it at 0x6000 (`pak_call`), as the
+big part does from the menu's; with no page to spare, a 1MB Next for a game that needs bank 47, SPACE, the fix off, or a
+build that cannot be packed, the bare `.nex` as before. Of the 145 published patches, 139 are packed with nothing
+chosen; R-Type's two need every bank to 111, so M0 has no place above them, BraveStarr passes its file
+handle on, and three (Atom Ant, Into the Eagle's Nest, Silkworm) have only their entry bank to leave out. A packed build is not kept by the cache. Room it took: the overlay 9
+bytes for `pak_call` and 34 for its hooks, with `check_result` and `scr_first` moved into the big part to make room;
+tape parts 1 and 3 find their pages from `page_goal`; the page list one longer. Each bank made now also changes the
+border, as a tape's loading stripes do, so a long build looks like loading. Room after it all: 94 bytes up to the menu,
+71 in the overlay, 34 in tape part 3's slot, 1,403 for the menu's description, 131 in the menu code the cache's part
+is read over.
+
+**Tested** on the Z80 harness (`tests/test_nexclash_pack.py`, and every published patch): each file the command writes
+on ENTER is what `nxc.py` writes, byte for byte, and each packed one, started as `.nexload` starts it
+(`tests/nex_harness.py`), reaches the build's first instruction with every listed bank, the registers, the MMU and the
+speed as the bare `.nex` leaves them. Every published patch with its game to hand, with `PAK1` added and without, with no
+choice, each set alone, each toggle alone, the first trainer and all together: 1,228 runs, 972 packed, all the same but
+Quazatron's `Centred view`, whose `OPR1` rule turns on `Smooth scrolling` too (main's loader does the same). A `PAK1` whose
+stream CRC or term is not the patch's is refused.
+
+**Times,** JNext 1.3.5 on its stock 26.11 card, through the Browser, from ENTER to the game's first instruction:
+
+| | main (26.12.02) | packed, with PAK1 |
+|---|---|---|
+| Hysteria 1.1, ENTER 5 s after the menu | 32.1 s | 12.3 s |
+| Hysteria 1.1, ENTER 1.4 s after the menu | 35.9 s | 13.3 s |
+| Hysteria 1.1 Enhanced | 36.6 s | 23.1 s |
+
+Hysteria's 1,678,592-byte build is 335,104 bytes packed (761,088 with Enhanced, whose 32 banks it colours are written
+whole). On the harness the build's own CPU work after ENTER is 4.4 s with `PAK1`, 16.8 s without, 15.7 s on main.
 
 ## Speed
 

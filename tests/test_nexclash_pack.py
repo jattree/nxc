@@ -1,0 +1,230 @@
+"""The packed .nex (spec, "A packed .nex", "PAK1"): what the .NEXCLASH dot command writes on ENTER, on the Z80 harness,
+is what tools/nxc.py writes with --bare --packed, byte for byte; and that file, started as .nexload starts it
+(tests/nex_harness.py), reaches the build's first instruction in exactly the state the bare .nex does: every bank its
+header lists, the registers, the MMU. With PAK1 and without; with a set, a toggle and a trainer chosen; the bare .nex
+when it cannot be packed; a PAK1 whose values are not the patch's refused. On a game made here, and on Hysteria when
+its game is to hand. Needs the zx0 compressor (NXC_ZX0_DIR)."""
+from __future__ import annotations
+
+import os
+import random
+import struct
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+import nex_harness as N
+import test_nexclash_dot as T
+
+H = T.H
+nxc = T.nxc
+NEX = T.NEX
+REGS = dict(af=0x1234, bc=0x5678, de=0x9ABC, hl=0xDEF0, ix=0x1111, iy=0x2222, alt_af=0x3333, alt_bc=0x4444,
+            alt_de=0x5555, alt_hl=0x6666, i=0x3F)
+HYS = "Hysteria (1987)(Software Projects)"
+HYS_PATCH = T.ROOT / "patches" / HYS / (HYS + ".nxc")
+HYS_GAME = Path(os.environ.get("NXC_HYSTERIA", "/home/jon/nxc-test/Hysteria 1.1 test/%s.z80" % HYS))
+
+
+def made_up(seed=5, pc=0xC000, sp=0xDFFE, extra=range(8, 40)):
+    """(patch, game): a 128K game made here, with banks the patch adds: most runs of a few bytes (small streams), some
+    noise (written whole), some all zeros, some 5,000 bytes of noise (streams that fill regions); a colour set on banks 9
+    and 20 and the game's, a toggle on 12, a trainer on 30."""
+    rng = random.Random(seed)
+    banks = {b: T.random_bank(rng, b) for b in range(8)}
+    game = T.snapshot_paged(banks, 54, 4)
+    out = dict(banks)
+    for b in extra:
+        kind = b % 7
+        if kind == 3:
+            data = bytes(rng.randrange(256) for _ in range(16384))
+        elif kind == 5:
+            data = bytes(16384)
+        elif kind == 6:
+            data = bytes(rng.randrange(256) for _ in range(5000)).ljust(16384, b"\0")
+        else:
+            data = bytes((b * 3 + (i >> 9)) & 255 for i in range(16384))
+        out[b] = data
+    head = bytearray(512)
+    head[0:8] = b"NextV1.2"
+    head[9] = len(out)
+    for b in out:
+        head[18 + b] = 1
+    struct.pack_into("<HH", head, 12, sp, pc)
+    head[139] = 0
+    nex = bytes(head) + b"".join(out[b] for b in nxc.ORDER if b in out)
+    with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as d:
+        tmp = Path(d)
+        (tmp / "game.z80").write_bytes(game)
+        (tmp / "out.nex").write_bytes(nex)
+        painted = bytearray(nex)
+        for b, at in ((9, 100), (20, 9000), (2, 300)):
+            o = 512 + 16384 * [x for x in nxc.ORDER if head[18 + x]].index(b) + at
+            painted[o:o + 40] = bytes(rng.randrange(256) for _ in range(40))
+        (tmp / "red.nex").write_bytes(bytes(painted))
+        toggled = bytearray(nex)
+        o = 512 + 16384 * [x for x in nxc.ORDER if head[18 + x]].index(12) + 77
+        toggled[o:o + 8] = b"TOGGLED!"
+        (tmp / "t.nex").write_bytes(bytes(toggled))
+        patch, _ = nxc.make(str(tmp / "game.z80"), str(tmp / "out.nex"), dict(title="Made Up", file="game.z80", length=len(game)),
+                            dict(build="test", publisher="Tester, 2026"), colours={"Red": str(tmp / "red.nex")},
+                            toggles={"Smooth": (str(tmp / "t.nex"), False)},
+                            trainer_blocks=[nxc.trn1("Lives", [(30, 0x0123, 0xAB)])], rules=[])
+    return patch, game
+
+
+@T.needs_tools
+@unittest.skipUnless(T.ZX0_TOOL.exists(), "the zx0 compressor is missing: set NXC_ZX0_DIR")
+class Packed(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.binary, cls.symbols = H.assemble()
+        cls.patch, cls.game = made_up()
+        cls.pak = nxc.with_pak(cls.patch, cls.game)
+        # Lines: 1 Lives, 2 the fix, 3 Enhanced colours (Red), 4 Smooth
+        assert [l[1] for l in nxc.menu_lines(cls.patch)] == ["Lives", "Colour clash fix", "Enhanced colours", "Smooth"]
+
+    def run_it(self, patch, keys=(), game=None, **options):
+        options.setdefault("total_pages", 224)
+        m = H.Machine(self.binary, self.symbols, {"patch.nxc": patch, "game.z80": game or self.game},
+                      keys=list(keys) + ["enter"], **options)
+        failed, message = m.run('"patch.nxc"')
+        return m, failed, message
+
+    def choices(self, keys):
+        return dict(chosen=[1] if "1" in keys else None, colours="Red" if "3" in keys else None,
+                    toggles=["Smooth"] if "4" in keys else ())
+
+    def check(self, patch, keys=(), packed=True):
+        m, failed, message = self.run_it(patch, keys)
+        self.assertFalse(failed, message)
+        self.assertEqual(m.clean(), [])
+        got = bytes(m.written[NEX])
+        bare = nxc.apply(patch, game=self.game, **self.choices(keys))
+        want = nxc.apply_packed(patch, self.game, **self.choices(keys))
+        self.assertEqual(want is not None, packed)
+        self.assertEqual(got, want or bare)
+        if want is not None:
+            self.assertLess(len(got), len(bare))
+            a, _ = N.start_state(bare, REGS)
+            b, _ = N.start_state(got, REGS, bare_header=bare[:512])
+            self.assertEqual(a, b)
+        return m
+
+    def test_the_stub_is_its_source(self) -> None:
+        with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as d:
+            out = Path(d) / "pakstub.bin"
+            subprocess.run(["sjasmplus", "--nologo", f"--raw={out}", "pakstub.asm"], cwd=T.ROOT / "firmware", check=True, capture_output=True)
+            self.assertEqual(out.read_bytes(), open(nxc.PAK_STUB, "rb").read())
+            self.assertEqual(self.symbols["PAKSTUB_LEN"], len(out.read_bytes()))
+
+    def test_packed_with_pak1_and_without(self) -> None:
+        for name, patch in (("PAK1", self.pak), ("none", self.patch)):
+            for keys in ("", "1", "3", "4", "34", "134"):
+                with self.subTest(patch=name, keys=keys):
+                    self.check(patch, keys)
+
+    def test_pak_again_is_the_same(self) -> None:
+        # `nxc.py pak` is run over every patch at a release, so a patch that has PAK1 must come out unchanged.
+        self.assertNotEqual(self.pak, self.patch)
+        self.assertEqual(nxc.with_pak(self.pak, self.game), self.pak)
+
+    def test_pak1_decodes_nothing_it_leaves_out(self) -> None:
+        with_pak = self.check(self.pak)
+        without = self.check(self.patch)
+        self.assertLess(with_pak.ticks, without.ticks)
+
+    def test_layout_meets_every_case(self) -> None:
+        # The made-up banks give regions holding several streams, streams in M0, banks written whole for their noise,
+        # and banks of zeros left out with no stream.
+        got = nxc.apply_packed(self.pak, self.game)
+        head = got[:512]
+        listed = [b for b in range(112) if head[18 + b]]
+        m0 = head[139]
+        self.assertEqual(m0, max(listed))
+        stub = open(nxc.PAK_STUB, "rb").read()
+        at = 512 + nxc.screen_size(head[10]) + 16384 * listed.index(m0)
+        n = got[at + len(stub)]
+        entries = [struct.unpack_from("<BBH", got, at + len(stub) + 1 + 4 * i) for i in range(n)]
+        pages = {p for _, p, o in entries if o != 0xFFFF}
+        self.assertIn(2 * m0 + 1, pages)                     # M0's second page
+        self.assertTrue(any(p != 2 * m0 + 1 for p in pages))  # and regions
+        self.assertTrue(any(o == 0xFFFF for _, _, o in entries))
+        self.assertTrue(any(b % 7 == 3 and head[18 + b] for b in range(8, 40)))   # noise written whole
+
+    def test_not_packed(self) -> None:
+        # SPACE, a 1MB Next for a build that uses bank 47, no page to spare, a start outside the entry bank: the bare .nex.
+        m, failed, message = self.run_it(self.pak, ["space"])
+        self.assertFalse(failed, message)
+        patch, game = made_up(extra=range(8, 48))             # bank 47 its own: M0 would be 48
+        m, failed, message = self.run_it(patch, game=game, total_pages=96)
+        self.assertFalse(failed, message)
+        self.assertEqual(bytes(m.written[NEX]), nxc.apply(patch, game=game))
+        m, failed, message = self.run_it(self.pak, free_pages=7)       # the menu's, then six: none to spare
+        self.assertFalse(failed, message)
+        self.assertEqual(bytes(m.written[NEX]), nxc.apply(self.pak, game=self.game))
+        patch, game = made_up(pc=0x8000)                                 # its start outside its entry bank
+        m, failed, message = self.run_it(patch, game=game)
+        self.assertEqual(bytes(m.written[NEX]), nxc.apply(patch, game=game))
+
+    def test_shadow_and_jump(self) -> None:
+        for pc, sp in ((0xDE00, 0xDFFE), (0xC000, 0xFFFE), (0xC123, 0x0000)):
+            with self.subTest(pc=hex(pc), sp=hex(sp)):
+                patch, game = made_up(pc=pc, sp=sp)
+                self.game_saved = self.game
+                m, failed, message = self.run_it(patch, game=game)
+                self.assertFalse(failed, message)
+                bare = nxc.apply(patch, game=game)
+                want = nxc.apply_packed(patch, game) or bare
+                self.assertEqual(bytes(m.written[NEX]), want)
+                a, _ = N.start_state(bare, REGS)
+                b, _ = N.start_state(want, REGS, bare_header=bare[:512])
+                self.assertEqual(a, b)
+
+    def test_a_forged_pak1_is_refused(self) -> None:
+        # PAK1 under the patch's own key, so past the keyed check: a stream's CRC wrong, then a bank's term.
+        st, bl = nxc.check_key(self.patch, self.game)[:2]
+        entries = nxc.pak_entries(st, bl)
+        packed = nxc.apply_packed(self.pak, self.game)
+        head = packed[:512]
+        some = next(b for b in sorted(entries) if not head[18 + b])     # one left out
+        for what in ("stream", "term"):
+            with self.subTest(what=what):
+                bad = dict(entries)
+                t, c = bad[some]
+                bad[some] = (t, c ^ 1) if what == "stream" else (t ^ 1, c)
+                out = [[tg, d] for tg, d in bl if tg != nxc.PAK_TAG]
+                out.append([nxc.PAK_TAG, st.block(nxc.PAK_TAG)(nxc.pak_bytes(bad))])
+                forged = nxc.seal(self.patch[:nxc.CHECK_AT], out, st)
+                m, failed, message = self.run_it(forged)
+                self.assertTrue(failed)
+                self.assertIn(message, ("Patch damaged: get it again", "Rebuild failed: patch damaged"))
+                self.assertNotIn(NEX, m.written)
+                self.assertEqual(m.clean(), [])
+
+    @unittest.skipUnless(HYS_GAME.exists(), "Hysteria's game is not to hand (NXC_HYSTERIA)")
+    def test_hysteria(self) -> None:
+        patch = HYS_PATCH.read_bytes()
+        game = HYS_GAME.read_bytes()
+        pak = nxc.with_pak(patch, game)
+        for f in (pak, patch):
+            for keys, colours in (("", None), ("4", "Enhanced"), ("14", "Enhanced")):
+                with self.subTest(pak=f is pak, keys=keys):
+                    m = H.Machine(self.binary, self.symbols, {"patch.nxc": f, "game.z80": game}, keys=list(keys) + ["enter"],
+                                  total_pages=224)
+                    for address in (0x5C8D, 0x5C48):
+                        m.m.unmark_addr(address, m.m.WRITE_MARK)
+                    failed, message = m.run('"patch.nxc"', limit_seconds=900)
+                    self.assertFalse(failed, message)
+                    chosen = [1] if "1" in keys else None
+                    bare = nxc.apply(f, game=game, colours=colours, chosen=chosen)
+                    want = nxc.apply_packed(f, game, colours=colours, chosen=chosen)
+                    self.assertEqual(bytes(m.written[NEX]), want)
+                    a, _ = N.start_state(bare, REGS)
+                    b, _ = N.start_state(want, REGS, bare_header=bare[:512])
+                    self.assertEqual(a, b)
+
+
+if __name__ == "__main__":
+    unittest.main()

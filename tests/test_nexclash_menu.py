@@ -51,7 +51,7 @@ class LoaderMenuNex(T.Base):
 
     def test_enter_is_bare(self):
         m = self.run_menu(PATCH, GAME, ["game_v3.z80"], ("1", "3", "enter"))
-        self.assertEqual(bytes(m.written[NEX]), nxc.apply(PATCH, game=GAME, chosen=["1"], colours="Painted"))
+        self.assertEqual(bytes(m.written[NEX]), nxc.apply_enter(PATCH, GAME, chosen=["1"], colours="Painted"))
 
     def test_tapes_and_toggles(self):
         tape = (V / "tape.tap").read_bytes()

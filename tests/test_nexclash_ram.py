@@ -360,7 +360,7 @@ class Published(T.Base):
                             host[0x5C8D - 0x4000] = host[0x5C48 - 0x4000] = 7
                             m.host_hash[H.HOST_MMU[2]] = bytes(host)
                         self.assertEqual(m.clean(), [])
-                        self.assertEqual(bytes(m.written[NEX]), nxc.apply(f, game=game, ram_top=111, **kw))
+                        self.assertEqual(bytes(m.written[NEX]), nxc.apply_enter(f, game, ram_top=111, **kw))
                         runs += 1
         print(f"\nPublished patches with a SET3: {runs} combinations byte for byte, {len(games)} patches", flush=True)
 
