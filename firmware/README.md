@@ -551,9 +551,10 @@ with its own CRC tables, as the I/O page's are not made until ENTER), with the b
 it found goes into the menu's page: that it read it through, the `.KEY`'s own CRC, and the `.nex`'s CRC. At ENTER a
 cached `.nex` is used only if its `.KEY` is whole (its own CRC-32), of this key, and the file of its length, and then:
 read through during the menu with this `.KEY`, its CRC the `.KEY`'s, or for a packed one not known yet, which the
-menu's CRC then becomes, the `.KEY` written again (so a packed build is checked from its second start on); otherwise a
-bare one is read through now (8K at a time into the second work page), and a packed one whose CRC is still not known is
-built again, as it is not trusted. With the file not read at ENTER, the bytes at the trainers' POKEs are read one by
+menu's CRC then becomes, the `.KEY` written again (so a packed build is checked from its second start on); otherwise it
+is read through now (8K at a time into the second work page, `c_verify`): a bare one checked, a packed one whose CRC is
+still not known given the CRC found, the `.KEY` written again, as reading it costs less than building it again (R-Type's
+958K). With the file not read at ENTER, the bytes at the trainers' POKEs are read one by
 one (`c_cnotes`). A packed one's own header is read first, for where the POKEs go (and the build's put back should the
 entry not stand). Anything else, a `.nex` cut short,
 a byte changed, a `.KEY` or `INDEX.DAT` damaged or gone, and the entry is dropped and the game built again. SPACE's

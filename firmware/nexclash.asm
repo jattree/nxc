@@ -7204,28 +7204,81 @@ next_file:
         ld      (pos+2),hl
         jp      tape_walk.start
 
-; Each copy not yet placed that names this block: within it, and then its place in the file.
+; Each copy not yet placed that names this block: within it, and then its place in the file. Most
+; do not: only their first two bytes and the placed bit are looked at where they lie (since
+; 26.12.04: a tape of 68 blocks and 404 copies took 3.3 s), each one that does, or that crosses the
+; end of the table's page, read as before. tape_parse saw every copy is in the table.
 resolve:
+        ld      hl,(unresolved)             ; all placed
+        ld      a,h
+        or      l
+        ret     z
         ld      hl,(tap_count)
         ld      (t_count),hl
         ld      hl,COPIES_AT
         ld      (t_off),hl
-.r:     ld      hl,(t_count)
-        ld      a,h
-        or      l
+.again: call    t_seek                      ; HL at copy t_off, its page mapped
+.r:     ld      bc,(t_count)
+        ld      a,b
+        or      c
         ret     z
+        dec     bc
+        ld      (t_count),bc
+        ld      a,h                         ; it crosses the page's end: read as before
+        cp      $bf
+        jr      nz,.quick
+        ld      a,l
+        cp      $100 - COPY_SIZE + 1
+        jr      nc,.full
+.quick: ld      de,(blk_index)
+        ld      a,(hl)
+        cp      e
+        jr      nz,.next
+        inc     hl
+        ld      a,(hl)
         dec     hl
-        ld      (t_count),hl
+        cp      d
+        jr      nz,.next
+        push    hl
+        ld      bc,6
+        add     hl,bc
+        bit     7,(hl)                      ; placed already
+        pop     hl
+        jr      z,.full
+.next:  ld      bc,COPY_SIZE
+        add     hl,bc
+        bit     6,h
+        jr      z,.r
+        ld      a,h                         ; into the next page
+        sub     $20
+        ld      h,a
+        push    hl
+        ld      a,(t_page)
+        inc     a
+        ld      (t_page),a
+        call    t_map
+        pop     hl
+        jr      .r
+.full:  ld      a,h                         ; t_off from where it is
+        sub     $a0
+        ld      h,a
+        ld      a,(t_page)
+        rrca
+        rrca
+        rrca
+        add     a,h
+        ld      h,a
+        ld      (t_off),hl
         ld      b,COPY_SIZE
         call    entry_get2
         ld      a,(ebuf+6)                  ; placed already
         rla
-        jr      c,.r
+        jr      c,.again
         ld      hl,(ebuf)
         ld      de,(blk_index)
         or      a
         sbc     hl,de
-        jr      nz,.r
+        jr      nz,.again
         ld      hl,(ebuf+2)                 ; its offset and length within the block
         ld      (work32),hl
         ld      a,(ebuf+4)
@@ -7284,7 +7337,7 @@ resolve:
         ld      hl,(unresolved)
         dec     hl
         ld      (unresolved),hl
-        jp      .r
+        jp      .again
 
 ; As the first part's entry_get.
 entry_get2:
@@ -11061,10 +11114,8 @@ c_look: call    c_setup
         call    c_cnotes
         jr      c,.drop_close
         jr      .poke
-.check: ld      hl,c_fc                     ; not: a packed build's CRC is not known yet, so it is
-        call    is_zero32                   ; built again; a bare one's is checked now
-        jr      z,.drop_close
-        call    c_verify
+.check: call    c_verify                    ; not: checked now, or a packed build's CRC, not known
+        jr      c,.drop_close               ; yet, worked out now
         jr      c,.drop_close
 .poke:  call    c_poke
         jr      c,.drop_close
@@ -11627,10 +11678,23 @@ c_verify:
         ld      hl,c_pos
         inc     (hl)
         jp      .chunk
-.end:   ld      hl,crc                      ; the .KEY's CRC is the running one, inverted
+.end:   ld      hl,c_fc                     ; not known (a packed build's): it is the running one,
+        call    is_zero32                   ; inverted, from now on
+        ld      hl,crc
         ld      de,c_fc
         ld      b,4
-.c:     ld      a,(de)
+        jr      nz,.c
+.w:     ld      a,(hl)
+        cpl
+        ld      (de),a
+        inc     hl
+        inc     de
+        djnz    .w
+        ld      a,1
+        ld      (c_bless),a
+        or      a
+        ret
+.c:     ld      a,(de)                      ; the .KEY's CRC is the running one, inverted
         cpl
         cp      (hl)
         jp      nz,c_bad
@@ -12944,7 +13008,18 @@ pk_sets:
 .c:     ld      (hl),0
         inc     hl
         djnz    .c
-        call    walk_begin
+        ld      hl,pk_cks+4                 ; no chunk kept (no set chosen but the SET3, or no room
+        ld      b,112                       ; for a chunk): no walk over the patch for PKS1
+        ld      de,13
+.any:   ld      a,(hl)                      ; (its stream's length)
+        inc     hl
+        or      (hl)
+        dec     hl
+        jr      nz,.walk
+        add     hl,de
+        djnz    .any
+        ret
+.walk:  call    walk_begin
 .w:     call    walk_next
         jp      z,.end
         ld      de,pks_tag
