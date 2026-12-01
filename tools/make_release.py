@@ -5,7 +5,7 @@ one release to the next is inside INSTALL.NEX itself, after its banks (firmware/
 and its hand-off that it installs, the nxc folder's README, and the Fogjaw ident it plays. Python 3 and its standard
 library only.
 
-    python3 tools/make_release.py OUT_DIR [--name nxc-install] [--no-zip] [--date YYYY-MM-DD] [--no-history]
+    python3 tools/make_release.py OUT_DIR [--name nxc-install] [--no-zip] [--date YYYY-MM-DD] [--no-history] [--no-show]
 
 It writes OUT_DIR/nxc-install/ and OUT_DIR/nxc-install.zip. The published patches are those patches/manifest.tsv lists,
 each checked against the MD5 there. No game file is ever included: only the files named here go in, and the finished
@@ -18,6 +18,10 @@ The lists, which INSTALL.NEX and setup_card.py read (CRLF lines, ASCII):
   file's CRC-32 in eight lower-case hex digits, its length in decimal, and its path from the card's top, such as
   nxc/Cobra (1986)(Ocean)/Cobra (1986)(Ocean).nxc. DATE is the date of the repository's last commit (or --date) and
   HASH the first seven hex digits of the SHA-1 of the file lines, so the same files give the same id.
+The launcher's gameplay clips go in every release, in nxc/_games/ beside GAMES.TXT: SHOW.IDX and its chunks
+SHOW00.PAK to SHOW26.PAK, packed by tools/show_pack.py from the clip files in show/ for the games this release lists
+(spec/SHOW-FORMAT.md). They hold rendered pixels only. --no-show leaves them out.
+
 - KNOWN.TXT: "NXC known", then a line, in the same form, for each file an earlier release published that this one
   does not have in that form: every .nxc that patches/manifest.tsv listed at any commit, its .nfo, and the nxc
   folder's README.txt, from the repository's history. A card set up before INSTALL.NEX kept a record has its own
@@ -145,9 +149,10 @@ def manifest_rows(text):
     return [line.rstrip('\r\n').split('\t') for line in text.splitlines()[1:] if line.strip()]
 
 
-def expected(patch_list):
-    """Every file the release holds, by its path in it."""
+def expected(patch_list, show=()):
+    """Every file the release holds, by its path in it. show: the clip files' names, in nxc/_games/."""
     files = {'INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN, 'nxc/%s/%s' % GAMES}
+    files |= {'nxc/%s/%s' % (GAMES[0], n) for n in show}
     for folder, name in patch_list:
         for ext in PATCH_TYPES:
             files.add('nxc/%s/%s' % (folder, name[:-4] + ext))
@@ -365,8 +370,10 @@ def history(root=ROOT):
     return {(path, sums[blob][0], sums[blob][1]) for path, blob in want}
 
 
-def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print, date=None, with_history=True):
-    """Builds out_dir/name/ (and out_dir/name.zip). Returns the folder's path."""
+def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print, date=None, with_history=True,
+          show=True, show_dir=None):
+    """Builds out_dir/name/ (and out_dir/name.zip), with the clips in show_dir (default root/show) unless show is
+    false. Returns the folder's path."""
     patches = patches or os.path.join(root, 'patches')
     nex = os.path.join(root, INSTALL_NEX)
     if not os.path.isfile(nex):
@@ -388,15 +395,18 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
             f = fname[:-4] + ext
             shutil.copyfile(os.path.join(patches, folder, f), os.path.join(release, 'nxc', folder, f))
     os.makedirs(os.path.join(release, 'nxc', GAMES[0]))
+    index = games_index(os.path.join(release, 'nxc'), patch_list)
     with open(os.path.join(release, 'nxc', *GAMES), 'wb') as g:
-        g.write(games_index(os.path.join(release, 'nxc'), patch_list))
+        g.write(index)
+    clips = show_files(index, show_dir or os.path.join(root, 'show'), os.path.join(release, 'nxc', GAMES[0]),
+                       say) if show else []
     rid = write_lists(release, date, history(root) if with_history else (), root)
     found = set()
     for top, _, files in os.walk(release):
         for f in files:
             found.add(os.path.relpath(os.path.join(top, f), release).replace(os.sep, '/'))
-    if found != expected(patch_list):
-        raise Refused('the release holds something it should not: %s' % sorted(found ^ expected(patch_list)))
+    if found != expected(patch_list, clips):
+        raise Refused('the release holds something it should not: %s' % sorted(found ^ expected(patch_list, clips)))
     if make_zip:
         archive = os.path.join(out_dir, name + '.zip')
         with zipfile.ZipFile(archive + '.part', 'w', zipfile.ZIP_DEFLATED) as z:
@@ -409,6 +419,18 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
     return release
 
 
+def show_files(index, show_dir, games_dir, say=print):
+    """The launcher's clips for this release's GAMES.TXT (index), written into games_dir: their names, [] with none."""
+    if not os.path.isdir(show_dir):
+        return []
+    sys.path.insert(0, HERE)
+    import show_pack
+    try:
+        return show_pack.release_pack(index, show_dir, games_dir, say)
+    except show_pack.Wrong as e:
+        raise Refused('show: %s' % e) from None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='make_release.py', description='Build the folder and zip a player copies to '
                                  'a Next\'s SD card.')
@@ -417,10 +439,11 @@ def main(argv=None):
     ap.add_argument('--no-zip', action='store_true', help='write the folder only')
     ap.add_argument('--date', help='the date in the release\'s id (default: the last commit\'s)')
     ap.add_argument('--no-history', action='store_true', help='leave KNOWN.TXT empty (no earlier releases)')
+    ap.add_argument('--no-show', action='store_true', help="leave the launcher's gameplay clips out")
     a = ap.parse_args(argv)
     try:
         os.makedirs(a.out, exist_ok=True)
-        build(a.out, a.name, make_zip=not a.no_zip, date=a.date, with_history=not a.no_history)
+        build(a.out, a.name, make_zip=not a.no_zip, date=a.date, with_history=not a.no_history, show=not a.no_show)
     except (Refused, OSError) as e:
         print('Refused: %s' % e, file=sys.stderr)
         return 1
