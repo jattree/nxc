@@ -44,10 +44,19 @@ import make_release  # noqa: E402
 NXC_LINE = (b'NXC:clear 65367:load "\x7fsnapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "\x7fnxchand.bas":'
             b'.nexclash "|":cd "c:/tmp":goto 0')
 BACKUP_SUFFIX = '.bak-pre-nxc'
-COPIED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'))
-LOADER = ('dot/NEXCLASH', 'nextzxos/NXCHAND.BAS')
+COPIED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'))
+LOADER = ('dot/NEXCLASH', 'nextzxos/NXCHAND.BAS', 'dot/NXC')     # the loader, its hand-off and the launcher
 README = 'nxc/README.txt'
 RECORD = 'INSTALLED.TXT'                    # in c:/nxc
+NEWS = 'NEWS.TXT'                           # in c:/nxc: the games the last job added or changed, for the launcher
+LAUNCH = 'LAUNCH.DAT'                       # in c:/nxc: the launcher's cache of what each game folder holds
+# The NextZXOS main menu's item for the launcher, after Browser in menu 0 of c:/nextzxos/enMenus.cfg: .nxc sets %g to 1
+# when a game is chosen, writing c:/tmp/nxcgame.bas (its folder in d$, its name in p$), and the rest is browser.cfg's
+# NXC line with them.
+MENU_ITEM = (b'NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:'
+             b'merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nexclash p$:cd "c:/tmp":goto 0')
+MENU_ITEMS_MAX = 10                         # NextZXOS takes 1 to 10 items in a menu
+MENU_MAX = 8192                             # INSTALL.NEX reads enMenus.cfg into one 8K page: a bigger one is left alone
 ROOM = 128 * 1024                           # free space every job wants beyond what it writes
 
 
@@ -97,6 +106,108 @@ def with_nxc_line(cfg):
             return b''.join(lines[:i] + [new] + lines[i:])
     raise Refused('browser.cfg has no Z80,SNA line to put the NXC line before: add it by hand (README.md, '
                   '"One-time card setup")')
+
+
+# ---- enMenus.cfg: the main menu's item
+
+def is_menu_line(line):
+    """Does this enMenus.cfg line start a menu: "=N", spaces, tabs, VT and FF stripped?"""
+    return line.strip()[:1] == b'=' and line.strip()[1:].isdigit()
+
+
+def menu_section(lines, number=0):
+    """(first, end) of menu number's lines, from its "=N" line to the next menu's, or None."""
+    starts = [i for i, l in enumerate(lines) if is_menu_line(l)]
+    for k, i in enumerate(starts):
+        if int(lines[i].strip()[1:]) == number:
+            return i, starts[k + 1] if k + 1 < len(starts) else len(lines)
+    return None
+
+
+def action_is(line, word):
+    """Is an enMenus.cfg option's action (what follows its first ':', without spaces, in lower case) the word, alone
+    or followed by ':'?"""
+    action = line.partition(b':')[2].rstrip(b'\r\n').replace(b' ', b'').lower()
+    return action == word or action.startswith(word + b':')
+
+
+def is_menu_item(line):
+    """Is this an enMenus.cfg line of NXC's: an option whose action runs .nxc."""
+    return action_is(line, b'b.nxc')
+
+
+def stock_menu(example):
+    """Menu 0 of the card's enMenus-example.cfg, its lines as they are, or None."""
+    if example is None or len(example) > MENU_MAX:
+        return None
+    lines = example.splitlines(keepends=True)
+    at = menu_section(lines)
+    return b''.join(lines[at[0]:at[1]]) if at else None
+
+
+def with_menu_item(cfg, example):
+    """enMenus.cfg's bytes with NXC's item in menu 0, and what was done: (bytes, 'added' | 'already in' | 'replaced'
+    | 'full' | 'no menu' | 'too big'). The item goes after the Browser (or first, if there is none), with the line
+    ending of menu 0's "=0" line; any other NXC item there is dropped. A file without menu 0 gets the card's stock
+    menu 0, from enMenus-example.cfg, before its first menu (or at its end); no file, a new one of just that. A menu
+    0 with 10 items is left as it is ('full'); one with no title, or none to start from, too ('no menu'). Over 8K:
+    left alone."""
+    if cfg is not None and len(cfg) > MENU_MAX:
+        return cfg, 'too big'
+    lines = cfg.splitlines(keepends=True) if cfg is not None else []
+    at = menu_section(lines)
+    if at is None:
+        stock = stock_menu(example)
+        if stock is None:
+            return cfg, 'no menu'
+        first = next((i for i, l in enumerate(lines) if is_menu_line(l)), len(lines))
+        if first == len(lines) and lines and lines[-1].rstrip(b'\r\n') == lines[-1]:
+            return cfg, 'no menu'               # (a last line with no ending: nothing safe to add after)
+        lines = lines[:first] + stock.splitlines(keepends=True) + lines[first:]
+        at = menu_section(lines)
+    first, end = at
+    if end - first < 2:
+        return cfg, 'no menu'                   # (no title)
+    item = MENU_ITEM + lines[first][len(lines[first].rstrip(b'\r\n')):]
+    ours = [i for i in range(first + 2, end) if is_menu_item(lines[i])]
+    if ours:
+        if len(ours) == 1 and lines[ours[0]] == item:
+            return cfg, 'already in'
+        out = [l for i, l in enumerate(lines) if i not in ours[1:]]
+        out[ours[0]] = item
+        return b''.join(out), 'replaced'
+    items = [i for i in range(first + 2, end) if lines[i].strip()]
+    if len(items) >= MENU_ITEMS_MAX:
+        return cfg, 'full'
+    ended = lambda i: lines[i].rstrip(b'\r\n') != lines[i]
+    browser = next((i for i in items if action_is(lines[i], b'i10')), None)
+    if browser is not None:
+        at_line = browser + 1 if ended(browser) else browser      # (a last line with no ending: the item before it)
+    elif ended(first + 1):
+        at_line = first + 2
+    else:
+        return cfg, 'no menu'                   # (a title alone, with no line ending)
+    return b''.join(lines[:at_line] + [item] + lines[at_line:]), 'added'
+
+
+def without_menu_item(cfg, backup, example):
+    """enMenus.cfg's bytes with NXC's items taken out of menu 0, or None if the file is then to go. All of menu 0
+    goes if NXC made it: without them it is the stock one, and the rest of the file is what was there before INSTALL
+    (the backup, or nothing). The file goes if that leaves nothing and there was none before."""
+    if len(cfg) > MENU_MAX:
+        return cfg
+    lines = cfg.splitlines(keepends=True)
+    at = menu_section(lines)
+    if at is not None:
+        first, end = at
+        menu = [l for i, l in enumerate(lines[first:end], first) if not (i >= first + 2 and is_menu_item(l))]
+        rest = lines[:first] + lines[end:]
+        if b''.join(menu) == stock_menu(example) and b''.join(rest) == (backup or b''):
+            lines = rest
+        else:
+            lines = lines[:first] + menu + lines[end:]
+    out = b''.join(lines)
+    return None if not out and backup is None else out
 
 
 def without_nxc_lines(cfg):
@@ -223,7 +334,7 @@ def scan(root, release, record):
             for n in inside:
                 if os.path.isfile(os.path.join(host, n)):
                     files.append(CardFile(name, n, os.path.join(host, n), os.path.getsize(os.path.join(host, n))))
-        elif name.lower() != RECORD.lower():
+        elif name.lower() not in (RECORD.lower(), NEWS.lower(), LAUNCH.lower()):
             files.append(CardFile(None, name, host, os.path.getsize(host)))
     for f in files:
         rec = (record or {}).get(f.path.lower())
@@ -295,6 +406,51 @@ class Job:
             had = any(b'NXC' in extensions(x) for x in cfg.splitlines())
             self.do('%s the NXC line in %s' % ('replace' if had else 'add', cfg_path), lambda: write_atomic(cfg_path, new))
 
+    def put_menu_item(self):
+        """NXC's item in the NextZXOS main menu, c:/nextzxos/enMenus.cfg (with_menu_item); the file kept as
+        enMenus.cfg.bak-pre-nxc the first time, when there was one."""
+        path = find(self.root, 'nextzxos', 'enMenus.cfg')
+        example = find(self.root, 'nextzxos', 'enMenus-example.cfg')
+        cfg = read(path) if path is not None and os.path.isfile(path) else None
+        new, how = with_menu_item(cfg, read(example) if example is not None and os.path.isfile(example) else None)
+        self.menu = how
+        if how in ('full', 'no menu', 'already in', 'too big'):
+            self.say('the main menu: %s' % how)
+            return
+        target = path or place(self.root, 'nextzxos', 'enMenus.cfg')
+        if cfg is not None and find(self.root, 'nextzxos', os.path.basename(target) + BACKUP_SUFFIX) is None:
+            self.do('keep a copy of %s as %s' % (target, target + BACKUP_SUFFIX),
+                    lambda: shutil.copyfile(target, target + BACKUP_SUFFIX))
+        self.do('%s the NXC Games item in %s' % (how, target), lambda: write_atomic(target, new))
+
+    def take_menu_item(self):
+        """NXC's item out of the main menu again (without_menu_item), and the backup deleted if it is then the same."""
+        path = find(self.root, 'nextzxos', 'enMenus.cfg')
+        if path is None or not os.path.isfile(path):
+            return
+        backup = find(self.root, 'nextzxos', os.path.basename(path) + BACKUP_SUFFIX)
+        example = find(self.root, 'nextzxos', 'enMenus-example.cfg')
+        cfg = read(path)
+        if len(cfg) > MENU_MAX:
+            return
+        new = without_menu_item(cfg, read(backup) if backup is not None else None,
+                                read(example) if example is not None and os.path.isfile(example) else None)
+        if new is None:
+            self.do('delete %s, which NXC made' % path, lambda: os.remove(path))
+        elif new != cfg:
+            self.do('take the NXC Games item out of %s' % path, lambda: write_atomic(path, new))
+        if backup is not None and new is not None and read(backup) == new:
+            self.do('delete %s, the same as %s now' % (backup, path), lambda: os.remove(backup))
+
+    def write_news(self, marks):
+        """c:/nxc/NEWS.TXT, the launcher's NEW and UPDATED marks for what UPDATE brought: a line "N FOLDER" or
+        "U FOLDER" for each game (marks: [(letter, folder)] in the release's order). An UPDATE that brings no game
+        leaves the marks of the last one that did."""
+        path = place(self.root, 'nxc', NEWS)
+        data = b''.join(b'%s %s\r\n' % (k.encode(), f.encode('ascii', 'replace')) for k, f in marks)
+        if data and not (os.path.isfile(path) and read(path) == data):
+            self.do('write %s (%d games new or updated)' % (path, len(marks)), lambda: write_atomic(path, data))
+
     def write_record(self, entries):
         new = record_bytes(self.release.id, entries)
         path = place(self.root, 'nxc', RECORD)
@@ -335,6 +491,7 @@ def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
                lambda: write_file(readme, rel.read(readme_entry[0])))
         copied_readme = True
     job.put_line(cfg_path, cfg, new)
+    job.put_menu_item()
     if patches and rel.patches():
         copy_patches(job, record)
     entries = []
@@ -380,6 +537,11 @@ def copy_patches(job, record):
         job.copy(entry, dst)
 
 
+def is_game(folder):
+    """A folder of c:/nxc is a game's unless its name starts with '_' (the launcher's games index, _games)."""
+    return not folder.startswith('_')
+
+
 def update(root, source=None, dry_run=False, say=print):
     """Brings the card at root up to the release (INSTALL.NEX's UPDATE). Returns the summary, a dict."""
     with built_release(source) as folder:
@@ -416,6 +578,7 @@ def update(root, source=None, dry_run=False, say=print):
         job.make_folders()
         job.copy_loader()
         job.put_line(cfg_path, cfg, new)
+        job.put_menu_item()
         left = {}                                     # entries left in each folder something was deleted from
         for f in deletes:
             job.do('delete %s' % f.host, lambda h=f.host: os.remove(h))
@@ -432,16 +595,23 @@ def update(root, source=None, dry_run=False, say=print):
         written = {e[0].lower() for e, _, _ in writes}
         job.write_record([e for e in rel.entries if e[0] in LOADER or e[0].lower() in written
                           or e[0].lower() in keep])
-        summary = games(files, deletes, [e[0] for e, _, _ in writes])
+        kinds = {}
+        summary = games(files, deletes, [e[0] for e, _, _ in writes], kinds)
         summary['left alone'] = sum(1 for f in files if not f.ours)
+        order = []
+        for p, _, _ in rel.entries:
+            if p.count('/') == 2 and p.split('/')[1] not in order:
+                order.append(p.split('/')[1])
+        job.write_news([('N' if kinds[f.lower()] == 'new' else 'U', f) for f in order
+                        if kinds.get(f.lower()) in ('new', 'updated')])
         say('%(new)d new games, %(updated)d updated, %(removed)d removed; %(left alone)d files left alone '
             '(not nxc\'s)' % summary)
         return summary
 
 
-def games(files, deletes, written):
+def games(files, deletes, written, kinds=None):
     """New, updated and removed games: folders in c:/nxc with nxc's files after and not before, with changes, and
-    with none after."""
+    with none after. kinds, if given, gets each folder's (in lower case) as 'new', 'updated' or 'removed'."""
     before, changed = {}, set()
     for f in files:
         if f.folder is not None and f.ours:
@@ -459,11 +629,14 @@ def games(files, deletes, written):
                 after[folder] = after.get(folder, 0) + 1
             changed.add(folder)
     out = {'new': 0, 'updated': 0, 'removed': 0}
-    for folder in set(before) | set(after):
+    for folder in filter(is_game, set(before) | set(after)):
         b, a = before.get(folder, 0), after.get(folder, 0)
-        if b == 0 and a > 0: out['new'] += 1
-        elif b > 0 and a == 0: out['removed'] += 1
-        elif b > 0 and folder in changed: out['updated'] += 1
+        kind = 'new' if b == 0 and a > 0 else 'removed' if b > 0 and a == 0 else \
+            'updated' if b > 0 and folder in changed else None
+        if kind:
+            out[kind] += 1
+            if kinds is not None:
+                kinds[folder] = kind
     return out
 
 
@@ -479,6 +652,7 @@ def remove(root, source=None, delete_patches=False, dry_run=False, say=print):
         files, entries = scan(root, job.release, record) if delete_patches else ([], {})
         if new != cfg:
             job.do('take the NXC line out of %s' % cfg_path, lambda: write_atomic(cfg_path, new))
+        job.take_menu_item()
         for folder, name in COPIED:
             path = find(root, folder, name)
             if path is not None and os.path.isfile(path):
@@ -498,7 +672,7 @@ def remove(root, source=None, delete_patches=False, dry_run=False, say=print):
                 if f.folder is not None:
                     left[f.folder] -= 1
             touched = {f.folder for f in deletes if f.folder is not None}
-            summary['games'] = len(touched)
+            summary['games'] = len([k for k in touched if is_game(k)])
             for k in sorted(touched):
                 if left[k] == 0:
                     host = find(root, 'nxc', k)
@@ -506,6 +680,10 @@ def remove(root, source=None, delete_patches=False, dry_run=False, say=print):
             rec = find(root, 'nxc', RECORD)
             if rec is not None:
                 job.do('delete the record %s' % rec, lambda: os.remove(rec))
+            for own in (NEWS, LAUNCH):
+                path = find(root, 'nxc', own)
+                if path is not None:
+                    job.do('delete %s' % path, lambda p=path: os.remove(p))
             top = find(root, 'nxc')
             if top is not None and os.path.isdir(top):
                 rest = [n for n in os.listdir(top)] if not dry_run else None

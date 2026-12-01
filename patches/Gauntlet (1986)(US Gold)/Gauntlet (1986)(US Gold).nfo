@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gauntlet
   Publisher   U.S. Gold, 1986
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -29,7 +29,11 @@
 
   Pace        original
 
-  Changes     1.1: Starts with the Next's DivMMC automap switched off:
+  Changes     1.6: with the painted graphics off the game still plays with no
+              tape: the start holds our own hand-over and level loader, which
+              take the main game and every level from memory and skip the
+              "start the tape" and "rewind" prompts, as the painted build does
+              1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.3: eight cheats from the archive's POKEs, off by default; the

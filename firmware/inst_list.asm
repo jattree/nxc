@@ -829,7 +829,7 @@ load_release:
         call    load_list
         ret     c
         ld      a,(r_loaders)
-        cp      2
+        cp      3
         ret     z
         ld      a,LIST_BAD
         scf
@@ -841,6 +841,10 @@ add_release:
         ld      a,RF_LOADER
         jr      z,.flag
         ld      de,k_loader2
+        call    path_is
+        ld      a,RF_LOADER
+        jr      z,.flag
+        ld      de,k_loader3
         call    path_is
         ld      a,RF_LOADER
         jr      z,.flag
@@ -976,6 +980,9 @@ add_record:
         call    path_is
         jr      z,.loader
         ld      de,k_loader2
+        call    path_is
+        jr      z,.loader
+        ld      de,k_loader3
         call    path_is
         jr      nz,.other
 .loader:
@@ -1119,6 +1126,12 @@ scan_top:
         jr      z,.entry
         ld      ix,DIR1+1
         ld      hl,k_record_name
+        call    same_text
+        jp      z,.entry
+        ld      hl,k_news_name              ; (NEWS.TXT and LAUNCH.DAT too: nxc's own, as the record is)
+        call    same_text
+        jp      z,.entry
+        ld      hl,k_launch_name
         call    same_text
         jp      z,.entry
         ld      hl,$ffff                    ; in c:/nxc itself

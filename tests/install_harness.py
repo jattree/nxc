@@ -149,7 +149,7 @@ class Card:
 
 class InstallMachine:
     KEYS = {"enter": (0xBF, 0), "space": (0x7F, 0), "y": (0xDF, 4), "n": (0x7F, 3),
-            "1": (0xF7, 0), "2": (0xF7, 1), "3": (0xF7, 2), "4": (0xF7, 3)}
+            "1": (0xF7, 0), "2": (0xF7, 1), "3": (0xF7, 2), "4": (0xF7, 3), "i": (0xDF, 2)}
     FRAME = 560_000                     # T-states a frame at 28 MHz, 50 Hz
     PAGES_TOP = 95                      # a 1MB Next's last page
 

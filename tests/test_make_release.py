@@ -80,10 +80,26 @@ class Release(unittest.TestCase):
                          ["INSTALL.NEX", "KNOWN.TXT", "README-INSTALL.txt", "RELEASE.TXT"])
         self.assertEqual(sorted(p.name for p in release.iterdir() if p.is_dir()), ["nxc"])
         self.assertFalse([k for k in got if k.startswith("nxc/") and k.count("/") != 2])    # only patch folders
-        self.assertEqual(len(got), 4 + 2 * len(rows))
+        self.assertEqual(len(got), 4 + 1 + 2 * len(rows))                           # and the games index
         self.assertEqual(sorted(p.name for p in (ROOT / "patches").glob("*/*.nxc")),
                          sorted(Path(k).name for k in got if k.endswith(".nxc")))
         self.assertFalse([k for k in got if k.lower().endswith(GAME_TYPES) and k != "INSTALL.NEX"])
+
+    def test_the_games_index(self):
+        """nxc/_games/GAMES.TXT: a line for each patch, by title, with what the launcher shows and the files it needs."""
+        release = self.build(make_zip=False)
+        lines = (release / "nxc" / "_games" / "GAMES.TXT").read_bytes().split(b"\r\n")
+        self.assertEqual(lines[0], b"NXC games 1")
+        rows = [x.decode("ascii").split("\t") for x in lines[1:-1]]
+        self.assertEqual(len(rows), len(manifest_rows(ROOT / "patches")))
+        self.assertEqual([r[0].lower() for r in rows], sorted(r[0].lower() for r in rows))
+        stock = next(r for r in rows if r[0] == "3D Stock Car Championship")
+        self.assertEqual(stock[1:], ["3D Stock Car Championship (1988)(Firebird Software)",
+                                     "3D Stock Car Championship (1988)(Firebird Software).nxc", "Ace Software, 1988",
+                                     stock[4], "nex", "EB", "3",
+                                     "3D Stock Car Championship (1988)(Firebird Software).z80*41412"])
+        for r in rows:
+            self.assertTrue((release / "nxc" / r[1] / r[2]).is_file(), r[2])
 
     def test_the_release_list(self):
         release = self.build(make_zip=False, date="2026-11-29")
@@ -95,14 +111,14 @@ class Release(unittest.TestCase):
         paths = []
         for line in body:
             crc, size, path = line.decode().split(" ", 2)
-            data = make_release.release_file(str(release), path)     # (the first three: those INSTALL.NEX carries)
+            data = make_release.release_file(str(release), path)     # (the first four: those INSTALL.NEX carries)
             self.assertEqual((int(crc, 16), int(size)), (zlib.crc32(data), len(data)), path)
             self.assertRegex(crc, r"^[0-9a-f]{8}$")
             paths.append(path)
-        self.assertEqual(paths[:3], ["dot/NEXCLASH", "nextzxos/NXCHAND.BAS", "nxc/README.txt"])
-        patches = [tuple(p.split("/")[1:]) for p in paths[3:]]
+        self.assertEqual(paths[:4], ["dot/NEXCLASH", "nextzxos/NXCHAND.BAS", "dot/NXC", "nxc/README.txt"])
+        patches = [tuple(p.split("/")[1:]) for p in paths[4:]]
         self.assertEqual(patches, sorted(patches, key=lambda f: (f[0].lower(), f[1].lower())))
-        self.assertEqual(sorted(paths[3:]), sorted(k for k in files(release) if k.startswith("nxc/")))
+        self.assertEqual(sorted(paths[4:]), sorted(k for k in files(release) if k.startswith("nxc/")))
         again = self.out / "again"
         again.mkdir()
         other = Path(make_release.build(str(again), say=lambda s: None, make_zip=False, date="2026-11-29"))
@@ -183,7 +199,7 @@ class Release(unittest.TestCase):
         self.assertEqual(sorted(k for k in files(release) if k.startswith("nxc/")),
                          ["nxc/Game One (1984)(X)/Game One.nfo", "nxc/Game One (1984)(X)/Game One.nxc",
                           "nxc/Game Two (1985)(Y)[128K]/Game Two [a2].nfo",
-                          "nxc/Game Two (1985)(Y)[128K]/Game Two [a2].nxc"])
+                          "nxc/Game Two (1985)(Y)[128K]/Game Two [a2].nxc", "nxc/_games/GAMES.TXT"])
 
     def test_refuses_a_patch_that_is_not_the_published_one(self):
         patches = self.fake_patches()

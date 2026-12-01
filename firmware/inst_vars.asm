@@ -1,11 +1,7 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Copyright (C) 2026 NextTang contributors
 ;
-; INSTALL.NEX's variables and buffers, in bank 2 below the stack, and the IM2 vectors. Part of install.asm.
-
-im2_table:                                  ; (VARS is page aligned) the Next's vectors 0 to 15
-        dw      nop_isr, nop_isr, nop_isr, ctc_isr, nop_isr, nop_isr, nop_isr, nop_isr
-        dw      nop_isr, nop_isr, nop_isr, frame_isr, nop_isr, nop_isr, nop_isr, nop_isr
+; INSTALL.NEX's variables and buffers, in bank 2 after its code. Part of install.asm.
 
 frames:         dw      0                   ; frame interrupts since the start
 frame_flag:     db      0
@@ -44,6 +40,45 @@ cfg_plan:       db      0
 cfg_snap:       dw      0
 cfg_out:        dw      0
 cfg_dry:        db      0
+rf_name:        dw      0                   ; replace_file: the file, its new and old names, the routine writing it
+rf_new:         dw      0
+rf_old:         dw      0
+rf_emit:        dw      0
+rf_len:         dw      0
+rf_attr:        db      0
+rf_have:        db      0
+mn_have:        db      0                   ; enMenus.cfg (inst_menus.asm)
+mn_plan:        db      0
+mn_bak:         db      0
+mn_attr:        db      0
+mn_page:        db      0
+mn_src:         db      0
+mn_size:        dw      0
+ex_size:        dw      0
+mn_at:          dw      0
+mn_hdr:         dw      0
+mn_drop:        db      0
+mn_ending:      ds      2
+mn_end_len:     db      0
+mn_len:         dw      0
+mn_crc:         ds      4
+ml_end:         dw      0
+ml_blank:       db      0
+mz_first:       dw      0
+mz_opts:        dw      0
+mz_end:         dw      0
+mz_title:       db      0
+mz_items:       db      0
+mz_ours:        db      0
+mz_ours_at:     dw      0
+mz_at:          dw      0
+em_at:          dw      0
+em_drop:        db      0
+st_have:        db      0
+st_len:         dw      0
+st_crc:         ds      4
+bk_len:         dw      0
+bk_crc:         ds      4
 cfg_len:        dw      0
 nxc_count:      db      0
 nxc_bytes:      dw      0
@@ -103,6 +138,7 @@ r_bytes:        dd      0
 r_loaders:      db      0
 r_readme:       db      0                   ; RELEASE.TXT lists nxc/README.txt
 loader_copied:  db      0                   ; the loader or its hand-off was written (copy_loaders)
+launcher_copied: db      0
 i_count:        dw      0
 i_nxc:          dw      0
 c_count:        dw      0
@@ -191,13 +227,10 @@ rtab:           ds      TAB_PAGES
 itab:           ds      TAB_PAGES
 ctab:           ds      TAB_PAGES
 ftab:           ds      F_PAGES
-pages1:         ds      4
+pages1:         ds      SINGLE_PAGES
 rel_id:         ds      ID_MAX + 1
 inst_id:        ds      ID_MAX + 1
 SRC:            ds      272                 ; the folder INSTALL.NEX was opened from
-PA:             ds      PATH_SIZE
-PB:             ds      PATH_SIZE
-DIR1:           ds      DIR_SIZE
 EB:             ds      32
 STATBUF:        ds      16
 STAT2:          ds      16
@@ -205,7 +238,12 @@ STAT2:          ds      16
 PATH_SIZE       equ     800                 ; a folder (to 260), nxc/, a name (to 260), /, a name (to 260)
 DIR_SIZE        equ     288                 ; F_READDIR's entry: attributes, a long name to 260 and 0, 8 more
 
-; in bank 5, over the ULA's screen, which Layer 2 hides (the ident's sound uses 0x4000-0x4FFF while it plays)
+; in bank 5, over the ULA's screen, which Layer 2 hides (the ident's sound uses 0x4000-0x4FFF while it plays: PA, PB
+; and DIR1 are not used until it has)
+PA              equ     $4000
+PB              equ     PA + PATH_SIZE
+DIR1            equ     PB + PATH_SIZE
+        ASSERT  DIR1 + DIR_SIZE <= $5000
 PC              equ     $5000               ; a path being made
 LINEBUF         equ     PC + PATH_SIZE
 DIR2            equ     LINEBUF + LINE_MAX + 2
