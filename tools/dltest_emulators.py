@@ -23,6 +23,7 @@ the emulator's.
     --extract DIR: JNext, after the run: the card copy's nxc, nxcupd, dot and nextzxos folders copied out to DIR
               (JNext writes the card copy itself; OverSpec keeps its writes in its own journal)
     --keep-card IMG: JNext: run on this card copy as it is (a second run after a first, or after a cut), nothing put
+    --keep    keep the 1 GB card copy after the run (JNext: for a reopen with --keep-card); otherwise it is deleted
     --shots   N: with --command, OverSpec's picture saved every N frames (shot-FRAME.png in the work folder)
     --key     FRAME:KEY[:HOLD]: with --command, a key held HOLD frames (3) from that frame (OverSpec), as many as
               wanted; caps+6 holds both
@@ -280,6 +281,7 @@ def main():
     ap.add_argument("--extract")
     ap.add_argument("--keep-card")
     ap.add_argument("--jnext-debug", action="store_true")
+    ap.add_argument("--keep", action="store_true")
     ap.add_argument("--shots", type=int)
     ap.add_argument("--key", action="append", default=[])
     ap.add_argument("--dltest")
@@ -328,6 +330,9 @@ def main():
             ok = run_overspec(a, scratch, dltest, sym)
         print("(%.0f s of this computer's time; the work folder %s)" % (time.time() - t, scratch))
     finally:
+        copy = os.path.join(scratch, "card.img")              # (1 GB a run: not kept unless asked)
+        if not a.keep and os.path.exists(copy):
+            os.remove(copy)
         if server:
             server.terminate()
             server.wait(timeout=10)
