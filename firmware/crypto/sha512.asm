@@ -6,13 +6,21 @@
 ; must be off: SP reads the block and walks the message schedule. Every register changes, IX, IY and the alternate
 ; set too.
 ;
+; The same in pieces, for a caller that must stop between them: sha512_begin (HL -> the block: its words in, v = H),
+; then sha512_schedule with A = how many of the 64 steps of the schedule, until all 64 are done, then sha512_rounds
+; with A = how many of the 80 rounds, until all 80 are done; the last round adds v into H. The block need not be kept
+; after sha512_begin.
+;
 ; A word being rotated is in B C D E (its top four bytes) and B' C' D' E' (its bottom four). The 64-bit sums are HL DE
 ; (top) and HL' DE' (bottom), the carry crossing EXX. Written for size: one round, run 80 times, with the state moved
 ; down a word after each.
 ;
-; Build: sjasmplus --nologo --raw=sha512.bin sha512.asm
+; Build alone: sjasmplus --nologo --raw=sha512.bin sha512.asm (at 0x8000). In a larger build, define CRYPTO_LIB and
+; include it where it is to go.
 
+        IFNDEF  CRYPTO_LIB
         org     $8000
+        ENDIF
 
 ; ---- One bit right or left, of the word in the eight registers. Both start and end in the main set.
         MACRO   ROR1
@@ -234,6 +242,14 @@ x8_k = x8_k + 2
 
 ; ---- HL -> the block.
 sha512_compress:
+        call    sha512_begin
+        ld      a,64
+        call    sha512_schedule
+        ld      a,80
+        jp      sha512_rounds
+
+; ---- HL -> the block: W[0..15], v = H, the schedule and the rounds from their starts.
+sha512_begin:
         ld      (s5_sp),sp
         ld      sp,hl                       ; W[0..15]: the block's words are big-endian
         ld      ix,s5_wk
@@ -255,11 +271,25 @@ s5_load:
         add     ix,de
         djnz    s5_load
         ld      sp,(s5_sp)
+        ld      hl,s5_wk + 16 * 16          ; W[16..79]: IX -> W[t], IY -> W[t-8]
+        ld      (s5_ix),hl
+        ld      hl,s5_wk + 8 * 16
+        ld      (s5_iy),hl
+        ld      hl,s5_wk                    ; the rounds read W and K from the start
+        ld      (s5_wp),hl
+        ld      a,80
+        ld      (s5_left),a
+        ld      hl,sha512_h                 ; a..h = H
+        ld      de,s5_v
+        ld      bc,64
+        ldir
+        ret
 
-        ld      ix,s5_wk + 16 * 16          ; W[16..79]: IX -> W[t], IY -> W[t-8]
-        ld      iy,s5_wk + 8 * 16
-        ld      a,64
+; ---- A = steps of the schedule to do (1 to 64, at most what is left).
+sha512_schedule:
         ld      (s5_n),a
+        ld      ix,(s5_ix)
+        ld      iy,(s5_iy)
 s5_sched:
         LOADX   iy, -112                    ; s0(W[t-15]) = ROTR1 ^ ROTR8 ^ SHR7
         ROR1
@@ -299,15 +329,19 @@ s5_sched:
         ld      hl,s5_n
         dec     (hl)
         jp      nz,s5_sched
+        ld      (s5_ix),ix
+        ld      (s5_iy),iy
+        ret
 
-        ld      hl,sha512_h                 ; a..h = H
-        ld      de,s5_v
-        ld      bc,64
-        ldir
-        ld      a,80
+; ---- A = rounds to do (1 to 80, at most what is left). The last adds v into H.
+sha512_rounds:
         ld      (s5_n),a
+        ld      hl,s5_left
+        neg
+        add     a,(hl)
+        ld      (hl),a
         ld      (s5_sp),sp
-        ld      sp,s5_wk
+        ld      sp,(s5_wp)
 s5_round:
         LOAD    V4                          ; S1(e) = ROTR14 ^ ROTR18 ^ ROTR41
         ROR1
@@ -363,7 +397,11 @@ x8_k = x8_k + 2
         ld      hl,s5_n
         dec     (hl)
         jp      nz,s5_round
+        ld      (s5_wp),sp
         ld      sp,(s5_sp)
+        ld      a,(s5_left)
+        or      a
+        ret     nz
 
         ld      ix,sha512_h                 ; H += a..h
         ld      iy,s5_v
@@ -403,6 +441,11 @@ V7 equ s5_v + 56
 s5_t1:  block   8
 s5_sp:  dw      0
 s5_n:   db      0
+s5_left:
+        db      0                           ; rounds left
+s5_wp:  dw      0                           ; where the rounds are in W and K
+s5_ix:  dw      0                           ; where the schedule is
+s5_iy:  dw      0
         ALIGN   16
 s5_tmp: block   8
 s5_tmp2:
@@ -455,4 +498,4 @@ sha512_end:
 ; What it takes, in bytes: code, constant tables (K, between the W words), RAM (the state, the variables, W).
 SHA512_CODE     equ sha512_code_end - sha512_compress
 SHA512_TABLES   equ 80 * 8
-SHA512_RAM      equ s5_n + 1 - sha512_h + 16 + 80 * 8
+SHA512_RAM      equ s5_iy + 2 - sha512_h + 16 + 80 * 8
