@@ -1,0 +1,161 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 NextTang contributors
+;
+; The launcher's variables and buffers, in bank 2 below its stack: read in with it from the file, so that each run
+; starts from these values. Part of nxc.asm's launcher (launch.asm).
+
+        ALIGN   256
+im2_table:                                  ; the Next's vectors 0 to 15 (NextREG $C0: from 0)
+        dw      nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr
+        dw      nop_isr, nop_isr, nop_isr, frame_isr, nop_isr, nop_isr, nop_isr, nop_isr
+frames:         dw      0                   ; frame interrupts since the start
+job:            db      0
+mmu3:           db      $ff
+my_count:       db      0
+my_pages:       ds      32                  ; every page taken, to give back
+l2_page:        db      0                   ; Layer 2's first page,
+l2_bank:        db      0                   ; and its 16K bank
+pic_page:       db      0
+fh:             db      0                   ; handles; 0: not open
+dh:             db      0
+pic_fh:         db      0                   ; the picture's patch,
+pic_gh:         db      0                   ; and its game file
+pic_from:       db      0                   ; the one pic_piece reads
+at_name:        dw      0
+at_leaf:        dw      0
+at_end:         dw      0
+at_byte:        db      0
+line_call:      dw      0
+line_len:       dw      0
+line_over:      db      0
+line_room:      dw      0
+text_n:         db      0
+text_off:       dw      0
+text_pages:     ds      TEXT_PAGES
+games_seen:     db      0
+game_count:     dw      0
+ready_count:    dw      0
+cur_line:       dw      0
+date_n:         db      0
+loader_date:    ds      9                   ; "26.11.30", or 0
+scan_t0:        dw      0
+scan_frames:    dw      0                   ; how long looking at every folder took
+scan_ready:     db      0
+single_seen:    db      0
+pick_prio:      db      0
+pick_set:       db      $ff
+target_n:       db      0
+item_n:         db      0
+cur_t:          db      0
+cur_f:          db      0
+cur_sna:        db      0
+dir_len:        ds      4
+out_len:        dw      0
+held:           db      0                   ; the key held, 0 none
+caps:           db      0
+repeat_at:      dw      0
+moved_at:       dw      0                   ; when the cursor last moved
+all_mode:       db      0                   ; 1: every game, not only those ready
+view_n:         dw      0
+cursor:         dw      0                   ; in the view
+top:            dw      0                   ; the view's first row shown
+drawn_top:      dw      $ffff
+pic_state:      db      0
+pic_game:       dw      0
+pic_file:       db      0
+pic_files:      db      0
+pic_part:       db      0
+pic_name:       dw      0
+pic_pos:        ds      4
+pic_left:       ds      4
+psize:          ds      4
+glen:           ds      4
+wpos:           ds      4
+blk_pos:        ds      4
+blk_len:        ds      4
+work32:         ds      4
+s_wi:           db      0                   ; S_WORK's i and j, in this order
+s_wj:           db      0
+s_bi:           db      0                   ; S_BASE's
+s_bj:           db      0
+s_idx:          db      0
+zx_sp:          dw      0
+zx_last:        dw      0
+eight:          dd      8
+three:          dd      3
+check_at:       dd      22
+file_header:    dd      FILE_HEADER
+; the screen's
+gx:             dw      0
+gy:             db      0
+gfg:            db      0
+gbg:            db      0
+rx:             dw      0
+ry:             db      0
+rw:             dw      0
+rh:             db      0
+rc:             db      0
+ix_y:           db      0
+img_w:          dw      0
+img_h:          db      0
+img_col:        db      0
+text_x:         dw      0
+text_y:         db      0
+row_y:          db      0
+bar_w:          dw      0
+cell_x:         dw      0
+cell_y:         db      0
+cell_ink:       ds      3
+cell_paper:     ds      3
+nbuf:           ds      5                   ; a cell column's five Ns
+mx:             ds      40                  ; its 8 rows' 5 Mx each
+num_buf:        ds      8
+row_at:         dw      0
+row_game:       dw      0
+row_flags:      db      0
+row_bg:         db      0
+row_fg:         db      0
+drawn_cursor:   dw      0
+keep_game:      dw      0
+needs_draw:     db      0
+needs_rows:     db      0
+needs_y:        db      0
+needs_step:     db      0
+needs_most:     db      0
+needs_t:        db      0
+sh_w:           db      0
+pub_src:        dw      0
+pub_year:       db      0
+scan_done:      dw      0
+cell_cx:        db      0
+cell_kx:        db      0
+cell_py:        db      0
+cellb:          ds      8
+mbuf:           ds      8
+cb_r:           dw      0
+cb_g:           dw      0
+cb_b:           dw      0
+HEADBUF:        ds      FILE_HEADER
+TGTBUF:         ds      TARGET_FIXED
+TAGBUF:         ds      8
+STATBUF:        ds      16
+TITLE_MAX       equ     64
+TBUF:           ds      TITLE_MAX + 1
+SBUF:           ds      TITLE_MAX + 2       ; a text cut to fit
+LBUF:           ds      TITLE_MAX + 2       ; and the rest of one
+target_files:   ds      TARGETS_MAX
+target_have:    ds      TARGETS_MAX
+PA:             ds      PATH_SIZE
+NAMEBUF:        ds      PATH_SIZE           ; a name NextZXOS is given
+DIRBUF:         ds      DIR_SIZE
+OUTBUF:         ds      128 + 3 + 7 + 260 + 3 + 262 + 1
+CELLROW:        ds      8 * 32 + 32         ; a row of cells: its 8 lines, then its attributes
+        ALIGN   256
+S_WORK:         ds      256                 ; the state being made
+S_BASE:         ds      256                 ; a state kept: the game's, then the master key's
+IOBUF_SIZE      equ     $0800
+IOBUF:          ds      IOBUF_SIZE          ; ending on a page
+ZBUF_END        equ     $
+ZBUF_SIZE       equ     $0400
+ZBUF            equ     ZBUF_END - ZBUF_SIZE
+        ASSERT  (ZBUF_END & $ff) == 0

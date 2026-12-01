@@ -1,0 +1,376 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 NextTang contributors
+;
+; Part 1 of nxc.asm: the launcher, a 32K image for 0x8000-0xFFFF that the stub reads into banks 2 and 0. Bank 2
+; (0x8000) holds the code that works with files and the picture's key, its variables, its buffers for NextZXOS, the
+; IM2 vectors and the stack; bank 0 (0xC000) the screen's code, its art and texts. Nothing given to NextZXOS lies at
+; 0xC000 or above, and its system variables are not touched. Other pages are mapped one at a time at 0x6000 (MMU3):
+; Layer 2's, the games list's, and the picture's.
+
+REST            equ 15                      ; frames the cursor rests before its picture is made (0.3 s)
+REPEAT_DELAY    equ 18
+REPEAT_RATE     equ 3
+SCAN_PROGRESS   equ 50                      ; frames of looking at folders before the progress is shown
+
+GF_READY        equ 1                       ; a game's flags
+GF_NEW          equ 2
+GF_UPDATED      equ 4
+
+ACT_DOWN        equ 1                       ; key_get's answers
+ACT_UP          equ 2
+ACT_PGDN        equ 3
+ACT_PGUP        equ 4
+ACT_ALL         equ 5
+ACT_PLAY        equ 6
+ACT_INFO        equ 7
+ACT_BACK        equ 8
+ACT_LETTER      equ 9                       ; the letter in C
+
+STACK_TOP       equ $c000
+
+; =============================================================================================== bank 2
+
+launcher:
+        jp      launch_main                 ; 0x8000, A: the job
+
+launch_main:
+        ld      sp,STACK_TOP
+        ld      (job),a
+        ld      a,$ff                       ; what is at 0x6000 is not known
+        ld      (mmu3),a
+        call    int_init
+        call    l2_take
+        ld      hl,msg_ram
+        jp      c,launch_fail
+        call    page_take                   ; the picture's page, and scratch
+        ld      hl,msg_ram
+        jp      c,launch_fail
+        ld      (pic_page),a
+        call    ui_init
+        call    read_date
+        ld      a,(job)
+        cp      JOB_INFO
+        jr      nz,.games
+        call    info_page
+        jp      launch_back
+.games: call    load_games
+        jp      c,launch_fail
+        call    read_news
+        call    scan_all
+        call    count_ready
+        xor     a
+        ld      (all_mode),a
+        call    view_make
+        call    view_first
+        jp      browse
+
+; ---- the end: back to the stub, which puts BASIC back
+
+; ENTER on a game that is ready: the hand-off file, then %G 1.
+launch_play:
+        call    write_handoff
+        ld      hl,msg_handoff
+        jr      c,launch_fail
+        ld      a,RESULT_PLAY
+        jr      launch_leave
+launch_fail:                                ; HL: a message of the stub's
+        ld      (stub_msg),hl
+launch_back:
+        xor     a
+launch_leave:
+        ld      (stub_result),a
+        di
+        call    pic_close
+        ld      a,$69                       ; nothing shown while its pages go (the stub puts the display back)
+        ld      e,0
+        call    nr_write
+        ld      a,(saved_mmu)               ; BASIC's page at 0x6000 before they go
+        call    map3
+        call    free_mine
+        jp      stub_back
+
+; ---- interrupts: the Next's IM2 mode, the frame counts time
+
+int_init:
+        di
+        ld      a,high im2_table
+        ld      i,a
+        ld      hl,int_regs
+.reg:   ld      a,(hl)
+        inc     hl
+        cp      $ff
+        jr      z,.on
+        ld      e,(hl)
+        inc     hl
+        push    hl
+        call    nr_write
+        pop     hl
+        jr      .reg
+.on:    im      2
+        ei
+        ret
+int_regs:
+        db      $c0,%00000001               ; hardware IM2, vectors from 0
+        db      $c4,%00000001               ; the ULA's frame interrupt
+        db      $c5,0                       ; no CTC interrupts
+        db      $c6,0                       ; no UART interrupts
+        db      $ff
+
+frame_isr:
+        push    hl
+        ld      hl,(frames)
+        inc     hl
+        ld      (frames),hl
+        pop     hl
+nop_isr:
+        ei
+        reti
+
+; ---- the list's loop
+
+browse:
+        call    draw_all
+        call    scan_keys                   ; a key down already (the ENTER that chose the menu's item) waits to
+        ld      (held),a                    ; be let go
+.key:   call    key_get
+        dec     a
+        jr      z,.down
+        dec     a
+        jr      z,.up
+        dec     a
+        jr      z,.pgdn
+        dec     a
+        jr      z,.pgup
+        dec     a
+        jr      z,.all
+        dec     a
+        jr      z,.play
+        dec     a
+        jr      z,.info
+        dec     a
+        jp      z,launch_back
+        ld      a,c                         ; a letter
+        call    view_letter
+        jr      .moved
+.down:  ld      hl,1
+        jr      .by
+.up:    ld      hl,-1
+        jr      .by
+.pgdn:  ld      hl,ROWS
+        jr      .by
+.pgup:  ld      hl,-ROWS
+.by:    call    cursor_by
+.moved: call    show_cursor
+        jr      .key
+.all:   ld      a,(all_mode)
+        xor     1
+        ld      (all_mode),a
+        call    view_keep                   ; the same game where it can be
+        call    draw_list
+        call    draw_panel
+        jr      .key
+.play:  call    view_empty
+        jr      z,.key
+        call    cur_game
+        call    game_flags
+        and     GF_READY
+        jr      z,.key
+        jp      launch_play
+.info:  call    pic_close
+        call    info_page
+        jr      browse
+
+; ---- keys
+
+; Waits for a key, making the picture meanwhile. A: an ACT_ answer (C the letter for ACT_LETTER). The moves repeat
+; while their key is held.
+key_get:
+.again: call    scan_keys
+        or      a
+        jr      nz,.down
+        ld      (held),a
+        call    idle
+        jr      .again
+.down:  ld      hl,held
+        cp      (hl)
+        jr      z,.holding
+        ld      (hl),a
+        ld      hl,(frames)
+        ld      de,REPEAT_DELAY
+        add     hl,de
+        ld      (repeat_at),hl
+        ld      a,(held)
+        jr      .act
+.holding:
+        call    is_move
+        jr      nz,.again
+        ld      hl,(frames)
+        ld      de,(repeat_at)
+        or      a
+        sbc     hl,de
+        jp      m,.again
+        ld      hl,(frames)
+        ld      de,REPEAT_RATE
+        add     hl,de
+        ld      (repeat_at),hl
+        ld      a,(held)
+.act:   call    key_action
+        or      a
+        jr      z,.again
+        ret
+
+; NZ unless the key A is a move: 5 6 7 8 or the joystick's.
+is_move:
+        cp      '5'
+        ret     c
+        cp      '9'
+        jr      c,.yes
+        cp      K_UP
+        ret     z
+        cp      K_DOWN
+        ret
+.yes:   cp      a
+        ret
+
+; The key A as an action, or 0. Letters jump, but for I without CAPS SHIFT, which is info.
+key_action:
+        ld      c,a
+        cp      '6'
+        ld      a,ACT_DOWN
+        ret     z
+        ld      a,c
+        cp      K_DOWN
+        ld      a,ACT_DOWN
+        ret     z
+        ld      a,c
+        cp      '7'
+        ld      a,ACT_UP
+        ret     z
+        ld      a,c
+        cp      K_UP
+        ld      a,ACT_UP
+        ret     z
+        ld      a,c
+        cp      '8'
+        ld      a,ACT_PGDN
+        ret     z
+        ld      a,c
+        cp      '5'
+        ld      a,ACT_PGUP
+        ret     z
+        ld      a,c
+        cp      '0'
+        ld      a,ACT_ALL
+        ret     z
+        ld      a,c
+        cp      13
+        ld      a,ACT_PLAY
+        ret     z
+        ld      a,c
+        cp      ' '
+        ld      a,ACT_BACK
+        ret     z
+        ld      a,c
+        cp      'I'
+        jr      nz,.letter
+        ld      a,(caps)
+        or      a
+        ld      a,ACT_INFO
+        ret     z
+        ld      a,c
+.letter:
+        cp      'A'
+        jr      c,.none
+        cp      'Z' + 1
+        jr      nc,.none
+        ld      a,ACT_LETTER
+        ret
+.none:  xor     a
+        ret
+
+; A: the key held now (0: none): a letter in capitals, a digit, 13 ENTER, ' ' SPACE (BREAK too), K_UP or K_DOWN from
+; a Kempston joystick; caps: CAPS SHIFT is held. The first found, rows in turn.
+K_UP            equ 1
+K_DOWN          equ 2
+scan_keys:
+        ld      a,$fe                       ; CAPS SHIFT
+        in      a,($fe)
+        cpl
+        and     1
+        ld      (caps),a
+        ld      hl,key_map
+        ld      d,$fe                       ; the row's port, high byte
+.row:   ld      a,d
+        in      a,($fe)
+        cpl
+        and     $1f
+        ld      e,a
+        ld      b,5
+.bit:   srl     e
+        jr      nc,.next
+        ld      a,(hl)
+        or      a                           ; a shift: not a key alone
+        jr      nz,.got
+.next:  inc     hl
+        djnz    .bit
+        rlc     d
+        jr      c,.row                      ; (until the 0 comes round from the top)
+        in      a,($1f)                     ; Kempston: up bit 3, down bit 2, with nothing in the top bits
+        ld      e,a
+        and     $e0
+        jr      nz,.none
+        bit     3,e
+        ld      a,K_UP
+        ret     nz
+        bit     2,e
+        ld      a,K_DOWN
+        ret     nz
+.none:  xor     a
+        ret
+.got:   ret
+key_map:
+        db      0, "ZXCV", "ASDFG", "QWERT", "12345", "09876", "POIUY", 13, "LKJH", " ", 0, "MNB"
+
+; While no key is down: the picture, a piece at a time, once the cursor has rested.
+idle:
+        ld      a,(pic_state)
+        or      a
+        ret     z
+        ld      hl,(frames)
+        ld      de,(moved_at)
+        or      a
+        sbc     hl,de
+        ld      de,REST
+        sbc     hl,de
+        ret     c
+        jp      pic_step
+
+        include "launch_fs.asm"
+        include "launch_games.asm"
+        include "launch_key.asm"
+
+code2_end:
+        ASSERT  code2_end <= B2_DATA, "bank 2's code runs into its data"
+        ds      B2_DATA - $, 0
+
+; ---- bank 2's data: variables, buffers NextZXOS is given, IM2 vectors, the stack
+
+B2_DATA         equ     $a600
+        include "launch_vars.asm"
+b2_end:
+        ASSERT  b2_end <= STACK_TOP - 256, "bank 2's data runs into the stack"
+        ds      $c000 - $, 0
+
+; =============================================================================================== bank 0
+
+        include "launch_ui.asm"
+        include "launch_view.asm"
+        include "launch_pic.asm"
+        include "launch_text.asm"
+        include "install_art.asm"
+        include "launcher_art.asm"
+
+code0_end:
+        ASSERT  code0_end <= PART_TAG_AT, "bank 0 is full"
+        ds      PART_TAG_AT - $, 0
+        db      "NXL1"
