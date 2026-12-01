@@ -463,6 +463,23 @@ class TestScreen(Base):
         m = self.run_it(root, [("wait", 10), ("key", "space")])
         self.assertEqual(read(m.shots[1], 248, 245, 8), "")
 
+    def test_black_round_the_screen_and_nothing_transparent(self) -> None:
+        """What a TV shows round the Next's 320x256 is NextREG $4A where every layer is transparent: black, as
+        INSTALL.NEX has it (the launcher had $E3, a magenta border). The transparent colour, $14, is one whose palette
+        entry is black and which no picture or art is drawn in, so no pixel is transparent and a picture's bright
+        magenta ($E3) shows as itself."""
+        root = TestEnd.one(self)[0]
+        m = self.run_it(root, [("wait", 10), ("key", "space")])
+        regs, palette = m.regs_at[1]
+        self.assertEqual(regs[0x4A], 0)
+        clear = regs[0x14]
+        self.assertEqual(clear, self.symbols["L_CLEAR"])
+        self.assertEqual(palette[clear], (0, 0))
+        self.assertNotIn(clear, {p for row in m.shots[1] for p in row})               # nothing drawn in it
+        self.assertNotIn(clear, set(L.picture_colours()))                             # nor ever in a picture
+        self.assertEqual(palette[0xE3][0], 0xE3)                                      # bright magenta its own
+        self.assertEqual([i for i, e in enumerate(palette) if e[0] == clear and i != clear], [])
+
     def test_every_glyph_is_one_colour(self) -> None:
         """Outside the picture only the solid colours, on the list, all mode with a game not ready, and the info page."""
         lines = [games_line("Alpha", "Alpha", "a.z80*10"), games_line("Bravo", "Bravo", "b.z80*10")]
