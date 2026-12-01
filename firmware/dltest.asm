@@ -56,8 +56,10 @@ lc_old          equ V + 239                 ; 1
 bar_next        equ V + 240                 ; 4: got at which the bar's next cell is drawn
 bar_step        equ V + 244                 ; 4
 bar_x           equ V + 248                 ; 1
-slow_yield      equ V + 249                 ; 2: a test's slow launcher, loops of 26 T-states each
+slow_yield      equ V + 249                 ; 2: a test's slow launcher, loops of 33 T-states each
+cancel_after    equ V + 251                 ; 2: a test's launcher that wants the task to end at this yield
 GMRBUF          equ V + 256                 ; 256
+MEMBUF          equ V + $600                ; -m: the answer, mem_room long at most
 STACK_TOP       equ $a000
 
         org     $2000
@@ -215,11 +217,18 @@ stub_ei:
 
 ; ---- the run, on the fourth page's stack with the interrupt on
 
-run:    call    lines                       ; the video timing, for the card writes' times
+run:    ld      a,$fe                       ; (no frame interrupt: said so, nothing done)
+        ld      (r_open),a
+        call    lines                       ; the video timing, for the card writes' times
+        ret     c
         ld      hl,(frames)
         ld      (t_start),hl
-        ld      c,1                         ; foreground: BREAK stops it
-        call    net_open
+        ld      c,1                         ; foreground: BREAK stops it (-b: the background's waits, no BREAK)
+        ld      a,(bg)
+        or      a
+        jr      z,.open
+        dec     c
+.open:  call    net_open
         ld      (r_open),a
         or      a
         ret     nz
@@ -228,14 +237,26 @@ run:    call    lines                       ; the video timing, for the card wri
         call    gmr
         ld      hl,(frames)
         ld      (t_fetch),hl
-        call    net_fetch
+        ld      a,(mem)
+        or      a
+        jr      z,.file
+        ld      de,MEMBUF                   ; -m: into memory, as the check takes u1
+        ld      bc,(mem_room)
+        call    net_get_mem
         ld      (r_fetch),a
+        ld      (upd_got),bc
+        jr      .done
+.file:  call    net_fetch
+        ld      (r_fetch),a
+.done:
         ld      hl,(frames)
         ld      (t_end),hl
         jp      net_close
 
-; The line the frame interrupt comes at, and the lines in a frame: the largest line seen in the frame after.
+; The line the frame interrupt comes at, and the lines in a frame: the largest line seen in the frame after. Carry
+; if the frame interrupt does not come.
 lines:  call    .next
+        ret     c
         call    net.line_now.raw
         ld      (net.n_lint),hl
         ld      hl,0
@@ -257,13 +278,22 @@ lines:  call    .next
         ld      hl,(lpf_max)
         inc     hl
         ld      (net.n_lpf),hl
+        or      a
         ret
-.next:  ld      hl,(frames)                 ; to the next frame
+.next:  ld      hl,(frames)                 ; to the next frame, half a second at most
+        ld      bc,0
 .wait:  ld      de,(frames)
         or      a
         sbc     hl,de
         add     hl,de
-        jr      z,.wait
+        jr      nz,.came
+        dec     bc
+        ld      a,b
+        or      c
+        jr      nz,.wait
+        scf
+        ret
+.came:  or      a
         ret
 
 ; AT+GMR: what the chip says, a second at most, into GMRBUF.
@@ -296,7 +326,23 @@ task_yield:
         push    hl
         push    de
         push    bc
-        ld      hl,(slow_yield)             ; (a test's slow launcher)
+        ld      hl,(cancel_after)           ; (a test's launcher that wants the task to end: carry from then on)
+        ld      a,h
+        or      l
+        jr      z,.go
+        dec     hl
+        ld      a,h
+        or      l
+        jr      nz,.count
+        inc     hl                          ; (stays at 1)
+        ld      (cancel_after),hl
+        pop     bc
+        pop     de
+        pop     hl
+        scf
+        ret
+.count: ld      (cancel_after),hl
+.go:    ld      hl,(slow_yield)             ; (a test's slow launcher)
 .slow:  ld      a,h
         or      l
         jr      z,.bar
@@ -671,12 +717,20 @@ parse_args:
         inc     hl
         cp      'f'
         jr      z,.f
+        cp      'm'
+        jr      z,.m
+        cp      'b'
+        jr      z,.b
         cp      'k'
         scf
         ret     nz
         ld      (keep),a
         jr      .word
 .f:     ld      (fresh),a
+        jr      .word
+.m:     ld      (mem),a
+        jr      .word
+.b:     ld      (bg),a
         jr      .word
 .given: ld      de,URLBUF                   ; a URL: to the next space or the end
 .c:     call    .end
@@ -794,7 +848,12 @@ report: ld      de,RES
         ld      a,(r_open)
         or      a
         jr      z,.chip
+        inc     a
+        inc     a
+        ld      hl,s_no_frame
+        jr      z,.say
         ld      hl,s_no_chip
+.say:
         call    put
         jp      .end
 .chip:  call    gmr_line
@@ -1261,7 +1320,8 @@ print0: ld      a,(hl)
 ; ---- texts and the files' sizes and hashes
 
 s_title:        db      "NXC download test", 13, "fetching", ' ' | $80
-s_usage:        db      ".dltest [-f] [-k] [URL]", 13, "-f begin again, -k keep the file", 13
+s_usage:        db      ".dltest [-f] [-k] [-m] [-b] [URL]", 13, "-f begin again, -k keep the file", 13
+                db      "-m into memory, -b background", 13
                 db      "no URL: a 1.1 MB file from", 13, "updates.fogjaw.co", 'm' | $80
 s_no_ram:       db      "Not enough free RA", 'M' | $80
 s_cut:          db      "DLTEST is cut: copy it again", 13, 0
@@ -1273,6 +1333,7 @@ s_file:         db      "c:/nxcupd/DLTEST.PRT", 0
 s_gmr:          db      "AT+GMR", 13, 10, 0
 s_atv:          db      "AT version:", 0
 s_no_chip:      db      "No answer from the Wi-Fi chip", 13, 0
+s_no_frame:     db      "The frame interrupt did not come", 13, 0
 s_result:       db      "Result: ", 0
 s_ok:           db      "OK, hash right", 0
 s_e:            db      "error ", 0
@@ -1318,6 +1379,9 @@ page_hash:      db      0
 page_vars:      db      0
 own_handle:     db      0
 fresh:          db      0
+mem:            db      0
+bg:             db      0
+mem_room:       dw      290
 keep:           db      0
 want:           dw      0
 r_open:         db      $ff

@@ -20,12 +20,15 @@ SOURCE = ROOT / "firmware" / "dltest.asm"
 FRAME = int(nh.FRAME / WAITS)          # 20 ms in the emulator's T-states (no waits), as fake_esp counts time
 T_PER_BYTE = int(137 / WAITS)          # a card write, a byte (205K a second, as INSTALL.NEX measured)
 T_LINE = FRAME / 312
+STACK_TOP = 0xA000                     # DLTEST's stack, in the stand-in's page
 
 
-def assemble() -> tuple[bytes, dict[str, int]]:
+def assemble(*defines: str) -> tuple[bytes, dict[str, int]]:
+    """DLTEST and its symbols; defines: sjasmplus's -D, such as UPD_TEST."""
     with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as d:
         out, sym = Path(d) / "DLTEST", Path(d) / "dltest.sym"
-        subprocess.run(["sjasmplus", "--nologo", f"--raw={out}", f"--sym={sym}", str(SOURCE)], check=True,
+        subprocess.run(["sjasmplus", "--nologo", *(f"-D{x}" for x in defines), f"--raw={out}", f"--sym={sym}",
+                        str(SOURCE)], check=True,
                        capture_output=True, cwd=SOURCE.parent)
         symbols = {}
         for line in sym.read_text().splitlines():
@@ -55,7 +58,16 @@ class DotRun(nh.Launcher):
         self.longest_look = (0, 0, 0)                    # the longest between two looks at the UART: T, PC, when
         self.pending = False
         self.syncs = 0
+        self.stack_low = STACK_TOP                       # the lowest byte of the stand-in's stack written
+        self.m.mark_addrs(STACK_TOP - 0x200, 0x200, self.m.WRITE_MARK)
+        self.break_at: int | None = None                 # T-states: BREAK pressed then, held 10 frames
         self.allocated: list[int] = []                   # DLTEST's pages: NET's, HASH's, the stand-in's
+
+    def on_write(self, addr: int, value: int) -> None:
+        if STACK_TOP - 0x200 <= addr < STACK_TOP and 0x8000 <= self.m.sp <= STACK_TOP and len(self.allocated) > 2 \
+                and self.mmu[4] == self.allocated[2]:
+            self.stack_low = min(self.stack_low, addr)
+        super().on_write(addr, value)
 
     def p3dos(self) -> bool:
         reason, bank = self.m.alt_l, self.m.de == 0x01BD
@@ -192,6 +204,9 @@ class DotRun(nh.Launcher):
                     m.memory[a] = value & 255
                     m.memory[a + 1] = value >> 8
                 poked = True
+            if self.break_at is not None and self.ticks >= self.break_at:
+                self.key_now, self.key_from, self.key_until = ("key", "caps+space"), self.ticks, self.ticks + 10 * nh.FRAME
+                self.break_at = None
             self.run_for = max(1, min(FRAME, self.next_frame - self.ticks, 100 if self.pending else FRAME))
             m.ticks_to_stop = self.run_for
             self.in_run = True
@@ -249,6 +264,16 @@ class DotRun(nh.Launcher):
         page, base = (self.allocated[0], 0x6000) if a < 0x8000 else (self.allocated[2], 0x8000)
         data = self.page(page)
         return int.from_bytes(data[a - base:a - base + size], "little")
+
+
+def with_file(binary: bytes, symbols: dict[str, int], data: bytes) -> bytes:
+    """DLTEST made to expect this file for a URL given (its size and BLAKE2s-256 in place of the 1 MB test file's)."""
+    import hashlib
+    b = bytearray(binary)
+    at = symbols["lan_want"] - 0x2000
+    b[at:at + 4] = len(data).to_bytes(4, "little")
+    b[at + 4:at + 36] = hashlib.blake2s(data).digest()
+    return bytes(b)
 
 
 def site_file(n: int, seed: int = 1) -> bytes:

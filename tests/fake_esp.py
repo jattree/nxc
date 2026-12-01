@@ -24,7 +24,7 @@ Faults, each a dict in `faults`, used up as they fire (`times`, default 1; 0 for
     {"kind": "status", "code": C}    status C, an HTML page
     {"kind": "no_close"}             no CLOSED after the answer (the server keeps the connection)
 
-`path` in a fault limits it to one path. `log` has each request: path, the Range's first and last (or None), the
+`path` in a fault limits it to one path, `from` to requests from that one on (0 the first). `log` has each request: path, the Range's first and last (or None), the
 status, and the body bytes put on the wire.
 """
 from __future__ import annotations
@@ -76,6 +76,7 @@ class SiteESP:
         self.answer_n = 0
         self.commands: list[bytes] = []
         self.log: list[dict] = []
+        self.requests_raw: list[bytes] = []
 
     # ---- the UART, as the Next sees it
 
@@ -135,8 +136,9 @@ class SiteESP:
 
     def fault(self, kind: str, path: str | None = None, covers=None):
         """The first fault of this kind that applies, used up; None if none."""
+        n = len(self.log) - (0 if kind == "refuse" else 1)    # this request's number
         for f in self.faults:
-            if f["kind"] != kind or f.get("path", path) != path:
+            if f["kind"] != kind or f.get("path", path) != path or n < f.get("from", 0):
                 continue
             if covers is not None and not covers(f["at"]):
                 continue
@@ -198,6 +200,7 @@ class SiteESP:
 
     def sent(self, now: float) -> None:
         req = bytes(self.request)
+        self.requests_raw.append(req)
         self.send(now, b"\r\nRecv %d bytes\r\n\r\nSEND OK\r\n" % len(req), 2)
         self.answer_n += 1
         lines = req.split(b"\r\n")
