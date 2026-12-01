@@ -2,9 +2,9 @@
 on this computer: the daily check and its state; the plan against tools/setup_card.py --update (INSTALL.NEX's UPDATE),
 file for file and the record byte for byte; fetching only what changed, resuming a dropped connection, refusing what is
 not genuine; and a power cut at every change the client makes to the card, after which the next start leaves the card
-as it was or as UPDATE would leave it. Also the owner's card as it is (release 2026-11-30 573c08e) to a release with a
-new loader, a new launcher, changed patches and clips, and on to one with changed clip chunks; and a FAT image through
-mtools."""
+as it was or as UPDATE would leave it. Also the owner's card as it is (release 2026-11-30 573c08e, its loader still
+c:/dot/NEXCLASH), which U leaves to INSTALL.NEX, and after INSTALL.NEX's UPDATE on to a release with a new loader, a
+new launcher, changed patches and clips, then to one with changed clip chunks; and a FAT image through mtools."""
 from __future__ import annotations
 
 import hashlib
@@ -50,7 +50,7 @@ class Small(unittest.TestCase):
                                            date="2026-12-01", with_history=False))
         cls.r1 = w / "r1" / "nxc-install"
         shutil.copytree(cls.r0, cls.r1)
-        loader, launcher = F.carried(cls.r0, "dot/NEXCLASH"), F.carried(cls.r0, "dot/NXC")
+        loader, launcher = F.carried(cls.r0, "dot/NXCLOAD"), F.carried(cls.r0, "dot/NXC")
         cls.r1_id = F.remake(cls.r1, "2026-12-02", loader=loader[:-6] + b"26.12.9", launcher=launcher + bytes(8192),
                              clips={"SHOW.IDX": b"NXSH idx 1", "SHOW01.PAK": F.clip_bytes(1, 1, 3000),
                                     "SHOW05.PAK": F.clip_bytes(5, 1, 2000)},
@@ -276,11 +276,11 @@ class Small(unittest.TestCase):
 
     def test_a_file_changed_on_the_way_is_fetched_again_then_refused(self):
         rows = ref.parse_files(F.make_release.files_list(str(self.r1)), self.r1_id)
-        h, _, size, _, _ = next(r for r in rows if r[4] == "dot/NEXCLASH")
+        h, _, size, _, _ = next(r for r in rows if r[4] == "dot/NXCLOAD")
         self.tampered(ref.object_path(h), b"X" * size)
         root = self.fresh()
         site = self.site()
-        with self.assertRaisesRegex(ref.Failed, "wrong copy of NEXCLASH"):
+        with self.assertRaisesRegex(ref.Failed, "wrong copy of NXCLOAD"):
             ref.update(ref.HostCard(str(root)), site, PUB, say=F.quiet)
         self.assertEqual([p for p, _, _ in site.log].count(ref.object_path(h)), 2)
         self.assertEqual(F.tree(root), F.tree(self.card0))
@@ -339,40 +339,171 @@ class Small(unittest.TestCase):
             self.server1.RequestHandlerClass.do_GET = orig
         self.finished(root)
 
+    # ---- the loader's name, and its build cache
+
+    def planned(self, root: Path) -> list:
+        """The steps of the plan U commits on this card."""
+        steps = []
+        orig = ref.write_plan
+
+        def keep(card, plan):
+            steps.extend(plan.steps)
+            return orig(card, plan)
+        ref.write_plan = keep
+        try:
+            ref.update(ref.HostCard(str(root)), self.site(), PUB, say=F.quiet)
+        finally:
+            ref.write_plan = orig
+        return steps
+
+    def not_set_up(self, root: Path):
+        """U on this card says to use INSTALL.NEX and changes nothing, c:/nxcupd included."""
+        before = F.tree(root, skip=())
+        self.assertEqual(ref.update(ref.HostCard(str(root)), self.site(), PUB, say=F.quiet),
+                         "nxc is not set up on this card: use INSTALL.NEX")
+        self.assertEqual(F.tree(root, skip=()), before)
+
+    def test_a_card_with_only_the_loaders_old_name_needs_install_nex(self):
+        """A card a release from before 26.12.03 set up: its NXC line and menu item call .nexclash, which only
+        INSTALL.NEX changes, so U leaves it to INSTALL.NEX."""
+        root = self.fresh()
+        F.as_older(root)
+        self.not_set_up(root)
+
+    def test_a_card_with_neither_loader_name_needs_install_nex(self):
+        root = self.fresh()
+        Path(F.setup_card.find(str(root), "dot", "NXCLOAD")).unlink()
+        self.not_set_up(root)
+
+    def old_loader_card(self) -> tuple[Path, Path]:
+        """card0 with c:/dot/NEXCLASH left beside c:/dot/NXCLOAD, and the card UPDATE makes of it."""
+        Small.n += 1
+        card = self.tmp.path / ("leftover%d" % Small.n)
+        shutil.copytree(self.card0, card)
+        F.with_old_loader(card)
+        oracle, _ = F.oracle(card, self.r1, self.tmp.path / ("leftover-oracle%d" % Small.n))
+        return card, oracle
+
+    def test_a_loader_left_under_its_old_name_is_deleted_as_update_deletes_it(self):
+        """Deleted just after the loader's swap, as UPDATE deletes it after copying the loader, and out of the
+        record: the card UPDATE leaves."""
+        card, oracle = self.old_loader_card()
+        self.assertFalse(setup_card_finds(oracle, "dot", "NEXCLASH"))
+        root = self.fresh(card)
+        steps = self.planned(root)
+        self.finished(root, oracle)
+        self.assertEqual(steps[:2], [("S", steps[0][1], "DOT/NXCLOAD"), ("D", "-", "DOT/NEXCLASH")])
+        self.assertEqual(steps[-1][2], "DOT/NXC")
+        self.assertNotIn(b"NEXCLASH", (root / "nxc" / "INSTALLED.TXT").read_bytes())
+        self.assertEqual(sorted(p.name for p in (root / "nxcupd").iterdir()), ["STATE.TXT", "U1.TXT"])
+
+    def test_a_power_cut_at_every_change_with_a_loader_left_under_its_old_name(self):
+        self.cut_at_every_change(*self.old_loader_card())
+
+    def test_the_loaders_build_cache_goes_when_the_loader_changes(self):
+        root = self.fresh()
+        cache = root / "nxc" / "_cache"
+        cache.mkdir()
+        (cache / "A1B2C3D4.BIN").write_bytes(b"a build" * 100)
+        (cache / "INDEX.DAT").write_bytes(b"an index")
+        oracle, _ = F.oracle(root, self.r1, self.tmp.path / ("oc%d" % Small.n))
+        self.assertFalse((oracle / "nxc" / "_cache").exists())
+        ref.update(ref.HostCard(str(root)), self.site(), PUB, say=F.quiet)
+        self.finished(root, oracle)
+
     # ---- power cuts
 
-    def changes(self) -> int:
-        card = ref.HostCard(str(self.fresh()))
+    def changes(self, card0: Path | None = None) -> int:
+        card = ref.HostCard(str(self.fresh(card0)))
         ref.update(card, self.site(), PUB, say=F.quiet)
         return card.changes
 
     def test_a_power_cut_at_every_change(self):
         """Cut at each change the update makes: the card is then as it was (nothing of the release in place yet) or,
         once the next start has run, as UPDATE leaves it; U again finishes it either way."""
-        before = F.tree(self.card0)
-        after = F.tree(self.oracle1)
+        self.cut_at_every_change(self.card0, self.oracle1)
+
+    def cut_at_every_change(self, card0: Path, oracle: Path):
+        before = F.tree(card0)
+        after = F.tree(oracle)
         committed = None
-        for k in range(self.changes()):
-            root = self.fresh()
+        for k in range(self.changes(card0)):
+            root = self.fresh(card0)
             card = ref.HostCard(str(root))
             card.cut_at = k
             with self.assertRaises(ref.PowerCut):
                 ref.update(card, self.site(), PUB, say=F.quiet)
             card.cut_at = None
             if not card.exists("dot/NXC"):
-                self.assertTrue(ref.rescue_launcher(card), k)       # the launcher's window: .NEXCLASH rescues it
+                self.assertTrue(ref.rescue_launcher(card), k)       # the launcher's window: .nxcload rescues it
             ref.start(card, say=F.quiet)                                # the next open finishes it
             self.assertTrue(F.tree(root) == before or set(F.diff(F.tree(root), after)) <= {"dot/nxc.old"}, k)
             ref.start(card, say=F.quiet)                                # and the one after drops NXC.OLD
             now = F.tree(root)
             self.assertTrue(now in (before, after), "cut %d: %s" % (k, F.diff(now, after)))
+            if now == after:                                        # and nothing of the update left in c:/nxcupd
+                self.assertEqual(sorted(p.name for p in (root / "nxcupd").iterdir()), ["STATE.TXT", "U1.TXT"], k)
             if now == after and committed is None:
                 committed = k
             if now == before and committed is not None:
                 self.fail("cut %d: the card went back after the plan was committed at %d" % (k, committed))
             ref.update(card, self.site(), PUB, say=F.quiet)
-            self.finished(root)
+            self.finished(root, oracle)
         self.assertIsNotNone(committed)
+
+    def committed(self) -> Path:
+        """A card whose update was cut just after its commit, the banner shown before it."""
+        root = self.fresh()
+        card = ref.HostCard(str(root))
+        self.assertIn("Update ready", ref.check(card, self.site(), PUB, today="2026-12-02"))
+        orig = ref.write_plan
+
+        def cut_after(c, plan):
+            orig(c, plan)
+            c.cut_at = c.changes                                    # the apply's first change
+        ref.write_plan = cut_after
+        try:
+            with self.assertRaises(ref.PowerCut):
+                ref.update(card, self.site(), PUB, say=F.quiet)
+        finally:
+            ref.write_plan = orig
+        return root
+
+    def test_from_the_commit_on_no_banner_offers_the_update(self):
+        """STATE.TXT has its ready cleared before the commit, so a cut after it leaves no banner for an update the
+        next start finishes."""
+        root = self.committed()
+        card = ref.HostCard(str(root))
+        self.assertIsNone(ref.read_state(card).ready)
+        self.assertIsNone(ref.check(card, self.site(), PUB, today="2026-12-02"))    # not due: STATE.TXT's banner
+        ref.start(card, say=F.quiet)                                # the next open finishes it (NXC.OLD kept)
+        self.finished(root)                                         # and the one after drops NXC.OLD
+
+    def test_a_plan_that_is_not_one_is_never_taken(self):
+        """PLAN.TXT is checked whole before any step: a wrong line anywhere, and the start and U say so and change
+        nothing."""
+        base = self.committed()
+        plan = (base / "nxcupd" / "PLAN.TXT").read_bytes()
+        self.assertTrue(plan.endswith(b"\r\nend\r\n"))
+        head, end = plan[:-len(b"end\r\n")], b"end\r\n"
+        wrong = {"a step of no kind": head + b"X - nxc/x\r\n" + end,
+                 "a path not ASCII": head + b"D - nxc/caf\xe9\r\n" + end,
+                 "a write from nothing": head + b"C - nxc/x\r\n" + end,
+                 "a delete from a file": head + b"D 0A1B2C3D.OBJ nxc/x\r\n" + end,
+                 "a source outside c:/nxcupd": head + b"S ../X.STG nxc/x\r\n" + end,
+                 "a step with no path": head + b"S RECORD.STG\r\n" + end,
+                 "no end": head,
+                 "another first line": b"NXC plan 2" + plan[len(b"NXC plan 1"):]}
+        for what, data in wrong.items():
+            root = self.fresh(base)
+            (root / "nxcupd" / "PLAN.TXT").write_bytes(data)
+            before = F.tree(root, skip=())
+            card = ref.HostCard(str(root))
+            with self.assertRaisesRegex(ref.Failed, "^The plan is not one$", msg=what):
+                ref.start(card, say=F.quiet)
+            with self.assertRaisesRegex(ref.Failed, "^The plan is not one$", msg=what):
+                ref.update(card, self.site(), PUB, say=F.quiet)
+            self.assertEqual(F.diff(F.tree(root, skip=()), before), [], what)
 
     def test_the_launchers_own_window(self):
         """The one moment the launcher cannot start: c:/dot/NXC renamed NXC.OLD, NXC.NEW not yet NXC."""
@@ -418,14 +549,26 @@ class Small(unittest.TestCase):
         self.assertEqual(F.diff(F.tree(out), F.tree(self.oracle1)), [])
 
 
+class MdirLines(unittest.TestCase):
+    """mdir's lines as ImageCard reads them, at any time of day (a one-digit hour before 10:00)."""
+
+    def test_its_lines(self):
+        e = ref.ImageCard.ENTRY
+        self.assertEqual(e.match("DOT          <DIR>     2026-12-01   0:04 ").group(1, 3), ("DOT     ", "<DIR>"))
+        self.assertEqual(e.match("NXCLOAD         8192 2026-12-01  23:59 ").group(3), "8192")
+        m = e.match("INSTAL~1 TXT       120 2026-12-01   9:30  INSTALLED.TXT")
+        self.assertEqual(m.group(3, 5), ("120", "INSTALLED.TXT"))
+
+
 def setup_card_finds(root: Path, *parts) -> bool:
     return F.setup_card.find(str(root), *parts) is not None
 
 
 class OwnersCard(unittest.TestCase):
-    """The owner's KS3 as it is (release 2026-11-30 573c08e, INSTALL with the patches, his games beside some), to this
-    repository's release with a new loader, a new launcher, three games changed and the launcher's clips; then on to
-    a release where two clip chunks change, one goes and one comes."""
+    """The owner's KS3 as it is (release 2026-11-30 573c08e, INSTALL with the patches, his games beside some), which
+    U leaves to INSTALL.NEX; brought to this repository's release by INSTALL.NEX's UPDATE (as a card gets the client),
+    then by U to one with a new loader, a new launcher, a game new, two gone and the launcher's clips; then on to a
+    release where two clip chunks change, one goes and one comes."""
 
     @classmethod
     def setUpClass(cls):
@@ -434,12 +577,18 @@ class OwnersCard(unittest.TestCase):
         cls.old = F.build_old(w)
         if cls.old is None:
             raise unittest.SkipTest("this clone has no tag %s" % F.OLD_TAG)
-        cls.card0 = F.fake_card(w / "card0")
-        F.install(cls.card0, cls.old)
-        F.add_games(cls.card0, ["Cobra (1986)(Ocean)", "Gauntlet (1986)(US Gold)", "Hysteria (1987)(Software Projects)"])
+        cls.card_old = F.fake_card(w / "card-old")
+        F.install_old(cls.card_old, cls.old)
+        F.add_games(cls.card_old, ["Cobra (1986)(Ocean)", "Gauntlet (1986)(US Gold)",
+                                   "Hysteria (1987)(Software Projects)"])
         F.make_release.build(str(w / "new"), make_zip=False, say=F.quiet)
-        cls.r1 = w / "new" / "nxc-install"
-        loader, launcher = F.carried(cls.r1, "dot/NEXCLASH"), F.carried(cls.r1, "dot/NXC")
+        cls.r0 = w / "new" / "nxc-install"
+        cls.card0 = w / "card0"
+        shutil.copytree(cls.card_old, cls.card0)
+        F.setup_card.update(str(cls.card0), str(cls.r0), say=F.quiet)
+        cls.r1 = w / "r1" / "nxc-install"
+        shutil.copytree(cls.r0, cls.r1)
+        loader, launcher = F.carried(cls.r1, "dot/NXCLOAD"), F.carried(cls.r1, "dot/NXC")
         clips = {"SHOW.IDX": b"NXSH" + bytes(400)}
         clips.update({"SHOW%02d.PAK" % n: F.clip_bytes(n, 1, 9000 + 1500 * n) for n in range(27)})
         cls.r1_id = F.remake(cls.r1, "2026-12-04", loader=loader[:-4] + b"NEW!", launcher=launcher + bytes(8192),
@@ -469,25 +618,38 @@ class OwnersCard(unittest.TestCase):
     def test_the_old_release_is_the_owners(self):
         self.assertEqual(F.make_release.read_list(str(self.old / "RELEASE.TXT"))[0], "NXC release " + F.OLD_ID)
 
+    def test_the_owners_card_as_it_is_is_left_to_install_nex(self):
+        root = self.tmp.path / "as-it-is"
+        shutil.copytree(self.card_old, root)
+        self.assertTrue(setup_card_finds(root, "dot", "NEXCLASH"))
+        before = F.tree(root, skip=())
+        self.assertEqual(ref.update(ref.HostCard(str(root)), self.site(), PUB, say=F.quiet),
+                         "nxc is not set up on this card: use INSTALL.NEX")
+        self.assertEqual(F.tree(root, skip=()), before)
+
     def test_the_owners_card_to_the_new_release_and_on(self):
         root = self.tmp.path / "card"
         shutil.copytree(self.card0, root)
         card = ref.HostCard(str(root))
+        # New Game new, Cobra and Atic Atac gone
+        s = self.summary1
+        self.assertEqual((s["new"], s["removed"]), (1, 2))
         self.assertEqual(ref.check(card, self.site(), PUB, today="2026-12-04"),
-                         "Update ready: 4 games, launcher, loader, clips. Press U")
+                         "Update ready: %d games, launcher, loader, clips. Press U"
+                         % (s["new"] + s["updated"] + s["removed"]))
         site = self.site()
         said = ref.update(card, site, PUB, say=F.quiet)
-        self.assertIn("1 new, 1 updated, 2 removed", said)
-        self.assertEqual({k: self.summary1[k] for k in ("new", "updated", "removed")},
-                         {"new": 1, "updated": 1, "removed": 2})
+        self.assertIn("%(new)d new, %(updated)d updated, %(removed)d removed" % s, said)
         ref.start(card, say=F.quiet)
         self.assertEqual(F.diff(F.tree(root), F.tree(self.oracle1)), [])
-        changed = {p for p, c, n in F.make_release.read_list(str(self.r1 / "RELEASE.TXT"))[1]} - \
-            {p for p, c, n in F.make_release.read_list(str(self.old / "RELEASE.TXT"))[1]}
-        fetched = sum(n for p, _, n in site.log if p.startswith("/nxc/o/"))
-        full = sum(n for _, _, n in F.make_release.read_list(str(self.r1 / "RELEASE.TXT"))[1])
-        self.assertLess(fetched, full // 3, "only what changed")
-        self.assertTrue(any("SHOW" in p for p in changed))
+        # only what changed: each file the release before did not have as it is, once
+        old = {(p.lower(), c, n) for p, c, n in F.make_release.read_list(str(self.r0 / "RELEASE.TXT"))[1]}
+        rows = ref.parse_files(F.make_release.files_list(str(self.r1)), self.r1_id)
+        want = {ref.object_path(h): n for h, c, n, k, p in rows if k == "c" and (p.lower(), c, n) not in old}
+        fetched = [(p, n) for p, _, n in site.log if p.startswith("/nxc/o/")]
+        self.assertEqual(sorted(p for p, _ in fetched), sorted(want))
+        self.assertEqual(sum(n for _, n in fetched), sum(want.values()))
+        self.assertTrue(any("SHOW" in r[4] for r in rows if ref.object_path(r[0]) in want))
         # on to R2: the changed chunks alone, with SHOW.IDX and the record's own files
         before = self.tmp.path / "before2"
         shutil.copytree(root, before)
@@ -510,8 +672,9 @@ class OwnersCard(unittest.TestCase):
             server2.server_close()
 
     def test_a_power_cut_at_each_step_of_the_plan(self):
-        """The plan's steps on the owner's card, cut at the first and last change of each: the next start finishes
-        it, record and all."""
+        """The plan's steps on the owner's card, cut at every third change from the commit on and at the last two:
+        the next start finishes it, record and all. The cuts are counted from the commit, as the changes before it
+        (the fetch's) depend on how the connection splits each answer."""
         root = self.tmp.path / "staged"
         shutil.copytree(self.card0, root)
         card = ref.HostCard(str(root))
@@ -526,23 +689,32 @@ class OwnersCard(unittest.TestCase):
             ref.update(card, self.site(), PUB, say=F.quiet)
         finally:
             ref.write_plan = orig
-        total = card.changes
+        span = card.changes - start_at[0]
         before, after = F.tree(self.card0), F.tree(self.oracle1)
-        cuts = sorted(set(range(start_at[0], total, 3)) | {total - 2, total - 1})
+        cuts = sorted(set(range(0, span, 3)) | {span - 2, span - 1})
         for k in cuts:
             run = self.tmp.path / ("cut%d" % k)
             shutil.copytree(self.card0, run)
             c = ref.HostCard(str(run))
-            c.cut_at = k
-            with self.assertRaises(ref.PowerCut):
-                ref.update(c, self.site(), PUB, say=F.quiet)
+
+            def cut(c2, plan, k=k):
+                c2.cut_at = c2.changes + k
+                return orig(c2, plan)
+            ref.write_plan = cut
+            try:
+                with self.assertRaises(ref.PowerCut):
+                    ref.update(c, self.site(), PUB, say=F.quiet)
+            finally:
+                ref.write_plan = orig
             c.cut_at = None
             if not c.exists("dot/NXC"):
                 self.assertTrue(ref.rescue_launcher(c))
             ref.start(c, say=F.quiet)
             ref.start(c, say=F.quiet)
             now = F.tree(run)
-            self.assertTrue(now in (before, after), "cut %d of %d: %s" % (k, total, F.diff(now, after)))
+            self.assertTrue(now in (before, after), "cut %d of %d after the commit: %s" % (k, span, F.diff(now, after)))
+            if now == after:
+                self.assertEqual(sorted(p.name for p in (run / "nxcupd").iterdir()), ["STATE.TXT", "U1.TXT"], k)
             if now == before:
                 ref.update(c, self.site(), PUB, say=F.quiet)
                 ref.start(c, say=F.quiet)

@@ -42,8 +42,10 @@ NEWS_STAGED = 'NEWS.STG'
 RECORD = 'nxc/INSTALLED.TXT'
 NEWS = 'nxc/NEWS.TXT'
 LAUNCH = 'nxc/LAUNCH.DAT'
-LOADER = ('dot/NEXCLASH', 'nextzxos/NXCHAND.BAS', 'dot/NXC')   # the loader, its hand-off, the launcher
+LOADER = ('dot/NXCLOAD', 'nextzxos/NXCHAND.BAS', 'dot/NXC')    # the loader, its hand-off, the launcher
 LAUNCHER = 'dot/NXC'
+OLD_LOADER = 'dot/NEXCLASH'             # the loader's name until 26.12.03: deleted, and out of the record
+CACHE = 'nxc/_cache'                    # the loader's build cache: nobody's, cleared when the loader or a patch changes
 CLIPS = 'nxc/_games/show'               # the launcher's clips (SHOW.IDX, SHOWnn.PAK): nxc's own, as the loader is
 KNOWN_KINDS = ('.nxc', '.nfo')          # the only files KNOWN.TXT lists, with nxc/README.txt
 README = 'nxc/README.txt'
@@ -207,7 +209,8 @@ class HostCard(Card):
 class ImageCard(Card):
     """A card that is a FAT image, read and written through mtools."""
 
-    ENTRY = re.compile(r'^(.{8}) (.{3})\s+(<DIR>|\d+)\s+(\d{4}-\d\d-\d\d)\s+\d\d:\d\d(?:  (.+)| ?)$')
+    # an mdir line; its time has a one-digit hour before 10:00 (" 0:04")
+    ENTRY = re.compile(r'^(.{8}) (.{3})\s+(<DIR>|\d+)\s+(\d{4}-\d\d-\d\d)\s+\d?\d:\d\d(?:  (.+)| ?)$')
 
     def __init__(self, image):
         super().__init__()
@@ -600,7 +603,7 @@ def summary(rows, record):
     games = {p.split('/')[1].lower() for p in touched if p.count('/') == 2 and p.lower().startswith('nxc/')
              and not p.split('/')[1].startswith('_')}
     return (len(games), int(any(p.lower() == LAUNCHER.lower() for p in touched)),
-            int(any(p.lower() in ('dot/nexclash', 'nextzxos/nxchand.bas') for p in touched)),
+            int(any(p.lower() in (LOADER[0].lower(), LOADER[1].lower()) for p in touched)),
             sum(1 for p in touched if is_clip(p)), sum(n for _, n in changed))
 
 
@@ -702,13 +705,16 @@ class CardFile:
 
 
 def scan(card):
-    """Every file in c:/nxc and in each folder in it, but the record, NEWS.TXT, LAUNCH.DAT and the clips, as UPDATE
-    looks at them; and how many entries each folder holds (its . and .. not counted)."""
+    """Every file in c:/nxc and in each folder in it, but the record, NEWS.TXT, LAUNCH.DAT, the clips and the loader's
+    build cache (c:/nxc/_cache), as UPDATE looks at them; and how many entries each folder holds (its . and .. not
+    counted)."""
     top = card.find('nxc')
     files, entries = [], {}
     if top is None or not card.isdir(top):
         return files, entries
     for name, is_dir, size in card.listdir(top):
+        if is_dir and name.lower() == CACHE.split('/')[1]:
+            continue
         if is_dir:
             inside = card.listdir(top + '/' + name)
             entries[name] = len(inside)
@@ -723,7 +729,9 @@ def scan(card):
 def make_plan(card, rows, rid, record, known):
     """The plan of an update to the release of these rows on this card: the steps INSTALL.NEX's UPDATE takes
     (tools/setup_card.py, update), in its order, with the launcher's own file last; and the record and NEWS.TXT it
-    writes. known() gives KNOWN.TXT's (path, crc, size), fetched only if a file needs it."""
+    writes. UPDATE's work on browser.cfg, enMenus.cfg and the top folders is not the client's: INSTALL.NEX has left
+    them so on a card whose launcher has the client (spec/UPDATE-PROTOCOL.md, needs). known() gives KNOWN.TXT's
+    (path, crc, size), fetched only if a file needs it."""
     plan = Plan(rid)
     card_rows = [r for r in rows if r[3] == 'c']
     entries = [(p, c, n) for _, c, n, _, p in card_rows]
@@ -765,13 +773,18 @@ def make_plan(card, rows, rid, record, known):
         else:
             writes.append((p, card.find(f.path), False))
     deletes = [f for f in files if f.ours and f.path.lower() not in by_path]
-    # the loader and its hand-off, whoever put them there, if not the release's
+    # the loader and its hand-off, whoever put them there, if not the release's; then the loader's old name deleted
+    loaders = False
     for p in LOADER:
         row = by_path.get(p.lower())
         if row is None or p == LAUNCHER:
             continue
         if not same(card, p, row[1], row[2]):
             plan.steps.append(('S', plan.need(row), card.place(p)))
+            loaders = True
+    old = card.find(OLD_LOADER)
+    if old is not None and not card.isdir(old):
+        plan.steps.append(('D', '-', old))
     left = {}
     for f in deletes:
         plan.steps.append(('D', '-', card.find(f.path)))
@@ -796,6 +809,17 @@ def make_plan(card, rows, rid, record, known):
         rec = record.get(row[4].lower())
         if not same(card, row[4], row[1], row[2], rec):
             plan.steps.append(('C', plan.need(row), card.place(row[4])))
+    # the loader's build cache, stale if the loader, its hand-off or a patch file changed: each file, then the folder
+    # if that leaves it empty
+    patch_written = any(p.count('/') == 2 and p.lower().startswith('nxc/') for p, _, _ in writes)
+    cache = card.find(CACHE)
+    if (loaders or deletes or patch_written) and cache is not None and card.isdir(cache):
+        inside = card.listdir(cache)
+        for name, is_dir, _ in inside:
+            if not is_dir:
+                plan.steps.append(('D', '-', cache + '/' + name))
+        if not any(is_dir for _, is_dir, _ in inside):
+            plan.steps.append(('R', '-', cache))
     written = {p.lower() for p, _, _ in writes}
     plan.record = b'NXC installed %s\r\n' % rid.encode() + b''.join(
         b'%08x %d %s\r\n' % (c, n, p.encode('ascii')) for p, c, n in entries
@@ -951,8 +975,13 @@ def write_plan(card, plan):
     card.rename(card.find(PLAN_NEW), 'PLAN.TXT')
 
 
+STEP_RE = re.compile(rb'(?:([DR]) (-)|([CS]) ([0-9A-F]{8}\.OBJ|[A-Z]{1,8}\.STG)) ([ -~]{1,240})')
+
+
 def read_plan(card):
-    """The committed plan's steps, or None."""
+    """The committed plan's steps, or None if there is none or it is not one. Every line is checked before any step
+    is taken: its first line, each step a letter D, C, R or S, its source (- for D and R, a staged file for C and S)
+    and a path of printable ASCII, and end last."""
     p = card.find(PLAN)
     if p is None:
         return None
@@ -961,17 +990,23 @@ def read_plan(card):
         return None
     steps = []
     for line in lines[1:-1]:
-        kind, source, path = line.decode('ascii').split(' ', 2)
-        steps.append((kind, source, path))
+        m = STEP_RE.fullmatch(line)
+        if not m:
+            return None
+        kind, source, path = (m.group(1) or m.group(3)), (m.group(2) or m.group(4)), m.group(5)
+        steps.append((kind.decode(), source.decode(), path.decode()))
     return steps
 
 
 def apply(card, say=print):
     """Takes the committed plan's steps from the first not done (DONE.TXT holds a byte for each done), each one safe
-    to take again; then clears c:/nxcupd. Returns how many steps were taken."""
+    to take again; then clears c:/nxcupd. Returns how many steps were taken. Failed, and nothing taken, if PLAN.TXT
+    is not a plan."""
+    if not card.exists(PLAN):
+        return 0
     steps = read_plan(card)
     if steps is None:
-        return 0
+        raise Failed('The plan is not one')
     done = card.size(card.find(DONE)) if card.exists(DONE) else 0
     for kind, source, path in steps[done:]:
         step(card, kind, source, path)
@@ -1028,8 +1063,9 @@ def swap(card, src, path):
 
 
 def clean(card):
-    """c:/nxcupd after an update: the plan first (so that nothing is taken again), then its progress and every
-    staged file; the state, the last announcement and anything else are kept."""
+    """c:/nxcupd after an update: the plan first (so that nothing is taken again), then every staged file, PLAN.NEW,
+    FILES.TXT and KNOWN.TXT, and DONE.TXT last, so that a cut in the clean-up leaves DONE.TXT for the next start to
+    clean up again. The state, the last announcement and anything else are kept."""
     if card.exists(PLAN):
         card.delete(card.find(PLAN))
     stage = card.find(STAGE)
@@ -1037,13 +1073,16 @@ def clean(card):
         return
     for name, is_dir, _ in card.listdir(stage):
         if not is_dir and (name.upper().endswith(('.OBJ', '.PRT', '.STG')) or
-                           name.upper() in ('DONE.TXT', 'PLAN.NEW', 'FILES.TXT', 'KNOWN.TXT')):
+                           name.upper() in ('PLAN.NEW', 'FILES.TXT', 'KNOWN.TXT')):
             card.delete(stage + '/' + name)
+    if card.exists(DONE):
+        card.delete(card.find(DONE))
 
 
 def start(card, say=print):
-    """What the launcher does as it opens, before its list: the last launcher's NXC.OLD deleted, and a committed plan
-    finished. Returns how many of its steps were taken."""
+    """What the launcher does as it opens, before its list: the last launcher's NXC.OLD deleted, a committed plan
+    finished (Failed if PLAN.TXT is not a plan, nothing taken), a clean-up cut short (DONE.TXT with no PLAN.TXT) done
+    again, or a plan never committed (PLAN.NEW alone) deleted. Returns how many of the plan's steps were taken."""
     old = temp_name(LAUNCHER, 'OLD')
     if card.exists(old):
         card.delete(card.find(old))
@@ -1051,15 +1090,15 @@ def start(card, say=print):
         n = apply(card, say)
         say('Finishing the update (%d steps)' % n)
         return n
-    if card.exists(DONE) or card.exists(PLAN_NEW):
-        for p in (DONE, PLAN_NEW):
-            if card.exists(p):
-                card.delete(card.find(p))
+    if card.exists(DONE):
+        clean(card)
+    elif card.exists(PLAN_NEW):
+        card.delete(card.find(PLAN_NEW))
     return 0
 
 
 def rescue_launcher(card):
-    """What .NEXCLASH (or the player, in the Browser) does if the power went between the launcher's two renames:
+    """What .nxcload (or the player, in the Browser) does if the power went between the launcher's two renames:
     c:/dot/NXC is not there and NXC.NEW is, whole. Renames it NXC."""
     new = temp_name(LAUNCHER, 'NEW')
     if not card.exists(LAUNCHER) and card.exists(new):
@@ -1075,7 +1114,7 @@ def update(card, site, pub, say=print):
     rec = read_record(card)
     if rec is None:
         return 'No record: c:/nxc/INSTALLED.TXT'
-    if card.find('dot/NEXCLASH') is None:
+    if card.find(LOADER[0]) is None:                # (also a card with only the old name: its NXC line calls .nexclash)
         return 'nxc is not set up on this card: use INSTALL.NEX'
     state = read_state(card)
     fields = fetch_announcement(card, site, pub, state)
@@ -1105,11 +1144,12 @@ def update(card, site, pub, say=print):
         return 'The card is nearly full: %d K more needed' % ((staged + plan.written + ROOM - card.free()) // 1024 + 1)
     card.makedirs(STAGE)
     download(card, site, plan, say)
-    write_plan(card, plan)
-    apply(card, say)
+    # the banner cleared before the commit, so that none ever offers an update a start is finishing
     state = read_state(card)
     state.seen, state.ready = max(state.seen, fields['seq']), None
     write_state(card, state)
+    write_plan(card, plan)
+    apply(card, say)
     g = plan.games
     return 'Updated to %s: %d new, %d updated, %d removed. Open NXC Games again' % (
         fields['release'], g['new'], g['updated'], g['removed'])

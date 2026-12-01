@@ -45,7 +45,7 @@ receives. What arrives is therefore never trusted for what it says, only for wha
    the list's.
 
 So every byte the client writes to the card is the signer's. That covers the patches, the games index and the clips,
-**the loader** (`dot/NEXCLASH`), its hand-off (`nextzxos/NXCHAND.BAS`), **the launcher** (`dot/NXC`), the nxc
+**the loader** (`dot/NXCLOAD`), its hand-off (`nextzxos/NXCHAND.BAS`), **the launcher** (`dot/NXC`), the nxc
 folder's README, and also the files of the release folder that never go on a card: **INSTALL.NEX**, RELEASE.TXT,
 KNOWN.TXT and README-INSTALL.txt (kind `r` in the list). So a PC tool, or a later Next, can check an INSTALL.NEX
 against a signed release too (`nxc_sign.py verify ANNOUNCE --pub KEY --release DIR` checks a whole release folder).
@@ -64,7 +64,7 @@ HTTPS from GitHub is then the root of trust, as it is for the first install anyw
 a release whose launcher holds the new key with the old key. After that update the card trusts only the new key.
 
 **Allowed places.** Even a genuine list may only put files under `nxc/` or at the three paths INSTALL.NEX writes
-(`dot/NEXCLASH`, `nextzxos/NXCHAND.BAS`, `dot/NXC`), with plain printable ASCII names, no `..`, no empty part, no
+(`dot/NXCLOAD`, `nextzxos/NXCHAND.BAS`, `dot/NXC`), with plain printable ASCII names, no `..`, no empty part, no
 `\ : * ? " < > |`, at most 240 characters. The client refuses a list that breaks any of these.
 
 ## The announcement: `nxc/u1`
@@ -83,6 +83,7 @@ Exactly 289 bytes, ASCII, CRLF lines, every field fixed in width so a Z80 can ta
 Anything else (another length, a byte out of place) is not an announcement. `needs` is the escape hatch: a release
 that needs something only INSTALL.NEX does (a new browser.cfg line, a new menu item, a new place on the card) is
 signed with `needs 02` or more, and today's client then says `A new release needs INSTALL.NEX` and fetches nothing.
+The client never changes browser.cfg or enMenus.cfg.
 
 ## The file list: `nxc/DATE-SHORT/FILES.TXT`
 
@@ -211,7 +212,7 @@ STATE.TXT, ASCII, CRLF lines:
 5. Otherwise GET `/nxc/DATE-SHORT/FILES.TXT` (unless `FILES.TXT` in the folder is already it), check length and hash,
    keep it. The banner counts, against the record alone (nothing else on the card is read): **games**, the folders of
    `nxc/` (not one starting with `_`) with a file new, changed (another CRC or size) or gone; **launcher**, `dot/NXC`
-   changed; **loader**, `dot/NEXCLASH` or `nextzxos/NXCHAND.BAS` changed; **clips**, any file under
+   changed; **loader**, `dot/NXCLOAD` or `nextzxos/NXCHAND.BAS` changed; **clips**, any file under
    `nxc/_games/show` changed or gone; and the bytes of the files new or changed.
 6. Write STATE.TXT.
 
@@ -223,11 +224,14 @@ The banner: `Update ready: ` then what applies of `N game(s)`, `launcher`, `load
 `tools/nxc_update_ref.py`, `update()`, step by step.
 
 1. **Recovery first** (as at every start, below).
-2. **The check**, always made (above, steps 1 to 5). A card with no `c:/dot/NEXCLASH` says to use INSTALL.NEX.
+2. **The check**, always made (above, steps 1 to 5). A card with no `c:/dot/NXCLOAD` says to use INSTALL.NEX. So
+   does one that has only the loader's name until 26.12.03, `c:/dot/NEXCLASH`: its NXC line and menu item call
+   `.nexclash`, and only INSTALL.NEX changes those.
 3. **The plan**, worked out before anything is changed: exactly what INSTALL.NEX's UPDATE does
    (`tools/setup_card.py`, `update`), with the list's `c` lines as the release.
    - Every file in `c:/nxc` and each folder in it is looked at (F_OPENDIR, F_READDIR; a folder's `.` and `..` are not
-     entries), but `INSTALLED.TXT`, `NEWS.TXT` and `LAUNCH.DAT` in `c:/nxc`, and the clips.
+     entries), but `INSTALLED.TXT`, `NEWS.TXT` and `LAUNCH.DAT` in `c:/nxc`, the clips, and the loader's build cache,
+     the folder `c:/nxc/_cache`.
    - **Whose a file is**: nxc's if the record lists its path (without regard to case) at its size; or else if its
      path, size and CRC-32 are those of a file of the list, or of KNOWN.TXT. KNOWN.TXT lists only `.nxc`, `.nfo` and
      `nxc/README.txt` (`make_release.history`), so it is fetched (by its hash, from the list's `r` line, 138K today)
@@ -238,11 +242,18 @@ The banner: `Update ready: ` then what applies of `N game(s)`, `launcher`, `load
    - nxc's files that the list does not have are deleted, and a folder that held only those (its entries counted
      before, each new file in it counted back) is removed once empty.
    - **The loader and its hand-off** are swapped in if the card's are not the list's (size, then CRC), whoever put
-     them there; **the launcher** the same, as the last step.
+     them there; **the launcher** the same, as the last step. A `c:/dot/NEXCLASH` left beside the loader (its name
+     until 26.12.03; an UPDATE of INSTALL.NEX cut short can leave one) is deleted just after them, as UPDATE deletes
+     it, and is not in the record.
+   - UPDATE also sees to browser.cfg's NXC line, the main menu's item and the folders `c:/dot`, `c:/nxc` and
+     `c:/tmp`; the client does not. On a card whose launcher has the client, INSTALL.NEX has left them as UPDATE
+     would, and a release that needs them changed is signed `needs 02`.
    - **The clips** (`nxc/_games/SHOW*`) are nxc's own, as the loader is: those the record or the list names that the
      new list has not are deleted; each one whose card file is not the list's is written. "Is the list's" trusts the
      record's CRC when the record has the file at the list's CRC and size and the card's size agrees, so tens of MB of
      clips are not read for their CRC.
+   - **The loader's build cache**: if the loader or its hand-off is swapped, or a patch file deleted or written, each
+     file in `c:/nxc/_cache` is deleted, then the folder if that leaves it empty, as UPDATE clears it.
    - **The record** (`RECORD.STG`): `NXC installed DATE SHORT`, then the `c` lines' `CRC SIZE PATH` for the loader's
      three, the clips, and each file written or kept, in the list's order. **NEWS.TXT** (`NEWS.STG`): `N FOLDER` or
      `U FOLDER` for each game folder new or updated, in the list's order; not written if there are none, or if it is
@@ -251,11 +262,13 @@ The banner: `Update ready: ` then what applies of `N game(s)`, `launcher`, `load
    `The card is nearly full: N K more needed`.
 5. **The fetch** (below): every file the steps need, into `c:/nxcupd`. **Until this ends, nothing outside
    `c:/nxcupd` has changed.**
-6. **The commit**: `RECORD.STG` and `NEWS.STG` written, any old `DONE.TXT` and `PLAN.NEW` deleted, the plan written as
-   `PLAN.NEW` and renamed `PLAN.TXT`. That rename is the moment the update is decided; from then on it is finished,
-   however often the power goes.
-7. **The apply** (below), then the clean-up: `PLAN.TXT` deleted first, then `DONE.TXT`, every `.OBJ`, `.PRT` and
-   `.STG`, `FILES.TXT` and `KNOWN.TXT`. `STATE.TXT` (its `ready` cleared, `seen` kept) and `U1.TXT` stay.
+6. **The commit**: `STATE.TXT` written first, its `ready` cleared and `seen` the announcement's, so that no banner
+   ever offers an update that a start is finishing; then `RECORD.STG` and `NEWS.STG` written, any old `DONE.TXT` and
+   `PLAN.NEW` deleted, the plan written as `PLAN.NEW` and renamed `PLAN.TXT`. That rename is the moment the update is
+   decided; from then on it is finished, however often the power goes.
+7. **The apply** (below), then the clean-up: `PLAN.TXT` deleted first, then every `.OBJ`, `.PRT` and `.STG`,
+   `PLAN.NEW`, `FILES.TXT` and `KNOWN.TXT`, and `DONE.TXT` last, so that a cut during the clean-up leaves `DONE.TXT`
+   for the next start to clean up again. `STATE.TXT` and `U1.TXT` stay.
 8. **The end**: `Updated to DATE SHORT: N new, N updated, N removed. Open NXC Games again`. U is not offered again in
    this run of the launcher.
 
@@ -283,10 +296,13 @@ For each file the plan needs, in the order of the steps, unless its `.OBJ` is th
 
 ### The plan: `PLAN.TXT`
 
-ASCII, CRLF lines; a plan without its `end` line is not one:
+ASCII, CRLF lines. It is checked whole before any step is taken: the first line, each step a letter `D`, `C`, `R`
+or `S`, its source (`-` for D and R; for C and S a file in `c:/nxcupd`, `HHHHHHHH.OBJ` or `NAME.STG`) and a path of
+printable ASCII (at most 240 characters), and `end` last. Anything else is not a plan: `The plan is not one`, and
+nothing is taken.
 
     NXC plan 1 2026-12-04 abcd123
-    S 1A2B3C4D.OBJ dot/NEXCLASH
+    S 1A2B3C4D.OBJ dot/NXCLOAD
     D - nxc/Old Game (1984)(X)/Old Game (1984)(X).nxc
     C 5E6F7A8B.OBJ nxc/New Game (1985)(Y)/New Game (1985)(Y).nxc
     R - nxc/Old Game (1984)(X)
@@ -297,9 +313,10 @@ ASCII, CRLF lines; a plan without its `end` line is not one:
     end
 
 A step is a letter, its source in `c:/nxcupd` (or `-`), and a path on the card: the card's own spelling for a file
-that is there, the list's for a new one. In UPDATE's order: the loader and hand-off, the deletes, the writes, the
-folders, the clips, NEWS.TXT, the record, and the launcher last. **Every step can be taken again** from its start, so
-after a cut the one that was under way is simply taken again:
+that is there, the list's for a new one. In UPDATE's order: the loader and hand-off (then a `c:/dot/NEXCLASH` left
+beside them deleted), the deletes, the writes, the folders, the clips, the build cache, NEWS.TXT, the record, and the
+launcher last. **Every step can be taken again** from its start, so after a cut the one that was under way is
+simply taken again:
 
 | Step | What | Taken again |
 |---|---|---|
@@ -316,8 +333,11 @@ to take again. The swapped file should be given the old one's attributes, as INS
 Before anything else, every open:
 
 1. `c:/dot/NXC.OLD` there: delete it (the launcher that was replaced last time; it is not the one running).
-2. `PLAN.TXT` there: take its steps from the one `DONE.TXT` counts, then clean up. Say `Finishing the update`.
-3. Otherwise a `DONE.TXT` or `PLAN.NEW` there: delete it (a plan that was never committed).
+2. `PLAN.TXT` there: check it whole (not a plan: `The plan is not one`, nothing changed), take its steps from the one
+   `DONE.TXT` counts, then clean up. Say `Finishing the update`.
+3. Otherwise `DONE.TXT` there: a clean-up cut short (before a commit there is never a `DONE.TXT`): the whole clean-up
+   again, so no `.OBJ` is left behind.
+4. Otherwise `PLAN.NEW` there: delete it (a plan that was never committed; the fetched files stay for U).
 
 The card is then always one of two things: as it was (the cut came before the commit), or as UPDATE would leave it,
 record and all (after it). `tests/test_nxc_update_ref.py` cuts the power at every one of the 140 or so changes an
@@ -335,7 +355,7 @@ handle.) After a swap U is not offered again in that run, so `NXC.OLD` is never 
 
 **The one window**: between the two renames there is no `c:/dot/NXC`, so a power cut there leaves a card whose NXC
 Games item says the command is missing. The window is two directory writes long. Three ways out, simplest first:
-`.NEXCLASH` (whenever a `.nxc` is opened from the Browser) renames `c:/dot/NXC.NEW` to `NXC` if `NXC` is missing and
+`.nxcload` (whenever a `.nxc` is opened from the Browser) renames `c:/dot/NXC.NEW` to `NXC` if `NXC` is missing and
 `NXC.NEW` is there (`rescue_launcher()`; `NXC.NEW` is always whole by then); the player can do that rename in the
 Browser; or INSTALL.NEX's UPDATE puts the launcher back from the zip.
 
@@ -347,7 +367,7 @@ INSTALL.NEX is next changed (and `tools/setup_card.py` with it, its model):
 - **INSTALL and UPDATE** delete `PLAN.TXT`, `PLAN.NEW`, `DONE.TXT` and every `.OBJ`, `.PRT` and `.STG` in
   `c:/nxcupd` after they finish: an offline update supersedes an online one that was not finished, which must never
   then be taken forward over it. They keep `STATE.TXT` and `U1.TXT` (`seen` is the rollback guard), and delete the
-  temporary names of the swap where they find them: `c:/dot/NXC.NEW`, `NXC.OLD`, `NEXCLASH.NEW`, `NEXCLASH.OLD`,
+  temporary names of the swap where they find them: `c:/dot/NXC.NEW`, `NXC.OLD`, `NXCLOAD.NEW`, `NXCLOAD.OLD`,
   `c:/nextzxos/NXCHAND.NEW`, `NXCHAND.OLD`, `c:/nxc/INSTALLED.NEW`, `INSTALLED.OLD`, `NEWS.NEW`, `NEWS.OLD`.
 - **REMOVE**, whatever the answer to deleting the patches, deletes all of `c:/nxcupd` and those temporary names, as
   the launcher is gone. If `PLAN.TXT` is there (an update cut short), it first says to open NXC Games once to finish
@@ -361,6 +381,7 @@ Every failure is one line, and the card is as it was before the step that failed
 | Line | When |
 |---|---|
 | `No record: c:/nxc/INSTALLED.TXT` | no record, or not one |
+| `nxc is not set up on this card: use INSTALL.NEX` | no `c:/dot/NXCLOAD` (a card with only the old `c:/dot/NEXCLASH` too) |
 | `No answer from updates.fogjaw.com` | no Wi-Fi, no connection, no answer in time, three dropped connections in a row |
 | `updates.fogjaw.com says N` | a status other than 200 or 206 |
 | `The answer came in pieces`, `The answer has no length`, `A wrong range came back` | an answer the client cannot use |
@@ -368,6 +389,7 @@ Every failure is one line, and the card is as it was before the step that failed
 | `The site offers an older update` | seq below the largest seen |
 | `The file list is not the one signed`, `The file list is not one` | FILES.TXT's hash or form |
 | `The site sent a wrong copy of NAME` | a file's hash, twice |
+| `The plan is not one` | `PLAN.TXT` not of its form (at a start, or at U) |
 | `A new release needs INSTALL.NEX: see github.com/jattree/nxc` | `needs` above the client's level |
 | `The card is nearly full: N K more needed` | room (step 4) |
 | `Stopped: press U to go on` | BREAK during the fetch (what came is kept) |
@@ -473,7 +495,7 @@ The launcher's parts after part 2 go from offset 49,152 in 8K parts, read and ru
 | Plan | the scan (the launcher's own), ownership (INSTALL.NEX's rules), the steps, RECORD.STG, NEWS.STG | about 6K | 5 |
 | Apply and recovery | the four steps, DONE.TXT, clean-up, NXC.OLD; run at every open | about 3K | 3 |
 | Harness | a fake ESP serving a site folder with ranges; power cuts on the harness's card | | 3 |
-| `.NEXCLASH`, INSTALL.NEX | the launcher rescue; `c:/nxcupd` and the temporary names (and `setup_card.py`) | under 1K | 2 |
+| `.nxcload`, INSTALL.NEX | the launcher rescue; `c:/nxcupd` and the temporary names (and `setup_card.py`) | under 1K | 2 |
 | Emulators and the KS3 | OverSpec, JNext, then the owner's KS3 against the live site | | 3 |
 
 **About 29 days of one developer's work, say 5 to 6 weeks**, the verifier and the downloader the largest risks: the

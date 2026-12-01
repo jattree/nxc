@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -51,6 +52,37 @@ def fake_card(root: Path) -> Path:
 def install(root: Path, release: Path) -> None:
     """INSTALL with the patches, as INSTALL.NEX does it (setup_card.py is its model)."""
     setup_card.setup(str(root), source=str(release), say=quiet, patches=True)
+
+
+def install_old(root: Path, release: Path) -> None:
+    """INSTALL with the patches of a release build_old made, by its own setup_card.py, as its INSTALL.NEX did it."""
+    tool = release.parent.parent / "old-tree" / "tools" / "setup_card.py"
+    subprocess.run([sys.executable, str(tool), str(root), "--release", str(release), "--patches"], capture_output=True,
+                   check=True)
+
+
+def as_older(root: Path) -> None:
+    """A card INSTALL set up, made the card a release from before 26.12.03 left: the loader as c:/dot/NEXCLASH (and
+    so in the record), the NXC line and the menu item calling .nexclash."""
+    dot = Path(setup_card.find(str(root), "dot"))
+    Path(setup_card.find(str(root), "dot", "NXCLOAD")).rename(dot / "NEXCLASH")
+    for path, new, old in (((root, "nxc", "INSTALLED.TXT"), b" dot/NXCLOAD\r\n", b" dot/NEXCLASH\r\n"),
+                           ((root, "nextzxos", "browser.cfg"), b'.nxcload "|"', b'.nexclash "|"'),
+                           ((root, "nextzxos", "enMenus.cfg"), b".$ nxcload p$", b".$ nexclash p$")):
+        p = Path(setup_card.find(str(path[0]), *path[1:]))
+        data = p.read_bytes()
+        assert data.count(new) == 1, p
+        p.write_bytes(data.replace(new, old))
+
+
+def with_old_loader(root: Path) -> None:
+    """A c:/dot/NEXCLASH left beside c:/dot/NXCLOAD, and in the record, as an UPDATE of INSTALL.NEX cut short before
+    it deleted it leaves one."""
+    loader = Path(setup_card.find(str(root), "dot", "NXCLOAD"))
+    data = b"the loader under its name until 26.12.03"
+    (loader.parent / "NEXCLASH").write_bytes(data)
+    rec = Path(setup_card.find(str(root), "nxc", "INSTALLED.TXT"))
+    rec.write_bytes(rec.read_bytes() + b"%08x %d dot/NEXCLASH\r\n" % (zlib.crc32(data), len(data)))
 
 
 def add_games(root: Path, folders: list[str]) -> None:
@@ -105,7 +137,7 @@ def remake(release: Path, date: str, *, loader: bytes | None = None, launcher: b
     put in or changed, folders dropped. Returns the new release id."""
     if loader is not None:
         (release / "dot").mkdir(exist_ok=True)
-        (release / "dot" / "NEXCLASH").write_bytes(loader)
+        (release / "dot" / "NXCLOAD").write_bytes(loader)
     if launcher is not None:
         (release / "dot").mkdir(exist_ok=True)
         (release / "dot" / "NXC").write_bytes(launcher)
@@ -138,9 +170,13 @@ def site_for(release: Path, out: Path, seq: str, seed: bytes = TEST_SEED, needs:
 
 
 def oracle(card: Path, release: Path, out: Path) -> tuple[Path, dict]:
-    """The card as INSTALL.NEX's UPDATE leaves it (setup_card.py --update), from a copy of it."""
+    """The card as INSTALL.NEX's UPDATE leaves it (setup_card.py --update), from a copy of it. Only for a card whose
+    browser.cfg and enMenus.cfg (and their copies) UPDATE leaves as they are, as on any card whose launcher has the
+    client: the client never changes them (spec/UPDATE-PROTOCOL.md)."""
     shutil.copytree(card, out)
     summary = setup_card.update(str(out), str(release), say=quiet)
+    cfgs = lambda t: {k: v for k, v in t.items() if k.startswith("nextzxos/") and k != "nextzxos/nxchand.bas"}
+    assert cfgs(tree(card)) == cfgs(tree(out)), "UPDATE changed %s" % diff(cfgs(tree(card)), cfgs(tree(out)))
     return out, summary
 
 
