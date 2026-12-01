@@ -506,7 +506,8 @@ upd_progress:
         call    k_of_sum
         ld      (up_m),hl
         call    dec_text
-        ld      hl,t_k_about                ; " K, about T min": what is left at 8K a second, 480K a minute
+        ld      hl,t_k_about                ; " K, about T min": what is left at 10K a second, 600K a minute (the
+                                            ; owner's KS3 fetched 1.1 MB at 11.5K a second, every GET a little more)
         call    copy_text
         push    de
         ld      hl,(up_m)
@@ -515,7 +516,7 @@ upd_progress:
         sbc     hl,de
         jr      nc,.left
         ld      hl,0
-.left:  ld      de,480
+.left:  ld      de,600
         call    div16
         inc     hl
         pop     de
