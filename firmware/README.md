@@ -654,6 +654,15 @@ block. Of the 111 chunks the 35 published `SET3` options have on `BNK1` banks, 8
 on the entry bank). Space Harrier Enhanced colours 32 of the patch's own banks and adds one: packed, 285,952 bytes, from
 597,248. Room it took: none; the packed part is 5 bytes smaller (3,499, 7,894 of its page with its tables).
 
+Also since 26.12.05, with only one bank to spare for a chunk's pages (S1, `pk_s1`), the stub's third page is M0's second
+when the shadow is not there: `pk_plan` keeps the third page itself in `pk_s2` (S2's first, or M0's second, which is
+odd), and once `pk_sets` has taken a chunk for the stub (a record with bit 7) and the page is M0's, M0's second page gets
+no room for streams (`pk_tail_end` 0). The stub is unchanged: it decodes a chunk at 0xA000 to 0xFFFF and runs from M0's
+first page alone. Chase H.Q.'s builds list every bank to 109, M0 being 110, so 111 was the only bank left and no chunk
+was the stub's: with `Speed` its packed `.nex` was 1,334,528 bytes with 68 of its banks written whole, and is now 548,096
+with only the entry bank whole and 65 chunks by the stub. No other published build changes. Room it took: the packed
+part 66 bytes (3,565, 7,960 of its page with its tables); nothing else.
+
 The packed part (`pak_start`, 3,014 bytes, 7,646 of its page with its tables) is read at ENTER by the cache's part into
 an 8K page `work_begin` takes beyond the build's own when there is one, and runs from it at 0x6000 (`pak_call`), as the
 big part does from the menu's; with no page to spare, a 1MB Next for a game that needs bank 47, SPACE, the fix off, or a

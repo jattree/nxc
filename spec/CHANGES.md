@@ -6,6 +6,39 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.05: M0's second page as the third page for a chunk
+
+- **What:** the stub decodes a chunk into three 8K pages the build does not use. Until now these were the two pages of
+  S1 and the first of S2, the two lowest banks from 8 up, on the Next, that the build does not list, besides M0. With no
+  S2, no chunk was the stub's.
+  - **The rule.** When there is S1 but no S2, the three pages are 2 x S1, 2 x S1 + 1 and 2 x M0 + 1, M0's second page,
+    unless the shadow (the entry bank's 16 bytes below the build's stack that M0 carries) lies in M0's second page, that
+    is, unless the build's stack is in its entry bank with SP - 16 (modulo 65,536) from 0xE000 to 0xFFFF. With the shadow
+    there, no chunk is the stub's, as before.
+  - **No streams in that page.** When at least one chosen chunk meets the terms (the only chunk of the chosen sets on its
+    bank, a `BNK1` bank or a bank the `SET3` adds, the set's `PKS1` giving it, not the entry bank, no trainer the menu
+    offers on it) and the third page is M0's, M0's second page is given no room for streams. This is decided before the
+    layout, so it holds even if the layout then writes every such bank whole; the stub's three pages are then zeros.
+  - **Byte 8** of the header is set when M0 is above 47, or when the stub applies a chunk and a bank of its three pages
+    is (S2, or S1 when the third is M0's).
+  - **Effect:** of the published patches, only Chase H.Q.'s builds change, those with a `SET3` option chosen. They list
+    every bank to 109, M0 is 110 and 111 is the only bank left. With `Speed` (or `Orig. pace`) chosen, the packed `.nex`
+    is 548,096 bytes, from 1,334,528: 78 banks left out (30 before), 65 chunks by the stub (none before), and of the
+    patch's own and the `SET3`'s banks only the entry bank written whole (68 before). Every other published build, with
+    no choice, each set, each toggle, the first trainer or all together, on a 2MB or a 1MB Next, is as before.
+    Spec: "A packed .nex".
+- **Reader needs:** no `OPT1` level and no flag. Patches are unchanged. A reader that writes packed `.nex` files picks the
+  three pages, and gives M0's second page no streams, this way to write the same bytes. A file written the old way is
+  still a valid packed `.nex`.
+- **Stubs:** none changed. `pakstub.bin` maps the three pages at 0xA000 to 0xFFFF and runs from M0's first page alone,
+  where its stack, parameters and list are; it maps M0's second page again only after the last bank, for the shadow and
+  the hand-off, which writes its 57 bytes there afresh.
+- **Vectors:** `vectors_pack.json`: `m0_second_page`, `vector_pack_set3.nxc` on a 1MB Next (highest bank 47, M0 46, so
+  only 47 to spare), each choice's bare and packed `.nex`, the stub's pages 94, 95 and 93, and M0's second page all
+  zeros with `Enhanced`; `m0_second_page_not_with_the_shadow_there`, a new `vector_pack_set3_high.nxc`, the same game
+  with its stack at 0xFFFE, so the shadow is in M0's second page, the pages zeros and no chunk the stub's. The earlier
+  vectors are unchanged.
+
 ## 26.12.05: `PKS1` for a `SET3`'s chunks on `BNK1` banks, and the stub applies them
 
 - **What:** a chosen `SET3`'s chunks on the patch's own `BNK1` banks are packed too, as a `SET2`'s are.
@@ -18,11 +51,12 @@ own made-up games, so a reader can be checked without anyone's game files; `test
     the bank, not the entry bank, and two banks S1 and S2. Its stream lies in a region as before, the chunk's stream after
     it, and the stub applies the chunk. The bank goes into the CRC by its `PAK1` term XOR the entry's. A `SET3`'s chunk on
     a bank of the game's own (from its snapshot or tape) is still written whole. Spec: "A packed .nex".
-  - **Effect,** with the `SET3` chosen: of the 111 chunks the 35 published `SET3` options have on `BNK1` banks, 80 are now
-    the stub's. Of the other 31, 28 are on the entry bank, two are Chase H.Q.'s (no two banks for a chunk's pages), and one
-    is Space Harrier's bank 13, written whole as no region above it has room. Space Harrier Enhanced, whose `SET3` adds one
-    bank and colours 32 of the patch's own, goes from 597,248 bytes packed to 285,952. Dizzy (the Ultimate Cartoon
-    Adventure) Enhanced goes from 367,872 to 236,800. The 35 options' files are 10,886,144 bytes in all, from 11,787,264.
+  - **Effect,** with the `SET3` chosen: of the 111 chunks the 35 published `SET3` options have on `BNK1` banks, 80 are
+    now the stub's. Of the other 31, 28 are on the entry bank, two are Chase H.Q.'s (no two banks for a chunk's pages,
+    until the entry above), and one is Space Harrier's bank 13, written whole as no region above it has room. Space
+    Harrier Enhanced, whose `SET3` adds one bank and colours 32 of the patch's own, goes from 597,248 bytes packed to
+    285,952. Dizzy (the Ultimate Cartoon Adventure) Enhanced goes from 367,872 to 236,800. The 35 options' files are
+    10,886,144 bytes in all, from 11,787,264.
 - **Reader needs:** no `OPT1` level and no flag. Patches with the wider block build the same files, byte for byte, as
   before, with every reader before this one.
   - The 26.12.04 dot command writes a `SET3`'s chunk on a bank of the base whole before it reads `PKS1` (`pk_head`), so

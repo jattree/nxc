@@ -130,7 +130,7 @@ class SpecAgainstVectors(unittest.TestCase):
                 self.assertLess(path.stat().st_size, 200_000, path.name)
         self.assertEqual(sorted(p.name for p in VECTORS.iterdir() if p.is_file()),
                          ["game_v1.z80", "game_v3.z80", "make_pack_vectors.py", "make_tape_vectors.py", "make_vectors.py", "pack_game.z80", "tape.tap",
-                          "tape.tzx", "tape_start.z80", "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector_label.nxc", "vector_pack.nxc", "vector_pack_m0.nxc", "vector_pack_set3.nxc",
+                          "tape.tzx", "tape_start.z80", "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector_label.nxc", "vector_pack.nxc", "vector_pack_m0.nxc", "vector_pack_set3.nxc", "vector_pack_set3_high.nxc",
                           "vector_tape.nxc", "vector_tapeset.nxc", "vector_toggle.nxc", "vectors.json", "vectors_label.json", "vectors_pack.json",
                           "vectors_tape.json", "vectors_tapeset.json", "vectors_toggle.json"])
 
@@ -638,6 +638,32 @@ class PackVectors(unittest.TestCase):
                 want = v["expected"][name]
                 self.assertEqual(self.digest(nxc.apply(patch, game=self.game, **kw)), want["bare"])
                 self.assertEqual(self.digest(nxc.apply_packed(patch, self.game, **kw)), want["packed"])
+
+    def test_m0s_second_page_as_a_chunks(self) -> None:
+        # Since 26.12.05: one bank to spare (47, on a 1MB Next, M0 46) and the shadow in M0's first page, so the stub's
+        # three pages are 47's two and M0's second, which holds no stream; with the stack at 0xFFFE the shadow is in M0's
+        # second page and no chunk is the stub's.
+        for key in ("m0_second_page", "m0_second_page_not_with_the_shadow_there"):
+            v = self.v[key]
+            patch = (VECTORS / v["file"]).read_bytes()
+            if "patch_md5" in v:
+                self.assertEqual(hashlib.md5(patch).hexdigest(), v["patch_md5"])
+            for name, kw in (("nothing", {}), ("Enhanced", dict(colours="Enhanced")),
+                             ("Enhanced and Smooth", dict(colours="Enhanced", toggles=["Smooth"])),
+                             ("Enhanced and Lives", dict(colours="Enhanced", chosen=[1]))):
+                with self.subTest(key=key, choice=name):
+                    want = v["expected"][name]
+                    self.assertEqual(self.digest(nxc.apply(patch, game=self.game, ram_top=v["ram_top"], **kw)), want["bare"])
+                    packed = nxc.apply_packed(patch, self.game, ram_top=v["ram_top"], **kw)
+                    self.assertEqual(self.digest(packed), want["packed"])
+                    if name == "Enhanced":
+                        head = packed[:512]
+                        listed = [b for b in range(112) if head[18 + b]]
+                        at = 512 + nxc.screen_size(head[10]) + 16384 * listed.index(head[139])
+                        stub = len(open(nxc.PAK_STUB, "rb").read())
+                        self.assertEqual(list(packed[at + stub - 3:at + stub]), v["pages"])
+                        if v["pages"][2] & 1:
+                            self.assertEqual(packed[at + 8192:at + 16384], bytes(8192))
 
     def test_the_menu(self) -> None:
         desc = bytes.fromhex(self.v["description"])

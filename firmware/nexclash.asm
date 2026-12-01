@@ -12591,8 +12591,8 @@ pk_plan:
         ld      a,b
         or      c
         jr      nz,.clr
-        ld      b,8                         ; the two banks a chunk is decoded to: from 8 up, on
-.sc:    ld      a,(pk_ram)                  ; this Next, not listed, not M0
+        ld      b,8                         ; the two banks a chunk is decoded to, S1 and S2: from 8
+.sc:    ld      a,(pk_ram)                  ; up, on this Next, not listed, not M0
         inc     a
         ld      a,b
         jr      nz,.known
@@ -12626,7 +12626,24 @@ pk_plan:
         ld      a,b
         cp      112
         jr      c,.sc
-.scd:
+.scd:   ld      hl,pk_s2                    ; its third page: S2's first; or (since 26.12.05) with S1
+        ld      a,(hl)                      ; alone, M0's second, unless the shadow is there (and then
+        add     a,a                         ; no streams there, .layout); none without S1
+        jr      nz,.s3
+        ld      a,(pk_s1)
+        or      a
+        jr      z,.s4
+        ld      a,(pk_shd)
+        or      a
+        jr      z,.m0p
+        ld      a,(pk_lo+1)
+        cp      $20
+        jr      nc,.s4
+.m0p:   ld      a,(pk_m0)
+        add     a,a
+        inc     a
+.s3:    ld      (hl),a
+.s4:
         ld      a,(HDR+139)                 ; the entry bank, written whole
         call    pk_mark
         ld      a,(trainer_count)           ; each bank a trainer the menu offers changes, chosen or not,
@@ -12751,6 +12768,21 @@ pk_plan:
         xor     a                           ; (the PAK1 walk may have stopped at it)
         ld      (walk_tag),a
         call    pk_sets
+        ld      a,(pk_s2)                   ; M0's second page a chunk's (odd), with a chunk the stub's:
+        rra                                 ; no streams there
+        jr      nc,.tl
+        ld      hl,pk_cks+8
+        ld      de,13
+        ld      b,112
+.tk:    bit     7,(hl)
+        jr      nz,.t0
+        add     hl,de
+        djnz    .tk
+        jr      .tl
+.t0:    ld      h,d                         ; (D 0)
+        ld      l,d
+        ld      (pk_tail_end),hl
+.tl:
         ld      hl,HDR+18+111               ; the highest bank the build lists
         ld      a,111
 .tp:    ld      b,(hl)
@@ -14269,8 +14301,7 @@ pk_m0turn:
         ld      (ix+7),a
         inc     a
         ld      (ix+8),a
-        ld      a,(pk_s2)
-        add     a,a
+        ld      a,(pk_s2)                   ; (a page)
         ld      (ix+9),a
 .nsc:   ld      a,(pk_list)                 ; past the list: zeros (the list's copy took 673)
         ld      l,a
@@ -14384,8 +14415,11 @@ pk_header:
         ld      a,(pk_ckon)                 ; or the banks for a chunk
         or      a
         jr      z,.mb
-        ld      a,(pk_s2)
+        ld      a,(pk_s1)
         cp      48
+        jr      nc,.big
+        ld      a,(pk_s2)                   ; (a page: S2's, or M0's second)
+        cp      96
         jr      c,.mb
 .big:   ld      a,1
         ld      (PK_BUF+8),a
@@ -14462,8 +14496,9 @@ pk_ram          equ pak_end + 38            ; ram_total, from the cache's part
 pk_bigk         equ pak_end + 39            ; the chosen SET3's slot, or 255, from the cache's part
 pk_bmap         equ pak_end + 40            ; 14: a bit for each bank it adds (B_MAP), from the cache's part
 pk_got          equ pak_end + 54            ; SLOTS: a PKS1 taken for each
-pk_s1           equ pk_got + SLOTS          ; the two banks a chunk is decoded to; from here to
-pk_s2           equ pk_s1 + 1               ; pk_shadow cleared by pk_plan
+pk_s1           equ pk_got + SLOTS          ; S1, the first bank a chunk is decoded to; from here to
+pk_s2           equ pk_s1 + 1               ; pk_shadow cleared by pk_plan. The third page: S2's first,
+                                            ; or M0's second (odd), or 0 for none
 pk_ckon         equ pk_s1 + 2               ; a bank the stub applies a chunk to is in the list
 pk_left         equ pk_s1 + 3               ; 14: a bit for each bank left out
 pk_regs         equ pk_left + 14            ; 14: and each holding streams
