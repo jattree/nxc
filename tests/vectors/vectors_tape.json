@@ -308,18 +308,18 @@
   },
   "fix off": {
    "length": 164352,
-   "crc32": "2a98290a",
-   "md5": "b6d1daa303644be1fc60dadaac90e6e6"
+   "crc32": "cc86f398",
+   "md5": "34984d345621f004423f2e0d311840cc"
   },
   "fix off from the tzx": {
    "length": 164352,
-   "crc32": "2a98290a",
-   "md5": "b6d1daa303644be1fc60dadaac90e6e6"
+   "crc32": "cc86f398",
+   "md5": "34984d345621f004423f2e0d311840cc"
   },
   "fix off with a trainer": {
    "length": 164352,
-   "crc32": "3c519b9a",
-   "md5": "5cdb13274171b5ac848767e594861c95"
+   "crc32": "da4f4108",
+   "md5": "65d65849ec7f78cf9d1f6b5d55d9047c"
   }
  },
  "refused": [

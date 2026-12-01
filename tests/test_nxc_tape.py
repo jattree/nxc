@@ -249,6 +249,44 @@ class Rebuild(unittest.TestCase):
             self.assertEqual((Path(d) / "plain_stub.bin").read_bytes(), nxc.PLAIN_STUB)
             self.assertIn("tail: %d" % nxc.PLAIN_TAIL_LEN, r.stdout + r.stderr)
 
+    def test_the_stub_turns_divmmc_automap_off(self) -> None:
+        # NextZXOS leaves NextReg $0A at 0x11, its bit 4 DivMMC's automap from core 3.01.10: left on, each interrupt
+        # pages DivMMC over the ROM under the game, and a game reading its keys through the ROM sees none (Bubble
+        # Bobble, fix off). The stub turns it off, as the toolkit's start-up code does for a fix-on build, and $06 bit
+        # 4, its place before; the other bits of each stay as they were. Run on the Z80 model, NEXTREG done here.
+        try:
+            import nex_harness as N
+        except ImportError:
+            self.skipTest("the z80 package is not installed")
+
+        class Next(N.NexMachine):
+            def input(self, port):
+                return self.nextregs.get(self.selected, 0) if port == 0x253B else super().input(port)
+
+            def output(self, port, value):
+                if port & 0xFF != 0xFE:                                     # the border: the tail sets it
+                    super().output(port, value)
+
+        nex = nxc.original_with_pokes(self.patch, self.tap, [])
+        start = struct.unpack_from("<H", nxc.start_header(self.z80), 32)[0]
+        m = Next(nex)
+        m.nextregs.update({0x0A: 0x11, 0x06: 0x1A, 0x05: 0x04, 0x08: 0x10})
+        z = m.m
+        for _ in range(100_000):
+            if z.pc == start:
+                break
+            op = bytes(z.memory[z.pc:z.pc + 4])
+            if op[:2] == b"\xED\x91":                                       # NEXTREG n,n
+                m.nextreg(op[2], op[3]); z.pc = (z.pc + 4) & 0xFFFF
+            elif op[:2] == b"\xED\x92":                                     # NEXTREG n,A
+                m.nextreg(op[2], z.a); z.pc = (z.pc + 3) & 0xFFFF
+            else:
+                z.ticks_to_stop = 1
+                z.run()
+        self.assertEqual(z.pc, start)
+        self.assertEqual(m.nextregs[0x0A], 0x01)
+        self.assertEqual(m.nextregs[0x06], 0x0A)
+
     def test_the_tail_s_place(self) -> None:
         head = bytearray(nxc.start_header(self.z80))
         five = bytearray(16384)
