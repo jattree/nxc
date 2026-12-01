@@ -86,7 +86,7 @@
               with the loading screen at ENTER.
               1.1: accepts the tape dumps (plain, MCM, +D, Speedlock); known-
               bad dumps are refused with the reason.
-              1.2: Music, AY sound effects and Kempston mouse options from
+              1.2: Music, AY effects, no music and Kempston mouse options from
               Goodboy & Tiboh's R-Type GT mod (2019).
 
   Note        Layer 2 scenery with half-pixel hardware scroll, figures as
@@ -94,17 +94,17 @@
               the logic. 1.2 adds three options from Goodboy & Tiboh's R-Type
               GT mod (2019), with their permission: Music (16 AY tunes: each
               level, title, boss, level done, mission over, continue, with the
-              music's own AY sound effects), AY sound effects (the mod's other
-              AY effects, no music) and Kempston mouse (the ship follows the
-              mouse; start and fire with its buttons). Music and AY sound
-              effects are never on together; both off is the original beeper
-              sound. The mod's cheat is trainer 1. Left out of the mod: its
-              longer mission-over wait, music during the pause, its title wait
-              and its level 8 edit. The game file is the tape: plain, MCM, +D
-              or the Speedlock releases (those need the NXC loader with byte
-              maps). Too large for the in-NEX menu: the loader builds it with
-              your choices. Needs a 2MB Next. The 1.0 snapshot patch is kept
-              beside this one as [RZX snapshot].
+              music's own AY sound effects), AY effects, no music (the mod's
+              other AY effects in place of the beeper) and Kempston mouse (the
+              ship follows the mouse; start and fire with its buttons). Music
+              and AY effects, no music are never on together; both off is the
+              original beeper sound. The mod's cheat is trainer 1. Left out of
+              the mod: its longer mission-over wait, music during the pause,
+              its title wait and its level 8 edit. The game file is the tape:
+              plain, MCM, +D or the Speedlock releases (those need the NXC
+              loader with byte maps). Too large for the in-NEX menu: the
+              loader builds it with your choices. Needs a 2MB Next. The 1.0
+              snapshot patch is kept beside this one as [RZX snapshot].
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -125,8 +125,11 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      1.0 run on a Spectrum Next through the NXC loader by the owner,
-              2026-11-22 (works); 1.1 and 1.2 in emulators and on the loader's
-              Z80 harness only; not played through every level by hand
+              2026-11-22 (works); 1.2 played by the owner with Music on a
+              Spectrum Next (KS3), 2026-12-01: the music fine, first start
+              40.2 s; 1.1 and 1.2's other options in emulators and on the
+              loader's Z80 harness only; not played through every level by
+              hand
 
   Replay      Verify : none: not verified (emulator evidence only;
               games/r_type.md "Evidence"); Result : BUILT, NOT VERIFIED;
@@ -146,12 +149,14 @@
   Coverage    Not covered: a full playthrough by hand; level 8's boss tune
               (its object code 0xEFE0 never ran in emulation); the replay
               equivalence check (no recordings); a 1MB Next (needs 2MB); the
-              Kempston mouse on a real PS/2 mouse; any of 1.1 or 1.2 on
-              hardware
+              Kempston mouse on a real PS/2 mouse; AY effects, no music and
+              Kempston mouse on hardware
 
   Hardware    Spectrum Next: the owner ran 1.0 (the snapshot patch, same game
-              build) through the NXC loader, 2026-11-22: works. 1.1's tape
-              route and 1.2's options not yet run on hardware
+              build) through the NXC loader, 2026-11-22: works. The owner
+              played 1.2 with Music on a Spectrum Next (KS3), 2026-12-01: the
+              music fine, first start 40.2 s. 1.2's other options not yet run
+              on hardware
 
   Nothing here claims a result on real hardware unless the line above says so.
 

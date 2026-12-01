@@ -15,10 +15,10 @@ R-Type 1.2 is Dean Woodyatt's R-Type 1.1 with three toggles more:
 | Toggle | What it is | The authors' parts | Where |
 |---|---|---|---|
 | Music | The music on every level and at the title, each boss, a level done, mission over and the continue screen (16 tunes), with the music's own AY sound effects | the sound bank (player, tunes and effects, 16,286 bytes), 21 effect numbers, the effect hand-over | bank 26; the glue in page 24 |
-| AY sound effects | The mod's other AY sound effects in place of the beeper ones, no music | the effects player (0xF87C-0xFB44), the interrupt's three sound tasks, 2 effect numbers | bank 0 |
+| AY effects, no music | The mod's other AY sound effects in place of the beeper ones, no music | the effects player (0xF87C-0xFB44), the interrupt's three sound tasks, 2 effect numbers | bank 0 |
 | Kempston mouse | The ship follows the mouse; a mouse button starts the game and fires | the driver (0xF618-0xF796) and its hooks | bank 4; banks 0, 2, 5 |
 
-Music and AY sound effects are never on together (the mod's own switch has those two settings); both off is the
+Music and AY effects, no music are never on together (the mod's own switch has those two settings); both off is the
 original beeper sound. The mod's cheat is Dean's trainer 1, Infinite lives, byte for byte.
 
 **Where the mod and Dean's build meet.** The mod pages through port 7FFD, which on the Next maps the ROM over slots 0
@@ -52,7 +52,7 @@ python3 tools/mods/rtype_gt.py patch --patch11 R-TYPE-1.1.nxc --tape "R-Type (19
 on the SCL's sound bank and game, and writes `base.nex`, `intro.nex`, `start.z80`, `music.nex`, `effects.nex` and
 `mouse.nex`. `patch` remakes the patch with Dean's 1.1 recipe, all read from the 1.1 patch: its 7 tape targets (their
 byte maps and names), tape banks 58-61, its known-bad dumps, the Advanced intro screen toggle and its 4 trainers; with
-the three toggles as logic toggles and the rule that Music excludes AY sound effects. `--dumps` is a folder holding
+the three toggles as logic toggles and the rule that Music excludes AY effects, no music. `--dumps` is a folder holding
 every dump 1.1 accepts or refuses, found by MD5. `rtype_gt.fields` holds the INF1, PRF1 and HLP1 lines that change.
 
 Needs Python 3, sjasmplus, the `z80` package (`pip install z80`) and, for `patch`, the zx0 compressor

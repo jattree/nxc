@@ -3,7 +3,7 @@
 The glue on a Z80: it never writes 7FFD, maps the sound bank (bank 26) in only around the player's own calls, on its
 own stack, and puts bank 0 back; each tune start gives the player the tune the mod starts at that moment, after doing
 the instruction its CALL took the place of; level 8's boss tune plays once a level load; the pause quietens the AY. The
-mouse's two pagings are MMU writes of the same length. The published patch keeps Music and AY sound effects apart and
+mouse's two pagings are MMU writes of the same length. The published patch keeps Music and AY effects, no music apart and
 has Dean's 1.1 recipe. With the player's own files (the plain tape and RTYPE_GT.SCL, found by MD5 under NXC_REFERENCE)
 the builder makes again the very builds the patch rebuilds. Needs sjasmplus and the z80 package; the files are game and
 mod data, never in this repository, and the tests that need them skip without them."""

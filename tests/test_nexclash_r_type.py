@@ -1,6 +1,6 @@
 """The .NEXCLASH dot command on the Z80 harness with the published R-Type tape patch (1.2) and the player's own dumps: a
 plain tape, a Speedlock tape (byte maps) and a two-tape set each give the .nex nxc.apply gives, the one the patch's INF1
-names; every one of its 7 targets, with every choice of its 4 toggles the menu allows (Music and AY sound effects never
+names; every one of its 7 targets, with every choice of its 4 toggles the menu allows (Music and AY effects, no music never
 together) and with the trainers, gives what nxc.apply gives; a dump the patch's REJ1 names is refused with its message. The dumps are game data, never in this repository:
 they are found by MD5 under NXC_REFERENCE, and the test is skipped without them. Needs the zx0 compressor (NXC_ZX0_DIR)."""
 from __future__ import annotations
@@ -96,11 +96,11 @@ class RType(T.Base):
         return nxc.FileSet([p.read_bytes() for p in paths], [nxc.kind_of_name(str(p)) for p in paths])
 
     def test_every_target_with_every_choice_the_menu_allows(self) -> None:
-        # menu keys: 1-4 the trainers, 5 the clash fix, 6 Advanced intro screen, 7 Music, 8 AY sound effects, 9 Kempston mouse
-        keys = {"Advanced intro screen": "6", "Music": "7", "AY sound effects": "8", "Kempston mouse": "9"}
+        # menu keys: 1-4 the trainers, 5 the clash fix, 6 Advanced intro screen, 7 Music, 8 AY effects, no music, 9 Kempston mouse
+        keys = {"Advanced intro screen": "6", "Music": "7", "AY effects, no music": "8", "Kempston mouse": "9"}
         self.assertEqual([n for n, _ in nxc.toggles_of(self.patch)], list(keys))
         choices = [on for k in range(5) for on in itertools.combinations(keys, k)
-                   if not ("Music" in on and "AY sound effects" in on)]
+                   if not ("Music" in on and "AY effects, no music" in on)]
         self.assertEqual(len(choices), 12)
         for md5s in self.targets:
             for on in choices:
@@ -113,11 +113,11 @@ class RType(T.Base):
                     self.assertEqual(bytes(m.written[T.NEX]), nxc.apply(self.patch, game=self.game(paths), toggles=list(on)))
 
     def test_the_two_sounds_turn_each_other_off_and_the_trainers_go_with_them(self) -> None:
-        for keys, on in ((["7", "8", "9", "6"], ["AY sound effects", "Kempston mouse", "Advanced intro screen"]),
+        for keys, on in ((["7", "8", "9", "6"], ["AY effects, no music", "Kempston mouse", "Advanced intro screen"]),
                          (["8", "7", "9"], ["Music", "Kempston mouse"])):
             with self.subTest(keys=keys):
                 m, failed, message, paths = self.run_case(self.targets[0], keys=keys + ["1", "2", "3", "4", "enter"])
-                self.assertIn("Also off: " + ("Music" if keys[0] == "7" else "AY sound effects"), m.screens[3])   # as the second key comes
+                self.assertIn("Also off: " + ("Music" if keys[0] == "7" else "AY effects, no music"), m.screens[3])   # as the second key comes
                 self.assertFalse(failed, message)
                 want = nxc.apply(self.patch, game=self.game(paths), toggles=on, chosen=["1", "2", "3", "4"])
                 self.assertEqual(bytes(m.written[T.NEX]), want)

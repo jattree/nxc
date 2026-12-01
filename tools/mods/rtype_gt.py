@@ -6,10 +6,10 @@ other AY sound effects player, and the Kempston mouse driver and its hooks. rtyp
 Neither this file nor the glue holds anything of the game or the mod: both come from the player's files.
 
   builds  OUT_DIR   from R-Type 1.1 and the plain tape, Dean's build again (MD5 checked), and from the SCL the three
-                    builds the toggles need, each the same length and banks as his: Music, AY sound effects, Kempston
+                    builds the toggles need, each the same length and banks as his: Music, AY effects, no music, Kempston
                     mouse. Also the start state and the intro build, for `patch`.
   patch   OUT.nxc   R-Type 1.2: Dean's 1.1 recipe (its 7 tape targets, tape banks 58-61, REJ1, the intro toggle and
-                    4 trainers, all read from the 1.1 patch) plus the three toggles, Music and AY sound effects never on
+                    4 trainers, all read from the 1.1 patch) plus the three toggles, Music and AY effects, no music never on
                     together. The dumps are found by MD5 under --dumps. Notes and proof lines come from --fields.
 
 Needs Python 3, sjasmplus, the `z80` package (to run the authors' own Hrust 1 depacker) and, for `patch`, the zx0
@@ -37,7 +37,7 @@ BASE_MD5 = '16e4645ef701f4678d4de7d4fb915cac'       # Dean's r_type_tape_sprites
 INTRO_MD5 = '2dcd62b328b955833a88120075dc265e'      # the same with Advanced intro screen on
 START_MD5 = 'e9642d1a06747f8398481b0b2dfffc1c'      # Dean's r_type_tape_start.z80, the state the build starts from
 INTRO = 'Advanced intro screen'
-MUSIC, EFFECTS, MOUSE = 'Music', 'AY sound effects', 'Kempston mouse'
+MUSIC, EFFECTS, MOUSE = 'Music', 'AY effects, no music', 'Kempston mouse'
 
 # ---------------------------------------------------------------- the authors' parts, from the SCL
 
