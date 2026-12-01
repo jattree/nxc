@@ -38,6 +38,8 @@ CHECK = 10                  # frames between two memory checks
 STRICT, LOOSE = 16, 128     # bytes of game memory that may differ: in step (a wipe's two sides), nearly (a reel)
 MAX_FRAMES = 15000          # of a recording, at most (5 minutes)
 ATTEMPT_SECONDS = 240       # an attempt that takes longer than this is given up
+LEARN = 30                  # checks (300 frames) from which the bytes a build keeps its own way are learnt
+OWNED_MAX = 1024            # bytes a build may keep its own way; more means it never matched the recording
 FLOOR_MAX = 256             # bytes that always differ, at most, in a build that ever matches its recording
 ALONE_FRAMES = 3000         # frames OverSpec plays of a recording SkoolKit cannot read far enough
 DEADLINE = None
@@ -419,7 +421,7 @@ def over_time():
         raise RuntimeError('over the time limit of an attempt')
 
 
-def drive(os_bin, nex, scan, pic_frames, check_frames, scratch, target=None, resync=(), strict=STRICT):
+def drive(os_bin, nex, scan, pic_frames, check_frames, scratch, target=None, resync=(), strict=STRICT, owned=None):
     """Drive the patched build with the recording's keys -> ({frame: 192x256 indices}, {frame: differing bytes of game
     memory}, how many bytes the patch changes, the frames it was put back in step at). target: the patch's target
     snapshot state when the recording starts from another one: the build is then put at the recording's start. resync:
@@ -450,7 +452,9 @@ def drive(os_bin, nex, scan, pic_frames, check_frames, scratch, target=None, res
             teleport(o, scan.start_ram, scan.start_regs, mask, have)
         o.text('pause')
         o.text('detach')
-        pics, diffs, synced = {}, {}, []
+        pics, diffs, synced, early = {}, {}, [], []
+        learn = owned is None
+        owned = np.zeros(0xC000, dtype=bool) if owned is None else owned
         last = max(max(pic_frames, default=0), max(check_frames, default=0))
         game = mask.copy()
         game[:0x1B00] = True                        # a resync leaves the screen alone
@@ -473,21 +477,37 @@ def drive(os_bin, nex, scan, pic_frames, check_frames, scratch, target=None, res
             if k in pic_frames:
                 pics[k] = next_screen(o.picture(True))
             if k in check_frames and k in scan.ram:
-                diffs[k] = game_diff(o.memory(), scan.memory(k), scan.sp[k], mask)
-        return pics, diffs, int(mask[0x1B00:].sum()), synced
+                d = diff_bytes(o.memory(), scan.memory(k), scan.sp[k], mask)
+                if learn and len(early) < LEARN:
+                    early.append((k, d))
+                    if len(early) == LEARN:
+                        owned = np.sum([x for _, x in early], axis=0) >= 0.8 * LEARN
+                        for k2, x in early:
+                            diffs[k2] = count_diff(x & ~owned)
+                    else:
+                        diffs[k] = count_diff(d)
+                else:
+                    diffs[k] = count_diff(d & ~owned)
+        return pics, diffs, int(mask[0x1B00:].sum()), synced, owned
     finally:
         o.close()
 
 
-def game_diff(ram, want, sp, mask):
-    """Bytes of game memory (above the screen) that differ, but for those the patch changed, the stack's dead area and
-    whole buffers (a run of 512 bytes or more, gaps of up to 8 bytes inside it): a build may use a buffer of the game's
-    in its own way (Green Beret's Enhanced build, 0x8002-0x87FE), while a game out of step differs everywhere."""
+def diff_bytes(ram, want, sp, mask):
+    """The bytes of game memory (above the screen) that differ, as an array, but for those the patch changed and the
+    stack's dead area."""
     a, b = np.frombuffer(ram, dtype=np.uint8), np.frombuffer(want, dtype=np.uint8)
     d = (a != b) & ~mask
     d[:0x1B00] = False
     lo, hi = max(0, sp - 0x4000 - 256), max(0, sp - 0x4000 + 16)
     d[lo:hi] = False
+    return d
+
+
+def count_diff(d):
+    """How many of those bytes differ, but for whole buffers (a run of 512 bytes or more, gaps of up to 8 inside it):
+    a build may use a buffer of the game's in its own way (Green Beret's Enhanced build, 0x8002-0x87FE), while a game
+    out of step differs everywhere."""
     idx = np.nonzero(d)[0]
     if not len(idx):
         return 0
@@ -495,6 +515,10 @@ def game_diff(ram, want, sp, mask):
     starts = np.concatenate(([0], breaks + 1))
     ends = np.concatenate((breaks, [len(idx) - 1]))
     return int(sum(e - s + 1 for s, e in zip(starts, ends) if idx[e] - idx[s] < 512))
+
+
+def game_diff(ram, want, sp, mask):
+    return count_diff(diff_bytes(ram, want, sp, mask))
 
 
 def capture_original(os_bin, rzx, frames, scan, scratch):
@@ -793,7 +817,10 @@ def run_game(cfg, pick, a, source='patched'):
             target = None                           # the recording starts where the build does
         say('  %d frames; driving the %s build in OverSpec%s, checking its memory every %d frames' % (
             scan.frames, build_name, ', put at the recording\'s start' if target else '', CHECK))
-        _, diffs, masked, _ = drive(a.overspec, nex, scan, set(), set(scan.ram), scratch, target)
+        _, diffs, masked, _, owned = drive(a.overspec, nex, scan, set(), set(scan.ram), scratch, target)
+        if owned.sum() > OWNED_MAX:
+            raise RuntimeError('no stretch of %d s with movement stays nearly in step: the build never matches the '
+                               'recording (%d bytes always differ)' % (length // 50, owned.sum()))
         early = sorted(diffs[k] for k in sorted(diffs)[:60])     # the first 600 frames: in step there, if anywhere
         floor = early[len(early) // 5] if early else 0
         if floor > FLOOR_MAX:
@@ -808,8 +835,8 @@ def run_game(cfg, pick, a, source='patched'):
         if not wins:
             raise RuntimeError('no stretch of %d s with movement stays nearly in step' % (length // 50))
         frames = list(range(wins[0][0], min(wins[0][0] + length, scan.frames + 1)))
-        npics, diffs2, _, _ = drive(a.overspec, nex, scan, set(frames), {k for k in frames if k in scan.ram},
-                                    scratch, target, set(), strict)
+        npics, diffs2, _, _, _ = drive(a.overspec, nex, scan, set(frames), {k for k in frames if k in scan.ram},
+                                       scratch, target, set(), strict, owned)
         sok = step_ok(diffs2, scan.frames, strict)
         opics, _ = capture_original(a.overspec, rzx, set(frames), scan, scratch)
         frames = [k for k in frames if k in npics and k in opics]

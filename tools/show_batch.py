@@ -93,7 +93,7 @@ def enhanced_args(patch):
     return []
 
 
-def discover(reference, records, work):
+def discover(reference, records, work, dumps=None):
     """Every published patch -> its game: folder, patch, the reference copy of its target, its recordings and build."""
     cache_path = os.path.join(work, 'batch', 'md5-cache.json')
     cache = {}
@@ -101,7 +101,8 @@ def discover(reference, records, work):
         with open(cache_path) as f:
             cache = {k: tuple(v) for k, v in json.load(f).items()}
     by_md5 = {}
-    for here, _, names in os.walk(reference, followlinks=True):
+    for here, _, names in [x for top in [reference] + ([dumps] if dumps and os.path.isdir(dumps) else [])
+                           for x in os.walk(top, followlinks=True)]:
         for n in names:
             if n.lower().endswith(SNAPSHOTS + ('.tap', '.tzx')):
                 p = os.path.join(here, n)
@@ -316,15 +317,15 @@ def run(g, a):
             if g['game'] and not g['tape']:         # the published patch on its own dump
                 recs = order_recordings(g, g['rzxs'] or g['others'])
                 if recs:
-                    if g['enhanced']:
-                        patched.append(('enhanced', recs[0], 'patch'))
+                    if g['enhanced']:                   # Enhanced is worth another recording before the default build
+                        patched += [('enhanced', r, 'patch') for r in recs[:TRIES]]
                     patched.append(('default', recs[0], 'patch'))
             elif g['toolkit']:                      # a tape patch, or no dump: the toolkit's build from the record's start
                 tk = g['toolkit']
                 recs = order_recordings(g, tk['rzxs'], start=tk['snapshot'])
                 if recs:
                     if tk['enhanced']:
-                        patched.append(('enhanced', recs[0], 'toolkit'))
+                        patched += [('enhanced', r, 'toolkit') for r in recs[:TRIES]]
                     if tk['default']:
                         patched.append(('default', recs[0], 'toolkit'))
             attempts += patched
@@ -561,6 +562,8 @@ def main(argv=None):
                     help='capture again the games skipped for these reasons (such as "recording too short")')
     ap.add_argument('--hours', type=float, default=6, help='start no game after this many hours (default 6)')
     ap.add_argument('--allow-stale', action='store_true', help='run even when the records are behind their remote')
+    ap.add_argument('--dumps', default=os.path.expanduser('~/nxc-show-work/dumps'),
+                    help='more game files (the patches\' dumps) to build from, read only; never in a repository')
     ap.add_argument('--attempt-seconds', type=int, default=240, help='give up an attempt after this long (default 240)')
     ap.add_argument('--videos', default=os.path.expanduser('~/nxc-test/Launcher clips preview/all'),
                     help='where the video a game goes')
@@ -573,7 +576,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     a.work = os.path.abspath(a.work)
     os.makedirs(os.path.join(a.work, 'batch'), exist_ok=True)
-    games = discover(a.reference, a.records, a.work)
+    games = discover(a.reference, a.records, a.work, a.dumps)
     check_inputs(a, games)
     seen = {}
     for g in sorted(games, key=lambda g: g['folder'].lower()):
