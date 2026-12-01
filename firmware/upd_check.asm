@@ -65,7 +65,9 @@ chk_main:
         call    state_write
 .banner:
         jp      ready_result
-.check: call    record_read
+.check: call    upd_need                    ; (behind the list, CHECK came alone)
+        jp      c,ck_fail
+        call    record_read
         ld      a,(upd_job)                 ; the chip: C 0 background, 1 foreground
         or      a
         ld      c,0

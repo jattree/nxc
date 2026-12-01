@@ -11,9 +11,62 @@ DATA_PAGES      equ 3                       ; for the check's and the plan's tab
 
 ; ---- the parts
 
-; A: a part (P_NET to P_LAST). A: its page, read in from this file the first time; carry and A = E_NO_RAM or E_CUT if
-; it cannot be. On the launcher's stack only (it may take a page); 0x6000 is "not known" after.
-part_load:
+; HL: parts (P_NET to P_LAST), a 0 after them; carry set to take the data pages too. Each read in from this file
+; the first time, into a page of its own; carry and A = E_NO_RAM or E_CUT if one cannot be. From the launcher or from
+; the task (a part that runs while it does so is put back: 0x6000 and 0x4000 as they were).
+upd_load:
+        push    af
+        ld      a,(mmu3)
+        ld      (pl_mmu3),a
+        ld      a,(mmu2)
+        ld      (pl_mmu2),a
+        ld      a,BASIC_MMU2                ; (NextZXOS's page there for its calls)
+        call    map2
+        pop     af
+        push    af
+.part:  ld      a,(hl)
+        or      a
+        jr      z,.data
+        inc     hl
+        push    hl
+        call    part_read
+        pop     hl
+        jr      nc,.part
+        pop     hl                          ; (the flag for the data pages, dropped)
+        jr      .back
+.data:  pop     af
+        jr      nc,.back                    ; (NC: none asked for)
+        ld      hl,upd_dpages
+        ld      b,DATA_PAGES
+.page:  ld      a,(hl)
+        or      a
+        jr      nz,.had
+        call    page_take                   ; (keeps BC, HL)
+        jr      nc,.took
+        ld      a,E_NO_RAM
+        jr      .back
+.took:  ld      (hl),a
+.had:   inc     hl
+        djnz    .page
+        or      a
+.back:  push    af                          ; the pages as they were
+        ld      a,(pl_mmu2)
+        call    map2
+        ld      a,(pl_mmu3)
+        inc     a
+        jr      z,.unknown
+        dec     a
+        call    map3
+        pop     af
+        ret
+.unknown:
+        dec     a
+        ld      (mmu3),a
+        pop     af
+        ret
+
+; A: a part. Read in if it is not (upd_load's work, without its care for the pages mapped).
+part_read:
         ld      c,a
         ld      b,0
         ld      hl,upd_pages
@@ -160,37 +213,17 @@ map2:   push    af
 ; E_CUT if a part cannot be had. On the launcher's stack.
 task_start:
         ld      (upd_job),a
-        ld      hl,job_parts_check
-        cp      UJ_UPDATE
-        jr      c,.parts
-        ld      hl,job_parts_update
-        jr      z,.parts
+        ld      hl,job_parts_bg             ; behind the list: CHECK alone, which asks for the rest when it is due
+        or      a                           ; (NC: no data pages)
+        jr      z,.load
         ld      hl,job_parts_recover
-.parts: ld      a,(hl)
-        or      a
-        jr      z,.made
-        inc     hl
-        push    hl
-        call    part_load
-        pop     hl
-        jr      nc,.parts
-        ret
-.made:  ld      a,(upd_job)                 ; the data pages, but for a recovery
         cp      UJ_RECOVER
-        jr      z,.ready
-        ld      hl,upd_dpages
-        ld      b,DATA_PAGES
-.data:  ld      a,(hl)
-        or      a
-        jr      nz,.had
-        call    page_take                   ; (keeps BC, HL)
-        jr      nc,.took
-        ld      a,E_NO_RAM
-        ret
-.took:  ld      (hl),a
-.had:   inc     hl
-        djnz    .data
-.ready: xor     a
+        jr      z,.load
+        ld      hl,job_parts_update
+        scf                                 ; and the data pages
+.load:  call    upd_load
+        ret     c
+.made:  xor     a
         ld      (task_cancel),a
         ld      (upd_result),a
         ld      hl,TASK_STACK_TOP - 2 * 7   ; as task_yield leaves it: its six registers' worth, then where to go
@@ -205,9 +238,16 @@ task_start:
         ld      (task_on),a
         or      a
         ret
-job_parts_check:        db      P_NET, P_HASH, P_VER1, P_VER2, P_CHECK, 0
+job_parts_bg:           db      P_CHECK, 0
 job_parts_update:       db      P_NET, P_HASH, P_VER1, P_VER2, P_CHECK, P_PLAN, P_PLAN2, P_APPLY, 0
 job_parts_recover:      db      P_APPLY, 0
+job_parts_net:          db      P_NET, P_HASH, P_VER1, P_VER2, 0
+
+; From CHECK, once the check behind the list is due: the parts it needs and the data pages. Carry and A an E_* if not.
+upd_need:
+        ld      hl,job_parts_net
+        scf
+        jp      upd_load
 
 ; The task's first frame: the job's part, then the end.
 task_main:

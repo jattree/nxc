@@ -14,6 +14,8 @@ task_mmu3:      db      $ff                 ; its 0x6000 then,
 task_mmu2:      db      BASIC_MMU2          ; and its 0x4000
 main_sp:        dw      0                   ; the launcher's stack, while the task runs
 pl_at:          ds      4
+pl_mmu3:        db      0                   ; upd_load's: what was at 0x6000,
+pl_mmu2:        db      0                   ; and 0x4000
 
 upd_job:        db      0                   ; UJ_*
 upd_result:     db      0                   ; E_*
