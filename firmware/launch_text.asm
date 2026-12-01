@@ -53,7 +53,7 @@ s_nxc_slash:    db      "c:/nxc/", 0
 s_nxc_dir:      db      "c:/nxc", 0
 s_cache:        db      "c:/nxc/LAUNCH.DAT", 0
 s_show_idx:     db      "c:/nxc/_games/SHOW.IDX", 0
-s_show_pak:     db      "c:/nxc/_games/SHOW00.PAK", 0
+s_show_pak:     db      "c:/nxc/_games/SHOW/0/00000000.PAK", 0
 s_show_magic:   db      "NXSH"
 t_original:     db      "Original", 0
 t_nexclash:     db      "NexClash", 0

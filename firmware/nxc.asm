@@ -708,12 +708,21 @@ PICK:           ds      264
 cwd_now:        ds      PATH_SIZE           ; the folder last made current, as given
 STRIPES:        ds      120                 ; loading stripes: each row's colour, 0 to leave it (launch_card.asm)
 rv_done:        ds      120                 ; the reveal: each row of the picture loaded
-SHOW_E:         ds      32                  ; the clip playing: its entry of SHOW.IDX (launch_show.asm)
-show_rt:        dw      0                   ; SHOW.IDX's row table's place,
-show_et:        dw      0                   ; and its entries'
-show_k:         dw      0
-show_pref:      db      0
-show_n:         db      0
+SHOW_E:         ds      48                  ; the clip playing: its entry of SHOW.IDX (launch_show.asm)
+show_et:        dw      0                   ; SHOW.IDX's entries' place
+show_first:     dw      0                   ; the game's first entry,
+show_k:         dw      0                   ; the one playing,
+show_types:     ds      4                   ; by type, which it has (from the first; $ff none)
+show_then:      db      0                   ; the reel after a wipe shown once ($ff none)
+show_flen:      ds      4                   ; the game's file's length
+show_rpos:      ds      4                   ; the record read's place
+show_fx:        db      0                   ; and its first column
+show_lo:        db      0                   ; the columns drawn: from,
+show_hi:        db      0                   ; to
+wipe_back:      db      0                   ; the wipe's way back,
+wipe_rn:        db      0                   ; its record now,
+wipe_pos:       ds      WIPE_RECS * 4       ; their places,
+wipe_after:     ds      4                   ; and after them
 show_pos:       ds      4                   ; the next record's place in the chunk,
 show_end:       ds      4                   ; and the entry's end
 show_t:         dw      0                   ; when the last frame was shown
@@ -723,7 +732,6 @@ show_buf:       db      0                   ; the page its columns are in
 show_zn:        dw      0
 show_ptr:       dw      0
 show_lastx:     db      0
-show_lim:       db      0
 show_ended:     db      0
 show_colh:      db      0
 show_mmu2:      db      0

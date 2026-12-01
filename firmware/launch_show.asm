@@ -1,19 +1,20 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Copyright (C) 2026 NextTang contributors
 ;
-; The show: a game's clip in the panel, from c:/nxc/_games/SHOW.IDX and its chunks SHOWnn.PAK (spec/SHOW-FORMAT.md;
-; tools/show_pack.py's play is the reference). Once a ready game's picture (or card) is shown and has been held a
-; moment, its clip plays: a reel looping, a wipe pair swept from the original to NexClash and back, or a card. A
-; record at a time is read into the media page (a zx0 record decoded into the picture's page, idle by then), checked,
-; and its columns drawn with that page at 0x4000 (MMU2, put back at once) and Layer 2's at 0x6000. One read or one
-; frame's drawing between key reads: any move ends it (pic_close). SHOW.IDX is read and checked once, the first time
-; it is wanted, and kept open; not there, damaged or not this GAMES.TXT's: no clip at all. A chunk missing or not its
-; length, or a damaged record: that game's panel as it was, its clip not tried again until the cursor moves. Part of
+; The show: a game's clips in the panel, from c:/nxc/_games/SHOW.IDX and the game's own file SHOW/<L>/<NAME>.PAK
+; (spec/SHOW-FORMAT.md; tools/show_pack.py's read_pack and play are the reference). Once a ready game's picture (or
+; card) is shown and has been held a moment, its clips play: a game with a reel and a wipe shows the wipe once (a
+; wipe pair held, swept from the original to NexClash, held; else a wipe reel's one round), then its reel looping;
+; else its reel, wipe pair (swept there and back), wipe reel or card, looping. A record at a time is
+; read into the media page (a zx0 record decoded into the picture's page, idle by then), checked, and its columns
+; drawn with that page at 0x4000 (MMU2, put back at once) and Layer 2's at 0x6000. One read or one frame's drawing
+; between key reads: any move ends it (pic_close). SHOW.IDX is read and checked once, the first time it is wanted, and
+; kept open; not there, damaged or not this GAMES.TXT's: no clip at all. The game's file missing or not its length,
+; or a damaged record: that game's panel as it was, its clips not tried again until the cursor moves. Part of
 ; nxc.asm's launcher (launch.asm), bank 2.
 
-SH_HEAD         equ 32                      ; SHOW.IDX: its header, an entry, a chunk's record
-SH_ENTRY        equ 32
-SH_CHUNK        equ 12
+SH_HEAD         equ 32                      ; SHOW.IDX: its header, an entry
+SH_ENTRY        equ 48
 R_KEY           equ 1                       ; a record's flags
 R_ZX0           equ 2
 R_LOOP          equ 4
@@ -21,6 +22,7 @@ R_MORE          equ 8
 SHOW_HOLD       equ 50                      ; frames the picture is shown before its clip
 WIPE_STEP       equ 2                       ; columns the wipe's divider moves a frame
 WIPE_HOLD       equ 50                      ; frames each side of the wipe is held
+WIPE_RECS       equ 8                       ; records a wipe's way back may take
 GF_SHOW         equ 8                       ; a game's flag: it has a clip
 NR_MMU2         equ $52
 show_e          equ SHOW_E                  ; the entry playing (in the dot command's 8K)
@@ -50,7 +52,7 @@ show_index:
         ld      bc,SH_HEAD
         call    read_to
         jp      c,show_shut
-        ld      hl,show_head                ; NXSH, 1, 32, 32
+        ld      hl,show_head                ; NXSH, 1, 32, 48
         ld      de,s_show_magic
         call    same4
         jp      nz,show_shut
@@ -62,13 +64,13 @@ show_index:
         ld      a,(show_head + 6)
         cp      SH_ENTRY
         jp      nz,show_shut
-        ld      hl,(show_head + 21)         ; a chunk's record 12, the panel 160 by 120
-        ld      de,PIC_W << 8 | SH_CHUNK
-        or      a
-        sbc     hl,de
+        ld      hl,(show_head + 20)         ; 0, 0, the panel 160 by 120
+        ld      a,h
+        or      l
         jp      nz,show_shut
-        ld      a,(show_head + 23)
-        cp      PIC_H
+        ld      hl,(show_head + 22)
+        ld      de,PIC_H << 8 | PIC_W
+        sbc     hl,de                       ; (no carry from OR)
         jp      nz,show_shut
         ld      hl,show_head + 8            ; this GAMES.TXT's
         ld      de,games_len
@@ -83,29 +85,23 @@ show_index:
         or      a
         sbc     hl,de
         jp      nz,show_shut
-        ld      a,(show_head + 20)          ; the row table's place: 32 + 12 C
-        ld      l,a
-        ld      h,0
+        add     hl,de                       ; the entries' place: 32 + 2 R
         add     hl,hl
-        add     hl,hl
+        ld      de,SH_HEAD
+        add     hl,de
+        ld      (show_et),hl
+        ld      hl,(show_head + 18)         ; its length: + 48 E + 4, below 64K
         ld      d,h
         ld      e,l
         add     hl,hl
-        add     hl,de
-        ld      de,SH_HEAD
-        add     hl,de
-        ld      (show_rt),hl
-        ld      de,(game_count)             ; the entries': + 2 R
-        add     hl,de
-        add     hl,de
-        ld      (show_et),hl
-        ld      de,(show_head + 18)         ; its length: + 32 E + 4, below 64K
-        ld      b,5
-.x32:   ex      de,hl
-        add     hl,hl
-        ex      de,hl
         jp      c,show_shut
-        djnz    .x32
+        add     hl,de                       ; 3 E
+        jp      c,show_shut
+        ld      b,4
+.x16:   add     hl,hl
+        jp      c,show_shut
+        djnz    .x16
+        ld      de,(show_et)
         add     hl,de
         jp      c,show_shut
         ld      de,4
@@ -122,11 +118,7 @@ show_index:
         jp      nz,show_shut
         call    sum_start                   ; its sum, of all but its last 4 bytes
         ld      hl,0
-        ld      (show_pos),hl
-        ld      (show_pos + 2),hl
-        ld      a,(show_fh)
-        ld      hl,show_pos
-        call    seek_to
+        call    show_seek16
         jp      c,show_shut
         ld      hl,(show_len)
         ld      de,-4
@@ -174,7 +166,7 @@ show_index:
         ld      de,sum_acc
         call    same4
         jp      nz,show_shut
-        ld      hl,(show_rt)                ; the row table: GF_SHOW where a game has an entry
+        ld      hl,SH_HEAD                  ; the row table: GF_SHOW where a game has an entry
         call    show_seek16
         jp      c,show_shut
         ld      hl,(game_count)
@@ -228,9 +220,28 @@ show_seek16:
         ld      hl,show_at
         jp      seek_to
 
-; ---- a game's clip
+; HL: an entry's number. Its 48 bytes into show_try; carry if they cannot be read.
+show_entry:
+        ld      d,h                         ; its place: entries' + 48 n
+        ld      e,l
+        add     hl,hl
+        add     hl,de
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        ld      de,(show_et)
+        add     hl,de
+        call    show_seek16
+        ret     c
+        ld      a,(show_fh)
+        ld      hl,show_try
+        ld      bc,SH_ENTRY
+        jp      read_to
 
-; The cursor's game's picture or card is shown: if it is ready and has a clip, the clip next, once it has been held.
+; ---- a game's clips
+
+; The cursor's game's picture or card is shown: if it is ready and has a clip, its clips next, once it has been held.
 show_after:
         xor     a
         ld      (pic_state),a
@@ -259,7 +270,7 @@ show_after:
         ld      (pic_state),a
         ret
 
-; Held long enough: its entry found and checked, its chunk opened, its first record next.
+; Held long enough: the game's entries counted, its file opened and its first clip started.
 show_start:
         ld      hl,(frames)
         ld      de,(show_t)
@@ -270,7 +281,7 @@ show_start:
         ret     c
         ld      hl,(pic_game)               ; its first entry
         add     hl,hl
-        ld      de,(show_rt)
+        ld      de,SH_HEAD
         add     hl,de
         call    show_seek16
         jp      c,show_fail
@@ -280,134 +291,178 @@ show_start:
         call    read_to
         jp      c,show_fail
         ld      hl,(show_at)
-        ld      (show_k),hl
-        xor     a
-        ld      (show_pref),a               ; the best type so far: reel 4, wipe reel 3, wipe 2, card 1
-.entry: ld      hl,(show_k)                 ; each entry of this row
+        ld      (show_first),hl
+        ld      hl,show_types               ; which it has: each type's entry, from the first ($ff none)
+        ld      b,4
+.clear: ld      (hl),$ff
+        inc     hl
+        djnz    .clear
+        xor     a                           ; (at most 4, one of each type)
+        ld      (show_then),a
+.count: ld      a,(show_then)
+        cp      4
+        jr      z,.counted
+        ld      e,a
+        ld      d,0
+        ld      hl,(show_first)
+        add     hl,de
         ld      de,(show_head + 18)
         or      a
         sbc     hl,de
-        jr      nc,.chosen
-        ld      hl,(show_k)
-        add     hl,hl
-        add     hl,hl
-        add     hl,hl
-        add     hl,hl
-        add     hl,hl
-        ld      de,(show_et)
+        jr      nc,.counted
         add     hl,de
-        call    show_seek16
-        jp      c,show_fail
-        ld      a,(show_fh)
-        ld      hl,show_try
-        ld      bc,SH_ENTRY
-        call    read_to
+        call    show_entry
         jp      c,show_fail
         ld      hl,(show_try)
         ld      de,(pic_game)
         or      a
         sbc     hl,de
-        jr      nz,.chosen
-        ld      a,(show_try + 2)            ; its preference
-        ld      hl,show_prefs - 1
-        or      a
-        jr      z,.next
-        cp      5
-        jr      nc,.next
-        add     a,l
-        ld      l,a
-        adc     a,h
-        sub     l
-        ld      h,a
-        ld      a,(show_pref)
-        cp      (hl)
-        jr      nc,.next
-        ld      a,(hl)
-        ld      (show_pref),a
-        ld      hl,show_try
-        ld      de,show_e
-        ld      bc,SH_ENTRY
-        ldir
-.next:  ld      hl,(show_k)
-        inc     hl
-        ld      (show_k),hl
-        jr      .entry
-.chosen:
-        ld      a,(show_pref)
-        or      a
-        jp      z,show_fail
-        ld      a,(show_e + 3)              ; its flags: loops, zx0, nothing else
-        and     ~3
-        jp      nz,show_fail
-        ld      a,(show_e + 4)              ; W x H at x, y inside the panel
-        or      a
-        jp      z,show_fail
-        ld      hl,show_e + 6
-        add     a,(hl)
-        jp      c,show_fail
-        cp      PIC_W + 1
+        jr      nz,.counted
+        ld      a,(show_try + 2)
+        dec     a
+        cp      4
         jp      nc,show_fail
-        ld      a,(show_e + 5)
-        or      a
-        jp      z,show_fail
-        ld      hl,show_e + 7
-        add     a,(hl)
-        jp      c,show_fail
-        cp      PIC_H + 1
-        jp      nc,show_fail
-        ld      a,(show_e + 11)             ; the launcher's palette
-        or      a
-        jp      nz,show_fail
-        ld      a,(show_e + 12)             ; its chunk: in the table, and its length
-        cp      27
-        jp      nc,show_fail
-        ld      (show_n),a
-        ld      hl,SH_HEAD
-        ld      a,(show_head + 20)
-        ld      b,a
-.chunk: ld      a,b
-        or      a
-        jp      z,show_fail
-        push    bc
-        push    hl
-        call    show_seek16
-        jr      c,.cfail
-        ld      a,(show_fh)
-        ld      hl,show_try
-        ld      bc,SH_CHUNK
-        call    read_to
-.cfail: pop     hl
-        pop     bc
-        jp      c,show_fail
-        ld      a,(show_n)
-        ld      de,(show_try)
-        cp      e
-        jr      z,.found
-        ld      de,SH_CHUNK
+        ld      e,a
+        ld      d,0
+        ld      hl,show_types
         add     hl,de
-        dec     b
-        jr      .chunk
-.found: ld      a,(show_n)                  ; SHOWnn.PAK
-        ld      b,'0' - 1
-.ten:   inc     b
-        sub     10
-        jr      nc,.ten
-        add     a,'0' + 10
+        ld      a,(show_then)
+        ld      (hl),a
+        inc     a
+        ld      (show_then),a
+        jr      .count
+.counted:
+        ld      a,(show_then)
+        or      a
+        jp      z,show_fail
+        ld      hl,(show_types)             ; L reel, H wipe pair
+        ld      a,(show_types + 3)          ; the wipe: the pair, else the wipe reel
+        inc     h
+        jr      z,.wipe
+        dec     h
+        ld      a,h
+.wipe:  ld      h,a
+        ld      a,l                         ; a reel and a wipe: the wipe once, then the reel
+        inc     a
+        jr      z,.alone
+        ld      a,h
+        inc     a
+        jr      z,.alone
+        ld      a,l
+        ld      (show_then),a
+        ld      a,h
+        jr      .chosen
+.alone: ld      a,$ff                       ; else one, looping: the reel, wipe pair, wipe reel or card
+        ld      (show_then),a
+        ld      hl,show_types
+        ld      b,4
+.pick:  ld      a,(hl)
+        inc     a
+        jr      nz,.found
+        inc     hl
+        djnz    .pick
+.found: dec     a
+.chosen:
+        ld      e,a
+        ld      d,0
+        ld      hl,(show_first)
+        add     hl,de
+        ld      (show_k),hl
+        ld      hl,(show_first)             ; its file: the first entry's letter and name
+        call    show_entry
+        jp      c,show_fail
+        ld      a,(show_try + 12)           ; A to Z, or 0
+        cp      '0'
+        jr      z,.letter
+        cp      'A'
+        jp      c,show_fail
+        cp      'Z' + 1
+        jp      nc,show_fail
+.letter:
         ld      (s_show_pak + 19),a
-        ld      a,b
-        ld      (s_show_pak + 18),a
+        ld      hl,show_try + 16            ; 8 of 0-9 and A-F
+        ld      de,s_show_pak + 21
+        ld      b,8
+.name:  ld      a,(hl)
+        call    is_digit
+        jr      c,.hex
+        cp      'A'
+        jp      c,show_fail
+        cp      'F' + 1
+        jp      nc,show_fail
+.hex:   ld      (de),a
+        inc     hl
+        inc     de
+        djnz    .name
         ld      hl,s_show_pak
         call    open_read
         jp      c,show_fail
         ld      (show_ch),a
-        ld      de,show_try + 12            ; its length the table's
+        ld      de,show_flen                ; its length the entry's
         call    length_of
         jp      c,show_fail
-        ld      hl,show_try + 4
-        ld      de,show_try + 12
+        ld      hl,show_flen
+        ld      de,show_try + 24
         call    same4
         jp      nz,show_fail
-        ld      hl,show_e + 16              ; its data inside it: 16 <= offset, offset + length <= the chunk's
+        ld      a,(show_page)               ; the media page, the first time
+        or      a
+        jr      nz,.page
+        call    page_take
+        jp      c,show_fail
+        ld      (show_page),a
+.page:  ld      a,NR_MMU2                   ; 0x4000's page, put back after each use
+        call    nr_read
+        ld      (show_mmu2),a
+        ld      a,PS_SHOW
+        ld      (pic_state),a
+        ld      hl,(show_k)
+; HL: an entry of the game's. It checked (and its file the first's), and started: the panel black, its first record
+; next; a wipe's labels under the picture, else the game's own lines there.
+show_begin:
+        ld      (show_k),hl
+        call    show_entry
+        jp      c,show_fail
+        ld      hl,(show_try)               ; the game's
+        ld      de,(pic_game)
+        or      a
+        sbc     hl,de
+        jp      nz,show_fail
+        ld      a,(show_try + 2)            ; a type of the four
+        dec     a
+        cp      4
+        jp      nc,show_fail
+        ld      a,(show_try + 3)            ; its flags: loops, zx0, nothing else
+        and     ~3
+        jp      nz,show_fail
+        ld      a,(show_try + 4)            ; W x H at x, y inside the panel
+        or      a
+        jp      z,show_fail
+        ld      hl,show_try + 6
+        add     a,(hl)
+        jp      c,show_fail
+        cp      PIC_W + 1
+        jp      nc,show_fail
+        ld      a,(show_try + 5)
+        or      a
+        jp      z,show_fail
+        ld      hl,show_try + 7
+        add     a,(hl)
+        jp      c,show_fail
+        cp      PIC_H + 1
+        jp      nc,show_fail
+        ld      a,(show_try + 11)           ; the launcher's palette
+        or      a
+        jp      nz,show_fail
+        ld      hl,show_try + 24            ; its file the one open: its length
+        ld      de,show_flen
+        call    same4
+        jp      nz,show_fail
+        ld      hl,show_try                 ; the entry, to play
+        ld      de,show_e
+        ld      bc,SH_ENTRY
+        ldir
+        ld      hl,show_e + 32              ; its data inside the file: 16 <= offset, offset + length <= its length
         ld      de,show_pos
         ld      bc,4
         ldir
@@ -427,37 +482,28 @@ show_start:
         ld      bc,4
         ldir
         ld      hl,show_end
-        ld      de,show_e + 20
+        ld      de,show_e + 36
         call    add32
-        ld      hl,show_try + 4             ; the chunk's length - the end: not below 0
-        ld      de,show_try + 12
+        jp      c,show_fail
+        ld      hl,show_flen                ; its length - the end: not below 0
+        ld      de,show_at
         ld      bc,4
         ldir
-        ld      hl,show_try + 12
+        ld      hl,show_at
         ld      de,show_end
         call    sub32
         jp      c,show_fail
-        ld      a,(show_page)               ; the media page, the first time
-        or      a
-        jr      nz,.page
-        call    page_take
-        jp      c,show_fail
-        ld      (show_page),a
-.page:  ld      a,NR_MMU2                   ; 0x4000's page, put back after each use
-        call    nr_read
-        ld      (show_mmu2),a
         xor     a
         ld      (show_have),a
         ld      (show_cont),a
         ld      (wipe_on),a
         call    pic_blank                   ; the clip on black
-        ld      a,(show_e + 2)
+        ld      a,(show_e + 2)              ; a wipe's labels
         cp      2
-        call    z,wipe_labels
-        ld      a,PS_SHOW
-        ld      (pic_state),a
-        ret
-show_prefs:     db      4, 2, 1, 3          ; by type: reel, wipe pair, card, wipe reel
+        jp      z,wipe_labels
+        cp      4
+        jp      z,wipe_labels
+        jp      info_again
 
 ; The clip will not play: the game's panel as it was (its picture drawn again), and not tried again until the
 ; cursor moves.
@@ -479,10 +525,10 @@ show_step:
         ld      a,(show_have)
         or      a
         jr      nz,.due
-        ld      hl,show_pos                 ; the entry's end: a card, or a reel that does not loop, stays
+        ld      hl,show_pos                 ; the entry's end: a card, or a reel that does not loop
         ld      de,show_end
         call    same4
-        jr      nz,show_read
+        jp      nz,show_read
         xor     a
         ld      (pic_state),a
         ld      hl,show_ch
@@ -508,12 +554,24 @@ show_step:
         ret     c
 .draw:  ld      a,(show_e + 2)
         cp      2
+        jr      nz,.reel
+        ld      a,(show_rec + 2)            ; a wipe pair once: after NexClash held, the reel
+        and     R_LOOP
         jp      z,wipe_step
-        ld      a,$ff                       ; every column
-        ld      (show_lim),a
+        ld      a,(wipe_on)
+        or      a
+        jp      nz,wipe_step
+        ld      a,(show_then)
+        inc     a
+        jp      z,wipe_step
+        jr      show_next
+.reel:
+        ld      hl,$ff00                    ; every column
+        ld      (show_lo),hl
         call    show_draw
         jp      c,show_fail
-; A record drawn: the frame shown if it was its last, and the place of the next.
+; A record drawn: the frame shown if it was its last, and the place of the next; at the end of a round, the game's
+; next clip once this one has played ENTRY_FRAMES.
 show_done:
         xor     a
         ld      (show_have),a
@@ -528,17 +586,39 @@ show_done:
         ret     z
         ld      a,4                         ; at each loop, the pass over the folders gets a turn
         ld      (show_bgturn),a
-        ld      hl,show_e + 16              ; after the loop record: the entry's loop place (frame 1)
+        ld      hl,show_e + 32              ; after the loop record: the entry's loop place (frame 1)
         ld      de,show_pos
         ld      bc,4
         ldir
         ld      hl,show_pos
-        ld      de,show_e + 28
-        jp      add32
+        ld      de,show_e + 44
+        call    add32
+        ld      a,(show_then)               ; a wipe reel's round, once: the reel next
+        inc     a
+        ret     z
+; The wipe shown once: the game's reel, looping from now on.
+show_next:
+        ld      a,(show_then)
+        ld      e,a
+        ld      d,0
+        ld      a,$ff
+        ld      (show_then),a
+        ld      hl,(show_first)
+        add     hl,de
+        jp      show_begin
 
+; HL: a place in the game's file. The next record read from there (show_read).
+show_read_at:
+        ld      de,show_pos
+        ld      bc,4
+        ldir
 ; The next record: its header checked, its payload read into the media page and its check compared, a zx0 one
-; decoded into the picture's page. show_buf: the page its columns are in.
+; decoded into the picture's page. show_buf: the page its columns are in; show_fx: its first column.
 show_read:
+        ld      hl,show_pos                 ; (where it was)
+        ld      de,show_rpos
+        ld      bc,4
+        ldir
         ld      a,(show_ch)
         ld      hl,show_pos
         call    seek_to
@@ -636,7 +716,9 @@ show_read:
         or      a
         sbc     hl,de
         jp      nz,show_fail
-.have:  ld      a,1
+.have:  ld      a,($6000)                   ; (its first column, the buffer still at 0x6000)
+        ld      (show_fx),a
+        ld      a,1
         ld      (show_have),a
         ld      hl,$4000                    ; its columns, at 0x4000 when drawn
         ld      (show_ptr),hl
@@ -660,8 +742,9 @@ show_mmu2_back:
         pop     de
         ret
 
-; The record's columns from show_ptr drawn, those up to column show_lim; show_ptr left on the next. Carry if it is
-; not a payload: a column out of order or past the clip, a span outside it, no end mark.
+; The record's columns from show_ptr: those from show_lo to show_hi drawn, those before passed over; show_ptr left
+; on the first after show_hi. Carry if it is not a payload: a column out of order or past the clip, a span outside
+; it, no end mark.
 show_draw:
         ld      a,(show_buf)
         call    show_mmu2_at
@@ -670,23 +753,23 @@ show_draw:
 .cols:  ld      hl,(show_ptr)
 .col:   ld      a,h                         ; inside the record's page
         cp      $60
-        jr      nc,.bad
+        jp      nc,.bad
         ld      a,(hl)
         cp      $ff
-        jr      z,.end
+        jp      z,.end
         ld      c,a                         ; x: after the last, inside the clip, up to the limit
         ld      a,(show_lastx)
         cp      $ff
         jr      z,.first
         cp      c
-        jr      nc,.bad
+        jp      nc,.bad
 .first: ld      a,(show_e + 4)
         dec     a
         cp      c
-        jr      c,.bad
-        ld      a,(show_lim)
+        jp      c,.bad
+        ld      a,(show_hi)
         cp      c
-        jr      c,.held
+        jp      c,.held
         ld      a,c
         ld      (show_lastx),a
         inc     hl
@@ -695,7 +778,11 @@ show_draw:
         ld      a,b
         or      a
         jr      z,.bad
-        push    hl
+        ld      a,(show_lo)                 ; before show_lo: passed over
+        cp      c
+        jr      z,.draw
+        jr      nc,.skip
+.draw:  push    hl
         push    bc
         ld      a,(show_e + 6)              ; Layer 2's column: PIC_X + entry x + x
         add     a,c
@@ -746,7 +833,21 @@ show_draw:
 .spanned:
         pop     bc
         djnz    .span
-        jr      .col
+        jp      .col
+.skip:  inc     hl                          ; a column passed over: its spans, not drawn
+        ld      a,(hl)
+        inc     hl
+        bit     7,a
+        jr      nz,.one
+        and     $7f
+        add     a,l
+        ld      l,a
+        jr      nc,.next
+        inc     h
+        jr      .next
+.one:   inc     hl
+.next:  djnz    .skip
+        jp      .col
 .badp:  pop     bc
 .bad:   scf
         ret
@@ -760,26 +861,40 @@ show_draw:
         ld      (show_ended),a              ; (columns past the limit wait)
         ret
 
-; A wipe pair's record, a frame at a time: frame 0 at once; then frame 1's columns, and the loop record's back to
-; frame 0, as a divider sweeping across passes them, a mark on the frame where it is.
+; ---- the wipe pair
+
+; Its frame 0 at once; then frame 1's columns as a divider sweeps from the left, so that NexClash is left of it and
+; the original right; held; then the loop record's (frame 0 again) as it sweeps back from the right, its records
+; (a frame may take several) from the last; a mark on the frame where the divider is.
 wipe_step:
         ld      a,(show_rec + 2)
         and     R_KEY
         jr      z,.sweep
-        ld      a,$ff                       ; frame 0: all of it
-        ld      (show_lim),a
+        ld      hl,$ff00                    ; frame 0: all of it
+        ld      (show_lo),hl
         call    show_draw
         jp      c,show_fail
         jp      show_done
 .sweep: ld      a,(wipe_on)
         or      a
         jr      nz,.on
-        ld      a,1                         ; the sweep begins
+        ld      a,(show_rec + 2)            ; the sweep begins: from the left, or back from the right
+        and     R_LOOP
+        ld      (wipe_back),a
+        ld      a,1
         ld      (wipe_on),a
         xor     a
         ld      (wipe_x),a
         ld      hl,(frames)
         ld      (wipe_t),hl
+        ld      a,(wipe_back)
+        or      a
+        jr      z,.on
+        call    wipe_records                ; back: its records found, the last read
+        ret     c
+        ld      a,(show_e + 4)
+        ld      (wipe_x),a
+        ret
 .on:    ld      hl,(frames)                 ; once a frame
         ld      de,(wipe_t)
         or      a
@@ -788,8 +903,13 @@ wipe_step:
         ld      hl,(frames)
         ld      (wipe_t),hl
         call    wipe_mark_off
-        ld      a,(wipe_x)
-        ld      (show_lim),a
+        ld      a,(wipe_back)
+        or      a
+        jr      nz,.back
+        ld      a,(wipe_x)                  ; from the left: up to the divider
+        ld      h,a
+        ld      l,0
+        ld      (show_lo),hl
         call    show_draw
         jp      c,show_fail
         ld      a,(show_ended)
@@ -804,6 +924,117 @@ wipe_step:
         jp      nz,show_done
         ld      (wipe_on),a
         jp      show_done
+.back:  ld      a,(wipe_x)                  ; back from the right: the columns between it and where it was
+        or      a
+        jr      z,.over
+        ld      h,a
+        dec     h
+        sub     WIPE_STEP
+        jr      nc,.lo
+        xor     a
+.lo:    ld      (wipe_x),a
+        ld      l,a
+        ld      (show_lo),hl
+.rec:   ld      hl,$4000                    ; this record from its start
+        ld      (show_ptr),hl
+        ld      a,$ff
+        ld      (show_lastx),a
+        call    show_draw
+        jp      c,show_fail
+        ld      a,(wipe_x)                  ; down to its first column: the record before, the same columns
+        ld      hl,show_fx
+        cp      (hl)
+        jr      z,.prev
+        jp      nc,wipe_mark_on
+.prev:  ld      a,(wipe_rn)
+        or      a
+        jp      z,wipe_mark_on
+        dec     a
+        ld      (wipe_rn),a
+        call    wipe_load
+        ret     c
+        jr      .rec
+.over:  xor     a                           ; all of it back: frame 0 shown, a round's end (as after a loop record)
+        ld      (wipe_on),a
+        ld      (show_have),a
+        ld      a,R_LOOP
+        ld      (show_rec + 2),a
+        jp      show_done
+
+; The way back's records: their places from this one's while each says more follows, at most WIPE_RECS; the last
+; read. Carry (the clip ended) if they cannot be.
+wipe_records:
+        ld      hl,show_rpos                ; the first: this one
+        ld      de,wipe_pos
+        ld      bc,4
+        ldir
+        xor     a
+        ld      (wipe_rn),a
+.more:  ld      a,(show_rec + 2)
+        and     R_MORE
+        jr      z,.last
+        ld      a,(wipe_rn)                 ; the next: after it
+        inc     a
+        cp      WIPE_RECS
+        jr      nc,wipe_fail
+        ld      (wipe_rn),a
+        call    wipe_place
+        ex      de,hl
+        ld      hl,show_pos
+        ld      bc,4
+        ldir
+        ld      a,(show_ch)
+        ld      hl,show_pos
+        call    seek_to
+        jr      c,wipe_fail
+        ld      a,(show_ch)                 ; its head alone
+        ld      hl,show_rec
+        ld      bc,5
+        call    read_to
+        jr      c,wipe_fail
+        ld      hl,(show_rec)
+        ld      de,5
+        add     hl,de
+        ld      b,h
+        ld      c,l
+        ld      hl,work32
+        call    set32
+        ld      hl,show_pos
+        ld      de,work32
+        call    add32
+        jr      .more
+.last:  ld      hl,show_pos                 ; after the last: where the clip goes on
+        ld      de,wipe_after
+        ld      bc,4
+        ldir
+        ld      a,(wipe_rn)
+        or      a
+        ret     z                           ; (one record: read already)
+; Record wipe_rn of the way back read. Carry if it could not be (the clip ended).
+wipe_load:
+        ld      a,(wipe_rn)
+        call    wipe_place
+        call    show_read_at
+        ld      a,(pic_state)
+        cp      PS_SHOW
+        scf
+        ret     nz
+        or      a
+        ret
+wipe_fail:
+        call    show_fail
+        scf
+        ret
+
+; A: a record of the way back. HL: its place in wipe_pos.
+wipe_place:
+        add     a,a
+        add     a,a
+        ld      e,a
+        ld      d,0
+        ld      hl,wipe_pos
+        add     hl,de
+        ret
 
 ; The divider's mark: ivory on the frame above and below the picture and the gap inside it, at its column; off,
 ; the frame lime and the gap black again.
@@ -836,19 +1067,34 @@ wipe_mark:
         ld      (hl),c
         ret
 
-; The wipe's labels, under the picture where its publisher was: the original, then NexClash.
+; A wipe's labels, under the picture where its publisher was: NexClash, then the original.
 wipe_labels:
+        call    info_again
         ld      hl,INFO_X
         ld      a,INFO_Y + 17
         ld      bc,PANEL_COLS * 8
         ld      de,9 << 8 | L_BLACK
         call    rect
-        ld      hl,t_original
-        ld      a,INFO_Y + 18
-        ld      c,L_IVORY
-        call    info_text
         ld      hl,t_nexclash
-        ld      de,INFO_RIGHT
         ld      a,INFO_Y + 18
         ld      c,L_LIME
+        call    info_text
+        ld      hl,t_original
+        ld      de,INFO_RIGHT
+        ld      a,INFO_Y + 18
+        ld      c,L_IVORY
         jp      text_right
+
+; The game's own lines under the picture again (a wipe's labels gone).
+info_again:
+        ld      hl,FRAME_X
+        ld      a,INFO_Y - 2
+        ld      bc,FRAME_W
+        ld      de,(FOOT_RULE_Y - INFO_Y + 1) << 8 | L_BLACK
+        call    rect
+        ld      hl,(pic_game)
+        call    fetch_line
+        ld      hl,(pic_game)
+        call    game_flags
+        ld      (row_flags),a
+        jp      draw_info
