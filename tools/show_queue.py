@@ -97,7 +97,9 @@ def capture(a, g, cap, n_left):
     replay = os.path.join(cap, 'replay.next-reel')
     say('[%d left] %s | switch on: %s | play, then close the window' % (n_left, g['title'], options_line(g)))
     # his own OverSpec settings (keys, joystick, window); the flag leaves his resume points alone
-    p = subprocess.Popen([a.overspec, '--record-next-replay', replay, patch], stderr=subprocess.PIPE, text=True)
+    # --quit-with-game: leaving the game for OverSpec's library ends the take as closing the window does
+    p = subprocess.Popen([a.overspec, '--record-next-replay', replay, patch, '--quit-with-game'],
+                         stderr=subprocess.PIPE, text=True)
     last = said = ''
     for line in p.stderr:                       # after the window closes OverSpec checks the replay: say so
         line = line.strip()
