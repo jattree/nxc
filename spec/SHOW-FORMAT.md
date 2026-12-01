@@ -10,7 +10,8 @@ files in the card's `c:/nxc/_games/`, beside GAMES.TXT:
 
 Every release carries them, the public one too, and INSTALL.NEX installs, updates and removes them as nxc's own files.
 `tools/show_pack.py` writes them and holds the reference decoder the launcher's player is checked against.
-`tools/show_capture.py` makes the pictures on the build machine from our recordings (below). The Next never plays a
+`tools/show_batch.py` makes the pictures on the build machine from our recordings, for the whole catalogue in one run
+(below). The Next never plays a
 recording: it only plays these prepared pictures.
 
 **Status: version 1, made 2026-11-30. The launcher's player is being built to this text.**
@@ -117,7 +118,9 @@ is centred by the packer; the panel round it stays as the launcher left it (blac
 
 The types:
 
-- **Reel**: real play from our recording, the patched build (Enhanced colours where the patch has them), looping.
+- **Reel**: 5 seconds of real play from our recording, looping: the patched build with its Enhanced colours where the
+  patch has them, else the patched build, else the original game as the recording plays it (the entry's build byte says
+  which), the first of these that stays close to the recording.
 - **Wipe pair**: one instant twice, frame 0 the original game, frame 1 NexClash. The launcher draws frame 0, then sweeps a
   divider from left to right, applying frame 1's columns as the divider passes them (columns come in order of x), so
   NexClash is left of the divider and the original right of it; then back, applying the loop record's columns (frame 0
@@ -202,21 +205,24 @@ other frame loses nothing at 25 fps. Records are zx0-compressed with `--zx0` whe
 
 ## Where the pictures come from
 
-`tools/show_capture.py`, on the build machine, for each game in `tools/show_games.json`:
+`tools/show_batch.py`, on the build machine, for every published patch whose game has a recording among the reference
+files (by the patch's target dump, or else by the game's title), with no choice made by hand:
 
-1. Applies the patch to the reference copy of the game (`nxc.py --bare`, and its Enhanced colours where it has them).
-2. Replays the game's RZX recording on the original with SkoolKit and reads, for every frame, which keys the game found held.
-3. Plays the recording itself in OverSpec for the original's pictures, and the patched build in OverSpec (headless, a new data
-   folder each run) from its first instruction, holding the same keys each frame; the frames are OverSpec's whole display,
-   the Spectrum's 256x192 cut out 1:1, so the Next's sprites and layers are in them.
-4. Checks the two are at the same instant: every 10 frames the game's memory (outside the screen, the stack, whole
-   buffers and the bytes the patch changes) is compared between the recording and the patched build. A build can drift
-   from a recording where the game draws on the R register or on timing for its random numbers, which the patch's hooks
-   change. A reel needs only to stay nearly in step (it is real play either way). A wipe's two sides must be in step, so
-   through a wipe's stretch, every 10 frames, a build that has drifted and stands at the original's PC and SP has the
-   original's game memory (not the screen, not the live stack) and registers (not I or the interrupt mode) copied into
-   it, and only an unbroken run of frames that pass the check is used. A recording that starts from another snapshot
-   than the patch's target has the build put at its start the same way, the screen too.
-5. Chooses the clip (the stretch with the most movement, skipping still menus, scene cuts and black screens), a 160x120 crop
-   that follows the action, and the wipe's instant (where the original and NexClash differ most around a figure);
-   `tools/show_picks.json` replaces any of them by hand.
+1. Tries, in order, and keeps the first that works: the patch's build with its Enhanced colours (where it has them), the
+   patch's default build, and the original game straight from the recording, which always works. Each attempt has a time
+   limit (4 minutes), and the run has one (6 hours by default).
+2. For a build: applies the patch to the reference copy of the game (`nxc.py --bare`), reads from the RZX with SkoolKit
+   which keys the game found held each frame, and drives the build in OverSpec (headless, a new data folder each run)
+   from its first instruction with those keys. Its pictures are OverSpec's whole display, the Spectrum's 256x192 cut out
+   1:1, so the Next's sprites and layers are in them.
+3. Checks the build stays with the recording: every 10 frames the game's memory (outside the screen, the stack, whole
+   buffers and the bytes the patch changes) is compared with the recording's. A build can drift where the game draws on
+   the R register or on timing for its random numbers, which the patch's hooks change. The reel needs a stretch that
+   stays close; otherwise the next attempt is taken.
+4. Chooses the busiest 5 seconds (the most movement, no still menus, scene cuts or black screens) and a 160x120 crop
+   that follows the action. The wipes come only where they fall out for free: frames of that stretch exactly in step
+   with the recording, whose own pictures OverSpec plays alongside.
+5. Encodes the game's clips into `show/` and writes `show/COVERAGE.md`: a line a patch, where its reel came from, its
+   clips and sizes, and why it has none. `tools/show_picks.json` may give a game another stretch, recording or build.
+
+It is safe to stop and run again: a game whose inputs have not changed is not captured again.

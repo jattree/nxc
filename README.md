@@ -341,7 +341,8 @@ checking another implementation.
 - [docs/BUILDING-A-NEX.md](docs/BUILDING-A-NEX.md): building a .nex from a patch on a PC, step by step
 - [spec/NXC-FORMAT.md](spec/NXC-FORMAT.md): the format
 - [spec/SHOW-FORMAT.md](spec/SHOW-FORMAT.md): the launcher's gameplay clips and clash wipes: the pack every release
-  carries, how `tools/show_capture.py` makes them from our recordings and `tools/show_pack.py` packs them
+  carries, how `tools/show_batch.py` makes them from our recordings for the whole catalogue (`show/COVERAGE.md` says
+  which game has what) and `tools/show_pack.py` packs them
 - [docs/COLOUR-STANDARD.md](docs/COLOUR-STANDARD.md): how colours are chosen: the Next's standard 256-colour palette, and how many colours a figure can use
 - [firmware/README.md](firmware/README.md): the loader and its setup
 - [tools/setup_card.py](tools/setup_card.py): the card setup, its update and its removal, from a computer

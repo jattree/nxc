@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 """Makes the launcher's gameplay clips and clash wipes (spec/SHOW-FORMAT.md) from our recordings, on the build machine.
-
-    show_capture.py [NAME...] --work DIR [--games tools/show_games.json] [--picks tools/show_picks.json]
-                    [--reference DIR] [--overspec PATH]
-
-For each game in the games file (all, or the NAMEs given):
+tools/show_batch.py runs it for every published patch with a recording; run_game() does one game:
 
 1. builds the patch on the reference copy of the game (tools/nxc.py --bare; its Enhanced colours too where it has them);
 2. replays the game's RZX recording with SkoolKit, reading for every frame which keys the game found held, how much of
@@ -18,16 +14,14 @@ For each game in the games file (all, or the NAMEs given):
 6. chooses the reel (its stretch and a 160x120 crop that follows the action), the wipe's instant (where the original
    and NexClash differ most in cells a figure shares with scenery) and the live wipe's stretch; tools/show_picks.json
    replaces any of them by hand;
-7. writes WORK/sources/<name>.<kind>/ (show.json and the frames) for `show_pack.py encode`, and WORK/<name>/capture.npz
+7. writes WORK/sources/<name>.<kind>/ (show.json and the frames) for show_pack.py's encoder, and WORK/<name>/capture.npz
    and pick.json for tools/show_preview.py.
 
 The builds, the recordings' memory and the full frames stay in WORK: game data, never committed or published. Only the
 source folders' cropped frames go on, and show_pack.py takes nothing else. Needs SkoolKit 10.1, Pillow, numpy and
-OverSpec (headless, a new data folder for each run), for example:
-
-    uv run --with skoolkit==10.1 --with pillow --with numpy python3 tools/show_capture.py --work ~/nxc-show-work
+OverSpec (headless, a new data folder for each run).
 """
-import argparse, base64, io, json, os, re, shutil, subprocess, sys, tempfile, time, zlib
+import base64, io, json, os, re, shutil, subprocess, sys, tempfile, time, zlib
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,9 +36,12 @@ ROWS = {0xFE: ['caps', 'z', 'x', 'c', 'v'], 0xFD: ['a', 's', 'd', 'f', 'g'], 0xF
 STICK = ((1, 'right'), (2, 'left'), (4, 'down'), (8, 'up'), (16, 'fire'))
 CHECK = 10                  # frames between two memory checks
 STRICT, LOOSE = 16, 128     # bytes of game memory that may differ: in step (a wipe's two sides), nearly (a reel)
-MAX_FRAMES = 40000          # of a recording, at most
+MAX_FRAMES = 15000          # of a recording, at most (5 minutes)
+ATTEMPT_SECONDS = 240       # an attempt that takes longer than this is given up
+ALONE_FRAMES = 3000         # frames OverSpec plays of a recording SkoolKit cannot read far enough
+DEADLINE = None
 RESYNC = 10                 # frames between two chances to resync in a wipe's stretch (a multiple of CHECK)
-SECONDS = 6                 # a reel and a live wipe, at 50 Hz
+SECONDS = 5                 # a reel and a live wipe, at 50 Hz
 DEAD_X, DEAD_Y, GLIDE = 28, 20, 2   # the crop holds while the action stays this near its centre, else glides 2 px a frame
 
 
@@ -79,7 +76,7 @@ class Scan:
     every ram_every frames (memory(k), sp[k], regs[k], SkoolKit's register list); start_pc, start_ram, start_regs:
     the recording's first snapshot (48K)."""
 
-    def __init__(self, rzx, ram_every=0, stop=None):
+    def __init__(self, rzx, ram_every=0, stop=None, all_parts=False):
         import skoolkit.rzxplay as rp
         from skoolkit.snapshot import Snapshot
         from types import SimpleNamespace
@@ -129,9 +126,10 @@ class Scan:
             first = None
             for b in blocks:
                 if isinstance(b.obj, Snapshot):
-                    if first is not None:
+                    if first is not None and not all_parts:
                         break           # a later snapshot starts another part: the first part only
-                    first = b.obj
+                    if first is None:
+                        first = b.obj
                 rp.process_block(b.obj, opts, 0, ctx)
                 if ctx.stop or len(self.keys) > stop:
                     break
@@ -376,6 +374,11 @@ def teleport(o, ram, regs, mask, have=None):
     return len(idx)
 
 
+def over_time():
+    if DEADLINE and time.time() > DEADLINE:
+        raise RuntimeError('over the time limit of an attempt')
+
+
 def drive(os_bin, nex, scan, pic_frames, check_frames, scratch, target=None, resync=(), strict=STRICT):
     """Drive the patched build with the recording's keys -> ({frame: 192x256 indices}, {frame: differing bytes of game
     memory}, how many bytes the patch changes, the frames it was put back in step at). target: the patch's target
@@ -410,6 +413,8 @@ def drive(os_bin, nex, scan, pic_frames, check_frames, scratch, target=None, res
         game = mask.copy()
         game[:0x1B00] = True                        # a resync leaves the screen alone
         for k in range(1, last + 1):
+            if k % 500 == 0:
+                over_time()
             o.step(scan.keys[k], scan.joy[k])
             if k in resync and k in scan.regs:
                 have = o.memory()
@@ -460,6 +465,7 @@ def capture_original(os_bin, rzx, frames, scan, scratch):
         at = int(re.search(r'record (\d+)', o.text('status')).group(1))
         pics, diffs = {}, {}
         for k in sorted(frames):
+            over_time()
             if k < at:
                 raise RuntimeError('the replay ran past frame %d before it could be paused' % k)
             if k > at:
@@ -598,6 +604,8 @@ def loading_picture(nex, cfg, ref, work):
     path = os.path.join(work, 'loading.npy')
     if screen and len(screen) >= 6912:
         np.save(path, np.array([list(r) for r in nxc_launcher.picture(screen[:6912])], dtype=np.uint8))
+        with open(os.path.join(work, 'loading.scr'), 'wb') as f:
+            f.write(screen[:6912])
     elif os.path.exists(path):
         os.remove(path)
 
@@ -622,17 +630,113 @@ def step_ok(diffs, n, limit):
     return ok
 
 
-def run_game(cfg, pick, a):
+def original_alone(cfg, pick, a, rzx, length, work, scratch, t0):
+    """The original's reel where SkoolKit cannot read the recording far enough: OverSpec plays it (up to a minute) and
+    the busiest 5 seconds of its own pictures are taken."""
+    name = cfg['name']
+    o = OverSpec(a.overspec, scratch)
+    pics = {}
+    try:
+        o.text('load', path=rzx)
+        o.text('pause')
+        m = re.search(r'record (\d+) of (\d+)', o.text('status'))
+        if not m:
+            raise RuntimeError('OverSpec does not play the recording')
+        k, total = int(m.group(1)), int(m.group(2))
+        while k < min(total, ALONE_FRAMES):
+            over_time()
+            o.text('run', frames=1)
+            k += 1
+            if k % 50 == 0 and 'replay: playing' not in o.text('status'):
+                break
+            pics[k] = classic_screen(o.picture(False))
+    finally:
+        o.close()
+    ks = sorted(pics)
+    if len(ks) < length + 10:
+        raise RuntimeError('the recording plays only %d frames: too short' % len(ks))
+    moved = np.array([0] + [int((pics[ks[i]] != pics[ks[i - 1]]).sum()) for i in range(1, len(ks))], dtype=np.int64)
+    dark = np.array([float((pics[k] == 0).mean()) for k in ks])
+    score = np.where(moved > 0.6 * 256 * 192, -20000, np.minimum(moved, 4000)) - (dark > 0.85) * 2000
+    sums = np.convolve(score, np.ones(length, dtype=np.int64), 'valid')
+    first = int(np.argmax(sums))
+    frames = ks[first:first + length]
+    crop = pick.get('reel', {}).get('crop')
+    crops = [tuple(crop)] * len(frames) if crop else track_crop(pics, frames)
+    write_source(os.path.join(a.work, 'sources', name + '.reel'),
+                 {'folder': cfg['folder'], 'patch': cfg['patch'], 'fps': 50, 'type': 'reel', 'build': 'original',
+                  'origin': 'OverSpec, %s, frames %d-%d, the original' % (os.path.basename(rzx), frames[0], frames[-1])},
+                 [pics[k][y:y + PH, x:x + PW] for k, (x, y) in zip(frames, crops)])
+    np.savez_compressed(os.path.join(work, 'capture.npz'), frames=np.array(frames),
+                        original=np.stack([pics[k] for k in frames]), reel_crops=np.array(crops))
+    result = {'name': name, 'frames': len(ks), 'rzx': os.path.basename(rzx), 'build': 'original', 'alone': True,
+              'reel': {'start': frames[0], 'frames': len(frames), 'crop': list(crops[0])}, 'wipe': None,
+              'wipe_reel': None, 'seconds': round(time.time() - t0, 1)}
+    with open(os.path.join(work, 'pick.json'), 'w') as f:
+        json.dump(result, f, indent=1)
+    say('  the original, from OverSpec alone: reel %d-%d; %.0f s' % (frames[0], frames[-1], time.time() - t0))
+    return result
+
+
+def run_game(cfg, pick, a, source='patched'):
+    """One game from one recording -> its result; RuntimeError when it cannot be made this way. source 'patched': the
+    patch's build (with cfg['enhanced'] when that is given), the reel from a stretch where it stays nearly in step with
+    the recording, the wipes only where they come free (that stretch exactly in step); 'original': the game itself as
+    the recording plays it, a reel only, which always works."""
     name = cfg['name']
     work = os.path.join(a.work, name)
     os.makedirs(work, exist_ok=True)
     scratch = tempfile.mkdtemp(prefix='show-', dir=a.work)
     t0 = time.time()
+    global DEADLINE
+    DEADLINE = t0 + getattr(a, 'attempt_seconds', ATTEMPT_SECONDS)
     try:
         rzx = os.path.join(a.reference, pick.get('rzx', cfg['rzx']))
         length = int(pick.get('seconds', cfg.get('seconds', SECONDS)) * 50)
         say('%s: scanning %s' % (name, os.path.basename(rzx)))
-        scan = Scan(rzx, ram_every=CHECK, stop=pick.get('stop', cfg.get('stop', MAX_FRAMES)))
+        patched = source != 'original'
+        try:
+            scan = Scan(rzx, ram_every=CHECK if patched else 0, stop=pick.get('stop', cfg.get('stop', MAX_FRAMES)),
+                        all_parts=not patched)      # the original plays on through a recording's later parts, as OverSpec does
+        except Exception:
+            if patched:
+                raise
+            scan = None
+        if not patched and (scan is None or scan.frames < length + 50):
+            return original_alone(cfg, pick, a, rzx, length, work, scratch, t0)
+        if scan.frames < length + 50:
+            raise RuntimeError('the recording plays only %d frames: too short' % scan.frames)
+        skip = pick.get('skip_frames', 0)
+        src = os.path.join(a.work, 'sources')
+        for kind in ('reel', 'wipe', 'wipe_reel'):
+            if os.path.isdir(os.path.join(src, name + '.' + kind)):
+                shutil.rmtree(os.path.join(src, name + '.' + kind))
+        base = {'folder': cfg['folder'], 'patch': cfg['patch'], 'fps': 50}
+        where = 'OverSpec, %s' % os.path.basename(rzx)
+        result = {'name': name, 'frames': scan.frames, 'rzx': os.path.basename(rzx)}
+        if not patched:
+            ok = np.ones(scan.frames + 2, dtype=bool)
+            wins = [(pick['reel']['start'], 1.0)] if pick.get('reel', {}).get('start') else candidates(
+                window_scores(scan, length, ok, skip), length, 1)
+            if not wins:
+                raise RuntimeError('no stretch of the recording moves')
+            frames = list(range(wins[0][0], min(wins[0][0] + length, scan.frames + 1)))
+            opics, _ = capture_original(a.overspec, rzx, set(frames), scan, scratch)
+            frames = [k for k in frames if k in opics]
+            crop = pick.get('reel', {}).get('crop')
+            crops = [tuple(crop)] * len(frames) if crop else track_crop(opics, frames)
+            write_source(os.path.join(src, name + '.reel'),
+                         dict(base, type='reel', build='original', origin='%s, frames %d-%d, the original' % (
+                             where, frames[0], frames[-1])),
+                         [opics[k][y:y + PH, x:x + PW] for k, (x, y) in zip(frames, crops)])
+            np.savez_compressed(os.path.join(work, 'capture.npz'), frames=np.array(frames),
+                                original=np.stack([opics[k] for k in frames]), reel_crops=np.array(crops))
+            result.update(build='original', reel={'start': frames[0], 'frames': len(frames), 'crop': list(crops[0])},
+                          wipe=None, wipe_reel=None, seconds=round(time.time() - t0, 1))
+            with open(os.path.join(work, 'pick.json'), 'w') as f:
+                json.dump(result, f, indent=1)
+            say('  the original: reel %d-%d; %.0f s' % (frames[0], frames[-1], time.time() - t0))
+            return result
         build_name = 'enhanced' if cfg.get('enhanced') else 'default'
         nex = build(cfg, a.reference, scratch, bool(cfg.get('enhanced')))
         loading_picture(nex, cfg, a.reference, work)
@@ -650,131 +754,64 @@ def run_game(cfg, pick, a):
         sok, lok = step_ok(diffs, scan.frames, strict), step_ok(diffs, scan.frames, loose)
         say('  in step (within %d bytes) %d%% of frames, nearly (within %d) %d%%; the patch changes %d bytes' % (
             strict, 100 * sok.mean(), loose, 100 * lok.mean(), masked))
-        skip = pick.get('skip', cfg.get('skip', 0))
-        reel_w = candidates(window_scores(scan, length, lok, skip), length, 2)
-        wipe_w = candidates(window_scores(scan, length, lok, skip), length, 3)
-        if pick.get('reel', {}).get('start'):
-            reel_w = [(pick['reel']['start'], 1.0)]
-        if pick.get('wipe_reel', {}).get('start'):
-            wipe_w = [(pick['wipe_reel']['start'], 1.0)]
-        if pick.get('wipe', {}).get('frame'):
-            wipe_w.append((max(1, pick['wipe']['frame'] - 25), 0.0))
-        if not reel_w:
+        wins = [(pick['reel']['start'], 1.0)] if pick.get('reel', {}).get('start') else candidates(
+            window_scores(scan, length, lok, skip), length, 1)
+        if not wins:
             raise RuntimeError('no stretch of %d s with movement stays nearly in step' % (length // 50))
-        spans = {s: [k for k in range(s, min(s + length, scan.frames + 1))] for s, _ in reel_w + wipe_w}
-        frames = sorted({k for v in spans.values() for k in v})
-        resync = set()
-        for s, _ in wipe_w:                         # put back in step before each wipe stretch and through it
-            first = max(CHECK, (s - 2 * CHECK) // CHECK * CHECK)
-            resync.update(range(first, s + length, RESYNC))
-        say('  reel stretches %s; wipe stretches %s' % (', '.join('%d' % s for s, _ in reel_w),
-                                                         ', '.join('%d' % s for s, _ in wipe_w) or 'none'))
-        npics, diffs2, _, synced = drive(a.overspec, nex, scan, set(frames), {k for k in frames if k in scan.ram},
-                                         scratch, target, resync, strict)
-        sok2 = step_ok(diffs2, scan.frames, strict)
-        say('  put back in step %d times (%d chances); in step after: %d%% of the captured frames' % (
-            len(synced), len(resync), 100 * np.mean([sok2[k] for k in frames])))
-        sok = sok2
-        opics, odiffs = capture_original(a.overspec, rzx, set(frames), scan, scratch)
-        if max(odiffs.values(), default=0):
-            say('  OverSpec plays the recording %d bytes away from SkoolKit' % max(odiffs.values()))
-        result = {'name': name, 'frames': scan.frames, 'build': build_name, 'masked': masked, 'strict': strict,
-                  'loose': loose, 'in_step': round(float(step_ok(diffs, scan.frames, strict).mean()), 3),
-                  'nearly': round(float(lok.mean()), 3), 'reel_windows': reel_w, 'wipe_windows': wipe_w,
-                  'teleported': bool(target), 'resynced': len(synced), 'resync_asked': len(resync)}
-        # the reel: the best stretch nearly in step, its crop following the action
-        reel_frames = [k for k in spans[reel_w[0][0]] if k in npics]
+        frames = list(range(wins[0][0], min(wins[0][0] + length, scan.frames + 1)))
+        npics, diffs2, _, _ = drive(a.overspec, nex, scan, set(frames), {k for k in frames if k in scan.ram},
+                                    scratch, target, set(), strict)
+        sok = step_ok(diffs2, scan.frames, strict)
+        opics, _ = capture_original(a.overspec, rzx, set(frames), scan, scratch)
+        frames = [k for k in frames if k in npics and k in opics]
         crop = pick.get('reel', {}).get('crop')
-        crops = [tuple(crop)] * len(reel_frames) if crop else track_crop(npics, reel_frames)
-        # the wipe: the instant, in step, where the clash shows most; the live wipe: the stretch in step with most
-        scored = [best_crop(clash_map(opics[k], npics[k])) + (k,) for k in frames if sok[k] and k in opics]
-        if pick.get('wipe', {}).get('frame'):
-            k = pick['wipe']['frame']
-            wipe = best_crop(clash_map(opics[k], npics[k])) + (k,)
-        else:
-            wipe = max(scored, key=lambda t: t[2]) if scored else None
-        if wipe and pick.get('wipe', {}).get('crop'):
-            wipe = tuple(pick['wipe']['crop']) + wipe[2:]
-        lw = None
-        for s, _ in wipe_w:
-            span = longest_run([k for k in spans[s] if k in opics and sok[k]])
-            if len(span) < 4 * 50:
-                continue
-            x, y, v = best_crop(sum(clash_map(opics[k], npics[k]) for k in span[::5]))
-            if lw is None or v > lw[2]:
-                lw = (x, y, v, span)
-        if lw and pick.get('wipe_reel', {}).get('crop'):
-            lw = tuple(pick['wipe_reel']['crop']) + lw[2:]
-        result.update(reel={'start': reel_frames[0], 'frames': len(reel_frames), 'crop': list(crops[0]),
-                            'moves': sum(1 for i in range(1, len(crops)) if crops[i] != crops[i - 1])},
-                      wipe={'frame': wipe[3], 'crop': [wipe[0], wipe[1]], 'score': round(wipe[2])} if wipe else None,
-                      wipe_reel={'start': lw[3][0], 'frames': len(lw[3]), 'crop': [lw[0], lw[1]]} if lw else None)
-        src = os.path.join(a.work, 'sources')
-        base = {'folder': cfg['folder'], 'patch': cfg['patch'], 'fps': 50}
-        where = 'OverSpec, %s' % os.path.basename(rzx)
-        reel_pics = [npics[k][y:y + PH, x:x + PW] for k, (x, y) in zip(reel_frames, crops)]
+        crops = [tuple(crop)] * len(frames) if crop else track_crop(npics, frames)
         write_source(os.path.join(src, name + '.reel'), dict(base, type='reel', build=build_name, origin='%s, frames '
-                                                             '%d-%d' % (where, reel_frames[0], reel_frames[-1])), reel_pics)
-        for kind in ('wipe', 'wipe_reel'):
-            if os.path.isdir(os.path.join(src, name + '.' + kind)):
-                shutil.rmtree(os.path.join(src, name + '.' + kind))
+                                                             '%d-%d' % (where, frames[0], frames[-1])),
+                     [npics[k][y:y + PH, x:x + PW] for k, (x, y) in zip(frames, crops)])
+        # the wipes, only where they come free: frames of this stretch exactly in step
+        scored = [best_crop(clash_map(opics[k], npics[k])) + (k,) for k in frames if sok[k]]
+        wipe = max(scored, key=lambda t: t[2]) if scored else None
         if wipe:
             x, y, _, k = wipe
             write_source(os.path.join(src, name + '.wipe'), dict(base, type='wipe', build='both',
                                                                  origin='%s, frame %d' % (where, k)),
                          [opics[k][y:y + PH, x:x + PW], npics[k][y:y + PH, x:x + PW]])
-        if lw:
-            x, y, _, span = lw
+        span = longest_run([k for k in frames if sok[k]])
+        lw = None
+        if len(span) >= 4 * 50:
+            x, y, _ = best_crop(sum(clash_map(opics[k], npics[k]) for k in span[::5]))
+            lw = (x, y, span)
             write_source(os.path.join(src, name + '.wipe_reel'),
                          dict(base, type='wipe_reel', build='both', origin='%s, frames %d-%d' % (where, span[0],
                                                                                                  span[-1])),
                          live_wipe([opics[k][y:y + PH, x:x + PW] for k in span],
                                    [npics[k][y:y + PH, x:x + PW] for k in span]))
-        keep = sorted(set(reel_frames) | ({wipe[3]} if wipe else set()) | (set(lw[3]) if lw else set()))
-        np.savez_compressed(os.path.join(work, 'capture.npz'), frames=np.array(keep),
-                            original=np.stack([opics[k] for k in keep]), nexclash=np.stack([npics[k] for k in keep]),
-                            in_step=np.array([bool(sok[k]) for k in keep]), reel_crops=np.array(crops))
-        result['seconds'] = round(time.time() - t0, 1)
+        np.savez_compressed(os.path.join(work, 'capture.npz'), frames=np.array(frames),
+                            original=np.stack([opics[k] for k in frames]), nexclash=np.stack([npics[k] for k in frames]),
+                            in_step=np.array([bool(sok[k]) for k in frames]), reel_crops=np.array(crops))
+        result.update(build=build_name, masked=masked, strict=strict, loose=loose, teleported=bool(target),
+                      in_step=round(float(step_ok(diffs, scan.frames, strict).mean()), 3),
+                      nearly=round(float(lok.mean()), 3),
+                      reel={'start': frames[0], 'frames': len(frames), 'crop': list(crops[0]),
+                            'moves': sum(1 for i in range(1, len(crops)) if crops[i] != crops[i - 1])},
+                      wipe={'frame': wipe[3], 'crop': [wipe[0], wipe[1]]} if wipe else None,
+                      wipe_reel={'start': lw[2][0], 'frames': len(lw[2]), 'crop': [lw[0], lw[1]]} if lw else None,
+                      seconds=round(time.time() - t0, 1))
         with open(os.path.join(work, 'pick.json'), 'w') as f:
             json.dump(result, f, indent=1)
-        say('  reel %d-%d (crop %s, %d moves); wipe %s; live wipe %s; %.0f s' % (
-            reel_frames[0], reel_frames[-1], crops[0], result['reel']['moves'],
-            'at %d' % wipe[3] if wipe else 'none (never in step)', '%d-%d' % (lw[3][0], lw[3][-1]) if lw else 'none',
-            time.time() - t0))
+        say('  %s build: reel %d-%d; wipe %s; live wipe %s; %.0f s' % (
+            build_name, frames[0], frames[-1], 'at %d' % wipe[3] if wipe else 'none',
+            '%d-%d' % (lw[2][0], lw[2][-1]) if lw else 'none', time.time() - t0))
         return result
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='show_capture.py', description=__doc__.split('\n\n')[0])
-    ap.add_argument('names', nargs='*', help='games to capture (default all)')
-    ap.add_argument('--work', required=True, help='a folder for the builds, frames and sources (never committed)')
-    ap.add_argument('--games', default=os.path.join(HERE, 'show_games.json'))
-    ap.add_argument('--picks', default=os.path.join(HERE, 'show_picks.json'))
-    ap.add_argument('--reference', default=os.environ.get('NXC_REFERENCE', os.path.expanduser(
-        '~/Dev_Projects/nexclash-upstream/reference-local')))
-    ap.add_argument('--overspec', default=os.environ.get('OVERSPEC', os.path.expanduser(
-        '~/Dev_Projects/overspec/desktop/overspec')))
-    a = ap.parse_args(argv)
-    a.work = os.path.abspath(a.work)
-    with open(a.games) as f:
-        games = json.load(f)['games']
-    picks = {}
-    if os.path.isfile(a.picks):
-        with open(a.picks) as f:
-            picks = json.load(f).get('games', {})
-    todo = [g for g in games if not a.names or g['name'] in a.names]
-    results = []
-    for cfg in todo:
-        try:
-            results.append(run_game(cfg, picks.get(cfg['name'], {}), a))
-        except Exception as e:         # one game's failure is reported, the others go on
-            say('%s: NOT CAPTURED: %s' % (cfg['name'], e))
-            results.append({'name': cfg['name'], 'failed': str(e)})
-    with open(os.path.join(a.work, 'capture-report.json'), 'w') as f:
-        json.dump(results, f, indent=1)
-    return 0 if all('failed' not in r for r in results) else 1
+    """The capture is run by tools/show_batch.py, for every published patch with a recording."""
+    print('show_capture.py is a library: run tools/show_batch.py (its --only picks games)', file=sys.stderr)
+    return 2
 
 
 if __name__ == '__main__':
