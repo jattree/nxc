@@ -704,7 +704,7 @@ less 16K for each bank a packed `.nex` leaves out (the packed part's count, `pk_
 the next write will put him, so that he moves on in small steps and never goes back. The last dot is eaten when the file
 is closed (`close_out`), and then the game starts. The same goes for the packed and the bare `.nex`, the `.nex` that
 carries its menu, and the clash fix off (`original_with_trainers`, `tape_fix_off`, `plain_fix_off`); a start from the
-build cache, which writes no file, goes round once at its end, 16 at a time about 4 ms apart (about 0.3 s). The `.z80` copied
+build cache, which writes no file, goes round once at its end, 32 at a time about 1.3 ms apart (about 0.1 s; until 2026-12-01, 16 at a time 4 ms apart, 0.3 s). The `.z80` copied
 as it is with the fix off and no trainer, which takes no pages, has none.
 
 **Where it lives.** In a part of its own (`lk_*`, "the patching look" in `nexclash.asm`), read at the build's start
@@ -737,7 +737,7 @@ part is read over (100), 419 in the packed part's page (434). The loader is 40,9
 |---|---|---|---|
 | Hysteria 1.1, packed, 102 banks | 11.72 s | 11.86 s | 0.04 s from the menu's end to the file made (the page, the part, the patterns), 0.08 s while it is written (5.86 s, 5.94 s), 0.02 s after |
 | Cobra, a small patch, 14 banks | 3.62 s | 3.68 s | 0.02 s, 0.04 s (1.96 s, 2.00 s) |
-| Cobra again, from the build cache | 1.36 s | 1.70 s | the quick lap, 0.32 s (`LK_WAIT`) |
+| Cobra again, from the build cache | 1.36 s | 1.44 s | the quick lap, about 0.08 s (`LK_WAIT`; 1.70 s with the 0.3 s lap before 2026-12-01) |
 
 On the Z80 harness at 28 MHz, with no file I/O, the look's CPU time in Hysteria's build is 3.0M T-states (0.11 s), 2.2M
 of them while the file is written, in 189 steps drawn. Seen in JNext and OverSpec (screenshots of the real thing);

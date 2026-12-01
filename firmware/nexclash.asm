@@ -14932,7 +14932,7 @@ LK_AT           equ WORK                    ; run from its page at 0x6000 (look_
 LK_RING         equ 1024
 LK_LIME         equ $DC
 LK_CREAM        equ $FF
-LK_WAIT         equ 4307                    ; about 4 ms at 28 MHz, for each 16 of the quick lap
+LK_WAIT         equ 1400                    ; about 1.3 ms at 28 MHz, for each 32 of the quick lap (about 0.1 s)
 SPR_SLOT        equ $303B
 SPR_ATTR        equ $57
 SPR_PATT        equ $5B
@@ -15440,7 +15440,7 @@ lk_lap: ld      hl,(lk_pos)
         sbc     hl,de
         ret     nc
 .step:  ld      hl,(lk_pos)
-        ld      de,16
+        ld      de,32
         add     hl,de
         ld      de,LK_RING
         or      a

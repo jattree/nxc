@@ -265,7 +265,7 @@ class Tape(unittest.TestCase, Look):
         m, card, at_close = self.start(card)
         self.assertNotIn(NEX, m.created)                # from the cache: no file made, a quick lap at the end
         self.check_frames(m)
-        self.assertEqual([p for p, _ in m.look_log], list(range(0, RING + 1, 16)))
+        self.assertEqual([p for p, _ in m.look_log], list(range(0, RING + 1, 32)))
         self.check_put_back(m)
 
     def test_the_fix_off(self) -> None:
