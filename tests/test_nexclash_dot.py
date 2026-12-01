@@ -641,7 +641,7 @@ class Cobra(Base):
             m, failed, message = self.run_cobra(bytes(patch))
             self.assert_refused(m, failed, message, LEVEL)
             # and on the screen first, longer than NextZXOS shows an error: where to get a newer one
-            self.assertIn("This patch needs a newer loader.\nPress U in NXC Games to update.", m.printed.decode("latin-1").replace("\r", "\n"))
+            self.assertIn("This patch needs a newer loader.\nNXC Games: U, or actions: Update", m.printed.decode("latin-1").replace("\r", "\n"))
 
     def test_not_enough_ram(self) -> None:
         # The menu's page is taken first; the rebuild's own check then wants 6 more, and says only what it needs.

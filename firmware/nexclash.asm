@@ -148,6 +148,10 @@ TRAINERS_SHOWN  equ 8
 TRAINER_SIZE    equ 7                       ; on, name's length, count, position
 POKES_HELD      equ 128
 HANDOFF_VAR     equ 'X' - 'A'
+HANDOFF_BACK    equ 3                       ; %X after BREAK at the menu of a game NXC Games started: back to it
+NR_LAST_PAD     equ $7F                     ; user register 0: NXC Games' word, as it starts a game, on how it was chosen:
+LAST_PAD        equ $50                     ; 'P', with the joystick (the menu opens in the joystick's view),
+LAST_KEYS       equ $4C                     ; 'L', with the keyboard; anything else: not from NXC Games
 DEBOUNCE        equ 3000
 
 ; Allocated memory, while mapped.
@@ -385,6 +389,7 @@ game_kind       equ target_kinds
         VAR     big_len, 4
 BIG_VARS        equ 17
         VAR     big_count, 1                ; alternatives of its kind after the first (not copied)
+        VAR     nxc_said, 1                 ; NextREG $7F as the command started (NR_LAST_PAD), up to the menu's end
 vars_end        equ var_at
         assert  vars_end <= smallbuf, "the menu's variables run into the small buffer"
 ; These need no clearing, and lie below the stack.
@@ -1290,6 +1295,11 @@ start_menu:
         ld      a,NR_SPEED
         ld      e,3
         call    nr_write
+        ld      a,NR_LAST_PAD               ; NXC Games' word (the menu's BREAK, pad_first), taken: $FF put back
+        call    nr_read
+        ld      (nxc_said),a
+        ld      a,$ff
+        out     (c),a
         ld      hl,mmu3
         ld      b,3
         ld      a,NR_MMU3
@@ -2169,7 +2179,7 @@ level_fail:
         call    print
         ld      hl,msg_level
         jp      fail_hl
-msg_level_long: db "This patch needs a newer loader.",13,"Press U in NXC Games to update.",13 | $80
+msg_level_long: db "This patch needs a newer loader.",13,"NXC Games: U, or actions: Update",13 | $80
 ; Exactly 8 bytes.
 first_out1:
         push    de
@@ -2836,8 +2846,16 @@ ram_answer:
         jr      z,.di
         ei
 .di:    pop     af
+        jr      nc,.go
+        ld      a,(nxc_said)                ; BREAK: Cancelled, but for a game NXC Games started
+        cp      LAST_PAD
+        jr      z,.back
+        cp      LAST_KEYS
         ld      hl,msg_cancelled
-        jp      c,fail_hl
+        jp      nz,fail_hl
+.back:  ld      (handoff),a                 ; back to NXC Games, quietly, once the overlay is in (chosen;
+        ret                                 ; handoff is 0 until done, and survives the key state)
+.go:
         call    check_ram
         call    toggles_to_slots
         call    pre_keep
@@ -3803,6 +3821,10 @@ look_end:
 ; ------------------------------------------------------------ the routes
 
 chosen:
+        ld      a,(handoff)                 ; BREAK at the menu of a game NXC Games started: no error, and %X 3,
+        or      a                           ; which its hand-off takes to start NXC Games again
+        ld      a,HANDOFF_BACK
+        jp      nz,done
         call    length_wanted               ; one length, one kind, so this says which
         ld      a,(tagbuf+1)
         ld      (game_kind),a
@@ -14958,8 +14980,6 @@ K_C             equ 6
 K_A             equ 7
 K_START         equ 8
 A_PAD           equ $60                     ; BRIGHT, paper green, ink black: a joystick's button
-NR_LAST_PAD     equ $7F                     ; user register 0: $50 from NXC Games when its last key was the joystick's
-LAST_PAD        equ $50
 
 ; From the menu's idle: the cache's piece once the key is made, then the joystick. mp_key: its key
 ; for the menu, or 0.
@@ -15303,8 +15323,8 @@ pad_clear:
 ; The first drawing: the rows of the lines as menu_draw puts them (from row 3, each section after its
 ; head, a blank row between sections), then PLAY's and BACK's: PLAY in the blank row after the
 ; lines, BACK in the keys' row; with no such row (ten lines in two sections) both in the keys' row.
-; The marker on PLAY. It shows from the start when NextREG $7F says NXC Games was last used with
-; the joystick ($FF put back there, whatever it was), or when fire is held; neither acts.
+; The marker on PLAY. It shows from the start when NextREG $7F said, as the command started, that NXC
+; Games' game was chosen with the joystick (nxc_said), or when fire is held; neither acts.
 pad_first:
         call    md_count
         ld      (pad_n),a
@@ -15343,13 +15363,7 @@ pad_first:
         inc     a
 .k:     ld      (ix+0),a                    ; BACK, in the keys' row
         ld      (pad_k),a
-        ld      a,NR_LAST_PAD
-        call    nr_read
-        push    af
-        ld      e,$ff
-        ld      a,NR_LAST_PAD
-        call    nr_write
-        pop     af
+        ld      a,(nxc_said)
         cp      LAST_PAD
         jr      z,.view
         call    scan_pad

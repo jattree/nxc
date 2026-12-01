@@ -4,7 +4,9 @@ fire does what the marked line's key does, or ENTER on PLAY, BREAK on BACK; left
 values; START plays, C goes back, A shows the marked line's help. A button counts only once seen up, so the fire held from
 NXC Games, or a stuck one, does nothing. A port that reads as no joystick ($FF, $1F) does nothing, and the menu is as
 before; a pad at rest has the keys' row name its buttons too. NextREG $7F at $50 (NXC Games' last key was the pad's)
-opens the menu in the pad's view, and is put back to $FF. The keyboard works as before throughout.
+opens the menu in the pad's view; $50 or $4C (a game NXC Games started) has BREAK, C and BACK end the command with no
+error and %X 3, for NXC Games to start again. NextREG $7F is read once at the start and put back to $FF. The keyboard
+works as before throughout.
 """
 from __future__ import annotations
 
@@ -26,6 +28,7 @@ NEX = T.NEX
 PATCH = (V / "vector.nxc").read_bytes()
 GAME = (V / "game_v3.z80").read_bytes()
 CANCELLED = "Cancelled"
+BACK_TO_GAMES = 3       # %X after BREAK at the menu of a game NXC Games started
 
 # The vector's menu: TRAINER 3, Lives 4, OPTIONS 6, the fix 7, colours 8, language 9; PLAY in the blank row 10 and BACK
 # in the keys' row 11.
@@ -188,12 +191,12 @@ class Pad(T.Base):
         self.assertEqual(m.menu_draws, 2)
 
     def test_nextreg_7f_opens_the_pads_view(self):
-        # NXC Games leaves $50 in NextREG $7F when its last key was the pad's; anything else (power on: $FF) is the
-        # keyboard's. Read once and put back to $FF; it only changes what shows first, and acts on nothing.
-        for last, pad_view in ((0x50, True), (0xFF, False), (0x00, False)):
+        # NXC Games leaves $50 in NextREG $7F when its game was chosen with the pad; anything else (power on: $FF, the
+        # keyboard's $4C) opens the keyboard's view. Read once and put back to $FF; it only changes what shows first, and
+        # acts on nothing.
+        for last, pad_view in ((0x50, True), (0x4C, False), (0xFF, False), (0x00, False)):
             with self.subTest(last=last):
-                m, failed, message = self.run_menu(["caps+space"], last_pad=last)
-                self.assertEqual((failed, message), (True, CANCELLED))
+                m, failed, message = self.run_menu(["pad:c" if pad_view else "caps+space"], last_pad=last)
                 if pad_view:
                     self.assert_pad_view(*self.view(m, 0), PLAY_ROW)
                 else:
@@ -224,15 +227,48 @@ class Pad(T.Base):
         self.assertEqual(marked(attrs), [])
 
     def test_no_page_no_pad(self):
-        # With too little memory for the check's page there is no joystick in the menu: as before, NextREG $7F left.
+        # With too little memory for the check's page there is no joystick in the menu, as before; NextREG $7F is still
+        # taken, and BREAK still goes back to NXC Games.
         m = self.machine({"patch.nxc": PATCH, "game_v3.z80": GAME}, keys=["pad:up", "pad:fire", "caps+space"], pad=0x00,
                          last_pad=0x50, free_pages=2)
         failed, message = m.run('"patch.nxc"')
-        self.assertEqual((failed, message), (True, CANCELLED))
+        self.assertEqual((failed, message), (False, ""))
+        self.assertEqual(m.integer_vars[23], BACK_TO_GAMES)
         self.assertEqual(m.clean(), [])
         for i in range(3):
             self.assert_keyboard_view(*self.view(m, i), keys_row=KEYS_TODAY)
-        self.assertEqual(m.nextregs[0x7F], 0x50)
+        self.assertEqual(m.nextregs[0x7F], 0xFF)
+
+    def test_break_goes_back_to_nxc_games_quietly(self):
+        # A game NXC Games started ($50 or $4C in NextREG $7F): BREAK, C and fire on BACK end the command with no error,
+        # nothing written and %X 3, which its hand-off takes to start NXC Games again. From the Browser ($FF, or anything
+        # else) they stop with Cancelled as before; ENTER and SPACE are as before either way.
+        for last in (0x50, 0x4C, 0xFF, 0x41):
+            for keys in (["caps+space"], ["pad:c"], ["pad:down", "pad:fire"]):
+                with self.subTest(last=last, keys=keys):
+                    m, failed, message = self.run_menu(keys, last_pad=last)
+                    self.assertNotIn(NEX, m.written)
+                    self.assertEqual(m.nextregs[0x7F], 0xFF)
+                    if last in (0x50, 0x4C):
+                        self.assertEqual((failed, message), (False, ""))
+                        self.assertEqual(m.integer_vars[23], BACK_TO_GAMES)
+                    else:
+                        self.assertEqual((failed, message), (True, CANCELLED))
+                        self.assertNotIn(23, m.integer_vars)
+        m, failed, message = self.run_menu(["pad:fire"], last_pad=0x4C)
+        self.assertFalse(failed, message)
+        self.assertEqual(bytes(m.written[NEX]), nxc.apply_enter(PATCH, GAME))
+        self.assertEqual(m.integer_vars[23], 1)
+
+    def test_a_refusal_takes_nextreg_7f_too(self):
+        # NextREG $7F is taken before anything can refuse, so a value NXC Games left for a game that was refused is
+        # never seen by the next start, from the Browser.
+        m = self.machine({"patch.nxc": PATCH}, keys=[], last_pad=0x4C)
+        failed, message = m.run('"patch.nxc"')
+        self.assertTrue(failed)
+        self.assertNotEqual(message, CANCELLED)
+        self.assertEqual(m.clean(), [])
+        self.assertEqual(m.nextregs[0x7F], 0xFF)
 
     def test_negative_controls(self):
         # Loaders broken on purpose, each caught by what the tests above check.
@@ -260,11 +296,17 @@ class Pad(T.Base):
 """)], ["1", "enter"], pad=0xFF)
         self.assertNotEqual(self.view(m, 0)[0][KEYS_ROW], KEYS_TODAY, "a loader that takes $FF for a joystick passed")
         # NextREG $7F left as it was: a stale $50 would open the next menu in the pad's view too.
-        m, _, _ = broken([("""        ld      e,$ff
-        ld      a,NR_LAST_PAD
-        call    nr_write
+        m, _, _ = broken([("""        ld      a,$ff
+        out     (c),a
 """, "")], ["caps+space"], last_pad=0x50)
         self.assertEqual(m.nextregs[0x7F], 0x50, "a loader that leaves NextREG $7F passed")
+        # BREAK from NXC Games as from the Browser: Cancelled.
+        m, failed, message = broken([("""        jr      z,.back
+        cp      LAST_KEYS
+""", """        jr      z,.back
+        cp      0
+""")], ["caps+space"], last_pad=0x4C)
+        self.assertEqual((failed, message), (True, CANCELLED), "a loader that cancels NXC Games' game with an error passed")
 
 
 @T.needs_tools

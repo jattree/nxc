@@ -242,7 +242,7 @@ hidden or only system comes back as both.
 
 **What INSTALL.NEX carries.** After its two banks (2 and 0, 32K) come the files every release has the same: the loader
 `dot/NXCLOAD` (`dot/NEXCLASH` there), its hand-off `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from `../sdcard/`, the nxc folder's
-`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 838,769 bytes. NEXLOAD loads
+`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 838,767 bytes. NEXLOAD loads
 only the banks and, as the header's bytes 140 and 141 ask, leaves the file open and writes its handle to `nex_handle`;
 everything after the banks is read through that handle (`inst_own.asm`), from offset 33,280, and never loaded as banks,
 as the ident alone is more than a 1MB Next could spare. That part, the tail, starts with a list of what it holds (`NXC
@@ -588,8 +588,8 @@ nothing until it is let go, and a stuck one never acts.
   would change it (the main line on; from off only with room for one more); on any other line they do what fire does, and
   on `PLAY` and `BACK` nothing. START plays, C goes back, and A shows the marked line's help as its key does, changing
   nothing (no help: nothing).
-- The marker, `PLAY` and `BACK` show from the first press, or from the start when NextREG $7F holds $50 (NXC Games puts it
-  there when its last key was the joystick's; the command puts $FF back, whatever it read) or fire is held; neither acts.
+- The marker, `PLAY` and `BACK` show from the first press, or from the start when NextREG $7F held $50 as the command
+  started (NXC Games' game chosen with the joystick, below) or fire is held; neither acts.
   Until then the menu is the keyboard's, as before, but for its keys' row: once the port reads as a joystick it names
   both, `ENTER/FIRE play   BREAK/C back`. With the marker, `PLAY` goes in the blank row after the lines and `BACK` in the
   keys' row, each naming its keys, `ENTER/START` and `BREAK/C` (ten lines in two sections leave no blank row: both share
@@ -597,11 +597,21 @@ nothing until it is let go, and a stuck one never acts.
 - The numbered lines keep their numbers, and every key works as before throughout.
 - At the end, the rows it drew are blanked again for `Patching...`, which goes in the keys' row as before.
 
+**Back to NXC Games (from 26.12.06).** As NXC Games starts a game it leaves in NextREG $7F how the game was chosen,
+$50 (`P`) with the joystick or $4C (`L`) with the keyboard; the Browser leaves it alone, $FF since power on. The
+command reads it once at its start, before anything can refuse, and puts $FF back whatever it read, so that a later start
+from the Browser never sees it (`nxc_said`). $50 opens the menu in the joystick's view (above). With $50 or $4C, BREAK at
+the menu (the joystick's C, fire on `BACK`) ends the command with no error and `%X` 3, for the hand-off
+(`NXCHAND.BAS`) to start NXC Games again; from anywhere else BREAK stops with `Cancelled` as before. `%X` 1 (the `.nex`)
+and 2 (the `.z80`, fix off) are as before, and every other refusal is still an error. Without the check's page the menu
+has no joystick, but NextREG $7F is still taken and BREAK still goes back. A hand-off that knows only `%X` 1 takes 3 as
+the `.z80` route, so this needs the hand-off that knows 3, shipped with it.
+
 The code is in the build cache check's page (`pad_idle` and after, in the `ci_*` part), read in with it at each menu
 start (`mp_cache_in`) and mapped at 0x6000 the same way; the menu's part has only a hook: `menu.asm`'s `MENU_PAD` (here
 `mp_draw`, the menu drawn and then the joystick's own over it), MENU_IDLE (`mp_idle`) giving the key the joystick chose,
 which the menu then takes as the keyboard's, and `mp_cache_out` taking the marker off at the end (`pad_end`). Without that
-page (almost no free RAM) there is no joystick in the menu, and NextREG $7F is left as it was. No other place in the
+page (almost no free RAM) there is no joystick in the menu. No other place in the
 command waits for a key: its refusals and the cache's results go back to NextZXOS as an error, with nothing to press.
 
 **Memory.** The menu's page is held from before the menu to the end, so every route needs 8K more than before; the RAM
@@ -683,8 +693,9 @@ fewer seeks (`test_nexclash_pack.py`'s `test_the_first_walk_noted`, against a lo
 Since 26.12.04, as the menu starts, if `c:/dot/NXC` is not there and `c:/dot/NXC.NEW` is, as a power cut between NXC
 Games' update's two renames of the launcher leaves them, the command renames `NXC.NEW` to `NXC` (`mp_rescue`, as
 `tools/nxc_update_ref.py`'s `rescue_launcher` on the update's branch). And a patch that needs a newer loader (its `OPT1`
-level or flags, or no target this one reads) is refused with `This patch needs a newer loader.` and `Press U in NXC
-Games to update.` on the screen first, then the 32 characters NextZXOS shows as before (`level_fail`). Tested on the Z80
+level or flags, or no target this one reads) is refused with `This patch needs a newer loader.` and (since 26.12.06,
+naming the keyboard's U and the actions the joystick reaches) `NXC Games: U, or actions: Update` on the screen first,
+then the 32 characters NextZXOS shows as before (`level_fail`). Tested on the Z80
 harness (`test_nexclash_cache.py`'s `test_the_launcher_rescued`, `test_nxc_format.py`'s `test_levels`).
 
 ## The build cache
