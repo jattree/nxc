@@ -18,16 +18,13 @@ AP_HALF         equ $0800                   ; a comparison's: as much of each fi
 AP_LINE_MAX     equ 290                     ; a line of the plan: its letter, its source and a path to 240 and more
 AP_PBUF_SIZE    equ 512                     ; the plan, read a piece at a time
 AP_NAME2        equ NAMEBUF + 300           ; F_RENAME's new name
-AP_SEQ          equ upd_u1 + 18             ; the announcement's seq
 AP_F_MKDIR      equ $aa
 AP_F_RMDIR      equ $ab
 AP_F_STAT       equ $ac
 AP_F_UNLINK     equ $ad
 AP_F_RENAME     equ $b0
 PD              equ 1                       ; ap_match's codes: a digit,
-PDS             equ 2                       ; one or more,
-PH              equ 3                       ; one of 0-9 a-f,
-PB              equ 4                       ; 0 or 1
+PH              equ 2                       ; one of 0-9 a-f
 
         jp      apply_open                  ; 0x6000
         jp      apply_run                   ; 0x6003
@@ -68,9 +65,8 @@ ap_end:
         pop     ix
         ret
 
-; The apply after the commit, as U makes it (update(): apply(), then STATE.TXT with its ready cleared and the larger
-; seen kept: its own or the seq of the announcement in upd_u1). A as apply_open's; E_PLAN too if there is no
-; PLAN.TXT.
+; The apply after U's commit (update()'s apply(): the steps, then c:/nxcupd cleared; CHECK writes STATE.TXT after).
+; A as apply_open's; E_PLAN too if there is no PLAN.TXT.
 apply_run:
         push    ix
         push    iy
@@ -79,7 +75,6 @@ apply_run:
         call    ap_apply
         ld      a,E_PLAN
         jr      c,ap_end
-        call    ap_state
         jr      ap_ok
 
 ap_card:
@@ -325,7 +320,7 @@ ap_get:
         pop     hl
         ret
 
-; Z if the text at HL begins as the pattern at DE says (PD, PDS, PH and PB, the rest themselves); HL after it.
+; Z if the text at HL begins as the pattern at DE says (PD and PH, the rest themselves); HL after it.
 ap_match:
         ld      a,(de)
         or      a
@@ -333,12 +328,8 @@ ap_match:
         inc     de
         cp      PD
         jr      z,.digit
-        cp      PDS
-        jr      z,.digits
         cp      PH
         jr      z,.hex
-        cp      PB
-        jr      z,.bit
         cp      (hl)
         ret     nz
 .one:   inc     hl
@@ -346,19 +337,6 @@ ap_match:
 .digit: call    ap_digit
         jr      nc,.one
         jr      .no
-.digits:
-        call    ap_digit
-        jr      c,.no
-.more:  inc     hl
-        call    ap_digit
-        jr      nc,.more
-        jr      ap_match
-.bit:   ld      a,(hl)
-        cp      '0'
-        jr      z,.one
-        cp      '1'
-        jr      z,.one
-        ret
 .hex:   call    ap_digit
         jr      nc,.one
         cp      'a'
@@ -731,152 +709,6 @@ ap_staged:
         or      a
         ret
 
-; ---- STATE.TXT, at the end of U's update
-
-; As update() ends: STATE.TXT (or STATE.OLD, read_replaced) read; read_state's State() if it is not one; its ready
-; cleared, seen the larger of its own and the announcement's seq (upd_u1's, after `NXC update 1`, `seq `); written by
-; replace().
-ap_state:
-        ld      hl,s_ap_state
-        call    ap_read_state
-        jr      nc,.read
-        ld      hl,s_ap_state_old
-        call    ap_read_state
-        jr      c,.first
-.read:  ld      hl,AP_BUF
-        ld      de,pat_state
-        call    ap_match
-        jr      nz,.first
-        ld      de,pat_none
-        ld      a,(hl)
-        cp      '-'
-        jr      z,.ready
-        ld      de,pat_ready
-.ready: call    ap_match
-        jr      nz,.first
-        ld      de,(ap_end_at)
-        or      a
-        sbc     hl,de
-        jr      nz,.first
-        ld      hl,AP_BUF + 25
-        ld      de,AP_BUF + 45
-        ld      bc,AP_BUF + 63
-        jr      .got
-.first: ld      hl,s_ap_seen0
-        ld      de,s_ap_day0
-        ld      bc,s_ap_opens0
-.got:   ld      (ap_seen_at),hl
-        ld      (ap_day_at),de
-        ld      (ap_opens_at),bc
-        ld      hl,AP_SEQ                   ; the announcement's seq, if it is 14 digits and larger
-        ld      b,14
-.dig:   call    ap_digit
-        jr      c,.made
-        inc     hl
-        djnz    .dig
-        ld      hl,(ap_seen_at)
-        ld      de,AP_SEQ
-        ld      b,14
-.cmp:   ld      a,(de)
-        cp      (hl)
-        jr      c,.made
-        jr      nz,.larger
-        inc     hl
-        inc     de
-        djnz    .cmp
-        jr      .made
-.larger:
-        ld      hl,AP_SEQ
-        ld      (ap_seen_at),hl
-.made:  ld      hl,s_ap_state_head          ; the new state, at AP_OUT
-        ld      de,AP_OUT
-        call    copy_text
-        ld      hl,(ap_seen_at)
-        ld      bc,14
-        ldir
-        ld      hl,s_ap_day
-        call    copy_text
-        ld      hl,(ap_day_at)
-        ld      bc,10
-        ldir
-        ld      hl,s_ap_opens
-        call    copy_text
-        ld      hl,(ap_opens_at)            ; opens as a number: its leading zeros off, but the last
-.zero:  ld      a,(hl)
-        cp      '0'
-        jr      nz,.digits
-        inc     hl
-        call    ap_digit
-        jr      nc,.zero
-        dec     hl
-.digits:
-        call    ap_digit
-        jr      c,.tail
-        ld      (de),a
-        inc     de
-        inc     hl
-        jr      .digits
-.tail:  ld      hl,s_ap_ready
-        call    copy_text
-        ld      hl,-AP_OUT
-        add     hl,de
-        ld      (ap_out_len),hl
-        ld      hl,s_ap_state_new           ; replace(): STATE.NEW written,
-        call    ap_name_full
-        call    ap_unlink_if
-        call    ap_create
-        jp      c,ap_card
-        ld      a,(ap_h_dst)
-        ld      hl,AP_OUT
-        ld      bc,(ap_out_len)
-        call    ap_write
-        jp      c,ap_card
-        call    ap_close_dst
-        ld      hl,s_ap_state_old           ; STATE.OLD deleted,
-        call    ap_unlink_full
-        ld      hl,s_ap_state_old + 10      ; STATE.TXT renamed STATE.OLD,
-        ld      de,AP_NAME2
-        call    copy_text
-        ld      hl,s_ap_state
-        call    ap_name_full
-        call    ap_stat
-        jr      nz,.in
-        call    ap_rename
-        jp      c,ap_card
-.in:    ld      hl,s_ap_state + 10          ; STATE.NEW renamed STATE.TXT,
-        ld      de,AP_NAME2
-        call    copy_text
-        ld      hl,s_ap_state_new
-        call    ap_name_full
-        call    ap_rename
-        jp      c,ap_card
-        ld      hl,s_ap_state_old           ; STATE.OLD deleted
-        jp      ap_unlink_full
-
-; HL: a name in full. Its first 511 bytes at AP_BUF, 0-ended, ap_end_at after them (a longer file is not a state).
-; Carry if it is not there.
-ap_read_state:
-        call    ap_name_full
-        call    ap_open_read
-        ret     c
-        ld      (ap_h_src),a
-        ld      hl,AP_BUF
-        ld      bc,512
-        call    read_to
-        jp      c,ap_card
-        ld      hl,AP_BUF
-        add     hl,bc
-        ld      (hl),0
-        ld      a,b                         ; (512: past what a state can be)
-        cp      2
-        jr      c,.end
-        inc     hl
-.end:   ld      (ap_end_at),hl
-        ld      hl,ap_h_src
-        call    close_at
-        or      a
-        ret
-
 ; ---- names and files
 
 ; HL: a name in full, to NAMEBUF.
@@ -1051,9 +883,6 @@ s_ap_stage:     db      "c:/nxcupd", 0
 s_ap_plan:      db      "c:/nxcupd/PLAN.TXT", 0
 s_ap_plan_new:  db      "c:/nxcupd/PLAN.NEW", 0
 s_ap_done:      db      "c:/nxcupd/DONE.TXT", 0
-s_ap_state:     db      "c:/nxcupd/STATE.TXT", 0
-s_ap_state_new: db      "c:/nxcupd/STATE.NEW", 0
-s_ap_state_old: db      "c:/nxcupd/STATE.OLD", 0
 s_ap_nxc_old:   db      "c:/dot/NXC.OLD", 0
 s_ap_launcher:  db      "dot/NXC", 0
 s_ap_new:       db      "NEW", 0
@@ -1061,22 +890,8 @@ s_ap_old:       db      "OLD", 0
 s_ap_end:       db      "end", 0
 s_ap_staged:    db      "DONE.TXT", 0, "PLAN.NEW", 0, "FILES.TXT", 0, "KNOWN.TXT", 0, 0
                 db      ".OBJ", 0, ".PRT", 0, ".STG", 0, 0
-s_ap_state_head: db     "NXC update state 1", 13, 10, "seen ", 0
-s_ap_day:       db      13, 10, "day ", 0
-s_ap_opens:     db      13, 10, "opens ", 0
-s_ap_ready:     db      13, 10, "ready -", 13, 10, 0
-s_ap_seen0:     db      "00000000000000"
-s_ap_day0:      db      "0000-00-00"
-s_ap_opens0:    db      "0", 13
 pat_plan:       db      "NXC plan 1 ", PD, PD, PD, PD, "-", PD, PD, "-", PD, PD, " "
                 db      PH, PH, PH, PH, PH, PH, PH, 0
-pat_state:      db      "NXC update state 1", 13, 10, "seen "
-                db      PD, PD, PD, PD, PD, PD, PD, PD, PD, PD, PD, PD, PD, PD, 13, 10
-                db      "day ", PD, PD, PD, PD, "-", PD, PD, "-", PD, PD, 13, 10
-                db      "opens ", PDS, 13, 10, "ready ", 0
-pat_none:       db      "-", 13, 10, 0
-pat_ready:      db      PD, PD, PD, PD, "-", PD, PD, "-", PD, PD, " ", PH, PH, PH, PH, PH, PH, PH, " "
-                db      PDS, " ", PB, " ", PB, " ", PDS, " ", PDS, 13, 10, 0
 
 ; ---- variables and buffers
 
@@ -1097,18 +912,12 @@ ap_more:        db      0
 ap_tick:        db      0
 ap_len:         ds      4
 ap_len2:        ds      4
-ap_seen_at:     dw      0
-ap_day_at:      dw      0
-ap_opens_at:    dw      0
-ap_end_at:      dw      0
-ap_out_len:     dw      0
 AP_STATBUF:     ds      16
 AP_LINE:        ds      AP_LINE_MAX + 1
 AP_PBUF:        ds      AP_PBUF_SIZE
 AP_DIRENT       equ     AP_PBUF             ; (the plan is closed when the folder is read)
         ASSERT  AP_PBUF_SIZE >= DIR_SIZE
 AP_BUF:         ds      AP_PIECE
-AP_OUT          equ     AP_BUF + 1024       ; STATE.TXT made, while AP_BUF holds it read
 apply_end:
         ASSERT  apply_end <= AP_TAG_AT, "the APPLY part is full"
         ds      AP_TAG_AT - $, 0

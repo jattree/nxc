@@ -1,6 +1,6 @@
 """APPLY, part 9 of c:/dot/NXC (firmware/upd_apply.asm): the update's committed plan taken and c:/nxcupd cleared, on
 the Z80 harness, against tools/nxc_update_ref.py: at the launcher's open as start() does it, and after U's commit as
-apply() and the end of update() do it, the card byte for byte as the reference leaves it, every name as written; a
+apply() does it (CHECK writes STATE.TXT after), the card byte for byte as the reference leaves it, every name as written; a
 power cut at every esxDOS call of APPLY's that changes the card, the launcher then opened again, and the card as the
 reference's start() leaves the same cut card; the launcher's own file swapped while it runs from it; a plan that is
 not one. The plans are the reference's own (make_plan and write_plan, against a site laid out by pages_site.py).
@@ -98,8 +98,8 @@ def changes(launcher: nh.Launcher, function: int) -> bool:
 class Apply(unittest.TestCase):
     """R0 on the card, with a player's games beside Alpha's and Beta's patches and the loader's build cache; R1:
     Alpha changed, Beta and Gamma gone (Gamma's folder then empty, Beta's not), Epsilon new (a new folder), a new
-    loader and launcher, two clips. The older card is R0's as a release before 26.12.03 left it (the loader as
-    c:/dot/NEXCLASH, browser.cfg and enMenus.cfg calling it), with a check made first, so STATE.TXT has a ready line."""
+    loader and launcher, two clips. The older card is the same with the loader's old name, c:/dot/NEXCLASH, left
+    behind (deleted by the update), and a check made first, so STATE.TXT has a ready line."""
 
     @classmethod
     def setUpClass(cls):
@@ -113,8 +113,6 @@ class Apply(unittest.TestCase):
         go = nh.FIRST_PART + cls.symbols["task_main.go"] + 1 - 0x8000
         assert b[go:go + 2] == bytes((0x00, 0x60))
         b[go] = 0x03                                # UJ_RECOVER runs APPLY's second entry: U's apply
-        seq = nh.FIRST_PART + cls.symbols["upd_u1"] + 18 - 0x8000     # the announcement's seq, as CHECK left it
-        b[seq:seq + 14] = SEQ.encode()
         cls.binary_run = bytes(b)
         r0 = Path(F.make_release.build(str(w / "r0"), patches=str(fake_patches(w / "p0")), make_zip=False,
                                        say=F.quiet, date="2026-12-01", with_history=False))
@@ -138,7 +136,7 @@ class Apply(unittest.TestCase):
         (cache / "INDEX.DAT").write_bytes(b"an index")
         older = w / "older0"
         shutil.copytree(card0, older)
-        F.as_older(older)
+        (older / "DOT" / "NEXCLASH").write_bytes(F.carried(r0, "dot/NXCLOAD"))
         cls.new_card = cls.commit(card0, w / "new", check=False)
         cls.old_card = cls.commit(older, w / "old", check=True)
         cls.n = 0
@@ -180,13 +178,9 @@ class Apply(unittest.TestCase):
         return out
 
     def applied(self, card: Path) -> Path:
-        """The reference's card after U's apply: apply(), then STATE.TXT as update() ends."""
+        """The reference's card after U's apply: apply()."""
         out = self.fresh(card)
-        host = ref.HostCard(str(out))
-        ref.apply(host, say=F.quiet)
-        state = ref.read_state(host)
-        state.seen, state.ready = max(state.seen, SEQ), None
-        ref.write_state(host, state)
+        ref.apply(ref.HostCard(str(out)), say=F.quiet)
         return out
 
     def launcher(self, root: Path, run: bool = False, own: bool = False) -> nh.Launcher:
@@ -228,38 +222,24 @@ class Apply(unittest.TestCase):
                 self.assertFalse((root / "nxc" / "_cache").exists())
                 self.assertLessEqual(self.depth(m), 160)
 
-    def test_the_older_card_s_steps(self):
-        """The loader under its new name, the old one deleted, browser.cfg and enMenus.cfg swapped (enMenus kept
-        first), the clips: each step's kind."""
-        plan = (self.old_card / "nxcupd" / "PLAN.TXT").read_bytes().decode().split("\r\n")
-        kinds = {line[:1] for line in plan[1:-2]}
-        self.assertEqual(kinds, {"S", "D", "C", "R"})
-        self.assertIn("S MENU.STG NEXTZXOS/enMenus.cfg", plan)
-        self.assertIn("D - DOT/NEXCLASH", plan)
+    def test_the_plans_have_every_kind_of_step(self):
+        for card in (self.new_card, self.old_card):
+            plan = (card / "nxcupd" / "PLAN.TXT").read_bytes().decode().split("\r\n")
+            self.assertEqual({line[:1] for line in plan[1:-2]}, {"S", "D", "C", "R"})
+            self.assertEqual(plan[-3], "S %s.OBJ DOT/NXC" % plan[-3][2:10])
+        self.assertIn("D - DOT/NEXCLASH", (self.old_card / "nxcupd" / "PLAN.TXT").read_bytes().decode().split("\r\n"))
 
-    def test_u_applies_and_clears_ready_as_update_ends(self):
+    def test_u_s_apply_is_apply_s(self):
         for name, card in (("new", self.new_card), ("older", self.old_card)):
             with self.subTest(name):
                 root = self.fresh(card)
                 m = self.open_z80(root, run=True)
                 self.assertEqual(self.result(m), E_OK)
                 self.assertEqual(diff(tree(root), tree(self.applied(card))), [])
-                state = (root / "nxcupd" / "STATE.TXT").read_bytes()
-                self.assertIn(b"\r\nseen %s\r\n" % SEQ.encode(), state)
-                self.assertTrue(state.endswith(b"\r\nready -\r\n"))
+                state = card / "nxcupd" / "STATE.TXT"           # (CHECK's to write)
+                if state.exists():
+                    self.assertEqual((root / "nxcupd" / "STATE.TXT").read_bytes(), state.read_bytes())
                 self.assertLessEqual(self.depth(m), 160)
-
-    def test_a_state_that_is_not_one_is_made_afresh_and_a_larger_seen_kept(self):
-        for state, seen in ((b"NXC update state 1\r\nseen 2026\r\n", SEQ),
-                            (b"NXC update state 1\r\nseen 29991231000000\r\nday 2026-12-02\r\nopens 007\r\n"
-                             b"ready -\r\n", "29991231000000")):
-            with self.subTest(state):
-                card = self.fresh(self.new_card)
-                (card / "nxcupd" / "STATE.TXT").write_bytes(state)
-                root = self.fresh(card)
-                self.open_z80(root, run=True)
-                self.assertEqual(diff(tree(root), tree(self.applied(card))), [])
-                self.assertIn(b"seen %s\r\n" % seen.encode(), (root / "nxcupd" / "STATE.TXT").read_bytes())
 
     def test_steps_counted_done_are_not_taken_again(self):
         """DONE.TXT says how many steps are done: those are not taken again (a file they would write is left)."""
