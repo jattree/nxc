@@ -485,6 +485,7 @@ n = n + 1
         include "inst_own.asm"
         include "inst_ui.asm"
         include "inst_menu.asm"
+        include "inst_clips.asm"
         include "inst_text.asm"
         include "install_art.asm"
 

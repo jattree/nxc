@@ -112,6 +112,15 @@ each patch's author, the NexClash toolkit and its licence, the font's licence, F
   and its hand-off.
 - **QUIT** restarts the Next.
 
+**The launcher's clips** (`inst_clips.asm`, by `setup_card.py`'s `copy_clips` and `drop_clips`): `c:/nxc/_games/SHOW.IDX`
+and `SHOWnn.PAK` (`../spec/SHOW-FORMAT.md`), which `RELEASE.TXT` lists with the rest, are nxc's own as the loader is:
+their release entries and record lines are flagged as the loader's, so the record keeps them as the release's and the
+scans pass over them (never counted as the player's, never deleted as a patch). INSTALL, with Y or N, copies each one
+the card has not the same, `c:/nxc/_games` made first if need be; UPDATE first deletes each the record names that the
+release no longer has, then copies the changed ones, and its done screen says `Clips: updated` or `Clips: up to
+date`; REMOVE deletes every one the record or the release names, whether the patches go or not, before it reads the
+card. The update check counts them with the other files, as they are in the record and the release's list.
+
 **The main menu's item** (`inst_menus.asm`, by `setup_card.py`'s `with_menu_item` and `without_menu_item`): INSTALL and
 UPDATE put `NX_C Games:b.nxc:if %g then ...` (`MENU_ITEM`) in menu 0 of `c:/nextzxos/enMenus.cfg`, right after the
 Browser's option (action `i10`), or first if there is none, with the line ending of menu 0's `=0` line; an NXC item

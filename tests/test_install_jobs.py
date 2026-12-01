@@ -352,6 +352,46 @@ class Jobs(unittest.TestCase):
         self.assertFalse(cache.exists())
         self.assertEqual(sorted(os.listdir(root / "nxc")), ["My Games", "Old Game (1984)(X)"])     # (emptied by hand)
 
+    def test_the_launchers_clips(self):
+        """c:/nxc/_games/SHOW.IDX and SHOWnn.PAK, the launcher's gameplay clips, are nxc's own as the loader is:
+        INSTALL copies them with or without the patches and records them; UPDATE copies only the changed ones and
+        deletes one the release no longer has, saying "Clips: updated" (and "up to date" the next time, writing
+        nothing); REMOVE deletes them whether the patches go or not. Each as setup_card.py does it."""
+        clips_a = {"_games/SHOW.IDX": b"index a", "_games/SHOW00.PAK": b"chunk 0", "_games/SHOW04.PAK": b"chunk d"}
+        clips_b = {"_games/SHOW.IDX": b"index b, longer", "_games/SHOW00.PAK": b"chunk 0",
+                   "_games/SHOW07.PAK": b"chunk g"}
+        for answer in ("y", "n"):
+            with self.subTest(answer=answer):
+                root = self.stock("i" + answer)
+                put_release(root, {**PATCHES_A, **clips_a})
+                other = self.copy(root, root.name + "-py")
+                self.run_nex(root, ["1", answer, "enter"])
+                setup_card.setup(str(other), source=str(root / REL), patches=answer == "y", say=lambda s: None)
+                self.assertEqual(card_tree(root), card_tree(other))
+                for path, data in clips_a.items():
+                    self.assertEqual((ih.Card(root).find("nxc/" + path)).read_bytes(), data)
+                    self.assertIn(make_release.list_line("nxc/" + path, data), self.record(root))
+        root = self.base / "iy"
+        put_release(root, {**PATCHES_B, **clips_b}, known=known_lines(PATCHES_A))
+        machine, _ = self.update_both(root)
+        self.assertIn("Clips: updated", flat(machine))
+        self.assertIsNone(ih.Card(root).find("nxc/_games/SHOW04.PAK"))
+        self.assertEqual(ih.Card(root).find("nxc/_games/SHOW07.PAK").read_bytes(), b"chunk g")
+        copied = [c for c in wrote(machine) if c[0] == "0x9a+w" and c[1].upper().startswith("SHOW")]
+        self.assertEqual(sorted(c[1].upper() for c in copied), ["SHOW.IDX", "SHOW07.PAK"])   # not SHOW00, the same
+        again = self.run_nex(root, ["2", "enter"])
+        self.assertEqual(wrote(again), [])
+        self.assertIn("Clips: up to date", flat(again))
+        self.assertIn("Left alone, not nxc's: 0", flat(again))
+        machine = self.remove_both(root, False)
+        self.assertEqual(machine.result("Clips"), "deleted")
+        self.assertEqual([p.name for p in ih.Card(root).find("nxc/_games").iterdir()], ["GAMES.TXT"]
+                         if (ih.Card(root).find("nxc/_games") / "GAMES.TXT").exists() else [])
+        self.assertNotIn(b"SHOW", self.record(root))
+        root = self.base / "in"
+        self.remove_both(root, True)
+        self.assertIsNone(ih.Card(root).find("nxc/_games/SHOW.IDX"))
+
     def test_a_file_of_the_players_where_a_new_patch_goes_is_left_alone(self):
         root = self.installed_a("a")
         rid = self.to_b(root)

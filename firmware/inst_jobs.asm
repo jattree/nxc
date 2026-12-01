@@ -76,6 +76,7 @@ job_install:
         call    install_patches
         jp      c,failed
 .record:
+        call    copy_clips                  ; the launcher's clips, as the loader: whether the patches came or not
         call    mark_install_record
         ld      hl,rel_id
         call    record_step
@@ -1035,6 +1036,10 @@ job_update:
         call    put_menu
         call    update_patches
         jp      c,failed
+        xor     a                           ; the launcher's clips: those the release no longer has, then its own
+        call    drop_clips
+        jp      c,failed
+        call    copy_clips
         call    mark_update_record
         ld      hl,rel_id
         call    record_step
@@ -1643,6 +1648,25 @@ update_summary:
         ld      hl,r_same
 .launcher:
         call    wrap_print
+        ld      a,(r_clips)                 ; and the clips', if the release has any
+        or      a
+        jr      z,.no_clips
+        call    fresh_line
+        ld      a,ATTR_TEXT
+        ld      (cur_attr),a
+        ld      hl,t_clips
+        call    wrap_print
+        ld      a,ATTR_GOOD
+        ld      (cur_attr),a
+        ld      hl,(clips_copied)
+        ld      a,h
+        or      l
+        ld      hl,r_updated
+        jr      nz,.clips
+        ld      hl,r_same
+.clips:
+        call    wrap_print
+.no_clips:
         ld      a,ATTR_TEXT
         ld      (cur_attr),a
         ld      hl,t_new_games
@@ -1738,6 +1762,7 @@ job_remove:
         call    good
         call    check_cfg_remove
         call    load_record_checked
+        call    remove_clips                ; the launcher's clips, as the loader: whether the patches go or not
         ld      a,(del_patches)
         or      a
         call    nz,scan_step
