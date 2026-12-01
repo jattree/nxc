@@ -1024,9 +1024,16 @@ def proof_text(proof):
         if k not in PROOF_KEYS and not re.match(r'toggle_[0-9]{1,3}\Z', k): raise ValueError('%s is not a PRF1 key' % k)
     return text(proof or {})
 
+def writer_order(bl):
+    """The blocks as a writer puts them (spec, "File layout"): every block but BNK1 first, in their own order, then the BNK1
+    blocks in theirs, so that a loader's walks for its menu's blocks, which stop at what they want, never step over the
+    banks. A reader takes any order. Since 26.12.05; until then a tool that added a block put it at the end."""
+    return [x for x in bl if x[0] != b'BNK1'] + [x for x in bl if x[0] == b'BNK1']
+
 def seal(head, bl, st):
-    """The file from its header's first 22 bytes and its blocks, with the check value worked out."""
-    f = bytes(head) + bytes(CHECK_SIZE) + b''.join(block(t, d) for t, d in bl)
+    """The file from its header's first 22 bytes and its blocks, in the writer's order (writer_order), with the check
+    value worked out."""
+    f = bytes(head) + bytes(CHECK_SIZE) + b''.join(block(t, d) for t, d in writer_order(bl))
     return f[:CHECK_AT] + check_value(f, st) + f[HEADER:]
 
 def language_info(game_language=None, codes=(), text_by=None, sets=()):
@@ -1941,7 +1948,7 @@ def apply(f, z80=None, game=None, banks=None, colours=None, chosen=None, languag
 # ---------------------------------------------------------------- a packed .nex
 
 PAK_TAG = b'PAK1'     # optional: for each BNK1 bank its CRC term and its stream's CRC-32, so a reader need not decode it
-PKS_TAG = b'PKS1'     # optional, one for each SET2 that changes a BNK1 bank: each such chunk's term and its stream's CRC-32
+PKS_TAG = b'PKS1'     # optional, one for each set with a chunk on a BNK1 bank or a bank it adds: each such chunk's term and its stream's CRC-32
 PAK_STUB = os.path.join(HERE, '..', 'firmware', 'pakstub.bin')   # assembled from firmware/pakstub.asm
 PAK_PARAMS = 10; PAK_LIST_END = 0x1D00; PAK_ROOM = (0x1E00, 0x2000); PAK_TAIL = 0x2000; PAK_ENTRY = 0xC000
 
@@ -1974,10 +1981,10 @@ def parse_pak(d):
     return out
 
 def pks_blocks(st, bl):
-    """The PKS1 blocks (spec, "PKS1"): for each SET2 block with a chunk on a BNK1 bank, and (since 26.12.04) each SET3 block
-    with a chunk on a bank it adds, in file order, its stream index, then, encrypted, a count and for each such chunk its
-    bank, the term of the bytes it changes (the bank's term with the chunk applied XOR without, a SET3's bank being zeros
-    without), and the CRC-32 of its stream decrypted."""
+    """The PKS1 blocks (spec, "PKS1"): for each SET2 block with a chunk on a BNK1 bank, and each SET3 block with a chunk on
+    a bank it adds (since 26.12.04) or on a BNK1 bank (since 26.12.05), in file order, its stream index, then, encrypted,
+    a count and for each such chunk its bank, the term of the bytes it changes (the bank's term with the chunk applied
+    XOR without, a bank a SET3 adds being zeros without), and the CRC-32 of its stream decrypted."""
     whole = {}
     for tag, d in bl:
         if tag != b'BNK1': continue
@@ -1987,7 +1994,7 @@ def pks_blocks(st, bl):
     for tag, d in bl:
         if tag not in (SET_TAG, BIG_TAG): continue
         e = parse_set(d, tag == BIG_TAG); streams = {}; entries = {}
-        base = {b: bytes(BANK) for b in e['added']} if e['big'] else whole
+        base = {**whole, **{b: bytes(BANK) for b in e['added']}} if e['big'] else whole
         for b, chunk in read_set(st, e, streams)[1]:
             if b not in base: continue
             new = bytearray(base[b])
@@ -2084,20 +2091,25 @@ def pak_trainer_banks(f, ram_top):
     shown = sum(1 for line in menu_lines(f, NEXT_2MB if ram_top is None else ram_top) if line[0] == 0)
     return {b for b, _, _ in chosen_pokes(f, list(range(1, shown + 1)))}
 
-def pak_chunks(f, st, info, header, m0, ram_top, pokes):
-    """({bank: its chunk's stream} for each bank the stub can apply a chosen set's chunk to, the two banks its pages for a
-    chunk are in): one chunk on the bank, with a PKS1 entry for it, of a set that is not a SET3 on a BNK1 bank, or (since
-    26.12.04) of the SET3 on a bank it adds; not a bank a trainer changes (pokes); and two banks from 8 up that the build
-    does not list, besides M0, on this Next."""
+def pak_chunks(f, st, info, header, m0, ram_top, pokes, shadow_high=False):
+    """({bank: its chunk's stream} for each bank the stub can apply a chosen set's chunk to, the three 8K pages it decodes
+    a chunk into), or ({}, ()): one chunk on the bank, with a PKS1 entry for it, of any chosen set on a BNK1 bank (a
+    SET3's since 26.12.05) or (since 26.12.04) of the SET3 on a bank it adds; not a bank a trainer changes (pokes), nor
+    the entry bank. The pages: S1 and S2, the two lowest banks from 8 up that the build does not list, besides M0, on this
+    Next, give 2 x S1, 2 x S1 + 1 and 2 x S2; or (since 26.12.05) with S1 alone, 2 x S1, 2 x S1 + 1 and M0's second page,
+    2 x M0 + 1, unless the shadow is in that page (shadow_high), as the stub would decode over it."""
     pks = pks_of(f, st, {e['stream'] for e in info['sets']})
     count = {}
     for e in info['sets']:
         for b in e['streams']: count[b] = count.get(b, 0) + 1
     out = {b: s for e in info['sets'] for b, s in e['streams'].items()
-           if count[b] == 1 and b in pks.get(e['stream'], {}) and b not in pokes and (b in e['added'] if e.get('big') else b in info['streams'])}
+           if count[b] == 1 and b in pks.get(e['stream'], {}) and b not in pokes and b != header[139]
+           and (b in info['streams'] or (e.get('big') and b in e['added']))}
     top = NEXT_2MB if ram_top is None else ram_top
     scratch = [b for b in range(8, top + 1) if not header[18 + b] and b != m0][:2]
-    return (out, scratch) if out and len(scratch) == 2 else ({}, [])
+    if out and len(scratch) == 2: return out, (2 * scratch[0], 2 * scratch[0] + 1, 2 * scratch[1])
+    if out and scratch and not shadow_high: return out, (2 * scratch[0], 2 * scratch[0] + 1, 2 * m0 + 1)
+    return {}, ()
 
 def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), ram_top=None, bare=None):
     """The packed .nex (spec, "A packed .nex") for these choices, or None when the build is not packed and the bare .nex
@@ -2115,17 +2127,18 @@ def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), 
     if m0 is None or pak_refusal(header, m0, sp, pc): return None
     streams = info['streams']
     pokes = pak_trainer_banks(f, ram_top)
-    chunks, scratch = pak_chunks(f, info['opened'][0], info, header, m0, ram_top, pokes)
-    packable = sorted(b for b in set(streams) | set(chunks) if (b not in info['touched'] or b in chunks) and b not in pokes and b != header[139])   # the entry bank whole
     lo = ((sp - STUB_SHADOW) & 0xFFFF) - 0xC000; shadow = lo >= 0
     hi = lo + STUB_SHADOW
+    chunks, pages = pak_chunks(f, info['opened'][0], info, header, m0, ram_top, pokes, shadow and lo >= PAK_TAIL)
+    packable = sorted(b for b in set(streams) | set(chunks) if (b not in info['touched'] or b in chunks) and b not in pokes and b != header[139])   # the entry bank whole
     tail_end = BANK - PAK_TAIL
     if shadow and lo >= PAK_TAIL: tail_end = min(tail_end, lo - PAK_TAIL)
+    if pages and pages[2] == 2 * m0 + 1: tail_end = 0       # M0's second page a chunk's (since 26.12.05): no streams there
     pieces = {b: streams.get(b, b'') + chunks.get(b, b'') for b in packable}
     spare = pak_spare(header, m0)
     placed, raw = pak_layout(packable, {b: len(pieces[b]) for b in packable}, tail_end, spare, {b for b in packable if not streams.get(b)})
     packed = [b for b in packable if b not in raw]
-    if not any(b in chunks for b in packed): scratch = []
+    if not any(b in chunks for b in packed): pages = ()
     regions = {reg for reg, _ in placed.values() if reg is not None}
     left_out = [b for b in packed if b not in regions]
     if len(left_out) <= len(regions & set(spare)): return None
@@ -2143,8 +2156,7 @@ def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), 
     jump = pc - PAK_ENTRY
     if jump and not any(a <= jump and jump + 3 <= z for a, z in free): return None
     if shadow and lo < PAK_TAIL and (not any(a <= lo and hi <= z for a, z in free) or (jump and jump < hi and lo < jump + 3)): return None
-    pages = (2 * scratch[0], 2 * scratch[0] + 1, 2 * scratch[1]) if scratch else (0, 0, 0)
-    stub[-PAK_PARAMS:] = struct.pack('<BHHBB3B', 2 * m0, pc, sp, 2 * header[139], int(shadow), *pages)
+    stub[-PAK_PARAMS:] = struct.pack('<BHHBB3B', 2 * m0, pc, sp, 2 * header[139], int(shadow), *(pages or (0, 0, 0)))
     m0_bank = bytearray(BANK)
     m0_bank[:end] = stub + listing
     if jump: m0_bank[jump:jump + 3] = bytes((0xC3, PAK_ENTRY & 255, PAK_ENTRY >> 8))
@@ -2165,7 +2177,7 @@ def apply_packed(f, game, chosen=None, colours=None, language=None, toggles=(), 
     out_header[18 + m0] = 1
     out_header[9] = sum(out_header[18:18 + 112])
     out_header[139] = m0
-    if max([m0] + scratch) > 47: out_header[8] = 1
+    if max([m0] + [p >> 1 for p in pages]) > 47: out_header[8] = 1
     out = bytearray(out_header) + full[512:512 + screen_size(header[10])]
     for b in ORDER:
         if not out_header[18 + b]: continue

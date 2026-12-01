@@ -1,7 +1,13 @@
 name: Publish a release
 # A published GitHub Release is what players get: its zip (patches only, no game files) is attached to the release,
 # and the same folder goes to the updates site (http://updates.fogjaw.com) that `.nxc check` reads. Pushes to main
-# alone change neither. Run it by hand (workflow_dispatch) to republish the latest release's tag.
+# alone change neither. Run it by hand (workflow_dispatch) on a release's tag to republish it, for example after
+# attaching its signed announcement.
+#
+# Updates over Wi-Fi (spec/UPDATE-PROTOCOL.md): the site serves a release's signed announcement as nxc/u1 only when
+# the release has one attached (nxc-update.txt, made by tools/nxc_sign.py where the private key is) and it signs this
+# very build. The public key is keys/release-public.txt; with none in the repository there is no signed part yet.
+# Without an announcement the site goes on offering the release it signed last.
 on:
   release:
     types: [published]
@@ -31,8 +37,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ github.event.release.tag_name }}" build/nxc-install.zip --clobber
+      - name: Get the release's signed announcement, if it has one
+        if: hashFiles('keys/release-public.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || github.ref_name }}
+        run: |
+          gh release download "$TAG" -p nxc-update.txt -D build/signed \
+            || echo "::warning::$TAG has no signed announcement: the site goes on offering the release it signed last"
       - name: Lay out the site
-        run: python tools/pages_site.py build/nxc-install _site
+        run: |
+          if [ -f keys/release-public.txt ]; then
+            set -- --key keys/release-public.txt --previous http://updates.fogjaw.com
+            if [ -f build/signed/nxc-update.txt ]; then
+              set -- "$@" --announce build/signed/nxc-update.txt
+            fi
+          fi
+          python tools/pages_site.py build/nxc-install _site "$@"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -197,11 +197,14 @@ class TestBuild(Base):
         self.assertEqual((ROOT / "sdcard" / "dot" / "NXC").read_bytes(), self.binary)
 
     def test_its_layout(self) -> None:
-        """The stub's 8K; part 1, the launcher, 32K for 0x8000-0xFFFF ending in its tag; part 2, the network, 8K for
-        0x6000 ending in its own."""
-        self.assertEqual(len(self.binary), 8192 + 32768 + 8192)
+        """The stub's 8K; part 1, the launcher, 32K for 0x8000-0xFFFF ending in its tag; then the parts of
+        spec/UPDATE-PARTS.md, 8K each from offset 40,960, each ending in its own (part 2, the network, first)."""
+        tags = [b"NXN", b"NXH1", b"NXV1", b"NXV2", b"NXK1", b"NXP1", b"NXP2", b"NXA1"]
+        self.assertEqual(len(self.binary), 8192 + 32768 + 8192 * len(tags))
         self.assertEqual(self.binary[8192 + 32768 - 4:8192 + 32768], b"NXL1")
-        self.assertEqual(self.binary[-4:], b"NXN1")
+        for i, tag in enumerate(tags):
+            end = 8192 + 32768 + 8192 * (i + 1)
+            self.assertTrue(self.binary[end - 4:end].startswith(tag), (i + 2, self.binary[end - 4:end]))
         self.assertLessEqual(self.symbols["stub_end"], 0x3F00)
 
 
@@ -240,7 +243,9 @@ class TestReady(Base):
         root = self.card([games_line("Alpha", "Alpha", "alpha.z80*100")], {"nxc/Alpha/alpha.z80": b"a" * 100})
         machine = self.run_it(root, [("key", "space")])
         opened = [n for f, n in machine.calls if f == "0x9a"]
-        self.assertEqual(set(opened) - {"SHOW.IDX"}, {"NXCLOAD", "GAMES.TXT", "NEWS.TXT", "LAUNCH.DAT"})  # (the cache:
+        update = {"NXC.OLD", "c:/nxcupd/PLAN.TXT", "c:/nxcupd/PLAN.NEW", "c:/nxcupd/DONE.TXT",   # the update's look first,
+                  "c:/nxcupd/STATE.TXT", "c:/nxcupd/STATE.OLD", "c:/nxc/INSTALLED.TXT"}    # and its check behind the list
+        self.assertEqual(set(opened) - {"SHOW.IDX"} - update, {"NXCLOAD", "GAMES.TXT", "NEWS.TXT", "LAUNCH.DAT"})  # (the cache:
         self.assertNotIn("alpha.z80", opened)                     # read, written; the clips' index, once a panel is drawn)
 
 
@@ -456,8 +461,7 @@ class TestEnd(Base):
 
     def test_not_yet_and_usage(self) -> None:
         root, _ = self.one()
-        for arg, said in (("update", "Not yet: a later release\n"),
-                          ("UPDATE", "Not yet: a later release\n"), ("nonsense", None), ("info more", None)):
+        for arg, said in (("nonsense", None), ("info more", None)):
             with self.subTest(arg):
                 m = self.run_it(root, [], argument=arg)
                 self.assertIsNone(m.error)
@@ -1025,6 +1029,7 @@ class TestShow(Base):
                          list(want))
         labels = [l for pair in L.COUNT_LABELS for l in pair if l]
         ended = None
+        blank = 0
         for i in range(40):
             rows = m.shots[i]
             if not m.var("intro_on", 1, at=i):
@@ -1036,11 +1041,16 @@ class TestShow(Base):
             if k < 4:
                 f = m.var("frames", at=i) - m.var("intro_tk", at=i)
                 options = {str(L.count_at(want[k], f - d)) for d in range(3) if f - d >= 0} | ({""} if f < 3 else set())
-                self.assertIn(self.count_shown(rows, k), options, (i, k, f))
+                shown = self.count_shown(rows, k)
+                if shown == "" and f >= 3:              # caught between the count's clearing and its digits
+                    blank += 1
+                    continue
+                self.assertIn(shown, options, (i, k, f))
             else:
                 got = [read(rows, PIC[0] + 76, PIC[1] + 8 + 28 * j + dy, 9) for j, dy in ((0, 4), (1, 4), (2, 0),
                                                                                           (2, 9), (3, 4))]
                 self.assertEqual(got, labels)
+        self.assertLessEqual(blank, 2)
         self.assertIsNotNone(ended)
         frames = m.var("frames", at=ended) - m.var("frames", at=0)
         self.assertGreaterEqual(frames, 4 * L.COUNT_FRAMES + L.COUNT_HOLD)

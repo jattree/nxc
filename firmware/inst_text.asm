@@ -226,3 +226,17 @@ k_record_name:  db      "INSTALLED.TXT",0
 k_news_name:    db      "NEWS.TXT",0
 k_launch_name:  db      "LAUNCH.DAT",0
 k_clip:         db      "nxc/_games/show",0
+
+c_upd:          db      "c:/nxcupd",0          ; the Wi-Fi update's folder (inst_upd.asm)
+k_plan:         db      "PLAN.TXT",0
+k_done:         db      "DONE.TXT",0
+k_new:          db      "NEW",0
+k_old:          db      "OLD",0
+upd_names:      db      "PLAN.NEW",0,"FILES.TXT",0,"KNOWN.TXT",0,0
+upd_kinds:      db      "OBJ",0,"PRT",0,"STG",0,0
+upd_kinds_end:
+swapped:        dw      c_launcher, c_nexclash, c_hand, c_record, c_news, 0    ; each beside its .NEW and .OLD
+l_upd:          db      "Wi-Fi update",0
+r_unfinished:   db      "cut short",0
+m_unfinished:   db      "An update over Wi-Fi was cut short. Open NXC Games once to finish it, then open INSTALL.NEX"
+                db      " again.",0

@@ -62,7 +62,7 @@ A patch is named `NAME.nxc`. The extension has to fit 8.3: NextZXOS's Browser go
 
 A file shorter than 38 bytes, with another magic or version, or with flags set, is not a patch this reader can read.
 
-Each block is a 4-byte ASCII tag (three letters and a version digit), a 4-byte length, and that many bytes of data. A block that does not fit in the file is damage, and so is a file ending inside a block header. Blocks may come in any order, except that target entries number themselves. A writer puts the ones a loader needs for its menu first.
+Each block is a 4-byte ASCII tag (three letters and a version digit), a 4-byte length, and that many bytes of data. A block that does not fit in the file is damage, and so is a file ending inside a block header. Blocks may come in any order, except that target entries number themselves. A writer puts the ones a loader needs for its menu first: since 26.12.05, `tools/nxc.py` writes every block but `BNK1` first, in their own order, then the `BNK1` blocks in theirs (`writer_order`), so that a walk for a menu's block, which stops at what it wants, never steps over the banks.
 
 A reader skips a tag it does not know, including a known name with a higher version digit. This holds for encrypted blocks too, because each has its own stream. The check value covers skipped blocks too.
 
@@ -335,24 +335,29 @@ writes the same bytes.
 ### PKS1: a set's chunks on BNK1 banks, for a packed .nex
 
 Optional, one for each `SET2` block that has a chunk on a bank `BNK1` gives, and (since 26.12.04) one for each `SET3`
-block that has a chunk on a bank it adds. Like `PAK1`, nothing about a build depends on it: it lets a reader writing a
-packed `.nex` (below) leave such a bank out with the set chosen, the chunk's stream following the bank's (a `SET3`'s bank
-has none) for the stub to apply, and still check the build's CRC.
+block that has a chunk on a bank it adds or (since 26.12.05) on a bank `BNK1` gives. Like `PAK1`, nothing about a build
+depends on it: it lets a reader writing a packed `.nex` (below) leave such a bank out with the set chosen, the chunk's
+stream following the bank's (a bank a `SET3` adds has none) for the stub to apply, and still check the build's CRC.
 
-- 1 byte, in the clear: the `SET2`'s stream index
+- 1 byte, in the clear: the set's stream index
 - then, encrypted under tag `PKS1` with that stream index as its index: 1 byte n, then n entries of 9 bytes, in the
   order of their banks: the bank (1); the term of the bytes the chunk changes (4): the bank's CRC term (as in `PAK1`)
   with the chunk applied, XOR its term without, which is the term of the two XORed, as the term is linear; and the
   CRC-32 of the chunk's stream as the set's block holds it, decrypted. For a `SET3` the banks are those it adds that
-  its chunks are on, none of the base's, and the bank without the chunk is 16,384 zeros, whose term is 0: the entry's
-  term is the bank's as built with the set
+  its chunks are on, whose bank without the chunk is 16,384 zeros, whose term is 0, so that the entry's term is the
+  bank's as built with the set; and (since 26.12.05) the `BNK1` banks its chunks are on, each entry as a `SET2`'s. Never
+  a bank of the game's own (from its snapshot or tape), for a `SET2` or a `SET3`. Before 26.12.05 a `SET3`'s block gave
+  the banks it adds only
 
 A bank B left out with its chunk moves R to `S(R) ^ term(B) ^ term(chunk)`, and a bank a `SET3` adds, which has no
 `PAK1` entry, to `S(R) ^ term(chunk)`; sets chosen together touch different bytes of a bank, but a reader applies at
 most one chunk to a bank it leaves out. A reader uses the first `PKS1` for a stream index; one whose decrypted part is
 not 1 + 9n bytes, n at most 112, it takes as none; a bank of 112 or above, or one given twice in a block, is damage. A
 reader reads only the `PKS1` of a set chosen, and before 26.12.04 none of a `SET3`'s: a `SET3`'s is skipped by such a
-reader, which writes the banks it adds whole, as it did before.
+reader, which writes the banks it adds whole, as it did before. A reader of 26.12.04 takes from a `SET3`'s block the
+entries for banks it adds only, and writes the `SET3`'s `BNK1` banks whole whatever the block gives, so a block with
+the later entries builds the same file for it as one without. A reader of 26.12.05 writes whole a `BNK1` bank a chosen
+`SET3`'s chunk is on that its block does not give, as in a block `nxc.py pak` wrote before 26.12.05.
 
 ### SCR1: a loading screen
 
@@ -1026,19 +1031,36 @@ and it starts the build exactly as `.nexload` starts the bare `.nex`, by the men
 26.12.04 the stub decoded the chunk after the bank; the chunk first lets a bank hold its own chunk's stream, below.) A
 bank a chosen `SET3` adds is packed too when the stub applies its chunk: it has no stream of its own, only its chunk's. `tools/nxc.py PATCH GAME --bare --packed` writes the same file.
 
-**A chosen set's chunk** on such a bank is the stub's to apply (since 26.12.03) when: it is the only chunk of the
-chosen sets on that bank; its set is not a `SET3`; the set's `PKS1` gives the bank; and there are two banks from 8 up,
-on this Next, that the build does not list, besides M0: the lowest two, S1 and S2, whose pages 2 x S1, 2 x S1 + 1 and
-2 x S2 the stub decodes a chunk into (18,432 bytes at most), never written by `.nexload` and not part of the build. So
-is (since 26.12.04) a chosen `SET3`'s chunk on a bank it adds, on the same terms (the only chunk there, the `SET3`'s
-`PKS1` giving the bank, S1 and S2, and no trainer the menu offers changing the bank); that bank is then one of P with
-no stream of its own. Any other bank a chosen set changes is written whole, as before, among them a bank a `SET3` adds
-with no chunk (zeros) and a `SET3`'s chunk on a bank of the base.
+**A chosen set's chunk** on such a bank is the stub's to apply (since 26.12.03) when: it is the only chunk of the chosen
+sets on that bank; its set is a `SET2` or (since 26.12.05) a `SET3`; the set's `PKS1` gives the bank; and there are two
+banks from 8 up, on this Next, that the build does not list, besides M0: the lowest two, S1 and S2, whose pages 2 x S1,
+2 x S1 + 1 and 2 x S2 the stub decodes a chunk into (18,432 bytes at most), never written by `.nexload` and not part of
+the build. So is (since 26.12.04) a chosen `SET3`'s chunk on a bank it adds, on the same terms (the only chunk there,
+the `SET3`'s `PKS1` giving the bank, S1 and S2, and no trainer the menu offers changing the bank); that bank is then one
+of P with no stream of its own. Any other bank a chosen set changes is written whole, as before, among them a bank a
+`SET3` adds with no chunk (zeros), a bank of the game's own a set changes, and (until 26.12.05) a `SET3`'s chunk on a
+`BNK1` bank.
+
+**M0's second page as the third (since 26.12.05).** When there is only one such bank, S1 (on this Next, from 8 up, not
+listed by the build, not M0), and the shadow (below) does not lie in M0's second page, the stub's three pages are 2 x
+S1, 2 x S1 + 1 and 2 x M0 + 1, M0's own second page, and the chunks are the stub's on the same terms as with S1 and S2.
+The shadow lies in M0's second page when the build's stack is in its entry bank and its 16 bytes start at 0x2000 in M0
+or later (the stack pointer less 16, modulo 65,536, from 0xE000 to 0xFFFF); then, with S1 alone, no chunk is the stub's.
+When the three pages are so, M0's second page holds no stream: its room, below, is none. That is decided before the
+streams are placed: when at least one chosen chunk meets the terms (the only chunk of the chosen sets on its bank, a
+`BNK1` bank or a bank the `SET3` adds, the set's `PKS1` giving the bank, not the entry bank, no trainer the menu offers
+changing it). It holds even if every bank with such a chunk is then written whole by the layout, when the stub's three
+pages are zeros, as always when it applies no chunk. The stub needs no change: it maps the three pages at 0xA000 to
+0xFFFF, so M0's second page there, while it runs from M0's first page only, keeps its stack and list there, and comes
+back to its second page, through 0x2000, only after the last bank, for the shadow (which is not there) and the hand-off
+(which writes it afresh). Of the published patches, Chase H.Q.'s `SET3` options, alone or with any other choice, are the
+only builds this changes: its builds list every bank to 109, M0 is 110 and only 111 is left, and with `Speed` chosen its
+packed `.nex` is 548,096 bytes, from 1,334,528, with 78 banks left out and 65 chunks by the stub, against none before.
 
 **Where the streams go.** The banks that can be packed, P, are taken from the top down. Each stream is placed whole,
 right-aligned in what is left of the first region opened that has the room for it. Regions are opened in this order,
 each only when no region opened has the room: M0's second page (to 0x2000 in it, or to where the shadow below starts if
-that lies there), opened first; then the spare banks, highest first, 16K each; then each bank of P from the top, 16K
+that lies there, or none of it when it is the stub's third page for a chunk, above), opened first; then the spare banks, highest first, 16K each; then each bank of P from the top, 16K
 each, which must be above the stream's own bank: when the next would be that bank or one below it, that bank is written
 whole instead, and that region is not opened. But (since 26.12.04) a bank of P with no stream of its own (a bank a
 `SET3` adds, or a `BNK1` bank of length 0) whose chunk's stream no region opened has the room for, and which is at most
@@ -1056,7 +1078,8 @@ packed `.nex` was 958K with 21 banks written whole, and is 843K with none.)
 
 **The file.** The bare `.nex`'s header, but: each bank left out not listed, M0 and the spare banks kept listed, byte 9
 their count, the entry bank
-(byte 139) M0, byte 8 set if M0, or S2 when the stub applies a chunk, is above 47. The start address is the build's own: M0 has a `JP 0xC000` there, so
+(byte 139) M0, byte 8 set if M0, or when the stub applies a chunk a bank of its three pages (S2, or S1 when the third
+is M0's), is above 47. The start address is the build's own: M0 has a `JP 0xC000` there, so
 that `.nexload` leaves below the stack what it would for the bare `.nex`. Then the screen, and the banks in `.nex`
 order: the build's own, the regions as above (a spare bank in its own place), and M0 in its own place (last when it is the bank after the most the game
 needs): the stub, its parameters (its last 10 bytes: M0's first 8K

@@ -98,7 +98,7 @@ NR_MMU4         equ $54
 NR_MMU5         equ $55
 
 LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 3 adds .sna only
-        define  LOADER_DATE "26.12.04"      ; this command's own date, year.month.day: raise it with every change. The
+        define  LOADER_DATE "26.12.05"      ; this command's own date, year.month.day: raise it with every change. The
                                             ; menu shows it at the end of the footer's upper bar, and the refusal
                                             ; for a newer loader names it
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
@@ -12494,10 +12494,10 @@ FILE_CACHE_AT   equ FILE_REJ_AT + rej_size
 ; M0's second page, M0 being the bank after the most the game needs; M0's stub
 ; (firmware/pakstub.asm) decodes them before it starts the build as .nexload would. A bank a chosen
 ; set changes is left out too when the stub can apply the set's chunk itself: the only chunk on it,
-; of a set that is not the SET3, with a PKS1 entry, and two banks the build does not list to decode
-; it into (pk_head, pk_sets); the chunk's stream, decrypted, follows the bank's, and goes into the
-; CRC by the term PKS1 gives. Since 26.12.04 so is a bank the chosen SET3 adds, with its chunk and
-; no stream of its own; such a bank may hold its chunk's stream itself when no region opened has
+; with a PKS1 entry, and two banks the build does not list to decode it into (pk_head, pk_sets); the
+; chunk's stream, decrypted, follows the bank's, and goes into the CRC by the term PKS1 gives (a
+; SET3's chunk on such a bank since 26.12.05). Since 26.12.04 so is a bank the chosen SET3 adds,
+; with its chunk and no stream of its own; such a bank may hold its chunk's stream itself when no region opened has
 ; room, as the stub decodes a chunk before its bank. The streams are
 ; placed from the top down, each in the first room above its own bank (pk_layout, as nxc.py's
 ; pak_layout), so the file is still written in .nex order and nothing waits in memory. The build's
@@ -12591,8 +12591,8 @@ pk_plan:
         ld      a,b
         or      c
         jr      nz,.clr
-        ld      b,8                         ; the two banks a chunk is decoded to: from 8 up, on
-.sc:    ld      a,(pk_ram)                  ; this Next, not listed, not M0
+        ld      b,8                         ; the two banks a chunk is decoded to, S1 and S2: from 8
+.sc:    ld      a,(pk_ram)                  ; up, on this Next, not listed, not M0
         inc     a
         ld      a,b
         jr      nz,.known
@@ -12626,7 +12626,24 @@ pk_plan:
         ld      a,b
         cp      112
         jr      c,.sc
-.scd:
+.scd:   ld      hl,pk_s2                    ; its third page: S2's first; or (since 26.12.05) with S1
+        ld      a,(hl)                      ; alone, M0's second, unless the shadow is there (and then
+        add     a,a                         ; no streams there, .layout); none without S1
+        jr      nz,.s3
+        ld      a,(pk_s1)
+        or      a
+        jr      z,.s4
+        ld      a,(pk_shd)
+        or      a
+        jr      z,.m0p
+        ld      a,(pk_lo+1)
+        cp      $20
+        jr      nc,.s4
+.m0p:   ld      a,(pk_m0)
+        add     a,a
+        inc     a
+.s3:    ld      (hl),a
+.s4:
         ld      a,(HDR+139)                 ; the entry bank, written whole
         call    pk_mark
         ld      a,(trainer_count)           ; each bank a trainer the menu offers changes, chosen or not,
@@ -12751,6 +12768,21 @@ pk_plan:
         xor     a                           ; (the PAK1 walk may have stopped at it)
         ld      (walk_tag),a
         call    pk_sets
+        ld      a,(pk_s2)                   ; M0's second page a chunk's (odd), with a chunk the stub's:
+        rra                                 ; no streams there
+        jr      nc,.tl
+        ld      hl,pk_cks+8
+        ld      de,13
+        ld      b,112
+.tk:    bit     7,(hl)
+        jr      nz,.t0
+        add     hl,de
+        djnz    .tk
+        jr      .tl
+.t0:    ld      h,d                         ; (D 0)
+        ld      l,d
+        ld      (pk_tail_end),hl
+.tl:
         ld      hl,HDR+18+111               ; the highest bank the build lists
         ld      a,111
 .tp:    ld      b,(hl)
@@ -13099,23 +13131,21 @@ pk_plan:
         ret
 
 ; A chosen set's chunk head in tagbuf (bank, length), at blk_pos, of slot cur_kind. The stub may
-; apply it when it is the only chunk on its bank, of a set that is not the chosen SET3 on a bank the
-; base lists, or of the SET3 on a bank it adds (since 26.12.04), and there are banks to decode it
-; into: its stream's place and length, and the slot, are kept for pk_sets. Otherwise its bank is
-; written whole (and another set's chunk on a bank the SET3 adds refused by the build, bank_sets).
+; apply it when it is the only chunk on its bank, of any chosen set on a bank the base lists (the
+; SET3's too since 26.12.05), or of the SET3 on a bank it adds (since 26.12.04), and there are banks
+; to decode it into: its stream's place and length, and the slot, are kept for pk_sets. Otherwise its
+; bank is written whole (and another set's chunk on a bank the SET3 adds refused by the build,
+; bank_sets).
 pk_head:
         ld      a,(tagbuf)
         cp      112
         ret     nc                          ; (the build refuses it)
         ld      hl,pk_bmap
-        call    pk_bit                      ; NZ: a bank the SET3 adds
+        call    pk_bit                      ; NZ: a bank the SET3 adds, the SET3's alone
+        jr      z,.keep
         ld      a,(pk_bigk)
         ld      hl,cur_kind
-        jr      nz,.added
         cp      (hl)
-        jr      z,.whole
-        jr      .keep
-.added: cp      (hl)
         jr      nz,.whole
 .keep:  ld      a,(pk_s2)
         or      a
@@ -14271,8 +14301,7 @@ pk_m0turn:
         ld      (ix+7),a
         inc     a
         ld      (ix+8),a
-        ld      a,(pk_s2)
-        add     a,a
+        ld      a,(pk_s2)                   ; (a page)
         ld      (ix+9),a
 .nsc:   ld      a,(pk_list)                 ; past the list: zeros (the list's copy took 673)
         ld      l,a
@@ -14386,8 +14415,11 @@ pk_header:
         ld      a,(pk_ckon)                 ; or the banks for a chunk
         or      a
         jr      z,.mb
-        ld      a,(pk_s2)
+        ld      a,(pk_s1)
         cp      48
+        jr      nc,.big
+        ld      a,(pk_s2)                   ; (a page: S2's, or M0's second)
+        cp      96
         jr      c,.mb
 .big:   ld      a,1
         ld      (PK_BUF+8),a
@@ -14464,8 +14496,9 @@ pk_ram          equ pak_end + 38            ; ram_total, from the cache's part
 pk_bigk         equ pak_end + 39            ; the chosen SET3's slot, or 255, from the cache's part
 pk_bmap         equ pak_end + 40            ; 14: a bit for each bank it adds (B_MAP), from the cache's part
 pk_got          equ pak_end + 54            ; SLOTS: a PKS1 taken for each
-pk_s1           equ pk_got + SLOTS          ; the two banks a chunk is decoded to; from here to
-pk_s2           equ pk_s1 + 1               ; pk_shadow cleared by pk_plan
+pk_s1           equ pk_got + SLOTS          ; S1, the first bank a chunk is decoded to; from here to
+pk_s2           equ pk_s1 + 1               ; pk_shadow cleared by pk_plan. The third page: S2's first,
+                                            ; or M0's second (odd), or 0 for none
 pk_ckon         equ pk_s1 + 2               ; a bank the stub applies a chunk to is in the list
 pk_left         equ pk_s1 + 3               ; 14: a bit for each bank left out
 pk_regs         equ pk_left + 14            ; 14: and each holding streams

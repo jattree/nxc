@@ -58,7 +58,8 @@ class Writer(unittest.TestCase):
         self.assertEqual(nxc.game_language_name(PATCH), "")
         inf = dict(nxc.blocks(f)[1])[b"INF1"]
         self.assertTrue(inf.startswith(b"publisher=Nobody, 2026\npatch_by=Vector\ngame_language_name=Spanish\n"), inf)
-        self.assertEqual(nxc.set_field(f, GAME, "game_language_name", ""), PATCH)     # removed: the patch it was
+        st, bl = nxc.check_key(PATCH, GAME)[:2]                                     # removed: the patch it was, in the
+        self.assertEqual(nxc.set_field(f, GAME, "game_language_name", ""), nxc.seal(PATCH[:nxc.CHECK_AT], bl, st))   # writer's order
 
     def test_refusals(self):
         for bad in ("Thirteen char", "Español", "Tab\there"):

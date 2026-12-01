@@ -6,6 +6,101 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.05: patch files re-saved with the bank blocks last
+
+- **What:** no format change. `tools/nxc.py` now writes every block but `BNK1` first, each group in its own order, then
+  the `BNK1` blocks (`writer_order`, in `seal`, so every writer path does it: `make`, `pak`, `add-dump`, `set`, `credit`,
+  `help`, `rules`, `reject`, `import-pok`, `tape-maps`, `tools/mods/rtype_gt.py` and `tools/automap_fix.py`). Every published patch was re-saved in that order with its
+  own key and nonce, a new check value. Spec, "File layout" already asked a writer to put a menu's blocks first; until now
+  a tool that added a block put it at the end, behind the banks, and a loader's walks for its menu's blocks, which stop at
+  what they want, stepped over every bank: R-Type 1.2, whose GT mod blocks came after its 89 banks, made 2,317 file
+  calls before its menu, and makes 1,071. `PAK1` and `PKS1` go ahead of the banks with the rest: no walk before the menu
+  wants them, and after ENTER the loader notes them in its first walk wherever they are, so their place gains or costs
+  nothing, and one rule is simpler for another writer to follow.
+- **Reader needs:** nothing. A reader takes any order, and every older loader builds each re-saved patch byte for byte as
+  before, with every option.
+- **Stubs:** none changed.
+- **Vectors:** none changed: the vector patches are an older writer's, on purpose (`tests/test_patch_order.py` checks the
+  rule catches them, that every writer path puts them right, and that every published patch is in order).
+
+## 26.12.05: M0's second page as the third page for a chunk
+
+- **What:** the stub decodes a chunk into three 8K pages the build does not use. Until now these were the two pages of
+  S1 and the first of S2, the two lowest banks from 8 up, on the Next, that the build does not list, besides M0. With no
+  S2, no chunk was the stub's.
+  - **The rule.** When there is S1 but no S2, the three pages are 2 x S1, 2 x S1 + 1 and 2 x M0 + 1, M0's second page,
+    unless the shadow (the entry bank's 16 bytes below the build's stack that M0 carries) lies in M0's second page, that
+    is, unless the build's stack is in its entry bank with SP - 16 (modulo 65,536) from 0xE000 to 0xFFFF. With the shadow
+    there, no chunk is the stub's, as before.
+  - **No streams in that page.** When at least one chosen chunk meets the terms (the only chunk of the chosen sets on its
+    bank, a `BNK1` bank or a bank the `SET3` adds, the set's `PKS1` giving it, not the entry bank, no trainer the menu
+    offers on it) and the third page is M0's, M0's second page is given no room for streams. This is decided before the
+    layout, so it holds even if the layout then writes every such bank whole; the stub's three pages are then zeros.
+  - **Byte 8** of the header is set when M0 is above 47, or when the stub applies a chunk and a bank of its three pages
+    is (S2, or S1 when the third is M0's).
+  - **Effect:** of the published patches, only Chase H.Q.'s builds change, those with a `SET3` option chosen. They list
+    every bank to 109, M0 is 110 and 111 is the only bank left. With `Speed` (or `Orig. pace`) chosen, the packed `.nex`
+    is 548,096 bytes, from 1,334,528: 78 banks left out (30 before), 65 chunks by the stub (none before), and of the
+    patch's own and the `SET3`'s banks only the entry bank written whole (68 before). In JNext, ENTER to the game with
+    `Speed`: 33.7 s before, 18.0 s now; started again, 15.9 s and 11.5 s. Every other published build, with no choice,
+    each set, each toggle, the first trainer or all together, on a 2MB or a 1MB Next, is as before. Spec: "A packed
+    .nex".
+- **Reader needs:** no `OPT1` level and no flag. Patches are unchanged. A reader that writes packed `.nex` files picks the
+  three pages, and gives M0's second page no streams, this way to write the same bytes. A file written the old way is
+  still a valid packed `.nex`.
+- **Stubs:** none changed. `pakstub.bin` maps the three pages at 0xA000 to 0xFFFF and runs from M0's first page alone,
+  where its stack, parameters and list are; it maps M0's second page again only after the last bank, for the shadow and
+  the hand-off, which writes its 57 bytes there afresh.
+- **Vectors:** `vectors_pack.json`: `m0_second_page`, `vector_pack_set3.nxc` on a 1MB Next (highest bank 47, M0 46, so
+  only 47 to spare), each choice's bare and packed `.nex`, the stub's pages 94, 95 and 93, and M0's second page all
+  zeros with `Enhanced`; `m0_second_page_not_with_the_shadow_there`, a new `vector_pack_set3_high.nxc`, the same game
+  with its stack at 0xFFFE, so the shadow is in M0's second page, the pages zeros and no chunk the stub's. The earlier
+  vectors are unchanged.
+
+## 26.12.05: `PKS1` for a `SET3`'s chunks on `BNK1` banks, and the stub applies them
+
+- **What:** a chosen `SET3`'s chunks on the patch's own `BNK1` banks are packed too, as a `SET2`'s are.
+  - **`PKS1` for a `SET3`.** `tools/nxc.py pak` now writes in a `SET3`'s `PKS1` an entry for each `BNK1` bank its chunks
+    are on, as well as for each bank it adds. Such an entry is a `SET2`'s: the bank, the term of the bank with the chunk
+    applied XOR its term without, and the CRC-32 of the chunk's stream. A `SET3` with chunks on `BNK1` banks and none on
+    the banks it adds now has a `PKS1` too. Entries stay in the order of their banks, at most 112. Spec: "PKS1".
+  - **The packed `.nex`.** A `BNK1` bank the chosen `SET3`'s chunk is on is left out on the terms a `SET2`'s chunk has:
+    the only chunk of the chosen sets there, an entry for the bank in the `SET3`'s `PKS1`, no trainer the menu offers on
+    the bank, not the entry bank, and two banks S1 and S2. Its stream lies in a region as before, the chunk's stream after
+    it, and the stub applies the chunk. The bank goes into the CRC by its `PAK1` term XOR the entry's. A `SET3`'s chunk on
+    a bank of the game's own (from its snapshot or tape) is still written whole. Spec: "A packed .nex".
+  - **Effect,** with the `SET3` chosen: of the 111 chunks the 35 published `SET3` options have on `BNK1` banks, 80 are
+    now the stub's. Of the other 31, 28 are on the entry bank, two are Chase H.Q.'s (no two banks for a chunk's pages,
+    until the entry above), and one is Space Harrier's bank 13, written whole as no region above it has room. Space
+    Harrier Enhanced, whose `SET3` adds one bank and colours 32 of the patch's own, goes from 597,248 bytes packed to
+    285,952. Dizzy (the Ultimate Cartoon Adventure) Enhanced goes from 367,872 to 236,800. The 35 options' files are
+    10,886,144 bytes in all, from 11,787,264. In JNext, ENTER to the game, first start and started again: Space Harrier
+    Enhanced 17.2 s and 3.0 s before, 10.5 s and 4.5 s now (the stub's 30 more chunks each start); the 34 patches with
+    their heaviest option, first starts 288.0 s in all before, 255.1 s with both 26.12.05 changes, started again 104.6 s
+    and 102.4 s.
+- **Reader needs:** no `OPT1` level and no flag. Patches with the wider block build the same files, byte for byte, as
+  before, with every reader before this one.
+  - The 26.12.04 dot command writes a `SET3`'s chunk on a bank of the base whole before it reads `PKS1` (`pk_head`), so
+    it takes from the block only the entries for banks the `SET3` adds. 26.12.04's `nxc.py` does the same (`pak_chunks`
+    wants a bank the `SET3` adds).
+  - The 26.12.03 dot command and `nxc.py` read no `SET3`'s `PKS1` at all. Earlier readers do not know `PKS1`.
+  - OverSpec's reader does not know `PKS1` and skips it.
+  - Checked on the harness: the loaders of 26.11.30 (`edc82b6`, whose loader is the one release `91dcf66` carries, CRC
+    `8ddfe94c`), 26.12.02 (`518c511`), 26.12.03 (`31a413b`) and 26.12.04 (`f9078f7`), each assembled from its own source
+    and run on its own `tests/nexclash_harness.py`, given the 34 published patches with a `SET3` before and after they
+    were paked again, every target whose game is to hand (41): with no choice, each set alone (each `SET3` option among
+    them), each toggle alone, the first trainer and all together, 167 runs each. Each loader wrote the same file both
+    times, byte for byte, and refused nothing. The `apply_enter` of 26.12.03's and 26.12.04's `nxc.py` is the same for
+    those patches before and after, 168 builds each.
+  - A patch paked before 26.12.05 still builds with the new loader: those `BNK1` banks are written whole, as before.
+- **Stubs:** none changed.
+- **Vectors:** `vectors_pack.json`, `set3`: `vector_pack_set3.nxc` paked again, its `SET3`'s `PKS1` now with entries for
+  `BNK1` banks 9 and 20 (`bnk1` lists them) besides the banks it adds, and its `Enhanced` choices' packed digests (banks
+  9 and 20 now left out). `vector_pack.nxc` and `vector_pack_m0.nxc` are unchanged.
+- **Patches:** the 34 published patches with a `SET3`, run through `nxc.py pak` again: each `SET3`'s `PKS1` gains its
+  `BNK1` banks. `PAK1`, every `SET2`'s `PKS1` and the `SET3`'s entries for the banks it adds are unchanged. Every build is
+  byte for byte as before (168 builds checked), and so is every `.nfo` and menu description.
+
 ## 26.12.04: `PKS1` for a `SET3`, and the stub applies a chosen `SET3`'s chunks on the banks it adds
 
 - **What:** four changes, so that a chosen `SET3` (usually Enhanced colours) is packed too.

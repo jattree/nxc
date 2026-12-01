@@ -179,8 +179,8 @@
  },
  "set3": {
   "file": "vector_pack_set3.nxc",
-  "menu_keys": "as above, but 3 the colours line is Enhanced, a SET3 adding banks 40 to 45",
-  "patch_md5": "4c292e52cc476a4043fb9f20bcaae7a9",
+  "menu_keys": "as above, but 3 the colours line is Enhanced, a SET3 adding banks 40 to 45, with chunks on BNK1 banks 9 and 20 too",
+  "patch_md5": "c811348fedabe8298fcbf23ec836c486",
   "stream": 0,
   "added": [
    40,
@@ -190,7 +190,11 @@
    44,
    45
   ],
-  "PKS1": "0528a10f241e8b69c06c29bced4f4123e860232a37d2429d9e59e4b42cb8e8d285479d0af22d68c51a4d7a6c3bb8",
+  "bnk1": [
+   9,
+   20
+  ],
+  "PKS1": "0709a6b5cd534b45d11f14218726f4794ace7928a10f241e8b69c06c29bced4f4123e860232a37d2429d9e59e4b42cb8e8d285479d0af22d68c51a4d7a6c3bb8",
   "expected": {
    "nothing": {
     "bare": {
@@ -211,9 +215,9 @@
      "md5": "f3a642b5d24f6a05a17c33404132148d"
     },
     "packed": {
-     "length": 360960,
-     "crc32": "b7202faa",
-     "md5": "b8269c744a049a2c1498ac214fc2bc5a"
+     "length": 328192,
+     "crc32": "d9a1fcd4",
+     "md5": "6e55ef49cc5cd05f512f0de350e1264d"
     }
    },
    "Enhanced and Smooth": {
@@ -223,9 +227,9 @@
      "md5": "7cd4a0126162b8a0e1a1bd44f69ec3d4"
     },
     "packed": {
-     "length": 360960,
-     "crc32": "b2343e8f",
-     "md5": "e7260ff37126ba58e38306b722209f9c"
+     "length": 328192,
+     "crc32": "e4431741",
+     "md5": "6db7ef2e0234736770e837a890395cf2"
     }
    },
    "Enhanced and Lives": {
@@ -235,9 +239,129 @@
      "md5": "c19493d75143ab3ca285a245ee7dc340"
     },
     "packed": {
-     "length": 360960,
-     "crc32": "253a2890",
-     "md5": "caa956af8ea7b1a6481f86ba9c36aa25"
+     "length": 328192,
+     "crc32": "4bbbfbee",
+     "md5": "8327c7d99536204d37679df289e7fd9b"
+    }
+   }
+  }
+ },
+ "m0_second_page": {
+  "file": "vector_pack_set3.nxc",
+  "ram_top": 47,
+  "pages": [
+   94,
+   95,
+   93
+  ],
+  "expected": {
+   "nothing": {
+    "bare": {
+     "length": 655872,
+     "crc32": "7dc42507",
+     "md5": "42ca87fad71d87464a0550a2becd03be"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "4762ea54",
+     "md5": "e5cc0944b58128c5a829bef8f831fa0e"
+    }
+   },
+   "Enhanced": {
+    "bare": {
+     "length": 754176,
+     "crc32": "5c5d100f",
+     "md5": "f3a642b5d24f6a05a17c33404132148d"
+    },
+    "packed": {
+     "length": 328192,
+     "crc32": "13abdd31",
+     "md5": "b346f3aff8ec442ff5be43486ea22c82"
+    }
+   },
+   "Enhanced and Smooth": {
+    "bare": {
+     "length": 754176,
+     "crc32": "d482ecbe",
+     "md5": "7cd4a0126162b8a0e1a1bd44f69ec3d4"
+    },
+    "packed": {
+     "length": 328192,
+     "crc32": "af991ed7",
+     "md5": "6da87cffbdfab97db5b24c9e807973e0"
+    }
+   },
+   "Enhanced and Lives": {
+    "bare": {
+     "length": 754176,
+     "crc32": "8fd69cdb",
+     "md5": "c19493d75143ab3ca285a245ee7dc340"
+    },
+    "packed": {
+     "length": 328192,
+     "crc32": "81b1da0b",
+     "md5": "63a080020c0e96ca222195c26aedbf95"
+    }
+   }
+  }
+ },
+ "m0_second_page_not_with_the_shadow_there": {
+  "file": "vector_pack_set3_high.nxc",
+  "patch_md5": "a1f8be55ecb8da89464e00ae0a2e4938",
+  "ram_top": 47,
+  "sp": 65534,
+  "pages": [
+   0,
+   0,
+   0
+  ],
+  "expected": {
+   "nothing": {
+    "bare": {
+     "length": 655872,
+     "crc32": "8e51621f",
+     "md5": "5815b07092f13b17a9eb9423d2017e24"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "7b8d6bd3",
+     "md5": "d335ea2d6a2adea68bff1912a8cf19d4"
+    }
+   },
+   "Enhanced": {
+    "bare": {
+     "length": 754176,
+     "crc32": "fbcc1d4c",
+     "md5": "8e9a06da272764d15946707a6b5c97d4"
+    },
+    "packed": {
+     "length": 393728,
+     "crc32": "1c4fd081",
+     "md5": "0b3f35efd82c929cda8f33cec26272ae"
+    }
+   },
+   "Enhanced and Smooth": {
+    "bare": {
+     "length": 754176,
+     "crc32": "7313e1fd",
+     "md5": "8da3d020d1bb085b90399e9bf4578bcc"
+    },
+    "packed": {
+     "length": 410112,
+     "crc32": "5b47aa45",
+     "md5": "aff0f5589c6c212dd1a868945d510ce9"
+    }
+   },
+   "Enhanced and Lives": {
+    "bare": {
+     "length": 754176,
+     "crc32": "28479198",
+     "md5": "9cd61592ea83ab21e1c8b367a1044d25"
+    },
+    "packed": {
+     "length": 393728,
+     "crc32": "5bf5d576",
+     "md5": "39d94b53e4b45c41e34fbaf1640a3b9e"
     }
    }
   }

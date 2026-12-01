@@ -1059,7 +1059,8 @@ info_page:
 CHECK_X         equ 16
 CHECK_Y         equ 80
 
-; The check, as a page of its own: what the network part found, or what went wrong; any key returns.
+; The check, as a page of its own (spec/UPDATE-PROTOCOL.md, "The daily check", always made): the task UJ_CHECK in
+; the foreground, then its line; any key returns.
 check_page:
         call    pic_close
         call    cls
@@ -1073,7 +1074,8 @@ check_page:
         ld      a,INFO_KEYS_Y
         ld      bc,L_DIM
         call    draw_text_at
-        call    net_run
+        ld      a,UJ_CHECK
+        call    upd_run
         ld      hl,0                        ; its words gone
         ld      a,CHECK_Y
         ld      bc,320
@@ -1084,88 +1086,18 @@ check_page:
         ld      bc,320
         ld      de,8 << 8 | L_BLACK
         call    rect
-        ld      a,(chk_result)
-        cp      C_UPDATE + 1
-        jr      nc,.error
-        ld      hl,t_up_to_date
-        or      a
-        jr      z,.head
-        ld      hl,t_update_avail
-.head:  ld      a,CHECK_Y                   ; Up to date, or Update available:
-        ld      c,L_LIME
-        call    check_line
-        ld      de,SBUF                     ; release DATE SHORT
-        ld      hl,t_release_sp
-        call    copy_text
-        ld      hl,chk_id
-        call    copy_text
-        ld      hl,SBUF
-        ld      a,CHECK_Y + 12
-        ld      c,L_IVORY
-        call    check_line
-        ld      a,(chk_result)
-        or      a
-        jr      z,.card
-        ld      de,SBUF                     ; N new, N updated, N removed
-        ld      hl,(chk_new)
-        call    dec_text
-        ld      hl,t_new_sp
-        call    copy_text
-        ld      hl,(chk_upd)
-        call    dec_text
-        ld      hl,t_updated_sp
-        call    copy_text
-        ld      hl,(chk_rem)
-        call    dec_text
-        ld      hl,t_removed
-        call    copy_text
-        ld      hl,SBUF
-        ld      a,CHECK_Y + 24
-        ld      c,L_IVORY
-        call    check_line
-        jr      .card
-.error: cp      C_STATUS
-        jr      nz,.said
-        ld      de,SBUF                     ; updates.fogjaw.com says 404
-        ld      hl,t_says
-        call    copy_text
-        ld      hl,(chk_status)
-        call    dec_text
-        ld      hl,SBUF
-        jr      .red
-.said:  sub     C_NO_RECORD                 ; the A'th line of t_check_errors
-        ld      b,a
-        ld      hl,t_check_errors
-        jr      z,.red
-        xor     a
-.skip:  push    bc
-        ld      bc,0
-        cpir
-        pop     bc
-        djnz    .skip
-.red:   ld      a,CHECK_Y
-        ld      c,L_RED
-        call    check_line
-.card:  ld      a,(chk_rec)                 ; and the card's own release, if its record was read
-        or      a
-        jr      z,.keys
-        ld      de,SBUF
-        ld      hl,t_this_card
-        call    copy_text
-        ld      hl,chk_rec
-        call    copy_text
-        ld      hl,SBUF
-        ld      a,CHECK_Y + 48
-        ld      c,L_DIM
-        call    check_line
-.keys:  ld      hl,t_press_any
+        call    upd_banner_set
+        call    upd_line                    ; its line, in SBUF; A its colour
+        ld      c,a
+        ld      a,CHECK_Y
+        call    upd_draw
+        ld      hl,t_press_any
         ld      de,(320 - 24 * 8) / 2
         ld      a,INFO_KEYS_Y
         ld      bc,L_IVORY
         call    draw_text_at
         jp      key_wait
 
-; HL: a line of the check's page, A its row, C its colour: at CHECK_X, on black.
 check_line:
         ld      de,CHECK_X
         ld      b,L_BLACK
