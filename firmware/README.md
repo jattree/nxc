@@ -79,10 +79,11 @@ as `INSTALL.NEX` does on the Next itself (below; the top-level README, "One-time
   `Cobra.nexclash` is `COBRA~1.NEX` to it. It went to `.nexload`, which took it for a `.nex` and asked for a core update.
   The command itself reads any name.
 - Add to `C:/NEXTZXOS/BROWSER.CFG`, before the `Z80,SNA` lines (CRLF line endings; `<7F>` is the single byte 0x7F, which
-  the Browser replaces with `c:/nextzxos/`):
+  the Browser replaces with `c:/nextzxos/`, and `<83>` the single byte 0x83, NextBASIC's IF for a line with an ELSE; see
+  "The hand-off"):
 
 ```
-NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nxcload "|":cd "c:/tmp":goto 0
+NXC:clear 65367:.nxcload "|":cd "c:/tmp":<83>%x=1 then cls:.nexload nexclash.nex:else load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:goto 1
 ```
 
 ## INSTALL.NEX: the card setup on the Next
@@ -161,7 +162,7 @@ replaced last time, never the one running). The folder is read with long names, 
 job run twice still writes nothing the second time.
 
 **The main menu's item** (`inst_menus.asm`, by `setup_card.py`'s `with_menu_item` and `without_menu_item`): INSTALL and
-UPDATE put `NX_C Games:b.nxc:if %g then ...` (`MENU_ITEM`) in menu 0 of `c:/nextzxos/enMenus.cfg`, right after the
+UPDATE put `NX_C Games:b.nxc:<83>%g=0 then ...` (`MENU_ITEM`) in menu 0 of `c:/nextzxos/enMenus.cfg`, right after the
 Browser's option (action `i10`), or first if there is none, with the line ending of menu 0's `=0` line; an NXC item
 there already (an option whose action, without spaces and in lower case, is `b.nxc`, alone or followed by `:`) is
 kept if it is the item, and otherwise replaced, any others dropped. The player's file is kept as
@@ -302,7 +303,7 @@ sjasmplus --nologo --raw=sdcard/dot/NXC firmware/nxc.asm
 The item, in `c:/nextzxos/enMenus.cfg`, menu 0, after Browser:
 
 ```
-NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:cd "c:/tmp":goto 0
+NX_C Games:b.nxc:<83>%g=0 then %g=0:else clear 65367:merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:cd "c:/tmp":<83>%x=1 then cls:.nexload nexclash.nex:else load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:goto 1
 ```
 
 `.nxc` lists the games `c:/nxc/_games/GAMES.TXT` names (`../tools/make_release.py`, `games_index`) in its order, A to
@@ -326,7 +327,7 @@ as itself. NEW and UPDATED come from
 `../tools/nxc_launcher.py`) and sets `%G` to 1; SPACE or BREAK sets it to 0; the command waits for every key on the
 keyboard to be let go first, as BASIC would otherwise stop the item's line with BREAK (not for the joystick, which
 BASIC does not read, so a button stuck down cannot hold it), and NextZXOS then shows its main menu
-again (`if %g` with `%G` 0 falls through to it: seen in OverSpec and JNext). I shows the credits, U the update over Wi-Fi
+again (`%g=0 then %g=0:else` ends the item's line at its first ELSE: seen in OverSpec and JNext, v2.09 and 2.10). I shows the credits, U the update over Wi-Fi
 (below), CAPS SHIFT and a letter jumps to that letter, I and U too. `.nxc info` shows the credits alone; `.nxc
 check` the update's check alone and `.nxc update` the update alone, each on a page of its own (below). A Kempston joystick, or a Mega Drive pad in Kempston
 mode, drives it too: up and down move, left and right page (5 and 8), fire plays (ENTER), and a second button, any
@@ -510,17 +511,35 @@ to the ident's end.
 ## The hand-off
 
 A dot command cannot start another, so the line does it, in this order, for these reasons, each found by trying it in
-JNext:
+JNext and OverSpec on NextZXOS v2.09 and 2.10:
 
-1. The snapshot loader is loaded first, with `f$` set, as the card's own `Z80,SNA` line does. `LOAD` clears NextBASIC's
-   integer variables, so `.nxcload`, which leaves its answer in `%x`, has to come after it.
-2. `.nxcload` runs. A refusal stops the line there with its message. `%x` is 1 for a `.nex`, 2 for a `.z80`.
-3. `cd "c:/tmp"`: `.nexload` takes its name unquoted, and a `:` ends an unquoted argument, so it cannot be given a drive.
-4. `goto 0` runs `NXCHAND.BAS`'s one merged line, `IF %x=1 THEN CLS:.nexload nexclash.nex`; otherwise line 1 of the snapshot
-   loader follows, with `f$` as set.
+1. `clear 65367`, as the card's own `Z80,SNA` line has it, then `.nxcload` at once: nothing is read from the card before
+   it. A refusal, or BREAK on the menu, stops the line there with its message (`Cancelled, 0:2`). Otherwise `%x` is 1 for
+   a `.nex` (built, from the cache, or a tape's plain `.nex` with the fix off) and 2 for a `.z80` (the fix off).
+2. `cd "c:/tmp"`: `.nexload` takes its name unquoted, and a `:` ends an unquoted argument, so it cannot be given a drive.
+3. `<83>%x=1 then cls:.nexload nexclash.nex:else load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:goto 1`. Only the
+   `.z80` route loads the snapshot loader, with `f$` and `adj` set after the `LOAD`, as the card's `Z80,SNA` line does;
+   the rest of the line runs after a `LOAD` from a browser line, inside an ELSE too.
 
-The branch is in a merged program because a browser line cannot do it: `IF ... ELSE` and `ON` both fell through to the
-menu when run from a browser line, in lower or upper case, or with the ELSE token as a byte.
+The IF is the byte 0x83, not the text `if`. NextBASIC keeps an IF that has an ELSE on its line as its own token, IFELSE
+(0x83), and only that one goes to the ELSE when false. On v2.09 the Browser's line gets the plain IF from the text
+`if`, so a false IF ended the line at the main menu (the finding that once put the branch in a merged program). On 2.10
+the text `if` becomes IFELSE whenever an ELSE follows on the line. Written as 0x83 it is the same on both. The main
+menu's item (above) has two IFs, so the first is 0x83 too, as `%g=0 then %g=0:else`: with the text `if %g then`, 2.10
+took the second IF's ELSE when no game was chosen and started the snapshot loader on whatever `.z80` was in `c:/tmp`.
+
+**The line used until 2026-12-01** loaded the snapshot loader (11.5K) and merged `NXCHAND.BAS` before `.nxcload`, and ran
+`goto 0` after it, whose merged line 0 is `IF %x=1 THEN CLS:.nexload nexclash.nex` and is otherwise followed by the
+snapshot loader's own lines. It still works with this loader, whose `%x` is unchanged, so `NXCHAND.BAS` is still put on
+the card for cards that keep that line (INSTALL and UPDATE replace it, as they replace any NXC line; an update that
+does not touch `browser.cfg` leaves it). A `LOAD` does not clear the integer variables (`%x` 1 lasted through a `LOAD` of
+the snapshot loader on v2.09 and 2.10), whatever this section said before.
+
+**Time saved,** ENTER on Cobra's patch to the loader's first instruction, JNext on v2.10 (v2.09): from the Browser 1.44 s
+with the old line, 0.76 s with this one (1.40 s, 0.72 s); from NXC Games 1.70 s, 0.96 s (1.64 s, 0.90 s). So the menu
+comes up about 0.7 s sooner on every start (OverSpec, 26.11a card: 0.64 s from the Browser, 0.70 s from NXC Games). A
+`.nex` or a cache start then takes as long from the menu's ENTER to the game as before; a `.z80` start 0.34 s longer,
+the snapshot loader's `LOAD` now coming after the menu, so about 0.3 s saved in all.
 
 The clash fix off with no trainer copies the game to `/tmp/NEXCLASH.Z80` unchanged and does not check it beyond finding
 it by its length. Off with a trainer checks it against the patch, then writes it as a `.z80` of whole pages with the POKEs
@@ -577,7 +596,8 @@ messages still name what the rebuild itself needs on top of it. The menu `.nex` 
 for three to decode sets in when the patch has any.
 
 **Assumed, and tested only in JNext running the card's own NextZXOS v2.09:** that all of the above behaves the same on
-a Next, including the Browser's 8.3 matching, the merge at line 0, `cd` before `.nexload`, and the Enter that chose being
+a Next, including the Browser's 8.3 matching, the line's IFELSE byte (v2.09 and 2.10 in JNext and OverSpec; the line used
+until 2026-12-01: the merge at line 0), `cd` before `.nexload`, and the Enter that chose being
 cleared from `FLAGS` (bit 5, or `PAUSE` and the snapshot loader see it). The snapshot loader keeps per-file options under
 `/tmp/NEXCLASH.Z80`, so options set for one game apply to the next one started this way. Its "To begin loading, press
 ENTER" page shows the first time, as it does for any snapshot.

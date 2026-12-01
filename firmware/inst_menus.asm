@@ -1032,9 +1032,9 @@ rf_menus:       dw      c_menus, c_menus_new, c_menus_old, emit_menus
 w_nxc:          db      "b.nxc",0
 w_browser:      db      "i10",0
 ; The item, as tools/setup_card.py's MENU_ITEM: .nxc sets %g to 1 when a game is chosen and writes c:/tmp/nxcgame.bas
-; (its folder in d$, its patch in p$); the rest is browser.cfg's NXC line with them.
-menu_item:      db      "NX_C Games:b.nxc:if %g then clear 65367:load ",'"',"c:/nextzxos/snapload.bas",'"'
-                db      ":f$=",'"',"c:/tmp/nexclash.z80",'"',":adj=0:merge ",'"',"c:/nextzxos/nxchand.bas",'"'
-                db      ":merge ",'"',"c:/tmp/nxcgame.bas",'"',":cd d$:.$ nxcload p$:cd ",'"',"c:/tmp",'"',":goto 0"
+; (its folder in d$, its patch in p$); the rest is browser.cfg's NXC line with them. Both IFs are 0x83 (IFELSE).
+menu_item:      db      "NX_C Games:b.nxc:",$83,"%g=0 then %g=0:else clear 65367:merge ",'"',"c:/tmp/nxcgame.bas",'"'
+                db      ":cd d$:.$ nxcload p$:cd ",'"',"c:/tmp",'"',":",$83,"%x=1 then cls:.nexload nexclash.nex"
+                db      ":else load ",'"',"c:/nextzxos/snapload.bas",'"',":f$=",'"',"c:/tmp/nexclash.z80",'"',":adj=0:goto 1"
 MENU_ITEM_LEN   equ     $ - menu_item
         ASSERT  MENU_ITEM_LEN + 2 <= LINE_MAX

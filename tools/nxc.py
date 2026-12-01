@@ -2690,9 +2690,9 @@ def text_fields(f, tag):
     return out
 
 def handoff_bas():
-    """The one-line BASIC program browser.cfg merges into the snapshot loader: line 0, IF %x=1 THEN CLS:.nexload
-    nexclash.nex. A browser.cfg line cannot branch by itself: IF ... ELSE and ON both fell through to the menu when
-    tried from a browser line under JNext, so the branch has to be in a program. A +3DOS file, tokenised by hand."""
+    """The one-line BASIC program the browser.cfg line used until 2026-12-01 merges into the snapshot loader: line 0,
+    IF %x=1 THEN CLS:.nexload nexclash.nex. Today's line branches by itself, with NextBASIC's IFELSE token (0x83,
+    setup_card.NXC_LINE); this stays on the card for cards that keep the old line. A +3DOS file, tokenised by hand."""
     code = b'\xfa%x=1\xcb\xfb:.nexload nexclash.nex\r'
     program = bytes((0, 0)) + struct.pack('<H', len(code)) + code
     head = bytearray(128)

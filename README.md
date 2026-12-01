@@ -108,16 +108,20 @@ loader's installed name since 26.12.03; delete an old `dot/NEXCLASH`), `dot/NXC`
 `nextzxos/NXCHAND.BAS` and the `nxc` folder. Then add this line to `nextzxos/browser.cfg`, just before the first line that starts `Z80,SNA`:
 
 ```
-NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nxcload "|":cd "c:/tmp":goto 0
+NXC:clear 65367:.nxcload "|":cd "c:/tmp":<83>%x=1 then cls:.nexload nexclash.nex:else load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:goto 1
 ```
 
-Each `<7F>` is one byte, 0x7F, not four characters, and the file uses Windows (CRLF) line endings. The simplest way to
-get both right is to copy the first `Z80,SNA` line, which already has those bytes, and edit the copy. Keep a copy of
-the original file first. For the main menu's item, copy `nextzxos/enMenus-example.cfg` to `nextzxos/enMenus.cfg` if
-there is none, and add this line after `B_rowser:i10` in its first menu (`=0`):
+Each `<7F>` is one byte, 0x7F, and `<83>` one byte, 0x83 (NextBASIC's IF for a line that has an ELSE), not four
+characters each, and the file uses Windows (CRLF) line endings. A text editor may not write the 0x83 byte; the line
+used until 2026-12-01 has none and still works, only about 0.7 s slower to start each game:
+`NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nxcload "|":cd "c:/tmp":goto 0`.
+The simplest way to get the 0x7F and the line endings right is to copy the first `Z80,SNA` line, which already has
+them, and edit the copy. Keep a copy of the original file first. For the main menu's item, copy
+`nextzxos/enMenus-example.cfg` to `nextzxos/enMenus.cfg` if there is none, and add this line after `B_rowser:i10` in
+its first menu (`=0`):
 
 ```
-NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:cd "c:/tmp":goto 0
+NX_C Games:b.nxc:<83>%g=0 then %g=0:else clear 65367:merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:cd "c:/tmp":<83>%x=1 then cls:.nexload nexclash.nex:else load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:goto 1
 ```
 
 ## Play a game

@@ -47,7 +47,8 @@ class Binaries(unittest.TestCase):
     def test_the_line_is_the_one_documented(self):
         for doc in (ROOT / "firmware" / "README.md", ROOT / "README.md"):
             documented = re.search(r"^NXC:.*$", doc.read_text(), re.M).group(0)
-            self.assertEqual(documented.replace("<7F>", "\x7f").encode(), setup_card.NXC_LINE, doc)
+            want = documented.replace("<7F>", "\x7f").replace("<83>", "\x83").encode("latin-1")
+            self.assertEqual(want, setup_card.NXC_LINE, doc)
 
 
 class SetupCard(unittest.TestCase):
@@ -90,7 +91,7 @@ class SetupCard(unittest.TestCase):
         self.assertEqual(lines[2], setup_card.NXC_LINE)
         self.assertTrue(lines[3].startswith(b"Z80,SNA:"))
         self.assertEqual(self.cfg().replace(setup_card.NXC_LINE + b"\r\n", b""), CFG)
-        self.assertEqual(self.cfg().count(b"\x7f"), CFG.count(b"\x7f") + 2)
+        self.assertEqual(self.cfg().count(b"\x7f"), CFG.count(b"\x7f") + setup_card.NXC_LINE.count(b"\x7f"))
 
     def test_twice_is_the_same_as_once(self):
         self.run_it()

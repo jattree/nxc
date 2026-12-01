@@ -46,9 +46,15 @@ sys.path.insert(0, HERE)
 import make_release  # noqa: E402
 
 # The browser.cfg line, as firmware/README.md's "Card setup" gives it: each 0x7F byte is replaced by the Browser
-# with c:/nextzxos/. CRLF ends it, as it ends every line of the card's own file.
-NXC_LINE = (b'NXC:clear 65367:load "\x7fsnapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "\x7fnxchand.bas":'
-            b'.nxcload "|":cd "c:/tmp":goto 0')
+# with c:/nextzxos/, and 0x83 is NextBASIC's IF token for an IF with an ELSE on the line (IFELSE), which the Browser on
+# NextZXOS 2.09 does not make from the text "if". The loader runs first; only the .z80 route (%x 2) loads the snapshot
+# loader (firmware/README.md, "The hand-off"). CRLF ends it, as it ends every line of the card's own file.
+NXC_LINE = (b'NXC:clear 65367:.nxcload "|":cd "c:/tmp":\x83%x=1 then cls:.nexload nexclash.nex:'
+            b'else load "\x7fsnapload.bas":f$="c:/tmp/nexclash.z80":adj=0:goto 1')
+# The line used until 2026-12-01, which loaded the snapshot loader and merged the hand-off (NXCHAND.BAS) before the loader on
+# every start. Cards may keep it: it still works, and INSTALL and UPDATE replace it with NXC_LINE.
+NXC_LINE_OLD = (b'NXC:clear 65367:load "\x7fsnapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "\x7fnxchand.bas":'
+                b'.nxcload "|":cd "c:/tmp":goto 0')
 BACKUP_SUFFIX = '.bak-pre-nxc'
 COPIED = (('dot', 'NXCLOAD'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'))
 LOADER = ('dot/NXCLOAD', 'nextzxos/NXCHAND.BAS', 'dot/NXC')      # the loader, its hand-off and the launcher
@@ -66,9 +72,15 @@ NEWS = 'NEWS.TXT'                           # in c:/nxc: the games the last job 
 LAUNCH = 'LAUNCH.DAT'                       # in c:/nxc: the launcher's cache of what each game folder holds
 # The NextZXOS main menu's item for the launcher, after Browser in menu 0 of c:/nextzxos/enMenus.cfg: .nxc sets %g to 1
 # when a game is chosen, writing c:/tmp/nxcgame.bas (its folder in d$, its name in p$), and the rest is browser.cfg's
-# NXC line with them.
-MENU_ITEM = (b'NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:'
-             b'merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:cd "c:/tmp":goto 0')
+# NXC line with them. Both IFs are 0x83: NextZXOS 2.10 makes the text "if" one when an ELSE follows on the line, so
+# "if %g then ...:else" would take the ELSE, the snapshot loader, when no game was chosen. "%g=0 then %g=0:else" ends the
+# line at its ELSE when none was.
+MENU_ITEM = (b'NX_C Games:b.nxc:\x83%g=0 then %g=0:else clear 65367:merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:'
+             b'cd "c:/tmp":\x83%x=1 then cls:.nexload nexclash.nex:'
+             b'else load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:goto 1')
+# The item used until 2026-12-01; it still works, and INSTALL and UPDATE replace it with MENU_ITEM.
+MENU_ITEM_OLD = (b'NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:'
+                 b'merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:cd "c:/tmp":goto 0')
 MENU_ITEMS_MAX = 10                         # NextZXOS takes 1 to 10 items in a menu
 MENU_MAX = 8192                             # INSTALL.NEX reads enMenus.cfg into one 8K page: a bigger one is left alone
 ROOM = 128 * 1024                           # free space every job wants beyond what it writes
