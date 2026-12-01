@@ -10934,6 +10934,13 @@ c_look: call    c_setup
         ld      (pak_page),a
         ld      a,c
         ld      (pk_m0+$2000),a
+        ld      a,(B_RAM)
+        ld      (pk_ram+$2000),a
+        call    big_on                      ; the chosen SET3's slot, or 255
+        ld      a,$ff
+        jr      z,.nb
+        ld      a,(B_KIND)
+.nb:    ld      (pk_bigk+$2000),a
         ld      a,(page_list+1)
         ld      e,a
         ld      a,NR_MMU4
@@ -12008,10 +12015,14 @@ FILE_CACHE_AT   equ FILE_REJ_AT + rej_size
 
 ; ============================================= the packed .nex, read at ENTER into a page of its own
 ; With the clash fix on and ENTER, the .nex is written packed when it can be (spec, "A packed .nex"):
-; each BNK1 bank that no chosen set or trainer changes, and that is not the entry bank, is left out of
-; the file, its ZX0 stream lying instead, decrypted, whole, in a bank above it (one the file keeps)
-; or in M0's second page, M0 being the bank after the most the game needs; M0's stub
-; (firmware/pakstub.asm) decodes them before it starts the build as .nexload would. The streams are
+; each BNK1 bank that no chosen trainer changes, and that is not the entry bank, is left out of the
+; file, its ZX0 stream lying instead, decrypted, whole, in a bank above it (one the file keeps) or in
+; M0's second page, M0 being the bank after the most the game needs; M0's stub
+; (firmware/pakstub.asm) decodes them before it starts the build as .nexload would. A bank a chosen
+; set changes is left out too when the stub can apply the set's chunk itself: the only chunk on it,
+; of a set that is not the SET3, with a PKS1 entry, and two banks the build does not list to decode
+; it into (pk_head, pk_sets); the chunk's stream, decrypted, follows the bank's, and goes into the
+; CRC by the term PKS1 gives. The streams are
 ; placed from the top down, each in the first room above its own bank (pk_layout, as nxc.py's
 ; pak_layout), so the file is still written in .nex order and nothing waits in memory. The build's
 ; CRC is still the bare .nex's, checked against OUT1's as always: a bank left out goes into it by its
@@ -12024,7 +12035,7 @@ PK_BUF          equ WORK + $2000            ; a region, or M0, made 8K at a time
 PK_TAIL         equ $2000                   ; M0's second page: streams
 PK_LIST_END     equ $1D00                   ; M0's first: the stub, its parameters and the list end by here,
 PK_ROOM         equ $1E00                   ; then from here to its end is free
-PK_PARAMS       equ 7
+PK_PARAMS       equ 10
         disp    PK_AT
 pak_start:
         jp      pk_plan
@@ -12080,14 +12091,50 @@ pk_plan:
         ld      (pk_tail_end),de
         ld      a,c
         ld      (pk_shd),a
-        ld      hl,pk_left                  ; the bitmaps and the places clear
-        ld      bc,14 * 3 + 3 * 112
+        ld      hl,pk_s1                    ; the bitmaps, the places and the chunks clear
+        ld      bc,pk_shadow - pk_s1
 .clr:   ld      (hl),0
         inc     hl
         dec     bc
         ld      a,b
         or      c
         jr      nz,.clr
+        ld      b,8                         ; the two banks a chunk is decoded to: from 8 up, on
+.sc:    ld      a,(pk_ram)                  ; this Next, not listed, not M0
+        inc     a
+        ld      a,b
+        jr      nz,.known
+        cp      48
+        jr      nc,.scd
+        jr      .in
+.known: add     a,a
+        inc     a
+        ld      hl,pk_ram
+        cp      (hl)
+        jr      nc,.scd
+.in:    ld      a,b
+        ld      hl,pk_m0
+        cp      (hl)
+        jr      z,.sn
+        ld      hl,HDR+18
+        ld      e,b
+        ld      d,0
+        add     hl,de
+        ld      a,(hl)
+        or      a
+        jr      nz,.sn
+        ld      hl,pk_s1
+        ld      a,(hl)
+        or      a
+        jr      z,.s
+        inc     hl
+.s:     ld      (hl),b
+        jr      nz,.scd
+.sn:    inc     b
+        ld      a,b
+        cp      112
+        jr      c,.sc
+.scd:
         ld      a,(HDR+139)                 ; the entry bank, written whole
         call    pk_mark
         ld      a,(poke_count)              ; each chosen trainer's banks
@@ -12118,8 +12165,7 @@ pk_plan:
         ld      hl,tagbuf
         ld      bc,3
         call    read_patch
-        ld      a,(tagbuf)
-        call    pk_mark
+        call    pk_head
         ld      hl,(tagbuf+1)
         ld      de,3
         add     hl,de
@@ -12179,6 +12225,7 @@ pk_plan:
         ld      a,1
         ld      (pk_pak),a                  ; (made 0 again below if a bank left out has no entry)
 .layout:                                    ; pk_layout: from the top down, M0's room first
+        call    pk_sets
         ld      a,(pk_m0)
         ld      (pk_r),a
         ld      hl,(pk_tail_end)
@@ -12193,6 +12240,7 @@ pk_plan:
         call    bank_index_entry
         ld      c,(ix+4)
         ld      b,(ix+5)
+        call    pk_plus                     ; and its chunk's after it
         ld      a,b
         or      c
         jr      z,.lnext                    ; no stream: nothing to place
@@ -12247,7 +12295,7 @@ pk_plan:
         push    hl
         call    pk_cand
         pop     hl
-        jr      z,.lin
+        jp      z,.lin
         ld      a,(pk_list)
         inc     a
         ld      (pk_list),a
@@ -12264,8 +12312,13 @@ pk_plan:
         pop     hl
         or      a
         jr      nz,.st
-        ld      de,$ffff
-        jr      .pg
+        ld      (hl),a
+        inc     hl
+        ld      b,4
+.ff:    ld      (hl),$ff
+        inc     hl
+        djnz    .ff
+        jr      .pd
 .st:    ld      b,a
         add     a,a
         ld      c,a                         ; its region's first page,
@@ -12276,11 +12329,40 @@ pk_plan:
         inc     a                           ; or M0's second
 .pg:    ld      (hl),a
         inc     hl
-        ld      (hl),e
+        push    hl
+        push    de
+        call    bank_index_entry            ; its stream's offset, 0xFFFF for none
+        ld      c,(ix+4)
+        ld      b,(ix+5)
+        pop     de
+        pop     hl
+        ld      a,b
+        or      c
+        jr      nz,.has
+        ld      (hl),$ff
+        inc     hl
+        ld      (hl),$ff
+        jr      .co
+.has:   ld      (hl),e
+        inc     hl
+        ld      (hl),d
+.co:    inc     hl
+        ex      de,hl                       ; its chunk's, after it, 0xFFFF for none
+        add     hl,bc
+        ex      de,hl
+        push    hl
+        call    pk_has
+        pop     hl
+        jr      z,.noc
+        ld      a,1
+        ld      (pk_ckon),a
+        jr      .cw
+.noc:   ld      de,$ffff
+.cw:    ld      (hl),e
         inc     hl
         ld      (hl),d
         inc     hl
-        push    hl
+.pd:    push    hl
         ld      a,(cur_bank)
         call    pk_is_region
         jr      nz,.kept
@@ -12300,7 +12382,8 @@ pk_plan:
 .kept:  pop     hl
 .lin:   pop     bc
         inc     c
-        djnz    .li
+        dec     b
+        jp      nz,.li
         ld      (pk_lend),hl
         ld      a,(pk_nleft)                ; nothing left out: not worth it
         or      a
@@ -12378,6 +12461,314 @@ pk_plan:
         ld      (cur_bank),a
         pop     bc
         ret
+
+; A chosen set's chunk head in tagbuf (bank, length), at blk_pos, of slot cur_kind. The stub may
+; apply it when it is the only chunk on its bank, of a set that is not the chosen SET3, and there are
+; banks to decode it into: its stream's place and length, and the slot, are kept for pk_sets.
+; Otherwise its bank is written whole.
+pk_head:
+        ld      a,(tagbuf)
+        cp      112
+        ret     nc                          ; (the build refuses it)
+        ld      a,(pk_bigk)
+        ld      hl,cur_kind
+        cp      (hl)
+        jr      z,.whole
+        ld      a,(pk_s2)
+        or      a
+        jr      z,.whole
+        ld      a,(tagbuf)
+        call    pk_ck
+        push    hl
+        ld      de,4
+        add     hl,de
+        call    is_zero32
+        pop     de
+        jr      nz,.whole                   ; a second chunk there
+        push    de
+        ld      hl,blk_pos                  ; its stream: past the head
+        call    copy4
+        ex      de,hl
+        ld      de,(tagbuf+1)
+        ld      (hl),e
+        inc     hl
+        ld      (hl),d
+        inc     hl
+        ld      (hl),0
+        inc     hl
+        ld      (hl),0
+        inc     hl
+        ld      a,(cur_kind)
+        ld      (hl),a
+        pop     hl
+        ld      de,three
+        jp      add32
+.whole: ld      a,(tagbuf)
+        jp      pk_mark
+
+; Each PKS1 block, the first for each chosen set's stream but the SET3's: for each entry, a bank and
+; its chunk's term and stream's CRC-32, the chunk pk_head kept for that bank and set is the stub's to
+; apply, its CRC kept and its term XORed into the bank's in PAK1. A block of another length than
+; 1 + 1 + 9n is taken as none; a bank of 112 or above, or twice in a block, is damage. A chunk kept
+; with no entry is written whole.
+pk_sets:
+        ld      hl,pk_got
+        ld      b,SLOTS
+.c:     ld      (hl),0
+        inc     hl
+        djnz    .c
+        call    walk_begin
+.w:     call    walk_next
+        jp      z,.end
+        ld      de,pks_tag
+        call    tag_is
+        jr      nz,.w
+        ld      hl,(blk_len+2)              ; 2 to 2 + 9 x 112 bytes
+        ld      a,h
+        or      l
+        jr      nz,.w
+        ld      bc,(blk_len)
+        ld      hl,2 + 9 * 112
+        or      a
+        sbc     hl,bc
+        jr      c,.w
+        ld      a,b
+        or      a
+        jr      nz,.rd
+        ld      a,c
+        cp      2
+        jr      c,.w
+.rd:    push    bc
+        ld      hl,PK_BUF
+        call    read_patch
+        pop     bc
+        xor     a                           ; its set: chosen, not the SET3, first
+.k:     ld      (cur_kind),a
+        push    bc
+        ld      c,a
+        ld      b,0
+        ld      hl,set_choices
+        add     hl,bc
+        ld      a,(hl)
+        or      a
+        jr      z,.kn
+        ld      a,(pk_bigk)
+        cp      c
+        jr      z,.kn
+        ld      hl,pk_got
+        add     hl,bc
+        ld      a,(hl)
+        or      a
+        jr      nz,.kn
+        push    hl
+        call    rec_of_kind
+        ld      de,8
+        add     hl,de
+        ld      a,(PK_BUF)
+        cp      (hl)
+        pop     hl
+        jr      z,.found
+.kn:    pop     bc
+        ld      a,(cur_kind)
+        inc     a
+        cp      SLOTS
+        jr      c,.k
+        jr      .w
+.found: ld      (hl),1
+        pop     bc
+        dec     bc
+        push    bc
+        ld      a,(PK_BUF)
+        ld      c,a
+        ld      de,pks_tag
+        call    stream_open
+        pop     bc
+        push    bc
+        ld      hl,PK_BUF+1
+        call    rc4_xor
+        pop     bc
+        ld      a,(PK_BUF+1)                ; 1 + 9n
+        ld      l,a
+        ld      h,0
+        ld      d,h
+        ld      e,l
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        add     hl,de
+        inc     hl
+        or      a
+        sbc     hl,bc
+        jp      nz,.w
+        ld      hl,pk_seen
+        ld      b,14
+.cs:    ld      (hl),0
+        inc     hl
+        djnz    .cs
+        ld      a,(PK_BUF+1)
+        or      a
+        jp      z,.w
+        ld      b,a
+        ld      ix,PK_BUF+2
+.e:     push    bc
+        ld      a,(ix+0)
+        cp      112
+        jp      nc,bad_patch
+        ld      hl,pk_seen
+        call    pk_bit
+        jp      nz,bad_patch
+        ld      a,(ix+0)
+        ld      hl,pk_seen
+        call    pk_set
+        call    pk_take
+        ld      bc,9
+        add     ix,bc
+        pop     bc
+        djnz    .e
+        jp      .w
+.end:   ld      c,0                         ; a chunk kept with no entry: written whole
+.u:     ld      a,c
+        call    pk_ck
+        push    hl
+        ld      de,4
+        add     hl,de
+        call    is_zero32
+        pop     hl
+        jr      z,.un
+        ld      de,8
+        add     hl,de
+        bit     7,(hl)
+        jr      nz,.un
+        ld      a,c
+        call    pk_mark
+.un:    inc     c
+        ld      a,c
+        cp      112
+        jr      c,.u
+        ret
+
+; The PKS1 entry at IX, of set cur_kind: the chunk pk_head kept for its bank, if of this set and the
+; bank is not written whole, is the stub's: its stream's CRC-32 kept, its term into PAK1's.
+pk_take:
+        ld      a,(ix+0)
+        call    pk_ck
+        push    hl
+        ld      de,4
+        add     hl,de
+        call    is_zero32
+        pop     hl
+        ret     z
+        ld      de,8
+        add     hl,de
+        ld      a,(cur_kind)
+        cp      (hl)
+        ret     nz
+        push    hl
+        ld      a,(ix+0)
+        ld      hl,pk_touch
+        call    pk_bit
+        pop     hl
+        ret     nz
+        set     7,(hl)
+        inc     hl
+        ex      de,hl
+        push    ix
+        pop     hl
+        ld      bc,5
+        add     hl,bc
+        call    copy4
+        ld      a,(pk_pak)
+        or      a
+        ret     z
+        ld      a,(ix+0)
+        call    pk_entry
+        ret     nz
+        push    ix
+        pop     de
+        inc     de
+        ld      b,4
+.x:     ld      a,(de)
+        xor     (hl)
+        ld      (hl),a
+        inc     hl
+        inc     de
+        djnz    .x
+        ret
+
+; HL at bank A's chunk record: its stream's place (4) and length (4), its slot (bit 7: the stub's to
+; apply), its stream's CRC-32 (4).
+pk_ck:  ld      l,a
+        ld      h,0
+        ld      d,h
+        ld      e,l
+        add     hl,hl
+        add     hl,de
+        add     hl,hl
+        add     hl,hl
+        add     hl,de
+        ld      de,pk_cks
+        add     hl,de
+        ret
+
+; NZ when bank (cur_bank) has a chunk the stub applies, HL at its record's slot. Keeps BC, DE.
+pk_has: push    de
+        ld      a,(cur_bank)
+        call    pk_ck
+        ld      de,8
+        add     hl,de
+        pop     de
+        bit     7,(hl)
+        ret
+
+; BC, a bank's stream's length: its chunk's added, if the stub applies one.
+pk_plus:
+        call    pk_has
+        ret     z
+        ld      de,-4
+        add     hl,de
+        ld      e,(hl)
+        inc     hl
+        ld      d,(hl)
+        ex      de,hl
+        add     hl,bc
+        ld      b,h
+        ld      c,l
+        ret
+
+; A chunk the stub applies to bank (cur_bank): its set's cursor moved past it, as bank_sets would.
+pk_skip:
+        call    pk_has
+        ret     z
+        ld      a,(hl)
+        and     $7f
+        ld      (cur_kind),a
+        ld      de,-8
+        add     hl,de
+        push    hl
+        ld      de,work32                   ; work32: the end of its stream
+        call    copy4
+        pop     hl
+        ld      de,4
+        add     hl,de
+        ex      de,hl
+        ld      hl,work32
+        call    add32
+        call    rec_of_kind                 ; the cursor's length + place - that end, its place that end
+        push    hl
+        ld      de,4
+        add     hl,de
+        pop     de
+        push    de
+        call    add32
+        pop     hl
+        push    hl
+        ld      de,4
+        add     hl,de
+        ld      de,work32
+        call    sub32
+        pop     de
+        ld      hl,work32
+        jp      copy4
 
 ; Carry when the B bytes at M0 offset HL lie in its free room: after the list to PK_LIST_END, or
 ; from PK_ROOM to the page's end.
@@ -12502,6 +12893,7 @@ pk_bank:
         ld      a,(cur_bank)
         call    pk_entry
         call    pk_term
+        call    pk_skip
         ld      a,(scr_dots)                ; a dot for it, on the build screen
         cp      24
         call    c,scr_bank
@@ -12674,12 +13066,21 @@ pk_region:
         inc     hl
         ld      d,(hl)
         inc     hl
+        ld      c,(hl)
+        inc     hl
+        ld      b,(hl)
+        inc     hl
         push    hl
         jr      nz,.n
+        ld      a,d                         ; its stream's place,
+        inc     a
+        jr      nz,.at
+        ld      d,b                         ; or with none its chunk's
+        ld      e,c
         ld      a,d
         inc     a
-        jr      z,.n                        ; (0xFFFF: no stream)
-        call    pk_stream
+        jr      z,.n                        ; (0xFFFF: neither)
+.at:    call    pk_stream
 .n:     pop     hl
         pop     bc
         djnz    .e
@@ -12693,7 +13094,8 @@ pk_region:
         ret     z
         jp      pk_flush
 
-; Stream of bank (pk_cur) at offset DE of the region.
+; Stream of bank (pk_cur) at offset DE of the region, and its chunk's after it (pk_has), each with its
+; CRC-32 checked (the bank's with PAK1).
 pk_stream:
         ld      (pk_to),de
         call    pk_gap
@@ -12704,6 +13106,8 @@ pk_stream:
         ld      (pk_n),a
         ld      a,(ix+5)
         ld      (pk_n+1),a
+        or      (ix+4)
+        jr      z,.chunk                    ; no stream of its own
         push    ix
         call    src_patch
         ld      de,magic_bnk1
@@ -12714,7 +13118,55 @@ pk_stream:
         ld      a,(ph)
         call    src_open
         ld      (pk_src),hl
-        ld      hl,crc                      ; its own CRC, the build's kept
+        ld      hl,0
+        ld      a,(pk_pak)
+        or      a
+        jr      z,.copy
+        ld      a,(pk_cur)
+        call    pk_entry
+        inc     hl
+        inc     hl
+        inc     hl
+        inc     hl
+.copy:  call    pk_copy
+.chunk: call    pk_has
+        ret     z
+        ld      a,(hl)                      ; its set's stream, the last letter of set_tag
+        and     $7f
+        ld      (cur_kind),a
+        push    hl
+        call    rec_of_kind
+        ld      de,8
+        add     hl,de
+        ld      a,(hl)
+        ld      (set_tag+3),a
+        call    src_patch
+        ld      de,set_tag
+        ld      a,(pk_cur)
+        ld      c,a
+        call    stream_open
+        pop     hl
+        ld      de,-8
+        add     hl,de
+        push    hl
+        ld      a,(ph)
+        call    src_open
+        ld      (pk_src),hl
+        pop     hl
+        ld      de,4
+        add     hl,de
+        ld      e,(hl)
+        inc     hl
+        ld      d,(hl)
+        ld      (pk_n),de
+        ld      de,4                        ; its CRC-32
+        add     hl,de
+
+; pk_n bytes from the source (pk_src) to the region at (pk_at), 8K at a time; with HL not 0, their
+; CRC-32 must be the 4 bytes there. The build's CRC is kept.
+pk_copy:
+        push    hl
+        ld      hl,crc
         ld      de,pk_s
         call    copy4
         ld      hl,$ffff
@@ -12763,15 +13215,10 @@ pk_stream:
         or      l
         call    z,pk_flush
         jr      .piece
-.done:  ld      a,(pk_pak)                  ; with PAK1: its CRC-32
-        or      a
+.done:  pop     hl
+        ld      a,h
+        or      l
         jr      z,.back
-        ld      a,(pk_cur)
-        call    pk_entry
-        inc     hl
-        inc     hl
-        inc     hl
-        inc     hl
         ld      de,crc
         ld      b,4
 .c:     ld      a,(de)
@@ -12855,7 +13302,7 @@ pk_end: ld      a,(pk_on)
         ld      hl,PK_BUF+PAKSTUB_LEN       ; the list, over the stub's tag
         ld      de,pk_list
         ex      de,hl
-        ld      bc,1 + 4 * 112
+        ld      bc,1 + 6 * 112
         ldir
         ld      ix,PK_BUF+PAKSTUB_LEN-PK_PARAMS ; the parameters
         ld      a,(pk_m0)
@@ -12872,17 +13319,29 @@ pk_end: ld      a,(pk_on)
         ld      (ix+5),a
         ld      a,(pk_shd)
         ld      (ix+6),a
-        ld      hl,PK_BUF+PAKSTUB_LEN       ; past the list: zeros (the list's copy took 449)
-        ld      a,(pk_list)
-        ld      e,a
-        ld      d,0
-        ex      de,hl
+        ld      a,(pk_ckon)                 ; the pages a chunk is decoded to
+        or      a
+        jr      z,.nsc
+        ld      a,(pk_s1)
+        add     a,a
+        ld      (ix+7),a
+        inc     a
+        ld      (ix+8),a
+        ld      a,(pk_s2)
+        add     a,a
+        ld      (ix+9),a
+.nsc:   ld      a,(pk_list)                 ; past the list: zeros (the list's copy took 673)
+        ld      l,a
+        ld      h,0
         add     hl,hl
+        ld      d,h
+        ld      e,l
         add     hl,hl
-        inc     hl
-        ex      de,hl
         add     hl,de
-        ld      bc,PK_BUF+PAKSTUB_LEN+1+4*112
+        inc     hl
+        ld      de,PK_BUF+PAKSTUB_LEN
+        add     hl,de
+        ld      bc,PK_BUF+PAKSTUB_LEN+1+6*112
 .z:     ld      a,l
         cp      c
         jr      nz,.zz
@@ -12936,8 +13395,14 @@ pk_end: ld      a,(pk_on)
         ld      (hl),1
         ld      (PK_BUF+139),a
         cp      48
+        jr      nc,.big
+        ld      a,(pk_ckon)                 ; or the banks for a chunk
+        or      a
+        jr      z,.mb
+        ld      a,(pk_s2)
+        cp      48
         jr      c,.mb
-        ld      a,1
+.big:   ld      a,1
         ld      (PK_BUF+8),a
 .mb:    ld      b,112
         ld      c,0                         ; and the count
@@ -12988,6 +13453,7 @@ pk_end: ld      a,(pk_on)
 
 pk_v12:         db "V1.2"
 pk_tag:         db "PAK1"
+pks_tag:        db "PKS1"
 pk_stub_at:     dd FILE_PAKSTUB_AT
 ; The CRC register's step over 16,384 zero bytes, a linear map: the register after them for each
 ; bit alone (nxc.py: crc_term(bytes(16384), 1 << k)).
@@ -13026,14 +13492,22 @@ pk_s            equ pak_end + 27            ; 4
 pk_t            equ pak_end + 31            ; 4
 pk_r0           equ pak_end + 35
 pk_room0        equ pak_end + 36            ; 2
-pk_left         equ pak_end + 38            ; 14: a bit for each bank left out
+pk_ram          equ pak_end + 38            ; ram_total, from the cache's part
+pk_bigk         equ pak_end + 39            ; the chosen SET3's slot, or 255, from the cache's part
+pk_got          equ pak_end + 40            ; SLOTS: a PKS1 taken for each
+pk_s1           equ pk_got + SLOTS          ; the two banks a chunk is decoded to; from here to
+pk_s2           equ pk_s1 + 1               ; pk_shadow cleared by pk_plan
+pk_ckon         equ pk_s1 + 2               ; a bank the stub applies a chunk to is in the list
+pk_left         equ pk_s1 + 3               ; 14: a bit for each bank left out
 pk_regs         equ pk_left + 14            ; 14: and each holding streams
 pk_touch        equ pk_regs + 14            ; 14: and each not packed
 pk_places       equ pk_touch + 14           ; 3 x 112: each bank's stream's region and offset
-pk_shadow       equ pk_places + 3 * 112     ; 16
-pk_list         equ pk_shadow + 16          ; 1 + 4 x 112: the list, as the stub takes it
-pk_table        equ pk_list + 1 + 4 * 112   ; 1 + 9 x 112: PAK1, decrypted
-pk_vars_end     equ pk_table + 1 + 9 * 112
+pk_cks          equ pk_places + 3 * 112     ; 13 x 112: each bank's chunk (pk_ck)
+pk_shadow       equ pk_cks + 13 * 112       ; 16
+pk_list         equ pk_shadow + 16          ; 1 + 6 x 112: the list, as the stub takes it
+pk_table        equ pk_list + 1 + 6 * 112   ; 1 + 9 x 112: PAK1, decrypted
+pk_seen         equ pk_table + 1 + 9 * 112  ; 14: the banks a PKS1 block has given
+pk_vars_end     equ pk_seen + 14
         assert  pk_vars_end <= PK_AT + $2000, "the packed part's tables run out of its page"
         display "packed part: ", /d, pak_size, ", with its tables: ", /d, pk_vars_end - PK_AT, " of 8192"
         ent

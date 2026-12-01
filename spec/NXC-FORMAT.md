@@ -88,6 +88,7 @@ An extra block must never be required to play. A patch that truly needs more tha
 | `SET3` | no, zero or more, all of one kind | yes, after its name, its banks, its table's indices and the heads of its chunks | A choice that needs more memory than the base: banks of its own, and the most memory the game needs with it |
 | `REJ1` | no, once | no | Dumps known not to work, and why |
 | `PAK1` | no, once | yes | For each `BNK1` bank, its CRC term and its stream's CRC-32, so that a reader writing a packed `.nex` need not decode it |
+| `PKS1` | no, one for each `SET2` | yes, after its first byte | For one `SET2`'s chunks on `BNK1` banks, each one's CRC term and its stream's CRC-32, so that a packed `.nex` can apply the set |
 
 A second `OPT1`, `INF1`, `OUT1`, `NEX1` or `SIT1` is damage at once, however many there are.
 
@@ -311,8 +312,26 @@ not know it skips it, and every build is the same with it or without. It lets a 
 A reader keeps the build's CRC register R as it goes through the file in `.nex` order; a bank B it does not make moves it
 to `S(R) ^ term(B)`, where S is the register's step over 16,384 zero bytes, a fixed linear map. It writes the stream and
 checks the stream's CRC-32. A block that is not 1 + 9n long, a bank given twice, or one of 112 or above, is damage.
-`tools/nxc.py pak PATCH GAME -o OUT` adds it to a patch: the same nonce, key and other blocks, a new check value. On a
-patch that has one it replaces it with one worked out afresh, so running it again writes the same bytes.
+`tools/nxc.py pak PATCH GAME -o OUT` adds it to a patch, with the `PKS1` blocks below: the same nonce, key and other
+blocks, a new check value. On a patch that has them it replaces them with ones worked out afresh, so running it again
+writes the same bytes.
+
+### PKS1: a set's chunks on BNK1 banks, for a packed .nex
+
+Optional, one for each `SET2` block that has a chunk on a bank `BNK1` gives, none for a `SET3`. Like `PAK1`, nothing about
+a build depends on it: it lets a reader writing a packed `.nex` (below) leave such a bank out with the set chosen, the
+chunk's stream following the bank's for the stub to apply, and still check the build's CRC.
+
+- 1 byte, in the clear: the `SET2`'s stream index
+- then, encrypted under tag `PKS1` with that stream index as its index: 1 byte n, then n entries of 9 bytes, in the
+  order of their banks: the bank (1); the term of the bytes the chunk changes (4): the bank's CRC term (as in `PAK1`)
+  with the chunk applied, XOR its term without, which is the term of the two XORed, as the term is linear; and the
+  CRC-32 of the chunk's stream as the `SET2` block holds it, decrypted
+
+A bank B left out with its chunk moves R to `S(R) ^ term(B) ^ term(chunk)`; sets chosen together touch different bytes
+of a bank, but a reader applies at most one chunk to a bank it leaves out. A reader uses the first `PKS1` for a stream
+index; one whose decrypted part is not 1 + 9n bytes, n at most 112, it takes as none; a bank of 112 or above, or one given
+twice in a block, is damage.
 
 ### SCR1: a loading screen
 
@@ -973,11 +992,19 @@ The fixed footer changes no patch and no description: it is in `firmware/menu.as
 ## A packed .nex
 
 What the dot command writes on ENTER, with the clash fix on, when it can: the bare `.nex`, with each `BNK1` bank that no
-chosen set, toggle or trainer changes, and that is not the entry bank, left out of the file. Its stream, as the `BNK1`
-block holds it decrypted, lies instead in a bank above it that the file keeps, or in M0, the bank after the most the
-game needs (`OPT1`'s byte 2, or a chosen `SET3`'s); M0's stub, `firmware/pakstub.bin` (from `firmware/pakstub.asm`),
-decodes each into its bank, lowest first, fills the rest with zeros, and starts the build exactly as `.nexload` starts the
-bare `.nex`, by the menu stub's handoff (above). `tools/nxc.py PATCH GAME --bare --packed` writes the same file.
+chosen trainer changes, and that is not the entry bank, left out of the file, unless a chosen set, toggle or language
+changes it in a way the stub cannot apply (below). Its stream, as the `BNK1` block holds it decrypted, lies instead in a
+bank above it that the file keeps, or in M0, the bank after the most the game needs (`OPT1`'s byte 2, or a chosen
+`SET3`'s), followed by its chunk's stream when a chosen set changes it; M0's stub, `firmware/pakstub.bin` (from
+`firmware/pakstub.asm`), decodes each into its bank, lowest first, fills the rest with zeros, decodes the chunk, if
+any, and writes its bytes where its bitmap says, and starts the build exactly as `.nexload` starts the bare `.nex`, by
+the menu stub's handoff (above). `tools/nxc.py PATCH GAME --bare --packed` writes the same file.
+
+**A chosen set's chunk** on such a bank is the stub's to apply (since 26.12.03) when: it is the only chunk of the
+chosen sets on that bank; its set is not a `SET3`; the set's `PKS1` gives the bank; and there are two banks from 8 up,
+on this Next, that the build does not list, besides M0: the lowest two, S1 and S2, whose pages 2 x S1, 2 x S1 + 1 and
+2 x S2 the stub decodes a chunk into (18,432 bytes at most), never written by `.nexload` and not part of the build. Any
+other bank a chosen set changes is written whole, as before.
 
 **Where the streams go.** The banks that can be packed, P, are taken from the top down. Each stream is placed whole,
 right-aligned in what is left of the current region, which must be above its own bank: first M0's second page (to
@@ -989,13 +1016,14 @@ been, as those are all of banks below it. Every other bank of P is left out. Whe
 written. So the stub never writes over a stream it has still to read, and the file is still written in `.nex` order.
 
 **The file.** The bare `.nex`'s header, but: each bank left out not listed, M0 listed, byte 9 their count, the entry bank
-(byte 139) M0, byte 8 set if M0 is above 47. The start address is the build's own: M0 has a `JP 0xC000` there, so
+(byte 139) M0, byte 8 set if M0, or S2 when the stub applies a chunk, is above 47. The start address is the build's own: M0 has a `JP 0xC000` there, so
 that `.nexload` leaves below the stack what it would for the bare `.nex`. Then the screen, and the banks in `.nex`
-order: the build's own, the regions as above, and M0 last: the stub, its parameters (its last 7 bytes: M0's first 8K
-page, the build's start address and stack pointer, its entry bank's first 8K page, and 1 if the shadow is used), the
-list, a count then for each bank of P that is not written whole, lowest first, its bank, the first 8K page its stream is
-in (a region's first, or M0's second) and its offset there, or page 0 and 0xFFFF for one with no stream; all of that by
-0x1D00; the jump; and, with the build's stack in its entry bank, the entry bank's own 16 bytes below it, as the menu stub
+order: the build's own, the regions as above, and M0 last: the stub, its parameters (its last 10 bytes: M0's first 8K
+page, the build's start address and stack pointer, its entry bank's first 8K page, 1 if the shadow is used, and the
+three pages a chunk is decoded to, or zeros when it applies none), the list, a count then for each bank of P that is
+not written whole, lowest first, its bank, the first 8K page its stream is in (a region's first, or M0's second), its
+offset there, 0xFFFF for none, and its chunk's stream's offset there, right after its own, 0xFFFF for none; page 0 and
+both 0xFFFF for a bank with neither; all of that by 0x1D00; the jump; and, with the build's stack in its entry bank, the entry bank's own 16 bytes below it, as the menu stub
 has them. The jump must lie after the list to 0x1D00, or from 0x1E00 to 0x2000; those 16 bytes there too, or in M0's
 second page, the streams then below them; and not on each other. A writer writes the bare `.nex` instead for a build whose header is not `V1.2`,
 passes its file handle on, starts outside its entry bank (below 0xC000) or 1 to 4 bytes into an 8K page, or needs more
@@ -1003,9 +1031,10 @@ than bank 110, or when M0's room does not allow it; the dot command also when th
 no 8K page to spare for its part.
 
 **The check.** Every byte of the bare `.nex` still goes into the CRC checked against `OUT1`'s (and the sets'): the banks
-written whole as before, and each bank of P by its term from `PAK1`, or, for a patch without `PAK1`, decoded as before,
-then not written. With `PAK1`, each stream written has its CRC-32 checked. The stub itself checks nothing, as `.nexload`
-does not.
+written whole as before, and each bank of P by its term from `PAK1`, XOR its chunk's from `PKS1` if the stub applies one,
+or, for a patch without `PAK1`, decoded, with its chunk applied, as before, then not written. With `PAK1`, each bank's
+stream written has its CRC-32 checked, and with or without it each chunk's stream. The stub itself checks nothing, as
+`.nexload` does not.
 
 ### The dot command's menu .nex
 

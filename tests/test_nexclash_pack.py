@@ -27,10 +27,10 @@ HYS_PATCH = T.ROOT / "patches" / HYS / (HYS + ".nxc")
 HYS_GAME = Path(os.environ.get("NXC_HYSTERIA", "/home/jon/nxc-test/Hysteria 1.1 test/%s.z80" % HYS))
 
 
-def made_up(seed=5, pc=0xC000, sp=0xDFFE, extra=range(8, 40)):
+def made_up(seed=5, pc=0xC000, sp=0xDFFE, extra=range(8, 40), toggle_bank=12):
     """(patch, game): a 128K game made here, with banks the patch adds: most runs of a few bytes (small streams), some
     noise (written whole), some all zeros, some 5,000 bytes of noise (streams that fill regions); a colour set on banks 9
-    and 20 and the game's, a toggle on 12, a trainer on 30."""
+    and 20 and the game's, a toggle on 12 (all zeros, so no stream of its own), a trainer on 30."""
     rng = random.Random(seed)
     banks = {b: T.random_bank(rng, b) for b in range(8)}
     game = T.snapshot_paged(banks, 54, 4)
@@ -64,7 +64,7 @@ def made_up(seed=5, pc=0xC000, sp=0xDFFE, extra=range(8, 40)):
             painted[o:o + 40] = bytes(rng.randrange(256) for _ in range(40))
         (tmp / "red.nex").write_bytes(bytes(painted))
         toggled = bytearray(nex)
-        o = 512 + 16384 * [x for x in nxc.ORDER if head[18 + x]].index(12) + 77
+        o = 512 + 16384 * [x for x in nxc.ORDER if head[18 + x]].index(toggle_bank) + 77
         toggled[o:o + 8] = b"TOGGLED!"
         (tmp / "t.nex").write_bytes(bytes(toggled))
         patch, _ = nxc.make(str(tmp / "game.z80"), str(tmp / "out.nex"), dict(title="Made Up", file="game.z80", length=len(game)),
@@ -146,12 +146,86 @@ class Packed(unittest.TestCase):
         stub = open(nxc.PAK_STUB, "rb").read()
         at = 512 + nxc.screen_size(head[10]) + 16384 * listed.index(m0)
         n = got[at + len(stub)]
-        entries = [struct.unpack_from("<BBH", got, at + len(stub) + 1 + 4 * i) for i in range(n)]
-        pages = {p for _, p, o in entries if o != 0xFFFF}
+        entries = [struct.unpack_from("<BBHH", got, at + len(stub) + 1 + 6 * i) for i in range(n)]
+        pages = {p for _, p, o, _ in entries if o != 0xFFFF}
         self.assertIn(2 * m0 + 1, pages)                     # M0's second page
         self.assertTrue(any(p != 2 * m0 + 1 for p in pages))  # and regions
-        self.assertTrue(any(o == 0xFFFF for _, _, o in entries))
+        self.assertTrue(any(o == 0xFFFF for _, _, o, _ in entries))
+        self.assertTrue(all(c == 0xFFFF for _, _, _, c in entries))   # no chunks with nothing chosen
         self.assertTrue(any(b % 7 == 3 and head[18 + b] for b in range(8, 40)))   # noise written whole
+
+    def listing(self, got):
+        """{bank: (page, offset, chunk's offset)} of a packed .nex's list, and the stub's three pages for a chunk."""
+        head = got[:512]
+        m0 = head[139]
+        listed = [b for b in range(112) if head[18 + b]]
+        stub = open(nxc.PAK_STUB, "rb").read()
+        at = 512 + nxc.screen_size(head[10]) + 16384 * listed.index(m0)
+        n = got[at + len(stub)]
+        entries = {e[0]: e[1:] for e in (struct.unpack_from("<BBHH", got, at + len(stub) + 1 + 6 * i) for i in range(n))}
+        return entries, tuple(got[at + len(stub) - 3:at + len(stub)])
+
+    def test_the_stub_applies_chunks(self) -> None:
+        # Red's chunks on 9 and 20 and Smooth's on 12, a bank of zeros with no stream of its own, follow their banks'
+        # streams; the stub decodes each into two banks the build does not list (8 and 40 are listed, M0 is 40: so 41
+        # and 42), and its start is the bare .nex's (check).
+        for keys in ("3", "4", "34"):
+            with self.subTest(keys=keys):
+                self.check(self.pak, keys)
+                got = nxc.apply_packed(self.pak, self.game, **self.choices(keys))
+                entries, pages = self.listing(got)
+                banks = ([9, 20] if "3" in keys else []) + ([12] if "4" in keys else [])
+                for b in banks:
+                    self.assertNotEqual(entries[b][2], 0xFFFF)
+                self.assertEqual(entries[12][1] == 0xFFFF, True)          # zeros: no stream, only the chunk if any
+                self.assertEqual(pages, (82, 83, 84))
+                self.assertFalse(any(got[18 + b] for b in (41, 42)))
+
+    def test_chunks_the_stub_does_not_apply(self) -> None:
+        # Written whole as before: with no PKS1; with two chunks on one bank (Smooth on 9 too); with the trainer's bank;
+        # with no two banks to spare for a chunk (a Next whose highest bank is 41, M0 being 40).
+        no_pks = nxc.seal(self.pak[:nxc.CHECK_AT], [[t, d] for t, d in nxc.blocks(self.pak)[1] if t != nxc.PKS_TAG],
+                          nxc.check_key(self.pak, self.game)[0])
+        two, game2 = made_up(toggle_bank=9)
+        two = nxc.with_pak(two, game2)
+        for name, patch, game, keys, options, whole in (("no PKS1", no_pks, self.game, "3", {}, [9, 20]),
+                                                         ("two on 9", two, game2, "34", {}, [9]),
+                                                         ("no banks", self.pak, self.game, "3", {"total_pages": 84}, [9, 20])):
+            with self.subTest(name):
+                m, failed, message = self.run_it(patch, keys, game=game, **options)
+                self.assertFalse(failed, message)
+                top = 41 if "total_pages" in options else None
+                want = nxc.apply_packed(patch, game, ram_top=top, **self.choices(keys))
+                self.assertEqual(bytes(m.written[NEX]), want)
+                entries, _ = self.listing(want)
+                for b in whole:
+                    self.assertNotIn(b, entries)
+                    self.assertTrue(want[18 + b])
+        m, failed, message = self.run_it(self.pak, "13")                       # the trainer on 30: 30 whole, 9 and 20 not
+        self.assertFalse(failed, message)
+        entries, _ = self.listing(bytes(m.written[NEX]))
+        self.assertNotIn(30, entries)
+        self.assertNotEqual(entries[9][2], 0xFFFF)
+
+    def test_a_forged_pks1_is_refused(self) -> None:
+        # PKS1 under the patch's own key: a chunk's stream CRC wrong, then its term.
+        st, bl = nxc.check_key(self.pak, self.game)[:2]
+        for what in ("stream", "term"):
+            with self.subTest(what=what):
+                out = []
+                for tg, d in bl:
+                    x = nxc.parse_pak(st.block(nxc.PKS_TAG, d[0])(d[1:])) if tg == nxc.PKS_TAG else {}
+                    if 9 in x:                                                   # Red's
+                        t, c = x[9]
+                        x[9] = (t, c ^ 1) if what == "stream" else (t ^ 1, c)
+                        d = d[:1] + st.block(nxc.PKS_TAG, d[0])(nxc.pak_bytes(x))
+                    out.append([tg, d])
+                forged = nxc.seal(self.pak[:nxc.CHECK_AT], out, st)
+                m, failed, message = self.run_it(forged, "3")
+                self.assertTrue(failed)
+                self.assertIn(message, ("Patch damaged: get it again", "Rebuild failed: patch damaged"))
+                self.assertNotIn(NEX, m.written)
+                self.assertEqual(m.clean(), [])
 
     def test_not_packed(self) -> None:
         # SPACE, a 1MB Next for a build that uses bank 47, no page to spare, a start outside the entry bank: the bare .nex.

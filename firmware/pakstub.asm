@@ -3,26 +3,31 @@
 ;
 ; The stub of a packed .nex (spec/NXC-FORMAT.md, "A packed .nex"). Its patch's
 ; BNK1 banks are not in the file whole: each one's ZX0 stream, as the patch holds
-; it decrypted, lies in a bank above it, or in M0's second page. The stub lies at
+; it decrypted, lies in a bank above it, or in M0's second page, followed by the
+; stream of a chosen set's chunk for that bank when it has one. The stub lies at
 ; the start of M0, the header's entry bank, starting at 0xC000. It keeps what
 ; .nexload left, decodes each packed bank into its place, lowest first, fills the
-; rest of it with zeros, and starts the build exactly as .nexload would have
-; started the bare .nex: the same memory, registers (but R), interrupts, MMU and
-; stack. Its entry, shadow and handoff are firmware/nxcstub.asm's.
+; rest of it with zeros, decodes its chunk, if any, into three pages the build
+; does not list and writes the chunk's bytes where its bitmap says, and starts the
+; build exactly as .nexload would have started the bare .nex: the same memory,
+; registers (but R), interrupts, MMU and stack. Its entry, shadow and handoff are
+; firmware/nxcstub.asm's.
 ;
 ; Its ZX0 decoder is dzx0_standard by Einar Saukas and Urusergi (BSD-3-Clause,
 ; https://github.com/einar-saukas/ZX0; see THIRD-PARTY-NOTICES).
 ;
 ; Assembled at 0: once its registers are kept it maps M0 at 0x0000-0x3FFF and
-; runs there, so that slots 2 to 7 are free: a stream's bank at 0x4000-0x7FFF, the
-; bank it makes at 0x8000-0xBFFF.
+; runs there, from its first page alone, so that slots 1 to 7 are free while it
+; decodes: a stream's page and the next at 0x2000-0x5FFF, the bank it makes at
+; 0x6000-0x9FFF, and the three pages for a chunk at 0xA000-0xFFFF.
 ;
 ;   sjasmplus --nologo --raw=firmware/pakstub.bin firmware/pakstub.asm
 ;
 ; M0, as seen from 0x0000: the stub, its parameters, the packed banks' list (a
-; count, then for each its bank, the first 8K page its stream is in, and its offset
-; there, 0xFFFF for none), all before DIR_END; the last-57-bytes buffer; the stack;
-; then, in the second page, streams.
+; count, then for each its bank, the first 8K page its stream is in, its offset
+; there, 0xFFFF for none, and its chunk's stream's offset there, 0xFFFF for none),
+; all before DIR_END; the last-57-bytes buffer; the stack; then, in the second
+; page, streams.
 
         opt     --zxnext
         org     0
@@ -38,6 +43,9 @@ KEEP_IFF        equ VARS + 2
 KEEP_SPEED      equ VARS + 6                ; NextREG 7 as .nexload left it
 BLOCK_LEN       equ 57
 C               equ $c000               ; where M0 is at entry
+STREAM_AT       equ $2000               ; while it decodes: a stream's two pages,
+BANK_AT         equ $6000               ; the bank it makes,
+CHUNK_AT        equ $a000               ; and a chunk's three pages
 
 ; ---------------------------------------------------------------- entry, at 0xC000
 entry:  ld      (KEEP_SP + C),sp
@@ -90,37 +98,45 @@ nr_map: push    bc
 main:   ld      hl,-C
         add     hl,sp
         ld      sp,hl
+        ld      hl,P_SCRATCH            ; the chunk's three pages at 0xA000
+        ld      e,$55
+.scr:   ld      a,(hl)
+        call    nr_map
+        inc     hl
+        inc     e
+        bit     3,e
+        jr      z,.scr
         ld      ix,dir + 1
         ld      a,(dir)
         or      a
         jr      z,.done
         ld      b,a
 .bank:  push    bc
-        ld      a,(ix+0)                ; the bank, at 0x8000
+        ld      a,(ix+0)                ; the bank, at 0x6000
         add     a,a
-        ld      e,$54
+        ld      e,$53
         call    nr_map
         inc     a
         inc     e
         call    nr_map
-        ld      a,(ix+1)                ; its stream's page and the next, at 0x4000
-        ld      e,$52
+        ld      a,(ix+1)                ; its stream's page and the next, at 0x2000
+        ld      e,$51
         call    nr_map
         inc     a
         inc     e
         call    nr_map
         ld      l,(ix+2)
         ld      a,(ix+3)
-        ld      de,$8000
+        ld      de,BANK_AT
         cp      $ff                     ; none: all zeros
         jr      z,.zeros
-        or      $40
+        add     a,high STREAM_AT
         ld      h,a
         call    dzx0
-.zeros: ld      hl,$c000                ; the rest of the bank zeros
+.zeros: ld      hl,BANK_AT + $4000      ; the rest of the bank zeros
         or      a
         sbc     hl,de
-        jr      z,.next
+        jr      z,.chunk
         ld      b,h
         ld      c,l
         ld      h,d
@@ -130,18 +146,60 @@ main:   ld      hl,-C
         dec     bc
         ld      a,b
         or      c
-        jr      z,.next
+        jr      z,.chunk
         ldir
-.next:  ld      bc,4
+.chunk: ld      l,(ix+4)                ; its chunk, if any
+        ld      a,(ix+5)
+        cp      $ff
+        call    nz,chunk
+        ld      bc,6
         add     ix,bc
         pop     bc
         djnz    .bank
-.done:  call    shadow
+.done:  ld      a,(P_PAGE)              ; M0's second page at 0x2000 again
+        inc     a
+        ld      e,$51
+        call    nr_map
+        call    shadow
         ld      a,(KEEP_SPEED)
         and     3
         ld      e,7
         call    nr_map
         jp      handoff
+
+; A chunk's stream at L, A - high STREAM_AT: decoded to the three pages, a bitmap of 2,048 bytes, a
+; bit for each byte of the bank, the top bit of the first being its first byte; then, for each bit
+; set, in order, the byte to write there.
+chunk:  add     a,high STREAM_AT
+        ld      h,a
+        ld      de,CHUNK_AT
+        call    dzx0
+        push    ix
+        ld      ix,CHUNK_AT             ; IX: the bitmap
+        ld      hl,CHUNK_AT + 2048      ; HL: its bytes
+        ld      de,BANK_AT              ; DE: the bank
+.byte:  ld      a,(ix+0)
+        inc     ix
+        or      a
+        jr      z,.none
+        scf                             ; a bit to mark the end of the eight
+        rla
+.bit:   jr      c,.put
+        inc     de
+        jr      .on
+.put:   ldi
+.on:    add     a,a
+        jr      nz,.bit
+        jr      .more
+.none:  ex      de,hl
+        ld      bc,8
+        add     hl,bc
+        ex      de,hl
+.more:  ld      a,d
+        cp      high (BANK_AT + $4000)
+        jr      nz,.byte
+        pop     ix
+        ret
 
 ; dzx0_standard (ZX0 v2), Einar Saukas and Urusergi: HL the stream, DE where it goes.
 dzx0:   ld      bc,$ffff
@@ -396,7 +454,8 @@ P_PC:   dw      0                       ; the build's start address
 P_SP:   dw      0                       ; and stack pointer
 P_ENTRY: db     0                       ; its entry bank's first 8K page
 P_SHADOW: db    0                       ; 1: the build's stack is in its entry bank
+P_SCRATCH: db   0, 0, 0                 ; the pages a chunk is decoded to, which the build does not list
 dir:
-        assert  dir + 1 + 4 * 112 <= DIR_END
+        assert  dir + 1 + 6 * 112 <= DIR_END
         assert  VARS + 7 <= REGS
         display "packed stub: ", /d, dir, " bytes"
