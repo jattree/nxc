@@ -198,7 +198,7 @@ class TheMenu(T.Base):
         m = self.run_dot(f, ("4", "space"))
         self.assertEqual(bytes(m.written[NEX]), nxc.apply_menu(f, GAME, language="Vector"))
         m = self.run_dot(f, ("3", "4", "1", "enter"))
-        self.assertEqual(bytes(m.written[NEX]), nxc.apply(PATCH, game=GAME, colours="Painted", language="Vector", chosen=["1"]))
+        self.assertEqual(bytes(m.written[NEX]), nxc.apply_enter(PATCH, GAME, colours="Painted", language="Vector", chosen=["1"]))
         nexm, _ = self.nex_screens(f, ("4",))
         dot = self.run_dot(f, ("4", "space"))
         self.assertEqual([T.nex_view(s) for s in dot.screens[1:3]], nexm[:2])

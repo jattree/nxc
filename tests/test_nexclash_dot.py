@@ -369,7 +369,7 @@ class MadeUpGames(Base):
                 self.assertEqual(m.clean(), [])
                 self.assertEqual(bytes(m.written[NEX]), want)
                 self.assertEqual(m.integer_vars[23], 1)
-                self.assertEqual(m.peak_pages, 6)
+                self.assertEqual(m.peak_pages, 7)                  # 48K, and 8K to pack the .nex while there is room
 
     def test_run_crossing_a_bank_in_v1(self) -> None:
         # A run from the end of bank 5 into bank 2, and an ED ED pair just before the boundary.
@@ -1220,8 +1220,8 @@ class Choices:
                         self.assertEqual(got, self.want(fix, which, trainer))
                         outputs.add(got)
                         self.assertEqual(m.integer_vars[23], 1 if fix else 2)
-                        if fix:
-                            self.assertEqual(m.peak_pages, 9 if which else 6)
+                        if fix:                                         # (and one to pack the .nex, while there are pages)
+                            self.assertEqual(m.peak_pages, 10 if which else 7)
                         else:
                             self.assertEqual(m.peak_pages, 6 if trainer else 0)
         # On: enhanced off and on, with and without. Off: the game, and the game with the trainer.
@@ -1481,11 +1481,9 @@ class Choices:
         nop
         nop
 """)],
-        "the output's CRC not checked": [("""        ld      hl,crc
-        ld      de,want
-        call    check_result
-""", """        ld      hl,crc
-        ld      de,want
+        "the output's CRC not checked": [("""        ld      ix,big_check
+        call    big_call
+""", """        ld      ix,big_check
         nop
         nop
         nop
@@ -1764,7 +1762,7 @@ class MadeUpChoices(Choices, Base):
             self.assertFalse(failed, message)
             self.assertEqual(m.clean(), [])
             self.assertEqual(bytes(m.written[NEX]), want)
-            self.assertEqual(m.peak_pages, 9 if keys[0] == "2" else 6)     # the same 72K, or 48K, as a small set
+            self.assertEqual(m.peak_pages, 10 if keys[0] == "2" else 7)    # the same 72K, or 48K, as a small set (and the packing page)
 
     def test_any_bank_fits_however_its_changes_lie(self) -> None:
         import tempfile

@@ -194,7 +194,7 @@ hidden or only system comes back as both.
 
 **What INSTALL.NEX carries.** After its two banks (2 and 0, 32K) come the files every release has the same: the loader
 `dot/NEXCLASH`, its hand-off `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from `../sdcard/`, the nxc folder's
-`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 772,579 bytes. NEXLOAD loads
+`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 775,283 bytes. NEXLOAD loads
 only the banks and, as the header's bytes 140 and 141 ask, leaves the file open and writes its handle to `nex_handle`;
 everything after the banks is read through that handle (`inst_own.asm`), from offset 33,280, and never loaded as banks,
 as the ident alone is more than a 1MB Next could spare. That part, the tail, starts with a list of what it holds (`NXC
@@ -536,6 +536,48 @@ opening a file to write over it answered as the API says): a second start loads 
 trainers on and off between starts with no build, each what `nxc.py` makes; a colour set, a toggle, another patch
 under the same name, another dump of the game and another loader date each build once; each kind of damage refused;
 two patches taking turns at `/tmp`; the cap; SPACE; a card without `/nxc`.
+
+## The packed .nex
+
+Since 26.12.03, ENTER with the clash fix on writes the packed `.nex` when the build can be packed (spec, "A packed
+`.nex`"; `tools/nxc.py PATCH GAME --bare --packed` writes the same): each `BNK1` bank that no chosen set, toggle or
+trainer changes, and that is not the entry bank, is left out of the file, and its stream, decrypted, lies in a bank
+above it or in M0, the bank after the most the game needs, whose stub (`pakstub.asm`, 581 bytes) decodes them at 28 MHz
+as the game starts and then starts it as `.nexload` would. The file is still written in `.nex` order, and the build's CRC
+is still the bare `.nex`'s, checked against `OUT1`'s: a bank left out goes into it by its term from the patch's optional
+`PAK1` block (a fixed step for 16K, `pk_cols`), or, without `PAK1`, by decoding it as before; with `PAK1` each stream
+written has its CRC-32 checked. `tools/nxc.py pak PATCH GAME -o OUT` adds `PAK1` to a patch; every build is the same.
+
+The packed part (`pak_start`, 1,908 bytes, 3,798 of its page with its tables) is read at ENTER by the cache's part into
+an 8K page `work_begin` takes beyond the build's own when there is one, and runs from it at 0x6000 (`pak_call`), as the
+big part does from the menu's; with no page to spare, a 1MB Next for a game that needs bank 47, SPACE, the fix off, or a
+build that cannot be packed, the bare `.nex` as before. Of the 145 published patches, 139 are packed with nothing
+chosen; R-Type's two need every bank to 111, so M0 has no place above them, BraveStarr passes its file
+handle on, and three (Atom Ant, Into the Eagle's Nest, Silkworm) have only their entry bank to leave out. A packed build is not kept by the cache. Room it took: the overlay 9
+bytes for `pak_call` and 34 for its hooks, with `check_result` and `scr_first` moved into the big part to make room;
+tape parts 1 and 3 find their pages from `page_goal`; the page list one longer. Each bank made now also changes the
+border, as a tape's loading stripes do, so a long build looks like loading. Room after it all: 94 bytes up to the menu,
+71 in the overlay, 34 in tape part 3's slot, 1,403 for the menu's description, 131 in the menu code the cache's part
+is read over.
+
+**Tested** on the Z80 harness (`tests/test_nexclash_pack.py`, and every published patch): each file the command writes
+on ENTER is what `nxc.py` writes, byte for byte, and each packed one, started as `.nexload` starts it
+(`tests/nex_harness.py`), reaches the build's first instruction with every listed bank, the registers, the MMU and the
+speed as the bare `.nex` leaves them. Every published patch with its game to hand, with `PAK1` added and without, with no
+choice, each set alone, each toggle alone, the first trainer and all together: 1,228 runs, 972 packed, all the same but
+Quazatron's `Centred view`, whose `OPR1` rule turns on `Smooth scrolling` too (main's loader does the same). A `PAK1` whose
+stream CRC or term is not the patch's is refused.
+
+**Times,** JNext 1.3.5 on its stock 26.11 card, through the Browser, from ENTER to the game's first instruction:
+
+| | main (26.12.02) | packed, with PAK1 |
+|---|---|---|
+| Hysteria 1.1, ENTER 5 s after the menu | 32.1 s | 12.3 s |
+| Hysteria 1.1, ENTER 1.4 s after the menu | 35.9 s | 13.3 s |
+| Hysteria 1.1 Enhanced | 36.6 s | 23.1 s |
+
+Hysteria's 1,678,592-byte build is 335,104 bytes packed (761,088 with Enhanced, whose 32 banks it colours are written
+whole). On the harness the build's own CPU work after ENTER is 4.4 s with `PAK1`, 16.8 s without, 15.7 s on main.
 
 ## Speed
 

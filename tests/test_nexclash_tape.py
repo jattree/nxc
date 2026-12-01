@@ -148,7 +148,7 @@ class TapeLoader(T.Base):
         self.assertEqual(nxc.apply(patch, game=tap, colours="Painted"), painted)
         m, failed, message = self.go(patch, {"game.tap": tap}, keys=["3", "enter"])
         self.made_it(m, failed, message, NEX, painted)
-        self.assertEqual(m.peak_pages, 12)
+        self.assertEqual(m.peak_pages, 13)                     # (and one to pack the .nex, while there is room)
         m, failed, message = self.go(patch, {"game.tap": tap}, keys=["3", "enter"], free_pages=11)
         self.assert_refused(m, failed, message, "Needs 96K free RAM")
 
