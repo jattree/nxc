@@ -1024,9 +1024,16 @@ def proof_text(proof):
         if k not in PROOF_KEYS and not re.match(r'toggle_[0-9]{1,3}\Z', k): raise ValueError('%s is not a PRF1 key' % k)
     return text(proof or {})
 
+def writer_order(bl):
+    """The blocks as a writer puts them (spec, "File layout"): every block but BNK1 first, in their own order, then the BNK1
+    blocks in theirs, so that a loader's walks for its menu's blocks, which stop at what they want, never step over the
+    banks. A reader takes any order. Since 26.12.05; until then a tool that added a block put it at the end."""
+    return [x for x in bl if x[0] != b'BNK1'] + [x for x in bl if x[0] == b'BNK1']
+
 def seal(head, bl, st):
-    """The file from its header's first 22 bytes and its blocks, with the check value worked out."""
-    f = bytes(head) + bytes(CHECK_SIZE) + b''.join(block(t, d) for t, d in bl)
+    """The file from its header's first 22 bytes and its blocks, in the writer's order (writer_order), with the check
+    value worked out."""
+    f = bytes(head) + bytes(CHECK_SIZE) + b''.join(block(t, d) for t, d in writer_order(bl))
     return f[:CHECK_AT] + check_value(f, st) + f[HEADER:]
 
 def language_info(game_language=None, codes=(), text_by=None, sets=()):

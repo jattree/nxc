@@ -6,6 +6,23 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.05: patch files re-saved with the bank blocks last
+
+- **What:** no format change. `tools/nxc.py` now writes every block but `BNK1` first, each group in its own order, then
+  the `BNK1` blocks (`writer_order`, in `seal`, so every writer path does it: `make`, `pak`, `add-dump`, `set`, `credit`,
+  `help`, `rules`, `reject`, `import-pok`, `tape-maps`, `tools/mods/rtype_gt.py` and `tools/automap_fix.py`). Every published patch was re-saved in that order with its
+  own key and nonce, a new check value. Spec, "File layout" already asked a writer to put a menu's blocks first; until now
+  a tool that added a block put it at the end, behind the banks, and a loader's walks for its menu's blocks, which stop at
+  what they want, stepped over every bank: R-Type 1.2, whose GT mod blocks came after its 89 banks, made 2,317 file
+  calls before its menu, and makes 1,071. `PAK1` and `PKS1` go ahead of the banks with the rest: no walk before the menu
+  wants them, and after ENTER the loader notes them in its first walk wherever they are, so their place gains or costs
+  nothing, and one rule is simpler for another writer to follow.
+- **Reader needs:** nothing. A reader takes any order, and every older loader builds each re-saved patch byte for byte as
+  before, with every option.
+- **Stubs:** none changed.
+- **Vectors:** none changed: the vector patches are an older writer's, on purpose (`tests/test_patch_order.py` checks the
+  rule catches them, that every writer path puts them right, and that every published patch is in order).
+
 ## 26.12.05: M0's second page as the third page for a chunk
 
 - **What:** the stub decodes a chunk into three 8K pages the build does not use. Until now these were the two pages of

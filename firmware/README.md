@@ -801,7 +801,8 @@ part 66 bytes (3,565, 7,960 of its page with its tables); nothing else.
 Every one of the 34 starts first as fast or faster (Atom Ant, Into the Eagle's Nest and Silkworm are unchanged: their
 `SET3`'s only chunk on a `BNK1` bank is on the entry bank). Started again, the build the cache keeps pays the stub's work
 each time: Space Harrier's stub now applies 30 more chunks, 1.5 s more, and Dizzy's 11 more, 0.3 s; the others are
-within 0.1 s of before.
+within 0.1 s of before. That trade was chosen: Space Harrier Enhanced's repeat start goes from 3.0 s to 4.5 s for 6.7 s off
+its first start, as a slow first start is what matters most.
 
 The packed part (`pak_start`, 3,014 bytes, 7,646 of its page with its tables) is read at ENTER by the cache's part into
 an 8K page `work_begin` takes beyond the build's own when there is one, and runs from it at 0x6000 (`pak_call`), as the

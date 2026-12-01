@@ -342,7 +342,7 @@ class Packed(unittest.TestCase):
                     self.assertFalse(failed, message)
                     self.assertEqual(bytes(m.written[NEX]), nxc.apply_packed(patch, self.game, **self.choices(keys)))
                     seeks.append(calls.count(0x9F))
-                self.assertLess(seeks[0] + 2 * len(nxc.blocks(patch)[1]) - 10, seeks[1], seeks)
+                self.assertLess(seeks[0] + len(nxc.blocks(patch)[1]), seeks[1], seeks)   # (PAK1 and PKS1 ahead of the banks since 26.12.05)
 
     def test_streams_in_a_spare_bank(self) -> None:
         # Banks 25 to 27 not in the build either, below its highest: 27 and on down keep streams of banks above them,

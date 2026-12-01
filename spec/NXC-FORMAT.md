@@ -62,7 +62,7 @@ A patch is named `NAME.nxc`. The extension has to fit 8.3: NextZXOS's Browser go
 
 A file shorter than 38 bytes, with another magic or version, or with flags set, is not a patch this reader can read.
 
-Each block is a 4-byte ASCII tag (three letters and a version digit), a 4-byte length, and that many bytes of data. A block that does not fit in the file is damage, and so is a file ending inside a block header. Blocks may come in any order, except that target entries number themselves. A writer puts the ones a loader needs for its menu first.
+Each block is a 4-byte ASCII tag (three letters and a version digit), a 4-byte length, and that many bytes of data. A block that does not fit in the file is damage, and so is a file ending inside a block header. Blocks may come in any order, except that target entries number themselves. A writer puts the ones a loader needs for its menu first: since 26.12.05, `tools/nxc.py` writes every block but `BNK1` first, in their own order, then the `BNK1` blocks in theirs (`writer_order`), so that a walk for a menu's block, which stops at what it wants, never steps over the banks.
 
 A reader skips a tag it does not know, including a known name with a higher version digit. This holds for encrypted blocks too, because each has its own stream. The check value covers skipped blocks too.
 
