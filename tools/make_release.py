@@ -35,6 +35,7 @@ NAME = 'nxc-install'
 INSTALL_NEX = os.path.join('firmware', 'INSTALL.NEX')
 FIXED = (('dot', 'NXCLOAD'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'), ('nxc', 'README.txt'))  # sdcard/'s, in INSTALL.NEX
 SOURCE = {('dot', 'NXCLOAD'): ('dot', 'NEXCLASH')}  # the loader is installed as .nxcload; its file here keeps its name
+CARRIED_BEFORE = {'dot/NEXCLASH'}           # what an older INSTALL.NEX carried under another name: still read from it
 PATCH_TYPES = ('.nxc', '.nfo')
 LIST = 'RELEASE.TXT'
 KNOWN = 'KNOWN.TXT'
@@ -232,7 +233,7 @@ def release_file(release, path):
         with open(host, 'rb') as g:
             return g.read()
     nex = os.path.join(release, 'INSTALL.NEX')
-    if path in {'%s/%s' % f for f in FIXED} and os.path.isfile(nex):
+    if (path in {'%s/%s' % f for f in FIXED} or path in CARRIED_BEFORE) and os.path.isfile(nex):
         with open(nex, 'rb') as g:
             return tail_files(g.read()).get(path)
     return None
