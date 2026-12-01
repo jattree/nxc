@@ -20,13 +20,14 @@ sys.path.insert(0, str(HERE))
 import update_fixtures as F  # noqa: E402
 import nxc_harness as nh  # noqa: E402
 from install_harness import Card  # noqa: E402
+import test_nxc_update_ref as R  # noqa: E402
 from test_nxc_update_ref import GAMES, fake_patches  # noqa: E402
 
 ref = F.ref
 HAVE = shutil.which("sjasmplus") is not None and nh.z80 is not None
 NET_AT, VER_AT = 40960, 40960 + 2 * 8192            # parts 2 and 4 in the file
 APPLY_AT = 40960 + 7 * 8192                          # part 9
-E_OK, E_STATUS, E_WRONG_COPY, E_UPDATED = 0, 3, 11, 25
+E_OK, E_STATUS, E_WRONG_COPY, E_SAME_NAME, E_UPDATED = 0, 3, 11, 24, 25
 F_OPEN, F_CLOSE, F_WRITE, F_MKDIR, F_RMDIR, F_UNLINK, F_RENAME = 0x9A, 0x9B, 0x9E, 0xAA, 0xAB, 0xAD, 0xB0
 MODE_CREATE = 0x0E
 CANARY = 0xA5
@@ -171,52 +172,12 @@ class Committed(Exception):
     pass
 
 
-@unittest.skipUnless(HAVE, "needs sjasmplus and the z80 package")
-class Plan(unittest.TestCase):
-    """tests/test_nxc_update_ref.py's small card: five games, R0 on the card, the player's games beside Alpha's and
-    Beta's patches. R1: Alpha changed, Beta and Gamma gone (Beta's folder keeps the player's game, Gamma's is left
-    empty), Epsilon new, a new loader and launcher, three clip files. R2 (from R1): Delta changed, a clip changed, one
-    gone, one new."""
-
-    @classmethod
-    def setUpClass(cls):
-        cls.tmp = F.TempDir()
-        w = cls.tmp.path
-        cls.binary, cls.symbols = build()
-        cls.binary_noapply, _ = build(apply=False)
-        patches = fake_patches(w / "p0", {g: g.encode() + b" v1" for g in GAMES})
-        cls.r0 = Path(F.make_release.build(str(w / "r0"), patches=str(patches), make_zip=False, say=F.quiet,
-                                           date="2026-12-01", with_history=False))
-        cls.r1 = w / "r1" / "nxc-install"
-        shutil.copytree(cls.r0, cls.r1)
-        loader, launcher = F.carried(cls.r0, "dot/NXCLOAD"), F.carried(cls.r0, "dot/NXC")
-        cls.r1_id = F.remake(cls.r1, "2026-12-02", loader=loader[:-6] + b"26.12.9", launcher=launcher + bytes(8192),
-                             clips={"SHOW.IDX": b"NXSH idx 1", "SHOW01.PAK": F.clip_bytes(1, 1, 3000),
-                                    "SHOW05.PAK": F.clip_bytes(5, 1, 2000)},
-                             patches={"Alpha (1984)(A)/Alpha (1984)(A).nxc": b"Alpha v2, longer",
-                                      "Epsilon (1990)(F)/Epsilon (1990)(F).nxc": b"Epsilon v1",
-                                      "Epsilon (1990)(F)/Epsilon (1990)(F).nfo": b"nfo of Epsilon"},
-                             drop=["Beta (1985)(B)", "Gamma (1986)(C)"])
-        cls.r2 = w / "r2" / "nxc-install"
-        shutil.copytree(cls.r1, cls.r2)
-        cls.r2_id = F.remake(cls.r2, "2026-12-03", clips={"SHOW.IDX": b"NXSH idx 2",
-                                                          "SHOW01.PAK": F.clip_bytes(1, 2, 3100),
-                                                          "SHOW07.PAK": F.clip_bytes(7, 1, 1500)},
-                             drop_clips=["SHOW05.PAK"], patches={"Delta (1987)(D)/Delta (1987)(D).nxc": b"Delta v2"})
-        cls.card0 = F.fake_card(w / "card0")
-        F.install(cls.card0, cls.r0)
-        F.add_games(cls.card0, ["Alpha (1984)(A)", "Beta (1985)(B)"])
-        cls.site1 = F.site_for(cls.r1, w / "site1", "20261202100000")
-        cls.site2 = F.site_for(cls.r2, w / "site2", "20261203100000")
-        cls.n = 0
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
+class Twins:
+    """U on the Z80 and the reference's update() on twin cards."""
 
     def fresh(self, card: Path) -> Path:
-        Plan.n += 1
-        out = self.tmp.path / ("run%d" % Plan.n)
+        type(self).n += 1
+        out = self.tmp.path / ("run%d" % type(self).n)
         shutil.copytree(card, out)
         return out
 
@@ -293,6 +254,51 @@ class Plan(unittest.TestCase):
         self.assertEqual(objs, ["%s %d %s" % (plan.objects[k][0].hex(), plan.objects[k][1], plan.objects[k][2])
                                 for k in order])
         return want, got, plan, m
+
+
+@unittest.skipUnless(HAVE, "needs sjasmplus and the z80 package")
+class Plan(Twins, unittest.TestCase):
+    """tests/test_nxc_update_ref.py's small card: five games, R0 on the card, the player's games beside Alpha's and
+    Beta's patches. R1: Alpha changed, Beta and Gamma gone (Beta's folder keeps the player's game, Gamma's is left
+    empty), Epsilon new, a new loader and launcher, three clip files. R2 (from R1): Delta changed, a clip changed, one
+    gone, one new."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = F.TempDir()
+        w = cls.tmp.path
+        cls.binary, cls.symbols = build()
+        cls.binary_noapply, _ = build(apply=False)
+        patches = fake_patches(w / "p0", {g: g.encode() + b" v1" for g in GAMES})
+        cls.r0 = Path(F.make_release.build(str(w / "r0"), patches=str(patches), make_zip=False, say=F.quiet,
+                                           date="2026-12-01", with_history=False))
+        cls.r1 = w / "r1" / "nxc-install"
+        shutil.copytree(cls.r0, cls.r1)
+        loader, launcher = F.carried(cls.r0, "dot/NXCLOAD"), F.carried(cls.r0, "dot/NXC")
+        cls.r1_id = F.remake(cls.r1, "2026-12-02", loader=loader[:-6] + b"26.12.9", launcher=launcher + bytes(8192),
+                             clips={"SHOW.IDX": b"NXSH idx 1", "SHOW01.PAK": F.clip_bytes(1, 1, 3000),
+                                    "SHOW05.PAK": F.clip_bytes(5, 1, 2000)},
+                             patches={"Alpha (1984)(A)/Alpha (1984)(A).nxc": b"Alpha v2, longer",
+                                      "Epsilon (1990)(F)/Epsilon (1990)(F).nxc": b"Epsilon v1",
+                                      "Epsilon (1990)(F)/Epsilon (1990)(F).nfo": b"nfo of Epsilon"},
+                             drop=["Beta (1985)(B)", "Gamma (1986)(C)"])
+        cls.r2 = w / "r2" / "nxc-install"
+        shutil.copytree(cls.r1, cls.r2)
+        cls.r2_id = F.remake(cls.r2, "2026-12-03", clips={"SHOW.IDX": b"NXSH idx 2",
+                                                          "SHOW01.PAK": F.clip_bytes(1, 2, 3100),
+                                                          "SHOW07.PAK": F.clip_bytes(7, 1, 1500)},
+                             drop_clips=["SHOW05.PAK"], patches={"Delta (1987)(D)/Delta (1987)(D).nxc": b"Delta v2"})
+        cls.card0 = F.fake_card(w / "card0")
+        F.install(cls.card0, cls.r0)
+        F.add_games(cls.card0, ["Alpha (1984)(A)", "Beta (1985)(B)"])
+        cls.site1 = F.site_for(cls.r1, w / "site1", "20261202100000")
+        cls.site2 = F.site_for(cls.r2, w / "site2", "20261203100000")
+        cls.n = 0
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
 
     # ---- the cards
 
@@ -382,6 +388,28 @@ class Plan(unittest.TestCase):
         want, got, plan, m = self.same_update(card, self.site1)
         self.assertTrue(any(s[2].startswith("nxc/EPSILON (1990)(F)/") for s in plan.steps))
 
+    def test_two_files_of_one_name_in_c_nxcupd(self):
+        """A list (signed) with two files whose hashes start with the same 8 hex digits: E_SAME_NAME, as the
+        reference fails, and nothing outside c:/nxcupd changed."""
+        site = self.tmp.path / "same-name"
+        shutil.copytree(self.site1, site)
+        listing = F.make_release.files_list(str(self.r1))
+        lines = listing.split(b"\r\n")
+        at = next(i for i, l in enumerate(lines) if l.endswith(b"Epsilon (1990)(F).nfo"))
+        h = lines[at][:64]
+        other = h[:63] + (b"0" if h[63:] != b"0" else b"1")
+        lines.insert(at + 1, other + lines[at][64:-len(b"Epsilon (1990)(F).nfo")] + b"Extra.nxc")
+        listing = b"\r\n".join(lines)
+        (site / "nxc" / self.r1_id.replace(" ", "-") / "FILES.TXT").write_bytes(listing)
+        (site / "nxc" / "u1").write_bytes(F.nxc_sign.announce(F.TEST_SEED, "20261202100000", self.r1_id, listing))
+        want = self.fresh(self.card0)
+        with self.assertRaisesRegex(ref.Failed, "one name in c:/nxcupd"):
+            ref.update(ref.HostCard(str(want)), FolderSite(site), F.TEST_PUB, say=F.quiet)
+        got, m, _ = self.z80_update(self.card0, site)
+        self.assertEqual(self.result(m), E_SAME_NAME)
+        skip = tuple(k for k in tree(got) if k.startswith("nxcupd"))
+        self.assertEqual(diff(tree(got, skip), tree(self.card0)), [])
+
     # ---- power cuts
 
     def test_a_power_cut_at_every_change_of_u(self):
@@ -423,6 +451,35 @@ class Plan(unittest.TestCase):
             self.assertEqual(diff(tree(root, skip=("DOT/NXC.OLD",)), done), [], "cut %d" % k)
             shutil.rmtree(root)
         print("\nU on the small card: %d cuts, %d cards" % (total[0], len(seen)), file=sys.stderr)
+
+
+@unittest.skipUnless(HAVE, "needs sjasmplus and the z80 package")
+class Owners(Twins, unittest.TestCase):
+    """tests/test_nxc_update_ref.py's owner's card (its fixture): release 2026-11-30 573c08e brought to this
+    repository's release by INSTALL.NEX's UPDATE, then U to R1 (a new loader and launcher, a game new, two gone, 27
+    clip chunks), then on to R2 (two chunks changed, one gone)."""
+
+    @classmethod
+    def setUpClass(cls):
+        R.OwnersCard.setUpClass.__func__(cls)
+        cls.binary, cls.symbols = build()
+        cls.binary_noapply, _ = build(apply=False)
+        cls.site2 = F.site_for(cls.r2, cls.tmp.path / "site2", "20261206120000")
+        cls.n = 0
+
+    @classmethod
+    def tearDownClass(cls):
+        R.OwnersCard.tearDownClass.__func__(cls)
+
+    def test_the_owners_card_and_on(self):
+        s = self.summary1
+        want, got, plan, m = self.same_update(self.card0, self.site1, "%(new)d new, %(updated)d updated, "
+                                                                     "%(removed)d removed" % s)
+        print("\nthe owner's card: %d files in c:/nxc, %d steps, %d objects"
+              % (sum(1 for p in self.card0.joinpath("nxc").rglob("*") if p.is_file()), len(plan.steps),
+                 len(plan.objects)), file=sys.stderr)
+        ref.start(ref.HostCard(str(want)), say=F.quiet)
+        self.same_update(want, self.site2)
 
 
 if __name__ == "__main__":

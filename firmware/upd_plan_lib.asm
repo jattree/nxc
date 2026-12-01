@@ -531,8 +531,8 @@ number32:
 ; ---- the lines of a file
 
 ; HL: a file's name in full; DE: what to call for each line, in LB (0-ended, its CR at the end dropped; lb_over if
-; it was longer than LB_MAX), ln_n the lines before it. Lines end in LF, as lines_of() takes them. Carry if the file
-; cannot be opened.
+; it was longer than LB_MAX), ln_n the lines before it, ln_at where it starts in the file. Lines end in LF, as
+; lines_of() takes them. Carry if the file cannot be opened.
 lines:  ld      (ln_call),de
         call    d_off
         call    open_read
@@ -544,6 +544,10 @@ lines:  ld      (ln_call),de
         ld      l,a
         ld      (lb_len),hl
         ld      (ln_n),hl
+        ld      (ln_base),hl
+        ld      (ln_base + 2),hl
+        ld      (ln_at),hl
+        ld      (ln_at + 2),hl
 .chunk: call    tick
         call    d_off
         ld      a,(h_in)
@@ -554,6 +558,7 @@ lines:  ld      (ln_call),de
         ld      a,b
         or      c
         jr      z,.end
+        ld      (ln_cnt),bc
         ld      hl,IOB
 .byte:  ld      a,(hl)
         inc     hl
@@ -578,14 +583,36 @@ lines:  ld      (ln_call),de
 .over:  ld      a,1
         ld      (lb_over),a
         jr      .on
-.lf:    call    ln_emit
+.lf:    ld      de,IOB                      ; the next line's place: the piece's, and how far in
+        or      a
+        sbc     hl,de
+        ld      de,(ln_base)
+        add     hl,de
+        ld      (ln_nx),hl
+        ld      hl,(ln_base + 2)
+        ld      de,0
+        adc     hl,de
+        ld      (ln_nx + 2),hl
+        call    ln_emit
+        ld      hl,ln_nx
+        ld      de,ln_at
+        ld      bc,4
+        ldir
 .on:    pop     bc
         pop     hl
         dec     bc
         ld      a,b
         or      c
         jr      nz,.byte
-        jr      .chunk
+        ld      hl,(ln_base)                ; the piece's length counted
+        ld      de,(ln_cnt)
+        add     hl,de
+        ld      (ln_base),hl
+        jp      nc,.chunk
+        ld      hl,(ln_base + 2)
+        inc     hl
+        ld      (ln_base + 2),hl
+        jp      .chunk
 .end:   ld      hl,(lb_len)
         ld      a,h
         or      l
@@ -915,6 +942,10 @@ lb_len:         dw      0
 lb_over:        db      0
 ln_n:           dw      0
 ln_call:        dw      0
+ln_base:        ds      4                   ; where the piece read starts in the file,
+ln_cnt:         dw      0                   ; its length,
+ln_at:          ds      4                   ; where the line starts,
+ln_nx:          ds      4                   ; and the next
 dn_h:           db      0
 wk_hash:        ds      6
 wk_games:       db      0
