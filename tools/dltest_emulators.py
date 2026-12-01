@@ -238,6 +238,8 @@ def run_jnext(a, scratch, dltest):
     else:
         image = card(a.image or JNEXT_IMAGE, scratch, card_files(a, dltest), command)
     args = [a.jnext, "--headless", "--esp", "--sdcard", image, "--delayed-automatic-exit-frames", str(a.frames)]
+    if a.jnext_debug:                                       # its ESP's every line, in the work folder's jnext.log
+        args += ["--log-level", "info,esp01=debug"]
     if a.shots:                                             # one picture, at that frame
         args += ["--delayed-screenshot", os.path.join(scratch, "shot-%05d.png" % a.shots),
                  "--delayed-screenshot-frames", str(a.shots)]
@@ -277,6 +279,7 @@ def main():
     ap.add_argument("--card")
     ap.add_argument("--extract")
     ap.add_argument("--keep-card")
+    ap.add_argument("--jnext-debug", action="store_true")
     ap.add_argument("--shots", type=int)
     ap.add_argument("--key", action="append", default=[])
     ap.add_argument("--dltest")
