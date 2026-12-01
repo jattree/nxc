@@ -122,6 +122,21 @@ class Rules(unittest.TestCase):
         f = nxc.set_rules(self.plain, self.tap, [(nxc.RULE_EXCLUDES, "Colour", "Cursor keys")])
         self.assertEqual(opt1(f)[1] & nxc.OPT_RULES, nxc.OPT_RULES)
 
+    def test_adding_a_dump_keeps_the_flag(self):
+        """add_target works OPT1 out again from the targets; the rules' flag is the rules', and stays (it was dropped)."""
+        tzx = TT.G.tzx(TT.G.data_blocks())
+        for rules, flag in (([(nxc.RULE_EXCLUDES, "Colour", "Cursor keys")], nxc.OPT_RULES), ([], 0)):
+            with self.subTest(flag=flag):
+                f = nxc.set_rules(self.plain, self.tap, rules)
+                g = nxc.add_target(f, self.tap, tzx, nxc.KIND_TZX, dict(file="game.tzx"))
+                self.assertEqual(opt1(g), opt1(f))
+                self.assertEqual(opt1(g)[1] & nxc.OPT_RULES, flag)
+                self.assertEqual(nxc.rules_of(g), nxc.rules_of(f))
+                if flag:
+                    with self.assertRaises(nxc.Wrong):                   # the rule still holds, from the new dump too
+                        nxc.apply(g, game=tzx, colours="Colour", toggles=["Cursor keys"])
+                self.assertEqual(nxc.apply(g, game=tzx), nxc.apply(f, game=self.tap))
+
     def test_a_cascade(self):
         """Keying A, which needs B, which excludes C that was on: B on, C off, both said."""
         f = nxc.set_rules(self.plain, self.tap, [(nxc.RULE_NEEDS, "Centred view", "Smooth scrolling"),

@@ -96,10 +96,19 @@ def nfo(d, base):
             para('File', f['file' + sfx], o)
             para('MD5', f.get('md5' + sfx, ''), o)
             k += 1
+        para('Source', f.get('source', ''), o)
     o.append('')
     o.append('  The patch carries none of the game\'s code. It only works with that exact')
     o.append('  dump, under that name or any other: anything else is refused, with a')
     o.append('  message naming the file it wants.')
+    rejects = nxc.rejects_of(d)
+    if rejects:                                     # REJ1: dumps known not to work, which the loader names with the reason
+        o.append('')
+        o.append('  These dumps are known not to work. The loader refuses them and says why:')
+        for kind, length, crc, md5, why in rejects:
+            o.append('')
+            para('MD5', '%s (.%s, %d bytes)' % (md5.hex(), nxc.KIND_NAMES[kind], length), o)
+            para('Why', why.decode('ascii', 'replace') if isinstance(why, bytes) else why, o)
     if big:                                         # only a patch with a SET3 says more about memory than before
         o.append('')
         base_top = dict(bl)[b'OPT1'][2]

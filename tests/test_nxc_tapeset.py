@@ -192,6 +192,12 @@ class TapeSet(unittest.TestCase):
         self.assertIn("accepts side a.tap, tap, %d bytes + side b.tzx, tzx, %d bytes" % (len(self.a), len(self.b)), r.stdout)
         r = subprocess.run(tool + [str(out), str(self.tmp / "side a.tap"), "-o", str(self.tmp / "cli2.nex")], capture_output=True, text=True)
         self.assertIn("Refused", r.stderr)
+        r = subprocess.run(tool + [str(out), str(self.tmp / "side a.tap"), "--also", str(self.tmp / "side b.tzx"), "--original", "-o", str(self.tmp / "off.z80")],
+                           capture_output=True, text=True)                  # the clash fix off takes the set with --also too
+        self.assertEqual((self.tmp / "off.z80").read_bytes(), nxc.original_with_pokes(nxc.read_file(str(out)), self.game, None), r.stdout + r.stderr)
+        r = subprocess.run(tool + [str(out), str(self.tmp / "side a.tap"), "--original", "-o", str(self.tmp / "off2.z80")], capture_output=True, text=True)
+        self.assertIn("Refused", r.stderr)                                  # one side alone is not the game
+        self.assertFalse((self.tmp / "off2.z80").exists())
 
 
 if __name__ == "__main__":
