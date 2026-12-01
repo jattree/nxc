@@ -1,10 +1,13 @@
-name: Publish the updates site
+name: Publish a release
+# A published GitHub Release is what players get: its zip (patches only, no game files) is attached to the release,
+# and the same folder goes to the updates site (http://updates.fogjaw.com) that `.nxc check` reads. Pushes to main
+# alone change neither. Run it by hand (workflow_dispatch) to republish the latest release's tag.
 on:
-  push:
-    branches: [main]
+  release:
+    types: [published]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -17,11 +20,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.release.tag_name || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build the release folder
-        run: python tools/make_release.py build --no-zip
+      - name: Build the release folder and zip
+        run: python tools/make_release.py build
+      - name: Attach the zip to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" build/nxc-install.zip --clobber
       - name: Lay out the site
         run: python tools/pages_site.py build/nxc-install _site
       - uses: actions/upload-pages-artifact@v3

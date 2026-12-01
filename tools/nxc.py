@@ -371,6 +371,68 @@ def start_snapshot(header, banks, pokes=()):
         out += b'\xff\xff' + bytes((page,)) + data
     return bytes(out)
 
+# The plain .nex: the clash fix off for a tape target whose TAP1 makes banks above 7. The start state's banks and the
+# extra banks as TAP1 makes them, and in a spare bank a start-up stub, firmware/plain_stub.asm, the same for every game,
+# with the start state's .z80 header after it. The stub sets the Next up as the original machine and builds a tail in the
+# start state's memory that pages the ROM and the start's bank in, restores every register and jumps to its PC. As
+# nexclash's z80tonex.py does for a .z80; nothing of a game is in it.
+PLAIN_STUB = bytes.fromhex(
+    'f331fedfed9107003e06cd4ec1e6efed9206afd3e33e05cd4ec1e6fbed9205ed911500013b12afed79ed91c0003a22c2fe03201c2127c216'
+    '0001fdffed5106bf7eed792314cb6228f03a26c206ffed7921005b06587eb720082310f911005b18082a08c21198ff19ebd5216dc1015800'
+    'edb0dde1dde5e111360019dd7501dd74023a23c24fe6100f0f473a22c2fe032803013004dd7037dd71393e08cd4ec1e6305f3a1dc20f0fe6'
+    '01b35f3a22c2fe031693200816a3cb692002cbfbdd733bdd723d3a0cc2feff20023e015f0fe607dd773f3a0ac2dd77413a1dc2e6035f1600'
+    '2157c1197edd771ddde5e101420009eb3a0bc2e67f4f3a0cc2feff20023e010fe680b14f215bc10612c57e23e52100c2856f7e1213e1c110'
+    'f079d604e67f4779e680b01312133a01c212133a00c2122a08c2dd7530dd74313a1bc2b728023efbdd77322a20c2dd7534dd7435dde9013b'
+    '24ed7904ed78c946565e5e0f10111213141615191a171802030d0e0405310000f101fd1fed79f1067fed79f1ed9208f1ed9203f1d3fef1ed'
+    '47ed56c1d1e1d9f108dde1fde1c1d1e1f1ed4ff131000000c300000000000000000000000000000000000000000000000000000000000000'
+    '0000000000')
+PLAIN_STUB_BANK = 10; PLAIN_STUB_ORG = 0xC000; PLAIN_STUB_SP = 0xDFFE; PLAIN_STUB_HEAD = 0x200
+PLAIN_TAIL_LEN = 88; PLAIN_TAIL_GAP = 16   # the tail's length, and its gap below the start's SP when 0x5B00 is taken
+PLAIN_NEX_ORDER = [5, 2, 0, 1, 3, 4, 6, 7] + list(range(8, 112))
+
+def plain_tail_at(header, bank5):
+    """Where the stub builds its tail, from the start's header and bank 5 as the game starts: 0x5B00 if the
+    PLAIN_TAIL_LEN bytes there are all zero, else PLAIN_TAIL_GAP bytes below the start's SP. Wrong if that is below
+    0x5B00 or the tail would pass 0xBFFF, where the start's own bank 0xC000 takes the stub's away."""
+    if not any(bank5[0x1B00:0x1B00 + PLAIN_TAIL_LEN]): return 0x5B00
+    at = (header[8] | header[9] << 8) - PLAIN_TAIL_LEN - PLAIN_TAIL_GAP
+    if 0x5B00 <= at and at + PLAIN_TAIL_LEN <= 0xC000: return at
+    raise Wrong('the start state has no place for the plain .nex\'s start-up tail: neither 0x5B00 nor below its SP')
+
+def plain_room(header, banks, pokes=()):
+    """Whether the start leaves the plain .nex's tail a place (plain_tail_at), with the POKEs in bank 5."""
+    five = bytearray(banks[5])
+    for b, o, v in pokes:
+        if b == 5: five[o] = v
+    try: plain_tail_at(header, five)
+    except Wrong: return False
+    return True
+
+def plain_nex(header, banks, pokes=(), top=NEXT_2MB):
+    """The plain .nex for a tape start: header, the start's machine banks and every other bank of banks (the extra banks,
+    as TAP1 makes them), with the POKEs in place, each in one of them, and the stub's bank: PLAIN_STUB_BANK, or the lowest
+    bank from 8 that banks does not use if that one is taken. top: the highest bank it may list, OPT1 byte 2. Wrong if
+    the tail has no place, or the stub no bank up to top."""
+    for b, o, v in pokes:
+        if b not in banks: raise Wrong('a trainer POKE is in a bank the game does not have')
+    if max(banks) > top: raise Wrong('the options block says less memory than the tape table makes')
+    out = {b: bytearray(banks[b]) for b in banks}
+    for b, o, v in pokes: out[b][o] = v
+    stub_bank = PLAIN_STUB_BANK if PLAIN_STUB_BANK not in out else next((b for b in range(8, 112) if b not in out), 112)
+    if stub_bank > top: raise Wrong('the plain .nex has no spare bank for its start-up stub within the patch\'s memory')
+    plain_tail_at(header, out[5])
+    out[stub_bank] = PLAIN_STUB + bytes(PLAIN_STUB_HEAD - len(PLAIN_STUB)) + bytes(header)
+    border = 1 if header[12] == 255 else header[12]
+    head = bytearray(512); head[0:8] = b'NextV1.2'
+    head[8] = 1 if max(out) > NEXT_1MB else 0; head[9] = len(out); head[11] = border >> 1 & 7
+    head[12:14] = struct.pack('<H', PLAIN_STUB_SP); head[14:16] = struct.pack('<H', PLAIN_STUB_ORG)
+    for b in out: head[18 + b] = 1
+    head[135:138] = bytes((3, 0, 0)); head[139] = stub_bank
+    body = bytearray(head)
+    for b in PLAIN_NEX_ORDER:
+        if b in out: body += bytes(out[b]) + bytes(16384 - len(out[b]))
+    return bytes(body)
+
 def tape_table(header, crc, copies, sites, maps=()):
     """A TAP1 table's plain bytes. copies: (block, source offset, length, bank, offset); sites: (bank, offset, bytes);
     maps: (copy number, steps), each step (op, value), after the sites only if there are any."""
@@ -797,20 +859,27 @@ def import_pok(f, game_path, pok_text, publisher=None, skipped=None, only=None, 
         out.append([t, body])
     return seal(f[:CHECK_AT], out, st)
 
-def original_with_pokes(f, game, chosen, path=None, checked=False):
+def original_with_pokes(f, game, chosen, path=None, checked=False, ram_top=None):
     """The player's game with the chosen trainers applied; what the loader writes with the clash fix off. With no trainer it
     is the game file itself, unchecked, as the format says, if it has a target's length: a file of no target's length is
     refused as a loader refuses it (with REJ1's message for a dump known not to work), never handed back. With checked,
     as for a file named on the command line or found under another name, it must unlock the patch even then. With a
     trainer, the game must unlock the patch, and a .z80 becomes version 2 or 3 with its pages stored whole, under its own
     header (a version 1 file becomes version 2, 48K; pages other than the RAM banks are not kept), and a .sna keeps its
-    layout. A tape, trainer or not, must unlock the patch, and becomes the start state's .z80, as its TAP1 has it."""
+    layout. A tape, trainer or not, must unlock the patch, and becomes the start state's .z80, as its TAP1 has it, or,
+    when the table makes banks above 7 for a 128K start that leaves the stub's tail a place (plain_room), the plain .nex
+    of its start and those banks; a 48K start, or one with no place for the tail, keeps the .z80.
+    ram_top: as apply's, for the plain .nex: one listing a bank above it is refused."""
     ts = targets(f)
     if (not chosen and not checked and not isinstance(game, FileSet) and any(matches(t, game) for t in ts)
             and not any(is_tape(t) and matches(t, game) for t in ts)): return game
     opened = check_key(f, game); kind = opened.target['kind'] & ~KIND_SET
     if kind in TAPE_KINDS:
         snap = game_snapshot(opened, game)
+        if snap.is128 and any(b > 7 for b in snap.banks) and plain_room(snap.header, snap.banks, chosen_pokes(f, chosen)):
+            out = plain_nex(snap.header, snap.banks, chosen_pokes(f, chosen), dict(opened[1])[b'OPT1'][2])
+            if ram_top is not None and max(b for b in range(112) if out[18 + b]) > ram_top: raise Wrong('this patch needs a 2MB Next')
+            return out
         return start_snapshot(snap.header, snap.banks, chosen_pokes(f, chosen))
     if not chosen: return game
     snap = snapshot_of(game, kind)
@@ -1160,6 +1229,9 @@ def make(z80, nex, target, info, nonce=None, level=None, rom=0, proof=None, colo
     bl.insert(0, [b'OPT1', bytes((wanted, flags, highest_bank))])
     f = seal(MAGIC + bytes((1, 0)) + nonce, bl, st)
     if apply(f, game=game) != out: raise Wrong('the patch does not rebuild the build it was made from')
+    if tape is not None and tape_banks:      # the clash fix off's plain .nex: Wrong if it cannot be made, its tail's place too
+        opened = check_key(f, game); snap = game_snapshot(opened, game)
+        if snap.is128: plain_nex(snap.header, snap.banks, (), dict(opened[1])[b'OPT1'][2])
     for stream_index, kind, choice, name, painted, added in big_pending:
         if apply(f, game=game, **{'colours' if kind == KIND_COLOURS else 'language': name}) != painted:
             raise Wrong('the patch does not rebuild the build with %s' % name)
@@ -2697,7 +2769,7 @@ def run(argv):
     ap.add_argument('--language', help='a language set by name; has no effect with --original')
     ap.add_argument('--toggle', action='append', default=[], help='a toggle by name, on; repeatable; no effect with --original')
     ap.add_argument('--trainer', action='append', help='a trainer by number from 1 or by name; repeatable')
-    ap.add_argument('--original', action='store_true', help='no patch: write the game itself, or with trainers a snapshot of it with them in; for a tape, the start state as a .z80')
+    ap.add_argument('--original', action='store_true', help='no patch: write the game itself, or with trainers a snapshot of it with them in; for a tape, the start state as a .z80, or a .nex when its table makes banks above 7')
     ap.add_argument('--also', action='append', default=[], metavar='TAPE', help='a further file of the game, for a patch that wants a set of tapes; repeatable, in order')
     ap.add_argument('--bare', action='store_true', help='a .nex without the menu, with the choices given here fixed in it; by default the .nex carries the menu, which starts with the choices given here')
     ap.add_argument('--ram', choices=('1mb', '2mb'), help='the Next it is for: an option that needs more memory is refused, and a menu .nex leaves it out; by default nothing is checked and a menu .nex keeps every option')
@@ -2724,7 +2796,7 @@ def run(argv):
             found, game = find_game(a.patch, f)
             print('found beside it:', ', '.join(os.path.basename(x) for x in (found if isinstance(found, list) else [found])))
         refuse_same(output, a.patch, *(a.game, *a.also) if a.game else (found if isinstance(found, list) else [found]))
-        if a.original: d = original_with_pokes(f, game, a.trainer, checked=True)    # a named file, as one under another name
+        if a.original: d = original_with_pokes(f, game, a.trainer, checked=True, ram_top=ram_top)    # a named file, as one under another name
         elif a.bare: d = apply(f, game=game, colours=a.colours, chosen=a.trainer, language=a.language, toggles=a.toggle, ram_top=ram_top)
         else: d = apply_menu(f, game, chosen=a.trainer, colours=a.colours, language=a.language, toggles=a.toggle, ram_top=ram_top)
         with open(output, 'wb') as g: g.write(d)

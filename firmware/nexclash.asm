@@ -29,7 +29,9 @@
 ;
 ; Clash fix off: the game is copied unchanged to /tmp/NEXCLASH.Z80. With a
 ; trainer on, the key and check are made as above and the file is written as
-; a .z80 with whole pages and the POKEs in place. %X is left as 2.
+; a .z80 with whole pages and the POKEs in place. %X is left as 2. A tape
+; whose table makes a bank above 7 is written instead as the plain .nex to
+; /tmp/NEXCLASH.NEX (the spec's "Clash fix off"), and %X is 1.
 ;
 ; A dot command cannot run another, so a line in browser.cfg starts the result
 ; according to %X. See firmware/README.md for the line, and what is assumed.
@@ -7614,11 +7616,33 @@ tape_has:
         pop     bc
         ret
 
-; The clash fix off: the POKEs checked, the start state's header, then each page, the POKEs in place.
+; The clash fix off: the POKEs checked; for a 128K start with a bank above 7 and a place for the
+; stub's tail the plain .nex, otherwise the start state's header, then each page, the POKEs in place.
 tape_fix_off:
         ld      a,1
         call    load_pokes
-        ld      hl,z80_out_name
+        ld      hl,HDR                      ; the plain .nex's header, zeros until plain_scan
+        ld      b,0
+        xor     a
+.z:     ld      (hl),a
+        inc     hl
+        ld      (hl),a
+        inc     hl
+        djnz    .z
+        call    map_iopage
+        ld      a,(z80_128)                 ; a 48K start keeps the .z80 (the spec's "Clash fix off")
+        or      a
+        jr      z,.z80
+        call    plain_scan
+        jr      nc,.z80
+        push    af
+        call    p_room
+        pop     bc                          ; B: the highest bank listed
+        jr      nc,.z80                     ; no place: the .z80, as a loader before the plain .nex
+        ld      a,b
+        call    p_ram
+        jr      plain_fix_off
+.z80:   ld      hl,z80_out_name
         call    create_out
         call    tape_head
         ld      hl,smallbuf
@@ -7650,6 +7674,233 @@ tape_fix_off:
         call    close_out
         ld      a,2
         jp      done
+
+; The plain .nex (the spec's "Clash fix off"): its header, then each bank it lists in .nex order,
+; the stub's bank its stub, read from this file, with the start state's header at 0x200.
+plain_fix_off:
+        call    tape_head                   ; the start header in smallbuf, the I/O page mapped
+        ld      hl,p_magic
+        ld      de,HDR
+        ld      bc,8
+        ldir
+        ld      a,(smallbuf+12)             ; the border, 255 read as 1
+        inc     a
+        jr      nz,.b
+        ld      a,2
+.b:     dec     a
+        rrca
+        and     7
+        ld      (HDR+11),a
+        ld      hl,PLAIN_SP
+        ld      (HDR+12),hl
+        ld      hl,PLAIN_PC
+        ld      (HDR+14),hl
+        ld      a,3
+        ld      (HDR+135),a
+        ld      c,0                         ; each bank listed, and the count
+        ld      b,c
+.f:     ld      a,c
+        push    bc
+        call    p_listed
+        pop     bc
+        jr      nc,.nf
+        ld      hl,HDR+18
+        ld      e,c
+        ld      d,0
+        add     hl,de
+        ld      (hl),1
+        inc     b
+.nf:    inc     c
+        ld      a,c
+        cp      112
+        jr      c,.f
+        ld      a,b
+        ld      (HDR+9),a
+        ld      hl,nex_out_name             ; the header is done before the file is made
+        call    create_out
+        ld      hl,HDR
+        ld      bc,512
+        call    write_out
+        ld      c,0                         ; the banks: 5, 2, 0, 1, 3, 4, 6, 7, then 8 up
+.w:     push    bc
+        ld      a,c
+        cp      8
+        jr      nc,.n
+        ld      hl,p_order
+        ld      e,a
+        ld      d,0
+        add     hl,de
+        ld      a,(hl)
+.n:     ld      (cur_bank),a
+        call    p_listed
+        call    c,p_write
+        pop     bc
+        inc     c
+        ld      a,c
+        cp      112
+        jr      c,.w
+        call    close_out
+        ld      a,1
+        jp      done
+
+p_write:
+        ld      a,(cur_bank)
+        ld      hl,HDR+139
+        cp      (hl)
+        jr      z,.stub
+        call    tape_bank
+        call    apply_pokes
+.out:   ld      hl,WORK
+        ld      bc,BANK_SIZE
+        jp      write_out
+.stub:  ld      de,WORK
+        call    fill_zeros
+        rst     $08
+        db      M_GETHANDLE
+        ld      hl,file_pstub_at
+        call    seek_file
+        ld      hl,WORK
+        ld      bc,PSTUB_LEN + 4
+        call    load_part
+        ld      hl,0                        ; its tag out
+        ld      (WORK+PSTUB_LEN),hl
+        ld      (WORK+PSTUB_LEN+2),hl
+        call    tape_head
+        ld      hl,smallbuf
+        ld      de,WORK+PSTUB_HEAD
+        ld      bc,START_SIZE
+        ldir
+        jr      .out
+
+; Carry when the plain .nex lists bank A: the stub's, a machine bank, or one the table writes.
+p_listed:
+        ld      hl,HDR+139
+        cp      (hl)
+        scf
+        ret     z
+        ld      e,a
+        ld      a,(z80_128)
+        or      a
+        ld      a,e
+        jr      z,.k48
+        cp      8
+        ret     c
+        jp      tape_has
+.k48:   or      a
+        scf
+        ret     z
+        cp      2
+        scf
+        ret     z
+        cp      5
+        scf
+        ret     z
+        jp      tape_has
+
+; Carry when the table writes a bank above 7: then the header's entry bank (139) is the stub's,
+; 10 or the lowest from 8 the table does not write, and byte 8 is 1 if the highest bank listed is
+; above 47; that bank, in A, is at most OPT1's (p_ram checks the machine has it).
+plain_scan:
+        ld      bc,0                        ; B: the lowest free from 8; C: the highest written
+        ld      a,111
+.l:     push    af
+        call    tape_has
+        jr      nc,.free
+        inc     c
+        dec     c
+        jr      nz,.next
+        pop     af
+        push    af
+        ld      c,a
+        jr      .next
+.free:  pop     af
+        push    af
+        ld      b,a
+.next:  pop     af
+        dec     a
+        cp      8
+        jr      nc,.l
+        ld      a,c
+        or      a
+        ret     z
+        ld      a,10
+        call    tape_has
+        jr      c,.low
+        ld      b,10
+.low:   ld      a,b
+        or      a
+        jp      z,bad_patch                 ; no bank left for the stub
+        ld      (HDR+139),a
+        cp      c
+        jr      nc,.top
+        ld      a,c
+.top:   cp      48                          ; above a 1MB Next's
+        jr      c,.k1
+        ld      hl,HDR+8
+        ld      (hl),1
+.k1:    ld      hl,ram_bank                 ; OPT1 may not say less
+        cp      (hl)
+        jr      z,.top_ok
+        jp      nc,bad_patch
+.top_ok:
+        scf
+        ret
+
+; Carry when the start leaves the stub's tail a place (the spec's "Clash fix off"): the 88 bytes
+; at 0x5B00 all zero as the game starts, POKEs in, or a tail 104 bytes below the start's SP that
+; starts at or above 0x5B00 and ends by 0xBFFF. As nxc.py's plain_room.
+p_room:
+        ld      a,5
+        ld      (cur_bank),a
+        call    tape_bank
+        call    apply_pokes
+        ld      hl,WORK+$1B00
+        ld      b,PLAIN_TAIL_LEN
+.z:     ld      a,(hl)
+        or      a
+        jr      nz,.sp
+        inc     hl
+        djnz    .z
+        scf
+        ret
+.sp:    call    tape_head                   ; the start's SP at smallbuf+8
+        ld      hl,(smallbuf+8)
+        ld      de,$5B00 + PLAIN_TAIL_LEN + PLAIN_TAIL_GAP
+        or      a
+        sbc     hl,de
+        ccf
+        ret     nc                          ; the tail would start below 0x5B00
+        ld      hl,(smallbuf+8)
+        ld      de,$C000 + PLAIN_TAIL_GAP + 1
+        or      a
+        sbc     hl,de                       ; carry: it ends by 0xBFFF
+        ret
+
+; The machine has bank A, the highest the plain .nex lists, or Needs more RAM.
+p_ram:  inc     a
+        add     a,a
+        push    af
+        ld      hl,0                        ; ZX memory, total, as check_ram asks
+        exx
+        ld      de,IDE_BANK
+        ld      c,7
+        rst     $08
+        db      M_P3DOS
+        di
+        pop     bc
+        jr      nc,.fits                    ; it would not say
+        ld      a,b
+        cp      e
+        jr      c,.fits
+        jr      z,.fits
+        ld      hl,msg_p_ram
+        jp      fail_hl
+.fits:  ret
+
+p_magic:        db      "NextV1.2"
+p_order:        db      5, 2, 0, 1, 3, 4, 6, 7
+file_pstub_at:  dd      FILE_PSTUB_AT
+msg_p_ram:      db      "Needs more RA", 'M' | $80
 
 ; 0xFFFF and page A, a page's head, in smallbuf.
 page_head:
@@ -10012,6 +10263,19 @@ FILE_STUB1_AT   equ FILE_MNX_AT + mnx_size
 FILE_STUB2_AT   equ FILE_STUB1_AT + STUB1_LEN + 4
 FILE_STUB3_AT   equ FILE_STUB2_AT + STUB2_LEN + 4
 
+; The plain .nex's stub (firmware/plain_stub.asm), for the clash fix off of a tape target whose
+; table makes a bank above 7.
+pstub_file:     incbin "plain_stub.bin"
+PSTUB_LEN       equ $ - pstub_file
+        db      "NXQ1"
+FILE_PSTUB_AT   equ FILE_STUB3_AT + STUB3_LEN + 4
+PSTUB_HEAD      equ $0200                   ; where the start header goes in its bank
+PLAIN_SP        equ $DFFE
+PLAIN_TAIL_LEN  equ 88                      ; the stub's tail, and its gap below the start's SP (nxc.py's)
+PLAIN_TAIL_GAP  equ 16
+PLAIN_PC        equ $C000
+        assert  PSTUB_LEN <= PSTUB_HEAD, "the plain .nex's stub runs into its header"
+
 ; ============================================= the known-dumps part (REJ1), read only to refuse
 ; Read by rej_go over whatever part is in, from before the menu to a tape's last part, so it calls
 ; only what is always there. REJ1 is read, every rule of it checked (damage is refused as any is),
@@ -10426,11 +10690,21 @@ rej_name        equ rej_size_v + 4          ; REJ_NAME
 rej_bits        equ rej_name + REJ_NAME     ; 16: 128 bits, one per (length's byte 0 xor byte 1) & 127
 rej_vars_end    equ rej_bits + 16
         assert  rej_vars_end <= trainer_table + TRAINERS_SHOWN * TRAINER_SIZE, "the known-dumps part's variables overrun the trainers' table"
-FILE_REJ_AT     equ FILE_STUB3_AT + STUB3_LEN + 4
+FILE_REJ_AT     equ FILE_PSTUB_AT + PSTUB_LEN + 4
 
-; The highest the code reaches, whichever part is in.
-        if      z80_part_at + tape1_size > ov_start_at + ov_size
-code_end        equ z80_part_at + tape1_size
+; The highest the code reaches, whichever part is in: the overlay's end, or the longest tape part's.
+        if      tape1_size > tape2_size
+TAPE_MOST_A     equ tape1_size
+        else
+TAPE_MOST_A     equ tape2_size
+        endif
+        if      TAPE_MOST_A > tape3_size
+TAPE_MOST       equ TAPE_MOST_A
+        else
+TAPE_MOST       equ tape3_size
+        endif
+        if      z80_part_at + TAPE_MOST > ov_start_at + ov_size
+code_end        equ z80_part_at + TAPE_MOST
         else
 code_end        equ ov_start_at + ov_size
         endif
