@@ -29,14 +29,14 @@ net_fetch       equ SLOT_A + 9              ; upd_url, upd_file, upd_size, upd_h
 
 ; HASH's (slot B)
 h_init          equ SLOT_B + 0
-h_update        equ SLOT_B + 3              ; HL data, BC length (64 or less: one compression at most)
+h_update        equ SLOT_B + 3              ; DE data, BC length (64 or less: one compression at most)
 h_final         equ SLOT_B + 6              ; DE 32 bytes
 h_save          equ SLOT_B + 9              ; DE H_STATE_SIZE bytes
-h_load          equ SLOT_B + 12             ; HL
+h_load          equ SLOT_B + 12             ; DE a state from h_save
 H_STATE_SIZE    equ 106
 
 ; VER1's (slot B)
-v_start         equ SLOT_B + 0              ; HL the 289 bytes. A 0
+v_start         equ SLOT_B + 0              ; DE the 289 bytes. A 0
 v_step          equ SLOT_B + 3              ; A: 0 more to do, 1 genuine, 2 not genuine
 V_MORE          equ 0
 V_GENUINE       equ 1

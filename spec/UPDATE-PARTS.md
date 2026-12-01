@@ -94,7 +94,8 @@ Both in bank 2 (`launch_upd.asm`), callable from the launcher and from any part:
   0x6000, calls HL, maps back the page that was there. BC, DE, IX, IY and the alternate set go in as they are; AF,
   BC, DE, HL come back as the callee leaves them. Pointers passed must be outside 0x6000-0x7FFF (in bank 2 or bank 0).
 - `lib_call`: A = a slot B part (3, 4, 5), HL = an entry in it (0x4000 + 3k). The same for 0x4000: maps it, calls,
-  puts back what was there (page 10, or the slot B part that called).
+  puts back what was there (page 10, or the slot B part that called). As HL names the entry, a slot B entry takes
+  its pointer in DE.
 
 Every part starts with its jump table, `jp` per entry, at 0x6000 or 0x4000, in the order given below. Its labels are
 its own; only the table is called from outside it.
@@ -143,7 +144,7 @@ One byte, in A from every entry and in `upd_result` at the task's end. The launc
 | 13 | `E_FULL` | `The card is nearly full: N K more needed`, N from `upd_num` |
 | 14 | `E_STOPPED` | `Stopped: press U to go on` (BREAK, in the foreground only) |
 | 15 | `E_CARD` | `The card could not be written` |
-| 16 | `E_NO_LOADER` | `nxc is not set up on this card: use INSTALL.NEX` (no c:/dot/NEXCLASH) |
+| 16 | `E_NO_LOADER` | `nxc is not set up on this card: use INSTALL.NEX` (no c:/dot/NXCLOAD) |
 | 17 | `E_CUT` | `NXC cut or mixed: recopy it` (a part not in the file as it should be) |
 | 18 | `E_NO_RAM` | `Not enough free RAM` |
 | 19 | `E_CANCEL` | (none: the launcher stopped the task) |
@@ -191,10 +192,10 @@ One byte, in A from every entry and in `upd_result` at the task's end. The launc
 | Entry | At | In | Out |
 |---|---|---|---|
 | `h_init` | 0x4000 | | a new hash |
-| `h_update` | 0x4003 | HL = data, BC = length | HL past the data |
+| `h_update` | 0x4003 | DE = data, BC = length | |
 | `h_final` | 0x4006 | DE = 32 bytes for the digest | |
 | `h_save` | 0x4009 | DE = `H_STATE_SIZE` bytes | the state copied out |
-| `h_load` | 0x400C | HL = a state from `h_save` | the hash goes on from it |
+| `h_load` | 0x400C | DE = a state from `h_save` | the hash goes on from it |
 
 Registers: as `blake2s.asm` says (all but IX, IY and the alternate set may change). A call of 64 bytes or fewer
 compresses at most once: about 4 ms, 5 ms with the waits.
@@ -207,7 +208,7 @@ against the key file). How the work splits between the two pages is crypto's; th
 
 | Entry | At | In | Out |
 |---|---|---|---|
-| `v_start` | 0x4000 (VER1) | HL = the 289 bytes of an announcement | A = 0 started; its bytes copied, HL's not needed again |
+| `v_start` | 0x4000 (VER1) | DE = the 289 bytes of an announcement | A = 0 started; its bytes copied, DE's not needed again |
 | `v_step` | 0x4003 (VER1) | | A = 0 more to do, 1 genuine, 2 not genuine |
 
 Each `v_step` does at most 20 ms of work (a frame), so the list answers keys while it runs: about 400 steps, 8 s.
