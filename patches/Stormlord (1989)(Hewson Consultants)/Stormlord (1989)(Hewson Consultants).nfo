@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Stormlord
   Publisher   Hewson Consultants, 1989
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -23,25 +23,33 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Changes     1.0: every figure the play area draws is a Next hardware sprite
-              in its own colour, so figures no longer take the scenery's
-              colours; the tape's loading picture shows while the Next
-              patches; four cheats, off by default
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+
+  Changes     1.1: no black box round any figure; figures stay in step with
+              the scenery while it scrolls (no flicker); Enhanced colours, off
+              by default: every figure painted. 1.0: every figure the play
+              area draws is a Next hardware sprite in its own colour, so
+              figures no longer take the scenery's colours; the tape's loading
+              picture shows while the Next patches; four cheats, off by
+              default
 
   Note        Keys: at the title 1 keyboard (then press the keys you want for
               each move), 2 Interface II, 3 Kempston; fire starts. Everything
-              that moves in the play area is a Next hardware sprite in the
-              colour the game itself gives it: Stormlord, the creatures of
-              each level, the fire balls, the bees, the drops, the hearts, the
-              keys, swords and the other things carried, and the shots. They
-              no longer take the colours of the scenery they pass. The
-              scenery, the panel and the text are as the game draws them.
-              Stormlord keeps his solid black box, as in the original. One
-              figure is still the game's own drawing: Stormlord curled up
-              while a springboard throws him through the empty sky; it looks
-              as the original does. On the title, typing BRINGONTHEGIRLS and
-              then 1 to 4 starts on that level (the game's own code; it also
-              gives infinite lives).
+              that moves in the play area is a Next hardware sprite, so it no
+              longer takes the colours of the scenery it passes: Stormlord,
+              each level's creatures, the fire balls, bees, drops, hearts, the
+              things carried and the shots. No figure carries a black box:
+              each is its own shape, black only for its outline and inner
+              detail. Enhanced colours (off by default) shows every figure in
+              the owner's approved painting; off, each has the colour the game
+              gives it. The scenery, panel and text are as the game draws
+              them, and so is Stormlord curled up while a springboard throws
+              him. Needs a 1MB Next. Known issues: up to 1.2 percent slower
+              than the original over a level, 2.4 percent in its busiest
+              stretches. On the title, typing BRINGONTHEGIRLS and then 1 to 4
+              starts on that level (the game's own code; it also gives
+              infinite lives).
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -61,30 +69,32 @@
               the game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      NexClash differential verification on two recordings:
-              stormlord.rzx (61,902 frames, all four levels) and a machine-
-              played recording from the tape's start to GAME OVER (9,660
-              frames), every object plot against the original, 159,473 plots,
-              about 30 million sprite pixels; unit cases at four CPU speeds; 6
-              negative controls caught on each recording. Pace against the
-              original in JNext, levels 1 to 4, two seeds: -0.61% to +0.50%.
-              Run from its menu in OverSpec: the loading picture while
-              patching, the title, play on all four levels, all four cheats
-              on. Played by the owner in OverSpec, 2026-12-01: good. Not yet
-              played on a Next.
+  Tested      NexClash differential verification on two recordings, in both
+              looks: stormlord.rzx (61,902 frames, all four levels) and a
+              machine-played recording from the tape's start to GAME OVER
+              (9,660 frames), every object plot against the original, 159,473
+              plots; with Enhanced colours 24,727,617 sprite pixels match the
+              painting; negative controls caught, 9 of 9 and 11 of 11. Flicker
+              check in JNext on levels 1 and 4: no frame out of step in either
+              look. Pace against the original in JNext, levels 1 to 4, two
+              seeds, both looks: -0.84% to +1.20%. Run from its menu in
+              OverSpec: the loading picture while patching, the title, play on
+              all four levels with Enhanced colours. Played by the owner in
+              OverSpec, 2026-12-01, both looks: good. Not yet played on a
+              Next.
 
   Replay      stormlord.rzx (61,906 frames, all four levels) and
-              stormlord_gameover.rzx (9,660 frames, tape start to GAME OVER):
-              every object plot checked
+              stormlord_gameover.rzx (9,660 frames, tape start to GAME OVER),
+              both looks: every object plot checked
 
   Emulator    OverSpec, from the patch menu: the loading picture while the
-              Next patches, the title, play on all four levels, the four
-              cheats on; JNext for the pace
+              Next patches, the title, play on all four levels in both looks;
+              JNext for the pace and the flicker check
 
   Coverage    all four levels, the fairies, every level's creatures, fire,
               bees, drops, the springboard, the doors and keys, eight deaths
               and GAME OVER, the return to the title; the options at the title
-              by hand
+              by hand; both looks
 
   Hardware    Not yet run on a Spectrum Next; checked by the owner in OverSpec
 
