@@ -156,7 +156,8 @@ def games_index(release_nxc, patch_list):
     import nxc
     rows = []
     for folder, name in patch_list:
-        f = open(os.path.join(release_nxc, folder, name), 'rb').read()
+        with open(os.path.join(release_nxc, folder, name), 'rb') as handle:
+            f = handle.read()
         try:
             info, found = nxc.text_fields(f, b'INF1'), nxc.targets(f)
         except Exception:                           # (not a patch nxc.py reads: listed by its folder's name alone)

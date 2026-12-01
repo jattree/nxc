@@ -143,5 +143,77 @@ class SetupCard(unittest.TestCase):
         self.assertTrue((self.root / "nextzxos" / "NXCHAND.BAS").is_file())
 
 
+class MainMenu(unittest.TestCase):
+    """The NextZXOS main menu's NXC Games item, in menu 0 of enMenus.cfg: setup_card.py's rules, which INSTALL.NEX
+    follows byte for byte (test_install_nex.py compares the two on many more files)."""
+
+    def setUp(self):
+        sys.path.insert(0, str(HERE))
+        from test_install_nex import STOCK_MENU, EXAMPLE, CUSTOM, ITEM
+        self.stock, self.example, self.custom, self.item = STOCK_MENU, EXAMPLE, CUSTOM, ITEM
+
+    def with_item(self, menu: bytes, ending: bytes = b"\n") -> bytes:
+        return menu.replace(b"B_rowser:i10" + ending, b"B_rowser:i10" + ending + self.item + ending)
+
+    def round_trip(self, cfg, new):
+        self.assertEqual(setup_card.without_menu_item(new, cfg, self.example), cfg)
+
+    def test_no_file_or_an_empty_one(self):
+        for cfg in (None, b""):
+            new, how = setup_card.with_menu_item(cfg, self.example)
+            self.assertEqual((new, how), (self.with_item(self.stock), "added"))
+            self.round_trip(cfg, new)
+        self.assertEqual(setup_card.with_menu_item(None, None), (None, "no menu"))
+
+    def test_the_stock_menu(self):
+        new, how = setup_card.with_menu_item(self.example, self.example)
+        self.assertEqual((new, how), (self.with_item(self.example), "added"))
+        self.assertEqual(setup_card.with_menu_item(new, self.example), (new, "already in"))
+        self.round_trip(self.example, new)
+
+    def test_a_customised_menu_keeps_its_items(self):
+        new, how = setup_card.with_menu_item(self.custom, self.example)
+        self.assertEqual((new, how), (self.with_item(self.custom, b"\r\n"), "added"))
+        self.round_trip(self.custom, new)
+
+    def test_a_file_without_menu_0(self):
+        cfg = b"; mine\r\n=1\r\nMine\r\nA_:i0\r\n"
+        new, how = setup_card.with_menu_item(cfg, self.example)
+        self.assertEqual((new, how), (b"; mine\r\n" + self.with_item(self.stock) + b"=1\r\nMine\r\nA_:i0\r\n", "added"))
+        self.round_trip(cfg, new)
+
+    def test_a_full_menu_is_left_alone(self):
+        cfg = b"=0\nT\n" + b"".join(b"I%d:i0\n" % i for i in range(10))
+        self.assertEqual(setup_card.with_menu_item(cfg, self.example), (cfg, "full"))
+        nine = b"=0\nT\n" + b"".join(b"I%d:i0\n" % i for i in range(9))
+        self.assertEqual(setup_card.with_menu_item(nine, self.example), (b"=0\nT\n" + self.item + b"\n" +
+                                                                          nine[5:], "added"))
+
+    def test_an_older_item_is_replaced(self):
+        cfg = b"=0\nT\nB_rowser:i10\nNXC:b .NXC : old\nN2:b.nxc\n"
+        new, how = setup_card.with_menu_item(cfg, self.example)
+        self.assertEqual((new, how), (b"=0\nT\nB_rowser:i10\n" + self.item + b"\n", "replaced"))
+
+    def test_on_a_card(self):
+        """--remove takes it out again: enMenus.cfg as it was, or none again, and no backup left."""
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "NEXTZXOS").mkdir()
+            (root / "NEXTZXOS" / "BROWSER.CFG").write_bytes(CFG)
+            (root / "NEXTZXOS" / "enMenus-example.cfg").write_bytes(self.example)
+            (root / "MACHINES" / "NEXT").mkdir(parents=True)
+            (root / "MACHINES" / "NEXT" / "ENNEXTZX.ROM").write_bytes(b"\0" * 16)
+            for cfg in (None, self.custom):
+                if cfg is not None:
+                    (root / "NEXTZXOS" / "enMenus.cfg").write_bytes(cfg)
+                setup_card.setup(str(root), say=lambda s: None)
+                menus = (root / "NEXTZXOS" / "enMenus.cfg").read_bytes()
+                self.assertEqual(menus.count(self.item), 1)
+                setup_card.remove(str(root), say=lambda s: None)
+                after = root / "NEXTZXOS" / "enMenus.cfg"
+                self.assertEqual(after.read_bytes() if after.exists() else None, cfg)
+                self.assertFalse((root / "NEXTZXOS" / "enMenus.cfg.bak-pre-nxc").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -39,6 +39,7 @@ PATCHES_A = {
     "Changed (1986)(Z)/Changed.nxc": b"version one",
     "Changed (1986)(Z)/Changed.nfo": b"nfo one",
     "Renamed (1987)(W)/Old Name.nxc": b"a patch whose file is renamed",
+    "_games/GAMES.TXT": b"the launcher's index of release A",
 }
 PATCHES_B = {
     "Simpsons (1991)(Ocean)/The Simpsons.nxc": b"every level in one",
@@ -50,7 +51,10 @@ PATCHES_B = {
     "Renamed (1987)(W)/New Name.nxc": b"a patch whose file is renamed",
     "New Game (1988)(V)/New Game.nxc": b"a new game",
     "New Game (1988)(V)/New Game.nfo": b"its nfo",
+    "_games/GAMES.TXT": b"the launcher's index of release B, longer",
 }
+# what UPDATE from A to B marks for the launcher, in the release's order: the games' folders it made or changed
+NEWS_B = (b"U Changed (1986)(Z)\r\nN New Game (1988)(V)\r\nU Renamed (1987)(W)\r\nU Simpsons (1991)(Ocean)\r\n")
 # the player's own files, which no job may touch
 MINE = {
     "nxc/Simpsons (1991)(Ocean)/simpsons.tap": b"the player's own tape",
@@ -172,7 +176,8 @@ class Jobs(unittest.TestCase):
         self.assertTrue((nxc / "Old Game (1984)(X)").is_dir())     # the player's snapshot is still in it
         self.check_mine(root)
         self.assertEqual(self.record(root), self.b_record(rid, root))
-        self.assertEqual(summary, {"new": 1, "updated": 3, "removed": 1, "left alone": len(MINE)})
+        self.assertEqual(summary, {"new": 1, "updated": 3, "removed": 1, "left alone": len(MINE)})   # (_games: none)
+        self.assertEqual((nxc / "NEWS.TXT").read_bytes(), NEWS_B)
         text = flat(machine)
         for said in ("New games: 1", "Updated games: 3", "Removed games: 1", "Left alone, not nxc's: %d" % len(MINE)):
             self.assertIn(said, text)
@@ -260,7 +265,7 @@ class Jobs(unittest.TestCase):
                 self.check_mine(root)
                 if delete:
                     self.assertEqual(card_tree(root), self.stock_tree())
-                    self.assertIn("Patch files deleted: 11", flat(machine))
+                    self.assertIn("Patch files deleted: 12", flat(machine))
                 else:
                     for path, data in PATCHES_A.items():
                         self.assertEqual((root / "nxc" / path).read_bytes(), data)
@@ -371,7 +376,7 @@ class Jobs(unittest.TestCase):
         machine = self.remove_both(root, True)
         self.assertEqual(card_tree(root), self.stock_tree())       # a stock card, and the player's files
         self.check_mine(root)
-        self.assertIn("Patch files deleted: 11", flat(machine))
+        self.assertIn("Patch files deleted: 12", flat(machine))
         self.assertIn("Left alone, not nxc's: %d" % len(MINE), flat(machine))
         self.assertEqual(machine.result("NXC line"), "taken out")
         self.assertEqual(machine.result("dot/NEXCLASH"), "deleted")
@@ -490,7 +495,7 @@ class Jobs(unittest.TestCase):
         self.assertEqual(wrote(machine), [])
         opened = [c for c in machine.calls if c[0] == "0x9a" and c[1].endswith((".nxc", ".nfo"))]
         self.assertEqual(opened, [])                # the record says they are there and the same
-        self.assertIn("Patch folders: 0 copied, 0 updated, 5 up to date.", flat(machine))
+        self.assertIn("Patch folders: 0 copied, 0 updated, 6 up to date.", flat(machine))
 
     def test_the_menu_says_what_the_card_has(self):
         root = self.stock("a")

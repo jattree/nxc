@@ -35,6 +35,11 @@ CFG = (b"; not a real line, kept as it is\r\n"
        b"TXT,CFG:.browse |\r\n" + SNAP0 + b"\r\n" + SNAP1 + b"\r\n"
        b"NEX:.nexload |\r\n")
 OLD_NEXCLASH = b"an older loader"
+# NextZXOS's c:/nextzxos/enMenus-example.cfg (the same on v2.09 and v26.11): its main menu, menu 0, and one more
+STOCK_MENU = (b"=0\nNextZXOS\nB_rowser:i10\nCommand L_ine:i2\nN_extBASIC:i0\nC_alculator:i1\nG_uide:gNextZXOS\n"
+              b"M_ore...:m1\n")
+EXAMPLE = STOCK_MENU + b"=6\nTools\nSet C_lock:bLOAD\"\x7fsetrtc.bas\"\nU_pdater:bLOAD\"\x7fupdater.bas\"\nB_ack...:m1\n"
+ITEM = setup_card.MENU_ITEM
 
 # browser.cfg files with something for each of setup_card.py's rules: where the line goes, which lines are NXC lines,
 # line endings, case and spaces in the names before ':'.
@@ -65,6 +70,56 @@ VARIANTS = {
 }
 
 
+# enMenus.cfg files (None: none on the card) with something for each of setup_card.py's rules for the main menu's
+# item: where it goes, what is NXC's, a full menu, no menu 0, line endings, spaces.
+CUSTOM = (b"=0\r\nMy Next\r\nG_ames:bLOAD \"c:/games/menu.bas\"\r\nB_rowser:i10\r\nN_extBASIC:i0\r\n"
+          b"=6\r\nTools\r\nU_pdater:bLOAD\"\x7fupdater.bas\"\r\n")
+MENU_VARIANTS = {
+    "no file": None,
+    "empty": b"",
+    "stock": EXAMPLE,
+    "stock, CR LF": EXAMPLE.replace(b"\n", b"\r\n"),
+    "stock, CR": EXAMPLE.replace(b"\n", b"\r"),
+    "customised": CUSTOM,
+    "no menu 0": b"=1\nMine\nA_:i0\n",
+    "no menu 0, CR LF, no last ending": b"=5\r\nMine\r\nA_:i0",
+    "full": b"=0\nT\n" + b"".join(b"I%d:i0\n" % i for i in range(10)),
+    "full, blank lines": b"=0\nT\n\n" + b"".join(b"I%d:i0\n \n" % i for i in range(10)),
+    "nine": b"=0\nT\n" + b"".join(b"I%d:i0\n" % i for i in range(9)),
+    "no Browser": b"=0\nT\nA_:i0\n=1\nX\nB:i1\n",
+    "the Browser last, no ending": b"=0\nT\nA_:i0\nB_rowser:i10",
+    "a title alone, no ending": b"=0\nT",
+    "a title alone": b"=0\nT\n",
+    "no title": b"=0\n=1\nX\nA:i0\n",
+    "the item already": STOCK_MENU.replace(b"i10\n", b"i10\n" + ITEM + b"\n"),
+    "the item, CR LF in an LF file": STOCK_MENU.replace(b"i10\n", b"i10\n" + ITEM + b"\r\n"),
+    "the item, last, no ending": STOCK_MENU + ITEM,
+    "an older item": b"=0\nT\nB_rowser:i10\nNXC:b .NXC : old\n=1\nX\nNXC:b.nxc\n",
+    "two items": b"=0\nT\nN1:b.nxc\nB_rowser:i10\nN2:B.NXC:x\n",
+    "not the item": b"=0\nT\nN1:b.nxcgames\nN2:b.nxc2:\nB_rowser:i10x\nB_rowser: I 1 0\n",
+    "spaces, =00": b"  =00 \nT\nB_rowser : i 10\n",
+    "blank lines": b"=0\nT\n\n \t\nB_rowser:i10\n\n",
+    "two menu 0s": b"=0\nA\nB_rowser:i10\n=0\nB\nC:i0\n",
+    "mixed endings": b"; c\r=0\nT\r\nB_rowser:i10\n",
+    "= alone": b"=\nT\nB_rowser:i10\n",
+    "a comment before the menus": b"; mine\r\n=1\r\nMine\r\nA_:i0\r\n",
+    "no menus, no last ending": b"just text",
+    "no example, no file": None,
+    "no example, no menu 0": b"=1\nMine\nA_:i0\n",
+}
+
+
+def random_menus(rng: random.Random) -> bytes | None:
+    parts = [b"=0", b"=1", b" =00", b"=", b"T", b"", b" ", b"B_rowser:i10", b"Br:I 10", b"A:i0", b"N:b.nxc", b"N:b .NXC:x",
+             b"N:b.nxcx", ITEM, b"G:gNextZXOS", b"; c", b"X:i10:y"]
+    ends = [b"\r\n", b"\n", b"\r", b"\n", b"\n"]
+    if rng.random() < 0.1:
+        return None
+    lines = [rng.choice(parts) + rng.choice(ends) for _ in range(rng.randint(0, 14))]
+    out = b"".join(lines)
+    return out[:-rng.randint(0, 2)] if out and rng.random() < 0.3 else out
+
+
 def random_cfg(rng: random.Random) -> bytes:
     parts = [b"Z80,SNA:a", b"z80, sna :b", b"NXC:c", b" nxc:d", b"SNA,Z80:e", b"NEX:.nexload |", b"; comment",
              b"TXT,CFG:.browse |", b"Z80:f", b"SNA:g", b"NXCX:h", b"", b":", b"N XC:i", setup_card.NXC_LINE, b"Z80,NXC:j"]
@@ -88,11 +143,17 @@ def write_lists(rel: Path, date: str = "2026-11-29", known: bytes = b"") -> str:
     return rid
 
 
-def make_card(root: Path, cfg: bytes = CFG, release: bool = True) -> None:
-    """The card test_sdcard.py uses, and the release folder on it: INSTALL.NEX, which carries the loader, its
-    hand-off and the nxc folder's README, an nxc folder for patches, and the lists."""
+def make_card(root: Path, cfg: bytes = CFG, release: bool = True, menus: bytes | None = None,
+              example: bytes | None = EXAMPLE) -> None:
+    """The card test_sdcard.py uses, with NextZXOS's enMenus-example.cfg and an enMenus.cfg if one is given, and the
+    release folder on it: INSTALL.NEX, which carries the loader, its hand-off and the nxc folder's README, an nxc
+    folder for patches, and the lists."""
     (root / "NEXTZXOS").mkdir(parents=True)
     (root / "NEXTZXOS" / "BROWSER.CFG").write_bytes(cfg)
+    if example is not None:
+        (root / "NEXTZXOS" / "enMenus-example.cfg").write_bytes(example)
+    if menus is not None:
+        (root / "NEXTZXOS" / "enMenus.cfg").write_bytes(menus)
     (root / "MACHINES" / "NEXT").mkdir(parents=True)
     (root / "MACHINES" / "NEXT" / "ENNEXTZX.ROM").write_bytes(b"\0" * 16)
     (root / "DOT").mkdir()
@@ -190,9 +251,10 @@ class AgainstSetupCard(unittest.TestCase):
     def tearDown(self):
         self.dir.cleanup()
 
-    def card(self, name: str, cfg: bytes = CFG, release: bool = True) -> Path:
+    def card(self, name: str, cfg: bytes = CFG, release: bool = True, menus: bytes | None = None,
+             example: bytes | None = EXAMPLE) -> Path:
         root = self.base / name
-        make_card(root, cfg, release)
+        make_card(root, cfg, release, menus, example)
         return root
 
     def install(self, root: Path, keys=("enter",), attrs=None, job="1", nex=None, **kw) -> ih.InstallMachine:
@@ -213,6 +275,30 @@ class AgainstSetupCard(unittest.TestCase):
             return None
         except setup_card.Refused as e:
             return str(e)
+
+    def compare_menus(self, menus: bytes | None, example: bytes | None = EXAMPLE) -> ih.InstallMachine:
+        """INSTALL.NEX and setup_card.py, each on its own copy of a card with this enMenus.cfg, then REMOVE (keeping
+        the patches) and setup_card.py --remove: the same card each time, byte for byte. Returns INSTALL's run."""
+        n = len(os.listdir(self.base))
+        a = self.card("a%d" % n, menus=menus, example=example)
+        b = self.card("b%d" % n, release=False, menus=menus, example=example)
+        machine = self.install(a)
+        self.assertIsNone(self.setup_card(b, a / REL))
+        self.assertEqual(ih.Card(a).tree(skip=REL), ih.Card(b).tree())
+        new, how = setup_card.with_menu_item(menus, example)
+        self.assertEqual(machine.result("Main menu"), {"added": "added", "replaced": "replaced",
+                                                       "already in": "already in"}.get(how, "not added"))
+        self.remove(a, machine)
+        setup_card.remove(str(b), str(a / REL), say=lambda s: None)
+        self.assertEqual(ih.Card(a).tree(skip=REL), ih.Card(b).tree())
+        return machine
+
+    def remove(self, root: Path, machine=None) -> ih.InstallMachine:
+        card = ih.Card(root)
+        out = ih.InstallMachine(self.nex, self.symbols, card, keys=["3", "n", "enter"]).run()
+        self.assertEqual(out.clean(), [])
+        self.assertIn("Press any key to restart", out.text())
+        return out
 
     def compare(self, cfg: bytes) -> ih.InstallMachine:
         """INSTALL.NEX and setup_card.py, each on its own copy of a card with this browser.cfg."""
@@ -248,21 +334,28 @@ class AgainstSetupCard(unittest.TestCase):
 
     def test_every_glyph_is_one_colour(self):
         """Text a TV can scale without smearing it: on the menu and at a job's end, at the Next's own resolution, no
-        pixel of a heading is a shade between black and its colour, and the small text, the credits too, is in the
-        font, in ivory or lime. The pictures are written for a look as PNGs if NXC_SCREENS names a folder."""
+        pixel of a heading is a shade between black and its colour, and the small text, the footer and the info page
+        too, is in the font, in ivory or lime. The pictures are written for a look as PNGs if NXC_SCREENS names a
+        folder."""
         sym = self.symbols
         solid = {sym[c] for c in ("C_BLACK", "C_LIME", "C_IVORY", "C_RED", "C_DIM", "C_DARK")}
         solid |= {sym["R_LIME"], sym["R_LIME"] + 3, sym["R_IVORY"], sym["R_IVORY"] + 3}      # a heading: its ends only
         solid |= {sym["R_LOGO"], sym["R_LOGO"] + 1, sym["R_LOGO"] + 2}                       # the logo: its three
         root = self.card("a")
-        for name, keys in (("menu", ["4"]), ("install-done", ["1", "enter"])):
+        for name, keys in (("menu", ["4"]), ("info", ["i"]), ("install-done", ["1", "enter"])):
             with self.subTest(name):
-                machine = ih.InstallMachine(self.nex, self.symbols, ih.Card(root), keys=keys).run()
+                machine = ih.InstallMachine(self.nex, self.symbols, ih.Card(root), keys=keys)
+                try:
+                    machine.run()
+                except ih.Hung:
+                    self.assertEqual(name, "info")          # (it waits for a key to go back)
                 rows = machine.layer2()
                 used = set().union(*map(set, rows))
                 self.assertEqual(used - solid, set())
-                credit = {i for row in rows[sym["CREDITS_Y"]:sym["CREDITS_Y"] + 2 * sym["LINE_H"]] for i in row}
-                self.assertEqual(credit, {sym["C_BLACK"], sym["C_IVORY"]})
+                foot = {i for row in rows[sym["FOOT_Y"]:sym["FOOT_Y"] + 8] for i in row}
+                want = {"menu": {"C_BLACK", "C_IVORY", "C_LIME"}, "info": {"C_BLACK", "C_IVORY"},
+                        "install-done": {"C_BLACK"}}[name]          # (no credit footer)
+                self.assertEqual(foot, {sym[c] for c in want})
                 if os.environ.get("NXC_SCREENS"):
                     save_png(Path(os.environ["NXC_SCREENS"]) / ("install-nex-%s.png" % name), rows)
 
@@ -274,6 +367,100 @@ class AgainstSetupCard(unittest.TestCase):
                     self.assertEqual(machine.result("NXC line"), "already in")
                 elif name.startswith("the line,"):
                     self.assertEqual(machine.result("NXC line"), "replaced")
+
+    def test_every_rule_for_the_main_menu(self):
+        for name, menus in MENU_VARIANTS.items():
+            with self.subTest(name):
+                example = None if name.startswith("no example") else EXAMPLE
+                self.compare_menus(menus, example)
+
+    def test_random_main_menus(self):
+        rng = random.Random(20261130)
+        for i in range(150):
+            menus = random_menus(rng)
+            with self.subTest(i=i, menus=menus):
+                self.compare_menus(menus)
+
+    def test_remove_puts_the_main_menu_back(self):
+        """INSTALL, then REMOVE: enMenus.cfg byte for byte as it was, or gone again if there was none, its backup
+        gone; UPDATE twice: nothing changed the second time; a customised menu 0 keeps its items."""
+        for name in ("no file", "stock", "stock, CR LF", "customised", "no menu 0", "nine", "no Browser",
+                     "a comment before the menus", "empty"):
+            with self.subTest(name):
+                menus = MENU_VARIANTS[name]
+                root = self.card(name.replace(" ", "-").replace(",", ""), menus=menus)
+                self.install(root)
+                after = ih.Card(root).find("nextzxos/enMenus.cfg").read_bytes()
+                self.assertEqual(after.count(ITEM), 1)
+                if b"=0" in (menus or b""):                     # its own menu 0, the item in it
+                    self.assertEqual(after.replace(ITEM + b"\r\n", b"").replace(ITEM + b"\n", b""), menus)
+                else:                                           # the stock one, with it, added
+                    self.assertEqual(after.replace(STOCK_MENU.replace(b"i10\n", b"i10\n" + ITEM + b"\n"), b""),
+                                     menus or b"")
+                if menus is not None:
+                    self.assertEqual(ih.Card(root).find("nextzxos/enMenus.cfg.bak-pre-nxc").read_bytes(), menus)
+                self.remove(root)
+                card = ih.Card(root)
+                if menus is None:
+                    self.assertIsNone(card.find("nextzxos/enMenus.cfg"))
+                else:
+                    self.assertEqual(card.find("nextzxos/enMenus.cfg").read_bytes(), menus)
+                self.assertIsNone(card.find("nextzxos/enMenus.cfg.bak-pre-nxc"))
+
+    def test_the_item_goes_after_the_browser(self):
+        root = self.card("a", menus=CUSTOM)
+        machine = self.install(root)
+        self.assertEqual(machine.result("Main menu"), "added")
+        lines = ih.Card(root).find("nextzxos/enMenus.cfg").read_bytes().split(b"\r\n")
+        self.assertEqual(lines[:6], [b"=0", b"My Next", b"G_ames:bLOAD \"c:/games/menu.bas\"", b"B_rowser:i10", ITEM,
+                                     b"N_extBASIC:i0"])
+        root = self.card("b")
+        self.install(root)
+        self.assertEqual(ih.Card(root).find("nextzxos/enMenus.cfg").read_bytes(),
+                         STOCK_MENU.replace(b"i10\n", b"i10\n" + ITEM + b"\n"))
+
+    def test_a_full_main_menu_is_left_alone(self):
+        menus = MENU_VARIANTS["full"]
+        root = self.card("a", menus=menus)
+        machine = self.install(root)
+        self.assertEqual(machine.result("Main menu"), "not added")
+        self.assertIn("The NextZXOS main menu has 10 items, the most it takes, so NXC Games is not in it.", flat(machine))
+        self.assertEqual(ih.Card(root).find("nextzxos/enMenus.cfg").read_bytes(), menus)
+        self.assertIsNone(ih.Card(root).find("nextzxos/enMenus.cfg.bak-pre-nxc"))
+
+    def test_the_info_page(self):
+        """I at the menu: who made what, in the owner's words (a line too long for the screen carried on to the next),
+        each line drawn; any key goes back to the menu."""
+        sym = self.symbols
+        root = self.card("a")
+        machine = ih.InstallMachine(self.nex, sym, ih.Card(root), keys=["i"])
+        with self.assertRaises(ih.Hung):            # waiting for a key to go back
+            machine.run()
+        memory, at, y, lines = machine.m.memory, sym["info_lines"], sym["INFO_Y"], []
+        rows = machine.layer2()
+        while memory[at] != 0xFF:
+            y += memory[at]
+            colour, x = memory[at + 1], memory[at + 2] | memory[at + 3] << 8
+            text = bytes(memory[at + 4:at + 80]).split(b"\0")[0].decode()
+            lines.append((x, text))
+            drawn = {i for row in rows[y:y + 8] for i in row[x:x + 8 * len(text)]}
+            self.assertEqual(drawn, {sym["C_BLACK"], colour}, text)
+            self.assertLessEqual(x + 8 * len(text), 320 - 16, text)
+            at += 4 + len(text) + 1
+        said = " ".join(text for _, text in lines)
+        self.assertEqual(said, ".nxc loader, installer, launcher: Jon Attree each patch: its author, shown on its own "
+                               "menu NexClash toolkit Dean Woodyatt (Bleugh.biz), with Jon Attree bleughb/nexclash, "
+                               "GPL-3.0-or-later Font: Press Start 2P Copyright 2012 The Press Start 2P Project Authors "
+                               "(cody@zone38.net), SIL Open Font License 1.1 Fogjaw Games")
+        self.assertEqual([x for x, _ in lines], [16, 32, 48, 32, 48, 16, 32, 48, 32, 16, 32, 32, 32, 16])
+        back = ih.InstallMachine(self.nex, sym, ih.Card(root), keys=["i", "space", "4"]).run()
+        self.assertEqual(back.clean(), [])
+        self.assertEqual(wrote(back), [])
+
+    def test_the_main_menus_item_is_setup_cards(self):
+        nex = NEX.read_bytes()
+        self.assertEqual(nex.count(ITEM), 1)
+        self.assertEqual(self.symbols["MENU_ITEM_LEN"], len(ITEM))
 
     def test_random_browser_cfgs(self):
         rng = random.Random(20261129)
@@ -401,7 +588,7 @@ class AgainstSetupCard(unittest.TestCase):
         (root / "NEXTZXOS" / "browser.cfg.nxc-old").write_bytes(b"old")
         self.install(root, attrs={"NEXTZXOS/browser.cfg.nxc-old": ih.RO})
         self.assertEqual(sorted(p.name.lower() for p in (root / "NEXTZXOS").iterdir()),
-                         ["browser.cfg", "browser.cfg.bak-pre-nxc", "nxchand.bas"])
+                         ["browser.cfg", "browser.cfg.bak-pre-nxc", "enmenus-example.cfg", "enmenus.cfg", "nxchand.bas"])
 
     def test_browser_cfg_is_never_half_written(self):
         def fail_writing_new(function, name):

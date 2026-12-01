@@ -1121,6 +1121,9 @@ scan_top:
         ld      hl,k_record_name
         call    same_text
         jp      z,.entry
+        ld      hl,k_news_name              ; (NEWS.TXT too: nxc's own, as the record is)
+        call    same_text
+        jp      z,.entry
         ld      hl,$ffff                    ; in c:/nxc itself
         ld      (scan_folder),hl
         ld      hl,DIR1

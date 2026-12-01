@@ -122,7 +122,7 @@ fill_rect:
         dec     de
         jr      .col
 
-; The whole screen black, the header, the rule and the credits: the frame each screen has.
+; The whole screen black, the header and the rule: the frame each screen has.
 cls:
         ld      hl,0
         ld      (rx),hl
@@ -157,23 +157,6 @@ cls:
         ld      a,C_LIME
         ld      (rc),a
         call    fill_rect
-        ld      a,FOOT_RULE_Y               ; and a dim one over the credits
-        ld      (ry),a
-        ld      a,1
-        ld      (rh),a
-        ld      a,C_DIM
-        ld      (rc),a
-        call    fill_rect
-        ld      hl,t_credit1                ; the credits, in the font, centred
-        ld      de,160 - (t_credit2 - t_credit1 - 1) * 4
-        ld      a,CREDITS_Y
-        ld      c,C_IVORY
-        call    draw_text_at
-        ld      hl,t_credit2
-        ld      de,160 - (t_credit_end - t_credit2 - 1) * 4
-        ld      a,CREDITS_Y + LINE_H
-        ld      c,C_IVORY
-        call    draw_text_at
         ld      hl,s_subtitle               ; under the title
         ld      de,TITLE_X + 2
         ld      a,SUBTITLE_Y
@@ -1342,7 +1325,7 @@ ask_yn:                                     ; carry for Y, none for N or ENTER
         scf
         ret
 
-; A: the menu's choice, 1 to 4 (the keys 1 to 4, or I, U, R, Q).
+; A: the menu's choice, 1 to 4 (the keys 1 to 4, or U, R, Q), or 5 for I, the info page.
 menu_key:
 .up:
         call    any_key
@@ -1363,10 +1346,10 @@ menu_key:
         ld      a,c
         ret
 .letters:
-        ld      a,$df                       ; I: Y U I O P, bit 2; U: bit 3
+        ld      a,$df                       ; I (the info page): Y U I O P, bit 2; U: bit 3
         in      a,($fe)
         bit     2,a
-        ld      c,1
+        ld      c,5
         jr      z,.got
         bit     3,a
         ld      c,2

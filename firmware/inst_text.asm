@@ -73,12 +73,13 @@ t_opt_install:  db      "set the card up",0
 t_opt_update:   db      "bring it up to date",0
 t_opt_remove:   db      "take nxc off it",0
 t_opt_quit:     db      "restart the Next",0
-t_press:        db      "Press 1, 2, 3 or 4",0
+t_press:        db      "Press 1, 2, 3 or 4    "
+t_press_i:      db      "I info",0                  ; (its I drawn again in lime)
+t_key_i:        db      "I",0
+t_back:         db      "Press any key to go back",0
+t_back_end:
 s_subtitle:     db      "card setup",0
 t_logo_games:   db      "GAMES",0
-t_credit1:      db      "Built with NexClash",0
-t_credit2:      db      "by Dean Woodyatt (Bleugh.biz)",0
-t_credit_end:
 
 l_card:         db      "NextZXOS card",0
 l_files:        db      "Files to install",0
@@ -90,6 +91,8 @@ l_hand:         db      "nextzxos/NXCHAND.BAS",0
 l_readme:       db      "nxc/README.txt",0
 l_backup:       db      "browser.cfg backup",0
 l_line:         db      "NXC line",0
+l_menu:         db      "Main menu",0
+l_menu_bak:     db      "enMenus.cfg backup",0
 l_record:       db      "Record",0
 l_installed:    db      "nxc on the card",0
 l_scan:         db      "Patch files",0
@@ -115,6 +118,7 @@ r_keep:         db      "The patch files will be kept.",0
 r_not_there:    db      "not there",0
 r_taken_out:    db      "taken out",0
 r_deleted:      db      "deleted",0
+r_not_added:    db      "not added",0
 
 m_not_os:       db      "This needs NextZXOS. Start the Next in NextZXOS mode, then open INSTALL.NEX from the Browser.",0
 m_no_cfg:       db      "c:/nextzxos/browser.cfg is missing, so this is not a standard NextZXOS card. Use a card"
@@ -142,6 +146,12 @@ m_full_patches: db      "The card has not room for the patches. Make some, then 
 m_not_installed: db     "nxc is not on this card yet. Choose INSTALL first.",0
 m_no_list:      db      "RELEASE.TXT is missing or damaged beside INSTALL.NEX. Copy the whole release folder to"
                 db      " the card, then open INSTALL.NEX inside it.",0
+m_menu_full:    db      "The NextZXOS main menu has 10 items, the most it takes, so NXC Games is not in it. Open the"
+                db      " games from the Browser as before.",0
+m_menu_none:    db      "enMenus.cfg has no main menu, and the card has no enMenus-example.cfg to start one from, so"
+                db      " NXC Games is not in it. Open the games from the Browser as before.",0
+m_menu_big:     db      "enMenus.cfg is too big for this to edit, so NXC Games is not in the main menu. Open the games"
+                db      " from the Browser as before.",0
 m_memory:       db      "The Next has not enough free memory for this. Restart it, then open INSTALL.NEX again.",0
 
 errors:         db      5,"no such file or folder.",0
@@ -160,6 +170,11 @@ k_sna:          db      "SNA"
 
 
 c_cfg:          db      "c:/nextzxos/browser.cfg",0
+c_menus:        db      "c:/nextzxos/enMenus.cfg",0
+c_menus_ex:     db      "c:/nextzxos/enMenus-example.cfg",0
+c_menus_bak:    db      "c:/nextzxos/enMenus.cfg.bak-pre-nxc",0
+c_menus_new:    db      "c:/nextzxos/enMenus.cfg.nxc-new",0
+c_menus_old:    db      "c:/nextzxos/enMenus.cfg.nxc-old",0
 c_rom:          db      "c:/machines/next/enNextZX.rom",0
 c_bak:          db      "c:/nextzxos/browser.cfg.bak-pre-nxc",0
 c_new:          db      "c:/nextzxos/browser.cfg.nxc-new",0
@@ -179,6 +194,7 @@ s_nxc:          db      "nxc",0
 s_nxc_slash:    db      "nxc/",0
 
 c_record:       db      "c:/nxc/INSTALLED.TXT",0
+c_news:         db      "c:/nxc/NEWS.TXT",0
 c_drive:        db      "c:/",0
 s_list:         db      "RELEASE.TXT",0
 s_known:        db      "KNOWN.TXT",0
@@ -191,3 +207,4 @@ k_readme:       db      "nxc/README.txt",0
 k_nxc_slash:    db      "nxc/",0
 k_dot_nxc:      db      ".nxc",0
 k_record_name:  db      "INSTALLED.TXT",0
+k_news_name:    db      "NEWS.TXT",0
