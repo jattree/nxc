@@ -51,6 +51,10 @@ class Hung(AssertionError):
     pass
 
 
+class PowerCut(Exception):
+    """A test's power cut at an esxDOS call: the card keeps what was on it before that call."""
+
+
 class FakeESP:
     """The Next's Wi-Fi chip (AT firmware, one connection) as `.nxc check` uses it, on the UART: AT, ATE0/ATE1,
     AT+CIPMUX=0, AT+CIPSTART, AT+CIPSEND and the request, the answer as +IPD,N: pieces then CLOSED, AT+CIPCLOSE.
@@ -176,6 +180,9 @@ class Launcher:
         self.taken: list[int] = []
         self.esp = esp
         self.read_only = {n.lower() for n in read_only}     # names the card will not let be written (a full card)
+        self.fail = None                                 # fail(launcher, function, name): an error code, "cut", or None
+        self.date = None                                 # M_GETDATE's (year, month, day); None: no clock
+        self.free_blocks = 1 << 22                       # F_GETFREE: 2GB free
         self.uart_prescaler: list[int] = []
         self.bank_calls: list[tuple[int, int]] = []
         self.peak = 0
@@ -478,15 +485,21 @@ class Launcher:
         m = self.m
         card = self.card
         name = None
-        if function in (0x9A, 0xA3, 0xA9):
+        if function in (0x9A, 0xA3, 0xA9, 0xAA, 0xAB, 0xAC, 0xAD, 0xB0):
             at = self.address("a name")
             self.buffer(at, 1, "a name")
             name = self.string(at)
             if m.a != ord("*"):
                 self.problems.append(f"call {function:#x} on drive {m.a:#x}")
-            if len(name) > NAME_MAX:
+            if len(name) > NAME_MAX or function == 0xB0 and len(self.string(m.de)) > NAME_MAX:
                 return 7
         self.calls.append((f"{function:#x}", name or ""))
+        if self.fail:                                    # a test's failure or power cut at this call
+            code = self.fail(self, function, name)
+            if code == "cut":
+                raise PowerCut(function, name)
+            if code:
+                return code
         first = self.nextregs.get(0x12, 9) * 2                  # NextZXOS may use a little of what is at 0x6000 for
         if self.nextregs.get(0x69, 0) & 0x80 and first <= self.mmu[3] < first + 10:
             self.problems.append(f"call {function:#x} with Layer 2's page {self.mmu[3]} shown at 0x6000")  # a while
@@ -513,6 +526,72 @@ class Launcher:
             if path is None or not path.is_dir():
                 return 5
             card.cur = path
+            return None
+        if function == 0x8E:                             # M_GETDATE: the RTC, if the test gives one
+            if self.date is None:
+                return 1
+            y, mo, d = self.date
+            m.bc = (y - 1980) << 9 | mo << 5 | d
+            m.de = 12 << 11
+            return None
+        if function == 0xB1:                             # F_GETFREE: 512-byte blocks free
+            m.bc, m.de = self.free_blocks >> 16, self.free_blocks & 0xFFFF
+            return None
+        if function == 0xAC:                             # F_STAT, as install_harness has it
+            path = card.find(name)
+            if path is None:
+                return 5
+            if path.is_dir():
+                return 7
+            at = m.de
+            self.buffer(at, 11, "F_STAT's buffer")
+            m.set_memory_block(at, b"*\x81" + bytes((FILE_ATTR,)) + bytes(4) + path.stat().st_size.to_bytes(4, "little"))
+            return None
+        if function == 0xAA:                             # F_MKDIR: refused if the name is there
+            if card.find(name) is not None:
+                return 18
+            folder, leaf = card.parent_and_name(name)
+            if folder is None:
+                return 5
+            (folder / leaf).mkdir()
+            return None
+        if function == 0xAB:                             # F_RMDIR: only an empty folder
+            path = card.find(name)
+            if path is None:
+                return 5
+            if not path.is_dir():
+                return 7
+            if any(path.iterdir()):
+                return 9
+            if card.cur == path or path in card.cur.parents:
+                return 8
+            path.rmdir()
+            return None
+        if function == 0xAD:                             # F_UNLINK
+            path = card.find(name)
+            if path is None:
+                return 5
+            if path.is_dir():
+                return 7
+            if any(e[0] == "file" and e[1] == path for e in self.handles.values()):
+                self.problems.append(f"F_UNLINK of {name}, which is open")
+            path.unlink()
+            return None
+        if function == 0xB0:                             # F_RENAME: refused if the new name is there
+            to = self.string(m.de)
+            self.calls[-1] = (self.calls[-1][0], name + " -> " + to)
+            path = card.find(name)
+            if path is None:
+                return 5
+            if card.find(to) is not None:
+                return 18
+            folder, leaf = card.parent_and_name(to)
+            if folder is None:
+                return 5
+            path.rename(folder / leaf)
+            for e in self.handles.values():              # an open file renamed: its handle reads on
+                if e[0] == "file" and e[1] == path:
+                    e[1] = folder / leaf
             return None
         if function == 0x9A:
             mode = m.b

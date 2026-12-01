@@ -49,6 +49,7 @@ launch_main:
         jp      c,launch_fail
         ld      (pic_page),a
         call    ui_init
+        call    upd_at_open                 ; a cut update finished first
         ld      a,(job)                     ; the list: the Fogjaw ident first, while it reads
         or      a
         call    z,ident_start
@@ -531,6 +532,11 @@ net_run:
 part2_at:       dd      PART2_AT
 C_NO_RAM        equ     14
 
+        include "launch_upd.asm"
+
+TASK_STACK:     ds      TASK_STACK_SIZE     ; the update's task's stack
+TASK_STACK_TOP  equ     $
+
 code2_end:
         ASSERT  code2_end <= B2_DATA, "bank 2's code runs into its data"
         ds      B2_DATA - $, 0
@@ -551,6 +557,8 @@ b2_end:
         include "launch_card.asm"
         include "launch_text.asm"
         include "launcher_art.asm"
+        include "launch_upd_ui.asm"
+        include "launch_upd0.asm"
 
 code0_end:
         ASSERT  code0_end <= PART_TAG_AT, "bank 0 is full"
