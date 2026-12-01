@@ -137,9 +137,11 @@ class TestBuild(Base):
         self.assertEqual((ROOT / "sdcard" / "dot" / "NXC").read_bytes(), self.binary)
 
     def test_its_layout(self) -> None:
-        """The stub's 8K, then part 1, the launcher, 32K for 0x8000-0xFFFF ending in its tag; nothing else yet."""
-        self.assertEqual(len(self.binary), 8192 + 32768)
-        self.assertEqual(self.binary[-4:], b"NXL1")
+        """The stub's 8K; part 1, the launcher, 32K for 0x8000-0xFFFF ending in its tag; part 2, the network, 8K for
+        0x6000 ending in its own."""
+        self.assertEqual(len(self.binary), 8192 + 32768 + 8192)
+        self.assertEqual(self.binary[8192 + 32768 - 4:8192 + 32768], b"NXL1")
+        self.assertEqual(self.binary[-4:], b"NXN1")
         self.assertLessEqual(self.symbols["stub_end"], 0x3F00)
 
 
@@ -361,7 +363,7 @@ class TestEnd(Base):
             with self.subTest(pages=pages):
                 m = self.run_it(root, [], pages=pages)
                 self.assertEqual(m.error, "Not enough free RAM")
-                self.assertEqual(m.free_pages.__len__(), pages)
+                self.assertEqual(len(m.free_pages), pages)
 
     def test_a_1mb_next_with_pages_taken(self) -> None:
         """IDE_BANK gives pages 24 to 95; with some of them someone else's, Layer 2 goes where ten in a row are free."""
@@ -372,7 +374,7 @@ class TestEnd(Base):
 
     def test_not_yet_and_usage(self) -> None:
         root, _ = self.one()
-        for arg, said in (("check", "Not yet: a later release\n"), ("update", "Not yet: a later release\n"),
+        for arg, said in (("update", "Not yet: a later release\n"),
                           ("UPDATE", "Not yet: a later release\n"), ("nonsense", None), ("info more", None)):
             with self.subTest(arg):
                 m = self.run_it(root, [], argument=arg)

@@ -51,6 +51,88 @@ class Hung(AssertionError):
     pass
 
 
+class FakeESP:
+    """The Next's Wi-Fi chip (AT firmware, one connection) as `.nxc check` uses it, on the UART: AT, ATE0/ATE1,
+    AT+CIPMUX=0, AT+CIPSTART, AT+CIPSEND and the request, the answer as +IPD,N: pieces then CLOSED, AT+CIPCLOSE.
+    files: {path: body} served 200 with a Content-Length; any other path a 404 page; answers: {path: raw bytes} sent
+    as they are. connect False: CIPSTART fails. Bytes are there to read at once."""
+
+    def __init__(self, files=None, answers=None, echo=True, connect=True) -> None:
+        self.files = dict(files or {})
+        self.answers = dict(answers or {})
+        self.echo = echo
+        self.echo_at_start = echo
+        self.connect = connect
+        self.rx = bytearray()
+        self.line = bytearray()
+        self.send_left = 0
+        self.request = bytearray()
+        self.requests: list[bytes] = []
+        self.commands: list[bytes] = []
+        self.connected = False
+
+    def write(self, b: int) -> None:
+        if self.send_left:
+            self.request.append(b)
+            self.send_left -= 1
+            if not self.send_left:
+                self.sent()
+            return
+        if self.echo:
+            self.rx.append(b)
+        self.line.append(b)
+        if self.line.endswith(b"\r\n"):
+            self.command(bytes(self.line[:-2]))
+            self.line.clear()
+
+    def command(self, c: bytes) -> None:
+        self.commands.append(c)
+        ok, error = b"\r\nOK\r\n", b"\r\nERROR\r\n"
+        if c in (b"AT", b"AT+CIPMUX=0"):
+            self.rx += ok
+        elif c == b"ATE0":
+            self.echo = False
+            self.rx += ok
+        elif c == b"ATE1":
+            self.echo = True
+            self.rx += ok
+        elif c.startswith(b"AT+CIPSTART="):
+            if self.connect:
+                self.connected = True
+                self.rx += b"CONNECT\r\n" + ok
+            else:
+                self.rx += b"DNS Fail\r\n" + error
+        elif c.startswith(b"AT+CIPSEND="):
+            if self.connected:
+                self.send_left = int(c[11:])
+                self.request.clear()
+                self.rx += ok + b"> "
+            else:
+                self.rx += b"link is not valid" + error
+        elif c == b"AT+CIPCLOSE":
+            self.rx += (b"CLOSED" + ok) if self.connected else error
+            self.connected = False
+        else:
+            self.rx += error
+
+    def sent(self) -> None:
+        import nxc_check
+        self.requests.append(bytes(self.request))
+        self.rx += b"\r\nRecv %d bytes\r\n\r\nSEND OK\r\n" % len(self.request)
+        path = self.request.split(b" ")[1].decode() if self.request.count(b" ") > 1 else ""
+        if path in self.answers:
+            raw = self.answers[path]
+        elif path in self.files:
+            body = self.files[path]
+            raw = b"HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: %d\r\nServer: GitHub.com\r\n\r\n" % len(body) + body
+        else:
+            page = b"<!DOCTYPE html>\n<html><head><title>Page not found</title></head></html>\n"
+            raw = b"HTTP/1.1 404 Not Found\r\nContent-Length: %d\r\n\r\n" % len(page) + page
+        if raw is not None:
+            self.rx += nxc_check.esp_frames(raw)
+            self.connected = False
+
+
 def assemble() -> tuple[bytes, dict[str, int]]:
     """NXC and its symbols, as the one sjasmplus command builds it."""
     with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as d:
@@ -75,7 +157,7 @@ class Launcher:
     frames held) or ("wait", frames); before each a picture of Layer 2 is kept in `shots`."""
 
     def __init__(self, binary: bytes, symbols: dict[str, int], card: Card, steps=(), cwd: str = "/",
-                 pages: int = 72, total: int | None = 96, reserved=(), gap: int = 30) -> None:
+                 pages: int = 72, total: int | None = 96, reserved=(), gap: int = 30, esp: FakeESP | None = None) -> None:
         self.binary = binary
         self.symbols = symbols
         self.card = card
@@ -86,6 +168,8 @@ class Launcher:
         top = (total or 96) - 1
         self.free_pages = [p for p in range(top, 23, -1) if p not in reserved][:pages]
         self.taken: list[int] = []
+        self.esp = esp
+        self.uart_prescaler: list[int] = []
         self.bank_calls: list[tuple[int, int]] = []
         self.peak = 0
         self.problems: list[str] = []
@@ -174,6 +258,13 @@ class Launcher:
         if port == 0x243B:
             self.selected = value
             return
+        if port == 0x133B:                               # the UART: a byte to the Wi-Fi chip
+            if self.esp is not None:
+                self.esp.write(value)
+            return
+        if port in (0x143B, 0x153B):                     # its prescaler, its control
+            self.uart_prescaler.append(value) if port == 0x143B else None
+            return
         if port != 0x253B:
             if port & 0xFF not in (0xFE,):
                 self.problems.append(f"port {port:#06x} written")
@@ -246,6 +337,12 @@ class Launcher:
                         if not (port >> 8) & (row ^ 0xFF):
                             value &= ~(1 << bit)
             return value | 0xE0
+        if port == 0x133B:                               # the UART's status: bit 0 a byte waits
+            return 1 if self.esp is not None and self.esp.rx else 0
+        if port == 0x143B:
+            if self.esp is None or not self.esp.rx:
+                return 0
+            return self.esp.rx.pop(0)
         if port & 0xFF == 0x1F:
             if self.key_now and self.key_now[0] == "key" and self.key_now[1] in JOY:
                 return JOY[self.key_now[1]]
@@ -570,7 +667,8 @@ class Launcher:
                 m.pc = m.memory[m.sp] | m.memory[m.sp + 1] << 8
                 m.sp += 2
                 continue
-            if m.halted or not (0x2000 <= m.pc < 0x4000 or 0x8000 <= m.pc):
+            part2 = 0x6000 <= m.pc < 0x8000 and self.mmu[3] in self.taken    # the network part, in its page
+            if m.halted or not (0x2000 <= m.pc < 0x4000 or 0x8000 <= m.pc or part2):
                 raise Hung(f"stopped at {m.pc:#06x}")
         self.error = None
         if m.f & 1:

@@ -25,6 +25,7 @@ ACT_PLAY        equ 6
 ACT_INFO        equ 7
 ACT_BACK        equ 8
 ACT_LETTER      equ 9                       ; the letter in C
+ACT_CHECK       equ 10
 
 STACK_TOP       equ $c000
 
@@ -50,8 +51,12 @@ launch_main:
         call    read_date
         ld      a,(job)
         cp      JOB_INFO
-        jr      nz,.games
+        jr      nz,.check
         call    info_page
+        jp      launch_back
+.check: cp      JOB_CHECK
+        jr      nz,.games
+        call    check_page
         jp      launch_back
 .games: call    load_games
         jp      c,launch_fail
@@ -134,6 +139,8 @@ browse:
         call    scan_keys                   ; a key down already (the ENTER that chose the menu's item) waits to
         ld      (held),a                    ; be let go
 .key:   call    key_get
+        cp      ACT_CHECK
+        jr      z,.update
         dec     a
         jr      z,.down
         dec     a
@@ -180,6 +187,9 @@ browse:
 .info:  call    pic_close
         call    info_page
         jr      browse
+.update:
+        call    check_page
+        jp      browse
 
 ; ---- keys
 
@@ -233,7 +243,8 @@ is_move:
 .yes:   cp      a
         ret
 
-; The key A as an action, or 0. Letters jump, but for I without CAPS SHIFT, which is info.
+; The key A as an action, or 0. Letters jump, but for I without CAPS SHIFT, which is info, and U,
+; the check for updates.
 key_action:
         ld      c,a
         cp      '6'
@@ -273,10 +284,17 @@ key_action:
         ret     z
         ld      a,c
         cp      'I'
-        jr      nz,.letter
+        jr      nz,.u
         ld      a,(caps)
         or      a
         ld      a,ACT_INFO
+        ret     z
+        ld      a,c
+.u:     cp      'U'                         ; and U, the check for updates
+        jr      nz,.letter
+        ld      a,(caps)
+        or      a
+        ld      a,ACT_CHECK
         ret     z
         ld      a,c
 .letter:
@@ -349,6 +367,50 @@ idle:
         include "launch_fs.asm"
         include "launch_games.asm"
         include "launch_key.asm"
+
+; ---- the network part (net.asm, part 2)
+
+; The check for updates, its part read into a page of its own the first time and run at 0x6000: chk_result how
+; it went (C_CUT if the part is not in this file as it should be, C_NO_RAM with no page for it).
+net_run:
+        ld      a,(net_page)
+        or      a
+        jr      nz,.run
+        call    page_take
+        ld      c,C_NO_RAM
+        jr      c,.said
+        ld      (net_page),a
+        call    map3
+        ld      a,(own_handle)              ; part 2, from this file
+        ld      hl,part2_at
+        call    seek_to
+        jr      c,.cut
+        ld      a,(own_handle)
+        ld      hl,$6000
+        ld      bc,$2000
+        call    read_to
+        jr      c,.cut
+        ld      a,b
+        cp      $20
+        jr      nz,.cut
+        ld      hl,NET_TAG_AT
+        ld      de,s_net_tag
+        call    same4
+        jr      nz,.cut
+.run:   ld      a,(net_page)
+        call    map3
+        call    net_entry
+        ld      a,$ff                       ; (0x6000 mapped again when next wanted)
+        ld      (mmu3),a
+        ret
+.cut:   xor     a                           ; read again next time (the page is kept, to be given back)
+        ld      (net_page),a
+        ld      c,C_CUT
+.said:  ld      a,c
+        ld      (chk_result),a
+        ret
+part2_at:       dd      PART2_AT
+C_NO_RAM        equ     14
 
 code2_end:
         ASSERT  code2_end <= B2_DATA, "bank 2's code runs into its data"

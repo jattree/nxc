@@ -8,7 +8,8 @@
 ;   .nxc            the launcher; %G is 1 when a game was chosen, with c:/tmp/nxcgame.bas written for the item to
 ;                   MERGE (d$ the game's folder, p$ its patch's name in quotes), and 0 for BREAK or SPACE
 ;   .nxc info       the credits page, in the same look; any key returns, %G 0
-;   .nxc check      and .nxc update: for a later round (the network); each says so, %G untouched
+;   .nxc check      whether the card's nxc is the current release (updates.fogjaw.com), read-only; %G 0
+;   .nxc update     for a later round: says so, %G untouched
 ;
 ; The list comes from c:/nxc/_games/GAMES.TXT (tools/make_release.py), the NEW and UPDATED marks from
 ; c:/nxc/NEWS.TXT, the date in the footer from c:/dot/NEXCLASH. A game is ready when its files are in its folder, by
@@ -24,9 +25,10 @@
 ; puts back every NextREG it changed (speed, layers, Layer 2's bank, mode, clip and palette, the MMU, interrupts),
 ; IM 1 and I, banks 2 and 0 from the copies, the current drive and folder, and frees its pages.
 ;
-; Parts. Each part is a 32K image for 0x8000-0xFFFF that ends in its tag, at 8K multiples in this file, listed in
-; `parts`. A part to come (the downloader and the signature verifier, 12K to 32K together) goes after the
-; launcher's, at PART2_AT, and is run by the same stub in the same way, so that nothing here moves.
+; Parts. Part 1, the launcher, is a 32K image for 0x8000-0xFFFF at PART1_AT, read in by the stub. Part 2, the
+; network (net.asm: the Wi-Fi chip over the UART, HTTP, `.nxc check`), is 8K at PART2_AT, which the launcher reads
+; into a page of its own and runs at 0x6000. Each ends in its tag. Parts to come (the downloader, the signature
+; verifier) go after it, from PART3_AT, in 8K pages run the same way, so that nothing here moves.
 ;
 ; The loader's own rules (spec/NXC-FORMAT.md, "The keys and streams", "The keyed check") come from .NEXCLASH
 ; (firmware/nexclash.asm), whose key-during-the-menu code (pre_*) the picture copies; its ZX0 decoder is derived
@@ -71,6 +73,7 @@ JOB_LAUNCH      equ 0
 JOB_INFO        equ 1
 JOB_NOT_YET     equ 2
 JOB_USAGE       equ 3
+JOB_CHECK       equ 4
 RESULT_BACK     equ 0
 RESULT_PLAY     equ 1
 
@@ -88,7 +91,8 @@ ITEM_SIZE       equ 8                       ; target, its file, length (4), name
 PART_SIZE       equ $8000                   ; a part: 0x8000-0xFFFF, four pages
 PART_TAG_AT     equ $fffc
 PART1_AT        equ $2000                   ; the launcher, after the stub
-PART2_AT        equ PART1_AT + PART_SIZE    ; where the next part will go
+PART2_AT        equ PART1_AT + PART_SIZE    ; the network part (`.nxc check`), 8K, run at 0x6000
+PART3_AT        equ PART2_AT + $2000        ; where the next part will go
 
 ; =============================================================================================== the stub
 
@@ -275,7 +279,7 @@ parse_args:
         ret
 
 words:  db      "info", 0, JOB_INFO
-        db      "check", 0, JOB_NOT_YET
+        db      "check", 0, JOB_CHECK
         db      "update", 0, JOB_NOT_YET
         db      0
 
@@ -711,4 +715,10 @@ stub_stack      equ     $4000
 
         disp    $8000
         include "launch.asm"
+        ent
+
+; =============================================================================================== part 2, the network
+
+        disp    $6000
+        include "net.asm"
         ent
