@@ -200,7 +200,9 @@ STATE.TXT, ASCII, CRLF lines:
     opens 0                                 opens since the last check, with no clock
     ready 2026-12-04 abcd123 3 1 0 2 1234567    or "ready -": release, games, launcher, loader, clips, bytes
 
-`ready` holds what the banner says, so an open with no check due shows the banner without the network.
+`ready` holds what the banner says, so an open with no check due shows the banner without the network; but not when
+the record already has that release or a later one (an INSTALL.NEX since: its UPDATE does not touch STATE.TXT), read
+from the record's first line alone.
 
 **The check**, in the background (between key reads, as the launcher's other background work, never before the list):
 

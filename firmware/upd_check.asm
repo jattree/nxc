@@ -64,6 +64,16 @@ chk_main:
 .capped:
         call    state_write
 .banner:
+        ld      a,(st_ready_on)             ; a banner for a release the card has (INSTALL.NEX since): none
+        or      a
+        jp      z,ready_result
+        call    rec_id_only
+        jp      nz,ready_result
+        ld      hl,st_rid
+        call    is_current_hl
+        jp      nz,ready_result
+        xor     a
+        ld      (st_ready_on),a
         jp      ready_result
 .check: ld      hl,s_record                 ; no record: no more (and nothing more read)
         call    file_is
@@ -764,6 +774,52 @@ state_write:
 
 ; ---- the record
 
+; rec_id: the record's release from its first line alone (40 bytes read). Z if it is a record's first line.
+rec_id_only:
+        ld      hl,s_record
+        call    open_r
+        jr      c,.no
+        ld      (ck_fh),a
+        ld      hl,SBUF
+        push    hl
+        pop     ix
+        ld      bc,40
+        rst     $08
+        db      F_READ
+        push    bc
+        ld      a,(ck_fh)
+        rst     $08
+        db      F_CLOSE
+        xor     a
+        ld      (ck_fh),a
+        pop     bc
+        ld      hl,SBUF                     ; its first line ends at 32: CR, LF or the file's end
+        add     hl,bc
+        ld      (hl),0
+        ld      a,(SBUF + 32)
+        cp      13
+        jr      z,.end
+        cp      10
+        jr      nz,.whole
+.end:   xor     a
+        ld      (SBUF + 32),a
+.whole: ld      hl,SBUF
+        ld      de,s_installed
+        call    lit
+        ret     nz
+        push    hl
+        ld      de,sh_id
+        call    shape
+        pop     hl
+        ret     nz
+        ld      de,rec_id
+        ld      bc,18
+        ldir
+        xor     a
+        ret
+.no:    or      1
+        ret
+
 ; c:/nxc/INSTALLED.TXT into the table; rec_id its release. E_NO_RECORD (back to the task) if it is not one.
 record_read:
         xor     a
@@ -1166,12 +1222,14 @@ get_u1: ld      hl,s_u1_url
 ; Z if the release offered is the card's, or of an earlier date (a card set up from a newer zip).
 is_current:
         ld      hl,upd_u1 + 42
+is_current_hl:                              ; HL: the release offered
+        push    hl
         ld      de,rec_id
         ld      b,18
         call    cmp_text
+        pop     hl
         ret     z
-        ld      hl,upd_u1 + 42              ; offered < installed, by date
-        ld      de,rec_id
+        ld      de,rec_id                   ; offered < installed, by date
         ld      b,10
         call    cmp_text
         jr      c,.yes

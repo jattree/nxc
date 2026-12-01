@@ -652,7 +652,12 @@ def check(card, site, pub, today=None, manual=False):
         if not today:
             state.opens += 1
             write_state(card, state)
-        return banner(state.ready)
+        ready = state.ready
+        if ready:                       # the card at that release since (INSTALL.NEX's UPDATE): no banner for it
+            rec = read_record(card)
+            if rec is not None and is_current(ready[0], rec[0]):
+                ready = None
+        return banner(ready)
     rec = read_record(card)
     if rec is None:
         return 'No record: c:/nxc/INSTALLED.TXT'

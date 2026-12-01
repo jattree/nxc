@@ -357,6 +357,14 @@ class Check(unittest.TestCase):
         line, m, stand = self.bg(None, date=(2025, 12, 5))       # a clock out of range: none
         self.assertIn("get /nxc/u1", stand.calls)
 
+    def test_no_banner_for_a_release_the_card_has(self) -> None:
+        """STATE.TXT's ready names the release the record has (INSTALL.NEX's UPDATE since): not due, and no banner."""
+        import test_nxc_launcher as TL
+        head = b"NXC update state 1\r\nseen 20261204153000\r\nday 0000-00-00\r\nopens 0\r\n%s\r\n"
+        line, m, stand = self.bg(head % b"ready 2026-11-30 5085c54 3 1 0 0 12")      # the record's own release
+        self.assertEqual((line, stand.calls), (None, []))
+        self.assertEqual(TL.read(m.shots[-1], 8, TL.KEYS1_Y, 38)[:5], "ENTER")
+
     def test_behind_the_list_a_release_that_needs_install_nex(self) -> None:
         import test_nxc_launcher as TL
         line, m, stand = self.bg(None, site=self.site(needs=2))
