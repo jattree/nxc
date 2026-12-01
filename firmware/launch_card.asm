@@ -30,7 +30,7 @@ COUNT_LABEL_X   equ PIC_X + 76
 G_NEW           equ $b9                     ; NEW's and UPDATED's own palette entries (no picture makes them)
 G_UPD           equ $f9
 IDENT_FRAMES    equ 100
-IDENT_X         equ 108                     ; the logo twice its size and GAMES under it: 104 x 88
+IDENT_X         equ 108                     ; the ident's logo at its own size (IDENT_LOGO_W) and GAMES: 104 x 88
 IDENT_Y         equ 36
 RING            equ 10                      ; the ring round it where the stripes run
 RING_X          equ IDENT_X - RING
@@ -754,26 +754,42 @@ glow_upd:
 
 ; ---- the Fogjaw ident
 
-; The ident on a black screen: the logo twice its size, GAMES under it. ident_tick runs it on.
+; The ident on a black screen: its logo, drawn at that size, and GAMES under it in the font, each letter under the
+; picture's own. ident_tick runs it on.
 ident_start:
         ld      a,(opts)
         and     OPT_IDENT
         ret     z
         ld      hl,IDENT_X
         ld      a,IDENT_Y
-        call    logo_x2
-        ld      hl,IDENT_X + 2 * LOGO_GAMES_X
-        ld      (gx),hl
-        ld      a,IDENT_Y + 2 * LOGO_GAMES_Y
-        ld      (gy),a
-        ld      a,2
+        call    logo_runs
+        ld      a,1
         ld      (gscale),a
         ld      a,L_IVORY
         ld      (gfg),a
         xor     a
         ld      (gbg),a
-        ld      hl,t_games_caps
-        call    big_text
+        ld      a,IDENT_Y + IDENT_GAMES_Y
+        ld      (gy),a
+        ld      hl,ident_games_x
+        ld      de,t_games_caps
+.games: ld      a,(de)
+        or      a
+        jr      z,.drawn
+        push    de
+        push    hl
+        ld      c,(hl)
+        ld      b,0
+        ld      hl,IDENT_X
+        add     hl,bc
+        ld      (gx),hl
+        call    big_glyph
+        pop     hl
+        pop     de
+        inc     hl
+        inc     de
+        jr      .games
+.drawn:
         ld      a,1
         ld      (ident_on),a
         ld      (ident_shown),a
@@ -898,59 +914,42 @@ ident_wait:
         call    ident_tick
         jr      ident_wait
 
-; HL: a column, A: a row. The logo there twice its size.
-logo_x2:
+; HL: a column, A: a row. The ident's logo there (launcher_art.asm's img_logo_ident: a column at a time, a byte a run,
+; its colour in bits 6 and 7, 0 black, 1 lime, 2 ivory, and its length below).
+logo_runs:
         ld      (ix_y),a
-        ld      de,img_logo
-        ex      de,hl
-        ld      c,(hl)
-        inc     hl
-        ld      b,(hl)
-        inc     hl
-        ld      (img_w),bc
-        ld      a,(hl)
-        inc     hl
-        ld      (img_h),a
-        ex      de,hl                       ; HL: the column, DE: the data
-.col:   ld      bc,(img_w)
-        ld      a,b
-        or      c
-        ret     z
-        dec     bc
-        ld      (img_w),bc
-        push    de                          ; each column twice
-        call    .one
-        inc     hl
-        pop     de
-        call    .one
-        inc     hl
-        jr      .col
-.one:   push    hl
+        ld      de,img_logo_ident
+        ld      a,IDENT_LOGO_W
+.col:   push    af
+        push    hl
         call    col_map
         ld      a,(ix_y)
         ld      l,a
-        ld      a,(img_h)
-        ld      b,a
-.pair:  ld      a,(de)
+        ld      c,IDENT_LOGO_H              ; rows left
+.run:   ld      a,(de)
         inc     de
-        ld      c,a
-        call    draw_logo.colour
-        ld      (hl),a
-        inc     l
-        ld      (hl),a
-        inc     l
-        dec     b
-        jr      z,.done
+        push    de
+        ld      d,a
+        and     63
+        ld      b,a                         ; its length
         ld      a,c
-        rrca
-        rrca
-        rrca
-        rrca
+        sub     b
+        ld      c,a
+        ld      a,d
+        rlca
+        rlca
+        and     3
         call    draw_logo.colour
-        ld      (hl),a
+        pop     de
+.px:    ld      (hl),a
         inc     l
-        ld      (hl),a
-        inc     l
-        djnz    .pair
-.done:  pop     hl
+        djnz    .px
+        ld      a,c
+        or      a
+        jr      nz,.run
+        pop     hl
+        inc     hl
+        pop     af
+        dec     a
+        jr      nz,.col
         ret

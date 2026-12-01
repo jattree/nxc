@@ -85,13 +85,21 @@ def big_number(text: str) -> list[list[bool]]:
     return out
 
 
-def logo_x2() -> list[list[int]]:
-    """The logo twice its size: its rows of colours (four bits a pixel, 1 lime, 2 ivory, a column at a time)."""
-    w, h, data = art("img_logo")
-    per = (h + 1) // 2
-    px = [[(data[x * per + y // 2] >> (4 * (y % 2))) & 15 for y in range(h)] for x in range(w)]
-    colour = lambda v: LIME if v == 1 else (IVORY if v >= 2 else BLACK)
-    return [[colour(px[x // 2][y // 2]) for x in range(2 * w)] for y in range(2 * h)]
+def ident_art() -> tuple[list[list[int]], list[int], int]:
+    """The ident's logo, drawn at its own size: its rows of colours (launcher_art.asm's runs, a column at a time:
+    colour in bits 6 and 7, 1 lime, 2 ivory, length below), and GAMES's columns and row under it."""
+    text = (ROOT / "firmware" / "launcher_art.asm").read_text()
+    equ = lambda name: int(re.search(r"^%s\s+equ (\d+)" % name, text, re.M).group(1))
+    block = lambda name: bytes(int(v, 16) for v in re.findall(r"\$([0-9a-f]{2})", text.split("\n%s:" % name)[1].split("\n\n")[0]))
+    w, h = equ("IDENT_LOGO_W"), equ("IDENT_LOGO_H")
+    cols, col = [], []
+    for b in block("img_logo_ident"):
+        col += [(BLACK, LIME, IVORY)[b >> 6]] * (b & 63)
+        if len(col) == h:
+            cols.append(col)
+            col = []
+    assert len(cols) == w and not col
+    return [[cols[x][y] for x in range(w)] for y in range(h)], list(block("ident_games_x")), equ("IDENT_GAMES_Y")
 
 
 def read(rows: list[bytes], x: int, y: int, n: int = 40) -> str:
@@ -1061,11 +1069,12 @@ class TestShow(Base):
         self.assertIn(GLOW_UPD, {rows[LIST_Y + ROW_H + 3][c] for c in range(141, 147)})     # Bravo's U mark
 
     def test_the_ident(self) -> None:
-        """On a cold open the logo twice its size and GAMES, the stripes round it for a moment, while the folders are
-        looked at; on a cached open the same, the list after IDENT_FRAMES; a key skips it, and is not taken."""
+        """On a cold open the logo at its own size and GAMES in the font, the stripes round it for a moment, while the
+        folders are looked at; on a cached open the same, the list after IDENT_FRAMES; a key skips it, and is not
+        taken."""
         lines = [games_line("Alpha", "Alpha", "a.z80*10"), games_line("Bravo", "Bravo", "b.z80*10")]
         root = self.card(lines, {"nxc/Alpha/a.z80": bytes(10), "nxc/Bravo/b.z80": bytes(10)})
-        logo = logo_x2()
+        logo, games_x, games_row = ident_art()
         for run in ("cold", "cached"):
             m = self.run_it(root, [("wait", 4)] * 30 + [("key", "space")], gap=0, opts=1)
             phases = set()
@@ -1074,13 +1083,13 @@ class TestShow(Base):
                 rows = m.shots[i]
                 t = m.var("frames", at=i) - m.var("ident_t0", at=i)
                 if m.var("ident_on", 1, at=i):
-                    self.assertEqual([rows[L.IDENT_ART[1] + y][L.IDENT_ART[0]:L.IDENT_ART[0] + 104] for y in range(70)],
-                                     [bytes(r) for r in logo], (run, i))
-                    games_y = L.IDENT_ART[1] + 72
+                    self.assertEqual([rows[L.IDENT_ART[1] + y][L.IDENT_ART[0]:L.IDENT_ART[0] + 104]
+                                      for y in range(len(logo))], [bytes(r) for r in logo], (run, i))
+                    games_y = L.IDENT_ART[1] + games_row
                     for k, ch in enumerate("GAMES"):
-                        glyph = L.big_glyph(GLYPHS[ch], 2)
-                        x0 = L.IDENT_ART[0] + 10 + 16 * k
-                        self.assertEqual([[rows[games_y + y][x0 + x] for x in range(16)] for y in range(16)],
+                        glyph = L.big_glyph(GLYPHS[ch], 1)
+                        x0 = L.IDENT_ART[0] + games_x[k]
+                        self.assertEqual([[rows[games_y + y][x0 + x] for x in range(8)] for y in range(8)],
                                          [[IVORY if on else BLACK for on in r] for r in glyph])
                     ring = {rows[L.IDENT_ART[1] - 10 + y][L.IDENT_ART[0] - 10 + x] for y in range(10) for x in range(124)}
                     if L.IDENT_PILOT[0] + 1 < t < L.IDENT_PILOT[1]:

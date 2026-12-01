@@ -263,8 +263,11 @@ info page says who made what. Every glyph is one solid colour on black: no anti-
 scaling the Next's picture smeared both (the owner's KS3 over HDMI, 2026-11-30: the credits, then in Rubik with grey
 edges, and the grey labels). So the headings are one bit a pixel with a pixel more between their letters than the font
 has, the labels, the descriptions and the key help are ivory (its I lime), the dots from a step to its result dim lime, and the logo
-is in its own three colours, each pixel the one that covers most of it, with its GAMES line written under it in
-the font, as the picture's own was 3 pixels tall and a row of dots on the KS3's TV. They are drawn from `install_art.asm`, which
+is in its own three colours, each pixel the one that covers most of it, drawn at the size it is shown (52 wide in the
+headers, one picture pixel a screen pixel), with FOGJAW reduced a letter at a time and its letters a pixel apart, each
+keeping its holes, so that it reads as the owner's name and not FDGJMW (his KS3, 2026-12-01; `install_art.py` checks
+it, as `tests/test_logo_art.py` does), and its GAMES line written under it in the font, as the picture's own was 3
+pixels tall and a row of dots on the KS3's TV. They are drawn from `install_art.asm`, which
 `../tools/install_art.py` makes from `../assets/fogjaw/` (it needs Pillow); `tests/test_install_nex.py` reads Layer 2
 back at its own resolution after the menu, on the info page and after a job and finds no other colour.
 
@@ -334,7 +337,9 @@ The clips take one more page, the media page, the first time one plays.
 **The show** (`launch_card.asm`; the rules in `../tools/nxc_launcher.py`, from "the panel's motion and cards"), for the
 owner's video. One thing moves at a time, in the foreground; the interrupt only counts frames.
 
-- The Fogjaw ident on start: the logo twice its size with GAMES under it, loading stripes in a ring round it for a
+- The Fogjaw ident on start: the logo 104 wide, drawn at that size (one picture pixel a screen pixel, packed as runs
+  of a colour a column at a time, 683 bytes), with GAMES under it in the font, each letter under the picture's own;
+  loading stripes in a ring round it for a
   moment (red and cyan, then blue and yellow), 2 s in all; it runs while GAMES.TXT is read and alongside a first scan
   (whose "Looking at the games..." comes under it), and a cached open waits for its end. Any key skips it, and is not
   taken by the list. `.nxc info` and `.nxc check` have none.

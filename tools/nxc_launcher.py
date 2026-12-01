@@ -472,7 +472,7 @@ def glow(frame):
 IDENT_FRAMES = 100
 IDENT_PILOT = (8, 28)           # frames of each kind of stripe
 IDENT_DATA = (28, 48)
-IDENT_ART = (108, 36, 104, 88)  # the logo and GAMES: x, y, width, height
+IDENT_ART = (108, 36, 104, 88)  # the logo (drawn at its own size, 104 wide) and GAMES: x, y, width, height
 IDENT_RING = 10
 
 
