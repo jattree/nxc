@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the packed .nex vectors in this folder (spec, "PAK1", "PKS1", "A packed .nex", and INF1's colours_on), from the
-made-up 128K game of tests/test_nexclash_pack.py: nothing in them comes from any game. The same output every time, from
+made-up 128K game of tests/test_nexclash_pack.py, with a SET3 too (vector_pack_set3.nxc): nothing in them comes from any
+game. The same output every time, from
 fixed bytes standing in for the fresh random key and nonce. Needs the zx0 compressor; checking them does not.
 
     python tests/vectors/make_pack_vectors.py
@@ -19,6 +20,8 @@ MASTER = bytes(range(0xD0, 0xE0))
 # keys pressed on the menu (1 Lives, 2 the fix, 3 the colours line, 4 Smooth) and what nxc.py is given for them
 CHOICES = {"nothing": {}, "Red": dict(colours="Red"), "Smooth": dict(toggles=["Smooth"]), "Red and Smooth": dict(colours="Red", toggles=["Smooth"]),
            "Lives": dict(chosen=[1]), "Red and Lives": dict(colours="Red", chosen=[1])}
+SET3_CHOICES = {"nothing": {}, "Enhanced": dict(colours="Enhanced"), "Enhanced and Smooth": dict(colours="Enhanced", toggles=["Smooth"]),
+                "Enhanced and Lives": dict(colours="Enhanced", chosen=[1])}
 
 
 def digest(data):
@@ -48,6 +51,19 @@ def main() -> None:
     m0 = {"patch_md5": hashlib.md5(holes).hexdigest(), "ram_top": 39, "expected": {}}
     for name, kw in CHOICES.items():
         m0["expected"][name] = dict(bare=digest(nxc.apply(holes, game=game, **kw)), packed=digest(nxc.apply_packed(holes, game, ram_top=39, **kw)))
+    # The same game with Enhanced, a SET3 adding banks 40 to 45, in place of Red (since 26.12.04): its PKS1, and the
+    # stub applying its chunks on the banks it adds, bank 45 holding its own chunk's stream.
+    big, game3 = P.made_up(nonce=NONCE, master=MASTER, big=True)
+    assert game3 == game
+    big = nxc.with_pak(big, game)
+    (HERE / "vector_pack_set3.nxc").write_bytes(big)
+    st3, bl3 = nxc.check_key(big, game)[:2]
+    stream = nxc.big_sets(big)[0]["stream"]
+    d3 = next(d for t, d in bl3 if t == nxc.PKS_TAG and d[0] == stream)
+    set3 = {"patch_md5": hashlib.md5(big).hexdigest(), "stream": stream, "added": sorted(P.BIG_ADDED),
+            "PKS1": st3.block(nxc.PKS_TAG, stream)(d3[1:]).hex(), "expected": {}}
+    for name, kw in SET3_CHOICES.items():
+        set3["expected"][name] = dict(bare=digest(nxc.apply(big, game=game, **kw)), packed=digest(nxc.apply_packed(big, game, **kw)))
     desc, _ = nxc.menu_description(patch)
     vectors = dict(comment="Made by make_pack_vectors.py from synthetic bytes. Nothing here comes from any game.",
                    nonce=NONCE.hex(), master_key=MASTER.hex(), patch_md5=hashlib.md5(patch).hexdigest(),
@@ -56,7 +72,9 @@ def main() -> None:
                              "4 Smooth (bank 12, all zeros in the build, so no stream of its own)",
                    ram_top=nxc.NEXT_2MB, plaintext=plain, expected=expected,
                    description=desc.hex(), menu_nex=digest(nxc.apply_menu(patch, game)),
-                   m0_in_a_bank_not_listed=dict(file="vector_pack_m0.nxc", **m0))
+                   m0_in_a_bank_not_listed=dict(file="vector_pack_m0.nxc", **m0),
+                   set3=dict(file="vector_pack_set3.nxc", menu_keys="as above, but 3 the colours line is Enhanced, a SET3 "
+                             "adding banks 40 to 45", **set3))
     (HERE / "vectors_pack.json").write_text(json.dumps(vectors, indent=1) + "\n")
 
 

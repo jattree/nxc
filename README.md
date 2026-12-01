@@ -286,7 +286,8 @@ colours line's name, then reading ON with no set chosen; keep `colours_label` th
 `pace` among them (`ORIGINAL`, `SLOWDOWN REMOVED` or `TURBO`, with `pace_measured` such as `the first room: +0.15%`).
 `''` removes a field. None of them changes what the patch builds. `make_nfo.py` writes the `.nfo` from the patch alone.
 
-`pak` adds `PAK1`, and a `PKS1` for each colour set, language or toggle, which let the loader (from 26.12.03) write a
+`pak` adds `PAK1`, and a `PKS1` for each colour set, language or toggle (and, since 26.12.04, for an option with banks of
+its own, such as Enhanced colours, for those banks), which let the loader (from 26.12.03) write a
 packed `.nex` that unpacks itself, with the chosen options applied by it too, so a game starts sooner the first time;
 without them the loader writes more of the `.nex` whole, as before. Run it on every patch you publish, as the last step
 once its banks and sets are final (after `make`, and after anything else that makes the banks or sets again). It is safe

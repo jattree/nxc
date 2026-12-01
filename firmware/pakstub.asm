@@ -4,11 +4,15 @@
 ; The stub of a packed .nex (spec/NXC-FORMAT.md, "A packed .nex"). Its patch's
 ; BNK1 banks are not in the file whole: each one's ZX0 stream, as the patch holds
 ; it decrypted, lies in a bank above it, or in M0's second page, followed by the
-; stream of a chosen set's chunk for that bank when it has one. The stub lies at
-; the start of M0, the header's entry bank, starting at 0xC000. It keeps what
-; .nexload left, decodes each packed bank into its place, lowest first, fills the
-; rest of it with zeros, decodes its chunk, if any, into three pages the build
-; does not list and writes the chunk's bytes where its bitmap says, and starts the
+; stream of a chosen set's chunk for that bank when it has one. A bank a chosen
+; SET3 adds has only its chunk's stream, which may lie in the bank itself. The
+; stub lies at the start of M0, the header's entry bank, starting at 0xC000. It
+; keeps what .nexload left, and for each packed bank, lowest first, decodes its
+; chunk, if any, into three pages the build does not list, then its own stream
+; into its place, fills the rest of it with zeros and writes the chunk's bytes
+; where its bitmap says (the chunk first, since 26.12.04, so that a bank may hold
+; its own chunk's stream; a bank with no stream of its own gets the chunk's bytes
+; and the zeros between them in one pass, chunkz); then it starts the
 ; build exactly as .nexload would have started the bare .nex: the same memory,
 ; registers (but R), interrupts, MMU and stack. Its entry, shadow and handoff are
 ; firmware/nxcstub.asm's.
@@ -125,14 +129,21 @@ main:   ld      hl,-C
         inc     a
         inc     e
         call    nr_map
-        ld      l,(ix+2)
+        ld      l,(ix+4)                ; its chunk first, if any, to the three pages
+        ld      a,(ix+5)
+        ld      de,CHUNK_AT
+        call    .dzx0
+        ld      l,(ix+2)                ; then its stream
         ld      a,(ix+3)
         ld      de,BANK_AT
-        cp      $ff                     ; none: all zeros
+        cp      $ff
+        jr      nz,.own
+        ld      a,(ix+5)                ; none, but a chunk: its bytes over zeros, the zeros
+        inc     a                       ; written as it goes
         jr      z,.zeros
-        add     a,high STREAM_AT
-        ld      h,a
-        call    dzx0
+        call    chunkz
+        jr      .next
+.own:   call    .dzx0
 .zeros: ld      hl,BANK_AT + $4000      ; the rest of the bank zeros
         or      a
         sbc     hl,de
@@ -148,11 +159,10 @@ main:   ld      hl,-C
         or      c
         jr      z,.chunk
         ldir
-.chunk: ld      l,(ix+4)                ; its chunk, if any
-        ld      a,(ix+5)
-        cp      $ff
+.chunk: ld      a,(ix+5)                ; its chunk's bytes, if any
+        inc     a
         call    nz,chunk
-        ld      bc,6
+.next:  ld      bc,6
         add     ix,bc
         pop     bc
         djnz    .bank
@@ -167,14 +177,17 @@ main:   ld      hl,-C
         call    nr_map
         jp      handoff
 
-; A chunk's stream at L, A - high STREAM_AT: decoded to the three pages, a bitmap of 2,048 bytes, a
-; bit for each byte of the bank, the top bit of the first being its first byte; then, for each bit
-; set, in order, the byte to write there.
-chunk:  add     a,high STREAM_AT
+; The stream at L, A - high STREAM_AT, decoded to DE; none for A = 0xFF.
+.dzx0:  cp      $ff
+        ret     z
+        add     a,high STREAM_AT
         ld      h,a
-        ld      de,CHUNK_AT
-        call    dzx0
-        push    ix
+        jp      dzx0
+
+; A chunk, decoded in the three pages: a bitmap of 2,048 bytes, a bit for each byte of the bank,
+; the top bit of the first being its first byte; then, for each bit set, in order, the byte to write
+; there.
+chunk:  push    ix
         ld      ix,CHUNK_AT             ; IX: the bitmap
         ld      hl,CHUNK_AT + 2048      ; HL: its bytes
         ld      de,BANK_AT              ; DE: the bank
@@ -182,19 +195,80 @@ chunk:  add     a,high STREAM_AT
         inc     ix
         or      a
         jr      z,.none
+        inc     a                       ; all eight set: copied at once
+        jr      z,.all
+        dec     a
         scf                             ; a bit to mark the end of the eight
         rla
-.bit:   jr      c,.put
-        inc     de
-        jr      .on
-.put:   ldi
-.on:    add     a,a
+.bit:   jr      nc,.skip
+        ldi
+        add     a,a
+        jr      nz,.bit
+        jr      .more
+.skip:  inc     de
+        add     a,a
         jr      nz,.bit
         jr      .more
 .none:  ex      de,hl
         ld      bc,8
         add     hl,bc
         ex      de,hl
+        jr      .more
+.all:   ldi
+        ldi
+        ldi
+        ldi
+        ldi
+        ldi
+        ldi
+        ldi
+.more:  ld      a,d
+        cp      high (BANK_AT + $4000)
+        jr      nz,.byte
+        pop     ix
+        ret
+
+; The same over a bank of zeros not yet written: each byte the bitmap leaves clear written 0 too.
+chunkz: push    ix
+        ld      ix,CHUNK_AT
+        ld      hl,CHUNK_AT + 2048
+        ld      de,BANK_AT
+.byte:  ld      a,(ix+0)
+        inc     ix
+        or      a
+        jr      z,.none
+        inc     a
+        jr      z,.all
+        dec     a
+        scf
+        rla
+.bit:   jr      nc,.zero
+        ldi
+        add     a,a
+        jr      nz,.bit
+        jr      .more
+.zero:  ex      de,hl
+        ld      (hl),0
+        inc     hl
+        ex      de,hl
+        add     a,a
+        jr      nz,.bit
+        jr      .more
+.none:  ex      de,hl                   ; (A 0)
+        rept    8
+        ld      (hl),a
+        inc     hl
+        endr
+        ex      de,hl
+        jr      .more
+.all:   ldi
+        ldi
+        ldi
+        ldi
+        ldi
+        ldi
+        ldi
+        ldi
 .more:  ld      a,d
         cp      high (BANK_AT + $4000)
         jr      nz,.byte

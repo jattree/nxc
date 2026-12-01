@@ -598,9 +598,9 @@ two patches taking turns at `/tmp`; the cap; SPACE; a card without `/nxc`.
 Since 26.12.03, ENTER with the clash fix on writes the packed `.nex` when the build can be packed (spec, "A packed
 `.nex`"; `tools/nxc.py PATCH GAME --bare --packed` writes the same): each `BNK1` bank that no trainer the menu offers
 changes, chosen or not, and that is not the entry bank, is left out of the file, and its stream, decrypted, lies in a bank above it, in a spare bank the
-build does not list (since 26.12.04), or in M0, the bank after the most the game needs, whose stub (`pakstub.asm`, 676 bytes) decodes them at 28 MHz as the game starts and then
+build does not list (since 26.12.04), or in M0, the bank after the most the game needs, whose stub (`pakstub.asm`, 806 bytes) decodes them at 28 MHz as the game starts and then
 starts it as `.nexload` would. A bank a chosen set, language or toggle changes is left out too when its chunk is the only
-one there, of a set that is not the `SET3`, and the patch's `PKS1` for that set gives it: the chunk's stream, decrypted,
+one there, of a set that is not the `SET3` (or, since 26.12.04, of the `SET3` on a bank it adds), and the patch's `PKS1` for that set gives it: the chunk's stream, decrypted,
 follows the bank's, and the stub decodes it into the two lowest banks from 8 up the build does not list (besides M0) and
 writes its bytes where its bitmap says (`pk_head`, `pk_sets`; in the stub, `chunk`). Any other bank a set changes is
 written whole as before. The file is still written in `.nex` order, and the build's CRC is still the bare `.nex`'s,
@@ -615,6 +615,35 @@ below its highest that it does not list but M0 and the two lowest others, are re
 (`pk_spare`); a spare bank with streams is written in its own place (`pk_m0turn`). R-Type had 21 banks written whole,
 each decoded by the command (3.3 s of its 13.5 s on the harness, the decode and their CRC): now none, and its packed
 `.nex` is 843K, not 958K. Hysteria's is 319K, not 335K.
+
+Also since 26.12.04 a chosen `SET3`'s chunks on the banks it adds are the stub's to apply, by the `SET3`'s own `PKS1`
+(`nxc.py pak` writes it; all 34 published patches with a `SET3` carry it). Such a bank has no stream of its own, only
+its chunk's (`pk_head` keeps the chunk when the bank is in the `SET3`'s map, `pk_bmap`, copied from the big part's
+`B_MAP` by the cache's part; `pk_cand` takes the bank; `pk_take` puts its term at the end of the `PAK1` table, as `PAK1`
+has none). The stub now decodes a bank's chunk before the bank, so a bank with no stream of its own whose chunk's stream
+no region has room for holds that stream itself (the layout's `.open`; `.below` passes it over later); a bank so kept
+is no smaller in the file, but the command copies its stream rather than decoding and checking the bank. The stub also
+copies eight bytes at once for a byte of the bitmap with all bits set, and a bank with only a chunk gets its bytes and
+the zeros between them in one pass (`chunkz`), not zeros first. A region's 8K buffer is no longer zeroed before its
+streams are copied in, only its gaps (`pk_gap`). Of the 620 banks the 35 `SET3` options add, 391 are now the stub's, 47
+of them holding their own stream. Chase H.Q.'s 128 are not: its builds leave no two banks for a chunk's pages. 3D Stock
+Car Championship's Backgrounds has 23 of its 73 by the stub. The other 50 have chunk streams of 16,401 to 16,593 bytes,
+more than a region holds, so the command still makes them. Knight Lore Enhanced is 187,648 bytes packed, from 662,784.
+Room it took: the packed part 112 bytes (3,489, 7,884 of its page with its tables), the cache's part 11 (2,419 to 2,430
+of 2,519), the stub 130 (806 bytes); nothing before the menu, in the overlay, the menu or the tape parts.
+
+| JNext, ENTER to the game | 26.12.04 before this | now |
+|---|---|---|
+| Dynamite Dan Enhanced, first start | 11.1 s (531,712 bytes, not packed) | 5.4 s (171,264 packed) |
+| Dynamite Dan Enhanced, started again | 2.4 s | 2.2 s |
+| 3D Stock Car Championship, Backgrounds, first start | 35.5 s | 33.8 s |
+| 3D Stock Car Championship, Backgrounds, started again | 16.1 s | 16.7 s |
+
+Stock Car's first start, now: the menu's part to the build 2.7 s, writing the `.nex` 25.1 s (27.9 s before), `.nexload`
+and the stub 5.7 s (4.9 s before, for the stub's 23 more banks; on the harness the stub takes 1.0 s, 1.6 s before its two
+faster loops). Started again it loads the kept build, so it pays the stub and not the writing: 0.6 s more than before. On
+the harness the build's own work after ENTER is 14.1 s, from 16.0 s: the CRC 5.0 s, the key stream 4.6 s, copying 0.9 s,
+and decoding, zeroing and applying chunks, now mostly for the 50 banks the command still makes, 2.8 s (4.4 s before).
 
 The packed part (`pak_start`, 3,014 bytes, 7,646 of its page with its tables) is read at ENTER by the cache's part into
 an 8K page `work_begin` takes beyond the build's own when there is one, and runs from it at 0x6000 (`pak_call`), as the
