@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Platoon
   Publisher   Ocean Software, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -23,6 +23,13 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+  Enhanced    Enhanced colours (off by default) paints the figures in full
+              colour: skin and hair, your squad's olive uniforms, the enemy in
+              brown, villagers in blue with straw hats, blue water round the
+              ambush in the tunnel. A painted set, colourist not named.
+
   Changes     1.0: every moving figure is a Next hardware sprite in one colour
               for its kind (the owner's choice), with its black lines and mask
               holes: your squad green, the enemy red (patrol, snipers, tunnel
@@ -30,6 +37,13 @@
               sight white, tripwires and blasts yellow, the TNT cyan. The
               original gives its figures no colour of their own (they took
               each square's colour), so this is what removes the clash.
+              1.1: the figures now look like soldiers and villagers. Each
+              figure is coloured pixel by pixel from a painting of the game's
+              figures: by default every kind keeps a colour of its own in
+              light and dark shades (your squad green, the enemy red,
+              villagers blue), so bodies, packs, arms and legs show their
+              shape. Black lines stay, holes in a figure stay see-through, and
+              nothing is coloured outside a figure's outline.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite ammo
@@ -53,42 +67,60 @@
               game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      NexClash differential verification: the whole archive recording
-              (38,624 frames) and nine more with zero wrong pixels; 23
-              emulator runs and a 24,000-frame run through two game overs and
-              three games with zero mismatches against the game's own screen;
-              pace +0.28%, flicker and a 15-minute soak clean. Checked by the
-              owner in OverSpec, 2026-11-29: fine.
+  Tested      NexClash differential verification in both looks: the whole
+              archive recording (38,624 frames) and nine more with zero wrong
+              pixels; 22 emulator runs from recording states and section
+              changes with zero mismatches against the game's own screen; pace
+              -0.18% (Enhanced colours +1.57%), flicker and a 15-minute soak
+              clean. OverSpec from the nxc menu in both looks. 1.0 checked by
+              the owner in OverSpec, 2026-11-29: fine. 1.1 checked by the
+              owner in OverSpec, 2026-11-30: good.
 
-  Replay      Verify : platoon.rzx PASSED: {'draws Tripwire': 346, 'stores':
-              1135043, 'draws Squad soldier': 7518, 'copies': 6904,
-              'section_starts': 3, 'black_pixels': 1967881, 'figure_bytes':
-              1046790, 'figure_pixels': 2838794, 'draws Jungle round': 1196,
-              'unrestored_bytes': 1928, 'draws Jungle patrol': 2006, 'draws
-              TNT box': 14, 'draws Blast': 4, 'draws Villager': 414, 'draws
-              Concealed sniper': 22, 'new_draw_cycles': 1, 'draws Sight':
-              2746, 'draws Tunnel rifleman': 510, 'draws Close attacker': 164,
-              'draws Water ambush': 110, 'draws Bunker attacker': 2727, 'draws
-              Bunker flare': 34, 'draws Jungle runner': 641, 'draws Final
-              round': 640, 'draws Final blast': 59, 'draws Barnes': 95, 'draws
-              Thrown grenade': 60, 'frames': 38624}; Unit : PASSED {'draws':
-              155, 'draws Tripwire': 14, 'draws Squad soldier': 100, 'draws
-              Blast': 5, 'draws Jungle patrol': 16, 'draws Jungle round': 20,
-              'pictures': 54, 'figure_pixels': 23565, 'wrong_sprite_pixels!':
-              0, 'most_sprites': 9, 'pictures_with_later_screen_writes': 1,
-              'updates': 59, 'guards': 33, 'negative_draw_colours': 54,
-              'negative_wrong_pixels': 5254}; Result : PASSED; Checks :
-              COMPLETE: split_platoon pass ({'draws Tripwire': 346, 'stores':
-              1135043, 'draws Squad soldier': 7518, 'copies': 6904,
-              'section_starts': 3, 'black_pixels': 1967881, 'figure_bytes':
-              1046790, '), jnext_pictures pass ({'draws': 155, 'draws
-              Tripwire': 14, 'draws Squad soldier': 100, 'draws Blast': 5,
-              'draws Jungle patrol': 16, 'draws Jungle round': 20, 'pictures':
-              54, 'figure_), rom_paths pass
+  Replay      Verify : platoon.rzx default PASSED: {'draws Tripwire': 346,
+              'stores': 1135043, 'draws Squad soldier': 7518, 'copies': 6904,
+              'section_starts': 3, 'figure_pixels': 4803020, 'figure_bytes':
+              1044193, 'draws Jungle round': 1181, 'draws Jungle patrol':
+              2006, 'draws TNT box': 14, 'draws Blast': 4, 'draws Villager':
+              414, 'draws Concealed sniper': 22, 'new_draw_cycles': 1, 'draws
+              Sight': 2746, 'draws Tunnel rifleman': 510, 'draws Close
+              attacker': 164, 'draws Water ambush': 110, 'draws Bunker
+              attacker': 2727, 'draws Bunker flare': 34, 'draws Jungle
+              runner': 641, 'draws Final round': 640, 'draws Final blast': 59,
+              'draws Barnes': 95, 'draws Thrown grenade': 60, 'frames':
+              38624}; Verify : platoon.rzx enhanced PASSED: {'draws Tripwire':
+              346, 'stores': 1135043, 'draws Squad soldier': 7518, 'copies':
+              6904, 'section_starts': 3, 'figure_pixels': 4803020,
+              'figure_bytes': 1044193, 'draws Jungle round': 1181, 'draws
+              Jungle patrol': 2006, 'draws TNT box': 14, 'draws Blast': 4,
+              'draws Villager': 414, 'draws Concealed sniper': 22,
+              'new_draw_cycles': 1, 'draws Sight': 2746, 'draws Tunnel
+              rifleman': 510, 'draws Close attacker': 164, 'draws Water
+              ambush': 110, 'draws Bunker attacker': 2727, 'draws Bunker
+              flare': 34, 'draws Jungle runner': 641, 'draws Final round':
+              640, 'draws Final blast': 59, 'draws Barnes': 95, 'draws Thrown
+              grenade': 60, 'frames': 38624}; Unit : PASSED {'draws': 180,
+              'draws variant 0': 107, 'draws variant 1': 73, 'pictures': 49,
+              'figure_pixels': 29649, 'wrong_sprite_pixels!': 0,
+              'most_sprites': 11, 'sprites': 300,
+              'pictures_with_later_screen_writes': 1, 'updates': 53, 'guards':
+              70, 'guard_missed!': 0, 'negative_body_black_wrong_pixels':
+              144382, 'negative_hole_wrong_pixels': 26,
+              'negative_table_wrong_pixels': 20704}; Result : PASSED; Checks :
+              COMPLETE: split_platoon_default pass ({'draws Tripwire': 346,
+              'stores': 1135043, 'draws Squad soldier': 7518, 'copies': 6904,
+              'section_starts': 3, 'figure_pixels': 4803020, 'figure_bytes':
+              1044193, ), split_platoon_enhanced pass ({'draws Tripwire': 346,
+              'stores': 1135043, 'draws Squad soldier': 7518, 'copies': 6904,
+              'section_starts': 3, 'figure_pixels': 4803020, 'figure_bytes':
+              1044193, ), jnext_pictures pass ({'draws': 180, 'draws variant
+              0': 107, 'draws variant 1': 73, 'pictures': 49, 'figure_pixels':
+              29649, 'wrong_sprite_pixels!': 0, 'most_sprites': 11, 'sprites':
+              ), rom_paths pass
 
   Emulator    OverSpec and JNext.
 
-  Hardware    Not yet run on a Spectrum Next; checked by the owner in OverSpec
+  Hardware    Not yet run on a Spectrum Next; 1.1 checked by the owner in
+              OverSpec 2026-11-30
 
   Nothing here claims a result on real hardware unless the line above says so.
 
