@@ -47,6 +47,7 @@ LAUNCHER = 'dot/NXC'
 OLD_LOADER = 'dot/NEXCLASH'             # the loader's name until 26.12.03: deleted, and out of the record
 CACHE = 'nxc/_cache'                    # the loader's build cache: nobody's, cleared when the loader or a patch changes
 CLIPS = 'nxc/_games/show'               # the launcher's clips (SHOW.IDX, SHOWnn.PAK): nxc's own, as the loader is
+SHOW = 'nxc/_games/SHOW'                # their folders, SHOW/<letter>/: UPDATE removes one a clip going empties
 KNOWN_KINDS = ('.nxc', '.nfo')          # the only files KNOWN.TXT lists, with nxc/README.txt
 README = 'nxc/README.txt'
 CHECK_EVERY = 4                         # with no clock, the check is made every 4th open
@@ -802,14 +803,31 @@ def make_plan(card, rows, rid, record, known):
     for folder, count in left.items():
         if count == 0:
             plan.steps.append(('R', '-', card.find('nxc/' + folder)))
-    # the clips: those gone, then each not the release's
+    # the clips: those gone (each a file); if one went, each folder of nxc/_games/SHOW named 0 or a letter that holds
+    # nothing but files deleted, then SHOW if each thing in it went so; then each clip not the release's (drop_clips,
+    # then copy_clips: a folder removed here is made again by a C step that writes into it)
     clip_rows = [r for r in card_rows if is_clip(r[4])]
     gone = {e[0].lower(): e[0] for k, e in record.items() if is_clip(e[0])}
     for k in [r[4].lower() for r in clip_rows]:
         gone.pop(k, None)
+    dropped = set()
     for p in gone.values():
-        if card.exists(p):
-            plan.steps.append(('D', '-', card.find(p)))
+        here = card.find(p)
+        if here is not None and not card.isdir(here):
+            plan.steps.append(('D', '-', here))
+            dropped.add(here)
+    show = card.find(SHOW) if dropped else None
+    if show is not None and card.isdir(show):
+        left = []
+        for name, is_dir, _ in card.listdir(show):
+            sub = show + '/' + name
+            if is_dir and len(name) == 1 and name.upper() in '0ABCDEFGHIJKLMNOPQRSTUVWXYZ' and \
+                    all(sub + '/' + n in dropped for n, _, _ in card.listdir(sub)):
+                plan.steps.append(('R', '-', sub))
+            else:
+                left.append(name)
+        if not left:
+            plan.steps.append(('R', '-', show))
     for row in clip_rows:
         rec = record.get(row[4].lower())
         if not same(card, row[4], row[1], row[2], rec):

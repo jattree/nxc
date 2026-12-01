@@ -4,7 +4,8 @@ and the signature (VER1, part 4) are stood in for by Python (the harness's traps
 pages_site.py; CHECK, HASH, PLAN, PLAN2 and APPLY run as they are. The whole card byte for byte after U; with APPLY
 made to return at once, c:/nxcupd's PLAN.TXT, RECORD.STG and NEWS.STG against the reference's write_plan and the
 games counted against plan.games; a power cut at every change U makes to the card, the launcher opened again (its
-recovery) and U again, the card as the reference leaves it. Needs sjasmplus and the `z80` package.
+recovery) and U again, the card as the reference leaves it; the owner's card; clips in nxc/_games/SHOW/<letter>/, their
+folders left empty removed as UPDATE removes them. Needs sjasmplus and the `z80` package.
 """
 from __future__ import annotations
 
@@ -480,6 +481,50 @@ class Owners(Twins, unittest.TestCase):
                  len(plan.objects)), file=sys.stderr)
         ref.start(ref.HostCard(str(want)), say=F.quiet)
         self.same_update(want, self.site2)
+
+
+@unittest.skipUnless(HAVE, "needs sjasmplus and the z80 package")
+class ClipFolders(Twins, unittest.TestCase):
+    """tests/test_nxc_update_ref.py's ClipFolders card: clips where releases put them, nxc/_games/SHOW/<letter>/
+    NAME.PAK. To R1 (a letter folder emptied, one kept by a clip still wanted, one by a player's file, one emptied and
+    written again), then to R2 (every clip gone but SHOW.IDX); and from a card with nothing of the player's in SHOW
+    straight to R2, SHOW itself removed."""
+
+    @classmethod
+    def setUpClass(cls):
+        R.ClipFolders.setUpClass.__func__(cls)
+        cls.site1, cls.site2, cls.site3 = (cls.tmp.path / s for s in ("site1", "site2", "site3"))
+        cls.binary, cls.symbols = build()
+        cls.binary_noapply, _ = build(apply=False)
+        cls.n = 0
+
+    @classmethod
+    def tearDownClass(cls):
+        R.ClipFolders.tearDownClass.__func__(cls)
+
+    def test_the_letter_folders_left_empty(self):
+        show = "nxc/_games/SHOW"
+        want, got, plan, m = self.same_update(self.card0, self.site1)
+        self.assertEqual([s for s in plan.steps if s[0] == "R"], [("R", "-", show + "/A"), ("R", "-", show + "/E")])
+        self.assertTrue((got / "nxc" / "_games" / "SHOW" / "E" / "EEEE0006.PAK").exists())
+        ref.start(ref.HostCard(str(want)), say=F.quiet)
+        want2, got2, plan2, m2 = self.same_update(want, self.site2)
+        self.assertEqual([s for s in plan2.steps if s[0] == "R"],
+                         [("R", "-", show + "/B"), ("R", "-", show + "/E"), ("R", "-", show + "/F")])
+
+    def test_show_itself_goes_once_nothing_is_left_in_it(self):
+        card = self.fresh(self.card0)
+        (card / "nxc" / "_games" / "SHOW" / "D" / "my notes.txt").unlink()
+        want, got, plan, m = self.same_update(card, self.site2)
+        self.assertIn(("R", "-", "nxc/_games/SHOW"), plan.steps)
+        self.assertFalse((got / "nxc" / "_games" / "SHOW").exists())
+
+    def test_an_empty_folder_of_a_letter_goes_only_when_a_clip_does(self):
+        card = self.fresh(self.card0)
+        (card / "nxc" / "_games" / "SHOW" / "Q").mkdir()
+        for site, there in ((self.site3, True), (self.site1, False)):
+            want, got, plan, m = self.same_update(card, site)
+            self.assertEqual((got / "nxc" / "_games" / "SHOW" / "Q").exists(), there)
 
 
 if __name__ == "__main__":

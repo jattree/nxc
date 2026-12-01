@@ -16,9 +16,10 @@
 ; The steps, in make_plan()'s order: the loader and its hand-off swapped (S) if not the list's; c:/dot/NEXCLASH deleted
 ; (D); each file of nxc's the list has not (D, as the walk finds it); each file of the list's written (C), new or
 ; over one of nxc's not the list's, in the list's order, the record's line for it and each kept one; each folder
-; deletes leave empty (R); each clip of the record the list has not (D); each clip not the list's (C); the loader's
-; build cache (D each file, R the folder) if the loader, a delete or a patch says so; NEWS.TXT, the record (S); the
-; launcher (S) last.
+; deletes leave empty (R); each clip of the record the list has not (D), then, if one went, each folder of
+; nxc/_games/SHOW named 0 or a letter left empty, and SHOW if that leaves it so (R); each clip not the list's (C);
+; the loader's build cache (D each file, R the folder) if the loader, a delete or a patch says so; NEWS.TXT, the
+; record (S); the launcher (S) last.
 
 OUT_MAX         equ 540                     ; a line written: a step's path is at most the card's two names
 OB_FIXED        equ $ff                     ; an object's source: the top byte, for one of the loader's three
@@ -95,6 +96,9 @@ plan_emit:
         ld      de,g_line
         call    lines
         jp      c,card_fail
+        ld      a,(sd_any)                  ; and if one went, their folders left empty
+        or      a
+        call    nz,show_dirs
         ld      hl,s_files_txt              ; the clips not the list's
         ld      de,c_line
         call    lines
@@ -611,7 +615,8 @@ folders:
 
 ; ---- the clips
 
-; A line of the record: a clip the list has not, the first line of its path (T_GONE), deleted if the card has it.
+; A line of the record: a clip the list has not, the first line of its path (T_GONE), deleted if the card has it as a
+; file (GB_DROP).
 g_line: call    ln_body
         ret     nz
         call    rec_parse
@@ -630,12 +635,135 @@ g_line: call    ln_body
         ret     z
         ld      a,T_GONE
         call    pt_add
+        ld      hl,(pt_i)
+        ld      (gl_i),hl
         ld      hl,(rc_path)
         call    resolve
         ld      a,(rp_found)
         or      a
         ret     z
+        ld      a,(rp_dir)
+        or      a
+        ret     nz
+        ld      hl,(gl_i)
+        call    pt_at
+        ld      de,7
+        add     hl,de
+        set     GB_DROP,(hl)
+        ld      a,1
+        ld      (sd_any),a
         ld      a,'D'
+        call    st_dash
+        ld      hl,RP
+        call    copy_text
+        jp      st_end
+
+; The folders of nxc/_games/SHOW named 0 or a letter that hold nothing but clip files deleted (R), then SHOW if
+; nothing else is in it (R), as drop_clips leaves them: a folder made again by a clip written into it later.
+show_dirs:
+        ld      hl,s_show_path
+        call    resolve
+        ld      a,(rp_found)
+        or      a
+        ret     z
+        ld      a,(rp_dir)
+        or      a
+        ret     z
+        ld      de,NAMEBUF                  ; c:/ and SHOW as the card spells it
+        ld      hl,s_c
+        call    copy_text
+        ld      hl,RP
+        call    copy_text
+        ld      (sd_end),de
+        call    dir_open
+        ret     c
+        ld      (h_dir),a
+        xor     a
+        ld      (sd_left),a
+        jr      .e
+.keep:  ld      a,1                         ; SHOW keeps something
+        ld      (sd_left),a
+.e:     ld      a,(h_dir)
+        call    dir_next
+        jp      z,.end
+        ld      a,(DIRENT)
+        and     $10
+        jr      z,.keep
+        ld      a,(DIRENT + 2)              ; one character: 0 or a letter
+        or      a
+        jr      nz,.keep
+        ld      a,(DIRENT + 1)
+        cp      '0'
+        jr      z,.letter
+        or      $20
+        cp      'a'
+        jr      c,.keep
+        cp      'z' + 1
+        jr      nc,.keep
+.letter:
+        ld      de,(sd_end)                 ; NAMEBUF: the folder; the hash of its path and a /
+        ld      a,'/'
+        ld      (de),a
+        inc     de
+        ld      a,(DIRENT + 1)
+        ld      (de),a
+        inc     de
+        xor     a
+        ld      (de),a
+        call    hash_init
+        ld      hl,NAMEBUF + 3
+        call    hash_text
+        ld      a,'/'
+        call    hash_ch
+        ld      hl,hk_a
+        ld      de,wk_hash
+        ld      bc,6
+        ldir
+        call    dir_open
+        jr      c,.keep
+        ld      (h_dir2),a
+        xor     a
+        ld      (sd_full),a
+.in:    ld      a,(h_dir2)                  ; each thing in it a clip deleted?
+        call    dir_next
+        jr      z,.in_end
+        ld      a,(DIRENT)
+        and     $10
+        jr      nz,.busy
+        ld      hl,wk_hash
+        ld      de,hk_a
+        ld      bc,6
+        ldir
+        ld      hl,DIRENT + 1
+        call    hash_text
+        ld      a,T_GONE
+        call    pt_find
+        jr      nz,.busy
+        ld      de,7
+        add     hl,de
+        bit     GB_DROP,(hl)
+        jr      nz,.in
+.busy:  ld      a,1
+        ld      (sd_full),a
+        jr      .in
+.in_end:
+        ld      hl,h_dir2
+        call    hclose
+        ld      a,(sd_full)
+        or      a
+        jp      nz,.keep
+        ld      a,'R'
+        call    st_dash
+        ld      hl,NAMEBUF + 3
+        call    copy_text
+        call    st_end
+        jp      .e
+.end:   ld      hl,h_dir
+        call    hclose
+        ld      a,(sd_left)
+        or      a
+        ret     nz
+        ld      a,'R'
         call    st_dash
         ld      hl,RP
         call    copy_text
@@ -1376,6 +1504,7 @@ s_obj_ext:      db      ".OBJ", 0
 s_old_loader:   db      "dot/NEXCLASH", 0
 s_nxc0:         db      "nxc", 0
 s_cache_path:   db      "nxc/_cache", 0
+s_show_path:    db      "nxc/_games/SHOW", 0
 s_nxc_news:     db      "nxc/NEWS.TXT", 0
 s_nxc_record:   db      "nxc/INSTALLED.TXT", 0
 
@@ -1392,6 +1521,7 @@ pw_staged:      ds      4                   ; the objects' bytes not in c:/nxcup
 cnt_new:        dw      0                   ; games new,
 cnt_upd:        dw      0                   ; updated,
 cnt_rem:        dw      0                   ; removed
+sd_any:         db      0                   ; a clip deleted
 P2_VARS_N       equ     $ - p2_vars
 fs_i:           db      0
 nw_kind:        db      0
@@ -1399,6 +1529,10 @@ nw_at:          dw      0
 gm_b:           dw      0
 gm_d:           dw      0
 ca_dir:         db      0
+gl_i:           dw      0
+sd_end:         dw      0
+sd_left:        db      0
+sd_full:        db      0
 rs_in:          dw      0                   ; resolve's path,
 rs_fl:          dw      0                   ; its last '/',
 rs_st:          db      0                   ; a name of its folder not there, or a file

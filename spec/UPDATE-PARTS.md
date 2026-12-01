@@ -20,8 +20,8 @@ sjasmplus run that makes `sdcard/dot/NXC`, so a part uses the launcher's labels 
 | 4 | VER1 | 57,344 | slot B, 0x4000 | `NXV1` | `upd_ver.asm` | crypto |
 | 5 | VER2 | 65,536 | slot B, 0x4000 | `NXV2` | `upd_ver2.asm` (tables, SHA-512 or what VER1 does not hold) | crypto |
 | 6 | CHECK | 73,728 | slot A, 0x6000 | `NXK1` | `upd_check.asm` | main |
-| 7 | PLAN | 81,920 | slot A, 0x6000 | `NXP1` | `upd_plan.asm` | main |
-| 8 | PLAN2 | 90,112 | slot A, 0x6000 | `NXP2` | `upd_plan2.asm` (reserved: the plan's overflow) | main |
+| 7 | PLAN | 81,920 | slot A, 0x6000 | `NXP1` | `upd_plan.asm` (+ `upd_plan_lib.asm`) | main |
+| 8 | PLAN2 | 90,112 | slot A, 0x6000 | `NXP2` | `upd_plan2.asm` (+ `upd_plan_lib.asm`) | main |
 | 9 | APPLY | 98,304 | slot A, 0x6000 | `NXA1` | `upd_apply.asm` | main |
 
 The file is then 106,496 bytes. Part N (N >= 2) is at offset `40960 + (N - 2) * 8192` (`PART_AT(N)`), 8,192 bytes,
@@ -231,6 +231,7 @@ bytes 159 to 286 (128 hex digits).
 |---|---|---|
 | `chk_main` | CHECK 0x6000 | the task's first part for `UJ_CHECK_BG`, `UJ_CHECK` and `UJ_UPDATE` (it reads `upd_job`) |
 | `plan_make` | PLAN 0x6000 | the plan, called by CHECK during U |
+| `plan_emit` | PLAN2 0x6000 | the plan written, called by PLAN once it has found whose each file is |
 | `apply_open` | APPLY 0x6000 | the recovery at each open (`UJ_RECOVER`) |
 | `apply_run` | APPLY 0x6003 | the steps and the clean-up after U's commit |
 
@@ -260,6 +261,16 @@ announcement and FILES.TXT as above (no STATE.TXT written), then:
 5. The commit: DONE.TXT deleted, PLAN.NEW renamed PLAN.TXT.
 6. `part_call` APPLY's `apply_run`: the steps, then the clean-up (`apply`, `clean`). `E_UPDATED`, the line from
    `upd_counts` and the release.
+
+**PLAN and PLAN2** are `make_plan()` in two halves. PLAN finds out whose each file is: c:/nxc and each folder in it
+walked as `scan()` walks them, FILES.TXT, the record, KNOWN.TXT if a file needs it, the CRCs `same()` and
+`candidates()` read (zlib's CRC-32, a table in its page). PLAN2 writes the plan from that, each path as the card
+spells it (a name looked for in its folder with F_READDIR, the same name first, else one the same without regard to
+case; the last path's folder kept). What both use is `upd_plan_lib.asm`, included in each one's `MODULE`. Data pages
+1 and 2 hold a table of 1,024 entries of 16 bytes by the hash of a path in lower case: the files and folders of
+c:/nxc, the clips the list has and the record's the list has not, a folder's name once in NEWS.STG; page 3 its index
+(2,048 slots), up to 448 objects (the first 4 bytes of the hash and where the whole of it is: its line in FILES.TXT,
+read again if another object has the same name) and what PLAN hands PLAN2, at 0x5E00. More than fits: `E_NO_RAM`.
 
 PLAN.NEW, RECORD.STG and NEWS.STG are written before the fetch, not at the commit as the reference writes them: a cut
 before the commit leaves them in c:/nxcupd (the next open deletes PLAN.NEW; U writes them again), and nothing outside

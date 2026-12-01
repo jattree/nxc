@@ -253,10 +253,13 @@ The banner: `Update ready: ` then what applies of `N game(s)`, `launcher`, `load
    - UPDATE also sees to browser.cfg's NXC line, the main menu's item and the folders `c:/dot`, `c:/nxc` and
      `c:/tmp`; the client does not. On a card whose launcher has the client, INSTALL.NEX has left them as UPDATE
      would, and a release that needs them changed is signed `needs 02`.
-   - **The clips** (`nxc/_games/SHOW*`) are nxc's own, as the loader is: those the record or the list names that the
-     new list has not are deleted; each one whose card file is not the list's is written. "Is the list's" trusts the
-     record's CRC when the record has the file at the list's CRC and size and the card's size agrees, so tens of MB of
-     clips are not read for their CRC.
+   - **The clips** (`nxc/_games/SHOW.IDX` and `nxc/_games/SHOW/<letter>/NAME.PAK`) are nxc's own, as the loader is:
+     each file the record names that the new list has not is deleted; then, if one was, each folder of
+     `nxc/_games/SHOW` named `0` or a letter that holds nothing but files so deleted is removed, then `SHOW` if
+     nothing is left in it, as UPDATE removes them (a folder removed so is made again by a clip the list writes into
+     it); then each clip whose card file is not the list's is written. "Is the list's" trusts the record's CRC when
+     the record has the file at the list's CRC and size and the card's size agrees, so tens of MB of clips are not
+     read for their CRC.
    - **The loader's build cache**: if the loader or its hand-off is swapped, or a patch file deleted or written, each
      file in `c:/nxc/_cache` is deleted, then the folder if that leaves it empty, as UPDATE clears it.
    - **The record** (`RECORD.STG`): `NXC installed DATE SHORT`, then the `c` lines' `CRC SIZE PATH` for the loader's
@@ -311,7 +314,9 @@ nothing is taken.
     D - nxc/Old Game (1984)(X)/Old Game (1984)(X).nxc
     C 5E6F7A8B.OBJ nxc/New Game (1985)(Y)/New Game (1985)(Y).nxc
     R - nxc/Old Game (1984)(X)
-    C 9C8D7E6F.OBJ nxc/_games/SHOW03.PAK
+    D - nxc/_games/SHOW/O/2468ACE0.PAK
+    R - nxc/_games/SHOW/O
+    C 9C8D7E6F.OBJ nxc/_games/SHOW/N/13579BDF.PAK
     S NEWS.STG nxc/NEWS.TXT
     S RECORD.STG nxc/INSTALLED.TXT
     S 0F1E2D3C.OBJ dot/NXC
@@ -319,9 +324,9 @@ nothing is taken.
 
 A step is a letter, its source in `c:/nxcupd` (or `-`), and a path on the card: the card's own spelling for a file
 that is there, the list's for a new one. In UPDATE's order: the loader and hand-off (then a `c:/dot/NEXCLASH` left
-beside them deleted), the deletes, the writes, the folders, the clips, the build cache, NEWS.TXT, the record, and the
-launcher last. **Every step can be taken again** from its start, so after a cut the one that was under way is
-simply taken again:
+beside them deleted), the deletes, the writes, the folders, the clips gone and the clip folders they leave empty,
+the clips written, the build cache, NEWS.TXT, the record, and the launcher last. **Every step can be taken again**
+from its start, so after a cut the one that was under way is simply taken again:
 
 | Step | What | Taken again |
 |---|---|---|

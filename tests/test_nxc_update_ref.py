@@ -549,6 +549,152 @@ class Small(unittest.TestCase):
         self.assertEqual(F.diff(F.tree(out), F.tree(self.oracle1)), [])
 
 
+def show_clips(release: Path, date: str, put: dict[str, bytes], drop=()) -> str:
+    """Clip files put in or taken out of a release's nxc/_games/SHOW/<letter>/, as make_release lays them out (a
+    folder left empty taken out too), its lists made again. Returns its id."""
+    for name, data in put.items():
+        p = release / "nxc" / "_games" / "SHOW" / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+    for name in drop:
+        (release / "nxc" / "_games" / "SHOW" / name).unlink()
+    for folder in sorted((release / "nxc" / "_games" / "SHOW").glob("*")):
+        if folder.is_dir() and not any(folder.iterdir()):
+            folder.rmdir()
+    return F.remake(release, date)
+
+
+class ClipFolders(unittest.TestCase):
+    """Clips where releases put them, nxc/_games/SHOW/<letter>/NAME.PAK. R1: A's only clip gone (A empty), one of
+    B's two gone, D's gone (the player keeps a file in D), E's gone and another for E new (E removed, then made
+    again), F new. R2: every clip gone but SHOW.IDX: each letter folder left empty, and SHOW. R3: R0 with a patch
+    changed, no clip gone. As UPDATE leaves the card (drop_clips: if a clip went, each empty folder of a letter, then
+    SHOW)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = F.TempDir()
+        w = cls.tmp.path
+        patches = fake_patches(w / "p0", {g: g.encode() + b" v1" for g in GAMES[:2]})
+        cls.r0 = Path(F.make_release.build(str(w / "r0"), patches=str(patches), make_zip=False, say=F.quiet,
+                                           date="2026-12-01", with_history=False, show=False))
+        clip = lambda n, v=1: F.clip_bytes(n, v, 500 + 40 * n)
+        (cls.r0 / "nxc" / "_games" / "SHOW.IDX").write_bytes(b"NXSH idx 0")
+        show_clips(cls.r0, "2026-12-01", {"A/AAAA0001.PAK": clip(1), "B/BBBB0002.PAK": clip(2),
+                                          "B/BBBB0003.PAK": clip(3), "D/DDDD0004.PAK": clip(4),
+                                          "E/EEEE0005.PAK": clip(5)})
+        cls.r1 = w / "r1" / "nxc-install"
+        shutil.copytree(cls.r0, cls.r1)
+        show_clips(cls.r1, "2026-12-02", {"E/EEEE0006.PAK": clip(6), "F/FFFF0007.PAK": clip(7)},
+                   drop=["A/AAAA0001.PAK", "B/BBBB0002.PAK", "D/DDDD0004.PAK", "E/EEEE0005.PAK"])
+        cls.r2 = w / "r2" / "nxc-install"
+        shutil.copytree(cls.r1, cls.r2)
+        show_clips(cls.r2, "2026-12-03", {}, drop=["B/BBBB0003.PAK", "E/EEEE0006.PAK", "F/FFFF0007.PAK"])
+        cls.r3 = w / "r3" / "nxc-install"
+        shutil.copytree(cls.r0, cls.r3)
+        F.remake(cls.r3, "2026-12-04", patches={"%s/%s.nxc" % (GAMES[0], GAMES[0]): b"Alpha v2"})
+        cls.card0 = F.fake_card(w / "card0")
+        F.install(cls.card0, cls.r0)
+        d = Path(F.setup_card.find(str(cls.card0), "nxc", "_games", "SHOW", "D"))
+        (d / "my notes.txt").write_bytes(b"the player's own")
+        cls.server1 = ref.serve(F.site_for(cls.r1, w / "site1", "20261202100000"))
+        cls.server2 = ref.serve(F.site_for(cls.r2, w / "site2", "20261203100000"))
+        cls.server3 = ref.serve(F.site_for(cls.r3, w / "site3", "20261204100000"))
+        cls.n = 0
+
+    @classmethod
+    def tearDownClass(cls):
+        for s in (cls.server1, cls.server2, cls.server3):
+            s.shutdown()
+            s.server_close()
+        cls.tmp.cleanup()
+
+    def site(self, server) -> ref.Site:
+        return ref.Site("http://127.0.0.1:%d" % server.server_address[1], timeout=5)
+
+    def fresh(self, card: Path) -> Path:
+        ClipFolders.n += 1
+        out = self.tmp.path / ("run%d" % ClipFolders.n)
+        shutil.copytree(card, out)
+        return out
+
+    def planned(self, root: Path, server) -> list:
+        steps = []
+        orig = ref.write_plan
+
+        def keep(card, plan):
+            steps.extend(plan.steps)
+            return orig(card, plan)
+        ref.write_plan = keep
+        try:
+            ref.update(ref.HostCard(str(root)), self.site(server), PUB, say=F.quiet)
+        finally:
+            ref.write_plan = orig
+        ref.start(ref.HostCard(str(root)), say=F.quiet)
+        return steps
+
+    def test_the_letter_folders_left_empty_go_as_update_removes_them(self):
+        root = self.fresh(self.card0)
+        oracle, _ = F.oracle(root, self.r1, self.tmp.path / "oracle1")
+        steps = self.planned(root, self.server1)
+        self.assertEqual(F.diff(F.tree(root), F.tree(oracle)), [])
+        show = "nxc/_games/SHOW"
+        self.assertEqual([s for s in steps if s[0] == "R" and s[2].startswith(show)],
+                         [("R", "-", show + "/A"), ("R", "-", show + "/E")])
+        self.assertTrue(setup_card_finds(root, "nxc", "_games", "SHOW", "E", "EEEE0006.PAK"))
+        self.assertTrue(setup_card_finds(root, "nxc", "_games", "SHOW", "D", "my notes.txt"))
+        self.assertFalse(setup_card_finds(root, "nxc", "_games", "SHOW", "A"))
+        # on to R2: each letter folder empty but the player's D, so SHOW stays
+        oracle2, _ = F.oracle(root, self.r2, self.tmp.path / "oracle2")
+        steps = self.planned(root, self.server2)
+        self.assertEqual(F.diff(F.tree(root), F.tree(oracle2)), [])
+        self.assertEqual([s for s in steps if s[0] == "R"],
+                         [("R", "-", show + "/B"), ("R", "-", show + "/E"), ("R", "-", show + "/F")])
+
+    def test_show_itself_goes_once_nothing_is_left_in_it(self):
+        card = self.fresh(self.card0)
+        (card / "nxc" / "_games" / "SHOW" / "D" / "my notes.txt").unlink()
+        root = self.fresh(card)
+        oracle, _ = F.oracle(root, self.r2, self.tmp.path / "oracle-all")
+        steps = self.planned(root, self.server2)
+        self.assertEqual(F.diff(F.tree(root), F.tree(oracle)), [])
+        self.assertFalse(setup_card_finds(root, "nxc", "_games", "SHOW"))
+        self.assertIn(("R", "-", "nxc/_games/SHOW"), steps)
+
+    def test_an_empty_folder_of_a_letter_goes_only_when_a_clip_does(self):
+        card = self.fresh(self.card0)
+        (card / "nxc" / "_games" / "SHOW" / "Q").mkdir()
+        for server, release, there in ((self.server3, self.r3, True), (self.server1, self.r1, False)):
+            root = self.fresh(card)
+            oracle, _ = F.oracle(root, release, self.tmp.path / ("oracle-q%d" % ClipFolders.n))
+            self.planned(root, server)
+            self.assertEqual(F.diff(F.tree(root), F.tree(oracle)), [])
+            self.assertEqual(setup_card_finds(root, "nxc", "_games", "SHOW", "Q"), there)
+
+    def test_a_power_cut_at_every_change(self):
+        root = self.fresh(self.card0)
+        oracle, _ = F.oracle(root, self.r1, self.tmp.path / "oracle-cut")
+        card = ref.HostCard(str(self.fresh(root)))
+        ref.update(card, self.site(self.server1), PUB, say=F.quiet)
+        before, after = F.tree(root), F.tree(oracle)
+        for k in range(card.changes):
+            run = self.fresh(root)
+            c = ref.HostCard(str(run))
+            c.cut_at = k
+            with self.assertRaises(ref.PowerCut):
+                ref.update(c, self.site(self.server1), PUB, say=F.quiet)
+            c.cut_at = None
+            if not c.exists("dot/NXC"):
+                self.assertTrue(ref.rescue_launcher(c), k)
+            ref.start(c, say=F.quiet)
+            ref.start(c, say=F.quiet)
+            self.assertIn(F.tree(run), (before, after), k)
+            ref.update(c, self.site(self.server1), PUB, say=F.quiet)
+            ref.start(c, say=F.quiet)
+            self.assertEqual(F.diff(F.tree(run), after), [], k)
+            shutil.rmtree(run)
+
+
 class MdirLines(unittest.TestCase):
     """mdir's lines as ImageCard reads them, at any time of day (a one-digit hour before 10:00)."""
 

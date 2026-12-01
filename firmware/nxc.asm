@@ -761,18 +761,6 @@ stub_stack      equ     $4000
 
 ; =============================================================================================== the update's parts
 
-; Until a part's code lands, its place holds a stand-in of the same size: every entry answers E_NOT_YET.
-        MACRO   UPD_STANDIN tag
-        disp    $6000
-        DUP     16
-        ld      a,E_NOT_YET
-        ret
-        EDUP
-        ds      $2000 - 16 * 3 - 4, 0
-        db      tag
-        ent
-        ENDM
-
         disp    $4000                       ; part 3, HASH
         MODULE  hash
         include "upd_hash.asm"

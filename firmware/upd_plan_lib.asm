@@ -37,6 +37,8 @@ FB_DEL          equ 7                       ; to be deleted
 CB_RSEEN        equ 2
 CB_TRUST        equ 3                       ; the record has it at the list's CRC and size
 CB_SAME         equ 4                       ; the card's file is the list's
+; T_GONE's
+GB_DROP         equ 0                       ; the card has it, a file: deleted
 ; T_FOLDER's; +8 its entries, +10 nxc's files in it, +12 those deleted, +14 files new in it
 DB_CARD         equ 0
 DB_UNDER        equ 1                       ; its name starts with _
