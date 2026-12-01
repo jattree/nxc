@@ -545,7 +545,9 @@ tail:
 tl_text:                                    ; what it says (inst_say.asm), at the ROM's addresses (inst_txt.asm)
         DISP    TXT_AT
         include "inst_say.asm"
-        db      "NXT1"                      ; (its tag, last)
+        ASSERT  $ <= TXT_AT + $2000 - 4, "the text page is full"
+        ds      TXT_AT + $2000 - 4 - $, 0   ; (8K in all, so that the files after it keep their places in the card's
+        db      "NXT1"                      ; clusters, as before it was there); its tag last
 txt_disp_end:
         ENT
 tl_nexclash:    incbin  "../sdcard/dot/NEXCLASH"

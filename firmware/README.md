@@ -250,8 +250,9 @@ tail` and a 0, then each file's place from the tail's start and its length, 4 by
 entry with an empty path ends it), which `make_release.py` and `setup_card.py` read. sjasmplus builds it in pages of its
 own (from 96, never banks of the `.nex`), for the places and lengths, and appends the same bytes to `INSTALL.NEX` with
 `OUTPUT "INSTALL.NEX", a` after `SAVENEX CLOSE`, so that the build is still the one command and leaves no other file.
-Between the list and the first file comes, unlisted, what `INSTALL.NEX` says on its screens (`inst_say.asm`, 5K, its
-tag `NXT1` last): see "The text page" below.
+Between the list and the first file comes, unlisted, what `INSTALL.NEX` says on its screens (`inst_say.asm`, 5K,
+padded to 8K with its tag `NXT1` last, so that the files after it keep their places in the card's clusters as before):
+see "The text page" below.
 
 **The text page** (`inst_txt.asm`). Its screens' words are not in its banks: they are assembled in the tail at
 addresses 0x2000 to 0x3FFF (the ROM's, which no text is ever read from otherwise) and read at the start, after the
