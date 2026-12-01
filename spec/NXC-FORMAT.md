@@ -335,24 +335,29 @@ writes the same bytes.
 ### PKS1: a set's chunks on BNK1 banks, for a packed .nex
 
 Optional, one for each `SET2` block that has a chunk on a bank `BNK1` gives, and (since 26.12.04) one for each `SET3`
-block that has a chunk on a bank it adds. Like `PAK1`, nothing about a build depends on it: it lets a reader writing a
-packed `.nex` (below) leave such a bank out with the set chosen, the chunk's stream following the bank's (a `SET3`'s bank
-has none) for the stub to apply, and still check the build's CRC.
+block that has a chunk on a bank it adds or (since 26.12.05) on a bank `BNK1` gives. Like `PAK1`, nothing about a build
+depends on it: it lets a reader writing a packed `.nex` (below) leave such a bank out with the set chosen, the chunk's
+stream following the bank's (a bank a `SET3` adds has none) for the stub to apply, and still check the build's CRC.
 
-- 1 byte, in the clear: the `SET2`'s stream index
+- 1 byte, in the clear: the set's stream index
 - then, encrypted under tag `PKS1` with that stream index as its index: 1 byte n, then n entries of 9 bytes, in the
   order of their banks: the bank (1); the term of the bytes the chunk changes (4): the bank's CRC term (as in `PAK1`)
   with the chunk applied, XOR its term without, which is the term of the two XORed, as the term is linear; and the
   CRC-32 of the chunk's stream as the set's block holds it, decrypted. For a `SET3` the banks are those it adds that
-  its chunks are on, none of the base's, and the bank without the chunk is 16,384 zeros, whose term is 0: the entry's
-  term is the bank's as built with the set
+  its chunks are on, whose bank without the chunk is 16,384 zeros, whose term is 0, so that the entry's term is the
+  bank's as built with the set; and (since 26.12.05) the `BNK1` banks its chunks are on, each entry as a `SET2`'s. Never
+  a bank of the game's own (from its snapshot or tape), for a `SET2` or a `SET3`. Before 26.12.05 a `SET3`'s block gave
+  the banks it adds only
 
 A bank B left out with its chunk moves R to `S(R) ^ term(B) ^ term(chunk)`, and a bank a `SET3` adds, which has no
 `PAK1` entry, to `S(R) ^ term(chunk)`; sets chosen together touch different bytes of a bank, but a reader applies at
 most one chunk to a bank it leaves out. A reader uses the first `PKS1` for a stream index; one whose decrypted part is
 not 1 + 9n bytes, n at most 112, it takes as none; a bank of 112 or above, or one given twice in a block, is damage. A
 reader reads only the `PKS1` of a set chosen, and before 26.12.04 none of a `SET3`'s: a `SET3`'s is skipped by such a
-reader, which writes the banks it adds whole, as it did before.
+reader, which writes the banks it adds whole, as it did before. A reader of 26.12.04 takes from a `SET3`'s block the
+entries for banks it adds only, and writes the `SET3`'s `BNK1` banks whole whatever the block gives, so a block with
+the later entries builds the same file for it as one without. A reader of 26.12.05 writes whole a `BNK1` bank a chosen
+`SET3`'s chunk is on that its block does not give, as in a block `nxc.py pak` wrote before 26.12.05.
 
 ### SCR1: a loading screen
 
@@ -1027,13 +1032,13 @@ and it starts the build exactly as `.nexload` starts the bare `.nex`, by the men
 bank a chosen `SET3` adds is packed too when the stub applies its chunk: it has no stream of its own, only its chunk's. `tools/nxc.py PATCH GAME --bare --packed` writes the same file.
 
 **A chosen set's chunk** on such a bank is the stub's to apply (since 26.12.03) when: it is the only chunk of the
-chosen sets on that bank; its set is not a `SET3`; the set's `PKS1` gives the bank; and there are two banks from 8 up,
+chosen sets on that bank; its set is a `SET2` or (since 26.12.05) a `SET3`; the set's `PKS1` gives the bank; and there are two banks from 8 up,
 on this Next, that the build does not list, besides M0: the lowest two, S1 and S2, whose pages 2 x S1, 2 x S1 + 1 and
 2 x S2 the stub decodes a chunk into (18,432 bytes at most), never written by `.nexload` and not part of the build. So
 is (since 26.12.04) a chosen `SET3`'s chunk on a bank it adds, on the same terms (the only chunk there, the `SET3`'s
 `PKS1` giving the bank, S1 and S2, and no trainer the menu offers changing the bank); that bank is then one of P with
 no stream of its own. Any other bank a chosen set changes is written whole, as before, among them a bank a `SET3` adds
-with no chunk (zeros) and a `SET3`'s chunk on a bank of the base.
+with no chunk (zeros), a bank of the game's own a set changes, and (until 26.12.05) a `SET3`'s chunk on a `BNK1` bank.
 
 **Where the streams go.** The banks that can be packed, P, are taken from the top down. Each stream is placed whole,
 right-aligned in what is left of the first region opened that has the room for it. Regions are opened in this order,

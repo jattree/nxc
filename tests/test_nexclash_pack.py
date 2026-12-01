@@ -383,8 +383,9 @@ class Packed(unittest.TestCase):
 @unittest.skipUnless(T.ZX0_TOOL.exists(), "the zx0 compressor is missing: set NXC_ZX0_DIR")
 class PackedSet3(unittest.TestCase):
     """A chosen SET3's chunks on the banks it adds (since 26.12.04): each one's PKS1 entry lets the stub apply it over
-    zeros, the bank having no stream of its own, and a bank no region has room for holds its own chunk's stream. The
-    made-up game with Enhanced (made_up(big=True)): banks 40 to 45 added, 45's chunk (12K) in itself."""
+    zeros, the bank having no stream of its own, and a bank no region has room for holds its own chunk's stream. Its
+    chunks on BNK1 banks (since 26.12.05) by the stub too, over the bank's own stream, as a SET2's. The made-up game with
+    Enhanced (made_up(big=True)): banks 40 to 45 added, 45's chunk (12K) in itself, and chunks on BNK1 banks 9 and 20."""
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -427,8 +428,8 @@ class PackedSet3(unittest.TestCase):
 
     def test_its_banks_by_the_stub(self) -> None:
         # 40, 41, 44 and 45 by the stub, each its chunk alone; 45, which no region had room for, holds its own chunk's
-        # stream; 42 (a chunk over 16K) and 43 (zeros, no chunk) whole, and so are 9 and 20, the SET3's chunks on BNK1
-        # banks. M0 is 46, the chunk's pages 47 and 48.
+        # stream; 42 (a chunk over 16K) and 43 (zeros, no chunk) whole. 9 and 20, BNK1 banks, by the stub with the SET3's
+        # chunks on them (since 26.12.05), each chunk's stream after the bank's. M0 is 46, the chunk's pages 47 and 48.
         for keys in ("3", "34"):
             with self.subTest(keys=keys):
                 got = self.check(self.pak, keys)
@@ -438,7 +439,11 @@ class PackedSet3(unittest.TestCase):
                     self.assertNotEqual(entries[b][2], 0xFFFF)
                 self.assertEqual(entries[45][0], 2 * 45)
                 self.assertTrue(got[18 + 45])
-                for b in (42, 43, 9, 20):
+                for b in (9, 20):
+                    self.assertNotEqual(entries[b][1], 0xFFFF)
+                    self.assertGreater(entries[b][2], entries[b][1])
+                    self.assertFalse(got[18 + b])
+                for b in (42, 43):
                     self.assertNotIn(b, entries)
                     self.assertTrue(got[18 + b])
                 self.assertEqual(pages, (94, 95, 96))
@@ -446,22 +451,48 @@ class PackedSet3(unittest.TestCase):
                     self.assertNotEqual(entries[12][2], 0xFFFF)              # Smooth's too, a SET2's
 
     def test_its_pks1(self) -> None:
-        # An entry for each bank it adds that its chunk is on, none for a bank of the base; the term of the bank with
-        # the chunk over zeros, and the CRC-32 of the chunk's stream.
+        # An entry for each bank it adds that its chunk is on, the term of the bank with the chunk over zeros; and (since
+        # 26.12.05) for each BNK1 bank its chunk is on, 9 and 20, the term of the bank with the chunk XOR without, as a
+        # SET2's; none for 2, a bank of the game's. Each with the CRC-32 of the chunk's stream.
         st, bl = nxc.check_key(self.pak, self.game)[:2]
         e = nxc.big_sets(self.pak)[0]
         streams = {}
         chunks = dict(nxc.read_set(st, e, streams)[1])
         d = next(x for t, x in bl if t == nxc.PKS_TAG and x[0] == e["stream"])
         x = nxc.parse_pak(st.block(nxc.PKS_TAG, e["stream"])(d[1:]))
-        self.assertEqual(sorted(x), [40, 41, 42, 44, 45])
-        self.assertTrue({9, 20} <= set(chunks))
+        self.assertEqual(sorted(x), [9, 20, 40, 41, 42, 44, 45])
+        self.assertIn(2, chunks)
+        own = {}
+        for tg, b_ in bl:
+            if tg == b"BNK1":
+                b, n = struct.unpack_from("<BH", b_)
+                own[b] = (nxc.unzx0(st.block(b"BNK1", b)(b_[3:]), n) if n else b"").ljust(16384, b"\0")
         for b, (term, crc) in x.items():
-            bank = bytearray(16384)
+            before = own.get(b, bytes(16384))
+            bank = bytearray(before)
             for place, o in enumerate(nxc.chunk_offsets(chunks[b]), nxc.BITMAP):
                 bank[o] = chunks[b][place]
-            self.assertEqual(term, zlib.crc32(bytes(bank), 0xFFFFFFFF) ^ 0xFFFFFFFF)
+            self.assertEqual(term, nxc.crc_term(bytes(bank)) ^ nxc.crc_term(before))
             self.assertEqual(crc, zlib.crc32(streams[b]))
+
+    def test_its_pks1_before_26_12_05(self) -> None:
+        # A patch paked by 26.12.04's nxc.py: the SET3's PKS1 gives only the banks it adds, so its chunks on BNK1 banks 9
+        # and 20 are written whole, as before, and the banks it adds are still the stub's.
+        st, bl = nxc.check_key(self.pak, self.game)[:2]
+        e = nxc.big_sets(self.pak)[0]
+        out = []
+        for tg, d in bl:
+            if tg == nxc.PKS_TAG and d[0] == e["stream"]:
+                x = nxc.parse_pak(st.block(nxc.PKS_TAG, d[0])(d[1:]))
+                d = d[:1] + st.block(nxc.PKS_TAG, d[0])(nxc.pak_bytes({b: v for b, v in x.items() if b in BIG_ADDED}))
+            out.append([tg, d])
+        old = nxc.seal(self.pak[:nxc.CHECK_AT], out, st)
+        got = self.check(old, "34")
+        entries, _ = Packed.listing(None, got)
+        for b in (9, 20):
+            self.assertNotIn(b, entries)
+            self.assertTrue(got[18 + b])
+        self.assertTrue(all(b in entries for b in (40, 41, 44, 45)))
 
     def test_without_its_pks1(self) -> None:
         # A patch from before 26.12.04's nxc.py pak: no PKS1 for the SET3, so every bank it adds is written whole.

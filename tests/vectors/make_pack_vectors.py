@@ -52,7 +52,8 @@ def main() -> None:
     for name, kw in CHOICES.items():
         m0["expected"][name] = dict(bare=digest(nxc.apply(holes, game=game, **kw)), packed=digest(nxc.apply_packed(holes, game, ram_top=39, **kw)))
     # The same game with Enhanced, a SET3 adding banks 40 to 45, in place of Red (since 26.12.04): its PKS1, and the
-    # stub applying its chunks on the banks it adds, bank 45 holding its own chunk's stream.
+    # stub applying its chunks on the banks it adds, bank 45 holding its own chunk's stream; and (since 26.12.05) its
+    # chunks on BNK1 banks 9 and 20, their entries in its PKS1 and the stub applying them after each bank's stream.
     big, game3 = P.made_up(nonce=NONCE, master=MASTER, big=True)
     assert game3 == game
     big = nxc.with_pak(big, game)
@@ -60,8 +61,9 @@ def main() -> None:
     st3, bl3 = nxc.check_key(big, game)[:2]
     stream = nxc.big_sets(big)[0]["stream"]
     d3 = next(d for t, d in bl3 if t == nxc.PKS_TAG and d[0] == stream)
+    pks3 = nxc.parse_pak(st3.block(nxc.PKS_TAG, stream)(d3[1:]))
     set3 = {"patch_md5": hashlib.md5(big).hexdigest(), "stream": stream, "added": sorted(P.BIG_ADDED),
-            "PKS1": st3.block(nxc.PKS_TAG, stream)(d3[1:]).hex(), "expected": {}}
+            "bnk1": sorted(set(pks3) - set(P.BIG_ADDED)), "PKS1": st3.block(nxc.PKS_TAG, stream)(d3[1:]).hex(), "expected": {}}
     for name, kw in SET3_CHOICES.items():
         set3["expected"][name] = dict(bare=digest(nxc.apply(big, game=game, **kw)), packed=digest(nxc.apply_packed(big, game, **kw)))
     desc, _ = nxc.menu_description(patch)
@@ -74,7 +76,7 @@ def main() -> None:
                    description=desc.hex(), menu_nex=digest(nxc.apply_menu(patch, game)),
                    m0_in_a_bank_not_listed=dict(file="vector_pack_m0.nxc", **m0),
                    set3=dict(file="vector_pack_set3.nxc", menu_keys="as above, but 3 the colours line is Enhanced, a SET3 "
-                             "adding banks 40 to 45", **set3))
+                             "adding banks 40 to 45, with chunks on BNK1 banks 9 and 20 too", **set3))
     (HERE / "vectors_pack.json").write_text(json.dumps(vectors, indent=1) + "\n")
 
 

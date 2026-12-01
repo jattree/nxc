@@ -179,8 +179,8 @@
  },
  "set3": {
   "file": "vector_pack_set3.nxc",
-  "menu_keys": "as above, but 3 the colours line is Enhanced, a SET3 adding banks 40 to 45",
-  "patch_md5": "4c292e52cc476a4043fb9f20bcaae7a9",
+  "menu_keys": "as above, but 3 the colours line is Enhanced, a SET3 adding banks 40 to 45, with chunks on BNK1 banks 9 and 20 too",
+  "patch_md5": "c811348fedabe8298fcbf23ec836c486",
   "stream": 0,
   "added": [
    40,
@@ -190,7 +190,11 @@
    44,
    45
   ],
-  "PKS1": "0528a10f241e8b69c06c29bced4f4123e860232a37d2429d9e59e4b42cb8e8d285479d0af22d68c51a4d7a6c3bb8",
+  "bnk1": [
+   9,
+   20
+  ],
+  "PKS1": "0709a6b5cd534b45d11f14218726f4794ace7928a10f241e8b69c06c29bced4f4123e860232a37d2429d9e59e4b42cb8e8d285479d0af22d68c51a4d7a6c3bb8",
   "expected": {
    "nothing": {
     "bare": {
@@ -211,9 +215,9 @@
      "md5": "f3a642b5d24f6a05a17c33404132148d"
     },
     "packed": {
-     "length": 360960,
-     "crc32": "b7202faa",
-     "md5": "b8269c744a049a2c1498ac214fc2bc5a"
+     "length": 328192,
+     "crc32": "d9a1fcd4",
+     "md5": "6e55ef49cc5cd05f512f0de350e1264d"
     }
    },
    "Enhanced and Smooth": {
@@ -223,9 +227,9 @@
      "md5": "7cd4a0126162b8a0e1a1bd44f69ec3d4"
     },
     "packed": {
-     "length": 360960,
-     "crc32": "b2343e8f",
-     "md5": "e7260ff37126ba58e38306b722209f9c"
+     "length": 328192,
+     "crc32": "e4431741",
+     "md5": "6db7ef2e0234736770e837a890395cf2"
     }
    },
    "Enhanced and Lives": {
@@ -235,9 +239,9 @@
      "md5": "c19493d75143ab3ca285a245ee7dc340"
     },
     "packed": {
-     "length": 360960,
-     "crc32": "253a2890",
-     "md5": "caa956af8ea7b1a6481f86ba9c36aa25"
+     "length": 328192,
+     "crc32": "4bbbfbee",
+     "md5": "8327c7d99536204d37679df289e7fd9b"
     }
    }
   }

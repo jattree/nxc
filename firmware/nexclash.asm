@@ -98,7 +98,7 @@ NR_MMU4         equ $54
 NR_MMU5         equ $55
 
 LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 3 adds .sna only
-        define  LOADER_DATE "26.12.04"      ; this command's own date, year.month.day: raise it with every change. The
+        define  LOADER_DATE "26.12.05"      ; this command's own date, year.month.day: raise it with every change. The
                                             ; menu shows it at the end of the footer's upper bar, and the refusal
                                             ; for a newer loader names it
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
@@ -12494,10 +12494,10 @@ FILE_CACHE_AT   equ FILE_REJ_AT + rej_size
 ; M0's second page, M0 being the bank after the most the game needs; M0's stub
 ; (firmware/pakstub.asm) decodes them before it starts the build as .nexload would. A bank a chosen
 ; set changes is left out too when the stub can apply the set's chunk itself: the only chunk on it,
-; of a set that is not the SET3, with a PKS1 entry, and two banks the build does not list to decode
-; it into (pk_head, pk_sets); the chunk's stream, decrypted, follows the bank's, and goes into the
-; CRC by the term PKS1 gives. Since 26.12.04 so is a bank the chosen SET3 adds, with its chunk and
-; no stream of its own; such a bank may hold its chunk's stream itself when no region opened has
+; with a PKS1 entry, and two banks the build does not list to decode it into (pk_head, pk_sets); the
+; chunk's stream, decrypted, follows the bank's, and goes into the CRC by the term PKS1 gives (a
+; SET3's chunk on such a bank since 26.12.05). Since 26.12.04 so is a bank the chosen SET3 adds,
+; with its chunk and no stream of its own; such a bank may hold its chunk's stream itself when no region opened has
 ; room, as the stub decodes a chunk before its bank. The streams are
 ; placed from the top down, each in the first room above its own bank (pk_layout, as nxc.py's
 ; pak_layout), so the file is still written in .nex order and nothing waits in memory. The build's
@@ -13099,23 +13099,21 @@ pk_plan:
         ret
 
 ; A chosen set's chunk head in tagbuf (bank, length), at blk_pos, of slot cur_kind. The stub may
-; apply it when it is the only chunk on its bank, of a set that is not the chosen SET3 on a bank the
-; base lists, or of the SET3 on a bank it adds (since 26.12.04), and there are banks to decode it
-; into: its stream's place and length, and the slot, are kept for pk_sets. Otherwise its bank is
-; written whole (and another set's chunk on a bank the SET3 adds refused by the build, bank_sets).
+; apply it when it is the only chunk on its bank, of any chosen set on a bank the base lists (the
+; SET3's too since 26.12.05), or of the SET3 on a bank it adds (since 26.12.04), and there are banks
+; to decode it into: its stream's place and length, and the slot, are kept for pk_sets. Otherwise its
+; bank is written whole (and another set's chunk on a bank the SET3 adds refused by the build,
+; bank_sets).
 pk_head:
         ld      a,(tagbuf)
         cp      112
         ret     nc                          ; (the build refuses it)
         ld      hl,pk_bmap
-        call    pk_bit                      ; NZ: a bank the SET3 adds
+        call    pk_bit                      ; NZ: a bank the SET3 adds, the SET3's alone
+        jr      z,.keep
         ld      a,(pk_bigk)
         ld      hl,cur_kind
-        jr      nz,.added
         cp      (hl)
-        jr      z,.whole
-        jr      .keep
-.added: cp      (hl)
         jr      nz,.whole
 .keep:  ld      a,(pk_s2)
         or      a

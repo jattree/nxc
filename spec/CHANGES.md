@@ -6,6 +6,46 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.05: `PKS1` for a `SET3`'s chunks on `BNK1` banks, and the stub applies them
+
+- **What:** a chosen `SET3`'s chunks on the patch's own `BNK1` banks are packed too, as a `SET2`'s are.
+  - **`PKS1` for a `SET3`.** `tools/nxc.py pak` now writes in a `SET3`'s `PKS1` an entry for each `BNK1` bank its chunks
+    are on, as well as for each bank it adds. Such an entry is a `SET2`'s: the bank, the term of the bank with the chunk
+    applied XOR its term without, and the CRC-32 of the chunk's stream. A `SET3` with chunks on `BNK1` banks and none on
+    the banks it adds now has a `PKS1` too. Entries stay in the order of their banks, at most 112. Spec: "PKS1".
+  - **The packed `.nex`.** A `BNK1` bank the chosen `SET3`'s chunk is on is left out on the terms a `SET2`'s chunk has:
+    the only chunk of the chosen sets there, an entry for the bank in the `SET3`'s `PKS1`, no trainer the menu offers on
+    the bank, not the entry bank, and two banks S1 and S2. Its stream lies in a region as before, the chunk's stream after
+    it, and the stub applies the chunk. The bank goes into the CRC by its `PAK1` term XOR the entry's. A `SET3`'s chunk on
+    a bank of the game's own (from its snapshot or tape) is still written whole. Spec: "A packed .nex".
+  - **Effect,** with the `SET3` chosen: of the 111 chunks the 35 published `SET3` options have on `BNK1` banks, 80 are now
+    the stub's. Of the other 31, 28 are on the entry bank, two are Chase H.Q.'s (no two banks for a chunk's pages), and one
+    is Space Harrier's bank 13, written whole as no region above it has room. Space Harrier Enhanced, whose `SET3` adds one
+    bank and colours 32 of the patch's own, goes from 597,248 bytes packed to 285,952. Dizzy (the Ultimate Cartoon
+    Adventure) Enhanced goes from 367,872 to 236,800. The 35 options' files are 10,886,144 bytes in all, from 11,787,264.
+- **Reader needs:** no `OPT1` level and no flag. Patches with the wider block build the same files, byte for byte, as
+  before, with every reader before this one.
+  - The 26.12.04 dot command writes a `SET3`'s chunk on a bank of the base whole before it reads `PKS1` (`pk_head`), so
+    it takes from the block only the entries for banks the `SET3` adds. 26.12.04's `nxc.py` does the same (`pak_chunks`
+    wants a bank the `SET3` adds).
+  - The 26.12.03 dot command and `nxc.py` read no `SET3`'s `PKS1` at all. Earlier readers do not know `PKS1`.
+  - OverSpec's reader does not know `PKS1` and skips it.
+  - Checked on the harness: the loaders of 26.11.30 (`edc82b6`, whose loader is the one release `91dcf66` carries, CRC
+    `8ddfe94c`), 26.12.02 (`518c511`), 26.12.03 (`31a413b`) and 26.12.04 (`f9078f7`), each assembled from its own source
+    and run on its own `tests/nexclash_harness.py`, given the 34 published patches with a `SET3` before and after they
+    were paked again, every target whose game is to hand (41): with no choice, each set alone (each `SET3` option among
+    them), each toggle alone, the first trainer and all together, 167 runs each. Each loader wrote the same file both
+    times, byte for byte, and refused nothing. The `apply_enter` of 26.12.03's and 26.12.04's `nxc.py` is the same for
+    those patches before and after, 168 builds each.
+  - A patch paked before 26.12.05 still builds with the new loader: those `BNK1` banks are written whole, as before.
+- **Stubs:** none changed.
+- **Vectors:** `vectors_pack.json`, `set3`: `vector_pack_set3.nxc` paked again, its `SET3`'s `PKS1` now with entries for
+  `BNK1` banks 9 and 20 (`bnk1` lists them) besides the banks it adds, and its `Enhanced` choices' packed digests (banks
+  9 and 20 now left out). `vector_pack.nxc` and `vector_pack_m0.nxc` are unchanged.
+- **Patches:** the 34 published patches with a `SET3`, run through `nxc.py pak` again: each `SET3`'s `PKS1` gains its
+  `BNK1` banks. `PAK1`, every `SET2`'s `PKS1` and the `SET3`'s entries for the banks it adds are unchanged. Every build is
+  byte for byte as before (168 builds checked), and so is every `.nfo` and menu description.
+
 ## 26.12.04: `PKS1` for a `SET3`, and the stub applies a chosen `SET3`'s chunks on the banks it adds
 
 - **What:** four changes, so that a chosen `SET3` (usually Enhanced colours) is packed too.

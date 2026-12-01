@@ -428,7 +428,7 @@ then reads `[Spanish]` with no language set chosen and the set's name, such as `
 The command shows the same menu, from the same `menu.asm`, as a `.nex` that carries it (the spec's "The menu"): a blue bar
 with the title and stripes, the publisher in white below, `TRAINER` and `OPTIONS` in yellow, `ON`
 green and `OFF` red, `ENTER play` and `BREAK exit`, the help from `HLP1` of the line last keyed (the number keys are the only keys;
-no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.04`), which is also in its refusal `Needs a .nxcload after 26.12.04` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
+no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.05`), which is also in its refusal `Needs a .nxcload after 26.12.05` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
 (after the tape parts) into the page at 0xA000, with interrupts off, and builds the description there from the patch; the font
 is ROM 3's, read from the card's `C:/MACHINES/NEXT/enNextZX.rom` at 0xFD00, as a dot command cannot see the ROM (without the
 file it stops with `Needs NEXT/enNextZX.rom: no font`). It switches to layer 0 for the menu if the caller is in another, and
@@ -600,7 +600,7 @@ Since 26.12.03, ENTER with the clash fix on writes the packed `.nex` when the bu
 changes, chosen or not, and that is not the entry bank, is left out of the file, and its stream, decrypted, lies in a bank above it, in a spare bank the
 build does not list (since 26.12.04), or in M0, the bank after the most the game needs, whose stub (`pakstub.asm`, 806 bytes) decodes them at 28 MHz as the game starts and then
 starts it as `.nexload` would. A bank a chosen set, language or toggle changes is left out too when its chunk is the only
-one there, of a set that is not the `SET3` (or, since 26.12.04, of the `SET3` on a bank it adds), and the patch's `PKS1` for that set gives it: the chunk's stream, decrypted,
+one there, of any chosen set (the `SET3`'s since 26.12.04 on a bank it adds, and since 26.12.05 on the patch's own banks too), and the patch's `PKS1` for that set gives it: the chunk's stream, decrypted,
 follows the bank's, and the stub decodes it into the two lowest banks from 8 up the build does not list (besides M0) and
 writes its bytes where its bitmap says (`pk_head`, `pk_sets`; in the stub, `chunk`). Any other bank a set changes is
 written whole as before. The file is still written in `.nex` order, and the build's CRC is still the bare `.nex`'s,
@@ -644,6 +644,15 @@ and the stub 5.7 s (4.9 s before, for the stub's 23 more banks; on the harness t
 faster loops). Started again it loads the kept build, so it pays the stub and not the writing: 0.6 s more than before. On
 the harness the build's own work after ENTER is 14.1 s, from 16.0 s: the CRC 5.0 s, the key stream 4.6 s, copying 0.9 s,
 and decoding, zeroing and applying chunks, now mostly for the 50 banks the command still makes, 2.8 s (4.4 s before).
+
+Since 26.12.05 the `SET3`'s chunks on the patch's own `BNK1` banks are the stub's too, as a `SET2`'s are: `nxc.py pak`
+gives those banks in the `SET3`'s `PKS1` (all 34 published patches with a `SET3` carry it), and `pk_head` keeps a
+`SET3`'s chunk on a bank of the base as any set's, a chunk on a bank the `SET3` adds still only the `SET3`'s; `pk_sets`
+and `pk_take` then treat the entry as a `SET2`'s, its term XORed into the bank's `PAK1` term. The 26.12.04 command
+marks such a chunk's bank whole in `pk_head`, before `PKS1` is read, so it writes what it wrote before from the wider
+block. Of the 111 chunks the 35 published `SET3` options have on `BNK1` banks, 80 are now the stub's (28 of the rest are
+on the entry bank). Space Harrier Enhanced colours 32 of the patch's own banks and adds one: packed, 285,952 bytes, from
+597,248. Room it took: none; the packed part is 5 bytes smaller (3,499, 7,894 of its page with its tables).
 
 The packed part (`pak_start`, 3,014 bytes, 7,646 of its page with its tables) is read at ENTER by the cache's part into
 an 8K page `work_begin` takes beyond the build's own when there is one, and runs from it at 0x6000 (`pak_call`), as the

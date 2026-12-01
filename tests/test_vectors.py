@@ -602,7 +602,8 @@ class PackVectors(unittest.TestCase):
 
     def test_a_set3_chosen(self) -> None:
         # Its PKS1: an entry for each bank it adds that its chunk is on, the term of that bank over zeros with the chunk
-        # applied, and the CRC-32 of the chunk's stream; and each choice's bare and packed .nex.
+        # applied, and (since 26.12.05) for each BNK1 bank it is on, the term of that bank with the chunk applied XOR
+        # without; each with the CRC-32 of the chunk's stream; and each choice's bare and packed .nex.
         v = self.v["set3"]
         patch = (VECTORS / v["file"]).read_bytes()
         self.assertEqual(hashlib.md5(patch).hexdigest(), v["patch_md5"])
@@ -613,15 +614,23 @@ class PackVectors(unittest.TestCase):
         e = next(x for x in nxc.big_sets(patch) if x["stream"] == v["stream"])
         streams = {}
         chunks = dict(nxc.read_set(st, e, streams)[1])
+        whole = {}
+        for t, x in bl:
+            if t == b"BNK1":
+                b, n = struct.unpack_from("<BH", x)
+                whole[b] = (nxc.unzx0(st.block(b"BNK1", b)(x[3:]), n) if n else b"").ljust(16384, b"\0")
         self.assertEqual(len(pks), 1 + 9 * pks[0])
+        banks = []
         for i in range(pks[0]):
             b, term, crc = struct.unpack_from("<BII", pks, 1 + 9 * i)
-            self.assertIn(b, v["added"])
-            bank = bytearray(16384)
+            banks.append(b)
+            before = bytes(16384) if b in v["added"] else whole[b]
+            bank = bytearray(before)
             for place, o in enumerate(nxc.chunk_offsets(chunks[b]), nxc.BITMAP):
                 bank[o] = chunks[b][place]
-            self.assertEqual(term, zlib.crc32(bytes(bank), 0xFFFFFFFF) ^ 0xFFFFFFFF)
+            self.assertEqual(term, (zlib.crc32(bytes(bank), 0xFFFFFFFF) ^ zlib.crc32(before, 0xFFFFFFFF)) & 0xFFFFFFFF)
             self.assertEqual(crc, zlib.crc32(streams[b]))
+        self.assertEqual(sorted(set(banks) - set(v["added"])), v["bnk1"])
         for name, kw in (("nothing", {}), ("Enhanced", dict(colours="Enhanced")),
                          ("Enhanced and Smooth", dict(colours="Enhanced", toggles=["Smooth"])),
                          ("Enhanced and Lives", dict(colours="Enhanced", chosen=[1]))):
