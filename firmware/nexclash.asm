@@ -95,7 +95,7 @@ NR_MMU4         equ $54
 NR_MMU5         equ $55
 
 LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 3 adds .sna only
-        define  LOADER_DATE "26.12.01"      ; this command's own date, year.month.day: raise it with every change. The
+        define  LOADER_DATE "26.12.02"      ; this command's own date, year.month.day: raise it with every change. The
                                             ; menu shows it at the end of the footer's upper bar, and the refusal
                                             ; for a newer loader names it
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
