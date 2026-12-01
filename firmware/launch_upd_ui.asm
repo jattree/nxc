@@ -455,6 +455,9 @@ update_page:
         ld      (upd_done + 2),hl
         ld      (upd_got),hl
         ld      (upd_got + 2),hl
+        xor     a                           ; (UP_CHECK)
+        ld      (upd_phase),a
+        ld      (up_shown),a
         ld      a,UJ_UPDATE
         call    task_start
         jr      nc,.go
@@ -464,6 +467,10 @@ update_page:
         ld      (up_t),hl
 .run:   call    task_resume
         jr      c,.end
+        ld      a,(upd_phase)               ; a new phase: its heading
+        ld      hl,up_shown
+        cp      (hl)
+        call    nz,upd_heading
         ld      hl,(frames)                 ; the progress, twice a second
         ld      de,(up_t)
         or      a
@@ -504,6 +511,35 @@ update_page:
         or      a
         jr      z,.down
         jp      wait_release
+
+; A: U's phase (UP_*), shown as its heading in place of the one before.
+upd_heading:
+        ld      (up_shown),a
+        ld      e,a
+        ld      d,0
+        ld      hl,t_phases
+        add     hl,de
+        add     hl,de
+        ld      a,(hl)
+        inc     hl
+        ld      h,(hl)
+        ld      l,a
+        push    hl
+        ld      hl,0
+        ld      a,CHECK_Y
+        ld      bc,320
+        ld      de,8 << 8 | L_BLACK
+        call    rect
+        pop     hl
+        ld      de,CHECK_X
+        ld      a,CHECK_Y
+        ld      bc,L_IVORY
+        jp      draw_text_at
+t_phases:       dw      t_checking, t_working_out, t_fetching, t_putting
+t_working_out:  db      "Working out what to fetch...", 0
+t_fetching:     db      "Fetching the update...", 0
+t_putting:      db      "Putting it in place...", 0
+up_shown:       db      0
 
 ; "Fetched N K of M K", once the plan has said how much (upd_staged), at CHECK_Y + 12.
 upd_progress:

@@ -41,3 +41,4 @@ upd_counts:     ds      6                   ; PLAN's: games new, updated, remove
 upd_written:    ds      4                   ; bytes the plan's steps write
 upd_staged:     ds      4                   ; bytes still to fetch
 upd_done:       ds      4                   ; fetched so far (the objects whole)
+upd_phase:      db      0                   ; UP_*: what U is doing

@@ -198,6 +198,8 @@ upd_main:
 .needs: ld      a,E_NEEDS
         jp      ck_fail
 .files: call    files_get
+        ld      a,UP_PLAN                   ; (for U's page)
+        ld      (upd_phase),a
         ld      a,P_PLAN                    ; the plan
         ld      hl,SLOT_A
         call    part_call
@@ -205,6 +207,8 @@ upd_main:
         jp      nz,ck_fail
         call    room
         call    stage_dir
+        ld      a,UP_FETCH
+        ld      (upd_phase),a
         xor     a                           ; each object
         ld      hl,s_objs
         ld      de,obj_line
@@ -232,6 +236,8 @@ upd_main:
         call    rename
         ld      a,E_CARD
         jp      c,ck_fail
+        ld      a,UP_APPLY
+        ld      (upd_phase),a
         ld      a,P_APPLY                   ; the apply
         ld      hl,SLOT_A + 3
         call    part_call
@@ -410,7 +416,10 @@ obj_line:
         call    rename
         ld      a,E_CARD
         jp      c,ck_fail
-.done:  ld      hl,upd_done
+.done:  ld      hl,0                        ; (what came of it is in upd_done now)
+        ld      (upd_got),hl
+        ld      (upd_got + 2),hl
+        ld      hl,upd_done
         ld      de,upd_size
         jp      add32_
 .bad:   ld      a,E_PLAN

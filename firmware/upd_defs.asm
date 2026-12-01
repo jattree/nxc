@@ -75,3 +75,9 @@ E_PLAN          equ 23
 E_SAME_NAME     equ 24
 E_UPDATED       equ 25                      ; upd_counts, the release in upd_u1
 E_NOT_YET       equ 26                      ; a part still a stand-in
+
+; upd_phase: what U is doing, for its page
+UP_CHECK        equ 0
+UP_PLAN         equ 1
+UP_FETCH        equ 2
+UP_APPLY        equ 3
