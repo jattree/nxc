@@ -298,7 +298,7 @@ NextREG it changed (speed, Layer 2's bank, mode, clip window and whole first pal
 fallback, interrupt control, MMU3 to MMU7), IM 1 and I, banks 2 and 0 from their copies, the drive and folder, gives
 every page back, and sets `%G` with `IDE_INTEGER_VAR`. `M_P3DOS` is never called on a stack in the 8K, and every
 address given to esxDOS from code outside the 8K is in HL and IX both (a dot command's calls take HL). Part 1 uses
-0x8000-0xA022 for code, 0xA600-0xBE00 for data and buffers, 0xC000-0xF2CC for the screen's code, the art and the
+0x8000-0xA068 for code, 0xA600-0xBE00 for data and buffers, 0xC000-0xF2D5 for the screen's code, the art and the
 texts (none of INSTALL.NEX's art but the font, title and logo: 2.4K less than including `install_art.asm` whole); the stub's 8K holds the index, the view, a line of the list, the reveal's stripes and the clip's state to 0x3E6C.
 The clips take one more page, the media page, the first time one plays.
 
@@ -347,6 +347,10 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
   is not a game (a row would then not be a game's place): no clip at all. A game's file missing or not the length its
   entries give, an entry or a record not right: that game's picture again, and its clips not tried again until the
   cursor moves; the other games keep theirs.
+- Keys while the list is up: the frame interrupt reads the keyboard each frame and latches a key that went down since
+  the frame before (with CAPS SHIFT as it was), and the list takes it from the latch, so a tap that starts and ends
+  inside a long read or decode is still taken, once; a key held is repeated as before. The interrupt touches no
+  paged memory. In OverSpec, ten taps of 8 frames down and 10 up during 3D Stock Car's reel moved the cursor ten.
 - For a TV's overscan, the keys' last line ends at row 240 (it was 252: the list's rows are 10 apart, not 11, and
   the lines under the frame 9), and text under the frame ends by column 310 (19 columns, not 20); nothing is drawn
   right of 310 or below 240 but the picture and its frame.

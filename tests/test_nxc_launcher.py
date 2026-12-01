@@ -1131,8 +1131,9 @@ class TestClips(Base):
 
     def test_a_zx0_reel_and_a_card_in_three_records(self) -> None:
         root = self.show_card()
-        m = self.run_it(root, [("key", "6"), ("key", "6")] + [("wait", 1)] * 140 + [("key", "space")], gap=0)
-        self.assertGreaterEqual(len(self.reel_order(m, 3, 142, 2)), 5)
+        m = self.run_it(root, [("key", "6"), ("wait", 2), ("key", "6")] + [("wait", 1)] * 140 + [("key", "space")],
+                        gap=0)
+        self.assertGreaterEqual(len(self.reel_order(m, 3, 143, 3)), 5)
         b = self.run_it(root, [("key", "6")] + [("wait", 10)] * 12 + [("key", "space")], gap=2)
         self.assertEqual(self.shown(b, -1, 2), 0)                          # Beta's card, whole,
         self.assertEqual(b.var("pic_state", 1, at=-1), 0)                  # and then nothing more to do
@@ -1183,6 +1184,24 @@ class TestClips(Base):
         self.assertEqual(m.var("show_bad", at=-1), 0)
         self.assertEqual(m.var("pic_state", 1, at=-1), 0)
         self.assertIn("Ready to play", read(m.shots[-1], PIC[0] + 6, PIC[1] + 50, 14))
+
+    def test_every_tap_moves_once(self) -> None:
+        """Taps of 8 frames down and 10 up, during Gamma's zx0 reel and on through the list's games: each moves the
+        cursor exactly once, down then up; and a tap of one frame, inside a frame's decoding and drawing, is taken
+        too (the frame latches it)."""
+        root = self.show_card()
+        taps = [("key", "6", 8), ("wait", 10)] * 2
+        m = self.run_it(root, taps + [("wait", 200)] + [("key", "7", 8), ("wait", 10)] * 2 + [("wait", 200)] +
+                        [("key", "6", 8), ("wait", 10)] + [("key", "6", 8), ("wait", 10)] + [("key", "space")], gap=0)
+        self.assertEqual([m.var("cursor", at=i) for i in (2, 4)], [1, 2])
+        self.assertEqual(m.var("pic_state", 1, at=5), self.PS_SHOW)          # Gamma's reel playing,
+        self.assertEqual([m.var("cursor", at=i) for i in (7, 9)], [1, 0])    # and every tap taken
+        self.assertEqual(m.var("pic_state", 1, at=10), self.PS_SHOW)         # Alpha's
+        self.assertEqual([m.var("cursor", at=i) for i in (12, 14)], [1, 2])
+        short = self.run_it(root, [("key", "6", 8), ("wait", 10), ("key", "6", 8), ("wait", 200)] +
+                            [("key", "7", 1), ("wait", 10)] * 2 + [("key", "space")], gap=0)
+        self.assertEqual(short.var("pic_state", 1, at=4), self.PS_SHOW)
+        self.assertEqual(short.var("cursor", at=-1), 0)
 
     def test_a_key_ends_it(self) -> None:
         """A move during a clip: the next game's panel at once, the file closed, MMU2 as it was (clean, at the end)."""

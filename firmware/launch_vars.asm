@@ -9,6 +9,10 @@ im2_table:                                  ; the Next's vectors 0 to 15 (NextRE
         dw      nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr
         dw      nop_isr, nop_isr, nop_isr, frame_isr, nop_isr, nop_isr, nop_isr, nop_isr
 frames:         dw      0                   ; frame interrupts since the start
+latch_on:       db      0                   ; the frame latches keys (the list is up)
+key_latch:      db      0                   ; a key that went down, not taken yet
+latch_caps:     db      0                   ; CAPS SHIFT with it
+isr_prev:       db      0                   ; the key down at the frame before
 job:            db      0
 mmu3:           db      $ff
 my_count:       db      0

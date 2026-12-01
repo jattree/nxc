@@ -146,12 +146,33 @@ int_regs:
         db      $c6,0                       ; no UART interrupts
         db      $ff
 
+; Each frame: the count, and while the list is up a key that went down since the frame before latched (key_latch,
+; latch_caps), so that a press short enough to start and end inside a long read or decode is still taken once.
 frame_isr:
+        push    af
         push    hl
         ld      hl,(frames)
         inc     hl
         ld      (frames),hl
-        pop     hl
+        ld      a,(latch_on)
+        or      a
+        jr      z,.out
+        push    bc
+        push    de
+        call    scan_keys
+        ld      hl,isr_prev
+        cp      (hl)
+        ld      (hl),a
+        jr      z,.kept
+        or      a
+        jr      z,.kept
+        ld      (key_latch),a
+        ld      a,(caps)
+        ld      (latch_caps),a
+.kept:  pop     de
+        pop     bc
+.out:   pop     hl
+        pop     af
 nop_isr:
         ei
         reti
@@ -161,7 +182,14 @@ nop_isr:
 browse:
         call    draw_all
         call    scan_keys                   ; a key down already (the ENTER that chose the menu's item) waits to
-        ld      (held),a                    ; be let go
+        ld      (held),a                    ; be let go, and is no new press
+        di
+        ld      (isr_prev),a
+        xor     a
+        ld      (key_latch),a
+        inc     a
+        ld      (latch_on),a
+        ei
 .key:   call    key_get
         push    af                          ; a key ends the counts
         push    bc
@@ -234,7 +262,16 @@ browse:
 ; Waits for a key, making the picture meanwhile. A: an ACT_ answer (C the letter for ACT_LETTER). The moves repeat
 ; while their key is held.
 key_get:
-.again: call    scan_keys
+.again: di                                  ; a press the frame latched, taken
+        ld      a,(latch_caps)
+        ld      b,a
+        ld      hl,key_latch
+        ld      a,(hl)
+        ld      (hl),0
+        ei
+        or      a
+        jr      nz,.press
+        call    scan_keys                   ; else a key held: repeated if a move; none: the rest
         or      a
         jr      nz,.down
         ld      (held),a
@@ -242,8 +279,11 @@ key_get:
         jr      .again
 .down:  ld      hl,held
         cp      (hl)
-        jr      z,.holding
-        ld      (hl),a
+        jr      nz,.again                   ; (another: the next frame latches it)
+        jr      .holding
+.press: ld      (held),a
+        ld      a,b                         ; CAPS SHIFT as it was then
+        ld      (caps),a
         ld      hl,(frames)
         ld      de,REPEAT_DELAY
         add     hl,de
