@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Seymour Goes to Hollywood
   Publisher   Code Masters, 1991
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -23,7 +23,12 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Changes     1.0: Seymour is a Next hardware sprite in bright white with his
+  Changes     1.1: with the colour clash fix off, the game runs from the patch
+              alone, with no tape steps: the start the patch builds holds a
+              small feeder of the patch's own that hands the loader its blocks
+              from memory filled from your tape. The fixed game is byte for
+              byte 1.0's.
+              1.0: Seymour is a Next hardware sprite in bright white with his
               black detail (he has no colour of his own in the original, so he
               took each square's colour), and the objects are sprites in their
               own colours. The patch starts from the original Code Masters
@@ -47,18 +52,19 @@
               game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
-              good.
+  Tested      1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
+              good. 1.1 not yet on hardware.
 
   Replay      A machine-played recording (94 episodes, 41,530 frames, game
               over twice): every hook equal to the original, 6,465 Seymour
               plots pixel exact, 918 object draws. Pace within 0.05% of the
               original; flicker and soak clean.
 
-  Emulator    OverSpec and JNext.
+  Emulator    OverSpec and JNext. 1.1 with the fix off (the plain .nex) in
+              JNext, 2026-12-01: plays with no tape.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.0 played
+              by the owner, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 
