@@ -38,6 +38,7 @@ CHECK = 10                  # frames between two memory checks
 STRICT, LOOSE = 16, 128     # bytes of game memory that may differ: in step (a wipe's two sides), nearly (a reel)
 MAX_FRAMES = 15000          # of a recording, at most (5 minutes)
 ATTEMPT_SECONDS = 240       # an attempt that takes longer than this is given up
+FLOOR_MAX = 256             # bytes that always differ, at most, in a build that ever matches its recording
 ALONE_FRAMES = 3000         # frames OverSpec plays of a recording SkoolKit cannot read far enough
 DEADLINE = None
 RESYNC = 10                 # frames between two chances to resync in a wipe's stretch (a multiple of CHECK)
@@ -345,8 +346,47 @@ def candidates(scores, length, count):
 
 # ---- capturing
 
+def toolkit_build(cfg, work, colours):
+    """The toolkit's own build of the game from its record's start snapshot (the record's rebuild recipe, no tapes, no
+    verification: seconds), for a tape patch, whose own build starts at the tape's loader, or a game whose dump is not
+    among the reference files. The record's inputs are staged by name, as the toolkit's selftest stages them, and the
+    build is the file the record names as its Enhanced or its default output."""
+    tk = cfg['toolkit']
+    out, stage = os.path.join(work, 'toolkit'), os.path.join(work, 'stage')
+    if not os.path.isfile(os.path.join(out, 'built')):
+        for d in (out, stage):
+            shutil.rmtree(d, ignore_errors=True)
+            os.makedirs(d)
+        for name, path in tk['inputs'].items():
+            os.symlink(path, os.path.join(stage, name))
+        cmd = [sys.executable, os.path.join(tk['dir'], 'nexclash.py'), 'auto', '--no-nxc',
+               os.path.join(stage, tk['snapshot_name']), '--no-record'] + [x for x in tk['args'] if x != '--no-record']
+        for r in tk['rzx']:
+            cmd += ['--rzx', os.path.join(stage, r)]
+        for t in tk.get('tapes', []):              # a record that builds from its tapes (the toolkit's selftest does)
+            cmd += ['--tape', os.path.join(stage, t)]
+        if tk.get('decisions'):
+            with open(os.path.join(out, 'decisions.json'), 'w') as f:
+                json.dump(tk['decisions'], f)
+            cmd += ['--decisions', os.path.join(out, 'decisions.json')]
+        env = dict(os.environ, NEXCLASH_BUILD_ONLY='1')
+        if tk.get('rom'):
+            env.setdefault('NEXCLASH_NEXT_ROM', tk['rom'])
+        r = subprocess.run(cmd + ['-o', out], capture_output=True, text=True, cwd=tk['dir'], timeout=600, env=env)
+        if r.returncode:
+            raise RuntimeError('the toolkit build failed: %s' % (r.stderr or r.stdout)[-300:])
+        open(os.path.join(out, 'built'), 'w').close()
+    name = tk['enhanced'] if colours else tk['default']
+    if not name or not os.path.isfile(os.path.join(out, name)):
+        raise RuntimeError('the toolkit build failed: no %s (%s)' % (name, ', '.join(sorted(os.listdir(out)))[:200]))
+    return os.path.join(out, name)
+
+
 def build(cfg, ref, work, colours):
-    """The patched .nex (bare): the default build, or with the patch's Enhanced colours option."""
+    """The patched .nex (bare): the default build, or with the patch's Enhanced colours option; for a game given a
+    toolkit recipe, the toolkit's own build (toolkit_build)."""
+    if cfg.get('toolkit'):
+        return toolkit_build(cfg, work, colours)
     out = os.path.join(work, '%s_%s.nex' % (cfg['name'], 'enhanced' if colours else 'default'))
     args = [sys.executable, os.path.join(HERE, 'nxc.py'), os.path.join(ROOT, 'patches', cfg['folder'], cfg['patch']),
             os.path.join(ref, cfg['game'])] + ['--also=' + os.path.join(ref, t) for t in cfg.get('also', [])]
@@ -395,6 +435,8 @@ def drive(os_bin, nex, scan, pic_frames, check_frames, scratch, target=None, res
         mask = None
         for _ in range(6):
             o.text('continue', frames=4000)
+            if 'machine stopped' not in o.text('status'):    # the start not met in these frames: still running
+                continue
             have = o.memory()
             diff = np.frombuffer(have, dtype=np.uint8) != np.frombuffer(ram0, dtype=np.uint8)
             if diff[0x1B00:].sum() < 0x1000:
@@ -595,7 +637,7 @@ def loading_picture(nex, cfg, ref, work):
     with open(nex, 'rb') as f:
         d = f.read()
     screen = nxc.nex_screen(d) if d[10] & 2 else None
-    if screen is None:
+    if screen is None and cfg.get('game'):
         with open(os.path.join(ROOT, 'patches', cfg['folder'], cfg['patch']), 'rb') as f:
             off = nxc.text_fields(f.read(), b'INF1').get('build_screen', '')
         if off.isdigit():
@@ -740,7 +782,8 @@ def run_game(cfg, pick, a, source='patched'):
         build_name = 'enhanced' if cfg.get('enhanced') else 'default'
         nex = build(cfg, a.reference, scratch, bool(cfg.get('enhanced')))
         loading_picture(nex, cfg, a.reference, work)
-        target = target_state(os.path.join(a.reference, cfg['game']))
+        start = cfg['toolkit']['snapshot'] if cfg.get('toolkit') else os.path.join(a.reference, cfg['game'])
+        target = target_state(start)
         if target and target[1] is not None and target[0] == scan.start_pc and np.count_nonzero(
                 np.frombuffer(target[1], dtype=np.uint8)[0x1B00:] != np.frombuffer(scan.start_ram,
                                                                                     dtype=np.uint8)[0x1B00:]) < 0x100:
@@ -748,8 +791,11 @@ def run_game(cfg, pick, a, source='patched'):
         say('  %d frames; driving the %s build in OverSpec%s, checking its memory every %d frames' % (
             scan.frames, build_name, ', put at the recording\'s start' if target else '', CHECK))
         _, diffs, masked, _ = drive(a.overspec, nex, scan, set(), set(scan.ram), scratch, target)
-        values = sorted(diffs.values())
-        floor = values[len(values) // 20] if values else 0
+        early = sorted(diffs[k] for k in sorted(diffs)[:60])     # the first 600 frames: in step there, if anywhere
+        floor = early[len(early) // 5] if early else 0
+        if floor > FLOOR_MAX:
+            raise RuntimeError('no stretch of %d s with movement stays nearly in step: the build never matches the '
+                               'recording (%d bytes always differ)' % (length // 50, floor))
         strict, loose = max(STRICT, floor + STRICT), max(LOOSE, floor + LOOSE)
         sok, lok = step_ok(diffs, scan.frames, strict), step_ok(diffs, scan.frames, loose)
         say('  in step (within %d bytes) %d%% of frames, nearly (within %d) %d%%; the patch changes %d bytes' % (
