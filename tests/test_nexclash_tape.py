@@ -167,7 +167,7 @@ class TapeLoader(T.Base):
         cases = {"a target missing": (heads(b"\0\x01\0"), DAMAGED), "a target twice": (heads(b"\0\x03\0\x01\x01"), DAMAGED),
                  "a target that is not there": (heads(b"\0\x03\0\x01\x02"), DAMAGED), "no targets": (heads(b"\0\0"), DAMAGED),
                  "no table": (drop, DAMAGED), "a stream twice": (split, DAMAGED), "no tape flag": (opt(b"\x01\x00\x14"), DAMAGED),
-                 "an unknown flag": (opt(b"\x01\x09\x14"), LEVEL), "the rules flag without OPR1": (opt(b"\x01\x05\x14"), DAMAGED)}
+                 "an unknown flag": (opt(b"\x01\x11\x14"), LEVEL), "the rules flag without OPR1": (opt(b"\x01\x05\x14"), DAMAGED)}
         for name, (edit, said) in cases.items():
             with self.subTest(name):
                 patch = T.rekey(self.patch, self.tap, edit)
@@ -206,6 +206,46 @@ class TapeLoader(T.Base):
                     self.assertEqual(m.written, {})
                     self.assertEqual(m.clean(), [])
 
+    def test_a_tape_with_byte_maps(self) -> None:
+        patch, nex, tap, tzx, z80, banks = P.made_mapped()
+        for files, tape in (({"game.tap": tap}, tap), ({"game.tzx": tzx}, tzx)):
+            with self.subTest(files=sorted(files)):
+                m, failed, message = self.go(patch, files)
+                self.made_it(m, failed, message, NEX, nex)
+                m, failed, message = self.go(patch, files, keys=["1", "2", "enter"])
+                self.made_it(m, failed, message, Z80, nxc.original_with_pokes(patch, tape, [1]))
+
+    def test_every_damaged_map_list_is_refused(self) -> None:
+        r = P.ByteMaps
+        r.setUpClass()
+        t = P.ByteMaps("test_steps")
+        maps = sorted(r.parts["maps"].items())
+        c0, s0 = maps[0]
+        X, ROL = P.X, P.ROL
+        tables = {
+            "an empty list": t.remade([]) + b"\0\0",
+            "a copy that is not there": t.remade(maps + [(len(r.parts["copies"]), s0)]),
+            "a copy twice": t.remade([maps[0], maps[0]] + maps[1:]),
+            "copies out of order": t.remade(maps[::-1]),
+            "no steps": t.remade([(c0, ())] + maps[1:]),
+            "nine steps": t.remade([(c0, ((X, 1),) * 9)] + maps[1:]),
+            "an op of 0": t.remade([(c0, ((0, 1),))] + maps[1:]),
+            "an op of 4": t.remade([(c0, ((4, 1),))] + maps[1:]),
+            "a rotation of 0": t.remade([(c0, ((ROL, 0),))] + maps[1:]),
+            "a rotation of 8": t.remade([(c0, ((ROL, 8),))] + maps[1:]),
+            "a byte left over": r.table + b"\0",
+            "cut short": r.table[:-1],
+            "a well-formed map that is wrong": t.remade([(c0, ((X, 0x01),) + s0[1:])] + maps[1:]),
+        }
+        for name, table in tables.items():
+            patch = P.with_table(r.patch, r.tap, table)
+            for keys in (["enter"], ["2", "enter"]):
+                with self.subTest(name, keys=keys):
+                    with self.assertRaises(nxc.Wrong):
+                        nxc.apply(patch, game=r.tap)
+                    m, failed, message = self.go(patch, {"game.tap": r.tap}, keys=keys)
+                    self.assert_refused(m, failed, message, DAMAGED)
+
     def test_measure(self) -> None:
         m, failed, message = self.go()
         self.assertFalse(failed, message)
@@ -237,6 +277,23 @@ class TapeLoader(T.Base):
             with self.subTest(name):
                 failed, message, m = run(replace, **kw)
                 self.assertFalse(failed, f"{name}: the broken loader was still refused: {message}")
+        b = P.ByteMaps
+        b.setUpClass()
+        maps = sorted(b.parts["maps"].items())
+        twice = P.with_table(b.patch, b.tap, P.ByteMaps("test_steps").remade([maps[0], maps[0]] + maps[1:]))
+        with self.subTest("no check that map copies rise"):
+            failed, message, m = run([("        sbc     hl,de\n        jp      c,bad_patch\n        add     hl,de\n        ld      de,(tap_count)\n",
+                                       "        sbc     hl,de\n        nop\n        nop\n        nop\n        add     hl,de\n        ld      de,(tap_count)\n")],
+                                     patch=twice, files={"game.tap": b.tap})
+            self.assertFalse(failed, f"the broken loader was still refused: {message}")
+        with self.subTest("no byte maps applied"):                # the good patch then fails its CRC
+            failed, message, m = run([("        pop     hl\n        call    copy_map\n", "        pop     hl\n        nop\n        nop\n        nop\n")],
+                                     patch=b.patch, files={"game.tap": b.tap})
+            self.assertEqual((failed, message), (True, DAMAGED))
+        with self.subTest("a loader without byte maps"):         # says it needs a newer one, before the menu
+            failed, message, m = run([("OPT_RULES | OPT_TAPE_MAPS) & $ff", "OPT_RULES) & $ff")], patch=b.patch, files={"game.tap": b.tap})
+            self.assertEqual((failed, message), (True, LEVEL))
+            self.assertEqual(m.written, {})
 
 
 if __name__ == "__main__":
