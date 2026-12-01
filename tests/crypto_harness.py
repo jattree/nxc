@@ -42,10 +42,10 @@ def listed(listing: str) -> tuple[list[int], list[int]]:
     """The addresses of every MUL D,E and every EI in an assembler listing."""
     muls, eis = [], []
     for line in listing.splitlines():
-        m = re.match(r"\s*\d+\+*\s+([0-9A-F]{4}) ED 30\s.*\bmul\s+d\s*,\s*e", line, re.I)
+        m = re.match(r"\s*\d+\+*\s*([0-9A-F]{4}) ED 30\s.*\bmul\s+d\s*,\s*e", line, re.I)
         if m:
             muls.append(int(m.group(1), 16))
-        m = re.match(r"\s*\d+\+*\s+([0-9A-F]{4}) FB\s.*\bei\b", line, re.I)
+        m = re.match(r"\s*\d+\+*\s*([0-9A-F]{4}) FB\s.*\bei\b", line, re.I)
         if m:
             eis.append(int(m.group(1), 16))
     return muls, eis

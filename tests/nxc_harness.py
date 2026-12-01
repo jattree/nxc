@@ -182,6 +182,8 @@ class Launcher:
         self.read_only = {n.lower() for n in read_only}     # names the card will not let be written (a full card)
         self.fail = None                                 # fail(launcher, function, name): an error code, "cut", or None
         self.traps: dict = {}                            # address: fn(launcher), run there in place of the code, then RET
+        self.muls: set[int] = set()                      # where a MUL D,E may be (mul_at): done here
+        self.mul_count = 0
         self.date = None                                 # M_GETDATE's (year, month, day); None: no clock
         self.free_blocks = 1 << 22                       # F_GETFREE: 2GB free
         self.uart_prescaler: list[int] = []
@@ -251,6 +253,8 @@ class Launcher:
             self.store[page] = bytearray(m.memory[other * 0x2000:(other + 1) * 0x2000])
         m.set_memory_block(slot * 0x2000, bytes(self.store.setdefault(page, bytearray(0x2000))))
         self.mmu[slot] = page
+        if slot == 2 and self.muls:
+            self.arm_muls()
         for s in range(2, 8):                                # slots showing one page: a write to one is a write to all
             shared = self.mmu.count(self.mmu[s]) > 1
             if shared != (s in self.aliased):
@@ -733,6 +737,17 @@ class Launcher:
             m.ticks_to_stop = run_for
             m.run()
             self.ticks += run_for - m.ticks_to_stop
+            if m.pc in self.muls:
+                if m.memory[m.pc] == 0xED and m.memory[m.pc + 1] == 0x30:
+                    m.de = m.d * m.e                     # MUL D,E (Z80N): 8 T-states, the flags kept
+                    m.pc += 2
+                    self.ticks += 8
+                    self.mul_count += 1
+                else:                                    # another page's code there: run it (run() stays put)
+                    m.ticks_to_stop = 100
+                    m.step_over_breakpoint()
+                    self.ticks += 100 - m.ticks_to_stop
+                continue
             self.step_due()
             if self.ticks >= self.next_frame and m.pc not in (0x0008, 0x0010, RETURN_AT):
                 if not m.int_disabled:
@@ -784,6 +799,21 @@ class Launcher:
                     break
             self.error = text
         return self
+
+    def mul_at(self, addresses) -> None:
+        """MUL D,E done at each address while the page there holds one (the z80 package has none): VER1's field
+        (tests/upd_build.py's muls())."""
+        self.muls = set(addresses)
+        self.arm_muls()
+
+    def arm_muls(self) -> None:
+        """A breakpoint at each MUL D,E address that holds one now (slot B's page changes)."""
+        m = self.m
+        for address in self.muls:
+            if m.memory[address] == 0xED and m.memory[address + 1] == 0x30:
+                m.set_breakpoint(address)
+            else:
+                m.clear_breakpoint(address)
 
     def trap(self, address: int, fn) -> None:
         """fn(launcher) runs in place of the code at address, which then returns (RET)."""
