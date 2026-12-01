@@ -285,11 +285,12 @@ breaks a limit: `notes`, `enhanced` (what the colour set looks like; `enhanced_N
 `pace` among them (`ORIGINAL`, `SLOWDOWN REMOVED` or `TURBO`, with `pace_measured` such as `the first room: +0.15%`).
 `''` removes a field. None of them changes what the patch builds. `make_nfo.py` writes the `.nfo` from the patch alone.
 
-`pak` adds `PAK1`, which lets the loader (from 26.12.03) write a packed `.nex` that unpacks itself, so a game starts
-sooner the first time; without it the loader writes the whole `.nex` as before. Run it on every patch you publish, as the
-last step once its banks are final (after `make`, and after anything else that makes the banks again). It is safe to run
-again: it drops any `PAK1` the patch has and works one out afresh, so a patch that already has one comes out byte for byte
-the same, and running it over a whole folder of patches changes only those without one. A tape set needs its other
+`pak` adds `PAK1`, and a `PKS1` for each colour set, language or toggle, which let the loader (from 26.12.03) write a
+packed `.nex` that unpacks itself, with the chosen options applied by it too, so a game starts sooner the first time;
+without them the loader writes more of the `.nex` whole, as before. Run it on every patch you publish, as the last step
+once its banks and sets are final (after `make`, and after anything else that makes the banks or sets again). It is safe
+to run again: it drops any `PAK1` and `PKS1` the patch has and works them out afresh, so a patch that already has them
+comes out byte for byte the same, and running it over a whole folder of patches changes only those without them. A tape set needs its other
 tapes with `--also`, as for the other commands. It changes no build.
 
 `version` sets the patch's own version, up to 8 characters such as `1.1`, which the menu shows as `v1.1` at the right
