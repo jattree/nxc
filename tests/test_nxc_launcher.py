@@ -497,6 +497,105 @@ class TestInfo(Base):
         self.assertNotIn(("0x9a", "GAMES.TXT"), m.calls)
 
 
+class TestPad(Base):
+    """A Kempston joystick, or a Mega Drive pad in Kempston mode: up and down move, left and right page, fire plays, as
+    ENTER does, and a second button (C, A or START) opens the info page; any button goes back from it. Each button is
+    taken by itself, so one held all along (stuck, or held from before) neither acts nor stops the rest, and a port
+    that reads as no joystick (all bits set) is none."""
+    WANT = TestInfo.WANT
+
+    def test_moves_and_pages(self) -> None:
+        lines, files = TestList.many(self, 40)
+        root = self.card(lines, files)
+        steps = [("wait", 10), ("key", "joy_right"), ("key", "joy_right"), ("key", "joy_right"), ("key", "joy_left"),
+                 ("key", "joy_down"), ("key", "joy_up"), ("key", "joy_down"), ("wait", 5), ("key", "space")]
+        m = self.run_it(root, steps)
+        self.assertEqual([m.var("cursor", at=i) for i in range(2, 9)], [15, 30, 39, 24, 25, 24, 25])
+        self.assertEqual([m.var("top", at=i) for i in range(2, 9)], [15, 25, 25, 10, 11, 11, 11])
+
+    def test_fire_plays(self) -> None:
+        root, line = TestEnd.one(self)
+        m = self.run_it(root, [("wait", 10), ("key", "joy_fire")])
+        g = L.read_games(("\r\n".join([L.GAMES_MAGIC, line]) + "\r\n").encode())[0]
+        self.assertEqual(m.handoff(), L.handoff_for(g))
+        self.assertEqual(m.integer_vars, {6: 1})
+
+    def test_fire_held_at_the_start_is_not_taken(self) -> None:
+        root, _ = TestEnd.one(self)
+        m = self.run_it(root, [("hold", "joy_fire", 200), ("wait", 10), ("key", "space")], gap=1)
+        self.assertIsNone(m.handoff())
+        self.assertEqual(m.integer_vars, {6: 0})
+
+    def test_a_second_button_opens_the_info_page(self) -> None:
+        for button in ("joy_c", "joy_a", "joy_start"):
+            with self.subTest(button):
+                shutil.rmtree(self.tmp / "card", ignore_errors=True)
+                root, _ = TestEnd.one(self)
+                m = self.run_it(root, [("wait", 10), ("key", button), ("wait", 10), ("key", button), ("wait", 10),
+                                       ("key", "space")])
+                TestInfo.check_page(self, m.shots[2])
+                self.assertEqual(read(m.shots[4], 8, KEYS1_Y, 37), "ENTER play  0 all  I info  BREAK menu")
+                self.assertEqual(m.integer_vars, {6: 0})
+
+    def test_fire_goes_back_from_the_info_page_and_does_not_play(self) -> None:
+        root, _ = TestEnd.one(self)
+        m = self.run_it(root, [("wait", 10), ("key", "i"), ("wait", 10), ("key", "joy_fire", 20), ("wait", 30),
+                               ("key", "space")])
+        TestInfo.check_page(self, m.shots[2])
+        self.assertEqual(read(m.shots[4], 8, KEYS1_Y, 37), "ENTER play  0 all  I info  BREAK menu")
+        self.assertIsNone(m.handoff())
+        self.assertEqual(m.integer_vars, {6: 0})
+
+    def test_fire_ends_the_ident_and_is_not_taken(self) -> None:
+        lines = [games_line("Alpha", "Alpha", "a.z80*10"), games_line("Bravo", "Bravo", "b.z80*10")]
+        root = self.card(lines, {"nxc/Alpha/a.z80": bytes(10), "nxc/Bravo/b.z80": bytes(10)})
+        m = self.run_it(root, [("wait", 20), ("key", "joy_fire"), ("wait", 10), ("wait", 5), ("key", "space")],
+                        opts=1, gap=2)
+        self.assertEqual(m.var("ident_on", 1, at=1), 1)
+        self.assertEqual(m.var("ident_on", 1, at=2), 0)
+        self.assertLess(m.var("frames", at=3) - m.var("ident_t0", at=3), L.IDENT_FRAMES // 2)
+        self.assertEqual(read(m.shots[3], 304 - 80, 38, 10), "of 2 ready")
+        self.assertIsNone(m.handoff())
+
+    def test_a_button_held_all_along(self) -> None:
+        """START down from before the command to its end: it never opens the info page, the picture is still made
+        while it is down, and the other buttons, then the play and its wait for the keys to be let go, all work."""
+        game = (VEC / "launcher_game.z80").read_bytes()
+        root = TestPicture.one(self, "launcher_off.nxc", [("MY GAME.Z80", game)], "1000")
+        gt = root / "nxc" / "_games" / "GAMES.TXT"
+        gt.write_bytes(gt.read_bytes() + (games_line("Zulu", "Zulu", "z.z80*10") + "\r\n").encode())
+        (root / "nxc" / "Zulu").mkdir()
+        (root / "nxc" / "Zulu" / "z.z80").write_bytes(bytes(10))
+        steps = [("wait", 120), ("key", "joy_down"), ("wait", 10), ("key", "joy_up"), ("wait", 120), ("key", "joy_c"),
+                 ("wait", 10), ("key", "joy_fire"), ("wait", 10), ("key", "joy_fire")]
+        m = self.run_it(root, steps, pad=0x80)
+        want = L.picture(game[1000:1000 + 6912])
+        self.assertEqual(m.var("cursor", at=1), 0)
+        self.assertEqual(TestPicture.picture_of(self, m, 1), want)
+        self.assertEqual(m.var("cursor", at=2), 1)
+        self.assertEqual(m.var("cursor", at=4), 0)
+        self.assertEqual(TestPicture.picture_of(self, m, 5), want)           # (START alone again: no press)
+        TestInfo.check_page(self, m.shots[6])
+        self.assertEqual(read(m.shots[8], 8, KEYS1_Y, 37), "ENTER play  0 all  I info  BREAK menu")
+        g = L.read_games(gt.read_bytes())[0]
+        self.assertEqual(m.handoff(), L.handoff_for(g))
+        self.assertEqual(m.integer_vars, {6: 1})
+
+    def test_a_port_that_reads_as_no_joystick(self) -> None:
+        """All bits set, as a port with nothing behind it may read: no buttons, so nothing happens by itself, and the
+        keys work. Opposite directions together are no joystick either."""
+        lines, files = TestList.many(self, 40)
+        for pad in (0xFF, 0x03, 0x0C):
+            with self.subTest(pad=pad):
+                shutil.rmtree(self.tmp / "card", ignore_errors=True)
+                root = self.card(lines, files)
+                m = self.run_it(root, [("wait", 60), ("key", "6"), ("key", "8"), ("wait", 5), ("key", "space")],
+                                pad=pad)
+                self.assertEqual([m.var("cursor", at=i) for i in (1, 2, 3)], [0, 1, 16])
+                self.assertIsNone(m.handoff())
+                self.assertEqual(m.integer_vars, {6: 0})
+
+
 class TestScreen(Base):
     def test_the_footer_and_the_loader_date(self) -> None:
         root = TestEnd.one(self)[0]

@@ -154,7 +154,9 @@ int_regs:
         db      $ff
 
 ; Each frame: the count, and while the list is up a key that went down since the frame before latched (key_latch,
-; latch_caps), so that a press short enough to start and end inside a long read or decode is still taken once.
+; latch_caps), so that a press short enough to start and end inside a long read or decode is still taken once. The
+; joystick's buttons each by itself: one that went down is latched, so one held all along (a stuck button) is never
+; a press, and does not come again when another is let go.
 frame_isr:
         push    af
         push    hl
@@ -166,15 +168,28 @@ frame_isr:
         jr      z,.out
         push    bc
         push    de
-        call    scan_keys
+        call    scan_board
         ld      hl,isr_prev
         cp      (hl)
         ld      (hl),a
-        jr      z,.kept
+        jr      z,.pad
         or      a
-        jr      z,.kept
+        jr      z,.pad
         ld      (key_latch),a
         ld      a,(caps)
+        ld      (latch_caps),a
+.pad:   call    scan_pad
+        ld      hl,pad_prev
+        ld      c,(hl)
+        ld      (hl),a
+        ld      b,a
+        ld      a,c                         ; the buttons down now and not the frame before
+        cpl
+        and     b
+        call    nz,pad_code
+        jr      z,.kept
+        ld      (key_latch),a
+        xor     a
         ld      (latch_caps),a
 .kept:  pop     de
         pop     bc
@@ -191,13 +206,7 @@ browse:
         call    upd_list_shown              ; the update's banner, and its check behind the list
         call    scan_keys                   ; a key down already (the ENTER that chose the menu's item) waits to
         ld      (held),a                    ; be let go, and is no new press
-        di
-        ld      (isr_prev),a
-        xor     a
-        ld      (key_latch),a
-        inc     a
-        ld      (latch_on),a
-        ei
+        call    latch_start
 .key:   call    key_get
         push    af                          ; a key ends the counts
         push    bc
@@ -294,8 +303,14 @@ key_get:
         jr      .again
 .down:  ld      hl,held
         cp      (hl)
-        jr      nz,.again                   ; (another: the next frame latches it)
-        jr      .holding
+        jr      z,.holding
+        ld      (hl),a                      ; another, not a press (one the frame latches is taken next time
+        ld      hl,(frames)                 ; round; a button held while another is let go never is): held,
+        ld      de,REPEAT_DELAY             ; its repeats after the usual wait
+        add     hl,de
+        ld      (repeat_at),hl
+.rest:  call    idle
+        jr      .again
 .press: ld      (held),a
         ld      a,b                         ; CAPS SHIFT as it was then
         ld      (caps),a
@@ -307,7 +322,7 @@ key_get:
         jr      .act
 .holding:
         call    is_move
-        jr      nz,.again
+        jr      nz,.rest                    ; held, not a move: the picture goes on meanwhile
         ld      hl,(frames)
         ld      de,(repeat_at)
         or      a
@@ -323,36 +338,64 @@ key_get:
         jr      z,.again
         ret
 
-; NZ unless the key A is a move: 5 6 7 8 or the joystick's.
+; NZ unless the key A is a move: 5 6 7 8 or the joystick's directions. A is lost.
 is_move:
+        or      a
+        jr      z,.no
+        cp      K_RIGHT + 1
+        jr      c,.yes
         cp      '5'
-        ret     c
+        jr      c,.no
         cp      '9'
         jr      c,.yes
-        cp      K_UP
-        ret     z
-        cp      K_DOWN
+.no:    or      $ff
         ret
 .yes:   cp      a
+        ret
+
+; The frame's latch from now on: what is down now is no press, and none is waiting.
+latch_start:
+        call    scan_board
+        ld      b,a
+        call    scan_pad
+        di
+        ld      (pad_prev),a
+        ld      a,b
+        ld      (isr_prev),a
+        xor     a
+        ld      (key_latch),a
+        inc     a
+        ld      (latch_on),a
+        ei
+        ret
+
+; Waits for a key or a button that goes down from now; one held already, or held all along, is not one.
+key_wait:
+        call    latch_start
+.wait:  ld      a,(key_latch)
+        or      a
+        jr      z,.wait
         ret
 
 ; The key A as an action, or 0. Letters jump, but for I without CAPS SHIFT, which is info, and U,
 ; the check for updates.
 key_action:
         ld      c,a
-        cp      '6'
-        ld      a,ACT_DOWN
+        or      a
         ret     z
-        ld      a,c
-        cp      K_DOWN
+        cp      K_FIRE2 + 1                 ; the joystick's, by table
+        jr      nc,.key
+        ld      hl,pad_acts - 1
+        ld      e,a
+        ld      d,0
+        add     hl,de
+        ld      a,(hl)
+        ret
+.key:   cp      '6'
         ld      a,ACT_DOWN
         ret     z
         ld      a,c
         cp      '7'
-        ld      a,ACT_UP
-        ret     z
-        ld      a,c
-        cp      K_UP
         ld      a,ACT_UP
         ret     z
         ld      a,c
@@ -400,11 +443,60 @@ key_action:
 .none:  xor     a
         ret
 
-; A: the key held now (0: none): a letter in capitals, a digit, 13 ENTER, ' ' SPACE (BREAK too), K_UP or K_DOWN from
-; a Kempston joystick; caps: CAPS SHIFT is held. The first found, rows in turn.
+; The joystick's actions, K_UP to K_FIRE2: fire plays, as ENTER; left and right page, as 5 and 8; a second button
+; (C, A or START on a Mega Drive pad) is I, the info page.
+pad_acts:
+        db      ACT_UP, ACT_DOWN, ACT_PGUP, ACT_PGDN, ACT_PLAY, ACT_INFO
+
+; A: the key held now (0: none): a letter in capitals, a digit, 13 ENTER, ' ' SPACE (BREAK too), or else the
+; joystick's (pad_code); caps: CAPS SHIFT is held.
 K_UP            equ 1
 K_DOWN          equ 2
+K_LEFT          equ 3
+K_RIGHT         equ 4
+K_FIRE          equ 5
+K_FIRE2         equ 6
 scan_keys:
+        call    scan_board
+        or      a
+        ret     nz
+        call    scan_pad
+        jr      pad_code
+
+; A: the joystick's buttons down now, from the Kempston port: bit 0 right, 1 left, 2 down, 3 up, 4 fire, 5 to 7 the
+; others of a Mega Drive pad. 0 for a port that reads as no joystick: both of two opposite directions ($FF too).
+scan_pad:
+        in      a,($1f)
+        ld      e,a
+        and     $03
+        cp      $03
+        jr      z,.none
+        ld      a,e
+        and     $0c
+        cp      $0c
+        ld      a,e
+        ret     nz
+.none:  xor     a
+        ret
+
+; A: buttons. A: the code of the first of them by up, down, left, right, fire, another (K_UP to K_FIRE2), NZ; or 0, Z.
+pad_code:
+        ld      e,a
+        ld      hl,pad_bits
+.try:   ld      a,(hl)
+        or      a
+        ret     z
+        inc     hl
+        and     e
+        ld      a,(hl)
+        inc     hl
+        jr      z,.try
+        ret
+pad_bits:
+        db      8,K_UP, 4,K_DOWN, 2,K_LEFT, 1,K_RIGHT, $10,K_FIRE, $e0,K_FIRE2, 0
+
+; A: the key down on the keyboard now (0: none), as scan_keys. The first found, rows in turn.
+scan_board:
         ld      a,$fe                       ; CAPS SHIFT
         in      a,($fe)
         cpl
@@ -427,18 +519,7 @@ scan_keys:
         djnz    .bit
         rlc     d
         jr      c,.row                      ; (until the 0 comes round from the top)
-        in      a,($1f)                     ; Kempston: up bit 3, down bit 2, with nothing in the top bits
-        ld      e,a
-        and     $e0
-        jr      nz,.none
-        bit     3,e
-        ld      a,K_UP
-        ret     nz
-        bit     2,e
-        ld      a,K_DOWN
-        ret     nz
-.none:  xor     a
-        ret
+        xor     a
 .got:   ret
 key_map:
         db      0, "ZXCV", "ASDFG", "QWERT", "12345", "09876", "POIUY", 13, "LKJH", " ", 0, "MNB"

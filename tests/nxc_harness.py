@@ -44,7 +44,9 @@ KEYS = {"caps": (0xFE, 0), "z": (0xFE, 1), "x": (0xFE, 2), "c": (0xFE, 3), "v": 
         "p": (0xDF, 0), "o": (0xDF, 1), "i": (0xDF, 2), "u": (0xDF, 3), "y": (0xDF, 4),
         "enter": (0xBF, 0), "l": (0xBF, 1), "k": (0xBF, 2), "j": (0xBF, 3), "h": (0xBF, 4),
         "space": (0x7F, 0), "sym": (0x7F, 1), "m": (0x7F, 2), "n": (0x7F, 3), "b": (0x7F, 4)}
-JOY = {"joy_up": 8, "joy_down": 4}
+# A Kempston joystick's bits: fire is B on a Mega Drive pad, then C, A and START above it
+JOY = {"joy_right": 1, "joy_left": 2, "joy_down": 4, "joy_up": 8, "joy_fire": 0x10, "joy_c": 0x20, "joy_a": 0x40,
+       "joy_start": 0x80}
 
 
 class Hung(AssertionError):
@@ -162,7 +164,7 @@ class Launcher:
 
     def __init__(self, binary: bytes, symbols: dict[str, int], card: Card, steps=(), cwd: str = "/",
                  pages: int = 72, total: int | None = 96, reserved=(), gap: int = 30, esp: FakeESP | None = None,
-                 read_only=(), opts: int = 0, pokes=None) -> None:
+                 read_only=(), opts: int = 0, pokes=None, pad: int = 0) -> None:
         if "opts" in symbols:                           # the ident and the counts on start: off unless a test asks;
             binary = bytearray(binary)                  # pokes: other variables of the launcher's, set as it starts
             for name, value in dict(pokes or {}, opts=opts).items():
@@ -174,6 +176,7 @@ class Launcher:
         card.cur = card.find(cwd) or card.root
         self.steps = list(steps)
         self.gap = gap
+        self.pad = pad                                  # joystick bits down all along (a stuck button; 0xFF: no joystick)
         self.total = total
         top = (total or 96) - 1
         self.free_pages = [p for p in range(top, 23, -1) if p not in reserved][:pages]
@@ -366,9 +369,11 @@ class Launcher:
                 return 0
             return self.esp.rx.pop(0)
         if port & 0xFF == 0x1F:
-            if self.key_now and self.key_now[0] == "key" and self.key_now[1] in JOY:
-                return JOY[self.key_now[1]]
-            return 0
+            value = self.pad
+            if self.key_now and self.key_now[0] in ("key", "hold"):
+                for name in self.key_now[1].split("+"):
+                    value |= JOY.get(name, 0)
+            return value
         return 0xFF
 
     def interrupt(self) -> None:

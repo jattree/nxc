@@ -13,6 +13,7 @@ latch_on:       db      0                   ; the frame latches keys (the list i
 key_latch:      db      0                   ; a key that went down, not taken yet
 latch_caps:     db      0                   ; CAPS SHIFT with it
 isr_prev:       db      0                   ; the key down at the frame before
+pad_prev:       db      0                   ; the joystick's buttons down at the frame before
 job:            db      0
 mmu3:           db      $ff
 my_count:       db      0

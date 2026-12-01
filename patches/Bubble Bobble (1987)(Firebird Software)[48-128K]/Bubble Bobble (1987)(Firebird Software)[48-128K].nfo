@@ -1,0 +1,85 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Bubble Bobble
+  Publisher   Firebird, 1987
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Bubble Bobble (1987)(Firebird Software)[48-128K].tzx
+  MD5         05d19da37f3af12f91b1aa8f7a069809
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Colours     Enhanced colours: on by default; off gives the one-colour look.
+  One colour  Each kind of figure in a single colour, its main colour in the
+              owner's painting, with the game's black lines kept. Off by
+              default: the painted look is the default. A painted set,
+              colourist not named.
+
+  Changes     1.0: first release.
+
+  Note        Bub, Bob, the enemies, the bubbles and letters, the fruit and
+              power-ups, the rocks, fireballs and bottles, the giant bonus
+              items and the round 80 boss are Next hardware sprites painted in
+              full colour. One colour gives each kind of figure a single
+              colour instead. The patch starts from the original Firebird
+              tape: its loader is handed each block from memory filled from
+              your tape, with the clash fix on or off.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Immunity
+   3  Fast bubbles
+   4  Long bubbles
+   5  Immunity after death
+   6  Pause skips the round
+   7  Continue on same round
+
+  the archive .pok (Spectrum Computing); Pause skips the round is its PAUSE
+  for next level made safe (the stack kept); Continue on same round is new
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Firebird, 1987, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash differential verification on three recordings in both
+              looks; every controls path played to round 1 with one and two
+              players, the clash fix on and off, in OverSpec and JNext.
+              Checked by the owner in OverSpec, 2026-11-30: good. Not yet
+              played on a Next.
+
+  Replay      Three recordings (154,944 frames: rounds 1 to 81 with the boss,
+              and a two-player game to game over) in lockstep in both looks:
+              every register after every hook, all RAM at every frame end,
+              every figure draw's pixels against its sprites: identical
+
+  Emulator    OverSpec: from this patch's menu to round 1 play in both looks
+              and with a cheat on; pace +0.00% and a 15-minute soak in both
+              looks; the loader fed from the tape checked to the controls menu
+              against the real tape load, every RAM byte
+
+  Hardware    Not yet run on a Spectrum Next; checked by the owner in OverSpec
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
