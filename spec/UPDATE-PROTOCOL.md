@@ -404,7 +404,8 @@ Every failure is one line, and the card is as it was before the step that failed
 | `No record: c:/nxc/INSTALLED.TXT` | no record, or not one |
 | `nxc is not set up on this card: use INSTALL.NEX` | no `c:/dot/NXCLOAD` (a card with only the old `c:/dot/NEXCLASH` too) |
 | `No answer from updates.fogjaw.com` | no Wi-Fi, no connection, no answer in time, three dropped connections in a row |
-| `updates.fogjaw.com says N` | a status other than 200 or 206 |
+| `No update available.` | the announcement, `nxc/u1`, answers 404: none is published yet (shown in the launcher's green, as `Up to date` is) |
+| `updates.fogjaw.com says N` | a status other than 200 or 206, but 404 for the announcement |
 | `The answer came in pieces`, `The answer has no length`, `A wrong range came back` | an answer the client cannot use |
 | `The update is not genuine` | the announcement's form or signature |
 | `The site offers an older update` | seq below the largest seen |

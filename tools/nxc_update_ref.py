@@ -28,6 +28,7 @@ HOST = 'updates.fogjaw.com'
 SITE = 'http://' + HOST
 DEFAULT_PUB = os.path.join(ROOT, 'keys', 'release-public.txt')
 ANNOUNCE_PATH = '/nxc/u1'
+NO_UPDATE = 'No update available.'          # the announcement answers 404: none published yet
 CLIENT = 1                              # this client's level: an announcement that needs more is not for it
 STAGE = 'nxcupd'                        # c:/nxcupd: the client's own folder
 STATE = STAGE + '/STATE.TXT'
@@ -614,8 +615,16 @@ def is_current(offered, installed):
 
 
 def fetch_announcement(card, site, pub, state):
-    """The site's announcement, checked: its fields. Failed if it is not genuine, or older than one seen."""
-    data = site.get(ANNOUNCE_PATH, limit=4096)
+    """The site's announcement, checked: its fields. Failed if it is not genuine, or older than one seen; "No update
+    available." if the site has none (404: nothing published yet)."""
+    try:
+        data = site.get(ANNOUNCE_PATH, limit=4096)
+    except NoAnswer:
+        raise
+    except Failed as e:
+        if str(e) == '%s says 404' % HOST:
+            raise Failed(NO_UPDATE) from None
+        raise
     fields = nxc_sign.parse_announcement(data)
     if fields is None:
         raise Failed('The update is not genuine')

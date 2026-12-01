@@ -28,8 +28,9 @@ SEED = bytes(range(32))                              # the test's own key: never
 PUB = nxc_sign.public_key(SEED)
 NET_AT, VER_AT = 40960, 40960 + 2 * 8192            # parts 2 and 4 in the file
 E = {"OK": 0, "NO_RECORD": 1, "NO_ANSWER": 2, "STATUS": 3, "NOT_GENUINE": 7, "OLDER": 8, "LIST_SIGNED": 9,
-     "LIST_FORM": 10, "NEEDS": 12, "UP_TO_DATE": 20, "READY": 21, "LONG": 22}
+     "LIST_FORM": 10, "NEEDS": 12, "UP_TO_DATE": 20, "READY": 21, "LONG": 22, "NO_UPDATE": 27}
 OLD, NEW = "2026-11-30 5085c54", "2026-12-04 abcd123"
+CHECK_X, CHECK_Y = 16, 80                           # U's line (launch_view.asm)
 
 
 def build() -> tuple[bytes, dict[str, int]]:
@@ -72,6 +73,8 @@ class FakeSite:
         if path not in self.paths:
             raise ref.Failed("%s says 404" % ref.HOST)
         data = self.paths[path]
+        if isinstance(data, int):                     # an HTTP status the site answers with
+            raise ref.Failed("%s says %d" % (ref.HOST, data))
         if len(data) > limit:
             raise ref.Failed("%s is too long" % path)
         return data
@@ -108,9 +111,10 @@ class Stand:
         m = l.m
         path = self.text(l, "upd_url")
         self.calls.append("get " + path)
-        if path not in self.site:
+        status = 404 if path not in self.site else self.site[path]
+        if isinstance(status, int):
             m.a = E["STATUS"]
-            m.set_memory_block(self.s["upd_status"], (404).to_bytes(2, "little"))
+            m.set_memory_block(self.s["upd_status"], status.to_bytes(2, "little"))
             return
         data = self.site[path]
         if len(data) > m.bc:
@@ -227,6 +231,37 @@ class Check(unittest.TestCase):
     def test_up_to_date(self) -> None:
         line, got, stand, m = self.both(record(NEW, {}), self.site())
         self.assertEqual((line, got), ("Up to date", E["UP_TO_DATE"]))
+
+    def test_no_update_available(self) -> None:
+        """No announcement on the site yet (nxc/u1 answers 404): U says "No update available." and nothing else, in
+        the launcher's green; any other status keeps its number. Nothing kept either way."""
+        import test_nxc_launcher as TL
+        site = self.site()
+        del site["/nxc/u1"]
+        line, got, stand, m = self.both(record(OLD, {}), site)
+        self.assertEqual((line, got), ("No update available.", E["NO_UPDATE"]))
+        said = [TL.read(s, CHECK_X, CHECK_Y, 37).strip() for s in m.shots]
+        self.assertIn("No update available.", said)
+        self.assertFalse(any("says" in s for s in said))
+        for old in ("ref", "z80"):
+            shutil.rmtree(self.tmp / old)
+        line, got, stand, m = self.both(record(OLD, {}), dict(site, **{"/nxc/u1": 500}))
+        self.assertEqual((line, got), ("updates.fogjaw.com says 500", E["STATUS"]))
+        self.assertIn("updates.fogjaw.com says 500", [TL.read(s, CHECK_X, CHECK_Y, 37).strip() for s in m.shots])
+
+    def test_a_404_for_the_file_list_keeps_its_number(self) -> None:
+        site = self.site()
+        del site["/nxc/2026-12-04-abcd123/FILES.TXT"]
+        line, got, stand, m = self.both(record(OLD, {}), site)
+        self.assertEqual((line, got), ("updates.fogjaw.com says 404", E["STATUS"]))
+
+    def test_behind_the_list_no_update_available_says_nothing(self) -> None:
+        import test_nxc_launcher as TL
+        site = self.site()
+        del site["/nxc/u1"]
+        line, m, stand = self.bg(None, site=site)
+        self.assertEqual(line, "No update available.")
+        self.assertEqual(TL.read(m.shots[-1], 8, TL.KEYS1_Y, 38)[:5], "ENTER")
 
     def test_needs_install_nex(self) -> None:
         line, got, stand, m = self.both(record(OLD, {}), self.site(needs=2))

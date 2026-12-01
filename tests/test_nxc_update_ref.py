@@ -201,6 +201,32 @@ class Small(unittest.TestCase):
             asked.append(len(site.log))
         self.assertEqual([b - a for a, b in zip(asked, asked[1:])], [0, 0, 0, 1, 0, 0, 0, 1])
 
+    def test_no_update_available(self):
+        """A site with nothing published (nxc/u1 answers 404): "No update available.", from U and behind the list. A
+        404 for anything else keeps its number."""
+        card = ref.HostCard(str(self.fresh()))
+        empty = self.tmp.path / "empty-site"
+        empty.mkdir(exist_ok=True)
+        half = self.tmp.path / "half-site"
+        if not half.exists():
+            shutil.copytree(self.site1, half)
+            for f in half.rglob("FILES.TXT"):
+                f.unlink()
+        servers = ref.serve(empty), ref.serve(half)
+        try:
+            site = ref.Site(self.url(servers[0]), timeout=5)
+            for manual in (True, False):
+                with self.assertRaisesRegex(ref.Failed, r"^No update available\.$"):
+                    ref.check(card, site, PUB, manual=manual)
+            with self.assertRaisesRegex(ref.Failed, r"^No update available\.$"):
+                ref.update(card, site, PUB, say=F.quiet)
+            with self.assertRaisesRegex(ref.Failed, r"^updates\.fogjaw\.com says 404$"):
+                ref.check(ref.HostCard(str(self.fresh())), ref.Site(self.url(servers[1]), timeout=5), PUB, manual=True)
+        finally:
+            for s in servers:
+                s.shutdown()
+                s.server_close()
+
     def test_a_check_that_fails_is_tried_again_at_the_next_open(self):
         root = self.fresh()
         card = ref.HostCard(str(root))

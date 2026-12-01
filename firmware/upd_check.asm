@@ -1162,7 +1162,18 @@ get_u1: ld      hl,s_u1_url
         ld      hl,net_get_mem
         call    net_call
         or      a
+        jr      z,.got
+        cp      E_STATUS                    ; 404: no announcement published yet, "No update available."
         jp      nz,ck_fail
+        ld      hl,(upd_status)
+        ld      de,404
+        or      a
+        sbc     hl,de
+        ld      a,E_STATUS
+        jp      nz,ck_fail
+        ld      a,E_NO_UPDATE
+        jp      ck_fail
+.got:
         ld      hl,U1_SIZE                  ; 289 bytes
         or      a
         sbc     hl,bc

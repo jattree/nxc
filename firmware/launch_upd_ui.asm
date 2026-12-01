@@ -103,6 +103,10 @@ upd_line:
         cp      E_UP_TO_DATE
         ld      a,L_LIME
         ret     z
+        ld      a,(upd_result)
+        cp      E_NO_UPDATE
+        ld      a,L_LIME
+        ret     z
         ld      a,L_RED
         ret
 .status:
@@ -265,6 +269,7 @@ t_upd_lines:
         db      "Two files of the release have one name in c:/nxcupd", 0
         db      0                                           ; E_UPDATED
         db      "Not in this build yet", 0
+        db      "No update available.", 0                    ; E_NO_UPDATE
 
 ; UBUF drawn at CHECK_X, row A, colour C; a line longer than the screen has room for broken at spaces, the rest on
 ; the rows below.

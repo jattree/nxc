@@ -136,7 +136,7 @@ One byte, in A from every entry and in `upd_result` at the task's end. The launc
 | 0 | `E_OK` | (none) |
 | 1 | `E_NO_RECORD` | `No record: c:/nxc/INSTALLED.TXT` |
 | 2 | `E_NO_ANSWER` | `No answer from updates.fogjaw.com` (no Wi-Fi chip, no connection, no answer in time, three drops in a row) |
-| 3 | `E_STATUS` | `updates.fogjaw.com says N`, N from `upd_status` |
+| 3 | `E_STATUS` | `updates.fogjaw.com says N`, N from `upd_status` (but a 404 for `nxc/u1`: `E_NO_UPDATE`) |
 | 4 | `E_PIECES` | `The answer came in pieces` (Transfer-Encoding) |
 | 5 | `E_NO_LENGTH` | `The answer has no length` |
 | 6 | `E_RANGE` | `A wrong range came back` |
@@ -157,6 +157,10 @@ One byte, in A from every entry and in `upd_result` at the task's end. The launc
 | 21 | `E_READY` | the banner, from `upd_ready` |
 | 22 | `E_LONG` | `PATH is too long` (more than `net_get_mem` was given room for) |
 | 23 | `E_PLAN` | `The plan is not one` |
+| 24 | `E_SAME_NAME` | `Two files of the release have one name in c:/nxcupd` |
+| 25 | `E_UPDATED` | `Updated to RELEASE: N new, N updated, N removed. Open NXC Games again` |
+| 26 | `E_NOT_YET` | `Not in this build yet` (a part still a stand-in) |
+| 27 | `E_NO_UPDATE` | `No update available.` (CHECK: `nxc/u1` answered 404, no announcement published yet; in green, as `Up to date`; behind the list, nothing, as for every failure) |
 
 ## NET, part 2 (slot A)
 
