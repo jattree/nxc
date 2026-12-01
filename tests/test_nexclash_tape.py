@@ -92,6 +92,40 @@ class TapeLoader(T.Base):
                 self.assertEqual(want[:55], nxc.start_header(z80))
                 self.fixed_off(m, failed, message, want)
 
+    def test_no_place_for_the_tail_keeps_the_z80(self) -> None:
+        """A start with no place for the plain .nex's tail (New Zealand Story's SP 0xFFFC, Rick Dangerous 2's 0x0000, and
+        0x5B00 taken): the .z80, as before the plain .nex, byte for byte nxc.py's, with and without a trainer."""
+        for sp in (0xFFFC, 0x0000):
+            patch, z80 = P.without_tail_place(self.patch, self.tap, self.banks, sp)
+            for keys, chosen in ((["2", "enter"], []), (["1", "2", "enter"], [1])):
+                with self.subTest(sp=hex(sp), keys=keys):
+                    m, failed, message = self.go(patch, {"game.tap": self.tap}, keys=keys)
+                    want = nxc.original_with_pokes(patch, self.tap, chosen)
+                    if not chosen:
+                        self.assertEqual(want, z80)
+                    self.fixed_off(m, failed, message, want)
+                    self.assertEqual(sorted(m.written), [Z80])
+        binary, symbols = H.assemble([("        jr      nc,.z80                     ; no place: the .z80, as a loader before the plain .nex\n", "        nop\n        nop\n")])
+        m = self.machine({"patch.nxc": patch, "game.tap": self.tap}, keys=["2", "enter"], binary=binary, symbols=symbols)
+        m.run('"patch.nxc"')
+        self.assertNotIn(Z80, m.written, "control: a loader without the check writes the plain .nex")
+
+    def test_a_48k_start_with_a_bank_above_7_keeps_the_z80(self) -> None:
+        """A 48K start whose table makes a bank above 7 (Inferno, Super Tank Simulator): the .z80, byte for byte nxc.py's."""
+        patch, nex, tap, tzx, z80, banks = P.made(is128=False, tzx_too=False)
+        above = P.with_extra_bank(patch, tap)
+        for keys, chosen in ((["2", "enter"], []), (["1", "2", "enter"], [1])):
+            with self.subTest(keys=keys):
+                m, failed, message = self.go(above, {"game.tap": tap}, keys=keys)
+                want = nxc.original_with_pokes(above, tap, chosen)
+                self.assertNotEqual(want[:8], b"NextV1.2")
+                self.fixed_off(m, failed, message, want)
+        check = "        ld      a,(z80_128)                 ; a 48K start keeps the .z80 (the spec's \"Clash fix off\")\n        or      a\n        jr      z,.z80\n"
+        binary, symbols = H.assemble([(check, "        nop\n")])
+        m = self.machine({"patch.nxc": above, "game.tap": tap}, keys=["2", "enter"], binary=binary, symbols=symbols)
+        m.run('"patch.nxc"')
+        self.assertNotIn(Z80, m.written, "control: a loader without the check writes the plain .nex")
+
     def test_the_plain_nex_with_a_poke_in_an_extra_bank_and_its_memory(self) -> None:
         patch, nex, tap, tzx, z80, banks = P.made(tzx_too=False, tape_banks=(60,), trainers=[nxc.trn1("Level", [(60, 0x3F05, 0x42)])])
         m, failed, message = self.go(patch, {"game.tap": tap}, keys=["2", "3", "enter"])
@@ -324,6 +358,66 @@ class TapeLoader(T.Base):
             failed, message, m = run([("OPT_RULES | OPT_TAPE_MAPS) & $ff", "OPT_RULES) & $ff")], patch=b.patch, files={"game.tap": b.tap})
             self.assertEqual((failed, message), (True, LEVEL))
             self.assertEqual(m.written, {})
+
+
+
+def published_dumps(patch: bytes) -> tuple[dict[str, bytes], object] | None:
+    """The first target of a published patch whose every file is under NXC_REFERENCE, found by the MD5s its TGT1 gives:
+    ({name the target gives: bytes}, the game as nxc.py takes it), or None. The dumps are never in this repository."""
+    import glob
+    import hashlib
+    wanted = {}
+    for e in nxc.targets(patch):
+        fields = dict(l.split("=", 1) for l in e["text"].decode("latin-1").splitlines() if "=" in l)
+        md5s = [fields.get("md5" if k == 0 else "md5_%d" % (k + 1)) for k in range(len(e["files"]))]
+        if all(md5s):
+            wanted[e["index"]] = (e, md5s)
+    sizes = {n for e, _ in wanted.values() for _, _, n in e["files"]}
+    found = {}
+    for pattern in ("*.tap", "*.tzx"):
+        for path in glob.glob(str(T.REFERENCE / "**" / pattern), recursive=True):
+            p = Path(path)
+            if p.stat().st_size in sizes:
+                found.setdefault(hashlib.md5(p.read_bytes()).hexdigest(), p.read_bytes())
+    for e, md5s in wanted.values():
+        if all(m in found for m in md5s):
+            files = {name: found[m] for (name, _, _), m in zip(e["files"], md5s)}
+            data = list(files.values())
+            game = data[0] if len(data) == 1 else nxc.FileSet(data, [k for _, k, _ in e["files"]])
+            return files, game
+    return None
+
+
+@T.needs_tools
+@unittest.skipUnless(T.ZX0_TOOL.exists(), "the zx0 compressor is missing: set NXC_ZX0_DIR")
+class PublishedKeepTheZ80(T.Base):
+    """Published patches whose tables make banks above 7 but which keep the .z80 with the clash fix off, as before the
+    plain .nex, byte for byte nxc.py's: New Zealand Story and Rick Dangerous 2, whose starts leave the tail no place (SP
+    0xFFFC and 0x0000, 0x5B00 taken), and Inferno and Super Tank Simulator, 48K starts. Skipped for a game whose dumps
+    are not under NXC_REFERENCE."""
+    GAMES = ("New Zealand Story, The (1989)(Ocean)(48K-128K)", "Rick Dangerous 2 (1990)(Micro Style)(48K-128K)",
+             "Inferno (1993)(Proxima Software)", "Super Tank Simulator (1989)(Codemasters)")
+
+    def test_each(self) -> None:
+        ran = 0
+        for name in self.GAMES:
+            patch = (T.ROOT / "patches" / name / (name + ".nxc")).read_bytes()
+            dumps = published_dumps(patch)
+            if dumps is None:
+                continue
+            files, game = dumps
+            main = next(i for i, l in enumerate(nxc.menu_lines(patch, 111)) if l[0] == 1)
+            with self.subTest(name):
+                m = self.machine({"patch.nxc": patch, **files}, keys=[str((main + 1) % 10), "enter"])
+                failed, message = m.run('"patch.nxc"', limit_seconds=900)
+                self.assertFalse(failed, message)
+                want = nxc.original_with_pokes(patch, game, [])
+                self.assertNotEqual(want[:8], b"NextV1.2")
+                self.assertEqual(sorted(m.written), [Z80])
+                self.assertEqual(bytes(m.written[Z80]), want)
+                ran += 1
+        if not ran:
+            self.skipTest("neither game's dumps are under NXC_REFERENCE")
 
 
 if __name__ == "__main__":

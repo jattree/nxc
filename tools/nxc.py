@@ -399,6 +399,15 @@ def plain_tail_at(header, bank5):
     if 0x5B00 <= at and at + PLAIN_TAIL_LEN <= 0xC000: return at
     raise Wrong('the start state has no place for the plain .nex\'s start-up tail: neither 0x5B00 nor below its SP')
 
+def plain_room(header, banks, pokes=()):
+    """Whether the start leaves the plain .nex's tail a place (plain_tail_at), with the POKEs in bank 5."""
+    five = bytearray(banks[5])
+    for b, o, v in pokes:
+        if b == 5: five[o] = v
+    try: plain_tail_at(header, five)
+    except Wrong: return False
+    return True
+
 def plain_nex(header, banks, pokes=(), top=NEXT_2MB):
     """The plain .nex for a tape start: header, the start's machine banks and every other bank of banks (the extra banks,
     as TAP1 makes them), with the POKEs in place, each in one of them, and the stub's bank: PLAIN_STUB_BANK, or the lowest
@@ -858,15 +867,16 @@ def original_with_pokes(f, game, chosen, path=None, checked=False, ram_top=None)
     trainer, the game must unlock the patch, and a .z80 becomes version 2 or 3 with its pages stored whole, under its own
     header (a version 1 file becomes version 2, 48K; pages other than the RAM banks are not kept), and a .sna keeps its
     layout. A tape, trainer or not, must unlock the patch, and becomes the start state's .z80, as its TAP1 has it, or,
-    when the table makes banks above 7, the plain .nex of its start and those banks. ram_top: as apply's, for the
-    plain .nex: one listing a bank above it is refused."""
+    when the table makes banks above 7 for a 128K start that leaves the stub's tail a place (plain_room), the plain .nex
+    of its start and those banks; a 48K start, or one with no place for the tail, keeps the .z80.
+    ram_top: as apply's, for the plain .nex: one listing a bank above it is refused."""
     ts = targets(f)
     if (not chosen and not checked and not isinstance(game, FileSet) and any(matches(t, game) for t in ts)
             and not any(is_tape(t) and matches(t, game) for t in ts)): return game
     opened = check_key(f, game); kind = opened.target['kind'] & ~KIND_SET
     if kind in TAPE_KINDS:
         snap = game_snapshot(opened, game)
-        if any(b > 7 for b in snap.banks):
+        if snap.is128 and any(b > 7 for b in snap.banks) and plain_room(snap.header, snap.banks, chosen_pokes(f, chosen)):
             out = plain_nex(snap.header, snap.banks, chosen_pokes(f, chosen), dict(opened[1])[b'OPT1'][2])
             if ram_top is not None and max(b for b in range(112) if out[18 + b]) > ram_top: raise Wrong('this patch needs a 2MB Next')
             return out
@@ -1219,7 +1229,9 @@ def make(z80, nex, target, info, nonce=None, level=None, rom=0, proof=None, colo
     bl.insert(0, [b'OPT1', bytes((wanted, flags, highest_bank))])
     f = seal(MAGIC + bytes((1, 0)) + nonce, bl, st)
     if apply(f, game=game) != out: raise Wrong('the patch does not rebuild the build it was made from')
-    if tape is not None and tape_banks: original_with_pokes(f, game, [])   # the clash fix off's plain .nex: Wrong if it cannot be made
+    if tape is not None and tape_banks:      # the clash fix off's plain .nex: Wrong if it cannot be made, its tail's place too
+        opened = check_key(f, game); snap = game_snapshot(opened, game)
+        if snap.is128: plain_nex(snap.header, snap.banks, (), dict(opened[1])[b'OPT1'][2])
     for stream_index, kind, choice, name, painted, added in big_pending:
         if apply(f, game=game, **{'colours' if kind == KIND_COLOURS else 'language': name}) != painted:
             raise Wrong('the patch does not rebuild the build with %s' % name)

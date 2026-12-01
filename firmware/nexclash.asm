@@ -7616,8 +7616,8 @@ tape_has:
         pop     bc
         ret
 
-; The clash fix off: the POKEs checked; with a bank above 7 the plain .nex, otherwise the start
-; state's header, then each page, the POKEs in place.
+; The clash fix off: the POKEs checked; for a 128K start with a bank above 7 and a place for the
+; stub's tail the plain .nex, otherwise the start state's header, then each page, the POKEs in place.
 tape_fix_off:
         ld      a,1
         call    load_pokes
@@ -7629,9 +7629,20 @@ tape_fix_off:
         ld      (hl),a
         inc     hl
         djnz    .z
+        call    map_iopage
+        ld      a,(z80_128)                 ; a 48K start keeps the .z80 (the spec's "Clash fix off")
+        or      a
+        jr      z,.z80
         call    plain_scan
-        jr      c,plain_fix_off
-        ld      hl,z80_out_name
+        jr      nc,.z80
+        push    af
+        call    p_room
+        pop     bc                          ; B: the highest bank listed
+        jr      nc,.z80                     ; no place: the .z80, as a loader before the plain .nex
+        ld      a,b
+        call    p_ram
+        jr      plain_fix_off
+.z80:   ld      hl,z80_out_name
         call    create_out
         call    tape_head
         ld      hl,smallbuf
@@ -7788,7 +7799,7 @@ p_listed:
 
 ; Carry when the table writes a bank above 7: then the header's entry bank (139) is the stub's,
 ; 10 or the lowest from 8 the table does not write, and byte 8 is 1 if the highest bank listed is
-; above 47; that bank is at most OPT1's, and the machine has it.
+; above 47; that bank, in A, is at most OPT1's (p_ram checks the machine has it).
 plain_scan:
         ld      bc,0                        ; B: the lowest free from 8; C: the highest written
         ld      a,111
@@ -7829,9 +7840,44 @@ plain_scan:
         ld      (hl),1
 .k1:    ld      hl,ram_bank                 ; OPT1 may not say less
         cp      (hl)
-        jr      z,.ram
+        jr      z,.top_ok
         jp      nc,bad_patch
-.ram:   inc     a
+.top_ok:
+        scf
+        ret
+
+; Carry when the start leaves the stub's tail a place (the spec's "Clash fix off"): the 88 bytes
+; at 0x5B00 all zero as the game starts, POKEs in, or a tail 104 bytes below the start's SP that
+; starts at or above 0x5B00 and ends by 0xBFFF. As nxc.py's plain_room.
+p_room:
+        ld      a,5
+        ld      (cur_bank),a
+        call    tape_bank
+        call    apply_pokes
+        ld      hl,WORK+$1B00
+        ld      b,PLAIN_TAIL_LEN
+.z:     ld      a,(hl)
+        or      a
+        jr      nz,.sp
+        inc     hl
+        djnz    .z
+        scf
+        ret
+.sp:    call    tape_head                   ; the start's SP at smallbuf+8
+        ld      hl,(smallbuf+8)
+        ld      de,$5B00 + PLAIN_TAIL_LEN + PLAIN_TAIL_GAP
+        or      a
+        sbc     hl,de
+        ccf
+        ret     nc                          ; the tail would start below 0x5B00
+        ld      hl,(smallbuf+8)
+        ld      de,$C000 + PLAIN_TAIL_GAP + 1
+        or      a
+        sbc     hl,de                       ; carry: it ends by 0xBFFF
+        ret
+
+; The machine has bank A, the highest the plain .nex lists, or Needs more RAM.
+p_ram:  inc     a
         add     a,a
         push    af
         ld      hl,0                        ; ZX memory, total, as check_ram asks
@@ -7849,8 +7895,7 @@ plain_scan:
         jr      z,.fits
         ld      hl,msg_p_ram
         jp      fail_hl
-.fits:  scf
-        ret
+.fits:  ret
 
 p_magic:        db      "NextV1.2"
 p_order:        db      5, 2, 0, 1, 3, 4, 6, 7
@@ -10226,6 +10271,8 @@ PSTUB_LEN       equ $ - pstub_file
 FILE_PSTUB_AT   equ FILE_STUB3_AT + STUB3_LEN + 4
 PSTUB_HEAD      equ $0200                   ; where the start header goes in its bank
 PLAIN_SP        equ $DFFE
+PLAIN_TAIL_LEN  equ 88                      ; the stub's tail, and its gap below the start's SP (nxc.py's)
+PLAIN_TAIL_GAP  equ 16
 PLAIN_PC        equ $C000
         assert  PSTUB_LEN <= PSTUB_HEAD, "the plain .nex's stub runs into its header"
 
@@ -10645,9 +10692,19 @@ rej_vars_end    equ rej_bits + 16
         assert  rej_vars_end <= trainer_table + TRAINERS_SHOWN * TRAINER_SIZE, "the known-dumps part's variables overrun the trainers' table"
 FILE_REJ_AT     equ FILE_PSTUB_AT + PSTUB_LEN + 4
 
-; The highest the code reaches, whichever part is in.
-        if      z80_part_at + tape1_size > ov_start_at + ov_size
-code_end        equ z80_part_at + tape1_size
+; The highest the code reaches, whichever part is in: the overlay's end, or the longest tape part's.
+        if      tape1_size > tape2_size
+TAPE_MOST_A     equ tape1_size
+        else
+TAPE_MOST_A     equ tape2_size
+        endif
+        if      TAPE_MOST_A > tape3_size
+TAPE_MOST       equ TAPE_MOST_A
+        else
+TAPE_MOST       equ tape3_size
+        endif
+        if      z80_part_at + TAPE_MOST > ov_start_at + ov_size
+code_end        equ z80_part_at + TAPE_MOST
         else
 code_end        equ ov_start_at + ov_size
         endif

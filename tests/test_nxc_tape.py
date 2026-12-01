@@ -89,6 +89,30 @@ def with_table(patch: bytes, game: bytes, table: bytes, head: bytes | None = Non
     return T.rekey(patch, game, edit)
 
 
+def without_tail_place(patch: bytes, tap: bytes, banks: dict, sp: int) -> tuple[bytes, bytes]:
+    """The patch with its start's SP set to sp and a byte put at 0x5B00 by a site, so that the plain .nex's tail has no
+    place, as in New Zealand Story (SP 0xFFFC) and Rick Dangerous 2 (SP 0x0000), patches made before the plain .nex;
+    and that start's .z80, which the clash fix off then writes. Its first table only: for the .tap."""
+    parts = nxc.parse_tape_table(table_of(patch, tap), nxc.tape_blocks(tap, nxc.KIND_TAP))
+    head = bytearray(parts["header"])
+    head[8:10] = struct.pack("<H", sp)
+    sites = sorted(parts["sites"] + [(5, 0x1B00, b"\x01")], key=lambda x: (nxc.ORDER.index(x[0]), x[1]))
+    five = bytearray(banks[5])
+    five[0x1B00] = 1
+    start = {**banks, 5: bytes(five)}
+    crc = zlib.crc32(nxc.start_snapshot(bytes(head), start))
+    table = nxc.tape_table(bytes(head), crc, parts["copies"], sites, parts["maps"])
+    return with_table(patch, tap, table), nxc.start_snapshot(bytes(head), start)
+
+
+def with_extra_bank(patch: bytes, tap: bytes, bank: int = 20) -> bytes:
+    """The patch with one more copy in its first table, a byte of the first block into bank, as a table that keeps a
+    level in memory does. The extra banks are not in the CRC."""
+    parts = nxc.parse_tape_table(table_of(patch, tap), nxc.tape_blocks(tap, nxc.KIND_TAP))
+    copies = parts["copies"] + [(parts["copies"][0][0], 0, 1, bank, 0)]
+    return with_table(patch, tap, nxc.tape_table(parts["header"], parts["crc"], copies, parts["sites"], parts["maps"]))
+
+
 @needs
 class DataBlocks(unittest.TestCase):
     def test_a_tap_and_a_tzx_give_the_same_blocks(self) -> None:
@@ -239,6 +263,32 @@ class Rebuild(unittest.TestCase):
             head[8:10] = struct.pack("<H", sp)
             with self.assertRaises(nxc.Wrong):
                 nxc.plain_tail_at(head, five)
+
+    def test_no_place_for_the_tail_keeps_the_z80(self) -> None:
+        """With the 88 bytes at 0x5B00 taken and the start's SP above 0xC010 or below 0x5B68, the plain .nex's tail has no
+        place: the clash fix off keeps the .z80, the machine's banks only, byte for byte what it was before the plain .nex
+        (New Zealand Story and Rick Dangerous 2). make refuses such a start."""
+        for sp in (0xFFFC, 0x0000, 0xC011, 0x5B67):
+            with self.subTest(sp=hex(sp)):
+                patch, z80 = without_tail_place(self.patch, self.tap, self.banks, sp)
+                self.assertEqual(nxc.original_with_pokes(patch, self.tap, []), z80)
+                poked = nxc.original_with_pokes(patch, self.tap, [1])
+                self.assertEqual(poked[:55], z80[:55])
+                self.assertEqual(nxc.snapshot_of(poked, nxc.KIND_Z80).banks[2][0x2010], 0xAB)
+        for sp in (0xC010, 0x5B68):                                                    # the edges that still have a place
+            with self.subTest(sp=hex(sp)):
+                patch, z80 = without_tail_place(self.patch, self.tap, self.banks, sp)
+                self.assertEqual(nxc.original_with_pokes(patch, self.tap, [])[:8], b"NextV1.2")
+
+    def test_a_48k_start_with_a_bank_above_7_keeps_the_z80(self) -> None:
+        """A 48K start whose table makes a bank above 7, as Inferno's and Super Tank Simulator's do: the .z80, the machine's
+        banks only, as before the plain .nex. Started from NextZXOS, the plain .nex of a 48K start reset both games in
+        OverSpec, where their .z80 reaches the game."""
+        patch, nex, tap, tzx, z80, banks = made(is128=False, tzx_too=False)
+        above = with_extra_bank(patch, tap)
+        want = nxc.start_snapshot(nxc.start_header(z80), banks)
+        self.assertEqual(nxc.original_with_pokes(above, tap, []), want)
+        self.assertEqual(nxc.original_with_pokes(above, tap, []), nxc.original_with_pokes(patch, tap, []))
 
     def test_a_trainer_on_the_build(self) -> None:
         out = nxc.apply(self.patch, game=self.tap, chosen=[1])

@@ -37,7 +37,9 @@ the tape straight into it and, if the table gives it a byte map, each step of th
 table's sites. The maps are found for each copy by walking the list from its start, which `tap_maps` (two spare bytes after the
 table's bank bits, over the nonce) keeps from the first part to the third; they are few, so this costs nothing that shows. A tape is never handed over as it is: with the clash fix off, trainer or not,
 the start state is written as a `.z80` of whole pages to `/tmp/NEXCLASH.Z80`, and `%x` is 2 as for a snapshot. If the table
-makes a bank above 7, it is written instead as the plain `.nex` (the spec's "Clash fix off") to `/tmp/NEXCLASH.NEX`, and `%x`
+makes a bank above 7 for a 128K start (a 48K start keeps the `.z80`: the spec's "Clash fix off") and the start leaves the stub's tail a place (`p_room`, as `nxc.py`'s `plain_room`: 88 zero bytes at
+0x5B00, POKEs in, or room below the start's SP; New Zealand Story and Rick Dangerous 2 have neither and keep the `.z80`), it is
+written instead as the plain `.nex` (the spec's "Clash fix off") to `/tmp/NEXCLASH.NEX`, and `%x`
 is 1: the start's banks, the extra ones, and a stub bank whose 453-byte stub (`plain_stub.asm`, kept in the dot file after the
 third part and read in only for this) sets the start state. A machine without its highest bank gets `Needs more RAM`.
 
@@ -328,7 +330,7 @@ to the menu after it, then padding. After the menu, with `M_GETHANDLE`, the next
 was only for the menu: the code every route shares, then, from 0x3523, 1,179 bytes that read a snapshot, behind a table of five
 jumps. For a tape, three parts that follow in the file are read in their turn over the snapshot's: the first, 1,044 bytes, finds and
 checks the table, byte maps included, and keys a set's further files; the second, 896 bytes, walks the tape (a set's files one
-after another); the third, 1,141 bytes, builds the banks, applies the byte maps and writes the clash fix off (the `.z80`, or the
+after another); the third, 1,213 bytes, builds the banks, applies the byte maps and writes the clash fix off (the `.z80`, or the
 plain `.nex`). The slot holds 1,276. Code run once that has no room
 there runs from the menu's page mapped at 0x6000 (`big_call`): the `SET3` code, `check_screen`, `all_banks_available` and
 `load_bank_index`. A set's names are kept, after its files
