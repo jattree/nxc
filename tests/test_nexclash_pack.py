@@ -12,6 +12,7 @@ import struct
 import subprocess
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 
 import nex_harness as N
@@ -331,9 +332,11 @@ class PackedCache(unittest.TestCase):
         patch, cls.game = made_up()
         cls.pak = nxc.with_pak(patch, cls.game)
 
-    def start(self, card, keys="", built=None):
+    def start(self, card, keys="", built=None, gap=None):
         m = H.Machine(self.binary, self.symbols, card, keys=list(keys) + ["enter"], total_pages=224,
                       system_dirs=("/tmp", "/nxc"))
+        if gap is not None:
+            m.key_gap = gap                                     # the menu's wait before each key, in polls
         failed, message = m.run('"patch.nxc"')
         self.assertFalse(failed, message)
         self.assertEqual(m.clean(), [])
@@ -361,9 +364,28 @@ class PackedCache(unittest.TestCase):
                 _, card = self.start(card, keys, built=built)
                 self.assertEqual(card[NEX], self.want(keys))
 
+    def key_crc(self, card):
+        key = next(v for k, v in card.items() if k.startswith(self.CACHE) and k.endswith(".key"))
+        return key[4 + 55 + 4:4 + 55 + 8]
+
+    def test_its_crc_is_worked_out_in_a_later_menu(self) -> None:
+        # Kept with its CRC not known (0); ENTER before the next menu has read it through: built again; a menu with the
+        # time to read it: its CRC into the .KEY, and the build used.
+        card = {"patch.nxc": self.pak, "game.z80": self.game}
+        m1, card = self.start(card, built=True)
+        self.assertEqual(self.key_crc(card), bytes(4))
+        _, card = self.start(card, built=True, gap=3100)                 # ENTER as the menu is still reading it
+        self.assertEqual(self.key_crc(card), bytes(4))
+        m2, card = self.start(card, built=False)
+        self.assertEqual(self.key_crc(card), (zlib.crc32(card[NEX])).to_bytes(4, "little"))
+        m3, card = self.start(card, "1", built=False)
+        self.assertEqual(card[NEX], self.want("1"))
+        self.assertLess(m3.ticks, m1.ticks)
+
     def test_a_damaged_packed_build_is_not_used(self) -> None:
         card = {"patch.nxc": self.pak, "game.z80": self.game}
         _, card = self.start(card, built=True)
+        _, card = self.start(card, built=False)                         # its CRC worked out in this menu
         head = card[NEX][:512]
         listed = [b for b in range(112) if head[18 + b]]
         for at in (100, 512 + 16384 * (len(listed) - 2) + 9000, len(card[NEX]) - 1):   # the header, a region, M0

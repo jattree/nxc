@@ -508,13 +508,23 @@ of the top in the runs measured; on the Z80 harness 30, with several dumps and w
 A loading screen needs no more: it goes through the 16K for a bank, a piece at a time. The largest, 92,928 bytes of noise with
 every type at once, takes 1.8 s from the screen's start to the end on a 98K build, at 28 MHz with no file I/O.
 
+## The launcher's rescue, and a patch for a newer loader
+
+Since 26.12.04, as the menu starts, if `c:/dot/NXC` is not there and `c:/dot/NXC.NEW` is, as a power cut between NXC
+Games' update's two renames of the launcher leaves them, the command renames `NXC.NEW` to `NXC` (`mp_rescue`, as
+`tools/nxc_update_ref.py`'s `rescue_launcher` on the update's branch). And a patch that needs a newer loader (its `OPT1`
+level or flags, or no target this one reads) is refused with `This patch needs a newer loader.` and `Press U in NXC
+Games to update.` on the screen first, then the 32 characters NextZXOS shows as before (`level_fail`). Tested on the Z80
+harness (`test_nexclash_cache.py`'s `test_the_launcher_rescued`, `test_nxc_format.py`'s `test_levels`).
+
 ## The build cache
 
 Since 26.12.03 the last `.nex` built for each patch, packed or bare, is kept, so that the next start with the same
 choices loads it at once. The cache's part (`cache_go`, "the build cache" in `nexclash.asm`) is read at ENTER into the menu's page, over
-the menu's own code, which is done with by then, and runs there as the big part does. It runs only after every check a
-build makes before its first byte is written: the keyed check over the whole patch, the header, the sites, the sets'
-CRCs and the POKEs' banks, so a damaged patch or the wrong game is refused as before.
+the menu's own code, which is done with by then, and runs there as the big part does. Since 26.12.04 it runs once the
+keyed check over the whole patch has passed, with the header decoded, a chosen `SET3` prepared and the POKEs read, and
+before the walk over the patch's blocks and the build's other checks (the sites, memory, the screen, the sets' CRCs),
+which a start from the cache does not need; a build makes all of them, as before, before its first byte is written.
 
 **Where.** On the system drive, as `/tmp` is, in `/nxc/_cache` (made in `/nxc` if `/nxc` is there; a card without
 `/nxc` builds every time): `NNNNNNNN.NEX`, the `.nex` as built, and `NNNNNNNN.KEY`, what it was built from, `NNNNNNNN`
@@ -534,13 +544,18 @@ for the cache makes the same file as before: `apply_pokes` keeps, in the POKEs' 
 can go into a kept one later.
 
 **The check.** The `.KEY` ("NXK2") holds the `.nex`'s length and CRC-32 without the trainers' POKEs: for a bare one
-`OUT1`'s and the sets', checked as every build's output is; for a packed one the CRC of the file as written, made as it
-is written (`pk_fbank`, `pk_fwhole`, `pk_fbuf`): its header as it will be, worked out with the plan; the screen read
-back from the file at the first bank; each bank written whole by its term, the build's CRC after it XOR the 16K step of
-the build's CRC before it; and each 8K of a region or of M0 as it is written. A cached `.nex` is used only if its
-`.KEY` is whole (its own CRC-32), of this key, the file of its length, and the file read whole (8K at a time into the
-second work page) has its CRC, with the bytes the `.KEY` lists put back; a packed one's own header is read first, for
-where the POKEs go (and the build's put back should the entry not stand). Anything else, a `.nex` cut short,
+`OUT1`'s and the sets', checked as every build's output is; for a packed one 0, not known, as working it out would make
+the first start pay for it (26.12.03 did, 1.2 to 1.6 s for Hysteria). **During the menu** (since 26.12.04), once the key
+is made, the cached `.nex` is read through a piece at a time (`ci_*`, 4K each time the menu waits, in a page of its own
+with its own CRC tables, as the I/O page's are not made until ENTER), with the bytes the `.KEY` lists put back, and what
+it found goes into the menu's page: that it read it through, the `.KEY`'s own CRC, and the `.nex`'s CRC. At ENTER a
+cached `.nex` is used only if its `.KEY` is whole (its own CRC-32), of this key, and the file of its length, and then:
+read through during the menu with this `.KEY`, its CRC the `.KEY`'s, or for a packed one not known yet, which the
+menu's CRC then becomes, the `.KEY` written again (so a packed build is checked from its second start on); otherwise a
+bare one is read through now (8K at a time into the second work page), and a packed one whose CRC is still not known is
+built again, as it is not trusted. With the file not read at ENTER, the bytes at the trainers' POKEs are read one by
+one (`c_cnotes`). A packed one's own header is read first, for where the POKEs go (and the build's put back should the
+entry not stand). Anything else, a `.nex` cut short,
 a byte changed, a `.KEY` or `INDEX.DAT` damaged or gone, and the entry is dropped and the game built again. SPACE's
 `.nex` that carries its menu is not kept (one at `/tmp` is moved back first); nor is the clash fix off's output, and a
 plain `.nex` written over `/tmp/NEXCLASH.NEX` there is found by its length, or its CRC, at the next start.
