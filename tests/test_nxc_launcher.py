@@ -235,7 +235,8 @@ class TestReady(Base):
         root = self.card([games_line("Alpha", "Alpha", "alpha.z80*100")], {"nxc/Alpha/alpha.z80": b"a" * 100})
         machine = self.run_it(root, [("key", "space")])
         opened = [n for f, n in machine.calls if f == "0x9a"]
-        update = {"NXC.OLD", "c:/nxcupd/PLAN.TXT", "c:/nxcupd/PLAN.NEW", "c:/nxcupd/DONE.TXT"}   # the update's look first
+        update = {"NXC.OLD", "c:/nxcupd/PLAN.TXT", "c:/nxcupd/PLAN.NEW", "c:/nxcupd/DONE.TXT",   # the update's look first,
+                  "c:/nxcupd/STATE.TXT", "c:/nxcupd/STATE.OLD", "c:/nxc/INSTALLED.TXT"}    # and its check behind the list
         self.assertEqual(set(opened) - {"SHOW.IDX"} - update, {"NXCLOAD", "GAMES.TXT", "NEWS.TXT", "LAUNCH.DAT"})  # (the cache:
         self.assertNotIn("alpha.z80", opened)                     # read, written; the clips' index, once a panel is drawn)
 
@@ -452,8 +453,7 @@ class TestEnd(Base):
 
     def test_not_yet_and_usage(self) -> None:
         root, _ = self.one()
-        for arg, said in (("update", "Not yet: a later release\n"),
-                          ("UPDATE", "Not yet: a later release\n"), ("nonsense", None), ("info more", None)):
+        for arg, said in (("nonsense", None), ("info more", None)):
             with self.subTest(arg):
                 m = self.run_it(root, [], argument=arg)
                 self.assertIsNone(m.error)

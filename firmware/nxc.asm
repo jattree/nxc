@@ -8,8 +8,8 @@
 ;   .nxc            the launcher; %G is 1 when a game was chosen, with c:/tmp/nxcgame.bas written for the item to
 ;                   MERGE (d$ the game's folder, p$ its patch's name in quotes), and 0 for BREAK or SPACE
 ;   .nxc info       the credits page, in the same look; any key returns, %G 0
-;   .nxc check      whether the card's nxc is the current release (updates.fogjaw.com), read-only; %G 0
-;   .nxc update     for a later round: says so, %G untouched
+;   .nxc check      the update's check (spec/UPDATE-PROTOCOL.md): whether a newer release is signed; %G 0
+;   .nxc update     the update itself, as U in the list does it; %G 0
 ;
 ; The list comes from c:/nxc/_games/GAMES.TXT (tools/make_release.py), the NEW and UPDATED marks from
 ; c:/nxc/NEWS.TXT, the date in the footer from c:/dot/NXCLOAD. A game is ready when its files are in its folder, by
@@ -74,6 +74,7 @@ JOB_INFO        equ 1
 JOB_NOT_YET     equ 2
 JOB_USAGE       equ 3
 JOB_CHECK       equ 4
+JOB_UPDATE      equ 5
 RESULT_BACK     equ 0
 RESULT_PLAY     equ 1
 
@@ -280,7 +281,7 @@ parse_args:
 
 words:  db      "info", 0, JOB_INFO
         db      "check", 0, JOB_CHECK
-        db      "update", 0, JOB_NOT_YET
+        db      "update", 0, JOB_UPDATE
         db      0
 
 ; ---- NextREGs
@@ -665,8 +666,8 @@ msg_handoff:    db      "Cannot write c:/tmp/nxcgame.ba", 's' | $80
 msg_not_yet:    db      "Not yet: a later release", 13 | $80
 msg_usage:      db      ".nxc         the games", 13
                 db      ".nxc info    who made them", 13
-                db      ".nxc check   (not yet)", 13
-                db      ".nxc update  (not yet)", 13 | $80
+                db      ".nxc check   for updates", 13
+                db      ".nxc update  update now", 13 | $80
 
 stub_args:      dw      0
 entry_sp:       dw      0
@@ -760,11 +761,11 @@ stub_stack      equ     $4000
 
 ; =============================================================================================== the update's parts
 
-; Until a part's code lands, its place holds a stand-in of the same size: every entry answers E_CUT.
+; Until a part's code lands, its place holds a stand-in of the same size: every entry answers E_NOT_YET.
         MACRO   UPD_STANDIN tag
         disp    $6000
         DUP     16
-        ld      a,E_CUT
+        ld      a,E_NOT_YET
         ret
         EDUP
         ds      $2000 - 16 * 3 - 4, 0
@@ -794,4 +795,8 @@ stub_stack      equ     $4000
         ent
         UPD_STANDIN "NXP1"                  ; part 7, PLAN, run at 0x6000
         UPD_STANDIN "NXP2"                  ; part 8, PLAN2, run at 0x6000
-        UPD_STANDIN "NXA1"                  ; part 9, APPLY, run at 0x6000
+        disp    $6000                       ; part 9, APPLY (its labels its own)
+        MODULE  apply
+        include "upd_apply.asm"
+        ENDMODULE
+        ent

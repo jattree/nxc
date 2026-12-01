@@ -14,6 +14,8 @@ task_mmu3:      db      $ff                 ; its 0x6000 then,
 task_mmu2:      db      BASIC_MMU2          ; and its 0x4000
 main_sp:        dw      0                   ; the launcher's stack, while the task runs
 pl_at:          ds      4
+pl_mmu3:        db      0                   ; upd_load's: what was at 0x6000,
+pl_mmu2:        db      0                   ; and 0x4000
 
 upd_job:        db      0                   ; UJ_*
 upd_result:     db      0                   ; E_*
@@ -29,3 +31,7 @@ upd_got:        ds      4                   ; NET's output: bytes of it on the c
 upd_u1:         ds      290                 ; the announcement
 upd_ready:      ds      40                  ; STATE.TXT's ready line's fields
 upd_seen:       ds      14                  ; STATE.TXT's seen
+upd_counts:     ds      6                   ; PLAN's: games new, updated, removed
+upd_written:    ds      4                   ; bytes the plan's steps write
+upd_staged:     ds      4                   ; bytes still to fetch
+upd_done:       ds      4                   ; fetched so far (the objects whole)

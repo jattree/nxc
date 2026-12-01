@@ -60,8 +60,13 @@ launch_main:
         call    info_page
         jp      launch_back
 .check: cp      JOB_CHECK
-        jr      nz,.games
+        jr      nz,.update
         call    check_page
+        jp      launch_back
+.update:
+        cp      JOB_UPDATE
+        jr      nz,.games
+        call    update_page
         jp      launch_back
 .games: call    load_games
         jp      c,launch_fail
@@ -257,8 +262,14 @@ browse:
         call    info_page
         jp      browse
 .update:
+        ld      a,(upd_updated)             ; (once a run: the launcher may be another now)
+        or      a
+        jp      nz,.key
         call    task_stop
-        call    check_page
+        call    update_page
+        ld      a,(upd_updated)             ; updated: back to the menu, for NXC Games to be opened again
+        or      a
+        jp      nz,launch_back
         jp      browse
 
 ; ---- keys
@@ -452,13 +463,18 @@ note_move:
 ; While no key is down, one thing moving at a time: the counts when the launcher opens; else the cursor's picture,
 ; a piece at a time once the cursor has rested, then the pass over the folders; NEW and UPDATED glow but while a
 ; picture is revealed.
+; The update's check behind the list a turn after the launcher's own; while an answer comes in, its alone.
 idle:
-        ld      a,(task_on)                 ; the check behind the list a turn first
+        ld      a,(upd_rx)
         or      a
-        jr      z,.own
-        call    upd_bg_tick
-        ret     nz                          ; (an answer coming in: nothing else meanwhile)
-.own:
+        jr      nz,.task
+        call    idle_own
+.task:  ld      a,(task_on)
+        or      a
+        ret     z
+        jp      upd_bg_tick
+
+idle_own:
         ld      a,(intro_on)
         or      a
         jp      nz,intro_step
