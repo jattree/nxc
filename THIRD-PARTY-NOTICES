@@ -42,3 +42,17 @@ NexClash: Dean Woodyatt. tests/test_snapshot_reader.py compares the two.
 
 The menu's font is not in this repository: a .nex that carries its menu copies it from the machine's own
 ROM when it starts.
+
+----------------------------------------------------------------------------------------------------
+
+INSTALL.NEX's screen (firmware/install_art.asm, made by tools/install_art.py from assets/fogjaw/) draws
+text in three fonts, each under the SIL Open Font License, Version 1.1, whose text is beside each font
+in assets/fogjaw/: Press Start 2P (Copyright 2012 The Press Start 2P Project Authors), Lilita One
+(Copyright 2011 Juan Montoreano) and Rubik (Copyright 2015 The Rubik Project Authors). Only bitmaps of
+the characters used are in INSTALL.NEX; the font files are in assets/fogjaw/ to make them again.
+
+The Fogjaw Games logo (assets/fogjaw/fogjaw-logo.png), the Fogjaw ident and its jingle
+(assets/fogjaw/ident-sound.mp4, and firmware/fogjaw/IDENT.GIN and IDENT.GMS made from it) are Fogjaw
+Games' own, included with its permission for INSTALL.NEX to show and play. They are not covered by this
+repository's licence. tools/fogjaw_ident/ holds the scripts that make the ident's files, copied as they
+are from the Fogjaw edition of Gods, by the same author.

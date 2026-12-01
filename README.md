@@ -23,9 +23,10 @@ Next rebuilds the game with the clash fixed, plus any cheats or colour sets the 
 The format and tools are by Jon Attree. Built with NexClash by Dean Woodyatt (Bleugh.biz,
 [bleughb/nexclash](https://github.com/bleughb/nexclash), GPL-3.0-or-later).
 
-> **Status: early.** Everything has been tested in the JNext emulator. On real hardware so far, the loader has run on Jon's
-> NextNano (a Tang Nano 20K FPGA build of the Next) with NextZXOS v2.09, and nothing beyond that. It has not yet run on
-> an official Next board. The format may still change.
+> **Status: early.** Everything has been tested in the JNext emulator. On real hardware, Jon has played 94 of the 136
+> patches on a Kickstarter 3 Spectrum Next with System/Next 26.11a (each patch's `.nfo` says so), and the loader has
+> also run on his NextNano (a Tang Nano 20K FPGA build of the Next) with NextZXOS v2.09. INSTALL.NEX's UPDATE and
+> REMOVE have run only in JNext so far. The format may still change.
 
 # Part 1: Play a patch on your Next
 
@@ -39,21 +40,34 @@ The format and tools are by Jon Attree. Built with NexClash by Dean Woodyatt (Bl
 ## One-time card setup
 
 **The easiest way: copy the release folder to your card and open INSTALL.NEX.** The release folder, `nxc-install`,
-holds `INSTALL.NEX`, the two files it installs, and every published patch, with no game files. Build it, and a zip of
-it, from this repository with `python3 tools/make_release.py OUT_DIR`. Then:
+holds `INSTALL.NEX`, `README-INSTALL.txt`, the `nxc` folder with every published patch (no game files), and two lists,
+`RELEASE.TXT` (this release's files) and `KNOWN.TXT` (those of earlier releases). What does not change from one
+release to the next is inside `INSTALL.NEX` itself: the two files it installs, the `nxc` folder's `README.txt`, and the
+Fogjaw ident it plays. Build the folder, and a zip of it, from this repository with
+`python3 tools/make_release.py OUT_DIR`. Then:
 
 1. Copy the whole `nxc-install` folder to the top of the card.
-2. On the Next, open the Browser, go into `nxc-install` and choose `INSTALL.NEX`.
-3. It checks the card first, and if anything is wrong it changes nothing and says what to do. Then it does what the
-   computer script below does, showing each step and its result: it copies `dot/NEXCLASH` and `nextzxos/NXCHAND.BAS`,
-   keeps `browser.cfg` as `browser.cfg.bak-pre-nxc` the first time, adds the NXC line to `browser.cfg` (writing a new
-   file and then swapping it in, so the file is never left half written), and makes the `nxc` and `tmp` folders. A
-   file it writes over keeps its attributes: a read-only one is made writable for the copy, then read-only again.
-4. It offers to copy the patch folders to `nxc/` on the card. Press Y: a file already there and the same is skipped,
-   and your game files are left alone. Any key at the end restarts the Next.
-5. Put your own copy of each game beside its `.nxc`, as below.
+2. On the Next, open the Browser, go into `nxc-install` and choose `INSTALL.NEX`. After the Fogjaw ident (any key skips
+   it), it shows what the card has and what the folder offers, and four choices.
+3. **1 INSTALL** checks the card first, and if anything is wrong it changes nothing and says what to do. Then it does
+   what the computer script below does, showing each step and its result: it copies `dot/NEXCLASH` and
+   `nextzxos/NXCHAND.BAS` from inside itself to the card, keeps `browser.cfg` as `browser.cfg.bak-pre-nxc` the first time, adds the NXC line to
+   `browser.cfg` (writing a new file and then swapping it in, so the file is never left half written), and makes the
+   `nxc` and `tmp` folders. A file it writes over keeps its attributes: a read-only one is made writable for the copy,
+   then read-only again. It then offers to copy the patch folders to `nxc/` on the card. Press Y: a file already there
+   and the same is skipped, and your game files are left alone. A bar shows how far it has got and the time left.
+4. Put your own copy of each game beside its `.nxc`, as below.
 
-Running it again changes nothing that is already right. **A NextZXOS update can replace `browser.cfg`** (System/Next
+**A new release:** copy its folder to the card and choose **2 UPDATE**. It adds the new patches, replaces the changed
+ones, and deletes the ones the release no longer has (a game's level patches made into one, a patch renamed), then
+says how many games are new, updated and removed. **3 REMOVE** takes nxc off the card: the loader, its hand-off and the
+NXC line (every other line of `browser.cfg` as it was), and, if you say so, the patch files too. Neither ever changes or
+deletes a file of yours: each job keeps a list of the files nxc put on the card, `nxc/INSTALLED.TXT`, and a file it
+did not put there (or that you have changed) is left alone, as is a folder until it is empty. A card set up before
+there was that list is handled the same way: its files are recognised by name, size and CRC from the release's lists.
+Any key at the end restarts the Next.
+
+Running a job again changes nothing that is already right. **A NextZXOS update can replace `browser.cfg`** (System/Next
 26.11a did), and `.nxc` files then stop launching from the Browser: open `INSTALL.NEX` again and it puts the line back.
 
 **On a computer.** With [Python 3](https://www.python.org/) installed, run this from the repository's folder, giving
@@ -66,8 +80,12 @@ python3 tools/setup_card.py /media/you/NEXT    # Linux
 ```
 
 Add `--dry-run` first to see what it would do. It checks the card is a NextZXOS card, copies two files, keeps a copy
-of `browser.cfg` as `browser.cfg.bak-pre-nxc`, adds one line to `browser.cfg`, and makes the `nxc` folder. Run it again
-any time, for example after updating this repository: it changes only what is out of date.
+of `browser.cfg` as `browser.cfg.bak-pre-nxc`, adds one line to `browser.cfg`, makes the `nxc` folder, and keeps the
+same list of what it put there as `INSTALL.NEX` does. Run it again any time, for example after updating this
+repository: it changes only what is out of date. `--release DIR` takes the files from a release folder instead of this
+repository (the loader and its hand-off from the `INSTALL.NEX` in it, or from the folder itself if it is an older
+release that holds them), and `--patches` copies its patch folders too; `--update` and `--remove` (with `--delete-patches`) do what
+UPDATE and REMOVE do, with the same results, byte for byte.
 
 **By hand.** Copy what is in [`sdcard/`](sdcard/) to the top of the card: `dot/NEXCLASH`, `nextzxos/NXCHAND.BAS` and
 the `nxc` folder. Then add this line to `nextzxos/browser.cfg`, just before the first line that starts `Z80,SNA`:
@@ -109,7 +127,7 @@ The loader stops with a message.
 | `Needs this game file:` and a name | The dump the patch wants, by the name the `.nfo` gives. Your copy can have any name, but must be that dump, in the patch's folder. |
 | `Game file is damaged` | Copy the game to the card again. |
 | `Patch damaged: get it again` or `Not a .nxc file` | Copy the `.nxc` again. |
-| `Patch needs a newer .NEXCLASH` | Update this repository and run the card setup again. |
+| `Patch needs a newer .NEXCLASH`, or from a loader of 2026-11-30 on `Needs a .NEXCLASH after 26.11.30` (the date of the one on the card) | Update this repository and run the card setup again. The date at the end of the patch menu's blue bar is the loader's. |
 | `NEXCLASH cut or mixed: recopy it` | Run the card setup again. |
 | `Needs NEXT/enNextZX.rom: no font` | The card is missing `machines/next/enNextZX.rom`. Use a standard NextZXOS card. |
 | `Cannot write to /tmp` | The card needs a `tmp` folder at its top, and room for the game. |
@@ -138,7 +156,7 @@ game, so it is for your own use: share the `.nxc`, never the `.nex`.
 
 ## The patches
 
-[`patches/`](patches/) holds the 143 patches made so far, for 140 games, one folder per game, each played through the real loader in
+[`patches/`](patches/) holds the 144 patches made so far, for 141 games, one folder per game, each played through the real loader in
 JNext. Each has a `.nfo` naming the exact game file it needs, what it changes, its cheats, its credits and how it
 was tested. None of them carries game code.
 
@@ -162,9 +180,9 @@ patch too: `patch_by` and `colours_by` on the menu, and the full `credit` (NexCl
 | | |
 |---|---|
 | PC tool | Tested |
-| Next loader | Tested on a Z80 emulator and in JNext on NextZXOS v2.09; run on a NextNano with NextZXOS v2.09 |
+| Next loader | Tested on a Z80 emulator and in JNext on NextZXOS v2.09; run on a NextNano with NextZXOS v2.09 and a Kickstarter 3 Next with System/Next 26.11a |
 | A `.nex` with its menu | Tested on a Z80 emulator and in JNext 1.1.104 |
-| Official Next board | **Not run** |
+| Official Next board | Kickstarter 3 Next, System/Next 26.11a: 94 of the 136 patches played |
 | Review by Dean Woodyatt | Testing, from 2026-11-04 |
 
 ## Making a patch
@@ -284,7 +302,8 @@ There are two ways, neither run on a real machine:
 - **To build the loader, the stub or INSTALL.NEX:** [sjasmplus](https://github.com/z00m128/sjasmplus):
   `sjasmplus --nologo --raw=NEXCLASH firmware/nexclash.asm`, and in `firmware/`,
   `sjasmplus --nologo --raw=nxcstub.bin nxcstub.asm` and `sjasmplus --nologo install.asm`. Tests check that the stub
-  and `firmware/INSTALL.NEX` in the repository are their sources. `tools/make_release.py` needs only Python 3.
+  and `firmware/INSTALL.NEX` in the repository are their sources. `tools/make_release.py` needs only Python 3 (and
+  git, for `KNOWN.TXT`). Making `INSTALL.NEX`'s pictures again needs Pillow, and the ident numpy and ffmpeg.
 - **To run the tests:** also the Python `z80` package (`pip install z80`); tests needing what is missing skip.
 
 ## Tests
@@ -303,8 +322,11 @@ checking another implementation.
 - [spec/NXC-FORMAT.md](spec/NXC-FORMAT.md): the format
 - [docs/COLOUR-STANDARD.md](docs/COLOUR-STANDARD.md): how colours are chosen: the Next's standard 256-colour palette, and how many colours a figure can use
 - [firmware/README.md](firmware/README.md): the loader and its setup
-- [tools/setup_card.py](tools/setup_card.py): the one-time card setup, from a computer
-- [tools/make_release.py](tools/make_release.py): the release folder and zip, with `INSTALL.NEX`, the card setup on the Next
+- [tools/setup_card.py](tools/setup_card.py): the card setup, its update and its removal, from a computer
+- [tools/make_release.py](tools/make_release.py): the release folder and zip, with `INSTALL.NEX`, the card setup on the Next,
+  and its lists of files
+- [tools/install_art.py](tools/install_art.py) and [tools/fogjaw_ident/](tools/fogjaw_ident/): `INSTALL.NEX`'s pictures
+  and font, and the Fogjaw ident it plays (firmware/README.md, "INSTALL.NEX" and "The Fogjaw ident")
 - [backgrounds/README.md](backgrounds/README.md): a picture behind any game, an experiment that has only run in JNext
 - [docs/TAP1-NOTES.md](docs/TAP1-NOTES.md): tape targets, how to make one, and what was tested
 - [docs/MENU-NOTES.md](docs/MENU-NOTES.md): the menu round: the new menu, a `.nex` that carries it, and what was tested
