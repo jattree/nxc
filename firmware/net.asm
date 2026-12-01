@@ -72,6 +72,9 @@ open:   ld      (n_sp),sp
         ld      (n_handle),a
         ld      (n_echo),a
         ld      (n_up),a
+        IFDEF   UPD_TEST
+        call    site_txt
+        ENDIF
         call    uart_init
         call    hello
         jr      nc,.there
@@ -101,6 +104,74 @@ open:   ld      (n_sp),sp
         call    at_cmd
         xor     a
         ret
+
+        IFDEF   UPD_TEST
+; A test build only: c:/nxcupd/SITE.TXT, if there, one line "HOST PORT" (a site on the owner's network, say
+; "192.168.1.20 8080"), is the site asked in place of updates.fogjaw.com:80.
+site_txt:
+        ld      hl,s_site_txt
+        ld      de,NAMEBUF
+        call    copy_text
+        xor     a
+        ld      (de),a
+        ld      hl,NAMEBUF
+        push    hl
+        pop     ix
+        ld      b,MODE_READ
+        ld      a,'*'
+        rst     $08
+        db      F_OPEN
+        ret     c
+        push    af
+        ld      hl,SITEBUF
+        push    hl
+        pop     ix
+        ld      bc,SITE_MAX
+        rst     $08
+        db      F_READ
+        jr      nc,.read
+        ld      bc,0
+.read:  pop     af
+        push    bc
+        rst     $08
+        db      F_CLOSE
+        pop     bc
+        ld      hl,SITEBUF                  ; the bytes read, then a 0
+        add     hl,bc
+        ld      (hl),0
+        ld      hl,SITEBUF                  ; HOST: to the space
+.host:  ld      a,(hl)
+        cp      ' ' + 1
+        jr      c,.space
+        inc     hl
+        jr      .host
+.space: cp      ' '
+        ret     nz
+        ld      a,l
+        cp      low SITEBUF
+        ret     z
+        ld      (hl),0
+        inc     hl
+        ld      d,h                         ; PORT: digits, to the line's end
+        ld      e,l
+.port:  ld      a,(hl)
+        sub     '0'
+        cp      10
+        jr      nc,.end
+        inc     hl
+        jr      .port
+.end:   ld      a,l
+        cp      e
+        ret     z
+        ld      (hl),0
+        ld      (n_port),de
+        ld      hl,SITEBUF
+        ld      (n_host),hl
+        ret
+s_site_txt:     db      "c:/nxcupd/SITE.TXT", 0
+SITE_MAX        equ     63
+SITEBUF:        ds      SITE_MAX + 1
+        ENDIF
 
 ; Any connection closed, the echo as it was. Safe at any time, twice too.
 close:  ld      a,(n_up)
@@ -539,7 +610,9 @@ wait_for:
         xor     a
         ret
 .byte:  call    tail_add
-        cp      10                          ; (every text ends in LF, '>' or 'D')
+        cp      10                          ; (every text ends in LF, CR, '>' or 'D')
+        jr      z,.check
+        cp      13
         jr      z,.check
         cp      '>'
         jr      z,.check

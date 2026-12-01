@@ -20,12 +20,15 @@ SOURCE = ROOT / "firmware" / "dltest.asm"
 FRAME = int(nh.FRAME / WAITS)          # 20 ms in the emulator's T-states (no waits), as fake_esp counts time
 T_PER_BYTE = int(137 / WAITS)          # a card write, a byte (205K a second, as INSTALL.NEX measured)
 T_LINE = FRAME / 312
+STACK_TOP = 0xA000                     # DLTEST's stack, in the stand-in's page
 
 
-def assemble() -> tuple[bytes, dict[str, int]]:
+def assemble(*defines: str) -> tuple[bytes, dict[str, int]]:
+    """DLTEST and its symbols; defines: sjasmplus's -D, such as UPD_TEST."""
     with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as d:
         out, sym = Path(d) / "DLTEST", Path(d) / "dltest.sym"
-        subprocess.run(["sjasmplus", "--nologo", f"--raw={out}", f"--sym={sym}", str(SOURCE)], check=True,
+        subprocess.run(["sjasmplus", "--nologo", *(f"-D{x}" for x in defines), f"--raw={out}", f"--sym={sym}",
+                        str(SOURCE)], check=True,
                        capture_output=True, cwd=SOURCE.parent)
         symbols = {}
         for line in sym.read_text().splitlines():
@@ -55,8 +58,16 @@ class DotRun(nh.Launcher):
         self.longest_look = (0, 0, 0)                    # the longest between two looks at the UART: T, PC, when
         self.pending = False
         self.syncs = 0
+        self.stack_low = STACK_TOP                       # the lowest byte of the stand-in's stack written
+        self.m.mark_addrs(STACK_TOP - 0x200, 0x200, self.m.WRITE_MARK)
         self.break_at: int | None = None                 # T-states: BREAK pressed then, held 10 frames
         self.allocated: list[int] = []                   # DLTEST's pages: NET's, HASH's, the stand-in's
+
+    def on_write(self, addr: int, value: int) -> None:
+        if STACK_TOP - 0x200 <= addr < STACK_TOP and 0x8000 <= self.m.sp <= STACK_TOP and len(self.allocated) > 2 \
+                and self.mmu[4] == self.allocated[2]:
+            self.stack_low = min(self.stack_low, addr)
+        super().on_write(addr, value)
 
     def p3dos(self) -> bool:
         reason, bank = self.m.alt_l, self.m.de == 0x01BD

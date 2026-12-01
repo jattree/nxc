@@ -144,6 +144,28 @@ class TestFetch(Base):
                 firsts = self.starts(esp)
                 self.assertEqual(firsts, sorted(firsts, key=lambda f: f or 0))
 
+    def test_the_echo_as_it_was(self) -> None:
+        data = dh.site_file(3000)
+        for echo in (True, False):
+            with self.subTest(echo=echo):
+                shutil.rmtree(self.tmp / "card" / "nxcupd", ignore_errors=True)
+                esp = fe.SiteESP({PATH: data}, echo=echo)
+                r = self.fetch(data, esp=esp)
+                self.assertEqual(r.result, E_OK)
+                self.assertEqual(esp.echo, echo)
+                self.assertEqual(b"ATE0" in esp.commands, echo)
+                self.assertIn(b"AT+CIPMUX=0", esp.commands)
+
+    def test_no_chip(self) -> None:
+        class Mute(fe.SiteESP):
+            def command(self, now, c):
+                self.commands.append(c)
+        esp = Mute({})
+        r = self.fetch(b"x", esp=esp)
+        self.assertEqual(r.m.memory[SYMBOLS["r_open"]], E_NO_ANSWER)
+        self.assertEqual(esp.commands, [b"AT", b"AT"])
+        self.assertIn("No answer from the Wi-Fi chip", r.printed)
+
     def test_resume_from_a_partial_file(self) -> None:
         data = dh.site_file(30000)
         self.put(data[:12345])
@@ -266,6 +288,87 @@ class TestFetch(Base):
         esp = fe.SiteESP({PATH: data + b"x"})
         r = self.fetch(data, esp=esp)
         self.assertEqual(r.result, E_WRONG_COPY)
+
+
+class TestTask(Base):
+    def test_the_launcher_ends_the_task(self) -> None:
+        """task_yield's carry: E_CANCEL, the connection and the file closed, what came kept; task_yield then
+        returns carry at once, and the clean-up's waits still run."""
+        data = dh.site_file(30000)
+        esp = fe.SiteESP({PATH: data})
+        r = self.fetch(data, esp=esp, pokes={"cancel_after": 120})
+        self.assertEqual(r.result, 19)                       # E_CANCEL
+        self.assertEqual(r.handles.keys(), {dh.nh.OWN_HANDLE})
+        self.assertEqual(esp.commands[-2:], [b"AT+CIPCLOSE", b"ATE1"])
+        kept = self.card_file()
+        self.assertTrue(0 < len(kept) < len(data))
+        self.assertEqual(kept, data[:len(kept)])
+
+    def test_stack(self) -> None:
+        """NET's own use of the task's stack (spec/UPDATE-PARTS.md: 160 at most with NextZXOS's)."""
+        data = dh.site_file(20000)
+        esp = fe.SiteESP({PATH: data}, faults=[{"kind": "drop", "at": 7000}])
+        r = self.fetch(data, esp=esp)
+        used = dh.STACK_TOP - r.stack_low                    # (DLTEST's call to NET and the interrupt included)
+        print("\nNET's stack use, the interrupt's and DLTEST's call included:", used, "bytes", file=sys.stderr)
+        self.assertLessEqual(used, 64, used)
+
+
+class TestSiteTxt(Base):
+    def test_a_test_build_asks_the_site_in_site_txt(self) -> None:
+        """With UPD_TEST: c:/nxcupd/SITE.TXT's "HOST PORT" in place of the site; without it, or without the file,
+        the site as it was."""
+        data = dh.site_file(2000)
+        binary, symbols = dh.assemble("UPD_TEST")
+        for text, host in ((b"192.168.1.20 8080\r\n", b'"192.168.1.20",8080'), (None, b'"10.0.0.2",80'),
+                           (b"nonsense", b'"10.0.0.2",80'), (b"10.1.1.1 \r\n", b'"10.0.0.2",80')):
+            with self.subTest(text=text):
+                shutil.rmtree(self.tmp / "card" / "nxcupd", ignore_errors=True)
+                (self.tmp / "card" / "nxcupd").mkdir()
+                if text is not None:
+                    (self.tmp / "card" / "nxcupd" / "SITE.TXT").write_bytes(text)
+                esp = fe.SiteESP({PATH: data})
+                r = dh.DotRun(dh.with_file(binary, symbols, data), symbols, Card(self.tmp / "card"), esp)
+                r.start(f"-k {URL}", 600)
+                self.assertEqual(r.clean(), [])
+                self.assertEqual(r.m.memory[symbols["r_fetch"]], E_OK)
+                start = next(c for c in esp.commands if c.startswith(b"AT+CIPSTART="))
+                self.assertEqual(start, b'AT+CIPSTART="TCP",' + host)
+                self.assertIn(b"Host: " + host.split(b'"')[1] + b"\r\n", esp.requests_raw[0])
+        self.assertNotIn("net.site_txt", SYMBOLS)                 # not in a build without UPD_TEST
+
+
+class TestReference(Base):
+    def test_a_drop_leaves_the_file_as_fetch_part_does(self) -> None:
+        """tools/nxc_update_ref.py's fetch_part against a site on this computer, the connection ending at the same
+        byte: the partial file the same, byte for byte."""
+        import hashlib
+        import nxc_update_ref as ref
+        data = dh.site_file(9000)
+        site_dir = self.tmp / "site"
+        (site_dir / "nxc" / "o").mkdir(parents=True)
+        digest = hashlib.blake2s(data).digest()
+        (site_dir / "nxc" / "o" / digest.hex()[:16]).write_bytes(data)
+        server = ref.serve(str(site_dir))
+        try:
+            for cut in (1, 1460, 5000):
+                with self.subTest(cut=cut):
+                    refcard = self.tmp / ("ref%d" % cut)
+                    (refcard / "nxcupd").mkdir(parents=True)
+                    site = ref.Site("http://127.0.0.1:%d" % server.server_address[1])
+                    site.drop = lambda n, path, first, cut=cut: cut if n == 0 else None
+                    card = ref.open_card(str(refcard))
+                    with self.assertRaises(ref.Dropped):
+                        ref.fetch_part(card, site, digest, "nxcupd/DLTEST.PRT", 0, len(data))
+                    want = (refcard / "nxcupd" / "DLTEST.PRT").read_bytes()
+                    shutil.rmtree(self.tmp / "card" / "nxcupd", ignore_errors=True)
+                    esp = fe.SiteESP({PATH: data}, faults=[{"kind": "drop", "at": cut},
+                                                           {"kind": "silent", "times": 3, "from": 1}])
+                    r = self.fetch(data, esp=esp)
+                    self.assertEqual(r.result, E_NO_ANSWER)
+                    self.assertEqual(self.card_file(), want)
+        finally:
+            server.shutdown()
 
 
 class TestOverflow(Base):

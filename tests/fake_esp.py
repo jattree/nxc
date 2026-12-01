@@ -76,6 +76,7 @@ class SiteESP:
         self.answer_n = 0
         self.commands: list[bytes] = []
         self.log: list[dict] = []
+        self.requests_raw: list[bytes] = []
 
     # ---- the UART, as the Next sees it
 
@@ -199,6 +200,7 @@ class SiteESP:
 
     def sent(self, now: float) -> None:
         req = bytes(self.request)
+        self.requests_raw.append(req)
         self.send(now, b"\r\nRecv %d bytes\r\n\r\nSEND OK\r\n" % len(req), 2)
         self.answer_n += 1
         lines = req.split(b"\r\n")
