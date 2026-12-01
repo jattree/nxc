@@ -80,7 +80,9 @@ what any key does. The key hints name the pad's buttons (in lime caps) beside th
 otherwise those of whichever you used last. A button held down from before, or stuck, never counts until it is let
 go, and a port that reads as no joystick does nothing. When the pad chose the game, the loader's patch menu opens
 ready for the pad too. Leaving the patch menu (BACK, C or BREAK) of a game started from NXC Games brings you back to
-NXC Games on that game.
+NXC Games on that game. Plug the pad into joystick port 1. Whatever joystick mode the Next's configuration sets for
+it, NXC Games and INSTALL.NEX put it in Mega Drive mode while they are on screen, so that A and START arrive, and
+put it back as it was before a game or NextZXOS starts.
 
 **The main menu's item.** INSTALL adds one line to menu 0 of `nextzxos/enMenus.cfg`, right after Browser, and keeps
 the file as `enMenus.cfg.bak-pre-nxc` the first time; a card with no `enMenus.cfg`, or one without a main menu, gets
