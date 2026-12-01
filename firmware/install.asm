@@ -116,6 +116,9 @@ COPY_PAGE_AT    equ 0                       ; the single pages, in pages1
 STREAM_PAGE_AT  equ 1
 OUT_PAGE_AT     equ 2
 CFG_PAGE_AT     equ 3
+MENU_PAGE_AT    equ 4                       ; enMenus.cfg
+EX_PAGE_AT      equ 5                       ; enMenus-example.cfg
+SINGLE_PAGES    equ 6
 GROUP_MAX       equ 6                       ; files of a folder open at once while it is copied
 
 ; an entry of a table
@@ -174,7 +177,7 @@ RULE_X          equ 16
 RULE_W          equ 288
 RULE_Y          equ 52
 FOOT_RULE_Y     equ 230
-CREDITS_Y       equ 233                     ; two lines of the font, LINE_H apart
+FOOT_Y          equ 236                     ; the key help under it
 JOB_RIGHT       equ 304
 MENU_L          equ 16
 MENU_R          equ 168
@@ -184,8 +187,8 @@ OPT_STEP        equ 22
 OPT_KEY_X       equ 20
 OPT_NAME_X      equ 42
 OPT_TEXT_X      equ 136
-PRESS_X         equ 92
-PRESS_Y         equ 218
+FOOT_X          equ 48                      ; "Press 1, 2, 3 or 4    I info", centred
+INFO_Y          equ 62
 JOB_Y           equ 20
 
 PROG_X          equ 16
@@ -221,6 +224,10 @@ FL_SNAP         equ FL_Z80 | FL_SNA
 ; =============================================================================================== bank 2
 
         org     $8000
+
+im2_table:                                  ; (page aligned) the Next's vectors 0 to 15
+        dw      nop_isr, nop_isr, nop_isr, ctc_isr, nop_isr, nop_isr, nop_isr, nop_isr
+        dw      nop_isr, nop_isr, nop_isr, frame_isr, nop_isr, nop_isr, nop_isr, nop_isr
 
 start:
         di
@@ -258,7 +265,10 @@ menu:
         jp      z,job_update
         dec     a
         jp      z,job_remove
-        jp      reset
+        dec     a
+        jp      z,reset
+        call    info_page
+        jr      menu
 
 start_regs:
         db      $07,3                       ; 28 MHz
@@ -405,15 +415,15 @@ ident_play:
         include "inst_ident.asm"
 
 code2_end:
-        ASSERT  code2_end <= VARS
 
-; ---- variables and buffers, in bank 2's last part
+; ---- variables and buffers, in bank 2's last part, then the rest of the code
 
-VARS            equ     $b000
-        org     VARS
+VARS:
         include "inst_vars.asm"
 vars_end:
-        ASSERT  vars_end <= STACK_TOP - STACK_SIZE
+        include "inst_menus.asm"            ; (code too, after them)
+code2b_end:
+        ASSERT  code2b_end <= STACK_TOP - STACK_SIZE
 
 ; =============================================================================================== bank 0
 
@@ -507,6 +517,8 @@ tail:
         db      "dot/NEXCLASH", 0
         dd      tl_hand_at, tl_hand_len
         db      "nextzxos/NXCHAND.BAS", 0
+        dd      tl_launcher_at, tl_launcher_len
+        db      "dot/NXC", 0
         dd      tl_readme_at, tl_readme_len
         db      "nxc/README.txt", 0
         dd      tl_gms_at, tl_gms_len
@@ -517,6 +529,7 @@ tail:
         db      0
 tl_nexclash:    incbin  "../sdcard/dot/NEXCLASH"
 tl_hand:        incbin  "../sdcard/nextzxos/NXCHAND.BAS"
+tl_launcher:    incbin  "../sdcard/dot/NXC"
 tl_readme:      incbin  "../sdcard/nxc/README.txt"
 tl_gms:         incbin  "fogjaw/IDENT.GMS"
 tl_gin:         incbin  "fogjaw/IDENT.GIN"
@@ -525,12 +538,14 @@ tail_end:
 
 tl_nexclash_at  equ     ((($$tl_nexclash) - TAIL_PAGE) << 13) + tl_nexclash - $e000
 tl_hand_at      equ     ((($$tl_hand) - TAIL_PAGE) << 13) + tl_hand - $e000
+tl_launcher_at  equ     ((($$tl_launcher) - TAIL_PAGE) << 13) + tl_launcher - $e000
 tl_readme_at    equ     ((($$tl_readme) - TAIL_PAGE) << 13) + tl_readme - $e000
 tl_gms_at       equ     ((($$tl_gms) - TAIL_PAGE) << 13) + tl_gms - $e000
 tl_gin_at       equ     ((($$tl_gin) - TAIL_PAGE) << 13) + tl_gin - $e000
 tail_len        equ     ((($$tail_end) - TAIL_PAGE) << 13) + tail_end - $e000
 tl_nexclash_len equ     tl_hand_at - tl_nexclash_at
-tl_hand_len     equ     tl_readme_at - tl_hand_at
+tl_hand_len     equ     tl_launcher_at - tl_hand_at
+tl_launcher_len equ     tl_readme_at - tl_launcher_at
 tl_readme_len   equ     tl_gms_at - tl_readme_at
 tl_gms_len      equ     tl_gin_at - tl_gms_at
 tl_gin_len      equ     tail_len - tl_gin_at

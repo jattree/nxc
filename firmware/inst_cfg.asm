@@ -215,17 +215,31 @@ cfg_span:
         ret     nz
         jp      write_span
 
-; Replaces browser.cfg with the new one: written whole as browser.cfg.nxc-new and checked, then browser.cfg renamed to
-; browser.cfg.nxc-old and the new one to browser.cfg, given the old one's attributes, and the old one deleted. Carry
-; and A, NextZXOS's error, if it fails; browser.cfg is then as it was.
+; Replaces browser.cfg with the new one, by replace_file.
 write_cfg:
-        ld      hl,c_new                    ; anything left from a run cut short
+        ld      hl,(cfg_out)
+        ld      (rf_len),hl
+        ld      a,(cfg_attr)
+        ld      (rf_attr),a
+        ld      a,1
+        ld      (rf_have),a
+        ld      hl,rf_cfg
+
+; Replaces a file with a new one, HL giving four words: its name, the new one's name while it is written, the old
+; one's while they swap, and the routine that writes it to (handle), rf_len bytes. The new file is written whole and
+; checked, then (rf_have: the file is there) the file renamed to the old name, the new one to its name and given
+; rf_attr, and the old one deleted. Carry and A, NextZXOS's error, if it fails; the file is then as it was.
+replace_file:
+        ld      de,rf_name
+        ld      bc,8
+        ldir
+        ld      hl,(rf_new)                 ; anything left from a run cut short
         call    set_pa
         call    remove_pa
-        ld      hl,c_old
+        ld      hl,(rf_old)
         call    set_pa
         call    remove_pa
-        ld      hl,c_new
+        ld      hl,(rf_new)
         call    set_pa
         call    pa_at
         ld      b,MODE_NEW
@@ -234,10 +248,11 @@ write_cfg:
         ld      (handle),a
         xor     a
         ld      (cfg_dry),a
-        call    emit_cfg
-        jr      c,.cut
+        ld      hl,(rf_emit)
+        call    .emit
+        jp      c,.cut
         call    close_handle
-        jr      c,.drop
+        jp      c,.drop
         call    stat_pa                     ; all of it there?
         jr      c,.drop
         ld      hl,(STATBUF+9)
@@ -245,60 +260,72 @@ write_cfg:
         or      l
         jr      nz,.wrong
         ld      hl,(STATBUF+7)
-        ld      de,(cfg_out)
+        ld      de,(rf_len)
         or      a
         sbc     hl,de
         jr      nz,.wrong
-        ld      hl,c_cfg                    ; browser.cfg to browser.cfg.nxc-old
+        ld      a,(rf_have)
+        or      a
+        jr      z,.into
+        ld      hl,(rf_name)                ; the file to the old name
         call    set_pa
-        ld      hl,c_old
+        ld      hl,(rf_old)
         call    set_pb
         call    rename
-        jr      c,.drop_new
-        ld      hl,c_new                    ; browser.cfg.nxc-new to browser.cfg
+        jr      c,.drop
+.into:
+        ld      hl,(rf_new)                 ; the new one to its name
         call    set_pa
-        ld      hl,c_cfg
+        ld      hl,(rf_name)
         call    set_pb
         call    rename
         jr      c,.undo
-        ld      hl,c_cfg
+        ld      a,(rf_have)
+        or      a
+        ret     z
+        ld      hl,(rf_name)
         call    set_pa
         ld      hl,PA
-        ld      a,(cfg_attr)
+        ld      a,(rf_attr)
         call    put_attributes
         ret     c
-        ld      hl,c_old
+        ld      hl,(rf_old)
         call    set_pa
         call    remove_pa
         or      a
         ret
+.emit:
+        jp      (hl)
 .undo:                                      ; put the old one back
         push    af
-        ld      hl,c_old
+        ld      a,(rf_have)
+        or      a
+        jr      z,.undone
+        ld      hl,(rf_old)
         call    set_pa
-        ld      hl,c_cfg
+        ld      hl,(rf_name)
         call    set_pb
         call    rename
+.undone:
         pop     af
-        jr      .drop_new_af
+        jr      .drop
 .wrong:
         ld      a,ERR_FULL
-        jr      .drop_new_af
+        jr      .drop
 .cut:
         push    af
         call    close_handle
         pop     af
 .drop:
-.drop_new_af:
         push    af
-        ld      hl,c_new
+        ld      hl,(rf_new)
         call    set_pa
         call    remove_pa
         pop     af
         scf
         ret
-.drop_new:
-        jr      .drop_new_af
+
+rf_cfg:         dw      c_cfg, c_new, c_old, emit_cfg
 
 ; One line of browser.cfg as Python's bytes.splitlines(keepends=True) splits it: ended by LF, CR LF, a CR alone, or
 ; the end of the file. HL: its start. Carry if none is left; otherwise DE is its start, HL the next line's, and A its

@@ -273,11 +273,117 @@ draw_menu:
         ld      a,b
         cp      4
         jr      c,.option
+        call    foot_rule                   ; the key help, under a dim rule
         ld      hl,t_press
-        ld      de,PRESS_X
-        ld      a,PRESS_Y
+        ld      de,FOOT_X
+        ld      a,FOOT_Y
         ld      c,C_IVORY
+        call    draw_text_at
+        ld      hl,t_key_i
+        ld      de,FOOT_X + (t_press_i - t_press) * 8
+        ld      a,FOOT_Y
+        ld      c,C_LIME
         jp      draw_text_at
+
+foot_rule:                                  ; a dim rule over the footer
+        ld      hl,RULE_X
+        ld      (rx),hl
+        ld      hl,RULE_W
+        ld      (rw),hl
+        ld      a,FOOT_RULE_Y
+        ld      (ry),a
+        ld      a,1
+        ld      (rh),a
+        ld      a,C_DIM
+        ld      (rc),a
+        jp      fill_rect
+
+; The info page: who made what, in the font, a line a row; any key goes back to the menu.
+info_page:
+        call    cls
+        ld      a,INFO_Y
+        ld      (opt_y),a
+        ld      hl,info_lines
+.line:
+        ld      a,(hl)                      ; the rows down from the line before, $FF at the end
+        cp      $ff
+        jr      z,.end
+        ld      b,a
+        ld      a,(opt_y)
+        add     a,b
+        ld      (opt_y),a
+        inc     hl
+        ld      c,(hl)
+        inc     hl
+        ld      e,(hl)
+        inc     hl
+        ld      d,(hl)
+        inc     hl
+        push    hl
+        ld      a,(opt_y)
+        call    draw_text_at
+        pop     hl
+.skip:
+        ld      a,(hl)
+        inc     hl
+        or      a
+        jr      nz,.skip
+        jr      .line
+.end:
+        call    foot_rule
+        ld      hl,t_back
+        ld      de,160 - (t_back_end - t_back - 1) * 4
+        ld      a,FOOT_Y
+        ld      c,C_IVORY
+        call    draw_text_at
+        jp      wait_key
+
+; Each line: the rows down from the line before, its colour, its left column, its text. The words are the owner's;
+; a line too long for the screen goes on in the next, further in, its words as they were.
+info_lines:
+        db      0, C_LIME
+        dw      16
+        db      ".nxc",0
+        db      LINE_H, C_IVORY
+        dw      32
+        db      "loader, installer, launcher:",0
+        db      LINE_H, C_IVORY
+        dw      48
+        db      "Jon Attree",0
+        db      LINE_H, C_IVORY
+        dw      32
+        db      "each patch: its author, shown on",0
+        db      LINE_H, C_IVORY
+        dw      48
+        db      "its own menu",0
+        db      LINE_H + 5, C_LIME
+        dw      16
+        db      "NexClash toolkit",0
+        db      LINE_H, C_IVORY
+        dw      32
+        db      "Dean Woodyatt (Bleugh.biz),",0
+        db      LINE_H, C_IVORY
+        dw      48
+        db      "with Jon Attree",0
+        db      LINE_H, C_IVORY
+        dw      32
+        db      "bleughb/nexclash, GPL-3.0-or-later",0
+        db      LINE_H + 5, C_IVORY
+        dw      16
+        db      "Font: Press Start 2P",0
+        db      LINE_H, C_IVORY
+        dw      32
+        db      "Copyright 2012 The Press Start 2P",0
+        db      LINE_H, C_IVORY
+        dw      32
+        db      "Project Authors (cody@zone38.net),",0
+        db      LINE_H, C_IVORY
+        dw      32
+        db      "SIL Open Font License 1.1",0
+        db      LINE_H + 5, C_LIME
+        dw      16
+        db      "Fogjaw Games",0
+        db      $ff
 
 options:
         dw      img_install, t_opt_install

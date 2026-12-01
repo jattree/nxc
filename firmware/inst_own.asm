@@ -1,8 +1,8 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Copyright (C) 2026 NextTang contributors
 ;
-; The files INSTALL.NEX carries after its banks (install.asm, "the tail"): the loader, its hand-off and the nxc
-; folder's README, which it puts on the card, and the Fogjaw ident. NEXLOAD leaves INSTALL.NEX open, its handle in
+; The files INSTALL.NEX carries after its banks (install.asm, "the tail"): the loader, its hand-off, the launcher and
+; the nxc folder's README, which it puts on the card, and the Fogjaw ident. NEXLOAD leaves INSTALL.NEX open, its handle in
 ; nex_handle, and they are read through that handle: one of them is a copy's source as a file of the release folder
 ; would be (open_source finds it by its path), and the handle is never closed. Part of install.asm, in bank 0.
 
@@ -13,6 +13,8 @@ own_files:
         dd      tl_nexclash_at, tl_nexclash_len
         dw      k_loader2
         dd      tl_hand_at, tl_hand_len
+        dw      k_loader3
+        dd      tl_launcher_at, tl_launcher_len
         dw      k_readme
         dd      tl_readme_at, tl_readme_len
         dw      0

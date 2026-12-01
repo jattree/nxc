@@ -29,8 +29,14 @@ job_install:
         call    install_readme
         call    backup_cfg
         call    put_line
+        call    put_menu
         call    newline
         ld      hl,t_done
+        ld      a,(mn_plan)                 ; (NXC Games not in the main menu: the Browser alone)
+        cp      MN_FULL
+        jr      c,.done
+        ld      hl,t_done_browser
+.done:
         call    wrap_print
         call    newline
         call    newline
@@ -90,6 +96,27 @@ count_groups:
         jr      .group
 .done:
         ld      hl,(ent_i)
+        ret
+
+; Z if the group's folder (group_next's) is the launcher's games index, a folder whose name starts with '_', which is
+; not a game. Keeps DE.
+group_index:
+        push    de
+        call    group_name
+        pop     de
+        ld      a,(scan_name)
+        cp      '_'
+        ret
+
+; Z if the F entry in EB is a folder whose name starts with '_'. Keeps DE.
+eb_index:
+        push    de
+        ld      ix,EB+E_TEXT
+        ld      de,PC
+        call    heap_text
+        pop     de
+        ld      a,(PC)
+        cp      '_'
         ret
 
 ; From R entry DE on, the next folder of patch files (RF_PATCH, the same folder hash), with what is in it marked:
@@ -1005,11 +1032,14 @@ job_update:
         call    copy_loaders
         call    backup_cfg
         call    put_line
+        call    put_menu
         call    update_patches
         jp      c,failed
         call    mark_update_record
         ld      hl,rel_id
         call    record_step
+        call    write_news
+        jp      c,failed
         call    newline
         call    update_summary
         call    say_done
@@ -1525,6 +1555,8 @@ update_summary:
         pop     de
         ret     c
         inc     de
+        call    eb_index                    ; (the games index's folder is not a game)
+        jr      z,.fold
         ld      hl,(EB+F_BEFORE)            ; after = before - deleted + added
         ld      bc,(EB+F_DEL)
         or      a
@@ -1576,6 +1608,8 @@ update_summary:
         ld      a,h
         or      l
         jr      nz,.next_group
+        call    group_index
+        jr      z,.next_group
         ld      hl,cnt_new
         call    inc16
 .next_group:
@@ -1594,6 +1628,20 @@ update_summary:
         jr      nz,.loader
         ld      hl,r_same
 .loader:
+        call    wrap_print
+        call    fresh_line                  ; and the launcher's
+        ld      a,ATTR_TEXT
+        ld      (cur_attr),a
+        ld      hl,t_launcher
+        call    wrap_print
+        ld      a,ATTR_GOOD
+        ld      (cur_attr),a
+        ld      hl,r_updated
+        ld      a,(launcher_copied)
+        or      a
+        jr      nz,.launcher
+        ld      hl,r_same
+.launcher:
         call    wrap_print
         ld      a,ATTR_TEXT
         ld      (cur_attr),a
@@ -1706,11 +1754,15 @@ job_remove:
         ld      hl,r_taken_out
 .lined:
         call    good
+        call    take_menu
         ld      hl,l_nexclash               ; the loader and its hand-off
         ld      de,c_nexclash
         call    delete_step
         ld      hl,l_hand
         ld      de,c_hand
+        call    delete_step
+        ld      hl,l_launcher
+        ld      de,c_launcher
         call    delete_step
         call    remove_backup
         ld      a,(del_patches)
@@ -1886,6 +1938,12 @@ remove_patches:
         ld      hl,cnt_top
         call    inc16
 .no_record:
+        ld      hl,c_news                   ; the news, and the launcher's cache
+        call    delete_top
+        ret     c
+        ld      hl,c_launch
+        call    delete_top
+        ret     c
         ld      hl,(nxc_entries)            ; c:/nxc, if nothing is left in it
         ld      bc,(cnt_top)
         or      a
@@ -1911,6 +1969,19 @@ remove_patches:
         or      a
         ret
 
+; The file named at HL, in c:/nxc itself, deleted if it is there, and counted in cnt_top. Carry and A if it cannot be.
+delete_top:
+        call    set_pa
+        call    stat_pa
+        ccf
+        ret     nc
+        call    remove_pa
+        ret     c
+        ld      hl,cnt_top
+        call    inc16
+        or      a
+        ret
+
 ; cnt_removed: the folders with files of nxc's deleted.
 count_removed_games:
         ld      hl,0
@@ -1926,6 +1997,12 @@ count_removed_games:
         ret     c
         ld      a,(ix+F_DEL)
         or      (ix+F_DEL+1)
+        jr      z,.next
+        push    de
+        ld      hl,ftab
+        call    ent_load
+        call    nc,eb_index
+        pop     de
         jr      z,.next
         ld      hl,cnt_removed
         call    inc16
@@ -2274,7 +2351,24 @@ copy_loaders:
         ld      hl,c_hand
         call    set_pb
         call    install_file
-        jp      install_result
+        call    install_result
+        ld      a,(loader_copied)           ; the launcher, said apart
+        push    af
+        xor     a
+        ld      (loader_copied),a
+        ld      hl,l_launcher
+        call    step
+        ld      hl,s_launcher
+        call    src_pa
+        ld      hl,c_launcher
+        call    set_pb
+        call    install_file
+        call    install_result
+        ld      a,(loader_copied)
+        ld      (launcher_copied),a
+        pop     af
+        ld      (loader_copied),a
+        ret
 
 install_result:                             ; install_file's result as a step's, and loader_copied
         jp      c,failed
@@ -2360,6 +2454,134 @@ put_line:
         ld      hl,r_replaced
 .lined:
         jp      good
+
+; c:/nxc/NEWS.TXT, for the launcher's NEW and UPDATED marks, by setup_card.py's write_news: "N FOLDER" or "U FOLDER"
+; and CR LF for each of the release's game folders UPDATE made or changed, in the release's order; written unless the
+; one there is the same. An UPDATE that brings no game leaves it as it is. Carry and A if it cannot be written.
+write_news:
+        ld      a,1                         ; measured first
+        ld      (cfg_dry),a
+        call    news_emit
+        ret     c
+        call    crc_finish
+        ld      hl,(cfg_len)
+        ld      a,h
+        or      l
+        ret     z
+        ld      (st_len),hl
+        ld      hl,crc_val
+        ld      de,st_crc
+        ld      bc,4
+        ldir
+        ld      hl,c_news                   ; the same as the one there?
+        call    set_pa
+        call    stat_pa
+        jr      c,.write
+        ld      hl,(STATBUF+9)
+        ld      a,h
+        or      l
+        jr      nz,.write
+        ld      hl,(STATBUF+7)
+        ld      de,(st_len)
+        or      a
+        sbc     hl,de
+        jr      nz,.write
+        call    crc_file_pa
+        ret     c
+        ld      hl,crc_val
+        ld      de,st_crc
+        call    same4
+        ret     z
+.write:
+        ld      hl,c_news
+        call    set_pa
+        call    pa_at
+        ld      b,MODE_CREATE
+        call    fopen
+        ret     c
+        ld      (handle),a
+        xor     a
+        ld      (cfg_dry),a
+        call    news_emit
+        jp      nc,close_handle
+        push    af
+        call    close_handle
+        pop     af
+        ret
+
+; NEWS.TXT's lines to (handle) by cfg_span, or with cfg_dry only measured: cfg_len, crc_val.
+news_emit:
+        ld      hl,0
+        ld      (cfg_len),hl
+        call    crc_start
+        ld      de,0
+.group:
+        call    group_next
+        jr      c,.end
+        call    group_index
+        jr      z,.next
+        call    group_fold_from_entry
+        ld      c,'N'
+        ld      hl,(grp_fold)               ; a folder the card did not have: new
+        inc     hl
+        ld      a,h
+        or      l
+        jr      z,.mark
+        dec     hl
+        ex      de,hl
+        ld      hl,ftab
+        call    ent_load
+        ret     c
+        ld      hl,(EB+F_BEFORE)            ; after = before - deleted + added
+        ld      bc,(EB+F_DEL)
+        or      a
+        sbc     hl,bc
+        ld      bc,(EB+F_ADD)
+        add     hl,bc
+        ld      a,h
+        or      l
+        jr      z,.next                     ; none after: removed
+        ld      hl,(EB+F_BEFORE)
+        ld      a,h
+        or      l
+        ld      c,'N'
+        jr      z,.mark                     ; none before: new
+        ld      hl,(EB+F_DEL)               ; changed?
+        ld      a,h
+        or      l
+        ld      hl,(EB+F_ADD)
+        or      h
+        or      l
+        ld      c,a
+        ld      a,(EB+E_FLAGS)
+        and     FF_TOUCHED
+        or      c
+        jr      z,.next
+        ld      c,'U'
+.mark:
+        ld      hl,LINEBUF
+        ld      (hl),c
+        inc     hl
+        ld      (hl),' '
+        inc     hl
+        ex      de,hl
+        ld      hl,scan_name
+        call    copy_text
+        ex      de,hl
+        ld      (hl),13
+        inc     hl
+        ld      (hl),10
+        inc     hl
+        ex      de,hl
+        ld      hl,LINEBUF
+        call    cfg_span
+        ret     c
+.next:
+        ld      de,(grp_end)
+        jr      .group
+.end:
+        or      a
+        ret
 
 ; ---- the end of each route
 

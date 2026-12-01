@@ -29,12 +29,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 NAME = 'nxc-install'
 INSTALL_NEX = os.path.join('firmware', 'INSTALL.NEX')
-FIXED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('nxc', 'README.txt'))   # sdcard/'s, in INSTALL.NEX
+FIXED = (('dot', 'NEXCLASH'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'), ('nxc', 'README.txt'))  # sdcard/'s, in INSTALL.NEX
 PATCH_TYPES = ('.nxc', '.nfo')
 LIST = 'RELEASE.TXT'
 KNOWN = 'KNOWN.TXT'
 IDENT = (('fogjaw', 'IDENT.GIN'), ('fogjaw', 'IDENT.GMS'))          # firmware/fogjaw/'s, in INSTALL.NEX
 TAIL_MAGIC = b'NXC tail\0'
+GAMES = ('_games', 'GAMES.TXT')     # in nxc/: the games index the launcher reads, a folder of its own (games_index)
 
 README = """\
 NXC patches for the ZX Spectrum Next
@@ -55,21 +56,27 @@ No game files are included, ever. You need your own copy of each game.
 
 2. On the Next, open the Browser, go into {name} and choose INSTALL.NEX.
    After the ident (any key skips it) it shows what is on the card and
-   what this folder offers, and four choices:
+   what this folder offers, and four choices (I shows who made what):
 
-   INSTALL  copies the loader (dot/NEXCLASH) and its hand-off
-            (nextzxos/NXCHAND.BAS), keeps a copy of nextzxos/browser.cfg
-            as browser.cfg.bak-pre-nxc, adds one line to browser.cfg, and
-            makes the nxc and tmp folders. Then it offers to copy the patch
-            folders to the card's nxc folder: press Y.
+   INSTALL  copies the loader (dot/NEXCLASH), its hand-off
+            (nextzxos/NXCHAND.BAS) and the launcher (dot/NXC), keeps a
+            copy of nextzxos/browser.cfg as browser.cfg.bak-pre-nxc, adds
+            one line to browser.cfg, puts NXC Games in the main menu after
+            Browser (nextzxos/enMenus.cfg, kept first as
+            enMenus.cfg.bak-pre-nxc), and makes the nxc and tmp folders.
+            Then it offers to copy the patch folders to the card's nxc
+            folder: press Y. A main menu that has ten items already is
+            left alone: the Browser still opens every .nxc.
    UPDATE   brings a card set up from an older release up to this one:
-            the loader and its hand-off replaced by this release's, new
-            patches added, changed ones replaced, and the ones this release
-            no longer has removed. It says "Loader: updated" (or "up to
-            date"), then how many games are new, updated and removed.
-   REMOVE   takes nxc off the card: the loader, the hand-off and the
-            browser.cfg line. It asks first whether to delete the patch
-            files too (N keeps them).
+            the loader, its hand-off and the launcher replaced by this
+            release's, new patches added, changed ones replaced, and the
+            ones this release no longer has removed. It says "Loader:
+            updated" and "Launcher: updated" (or "up to date"), then how
+            many games are new, updated and removed.
+   REMOVE   takes nxc off the card: the loader, the hand-off, the
+            launcher, the browser.cfg line and the main menu's item
+            (enMenus.cfg as it was before INSTALL). It asks first whether
+            to delete the patch files too (N keeps them).
    QUIT     restarts the Next.
 
    Each checks the card first, and if anything is wrong it changes
@@ -82,7 +89,11 @@ No game files are included, ever. You need your own copy of each game.
    folder. The .nfo beside each patch names the game file it needs and
    its MD5. Any name will do.
 
-4. Choose a .nxc in the Browser to play.
+4. Choose NXC Games in the main menu: it lists the games whose files
+   are on the card, each with its loading screen; press 0 for all of
+   them, with what a missing one needs, and U to ask the updates site
+   (over the Next's Wi-Fi) whether there is a newer release. Choosing a
+   .nxc in the Browser works too.
 
 A new release
   Copy its folder to the card, open its INSTALL.NEX and choose UPDATE.
@@ -136,11 +147,48 @@ def manifest_rows(text):
 
 def expected(patch_list):
     """Every file the release holds, by its path in it."""
-    files = {'INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN}
+    files = {'INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN, 'nxc/%s/%s' % GAMES}
     for folder, name in patch_list:
         for ext in PATCH_TYPES:
             files.add('nxc/%s/%s' % (folder, name[:-4] + ext))
     return files
+
+
+# ---- the games index
+
+def games_index(release_nxc, patch_list):
+    """nxc/_games/GAMES.TXT, for the launcher (c:/dot/NXC), so that it need not open every patch to list them.
+    ASCII, CRLF lines: "NXC games 1" (the format's version), then one line for each patch, by title without regard to case, its fields
+    separated by tabs: title, folder, patch file, publisher, version, screen (build_screen: nex, an offset, or empty),
+    badges (E colour sets or colour toggles, B a set that needs more memory, L languages), trainers (how many), and
+    the files it accepts: each target separated by |, each file of a target "name*length", files of a set by ;."""
+    sys.path.insert(0, HERE)
+    import nxc
+    rows = []
+    for folder, name in patch_list:
+        with open(os.path.join(release_nxc, folder, name), 'rb') as handle:
+            f = handle.read()
+        try:
+            info, found = nxc.text_fields(f, b'INF1'), nxc.targets(f)
+        except Exception:                           # (not a patch nxc.py reads: listed by its folder's name alone)
+            info, found, f = {}, [], None
+        title = next((t['title'].decode('ascii', 'replace') for t in found if t.get('title')), folder.split(' (')[0])
+        badges = ''
+        if f and (nxc.colour_sets(f) or [t for t in nxc.toggles_of(f) if not t[1]]):
+            badges += 'E'
+        if f and nxc.big_sets(f):
+            badges += 'B'
+        if f and nxc.languages(f):
+            badges += 'L'
+        accepts = '|'.join(';'.join('%s*%d' % (n, size) for n, _, size in t['files']) for t in found)
+        fields = (title, folder, name, info.get('publisher', ''), info.get('version', ''), info.get('build_screen', ''),
+                  badges, str(len(nxc.trainers(f)) if f else 0), accepts)
+        for field in fields:
+            if '\t' in field or not field.isascii():
+                raise Refused('%s/%s: %r cannot go in the games index' % (folder, name, field))
+        rows.append(fields)
+    rows.sort(key=lambda r: (r[0].lower(), r[1].lower()))
+    return b'NXC games 1\r\n' + b''.join(('\t'.join(r) + '\r\n').encode('ascii') for r in rows)
 
 
 # ---- what INSTALL.NEX carries
@@ -339,6 +387,9 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
         for ext in PATCH_TYPES:
             f = fname[:-4] + ext
             shutil.copyfile(os.path.join(patches, folder, f), os.path.join(release, 'nxc', folder, f))
+    os.makedirs(os.path.join(release, 'nxc', GAMES[0]))
+    with open(os.path.join(release, 'nxc', *GAMES), 'wb') as g:
+        g.write(games_index(os.path.join(release, 'nxc'), patch_list))
     rid = write_lists(release, date, history(root) if with_history else (), root)
     found = set()
     for top, _, files in os.walk(release):
