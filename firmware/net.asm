@@ -73,6 +73,8 @@ open:   ld      (n_sp),sp
         ld      (n_handle),a
         ld      (n_echo),a
         ld      (n_up),a
+        ld      (n_slow),a                  ; (a slow card stays slow for every fetch until net_close)
+        ld      (n_losses),a
         IFDEF   UPD_TEST
         call    site_txt
         ENDIF
@@ -252,8 +254,6 @@ fetch:  ld      (n_sp),sp
         ld      (r_sink),a
         xor     a
         ld      (n_wrong),a
-        ld      (n_slow),a
-        ld      (n_losses),a
 .again: xor     a
         ld      (n_restart),a
         ld      (n_empty),a
@@ -1162,7 +1162,7 @@ confirm:
 ; Bytes were lost: the piece under way is dropped from the ring, the answer ends.
 lost:   ld      hl,n_lost
         inc     (hl)
-        ld      hl,n_losses                 ; two in a fetch: the card (or the launcher) is too slow to write
+        ld      hl,n_losses                 ; two since net_open: the card (or the launcher) is too slow to write
         inc     (hl)                        ; while bytes come: from then on each GET is no longer than the
         ld      a,(hl)                      ; ring, written once it is all in
         cp      2
@@ -2212,7 +2212,7 @@ n_l0:           dw      0
 n_unsynced:     db      0                   ; 256-byte units written since the last F_SYNC
 n_sync:         db      0                   ; an F_SYNC due
 n_slow:         db      0                   ; the card too slow to write while bytes come
-n_losses:       db      0                   ; losses in this fetch
+n_losses:       db      0                   ; losses since net_open
 n_align:        db      0
 n_lint:         dw      0                   ; the line where the frame interrupt comes,
 n_lpf:          dw      LPF_50              ; and the lines in a frame
