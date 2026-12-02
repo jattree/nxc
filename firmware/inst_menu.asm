@@ -210,6 +210,14 @@ draw_menu:
         ld      hl,(r_nxc)
         call    value_dec
 .options:
+        ld      hl,MENU_R                   ; this installer's own version, under the release
+        ld      (menu_x),hl
+        ld      a,MENU_Y + 42
+        call    menu_line
+        ld      hl,t_installer_label
+        call    print
+        ld      hl,t_installer
+        call    print_value
         ld      a,OPT_Y
         ld      (opt_y),a
         ld      hl,options

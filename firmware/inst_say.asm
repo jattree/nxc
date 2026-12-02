@@ -64,6 +64,8 @@ t_nxc_label:    db      "nxc     ",0
 t_release_label: db     "release ",0
 t_release_pad:  db      "        ",0
 t_patches_label: db     "patches ",0
+t_installer_label: db   "installer ",0
+t_installer:    db      INSTALL_DATE,0
 t_folders_label: db     "folders ",0
 t_installed:    db      "installed",0
 t_not_on:       db      "not here",0

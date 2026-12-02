@@ -514,6 +514,38 @@ class Jobs(unittest.TestCase):
         self.assertIsNone(ih.Card(root).find("nxc/_games/SHOW.IDX"))
         self.assertIsNone(ih.Card(root).find("nxc/_games/SHOW"))
 
+    def test_clip_folders_missing_on_the_card(self):
+        """The Clips step makes a clip file's folders where they are not there, looking at them again only when a
+        file's folder is not the one before's: with SHOW/W gone from the card before UPDATE, with the whole of SHOW
+        gone, and on a stock card with no c:/nxc/_games at all (INSTALL without the patches), every clip file is
+        copied and the card is setup_card.py's, file for file."""
+        clips_a = {"_games/SHOW.IDX": b"index a", "_games/SHOW/0/1234ABCD.PAK": b"game 3",
+                   "_games/SHOW/A/0000000A.PAK": b"game a", "_games/SHOW/A/0000001A.PAK": b"game a2",
+                   "_games/SHOW/D/0000000D.PAK": b"game d", "_games/SHOW/W/0000000W.PAK": b"game w",
+                   "_games/SHOW/W/0000001W.PAK": b"game w2", "_games/SHOW/Y/0000000Y.PAK": b"game y"}
+        clips_b = dict(clips_a, **{"_games/SHOW.IDX": b"index b, longer", "_games/SHOW/A/0000000A.PAK": b"game a, b",
+                                   "_games/SHOW/W/0000001W.PAK": b"game w2, b", "_games/SHOW/W/0000002W.PAK": b"w3",
+                                   "_games/SHOW/Y/0000001Y.PAK": b"game y2"})
+        root = self.stock("nogames")
+        put_release(root, {**PATCHES_A, **clips_a})
+        self.assertIsNone(ih.Card(root).find("nxc/_games"))
+        other = self.copy(root, "nogames-py")
+        self.run_nex(root, ["1", "n", "enter"])
+        setup_card.setup(str(other), source=str(root / REL), patches=False, say=lambda s: None)
+        self.assertEqual(card_tree(root), card_tree(other))
+        for path, data in clips_a.items():
+            self.assertEqual(ih.Card(root).find("nxc/" + path).read_bytes(), data, path)
+        for gone in ("nxc/_games/SHOW/W", "nxc/_games/SHOW"):
+            with self.subTest(gone=gone):
+                root = self.stock("gone-" + gone.rsplit("/", 1)[1])
+                put_release(root, {**PATCHES_A, **clips_a})
+                self.run_nex(root, ["1", "y", "enter"])
+                shutil.rmtree(ih.Card(root).find(gone))
+                put_release(root, {**PATCHES_B, **clips_b}, known=known_lines(PATCHES_A))
+                machine, _ = self.update_both(root)
+                for path, data in clips_b.items():
+                    self.assertEqual(ih.Card(root).find("nxc/" + path).read_bytes(), data, path)
+
     def test_a_file_of_the_players_where_a_new_patch_goes_is_left_alone(self):
         root = self.installed_a("a")
         rid = self.to_b(root)

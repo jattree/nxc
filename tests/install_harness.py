@@ -159,11 +159,14 @@ class InstallMachine:
     def __init__(self, nex: bytes, symbols: dict[str, int], card: Card, cwd: str = "C:/NXC-IN~1/", keys=("enter",),
                  free_blocks: int = 1_000_000, fail=None, os_ok: bool = True, pages: int | None = None,
                  ident: bool = False, pad: int = 0xFF, ident_pad: bool = False, pictures: bool = False,
-                 nr05: int = 0x81) -> None:
+                 nr05: int = 0x81, card_cost=None, watch_progress: bool = False) -> None:
         """ident: let the ident play to its end; otherwise a key skips it after its first frame (ident_pad: the
         pad's FIRE, at its second and third look). keys: "joy_..." a pad's button, the port reading pad with it down;
         pad: the joystick port at rest ($FF: none there, as a port with nothing behind it may read). pictures: Layer 2
-        kept as each key comes, and at the end (in pictures)."""
+        kept as each key comes, and at the end (in pictures). card_cost: (function, BC) -> the seconds a card call
+        takes, the machine's time moved on by that much after it (frame interrupts lost meanwhile, as in a long
+        esxDOS call). watch_progress: what the progress says, in progress_lines: (T-state, what, text) for each time
+        line drawn, and ("start", what) and ("end", what) as each progress begins and ends."""
         self.symbols = symbols
         self.card = card
         self.cwd = cwd
@@ -201,6 +204,9 @@ class InstallMachine:
         self.ctc_period = 0                     # its interrupt's period in T-states, while it runs
         self.next_ctc = 0
         self.samples: list[int] = []            # what its interrupt sent to the DAC
+        self.card_cost = card_cost
+        self.watch_progress = watch_progress
+        self.progress_lines: list[tuple] = []
         header = nex[:512]
         assert header[:4] == b"Next", "not a .nex"
         m = z80.Z80Machine()
@@ -244,6 +250,12 @@ class InstallMachine:
         for name in ("putc", "newline", "win_at", "cls"):
             m.set_breakpoint(symbols[name])
         m.set_breakpoint(0x0008)
+        self.watched = {}
+        if watch_progress:
+            self.watched = {symbols["draw_text_at"]: "text", symbols["progress_start"]: "start",
+                            symbols["progress_end"]: "end"}
+            for at in self.watched:
+                m.set_breakpoint(at)
 
     # ---- memory, ports
 
@@ -402,6 +414,15 @@ class InstallMachine:
         return "\n".join(line for line, _ in self.printed[self.screen_at:])
 
     # ---- RST $08
+
+    def text_at(self, address: int) -> str:
+        """A text as draw_text_at takes it: from the text page if it is one of its (txt), else from memory."""
+        at = self.symbols["TXT_AT"]
+        if not at <= address < at + 0x2000:
+            return self.string(address)
+        page = self.page(self.m.memory[self.symbols["txt_page"]])
+        end = page.index(0, address - at)
+        return bytes(page[address - at:end]).decode("latin-1")
 
     def string(self, address: int) -> str:
         out = bytearray()
@@ -728,10 +749,27 @@ class InstallMachine:
                         continue
                     self.next_frame = self.ticks + 1        # (soon: the next instruction's end)
                     continue
+                if m.pc in self.watched:
+                    kind = self.watched[m.pc]
+                    what = m.memory[sym["prog_what"]] | m.memory[sym["prog_what"] + 1] << 8
+                    if kind == "text" and m.a == sym["PROG_TIME_Y"]:
+                        self.progress_lines.append((self.ticks, what, self.text_at(m.hl)))
+                    elif kind == "start":
+                        self.progress_lines.append((self.ticks, m.hl, "start"))
+                    elif kind == "end" and m.memory[sym["prog_on"]]:
+                        self.progress_lines.append((self.ticks, what, "end"))
+                    m.ticks_to_stop = 1000
+                    m.step_over_breakpoint()
+                    continue
                 if m.pc == 0x0008:
                     back = m.memory[m.sp] | m.memory[m.sp + 1] << 8
                     m.sp += 2
-                    code = self.esxdos(m.memory[back])
+                    count = m.bc
+                    function = m.memory[back]
+                    code = self.esxdos(function)
+                    if self.card_cost:
+                        self.ticks += int(self.card_cost(function, count) * 28_000_000)
+                        self.next_frame = max(self.next_frame, self.ticks)
                     if code is None:
                         m.f &= ~1
                     elif code == "p3ok":
