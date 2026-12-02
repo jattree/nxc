@@ -669,12 +669,11 @@ def loading_screen(g, st, a):
             pass
         finally:
             shutil.rmtree(scratch, ignore_errors=True)
-        if not g['tape']:
-            with open(patch_file(g), 'rb') as f:
-                off = nxc.text_fields(f.read(), b'INF1').get('build_screen', '')
-            if off.isdigit():
-                with open(g['game'], 'rb') as f:
-                    found.append(f.read()[int(off):int(off) + 6912])
+        with open(patch_file(g), 'rb') as f:        # build_screen: the offset of a 6912-byte screen in the game
+            off = nxc.text_fields(f.read(), b'INF1').get('build_screen', '')    # file, a tape as well as a snapshot
+        if off.isdigit():
+            with open(g['game'], 'rb') as f:
+                found.append(f.read()[int(off):int(off) + 6912])
     for rec in g['rzxs'] + g['others'] + [r for r in ((g['toolkit'] or {}).get('inputs') or {}).values()]:
         near = sorted(glob.glob(os.path.join(os.path.dirname(rec), '*.scr')))
         near = [p for p in near if os.path.isfile(p) and os.path.getsize(p) == 6912]
