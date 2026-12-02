@@ -2,9 +2,9 @@
 
 Made by `tools/show_batch.py` (spec/SHOW-FORMAT.md). The rule: a patch with an Enhanced colours option has a reel of our build with Enhanced on; any other patch, a reel of our build; the original game is never the reel. A row a published patch: what the rule wants ("Should show"), what its reel shows, its clips and their size, whether its video was made, and a note: the route its reel came by (drift: our build played from its own start on the recording's keys; snapshot: built from the recording's state at a scene change), or why the patch falls short.
 
-- **Meets the rule: 144 of 148** (Enhanced shown 94, our build shown 50). Named exceptions: 4. Failing: 0.
+- **Meets the rule: 144 of 149** (Enhanced shown 94, our build shown 50). Named exceptions: 5. Failing: 0.
 - Still wipes: 45. Live wipes: 13.
-- The pack in a release: 14756342 bytes (SHOW.IDX and a file a game).
+- The pack in a release: 14756344 bytes (SHOW.IDX and a file a game).
 
 ## What the reviews taught the batch
 
@@ -298,6 +298,7 @@ recording in step with the original, and the frames of any stretch are recorded 
 | Tranz Am (1983)(Ultimate Play The Game)[16K] | Enhanced | Enhanced | yes | yes | no | 32 KB | yes | snapshot |
 | Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K] | Enhanced | Enhanced | yes | no | no | 96 KB | yes | played by the owner |
 | Underwurlde (1984)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 122 KB | yes | drift, published patch |
+| Uridium (1985)(Hewson Consultants) | our build | none | no | no | no |  |  | EXCEPTION: no video yet: published on 2026-12-01 (Uridium 1.0), its clip to come from the owner's take (not captured yet) |
 | Wanted! Monty Mole (1984)(Gremlin Graphics Software) | our build | our build | yes | yes | no | 55 KB | yes | snapshot |
 | Winter Sports (1985)(Electric Dreams Software) | Enhanced | Enhanced | yes | no | no | 44 KB | yes | played by the owner |
 | Yie Ar Kung-Fu (1985)(Imagine Software) | Enhanced | Enhanced | yes | no | no | 37 KB | yes | played by the owner |
