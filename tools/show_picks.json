@@ -1,6 +1,174 @@
 {
  "version": 1,
- "about": "Hand picks for tools/show_batch.py, keyed by the patch folder (or the batch's name for it). Anything left out is chosen automatically. reel: {start: a frame of the recording, 1 the first; crop: [x, y] of the 160x120 inside 256x192, else it follows the action}. rzx: the recording to use, under the reference folder. enhanced: the nxc.py options of the build to try first ([] for the patch's default build). skip_frames: frames at the recording's start never used. stop: frames of the recording read at most. skip: a reason, and the game is not tried.",
+ "about": "Hand picks for tools/show_batch.py, keyed by the patch folder (or the batch's name for it). Anything left out is chosen automatically. reel: {start: a frame of the recording, 1 the first; crop: [x, y] of the 160x120 inside 256x192, else it follows the action}. rzx: the recording to use, under the reference folder. enhanced: the nxc.py options of the build to try first ([] for the patch's default build). skip_frames: frames at the recording's start never used. stop: frames of the recording read at most. skip: a reason, and the game is not tried. keys: a start script found by `show_batch.py --find-start` ([kind, what] steps: keys, joy or wait), with keys_proof, the play proof it passed; the game's reel is then our build from its start, those keys and a scripted walk. remake: a reason, and a held game is made again (its cause found and fixed). reel.seen_as_play: who looked at that stretch and passed it as play; the play proof is then recorded but not required.",
  "games": {
+  "Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "1"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 1,
+    "player_seen": 1.0,
+    "player_travel_px": 88,
+    "longest_without_sprites": 0,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "Dynamite Dan (1985)(Mirrorsoft)": {
+   "keys": [
+    [
+     "joy",
+     [
+      "fire"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 16,
+    "player_seen": 1.0,
+    "player_travel_px": 180,
+    "longest_without_sprites": 0,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "Knight Lore (1984)(Ultimate Play The Game)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "0"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 3,
+    "player_seen": 1.0,
+    "player_travel_px": 368,
+    "longest_without_sprites": 0,
+    "readings": 80,
+    "answers_keys": true
+   },
+   "reel": {
+    "start": 110,
+    "seen_as_play": "the coordinator, 2026-12-01: play, with its first second of menu cut"
+   }
+  },
+  "New Zealand Story, The (1989)(Ocean)(48K-128K)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "space"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 8,
+    "player_seen": 1.0,
+    "player_travel_px": 836,
+    "longest_without_sprites": 0,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "Olli & Lissa II - Halloween (1987)(Silverbird Software)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 4,
+    "player_seen": 1.0,
+    "player_travel_px": 256,
+    "longest_without_sprites": 0,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "R-Type (1988)(Electric Dreams Software)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 1,
+    "player_seen": 0.99,
+    "player_travel_px": 451,
+    "longest_without_sprites": 5,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics Software)": {
+   "keys": [
+    [
+     "keys",
+     [
+      "enter"
+     ]
+    ],
+    [
+     "wait",
+     50
+    ]
+   ],
+   "keys_proof": {
+    "check": "sprites: the player is the slot on screen longest",
+    "player_slot": 3,
+    "player_seen": 1.0,
+    "player_travel_px": 280,
+    "longest_without_sprites": 0,
+    "readings": 80,
+    "answers_keys": true
+   }
+  },
+  "Super Tank Simulator (1989)(Codemasters)": {
+   "remake": "its cause is fixed: Painted scenery was off"
+  }
  }
 }

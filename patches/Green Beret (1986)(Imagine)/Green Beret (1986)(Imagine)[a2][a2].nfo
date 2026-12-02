@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Green Beret
   Publisher   Imagine, 1986
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -30,12 +30,7 @@
               captives, the brick wall, the text) in colour. Off by default. A
               painted set, colourist not named.
 
-  Pace        original (+0.00% measured in JNext 1.1.104 headless, the v2.09
-              card; probe 0xA38C (the main loop's scenery blit, once a game
-              update); input keyed to updates; lockstep on lives and stage; 10
-              trials per scene of up to 300 updates (the mean; single trials
-              0.00 to +0.21 percent, never faster: the game waits for the
-              interrupt each update))
+  Pace        original
 
   Changes     1.0: figures as Next sprites (white body, black dark pixels, a 1
               pixel white edge around each outline); Sinclair's 48K ROM as the
@@ -52,6 +47,12 @@
               outline stands out from dark scenery; the game's menu shows over
               the tape's loading screen again, as the original does, and that
               screen shows while the Next patches
+              1.4: a new menu choice, Painted scenery, off by default: the
+              owner's painting of each stage (the missile base, the harbour,
+              the bridge, the prison camp) on the Next's Layer 2 behind the
+              play, scrolling with the game pixel for pixel, and his four
+              painted stage intros revealed as the game reveals its own; with
+              it off the game is 1.3 byte for byte
 
   Note        Keys: 1 on the game's menu for the keyboard, then your six keys
               (up, down, left, right, stab, shoot), Y, then stab to start. The
@@ -66,7 +67,11 @@
               bodies are solid, because the original draws them there without
               a mask; the weapon shot is drawn behind the figures. Missing:
               the cheats are the archive's POKEs and were not re-checked in
-              this build.
+              this build. Painted scenery (menu, off by default): the owner's
+              painted stages on the Next's Layer 2 behind the play, scrolling
+              with the game, and his painted stage intros; what the game draws
+              over its scenery (the weapon shot, the stage-end truck, GAME
+              OVER) shows through in the game's own colours.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -88,27 +93,30 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      Played by the owner in JNext 2026-11-06: approved. Played by the
-              owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 (dark
-              grey ring; Enhanced: the owner's own painting with black lines,
-              and the stage intros in colour) played by the owner in OverSpec,
-              2026-11-27: good.
+              owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 played
+              by the owner in OverSpec, 2026-11-27: good. 1.4 (Painted
+              scenery, with Enhanced colours) played by the owner in OverSpec
+              and on a ZX Spectrum Next (KS3), 2026-12-01: good.
 
   Replay      IDENTICAL on 4 recordings, 84,814 frames: 22,521 draw passes,
               91,412 figure plots, every picture pixel compared for both
-              colour choices; all 134 figures checked (12,490 dark grey ring
-              pixels by rule; Enhanced line pixels black, no rim)
+              colour choices (1.3, unchanged). Painted scenery (toggle,
+              display only), both colour choices: the toggle's own hooks run
+              at all 172,914 hook events of the 4 recordings on a model Next,
+              the game's registers (but R) and RAM as the original's after
+              every one; Layer 2 read back after all 22,521 updates
+              (726,437,376 window pixels) equal to the owner's painting at the
+              game's scroll position, but the 236,236 pixels of the truck the
+              game parks at stage 1's end and 20 GAME OVER cells, which show
+              the game's own drawing; all 676,121 pixels changed by 5,828 AB60
+              plots (weapon shots, the stage-end truck) shown; the four
+              painted intros and the stage reveals read back
 
-  Emulator    JNext 1.1.104 headless. On copies of the v2.09 and the 26.11
-              (NextZXOS v2.10) emulator cards, through the Browser: the .nxc
-              and the loader's menu, then ENTER: the loader wrote the bare
-              build (d982d5ae) on both, and the game reached play, the same
-              pictures at the same frames on both cards; the menu .nex the
-              same. The whole alt ROM image copies no NextZXOS ROM3 byte, so
-              the v2.10 ROM3 change does not reach it. Flicker check over 300
-              frames of play: 0 frames out of step, 0 vanished figures, 0 one-
-              frame attribute changes or transients; 15-minute soak against
-              the original: no freeze, loop or crash (game overs and restarts
-              in both); pace as below
+  Emulator    OverSpec 72e9179 headless, started from the patch menu: all four
+              stages from the intro through play (stage 1 to its end, the
+              stage clear and stage 2), the Painted scenery toggle alone and
+              with Enhanced colours; 1.3 builds 3bc33732 / 75b25faf unchanged
+              with it off
 
   Coverage    Random-key recordings only, no human play: stages 1-4 reached
               (lives, immunity and weapon cheats in some recordings'
@@ -116,8 +124,9 @@
               not reached: the end of stage 3 by play (by cheat only), stage
               4's boss paths, the end of the game
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.2 played
-              by the owner, good; 1.3 not yet run on hardware
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.2 and
+              1.4 (Painted scenery with Enhanced colours) played by the owner,
+              good
 
   Nothing here claims a result on real hardware unless the line above says so.
 

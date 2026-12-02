@@ -1,0 +1,120 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       RoboCop
+  Publisher   Ocean, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Robocop (1988)(Ocean)[128K].z80
+  MD5         f983205b12d6617b068a227ce7800ad4
+  Source      TOSEC
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Colours     Default (the game's own) plus: Painted, chosen on the menu, off
+              by default.
+  Enhanced    Every moving figure from the owner's approved painting: RoboCop,
+              every enemy, the hostages and their captors, the lifts and
+              grilles and everyone's shots. With it off, the original game. A
+              painted set, colourist not named.
+
+  Pace        original (+1.48% measured in JNext headless, the patched build
+              against the original from the same state, from the title and at
+              seven scenes)
+
+  Changes     1.0: with Colour clash fix and Enhanced colours on, every moving
+              figure is a Next hardware sprite in the owner's approved
+              painting: RoboCop, every enemy, the hostages and their captors
+              in colours of their own, the lifts and grilles, and everyone's
+              shots; the hostage scenes' crosshair in the painting's two
+              greens, drawn over the figures where the game puts it. With
+              either line off, the original game. ED-209 and the four pickups
+              stay part of the scenery, as the game draws them.
+
+  Note        Keys: on the title press 0 for the controls menu: 1 keyboard, 2
+              Sinclair, 3 Kempston, 4 define keys. Two looks only: the owner's
+              approved painting, or the original game, each with any cheats.
+              Enhanced colours starts off on every loader's menu (a colour set
+              always does), so turn it on for the painting; with it off the
+              patch builds the game with its hooks left out. The game's play
+              area has one ink and one paper colour per level, so the original
+              has no clash between figures and scenery. The patch carries
+              colours only: each figure's shape comes from the game itself. A
+              dying enemy partly off the left or right edge shows its own
+              outline with static, where the original draws it from the wrong
+              bytes or not at all.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Immunity
+   3  No pause when shot
+   4  Infinite time
+   5  Unlimited bullets
+   6  Turbo speed
+   7  No damage from shots
+   8  Start at level 3
+
+  Six come from the archive's POKEs (No Enemies, the first Infinite Time and
+  Number of lives were left out: they do nothing or hang the game; Unlimited
+  bullets carries its real guard byte, which the archive lacks); No damage
+  from shots and Start at level 3 are new, found in the game's code. Each was
+  checked in play with the fix on and off.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean, 1988, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      1.0: NexClash differential verification on the archive recording
+              (38,881 frames: all five levels, both hostage scenes, the
+              photofit and the ending text): 0 failures at every hooked site,
+              and every sprite pixel in the painting's colours against the
+              game's own figures; pace in JNext from the title +1.48% and
+              0.00% to +0.07% at seven scenes. The menu on the Next's own menu
+              program, every combination of its two lines with and without a
+              cheat: the painted build, the game with its hooks left out, or
+              the player's own file, each with only the chosen cheats.
+              OverSpec from this menu. Played by the owner on a ZX Spectrum
+              Next (KS3), 2026-12-01: good.
+
+  Replay      robocop.rzx (38,881 frames: all five levels, both hostage
+              scenes, the photofit and the ending text): 0 failures at every
+              hooked site; every sprite pixel in the painting's colours
+              against the game's own figures; the 19 level-start draws
+              checked; 7 of 7 negative controls caught
+
+  Emulator    OverSpec, from the patch menu: the menu, the picture while the
+              Next patches, the title, a level start, the street, both hostage
+              scenes, a later level; JNext for the pace, the flicker check and
+              the soak
+
+  Coverage    all five levels, both hostage scenes, the photofit and the
+              ending text; a level start, the street and the final hostage
+              scene for flicker; a 15-minute soak; the eight cheats with the
+              fix on and off; every combination of the menu's two lines
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

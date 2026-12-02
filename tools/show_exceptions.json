@@ -1,0 +1,9 @@
+{
+ "about": "Published patches allowed, for now, to fall short of the clip rule (tools/show_batch.py, tests/test_show_rule.py): by patch folder (or patch file), with the reason. The coverage table counts them; a patch not named here that falls short fails the batch and the test.",
+ "patches": {
+  "Elite (1985)(Firebird)[ELITE128].nxc": "another release of Elite: it plays the clips of Elite (1985)(Firebird)[a].nxc (show/same-video.json)",
+  "Elite (1985)(Firebird)[ELITEJCV].nxc": "another release of Elite: it plays the clips of Elite (1985)(Firebird)[a].nxc (show/same-video.json)",
+  "Inferno (1993)(Proxima Software)": "a type-in: its clip is its loading picture as a card, at the owner's word (2026-12-01)",
+  "Bubble Bobble (1987)(Firebird Software)[48-128K]": "no video: the one he passed came from a build that was not the published one, and it was lost when a re-make failed; it needs his take"
+ }
+}

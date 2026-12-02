@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dynamite Dan II
   Publisher   Mirrorsoft, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -20,11 +20,23 @@
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
+  Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
+              a 1MB Next, and is not offered on a smaller one.
+
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Pace        original (-0.11% measured in JNext headless, the sprite build
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+  Enhanced    Dan from the owner's approved painting, in the first game's
+              colours for him: yellow hair and boots, warm skin, a red shirt
+              shaded in two reds and blue jeans in two blues, in every pose
+              including the shimmer as he appears. The enemies, Dr. Blitzen,
+              his ray, the bombs and the items keep the game's own colours in
+              this version. A painted set, colourist not named.
+
+  Pace        original (+0.35% measured in JNext headless, each colour set
               against the plain build; probe 27826 (the main loop, once a
               pass); input keyed to passes; lockstep on position, room, energy
               and score; 300 passes)
@@ -34,23 +46,28 @@
               scenery; he still goes behind the pipes and pillars the original
               puts in front of him, cell by cell, and is drawn in front of the
               enemies. Enemies, Dr. Blitzen, his ray, the bombs and the items
-              keep the game's own colours. The original's pace is kept.
+              keep the game's own colours. The original's pace is kept. 1.1:
+              Enhanced colours, a menu choice that starts off: Dan in every
+              pose painted from the owner's approved painting, in the first
+              game's colours for him; the enemies, Blitzen, the ray, the bombs
+              and the items keep the game's colours; the default game is
+              unchanged, byte for byte 1.0
 
-  Note        Keys: ENTER on the menu, then any key at the title. In play
-              Sinclair keys 6 left, 7 right, 9 up, 8 down, 0 jump (or a
-              Kempston joystick), P pause, Q quit. Dan is a bright cyan Next
-              sprite over his own pixels, solid over ladders, cables and
-              scenery and in front of enemies; he still goes behind the pipes
-              and pillars the original puts in front of him. Enemies, Blitzen
-              and the panel keep the original's colours. The game's speed is
-              the original's (the hooks pay for themselves). Changed cheats:
-              Water is harmless and All items immediately use one jump each
-              instead of the archive's RET, which had side effects (bombs set
-              unasked); Super jump is new. Left out: ray gun immunity and
-              moving while falling (they work; the menu shows 8), No sound (it
-              speeds the game up), No items and Bombs turned off (they stop
-              the game being finished). Missing: no Enhanced colour set; the
-              end of the game not reached in testing; hardware untested.
+  Note        Keys: ENTER on the menu (0: Enhanced colours), then any key at
+              the title. In play Sinclair keys 6 left, 7 right, 9 up, 8 down,
+              0 jump (or Kempston), P pause, Q quit. Dan is a Next sprite,
+              solid over ladders, cables and scenery, in front of enemies,
+              behind the pipes and pillars the original puts in front of him:
+              bright cyan, or painted with Enhanced colours on. Enemies,
+              Blitzen, his ray, bombs, items and the panel keep the original's
+              colours in both. Speed as the original. Changed cheats: Water is
+              harmless and All items immediately use one jump each instead of
+              the archive's RET (it set bombs unasked); Super jump is new.
+              Left out: ray gun immunity and moving while falling (the menu
+              shows 8), No sound (faster game), No items and Bombs turned off
+              (no finish). Missing: Enhanced colours for the enemies, Blitzen,
+              ray, bombs and items (painted, not yet drawn); the end of the
+              game not reached in testing; hardware untested.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy
@@ -75,37 +92,44 @@
               game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      NexClash differential verification: the whole 90,624-frame
-              recording (islands 0 to 6, 8 airship flights, game over and the
-              title) in lockstep at every hook, 3,569,751 sprite pixels with 0
-              wrong; 192 plot edge cases, 10 of 10 broken builds caught; pace
-              in JNext -0.11%, no flicker, a 15-minute soak clean; OverSpec
-              from this menu. Checked by the owner in OverSpec, 2026-11-30:
-              good.
+  Tested      1.1, both colour sets: NexClash differential verification on the
+              whole 90,624-frame recording (islands 0 to 6, 8 airship flights,
+              game over and the title) in lockstep at every hook, Dan's
+              3,569,751 sprite pixels with 0 wrong, and with Enhanced on each
+              in the painting's colour; every one of Dan's 48 poses in every
+              position; 10 and 15 broken builds caught; pace in JNext +0.35%
+              Enhanced, -0.11% default; no flicker; a 15-minute soak clean;
+              OverSpec from this menu with Enhanced on. Played by the owner in
+              OverSpec: 1.0 on 2026-11-30, 1.1 with Enhanced colours on
+              2026-12-01: good. Played by the owner on a ZX Spectrum Next
+              (KS3), 2026-12-01: 1.1 good.
 
-  Replay      IDENTICAL on the reference recording (90,624 frames from the
-              title: islands 0-6, 8 airship flights, 20 bombs, game over and
-              the title): at every hook (37,640 plots and their exits, 287
-              room set-ups, 28 backgrounds put back, the game-over fade) the
-              original and the patched code from the same state, every
-              register with R, memory, Dan's sprites against the original plot
-              run on a blank screen, every hide; 37,641 checks of the shown
-              sprites at the main loop; 192 plot unit cases (edges, every cell
-              colour kind, four CPU speeds), the hides with all sprites shown,
-              the every-site clock matrix; 10 broken builds detected; ROM path
-              check clean
+  Replay      IDENTICAL on the reference recording with both colour sets
+              (90,624 frames from the title: islands 0-6, 8 airship flights,
+              20 bombs, game over and the title): at every hook (37,640 plots
+              and their exits, 287 room set-ups, 28 backgrounds put back, the
+              game-over fade) the original and the patched code from the same
+              state, every register with R, memory, MMU, Dan's sprites against
+              the original plot run on a blank screen, and with Enhanced on
+              each of their 3,569,751 pixels' colour against the owner's
+              painting; every hide; 37,641 checks of the shown sprites at the
+              main loop; plot unit cases at four CPU speeds, every pose in
+              every copy and row offset, unknown pictures; 10 (default) and 15
+              (Enhanced) broken builds detected; ROM path check clean
 
-  Emulator    JNext headless: pace and flicker against the plain build, a
-              15-minute soak against the .z80 (no freeze, loop or crash,
-              several game overs and new games); OverSpec headless: the .nxc's
-              menu with all cheats off and on, the loading picture while
-              patching, the title, play in the airship room
+  Emulator    JNext headless: pace and flicker for both colour sets against
+              the plain build, a 15-minute soak with Enhanced on against the
+              .z80 (no freeze, loop or crash); OverSpec headless: the .nxc's
+              menu with Enhanced on, the loading picture while patching, the
+              title, play on the airship deck and in the island room below
 
   Coverage    One recording (play to game over on islands 0-6 and the airship)
-              and random play; not reached: the end of the game; the 8 cheats
+              and random play, both colour sets; every pose of Dan the game
+              can compose; not reached: the end of the game; the 8 cheats
               checked in the simulator with and without, not played through
 
-  Hardware    Not yet run on a Spectrum Next; checked by the owner in OverSpec
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, 1.1 good
 
   Nothing here claims a result on real hardware unless the line above says so.
 

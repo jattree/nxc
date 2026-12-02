@@ -107,7 +107,8 @@
               the second AY after every music tick equal to the converted ST
               tune; pace -0.46% to +0.58%. 1.4 with Atari ST music played by
               the owner on a ZX Spectrum Next (KS3), 2026-12-01: the music
-              perfect.
+              perfect. Played by the owner on a ZX Spectrum Next (KS3),
+              2026-12-01: 1.4 good.
 
   Replay      All 11 levels against the original 128K game with the same
               input, every frame: registers with R and all 128K RAM, every
@@ -131,13 +132,8 @@
   Coverage    Worlds 1 to 5 (levels 1.1 to 5.2), title, time out, game over,
               continue, a second game, the ending.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: the 0.9
-              test copy (worlds 1 and 2 with the fix) played by the owner,
-              good; worlds 3 to 5 checked in emulators only; 1.1 (no tape
-              messages, Steady speed) and 1.2 (Enhanced colours) checked in
-              OverSpec only; 1.2 played by the owner on the KS3, good; 1.3 not
-              yet on hardware; 1.4 with Atari ST music played by the owner on
-              the KS3, 2026-12-01: perfect
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, 1.4 good
 
   Nothing here claims a result on real hardware unless the line above says so.
 

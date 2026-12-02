@@ -1,0 +1,111 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Stormlord
+  Publisher   Hewson Consultants, 1989
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Stormlord (1989)(Hewson Consultants).tap
+  MD5         2f34877d8d4d06c7003f51a7766fdd37
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+  Enhanced    Every figure from the owner's approved painting: Stormlord, each
+              level's creatures, the fairies, the fire balls, bees, drops and
+              hearts, the things carried and the shots. No figure carries a
+              black box. A painted set, colourist not named.
+
+  Changes     1.1: no black box round any figure; figures stay in step with
+              the scenery while it scrolls (no flicker); Enhanced colours, off
+              by default: every figure painted. 1.0: every figure the play
+              area draws is a Next hardware sprite in its own colour, so
+              figures no longer take the scenery's colours; the tape's loading
+              picture shows while the Next patches; four cheats, off by
+              default
+
+  Note        Keys: at the title 1 keyboard (then press the keys you want for
+              each move), 2 Interface II, 3 Kempston; fire starts. Everything
+              that moves in the play area is a Next hardware sprite, so it no
+              longer takes the colours of the scenery it passes: Stormlord,
+              each level's creatures, the fire balls, bees, drops, hearts, the
+              things carried and the shots. No figure carries a black box:
+              each is its own shape, black only for its outline and inner
+              detail. Enhanced colours (off by default) shows every figure in
+              the owner's approved painting; off, each has the colour the game
+              gives it. The scenery, panel and text are as the game draws
+              them, and so is Stormlord curled up while a springboard throws
+              him. Needs a 1MB Next. Known issues: up to 1.2 percent slower
+              than the original over a level, 2.4 percent in its busiest
+              stretches. On the title, typing BRINGONTHEGIRLS and then 1 to 4
+              starts on that level (the game's own code; it also gives
+              infinite lives).
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  No clock
+   3  Immunity
+   4  Keep the key
+
+  Infinite lives: the game's own switch, set at the start (the archive's
+  address is reset when the game starts). No clock: the archive POKE. Immunity
+  and Keep the key: new, found in the code.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Hewson Consultants, 1989, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      NexClash differential verification on two recordings, in both
+              looks: stormlord.rzx (61,902 frames, all four levels) and a
+              machine-played recording from the tape's start to GAME OVER
+              (9,660 frames), every object plot against the original, 159,473
+              plots; with Enhanced colours 24,727,617 sprite pixels match the
+              painting; negative controls caught, 9 of 9 and 11 of 11. Flicker
+              check in JNext on levels 1 and 4: no frame out of step in either
+              look. Pace against the original in JNext, levels 1 to 4, two
+              seeds, both looks: -0.84% to +1.20%. Run from its menu in
+              OverSpec: the loading picture while patching, the title, play on
+              all four levels with Enhanced colours. Played by the owner in
+              OverSpec, 2026-12-01, both looks: good. Played by the owner on a
+              ZX Spectrum Next (KS3), 2026-12-01: 1.1 good.
+
+  Replay      stormlord.rzx (61,906 frames, all four levels) and
+              stormlord_gameover.rzx (9,660 frames, tape start to GAME OVER),
+              both looks: every object plot checked
+
+  Emulator    OverSpec, from the patch menu: the loading picture while the
+              Next patches, the title, play on all four levels in both looks;
+              JNext for the pace and the flicker check
+
+  Coverage    all four levels, the fairies, every level's creatures, fire,
+              bees, drops, the springboard, the doors and keys, eight deaths
+              and GAME OVER, the return to the title; the options at the title
+              by hand; both looks
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, 1.1 good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

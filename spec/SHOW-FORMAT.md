@@ -113,7 +113,9 @@ the row table's entry, while the entry's row is that line.
 | 40 | 4 | `sum32` of its data |
 | 44 | 4 | loop: where playback goes on after the loop record, from the data's start (frame 1's first record); 0 for none |
 
-x + W is at most 160 and y + H at most 120; the data lies inside the file; the entries of one game name the same file. A smaller picture
+x + W is at most 160 and y + H at most 120; the data lies inside the file; the entries of one game name the same file.
+A patch that is another release of a game (show/same-video.json) has entries naming that game's file, offsets and sums
+and all: it plays the same clips, and costs only its entries in SHOW.IDX. A smaller picture
 is centred by the packer; the panel round it stays as the launcher left it (black).
 
 The types:
@@ -126,7 +128,8 @@ The types:
   NexClash is left of the divider and the original right of it; then back, applying the loop record's columns (frame 0
   again) from the right. Labels go outside the picture (under it: NexClash at the left, Original at the right), never on
   it.
-- **Card**: a still picture, one key frame.
+- **Card**: a still picture, one key frame. A game whose play makes no clip (Inferno, a type-in) has its loading picture,
+  as the launcher draws it, as a card.
 - **Wipe reel**: the wipe made in advance as a reel, both builds playing in step with the divider drawn in (two ivory
   columns between black ones), played exactly as a reel. NexClash is left of the divider and the original right, as in a
   wipe pair, and the launcher labels it the same way.
@@ -205,31 +208,60 @@ other frame loses nothing at 25 fps. Records are zx0-compressed with `--zx0` whe
 
 ## Where the pictures come from
 
-`tools/show_batch.py`, on the build machine, for every published patch whose game has a recording among the reference
-files (by the patch's target dump, or else by the game's title), with no choice made by hand:
+The rule for a game's reel: a patch with an Enhanced colours option (or with Enhanced on by default and a one-colour
+set as the other choice) shows our build with its whole enhanced look on: the Enhanced colours and every option that
+changes only what is shown (Painted scenery, Backgrounds, Backdrops, Jungle floor and the like; not cheats, speed,
+sound, keys, or an option that turns a look back to the original's); any other patch shows our build, the clash fix. The original
+game is never the reel. A patch that cannot meet the rule is a named failure with its reason: the batch exits non-zero
+while any remain that `tools/show_exceptions.json` does not name, and `tests/test_show_rule.py` fails the same way.
 
-1. Tries, in order, and keeps the first that works: our build with its Enhanced colours (where it has them), our default
-   build, and the original game straight from the recording, which always works. Each attempt has a time limit
-   (4 minutes), and the run has one (6 hours by default).
-2. Our build is the published patch applied to the reference copy of its dump (`nxc.py --bare`), where that dump is a
-   snapshot. A tape patch's build starts at the tape's loader, so it never meets a recording made after the load; for
-   it, and for a game whose dump is not among the reference files, our build is the toolkit's own, from the start
-   snapshot of the game's record (the record's rebuild recipe, `nexclash.py auto --no-nxc`, seconds, the same bytes the
-   record verified). The batch reads from the RZX with SkoolKit which keys the game found held each frame, and drives
-   the build in OverSpec (headless, a new data folder each run) from its first instruction with those keys. Its
-   pictures are OverSpec's whole display, the Spectrum's 256x192 cut out 1:1, so the Next's sprites and layers are in
-   them.
-3. Checks the build stays with the recording: every 10 frames the game's memory (outside the screen, the stack, whole
-   buffers and the bytes the patch changes) is compared with the recording's. A build can drift where the game draws on
-   the R register or on timing for its random numbers, which the patch's hooks change. The reel needs a stretch that
-   stays close; a build that never matches (more than 256 bytes always differ) or drifts everywhere gives way to the
-   next attempt.
-4. Chooses the busiest 5 seconds (the most movement, no still menus, scene cuts or black screens) and a 160x120 crop
-   that follows the action. The wipes come only where they fall out for free: frames of that stretch exactly in step
-   with the recording, whose own pictures OverSpec plays alongside.
-5. Encodes the game's clips into `show/` and writes `show/COVERAGE.md`: a line a patch, where its reel came from, its
-   clips and sizes, and why it has none. `tools/show_picks.json` may give a game another stretch, recording or build.
+`tools/show_batch.py`, on the build machine, for every published patch, with no choice made by hand:
+
+1. Finds the patch's recordings among the reference files (by the patch's target dump, or else by the game's title). A
+   game whose recordings give no reel gets a machine-played one: the toolkit's recorder finds the start keys and the
+   inputs that respond, then holds them at random for a minute from the patch's dump (or the record's start snapshot),
+   in one piece (`tools/show_autorecord.py`), and every route is tried again with it.
+2. Our build is the build the published patch makes: the patch applied to the reference copy of its game file
+   (`nxc.py --bare`, a dump or a tape). The toolkit's build from the game's record stands in for it only where its banks
+   are the published build's byte for byte (a loading screen in front of them aside): a record's recipe may have moved
+   on since the patch was made (`show/BUILD-DIFFERENCES.md` lists the records that do not rebuild it).
+3. The drift route, first: our build starts the normal way, Enhanced on where the patch has it, and plays the
+   recording's keys from its start, every part of the recording one after another. It may drift as far as it likes:
+   its own pictures, sampled every 5 frames for up to 3 minutes, choose the stretch. The busiest 5 seconds count only
+   where the picture keeps changing, never holds still a second and a half, is not dark, moves more than a few cells,
+   and does not look like the screens the build showed before the recording's first key (its title or menu, by which
+   8x8 cells hold a picture). And play must be proven from our build's own state: OverSpec reads the Next's sprite
+   table every 5 frames (the patch's hooks fill it only while the game draws its figures); the player, the slot on
+   screen longest, is there 90% of the stretch or more, travels 16 pixels or more, and no gap without sprites lasts
+   over half a second, and the figure answers the keys (its mean move while right is held beats its mean move while
+   left is, or down against up). The measurement is kept with the video (`fixed_check`). A second replay, identical, captures
+   that stretch frame by frame, and a lossless master of it with the game's sound (OverSpec's sound export, the
+   picture at the rate the sound gives: 49.36 frames a second in the Next's usual timing).
+4. Where the recording's keys never take our build into play, start keys found by trying: from the build's title,
+   short starts (ENTER, SPACE, fire, 0 to 5, S, K, J, alone or followed by ENTER or fire) each followed by a scripted
+   walk, the first the play proof accepts kept as the game's `keys` in `tools/show_picks.json`
+   (`show_batch.py --find-start`); the reel is then our build, those keys and the walk, accepted by the same proof.
+5. The snapshot route, last: at a scene change in the recording (a new room or screen), SkoolKit saves the recording's
+   state a few frames before it, and the toolkit builds our game from that state with the record's recipe (only where
+   that recipe makes the published build). The build starts at that very instant and draws the new scene itself; built
+   from any other moment, the figures the original had already drawn on the screen would stay there as pictures our
+   build never erases. Where the recipe makes only the default build and the patch has Enhanced colours, the bytes the
+   Enhanced set changes are laid on, only where every one of them falls on the same byte of the same build. Accepted
+   by the same liveliness, and it must start where the recording is and keep to its scene (8x8 cell layout,
+   colour-blind).
+6. Crops 160x120 to follow the action. The wipes come only where they fall out for free: frames where our build's
+   memory is still exactly in step with the recording, which OverSpec plays alongside; a still wipe needs every figure
+   drawn on both sides, a live wipe 4 seconds of such frames.
+7. Encodes the game's clips into `show/`, makes the game's video (its loading screen loading, then the 5 seconds; for
+   a patch with no loading picture, the game's own title picture held as long), and writes `show/COVERAGE.md`: a line
+   a patch with what the rule wants ("Should show"), what its reel shows, its clips and sizes, the route or why it falls
+   short; the line "meets the rule: N of M"; the lessons of the owner's reviews. Beside the videos: `videos.json` for
+   the review page, and a contact sheet of every reel's middle frame.
+8. Reads the owner's verdicts (`review/results.json` and `review/history.jsonl` beside the videos) first: a video he
+   has passed, unchanged since, is never made again; one he has failed once is made again; one he has failed on two
+   versions is held (`staging/held.json`) until `tools/show_picks.json` gives it a key script or another recording.
+   New videos wait in `staging/`; `--deliver` moves them into the review folder together. Nothing under review is
+   removed or replaced by a run. `--only NAME ... --force` makes named games again.
 
 It is safe to stop and run again: a game whose inputs have not changed is not captured again. It stops when the records'
-checkout is behind its remote (a stale checkout would read as games with no recording), and lists every published patch
-no record names and every one whose recordings are not among the reference files.
+checkout is behind its remote (a stale checkout would read as games with no recording).

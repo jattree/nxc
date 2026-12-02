@@ -488,7 +488,7 @@ def show_clips(show_dir):
     out = []
     for folder in sorted(os.listdir(show_dir), key=lambda f: (f.lower(), f)):
         top = os.path.join(show_dir, folder)
-        if folder in ('README.txt', 'COVERAGE.md') and os.path.isfile(top):
+        if folder in ('README.txt', 'COVERAGE.md', 'BUILD-DIFFERENCES.md', SAME) and os.path.isfile(top):
             continue
         if not os.path.isdir(top) or os.path.islink(top):
             raise Wrong('%s: only patch folders belong in %s' % (folder, show_dir))
@@ -530,10 +530,11 @@ ENTRY_FIELDS = ('row', 'type', 'flags', 'width', 'height', 'x', 'y', 'frames', '
                 'largest', 'name', 'file_length', 'file_sum', 'offset', 'length', 'sum', 'loop')
 
 
-def write_pack(games_txt, entries):
+def write_pack(games_txt, entries, shares=None):
     """entries: [{folder, patch, row, type, flags, width, height, x, y, frames, period, build, data, loop, largest}]
     -> (SHOW.IDX, {path under _games: a game's clip file}). A clip file holds nothing about the catalogue, so its
-    bytes stay the same from release to release while its clips do; only SHOW.IDX changes every release."""
+    bytes stay the same from release to release while its clips do; only SHOW.IDX changes every release. shares: {row:
+    (folder, patch)}, a game that plays another's clips: its entries name that game's file, nothing is copied."""
     rows = len(catalogue(games_txt))
     games = {}
     for e in sorted(entries, key=lambda e: (e['folder'], e['patch'], e['type'])):
@@ -551,6 +552,9 @@ def write_pack(games_txt, entries):
         for e in es:
             e.update(file_length=len(body), file_sum=sum32(body))
         files[card_path(es[0])] = bytes(body)
+    for row, (folder, patch) in sorted((shares or {}).items()):   # another release of a game: its clips, its file
+        for e in games.get((folder, patch), []):
+            entries.append(dict(e, row=row))
     entries = sorted(entries, key=lambda e: (e['row'], e['type']))
     table, flags = [NO_ENTRY] * rows, 0
     for i, e in enumerate(entries):
@@ -791,6 +795,19 @@ def encode_sources(sources, show_dir, rate='auto', budget=BUDGET, zx0=False, say
     return out
 
 
+SAME = 'same-video.json'     # in show/: patches that are other releases of one game play its clips
+
+
+def same_videos(show_dir):
+    """{(folder, patch) of a patch: (folder, patch) of the one whose clips it plays}, from show/same-video.json."""
+    path = os.path.join(show_dir, SAME)
+    if not os.path.isfile(path):
+        return {}
+    with open(path) as f:
+        same = json.load(f).get('same', {})
+    return {tuple(k.split('/', 1)): tuple(v.split('/', 1)) for k, v in same.items()}
+
+
 def release_pack(games_txt, show_dir, out_dir, say=print):
     """The release's clips: the clip files under show_dir for the games this GAMES.TXT lists, as out_dir/SHOW.IDX and a
     file for each game, out_dir/SHOW/<letter>/<name>.PAK. A clip for a game the catalogue does not list is left out, with a line saying
@@ -808,7 +825,12 @@ def release_pack(games_txt, show_dir, out_dir, say=print):
         entries.append(e)
     if not entries:
         return []
-    idx, files = write_pack(games_txt, entries)
+    shares = {}
+    for sharer, primary in same_videos(show_dir).items():
+        if sharer in rows and primary in rows and not any((e['folder'], e['patch']) == sharer for e in entries):
+            shares[rows[sharer]] = primary
+            say('show: %s plays the clips of %s' % (sharer[1], primary[1]))
+    idx, files = write_pack(games_txt, entries, shares)
     head, table, read = read_index(idx, games_txt)
     for e in read:                              # each clip has been played in full by read_clip: its bytes suffice
         data = files[card_path(e)]
