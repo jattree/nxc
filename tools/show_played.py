@@ -120,7 +120,14 @@ def cut(a, g, st_queue):
                           'seconds_back': back, 'last_five_refused': first_why},
           'tries': [{'route': 'played', 'ok': True}]}
     # the video: the loading screen (or title picture), then the stretch, each picture twice (50 a second)
-    st['mp4'] = B.make_mp4(dict(g), st, a)
+    # a passed video is final, unless the owner asked for a new one because the game itself changed
+    # (staging/refresh.json: {"refresh": {name: why}}), e.g. a patch that has gained Enhanced colours
+    refresh = os.path.join(B.staging_dir(a), 'refresh.json')
+    why_new = None
+    if os.path.isfile(refresh):
+        with open(refresh) as f:
+            why_new = json.load(f).get('refresh', {}).get(g['name'])
+    st['mp4'] = B.make_mp4(dict(g, remade_because=why_new) if why_new else dict(g), st, a)
     st['loading'] = st.get('opens_with') == 'loading screen'
     with open(os.path.join(a.work, 'batch', name + '.json'), 'w') as f:
         json.dump(st, f, indent=1)
