@@ -180,6 +180,7 @@ class Launcher:
         self.integer_vars: dict[int, int] = {}
         self.printed = ""
         self.shots: list[list[bytes]] = []
+        self.regs_at: list[tuple[dict, list]] = []
         self.mems: list[bytes] = []
         self.pages_at: list[dict[int, bytes]] = []
         self.ticks = 0
@@ -378,10 +379,12 @@ class Launcher:
         return [bytes(pages[x >> 5][(x & 31) << 8 | y] for x in range(320)) for y in range(256)]
 
     def snap(self) -> None:
-        """Layer 2 as it is shown now, into shots; memory and the launcher's pages with it, into mems and pages_at."""
+        """Layer 2 as it is shown now, into shots; memory and the launcher's pages with it, into mems and pages_at;
+        the NextREGs and Layer 2's palette, into regs_at."""
         self.shots.append(self.layer2())
         self.mems.append(bytes(self.m.memory))
         self.pages_at.append({p: self.page(p) for p in self.taken})
+        self.regs_at.append((dict(self.nextregs), list(self.palette)))
 
     def var(self, name: str, size: int = 2, at: int = -1) -> int:
         """A variable of the launcher's, as it was at shot `at`."""
