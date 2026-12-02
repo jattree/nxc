@@ -2,9 +2,9 @@
 
 Made by `tools/show_batch.py` (spec/SHOW-FORMAT.md). The rule: a patch with an Enhanced colours option has a reel of our build with Enhanced on; any other patch, a reel of our build; the original game is never the reel. A row a published patch: what the rule wants ("Should show"), what its reel shows, its clips and their size, whether its video was made, and a note: the route its reel came by (drift: our build played from its own start on the recording's keys; snapshot: built from the recording's state at a scene change), or why the patch falls short.
 
-- **Meets the rule: 144 of 149** (Enhanced shown 94, our build shown 50). Named exceptions: 5. Failing: 0.
+- **Meets the rule: 146 of 149** (Enhanced shown 96, our build shown 50). Named exceptions: 3. Failing: 0.
 - Still wipes: 45. Live wipes: 13.
-- The pack in a release: 14756344 bytes (SHOW.IDX and a file a game).
+- The pack in a release: 15003877 bytes (SHOW.IDX and a file a game).
 
 ## What the reviews taught the batch
 
@@ -170,7 +170,7 @@ recording in step with the original, and the frames of any stretch are recorded 
 | Booty (1984)(Firebird) | Enhanced | Enhanced | yes | no | yes | 203 KB | yes | drift, published patch; the record's own build is not the published one |
 | BraveStarr (1987)(Go!)[128K] | our build | our build | yes | no | no | 113 KB | yes | played by the owner |
 | Bruce Lee (1985)(U.S. Gold) | Enhanced | Enhanced | yes | no | no | 36 KB | yes | drift, published patch |
-| Bubble Bobble (1987)(Firebird Software)[48-128K] | Enhanced | none | no | no | no |  |  | EXCEPTION: no video: the one he passed came from a build that was not the published one, and it was lost when a re-make failed; it needs his take (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be proven; patch: no lively stretch: play |
+| Bubble Bobble (1987)(Firebird Software)[48-128K] | Enhanced | Enhanced | yes | no | no | 105 KB | yes | played by the owner |
 | Bubbler (1987)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 106 KB | yes | played by the owner |
 | Cabal (1988)(Ocean)[128K] | Enhanced | Enhanced | yes | yes | no | 242 KB | yes | drift, published patch |
 | Castle Master (1990)(Incentive) | our build | our build | yes | no | no | 62 KB | yes | played by the owner; opens on its title picture (the patch has no loading picture) |
@@ -179,7 +179,7 @@ recording in step with the original, and the frames of any stretch are recorded 
 | Chase H.Q. (1989)(Ocean)(128K) | our build | our build | yes | yes | yes | 171 KB | yes | drift, published patch; machine-played recording |
 | Chuckie Egg (1983)(A'n'F) | Enhanced | Enhanced | yes | no | no | 19 KB | yes | played by the owner |
 | Cisco Heat (1991)(Image Works)(128K) | our build | our build | yes | no | no | 163 KB | yes | drift, published patch |
-| Cobra (1986)(Ocean) | our build | our build | yes | no | no | 199 KB | yes | played by the owner |
+| Cobra (1986)(Ocean) | Enhanced | Enhanced | yes | no | no | 261 KB | yes | played by the owner |
 | Comando Quatro (1989)(Zigurat)(ES) | our build | our build | yes | yes | yes | 133 KB | yes | drift, published patch |
 | Comando Tracer (1989)(Dinamic Software)(es) | our build | our build | yes | no | no | 173 KB | yes | played by the owner |
 | Commando (1985)(Elite Systems) | our build | our build | yes | no | no | 82 KB | yes | played by the owner |
@@ -298,7 +298,7 @@ recording in step with the original, and the frames of any stretch are recorded 
 | Tranz Am (1983)(Ultimate Play The Game)[16K] | Enhanced | Enhanced | yes | yes | no | 32 KB | yes | snapshot |
 | Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K] | Enhanced | Enhanced | yes | no | no | 96 KB | yes | played by the owner |
 | Underwurlde (1984)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 122 KB | yes | drift, published patch |
-| Uridium (1985)(Hewson Consultants) | our build | none | no | no | no |  |  | EXCEPTION: no video yet: published on 2026-12-01 (Uridium 1.0), its clip to come from the owner's take (not captured yet) |
+| Uridium (1985)(Hewson Consultants) | our build | our build | yes | no | no | 80 KB | yes | played by the owner |
 | Wanted! Monty Mole (1984)(Gremlin Graphics Software) | our build | our build | yes | yes | no | 55 KB | yes | snapshot |
 | Winter Sports (1985)(Electric Dreams Software) | Enhanced | Enhanced | yes | no | no | 44 KB | yes | played by the owner |
 | Yie Ar Kung-Fu (1985)(Imagine Software) | Enhanced | Enhanced | yes | no | no | 37 KB | yes | played by the owner |
