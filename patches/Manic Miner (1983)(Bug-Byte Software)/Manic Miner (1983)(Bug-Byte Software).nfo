@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Manic Miner
   Publisher   Bug-Byte, 1983
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -22,6 +22,8 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: the game's loading picture now shows while the Next patches
 
   Note        Keys: O and P left and right, SPACE jumps, ENTER starts from the
               title. Willy, the guardians, Eugene, the Skylabs, Kong, the
