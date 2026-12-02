@@ -26,6 +26,10 @@
 
   Colours     Default (the game's own) plus: Painted, chosen on the menu, off
               by default.
+  Enhanced    Every moving figure from the owner's approved painting: RoboCop,
+              every enemy, the hostages and their captors, the lifts and
+              grilles and everyone's shots. With it off, the original game. A
+              painted set, colourist not named.
 
   Pace        original (+1.48% measured in JNext headless, the patched build
               against the original from the same state, from the title and at
