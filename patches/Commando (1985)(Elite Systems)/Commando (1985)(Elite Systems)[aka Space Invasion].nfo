@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Commando
   Publisher   Elite Systems
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -19,15 +19,15 @@
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
+  Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
+              a 2MB Next, and is not offered on a smaller one.
+
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Pace        original (+0.01% measured in JNext 1.1.104 headless on the
-              NextZXOS v2.09 card, against the plain build of the same start
-              state; probe the player's plot 39120 at IX 23313; keys replayed
-              into the game's key variable at each update; R fixed in both
-              arms; 74 state addresses equal at every update)
+  Colours     Default (the game's own) plus: Enhanced (needs a 2MB Next),
+              chosen on the menu, off by default.
 
   Changes     1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand
               back the CPU speed the game was running at
@@ -38,19 +38,13 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.3: the loading picture shows while the patch applies
+              1.4: Retire stale soldier sprite slots at the end of each game
+              update. Enhanced: eight painted playfields, live gates, clipped
+              actors and vehicles. Optional Atari ST music and effects mixed
+              on one YM, with a brighter rifle attack.
 
-  Note        Works on NextZXOS v2.10 from 1.1. Known issues: pace against the
-              original in JNext, with the player really moving, 6 runs of 714
-              to 800 game updates with the same input and the same enemy
-              choices: overall within 0.01%, quiet scenes +0.06 to +0.22%,
-              busy scenes -0.15 to 0.00%, slowest stretch of 20 updates +1.0%,
-              fastest -1.0% (1.1 on the same runs: overall +0.72 to +3.07%,
-              slowest stretch +35.7%; its earlier figure of +0.4% came from
-              keys the game does not read); only area 1 was measured. The rock
-              snipers are left as the game draws them, not as sprites (Dean's
-              design), so their colour clash is not removed. Missing: no
-              Enhanced colour set; the value-asking cheats (lives, grenades)
-              are not on the menu.
+  Note        Local playtest revision 3. Enhanced colours requires a 2 MB
+              Next. Issue 38 awaits a full Area 1 KS3 playtest.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -130,8 +124,8 @@
               (touch only comes once the player survives): enemy touch set the
               hit flag 199 and 150 times without it, never with it
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    1.3 only: ZX Spectrum Next (Kickstarter 3), System/Next 26.11a:
+              played by the owner, good. 1.4 awaits hardware testing.
 
   Nothing here claims a result on real hardware unless the line above says so.
 
