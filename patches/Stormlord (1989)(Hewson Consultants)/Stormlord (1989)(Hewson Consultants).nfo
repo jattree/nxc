@@ -25,6 +25,10 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
+  Enhanced    Every figure from the owner's approved painting: Stormlord, each
+              level's creatures, the fairies, the fire balls, bees, drops and
+              hearts, the things carried and the shots. No figure carries a
+              black box. A painted set, colourist not named.
 
   Changes     1.1: no black box round any figure; figures stay in step with
               the scenery while it scrolls (no flicker); Enhanced colours, off
@@ -80,8 +84,8 @@
               seeds, both looks: -0.84% to +1.20%. Run from its menu in
               OverSpec: the loading picture while patching, the title, play on
               all four levels with Enhanced colours. Played by the owner in
-              OverSpec, 2026-12-01, both looks: good. Not yet played on a
-              Next.
+              OverSpec, 2026-12-01, both looks: good. Played by the owner on a
+              ZX Spectrum Next (KS3), 2026-12-01: 1.1 good.
 
   Replay      stormlord.rzx (61,906 frames, all four levels) and
               stormlord_gameover.rzx (9,660 frames, tape start to GAME OVER),
@@ -96,7 +100,8 @@
               and GAME OVER, the return to the title; the options at the title
               by hand; both looks
 
-  Hardware    Not yet run on a Spectrum Next; checked by the owner in OverSpec
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, 1.1 good
 
   Nothing here claims a result on real hardware unless the line above says so.
 
