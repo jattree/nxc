@@ -638,9 +638,22 @@ def loading_frames(scr):
     return out
 
 
+def no_opening(g, a):
+    """Whether the owner wants this game's video to start straight on play, with no picture in front
+    (staging/no-opening.json: {"no_opening": [batch name or patch folder]})."""
+    path = os.path.join(staging_dir(a), 'no-opening.json')
+    if not os.path.isfile(path):
+        return False
+    with open(path) as f:
+        names = json.load(f).get('no_opening', [])
+    return g['name'] in names or g['folder'] in names
+
+
 def blank(screen):
-    """A screen with next to nothing drawn on it: under 3% of its bitmap bytes set, or one attribute everywhere."""
-    return sum(1 for b in screen[:6144] if b) < 0.03 * 6144 or len(set(screen[6144:6912])) < 2
+    """A screen with next to nothing drawn on it: under 3% of its bitmap bytes set and one attribute everywhere. Either
+    alone is no sign: Quazatron's briefing is a text page in one attribute, Manic Miner's MANIC is drawn in paper
+    colours over an empty bitmap."""
+    return sum(1 for b in screen[:6144] if b) < 0.03 * 6144 and len(set(screen[6144:6912])) < 2
 
 
 def loading_screen(g, st, a):
@@ -747,8 +760,11 @@ def make_mp4(g, st, a):
     d = np.load(os.path.join(work, 'capture.npz'))
     play = d['nexclash']
     lut = np.array([S.rgb_of(i) for i in range(256)], dtype=np.uint8)
-    screen = loading_screen(g, st, a)
-    if screen:                                  # every video opens on the game's loading screen
+    screen = None if no_opening(g, a) else loading_screen(g, st, a)
+    if no_opening(g, a):                        # the owner's word: straight on play (staging/no-opening.json)
+        frames = []
+        st['opens_with'] = 'nothing'
+    elif screen:                                # every video opens on the game's loading screen
         frames = loading_frames(screen)
         st['opens_with'] = 'loading screen'
     else:                                       # or, for a patch with none, the game's own title picture

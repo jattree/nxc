@@ -69,6 +69,15 @@ def pictures(replay):
     return pics, (np.concatenate(sound) if sound else np.zeros(0, dtype='<i2'))
 
 
+def still_tail(pics, least=0.01):
+    """Where his play ends before a still stretch at the end of the take (a pause before he closed): the first of the
+    frames, counted from the end, that each change less than 1% of the picture from the one before."""
+    end = len(pics)
+    while end > TAIL + GAP + 1 and (pics[end - 1] != pics[end - 2]).any(axis=-1).mean() < least:
+        end -= 1
+    return end
+
+
 def cut(a, g, st_queue):
     """One game's reel, video and staging entry from its latest replay. -> a line for the log."""
     replay = st_queue['replay']
@@ -77,7 +86,7 @@ def cut(a, g, st_queue):
         raise RuntimeError('only %d pictures' % len(pics))
     # The last five seconds before he stopped; if they hold still or go black (a pause, a death, a docking),
     # the latest five seconds of his play that do show play, a second at a time, never into the first third.
-    end, first_why = len(pics) - GAP, None
+    end, first_why = still_tail(pics) - GAP, None
     while True:
         stretch = pics[end - TAIL:end]
         spec = [C.to_index(p[24:216, 32:288]) for p in stretch]   # the Spectrum's 256x192, the launcher's indices
