@@ -28,7 +28,7 @@ Game Over (1987)(Imagine)(128K)[re-release]/Game Over (1987)(Imagine)(128K)[re-r
 Game Over 2 (1988)(Dinamic)(ES)(en)[re-release]/Game Over 2 (1988)(Dinamic)(ES)(en)(Part 1 of 2)[aka Phantis][re-release].nxc	Game Over 2 (aka Phantis), part 1	Game Over 2 (1988)(Dinamic)(ES)(en)(Part 1 of 2)[aka Phantis][re-release].z80	9136b1d7529d8b898b030d4db7f284d1
 Game Over 2 (1988)(Dinamic)(ES)(en)[re-release]/Game Over 2 (1988)(Dinamic)(ES)(en)(Part 2 of 2)[aka Phantis][re-release].nxc	Game Over 2 (aka Phantis), part 2	Game Over 2 (1988)(Dinamic)(ES)(en)(Part 2 of 2)[aka Phantis][re-release].z80	ebba548d19776c0117649b1a7aafa099
 Ghosts 'n Goblins (1986)(Elite Systems)/Ghosts 'n Goblins (1986)(Elite Systems)[aka Ghost 'n Goblins].nxc	Ghosts 'n Goblins	Ghosts 'n Goblins (1986)(Elite Systems)[aka Ghost 'n Goblins].z80	ac9f4d74efebda3b9a856d2da62e4ca0
-Green Beret (1986)(Imagine)/Green Beret (1986)(Imagine)[a2][a2].nxc	Green Beret	Green Beret (1986)(Imagine)[a2][a2].z80	cb37b9c091de89c543fbc8991d54a3f1
+Green Beret (1986)(Imagine)/Green Beret (1986)(Imagine)[a2][a2].nxc	Green Beret	Green Beret (1986)(Imagine)[a2][a2].z80	90fca635ba827e573a33d23187651b30
 Gryzor (1987)(Ocean)(48K-128K)/Gryzor (1987)(Ocean)(48K-128K).nxc	Gryzor	Gryzor (1987)(Ocean)(48K-128K).z80	f5544997adac19d2bfabc349431cb379
 Gunfright (1985)(Ultimate Play The Game)/Gunfright (1985)(Ultimate Play The Game).nxc	Gunfright	Gunfright (1985)(Ultimate Play The Game).z80	36b1bb59099f5d0067bc941766756afc
 Gunrunner (1987)(Hewson Consultants)/Gunrunner (1987)(Hewson Consultants).nxc	Gunrunner	Gunrunner (1987)(Hewson Consultants).z80	51c93e8aacb55e1bdadf4240b040e0d0
@@ -105,7 +105,7 @@ Auf Wiedersehen Monty (1987)(Gremlin Graphics Software)/Auf Wiedersehen Monty (1
 Monty is Innocent (1985)(Gremlin Graphics Software)/Monty is Innocent (1985)(Gremlin Graphics Software).nxc	Monty is Innocent	Monty is Innocent (1985)(Gremlin Graphics Software).z80	4498b73454e7a0ed56635a7ea20d88ed
 Hard Drivin' (1989)(Domark)(128K)/Hard Drivin' (1989)(Domark)(128K).nxc	Hard Drivin'	hd.tap | hd.tzx	efe2a1b371c5798f256bba542fb75a24
 Inferno (1993)(Proxima Software)/Inferno (1993)(Proxima Software).nxc	Inferno	Inferno.tzx	ca815ae967a3fb1523ced1a2d730a82b
-R-Type (1988)(Electric Dreams Software)/R-Type (1988)(Electric Dreams Software).nxc	R-Type	R-Type (1988)(Electric Dreams)[a2].tap	8608391c6688560cd0526554c74a0907
+R-Type (1988)(Electric Dreams Software)/R-Type (1988)(Electric Dreams Software).nxc	R-Type	R-Type (1988)(Electric Dreams)[a2].tap	eba9bf3fe67322ba835471cb841efca0
 R-Type (1988)(Electric Dreams Software)/R-Type (1988)(Electric Dreams Software)[RZX snapshot].nxc	R-Type	r_type.z80	16cc54cc62f1cf3f273f603c59bcc43d
 Castle Master (1990)(Incentive)/Castle Master (1990)(Incentive).nxc	Castle Master	Castle Master (1990)(Incentive).tap	32533e5068af3575227f6933581c33ab
 Winter Sports (1985)(Electric Dreams Software)/Winter Sports (1985)(Electric Dreams Software).nxc	Winter Sports	Winter Sports (1985)(Electric Dreams Software).tap	656bf9175087199e3465b9fd13fb4410
@@ -133,15 +133,17 @@ Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K]/Simpsons - Bart vs the 
 Batman (1986)(Ocean)[48-128K]/Batman (1986)(Ocean)[48-128K].nxc	Batman	Batman (1986)(Ocean)[48-128K].tap	87ead8b62a11fbe90e0e0507155abd63
 Kosmos (1989)(Atlantis Software)/Kosmos (1989)(Atlantis Software).nxc	Kosmos	Kosmos (1989)(Atlantis).z80	b8b558201253934e154c71b934681209
 Seymour at the Movies (1991)(Codemasters)[128K]/Seymour at the Movies (1991)(Codemasters)[128K].nxc	Seymour Goes to Hollywood	Seymour at the Movies (1991)(Codemasters)[128K].tzx	00444407d1e3dfb0e3241fed527c78b4
-Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K]/Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K].nxc	Turrican II: The Final Fight	Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K].tzx	1c5909d3f90f33fdb3063e6f234a96d2
+Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K]/Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K].nxc	Turrican II: The Final Fight	Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K].tzx	2bcfd1e41758806ccda876a6b3a87bab
 Hysteria (1987)(Software Projects)/Hysteria (1987)(Software Projects).nxc	Hysteria	Hysteria (1987)(Software Projects).z80	c1cd14e1fea68bf2ea0c0b4ba7d0febb
 Platoon (1988)(Ocean)[128K]/Platoon (1988)(Ocean)[128K].nxc	Platoon	Platoon (1988)(Ocean)[128K].z80	c6881bd65fe6ae8757eb601504645bb5
 Super Tank Simulator (1989)(Codemasters)/Super Tank Simulator (1989)(Codemasters).nxc	Super Tank Simulator	Super Tank Simulator (1989)(Codemasters).tap	d9aa3c6151a5b12ac042758d60b18785
 Cabal (1988)(Ocean)[128K]/Cabal (1988)(Ocean)[128K].nxc	Cabal	Cabal (1988)(Ocean)[128K].z80	f41b51755e9cd489ded85b37f04c5718
 Impossamole (1990)(Gremlin Graphics Software)/Impossamole (1990)(Gremlin Graphics Software).nxc	Impossamole	Impossamole (1990)(Gremlin Graphics Software).tzx	ef2f3fe0d4ca31e585c46dadf0f150f9
-Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft)/Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft).nxc	Dynamite Dan II	Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft).tzx	981c171d1682d74a57fc8fc3527a3429
+Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft)/Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft).nxc	Dynamite Dan II	Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft).tzx	90b0b7ae847b3aa9622fde00a3c58065
 Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software)/Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software).nxc	Cauldron II	Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software).tap	01059b8f9c9dde12cb12bf02689b33f5
 Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K]/Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K].nxc	Renegade III	Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K].tap	a315f586931a80c506ea6486ce854b47
 Match Day II (1987)(Ocean)/Match Day II (1987)(Ocean).nxc	Match Day II	Match Day II (1987)(Ocean).tap	db3b9833e90493d7381f9fedaf2f3eeb
 Rick Dangerous 2 (1990)(Micro Style)(48K-128K)/Rick Dangerous 2 (1990)(Micro Style)(48K-128K).nxc	Rick Dangerous 2	Rick Dangerous 2 (1990)(Micro Style)(48K-128K).tap	3dd972ec733d734ce08229c78fe43d21
 Bubble Bobble (1987)(Firebird Software)[48-128K]/Bubble Bobble (1987)(Firebird Software)[48-128K].nxc	Bubble Bobble	Bubble Bobble (1987)(Firebird Software)[48-128K].tzx	2f9c8d46b919a2b15dea6d9075964161
+Stormlord (1989)(Hewson Consultants)/Stormlord (1989)(Hewson Consultants).nxc	Stormlord	Stormlord (1989)(Hewson Consultants).tap	3438dc5829b87e3fef704eab94cfd756
+Robocop (1988)(Ocean)[128K]/Robocop (1988)(Ocean)[128K].nxc	RoboCop	Robocop (1988)(Ocean)[128K].z80	d8962f998d31783996731edcda233123

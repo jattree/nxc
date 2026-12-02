@@ -129,7 +129,8 @@
               Spectrum Next (KS3), 2026-12-01: the music fine, first start
               40.2 s; 1.1 and 1.2's other options in emulators and on the
               loader's Z80 harness only; not played through every level by
-              hand
+              hand. Played by the owner on a ZX Spectrum Next (KS3),
+              2026-12-01: 1.2 good.
 
   Replay      Verify : none: not verified (emulator evidence only;
               games/r_type.md "Evidence"); Result : BUILT, NOT VERIFIED;
@@ -152,11 +153,12 @@
               Kempston mouse on a real PS/2 mouse; AY effects, no music and
               Kempston mouse on hardware
 
-  Hardware    Spectrum Next: the owner ran 1.0 (the snapshot patch, same game
-              build) through the NXC loader, 2026-11-22: works. The owner
-              played 1.2 with Music on a Spectrum Next (KS3), 2026-12-01: the
-              music fine, first start 40.2 s. 1.2's other options not yet run
-              on hardware
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, 1.2 good (earlier: Spectrum Next: the owner ran 1.0
+              (the snapshot patch, same game build) through the NXC loader,
+              2026-11-22: works. The owner played 1.2 with Music on a Spectrum
+              Next (KS3), 2026-12-01: the music fine, first start 40.2 s.
+              1.2's other options not yet run on hardware)
 
   Nothing here claims a result on real hardware unless the line above says so.
 
