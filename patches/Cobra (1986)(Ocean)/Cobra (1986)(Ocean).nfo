@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cobra
   Publisher   Ocean, 1986
-  Version     1.2
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -19,15 +19,28 @@
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
+  Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
+              a 1MB Next, and is not offered on a smaller one.
+
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Pace        original (-0.00% measured in JNext 1.1.104 headless on the
-              NextZXOS v2.09 card, against the plain build of the same file;
-              probe 0xA5CD (player input, once per game update), input keyed
-              to updates, game state checked at every update; beeper writes
-              435 and 499 a second against the original's 437 and 500)
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+  Enhanced    Painted City, Country and Factory scenery with independently
+              scrolling ground, and coloured hardware sprites for Cobretti,
+              the enemies, Ingrid, burgers, weapons and effects. The
+              instrument panel has a jade cobra, boxing gloves, live SKORE,
+              weapon cards and the dissolving duck meter. A painted set,
+              colourist not named.
+
+  Pace        original (-0.00% measured in Default build only, JNext 1.1.104
+              headless on the NextZXOS v2.09 card, against the plain build of
+              the same file; probe 0xA5CD (player input, once per game
+              update), input keyed to updates, game state checked at every
+              update; beeper writes 435 and 499 a second against the
+              original's 437 and 500)
 
   Changes     1.0: figures and bullets as Next sprites; Sinclair's 48K ROM as
               the whole alt ROM, so the game starts from its own BASIC; the
@@ -39,22 +52,23 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.2: the loading picture shows while the patch applies
+              1.3: optional Enhanced colours for all three stages and the
+              sprite cast.
+              1.4: painted HUD and faster drawing for partially visible
+              figures in busy encounters.
 
   Note        Keys: any key on the loading screen and the credits, then 1 on
               the menu (5 first swaps COLOUR and MONO; COLOUR is the default).
-              In play P right, O left, Q jump, A duck, M fire, N pause.
-              Cobretti, the enemies, pickups, explosion pieces and bullets are
-              Next sprites: white bodies, black detail, no outline, the look
-              the owner approved; scenery, stars and panel keep the original's
-              colours. The game plays at the original's pace, slowdowns and
-              beeper timing included. It starts from the tape's own BASIC, as
-              on a 48K. The archive's Infinite Lives also pokes a graphics
-              pointer (34925); its one-poke version is used. Known issues: if
-              Enter from the Browser is still held, the loading screen may go
-              straight to the credits. Missing: no Enhanced colour set (rated
-              hard: no Spec256 file, silhouette figures, scenery drawn by
-              code); not yet checked: define keys, the joystick options and
-              the boss of level type 2.
+              In play P right, O left, Q jump, A duck, M fire, N pause. With
+              Enhanced colours off, Cobretti, the enemies, pickups, explosion
+              pieces and bullets are Next sprites: white bodies, black detail,
+              no outline, the look the owner approved; scenery, stars and
+              panel keep the original's colours. The default build plays at
+              the original's pace, slowdowns and beeper timing included. It
+              starts from the tape's own BASIC, as on a 48K. The archive's
+              Infinite Lives also pokes a graphics pointer (34925); its one-
+              poke version is used. Known issues: if Enter from the Browser is
+              still held, the loading screen may go straight to the credits.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -73,7 +87,11 @@
 -- TESTING -------------------------------------------------------------------
   Tested      Played by the owner in JNext 2026-11-05: approved; 1.1 approved
               by the owner in JNext, 2026-11-07. Played by the owner on a ZX
-              Spectrum Next (KS3), 2026-11-26: good.
+              Spectrum Next (KS3), 2026-11-26: good. 1.3 tested in OverSpec on
+              2026-12-02 with Enhanced colours off and on. All three stage
+              types were exercised, with a test-only stage select for Country
+              and Factory. 1.4: the HUD, all four weapon cards, life counts,
+              score and duck timer checked in OverSpec.
 
   Replay      1.1 (NexClash main 102091f, selftest --game cobra --verify): 4
               recordings IDENTICAL (37,054 frames, 42,192 plots), clock matrix
@@ -89,7 +107,13 @@
               1.1.104 headless: loading screen, credits, menu and play reached
               from the build's own start, frames inspected; flicker check
               clean in 3 windows of 220 frames; 15-minute soak: no freeze,
-              loop or crash
+              loop or crash. 1.3: OverSpec ran both menu choices. Enhanced
+              City, Country and Factory were checked in motion. The default
+              build matches 1.2 byte for byte. 1.4: in a Factory stress test
+              with seven top-clipped figures changing horizontal phase, the
+              same game-update window took 362 video frames, versus 543 in 1.3
+              and 362 in the default build. All 1022 clipped-frame cases
+              matched the source sprite pixels.
 
   Coverage    Random-key recordings only: COLOUR and MONO, rounds 1-7, all 3
               level types, weapons 1-3, bullets, deaths, game over, high
@@ -97,8 +121,9 @@
               type 2, a real round-end bonus, define keys and the joystick
               options
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    Earlier Cobra build: ZX Spectrum Next (Kickstarter 3),
+              System/Next 26.11a: played by the owner, good. Enhanced 1.4
+              awaits physical hardware testing.
 
   Nothing here claims a result on real hardware unless the line above says so.
 
