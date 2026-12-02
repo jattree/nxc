@@ -128,6 +128,7 @@ t_putting:      db      "Putting it in place...", 0
 t_fetched:      db      "Fetched ", 0
 t_k_of:         db      " K of ", 0
 t_k_about:      db      " K, about ", 0
+t_k:            db      " K", 0
 t_min:          db      " min", 0
 t_updated_to:   db      "Updated to ", 0
 t_upd_new:      db      " new, ", 0

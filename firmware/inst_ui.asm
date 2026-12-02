@@ -1026,12 +1026,34 @@ prog_time:
         ld      c,C_LIME
         jp      draw_text_at
 
-; HL: done, DE: total (scaled). HL: what to say of the time left.
+; HL: done, DE: total (scaled). HL: what to say of the time left: "working out the time left" until a
+; thirty-second of the work is done and a second has gone (too little to go on before: a step's first files or folders
+; are not like the rest), then elapsed x (total - done) / done.
 time_left:
         ld      a,h
         or      l
         ld      bc,t_estimating
         jp      z,.said
+        push    hl
+        push    de
+        ex      de,hl                       ; HL: the total, DE: done
+        srl     h                           ; a thirty-second of the total
+        rr      l
+        srl     h
+        rr      l
+        srl     h
+        rr      l
+        srl     h
+        rr      l
+        srl     h
+        rr      l
+        ex      de,hl
+        or      a
+        sbc     hl,de                       ; carry: less than that done
+        pop     de
+        pop     hl
+        ld      bc,t_estimating
+        jp      c,.said
         push    hl
         push    de
         call    clock_now                   ; the time since the start, in the clock's 0.6 s

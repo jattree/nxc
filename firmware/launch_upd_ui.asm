@@ -515,7 +515,13 @@ upd_progress:
         call    k_of_sum
         ld      (up_m),hl
         call    dec_text
-        ld      hl,t_k_about                ; " K, about T min": what is left at 10K a second, 600K a minute (the
+        ld      a,(upd_phase)               ; putting it in place: all fetched, and the minutes were the fetching's
+        cp      UP_APPLY
+        jr      nz,.about
+        ld      hl,t_k
+        call    copy_text
+        jr      .draw
+.about: ld      hl,t_k_about                ; " K, about T min": what is left at 10K a second, 600K a minute (the
                                             ; owner's KS3 fetched 1.1 MB at 11.5K a second, every GET a little more)
         call    copy_text
         push    de
@@ -532,7 +538,7 @@ upd_progress:
         call    dec_text
         ld      hl,t_min
         call    copy_text
-        ld      hl,0
+.draw:  ld      hl,0
         ld      a,CHECK_Y + 12
         ld      bc,320
         push    de

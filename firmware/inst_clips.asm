@@ -52,8 +52,12 @@ clip_paths:
         jr      is_clip
 
 ; "Clips": the release's clip files, each copied unless the card's is already the same, whoever put it there (one the
-; record lists as the release has it, at the card's size, is not read); the bar a file at a time;
-; its folders made if they are not there. clips_copied: how many were written. Nothing if the release has none.
+; record lists as the release has it, at the card's size, is not read); its folders made if they are not there.
+; clips_copied: how many were written. Nothing if the release has none. The bar and the time left measure the work
+; there is to do, in bytes' worth (clip_cost): a file the record lists as the release has it is only looked at
+; (CLIP_CHECK), any other is written, its bytes as copy_data writes them and CLIP_FILE for its folders, opening and
+; closing. Counting files instead made the many that are only looked at, at no cost, read as the writing being far
+; quicker than it is: "a few seconds left" through the files still to write.
 copy_clips:
         ld      hl,0
         ld      (clips_copied),hl
@@ -62,13 +66,8 @@ copy_clips:
         ret     z
         ld      hl,l_clips
         call    step
-        ld      a,(r_clips)                 ; the bar: a clip file at a time
-        ld      l,a
-        ld      h,0
-        ld      (prog_total),hl
-        ld      l,h
-        ld      (prog_total+2),hl
-        ld      (clip_i),hl
+        call    clip_plan                   ; prog_total: the work, in bytes' worth
+        jp      c,failed
         ld      hl,l_clips
         call    progress_start
         ld      de,0
@@ -86,12 +85,12 @@ copy_clips:
         jr      z,.next
         call    clip_paths
         jr      nz,.next
-        ld      hl,(clip_i)
-        inc     hl
-        ld      (clip_i),hl
-        call    progress_count
+        call    clip_cost                   ; where the bar is to be when this file is done
+        call    clip_mark_set
         call    clip_recorded               ; the record's, as the release has it, at the card's size: not read
-        jr      z,.next
+        jr      z,.done
+        call    clip_listed                 ; to be looked at only, as planned, but it has to be written: its bytes
+        call    z,clip_more                 ; too, in the total and in this file's share
         ld      hl,PA                       ; PB: the card's; PA: the release folder's
         ld      de,PB
         call    copy_text
@@ -99,12 +98,14 @@ copy_clips:
         call    src_pa
         call    clip_folders
         jr      c,.fail
-        call    install_file
+        call    install_file                ; (copy_data moves the bar as it writes)
         jr      c,.fail
         or      a
-        jr      z,.next
+        jr      z,.done
         ld      hl,clips_copied
         call    inc16
+.done:
+        call    clip_reach
 .next:
         pop     de
         inc     de
@@ -122,9 +123,113 @@ copy_clips:
         ld      hl,r_copied
         jp      good
 
-; Z if the record has EB's clip file at the CRC and size the release gives, and the card's file (PA) has that size:
-; it is taken to be the same unread, as a patch file is, so that UPDATE does not read the clips each time.
-clip_recorded:
+; prog_total: the clip files' work in bytes' worth, each file's clip_cost. Carry and A if an entry cannot be had.
+clip_plan:
+        ld      hl,0
+        ld      (sum32),hl
+        ld      (sum32+2),hl
+        ld      de,0
+.entry:
+        ld      hl,(r_count)
+        or      a
+        sbc     hl,de
+        jp      z,progress_bytes_total
+        push    de
+        ld      hl,rtab
+        call    ent_load
+        jr      c,.fail
+        ld      a,(EB+E_FLAGS)
+        and     RF_LOADER
+        jr      z,.next
+        call    clip_paths
+        jr      nz,.next
+        call    clip_cost
+        ld      hl,(sum32)
+        ld      de,(clip_c)
+        add     hl,de
+        ld      (sum32),hl
+        ld      hl,(sum32+2)
+        ld      de,(clip_c+2)
+        adc     hl,de
+        ld      (sum32+2),hl
+.next:
+        pop     de
+        inc     de
+        jr      .entry
+.fail:
+        pop     de
+        ret
+
+; clip_c: EB's clip file's work in bytes' worth: CLIP_CHECK if the record lists it as the release has it, or else its
+; size and CLIP_FILE.
+clip_cost:
+        call    clip_listed
+        ld      hl,CLIP_CHECK
+        ld      de,0
+        jr      z,.set
+        ld      hl,(EB+E_SIZE)
+        ld      bc,CLIP_FILE & $ffff
+        add     hl,bc
+        ex      de,hl
+        ld      hl,(EB+E_SIZE+2)
+        ld      bc,CLIP_FILE >> 16
+        adc     hl,bc
+        ex      de,hl
+.set:   ld      (clip_c),hl
+        ld      (clip_c+2),de
+        ret
+
+; clip_mark: prog_done and clip_c, where the bar is to be once this file is done.
+clip_mark_set:
+        ld      hl,(prog_done)
+        ld      de,(clip_c)
+        add     hl,de
+        ld      (clip_mark),hl
+        ld      hl,(prog_done+2)
+        ld      de,(clip_c+2)
+        adc     hl,de
+        ld      (clip_mark+2),hl
+        ret
+
+; This file done: prog_done at clip_mark (what copy_data counted of it, and the rest of its share), the bar drawn.
+clip_reach:
+        ld      hl,(clip_mark)
+        ld      (prog_done),hl
+        ld      hl,(clip_mark+2)
+        ld      (prog_done+2),hl
+        jp      prog_draw
+
+; A file planned as only looked at that has to be written after all (the card's is not at the record's size): its
+; size and CLIP_FILE, less CLIP_CHECK, added to prog_total and to clip_mark.
+clip_more:
+        ld      hl,(EB+E_SIZE)
+        ld      bc,(CLIP_FILE - CLIP_CHECK) & $ffff
+        add     hl,bc
+        ex      de,hl
+        ld      hl,(EB+E_SIZE+2)
+        ld      bc,(CLIP_FILE - CLIP_CHECK) >> 16
+        adc     hl,bc
+        ex      de,hl
+        push    hl
+        push    de
+        ld      bc,(prog_total)
+        add     hl,bc
+        ld      (prog_total),hl
+        ld      hl,(prog_total+2)
+        adc     hl,de
+        ld      (prog_total+2),hl
+        pop     de
+        pop     hl
+        ld      bc,(clip_mark)
+        add     hl,bc
+        ld      (clip_mark),hl
+        ld      hl,(clip_mark+2)
+        adc     hl,de
+        ld      (clip_mark+2),hl
+        ret
+
+; Z if the record lists EB's clip file at the CRC and size the release gives.
+clip_listed:
         call    find_in_record
         jr      c,.no
         ld      de,EB+E_CRC                 ; (E_CRC then E_SIZE, 8 bytes)
@@ -135,6 +240,15 @@ clip_recorded:
         inc     de
         inc     ix
         djnz    .cmp
+        ret
+.no:    or      1
+        ret
+
+; Z if the record has EB's clip file at the CRC and size the release gives, and the card's file (PA) has that size:
+; it is taken to be the same unread, as a patch file is, so that UPDATE does not read the clips each time.
+clip_recorded:
+        call    clip_listed
+        ret     nz
         call    stat_pa
         jr      c,.no
         ld      hl,STATBUF+7
