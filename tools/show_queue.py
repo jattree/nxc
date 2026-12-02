@@ -69,7 +69,10 @@ def option_names(g):
     try:                                            # a look line the patch's menu has but no named colour set
         with open(B.patch_file(g), 'rb') as f:      # (Chase H.Q., Dynamite Dan II): found by its name
             lines = nxc.menu_lines(f.read())
-        names += [l[1] for l in lines if l[0] != 1 and l[1] in LOOK_LINES and l[1] not in names]
+        look = [l[1] for l in lines if l[0] != 1 and l[1] in LOOK_LINES]
+        if 'Enhanced colours' in look and len(names) == 1 and names[0] not in LOOK_LINES:
+            names = []                              # one colour set under the Enhanced colours line: say the line
+        names += [n for n in look if n not in names]
     except Exception:                               # a patch the tools cannot read: the menu is shown anyway
         pass
     return names
