@@ -255,7 +255,8 @@ def main(argv=None):
     todo = [g for g in queue_of(a, games) if g['name'] not in st['played'] and g['game'] and
             (not a.only or g['name'] in a.only or g['folder'] in a.only)]
     here = {g['name'] for g in todo}                # a take he wants again is offered whatever its video's state
-    todo = [g for g in games if g['name'] in again and g['name'] not in here and g['game']] + todo
+    todo = [g for g in games if g['name'] in again and g['name'] not in here and g['game'] and
+            (not a.only or g['name'] in a.only or g['folder'] in a.only)] + todo
     if a.list:
         for i, g in enumerate(todo):
             say('%3d. %s | switch on: %s' % (i + 1, g['title'], options_line(g)))
