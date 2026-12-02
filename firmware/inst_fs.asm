@@ -618,7 +618,10 @@ open_source:
         ld      (src_own),a
         call    own_find
         jp      nc,open_own
-        call    pa_at
+        ld      ix,PA                       ; src_whole: by its whole name, the current folder left as it is
+        ld      a,(src_whole)               ; (the clips: their folder on the card stays current, and only
+        or      a                           ; the source's name is looked for, once)
+        call    z,pa_at
         ld      b,MODE_READ
         call    fopen
         ret     c

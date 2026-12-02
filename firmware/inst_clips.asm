@@ -70,6 +70,10 @@ copy_clips:
         jp      c,failed
         ld      hl,l_clips
         call    progress_start
+        xor     a
+        ld      (clip_dir),a                ; no folder known to be there yet
+        inc     a
+        ld      (src_whole),a               ; the sources by their whole names (open_source)
         ld      de,0
 .entry:
         ld      hl,(r_count)
@@ -96,7 +100,7 @@ copy_clips:
         call    copy_text
         ld      hl,PC
         call    src_pa
-        call    clip_folders
+        call    clip_folders_once
         jr      c,.fail
         call    install_file                ; (copy_data moves the bar as it writes)
         jr      c,.fail
@@ -112,8 +116,12 @@ copy_clips:
         jr      .entry
 .fail:
         pop     de
+        xor     a
+        ld      (src_whole),a
         jp      failed
 .said:
+        xor     a
+        ld      (src_whole),a
         call    progress_end
         ld      hl,(clips_copied)
         ld      a,h
@@ -385,6 +393,54 @@ pb_rmdir:                                   ; the folder named at PB deleted if 
         db      F_RMDIR
         call    cwd_forget
         or      a
+        ret
+
+; clip_folders for PB, unless the folder before its name is the one the last file was in (clip_dir), which is there
+; then: the clips come folder by folder, and looking at each of a file's four folders again cost NextZXOS a search of
+; c:/nxc's long names for each. Carry and A if one cannot be made.
+clip_folders_once:
+        ld      hl,PB                       ; cf_at: PB's last '/'
+        ld      d,h
+        ld      e,l
+.last:  ld      a,(hl)
+        or      a
+        jr      z,.cut
+        cp      '/'
+        jr      nz,.next
+        ld      d,h
+        ld      e,l
+.next:  inc     hl
+        jr      .last
+.cut:   ld      (cf_at),de
+        ld      hl,PB + 23                  ; a folder too long for clip_dir: looked at each time
+        or      a
+        sbc     hl,de
+        jp      c,clip_folders
+        call    .alone                      ; PB's folder alone: the one before?
+        ld      hl,clip_dir
+        ld      ix,PB
+        call    same_text
+        push    af
+        call    .whole
+        pop     af
+        ret     z
+        call    clip_folders
+        ret     c
+        call    .alone                      ; there now: remembered
+        ld      hl,PB
+        ld      de,clip_dir
+        call    copy_text
+        call    .whole
+        or      a
+        ret
+.alone: ld      hl,(cf_at)
+        ld      a,(hl)
+        ld      (cf_byte),a
+        ld      (hl),0
+        ret
+.whole: ld      hl,(cf_at)
+        ld      a,(cf_byte)
+        ld      (hl),a
         ret
 
 ; The folders of the path at PB, after its "c:/", each made if it is not there. Carry and A if one cannot be.

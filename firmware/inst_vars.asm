@@ -143,6 +143,10 @@ r_clips:        db      0                   ; the release's clip files (to 255)
 clips_copied:   dw      0
 clip_c:         dd      0
 clip_mark:      dd      0
+clip_dir:       ds      24                  ; the folder of the last clip file copied, there on the card
+cf_at:          dw      0
+cf_byte:        db      0
+src_whole:      db      0                   ; open_source: the source by its whole name, no folder made current
 clips_gone:     dw      0
 upd_all:        db      0                   ; drop_update: 1 for REMOVE, every file of c:/nxcupd
 upd_said:       db      0                   ; its step said
