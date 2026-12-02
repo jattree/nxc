@@ -113,7 +113,9 @@ the row table's entry, while the entry's row is that line.
 | 40 | 4 | `sum32` of its data |
 | 44 | 4 | loop: where playback goes on after the loop record, from the data's start (frame 1's first record); 0 for none |
 
-x + W is at most 160 and y + H at most 120; the data lies inside the file; the entries of one game name the same file. A smaller picture
+x + W is at most 160 and y + H at most 120; the data lies inside the file; the entries of one game name the same file.
+A patch that is another release of a game (show/same-video.json) has entries naming that game's file, offsets and sums
+and all: it plays the same clips, and costs only its entries in SHOW.IDX. A smaller picture
 is centred by the packer; the panel round it stays as the launcher left it (black).
 
 The types:
@@ -126,7 +128,8 @@ The types:
   NexClash is left of the divider and the original right of it; then back, applying the loop record's columns (frame 0
   again) from the right. Labels go outside the picture (under it: NexClash at the left, Original at the right), never on
   it.
-- **Card**: a still picture, one key frame.
+- **Card**: a still picture, one key frame. A game whose play makes no clip (Inferno, a type-in) has its loading picture,
+  as the launcher draws it, as a card.
 - **Wipe reel**: the wipe made in advance as a reel, both builds playing in step with the divider drawn in (two ivory
   columns between black ones), played exactly as a reel. NexClash is left of the divider and the original right, as in a
   wipe pair, and the launcher labels it the same way.

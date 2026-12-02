@@ -3,6 +3,7 @@ index's bounds and checksums hold and refuse damage, the packer takes only rende
 decode to their frames."""
 from __future__ import annotations
 
+import json
 import os
 import random
 import shutil
@@ -151,6 +152,18 @@ class Index(unittest.TestCase):
         for n in self.names[1:]:
             self.assertEqual((self.tmp / "out2" / n).read_bytes(), (self.out / n).read_bytes())
         self.assertNotEqual((self.tmp / "out2" / "SHOW.IDX").read_bytes(), self.idx)
+
+    def test_another_release_plays_the_clips_of_its_game(self):
+        other = GAMES + b"Alpha\tAlpha (1984)(Nobody)\tAlpha (1984)(Nobody)[a].nxc\t\t\t\t\t0\ta*2\r\n"
+        (self.show / S.SAME).write_text(json.dumps({"same": {
+            "Alpha (1984)(Nobody)/Alpha (1984)(Nobody)[a].nxc": "Alpha (1984)(Nobody)/Alpha (1984)(Nobody).nxc"}}))
+        names = S.release_pack(other, str(self.show), str(self.tmp / "out2"), say=lambda *a: None)
+        self.assertEqual(names, self.names)                      # no file of its own: an index entry only
+        head, table, entries = S.read_index((self.tmp / "out2" / "SHOW.IDX").read_bytes(), other)
+        mine, its = S.entries_for(table, entries, 0)[0], S.entries_for(table, entries, 2)[0]
+        self.assertEqual(S.card_path(its), S.card_path(mine))
+        self.assertEqual((its["offset"], its["length"], its["sum"]), (mine["offset"], mine["length"], mine["sum"]))
+        self.assertEqual(len((self.tmp / "out2" / "SHOW.IDX").read_bytes()), len(self.idx) + 2 + S.ENTRY_SIZE)
 
     def test_a_missing_or_wrong_file_turns_off_only_its_game(self):
         alpha, beta = self.names[1:]

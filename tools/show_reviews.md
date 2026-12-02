@@ -116,3 +116,27 @@ recording in step with the original, and the frames of any stretch are recorded 
   Drivin'. Each needs its own wiring: the patched sites and the hooks' page. A game that takes random numbers from R
   needs the recording's R values too. The probe has no sound yet.
 - The driver is kept outside the repository (~/nxc-show-work/stepreplay/ah_reel.py) until this route is taken up.
+
+### The owner's own play, 2026-12-01: what the queue taught the generator
+
+- **A look option left off** (Bubbler). His first take had the Enhanced line off, so the video was not the patch's
+  look. Each game's line in the queue names the options to switch on, found by name in the patch's menu.
+- **Look lines with no named set** (Chase H.Q., Dynamite Dan II). Their Enhanced line switches a set with no name of
+  its own, or a single colour set sits under the Enhanced colours line. The queue names such a set by its line, so the
+  line to switch on is always shown.
+- **Dark and slow-drawing games fail the cheap checks** (R-Type, Jetpac, Elite). A dark screen or a game that draws
+  every few frames reads as "black" or "hardly changes". A take he played is never refused for that: the cut steps
+  back to the last five seconds that pass, else keeps his last five seconds and says so in the video's `check_note`.
+- **Tape games' loading screens.** A tape patch names its loading screen by `build_screen`, an offset in the tape file.
+  The video looks for it there too, as it does for a snapshot patch.
+- **The queue ending under its own cuts.** The queue finished while the last cuts were still running, and their
+  videos arrived after it said it was done. It now waits for every cut before it ends.
+- **Patches sharing a video.** Other releases of one game (Elite [ELITE128] and [ELITEJCV], played as Elite [a]) share
+  its video. In the pack they share its clips: show/same-video.json, and each gets index entries naming the game's
+  file. Nothing is copied: 48 bytes of SHOW.IDX for each clip.
+- **A game whose play is not the point** (Inferno, a type-in). Its clip is its loading picture as a card, at the
+  owner's word.
+- **Provenance before a release.** Every clip in the pack was checked against the video he passed: the video's play
+  frames against the capture they were made from, and the clip against that capture. One was out of step: Martianoids'
+  capture had been made again after he passed its video, and the new video was kept back while the clip was replaced.
+  Its clip is now made from the passed video itself, its frames read back from the video, 99.99% of pixels exact.
