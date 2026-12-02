@@ -1168,6 +1168,16 @@ say_done:
         ld      de,PROG_X + 60
         ld      a,PROG_Y + 10
         ld      c,C_IVORY
+        call    draw_text_at
+        ld      de,TIMEBUF                  ; and this installer's version under it, to quote with the release
+        ld      hl,t_installer_label
+        call    copy_text
+        ld      hl,t_installer
+        call    copy_text
+        ld      hl,TIMEBUF
+        ld      de,PROG_X
+        ld      a,PROG_TIME_Y
+        ld      c,C_IVORY
         jp      draw_text_at
 
 ; HL in decimal at DE, DE left on its 0.

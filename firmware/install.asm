@@ -213,6 +213,10 @@ PROG_TIME_Y     equ 219
 NAME_COLS       equ 36
 FOLDER_COST     equ 110000                  ; a folder's making, searches, opens and closes, in bytes' worth of
                                             ; time (JNext: 0.57 s a new folder of two files; 205K/s of data)
+        define  INSTALL_DATE "26.12.01"     ; INSTALL.NEX's own version, year.month.day as the loader's LOADER_DATE:
+                                            ; raise it with every change. The menu shows it under THIS FOLDER and the
+                                            ; end of each job under "Done"; tools/make_release.py reads it from here
+                                            ; for README-INSTALL.txt, and the package scripts for the zips' names
 CLIP_CHECK      equ 4000                    ; the Clips step's work in bytes' worth: a clip file only looked at
 CLIP_FILE       equ 60000                   ; and a clip file's folders, opening and closing, besides its bytes
                                             ; (OverSpec: 0.67 s a clip file and 230K/s of data, 154K; the owner's

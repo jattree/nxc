@@ -121,6 +121,14 @@ After a NextZXOS update
   Open INSTALL.NEX again: it puts the line back, as INSTALL or UPDATE.
   Running it again never changes what is already right.
 
+This INSTALL.NEX: installer {installer}
+  Its menu shows it under THIS FOLDER, and the end of each job under
+  "Done". When you report anything, quote it with the release (its id
+  is on the menu too, and in RELEASE.TXT's first line). This installer
+  counts the time left in the work still to do (it said "a few seconds
+  left" through the clips), and copies the clips with fewer searches
+  of the card's folders.
+
 Needs NextZXOS 2.09 or later. The other ways to set up a card, and
 everything else: https://github.com/jattree/nxc
 """
@@ -128,6 +136,15 @@ everything else: https://github.com/jattree/nxc
 
 class Refused(Exception):
     pass
+
+
+def installer_version(root=ROOT):
+    """INSTALL.NEX's own version, INSTALL_DATE in firmware/install.asm (year.month.day, as the loader's)."""
+    with open(os.path.join(root, 'firmware', 'install.asm'), encoding='ascii') as g:
+        m = re.search(r'^\s*define\s+INSTALL_DATE\s+"(\d\d\.\d\d\.\d\d)"', g.read(), re.M)
+    if not m:
+        raise Refused('firmware/install.asm defines no INSTALL_DATE')
+    return m.group(1)
 
 
 def md5(path):
@@ -458,7 +475,7 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
     os.makedirs(release)
     shutil.copyfile(nex, os.path.join(release, 'INSTALL.NEX'))
     with open(os.path.join(release, 'README-INSTALL.txt'), 'w', newline='\r\n', encoding='ascii') as g:
-        g.write(README.format(name=name))
+        g.write(README.format(name=name, installer=installer_version(root)))
     for folder, fname in patch_list:
         os.makedirs(os.path.join(release, 'nxc', folder), exist_ok=True)
         for ext in PATCH_TYPES:
