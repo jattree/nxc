@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Turrican II: The Final Fight
   Publisher   Rainbow Arts, 1991
-  Version     1.5
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -31,8 +31,7 @@
 
   Pace        original
 
-  Changes     1.5: the game's loading picture now shows while the Next patches
-              1.4: Atari ST music, a menu choice that starts off: the Atari ST
+  Changes     1.4: Atari ST music, a menu choice that starts off: the Atari ST
               score (music Chris Huelsbeck, ST conversion Jochen Hippel) in
               place of the 128K tune, and music in every level, which the
               Spectrum game never had: each level plays the tune the ST plays
@@ -69,15 +68,16 @@
               but every level comes from memory: no tape steps. Enhanced
               colours (off to begin with): every figure the painted sheet
               holds in its painted colours (370 pictures, 7 palette slices);
-              off, the per-cell colours. Atari ST music (off to begin with):
-              the ST score by Chris Huelsbeck, ST conversion by Jochen Hippel
-              (the SNDH archive's rip), 14 of its 29 tunes: the title plays
-              the ST's start of game tune (the ST's own title music is a
-              sampled piece, not on its sound chip), each level the tune the
-              ST plays in it, the end screen the ST's game complete fanfare;
-              the ST's boss and mid-level tunes are not used yet. The music
-              keeps the ST's 50 Hz with the Next's CTC timer, so it runs at
-              the ST's tempo whatever the game's speed.
+              off, the per-cell colours. No loading picture: the tape has
+              none. Atari ST music (off to begin with): the ST score by Chris
+              Huelsbeck, ST conversion by Jochen Hippel (the SNDH archive's
+              rip), 14 of its 29 tunes: the title plays the ST's start of game
+              tune (the ST's own title music is a sampled piece, not on its
+              sound chip), each level the tune the ST plays in it, the end
+              screen the ST's game complete fanfare; the ST's boss and mid-
+              level tunes are not used yet. The music keeps the ST's 50 Hz
+              with the Next's CTC timer, so it runs at the ST's tempo whatever
+              the game's speed.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives and time
