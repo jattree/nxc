@@ -131,6 +131,19 @@ class Small(unittest.TestCase):
                           "nxc/_games/SHOW07.PAK"])
         self.assertFalse((root / "nxc" / "_games" / "SHOW05.PAK").exists())
 
+    def test_the_launchers_lists_are_left_alone(self):
+        """The launcher's favourites and recently played (c:/nxc/_games/FAVS.TXT, RECENT.TXT and a .NEW): as UPDATE
+        leaves them, as they were."""
+        lists = {"FAVS.TXT": b"NXC favourites 1\r\n", "RECENT.TXT": b"NXC recent 1\r\nview 1\r\n", "FAVS.NEW": b"x"}
+        root = self.fresh()
+        for name, data in lists.items():
+            (root / "nxc" / "_games" / name).write_bytes(data)
+        oracle, _ = F.oracle(root, self.r1, self.tmp.path / ("oracle-lists-%d" % Small.n))
+        ref.update(ref.HostCard(str(root)), self.site(), PUB, say=F.quiet)
+        self.finished(root, oracle)
+        for name, data in lists.items():
+            self.assertEqual((root / "nxc" / "_games" / name).read_bytes(), data, name)
+
     def test_a_file_of_the_players_where_a_patch_goes_is_left_alone(self):
         root = self.fresh()
         mine = root / "nxc" / "Epsilon (1990)(F)"

@@ -12,10 +12,14 @@ RAPID           equ 25                      ; frames between two moves that make
 REPEAT_DELAY    equ 18
 REPEAT_RATE     equ 3
 SCAN_PROGRESS   equ 50                      ; frames of looking at folders before the progress is shown
+HOLD_FRAMES     equ 25                      ; FIRE held this long in the list: the actions box (0.5 s)
+HANDOFF_PAD     equ $50                     ; NextREG $7F as the launcher leaves: 'P', the pad chose the game,
+HANDOFF_KEYS    equ $4C                     ; 'L', the keyboard did (the Browser's start leaves it $FF)
 
 GF_READY        equ 1                       ; a game's flags
 GF_NEW          equ 2
 GF_UPDATED      equ 4
+GF_FAV          equ 16                      ; a favourite (launch_det.asm)
 
 ACT_DOWN        equ 1                       ; key_get's answers
 ACT_UP          equ 2
@@ -27,6 +31,9 @@ ACT_INFO        equ 7
 ACT_BACK        equ 8
 ACT_LETTER      equ 9                       ; the letter in C
 ACT_CHECK       equ 10
+ACT_FAV         equ 11                      ; F: a favourite, or not
+ACT_CREDITS     equ 12                      ; C: the credits
+ACT_MENU        equ 13                      ; the pad's START, or FIRE held: the actions box (launch_box.asm)
 
 STACK_TOP       equ $c000
 
@@ -41,6 +48,7 @@ launch_main:
         ld      a,$ff                       ; what is at 0x6000 is not known
         ld      (mmu3),a
         call    int_init
+        call    pad_mode
         call    l2_take
         ld      hl,msg_ram
         jp      c,launch_fail
@@ -57,7 +65,7 @@ launch_main:
         ld      a,(job)
         cp      JOB_INFO
         jr      nz,.check
-        call    info_page
+        call    credits_show
         jp      launch_back
 .check: cp      JOB_CHECK
         jr      nz,.update
@@ -84,14 +92,23 @@ launch_main:
         ld      hl,0
         ld      (bg_next),hl
 .shown: call    ident_wait                  ; (a cached open: the ident to its end, or a key)
-        ld      a,(opts)                    ; the counts in the panel first
-        and     OPT_INTRO
+        ld      a,(job)                     ; the counts in the panel first (not on the way back)
+        cp      JOB_BACK
+        ld      a,(opts)
+        jr      nz,.intro
+        xor     a
+.intro: and     OPT_INTRO
         ld      (intro_on),a
         call    count_ready
         xor     a
         ld      (all_mode),a
+        ld      hl,DET_OPEN                 ; favourites, recently played and the view, as they were left
+        call    det_call
         call    view_make
         call    view_first
+        ld      a,(job)                     ; back from the loader's menu: on the game chosen then
+        cp      JOB_BACK
+        call    z,view_last
         jp      browse
 
 ; ---- the end: back to the stub, which puts BASIC back
@@ -101,6 +118,13 @@ launch_play:
         call    write_handoff
         ld      hl,msg_handoff
         jr      c,launch_fail
+        ld      a,(dev_pad)                 ; the loader told NXC Games chose the game, and by the pad or not:
+        or      a                           ; NextREG $7F, user register 0 (the loader reads it once, then puts $FF
+        ld      e,HANDOFF_KEYS              ; back): its menu as the pad left it, and left with no report, back here
+        jr      z,.say
+        ld      e,HANDOFF_PAD
+.say:   ld      a,$7f
+        call    nr_write
         ld      a,RESULT_PLAY
         jr      launch_leave
 launch_fail:                                ; HL: a message of the stub's
@@ -156,7 +180,9 @@ int_regs:
 ; Each frame: the count, and while the list is up a key that went down since the frame before latched (key_latch,
 ; latch_caps), so that a press short enough to start and end inside a long read or decode is still taken once. The
 ; joystick's buttons each by itself: one that went down is latched, so one held all along (a stuck button) is never
-; a press, and does not come again when another is let go.
+; a press, and does not come again when another is let go. In the list (hold_on) FIRE is timed instead: let go
+; within HOLD_FRAMES it is a press (K_FIRE), held that long K_HOLD, and nothing as it is let go then. Which was used
+; last, the keyboard or the pad, is kept (dev_pad) for the hints that name keys.
 frame_isr:
         push    af
         push    hl
@@ -165,7 +191,7 @@ frame_isr:
         ld      (frames),hl
         ld      a,(latch_on)
         or      a
-        jr      z,.out
+        jp      z,.out
         push    bc
         push    de
         call    scan_board
@@ -178,19 +204,58 @@ frame_isr:
         ld      (key_latch),a
         ld      a,(caps)
         ld      (latch_caps),a
+        xor     a                           ; the keyboard used last
+        call    dev_set
 .pad:   call    scan_pad
         ld      hl,pad_prev
         ld      c,(hl)
         ld      (hl),a
-        ld      b,a
+        ld      b,a                         ; B: the buttons down now
         ld      a,c                         ; the buttons down now and not the frame before
         cpl
         and     b
-        call    nz,pad_code
+        jr      z,.fire
+        ld      e,a
+        ld      a,1                         ; the pad used last
+        call    dev_set
+        ld      a,(hold_on)                 ; in the list FIRE is timed from now
+        or      a
+        jr      z,.code
+        bit     4,e
+        jr      z,.code
+        res     4,e
+        ld      hl,(frames)
+        ld      (fire_t),hl
+        ld      a,1
+        ld      (fire_st),a
+.code:  ld      a,e
+        call    pad_code
+        call    nz,isr_take
+.fire:  ld      a,(fire_st)                 ; 1: FIRE timed, 2: its hold taken
+        or      a
         jr      z,.kept
-        ld      (key_latch),a
+        bit     4,b
+        jr      z,.up
+        dec     a
+        jr      nz,.kept
+        ld      hl,(frames)
+        ld      de,(fire_t)
+        or      a
+        sbc     hl,de
+        ld      de,HOLD_FRAMES
+        sbc     hl,de
+        jr      c,.kept
+        ld      a,2
+        ld      (fire_st),a
+        ld      a,K_HOLD
+        call    isr_take
+        jr      .kept
+.up:    ld      c,a                         ; let go: a press unless its hold was taken
         xor     a
-        ld      (latch_caps),a
+        ld      (fire_st),a
+        dec     c
+        ld      a,K_FIRE
+        call    z,isr_take
 .kept:  pop     de
         pop     bc
 .out:   pop     hl
@@ -198,6 +263,21 @@ frame_isr:
 nop_isr:
         ei
         reti
+isr_take:
+        ld      (key_latch),a
+        xor     a
+        ld      (latch_caps),a
+        ret
+
+; A: 1 the pad, 0 the keyboard: the one used last. dev_new when it changes. Keeps BC, DE.
+dev_set:
+        ld      hl,dev_pad
+        cp      (hl)
+        ret     z
+        ld      (hl),a
+        ld      a,1
+        ld      (dev_new),a
+        ret
 
 ; ---- the list's loop
 
@@ -206,7 +286,7 @@ browse:
         call    upd_list_shown              ; the update's banner, and its check behind the list
         call    scan_keys                   ; a key down already (the ENTER that chose the menu's item) waits to
         ld      (held),a                    ; be let go, and is no new press
-        call    latch_start
+        call    latch_list
 .key:   call    key_get
         push    af                          ; a key ends the counts
         push    bc
@@ -215,8 +295,17 @@ browse:
         call    nz,intro_stop
         pop     bc
         pop     af
-        cp      ACT_CHECK
-        jr      z,.update
+        cp      ACT_MENU
+        jr      nz,.act
+        call    box_run                     ; the actions box: what it chose, or 0 (closed)
+        or      a
+        jp      z,browse
+.act:   cp      ACT_CHECK
+        jp      z,.update
+        cp      ACT_FAV
+        jr      z,.fav
+        cp      ACT_CREDITS
+        jr      z,.credits
         dec     a
         jr      z,.down
         dec     a
@@ -247,28 +336,33 @@ browse:
 .moved: call    note_move
         call    show_cursor
         jr      .key
-.all:   ld      a,(all_mode)
-        xor     1
-        ld      (all_mode),a
-        call    view_keep                   ; the same game where it can be
-        call    draw_list
-        call    draw_panel
-        jr      .key
+.all:   call    view_next                   ; the next view, the same game where it can be
+        jp      .key
+.fav:   call    fav_key
+        jp      .key
+.credits:
+        call    pic_close
+        call    credits_show
+        jp      browse
 .play:  call    view_empty
-        jr      z,.key
+        jp      z,.key
         call    cur_game
         call    game_flags
         and     GF_READY
-        jr      z,.key
+        jp      z,.key
         call    pic_close                   ; its folder looked at once more: a file gone since is caught
         call    cur_game
         call    recheck
         ld      a,(scan_ready)
         or      a
         jp      z,.key
+        call    cur_game                    ; first in recently played
+        ex      de,hl
+        ld      hl,DET_PLAYED
+        call    det_call
         jp      launch_play
 .info:  call    pic_close
-        call    info_page
+        call    card_show
         jp      browse
 .update:
         ld      a,(upd_updated)             ; (once a run: the launcher may be another now)
@@ -286,7 +380,10 @@ browse:
 ; Waits for a key, making the picture meanwhile. A: an ACT_ answer (C the letter for ACT_LETTER). The moves repeat
 ; while their key is held.
 key_get:
-.again: di                                  ; a press the frame latched, taken
+.again: ld      a,(dev_new)                 ; the other of keyboard and pad used: the hints drawn for it
+        or      a
+        call    nz,hints_new
+        di                                  ; a press the frame latched, taken
         ld      a,(latch_caps)
         ld      b,a
         ld      hl,key_latch
@@ -327,7 +424,7 @@ key_get:
         ld      de,(repeat_at)
         or      a
         sbc     hl,de
-        jp      m,.again
+        jp      m,.glide                    ; (the bar glides on while the move's key is down)
         ld      hl,(frames)
         ld      de,REPEAT_RATE
         add     hl,de
@@ -337,6 +434,9 @@ key_get:
         or      a
         jr      z,.again
         ret
+.glide: call    glide_tick
+        call    glint_tick
+        jp      .again
 
 ; NZ unless the key A is a move: 5 6 7 8 or the joystick's directions. A is lost.
 is_move:
@@ -353,8 +453,15 @@ is_move:
 .yes:   cp      a
         ret
 
-; The frame's latch from now on: what is down now is no press, and none is waiting.
+; The frame's latch from now on: what is down now is no press, and none is waiting. FIRE a press as it goes down;
+; latch_list: as it is let go, or K_HOLD held (the list).
+latch_list:
+        ld      a,1
+        jr      latch_mode
 latch_start:
+        xor     a
+latch_mode:
+        ld      c,a
         call    scan_board
         ld      b,a
         call    scan_pad
@@ -362,11 +469,22 @@ latch_start:
         ld      (pad_prev),a
         ld      a,b
         ld      (isr_prev),a
+        ld      a,c
+        ld      (hold_on),a
         xor     a
         ld      (key_latch),a
+        ld      (fire_st),a
         inc     a
         ld      (latch_on),a
         ei
+        ret
+
+; Z if FIRE or C went down on the pad since the page began: the update in the foreground stops, as for BREAK.
+stop_pad:
+        ld      a,(key_latch)
+        cp      K_FIRE
+        ret     z
+        cp      K_C
         ret
 
 ; Waits for a key or a button that goes down from now; one held already, or held all along, is not one.
@@ -383,7 +501,7 @@ key_action:
         ld      c,a
         or      a
         ret     z
-        cp      K_FIRE2 + 1                 ; the joystick's, by table
+        cp      K_HOLD + 1                  ; the joystick's, by table
         jr      nc,.key
         ld      hl,pad_acts - 1
         ld      e,a
@@ -418,21 +536,21 @@ key_action:
         cp      ' '
         ld      a,ACT_BACK
         ret     z
-        ld      a,c
-        cp      'I'
-        jr      nz,.u
+        ld      hl,cmd_keys                 ; I, U, F, C without CAPS SHIFT (with it, they jump)
+.cmd:   ld      a,(hl)
+        or      a
+        jr      z,.ch
+        inc     hl
+        cp      c
+        ld      a,(hl)
+        inc     hl
+        jr      nz,.cmd
+        ld      b,a
         ld      a,(caps)
         or      a
-        ld      a,ACT_INFO
+        ld      a,b
         ret     z
-        ld      a,c
-.u:     cp      'U'                         ; and U, the check for updates
-        jr      nz,.letter
-        ld      a,(caps)
-        or      a
-        ld      a,ACT_CHECK
-        ret     z
-        ld      a,c
+.ch:    ld      a,c
 .letter:
         cp      'A'
         jr      c,.none
@@ -443,10 +561,12 @@ key_action:
 .none:  xor     a
         ret
 
-; The joystick's actions, K_UP to K_FIRE2: fire plays, as ENTER; left and right page, as 5 and 8; a second button
-; (C, A or START on a Mega Drive pad) is I, the info page.
+cmd_keys:       db      'I', ACT_INFO, 'U', ACT_CHECK, 'F', ACT_FAV, 'C', ACT_CREDITS, 0
+
+; The joystick's actions, K_UP to K_HOLD: fire plays, as ENTER; left and right page, as 5 and 8; a Mega Drive pad's
+; C goes back, as BREAK, its A is I, the detail card, and its START, or FIRE held in the list, opens the actions box.
 pad_acts:
-        db      ACT_UP, ACT_DOWN, ACT_PGUP, ACT_PGDN, ACT_PLAY, ACT_INFO
+        db      ACT_UP, ACT_DOWN, ACT_PGUP, ACT_PGDN, ACT_PLAY, ACT_BACK, ACT_INFO, ACT_MENU, ACT_MENU
 
 ; A: the key held now (0: none): a letter in capitals, a digit, 13 ENTER, ' ' SPACE (BREAK too), or else the
 ; joystick's (pad_code); caps: CAPS SHIFT is held.
@@ -455,7 +575,10 @@ K_DOWN          equ 2
 K_LEFT          equ 3
 K_RIGHT         equ 4
 K_FIRE          equ 5
-K_FIRE2         equ 6
+K_C             equ 6                       ; C on a Mega Drive pad
+K_A             equ 7                       ; A
+K_START         equ 8                       ; START
+K_HOLD          equ 9                       ; FIRE held in the list (frame_isr)
 scan_keys:
         call    scan_board
         or      a
@@ -463,9 +586,33 @@ scan_keys:
         call    scan_pad
         jr      pad_code
 
+; Joystick 1 in Mega Drive mode while the launcher is up (NextREG $05, mode 101), so that a Mega Drive pad's A and
+; START reach port $1F with its directions, FIRE and C, whatever the card's configuration set (Kempston masks the
+; port to bits 0 to 5; Sinclair and cursor modes give keys, not the port); the stub puts $05 back as it was, so a game
+; and NextZXOS get the owner's mode. In I/O mode (111: its pins another device's) it is left alone, and no pad read.
+pad_mode:
+        ld      a,$05
+        call    nr_read
+        ld      e,a
+        and     $c8                         ; joystick 1's mode: bits 7 and 6, and bit 3 above them
+        cp      $c8
+        jr      z,.io
+        ld      a,e
+        and     $37                         ; joystick 2's, 50/60 Hz and the scandoubler as they are
+        or      $48                         ; 101
+        ld      e,a
+        ld      a,$05
+        jp      nr_write
+.io:    ld      (pad_off),a
+        ret
+
 ; A: the joystick's buttons down now, from the Kempston port: bit 0 right, 1 left, 2 down, 3 up, 4 fire, 5 to 7 the
-; others of a Mega Drive pad. 0 for a port that reads as no joystick: both of two opposite directions ($FF too).
+; others of a Mega Drive pad. 0 for a port that reads as no joystick: both of two opposite directions ($FF too), or
+; when joystick 1 is in I/O mode (pad_off).
 scan_pad:
+        ld      a,(pad_off)
+        or      a
+        jr      nz,.none
         in      a,($1f)
         ld      e,a
         and     $03
@@ -479,7 +626,8 @@ scan_pad:
 .none:  xor     a
         ret
 
-; A: buttons. A: the code of the first of them by up, down, left, right, fire, another (K_UP to K_FIRE2), NZ; or 0, Z.
+; A: buttons. A: the code of the first of them by up, down, left, right, fire, C, A, START (K_UP to K_START), NZ;
+; or 0, Z.
 pad_code:
         ld      e,a
         ld      hl,pad_bits
@@ -493,7 +641,7 @@ pad_code:
         jr      z,.try
         ret
 pad_bits:
-        db      8,K_UP, 4,K_DOWN, 2,K_LEFT, 1,K_RIGHT, $10,K_FIRE, $e0,K_FIRE2, 0
+        db      8,K_UP, 4,K_DOWN, 2,K_LEFT, 1,K_RIGHT, $10,K_FIRE, $20,K_C, $40,K_A, $80,K_START, 0
 
 ; A: the key down on the keyboard now (0: none), as scan_keys. The first found, rows in turn.
 scan_board:
@@ -546,10 +694,14 @@ note_move:
 ; picture is revealed.
 ; The update's check behind the list a turn after the launcher's own; while an answer comes in, its alone.
 idle:
+        call    glide_tick                  ; the bar's glide and the rule's glint, a step a frame (launch_touch.asm)
+        call    glint_tick
         ld      a,(upd_rx)
         or      a
         jr      nz,.task
-        call    idle_own
+        ld      a,(box_on)                  ; (the actions box over the picture: none made meanwhile)
+        or      a
+        call    z,idle_own
 .task:  ld      a,(task_on)
         or      a
         jp      nz,upd_bg_tick
@@ -598,6 +750,8 @@ idle_own:
         include "launch_key.asm"
 
         include "launch_upd.asm"
+        include "launch_touch.asm"
+        include "launch_box.asm"
 
 TASK_STACK:     ds      TASK_STACK_SIZE     ; the update's task's stack
 TASK_STACK_TOP  equ     $
@@ -608,7 +762,7 @@ code2_end:
 
 ; ---- bank 2's data: variables, buffers NextZXOS is given, IM2 vectors, the stack
 
-B2_DATA         equ     $a600
+B2_DATA         equ     $aa00
         include "launch_vars.asm"
 b2_end:
         ASSERT  b2_end <= STACK_TOP - 256, "bank 2's data runs into the stack"
@@ -618,12 +772,16 @@ b2_end:
 
         include "launch_ui.asm"
         include "launch_view.asm"
+        include "launch_touch0.asm"
         include "launch_pic.asm"
         include "launch_card.asm"
         include "launch_text.asm"
         include "launcher_art.asm"
         include "launch_upd_ui.asm"
         include "launch_upd0.asm"
+        include "launch_txt.asm"
+        include "launch_box0.asm"
+        include "pad_art.asm"
 
 code0_end:
         ASSERT  code0_end <= PART_TAG_AT, "bank 0 is full"

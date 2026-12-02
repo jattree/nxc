@@ -142,7 +142,7 @@ class Jobs(unittest.TestCase):
         machine = ih.InstallMachine(self.nex, self.symbols, ih.Card(root, attrs), keys=list(keys), **kw).run()
         self.assertEqual(machine.clean(), [])
         if not quit:
-            self.assertIn("Press any key to restart", machine.text())
+            self.assertIn("Press any key or button to restart", " ".join(machine.text().split()))
         return machine
 
     def copy(self, root: Path, name: str) -> Path:
@@ -563,7 +563,7 @@ class Jobs(unittest.TestCase):
 
     def remove_both(self, root: Path, delete: bool) -> ih.InstallMachine:
         other = self.copy(root, root.name + "-py")
-        machine = self.run_nex(root, ["3", "y" if delete else "n", "enter"])
+        machine = self.run_nex(root, ["3", "y", "y" if delete else "n", "enter"])
         setup_card.remove(str(other), str(root / REL), delete_patches=delete, say=lambda s: None)
         self.assertEqual(card_tree(root), card_tree(other))
         return machine
@@ -584,6 +584,34 @@ class Jobs(unittest.TestCase):
         self.assertEqual(machine.result("dot/NXCLOAD"), "deleted")
         self.assertEqual(machine.result("browser.cfg backup"), "deleted")
 
+    LISTS = {"nxc/_games/FAVS.TXT": b"NXC favourites 1\r\n", "nxc/_games/recent.txt": b"NXC recent 1\r\nview 2\r\n",
+             "nxc/_games/FAVS.NEW": b"NXC favourites 1\r\n", "nxc/_games/RECENT.NEW": b""}
+
+    def test_the_launchers_lists(self):
+        """The launcher's favourites and recently played, with their .NEW (any case): UPDATE passes over them and
+        leaves them as they are (not counted as the player's); REMOVE deletes them, the patches kept or not, as
+        setup_card.py does."""
+        root = self.installed_a("lists")
+        add_mine(root)
+        for path, data in self.LISTS.items():
+            root.joinpath(*path.split("/")).write_bytes(data)
+        self.to_b(root)
+        machine, summary = self.update_both(root)
+        for path, data in self.LISTS.items():
+            self.assertEqual(root.joinpath(*path.split("/")).read_bytes(), data, path)
+        self.assertEqual(summary["left alone"], len(MINE))
+        self.assertIn("Left alone, not nxc's: %d" % len(MINE), flat(machine))
+        for delete in (True, False):
+            with self.subTest(delete=delete):
+                card = self.copy(root, "lists%d" % delete)
+                machine = self.remove_both(card, delete)
+                for path in self.LISTS:
+                    self.assertIsNone(ih.Card(card).find(path), path)
+                if delete:
+                    self.assertIn("Left alone, not nxc's: %d" % len(MINE), flat(machine))
+                    self.assertTrue((card / "nxc" / "notes.txt").exists())
+                    self.assertIsNone(ih.Card(card).find("nxc/_games"))
+
     def test_remove_keeping_the_patches(self):
         root = self.installed_a("a")
         self.remove_both(root, False)
@@ -603,9 +631,9 @@ class Jobs(unittest.TestCase):
         for delete in (True, False):
             with self.subTest(delete=delete):
                 root = self.installed_a("twice%d" % delete)
-                self.run_nex(root, ["3", "y" if delete else "n", "enter"])
+                self.run_nex(root, ["3", "y", "y" if delete else "n", "enter"])
                 once = card_tree(root)
-                machine = self.run_nex(root, ["3", "y" if delete else "n", "enter"])
+                machine = self.run_nex(root, ["3", "y", "y" if delete else "n", "enter"])
                 self.assertEqual(card_tree(root), once)
                 self.assertEqual(wrote(machine), [])
 
@@ -627,14 +655,14 @@ class Jobs(unittest.TestCase):
         root = self.installed_a("a")
         ih.Card(root).find("nextzxos/browser.cfg").unlink()
         before = ih.Card(root).tree()
-        machine = self.run_nex(root, ["3", "y", "enter"])
+        machine = self.run_nex(root, ["3", "y", "y", "enter"])
         self.assertIn("Stopped. Nothing was changed.", machine.text())
         self.assertEqual(ih.Card(root).tree(), before)
         self.assertEqual(wrote(machine), [])
 
     def test_remove_then_install_again(self):
         root = self.installed_a("a")
-        self.run_nex(root, ["3", "y", "enter"])
+        self.run_nex(root, ["3", "y", "y", "enter"])
         self.run_nex(root, ["1", "y", "enter"])
         for path, data in PATCHES_A.items():
             self.assertEqual((root / "nxc" / path).read_bytes(), data)
@@ -780,7 +808,7 @@ class Jobs(unittest.TestCase):
                 root = self.installed_a("plan-%d" % delete)
                 put_stage(root)
                 before = ih.Card(root).tree()
-                machine = self.run_nex(root, ["3", "y" if delete else "n", "enter"])
+                machine = self.run_nex(root, ["3", "y", "y" if delete else "n", "enter"])
                 self.assertIn("Stopped. Nothing was changed.", machine.text())
                 self.assertIn("An update over Wi-Fi was cut short. Open NXC Games once to finish it", flat(machine))
                 self.assertEqual(machine.result("Wi-Fi update"), "cut short")

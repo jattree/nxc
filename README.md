@@ -62,8 +62,27 @@ launcher), the `nxc` folder's `README.txt`, and the Fogjaw ident it plays. Build
    and the same is skipped, and your game files are left alone. A bar shows how far it has got and the time left.
 4. Put your own copy of each game beside its `.nxc`, as below. Then choose **NXC Games** in the main menu: it lists
    the games whose files are there, with each one's loading screen, and starts the one you choose as the Browser
-   would. In it, I shows who made what and U asks the updates site whether there is a newer release (also
-   `.nxc info` and `.nxc check`, typed in NextBASIC).
+   would. In it, 0 steps through the views (ready, all, favourites, played lately), F makes a game a favourite, I
+   shows the patch's detail card (what it changes, its options and cheats, how it was tested, its changes and
+   credits), C shows who made what, and U asks the updates site whether there is a newer release (also `.nxc info`
+   and `.nxc check`, typed in NextBASIC).
+
+**With a joystick or a pad.** Everything in NXC Games and INSTALL.NEX can be done from a Kempston joystick, or a Mega
+Drive pad in Kempston mode, with its directions and FIRE alone. In the list up and down move, left and right page, and
+FIRE plays the game as you let it go. Hold FIRE for half a second, or press START, for the actions box. Its lines are
+Info card, Fav, View, Jump to (a letter: left and right step through them, held to repeat), Credits, Check updates (or
+Update now, when one is ready), Main menu and Close. Up and down choose a line, left and right change its value, FIRE
+does it. A Mega Drive pad's A opens the detail card and its C goes back. On the detail card FIRE or C goes back and A
+shows the credits. In INSTALL.NEX up and down move a bar over the menu's jobs and its info, and over a question's Yes
+and No; FIRE chooses, A shows the info page, C answers No. The bar starts on UPDATE when nxc is on the card, else on
+INSTALL. A question that adds something starts on Yes; one that takes something away starts on No. Any button does
+what any key does. The key hints name the pad's buttons (in lime caps) beside the keyboard's keys where both fit, and
+otherwise those of whichever you used last. A button held down from before, or stuck, never counts until it is let
+go, and a port that reads as no joystick does nothing. When the pad chose the game, the loader's patch menu opens
+ready for the pad too. Leaving the patch menu (BACK, C or BREAK) of a game started from NXC Games brings you back to
+NXC Games on that game. Plug the pad into joystick port 1. Whatever joystick mode the Next's configuration sets for
+it, NXC Games and INSTALL.NEX put it in Mega Drive mode while they are on screen, so that A and START arrive, and
+put it back as it was before a game or NextZXOS starts.
 
 **The main menu's item.** INSTALL adds one line to menu 0 of `nextzxos/enMenus.cfg`, right after Browser, and keeps
 the file as `enMenus.cfg.bak-pre-nxc` the first time; a card with no `enMenus.cfg`, or one without a main menu, gets
@@ -75,13 +94,14 @@ there was none.
 **A new release:** copy its folder to the card and choose **2 UPDATE**. It adds the new patches, replaces the changed
 ones, and deletes the ones the release no longer has (a game's level patches made into one, a patch renamed), then
 says how many games are new, updated and removed, and whether the loader and the launcher were updated; the launcher
-marks the new and updated games. **3 REMOVE** takes nxc off the card: the loader, its hand-off, the launcher, the NXC
-line (every other line of `browser.cfg` as it was) and the main menu's item, and, if you say so, the patch files
-too. Neither ever changes or
+marks the new and updated games. **3 REMOVE** asks once more whether to take nxc off the card (N or ENTER goes back
+to the menu), then takes nxc off the card: the loader, its hand-off, the launcher, the NXC
+line (every other line of `browser.cfg` as it was), the main menu's item and the launcher's favourites and recently
+played (`nxc/_games/FAVS.TXT` and `RECENT.TXT`, which UPDATE leaves), and, if you say so, the patch files too. Neither ever changes or
 deletes a file of yours: each job keeps a list of the files nxc put on the card, `nxc/INSTALLED.TXT`, and a file it
 did not put there (or that you have changed) is left alone, as is a folder until it is empty. A card set up before
 there was that list is handled the same way: its files are recognised by name, size and CRC from the release's lists.
-Any key at the end restarts the Next.
+Any key or button at the end restarts the Next.
 
 Running a job again changes nothing that is already right. **A NextZXOS update can replace `browser.cfg`** (System/Next
 26.11a did), and `.nxc` files then stop launching from the Browser: open `INSTALL.NEX` again and it puts the line back.

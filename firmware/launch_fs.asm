@@ -353,13 +353,14 @@ length_of:
         ret
 
 copy_text:                                  ; HL's text to DE and its 0; DE left on the 0, HL after it
-        ld      a,(hl)
+        call    txt                         ; (one of part 10's: from its copy)
+.c:     ld      a,(hl)
         ld      (de),a
         inc     hl
         or      a
         ret     z
         inc     de
-        jr      copy_text
+        jr      .c
 
 ; Z if the texts at HL and IX are the same, without regard to case.
 same_text:

@@ -13,6 +13,32 @@ is_clip:
         ld      de,k_clip
         jp      starts_lower
 
+; HL: a path. Z if it is one of the launcher's lists (nxc/_games/ and k_lists' names, in any case): its favourites
+; and recently played, its own as NEWS.TXT is (setup_card.py, LISTS).
+is_list:
+        ld      de,k_games_dir
+        call    starts_lower
+        ret     nz
+        ld      de,k_lists
+.name:  push    hl
+        call    starts_lower                ; this name, and nothing after it?
+        jr      nz,.next
+        ld      a,(hl)
+        or      a
+        jr      z,.yes
+.next:  pop     hl
+.skip:  ld      a,(de)                      ; DE past this name's 0
+        inc     de
+        or      a
+        jr      nz,.skip
+        ld      a,(de)
+        or      a
+        jr      nz,.name
+        inc     a                           ; (none of them: NZ)
+        ret
+.yes:   pop     hl
+        ret
+
 ; PC: the path of EB's entry; PA: "c:/" and it. Z if it is a clip file's.
 clip_paths:
         ld      ix,EB+E_TEXT

@@ -96,8 +96,19 @@ menu on Layer 2 shows the card's state beside this folder's (whether nxc is inst
 names, and its date; how many patches the record lists, or how many folders `c:/nxc` holds if there is no record; the
 release on offer and how many patches it has) and four jobs, each the same, file for file and byte for byte, as
 `setup_card.py` with the same options, through NextZXOS's esxDOS calls (RST $08), each step and its result shown. Its
-footer has the key help and `I info`: I shows an info page, who made what (the `.nxc` loader, installer and launcher,
-each patch's author, the NexClash toolkit and its licence, the font's licence, Fogjaw Games), and any key goes back.
+footer has the key help, the keyboard's and the pad's (`1-4 or [up down] [FIRE] choose  I [A] info`), and I shows an
+info page, who made what (the `.nxc` loader, installer and launcher, each patch's author, the NexClash toolkit and its
+licence, the font's licence, Fogjaw Games), and any key or button goes back. **With a pad** (`inst_pad.asm`, port $1F
+read as the launcher reads it): up and down move a lime bar over the four jobs' words and the footer's `info`, FIRE
+chooses, A shows the info page; the bar starts on UPDATE when nxc is on the card (the loader there), else on INSTALL.
+Each question has its two answers under the log, each with its key (`Y  Yes, copy them`, `N  No`), and the keys that
+answer it under them (`Y or N, or [up down] and [FIRE]`); up and down move the bar between them, FIRE answers the one
+in the bar, C is No; a question that adds something starts the bar on Yes (INSTALL's copy of the patches), one that
+takes something away on No (REMOVE's). Y, N and ENTER are as they were (ENTER is No). The bars appear from the pad's
+first touch, which also does what it would (FIRE chooses the job or the answer the bar starts on; a direction only
+shows the bar), so the keyboard's screens are as they were until then. Any key or button skips the ident and restarts
+the Next at the end. A button held from before, or stuck, is never a press; a port that reads as no joystick has
+none.
 
 - **INSTALL** (`setup_card.py SDCARD --release DIR`, and `--patches` for Y): it checks first and writes nothing unless
   every check passes; makes `c:/dot`, `c:/nxc` and `c:/tmp` if missing; copies the loader, its hand-off and the
@@ -124,8 +135,9 @@ each patch's author, the NexClash toolkit and its licence, the font's licence, F
   its hand-off or any patch file changed, as its builds are then stale; otherwise it stays. Every job installs the
   loader as `c:/dot/NXCLOAD` and deletes `c:/dot/NEXCLASH`, its name until 26.12.03, with its record line, and the
   NXC line and the main menu's item call `.nxcload`, so an old card comes out right after one UPDATE.
-- **REMOVE** (`--remove`, `--delete-patches` for Y): asks first whether to delete the patch files too (N or ENTER keeps
-  them); then takes every NXC line out of `browser.cfg`, every other line byte for byte as it was, takes the main
+- **REMOVE** (`--remove`, `--delete-patches` for Y): asks first whether to take nxc off the card at all (`Take nxc off
+  this card?`: N or ENTER goes back to the menu, nothing changed; since 2026-12-01), then whether to delete the patch
+  files too (N or ENTER keeps them); then takes every NXC line out of `browser.cfg`, every other line byte for byte as it was, takes the main
   menu's item out (below), deletes `c:/dot/NXCLOAD` (and `c:/dot/NEXCLASH`), `c:/nextzxos/NXCHAND.BAS`,
   `c:/dot/NXC`, the loader's build cache `c:/nxc/_cache` and all of the update's `c:/nxcupd` (Y or N; below), and
   `browser.cfg.bak-pre-nxc` if it is the same as `browser.cfg` then (kept if not); with Y, every file of nxc's in
@@ -242,7 +254,7 @@ hidden or only system comes back as both.
 
 **What INSTALL.NEX carries.** After its two banks (2 and 0, 32K) come the files every release has the same: the loader
 `dot/NXCLOAD` (`dot/NEXCLASH` there), its hand-off `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from `../sdcard/`, the nxc folder's
-`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 775,283 bytes. NEXLOAD loads
+`README.txt`, and the Fogjaw ident, `IDENT.GMS` then `IDENT.GIN` from `fogjaw/`, 720K in all, so that `INSTALL.NEX` is 838,824 bytes. NEXLOAD loads
 only the banks and, as the header's bytes 140 and 141 ask, leaves the file open and writes its handle to `nex_handle`;
 everything after the banks is read through that handle (`inst_own.asm`), from offset 33,280, and never loaded as banks,
 as the ident alone is more than a 1MB Next could spare. That part, the tail, starts with a list of what it holds (`NXC
@@ -250,6 +262,20 @@ tail` and a 0, then each file's place from the tail's start and its length, 4 by
 entry with an empty path ends it), which `make_release.py` and `setup_card.py` read. sjasmplus builds it in pages of its
 own (from 96, never banks of the `.nex`), for the places and lengths, and appends the same bytes to `INSTALL.NEX` with
 `OUTPUT "INSTALL.NEX", a` after `SAVENEX CLOSE`, so that the build is still the one command and leaves no other file.
+Between the list and the first file comes, unlisted, what `INSTALL.NEX` says on its screens (`inst_say.asm`, 5K,
+padded to 8K with its tag `NXT1` last, so that the files after it keep their places in the card's clusters as before):
+see "The text page" below.
+
+**The text page** (`inst_txt.asm`). Its screens' words are not in its banks: they are assembled in the tail at
+addresses 0x2000 to 0x3FFF (the ROM's, which no text is ever read from otherwise) and read at the start, after the
+tail's check, into an 8K page of their own from `IDE_BANK` (`txt_load`: the whole of it read, its tag there). The
+routines that print (`print`, `wrap_print`, `step`, `draw_text_at`, `copy_text`) give each text to `txt` first, which
+copies one of those addresses to `TXTBUF` in bank 2 with the page mapped at 0x6000 for that moment (what was there put
+back), and leaves any other text as it is; the info page copies its lines out whole (`txt_copy`). What it must say
+when that page cannot be read stays in bank 0 (`inst_text.asm`: that `INSTALL.NEX` is not whole, stopped, press any
+key, and the screen's header): with no handle, a file cut before or inside the texts, or the tag not there,
+`txt_fail` says so, draws nothing else, changes nothing, and the next key restarts the Next. A file cut after the texts
+behaves as before (the ident skipped, every job refusing at "Files to install").
 
 At the start, `INSTALL.NEX` checks that NEXLOAD gave the handle, that the file is the length assembled and that the tail
 starts as it should; if not, the ident is skipped and every job refuses at "Files to install" (`INSTALL.NEX is not
@@ -262,7 +288,8 @@ release folder of the older kind, with `dot/`, `nextzxos/`, `nxc/README.txt` and
 either kind writes are the same, as are their lists' lines for those files.
 
 **Memory.** Bank 2 (0x8000) holds the IM2 vectors (at 0x8000, page aligned), the code, its variables, the rest of the
-code (`inst_menus.asm`) and the stack; bank 0 (0xC000) the screen's code, its art, what it says and the CRC-32 tables.
+code (`inst_menus.asm`) and the stack; bank 0 (0xC000) the screen's code, its art, the names it uses, the text page's
+code, `inst_upd.asm` and the CRC-32 tables; what it says is in the text page (above).
 The paths `PA` and `PB` and a folder entry `DIR1` are in bank 5 at 0x4000, over the ULA's screen, where the ident's
 sound plays from: they are not used until it has. An esxDOS call made from code at 0xC000 in another bank came back, in JNext, with
 bank 0 there again, so nothing else is ever mapped there but by the ident, which maps Layer 2 at 0xE000 each time it
@@ -306,8 +333,8 @@ NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/t
 ```
 
 `.nxc` lists the games `c:/nxc/_games/GAMES.TXT` names (`../tools/make_release.py`, `games_index`) in its order, A to
-Z, those whose files are in their folders first (0 shows them all, the others dim, and one not ready has a card that
-says what it needs: the files not found of the target with the fewest missing, the first of them on a tie). Ready is by name and length alone, as the loader finds a game: any file in the
+Z, those whose files are in their folders first (0 steps to the next view: all of them, the others dim, then the
+favourites, then those played lately, then the ready ones again; and one not ready has a card that says what it needs: the files not found of the target with the fewest missing, the first of them on a tie). Ready is by name and length alone, as the loader finds a game: any file in the
 folder of the length of a target of one file, or every file of a set by its name, in any case, at its own length; a
 `.sna` target does not count, and a folder whose name starts with `_` is never a game. No game file is read at the
 start, and after the first time the folders are not looked at before the list either (the cache, below). The highlighted game's loading picture comes once the cursor has rested 0.3 s, a piece at a time between key
@@ -321,17 +348,62 @@ the transparent colour, which the owner's KS3 showed as a magenta border); the t
 $05, which no picture can be drawn in (no blend of a cell's two ULA colours gives it: `picture_colours`) and the art
 never is, its palette entry made black, so no pixel is ever transparent and a picture's bright magenta, $E3, shows
 as itself. NEW and UPDATED come from
-`c:/nxc/NEWS.TXT` ("N folder" or "U folder", CRLF lines; none, no marks), the footer's date from the first dd.dd.dd and
-0 in `c:/dot/NXCLOAD`. ENTER on a game that is ready writes `c:/tmp/nxcgame.bas` (`nxcgame_bas` in
+`c:/nxc/NEWS.TXT` ("N folder" or "U folder", CRLF lines; none, no marks), the credits' date from the first dd.dd.dd
+and 0 in `c:/dot/NXCLOAD`. ENTER on a game that is ready writes `c:/tmp/nxcgame.bas` (`nxcgame_bas` in
 `../tools/nxc_launcher.py`) and sets `%G` to 1; SPACE or BREAK sets it to 0; the command waits for every key on the
 keyboard to be let go first, as BASIC would otherwise stop the item's line with BREAK (not for the joystick, which
 BASIC does not read, so a button stuck down cannot hold it), and NextZXOS then shows its main menu
-again (`if %g` with `%G` 0 falls through to it: seen in OverSpec and JNext). I shows the credits, U the update over Wi-Fi
-(below), CAPS SHIFT and a letter jumps to that letter, I and U too. `.nxc info` shows the credits alone; `.nxc
-check` the update's check alone and `.nxc update` the update alone, each on a page of its own (below). A Kempston joystick, or a Mega Drive pad in Kempston
-mode, drives it too: up and down move, left and right page (5 and 8), fire plays (ENTER), and a second button, any
-of bits 5 to 7 (C, A or START on the pad), shows the credits; any key or button goes back from the credits and from
-the check, and skips the ident. The keys' lines have no room for it inside a TV's safe area, so they do not name it.
+again (`if %g` with `%G` 0 falls through to it: seen in OverSpec and JNext). I shows the highlighted game's detail
+card, F makes it a favourite (or not), C shows the credits, U the update over Wi-Fi (below), CAPS SHIFT and a
+letter jumps to that letter, I, F, C and U too. `.nxc info` shows the credits alone; `.nxc check` the update's check
+alone and `.nxc update` the update alone, each on a page of its own (below); `.nxc back` the list again, with no
+ident, on the game played last (the hand-off, below). A Kempston joystick, or a Mega Drive pad in Kempston mode, does
+everything too, with its directions and FIRE alone (below, "The pad"). ENTER or FIRE also sets NextREG $7F, user
+register 0, for the loader: $50 ('P') when the pad chose the game, $4C ('L') when the keyboard did; the loader reads it
+once and puts $FF back, so a start from the Browser leaves it $FF. With it, the loader's menu opens ready for the pad,
+and BACK, C or BREAK there ends it with no report and `%x` 3, which NXCHAND.BAS's line 1 takes back to NXC Games.
+
+**The hand-off** (`../sdcard/nextzxos/NXCHAND.BAS`, `../tools/nxc.py`'s `handoff_bas`): merged into the snapshot
+loader (`c:/nextzxos/snapload.bas`, lines 10 to 3120) by the Browser's NXC line and by the NXC Games item, which then
+GO TO 0 after the loader. Line 0: `IF %x=1 THEN CLS:.nexload nexclash.nex`, the loader's `.nex`; `%x` 2, the `.z80`,
+goes on to the snapshot loader's lines. Line 1: `IF %x=3 THEN GO TO 9000`, the loader's menu left when NXC Games
+started it. Line 9000: `%x=0`; 9001: `.nxc back`, then for a game chosen there `MERGE "c:/tmp/nxcgame.bas"` (its d$
+and p$), `CD d$`, `.$ nxcload p$`, `CD "c:/tmp"` and `GO TO 0`, as the item does; 9002: none chosen (BREAK, or the
+pad's C or Main menu), `GO TO 9999` ends the program, and NextZXOS shows its main menu again (seen in OverSpec,
+NextZXOS 26.11). So cancelling the patch menu lands back in the list, on the same game, with no report to dismiss,
+from the item as every card has it (unchanged): only the loader and this file are new, and they go out together, as a
+hand-off that only knows `%x` 1 would take the loader's 3 as a `.z80` and load a stale one. `%x=0` has a line of its
+own, as a dot command after it on the same line was not run. From the Browser the loader's cancel stays `Cancelled`.
+
+**The pad** (`launch.asm`, `launch_box.asm`, `launch_box0.asm`, `pad_art.asm`). Port $1F, as the loader reads it
+(`scan_pad`, `pad_code`: bit 0 right, 1 left, 2 down, 3 up, 4 FIRE, 5 C, 6 A, 7 START; none for $FF or two opposite
+directions; each button a press as it goes down, so one held from before or stuck down never is). A Mega Drive pad's A
+and START reach the port only in Mega Drive mode (Kempston 1 masks it to bits 0 to 5; a Sinclair or cursor mode gives
+keys, not the port; the owner's cards set cursor, `joystick1=2` in `machines/next/CONFIG.INI`), so while the launcher
+is up joystick 1 is in Mega Drive mode (`pad_mode`: NextREG $05's bits 7 and 6, and bit 3, made 101; joystick 2's,
+50/60 Hz and the scandoubler left as they are) and the stub puts $05 back exactly as it was with the other NextREGs, so
+the loader, a game and NextZXOS get the owner's mode; in I/O mode (111) it is left alone and no pad is read.
+INSTALL.NEX does the same (`inst_pad.asm`), $05 put back just before the Next restarts. In the list up and
+down move (held, they glide and repeat), left and right page, FIRE plays as it is let go, and held `HOLD_FRAMES` (25,
+half a second) it opens the actions box and plays nothing; the pad's START opens the box at once, its A the detail
+card, its C goes back to the main menu, as BREAK. **The actions box**, over the picture: a line each, Update now
+(while an update is ready, then first), Info card, Fav (on or off), View (the view shown), Jump to (the marked game's
+letter), Credits, Check updates (while none is ready), Main menu and Close, each with the list's key that does the same
+at its right, which does it here too. Up and down choose (round from the last to the first), left and right change
+Fav, View and Jump to (the list following behind; held, they repeat: Jump to steps to the next letter's first game,
+or back to the first of its own and then the letter before's), FIRE or ENTER does the line, and C, START or BREAK
+close it. FIRE acts as it goes down there, so one still held from the hold that opened it is no press. The words
+under the picture follow the marked game; the picture comes back when the box closes. On the detail card FIRE or C
+goes back and A shows the credits; on the credits, and at the end of the check and the update, any key or button
+goes back; during the check or the update the pad's FIRE or C stops it, as BREAK does (pressed after the page began:
+`stop_pad`, from NET's tick and CHECK's `stop_key`). The ident is skipped by any key or button.
+**The hints**: a pad's button is drawn as a cap, black on lime (mark 4 in a text, to the next mark, a row over the
+glyphs and a column before them as cells have a blank one after and under), and its directions as four glyphs
+(`pad_art.asm`, codes 128 to 131). Where both fit, a line names both (the detail card's, the actions box's, the
+check's "BREAK, FIRE or C stops it", "Press any key or button to go back"); where they do not (the list's two lines,
+the update's banner, an empty view's second line, "Stopped"), the keys of whichever was used last are named: the
+keyboard's as the launcher starts, the pad's once it is touched, the keyboard's again at a key (`dev_pad`, kept by
+the frame interrupt, the lines drawn again at once).
 
 **Memory.** NextZXOS loads the first 8K, the stub, at 0x2000. On BASIC's stack it asks `IDE_BANK` for four pages and
 copies banks 2 and 0 (pages 4, 5, 0, 1) into them; on a stack in its 8K, interrupts off, it reads part 1, the
@@ -348,10 +420,26 @@ every page back, and sets `%G` with `IDE_INTEGER_VAR`. `M_P3DOS` is never called
 address given to esxDOS from code outside the 8K is in HL and IX both (a dot command's calls take HL). No call to
 NextZXOS is made with a page of Layer 2 at 0x6000 (`io_safe` maps the picture's page there first): NextZXOS may use
 a little of what is at 0x6000 while a call runs, building names in it and putting it back after, and a shown page
-would show it (a column of the Fogjaw ident, for a few frames, until 2026-12-01). Part 1 uses
-0x8000-0xA09A for code, 0xA600-0xBE00 for data and buffers, 0xC000-0xF2D5 for the screen's code, the art and the
-texts (none of INSTALL.NEX's art but the font, title and logo: 2.4K less than including `install_art.asm` whole); the stub's 8K holds the index, the view, a line of the list, the reveal's stripes and the clip's state to 0x3E6C.
-The clips take one more page, the media page, the first time one plays.
+would show it (a column of the Fogjaw ident, for a few frames, until 2026-12-01). Part 1 uses 0x8000-0xA9FF for code
+(the update's task stack at its end), 0xAA00-0xBEFF for data and buffers (the IM2 vectors first, page aligned; the
+key's states and IOBUF last, from the next page boundary), 0xC000-0xFFFB for the screen's code, the art and the texts
+it keeps (none of INSTALL.NEX's art but the font, title and logo); the stub's 8K holds the index, the view, a line of
+the list, the reveal's stripes and the clip's state. The clips take one more page, the media page, the first time one
+plays. What the launcher says on its screens is in part 11 (below, "Its texts").
+
+**Its texts** (`launch_txt.asm`). The words the list, the panel, the card, the box, the credits and the update show
+are in part 11 (`launch_say.asm`), a part of their own since 2026-12-01 (they were in part 10's second half, which
+had no room for the pad's), at addresses below 0x2000 (the ROM's, which no text is ever read from otherwise; `TXT_AT`
+0). The routines that draw or
+copy a text (`draw_text_at`, `draw_marked`, `str_len`, `copy_text`) give it to `txt` first, which copies one of those
+to `TXTBUF` (bank 0) with the part mapped at 0x4000 for that moment, what was there put back; `txt_nth` finds the
+update's lines by number. The part is read in where it was before (at `DET_OPEN` on a cached open; on the first, when
+the scan's "Looking at the games..." is drawn; for `.nxc check` and `.nxc update`, at their first line), and if it
+cannot be, cut or without its tag, the launcher ends with the stub's own `NXC cut or mixed: recopy it` (or `Not
+enough free RAM`), as nothing could be drawn. Kept in the banks: what is drawn before the part can be had or walked a
+character at a time (the ident's `GAMES`, the counts' labels, NEW, UPDATED, UPD, the cut sets), " of " (drawn for every
+folder the first scan looks at), and the stub's messages. The hand-off file is made in `IOBUF` (`OUTBUF`), free when
+ENTER has been pressed.
 
 **The show** (`launch_card.asm`; the rules in `../tools/nxc_launcher.py`, from "the panel's motion and cards"), for the
 owner's video. One thing moves at a time, in the foreground; the interrupt only counts frames.
@@ -402,8 +490,9 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
   cursor moves; the other games keep theirs.
 - Keys while the list is up: the frame interrupt reads the keyboard each frame and latches a key that went down since
   the frame before (with CAPS SHIFT as it was), and the list takes it from the latch, so a tap that starts and ends
-  inside a long read or decode is still taken, once; a key held is repeated as before. The interrupt touches no
-  paged memory. In OverSpec, ten taps of 8 frames down and 10 up during 3D Stock Car's reel moved the cursor ten.
+  inside a long read or decode is still taken, once; a key held is repeated as before. In the list FIRE is timed
+  instead (`hold_on`, `fire_st`): let go within `HOLD_FRAMES` it is latched as a press, held that long it is latched as
+  the box's, and nothing comes as it is let go then. The interrupt touches no paged memory. In OverSpec, ten taps of 8 frames down and 10 up during 3D Stock Car's reel moved the cursor ten.
   The joystick's buttons are latched each by itself as it goes down, so one held all along (stuck, or held from
   before) is never a press, stops none of the others, and does not come again when another is let go; a port that
   reads as no joystick (two opposite directions both down, as $FF has) is none. While a key or button that does not
@@ -412,12 +501,80 @@ owner's video. One thing moves at a time, in the foreground; the interrupt only 
   they are on again (zxnext.vhd's im2 peripheral; OverSpec does the same), so no frame's keys go unread. The harness
   holds it too; until 2026-12-01 it lost it, and a one-frame tap whose frame came in key_get's few instructions was
   missed there, never on a Next.
+- The bar glides (`launch_touch.asm`): a move of one or two rows on the same page moves the cursor at once (the panel,
+  the picture and the keys all go by it, as before) and the lime bar follows it, half the way a frame and at least 3
+  rows, so it is there in 3 frames for a row and keeps up with a held key's repeat (every 3 frames after 18): a key
+  held 30 frames still moves the cursor 5 rows, 60 frames 15, as before (`tests/test_launcher_touches.py`). It goes
+  on while the key is still down (key_get gives it its frames between the repeats). A row the
+  bar is part way over is drawn with that part lime and the title's pixels black there, ivory or dim elsewhere
+  (`draw_icon_split`), each pixel written once. A page, a letter jump of more than two rows, a new view or the list
+  drawn whole snaps the bar to the cursor's row.
+- The glint (`launch_touch0.asm`): every 6 s with the list up, a highlight 8 columns wide (cream at its middle, a
+  pale lime, $DD, either side) runs along the header's lime rule, its two rows only, 6 columns a frame from column 16
+  to 304, the rule put back behind it; nothing else on the screen changes, nothing is drawn in the border, and it
+  waits while an answer comes in over Wi-Fi.
+- Favourites and recently played (`launch_det.asm`, part 10, `../spec/UPDATE-PARTS.md`): F, or the actions box's Fav, marks the
+  highlighted game a favourite, a heart left of where NEW's mark goes (its title a column shorter to clear it), and
+  again takes the mark off; in the favourites view the game goes from it at once and the cursor goes to the game
+  after it there, or the one before when it was the last. ENTER on a game puts it first among those played lately
+  (ten at most, newest first). 0 steps ready, all, favourites, recent; the footer's first line names the view 0 goes
+  to next, and the count says which this is ("of N ready", games, favourites, played lately); an empty view shows
+  its two lines ("No favourites yet" / "F marks a game.", "Nothing played" / "from here yet."). The view is kept for
+  the next time. The lists are `c:/nxc/_games/FAVS.TXT` ("NXC favourites 1", then a line "FOLDER<tab>PATCH" for each,
+  in the list's order) and `RECENT.TXT` ("NXC recent 1", "view N", then the games, newest first), CRLF lines, read at
+  the open and written whole at each change as `.NEW`, then the `.TXT` deleted and the `.NEW` renamed (a `.NEW` alone
+  is read in its place). One that is not there or not one is as if empty; a line naming no game GAMES.TXT has is
+  passed over, and gone at the next write. INSTALL.NEX's UPDATE and the update over Wi-Fi leave them; REMOVE deletes
+  them (`../tools/setup_card.py`, `LISTS`). `../tools/nxc_launcher.py` is the reference: `read_list`, `favs_bytes`,
+  `recent_bytes`, `played`, `view_games`.
+- The detail card (`launch_det.asm`): I, or the pad's A or the box's Info card, shows the highlighted game's patch on a page of its own, as
+  `../tools/nxc_launcher.py`'s `detail_lines` has it, line for line: the title; the publisher, the version at the
+  right; "Patch: " and who made it, the newest date of PRF1's `*_when` at the right (none, no date); the game file
+  and whether it is ready; what the patch changes (INF1's notes); its options and cheats by the names the patch menu
+  gives them (an option that starts on as the menu names it), each with its help in dim; how it was tested; its
+  changes, newest first; its credits. A patch that cannot be read has one line, "Nothing more is known of this
+  patch." 6 and 7 (the pad's down and up) scroll it a line, 5 and 8 (left and right) a page; C (the pad's A) goes on
+  to the credits; any other key goes back to the list (BREAK, the pad's FIRE or C). The credits are today's lines, the loader's date and the
+  release from INSTALLED.TXT on the first footer line ("loader 26.12.05  2026-12-01 9712cbf"). The part's pages, one
+  for the lines and one for the patch's INF1 and PRF1, are taken by the launcher before it calls the part. While an
+  answer comes in over Wi-Fi, a key that needs the part (I, F, 0, C, ENTER) waits for it, the update's task running
+  meanwhile, as the picture does.
 - For a TV's overscan, the keys' last line ends at row 240 (it was 252: the list's rows are 10 apart, not 11, and
   the lines under the frame 9), and text under the frame ends by column 310 (19 columns, not 20); nothing is drawn
   right of 310 or below 240 but the picture and its frame.
 
 **The file.** The stub's 8K; part 1, 32K, ending in `NXL1`; then the update's parts, 8K each from offset 40,960,
-each ending in its own tag (`../spec/UPDATE-PARTS.md`): NET, HASH, VER1, VER2, CHECK, PLAN, PLAN2, APPLY. 104K.
+each ending in its own tag (`../spec/UPDATE-PARTS.md`): NET, HASH, VER1, VER2, CHECK, PLAN, PLAN2, APPLY; then the
+launcher's own part 10, DET (favourites, recently played, the detail card and the credits), and part 11, SAY (what
+the launcher says, `NXS1`). 120K.
+
+**Room**, in bytes, as sjasmplus builds it (2026-12-01, branch pad-everywhere with loader-pad; the table in
+`../spec/UPDATE-PARTS.md` has each part). Where to put something new: code that draws, or reads GAMES.TXT's lines (mapped at 0x6000), or takes a
+page, stays in part 1; code and data that do neither can go in a part (slot A, as the detail part); a text the screen
+shows goes in `launch_say.asm`.
+
+| Where | Free | What it holds |
+|---|---:|---|
+| stub, 0x2000-0x3EFF | 137 | the stub's code and messages, the games' table, the view, a line, the reveal's and the clip's state |
+| bank 2 code, 0x8000-0xA9FF | 299 | the launcher's code but the screen's, the actions box (`launch_box.asm`), the update's task stack |
+| bank 2 data, 0xAA00-0xBEFF | 141 | (before the page boundary the key's states start on) variables, names, paths, a folder entry, IOBUF |
+| bank 0, 0xC000-0xFFFB | 452 (+136) | the screen's code, the box's drawing, the picture's tables, the art and arrows, the texts it keeps, the update's shared area |
+| part 10, slot A | 1,701 | the detail part's code and variables |
+| part 11 | 6,321 | the launcher's texts |
+
+(The +136 in bank 0 is before the page boundary the picture's tables start on: room for code placed before them.
+Before the pad, 2026-12-01 on program-room: stub 145, bank 2 code 1,062, data 151, bank 0 1,088 (+82), part 10 199
+with the texts in it.)
+
+INSTALL.NEX, the same way: bank 2 55 (the jobs' code, the lists' and the paths' code, the ident's player, the
+variables, `inst_menus.asm`, the stack); bank 0 3,743 (the screen's code, the pad's (`inst_pad.asm`), the art, font
+and arrows, the names, the CRC-32 tables, `inst_clips.asm`, `inst_cache.asm`, `inst_upd.asm`, `inst_txt.asm`); before
+the pad 103 and 4,511; the text page has 2,989 of its 8K free (3,185 before). Bank 2 can be freed the same way as bank 0
+was, by moving code to bank 0 now that it has room: `inst_menus.asm` (3.3K, enMenus.cfg's editing, INSTALL and REMOVE
+only), `inst_cfg.asm` (1K) or the ident's player (`inst_ident.asm`, 1.5K, which runs once at the start and could also
+be a page read from the tail like the texts). The art (`install_art.asm`, 4.8K) can follow the texts later: it is read
+inside the drawing loops (every glyph, every picture), so its page would have to be mapped around each one, and the
+texts alone free the room asked for.
 
 **The cache.** Looking at a folder costs NextZXOS a search of `c:/nxc` (66 ms a folder in OverSpec), so the launcher
 keeps what it found in `c:/nxc/LAUNCH.DAT`, which it alone writes (`launch_cache.asm`; `cache_bytes` and `read_cache`
@@ -552,8 +709,8 @@ then reads `[Spanish]` with no language set chosen and the set's name, such as `
 
 The command shows the same menu, from the same `menu.asm`, as a `.nex` that carries it (the spec's "The menu"): a blue bar
 with the title and stripes, the publisher in white below, `TRAINER` and `OPTIONS` in yellow, `ON`
-green and `OFF` red, `ENTER play` and `BREAK exit`, the help from `HLP1` of the line last keyed (the number keys are the only keys;
-no cursor, no highlight), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.05`), which is also in its refusal `Needs a .nxcload after 26.12.05` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
+green and `OFF` red, `ENTER play` and `BREAK exit`, the help from `HLP1` of the line last keyed (on the keyboard the number keys are the
+only keys, with no cursor and no highlight; the command's own menu also takes a joystick, below), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.06`), which is also in its refusal `Needs a .nxcload after 26.12.06` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
 (after the tape parts) into the page at 0xA000, with interrupts off, and builds the description there from the patch; the font
 is ROM 3's, read from the card's `C:/MACHINES/NEXT/enNextZX.rom` at 0xFD00, as a dot command cannot see the ROM (without the
 file it stops with `Needs NEXT/enNextZX.rom: no font`). It switches to layer 0 for the menu if the caller is in another, and
@@ -571,6 +728,53 @@ once the bare banks are done; it decodes each set a chunk at a time in three pag
 three more), writes M0 and the data, and puts the header, the stub's count and the lines' offsets in place by seeking back
 (the output is opened for reading too, to take the 16 bytes below the build's stack from it). A build that cannot carry a
 menu is refused with `No menu .nex: press ENTER`.
+
+**The joystick (from 26.12.06).** The command's own menu also works from a joystick or a Mega Drive pad on the
+Kempston port, $1F, so that a player holding one in NXC Games need not reach for the keyboard (the owner, 2026-12-01). A
+`.nex`'s menu does not: the stubs are unchanged. The port is read as NXC Games and the installer read it (`launch.asm`'s
+`scan_pad` and `pad_code`, the same code): bit 0 right, 1 left, 2 down, 3 up, 4 FIRE, 5 C, 6 A, 7 START; a port that reads
+both of two opposite directions ($FF, nothing there; $1F) is no joystick, and nothing on it acts. A button counts only when
+it goes down after being seen up, so the fire that chose the game in NXC Games, still held as the menu starts, does
+nothing until it is let go, and a stuck one never acts.
+
+- Up and down move a marker (the line's paper blue) over the numbered lines, then two more, `PLAY` and under it `BACK`,
+  round again. The menu opens with it on `PLAY`, so in NXC Games fire, let go, fire starts the game with the choices
+  as they were saved.
+- FIRE on a line does what its number key does, rules and the "Also" rows included; on `PLAY` what ENTER does, on `BACK`
+  what BREAK does. Left and right step a line of more than two values (colour sets, languages) back and on, where its key
+  would change it (the main line on; from off only with room for one more); on any other line they do what fire does, and
+  on `PLAY` and `BACK` nothing. START plays, C goes back, and A shows the marked line's help as its key does, changing
+  nothing (no help: nothing).
+- The marker, `PLAY` and `BACK` show from the first press, or from the start when NextREG $7F held $50 as the command
+  started (NXC Games' game chosen with the joystick, below) or fire is held; neither acts.
+  Until then the menu is the keyboard's, as before, but for its keys' row: once the port reads as a joystick it names
+  both, `ENTER/FIRE play   BREAK/C back`. With the marker, `PLAY` goes in the blank row after the lines and `BACK` in the
+  keys' row, each naming its keys, `ENTER/START` and `BREAK/C` (ten lines in two sections leave no blank row: both share
+  the keys' row, half each, with room only for `START` and `C`, or `ENTER` and `BREAK` once a key was used last). The joystick's buttons are named in black on bright green, the keyboard's keys as before.
+- The numbered lines keep their numbers, and every key works as before throughout.
+- While the menu is up, joystick 1 is a Mega Drive pad on port $1F (NextREG $05 mode 101, MD 1), whatever it is set to
+  (the owner's cards have it on cursor keys, which give port $1F nothing; Kempston 1 gives it no A or START), its other
+  bits as they were; NextREG $05 is put back exactly as the menu ends, so that the game gets the joystick as set, as NXC
+  Games and `INSTALL.NEX` do. In I/O mode (111, its pins another device's) it is left alone and never read: no joystick
+  in the menu, and no joystick's view for NXC Games' $50.
+- At the end, the rows it drew are blanked again for `Patching...`, which goes in the keys' row as before.
+
+**Back to NXC Games (from 26.12.06).** As NXC Games starts a game it leaves in NextREG $7F how the game was chosen,
+$50 (`P`) with the joystick or $4C (`L`) with the keyboard; the Browser leaves it alone, $FF since power on. The
+command reads it once at its start, before anything can refuse, and puts $FF back whatever it read, so that a later start
+from the Browser never sees it (`nxc_said`). $50 opens the menu in the joystick's view (above). With $50 or $4C, BREAK at
+the menu (the joystick's C, fire on `BACK`) ends the command with no error and `%X` 3, for the hand-off
+(`NXCHAND.BAS`) to start NXC Games again; from anywhere else BREAK stops with `Cancelled` as before. `%X` 1 (the `.nex`)
+and 2 (the `.z80`, fix off) are as before, and every other refusal is still an error. Without the check's page the menu
+has no joystick, but NextREG $7F is still taken and BREAK still goes back. A hand-off that knows only `%X` 1 takes 3 as
+the `.z80` route, so this needs the hand-off that knows 3, shipped with it.
+
+The code is in the build cache check's page (`pad_idle` and after, in the `ci_*` part), read in with it at each menu
+start (`mp_cache_in`) and mapped at 0x6000 the same way; the menu's part has only a hook: `menu.asm`'s `MENU_PAD` (here
+`mp_draw`, the menu drawn and then the joystick's own over it), MENU_IDLE (`mp_idle`) giving the key the joystick chose,
+which the menu then takes as the keyboard's, and `mp_cache_out` taking the marker off at the end (`pad_end`). Without that
+page (almost no free RAM) there is no joystick in the menu. No other place in the
+command waits for a key: its refusals and the cache's results go back to NextZXOS as an error, with nothing to press.
 
 **Memory.** The menu's page is held from before the menu to the end, so every route needs 8K more than before; the RAM
 messages still name what the rebuild itself needs on top of it. The menu `.nex` needs no more pages than the bare one, but
@@ -651,8 +855,9 @@ fewer seeks (`test_nexclash_pack.py`'s `test_the_first_walk_noted`, against a lo
 Since 26.12.04, as the menu starts, if `c:/dot/NXC` is not there and `c:/dot/NXC.NEW` is, as a power cut between NXC
 Games' update's two renames of the launcher leaves them, the command renames `NXC.NEW` to `NXC` (`mp_rescue`, as
 `tools/nxc_update_ref.py`'s `rescue_launcher` on the update's branch). And a patch that needs a newer loader (its `OPT1`
-level or flags, or no target this one reads) is refused with `This patch needs a newer loader.` and `Press U in NXC
-Games to update.` on the screen first, then the 32 characters NextZXOS shows as before (`level_fail`). Tested on the Z80
+level or flags, or no target this one reads) is refused with `This patch needs a newer loader.` and (since 26.12.06,
+naming the keyboard's U and the actions the joystick reaches) `NXC Games: U, or actions: Update` on the screen first,
+then the 32 characters NextZXOS shows as before (`level_fail`). Tested on the Z80
 harness (`test_nexclash_cache.py`'s `test_the_launcher_rescued`, `test_nxc_format.py`'s `test_levels`).
 
 ## The build cache
