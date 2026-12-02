@@ -2,9 +2,9 @@
 
 Made by `tools/show_batch.py` (spec/SHOW-FORMAT.md). The rule: a patch with an Enhanced colours option has a reel of our build with Enhanced on; any other patch, a reel of our build; the original game is never the reel. A row a published patch: what the rule wants ("Should show"), what its reel shows, its clips and their size, whether its video was made, and a note: the route its reel came by (drift: our build played from its own start on the recording's keys; snapshot: built from the recording's state at a scene change), or why the patch falls short.
 
-- **Meets the rule: 94 of 146** (Enhanced shown 66, our build shown 28). Named exceptions: 52. Failing: 0.
-- Still wipes: 58. Live wipes: 22.
-- The pack in a release: 10688848 bytes (SHOW.IDX and a file a game).
+- **Meets the rule: 144 of 148** (Enhanced shown 94, our build shown 50). Named exceptions: 4. Failing: 0.
+- Still wipes: 45. Live wipes: 13.
+- The pack in a release: 14756342 bytes (SHOW.IDX and a file a game).
 
 ## What the reviews taught the batch
 
@@ -105,156 +105,202 @@ or share the play screen's frame. What changed:
   outline, Smooth scroll(ing), Centred view, McQueen player, Enhanced colours. Options that turn a look back to the
   original's ("Original colours", "Backdrop off"), cheats, speed, sound and keys stay off.
 
+### For later: reels in step with the recording, by construction (2026-12-01)
+
+The play proofs were guesses about our build's picture. One route needs no guess: run our build through the whole
+recording in step with the original, and the frames of any stretch are recorded play. Done once, for Alien Highway:
+
+- The toolkit's `alien_highway_replay` compiles OverSpec's own Next core (the pinned classic source in the reference
+  set, `overspec-classic.zip`) with observers. It runs our build, fed the original's port reads, and checks it against
+  the original at every frame. The published Alien Highway build is byte for byte the record's verified sprites
+  build.
+- A frame dump was added to its probe: after each frame, the core's 320x240 frame buffer for the chosen recorded
+  frames. All 53,962 recorded frames ran in step (0 register errors, 0 RAM errors, 0 wrong pixels), and the 250 frames
+  from frame 2,922 are Alien Highway in play with our sprites. It needs a C compile and a run of a minute or two.
+- It does not generalise as it stands. Most records verify a different way: each hook call is paired with the
+  original from the same state in SkoolKit's simulator, which never holds our whole build's machine. The records whose
+  verifiers use the same compiled core are Alien Highway, BraveStarr, Double Dragon, Comando Tracer, Cauldron II,
+  Heartbroken, Hysteria, Impossamole, Kosmos, Renegade III, Turrican II, Trantor, Gunfright, North Star and Hard
+  Drivin'. Each needs its own wiring: the patched sites and the hooks' page. A game that takes random numbers from R
+  needs the recording's R values too. The probe has no sound yet.
+- The driver is kept outside the repository (~/nxc-show-work/stepreplay/ah_reel.py) until this route is taken up.
+
+### The owner's own play, 2026-12-01: what the queue taught the generator
+
+- **A look option left off** (Bubbler). His first take had the Enhanced line off, so the video was not the patch's
+  look. Each game's line in the queue names the options to switch on, found by name in the patch's menu.
+- **Look lines with no named set** (Chase H.Q., Dynamite Dan II). Their Enhanced line switches a set with no name of
+  its own, or a single colour set sits under the Enhanced colours line. The queue names such a set by its line, so the
+  line to switch on is always shown.
+- **Dark and slow-drawing games fail the cheap checks** (R-Type, Jetpac, Elite). A dark screen or a game that draws
+  every few frames reads as "black" or "hardly changes". A take he played is never refused for that: the cut steps
+  back to the last five seconds that pass, else keeps his last five seconds and says so in the video's `check_note`.
+- **Tape games' loading screens.** A tape patch names its loading screen by `build_screen`, an offset in the tape file.
+  The video looks for it there too, as it does for a snapshot patch.
+- **The queue ending under its own cuts.** The queue finished while the last cuts were still running, and their
+  videos arrived after it said it was done. It now waits for every cut before it ends.
+- **Patches sharing a video.** Other releases of one game (Elite [ELITE128] and [ELITEJCV], played as Elite [a]) share
+  its video. In the pack they share its clips: show/same-video.json, and each gets index entries naming the game's
+  file. Nothing is copied: 48 bytes of SHOW.IDX for each clip.
+- **A game whose play is not the point** (Inferno, a type-in). Its clip is its loading picture as a card, at the
+  owner's word.
+- **Provenance before a release.** Every clip in the pack was checked against the video he passed: the video's play
+  frames against the capture they were made from, and the clip against that capture. One was out of step: Martianoids'
+  capture had been made again after he passed its video, and the new video was kept back while the clip was replaced.
+  Its clip is now made from the passed video itself, its frames read back from the video, 99.99% of pixels exact.
+
 ## The patches
 
 | Patch | Should show | Shows | Reel | Still wipe | Live wipe | Size | Video | Note |
 |---|---|---|---|---|---|---|---|---|
-| 3D Stock Car Championship (1988)(Firebird Software) | Enhanced | Enhanced | yes | yes | no | 106 KB | yes | snapshot; passed by the owner |
-| Abu Simbel Profanation (1985)(Dinamic)(ES) | Enhanced | Enhanced | yes | yes | no | 101 KB | yes | snapshot; passed by the owner |
-| Alien 8 (1985)(Ultimate Play The Game) | Enhanced | none | no | no | no |  |  | EXCEPTION: the machine-played recording never gets past the menus (no lively reel (patch: no stretch of the recording moves; record: no stretch of the recording moves; snapshot: no stretch of the recording moves)) |
-| Alien Highway (1986)(Vortex)[aka Encounter 2] | our build | none | yes | yes | no | 113 KB | yes | EXCEPTION: held: its video failed the owner's review on two versions, and the start-key finder found no start that proves play; it needs a key script or another recording (held: its video failed the owner's review twice; it needs a key script or another recording) |
-| Altered Beast (1988)(Activision)[128K] | Enhanced | Enhanced | yes | yes | yes | 96 KB | yes | drift, published patch; passed by the owner |
-| Arc of Yesod, The (1985)(Thor Computer Software)[128K] | Enhanced | Enhanced | yes | yes | no | 70 KB | yes | snapshot; passed by the owner |
-| Arkanoid (1987)(Imagine) | Enhanced | Enhanced | yes | no | no | 27 KB | yes | snapshot; passed by the owner |
-| Army Moves (1987)(Imagine)(128K)[re-release] | Enhanced | Enhanced | yes | no | no | 104 KB | yes | drift, published patch; passed by the owner |
-| Atic Atac (1983)(Ultimate Play The Game) | Enhanced | none | no | no | no |  |  | EXCEPTION: played from its start on the recording's keys, our build never gets past its title or menus; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start, the build shows no 5 seconds of play away f |
-| Atom Ant (1990)(Hi-Tec)(48K-128K) | Enhanced | Enhanced | yes | yes | no | 205 KB | yes | drift, published patch; passed by the owner |
-| Auf Wiedersehen Monty (1987)(Gremlin Graphics Software) | our build | our build | yes | yes | no | 96 KB | yes | drift, published patch; passed by the owner; machine-played recording; the record's own build is not the published one |
-| Batman (1986)(Ocean)[48-128K] | Enhanced | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the toolkit's engine for it builds only from the record's own start snapshot, not a mid-game state; the machine-played recording never gets past the menus (no lively reel (patch: no lively stretch: played fr |
-| Beyond the Ice Palace (1988)(Elite Systems)(128K) | our build | none | yes | yes | no | 40 KB | yes | EXCEPTION: held: its video failed the owner's review on two versions, and the start-key finder found no start that proves play; it needs a key script or another recording (held: its video failed the owner's review twice; it needs a key script or another recording) |
-| Bomb Jack (1986)(Elite Systems) | Enhanced | Enhanced | yes | no | no | 112 KB | yes | drift, published patch; passed by the owner |
-| Booty (1984)(Firebird) | Enhanced | Enhanced | yes | no | yes | 203 KB | yes | drift, published patch; passed by the owner; the record's own build is not the published one |
-| BraveStarr (1987)(Go!)[128K] | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the toolkit's engine for it builds only from the record's own start snapshot, not a mid-game state; played from its start on the recording's keys, our build never gets past its title or menus (no lively reel |
-| Bruce Lee (1985)(U.S. Gold) | Enhanced | Enhanced | yes | no | no | 36 KB | yes | drift, published patch; passed by the owner |
-| Bubble Bobble (1987)(Firebird Software)[48-128K] | Enhanced | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be prov |
-| Bubbler (1987)(Ultimate Play The Game) | Enhanced | none | yes | yes | yes | 158 KB | yes | EXCEPTION: held: its video failed the owner's review on two versions, and the start-key finder found no start that proves play; it needs a key script or another recording (held: its video failed the owner's review twice; it needs a key script or another recording) |
-| Cabal (1988)(Ocean)[128K] | Enhanced | Enhanced | yes | yes | no | 242 KB | yes | drift, published patch; passed by the owner |
-| Castle Master (1990)(Incentive) | our build | none | no | no | no |  |  | EXCEPTION: a tape patch with no record: there is no recording and no start snapshot for the toolkit to build our game from; it needs a record (start snapshot and rebuild recipe) (no recording, and none could be made) |
-| Cauldron (1985)(Palace) | Enhanced | Enhanced | yes | no | no | 118 KB | yes | drift, published patch; passed by the owner; the record's own build is not the published one |
-| Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software) | our build | our build | yes | yes | yes | 62 KB | yes | drift, published patch; passed by the owner |
-| Chase H.Q. (1989)(Ocean)(128K) | our build | our build | yes | yes | yes | 171 KB | yes | drift, published patch; passed by the owner; machine-played recording |
-| Chuckie Egg (1983)(A'n'F) | Enhanced | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be prov |
-| Cisco Heat (1991)(Image Works)(128K) | our build | our build | yes | no | no | 163 KB | yes | drift, published patch; passed by the owner |
-| Cobra (1986)(Ocean) | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; from the recording's own state: no lively stretch from the recording's own state: from frame 727: the player sta; the machine-played recording never gets past the menus (no lively reel (patch: no lively stre |
-| Comando Quatro (1989)(Zigurat)(ES) | our build | our build | yes | yes | yes | 133 KB | yes | drift, published patch; passed by the owner |
-| Comando Tracer (1989)(Dinamic Software)(es) | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the toolkit's engine for it builds only from the record's own start snapshot, not a mid-game state; its recordings have no scene change to start our build at (no lively reel (patch: no lively stretch: played |
-| Commando (1985)(Elite Systems) | our build | none | no | no | no |  |  | EXCEPTION: the first part of its recordings, all a build played from the start can follow, is under 5 seconds; played from its start on the recording's keys, our build never gets past its title or menus; the record's own build is not the published one, so only the published build was tried (no livel |
-| Cookie (1983)(Ultimate Play The Game)[16K] | Enhanced | Enhanced | yes | yes | no | 83 KB | yes | snapshot; passed by the owner |
-| Cybernoid - The Fighting Machine (1988)(Hewson Consultants)(128K) | Enhanced | Enhanced | yes | no | no | 124 KB | yes | drift, published patch; passed by the owner |
+| 3D Stock Car Championship (1988)(Firebird Software) | Enhanced | Enhanced | yes | yes | no | 106 KB | yes | snapshot |
+| Abu Simbel Profanation (1985)(Dinamic)(ES) | Enhanced | Enhanced | yes | yes | no | 101 KB | yes | snapshot |
+| Alien 8 (1985)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 41 KB | yes | played by the owner |
+| Alien Highway (1986)(Vortex)[aka Encounter 2] | our build | our build | yes | no | no | 131 KB | yes | played by the owner |
+| Altered Beast (1988)(Activision)[128K] | Enhanced | Enhanced | yes | yes | yes | 96 KB | yes | drift, published patch |
+| Arc of Yesod, The (1985)(Thor Computer Software)[128K] | Enhanced | Enhanced | yes | yes | no | 70 KB | yes | snapshot |
+| Arkanoid (1987)(Imagine) | Enhanced | Enhanced | yes | no | no | 27 KB | yes | snapshot |
+| Army Moves (1987)(Imagine)(128K)[re-release] | Enhanced | Enhanced | yes | no | no | 104 KB | yes | drift, published patch |
+| Atic Atac (1983)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 55 KB | yes | played by the owner |
+| Atom Ant (1990)(Hi-Tec)(48K-128K) | Enhanced | Enhanced | yes | yes | no | 205 KB | yes | drift, published patch |
+| Auf Wiedersehen Monty (1987)(Gremlin Graphics Software) | our build | our build | yes | yes | no | 96 KB | yes | drift, published patch; machine-played recording; the record's own build is not the published one |
+| Batman (1986)(Ocean)[48-128K] | Enhanced | Enhanced | yes | no | no | 93 KB | yes | played by the owner |
+| Beyond the Ice Palace (1988)(Elite Systems)(128K) | our build | our build | yes | no | no | 57 KB | yes | played by the owner |
+| Bomb Jack (1986)(Elite Systems) | Enhanced | Enhanced | yes | no | no | 112 KB | yes | drift, published patch |
+| Booty (1984)(Firebird) | Enhanced | Enhanced | yes | no | yes | 203 KB | yes | drift, published patch; the record's own build is not the published one |
+| BraveStarr (1987)(Go!)[128K] | our build | our build | yes | no | no | 113 KB | yes | played by the owner |
+| Bruce Lee (1985)(U.S. Gold) | Enhanced | Enhanced | yes | no | no | 36 KB | yes | drift, published patch |
+| Bubble Bobble (1987)(Firebird Software)[48-128K] | Enhanced | none | no | no | no |  |  | EXCEPTION: no video: the one he passed came from a build that was not the published one, and it was lost when a re-make failed; it needs his take (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be proven; patch: no lively stretch: play |
+| Bubbler (1987)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 106 KB | yes | played by the owner |
+| Cabal (1988)(Ocean)[128K] | Enhanced | Enhanced | yes | yes | no | 242 KB | yes | drift, published patch |
+| Castle Master (1990)(Incentive) | our build | our build | yes | no | no | 62 KB | yes | played by the owner; opens on its title picture (the patch has no loading picture) |
+| Cauldron (1985)(Palace) | Enhanced | Enhanced | yes | no | no | 119 KB | yes | drift, published patch; the record's own build is not the published one |
+| Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software) | our build | our build | yes | yes | yes | 63 KB | yes | drift, published patch |
+| Chase H.Q. (1989)(Ocean)(128K) | our build | our build | yes | yes | yes | 171 KB | yes | drift, published patch; machine-played recording |
+| Chuckie Egg (1983)(A'n'F) | Enhanced | Enhanced | yes | no | no | 19 KB | yes | played by the owner |
+| Cisco Heat (1991)(Image Works)(128K) | our build | our build | yes | no | no | 163 KB | yes | drift, published patch |
+| Cobra (1986)(Ocean) | our build | our build | yes | no | no | 199 KB | yes | played by the owner |
+| Comando Quatro (1989)(Zigurat)(ES) | our build | our build | yes | yes | yes | 133 KB | yes | drift, published patch |
+| Comando Tracer (1989)(Dinamic Software)(es) | our build | our build | yes | no | no | 173 KB | yes | played by the owner |
+| Commando (1985)(Elite Systems) | our build | our build | yes | no | no | 82 KB | yes | played by the owner |
+| Cookie (1983)(Ultimate Play The Game)[16K] | Enhanced | Enhanced | yes | yes | no | 83 KB | yes | snapshot |
+| Cybernoid - The Fighting Machine (1988)(Hewson Consultants)(128K) | Enhanced | Enhanced | yes | no | no | 124 KB | yes | drift, published patch |
 | Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K) | Enhanced | Enhanced | yes | no | no | 30 KB | yes | start keys and a walk, published patch; machine-played recording |
-| Cyberun (1985)(Ultimate Play The Game) | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the machine-played recording never gets past the menus (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be proven; patch: no stretch of the rec |
-| Cyclone (1985)(Vortex) | our build | our build | yes | yes | yes | 69 KB | yes | drift, published patch; passed by the owner; the record's own build is not the published one |
-| Darkman (1991)(Ocean)[128K] | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the toolkit's engine for it builds only from the record's own start snapshot, not a mid-game state; the machine-played recording never gets past the menus (no lively reel (patch: no lively stretch: played fr |
-| Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters) | Enhanced | Enhanced | yes | yes | no | 109 KB | yes | drift, published patch; passed by the owner; the record's own build is not the published one |
-| Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K) | Enhanced | none | no | no | no |  |  | EXCEPTION: played from its start on the recording's keys, our build never gets past its title or menus; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start, the build shows no 5 seconds of play away f |
-| Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K) | Enhanced | Enhanced | yes | yes | no | 105 KB | yes | drift, published patch; passed by the owner; the record's own build is not the published one |
-| Dizzy 4 - Magicland Dizzy (1990)(Code Masters)(128K) | Enhanced | Enhanced | yes | yes | no | 104 KB | yes | drift, published patch; passed by the owner; the record's own build is not the published one |
-| Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code Masters)(128K) | Enhanced | Enhanced | yes | yes | yes | 199 KB | yes | drift, published patch; machine-played recording; the record's own build is not the published one |
-| Dizzy V - Spellbound Dizzy (1991)(Codemasters) | Enhanced | Enhanced | yes | no | no | 151 KB | yes | drift, published patch; passed by the owner; the record's own build is not the published one |
-| Dizzy VII - Crystal Kingdom Dizzy (1992)(Codemasters)[128K] | Enhanced | Enhanced | yes | yes | no | 120 KB | yes | drift, published patch; passed by the owner |
-| Double Dragon (1988)(Mastertronic Plus) | our build | our build | yes | no | no | 123 KB | yes | drift, toolkit build; passed by the owner |
-| Dynamite Dan (1985)(Mirrorsoft) | Enhanced | Enhanced | yes | no | no | 23 KB | yes | start keys and a walk, published patch; the record's own build is not the published one |
-| Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft) | our build | our build | yes | yes | no | 82 KB | yes | snapshot; passed by the owner |
-| Elite (1985)(Firebird) | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be prov |
-| Elite (1985)(Firebird) | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be prov |
-| Elite (1985)(Firebird) | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be prov |
-| Everyone's a Wally (1985)(Mikro-Gen) | Enhanced | Enhanced | yes | yes | yes | 102 KB | yes | drift, published patch; passed by the owner; the record's own build is not the published one |
-| Exolon (1987)(Hewson Consultants)(128K) | Enhanced | none | yes | yes | no | 53 KB | yes | EXCEPTION: held: its video failed the owner's review on two versions, and the start-key finder found no start that proves play; it needs a key script or another recording (held: its video failed the owner's review twice; it needs a key script or another recording) |
-| Finders Keepers (1985)(Mastertronic)[Magic Knight 1] | our build | our build | yes | yes | no | 64 KB | yes | drift, published patch; passed by the owner |
-| Firelord (1986)(Hewson Consultants) | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be proven)) |
-| Flying Shark (1987)(Firebird) | our build | our build | yes | no | no | 199 KB | yes | drift, published patch; passed by the owner |
-| Game Over (1987)(Imagine)(128K)[re-release] | Enhanced | Enhanced | yes | yes | no | 110 KB | yes | drift, published patch; passed by the owner |
-| Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | Enhanced | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; its recordings have no scene change to start our build at; the machine-played recording never gets past the menus (no lively reel (patch: no lively stretch: played from its start, our build never shows a spr |
-| Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; from the recording's own state: the replay ran past frame -1 before it could be paused; the machine-played recording never gets past the menus (no lively reel (patch: no lively stretch: played from its start |
-| Gauntlet (1986)(US Gold) | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be prov |
-| Ghosts 'n Goblins (1986)(Elite Systems) | Enhanced | Enhanced | yes | no | no | 146 KB | yes | drift, published patch; passed by the owner |
-| Great Escape, The (1986)(Ocean) | Enhanced | Enhanced | yes | no | no | 18 KB | yes | drift, published patch; passed by the owner; machine-played recording; the record's own build is not the published one |
-| Green Beret (1986)(Imagine) | Enhanced | Enhanced | yes | yes | yes | 131 KB | yes | drift, published patch; passed by the owner |
-| Gryzor (1987)(Ocean)(48K-128K) | Enhanced | Enhanced | yes | no | no | 101 KB | yes | drift, published patch; passed by the owner |
-| Gunfright (1985)(Ultimate Play The Game) | Enhanced | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be proven; patch: no lively stretch: played from its start, our build never shows a sprite, so  |
-| Gunrunner (1987)(Hewson Consultants) | Enhanced | Enhanced | yes | yes | no | 66 KB | yes | drift, published patch; passed by the owner |
-| Hard Drivin' (1989)(Domark)(128K) | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be proven)) |
-| Head over Heels (1987)(Ocean)(128K) | Enhanced | Enhanced | yes | yes | yes | 148 KB | yes | drift, published patch; passed by the owner |
-| Heartbroken (1989)(Atlantis Software) | our build | none | no | no | no |  |  | EXCEPTION: played from its start on the recording's keys, our build never gets past its title or menus; its recordings have no scene change to start our build at; no lively stretch: played from its start, our build never shows a sprite, so pla (no lively reel (patch: no lively stretch: played from i |
-| Heartland (1986)(Odin Computer Graphics) | our build | our build | yes | no | no | 24 KB | yes | drift, published patch; passed by the owner |
-| Herbert's Dummy Run (1985)(Mikro-Gen) | Enhanced | Enhanced | yes | no | no | 51 KB | yes | drift, published patch; passed by the owner; machine-played recording |
-| Highway Encounter (1985)(Vortex) | Enhanced | Enhanced | yes | no | no | 176 KB | yes | drift, published patch; passed by the owner |
-| Hysteria (1987)(Software Projects) | Enhanced | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; its recordings have no scene change to start our build at (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be proven; record: no lively stretch |
-| Ikari Warriors (1988)(Elite Systems)(48K-128K) | Enhanced | Enhanced | yes | yes | no | 278 KB | yes | snapshot; passed by the owner |
-| Impossamole (1990)(Gremlin Graphics Software) | our build | our build | yes | no | no | 112 KB | yes | drift, published patch |
-| Incredible Shrinking Fireman, The (1986)(Mastertronic) | our build | our build | yes | yes | yes | 136 KB | yes | drift, published patch; the record's own build is not the published one |
-| Inferno (1993)(Proxima Software) | our build | none | no | no | no |  |  | EXCEPTION: a tape patch with no record: there is no recording and no start snapshot for the toolkit to build our game from; it needs a record (start snapshot and rebuild recipe) (no recording, and none could be made) |
-| Into the Eagle's Nest (1987)(Pandora)(128K) | Enhanced | Enhanced | yes | no | no | 52 KB | yes | drift, published patch; passed by the owner |
-| Jack the Nipper (1986)(Gremlin Graphics Software) | Enhanced | Enhanced | yes | no | no | 46 KB | yes | drift, published patch; passed by the owner |
-| Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics Software) | Enhanced | Enhanced | yes | no | no | 140 KB | yes | start keys and a walk, published patch |
-| Jet Pac (1983)(Ultimate Play The Game)(16K) | Enhanced | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be prov |
-| Jet Set Willy (1984)(Software Projects) | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the machine-played recording never gets past the menus; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start |
-| Jilly's Farm Volume 1 - SokoBAArn! (2017)(Bob's Stuff) | Enhanced | none | no | no | no |  |  | EXCEPTION: the machine-played recording never gets past the menus; its recordings have no scene change to start our build at (no lively reel (patch: no stretch of the recording moves; record: no stretch of the recording moves; snapshot: no stretch of the recording moves; snapshot: no scene change in |
-| Knight Lore (1984)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 182 KB | yes | start keys and a walk, published patch; machine-played recording |
-| Knight Tyme (1986)(Mastertronic Added Dimension)(128K) | Enhanced | none | no | no | no |  |  | EXCEPTION: its recordings play only on the Next's own ROM, which SkoolKit (the recording reader) does not model; the machine-played recording never gets past the menus; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: the recording plays  |
-| Kosmos (1989)(Atlantis Software) | our build | our build | yes | yes | no | 77 KB | yes | snapshot; passed by the owner |
-| Lode Runner (1984)(Software Projects)(128K) | Enhanced | none | no | no | no |  |  | EXCEPTION: the first part of its recordings, all a build played from the start can follow, is under 5 seconds; the machine-played recording never gets past the menus; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: the recording plays on |
-| Lunar Jetman (1983)(Ultimate Play The Game) | Enhanced | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the machine-played recording never gets past the menus; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start |
-| M.O.V.I.E. (1986)(Imagine) | Enhanced | Enhanced | yes | yes | yes | 89 KB | yes | drift, published patch; passed by the owner; the record's own build is not the published one |
-| Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(128K)(ES) | Enhanced | Enhanced | yes | yes | no | 266 KB | yes | drift, published patch; passed by the owner |
-| Manic Miner (1983)(Bug-Byte Software) | our build | our build | yes | yes | no | 49 KB | yes | snapshot; passed by the owner; opens on its title picture (the patch has no loading picture) |
-| Martianoids (1987)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 112 KB | yes | drift, published patch; passed by the owner |
-| Match Day (1984)(Ocean) | our build | our build | yes | yes | yes | 162 KB | yes | drift, published patch; passed by the owner; the record's own build is not the published one |
-| Match Day II (1987)(Ocean) | our build | our build | yes | no | no | 73 KB | yes | drift, toolkit build; passed by the owner |
-| Metabolis (1985)(Gremlin Graphics Software) | our build | none | no | no | no |  |  | EXCEPTION: the machine-played recording never gets past the menus; the toolkit's engine for it builds only from the record's own start snapshot, not a mid-game state; its recordings have no scene change to start our build at; played from its start on the recording's keys, our build never gets past i |
-| Midnight Resistance (1990)(Ocean)(128K) | our build | none | no | no | no |  |  | EXCEPTION: the first part of its recordings, all a build played from the start can follow, is under 5 seconds; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: the recording plays only 250 frames: too short; patch: the recording plays onl |
-| Moley Christmas (1987)(Gremlin Graphics Software - Your Sinclair) | our build | our build | yes | yes | no | 92 KB | yes | snapshot; passed by the owner; machine-played recording |
-| Monty is Innocent (1985)(Gremlin Graphics Software) | our build | our build | yes | no | no | 93 KB | yes | drift, published patch; passed by the owner |
-| Monty on the Run (1985)(Gremlin Graphics Software) | our build | our build | yes | yes | no | 72 KB | yes | snapshot; passed by the owner |
-| Nemesis the Warlock (1987)(Erbe Software)[re-release] | our build | our build | yes | yes | yes | 168 KB | yes | drift, published patch; passed by the owner; opens on its title picture (the patch has no loading picture) |
+| Cyberun (1985)(Ultimate Play The Game) | our build | our build | yes | no | no | 74 KB | yes | played by the owner |
+| Cyclone (1985)(Vortex) | our build | our build | yes | yes | yes | 69 KB | yes | drift, published patch; the record's own build is not the published one |
+| Darkman (1991)(Ocean)[128K] | our build | our build | yes | no | no | 48 KB | yes | played by the owner |
+| Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters) | Enhanced | Enhanced | yes | yes | no | 109 KB | yes | drift, published patch; the record's own build is not the published one |
+| Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K) | Enhanced | Enhanced | yes | no | no | 231 KB | yes | played by the owner |
+| Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K) | Enhanced | Enhanced | yes | yes | no | 105 KB | yes | drift, published patch; the record's own build is not the published one |
+| Dizzy 4 - Magicland Dizzy (1990)(Code Masters)(128K) | Enhanced | Enhanced | yes | yes | no | 104 KB | yes | drift, published patch; the record's own build is not the published one |
+| Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code Masters)(128K) | Enhanced | Enhanced | yes | no | no | 43 KB | yes | played by the owner |
+| Dizzy V - Spellbound Dizzy (1991)(Codemasters) | Enhanced | Enhanced | yes | no | no | 151 KB | yes | drift, published patch; the record's own build is not the published one |
+| Dizzy VII - Crystal Kingdom Dizzy (1992)(Codemasters)[128K] | Enhanced | Enhanced | yes | yes | no | 120 KB | yes | drift, published patch |
+| Double Dragon (1988)(Mastertronic Plus) | our build | our build | yes | no | no | 123 KB | yes | drift, toolkit build |
+| Dynamite Dan (1985)(Mirrorsoft) | Enhanced | Enhanced | yes | no | no | 49 KB | yes | played by the owner |
+| Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft) | Enhanced | Enhanced | yes | no | no | 65 KB | yes | played by the owner |
+| Elite (1985)(Firebird) | our build | our build | yes | no | no | 12 KB | yes | played by the owner |
+| Elite (1985)(Firebird) | our build | none | no | no | no |  | yes | EXCEPTION: another release of Elite: it plays the clips of Elite (1985)(Firebird)[a].nxc (show/same-video.json) (not captured yet) |
+| Elite (1985)(Firebird) | our build | none | no | no | no |  | yes | EXCEPTION: another release of Elite: it plays the clips of Elite (1985)(Firebird)[a].nxc (show/same-video.json) (not captured yet) |
+| Everyone's a Wally (1985)(Mikro-Gen) | Enhanced | Enhanced | yes | yes | yes | 102 KB | yes | drift, published patch; the record's own build is not the published one |
+| Exolon (1987)(Hewson Consultants)(128K) | Enhanced | Enhanced | yes | no | no | 54 KB | yes | played by the owner |
+| Finders Keepers (1985)(Mastertronic)[Magic Knight 1] | our build | our build | yes | yes | no | 64 KB | yes | drift, published patch |
+| Firelord (1986)(Hewson Consultants) | our build | our build | yes | no | no | 167 KB | yes | played by the owner |
+| Flying Shark (1987)(Firebird) | our build | our build | yes | no | no | 199 KB | yes | drift, published patch |
+| Game Over (1987)(Imagine)(128K)[re-release] | Enhanced | Enhanced | yes | yes | no | 110 KB | yes | drift, published patch |
+| Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | Enhanced | Enhanced | yes | no | no | 46 KB | yes | played by the owner |
+| Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | our build | our build | yes | no | no | 7 KB | yes | played by the owner |
+| Gauntlet (1986)(US Gold) | our build | our build | yes | no | no | 68 KB | yes | played by the owner; opens on its title picture (the patch has no loading picture) |
+| Ghosts 'n Goblins (1986)(Elite Systems) | Enhanced | Enhanced | yes | no | no | 146 KB | yes | drift, published patch |
+| Great Escape, The (1986)(Ocean) | Enhanced | Enhanced | yes | no | no | 18 KB | yes | drift, published patch; machine-played recording; the record's own build is not the published one |
+| Green Beret (1986)(Imagine) | Enhanced | Enhanced | yes | no | no | 279 KB | yes | played by the owner |
+| Gryzor (1987)(Ocean)(48K-128K) | Enhanced | Enhanced | yes | no | no | 101 KB | yes | drift, published patch |
+| Gunfright (1985)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 38 KB | yes | played by the owner |
+| Gunrunner (1987)(Hewson Consultants) | Enhanced | Enhanced | yes | yes | no | 66 KB | yes | drift, published patch |
+| Hard Drivin' (1989)(Domark)(128K) | our build | our build | yes | no | no | 64 KB | yes | played by the owner |
+| Head over Heels (1987)(Ocean)(128K) | Enhanced | Enhanced | yes | yes | yes | 149 KB | yes | drift, published patch |
+| Heartbroken (1989)(Atlantis Software) | our build | our build | yes | no | no | 166 KB | yes | played by the owner |
+| Heartland (1986)(Odin Computer Graphics) | our build | our build | yes | no | no | 24 KB | yes | drift, published patch |
+| Herbert's Dummy Run (1985)(Mikro-Gen) | Enhanced | Enhanced | yes | no | no | 51 KB | yes | drift, published patch; machine-played recording |
+| Highway Encounter (1985)(Vortex) | Enhanced | Enhanced | yes | no | no | 176 KB | yes | drift, published patch |
+| Hysteria (1987)(Software Projects) | Enhanced | Enhanced | yes | no | no | 206 KB | yes | played by the owner |
+| Ikari Warriors (1988)(Elite Systems)(48K-128K) | Enhanced | Enhanced | yes | yes | no | 278 KB | yes | snapshot |
+| Impossamole (1990)(Gremlin Graphics Software) | our build | our build | yes | no | no | 40 KB | yes | played by the owner |
+| Incredible Shrinking Fireman, The (1986)(Mastertronic) | our build | our build | yes | no | no | 57 KB | yes | played by the owner |
+| Inferno (1993)(Proxima Software) | our build | none | no | no | no | 7 KB | yes | EXCEPTION: a type-in: its clip is its loading picture as a card, at the owner's word (2026-12-01) (not captured yet) |
+| Into the Eagle's Nest (1987)(Pandora)(128K) | Enhanced | Enhanced | yes | no | no | 52 KB | yes | drift, published patch |
+| Jack the Nipper (1986)(Gremlin Graphics Software) | Enhanced | Enhanced | yes | no | no | 46 KB | yes | drift, published patch |
+| Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics Software) | Enhanced | Enhanced | yes | no | no | 127 KB | yes | played by the owner |
+| Jet Pac (1983)(Ultimate Play The Game)(16K) | Enhanced | Enhanced | yes | no | no | 50 KB | yes | played by the owner |
+| Jet Set Willy (1984)(Software Projects) | our build | our build | yes | no | no | 27 KB | yes | played by the owner |
+| Jilly's Farm Volume 1 - SokoBAArn! (2017)(Bob's Stuff) | Enhanced | Enhanced | yes | no | no | 58 KB | yes | played by the owner |
+| Knight Lore (1984)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 145 KB | yes | start keys and a walk, published patch; machine-played recording |
+| Knight Tyme (1986)(Mastertronic Added Dimension)(128K) | Enhanced | Enhanced | yes | no | no | 98 KB | yes | played by the owner |
+| Kosmos (1989)(Atlantis Software) | our build | our build | yes | yes | no | 77 KB | yes | snapshot |
+| Lode Runner (1984)(Software Projects)(128K) | Enhanced | Enhanced | yes | no | no | 46 KB | yes | played by the owner |
+| Lunar Jetman (1983)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 57 KB | yes | played by the owner |
+| M.O.V.I.E. (1986)(Imagine) | Enhanced | Enhanced | yes | yes | yes | 89 KB | yes | drift, published patch; the record's own build is not the published one |
+| Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(128K)(ES) | Enhanced | Enhanced | yes | yes | no | 266 KB | yes | drift, published patch |
+| Manic Miner (1983)(Bug-Byte Software) | our build | our build | yes | yes | no | 49 KB | yes | snapshot |
+| Martianoids (1987)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 107 KB | yes | drift, published patch |
+| Match Day (1984)(Ocean) | our build | our build | yes | yes | yes | 162 KB | yes | drift, published patch; the record's own build is not the published one |
+| Match Day II (1987)(Ocean) | our build | our build | yes | no | no | 73 KB | yes | drift, toolkit build |
+| Metabolis (1985)(Gremlin Graphics Software) | our build | our build | yes | no | no | 57 KB | yes | played by the owner |
+| Midnight Resistance (1990)(Ocean)(128K) | our build | our build | yes | no | no | 146 KB | yes | played by the owner |
+| Moley Christmas (1987)(Gremlin Graphics Software - Your Sinclair) | our build | our build | yes | yes | no | 92 KB | yes | snapshot; machine-played recording |
+| Monty is Innocent (1985)(Gremlin Graphics Software) | our build | our build | yes | no | no | 93 KB | yes | drift, published patch |
+| Monty on the Run (1985)(Gremlin Graphics Software) | our build | our build | yes | yes | no | 72 KB | yes | snapshot |
+| Nemesis the Warlock (1987)(Erbe Software)[re-release] | our build | our build | yes | yes | yes | 168 KB | yes | drift, published patch; opens on its title picture (the patch has no loading picture) |
 | New Zealand Story, The (1989)(Ocean)(48K-128K) | Enhanced | Enhanced | yes | no | no | 34 KB | yes | start keys and a walk, published patch; machine-played recording |
-| Nightshade (1985)(Ultimate Play The Game) | Enhanced | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; its recordings have no scene change to start our build at; the machine-played recording never gets past the menus (no lively reel (patch: no lively stretch: played from its start, our build never shows a spr |
-| Nodes of Yesod (1985)(Odin Computer Graphics)(128K) | Enhanced | Enhanced | yes | no | no | 76 KB | yes | drift, published patch; passed by the owner |
-| North Star (1988)(Gremlin Graphics Software) | our build | our build | yes | yes | no | 152 KB | yes | snapshot; passed by the owner |
-| Official Father Christmas Game, The (1989)(Alternative) | our build | none | yes | yes | yes | 70 KB | yes | EXCEPTION: held: its video failed the owner's review on two versions, and the start-key finder found no start that proves play; it needs a key script or another recording (held: its video failed the owner's review twice; it needs a key script or another recording) |
-| Olli & Lissa - The Ghost of Shilmoore Castle (1986)(Firebird Software) | Enhanced | none | no | no | no |  |  | EXCEPTION: a tape patch with no record: there is no recording and no start snapshot for the toolkit to build our game from; it needs a record (start snapshot and rebuild recipe) (no recording, and none could be made) |
+| Nightshade (1985)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 33 KB | yes | played by the owner |
+| Nodes of Yesod (1985)(Odin Computer Graphics)(128K) | Enhanced | Enhanced | yes | no | no | 76 KB | yes | drift, published patch |
+| North Star (1988)(Gremlin Graphics Software) | our build | our build | yes | yes | no | 152 KB | yes | snapshot |
+| Official Father Christmas Game, The (1989)(Alternative) | our build | our build | yes | no | no | 84 KB | yes | played by the owner |
+| Olli & Lissa - The Ghost of Shilmoore Castle (1986)(Firebird Software) | Enhanced | Enhanced | yes | no | no | 46 KB | yes | played by the owner |
 | Olli & Lissa II - Halloween (1987)(Silverbird Software) | Enhanced | Enhanced | yes | no | no | 65 KB | yes | start keys and a walk, published patch |
-| Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters) | Enhanced | none | no | no | no |  |  | EXCEPTION: a tape patch with no record: there is no recording and no start snapshot for the toolkit to build our game from; it needs a record (start snapshot and rebuild recipe) (no recording, and none could be made) |
-| Pac-Mania (1988)(Grandslam)(128K) | Enhanced | Enhanced | yes | no | no | 97 KB | yes | drift, published patch; passed by the owner; machine-played recording |
-| Page and the Curse of the Pharaoh (2015-01-23)(T.D.F. micro-visions)(48K-128K) | Enhanced | Enhanced | yes | no | no | 68 KB | yes | drift, toolkit build; passed by the owner |
-| Pentagram (1986)(Ultimate Play The Game) | Enhanced | Enhanced | yes | yes | no | 95 KB | yes | snapshot; passed by the owner |
-| Platoon (1988)(Ocean)[128K] | Enhanced | Enhanced | yes | yes | yes | 241 KB | yes | drift, published patch; passed by the owner |
-| Pssst (1983)(Ultimate Play The Game)[16K] | Enhanced | Enhanced | yes | yes | no | 74 KB | yes | snapshot; passed by the owner |
-| Pyjamarama (1984)(Mikro-Gen) | Enhanced | Enhanced | yes | yes | no | 67 KB | yes | snapshot; passed by the owner |
-| Quazatron (1986)(Hewson Consultants) | Enhanced | none | no | no | no |  |  | EXCEPTION: played from its start on the recording's keys, our build never gets past its title or menus; the machine-played recording never gets past the menus (no lively reel (patch: no lively stretch: played from its start, the build shows no 5 seconds of play away from its title and menus; patch:  |
-| R-Type (1988)(Electric Dreams Software) | our build | none | no | no | no |  |  | EXCEPTION: the walk after the start keys shows no 5 seconds of proven play; played from its start on the recording's keys, our build never gets past its title or menus; the record's own build is not the published one, so only the published build was tried (no lively reel (script: the walk after the  |
-| R-Type (1988)(Electric Dreams Software) | our build | our build | yes | no | no | 30 KB | yes | drift, published patch; machine-played recording; the record's own build is not the published one |
-| Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | our build | none | yes | yes | yes | 115 KB | yes | EXCEPTION: held: its video failed the owner's review on two versions, and the start-key finder found no start that proves play; it needs a key script or another recording; the record's own build is not the published one, so only the published build was tried (held: its video failed the owner's revie |
-| Rambo - First Blood Part II (1985)(Ocean) | Enhanced | Enhanced | yes | no | no | 196 KB | yes | drift, published patch; passed by the owner |
-| Renegade (1987)(Imagine)(128K) | Enhanced | Enhanced | yes | yes | no | 75 KB | yes | drift, toolkit build; passed by the owner |
-| Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K] | our build | our build | yes | no | no | 115 KB | yes | drift, toolkit build; passed by the owner |
-| Rick Dangerous (1989)(Firebird Software)[48-128K] | Enhanced | Enhanced | yes | yes | no | 187 KB | yes | snapshot; passed by the owner |
-| Rick Dangerous 2 (1990)(Micro Style)(48K-128K) | Enhanced | Enhanced | yes | yes | no | 112 KB | yes | snapshot; passed by the owner |
-| Road Runner and Wile E. Coyote (1991)(Hi-Tec Software)[48-128K] | Enhanced | Enhanced | yes | yes | yes | 218 KB | yes | drift, published patch |
-| Robin of the Wood (1985)(Odin Computer Graphics) | our build | our build | yes | no | no | 101 KB | yes | drift, published patch; passed by the owner |
-| Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(128K) | Enhanced | Enhanced | yes | yes | no | 160 KB | yes | drift, published patch; passed by the owner |
-| Sabre Wulf (1984)(Ultimate Play The Game) | Enhanced | Enhanced | yes | yes | yes | 107 KB | yes | drift, published patch; passed by the owner; machine-played recording |
-| Scooby Doo in the Castle Mystery (1986)(Elite Systems) | Enhanced | none | yes | yes | yes | 163 KB | yes | EXCEPTION: held: its video failed the owner's review on two versions, and the start-key finder found no start that proves play; it needs a key script or another recording (held: its video failed the owner's review twice; it needs a key script or another recording) |
-| Seymour at the Movies (1991)(Codemasters)[128K] | our build | our build | yes | no | no | 38 KB | yes | drift, published patch; passed by the owner |
-| Silkworm (1989)(Virgin Games)(128K) | Enhanced | Enhanced | yes | no | no | 97 KB | yes | drift, published patch; passed by the owner |
-| Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K] | Enhanced | Enhanced | yes | no | no | 112 KB | yes | drift, toolkit build; passed by the owner |
-| Smash TV (1991)(Ocean)(128K) | our build | none | no | no | no |  |  | EXCEPTION: the first part of its recordings, all a build played from the start can follow, is under 5 seconds; no lively stretch: played from its start, our build never shows a sprite, so pla; the record's own build is not the published one, so only the published build was tried (no lively reel (pat |
-| Solomon's Key (1987)(U.S. Gold) | Enhanced | Enhanced | yes | no | no | 99 KB | yes | drift, published patch; passed by the owner |
-| Space Harrier (1986)(Elite Systems) | Enhanced | Enhanced | yes | yes | yes | 304 KB | yes | drift, published patch; machine-played recording |
-| Spellbound (1985)(Mastertronic Added Dimension)(128K) | Enhanced | Enhanced | yes | no | no | 62 KB | yes | drift, published patch; passed by the owner |
-| Starquake (1985)(Bubble Bus) | our build | our build | yes | yes | no | 181 KB | yes | drift, published patch; passed by the owner; the record's own build is not the published one |
-| Stormbringer (1987)(Mastertronic Added Dimension)[128K][Magic Knight 4] | Enhanced | Enhanced | yes | no | no | 88 KB | yes | drift, published patch; passed by the owner |
-| Super Tank Simulator (1989)(Codemasters) | Enhanced | none | yes | yes | no | 64 KB | yes | EXCEPTION: held: its video failed the owner's review on two versions, and the start-key finder found no start that proves play; it needs a key script or another recording (held: its video failed the owner's review twice; it needs a key script or another recording) |
-| Target - Renegade (1988)(Imagine)(128K) | Enhanced | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start, our build never shows a sprite, so play cannot be prov |
-| That Sinking Feeling (2017-08-02)(Sunteam)(48K-128K) | Enhanced | Enhanced | yes | no | no | 114 KB | yes | drift, toolkit build; passed by the owner |
-| Three Weeks in Paradise (1986)(Mikro-Gen)(128K) | Enhanced | Enhanced | yes | yes | no | 141 KB | yes | snapshot; passed by the owner |
-| Trantor - The Last Stormtrooper (1987)(Go!) | our build | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the toolkit's engine for it builds only from the record's own start snapshot, not a mid-game state; its recordings have no scene change to start our build at; played from its start on the recording's keys, o |
-| Tranz Am (1983)(Ultimate Play The Game)[16K] | Enhanced | Enhanced | yes | yes | no | 32 KB | yes | snapshot; passed by the owner |
-| Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K] | Enhanced | none | no | no | no |  |  | EXCEPTION: no lively stretch: played from its start, our build never shows a sprite, so pla; the machine-played recording never gets past the menus; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no lively stretch: played from its start |
-| Underwurlde (1984)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 122 KB | yes | drift, published patch; passed by the owner |
-| Wanted! Monty Mole (1984)(Gremlin Graphics Software) | our build | our build | yes | yes | no | 55 KB | yes | snapshot; passed by the owner |
-| Winter Sports (1985)(Electric Dreams Software) | Enhanced | none | no | no | no |  |  | EXCEPTION: the machine-played recording never gets past the menus; the record's own build is not the published one, so only the published build was tried (no lively reel (patch: no stretch of the recording moves)) |
-| Yie Ar Kung-Fu (1985)(Imagine Software) | Enhanced | none | no | no | no |  |  | EXCEPTION: the first part of its recordings, all a build played from the start can follow, is under 5 seconds; its recordings come in parts too short for 5 seconds; no lively stretch: played from its start, our build never shows a sprite, so pla; its recordings have no scene change to start our buil |
+| Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters) | Enhanced | Enhanced | yes | no | no | 40 KB | yes | played by the owner |
+| Pac-Mania (1988)(Grandslam)(128K) | Enhanced | Enhanced | yes | no | no | 98 KB | yes | drift, published patch; machine-played recording |
+| Page and the Curse of the Pharaoh (2015-01-23)(T.D.F. micro-visions)(48K-128K) | Enhanced | Enhanced | yes | no | no | 68 KB | yes | drift, toolkit build |
+| Pentagram (1986)(Ultimate Play The Game) | Enhanced | Enhanced | yes | yes | no | 95 KB | yes | snapshot |
+| Platoon (1988)(Ocean)[128K] | Enhanced | Enhanced | yes | yes | yes | 241 KB | yes | drift, published patch |
+| Pssst (1983)(Ultimate Play The Game)[16K] | Enhanced | Enhanced | yes | yes | no | 74 KB | yes | snapshot |
+| Pyjamarama (1984)(Mikro-Gen) | Enhanced | Enhanced | yes | yes | no | 67 KB | yes | snapshot |
+| Quazatron (1986)(Hewson Consultants) | Enhanced | Enhanced | yes | no | no | 159 KB | yes | played by the owner |
+| R-Type (1988)(Electric Dreams Software) | our build | our build | yes | no | no | 161 KB | yes | played by the owner |
+| R-Type (1988)(Electric Dreams Software) | our build | our build | yes | no | no | 156 KB | yes | played by the owner |
+| Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | our build | our build | yes | no | no | 64 KB | yes | played by the owner |
+| Rambo - First Blood Part II (1985)(Ocean) | Enhanced | Enhanced | yes | no | no | 196 KB | yes | drift, published patch |
+| Renegade (1987)(Imagine)(128K) | Enhanced | Enhanced | yes | yes | no | 75 KB | yes | drift, toolkit build |
+| Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K] | our build | our build | yes | no | no | 115 KB | yes | drift, toolkit build |
+| Rick Dangerous (1989)(Firebird Software)[48-128K] | Enhanced | Enhanced | yes | yes | no | 187 KB | yes | snapshot |
+| Rick Dangerous 2 (1990)(Micro Style)(48K-128K) | Enhanced | Enhanced | yes | yes | no | 112 KB | yes | snapshot |
+| Road Runner and Wile E. Coyote (1991)(Hi-Tec Software)[48-128K] | Enhanced | Enhanced | yes | no | no | 130 KB | yes | played by the owner |
+| Robin of the Wood (1985)(Odin Computer Graphics) | our build | our build | yes | no | no | 101 KB | yes | drift, published patch |
+| Robocop (1988)(Ocean)[128K] | Enhanced | Enhanced | yes | no | no | 124 KB | yes | played by the owner |
+| Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(128K) | Enhanced | Enhanced | yes | yes | no | 160 KB | yes | drift, published patch |
+| Sabre Wulf (1984)(Ultimate Play The Game) | Enhanced | Enhanced | yes | yes | yes | 107 KB | yes | drift, published patch; machine-played recording |
+| Scooby Doo in the Castle Mystery (1986)(Elite Systems) | Enhanced | Enhanced | yes | no | no | 111 KB | yes | played by the owner |
+| Seymour at the Movies (1991)(Codemasters)[128K] | our build | our build | yes | no | no | 38 KB | yes | drift, published patch |
+| Silkworm (1989)(Virgin Games)(128K) | Enhanced | Enhanced | yes | no | no | 97 KB | yes | drift, published patch |
+| Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K] | Enhanced | Enhanced | yes | no | no | 112 KB | yes | drift, toolkit build |
+| Smash TV (1991)(Ocean)(128K) | our build | our build | yes | no | no | 56 KB | yes | played by the owner |
+| Solomon's Key (1987)(U.S. Gold) | Enhanced | Enhanced | yes | no | no | 99 KB | yes | drift, published patch |
+| Space Harrier (1986)(Elite Systems) | Enhanced | Enhanced | yes | no | no | 266 KB | yes | played by the owner |
+| Spellbound (1985)(Mastertronic Added Dimension)(128K) | Enhanced | Enhanced | yes | no | no | 62 KB | yes | drift, published patch |
+| Starquake (1985)(Bubble Bus) | our build | our build | yes | yes | no | 181 KB | yes | drift, published patch; the record's own build is not the published one |
+| Stormbringer (1987)(Mastertronic Added Dimension)[128K][Magic Knight 4] | Enhanced | Enhanced | yes | no | no | 88 KB | yes | drift, published patch |
+| Stormlord (1989)(Hewson Consultants) | Enhanced | Enhanced | yes | no | no | 187 KB | yes | played by the owner |
+| Super Tank Simulator (1989)(Codemasters) | Enhanced | Enhanced | yes | yes | no | 75 KB | yes | drift, published patch |
+| Target - Renegade (1988)(Imagine)(128K) | Enhanced | Enhanced | yes | no | no | 94 KB | yes | played by the owner |
+| That Sinking Feeling (2017-08-02)(Sunteam)(48K-128K) | Enhanced | Enhanced | yes | no | no | 114 KB | yes | drift, toolkit build |
+| Three Weeks in Paradise (1986)(Mikro-Gen)(128K) | Enhanced | Enhanced | yes | yes | no | 141 KB | yes | snapshot |
+| Trantor - The Last Stormtrooper (1987)(Go!) | our build | our build | yes | no | no | 68 KB | yes | played by the owner |
+| Tranz Am (1983)(Ultimate Play The Game)[16K] | Enhanced | Enhanced | yes | yes | no | 32 KB | yes | snapshot |
+| Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K] | Enhanced | Enhanced | yes | no | no | 96 KB | yes | played by the owner |
+| Underwurlde (1984)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 122 KB | yes | drift, published patch |
+| Wanted! Monty Mole (1984)(Gremlin Graphics Software) | our build | our build | yes | yes | no | 55 KB | yes | snapshot |
+| Winter Sports (1985)(Electric Dreams Software) | Enhanced | Enhanced | yes | no | no | 44 KB | yes | played by the owner |
+| Yie Ar Kung-Fu (1985)(Imagine Software) | Enhanced | Enhanced | yes | no | no | 37 KB | yes | played by the owner |
 
 ## Drift, and the wipes
 
