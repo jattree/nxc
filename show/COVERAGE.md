@@ -2,7 +2,7 @@
 
 Made by `tools/show_batch.py` (spec/SHOW-FORMAT.md). The rule: a patch with an Enhanced colours option has a reel of our build with Enhanced on; any other patch, a reel of our build; the original game is never the reel. A row a published patch: what the rule wants ("Should show"), what its reel shows, its clips and their size, whether its video was made, and a note: the route its reel came by (drift: our build played from its own start on the recording's keys; snapshot: built from the recording's state at a scene change), or why the patch falls short.
 
-- **Meets the rule: 146 of 150** (Enhanced shown 97, our build shown 49). Named exceptions: 3. Failing: 1.
+- **Meets the rule: 145 of 150** (Enhanced shown 97, our build shown 48). Named exceptions: 5. Failing: 0.
 - Still wipes: 44. Live wipes: 12.
 - The pack in a release: 15003877 bytes (SHOW.IDX and a file a game).
 
@@ -188,7 +188,7 @@ recording in step with the original, and the frames of any stretch are recorded 
 | Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K) | Enhanced | Enhanced | yes | no | no | 30 KB | yes | start keys and a walk, published patch; machine-played recording |
 | Cyberun (1985)(Ultimate Play The Game) | our build | our build | yes | no | no | 74 KB | yes | played by the owner |
 | Cyclone (1985)(Vortex) | our build | our build | yes | yes | yes | 69 KB | yes | drift, published patch; the record's own build is not the published one |
-| Dan Dare - Pilot of the Future (1986)(Virgin Games) | our build | none | no | no | no |  |  | not captured yet (new patch, 2 Dec) |
+| Dan Dare - Pilot of the Future (1986)(Virgin Games) | our build | none | no | no | no |  |  | EXCEPTION: new in this release (1.0, 2026-12-02): no clip yet, until the owner's take comes in from the show pack (not captured yet) |
 | Darkman (1991)(Ocean)[128K] | our build | our build | yes | no | no | 48 KB | yes | played by the owner |
 | Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters) | Enhanced | Enhanced | yes | yes | no | 109 KB | yes | drift, published patch; the record's own build is not the published one |
 | Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K) | Enhanced | Enhanced | yes | no | no | 231 KB | yes | played by the owner |
@@ -244,7 +244,7 @@ recording in step with the original, and the frames of any stretch are recorded 
 | Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(128K)(ES) | Enhanced | Enhanced | yes | yes | no | 266 KB | yes | drift, published patch |
 | Manic Miner (1983)(Bug-Byte Software) | our build | our build | yes | yes | no | 49 KB | yes | snapshot |
 | Martianoids (1987)(Ultimate Play The Game) | Enhanced | Enhanced | yes | no | no | 107 KB | yes | drift, published patch |
-| Match Day (1984)(Ocean) | our build | our build | yes | yes | yes | 162 KB | yes | drift, published patch; the record's own build is not the published one |
+| Match Day (1984)(Ocean) | Enhanced | our build | yes | yes | yes | 162 KB | yes | EXCEPTION: 2.3 adds Enhanced colours (2026-12-02): its clip is still the build before, until the owner's Enhanced take comes in from the show pack (its clip is 2.2's, with no Enhanced colours) |
 | Match Day II (1987)(Ocean) | our build | our build | yes | no | no | 73 KB | yes | drift, toolkit build |
 | Metabolis (1985)(Gremlin Graphics Software) | our build | our build | yes | no | no | 57 KB | yes | played by the owner |
 | Midnight Resistance (1990)(Ocean)(128K) | our build | our build | yes | no | no | 146 KB | yes | played by the owner |
