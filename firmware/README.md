@@ -49,8 +49,8 @@ DivMMC over the ROM under the game, so a game that reads its keys through the RO
 fix off). The toolkit's start-up code does the same for fix-on builds. It changes the fix-off build of the 9 published
 patches whose fix off is the plain `.nex`: Cisco Heat, Darkman, Double Dragon, Gauntlet, Impossamole, R-Type (5 tapes),
 Seymour at the Movies, The Simpsons: Bart vs the Space Mutants and Turrican II; each one's build on the Z80 harness, with no
-trainer and with the first, is byte for byte what `nxc.py` writes (Darkman's first trainer is refused with the fix off, as
-before). `test_nxc_tape.py` runs the stub on the Z80 model from NextZXOS's `$0A` (0x11) to the game's first instruction:
+trainer and with the first, is byte for byte what `nxc.py` writes (Darkman 1.0 refused its first trainer with the fix off. Version 1.1 carries the loader and trainer records in the
+plain start state). `test_nxc_tape.py` runs the stub on the Z80 model from NextZXOS's `$0A` (0x11) to the game's first instruction:
 `$0A` is 0x01 there, and with the stub before it 0x11. In JNext (1.3.5, its stock 26.11 card, through the Browser, the
 fix turned off on the menu), R-Type from its `.tap`, Gauntlet from its two `.tzx` and Seymour at the Movies from its `.tzx`
 each reached the game's first instruction with automap off (the stub before it: on, checked with Seymour), and each took

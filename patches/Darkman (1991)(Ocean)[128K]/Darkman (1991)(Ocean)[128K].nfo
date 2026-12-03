@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Darkman
   Publisher   Ocean, 1991
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -23,10 +23,8 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Changes     1.0: the moving figures are Next hardware sprites over Ocean's
-              own picture, with their own colours and black lines; the whole
-              game, both tape sides, loads from memory with no tape changes.
-              Needs a 2MB Next.
+  Changes     1.1: both sides of the Ocean tape load from memory with the
+              colour clash fix off. The fix-on builds are identical to 1.0.
 
   Note        Moving figures as hardware sprites over Ocean's own picture.
               Both tape sides load from memory.
@@ -53,8 +51,9 @@
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
-              good.
+  Tested      1.1: all 128 fix-on trainer combinations identical to 1.0. All
+              128 plain combinations build. Both tape-loader exits reached in
+              OverSpec with zero and all seven trainers.
 
   Replay      All six chapters replayed against the original on two cores and
               two routes: every frame equal (chapter 6: 2,507 frames; chapters
@@ -64,8 +63,11 @@
 
   Emulator    OverSpec and JNext.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Coverage    First loader reached from reset. Side two checked by entering
+              the native second loader in the debugger.
+
+  Hardware    1.0 played on a ZX Spectrum Next (KS3). 1.1 plain loader awaits
+              hardware testing.
 
   Nothing here claims a result on real hardware unless the line above says so.
 
