@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Super Tank Simulator
   Publisher   Code Masters, 1989
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -49,6 +49,7 @@
               colours (the owner's painted sheet) and Military scenery (the
               approved recolour of the scenery, the panel and the score
               strip).
+              1.2: Tape-free play with the clash fix off.
 
 -- MENU ----------------------------------------------------------------------
   Toggle  Infinite lives
@@ -69,19 +70,17 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      NexClash differential verification: two machine-played
-              recordings (16,063 frames: the desert, the front view, the blue
-              fortress, three deaths, GAME OVER, the title, a new game and the
-              high-score entry) with every figure plot, shot and shown picture
-              pixel-exact (14,219 plots, 1,081 shots, 2,694 shown pictures).
-              Painted scenery, alone and with Enhanced colours: every tile
-              draw, scroll, character and wipe of both recordings mirrored
-              exactly (95,520 tile draws, 919 scrolls, 2,695 blits), the
-              painted play area standing for the game's own picture in every
-              painted pixel at every blit, and the owner's three mock-up
-              frames reproduced in all 49,152 pixels. Pace within 0.4% of the
-              original, flicker and a 15-minute soak clean in OverSpec. 1.0
-              checked by the owner in OverSpec, 2026-11-30: good. 1.1 played
-              by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good.
+              recordings (16,063 frames) with every figure plot, shot and
+              shown picture pixel-exact; Painted scenery, alone and with
+              Enhanced colours, mirrored every tile draw, scroll and wipe
+              exactly, and reproduced the owner's three mock-up frames in all
+              49,152 pixels. Pace within 0.4% of the original, flicker and a
+              15-minute soak clean in OverSpec. 1.0 checked by the owner in
+              OverSpec, 2026-11-30: good. 1.1 played by the owner on a ZX
+              Spectrum Next (KS3), 2026-11-30: good. 1.2 keeps 1.1's tested
+              builds; its plain start reached tank gameplay in OverSpec. 1.2
+              played by the owner on a ZX Spectrum Next (KS3), 2026-12-02:
+              good.
 
   Replay      super_tank_simulator-bot.rzx and super_tank_simulator-
               hiscore.rzx: every hook event IDENTICAL for the default build
@@ -95,8 +94,8 @@
   Emulator    OverSpec (1.1: pace, flicker, soak, captures from this menu);
               1.0 also JNext.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1 played
-              by the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 

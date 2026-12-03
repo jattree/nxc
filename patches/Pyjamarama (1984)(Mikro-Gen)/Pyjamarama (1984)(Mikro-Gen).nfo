@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Pyjamarama
   Publisher   Mikro-Gen, 1984
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -41,13 +41,18 @@
               1.2: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.3: The video games room (behind the VIDEO GAMES door) shows
+              its game: the invaders, Wally, his shots, the bombs and their
+              bursts, as sprites in both colour sets; 1.2 left it dark until
+              Wally lost a life. That room's explosion sound reads the
+              original's bytes again
 
   Note        O/P left/right; M jump/use. Any key past title, ENTER to play.
               Enhanced is off by default. Known issues: about 1.2 to 1.7
-              percent slower than the original (the hooks' cost, which this
-              game gives no time to repay). Missing: the cheats were checked
-              in the code, not in play; the ending not reached in testing;
-              hardware untested.
+              percent slower than the original, about 5 percent in the video
+              games room (the hooks' cost, which this game gives no time to
+              repay). Missing: the cheats were checked in the code, not in
+              play; the ending not reached in testing; hardware untested.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -65,25 +70,28 @@
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      Played by the owner in JNext 2026-11-05, default and Enhanced
-              with his coin edits: approved
+  Tested      1.3 tested in OverSpec, 2026-12-01. Played by the owner on a ZX
+              Spectrum Next (KS3), 2026-12-02: good.
 
-  Replay      Engine baseline: both sets 62 recordings, 186686 frames each
-              IDENTICAL; 11/11 broken builds caught; 224 clock/R cases. Owner
-              art revision: 56 ink colours only, all geometry/code identical;
-              2 targeted recordings, 4579 frames IDENTICAL; all 200 graphics
-              unit checked.
+  Replay      1.3: both sets 64 recordings (1.1's 62 and the video games room
+              won and lost), 221407 frames each IDENTICAL; the sprites never
+              more than 14 frames behind the original's figures; 10/10 broken
+              builds caught, 1.2's dark room among them. Earlier: 224 clock/R
+              cases; owner art revision checks.
 
-  Emulator    JNext: title, menu, play; 220-frame flicker check no findings;
-              15-minute soak no freeze, loop or crash. Native pictures
-              inspected.
+  Emulator    OverSpec 72e9179 from the patch menu: the video games room on
+              entering, in play and after a lost life in both colour sets,
+              then back out; 1.2's dark room reproduced first. Earlier, JNext:
+              220-frame flicker check, 15-minute soak.
 
   Coverage    192/200 graphics in recordings, all 200 exercised at five
               position/HUD boundaries, pattern recycling and resets. Menus,
-              natural deaths/game over; 30 injected room starts. Ending not
+              natural deaths/game over; 30 injected room starts; the video
+              games room: all seven waves, every life lost. Ending not
               completed.
 
-  Hardware    none
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 

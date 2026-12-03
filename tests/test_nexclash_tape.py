@@ -390,17 +390,18 @@ def published_dumps(patch: bytes) -> tuple[dict[str, bytes], object] | None:
 
 @T.needs_tools
 @unittest.skipUnless(T.ZX0_TOOL.exists(), "the zx0 compressor is missing: set NXC_ZX0_DIR")
-class PublishedKeepTheZ80(T.Base):
-    """Published patches whose tables make banks above 7 but which keep the .z80 with the clash fix off, as before the
-    plain .nex, byte for byte nxc.py's: New Zealand Story and Rick Dangerous 2, whose starts leave the tail no place (SP
-    0xFFFC and 0x0000, 0x5B00 taken), and Inferno and Super Tank Simulator, 48K starts. Skipped for a game whose dumps
-    are not under NXC_REFERENCE."""
-    GAMES = ("New Zealand Story, The (1989)(Ocean)(48K-128K)", "Rick Dangerous 2 (1990)(Micro Style)(48K-128K)",
-             "Inferno (1993)(Proxima Software)", "Super Tank Simulator (1989)(Codemasters)")
+class PublishedFixOffFormats(T.Base):
+    """The real loader and the Python reader must agree on each published tape start."""
+    GAMES = {
+        "New Zealand Story, The (1989)(Ocean)(48K-128K)": Z80,
+        "Rick Dangerous 2 (1990)(Micro Style)(48K-128K)": Z80,
+        "Inferno (1993)(Proxima Software)": Z80,
+        "Super Tank Simulator (1989)(Codemasters)": NEX,
+    }
 
     def test_each(self) -> None:
         ran = 0
-        for name in self.GAMES:
+        for name, output in self.GAMES.items():
             patch = (T.ROOT / "patches" / name / (name + ".nxc")).read_bytes()
             dumps = published_dumps(patch)
             if dumps is None:
@@ -412,9 +413,9 @@ class PublishedKeepTheZ80(T.Base):
                 failed, message = m.run('"patch.nxc"', limit_seconds=900)
                 self.assertFalse(failed, message)
                 want = nxc.original_with_pokes(patch, game, [])
-                self.assertNotEqual(want[:8], b"NextV1.2")
-                self.assertEqual(sorted(m.written), [Z80])
-                self.assertEqual(bytes(m.written[Z80]), want)
+                self.assertEqual(want.startswith(b"NextV1.2"), output == NEX)
+                self.assertEqual(sorted(m.written), [output])
+                self.assertEqual(bytes(m.written[output]), want)
                 ran += 1
         if not ran:
             self.skipTest("neither game's dumps are under NXC_REFERENCE")
