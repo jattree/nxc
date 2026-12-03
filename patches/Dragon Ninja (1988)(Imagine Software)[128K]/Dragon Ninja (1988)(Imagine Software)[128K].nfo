@@ -1,0 +1,68 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed on Next hardware
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Dragon Ninja
+  Publisher   Imagine Software, 1988
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch:
+
+  File        Dragon Ninja (1988)(Imagine Software)[128K].tap
+  MD5         8fe1df4815bfe59fa8dcdc059e89a77c
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures are drawn on the Next's own graphics layers, so they keep their
+  own colours and no longer take on the scenery's (colour clash). Game logic is
+  unchanged.
+
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+  Enhanced    All seven playfields, with fighters and bosses coloured from the
+              stock Spectrum shapes using arcade references. A painted set,
+              colourist not named.
+
+  Changes     1.1: Corrected the rear arm on airborne and punching player
+              poses in both directions.
+
+  Note        From the NXC patch menu, choose Enhanced colours and optionally
+              Atari ST music. The original control menu uses 0 to start. The
+              ST opening cue plays once. ST composition: Jean Baudlot. SNDH
+              rip and conversion: Grazey / PHF.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Imagine Software, 1988, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Full-game emulator replay and separate stage-transition checks.
+
+  Replay      The NXC menu build reached the original congratulations screen
+              in OverSpec. The deterministic run used 104104 recorded
+              keyboard-port reads and the original random reads.
+
+  Coverage    All seven stages and transitions. Stock and enhanced firmware
+              builds from the retail tape matched the reference builder in a
+              Z80 harness configured for a 1 MB Next.
+
+  Hardware    Awaiting a physical Spectrum Next test.
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
