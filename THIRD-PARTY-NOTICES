@@ -56,3 +56,33 @@ The Fogjaw Games logo (assets/fogjaw/fogjaw-logo.png), the Fogjaw ident and its 
 Games' own, included with its permission for INSTALL.NEX to show and play. They are not covered by this
 repository's licence. tools/fogjaw_ident/ holds the scripts that make the ident's files, copied as they
 are from the Fogjaw edition of Gods, by the same author.
+
+----------------------------------------------------------------------------------------------------
+
+The Wizball patch (patches/Wizball (1987)(Ocean)[48-128K]/) carries sprite artwork adapted from the
+2007 Retrospec remake of Wizball: graphics by Trevor "Smila" Storey, remake programming by Graham
+Goring, source recovered by Peter Hull and maintained by Craig Chandler
+(https://github.com/craigchandler/wizball-remake/tree/188d71eae0df1b2ad8bb521211eaaa089a3270fd/wizball/wizball/sprites),
+under this licence, which the patch also carries and its .nfo shows:
+
+MIT License
+
+Copyright (c) 2026 Craig Chandler
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
