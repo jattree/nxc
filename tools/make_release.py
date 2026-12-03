@@ -101,9 +101,13 @@ No game files are included, ever. You need your own copy of each game.
    nxc/INSTALLED.TXT on the card, and a folder only once it is empty.
    Press any key at the end: the Next restarts.
 
-3. Put your own copy of each game beside its .nxc, in the card's nxc
-   folder. The .nfo beside each patch names the game file it needs and
-   its MD5. Any name will do.
+3. Put your own copy of each game beside its .nxc, in the nxc folder
+   at the top of the SD card, which INSTALL made. On the Next that is
+   C:/nxc (C: is the SD card); on a PC it is on the card's own drive,
+   not the PC's C: drive. It is not the nxc folder inside nxc-install:
+   INSTALL copies only its own files, so a game left in nxc-install
+   stays there and NXC Games does not see it. The .nfo beside each
+   patch names the game file it needs and its MD5. Any name will do.
 
 4. Choose NXC Games in the main menu: it lists the games whose files
    are on the card, each with its loading screen. 0 steps through the
