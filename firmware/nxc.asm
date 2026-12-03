@@ -2,17 +2,17 @@
 ; Copyright (C) 2026 NextTang contributors
 ;
 ; .NXC, the NXC Games launcher: a NextZXOS dot command (c:/dot/NXC) that lists the games the card has .nxc patches
-; for, shows each one's loading picture, and hands the one chosen to the loader (.NEXCLASH) through the main menu's
+; for, shows each one's loading picture, and hands the one chosen to the loader (.nxcload) through the main menu's
 ; "NXC Games" item:
 ;
 ;   .nxc            the launcher; %G is 1 when a game was chosen, with c:/tmp/nxcgame.bas written for the item to
 ;                   MERGE (d$ the game's folder, p$ its patch's name in quotes), and 0 for BREAK or SPACE
 ;   .nxc info       the credits page, in the same look; any key returns, %G 0
-;   .nxc check      whether the card's nxc is the current release (updates.fogjaw.com), read-only; %G 0
-;   .nxc update     for a later round: says so, %G untouched
+;   .nxc check      the update's check (spec/UPDATE-PROTOCOL.md): whether a newer release is signed; %G 0
+;   .nxc update     the update itself, as U in the list does it; %G 0
 ;
 ; The list comes from c:/nxc/_games/GAMES.TXT (tools/make_release.py), the NEW and UPDATED marks from
-; c:/nxc/NEWS.TXT, the date in the footer from c:/dot/NEXCLASH. A game is ready when its files are in its folder, by
+; c:/nxc/NEWS.TXT, the date in the footer from c:/dot/NXCLOAD. A game is ready when its files are in its folder, by
 ; name and length alone, as the loader finds them. tools/nxc_launcher.py holds every rule as a reference, and
 ; tests/test_nxc_launcher.py runs this file on a Z80 emulator against it.
 ;
@@ -30,7 +30,7 @@
 ; into a page of its own and runs at 0x6000. Each ends in its tag. Parts to come (the downloader, the signature
 ; verifier) go after it, from PART3_AT, in 8K pages run the same way, so that nothing here moves.
 ;
-; The loader's own rules (spec/NXC-FORMAT.md, "The keys and streams", "The keyed check") come from .NEXCLASH
+; The loader's own rules (spec/NXC-FORMAT.md, "The keys and streams", "The keyed check") come from the loader
 ; (firmware/nexclash.asm), whose key-during-the-menu code (pre_*) the picture copies; its ZX0 decoder is derived
 ; from dzx0_standard by Einar Saukas and Urusergi (BSD-3-Clause, https://github.com/einar-saukas/ZX0). The screen's
 ; routines and the pages and names code are copied from INSTALL.NEX (inst_ui.asm, inst_fs.asm), and its art
@@ -74,6 +74,9 @@ JOB_INFO        equ 1
 JOB_NOT_YET     equ 2
 JOB_USAGE       equ 3
 JOB_CHECK       equ 4
+JOB_UPDATE      equ 5
+JOB_BACK        equ 6                       ; `.nxc back`: the list again on the game last chosen (NXCHAND.BAS, after
+                                            ; the loader's menu was left: NR $7F)
 RESULT_BACK     equ 0
 RESULT_PLAY     equ 1
 
@@ -280,7 +283,8 @@ parse_args:
 
 words:  db      "info", 0, JOB_INFO
         db      "check", 0, JOB_CHECK
-        db      "update", 0, JOB_NOT_YET
+        db      "update", 0, JOB_UPDATE
+        db      "back", 0, JOB_BACK
         db      0
 
 ; ---- NextREGs
@@ -665,8 +669,8 @@ msg_handoff:    db      "Cannot write c:/tmp/nxcgame.ba", 's' | $80
 msg_not_yet:    db      "Not yet: a later release", 13 | $80
 msg_usage:      db      ".nxc         the games", 13
                 db      ".nxc info    who made them", 13
-                db      ".nxc check   (not yet)", 13
-                db      ".nxc update  (not yet)", 13 | $80
+                db      ".nxc check   for updates", 13
+                db      ".nxc update  update now", 13 | $80
 
 stub_args:      dw      0
 entry_sp:       dw      0
@@ -690,7 +694,7 @@ saved_43        equ     $ + 1
         db      $43, 0
 saved_40        equ     $ + 1
         db      $40, 0, $12, 0, $14, 0, $15, 0, $16, 0, $17, 0, $4a, 0, $68, 0, $69, 0, $6b, 0
-        db      $70, 0, $71, 0, $c0, 0, $c4, 0, $c5, 0, $c6, 0
+        db      $70, 0, $71, 0, $c0, 0, $c4, 0, $c5, 0, $c6, 0, $05, 0     ; ($05: joystick 1's mode, pad_mode)
 saved_mmu       equ     $ + 1
         db      NR_MMU3, 0, NR_MMU3 + 1, 0, NR_MMU3 + 2, 0, NR_MMU3 + 3, 0, NR_MMU3 + 4, 0
         db      $ff
@@ -706,10 +710,45 @@ ITEMS:          ds      ITEMS_MAX * ITEM_SIZE
 GPATH:          ds      PATH_SIZE
 PICK:           ds      264
 cwd_now:        ds      PATH_SIZE           ; the folder last made current, as given
+STRIPES:        ds      120                 ; loading stripes: each row's colour, 0 to leave it (launch_card.asm)
+rv_done:        ds      120                 ; the reveal: each row of the picture loaded
+SHOW_E:         ds      48                  ; the clip playing: its entry of SHOW.IDX (launch_show.asm)
+show_et:        dw      0                   ; SHOW.IDX's entries' place
+show_first:     dw      0                   ; the game's first entry,
+show_k:         dw      0                   ; the one playing,
+show_types:     ds      4                   ; by type, which it has (from the first; $ff none)
+show_then:      db      0                   ; the reel after a wipe shown once ($ff none)
+show_flen:      ds      4                   ; the game's file's length
+show_rpos:      ds      4                   ; the record read's place
+show_fx:        db      0                   ; and its first column
+show_lo:        db      0                   ; the columns drawn: from,
+show_hi:        db      0                   ; to
+wipe_back:      db      0                   ; the wipe's way back,
+wipe_rn:        db      0                   ; its record now,
+wipe_pos:       ds      WIPE_RECS * 4       ; their places,
+wipe_after:     ds      4                   ; and after them
+show_pos:       ds      4                   ; the next record's place in the chunk,
+show_end:       ds      4                   ; and the entry's end
+show_t:         dw      0                   ; when the last frame was shown
+show_have:      db      0                   ; a record read, to be drawn
+show_cont:      db      0                   ; it goes on with the frame of the one before
+show_buf:       db      0                   ; the page its columns are in
+show_zn:        dw      0
+show_ptr:       dw      0
+show_lastx:     db      0
+show_ended:     db      0
+show_colh:      db      0
+show_mmu2:      db      0
+show_bgturn:    db      0
+wipe_on:        db      0
+wipe_x:         db      0
+wipe_t:         dw      0
 stub_end:
         ASSERT  stub_end <= $3f00
 stub_stack      equ     $4000
         ds      $4000 - $, 0                ; the first 8K, as NextZXOS loads it
+
+        include "upd_defs.asm"
 
 ; =============================================================================================== part 1, the launcher
 
@@ -721,4 +760,57 @@ stub_stack      equ     $4000
 
         disp    $6000
         include "net.asm"
+        ent
+
+; =============================================================================================== the update's parts
+
+        disp    $4000                       ; part 3, HASH
+        MODULE  hash
+        include "upd_hash.asm"
+        ENDMODULE
+        ent
+        disp    $4000                       ; part 4, VER1
+        MODULE  ver1
+        include "upd_ver.asm"
+        ENDMODULE
+        ent
+        disp    $4000                       ; part 5, VER2
+        MODULE  ver2
+        include "upd_ver2.asm"
+        ENDMODULE
+        ent
+        disp    $6000                       ; part 6, CHECK (its labels its own)
+        MODULE  check
+        include "upd_check.asm"
+        ENDMODULE
+        ent
+        disp    $6000                       ; part 7, PLAN (its labels its own)
+        MODULE  plan
+        include "upd_plan.asm"
+        ENDMODULE
+        ent
+        disp    $6000                       ; part 8, PLAN2 (its labels its own)
+        MODULE  plan2
+        include "upd_plan2.asm"
+        ENDMODULE
+        ent
+        disp    $6000                       ; part 9, APPLY (its labels its own)
+        MODULE  apply
+        include "upd_apply.asm"
+        ENDMODULE
+        ent
+        disp    $6000                       ; part 10, NXD1: the launcher's own (favourites, the views, the card)
+        MODULE  det
+        include "launch_det.asm"
+        ENDMODULE
+        ASSERT  $ <= $7ffc, "part 10 is full"
+        ds      $7ffc - $, 0
+        db      "NXD1"
+        ent
+        disp    TXT_AT                      ; part 11, NXS1: what the launcher says (launch_txt.asm)
+        include "launch_say.asm"
+say_end:
+        ASSERT  say_end - TXT_AT <= $1ffc, "part 11 is full"
+        ds      $1ffc - (say_end - TXT_AT), 0
+        db      "NXS1"
         ent

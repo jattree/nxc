@@ -129,9 +129,10 @@ class SpecAgainstVectors(unittest.TestCase):
             if path.is_file():
                 self.assertLess(path.stat().st_size, 200_000, path.name)
         self.assertEqual(sorted(p.name for p in VECTORS.iterdir() if p.is_file()),
-                         ["game_v1.z80", "game_v3.z80", "make_tape_vectors.py", "make_vectors.py", "tape.tap", "tape.tzx", "tape_start.z80",
-                          "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector_label.nxc", "vector_tape.nxc", "vector_tapeset.nxc", "vector_toggle.nxc",
-                          "vectors.json", "vectors_label.json", "vectors_tape.json", "vectors_tapeset.json", "vectors_toggle.json"])
+                         ["game_v1.z80", "game_v3.z80", "make_pack_vectors.py", "make_tape_vectors.py", "make_vectors.py", "pack_game.z80", "tape.tap",
+                          "tape.tzx", "tape_start.z80", "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector_label.nxc", "vector_pack.nxc", "vector_pack_m0.nxc", "vector_pack_set3.nxc", "vector_pack_set3_high.nxc",
+                          "vector_tape.nxc", "vector_tapeset.nxc", "vector_toggle.nxc", "vectors.json", "vectors_label.json", "vectors_pack.json",
+                          "vectors_tape.json", "vectors_tapeset.json", "vectors_toggle.json"])
 
 
 # A tape walker and bank builder written from the spec's words and tables alone, with nothing from the tool.
@@ -540,3 +541,135 @@ class ToolAgainstVectors(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(nxc is not None, "tools/nxc.py cannot be imported")
+class PackVectors(unittest.TestCase):
+    """vectors_pack.json (make_pack_vectors.py): PAK1 and PKS1 decrypted, as the spec lays them out; each choice's bare and
+    packed .nex; the menu's description with INF1's colours_on (the colours line's byte 1); the menu .nex; and a SET3's
+    PKS1 and its choices (since 26.12.04)."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.v = json.loads((VECTORS / "vectors_pack.json").read_text())
+        cls.patch = (VECTORS / "vector_pack.nxc").read_bytes()
+        cls.game = (VECTORS / "pack_game.z80").read_bytes()
+
+    def digest(self, data: bytes) -> dict:
+        return dict(length=len(data), crc32="%08x" % zlib.crc32(data), md5=hashlib.md5(data).hexdigest())
+
+    def test_the_files(self) -> None:
+        self.assertEqual(hashlib.md5(self.patch).hexdigest(), self.v["patch_md5"])
+        self.assertEqual(hashlib.md5(self.game).hexdigest(), self.v["files"]["pack_game.z80"]["md5"])
+
+    def test_pak1_and_pks1_as_the_spec_lays_them_out(self) -> None:
+        st, bl = nxc.check_key(self.patch, self.game)[:2]
+        pak = bytes.fromhex(self.v["plaintext"]["PAK1"])
+        self.assertEqual(st.block(nxc.PAK_TAG)(dict(bl)[nxc.PAK_TAG]), pak)
+        self.assertEqual(len(pak), 1 + 9 * pak[0])
+        whole = {}
+        for t, d in bl:
+            if t == b"BNK1":
+                b, n = struct.unpack_from("<BH", d)
+                stream = st.block(b"BNK1", b)(d[3:]) if n else b""
+                whole[b] = ((nxc.unzx0(stream, n) if n else b"").ljust(16384, b"\0"), stream)
+        for i in range(pak[0]):
+            b, term, crc = struct.unpack_from("<BII", pak, 1 + 9 * i)
+            self.assertEqual(term, zlib.crc32(whole[b][0], 0xFFFFFFFF) ^ 0xFFFFFFFF)   # from 0, not inverted
+            self.assertEqual(crc, zlib.crc32(whole[b][1]))
+        for stream, data in self.v["plaintext"]["PKS1"].items():
+            d = next(x for t, x in bl if t == nxc.PKS_TAG and x[0] == int(stream))
+            self.assertEqual(st.block(nxc.PKS_TAG, int(stream))(d[1:]).hex(), data)
+
+    def test_each_choice(self) -> None:
+        for name, kw in (("nothing", {}), ("Red", dict(colours="Red")), ("Smooth", dict(toggles=["Smooth"])),
+                         ("Red and Smooth", dict(colours="Red", toggles=["Smooth"])), ("Lives", dict(chosen=[1])),
+                         ("Red and Lives", dict(colours="Red", chosen=[1]))):
+            with self.subTest(name):
+                want = self.v["expected"][name]
+                self.assertEqual(self.digest(nxc.apply(self.patch, game=self.game, **kw)), want["bare"])
+                self.assertEqual(self.digest(nxc.apply_packed(self.patch, self.game, **kw)), want["packed"])
+
+    def test_m0_in_a_bank_not_listed(self) -> None:
+        v = self.v["m0_in_a_bank_not_listed"]
+        patch = (VECTORS / v["file"]).read_bytes()
+        self.assertEqual(hashlib.md5(patch).hexdigest(), v["patch_md5"])
+        packed = nxc.apply_packed(patch, self.game, ram_top=v["ram_top"])
+        self.assertEqual(packed[139], 14)
+        self.assertEqual([b for b in (14, 15, 21, 27) if packed[18 + b]], [14, 27])    # M0, and a spare bank's streams
+        self.assertEqual(self.digest(packed), v["expected"]["nothing"]["packed"])
+        self.assertEqual(self.digest(nxc.apply_packed(patch, self.game, ram_top=v["ram_top"], colours="Red")), v["expected"]["Red"]["packed"])
+
+    def test_a_set3_chosen(self) -> None:
+        # Its PKS1: an entry for each bank it adds that its chunk is on, the term of that bank over zeros with the chunk
+        # applied, and (since 26.12.05) for each BNK1 bank it is on, the term of that bank with the chunk applied XOR
+        # without; each with the CRC-32 of the chunk's stream; and each choice's bare and packed .nex.
+        v = self.v["set3"]
+        patch = (VECTORS / v["file"]).read_bytes()
+        self.assertEqual(hashlib.md5(patch).hexdigest(), v["patch_md5"])
+        st, bl = nxc.check_key(patch, self.game)[:2]
+        d = next(x for t, x in bl if t == nxc.PKS_TAG and x[0] == v["stream"])
+        pks = bytes.fromhex(v["PKS1"])
+        self.assertEqual(st.block(nxc.PKS_TAG, v["stream"])(d[1:]), pks)
+        e = next(x for x in nxc.big_sets(patch) if x["stream"] == v["stream"])
+        streams = {}
+        chunks = dict(nxc.read_set(st, e, streams)[1])
+        whole = {}
+        for t, x in bl:
+            if t == b"BNK1":
+                b, n = struct.unpack_from("<BH", x)
+                whole[b] = (nxc.unzx0(st.block(b"BNK1", b)(x[3:]), n) if n else b"").ljust(16384, b"\0")
+        self.assertEqual(len(pks), 1 + 9 * pks[0])
+        banks = []
+        for i in range(pks[0]):
+            b, term, crc = struct.unpack_from("<BII", pks, 1 + 9 * i)
+            banks.append(b)
+            before = bytes(16384) if b in v["added"] else whole[b]
+            bank = bytearray(before)
+            for place, o in enumerate(nxc.chunk_offsets(chunks[b]), nxc.BITMAP):
+                bank[o] = chunks[b][place]
+            self.assertEqual(term, (zlib.crc32(bytes(bank), 0xFFFFFFFF) ^ zlib.crc32(before, 0xFFFFFFFF)) & 0xFFFFFFFF)
+            self.assertEqual(crc, zlib.crc32(streams[b]))
+        self.assertEqual(sorted(set(banks) - set(v["added"])), v["bnk1"])
+        for name, kw in (("nothing", {}), ("Enhanced", dict(colours="Enhanced")),
+                         ("Enhanced and Smooth", dict(colours="Enhanced", toggles=["Smooth"])),
+                         ("Enhanced and Lives", dict(colours="Enhanced", chosen=[1]))):
+            with self.subTest(name):
+                want = v["expected"][name]
+                self.assertEqual(self.digest(nxc.apply(patch, game=self.game, **kw)), want["bare"])
+                self.assertEqual(self.digest(nxc.apply_packed(patch, self.game, **kw)), want["packed"])
+
+    def test_m0s_second_page_as_a_chunks(self) -> None:
+        # Since 26.12.05: one bank to spare (47, on a 1MB Next, M0 46) and the shadow in M0's first page, so the stub's
+        # three pages are 47's two and M0's second, which holds no stream; with the stack at 0xFFFE the shadow is in M0's
+        # second page and no chunk is the stub's.
+        for key in ("m0_second_page", "m0_second_page_not_with_the_shadow_there"):
+            v = self.v[key]
+            patch = (VECTORS / v["file"]).read_bytes()
+            if "patch_md5" in v:
+                self.assertEqual(hashlib.md5(patch).hexdigest(), v["patch_md5"])
+            for name, kw in (("nothing", {}), ("Enhanced", dict(colours="Enhanced")),
+                             ("Enhanced and Smooth", dict(colours="Enhanced", toggles=["Smooth"])),
+                             ("Enhanced and Lives", dict(colours="Enhanced", chosen=[1]))):
+                with self.subTest(key=key, choice=name):
+                    want = v["expected"][name]
+                    self.assertEqual(self.digest(nxc.apply(patch, game=self.game, ram_top=v["ram_top"], **kw)), want["bare"])
+                    packed = nxc.apply_packed(patch, self.game, ram_top=v["ram_top"], **kw)
+                    self.assertEqual(self.digest(packed), want["packed"])
+                    if name == "Enhanced":
+                        head = packed[:512]
+                        listed = [b for b in range(112) if head[18 + b]]
+                        at = 512 + nxc.screen_size(head[10]) + 16384 * listed.index(head[139])
+                        stub = len(open(nxc.PAK_STUB, "rb").read())
+                        self.assertEqual(list(packed[at + stub - 3:at + stub]), v["pages"])
+                        if v["pages"][2] & 1:
+                            self.assertEqual(packed[at + 8192:at + 16384], bytes(8192))
+
+    def test_the_menu(self) -> None:
+        desc = bytes.fromhex(self.v["description"])
+        self.assertEqual(nxc.menu_description(self.patch)[0], desc)
+        self.assertTrue(desc[0] & 8)                                                   # the flags' bit 3
+        self.assertIn(b"Default look\0", desc)
+        self.assertIn(b"Red\0\x01\0", desc)                                          # the colours line's byte 1
+        self.assertEqual(self.digest(nxc.apply_menu(self.patch, self.game)), self.v["menu_nex"])
+

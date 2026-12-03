@@ -10,17 +10,25 @@
 ;          c:/nextzxos/browser.cfg and c:/machines/next/enNextZX.rom are there, that the release's files and its list
 ;          (RELEASE.TXT) are as they should be, that browser.cfg can take the NXC line, that c:/dot,
 ;          c:/nxc and c:/tmp are folders or missing, and that the card has room; then makes those folders, copies
-;          NEXCLASH to c:/dot and NXCHAND.BAS to c:/nextzxos unless each is already the same, nxc/README.txt to c:/nxc
+;          the loader to c:/dot/NXCLOAD (deleting c:/dot/NEXCLASH, its name until 26.12.03) and NXCHAND.BAS to
+;          c:/nextzxos unless each is already the same, nxc/README.txt to c:/nxc
 ;          if that has none, keeps browser.cfg as browser.cfg.bak-pre-nxc the first time only, and puts the NXC line
 ;          in by setup_card.py's rules (in place of the NXC line already there, any others dropped, or else just
 ;          before the first Z80,SNA line, every other line kept as it was). Then it offers to copy the release's patch
 ;          folders to c:/nxc, each file that is missing or not the same.
 ; UPDATE   the same setup, then the card's patch files brought to the release's: new ones copied, changed ones
-;          replaced, and those nxc put there that the release no longer has deleted, a folder only once empty.
+;          replaced, and those nxc put there that the release no longer has deleted, a folder only once empty; the
+;          loader's build cache, c:/nxc/_cache, emptied if the loader or a patch file changed.
 ; REMOVE   asks whether to delete the patch files too, then takes the NXC line out of browser.cfg (every other line
-;          as it was), deletes c:/dot/NEXCLASH and c:/nextzxos/NXCHAND.BAS, and the browser.cfg backup if it is
-;          the same as browser.cfg now; with the patch files, those nxc put there, and folders left empty.
+;          as it was), deletes c:/dot/NXCLOAD (and c:/dot/NEXCLASH), c:/nextzxos/NXCHAND.BAS, the loader's build cache
+;          c:/nxc/_cache, and the browser.cfg backup if it is the same as browser.cfg now; with the patch files,
+;          those nxc put there, and folders left empty.
 ; QUIT     restarts the Next.
+;
+; What an update over Wi-Fi left (inst_upd.asm; ../spec/UPDATE-PROTOCOL.md, "INSTALL.NEX and c:/nxcupd"): INSTALL's
+; and UPDATE's first change deletes c:/nxcupd's PLAN.TXT, then its staged files, PLAN.NEW, FILES.TXT and KNOWN.TXT, and
+; DONE.TXT last, keeping STATE.TXT, U1.TXT and the rest; REMOVE refuses while PLAN.TXT is there, and otherwise deletes
+; all of c:/nxcupd first. Every job deletes the temporary names of the update's swaps (c:/dot/NXC.NEW, NXC.OLD, ...).
 ;
 ; Each job keeps a record of the files nxc put on the card, c:/nxc/INSTALLED.TXT: "NXC installed" and the release's
 ; id, then each file's CRC-32, size and path, as RELEASE.TXT gives them. A file is nxc's if the record lists it at its
@@ -137,7 +145,7 @@ F_BEFORE        equ 26
 F_DEL           equ 28
 F_ADD           equ 30
 
-RF_LOADER       equ 1                       ; R flags: dot/NEXCLASH or nextzxos/NXCHAND.BAS
+RF_LOADER       equ 1                       ; R flags: dot/NXCLOAD, nextzxos/NXCHAND.BAS, dot/NXC, a clip file
 RF_README       equ 2                       ; nxc/README.txt
 RF_PATCH        equ 4                       ; nxc/FOLDER/NAME
 RF_OUT          equ 8                       ; in the record
@@ -151,6 +159,7 @@ CF_NEEDK        equ 4                       ; read, and KNOWN.TXT to be asked
 CF_DEL          equ 8                       ; to be deleted
 CF_WANT         equ 16                      ; the release has a file there
 IF_LOADER       equ 1                       ; I flags
+IF_GONE         equ 2                       ; dot/NEXCLASH, the loader's old name: never kept
 IF_OUT          equ 8
 FF_TOUCHED      equ 1                       ; F flags: something deleted in it
 
@@ -187,7 +196,6 @@ OPT_STEP        equ 22
 OPT_KEY_X       equ 20
 OPT_NAME_X      equ 42
 OPT_TEXT_X      equ 136
-FOOT_X          equ 48                      ; "Press 1, 2, 3 or 4    I info", centred
 INFO_Y          equ 62
 JOB_Y           equ 20
 
@@ -205,6 +213,14 @@ PROG_TIME_Y     equ 219
 NAME_COLS       equ 36
 FOLDER_COST     equ 110000                  ; a folder's making, searches, opens and closes, in bytes' worth of
                                             ; time (JNext: 0.57 s a new folder of two files; 205K/s of data)
+        define  INSTALL_DATE "26.12.01"     ; INSTALL.NEX's own version, year.month.day as the loader's LOADER_DATE:
+                                            ; raise it with every change. The menu shows it under THIS FOLDER and the
+                                            ; end of each job under "Done"; tools/make_release.py reads it from here
+                                            ; for README-INSTALL.txt, and the package scripts for the zips' names
+CLIP_CHECK      equ 4000                    ; the Clips step's work in bytes' worth: a clip file only looked at
+CLIP_FILE       equ 60000                   ; and a clip file's folders, opening and closing, besides its bytes
+                                            ; (OverSpec: 0.67 s a clip file and 230K/s of data, 154K; the owner's
+                                            ; KS3, 13.1 MB in 127 files in about 300 s: 30K to 75K)
 
 STACK_TOP       equ $c000
 STACK_SIZE      equ 256
@@ -237,6 +253,7 @@ start:
         ld      a,7
         out     ($fe),a
         call    int_init
+        call    pad_mode                    ; (joystick 1 in Mega Drive mode until the Next restarts)
         xor     a
         ld      (cwd_now),a
         ld      a,'*'                       ; first, before anything changes it: the folder INSTALL.NEX was
@@ -250,6 +267,8 @@ start:
         call    slash_src
         call    tail_check                  ; INSTALL.NEX whole: what it carries can be read
         call    reserve_pages
+        call    txt_load                    ; what it says (inst_txt.asm): without it, only that it cannot
+        jp      c,txt_fail
         call    ident_play
         call    ui_init
 
@@ -485,7 +504,13 @@ n = n + 1
         include "inst_own.asm"
         include "inst_ui.asm"
         include "inst_menu.asm"
+        include "inst_clips.asm"
+        include "inst_cache.asm"
+        include "inst_upd.asm"
+        include "inst_txt.asm"
         include "inst_text.asm"
+        include "inst_pad.asm"
+        include "pad_art.asm"
         include "install_art.asm"
 
 code0_end:
@@ -514,7 +539,7 @@ TAIL_AT         equ     512 + 2 * $4000     ; in INSTALL.NEX: after its header a
 tail:
         db      "NXC tail", 0
         dd      tl_nexclash_at, tl_nexclash_len
-        db      "dot/NEXCLASH", 0
+        db      "dot/NXCLOAD", 0                ; (sdcard/dot/NEXCLASH, installed as .nxcload)
         dd      tl_hand_at, tl_hand_len
         db      "nextzxos/NXCHAND.BAS", 0
         dd      tl_launcher_at, tl_launcher_len
@@ -527,6 +552,14 @@ tail:
         db      "fogjaw/IDENT.GIN", 0
         dd      0, 0
         db      0
+tl_text:                                    ; what it says (inst_say.asm), at the ROM's addresses (inst_txt.asm)
+        DISP    TXT_AT
+        include "inst_say.asm"
+        ASSERT  $ <= TXT_AT + $2000 - 4, "the text page is full"
+        ds      TXT_AT + $2000 - 4 - $, 0   ; (8K in all, so that the files after it keep their places in the card's
+        db      "NXT1"                      ; clusters, as before it was there); its tag last
+txt_disp_end:
+        ENT
 tl_nexclash:    incbin  "../sdcard/dot/NEXCLASH"
 tl_hand:        incbin  "../sdcard/nextzxos/NXCHAND.BAS"
 tl_launcher:    incbin  "../sdcard/dot/NXC"
@@ -536,6 +569,7 @@ tl_gin:         incbin  "fogjaw/IDENT.GIN"
 tail_end:
         OUTEND
 
+tl_text_at      equ     ((($$tl_text) - TAIL_PAGE) << 13) + tl_text - $e000
 tl_nexclash_at  equ     ((($$tl_nexclash) - TAIL_PAGE) << 13) + tl_nexclash - $e000
 tl_hand_at      equ     ((($$tl_hand) - TAIL_PAGE) << 13) + tl_hand - $e000
 tl_launcher_at  equ     ((($$tl_launcher) - TAIL_PAGE) << 13) + tl_launcher - $e000
@@ -543,6 +577,8 @@ tl_readme_at    equ     ((($$tl_readme) - TAIL_PAGE) << 13) + tl_readme - $e000
 tl_gms_at       equ     ((($$tl_gms) - TAIL_PAGE) << 13) + tl_gms - $e000
 tl_gin_at       equ     ((($$tl_gin) - TAIL_PAGE) << 13) + tl_gin - $e000
 tail_len        equ     ((($$tail_end) - TAIL_PAGE) << 13) + tail_end - $e000
+tl_text_len     equ     tl_nexclash_at - tl_text_at
+        ASSERT  tl_text_len <= $2000 && txt_disp_end <= TXT_AT + $2000
 tl_nexclash_len equ     tl_hand_at - tl_nexclash_at
 tl_hand_len     equ     tl_launcher_at - tl_hand_at
 tl_launcher_len equ     tl_readme_at - tl_launcher_at

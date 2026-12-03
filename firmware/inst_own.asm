@@ -18,6 +18,7 @@ own_files:
         dw      k_readme
         dd      tl_readme_at, tl_readme_len
         dw      0
+own_text:       dd      tl_text_at
 own_gms:        dd      tl_gms_at
 own_gin:        dd      tl_gin_at
 own_start:      dd      0

@@ -27,13 +27,18 @@
 ; With MENU_LANG, flags bit 3: each kind of set's line has one more string after
 ;   its sets' names, its value with no set chosen, such as the game's own
 ;   language; with one, the line names the chosen set even when it has only one
-;   (spec, "The menu"). Empty: [OFF] and [ ON] as before.
+;   (spec, "The menu"). Empty: [OFF] and [ ON] as before. The one byte 1 (INF1's
+;   colours_on): no name, but the line reads [ ON] with no set chosen and [OFF]
+;   with its one set.
 ; With MENU_LOADER (the dot command's own menu only, never a stub), the string
 ; there, MENU_LOADER_LEN characters, the command's date, ends the footer's upper
 ; bar before its stripes, so a player can tell which .NEXCLASH is running.
 ; With MENU_NEEDS (the dot command's own menu only, never a stub), a kind of set
 ; with no sets is an option the machine has too little memory for: it reads N/A,
 ; and its key changes nothing.
+; With MENU_PAD (the dot command's own menu only, never a stub), the routine named
+; draws the menu (menu_draw) and then its own over it, and MENU_IDLE gives in A a
+; key of the includer's, as menu_key would (a joystick's), or 0.
 ;
 ; No Z80N instruction is used, so that it runs on a plain Z80 emulator.
 
@@ -89,16 +94,25 @@ menu_run:
         ld      (MV_ALSO),a
         ld      (MV_ALSO+1),a
         endif
-.draw:  call    menu_draw
+.draw:
+        ifdef MENU_PAD
+        call    MENU_PAD                ; menu_draw, then the includer's own over it
+        else
+        call    menu_draw
+        endif
 .wait:  call    menu_release
 .poll:
         ifdef MENU_IDLE
         call    MENU_IDLE               ; the includer's work while no key is down; keeps IX
         endif
+        ifdef MENU_PAD
+        or      a                       ; A from MENU_IDLE: a key of the includer's (a joystick's), or 0
+        jr      nz,.key
+        endif
         call    menu_key
         or      a
         jr      z,.poll
-        cp      13
+.key:   cp      13
         jr      z,.go
         cp      ' '
         jr      z,.go
@@ -949,7 +963,13 @@ md_value:
         ld      a,3
         ret
         ifdef MENU_LANG
-.own:   dec     hl                      ; the state
+.own:   ld      a,(de)                  ; 1: [ ON] with no set chosen, [OFF] with its set
+        dec     a
+        jr      nz,.named
+        call    .state
+        xor     1
+        ret
+.named: dec     hl                      ; the state
         ld      a,(hl)
         or      a
         jr      nz,.pick                ; a set chosen: its name

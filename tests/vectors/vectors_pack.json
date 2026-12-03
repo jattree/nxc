@@ -1,0 +1,369 @@
+{
+ "comment": "Made by make_pack_vectors.py from synthetic bytes. Nothing here comes from any game.",
+ "nonce": "505152535455565758595a5b5c5d5e5f",
+ "master_key": "d0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+ "patch_md5": "466b27eb437293b17ba81bbcdcc10273",
+ "files": {
+  "pack_game.z80": {
+   "md5": "b8cd64324b40303341c0f8923a44a4b7",
+   "length": 104286
+  }
+ },
+ "menu_keys": "1 Lives (bank 30), 2 the clash fix, 3 the colours line (Red: banks 9, 20 and 2; INF1 colours_on 'Default look'), 4 Smooth (bank 12, all zeros in the build, so no stream of its own)",
+ "ram_top": 111,
+ "plaintext": {
+  "PAK1": "200854edcd40a702a57c09c024c144bfa42b400ad947d352c358bb5a0b806446e4275161470c00000000000000000d9d74300a55a640ba0e5aa3ee7afffa49240f105daf50412ca543108d12e0c91d0e97491160ff0087f79e0dbb12a630dba3c93a767e13000000000000000014ed741be177b20f6f15ed9a382c45a7d1c41671f6f02dae52ba8f17c2b51696277ab6fc1800cfc2628c117ce81904005f424b75c2e11a00000000000000001b80408fa97b2234941c4edebe514c72a44e1dd4fd22c91fdbd54b1e44dbcebf991369401f25010d57a17291c320833b1da0b63b83f5210000000000000000224d54c52d0fb682cc2369c27a06ab8a54ea2425e1e28f0733828e25d9c90b6aa98c432326c279c75799996e1127e51a81a166aa7c70",
+  "PKS1": {
+   "0": "0209a6b5cd534b45d11f14218726f4794ace79",
+   "1": "010c39853b60ff8e340c"
+  }
+ },
+ "expected": {
+  "nothing": {
+   "bare": {
+    "length": 655872,
+    "crc32": "7dc42507",
+    "md5": "42ca87fad71d87464a0550a2becd03be"
+   },
+   "packed": {
+    "length": 262656,
+    "crc32": "4762ea54",
+    "md5": "e5cc0944b58128c5a829bef8f831fa0e"
+   }
+  },
+  "Red": {
+   "bare": {
+    "length": 655872,
+    "crc32": "bd880056",
+    "md5": "0b4b8996212a8b261a4c9888df5bf028"
+   },
+   "packed": {
+    "length": 262656,
+    "crc32": "817a9997",
+    "md5": "fd9344fccd992b209b1d79d17c7c68b6"
+   }
+  },
+  "Smooth": {
+   "bare": {
+    "length": 655872,
+    "crc32": "fc47f1f1",
+    "md5": "d6f29a83b07118982e6afe557890d95b"
+   },
+   "packed": {
+    "length": 262656,
+    "crc32": "9966fb6a",
+    "md5": "1676f89d7ca81a9ab9f3594f30076ee3"
+   }
+  },
+  "Red and Smooth": {
+   "bare": {
+    "length": 655872,
+    "crc32": "3c0bd4a0",
+    "md5": "c2b8d5c35a09e16192fe8d73d601f35d"
+   },
+   "packed": {
+    "length": 262656,
+    "crc32": "be8c77ac",
+    "md5": "d99ff43fabb2386363e334fab6388ec8"
+   }
+  },
+  "Lives": {
+   "bare": {
+    "length": 655872,
+    "crc32": "c9444ff4",
+    "md5": "123d8a85c9267e5acd7d33580236473b"
+   },
+   "packed": {
+    "length": 262656,
+    "crc32": "34c372ff",
+    "md5": "07c59684d442f6eefa008914c6c428a2"
+   }
+  },
+  "Red and Lives": {
+   "bare": {
+    "length": 655872,
+    "crc32": "09086aa5",
+    "md5": "977867e8e57b440e40345ba3bbce6e1c"
+   },
+   "packed": {
+    "length": 262656,
+    "crc32": "f2db013c",
+    "md5": "b6c27221858d5cebe5c727c95ff19283"
+   }
+  }
+ },
+ "description": "0dff044d414445205550005465737465722c20323032360000000000004c697665730000010100436f6c6f757220636c61736820666978000002000144656661756c74206c6f6f6b0000526564000100030000536d6f6f74680000000000ffffffffffffffffff00",
+ "menu_nex": {
+  "length": 688640,
+  "crc32": "9fb8c71d",
+  "md5": "4074e7040cd969fe428883c0dfc44e9b"
+ },
+ "m0_in_a_bank_not_listed": {
+  "file": "vector_pack_m0.nxc",
+  "patch_md5": "faa86666eb8c894ada64e1fbbf26c414",
+  "ram_top": 39,
+  "expected": {
+   "nothing": {
+    "bare": {
+     "length": 590336,
+     "crc32": "9edd7adc",
+     "md5": "8ad67c758197ab4d2e48b4f957c6b71e"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "71066070",
+     "md5": "b04e6699e8f1abec5e2e14d702e7cf1c"
+    }
+   },
+   "Red": {
+    "bare": {
+     "length": 590336,
+     "crc32": "2dad7103",
+     "md5": "ad0ea73edfacf8bcbd09f19bd270808a"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "2d98e6f4",
+     "md5": "305887bcd07744fb6d7979161b934924"
+    }
+   },
+   "Smooth": {
+    "bare": {
+     "length": 590336,
+     "crc32": "70429b01",
+     "md5": "214b542062ebcd784f9e9c5767957aba"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "77933067",
+     "md5": "2936937f00e18d558fcb22ee2f202f4c"
+    }
+   },
+   "Red and Smooth": {
+    "bare": {
+     "length": 590336,
+     "crc32": "c33290de",
+     "md5": "d9f1f71bf8ac1df008181a2fdb7089ca"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "d40053d0",
+     "md5": "fe4bfccdac78a4b3be6df5e5368cc23b"
+    }
+   },
+   "Lives": {
+    "bare": {
+     "length": 590336,
+     "crc32": "2a5d102f",
+     "md5": "ce389e045ff8f801addf83c774d870b8"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "b8a39cd5",
+     "md5": "4a0b535e132cc6bad3953a59bd175406"
+    }
+   },
+   "Red and Lives": {
+    "bare": {
+     "length": 590336,
+     "crc32": "992d1bf0",
+     "md5": "9ee71c3b7447052c13292f4c2a4c9783"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "e43d1a51",
+     "md5": "97b72e72bd5dc46d76aba336ad1ec3fb"
+    }
+   }
+  }
+ },
+ "set3": {
+  "file": "vector_pack_set3.nxc",
+  "menu_keys": "as above, but 3 the colours line is Enhanced, a SET3 adding banks 40 to 45, with chunks on BNK1 banks 9 and 20 too",
+  "patch_md5": "c811348fedabe8298fcbf23ec836c486",
+  "stream": 0,
+  "added": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "bnk1": [
+   9,
+   20
+  ],
+  "PKS1": "0709a6b5cd534b45d11f14218726f4794ace7928a10f241e8b69c06c29bced4f4123e860232a37d2429d9e59e4b42cb8e8d285479d0af22d68c51a4d7a6c3bb8",
+  "expected": {
+   "nothing": {
+    "bare": {
+     "length": 655872,
+     "crc32": "7dc42507",
+     "md5": "42ca87fad71d87464a0550a2becd03be"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "4762ea54",
+     "md5": "e5cc0944b58128c5a829bef8f831fa0e"
+    }
+   },
+   "Enhanced": {
+    "bare": {
+     "length": 754176,
+     "crc32": "5c5d100f",
+     "md5": "f3a642b5d24f6a05a17c33404132148d"
+    },
+    "packed": {
+     "length": 328192,
+     "crc32": "d9a1fcd4",
+     "md5": "6e55ef49cc5cd05f512f0de350e1264d"
+    }
+   },
+   "Enhanced and Smooth": {
+    "bare": {
+     "length": 754176,
+     "crc32": "d482ecbe",
+     "md5": "7cd4a0126162b8a0e1a1bd44f69ec3d4"
+    },
+    "packed": {
+     "length": 328192,
+     "crc32": "e4431741",
+     "md5": "6db7ef2e0234736770e837a890395cf2"
+    }
+   },
+   "Enhanced and Lives": {
+    "bare": {
+     "length": 754176,
+     "crc32": "8fd69cdb",
+     "md5": "c19493d75143ab3ca285a245ee7dc340"
+    },
+    "packed": {
+     "length": 328192,
+     "crc32": "4bbbfbee",
+     "md5": "8327c7d99536204d37679df289e7fd9b"
+    }
+   }
+  }
+ },
+ "m0_second_page": {
+  "file": "vector_pack_set3.nxc",
+  "ram_top": 47,
+  "pages": [
+   94,
+   95,
+   93
+  ],
+  "expected": {
+   "nothing": {
+    "bare": {
+     "length": 655872,
+     "crc32": "7dc42507",
+     "md5": "42ca87fad71d87464a0550a2becd03be"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "4762ea54",
+     "md5": "e5cc0944b58128c5a829bef8f831fa0e"
+    }
+   },
+   "Enhanced": {
+    "bare": {
+     "length": 754176,
+     "crc32": "5c5d100f",
+     "md5": "f3a642b5d24f6a05a17c33404132148d"
+    },
+    "packed": {
+     "length": 328192,
+     "crc32": "13abdd31",
+     "md5": "b346f3aff8ec442ff5be43486ea22c82"
+    }
+   },
+   "Enhanced and Smooth": {
+    "bare": {
+     "length": 754176,
+     "crc32": "d482ecbe",
+     "md5": "7cd4a0126162b8a0e1a1bd44f69ec3d4"
+    },
+    "packed": {
+     "length": 328192,
+     "crc32": "af991ed7",
+     "md5": "6da87cffbdfab97db5b24c9e807973e0"
+    }
+   },
+   "Enhanced and Lives": {
+    "bare": {
+     "length": 754176,
+     "crc32": "8fd69cdb",
+     "md5": "c19493d75143ab3ca285a245ee7dc340"
+    },
+    "packed": {
+     "length": 328192,
+     "crc32": "81b1da0b",
+     "md5": "63a080020c0e96ca222195c26aedbf95"
+    }
+   }
+  }
+ },
+ "m0_second_page_not_with_the_shadow_there": {
+  "file": "vector_pack_set3_high.nxc",
+  "patch_md5": "a1f8be55ecb8da89464e00ae0a2e4938",
+  "ram_top": 47,
+  "sp": 65534,
+  "pages": [
+   0,
+   0,
+   0
+  ],
+  "expected": {
+   "nothing": {
+    "bare": {
+     "length": 655872,
+     "crc32": "8e51621f",
+     "md5": "5815b07092f13b17a9eb9423d2017e24"
+    },
+    "packed": {
+     "length": 262656,
+     "crc32": "7b8d6bd3",
+     "md5": "d335ea2d6a2adea68bff1912a8cf19d4"
+    }
+   },
+   "Enhanced": {
+    "bare": {
+     "length": 754176,
+     "crc32": "fbcc1d4c",
+     "md5": "8e9a06da272764d15946707a6b5c97d4"
+    },
+    "packed": {
+     "length": 393728,
+     "crc32": "1c4fd081",
+     "md5": "0b3f35efd82c929cda8f33cec26272ae"
+    }
+   },
+   "Enhanced and Smooth": {
+    "bare": {
+     "length": 754176,
+     "crc32": "7313e1fd",
+     "md5": "8da3d020d1bb085b90399e9bf4578bcc"
+    },
+    "packed": {
+     "length": 410112,
+     "crc32": "5b47aa45",
+     "md5": "aff0f5589c6c212dd1a868945d510ce9"
+    }
+   },
+   "Enhanced and Lives": {
+    "bare": {
+     "length": 754176,
+     "crc32": "28479198",
+     "md5": "9cd61592ea83ab21e1c8b367a1044d25"
+    },
+    "packed": {
+     "length": 393728,
+     "crc32": "5bf5d576",
+     "md5": "39d94b53e4b45c41e34fbaf1640a3b9e"
+    }
+   }
+  }
+ }
+}

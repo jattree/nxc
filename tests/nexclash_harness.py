@@ -132,11 +132,17 @@ class Machine:
         KEYS[str(_i + 1)] = (0xF7, _i)
         KEYS[str(_i + 6)] = (0xEF, 4 - _i)
     KEYS["0"] = (0xEF, 0)
+    # A joystick on the Kempston port, $1F, as a Mega Drive pad on a Next reads: "pad:fire", "pad:up+fire" and so on
+    # in keys press those buttons, over what the port reads at rest (pad=, $FF for no joystick, $00 a pad with nothing
+    # pressed); "padrest:10" changes that from then on (here, fire held).
+    PAD = {"right": 0x01, "left": 0x02, "down": 0x04, "up": 0x08, "fire": 0x10, "c": 0x20, "a": 0x40, "start": 0x80}
 
     def __init__(self, binary: bytes, symbols: dict[str, int], files: dict[str, bytes], keys=("enter",),
                  free_pages: int = 90, fail_read: int | None = None, os_mode: int = 0,
                  fail_write: int | None = None, fail_create: bool = False, cwd: str = "/",
-                 total_pages: int | None = 224, folders: tuple[str, ...] = ()) -> None:
+                 total_pages: int | None = 224, folders: tuple[str, ...] = (),
+                 system_dirs: tuple[str, ...] = ("/tmp",), pad: int = 0xFF, last_pad: int = 0xFF,
+                 joy_modes: int = 0x81) -> None:
         self.symbols = symbols
         self.files = {name.lower(): bytes(data) for name, data in files.items()}
         self.files.setdefault(ROM_FILE, bytes(FAKE_ROM))
@@ -146,6 +152,10 @@ class Machine:
         self.just_menu = False
         self.menu_attrs: list[list[bytes]] = []
         self.keys = list(keys)
+        self.pad_rest = pad
+        self.pad_reads = 0
+        self.joy_at_keys: list[int] = []        # NextREG $05 as each key went down
+        self.at_keys: list[tuple[str, str, list[bytes]]] = []     # each key as it went down, and the screen just before
         self.free_pages = free_pages
         self.fail_read = fail_read
         self.fail_write = fail_write
@@ -153,6 +163,9 @@ class Machine:
         self.total_pages = total_pages
         self.cwd = cwd
         self.folders = folders               # subfolders to list, as folders, beside the files
+        self.system_dirs = {"$" + d.lower() for d in system_dirs}   # folders on the system drive ($): /nxc for the cache
+        self.renames: list[tuple[str, str]] = []
+        self.created: list[str] = []
         self.dir_reads = 0
         self.opened: list[str] = []
         self.absorbs = 0
@@ -165,13 +178,26 @@ class Machine:
         self.deleted: list[str] = []
         self.next_handle = 3
         self.selected = 0
-        self.nextregs = {0x07: 0}
+        # The speed; sprites off, as after a reset; see-through $E3; user register 0 ($7F), $FF at power on, where NXC
+        # Games leaves $50 when its last key was the joystick's.
+        # NextREG $05, the joysticks' modes: the owner's cards have joystick 1 on cursor keys, the scandoubler on ($81).
+        self.nextregs = {0x05: joy_modes, 0x07: 0, 0x15: 0, 0x4B: 0xE3, 0x7F: last_pad}
+        self.nextregs_at_start = dict(self.nextregs)
+        # The sprites, as ports $303B, $57 and $5B leave them (the patching look): 128 of 4 attribute bytes,
+        # 64 patterns of 256, and each change of Fogjaw's place with its sprites then (look_log).
+        self.sprites = [[0, 0, 0, 0] for _ in range(128)]
+        self.sprite_at = [0, 0]
+        self.patterns = bytearray(16384)
+        self.pattern_at = 0
+        self.look_page = None
+        self.look_log: list[tuple[int, list[list[int]]]] = []
         self.mmu = dict(HOST_MMU)
         self.pages: dict[int, bytearray] = {}
         self.allocated: list[int] = []
         self.ever_allocated: list[int] = []
         self.peak_pages = 0
         self.key_page = None
+        self.check_page = None
         self.layer = (0, 0)
         self.width = 8
         self.integer_vars: dict[int, int] = {}
@@ -234,7 +260,12 @@ class Machine:
             or (self.symbols["rc4_xor"] <= pc < self.symbols["rc4_absorb"] and addr >= 0xA800))
         # The menu .nex's writer puts its header right, at the end, in the header's own place.
         header = self.overlay_part == "mnx" and self.symbols["mnx_start"] <= self.m.pc < self.symbols["mnx_end_code"] and 0xA000 <= addr < 0xA200
-        if not (decoding and 0xA000 <= addr < 0xB000) and not header:
+        # apply_pokes keeps, in the POKEs' table, each byte it replaces (for the build cache).
+        pokes = "apply_pokes" in self.symbols and self.symbols["apply_pokes"] <= pc < self.symbols.get("magic_bnk1", 0) \
+            and 0xA200 <= addr < 0xA400
+        # The packed part puts the packed .nex's header in HDR at its end, for the build cache's places of the POKEs.
+        packed = "pk_header" in self.symbols and self.symbols["pk_end"] <= pc < self.symbols["pk_header"] and 0xA000 <= addr < 0xA200
+        if not (decoding and 0xA000 <= addr < 0xB000) and not header and not pokes and not packed:
             self.bad_writes.append((self.m.pc, addr, value))
         self.m.memory[addr] = value
 
@@ -278,7 +309,26 @@ class Machine:
             self.problems.append("MMU6 or MMU7 was changed")
 
     def output(self, port: int, value: int) -> None:
-        if port == 0x243B:
+        if port == 0x303B:
+            self.sprite_at = [value & 0x7F, 0]
+            self.pattern_at = (value & 0x3F) << 8
+        elif port & 0xFF == 0x57:
+            n, k = self.sprite_at
+            self.sprites[n][k] = value
+            k += 1
+            if k == 4:              # the fifth byte only with bit 6 of the fourth set, which the look never sets
+                if value & 0x40:
+                    self.problems.append("a sprite with a fifth attribute byte")
+                n, k = (n + 1) & 0x7F, 0
+                if n - 1 == self.symbols.get("S_JAW", -1) + 1 and "lk_pos" in self.symbols and self.mmu[3] == self.look_page \
+                        and self.symbols["lk_spr"] <= self.m.pc <= self.symbols["lk_at"]:     # a step drawn, Fogjaw last
+                    a = self.symbols["lk_pos"]
+                    self.look_log.append((self.m.memory[a] | self.m.memory[a + 1] << 8, [list(s) for s in self.sprites]))
+            self.sprite_at = [n, k]
+        elif port & 0xFF == 0x5B:
+            self.patterns[self.pattern_at] = value
+            self.pattern_at = (self.pattern_at + 1) & 0x3FFF
+        elif port == 0x243B:
             self.selected = value
         elif port == 0x253B:
             if 0x50 <= self.selected <= 0x57:
@@ -299,13 +349,31 @@ class Machine:
             return self.nextregs.get(self.selected, 0)
         if port & 0xFF == 0xFE:
             return self.keyboard(port >> 8)
+        if port & 0xFF == 0x1F:
+            # Decoded only with a joystick in Kempston 1 (001) or MD 1 (101) mode (zxnext.vhd's port_1f_hw_en); the pad
+            # is joystick 1's: all 8 bits in MD 1, bits 0 to 5 in Kempston 1, none in any other mode.
+            self.pad_reads += 1
+            nr05 = self.nextregs.get(0x05, 0)
+            left, right = nr05 >> 6 | (nr05 >> 1 & 4), (nr05 >> 4 & 3) | (nr05 << 1 & 4)
+            if left not in (1, 5) and right not in (1, 5):
+                return 0xFF
+            value = self.pad_rest
+            if self.key_now and self.key_now.startswith("pad:"):
+                for name in self.key_now[4:].split("+"):
+                    value |= self.PAD[name]
+            return value & {5: 0xFF, 1: 0x3F}.get(left, 0)
         return 0xFF
 
     def keyboard(self, row_mask: int) -> int:
         self.key_count += 1
-        if self.key_state == "gap" and self.key_count > 6000:
+        if self.key_state == "gap" and self.key_count > getattr(self, "key_gap", 6000):
             if self.keys:
                 name = self.keys.pop(0)
+                self.at_keys.append((name, self.ula_text(), self.ula_attrs()))
+                self.joy_at_keys.append(self.nextregs.get(0x05))
+                if name.startswith("padrest:"):
+                    self.pad_rest = int(name[8:], 16)
+                    name = ""
                 self.key_now = name
                 self.key_state = "down"
                 self.key_count = 0
@@ -316,7 +384,7 @@ class Machine:
             self.key_state = "gap"
             self.key_count = 0
         value = 0x1F
-        if self.key_now:
+        if self.key_now and not self.key_now.startswith("pad:"):
             for name in self.key_now.split("+"):
                 row, bit = self.KEYS[name]
                 if row_mask & (row ^ 0xFF):
@@ -390,10 +458,16 @@ class Machine:
                 self.allocated.append(page)
                 if not self.overlay_read and self.menu_page is None:
                     self.menu_page = page          # the menu's own, before the menu: not counted in peak_pages
-                elif not self.overlay_read:
+                elif not self.overlay_read and self.key_page is None:
                     self.key_page = page           # the key's during the menu (pre_alloc), freed at its end: nor this
+                elif not self.overlay_read:
+                    self.check_page = page         # the cache's check's during the menu, freed at its end: nor this
+                stack = [m.memory[m.sp + i] | m.memory[m.sp + i + 1] << 8 for i in range(0, 16, 2)]
+                if "big_look_got" in self.symbols and self.symbols["big_look_got"] in stack:
+                    self.look_page = page          # the patching look's, taken last if there is one to spare: nor this
                 self.peak_pages = max(self.peak_pages, len(self.allocated) - (self.menu_page in self.allocated)
-                                      - (self.key_page in self.allocated))
+                                      - (self.look_page in self.allocated)
+                                      - (self.key_page in self.allocated) - (self.check_page in self.allocated))
                 m.e = page
                 return True
             if reason == 3:
@@ -461,25 +535,63 @@ class Machine:
             name = self.string(m.hl).lower()
             key = name if m.a != ord("$") else "$" + name
             self.opened.append(key)
-            if m.b & 0x02:
-                if self.fail_create:
+            if m.b & 0x0C:                    # create (or truncate)
+                if self.fail_create or not self.folder_there(key):
                     m.a = 5
                     return True
                 self.written[key] = bytearray()
+                self.created.append(key)
                 handle = self.next_handle
                 self.next_handle += 1
                 self.handles[handle] = [self.written[key], 0, key]
                 m.a = handle
                 return False
-            if key not in self.files:
+            if key not in self.written and key not in self.files and not key.startswith("$"):
                 key = self.by_short_name(key)
-            if key is None:
+            if key is None or (key not in self.written and key not in self.files):
                 m.a = 5
                 return True
+            if m.b & 0x02 and key not in self.written:     # open to write: it becomes one of the outputs
+                self.written[key] = bytearray(self.files.pop(key))
+            data = self.written[key] if key in self.written else self.files[key]
             handle = self.next_handle
             self.next_handle += 1
-            self.handles[handle] = [self.files[key], 0, key]
+            self.handles[handle] = [data, 0, key]
             m.a = handle
+            return False
+        if function == 0xAC:  # F_STAT: 11 bytes, the length at +7
+            name = self.string(m.hl).lower()
+            key = name if m.a != ord("$") else "$" + name
+            data = self.written.get(key, self.files.get(key))
+            if data is None:
+                m.a = 5
+                return True
+            m.set_memory_block(m.de, bytes(7) + len(data).to_bytes(4, "little"))
+            return False
+        if function == 0xB0:  # F_RENAME: refused when the new name is there (error 18), as NextZXOS does
+            old = self.string(m.hl).lower()
+            new = self.string(m.de).lower()
+            if m.a == ord("$"):
+                old, new = "$" + old, "$" + new
+            if old not in self.written and old not in self.files:
+                m.a = 5
+                return True
+            if new in self.written or new in self.files or not self.folder_there(new):
+                m.a = 18
+                return True
+            if any(e[2] == old for e in self.handles.values()):
+                self.problems.append(f"renamed {old} while it is open")
+            data = self.written.pop(old) if old in self.written else bytearray(self.files.pop(old))
+            self.written[new] = data
+            self.renames.append((old, new))
+            return False
+        if function == 0xAA:  # F_MKDIR: refused when it is there, or its parent is not
+            name = "$" + self.string(m.hl).lower().rstrip("/") if m.a == ord("$") else self.string(m.hl).lower()
+            if name in self.system_dirs or any(k.startswith(name + "/") for k in list(self.files) + list(self.written)) \
+                    or not self.folder_there(name):
+                m.a = 18
+                return True
+            self.system_dirs.add(name)
             return False
         if function == 0xA3:  # F_OPENDIR: B 0, 8.3 names; a list of (attributes, name, length) as the folder has them
             if m.b != 0:
@@ -502,7 +614,11 @@ class Machine:
             name = self.string(m.hl).lower()
             key = name if m.a != ord("$") else "$" + name
             self.deleted.append(key)
+            if key not in self.written and key not in self.files and key.startswith("$"):
+                m.a = 5
+                return True
             self.written.pop(key, None)
+            self.files.pop(key, None)
             return False
         entry = self.handles.get(m.a)
         if entry is None:
@@ -563,6 +679,14 @@ class Machine:
         else:
             raise AssertionError(f"esxDOS call {function:#x}")
         return False
+
+    def folder_there(self, key: str) -> bool:
+        """A file on the system drive can be made only in a folder that is there; anything else as before."""
+        if not key.startswith("$"):
+            return True
+        folder = key.rsplit("/", 1)[0]
+        return folder in ("$", "") or folder in self.system_dirs \
+            or any(k.startswith(folder + "/") for k in list(self.files) + list(self.written))
 
     def by_short_name(self, key: str) -> str | None:
         """The file a path names by its 8.3 name, if any."""
@@ -631,7 +755,8 @@ class Machine:
                 self.step()
                 continue
             in_menu_page = self.allocated and ((0xA000 <= m.pc < 0xC000 and self.mmu[5] == self.allocated[0])
-                                               or (0x6000 <= m.pc < 0x8000 and self.mmu[3] == self.allocated[0]))   # the big part (SET3), through big_call
+                                               or (0x6000 <= m.pc < 0x8000 and self.mmu[3] == self.allocated[0])    # the big part (SET3), through big_call
+                                               or (0x6000 <= m.pc < 0x8000 and self.mmu[3] in self.allocated[1:]))  # the packed part, through pak_call
             if m.halted or not (LOAD_AT <= m.pc < LOAD_AT + 0x2000 or in_menu_page):
                 raise Hung(f"stopped at {m.pc:#06x}")
         if last_phase is not None:
@@ -699,6 +824,11 @@ class Machine:
             out.append("the CPU speed was not restored")
         if self.layer != (0, 0):
             out.append(f"the display mode was not restored: {self.layer}")
+        if {k: v for k, v in self.nextregs.items() if k != 0x7F} != {k: v for k, v in self.nextregs_at_start.items() if k != 0x7F}:
+            out.append(f"NextREGs not restored: {self.nextregs}")     # $7F: NXC Games' word for the menu, taken
+        shown = [n for n, s in enumerate(self.sprites) if s[3] & 0x80]
+        if shown:
+            out.append(f"sprites left shown: {shown}")
         if self.bad_writes:
             out.append(f"{len(self.bad_writes)} writes out of range, first: pc {self.bad_writes[0][0]:#06x} "
                        f"to {self.bad_writes[0][1]:#06x}")

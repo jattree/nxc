@@ -76,7 +76,7 @@ def val(label: str, value: str) -> str:
 
 # The command's own date (LOADER_DATE in the source), which its menu shows and its refusal for a newer loader names.
 LOADER_DATE = re.search(r'define\s+LOADER_DATE\s+"([^"]+)"', (ROOT / "firmware" / "nexclash.asm").read_text()).group(1)
-LEVEL = "Needs a .NEXCLASH after " + LOADER_DATE                # all of it in NextZXOS's 32 characters
+LEVEL = "Needs a .nxcload after " + LOADER_DATE                 # all of it in NextZXOS's 32 characters
 
 # The menu's fixed footer, rows 22 and 23, the same on every patch's menu (spec, "The menu"): row 23's stripes a column to
 # the left, and its last cell cyan with no pixels, which the harness reads as a space. The dot command's own menu ends the
@@ -369,7 +369,7 @@ class MadeUpGames(Base):
                 self.assertEqual(m.clean(), [])
                 self.assertEqual(bytes(m.written[NEX]), want)
                 self.assertEqual(m.integer_vars[23], 1)
-                self.assertEqual(m.peak_pages, 6)
+                self.assertEqual(m.peak_pages, 7)                  # 48K, and 8K to pack the .nex while there is room
 
     def test_run_crossing_a_bank_in_v1(self) -> None:
         # A run from the end of bank 5 into bank 2, and an ED ED pair just before the boundary.
@@ -640,6 +640,8 @@ class Cobra(Base):
             patch[at] = level
             m, failed, message = self.run_cobra(bytes(patch))
             self.assert_refused(m, failed, message, LEVEL)
+            # and on the screen first, longer than NextZXOS shows an error: where to get a newer one
+            self.assertIn("This patch needs a newer loader.\nNXC Games: U, or actions: Update", m.printed.decode("latin-1").replace("\r", "\n"))
 
     def test_not_enough_ram(self) -> None:
         # The menu's page is taken first; the rebuild's own check then wants 6 more, and says only what it needs.
@@ -1220,8 +1222,8 @@ class Choices:
                         self.assertEqual(got, self.want(fix, which, trainer))
                         outputs.add(got)
                         self.assertEqual(m.integer_vars[23], 1 if fix else 2)
-                        if fix:
-                            self.assertEqual(m.peak_pages, 9 if which else 6)
+                        if fix:                                         # (and one to pack the .nex, while there are pages)
+                            self.assertEqual(m.peak_pages, 10 if which else 7)
                         else:
                             self.assertEqual(m.peak_pages, 6 if trainer else 0)
         # On: enhanced off and on, with and without. Off: the game, and the game with the trainer.
@@ -1481,12 +1483,19 @@ class Choices:
         nop
         nop
 """)],
-        "the output's CRC not checked": [("""        ld      hl,crc
+        "the output's CRC not checked": [("""c_done: ld      hl,crc
         ld      de,want
-        call    check_result
-""", """        ld      hl,crc
+        ld      b,4
+.crc:   ld      a,(de)
+        cpl
+        cp      (hl)
+        jr      nz,.wrong
+""", """c_done: ld      hl,crc
         ld      de,want
-        nop
+        ld      b,4
+.crc:   ld      a,(de)
+        cpl
+        cp      (hl)
         nop
         nop
 """)],
@@ -1554,26 +1563,41 @@ class Choices:
         nop
         call    map_std
 """)],
+        # These two change the menu's part, which has room for no more code (MP_DESC_ROOM): each takes the room it needs
+        # from code the run never reaches. At ENTER the colours' choice is forgotten; the SET3 check SPACE makes (no SET3
+        # here) gives up its 5 bytes for it.
         "Enter forgets the choices": [(""".route: ld      a,(mp_key)
         or      a
         ret     z
+        ld      a,(big_seen)                ; this loader writes no menu .nex for a patch with a SET3
+        or      a
+        ret     nz
 """, """.route: ld      a,(mp_key)
         or      a
         jr      nz,.rt
-        xor     a
         ld      (set_choices),a
         ret
 .rt:
 """)],
-        "the choice lost with the fix": [(""".fix:   ld      de,(MV_DESC)
-""", """.fix:   push    hl
-        ld      a,(MV_SEL)
-        inc     a
-        call    md_line
+        # Turning the fix on or off sets the line after it (the colours) off. The check for a fix fixed on (not here)
+        # gives up its 7 bytes; md_skip.st is md_skip from a record's state, and B is 0 at .fix, after md_line.
+        "the choice lost with the fix": [("""        inc     hl
         inc     hl
-        ld      (hl),0
+        ld      c,(hl)                  ; the number of sets' names
+""", """        inc     hl
+.st:    inc     hl
+        ld      c,(hl)                  ; the number of sets' names
+"""), (""".fix:   ld      de,(MV_DESC)
+        ld      a,(de)
+        rra
+        ret     c                       ; fixed on
+        jr      .flip
+""", """.fix:   push    hl
+        call    md_skip.st
+        inc     hl
+        ld      (hl),b
         pop     hl
-        ld      de,(MV_DESC)
+        jr      .flip
 """)],
     }
 
@@ -1764,7 +1788,7 @@ class MadeUpChoices(Choices, Base):
             self.assertFalse(failed, message)
             self.assertEqual(m.clean(), [])
             self.assertEqual(bytes(m.written[NEX]), want)
-            self.assertEqual(m.peak_pages, 9 if keys[0] == "2" else 6)     # the same 72K, or 48K, as a small set
+            self.assertEqual(m.peak_pages, 10 if keys[0] == "2" else 7)    # the same 72K, or 48K, as a small set (and the packing page)
 
     def test_any_bank_fits_however_its_changes_lie(self) -> None:
         import tempfile

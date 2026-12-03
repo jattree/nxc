@@ -1,0 +1,8 @@
+{
+ "why": "Patches that are other releases of one game play its clips (owner 2026-12-01: \"the elite is all the same\"; R-Type's two patches the same way). The packer gives each an index entry naming the other patch's file: nothing is copied.",
+ "same": {
+  "Elite (1985)(Firebird)/Elite (1985)(Firebird)[ELITE128].nxc": "Elite (1985)(Firebird)/Elite (1985)(Firebird)[a].nxc",
+  "Elite (1985)(Firebird)/Elite (1985)(Firebird)[ELITEJCV].nxc": "Elite (1985)(Firebird)/Elite (1985)(Firebird)[a].nxc",
+  "R-Type (1988)(Electric Dreams Software)/R-Type (1988)(Electric Dreams Software).nxc": "R-Type (1988)(Electric Dreams Software)/R-Type (1988)(Electric Dreams Software)[RZX snapshot].nxc"
+ }
+}

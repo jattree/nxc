@@ -820,6 +820,7 @@ load_release:
         xor     a
         ld      (r_loaders),a
         ld      (r_readme),a
+        ld      (r_clips),a
         ld      hl,s_list
         call    src_pa
         ld      hl,add_release
@@ -836,6 +837,15 @@ load_release:
         ret
 
 add_release:
+        ld      hl,(lp_path)                ; a clip file: nxc's own, as the loader is (inst_clips.asm)
+        call    is_clip
+        jr      nz,.not_clip
+        ld      a,RF_LOADER
+        ld      (EB+E_FLAGS),a
+        ld      hl,r_clips
+        inc     (hl)
+        jp      .store
+.not_clip:
         ld      de,k_loader1
         call    path_is
         ld      a,RF_LOADER
@@ -976,6 +986,9 @@ load_record:
         ret
 
 add_record:
+        ld      hl,(lp_path)
+        call    is_clip
+        jr      z,.loader
         ld      de,k_loader1
         call    path_is
         jr      z,.loader
@@ -984,7 +997,13 @@ add_record:
         jr      z,.loader
         ld      de,k_loader3
         call    path_is
+        jr      z,.loader
+        ld      de,k_loader_old             ; the loader's old name: neither kept nor the player's
+        call    path_is
         jr      nz,.other
+        ld      a,IF_LOADER | IF_GONE
+        ld      (EB+E_FLAGS),a
+        jr      .other
 .loader:
         ld      a,IF_LOADER
         ld      (EB+E_FLAGS),a
@@ -1090,6 +1109,10 @@ scan_top:
         ld      a,(DIR1)
         and     FAT_DIR
         jr      z,.file
+        ld      ix,DIR1+1                   ; the loader's build cache: not a game's, nobody's files
+        ld      hl,k_cache_name
+        call    same_text
+        jp      z,.entry
         ld      hl,PC                       ; a folder: nxc/NAME, its hash
         ld      de,k_nxc_slash
         ex      de,hl
@@ -1119,11 +1142,11 @@ scan_top:
         jr      c,.fail
         inc     de
         ld      (f_count),de
-        jr      .entry
+        jp      .entry
 .file:
         ld      a,(scan_files)
         or      a
-        jr      z,.entry
+        jp      z,.entry
         ld      ix,DIR1+1
         ld      hl,k_record_name
         call    same_text
@@ -1218,6 +1241,15 @@ add_card_file:
         ld      (EB+E_HASH),hl
         ld      hl,(hash_want+2)
         ld      (EB+E_HASH+2),hl
+        ld      hl,PC                       ; (a clip file: the jobs see to those as the loader's; the launcher's
+        call    is_clip                     ; lists, REMOVE as it takes the launcher)
+        jr      z,.own
+        ld      hl,PC
+        call    is_list
+        jr      nz,.card
+.own:   or      a
+        ret
+.card:
         ld      hl,(scan_folder)
         ld      (EB+E_FOLD),hl
         ld      hl,PC

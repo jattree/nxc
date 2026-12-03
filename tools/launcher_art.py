@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Makes firmware/launcher_art.asm, the art the NXC Games launcher (firmware/nxc.asm) adds to INSTALL.NEX's
-(firmware/install_art.asm, which it includes as it is):
+"""Makes firmware/launcher_art.asm, all the art the NXC Games launcher (firmware/nxc.asm) carries: its own, and what
+it draws of INSTALL.NEX's (firmware/install_art.asm), copied from there as it is, so that it carries none of the rest:
 
     python3 tools/launcher_art.py [--preview PNG]
 
@@ -11,6 +11,11 @@ Needs Pillow. The output is kept in the repository, so that building the launche
 - the 8x8 icons: NEW and UPDATED marks for the list, the badges (a palette for colour sets or toggles, a picture frame
   for a set that needs more memory, a note for a language set, a star for trainers), and an ellipsis for a title cut
   short. Each is a byte a column, bit 0 the top row, as install_art.py's font is.
+
+- copied from install_art.asm: the font, the .nxc title and the logo (with where GAMES goes under it);
+- the ident's logo, twice as wide as the header's and drawn at that size, one picture pixel a screen pixel, its
+  FOGJAW's letters two pixels apart (install_art.py's logo_ident, checked there), packed as runs of a colour a
+  column at a time; and where GAMES's five letters go under it, in the font, each under the picture's own.
 
 Every pixel is one colour or black: no anti-aliased edge (see install_art.py).
 """
@@ -23,6 +28,8 @@ sys.path.insert(0, HERE)
 import install_art as ia  # noqa: E402
 
 OUT = os.path.join(ia.ROOT, 'firmware', 'launcher_art.asm')
+INSTALL_ART = os.path.join(ia.ROOT, 'firmware', 'install_art.asm')
+COPIED = ('LOGO_GAMES_X', 'LOGO_GAMES_Y', 'art_font', 'img_title', 'img_logo')
 DIGIT_SIZE = ia.JOB_SIZE
 
 # 8 x 8, a row a string, '#' set
@@ -59,9 +66,23 @@ def digits():
     return out
 
 
+def copied():
+    """install_art.asm's lines for COPIED: an equ, or a label and its lines to the next blank one."""
+    lines = open(INSTALL_ART).read().split('\n')
+    out = []
+    for name in COPIED:
+        at = next(i for i, l in enumerate(lines) if l.startswith(name + ' ') or l.startswith(name + ':'))
+        end = at + 1
+        if lines[at].startswith(name + ':'):
+            while end < len(lines) and lines[end].strip():
+                end += 1
+        out += lines[at:end] + ([''] if end > at + 1 else [])
+    return out
+
+
 def make():
-    lines = ['; Made by tools/launcher_art.py: do not edit. The launcher\'s own art, beside install_art.asm\'s: the big',
-             '; digits of the count, and the 8x8 icons (see the script for the formats).', '']
+    lines = ['; Made by tools/launcher_art.py: do not edit. All the launcher\'s art: the big digits of the count and',
+             '; the 8x8 icons (see the script for the formats), then install_art.asm\'s font, title and logo, copied.', '']
     ds = digits()
     lines.append('%-15s equ %d' % ('DIGIT_H', ds[0][1]))
     lines += ['', 'img_digits:', '        dw      ' + ','.join('img_d%d' % d for d in range(10))]
@@ -69,7 +90,12 @@ def make():
         lines += ['', 'img_d%d:  dw %d : db %d' % (d, w, h), ia.db(data)]
     for name, rows in ICONS.items():
         lines += ['', '%s:' % name, ia.db(icon_bytes(rows), 8)]
-    return '\n'.join(lines) + '\n', ds
+    w, h, runs, xs, y = ia.logo_ident()
+    lines += ['', '%-15s equ %d' % ('IDENT_LOGO_W', w), '%-15s equ %d' % ('IDENT_LOGO_H', h),
+              '%-15s equ %d' % ('IDENT_GAMES_Y', y), '', 'ident_games_x:', ia.db(bytes(xs)),
+              '', 'img_logo_ident:', ia.db(runs)]
+    lines += ['', '; copied from install_art.asm'] + copied()
+    return '\n'.join(lines).rstrip('\n') + '\n', ds
 
 
 def preview(path, ds):

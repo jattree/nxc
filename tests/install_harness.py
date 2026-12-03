@@ -150,13 +150,23 @@ class Card:
 class InstallMachine:
     KEYS = {"enter": (0xBF, 0), "space": (0x7F, 0), "y": (0xDF, 4), "n": (0x7F, 3),
             "1": (0xF7, 0), "2": (0xF7, 1), "3": (0xF7, 2), "4": (0xF7, 3), "i": (0xDF, 2)}
+    # a Kempston joystick's bits (port $1F): FIRE is B on a Mega Drive pad, then C, A and START above it
+    JOY = {"joy_right": 1, "joy_left": 2, "joy_down": 4, "joy_up": 8, "joy_fire": 0x10, "joy_c": 0x20, "joy_a": 0x40,
+           "joy_start": 0x80}
     FRAME = 560_000                     # T-states a frame at 28 MHz, 50 Hz
     PAGES_TOP = 95                      # a 1MB Next's last page
 
     def __init__(self, nex: bytes, symbols: dict[str, int], card: Card, cwd: str = "C:/NXC-IN~1/", keys=("enter",),
                  free_blocks: int = 1_000_000, fail=None, os_ok: bool = True, pages: int | None = None,
-                 ident: bool = False) -> None:
-        """ident: let the ident play to its end; otherwise a key skips it after its first frame."""
+                 ident: bool = False, pad: int = 0xFF, ident_pad: bool = False, pictures: bool = False,
+                 nr05: int = 0x81, card_cost=None, watch_progress: bool = False) -> None:
+        """ident: let the ident play to its end; otherwise a key skips it after its first frame (ident_pad: the
+        pad's FIRE, at its second and third look). keys: "joy_..." a pad's button, the port reading pad with it down;
+        pad: the joystick port at rest ($FF: none there, as a port with nothing behind it may read). pictures: Layer 2
+        kept as each key comes, and at the end (in pictures). card_cost: (function, BC) -> the seconds a card call
+        takes, the machine's time moved on by that much after it (frame interrupts lost meanwhile, as in a long
+        esxDOS call). watch_progress: what the progress says, in progress_lines: (T-state, what, text) for each time
+        line drawn, and ("start", what) and ("end", what) as each progress begins and ends."""
         self.symbols = symbols
         self.card = card
         self.cwd = cwd
@@ -177,7 +187,7 @@ class InstallMachine:
         self.screen_at = 0                     # where the screen now shown starts in printed
         self.screens: list[str] = []
         self.key_state, self.key_count, self.key_now = "gap", 0, None
-        self.nextregs: dict[int, int] = {}
+        self.nextregs: dict[int, int] = {0x05: nr05}           # joystick 1's mode as the card set it (nxc_harness)
         self.selected = 0
         self.ticks = 0
         self.next_frame = self.FRAME
@@ -185,11 +195,18 @@ class InstallMachine:
         self.reserved: set[int] = set()
         self.freed: list[int] = []
         self.ident = ident
+        self.ident_pad = ident_pad
+        self.keep_pictures = pictures
+        self.pictures: list[list[bytes]] = []
+        self.pad = pad
         self.ident_reads = 0
         self.ctc_sound = False                  # CTC 0 set as the ident's sample clock, its time constant to come
         self.ctc_period = 0                     # its interrupt's period in T-states, while it runs
         self.next_ctc = 0
         self.samples: list[int] = []            # what its interrupt sent to the DAC
+        self.card_cost = card_cost
+        self.watch_progress = watch_progress
+        self.progress_lines: list[tuple] = []
         header = nex[:512]
         assert header[:4] == b"Next", "not a .nex"
         m = z80.Z80Machine()
@@ -233,6 +250,12 @@ class InstallMachine:
         for name in ("putc", "newline", "win_at", "cls"):
             m.set_breakpoint(symbols[name])
         m.set_breakpoint(0x0008)
+        self.watched = {}
+        if watch_progress:
+            self.watched = {symbols["draw_text_at"]: "text", symbols["progress_start"]: "start",
+                            symbols["progress_end"]: "end"}
+            for at in self.watched:
+                m.set_breakpoint(at)
 
     # ---- memory, ports
 
@@ -312,17 +335,27 @@ class InstallMachine:
         if port == 0x1A3B:                           # CTC 2's down-count
             counted = (self.ticks - self.ctc_start) // 65536 // 256
             return -counted & 0xFF
+        if port & 0xFF == 0x1F:
+            value = self.pad
+            if self.ident_pad and 2 <= self.ident_reads < 4:
+                value |= 0x10
+            if self.key_now in self.JOY:
+                value |= self.JOY[self.key_now]
+            from nxc_harness import joystick1                  # (port $1F as joystick 1's mode lets it through)
+            return joystick1(self.nextregs[0x05], value)
         return 0xFF
 
     def keyboard(self, row_mask: int) -> int:
         at = self.symbols.get("in_key")
         if at is not None and at <= self.m.pc < at + 16:     # the ident's: none, then any key, unless it is to play
             self.ident_reads += 1
-            return 0xFF if self.ident or self.ident_reads == 1 else 0xFE
+            return 0xFF if self.ident or self.ident_pad or self.ident_reads == 1 else 0xFE
         self.key_count += 1
         if self.key_state == "gap" and self.key_count > 6000:
             if self.keys:
                 self.screens.append(self.screen_text())
+                if self.keep_pictures:
+                    self.pictures.append(self.layer2())
                 self.key_now = self.keys.pop(0)
                 self.key_state, self.key_count = "down", 0
             elif self.key_count > 200000:
@@ -331,7 +364,7 @@ class InstallMachine:
         elif self.key_state == "down" and self.key_count > 200:
             self.key_now, self.key_state, self.key_count = None, "gap", 0
         value = 0x1F
-        if self.key_now:
+        if self.key_now and self.key_now not in self.JOY:
             row, bit = self.KEYS[self.key_now]
             if not row_mask & (row ^ 0xFF):
                 value &= ~(1 << bit)
@@ -381,6 +414,15 @@ class InstallMachine:
         return "\n".join(line for line, _ in self.printed[self.screen_at:])
 
     # ---- RST $08
+
+    def text_at(self, address: int) -> str:
+        """A text as draw_text_at takes it: from the text page if it is one of its (txt), else from memory."""
+        at = self.symbols["TXT_AT"]
+        if not at <= address < at + 0x2000:
+            return self.string(address)
+        page = self.page(self.m.memory[self.symbols["txt_page"]])
+        end = page.index(0, address - at)
+        return bytes(page[address - at:end]).decode("latin-1")
 
     def string(self, address: int) -> str:
         out = bytearray()
@@ -707,10 +749,27 @@ class InstallMachine:
                         continue
                     self.next_frame = self.ticks + 1        # (soon: the next instruction's end)
                     continue
+                if m.pc in self.watched:
+                    kind = self.watched[m.pc]
+                    what = m.memory[sym["prog_what"]] | m.memory[sym["prog_what"] + 1] << 8
+                    if kind == "text" and m.a == sym["PROG_TIME_Y"]:
+                        self.progress_lines.append((self.ticks, what, self.text_at(m.hl)))
+                    elif kind == "start":
+                        self.progress_lines.append((self.ticks, m.hl, "start"))
+                    elif kind == "end" and m.memory[sym["prog_on"]]:
+                        self.progress_lines.append((self.ticks, what, "end"))
+                    m.ticks_to_stop = 1000
+                    m.step_over_breakpoint()
+                    continue
                 if m.pc == 0x0008:
                     back = m.memory[m.sp] | m.memory[m.sp + 1] << 8
                     m.sp += 2
-                    code = self.esxdos(m.memory[back])
+                    count = m.bc
+                    function = m.memory[back]
+                    code = self.esxdos(function)
+                    if self.card_cost:
+                        self.ticks += int(self.card_cost(function, count) * 28_000_000)
+                        self.next_frame = max(self.next_frame, self.ticks)
                     if code is None:
                         m.f &= ~1
                     elif code == "p3ok":
@@ -755,6 +814,8 @@ class InstallMachine:
                     raise Hung(f"stopped at {m.pc:#06x}")
         except Reset:
             self.screens.append(self.screen_text())
+            if self.keep_pictures:
+                self.pictures.append(self.layer2())
         self.card.cur = self.card.root          # for looking at the card afterwards
         return self
 

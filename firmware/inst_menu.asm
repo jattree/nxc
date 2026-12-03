@@ -29,7 +29,12 @@ read_state:
         ld      hl,c_nexclash
         call    set_pa
         call    stat_pa
+        jr      nc,.loader
+        ld      hl,c_loader_old             ; (or under its old name)
+        call    set_pa
+        call    stat_pa
         jr      c,.cfg
+.loader:
         ld      a,1
         ld      (have_loader),a
 .cfg:
@@ -205,6 +210,14 @@ draw_menu:
         ld      hl,(r_nxc)
         call    value_dec
 .options:
+        ld      hl,MENU_R                   ; this installer's own version, under the release
+        ld      (menu_x),hl
+        ld      a,MENU_Y + 42
+        call    menu_line
+        ld      hl,t_installer_label
+        call    print
+        ld      hl,t_installer
+        call    print_value
         ld      a,OPT_Y
         ld      (opt_y),a
         ld      hl,options
@@ -273,17 +286,8 @@ draw_menu:
         ld      a,b
         cp      4
         jr      c,.option
-        call    foot_rule                   ; the key help, under a dim rule
-        ld      hl,t_press
-        ld      de,FOOT_X
-        ld      a,FOOT_Y
-        ld      c,C_IVORY
-        call    draw_text_at
-        ld      hl,t_key_i
-        ld      de,FOOT_X + (t_press_i - t_press) * 8
-        ld      a,FOOT_Y
-        ld      c,C_LIME
-        jp      draw_text_at
+        call    foot_rule                   ; the key help, under a dim rule: the keyboard's and the pad's
+        jp      menu_foot
 
 foot_rule:                                  ; a dim rule over the footer
         ld      hl,RULE_X
@@ -303,7 +307,11 @@ info_page:
         call    cls
         ld      a,INFO_Y
         ld      (opt_y),a
-        ld      hl,info_lines
+        ld      hl,info_lines               ; (the text page's: a copy walked, in PB)
+        ld      de,PB
+        ld      bc,info_lines_end - info_lines
+        call    txt_copy
+        ld      hl,PB
 .line:
         ld      a,(hl)                      ; the rows down from the line before, $FF at the end
         cp      $ff
@@ -337,53 +345,6 @@ info_page:
         ld      c,C_IVORY
         call    draw_text_at
         jp      wait_key
-
-; Each line: the rows down from the line before, its colour, its left column, its text. The words are the owner's;
-; a line too long for the screen goes on in the next, further in, its words as they were.
-info_lines:
-        db      0, C_LIME
-        dw      16
-        db      ".nxc",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "loader, installer, launcher:",0
-        db      LINE_H, C_IVORY
-        dw      48
-        db      "Jon Attree",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "each patch: its author, shown on",0
-        db      LINE_H, C_IVORY
-        dw      48
-        db      "its own menu",0
-        db      LINE_H + 5, C_LIME
-        dw      16
-        db      "NexClash toolkit",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "Dean Woodyatt (Bleugh.biz),",0
-        db      LINE_H, C_IVORY
-        dw      48
-        db      "with Jon Attree",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "bleughb/nexclash, GPL-3.0-or-later",0
-        db      LINE_H + 5, C_IVORY
-        dw      16
-        db      "Font: Press Start 2P",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "Copyright 2012 The Press Start 2P",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "Project Authors (cody@zone38.net),",0
-        db      LINE_H, C_IVORY
-        dw      32
-        db      "SIL Open Font License 1.1",0
-        db      LINE_H + 5, C_LIME
-        dw      16
-        db      "Fogjaw Games",0
-        db      $ff
 
 options:
         dw      img_install, t_opt_install

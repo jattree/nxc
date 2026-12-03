@@ -274,14 +274,17 @@ draw_logo:
 
 ; ---- text drawn where it is put (not the window's): the menu's and the progress's
 
-; HL: a text; DE: its left column; A: its top row; C: its colour. On black.
+; HL: a text; DE: its left column; A: its top row; C: its colour. On black; draw_text_on: on colour B.
 draw_text_at:
+        ld      b,C_BLACK
+draw_text_on:
         ld      (gy),a
         ld      (gx),de
         ld      a,c
         ld      (gfg),a
-        xor     a
+        ld      a,b
         ld      (gbg),a
+        call    txt                         ; (one of the text page's: copied out first)
 .char:
         ld      a,(hl)
         or      a
@@ -300,8 +303,10 @@ draw_text_at:
         ld      (gx),de
         jr      .char
 
-; A: a character at column (gx), row (gy), in colour (gfg) on (gbg).
+; A: a character at column (gx), row (gy), in colour (gfg) on (gbg); G_UP to G_RIGHT the pad's arrows (pad_art.asm).
 draw_glyph:
+        cp      G_UP
+        jr      nc,.arrow
         cp      32
         jr      c,.odd
         cp      127
@@ -316,6 +321,7 @@ draw_glyph:
         add     hl,hl
         add     hl,hl
         ld      de,art_font
+.at:
         add     hl,de
         ex      de,hl                       ; DE: its columns
         ld      hl,(gx)
@@ -349,6 +355,17 @@ draw_glyph:
         pop     bc
         djnz    .col
         ret
+.arrow:
+        cp      G_RIGHT + 1
+        jr      nc,.odd
+        sub     G_UP
+        ld      l,a
+        ld      h,0
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        ld      de,icon_arrows
+        jr      .at
 
 ; ---- the text window: the log of a job, or the menu's lines
 
@@ -498,15 +515,18 @@ scroll:
         ret
 
 print:                                      ; the text at HL, as it is
-        ld      a,(hl)
+        call    txt
+.char:  ld      a,(hl)
         or      a
         ret     z
         call    putc
         inc     hl
-        jr      print
+        jr      .char
 
 ; The text at HL, a word at a time: a word that would not fit on the line starts the next. 10 is a new line.
 wrap_print:
+        call    txt
+wrap_go:
         ld      a,(hl)
         or      a
         ret     z
@@ -514,7 +534,7 @@ wrap_print:
         jr      nz,.not_nl
         call    newline
         inc     hl
-        jr      wrap_print
+        jr      wrap_go
 .not_nl:
         cp      ' '
         jr      nz,.word
@@ -527,7 +547,7 @@ wrap_print:
         call    putc
 .skip:
         inc     hl
-        jr      wrap_print
+        jr      wrap_go
 .word:
         push    hl
         ld      c,0
@@ -557,17 +577,18 @@ wrap_print:
 .chars:
         ld      a,(hl)
         or      a
-        jr      z,wrap_print
+        jr      z,wrap_go
         cp      ' '
-        jr      z,wrap_print
+        jr      z,wrap_go
         cp      10
-        jr      z,wrap_print
+        jr      z,wrap_go
         call    putc
         inc     hl
         jr      .chars
 
 ; A step's line: up to LABEL_W characters of the text at HL, then dots to RESULT_AT, where its result goes.
 step:
+        call    txt
         call    fresh_line
         ld      a,ATTR_TEXT
         ld      (cur_attr),a
@@ -1005,12 +1026,34 @@ prog_time:
         ld      c,C_LIME
         jp      draw_text_at
 
-; HL: done, DE: total (scaled). HL: what to say of the time left.
+; HL: done, DE: total (scaled). HL: what to say of the time left: "working out the time left" until a
+; thirty-second of the work is done and a second has gone (too little to go on before: a step's first files or folders
+; are not like the rest), then elapsed x (total - done) / done.
 time_left:
         ld      a,h
         or      l
         ld      bc,t_estimating
         jp      z,.said
+        push    hl
+        push    de
+        ex      de,hl                       ; HL: the total, DE: done
+        srl     h                           ; a thirty-second of the total
+        rr      l
+        srl     h
+        rr      l
+        srl     h
+        rr      l
+        srl     h
+        rr      l
+        srl     h
+        rr      l
+        ex      de,hl
+        or      a
+        sbc     hl,de                       ; carry: less than that done
+        pop     de
+        pop     hl
+        ld      bc,t_estimating
+        jp      c,.said
         push    hl
         push    de
         call    clock_now                   ; the time since the start, in the clock's 0.6 s
@@ -1124,6 +1167,16 @@ say_done:
         pop     hl
         ld      de,PROG_X + 60
         ld      a,PROG_Y + 10
+        ld      c,C_IVORY
+        call    draw_text_at
+        ld      de,TIMEBUF                  ; and this installer's version under it, to quote with the release
+        ld      hl,t_installer_label
+        call    copy_text
+        ld      hl,t_installer
+        call    copy_text
+        ld      hl,TIMEBUF
+        ld      de,PROG_X
+        ld      a,PROG_TIME_Y
         ld      c,C_IVORY
         jp      draw_text_at
 
@@ -1291,75 +1344,5 @@ any_key:                                    ; NZ while a key is down
         and     $1f
         ret
 
-wait_key:
-.up:
-        call    any_key
-        jr      nz,.up
-.down:
-        call    any_key
-        jr      z,.down
-        ret
+; (wait_key, the menu's keys and the questions' are inst_pad.asm's, with the pad's)
 
-ask_yn:                                     ; carry for Y, none for N or ENTER
-.up:
-        call    any_key
-        jr      nz,.up
-.down:
-        call    clock_now
-        ld      a,$df
-        in      a,($fe)
-        bit     4,a
-        jr      z,.yes
-        ld      a,$7f
-        in      a,($fe)
-        bit     3,a
-        jr      z,.no
-        ld      a,$bf
-        in      a,($fe)
-        bit     0,a
-        jr      nz,.down
-.no:
-        or      a
-        ret
-.yes:
-        scf
-        ret
-
-; A: the menu's choice, 1 to 4 (the keys 1 to 4, or U, R, Q), or 5 for I, the info page.
-menu_key:
-.up:
-        call    any_key
-        jr      nz,.up
-.down:
-        ld      a,$f7                       ; 1 2 3 4 5
-        in      a,($fe)
-        cpl
-        and     $0f
-        jr      z,.letters
-        ld      c,1
-.bit:
-        rrca
-        jr      c,.got
-        inc     c
-        jr      .bit
-.got:
-        ld      a,c
-        ret
-.letters:
-        ld      a,$df                       ; I (the info page): Y U I O P, bit 2; U: bit 3
-        in      a,($fe)
-        bit     2,a
-        ld      c,5
-        jr      z,.got
-        bit     3,a
-        ld      c,2
-        jr      z,.got
-        ld      a,$fb                       ; R: Q W E R T, bit 3; Q: bit 0
-        in      a,($fe)
-        bit     3,a
-        ld      c,3
-        jr      z,.got
-        bit     0,a
-        ld      c,4
-        jr      z,.got
-        jr      .down

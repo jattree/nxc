@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Into the Eagle's Nest
   Publisher   Pandora, 1987
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -53,6 +53,10 @@
               1.3: Enhanced hides all 128 sprites at the start; sprites
               another program left switched on could show as squares over the
               picture
+              1.4: the loading screen was scrambled: the (128K) tape stores it
+              a character at a time along the diagonals, as its loader draws
+              it, and the patch took those bytes as a plain screen; it is now
+              in screen order, the 48K tape's picture
 
   Note        Keys: on the menu 1 to 4 pick controls (2 Kempston is set), 6
               sound, 7 messages, 8 level, any other key plays, then pick a

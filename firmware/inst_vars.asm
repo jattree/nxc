@@ -139,6 +139,18 @@ r_loaders:      db      0
 r_readme:       db      0                   ; RELEASE.TXT lists nxc/README.txt
 loader_copied:  db      0                   ; the loader or its hand-off was written (copy_loaders)
 launcher_copied: db      0
+r_clips:        db      0                   ; the release's clip files (to 255)
+clips_copied:   dw      0
+clip_c:         dd      0
+clip_mark:      dd      0
+clip_dir:       ds      24                  ; the folder of the last clip file copied, there on the card
+cf_at:          dw      0
+cf_byte:        db      0
+src_whole:      db      0                   ; open_source: the source by its whole name, no folder made current
+clips_gone:     dw      0
+upd_all:        db      0                   ; drop_update: 1 for REMOVE, every file of c:/nxcupd
+upd_said:       db      0                   ; its step said
+dc_all:         db      0
 i_count:        dw      0
 i_nxc:          dw      0
 c_count:        dw      0
@@ -230,6 +242,17 @@ ftab:           ds      F_PAGES
 pages1:         ds      SINGLE_PAGES
 rel_id:         ds      ID_MAX + 1
 inst_id:        ds      ID_MAX + 1
+txt_page:       db      0                   ; the text page (inst_txt.asm)
+pad_prev:       db      0                   ; the pad's buttons down at the last look (inst_pad.asm)
+pad_off:        db      0                   ; joystick 1 in I/O mode: no pad read
+nr05_was:       db      0                   ; NextREG $05 as INSTALL.NEX found it
+dev_pad:        db      0                   ; 1: the pad was used last, 0: the keyboard (as INSTALL.NEX starts)
+menu_at:        db      0                   ; the menu's bar: 0 to 3 the jobs, 4 the info
+ask_at:         db      0                   ; a question's bar: 0 Yes, 1 No
+ask_tab:        dw      0
+bar_y:          db      0
+bar_col:        dw      0                   ; a bar's colours: words (low), ground (high)
+TXTBUF:         ds      TXT_MAX + 1         ; a text of it, copied out
 SRC:            ds      272                 ; the folder INSTALL.NEX was opened from
 EB:             ds      32
 STATBUF:        ds      16

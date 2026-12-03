@@ -2,7 +2,7 @@
 
 By Jon Attree. Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later).
 
-**Status: a draft, with Dean's go-ahead (2026-11-02) and not yet reviewed by him. Implemented by `tools/nxc.py` and by the dot command `firmware/nexclash.asm`, which matches it byte for byte on a Z80 emulator and in JNext running NextZXOS. Nothing here has run on a Next or a Tang.**
+**Status: a draft, with Dean's go-ahead (2026-11-02) and not yet reviewed by him. Implemented by `tools/nxc.py` and by the dot command `firmware/nexclash.asm`, installed on a card as `c:/dot/NXCLOAD` and run as `.nxcload` (until 26.12.03 `c:/dot/NEXCLASH`, `.nexclash`), which matches it byte for byte on a Z80 emulator and in JNext running NextZXOS. Nothing here has run on a Next or a Tang.**
 
 A `.nxc` file is a per-game NexClash patch. With the player's own copy of the game, a loader rebuilds the `.nex` that NexClash built, byte for byte, and starts it.
 
@@ -62,7 +62,7 @@ A patch is named `NAME.nxc`. The extension has to fit 8.3: NextZXOS's Browser go
 
 A file shorter than 38 bytes, with another magic or version, or with flags set, is not a patch this reader can read.
 
-Each block is a 4-byte ASCII tag (three letters and a version digit), a 4-byte length, and that many bytes of data. A block that does not fit in the file is damage, and so is a file ending inside a block header. Blocks may come in any order, except that target entries number themselves. A writer puts the ones a loader needs for its menu first.
+Each block is a 4-byte ASCII tag (three letters and a version digit), a 4-byte length, and that many bytes of data. A block that does not fit in the file is damage, and so is a file ending inside a block header. Blocks may come in any order, except that target entries number themselves. A writer puts the ones a loader needs for its menu first: since 26.12.05, `tools/nxc.py` writes every block but `BNK1` first, in their own order, then the `BNK1` blocks in theirs (`writer_order`), so that a walk for a menu's block, which stops at what it wants, never steps over the banks.
 
 A reader skips a tag it does not know, including a known name with a higher version digit. This holds for encrypted blocks too, because each has its own stream. The check value covers skipped blocks too.
 
@@ -87,6 +87,8 @@ An extra block must never be required to play. A patch that truly needs more tha
 | `OPR1` | no, once | no | Which options go together, with no limit of two at once |
 | `SET3` | no, zero or more, all of one kind | yes, after its name, its banks, its table's indices and the heads of its chunks | A choice that needs more memory than the base: banks of its own, and the most memory the game needs with it |
 | `REJ1` | no, once | no | Dumps known not to work, and why |
+| `PAK1` | no, once | yes | For each `BNK1` bank, its CRC term and its stream's CRC-32, so that a reader writing a packed `.nex` need not decode it |
+| `PKS1` | no, one for each `SET2` or `SET3` | yes, after its first byte | For one `SET2`'s chunks on `BNK1` banks, or one `SET3`'s on the banks it adds, each one's CRC term and its stream's CRC-32, so that a packed `.nex` can apply the set |
 
 A second `OPT1`, `INF1`, `OUT1`, `NEX1` or `SIT1` is damage at once, however many there are.
 
@@ -194,6 +196,20 @@ Keys: `publisher` (for the menu, such as `Ocean, 1986`; a loader may show the fi
 
 **`colours_label`**, optional: the menu's name for its colours line, for a patch whose colour option is something other than colours: painted backgrounds, say, on a patch that also has a toggle for the colours. It is 1 to 16 printable ASCII characters, the length of `Enhanced colours`, which it replaces. A writer refuses a longer one, or one that would end past the first 252 bytes, and writes it after `fix_label`. A reader that finds it longer shows the first 16, with anything unprintable as `?`. **Absent, the line reads `Enhanced colours`**: a patch without the key, or with it cut off at 252 bytes, shows the menu it always did, and a reader that does not know the key shows that too. It names the line and nothing else: the sets keep their own names, a `SET3`'s `[N/A]` and help on a machine without the memory are unchanged, and `colours_by` is still who made them. `nxc.py make --colours-label TEXT` sets it, and `nxc.py set PATCH GAME colours_label TEXT` changes it.
 
+**`colours_on`**, optional (since 26.12.03), for a patch whose default build is the richer look and whose one colour set
+is the plainer one: the menu's name for its colours line, which then reads `[ ON]` with no set chosen and `[OFF]` with
+the set chosen, the other way round from every other line. 1 to 16 printable ASCII characters, read as `colours_label`
+is (the first 16, unprintable as `?`, within the first 252 bytes, the first of the key taken; absent, empty or cut off,
+none). A reader uses it only when the colours line offers exactly one set; otherwise it ignores it. A writer refuses it
+for a patch without exactly one colour set, or with a `SET3`, and writes it with the menu's other keys, after
+`build_screen`. **It changes no build**: the set is still chosen with its line's state 1, and `[OFF]` builds it. HLP1's
+`colours_on` is the line's help under this key, `colours` its help otherwise. **A reader that does not know the key**
+shows the line the usual way round, under `colours_label` or `Enhanced colours`, so a writer gives `colours_label` the
+set's own name, such as `One colour`: such a reader then reads `One colour [OFF]` for the default look, which is true, and
+never `Enhanced colours [OFF]` for it. So it raises no level and sets no flag. `nxc.py set PATCH GAME colours_on TEXT`
+sets it, and `make_nfo.py` writes `TEXT: on by default; off gives the ... look.` from the set's name. Bubble Bobble's
+patch has `colours_label=One colour` and `colours_on=Enhanced colours`.
+
 **`colours_default`**, optional: what the default look is, in a few words such as `the painted colours`, for a patch whose default build is not in the game's own colours (its colour sets then being the plainer looks). Only the `.nfo` uses it: `make_nfo.py` writes `Default: the painted colours. Also: ...` where it would say the default is the game's own. A loader ignores it.
 
 **`build_screen`**, optional: the offset, in decimal and below 65,536, of a screen the player's own game file holds as it is: 6,912 bytes, such as a tape's `SCREEN$` block. At ENTER with the main line on, before the game is checked, the loader reads those bytes from the game file (a set's first file) straight to the display, with the border black and `Patching` in bright white on black at the start of the last line; each bank made adds a dot after it, to at most 24. Nothing of the screen is in the patch. It also makes BASIC's permanent colours white on black, so that the `CLS` before `.nexload` clears to black. The offset is the same for every target, so a patch whose targets hold the screen at different places must not use it; a file of a listed length that is not the game shows whatever lies there until it is refused. A game handed over as a `.z80` shows nothing. It must end within the first 252 bytes, as the menu's lines must. Absent, or to a loader that does not know it, nothing changes: the menu stays up, saying `Patching...`, until the `.nex` is made. `nxc.py set PATCH GAME build_screen 513` sets it. **Run on the Z80 harness, and on a Next with one tape patch (2026-11-22); not in JNext.**
@@ -296,6 +312,52 @@ A bank the game does not supply: start-up code, hooks, sprites.
 A reader refuses a length over 16,384, a bank number of 112 or above, a bank given twice, or a bank the `.nex` header does not list. Such an unlisted block is never used, and refusing it means two readers cannot differ over whether its contents matter. A reader must decompress into a buffer that a wrong length cannot escape.
 
 Every ZX0 stream, here and in `NEX1`, `SIT1`, `SCR1` and `SET2`, must make exactly the length expected, no more, must copy only from within what it has made, and must end with its end marker on its last byte. Anything else is damage.
+
+### PAK1: the BNK1 banks, for a packed .nex
+
+Optional, at most one, encrypted whole under `PAK1` with index 0. Nothing about a build depends on it: a reader that does
+not know it skips it, and every build is the same with it or without. It lets a reader that writes a packed `.nex`
+(below) leave a `BNK1` bank out without decoding it, and still check the build's CRC against `OUT1`'s.
+
+- 1 byte: n, the number of entries, one for each `BNK1` block
+- n entries of 9 bytes, in the order of their banks: the bank (1); the bank's CRC term (4): the CRC-32 register after
+  the whole 16K bank as built (its data, then zeros), started from 0 and not inverted, that is
+  `zlib.crc32(bank, 0xFFFFFFFF) ^ 0xFFFFFFFF`; and the CRC-32 of its stream as the `BNK1` block holds it, decrypted (0
+  for a block with no data)
+
+A reader keeps the build's CRC register R as it goes through the file in `.nex` order; a bank B it does not make moves it
+to `S(R) ^ term(B)`, where S is the register's step over 16,384 zero bytes, a fixed linear map. It writes the stream and
+checks the stream's CRC-32. A block that is not 1 + 9n long, a bank given twice, or one of 112 or above, is damage.
+`tools/nxc.py pak PATCH GAME -o OUT` adds it to a patch, with the `PKS1` blocks below: the same nonce, key and other
+blocks, a new check value. On a patch that has them it replaces them with ones worked out afresh, so running it again
+writes the same bytes.
+
+### PKS1: a set's chunks on BNK1 banks, for a packed .nex
+
+Optional, one for each `SET2` block that has a chunk on a bank `BNK1` gives, and (since 26.12.04) one for each `SET3`
+block that has a chunk on a bank it adds or (since 26.12.05) on a bank `BNK1` gives. Like `PAK1`, nothing about a build
+depends on it: it lets a reader writing a packed `.nex` (below) leave such a bank out with the set chosen, the chunk's
+stream following the bank's (a bank a `SET3` adds has none) for the stub to apply, and still check the build's CRC.
+
+- 1 byte, in the clear: the set's stream index
+- then, encrypted under tag `PKS1` with that stream index as its index: 1 byte n, then n entries of 9 bytes, in the
+  order of their banks: the bank (1); the term of the bytes the chunk changes (4): the bank's CRC term (as in `PAK1`)
+  with the chunk applied, XOR its term without, which is the term of the two XORed, as the term is linear; and the
+  CRC-32 of the chunk's stream as the set's block holds it, decrypted. For a `SET3` the banks are those it adds that
+  its chunks are on, whose bank without the chunk is 16,384 zeros, whose term is 0, so that the entry's term is the
+  bank's as built with the set; and (since 26.12.05) the `BNK1` banks its chunks are on, each entry as a `SET2`'s. Never
+  a bank of the game's own (from its snapshot or tape), for a `SET2` or a `SET3`. Before 26.12.05 a `SET3`'s block gave
+  the banks it adds only
+
+A bank B left out with its chunk moves R to `S(R) ^ term(B) ^ term(chunk)`, and a bank a `SET3` adds, which has no
+`PAK1` entry, to `S(R) ^ term(chunk)`; sets chosen together touch different bytes of a bank, but a reader applies at
+most one chunk to a bank it leaves out. A reader uses the first `PKS1` for a stream index; one whose decrypted part is
+not 1 + 9n bytes, n at most 112, it takes as none; a bank of 112 or above, or one given twice in a block, is damage. A
+reader reads only the `PKS1` of a set chosen, and before 26.12.04 none of a `SET3`'s: a `SET3`'s is skipped by such a
+reader, which writes the banks it adds whole, as it did before. A reader of 26.12.04 takes from a `SET3`'s block the
+entries for banks it adds only, and writes the `SET3`'s `BNK1` banks whole whatever the block gives, so a block with
+the later entries builds the same file for it as one without. A reader of 26.12.05 writes whole a `BNK1` bank a chosen
+`SET3`'s chunk is on that its block does not give, as in a block `nxc.py pak` wrote before 26.12.05.
 
 ### SCR1: a loading screen
 
@@ -633,9 +695,9 @@ Any other operation, or a rotation of 0 or above 7, is damage. Every step turns 
 
 Either is written only after the keyed check, with or without a trainer. Its CRC-32 is the table's CRC, worked out as it always was, over the `.z80` form of the start: the header and the machine's banks as pages, without POKEs. So the extra banks are not in the CRC; they are only copies of the player's tape and sites the keyed check covers, as when the clash fix is on. A mismatch is damage; the POKEs then go in.
 
-**The plain `.nex`** is a `NextV1.2` file of the start's banks and the extra banks, as the table makes them, and one more, the **stub's bank**: bank 10, or if the table makes bank 10 the lowest bank from 8 it does not make. The 512-byte header is zero but for: `NextV1.2` at 0; byte 8, 1 if any bank listed is above 47; byte 9, the number of banks; byte 11, the start's border (bits 1 to 3 of `.z80` byte 12, 255 read as 1); SP 0xDFFE at 12; PC 0xC000 at 14; 1 at 18 + b for each bank b listed; 3, 0, 0 at 135 to 137; and the stub's bank at 139. The banks follow in `.nex` order, 5, 2, 0, 1, 3, 4, 6, 7, then 8 upwards, each 16,384 bytes. The stub's bank is the bytes of `firmware/plain_stub.asm` (453 bytes; `tools/nxc.py` holds them as `PLAIN_STUB`), zeros to offset 0x200, the table's 55-byte header there, and zeros to its end. The stub is the same for every game and holds nothing of one. The `.nex` loader runs it at 0xC000; it:
+**The plain `.nex`** is a `NextV1.2` file of the start's banks and the extra banks, as the table makes them, and one more, the **stub's bank**: bank 10, or if the table makes bank 10 the lowest bank from 8 it does not make. The 512-byte header is zero but for: `NextV1.2` at 0; byte 8, 1 if any bank listed is above 47; byte 9, the number of banks; byte 11, the start's border (bits 1 to 3 of `.z80` byte 12, 255 read as 1); SP 0xDFFE at 12; PC 0xC000 at 14; 1 at 18 + b for each bank b listed; 3, 0, 0 at 135 to 137; and the stub's bank at 139. The banks follow in `.nex` order, 5, 2, 0, 1, 3, 4, 6, 7, then 8 upwards, each 16,384 bytes. The stub's bank is the bytes of `firmware/plain_stub.asm` (463 bytes; `tools/nxc.py` holds them as `PLAIN_STUB`), zeros to offset 0x200, the table's 55-byte header there, and zeros to its end. The stub is the same for every game and holds nothing of one. The `.nex` loader runs it at 0xC000; it:
 
-1. sets 3.5MHz, turns DivMMC's automatic paging off and its memory out, sets 50Hz, and turns sprites, Layer 2 and hardware IM2 off;
+1. sets 3.5MHz, turns DivMMC's automap off (NextReg 0x0A bit 4, its place from core 3.01.10, which NextZXOS leaves on, and 0x06 bit 4, its place before, the other bits of each kept) and its memory out, sets 50Hz, and turns sprites, Layer 2 and hardware IM2 off. (Until 26.12.03 the stub cleared only 0x06 bit 4, so a fix-off build started from NextZXOS kept automap on, and each interrupt paged DivMMC over the ROM under the game: Bubble Bobble's keys went unseen.);
 2. for a 128K start, sets the AY's 16 registers and the last one selected, from the header;
 3. builds a **tail** of 88 bytes in the start's memory: at 0x5B00 if those 88 bytes are all zero as the game starts (POKEs in), otherwise 104 bytes below the start's SP;
 4. jumps to it. The tail pages the ROM and the start's bank in through 0x1FFD and 0x7FFD (for 48K, the 48K ROM, locked), sets NextReg 8 (contention, issue 2) and the machine's timing in NextReg 3, the border, I and the interrupt mode, every register, R, SP, and IFF1, and jumps to the start's PC.
@@ -724,6 +786,7 @@ No two uses share a stream. Each tag has one purpose, and within a tag the index
 | master | `SEB` then the set's stream index, as one byte | The bank | That set's chunk for that bank |
 | master | `SEB` then a `SET3`'s stream index, as one byte | 254 | Its carrier's CRC |
 | master | `SEB` then a `SET3`'s stream index, as one byte | 253 | Its table of CRCs |
+| master | `PAK1` | 0 | That block |
 
 `TGT1` is never used under the master base nor anything else under a dump's, and these tags are fixed, so a writer needs no other rule. A new encrypted block needs a new tag, and with it its own streams. Changing a clear block keeps the nonce, the key and the streams, as the plaintext of every encrypted block is unchanged. Changing what an encrypted block holds means a new nonce and key.
 
@@ -832,7 +895,7 @@ row 23   Engine: Dean Woodyatt     ////            its stripes a column to the l
 
 **Rows.** **The title is never cut:** it has the blue bar to itself, in capitals, from column 1 to 27, before the stripes in 28 to 31. A longer one wraps at its last space within the first 27 characters (or at 27 if there is none) to a second bar row, also with its stripes; a writer keeps a title to 54 characters, two bar rows, and a reader shows no more. The publisher, `INF1`'s `publisher` as it stands, is on the row below in white, from column 1, or from column 0 when it needs all 32; it is cut only past 32. Then a blank row, unless the title took two. Then `TRAINER` and the trainers' lines, if there are any, then a blank row, then `OPTIONS` and its lines: the main line, one line for each kind of set offered, one for each toggle. A blank row, unless the keys' row would then pass row 16, then `ENTER play` in columns 0 to 9 and `BREAK exit` in 13 to 22. A blank row, unless the help would then end past row 19, then the help: the name of the line last keyed (line 1 to begin with) and `:` (cut to 31), then its help text, characters 1 to 32 and 33 to 64, if the patch gives it; otherwise those rows are blank. **The longest menu**, ten lines in both sections, has its lines in rows 3 to 15, so the blank row before the keys is the one left out: the keys are on row 16, the help in rows 17 to 19, and every shorter menu keeps both blank rows, or loses only the one after the keys. Row 20: `Colours: ` and `colours_by`, cut to 23, only for a patch with a colour set offered and that name. Row 21: `Patch: ` and `patch_by`, cut to 25, if it is there; with a version, `v` and `INF1`'s `version` (at most 8) end in column 31, and `patch_by` is cut to 23 less the version's length, so that a blank column comes before the `v`: `patch_by` is cut, never the version. Without `patch_by` the row is the version alone, ending in column 31. The whole row is in the white of 0x47. Without a version it is as it always was. Anything unprintable shows as `?`.
 
-**The footer**, rows 22 and 23, is the same on every patch's menu, in the dot command and in a `.nex` that carries it. It is drawn by `firmware/menu.asm` from text of its own: **nothing in a patch is read for it, so no patch can change, remove or add to it**, and a reader shows it whatever the patch holds. Row 22: the bar, with ` .nxc by Jon Attree` from column 0 in its yellow, and its stripes in columns 28 to 31. Row 23: the bar, with ` Engine: Dean Woodyatt` from column 0, its stripes in columns 27 to 30 and column 31 cyan, as above. It credits the format's author and the engines' author on the screen a player sees; each patch's `credit` field and its `.nfo` still give the full credit, `Built with NexClash by Dean Woodyatt ...`. **The dot command alone** ends row 22's text with its own date, year, month and day, such as `26.11.30`, in columns 20 to 27, in the bar's colours, so that a player can tell which `.NEXCLASH` is on the card; its refusal for a newer loader names it too, in the 32 characters NextZXOS shows of a command's error: `Needs a .NEXCLASH after 26.11.30`, where a command before it said `Patch needs a newer .NEXCLASH`. A `.nex` that carries its menu shows no date, as it is not the command. (Since 2026-11-30.) (Until 2026-11-04, row 23 was a bar with its stripes and no text, and `Colours:` and `Patch:` were rows 21 and 22.)
+**The footer**, rows 22 and 23, is the same on every patch's menu, in the dot command and in a `.nex` that carries it. It is drawn by `firmware/menu.asm` from text of its own: **nothing in a patch is read for it, so no patch can change, remove or add to it**, and a reader shows it whatever the patch holds. Row 22: the bar, with ` .nxc by Jon Attree` from column 0 in its yellow, and its stripes in columns 28 to 31. Row 23: the bar, with ` Engine: Dean Woodyatt` from column 0, its stripes in columns 27 to 30 and column 31 cyan, as above. It credits the format's author and the engines' author on the screen a player sees; each patch's `credit` field and its `.nfo` still give the full credit, `Built with NexClash by Dean Woodyatt ...`. **The dot command alone** ends row 22's text with its own date, year, month and day, such as `26.11.30`, in columns 20 to 27, in the bar's colours, so that a player can tell which `.NEXCLASH` is on the card; its refusal for a newer loader names it too, in the 32 characters NextZXOS shows of a command's error: `Needs a .NEXCLASH after 26.11.30`, where a command before it said `Patch needs a newer .NEXCLASH`; from 26.12.03 the command is installed as `.nxcload` and says `Needs a .nxcload after 26.12.03`. A `.nex` that carries its menu shows no date, as it is not the command. (Since 2026-11-30.) (Until 2026-11-04, row 23 was a bar with its stripes and no text, and `Colours:` and `Patch:` were rows 21 and 22.)
 
 **A line.** Column 0 its key, `1` to `9`, then `0` for the tenth; its name from column 2; its value ending in column 31: `[ ON]`, `[OFF]` or `[N/A]`, or for a kind with more than one set, the chosen set's name, cut to 12, in brackets; or, on the `Language` line of a patch with `INF1`'s `game_language_name`, the game's language or the chosen set's name, cut to 12, in brackets. The name is cut to leave a blank column before the value. Names are up to 25 characters, so `[ ON]` keeps its column.
 
@@ -862,6 +925,7 @@ An optional text block, in the clear, covered by the check value as every block 
 | `fix` | the main line |
 | `trainer_N` | trainer N, from 1, in the order of the file's `TRN1` blocks |
 | `colours`, `language` | that kind's line |
+| `colours_on` | the colours line under `INF1`'s `colours_on` (otherwise `colours`) |
 | `toggle_N` | toggle N, from 1, in the order of the file's toggles (kinds 3 and 4 together) |
 
 A value is 1 to 64 printable ASCII characters, shown as two rows of 32, the first 32 then the rest, as they are: a reader does not wrap. `nxc.py help` wraps a text at the last space before column 33 by padding with spaces, and refuses one that is then longer than 64, an unknown key, or a `trainer_N` or `toggle_N` past the patch's last. A reader reads at most the first 1,024 bytes of the block; a line cut off there counts as absent. A longer value shows its first 64. Changing help keeps the nonce and key, like `credit`, and needs the game, as any change to a patch does.
@@ -921,7 +985,7 @@ It is the bare `.nex` with nothing chosen, as `OUT1` describes it, changed only 
 | 0x3E00 | 384 | The stub's variables, then its stack, the registers kept at entry at its top (0x3F80) |
 | 0x3F80 | 128 | Free, but for the shadow below |
 
-**The description** is what `firmware/menu.asm` draws and changes, in the same form in the dot command's memory: a flags byte (bit 0: the main line is fixed `[ ON]`; bit 1: a version follows `patch_by`; bit 2: `OPR1`'s rules follow the lines' offsets; bit 3: each kind of set's line names its value with no set chosen, below); N; the number of lines, 1 to 10; then zero-terminated strings: the title, the publisher, `colours_by` (empty when no colour set is offered) and `patch_by`, and with bit 1 the version, as a reader shows it without its `v`, 1 to 8 characters; then each line: its kind (0 trainer, 1 the main line, 2 a kind of set, 3 a toggle), its state (0 off; for a kind of set, 0 or the chosen set from 1), the number of sets for a kind of set or 0, then zero-terminated its name, its help, and for a kind of set each set's name, and with the flags' bit 3 one more, its value with no set chosen: `INF1`'s `game_language_name`, as a reader shows it, for the `Language` line, and empty for `Enhanced colours`, which keeps `[OFF]` and `[ ON]`. A writer sets bit 3 only when the `Language` line is offered and the name is there; then for each line, 3 bytes: where its data starts in the data, below, as an offset from the data's first byte, or 0xFFFFFF for none. With the flags' bit 2, for a patch with `OPR1`, N is 255 and the rules follow: their count, then 5 bytes each, its type (1 excludes, 2 needs, without `OPR1`'s bit 7), then line A, the state that is A on, line B, the state that is B on, lines numbered from 0 in the description's order.
+**The description** is what `firmware/menu.asm` draws and changes, in the same form in the dot command's memory: a flags byte (bit 0: the main line is fixed `[ ON]`; bit 1: a version follows `patch_by`; bit 2: `OPR1`'s rules follow the lines' offsets; bit 3: each kind of set's line names its value with no set chosen, below); N; the number of lines, 1 to 10; then zero-terminated strings: the title, the publisher, `colours_by` (empty when no colour set is offered) and `patch_by`, and with bit 1 the version, as a reader shows it without its `v`, 1 to 8 characters; then each line: its kind (0 trainer, 1 the main line, 2 a kind of set, 3 a toggle), its state (0 off; for a kind of set, 0 or the chosen set from 1), the number of sets for a kind of set or 0, then zero-terminated its name, its help, and for a kind of set each set's name, and with the flags' bit 3 one more, its value with no set chosen: `INF1`'s `game_language_name`, as a reader shows it, for the `Language` line, and empty for `Enhanced colours`, which keeps `[OFF]` and `[ ON]`, or with `INF1`'s `colours_on` the one byte 1, which shows `[ ON]` with no set chosen and `[OFF]` with its set (since 26.12.03; `nxcstub3.bin` and the dot command's own menu). A writer sets bit 3 only when the `Language` line is offered and the name is there, or the colours line has `colours_on`; then for each line, 3 bytes: where its data starts in the data, below, as an offset from the data's first byte, or 0xFFFFFF for none. With the flags' bit 2, for a patch with `OPR1`, N is 255 and the rules follow: their count, then 5 bytes each, its type (1 excludes, 2 needs, without `OPR1`'s bit 7), then line A, the state that is A on, line B, the state that is B on, lines numbered from 0 in the description's order.
 
 **The data** starts at the first byte of M0 + 1 and runs on through the menu banks after it, the last padded with zeros to 16K; without data there is only M0. For a trainer: its count of POKEs, 1 to 255, then each POKE's bank, offset (2) and value, as in `TRN1`. For each set of a kind of set, in the file's order, and for a toggle: its chunks, decoded, in `.nex` order, each its bank, the chunk's length (2) and the chunk, the bitmap of 2,048 bytes then a byte for each bit set, exactly as `SET2` holds it once decoded; then a bank of 0xFF. Every bank is one the build lists.
 
@@ -950,7 +1014,94 @@ The fixed footer changes no patch and no description: it is in `firmware/menu.as
 
 `OPR1` changes nothing for a patch without it: the description, the stub and the `.nex` are what they were, byte for byte. For a patch with it, the description has the flags' bit 2 and its rules, and the menu that keeps to them is a second stub, `firmware/nxcstub2.bin`, assembled from the same `firmware/nxcstub.asm` and `firmware/menu.asm` with `MENU_RULES` defined; `firmware/nxcstub.bin`, without it, is the one every patch without `OPR1` has always carried. A writer chooses by the block alone. The dot command carries both, after its parts in its own file, each ending in a part's tag, and reads the one it needs into M0 when it writes the menu `.nex`.
 
-`INF1`'s `game_language_name` is an optional key, skipped by a reader that does not know it, so it raises no level and sets no flag, and a patch with it plays the same game, byte for byte, from every reader, for every choice. Only the description changes, and only with it: the flags' bit 3 and its strings are there only for a patch that has the name and offers a `Language` line, and the menu that reads them is a third stub, `firmware/nxcstub3.bin`, assembled from the same sources with `MENU_RULES` and `MENU_LANG` defined, which a writer chooses by the description's bit 3, with `OPR1` or without (with N = 2 and no rules then, as before). `nxcstub.bin` and `nxcstub2.bin` are unchanged, byte for byte, so every patch without the name has the description, the stub and the menu `.nex` it had. The dot command carries all three. A loader from before the key shows `[ ON]` and `[OFF]` on such a patch's line, and builds the same files.
+`INF1`'s `game_language_name` is an optional key, skipped by a reader that does not know it, so it raises no level and sets no flag, and a patch with it plays the same game, byte for byte, from every reader, for every choice. Only the description changes, and only with it: the flags' bit 3 and its strings are there only for a patch that has the name and offers a `Language` line, and the menu that reads them is a third stub, `firmware/nxcstub3.bin`, assembled from the same sources with `MENU_RULES` and `MENU_LANG` defined, which a writer chooses by the description's bit 3, with `OPR1` or without (with N = 2 and no rules then, as before). `nxcstub.bin` and `nxcstub2.bin` are unchanged, byte for byte, so every patch without the name has the description, the stub and the menu `.nex` it had. (Since 26.12.03 `nxcstub3.bin` also reads `INF1`'s `colours_on` byte, so its bytes changed, and a menu `.nex` made with it carries the new stub; its description's form did not change.) The dot command carries all three. A loader from before the key shows `[ ON]` and `[OFF]` on such a patch's line, and builds the same files.
+
+## A packed .nex
+
+What the dot command writes on ENTER, with the clash fix on, when it can: the bare `.nex`, with each `BNK1` bank that no
+trainer the menu offers changes, chosen or not (so that a build kept by a cache can take any of them later), and that is
+not the entry bank, left out of the file, unless a chosen set, toggle or language changes it in a way the stub cannot
+apply (below). Its stream, as the `BNK1` block holds it decrypted, lies instead in a
+bank above it that the file keeps, or in M0, the bank after the most the game needs (`OPT1`'s byte 2, or a chosen
+`SET3`'s) if the Next has it, and otherwise (since 26.12.04) the lowest bank from 8 the build does not list, after the
+entry bank in `.nex` order when the shadow below is used, as that holds the entry bank's bytes; followed by its chunk's stream when a chosen set changes it; M0's stub, `firmware/pakstub.bin` (from
+`firmware/pakstub.asm`), takes each bank, lowest first: it decodes the chunk, if any, into the pages below, then the
+bank's own stream into the bank, fills the rest of it with zeros and writes the chunk's bytes where its bitmap says;
+and it starts the build exactly as `.nexload` starts the bare `.nex`, by the menu stub's handoff (above). (Until
+26.12.04 the stub decoded the chunk after the bank; the chunk first lets a bank hold its own chunk's stream, below.) A
+bank a chosen `SET3` adds is packed too when the stub applies its chunk: it has no stream of its own, only its chunk's. `tools/nxc.py PATCH GAME --bare --packed` writes the same file.
+
+**A chosen set's chunk** on such a bank is the stub's to apply (since 26.12.03) when: it is the only chunk of the chosen
+sets on that bank; its set is a `SET2` or (since 26.12.05) a `SET3`; the set's `PKS1` gives the bank; and there are two
+banks from 8 up, on this Next, that the build does not list, besides M0: the lowest two, S1 and S2, whose pages 2 x S1,
+2 x S1 + 1 and 2 x S2 the stub decodes a chunk into (18,432 bytes at most), never written by `.nexload` and not part of
+the build. So is (since 26.12.04) a chosen `SET3`'s chunk on a bank it adds, on the same terms (the only chunk there,
+the `SET3`'s `PKS1` giving the bank, S1 and S2, and no trainer the menu offers changing the bank); that bank is then one
+of P with no stream of its own. Any other bank a chosen set changes is written whole, as before, among them a bank a
+`SET3` adds with no chunk (zeros), a bank of the game's own a set changes, and (until 26.12.05) a `SET3`'s chunk on a
+`BNK1` bank.
+
+**M0's second page as the third (since 26.12.05).** When there is only one such bank, S1 (on this Next, from 8 up, not
+listed by the build, not M0), and the shadow (below) does not lie in M0's second page, the stub's three pages are 2 x
+S1, 2 x S1 + 1 and 2 x M0 + 1, M0's own second page, and the chunks are the stub's on the same terms as with S1 and S2.
+The shadow lies in M0's second page when the build's stack is in its entry bank and its 16 bytes start at 0x2000 in M0
+or later (the stack pointer less 16, modulo 65,536, from 0xE000 to 0xFFFF); then, with S1 alone, no chunk is the stub's.
+When the three pages are so, M0's second page holds no stream: its room, below, is none. That is decided before the
+streams are placed: when at least one chosen chunk meets the terms (the only chunk of the chosen sets on its bank, a
+`BNK1` bank or a bank the `SET3` adds, the set's `PKS1` giving the bank, not the entry bank, no trainer the menu offers
+changing it). It holds even if every bank with such a chunk is then written whole by the layout, when the stub's three
+pages are zeros, as always when it applies no chunk. The stub needs no change: it maps the three pages at 0xA000 to
+0xFFFF, so M0's second page there, while it runs from M0's first page only, keeps its stack and list there, and comes
+back to its second page, through 0x2000, only after the last bank, for the shadow (which is not there) and the hand-off
+(which writes it afresh). Of the published patches, Chase H.Q.'s `SET3` options, alone or with any other choice, are the
+only builds this changes: its builds list every bank to 109, M0 is 110 and only 111 is left, and with `Speed` chosen its
+packed `.nex` is 548,096 bytes, from 1,334,528, with 78 banks left out and 65 chunks by the stub, against none before.
+
+**Where the streams go.** The banks that can be packed, P, are taken from the top down. Each stream is placed whole,
+right-aligned in what is left of the first region opened that has the room for it. Regions are opened in this order,
+each only when no region opened has the room: M0's second page (to 0x2000 in it, or to where the shadow below starts if
+that lies there, or none of it when it is the stub's third page for a chunk, above), opened first; then the spare banks, highest first, 16K each; then each bank of P from the top, 16K
+each, which must be above the stream's own bank: when the next would be that bank or one below it, that bank is written
+whole instead, and that region is not opened. But (since 26.12.04) a bank of P with no stream of its own (a bank a
+`SET3` adds, or a `BNK1` bank of length 0) whose chunk's stream no region opened has the room for, and which is at most
+16,384 bytes, is opened as a region itself, at the list's end, before any other is opened, and its chunk's stream placed
+in it as in any region: the stub decodes a bank's chunk before the bank, so the bank may hold it. A bank opened so is
+passed over when its turn comes as the next region from the top. The spare banks are those from 8 below the highest bank the build lists
+that it does not list, but M0 and the two lowest others (where S1 and S2 are when the stub applies a chunk); no stream is
+decoded into them, so any bank's stream may be in one. A bank of P that holds a stream is kept in the file, holding the
+streams it was given at their offsets and zeros elsewhere; it is decoded in its turn, after every stream in it has been,
+as those are all of banks below it, or its own chunk's, which the stub decodes first. A spare bank that holds a stream is listed and kept in the file the same way, and
+never decoded into. Every other bank of P is left out. When no bank is left out, or no more than spare banks are kept,
+the bare `.nex` is written. So the stub never writes over a stream it has still to read, and the file is still written
+in `.nex` order. (Until 26.12.04 there were no spare banks, and a stream went only in the last region opened: R-Type's
+packed `.nex` was 958K with 21 banks written whole, and is 843K with none.)
+
+**The file.** The bare `.nex`'s header, but: each bank left out not listed, M0 and the spare banks kept listed, byte 9
+their count, the entry bank
+(byte 139) M0, byte 8 set if M0, or when the stub applies a chunk a bank of its three pages (S2, or S1 when the third
+is M0's), is above 47. The start address is the build's own: M0 has a `JP 0xC000` there, so
+that `.nexload` leaves below the stack what it would for the bare `.nex`. Then the screen, and the banks in `.nex`
+order: the build's own, the regions as above (a spare bank in its own place), and M0 in its own place (last when it is the bank after the most the game
+needs): the stub, its parameters (its last 10 bytes: M0's first 8K
+page, the build's start address and stack pointer, its entry bank's first 8K page, 1 if the shadow is used, and the
+three pages a chunk is decoded to, or zeros when it applies none), the list, a count then for each bank of P that is
+not written whole, lowest first, its bank, the first 8K page its stream is in (a region's first, or M0's second), its
+offset there, 0xFFFF for none, and its chunk's stream's offset there, right after its own, 0xFFFF for none; page 0 and
+both 0xFFFF for a bank with neither; all of that by 0x1D00; the jump; and, with the build's stack in its entry bank, the entry bank's own 16 bytes below it, as the menu stub
+has them. The jump must lie after the list to 0x1D00, or from 0x1E00 to 0x2000; those 16 bytes there too, or in M0's
+second page, the streams then below them; and not on each other. A writer writes the bare `.nex` instead for a build whose header is not `V1.2`,
+passes its file handle on, starts outside its entry bank (below 0xC000) or 1 to 4 bytes into an 8K page, or has no bank
+for M0 (on the Next it is for: `tools/nxc.py` takes a 2MB one), or when M0's room does not allow it; the dot command also
+when there is no 8K page to spare for its part. (Until 26.12.04 M0 was always the bank after the most the game needs, so
+a build needing bank 111, as R-Type's, was not packed.) The streams' layout is the same wherever M0 is: its second page
+is the first region, above every bank.
+
+**The check.** Every byte of the bare `.nex` still goes into the CRC checked against `OUT1`'s (and the sets'): the banks
+written whole as before, and each bank of P not written whole by its term from `PAK1`, XOR its chunk's from `PKS1` if the
+stub applies one, a bank a `SET3` adds by its chunk's term alone, or, for a patch without `PAK1`, decoded, with its chunk
+applied, as before, then not written. With `PAK1`, each bank's stream written has its CRC-32 checked, and with or
+without it each chunk's stream. The dot command uses `PAK1` only when it has an entry for every `BNK1` bank of P not
+written whole. The stub itself checks nothing, as `.nexload` does not.
 
 ### The dot command's menu .nex
 

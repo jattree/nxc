@@ -5,12 +5,25 @@
 ; colours, byte for byte as tools/nxc_launcher.py's picture: each 8x8 cell becomes 5x5 pixels, each covering 1.6 x
 ; 1.6 of the cell's, weighted in fifths (64 to a whole pixel); N of 64 is how much of it is ink, and each channel is
 ; (paper x (64 - N) + ink x N + 32) >> 6, the ULA's levels 0, 5 and 7 (bright), blue kept to its top two bits. A cell
-; row at a time is copied to bank 2, as Layer 2 is drawn through the same 0x6000. Part of nxc.asm's launcher.
+; row at a time is copied to bank 2, as Layer 2 is drawn through the same 0x6000; draw_cells draws a cell row, or
+; only some of each cell's five rows (the tape-style reveal, launch_card.asm). Part of nxc.asm's launcher.
 
 pic_draw:
+        ld      a,$1f
+        ld      (cell_mask),a
         xor     a
         ld      (cell_y),a
 .row:   call    cell_row
+        call    draw_cells
+        ld      a,(cell_y)
+        inc     a
+        ld      (cell_y),a
+        cp      24
+        jr      nz,.row
+        ret
+
+; The 32 cells of the cell row in CELLROW drawn: of each, the rows of its 5 that cell_mask has (bit 0 the top).
+draw_cells:
         xor     a
 .cell:  push    af
         call    draw_cell
@@ -18,11 +31,6 @@ pic_draw:
         inc     a
         cp      32
         jr      nz,.cell
-        ld      a,(cell_y)
-        inc     a
-        ld      (cell_y),a
-        cp      24
-        jr      nz,.row
         ret
 
 ; Cell row (cell_y) of the picture's page: its 8 lines of 32 bytes, then its 32 attributes, into CELLROW.
@@ -212,8 +220,18 @@ draw_cell:
         ld      a,(cell_py)
         ld      l,a
         ld      de,nbuf
+        ld      a,(cell_mask)
+        ld      (cell_rm),a
         ld      b,5
-.ky:    ld      a,(de)
+.ky:    ld      a,(cell_rm)                 ; this row of the five wanted?
+        rrca
+        ld      (cell_rm),a
+        jr      c,.want
+        inc     de
+        inc     l
+        djnz    .ky
+        jr      .kyend
+.want:  ld      a,(de)
         inc     de
         push    de
         push    hl
@@ -243,7 +261,7 @@ draw_cell:
         inc     l
         pop     de
         djnz    .ky
-        ld      a,(cell_kx)
+.kyend: ld      a,(cell_kx)
         inc     a
         cp      5
         jp      nz,.kx

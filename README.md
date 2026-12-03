@@ -40,7 +40,9 @@ The format and tools are by Jon Attree. Built with NexClash by Dean Woodyatt (Bl
 ## One-time card setup
 
 **The easiest way: copy the release folder to your card and open INSTALL.NEX.** The release folder, `nxc-install`,
-holds `INSTALL.NEX`, `README-INSTALL.txt`, the `nxc` folder with every published patch (no game files), and two lists,
+holds `INSTALL.NEX`, `README-INSTALL.txt`, the `nxc` folder with every published patch (no game files) and, in
+`nxc/_games`, the launcher's games index and gameplay clips (`SHOW.IDX`, and a file for each game in `SHOW/`: rendered
+pictures only, [spec/SHOW-FORMAT.md](spec/SHOW-FORMAT.md)), and two lists,
 `RELEASE.TXT` (this release's files) and `KNOWN.TXT` (those of earlier releases). What does not change from one
 release to the next is inside `INSTALL.NEX` itself: the three files it installs (the loader, its hand-off and the
 launcher), the `nxc` folder's `README.txt`, and the Fogjaw ident it plays. Build the folder, and a zip of it, from this repository with
@@ -50,7 +52,8 @@ launcher), the `nxc` folder's `README.txt`, and the Fogjaw ident it plays. Build
 2. On the Next, open the Browser, go into `nxc-install` and choose `INSTALL.NEX`. After the Fogjaw ident (any key skips
    it), it shows what the card has and what the folder offers, and four choices; I shows who made what.
 3. **1 INSTALL** checks the card first, and if anything is wrong it changes nothing and says what to do. Then it does
-   what the computer script below does, showing each step and its result: it copies `dot/NEXCLASH`,
+   what the computer script below does, showing each step and its result: it copies the loader `dot/NXCLOAD`
+   (deleting `dot/NEXCLASH`, its name until 26.12.03),
    `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from inside itself to the card, keeps `browser.cfg` as
    `browser.cfg.bak-pre-nxc` the first time, adds the NXC line to `browser.cfg` (writing a new file and then swapping it
    in, so the file is never left half written), puts **NXC Games** in the NextZXOS main menu, after Browser (in
@@ -59,8 +62,27 @@ launcher), the `nxc` folder's `README.txt`, and the Fogjaw ident it plays. Build
    and the same is skipped, and your game files are left alone. A bar shows how far it has got and the time left.
 4. Put your own copy of each game beside its `.nxc`, as below. Then choose **NXC Games** in the main menu: it lists
    the games whose files are there, with each one's loading screen, and starts the one you choose as the Browser
-   would. In it, I shows who made what and U asks the updates site whether there is a newer release (also
-   `.nxc info` and `.nxc check`, typed in NextBASIC).
+   would. In it, 0 steps through the views (ready, all, favourites, played lately), F makes a game a favourite, I
+   shows the patch's detail card (what it changes, its options and cheats, how it was tested, its changes and
+   credits), C shows who made what, and U asks the updates site whether there is a newer release (also `.nxc info`
+   and `.nxc check`, typed in NextBASIC).
+
+**With a joystick or a pad.** Everything in NXC Games and INSTALL.NEX can be done from a Kempston joystick, or a Mega
+Drive pad in Kempston mode, with its directions and FIRE alone. In the list up and down move, left and right page, and
+FIRE plays the game as you let it go. Hold FIRE for half a second, or press START, for the actions box. Its lines are
+Info card, Fav, View, Jump to (a letter: left and right step through them, held to repeat), Credits, Check updates (or
+Update now, when one is ready), Main menu and Close. Up and down choose a line, left and right change its value, FIRE
+does it. A Mega Drive pad's A opens the detail card and its C goes back. On the detail card FIRE or C goes back and A
+shows the credits. In INSTALL.NEX up and down move a bar over the menu's jobs and its info, and over a question's Yes
+and No; FIRE chooses, A shows the info page, C answers No. The bar starts on UPDATE when nxc is on the card, else on
+INSTALL. A question that adds something starts on Yes; one that takes something away starts on No. Any button does
+what any key does. The key hints name the pad's buttons (in lime caps) beside the keyboard's keys where both fit, and
+otherwise those of whichever you used last. A button held down from before, or stuck, never counts until it is let
+go, and a port that reads as no joystick does nothing. When the pad chose the game, the loader's patch menu opens
+ready for the pad too. Leaving the patch menu (BACK, C or BREAK) of a game started from NXC Games brings you back to
+NXC Games on that game. Plug the pad into joystick port 1. Whatever joystick mode the Next's configuration sets for
+it, NXC Games and INSTALL.NEX put it in Mega Drive mode while they are on screen, so that A and START arrive, and
+put it back as it was before a game or NextZXOS starts.
 
 **The main menu's item.** INSTALL adds one line to menu 0 of `nextzxos/enMenus.cfg`, right after Browser, and keeps
 the file as `enMenus.cfg.bak-pre-nxc` the first time; a card with no `enMenus.cfg`, or one without a main menu, gets
@@ -72,13 +94,14 @@ there was none.
 **A new release:** copy its folder to the card and choose **2 UPDATE**. It adds the new patches, replaces the changed
 ones, and deletes the ones the release no longer has (a game's level patches made into one, a patch renamed), then
 says how many games are new, updated and removed, and whether the loader and the launcher were updated; the launcher
-marks the new and updated games. **3 REMOVE** takes nxc off the card: the loader, its hand-off, the launcher, the NXC
-line (every other line of `browser.cfg` as it was) and the main menu's item, and, if you say so, the patch files
-too. Neither ever changes or
+marks the new and updated games. **3 REMOVE** asks once more whether to take nxc off the card (N or ENTER goes back
+to the menu), then takes nxc off the card: the loader, its hand-off, the launcher, the NXC
+line (every other line of `browser.cfg` as it was), the main menu's item and the launcher's favourites and recently
+played (`nxc/_games/FAVS.TXT` and `RECENT.TXT`, which UPDATE leaves), and, if you say so, the patch files too. Neither ever changes or
 deletes a file of yours: each job keeps a list of the files nxc put on the card, `nxc/INSTALLED.TXT`, and a file it
 did not put there (or that you have changed) is left alone, as is a folder until it is empty. A card set up before
 there was that list is handled the same way: its files are recognised by name, size and CRC from the release's lists.
-Any key at the end restarts the Next.
+Any key or button at the end restarts the Next.
 
 Running a job again changes nothing that is already right. **A NextZXOS update can replace `browser.cfg`** (System/Next
 26.11a did), and `.nxc` files then stop launching from the Browser: open `INSTALL.NEX` again and it puts the line back.
@@ -100,11 +123,12 @@ repository (the loader, its hand-off and the launcher from the `INSTALL.NEX` in 
 is an older release that holds them), and `--patches` copies its patch folders too; `--update` and `--remove` (with `--delete-patches`) do what
 UPDATE and REMOVE do, with the same results, byte for byte.
 
-**By hand.** Copy what is in [`sdcard/`](sdcard/) to the top of the card: `dot/NEXCLASH`, `dot/NXC`,
+**By hand.** Copy what is in [`sdcard/`](sdcard/) to the top of the card: `dot/NEXCLASH` (as `dot/NXCLOAD`, the
+loader's installed name since 26.12.03; delete an old `dot/NEXCLASH`), `dot/NXC`,
 `nextzxos/NXCHAND.BAS` and the `nxc` folder. Then add this line to `nextzxos/browser.cfg`, just before the first line that starts `Z80,SNA`:
 
 ```
-NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nexclash "|":cd "c:/tmp":goto 0
+NXC:clear 65367:load "<7F>snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "<7F>nxchand.bas":.nxcload "|":cd "c:/tmp":goto 0
 ```
 
 Each `<7F>` is one byte, 0x7F, not four characters, and the file uses Windows (CRLF) line endings. The simplest way to
@@ -113,7 +137,7 @@ the original file first. For the main menu's item, copy `nextzxos/enMenus-exampl
 there is none, and add this line after `B_rowser:i10` in its first menu (`=0`):
 
 ```
-NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nexclash p$:cd "c:/tmp":goto 0
+NX_C Games:b.nxc:if %g then clear 65367:load "c:/nextzxos/snapload.bas":f$="c:/tmp/nexclash.z80":adj=0:merge "c:/nextzxos/nxchand.bas":merge "c:/tmp/nxcgame.bas":cd d$:.$ nxcload p$:cd "c:/tmp":goto 0
 ```
 
 ## Play a game
@@ -145,8 +169,8 @@ The loader stops with a message.
 | `Needs this game file:` and a name | The dump the patch wants, by the name the `.nfo` gives. Your copy can have any name, but must be that dump, in the patch's folder. |
 | `Game file is damaged` | Copy the game to the card again. |
 | `Patch damaged: get it again` or `Not a .nxc file` | Copy the `.nxc` again. |
-| `Patch needs a newer .NEXCLASH`, or from a loader of 2026-11-30 on `Needs a .NEXCLASH after 26.11.30` (the date of the one on the card) | Update this repository and run the card setup again. The date at the end of the patch menu's blue bar is the loader's. |
-| `NEXCLASH cut or mixed: recopy it` | Run the card setup again. |
+| `Patch needs a newer .NEXCLASH`, from a loader of 2026-11-30 on `Needs a .NEXCLASH after 26.11.30`, or from 2026-12-03 on `Needs a .nxcload after 26.12.03` (the date of the one on the card) | Update this repository and run the card setup again. The date at the end of the patch menu's blue bar is the loader's. |
+| `.nxcload cut or mixed: recopy it` (before 2026-12-03, `NEXCLASH cut or mixed: recopy it`) | Run the card setup again. |
 | `Needs NEXT/enNextZX.rom: no font` | The card is missing `machines/next/enNextZX.rom`. Use a standard NextZXOS card. |
 | `Cannot write to /tmp` | The card needs a `tmp` folder at its top, and room for the game. |
 | `Needs more RAM: turn fix off` | The rebuilt game needs more memory than this Next has. With the clash fix off, the original game still plays. |
@@ -275,14 +299,25 @@ python tools/nxc.py credit Game.nxc Game.z80 -o Out.nxc --patch-by "Your Name" -
 python tools/nxc.py version Game.nxc Game.z80 1.1 -o Out.nxc
 python tools/nxc.py help Game.nxc Game.z80 -o Out.nxc --line "trainer_1=Lives stay at three." --line "fix=The sprite build."
 python tools/nxc.py set Game.nxc Game.z80 notes "No outlines on the figures: my choice for this game." -o Out.nxc
-python tools/make_nfo.py Out.nxc
+python tools/nxc.py pak Out.nxc Game.z80 -o Out2.nxc
+python tools/make_nfo.py Out2.nxc
 ```
 
 `set` sets any one field of `INF1` or `PRF1`, keeping the patch's key, and refuses one it doesn't know or a value that
-breaks a limit: `notes`, `enhanced` (what the colour set looks like; `enhanced_N` for set N of several), `changes`
+breaks a limit: `colours_on` (for a patch whose default is the richer look and whose one colour set is the plainer: the
+colours line's name, then reading ON with no set chosen; keep `colours_label` the set's own name for older loaders), `notes`, `enhanced` (what the colour set looks like; `enhanced_N` for set N of several), `changes`
 (`1.1: what changed | 1.2: ...`), `tested` (who played it, where, when), `credit`, the menu's names, and `PRF1`'s proofs,
 `pace` among them (`ORIGINAL`, `SLOWDOWN REMOVED` or `TURBO`, with `pace_measured` such as `the first room: +0.15%`).
 `''` removes a field. None of them changes what the patch builds. `make_nfo.py` writes the `.nfo` from the patch alone.
+
+`pak` adds `PAK1`, and a `PKS1` for each colour set, language or toggle (and, since 26.12.04, for an option with banks of
+its own, such as Enhanced colours, for those banks, and since 26.12.05 for its changes to the patch's own banks too), which let the loader (from 26.12.03) write a
+packed `.nex` that unpacks itself, with the chosen options applied by it too, so a game starts sooner the first time;
+without them the loader writes more of the `.nex` whole, as before. Run it on every patch you publish, as the last step
+once its banks and sets are final (after `make`, and after anything else that makes the banks or sets again). It is safe
+to run again: it drops any `PAK1` and `PKS1` the patch has and works them out afresh, so a patch that already has them
+comes out byte for byte the same, and running it over a whole folder of patches changes only those without them. A tape set needs its other
+tapes with `--also`, as for the other commands. It changes no build.
 
 `version` sets the patch's own version, up to 8 characters such as `1.1`, which the menu shows as `v1.1` at the right
 of its `Patch:` row; give it a new one each time you change a published patch. `''` removes it.
@@ -338,6 +373,9 @@ checking another implementation.
 
 - [docs/BUILDING-A-NEX.md](docs/BUILDING-A-NEX.md): building a .nex from a patch on a PC, step by step
 - [spec/NXC-FORMAT.md](spec/NXC-FORMAT.md): the format
+- [spec/SHOW-FORMAT.md](spec/SHOW-FORMAT.md): the launcher's gameplay clips and clash wipes: the pack every release
+  carries, how `tools/show_batch.py` makes them from our recordings for the whole catalogue (`show/COVERAGE.md` says
+  which game has what) and `tools/show_pack.py` packs them
 - [docs/COLOUR-STANDARD.md](docs/COLOUR-STANDARD.md): how colours are chosen: the Next's standard 256-colour palette, and how many colours a figure can use
 - [firmware/README.md](firmware/README.md): the loader and its setup
 - [tools/setup_card.py](tools/setup_card.py): the card setup, its update and its removal, from a computer
