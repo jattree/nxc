@@ -1,0 +1,160 @@
+# Making a patch
+
+This is for people who make patches. To play them, see the [README](../README.md).
+
+`tools/nxc.py` packages a finished NexClash build as a `.nxc`, adds cheats, colour sets, languages, help text and
+credits to it, and applies it. [The format](../spec/NXC-FORMAT.md) says exactly what a patch holds; the loader in
+[`firmware/`](../firmware/README.md) and the tool must match it byte for byte.
+
+A `.nxc` holds what the build adds, with the game's own banks left out, and only the player's own copy of the game
+unlocks it. What it adds includes sprite data derived from the game's graphics, held encrypted, and some of it is
+readable to anyone: names, credits, cheats. Anyone who owns the game can read a patch, or forge one. This is not
+cryptographic strength: a patch is code from whoever made it. With the patch and the right game file, you get back
+exactly the `.nex` that was built, byte for byte; `make` proves that before it writes anything.
+
+Each patch records how it was proven in its `INF1` fields, shown in its `.nfo`: replays of recorded play checked
+against the original game, emulator runs, coverage, and hardware runs where there are any. Credits go in the
+patch too: `patch_by` and `colours_by` on the menu, and the full `credit` (NexClash and Dean Woodyatt always) in the
+`.nfo`.
+
+## The steps
+
+You need a finished `.nex`, usually from [NexClash](https://github.com/bleughb/nexclash), and the exact
+game file it was built from. This tool packages a build: it doesn't make one, so sprites, a foreground or
+a loading screen shown by the build's own start-up code all belong in the build, and carry over as they are.
+
+**1. Package it,** which also proves it rebuilds your `.nex` exactly:
+
+```sh
+python tools/nxc.py make Game.nex Game.z80 -o Game.nxc --title "Game" --zxdb 0000123 \
+    --publisher "Ocean, 1986" --patch-by "Your Name" --patch-version 1.0 --rom 1 \
+    --proof "replay=IDENTICAL on 2 recordings" --proof replay_when=2026-11-03 --proof hardware=none
+```
+
+**2. Add cheats,** from a `.pok`, which you can write by hand as it's plain text. `--only` picks which:
+
+```sh
+python tools/nxc.py import-pok Game.nxc Game.pok Game.z80 -o Game2.nxc --only "Infinite Lives,Immunity"
+```
+
+On a 128K game, a `.pok` line at 0xC000 or above with bank 8 doesn't say which bank the game has paged
+there when it reads the byte, and the snapshot only knows the one paged when it was saved. Such a line is
+refused until you say which with `--top-bank N`, having watched the game run (or put the bank in the `.pok`).
+
+**3. Add colours or languages** when you package it. Colours follow the [colour standard](COLOUR-STANDARD.md). Each is the same build with that one change applied,
+and they can be combined if they don't touch the same bytes:
+
+```sh
+python tools/nxc.py make Game.nex Game.z80 -o Game.nxc --title "Game" \
+    --colours "Arcade=Game_painted.nex" --colours-by "Their Name" \
+    --language "Espanol=Game_es.nex" --language-code "Espanol=es" --game-language en --text-by "Their Name"
+```
+
+**4. Check it,** on a PC, then in an emulator or on a Next. Try every cheat in play: a POKE that applies
+cleanly can still do nothing, or the wrong thing, in a patched build.
+
+```sh
+python tools/nxc.py Game.nxc Game.z80 -o Check.nex --bare --trainer 1 --colours Arcade
+```
+
+**5. Share the patch only if it's yours to share.** It holds no copy of the game's code or levels, but a
+sprite build's graphics are made from the game's, held encrypted, and a screen or art you add may not be in the
+player's file at all. Get the agreement of whoever made the build.
+
+<details>
+<summary><b>The details</b></summary>
+
+The game can be `.z80` or `.sna`. It rebuilds the `.nex` from what it wrote before keeping anything, and refuses one it can't package: a `.nex` above `V1.2`, a screen of a later version, anything past the banks, or too much changed from the game for a loader to hold in `SIT1`. A colour or language set has no such limit, and is always a choice on the menu: the plain build stays the default. `--proof-file` takes the proof fields as lines of `KEY=VALUE`, and the [format](../spec/NXC-FORMAT.md) lists them. `--colours NAME=NEX` and `--language NAME=NEX` add sets, each from the same build with it applied, and `--colours-by` credits a colour set.
+
+**Memory.** A loader on a 1MB Next refuses a build that needs more, from the highest bank the `.nex` lists. If your build uses higher banks at run time than it loads, as with Layer 2 buffers, say so with `--highest-bank N`.
+
+**From a tape.** A patch can take the game's banks from its original `.tap` or `.tzx` instead of a snapshot, if the tape holds the
+game plainly: give `make` the tape, and with `--start` the `.z80` the build was made from, taken from that tape in an emulator.
+What the tape does not hold of that start, such as the screen and variables, the patch carries, encrypted; more than 8,192 bytes
+of it is refused, as the sign of a packed or protected tape. `--tape-bank N` names banks of the build that hold a multiload's
+blocks. [docs/TAP1-NOTES.md](TAP1-NOTES.md) has the steps.
+
+```sh
+python tools/nxc.py make Game.nex "Game (1989)(Ocean).tap" --start Game_start.z80 -o Game.nxc --title "Game"
+python tools/nxc.py add-target Game.nxc "Game (1989)(Ocean).tap" "Game (1989)(Ocean).tzx" -o Game2.nxc
+```
+
+</details>
+
+## Adding to a patch
+
+```sh
+python tools/nxc.py import-pok Game.nxc Game.pok Game.z80 -o Out.nxc --publisher "Ocean, 1986"
+python tools/nxc.py credit Game.nxc Game.z80 -o Out.nxc --patch-by "Your Name" --colours-by "Their Name"
+python tools/nxc.py version Game.nxc Game.z80 1.1 -o Out.nxc
+python tools/nxc.py help Game.nxc Game.z80 -o Out.nxc --line "trainer_1=Lives stay at three." --line "fix=The sprite build."
+python tools/nxc.py set Game.nxc Game.z80 notes "No outlines on the figures: my choice for this game." -o Out.nxc
+python tools/nxc.py pak Out.nxc Game.z80 -o Out2.nxc
+python tools/make_nfo.py Out2.nxc
+```
+
+`set` sets any one field of `INF1` or `PRF1`, keeping the patch's key, and refuses one it doesn't know or a value that
+breaks a limit: `colours_on` (for a patch whose default is the richer look and whose one colour set is the plainer: the
+colours line's name, then reading ON with no set chosen; keep `colours_label` the set's own name for older loaders), `notes`, `enhanced` (what the colour set looks like; `enhanced_N` for set N of several), `changes`
+(`1.1: what changed | 1.2: ...`), `tested` (who played it, where, when), `credit`, the menu's names, and `PRF1`'s proofs,
+`pace` among them (`ORIGINAL`, `SLOWDOWN REMOVED` or `TURBO`, with `pace_measured` such as `the first room: +0.15%`).
+`''` removes a field. None of them changes what the patch builds. `make_nfo.py` writes the `.nfo` from the patch alone.
+
+`pak` adds `PAK1`, and a `PKS1` for each colour set, language or toggle (and, since 26.12.04, for an option with banks of
+its own, such as Enhanced colours, for those banks, and since 26.12.05 for its changes to the patch's own banks too), which let the loader (from 26.12.03) write a
+packed `.nex` that unpacks itself, with the chosen options applied by it too, so a game starts sooner the first time;
+without them the loader writes more of the `.nex` whole, as before. Run it on every patch you publish, as the last step
+once its banks and sets are final (after `make`, and after anything else that makes the banks or sets again). It is safe
+to run again: it drops any `PAK1` and `PKS1` the patch has and works them out afresh, so a patch that already has them
+comes out byte for byte the same, and running it over a whole folder of patches changes only those without them. A tape set needs its other
+tapes with `--also`, as for the other commands. It changes no build.
+
+`version` sets the patch's own version, up to 8 characters such as `1.1`, which the menu shows as `v1.1` at the right
+of its `Patch:` row; give it a new one each time you change a published patch. `''` removes it.
+
+`help` sets the menu's help line for each option (`fix`, `colours`, `language`, `trainer_N`, `toggle_N`), up to two rows
+of 32 characters, wrapped at a space.
+
+A POKE that lands on a byte the patch changes is refused. Passing that check doesn't prove a cheat
+works in the patched build, so try it.
+
+To accept another dump, which must rebuild the same banks or is refused:
+
+```sh
+python tools/nxc.py add-dump Game.nxc Game.z80 Other.z80 -o Out.nxc
+```
+
+A `.nex` with a loading screen is packaged too, in `V1.0` to `V1.2` screen types. Such a screen may be art
+the player's file doesn't hold, and the patch then holds it, encrypted.
+
+## Backgrounds
+
+There are two ways, neither run on a real machine:
+
+- **Behind any game, with no patch:** [`.bgshow`](../backgrounds/README.md), which makes the game's black see-through. Good on plain black backgrounds, poor on dithered scenery. It doesn't remove clash.
+- **In a patch:** a build with its own background in its banks and start-up code is packaged by `make` as it is. A menu choice of backgrounds is reserved in the format as `L2B1`, and isn't built yet.
+
+## Requirements
+
+- **To apply, list, add a dump or target, import cheats, credit, or set help:** Python 3 and nothing else. The tool
+  reads `.z80`, `.sna`, `.tap` and `.tzx` itself, and carries its own ZX0 decoder and the menu stub
+  (`firmware/nxcstub.bin`).
+- **To make a patch,** and to add a tape release that needs a table of its own: [ZX0](https://github.com/einar-saukas/ZX0)'s
+  `zx0` compressor, version 2: set `NXC_ZX0_DIR` to its folder. The builds themselves come from
+  [NexClash](https://github.com/bleughb/nexclash), but the tool needs no NexClash checkout.
+- **To build the loader, the stub or INSTALL.NEX:** [sjasmplus](https://github.com/z00m128/sjasmplus):
+  `sjasmplus --nologo --raw=NEXCLASH firmware/nexclash.asm`, and in `firmware/`,
+  `sjasmplus --nologo --raw=nxcstub.bin nxcstub.asm` and `sjasmplus --nologo install.asm`. Tests check that the stub
+  and `firmware/INSTALL.NEX` in the repository are their sources. `tools/make_release.py` needs only Python 3 (and
+  git, for `KNOWN.TXT`). Making `INSTALL.NEX`'s pictures again needs Pillow, and the ident numpy and ffmpeg.
+- **To run the tests:** also the Python `z80` package (`pip install z80`); tests needing what is missing skip.
+
+## Tests
+
+```sh
+python -m unittest discover -s tests
+```
+
+Tests that need real games or builds skip without them. Set `NXC_EVIDENCE` and `NXC_REFERENCE` to your
+own folders of those files. None are included. `tests/vectors/` is made only from synthetic bytes, for
+checking another implementation.
