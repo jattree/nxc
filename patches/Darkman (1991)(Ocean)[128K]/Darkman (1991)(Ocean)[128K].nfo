@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Darkman
   Publisher   Ocean, 1991
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -24,7 +24,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Changes     1.1: both sides of the Ocean tape load from memory with the
-              colour clash fix off. The fix-on builds are identical to 1.0.
+              colour clash fix off.
+              1.2: The street overlay publishes all body sections after the
+              native frame interrupt and follows each step of the page scroll.
 
   Note        Moving figures as hardware sprites over Ocean's own picture.
               Both tape sides load from memory.
@@ -51,9 +53,9 @@
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      1.1: all 128 fix-on trainer combinations identical to 1.0. All
-              128 plain combinations build. Both tape-loader exits reached in
-              OverSpec with zero and all seven trainers.
+  Tested      OverSpec: all 23 street scroll steps and a moving jump checked
+              against native player coordinates. Original mode compared with
+              1.1 with trainers off and all on.
 
   Replay      All six chapters replayed against the original on two cores and
               two routes: every frame equal (chapter 6: 2,507 frames; chapters
@@ -66,8 +68,8 @@
   Coverage    First loader reached from reset. Side two checked by entering
               the native second loader in the debugger.
 
-  Hardware    1.0 played on a ZX Spectrum Next (KS3). 1.1 plain loader awaits
-              hardware testing.
+  Hardware    1.0 played on a ZX Spectrum Next (KS3). 1.2 awaits a physical
+              Spectrum Next playtest.
 
   Nothing here claims a result on real hardware unless the line above says so.
 
