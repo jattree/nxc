@@ -15,6 +15,9 @@
   File        Moley Christmas (1987)(Gremlin Graphics Software - Your
               Sinclair).z80
   MD5         3a40c5f27fb88a7f36553d75e059d732
+  Source      TOSEC, Sinclair ZX Spectrum / Covertapes / [Z80]. Use the clean
+              Your Sinclair covertape snapshot with the filename and MD5
+              above.
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
