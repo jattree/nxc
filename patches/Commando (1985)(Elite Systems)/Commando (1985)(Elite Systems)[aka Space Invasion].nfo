@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Commando
   Publisher   Elite Systems
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -42,9 +42,14 @@
               update. Enhanced: eight painted playfields, live gates, clipped
               actors and vehicles. Optional Atari ST music and effects mixed
               on one YM, with a brighter rifle attack.
+              1.5: Show player rifle rounds on Enhanced playfields. Kempston
+              Fire 2 throws grenades.
 
-  Note        Local playtest revision 3. Enhanced colours requires a 2 MB
-              Next. Issue 38 awaits a full Area 1 KS3 playtest.
+  Note        Enhanced colours requires a 2 MB Next. For two-button play, use
+              a Mega Drive compatible pad in Mega Drive mode. At the title
+              press J, then 1 for Kempston, then S to start. B fires the rifle
+              and C throws a grenade. Holding the main fire button can still
+              throw a grenade.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -66,7 +71,10 @@
               2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2
               played by the owner in JNext 1.1.104, 2026-11-08: approved;
               through the real loader on a NextZXOS 26.11 card copy. Played by
-              the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.
+              the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. |
+              1.5-rc1: Area 1 rifle and grenade tested in OverSpec in all four
+              colour/audio combinations. Jon Attree tested this candidate on a
+              physical ZX Spectrum Next on 2026-12-02.
 
   Replay      1.2 (2026-11-08, NexClash branch nexttang/commando-pace, the
               logic at 28 MHz down to the frame sync, R kept at every hook):
@@ -86,9 +94,15 @@
               Dean's trained-dump recording from its own snapshot: IDENTICAL.
               All negative controls detected
 
-  Emulator    1.2, 2026-11-08: JNext 1.1.104 headless through the Browser and
-              the real .NEXCLASH loader on a private copy of the NextZXOS
-              26.11 card: menu v1.2, title, play in area 1, frames viewed;
+  Emulator    1.5-rc1: OverSpec, 2026-12-02. Selected Kempston through the
+              title menu. B fired live player rounds; Enhanced displayed the
+              moving rounds until expiry. C alone launched a grenade and
+              reduced stock from 6 to 5. Tested all four colour/audio
+              combinations. The same sequence on published 1.4 Enhanced left
+              the rifle sprites hidden and stock at 6 after C. Earlier: 1.2,
+              2026-11-08: JNext 1.1.104 headless through the Browser and the
+              real .NEXCLASH loader on a private copy of the NextZXOS 26.11
+              card: menu v1.2, title, play in area 1, frames viewed;
               /tmp/NEXCLASH.NEX equal to apply (cded9ba3); 15-minute soak
               against the plain build: no freeze, loop or crash, sheet viewed;
               no person played it. Older: 1.1, 2026-11-07: JNext 1.1.104
@@ -124,8 +138,10 @@
               (touch only comes once the player survives): enemy touch set the
               hit flag 199 and 150 times without it, never with it
 
-  Hardware    1.3 only: ZX Spectrum Next (Kickstarter 3), System/Next 26.11a:
-              played by the owner, good. 1.4 awaits hardware testing.
+  Hardware    Jon Attree tested 1.5-rc1 on a physical ZX Spectrum Next,
+              2026-12-02. The 1.5 release produces the same game binaries as
+              that candidate. Earlier: 1.3 only: ZX Spectrum Next (Kickstarter
+              3), System/Next 26.11a: played by the owner, good.
 
   Nothing here claims a result on real hardware unless the line above says so.
 
