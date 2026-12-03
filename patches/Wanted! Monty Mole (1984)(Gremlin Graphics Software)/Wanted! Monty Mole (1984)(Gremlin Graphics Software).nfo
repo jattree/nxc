@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Wanted! Monty Mole
   Publisher   Gremlin Graphics, 1984
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -25,13 +25,11 @@
 
   Pace        original (-0.07% measured)
 
-  Changes     1.0: Monty and the moving figures are Next hardware sprites;
-              Monty is bright white with his black detail, so he no longer
-              takes on the scenery's colours. Scenery and collision reads are
-              the original's; option 6 shows the original view.
+  Changes     1.1: the outdoor player uses the original black silhouette. The
+              mine retains the white sprite.
 
-  Note        Original figure colours, scenery and collision reads retained.
-              Use option 6 for the original view.
+  Note        The opening yard displays Monty once, on the native bitmap.
+              Underground figures retain their independent inks.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -52,22 +50,16 @@
               the game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29:
-              good.
+  Tested      Outdoor movement and mine entry checked in OverSpec.
 
-  Replay      Five recordings, 79244 frames, 29261 timing budgets, 249911
-              sprite checks and 29266 scenery planes.
+  Replay      Version 1.0: five recordings, 79,244 frames.
 
-  Emulator    JNext: two 2000-update runs, 600 Kempston jump-route updates,
-              15-minute soak and 300-frame flicker check. OverSpec: from the
-              NXC menu into the mine.
+  Emulator    1.1: OverSpec, opening yard and mine.
 
-  Coverage    Title, indoor and Kempston jump routes match the original
-              screen, state and interrupts. Ten plot callers have synthetic
-              coverage only.
+  Coverage    1.1 outdoor player changes from white to the native black
+              silhouette. Indoor comparison frames are identical to 1.0.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    Version 1.1 awaits a hardware test.
 
   Nothing here claims a result on real hardware unless the line above says so.
 
