@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Match Day
   Publisher   Ocean, 1984
-  Version     2.2
+  Version     2.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -23,35 +23,41 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Pace        original (-0.61% measured in JNext 1.1.104 headless, the plain
-              .nex (02fd1835) as control, input keyed to the match loop
-              0x817F, lockstep held (one busy trial measured to update 236,
-              where the games part); the hooks restore the incoming speed and
-              a limiter holds the game's own code run at 28 MHz (image builds,
-              XOR draw, the figures' calls, crowd copier, ball) to the
-              original's T on the video line, interrupt time left out, paid
-              once per match-loop pass; fastest third of updates +2.0 to
-              +5.7%, slowest -0.2 to -4.2%)
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+  Enhanced    The owner's painted players, 2026-12-01: skin, hair, boots and a
+              dark edge, the team kit with its shading. Source: Enhanced
+              colours and painted scenery by Jon Attree.
+
+  Pace        original
 
   Changes     1.0: Dean Woodyatt's build f0aecd13
               2.0: whole alt ROM image, start-up tail at 0xBE00 (the trophy
               screen clean)
               2.1: original pace; hooks restore the game's speed
-              2.2: Starts with the Next's DivMMC automap switched off:
-              NextZXOS leaves it on, and on current cores that could crash the
-              game or spoil its drawing
+              2.2: Starts with the Next's DivMMC automap switched off
               2.2: the loading picture shows while the patch applies
+              2.3: new lines Enhanced colours (the owner's painted players)
+              and Painted scenery (the owner's painted pitch and crowd), both
+              off by default
 
-  Note        Dean Woodyatt's Match Day engine with the whole alt ROM image
-              and the start-up tail moved off the trophy screen's data: the
-              trophy after the title is drawn clean, and the menus no longer
-              depend on the Next's own ROM. Players, ball and keepers are
-              hardware sprites in the game's colours. Plays at the original's
-              pace, and the hooks give the CPU back at the speed they found
-              it. Known issues: none found in testing. Missing: no loading
-              screen (the build already uses the last bank of a 1MB Next); no
-              cheats (the archive's POKEs only ask for values); not yet
-              checked: the second half, 2-player games and Match Day Special.
+  Note        Dean Woodyatt's Match Day engine (2.2: the whole alt ROM image,
+              the start-up tail off the trophy screen's data, the original's
+              pace) with two new lines, both off by default, and with both off
+              it is 2.2 byte for byte. Enhanced colours: the owner's painted
+              players; each team's strip and socks still come from the game
+              (Change Team Colours, the controlled player's socks), with a
+              darker shade for each kit colour. Painted scenery (a beta): the
+              owner's painted pitch and crowd on the Next's Layer 2 under the
+              players, following the game's view exactly; the clock box, the
+              score line, the menus, the walk-on and half time stay the game's
+              own. The crowd is the owner's painted crowd tiles, shown where
+              and when the game shows its own. With Painted scenery and
+              without Enhanced colours, 2.2's figures' pitch-green fill is
+              drawn in the darker mown green. Painted scenery is a beta: the
+              backgrounds may still change. Known issues: none found in
+              testing. Not yet checked: the second half, 2-player games, Match
+              Day Special.
 
 -- MENU ----------------------------------------------------------------------
   No cheats.
@@ -59,53 +65,43 @@
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
   Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
-              bleughb/nexclash, GPL-3.0-or-later)
+              bleughb/nexclash, GPL-3.0-or-later); Enhanced colours and
+              painted scenery by Jon Attree
   Original    Ocean, 1984, by its original authors. All rights to the game
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      Played by the owner in JNext 2026-11-06: approved. Played by the
-              owner on a ZX Spectrum Next (KS3), 2026-11-27: good.
+  Tested      2.2 played by the owner in JNext 2026-11-06 and on a ZX Spectrum
+              Next (KS3) 2026-11-27: good. 2.3: test copy. Played by the owner
+              on a ZX Spectrum Next (KS3), 2026-12-02: good; Painted scenery
+              is a beta.
 
-  Replay      engine matchday_v21 (rework v2.1 on refactor-final f6b8ac0, run
-              clone 8de4d6a; plain 02fd1835, sprites 0b10aeb4): match_day.rzx
-              6,211 frames and match_day_spectrumcomputing.rzx 50,404 frames
-              IDENTICAL (413,300 figure calls, 22.4M sprite pixels, R compared
-              at every event, all 26,529 e_objs calls at 0x8194 checked whole
-              against the original, IM 1 handler equal at 2,305 menu
-              interrupts); pace targets against the original's own T: 166,103
-              image builds exact (max 7 T), 166,468 XOR draws mean error 21 T
-              of 6,817 (bias +0.01%), crowd copier bias +0.01%; every-site
-              clock matrix 248 cases at 4 incoming clocks, exit = incoming, 0
-              fail; limiter 144 cases paid within 4 lines; isr_w / isr_x 240
-              cases; negatives detected: forced 3.5 MHz exit, limiter removed
-              (also -7.3 to -7.5% in JNext), R one off, isr_x R / interrupt
-              lines / speed, 3 unit controls, rom3_left, the old tail; unit
-              460 of 461 cases PASS (open: the guard object outside the figure
-              table, unreachable in play, leaves its build out of the pace
-              target)
+  Replay      engine matchday_v23 (record match_day rework v23,
+              bleughb/nexclash match-day-painted 49c292ad, stamped
+              2026-12-01): Enhanced colours, Painted scenery and both, each on
+              match_day.rzx (6,211 frames) and match_day_spectrumcomputing.rzx
+              (50,404 frames) with 2.1's verifier: IDENTICAL (413,300 figure
+              calls, 22.4M sprite pixels, registers with R, game memory, pace
+              targets, IM 1 handler at 2,305 interrupts); Layer 2 as shown
+              equal to the painting at the camera after all 26,552 match-loop
+              passes, the crowd's placement checked against the ULA at 22,630
+              copies, 105,232 palette banks checked; unit 421 PASS; negatives
+              detected: X scroll from the camera's high byte, crowd skipped,
+              kit colours replaced by their shadows; rework v21 (2.2) re-
+              verified; both off = 2.2 (a622ff6c)
 
-  Emulator    JNext 1.1.104 headless: the trophy screen after the title drawn
-              clean, the walk-on scene, kick-off and the match reached, frames
-              viewed; flicker 300 frames of the match: 0 out of step, 0
-              vanished, 0 transients; 15-minute soak against the original
-              .z80: no crash, both runs wait at the half-time menu (build from
-              frame 24,900, original 25,850; the profile never presses ENTER
-              there), which the soak calls a freeze in the build only because
-              its score differs; beeper (port 0xFE) writes a second equal to
-              the control's in all 30 pace trials (2,429 quiet, 2,336 busy and
-              sound), 50 interrupts a second in both; the limiter removed
-              reads -7.3 to -7.5% (caught); no person played it
+  Emulator    OverSpec 72e9179 headless, started from this patch with its
+              lines named: kick-off, both goals (the right in the second half,
+              after half time), a scroll from goal to goal, Change Colours,
+              each line alone and both; Layer 2 off in the menus, the walk-on
+              and half time; the patch menu
 
-  Coverage    first halves with the computer and player 1 on Kempston (random
-              input); no second half, no 2-player game, no Match Day Special,
-              no menu changes; no cheats (the archive's .pok has only value-
-              asking entries); no loading screen (the tool adds its stub in
-              the highest bank, and this build holds Sinclair's ROM in bank
-              47)
+  Coverage    first and second halves with player 1 on Kempston (random input,
+              OverSpec, 45,000 frames); the replays' recordings (first halves,
+              a goal, a keeper dive); no 2-player game, no Match Day Special
 
   Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+              the owner, good; Painted scenery is a beta
 
   Nothing here claims a result on real hardware unless the line above says so.
 
