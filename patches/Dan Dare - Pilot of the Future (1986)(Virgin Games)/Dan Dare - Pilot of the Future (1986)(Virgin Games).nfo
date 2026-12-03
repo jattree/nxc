@@ -1,0 +1,96 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Dan Dare: Pilot of the Future
+  Publisher   Virgin Games, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Dan Dare - Pilot of the Future (1986)(Virgin Games).z80
+  MD5         b9326752759da57c7336b7ef0e218612
+
+  File        Dan Dare - Pilot of the Future (1986)(Virgin Games).tzx
+  MD5         28e10ee813efcede5c3694cce483482d
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.01% measured)
+
+  Changes     1.0: figures, shots and bullets as Next sprites, each kind with
+              its own 15 colours; colours per pixel from a map; starts at the
+              game's entry; the original speed kept in busy scenes
+
+  Note        Keys: FIRE (SPACE) at the title, or I for the options; Q A O P,
+              SPACE fire. Dan, the Treens, the flying mines, the Mekon, the
+              wall guns' shots and every bullet are Next sprites in colours of
+              their own (a proposal for the owner); the scenery keeps its own
+              colours where they pass, and figures still go behind the scenery
+              the game puts in front of them. The patch starts at the game's
+              own entry: no 'press a key' twice after the loading picture.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  Infinite ammo
+   3  Infinite time
+   4  No roof/wall/floor guns
+
+  Kept from the archive (each tested in replay): Infinite ammo, Infinite time,
+  No roof/wall/floor guns. Infinite energy is new: the archive's POKE left the
+  bar empty; this one keeps the refills, so the bar fills and stays full.
+  Dropped: Energy (a map byte) and Lives (the game has none).
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Virgin Games, 1986, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Played by the owner on a ZX Spectrum Next (KS3), 2026-12-02:
+              good.
+
+  Replay      dandare.rzx (70,869 frames, sectors 1, 2, 4 and 5 to the end of
+              the game) and dandare_mekon.rzx (1,010 frames, machine-played:
+              the Mekon in room 63): every figure, shot, bullet, ink forcing,
+              mirror, clear and fade checked, interrupt safety and the game's
+              speed at every beeper write after every hook instruction:
+              IDENTICAL; unit cases; 12 negatives each; selftest stamped
+
+  Emulator    OverSpec (headless): the .nxc's menu with the .tzx beside it,
+              all four trainers on, the loading picture while patching, the
+              game's title, sector 1 play; the trainers' and hooks' bytes read
+              back. JNext 1.1.104 headless for the pace meter: the start and
+              snapshots of the recordings' busiest scenes, lockstep on every
+              figure, the room, the energy and the beeper writes, every
+              20-update window within 1 %. Not played by a person yet
+
+  Coverage    Not exercised: the options menu, the clock running out, a whole
+              game from the tape start (the recordings start at the title and
+              in sector 5); the Mekon only in machine play; R may part from
+              the original's once a bullet's head meets a figure's or another
+              bullet's byte (the game's own screen read), so random events can
+              differ from the original's for the same keys
+
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
