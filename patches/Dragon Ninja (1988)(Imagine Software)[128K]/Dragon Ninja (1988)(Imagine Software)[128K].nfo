@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dragon Ninja
   Publisher   Imagine Software, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -30,8 +30,8 @@
               stock Spectrum shapes using arcade references. A painted set,
               colourist not named.
 
-  Changes     1.0: full game, original loading picture and title menu, seven
-              enhanced stages, optional Atari ST music.
+  Changes     1.1: Corrected the rear arm on airborne and punching player
+              poses in both directions.
 
   Note        From the NXC patch menu, choose Enhanced colours and optionally
               Atari ST music. The original control menu uses 0 to start. The
