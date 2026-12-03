@@ -72,16 +72,16 @@
               the game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      1.3, 2026-12-01: not played, and not run in an emulator or on
-              hardware; checked only by building: the patch with the tape
+  Tested      1.3, 2026-12-01: checked by building: the patch with the tape
               gives the 1.3 English and Czech builds and each set byte for
-              byte. 1.2: JNext 1.2.0 headless, 2026-11-24: the patch with the
-              tape gives the English build and each set byte for byte; through
-              the menu .nex English and Czech reach level 1 play. Builds:
-              level ends 1 to 5 reach the next level and level 6 the ending;
-              Kempston, pilot SAVE / LOAD through INFERNO.SAV and the
-              autosave; cheats as PRF1 says. Owner's Next: v1.1 loads. Played
-              by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.
+              byte. Played by the owner on a ZX Spectrum Next (KS3),
+              2026-12-02: good. 1.2: JNext 1.2.0 headless, 2026-11-24: the
+              patch with the tape gives the English build and each set byte
+              for byte; through the menu .nex English and Czech reach level 1
+              play. Builds: level ends 1 to 5 reach the next level and level 6
+              the ending; Kempston, pilot SAVE / LOAD through INFERNO.SAV and
+              the autosave; cheats as PRF1 says. Played by the owner on a ZX
+              Spectrum Next (KS3), 2026-11-27: good.
 
   Emulator    1.3: not run in an emulator. 1.2: JNext 1.2.0 headless,
               2026-11-23/24: level ends 1 to 5 reach the next level and level
@@ -102,10 +102,8 @@
               fired); the colour clash fix OFF line (the original game from
               the tape); pace on hardware
 
-  Hardware    1.3: not played on hardware. 1.2, 2026-11-27: ZX Spectrum Next
-              (Kickstarter 3), System/Next 26.11a: played by the owner, good
-              (earlier: The owner's Next, 2026-11-24: v1.1 loads and plays
-              (user: game loads).)
+  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
+              the owner, good
 
   Nothing here claims a result on real hardware unless the line above says so.
 
