@@ -2,6 +2,7 @@
  "about": "Published patches allowed, for now, to fall short of the clip rule (tools/show_batch.py, tests/test_show_rule.py): by patch folder (or patch file), with the reason. The coverage table counts them; a patch not named here that falls short fails the batch and the test.",
  "patches": {
   "Dan Dare - Pilot of the Future (1986)(Virgin Games)": "new in this release (1.0, 2026-12-02): no clip yet, until the owner's take comes in from the show pack",
+  "Dragon Ninja (1988)(Imagine Software)[128K]": "new (1.0, 2026-12-03): no clip yet, until its take is made for the show pack",
   "Elite (1985)(Firebird)[ELITE128].nxc": "another release of Elite: it plays the clips of Elite (1985)(Firebird)[a].nxc (show/same-video.json)",
   "Elite (1985)(Firebird)[ELITEJCV].nxc": "another release of Elite: it plays the clips of Elite (1985)(Firebird)[a].nxc (show/same-video.json)",
   "Inferno (1993)(Proxima Software)": "a type-in: its clip is its loading picture as a card, at the owner's word (2026-12-01)",
