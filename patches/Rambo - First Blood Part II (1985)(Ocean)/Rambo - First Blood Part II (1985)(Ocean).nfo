@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rambo: First Blood II
   Publisher   Ocean, 1985
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -25,9 +25,10 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
-  Enhanced    Figures in fuller colour with black outlines, and a dirt ground
-              layer behind the jungle that scrolls with the terrain. A painted
-              set, colourist not named.
+  Enhanced    Layered palm fronds, bark, scrub and shaded rocks on a quieter
+              jungle floor. The right-hand HUD has a shaded red and gold logo,
+              brass frame, painted life portraits and coloured equipment
+              slots. A painted set, colourist not named.
 
   Changes     1.1: the hooks hand back the CPU speed the game was running at,
               instead of always dropping to 3.5 MHz
@@ -35,6 +36,11 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.2: the loading picture shows while the patch applies
+              1.3: Layered palm fronds, bark, scrub and shaded rocks on a
+              quieter jungle floor. The right-hand HUD has a shaded red and
+              gold logo, brass frame, painted life portraits and coloured
+              equipment slots. Scenery paint now follows the ground scroll as
+              new objects enter.
 
   Note        Known issues: when you board the helicopter, its rotor tips are
               drawn where they belong, where the original wraps them onto the
@@ -44,8 +50,10 @@
               original's within a few updates; such runs scattered from -4.7%
               to +2.2% (JNext, 2026-11-07), and against 1.0 this version
               measured +0.8%; the cheats are unplayed by a person; not reached
-              in testing: the prison camp and several enemy types; hardware
-              untested.
+              in testing: the prison camp and several enemy types.
+              Intermittent scenery flashing was reported during the art
+              review. The update aligns newly entering scenery with ground
+              scroll; a longer playtest is pending.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -63,8 +71,10 @@
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      Played by Jon Attree in JNext through the real loader,
-              2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07
+  Tested      1.3, 2026-12-02: OverSpec opening gameplay and the live HUD
+              checked on the 1.3 art candidate (rc3). Played by the owner on a
+              ZX Spectrum Next (KS3), reported 2026-12-03: good. 1.2 played on
+              the KS3, 2026-12-02.
 
   Replay      1.1 (NexClash main 102091f, selftest --game rambo --verify): 3
               recordings IDENTICAL for the default and the Enhanced build
@@ -91,7 +101,9 @@
               47-4A, 4D, 50, 51, 53 not reached, frames checked on sheets
               only; cheats unplayed except as noted
 
-  Hardware    none
+  Hardware    ZX Spectrum Next (Kickstarter 3): 1.3 played by the owner, good
+              (reported 2026-12-03; no separate result for each colour
+              setting). Earlier: 1.2 played OK, 2026-12-02.
 
   Nothing here claims a result on real hardware unless the line above says so.
 
