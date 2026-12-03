@@ -2,8 +2,8 @@
 
 Made by `tools/show_batch.py` (spec/SHOW-FORMAT.md). The rule: a patch with an Enhanced colours option has a reel of our build with Enhanced on; any other patch, a reel of our build; the original game is never the reel. A row a published patch: what the rule wants ("Should show"), what its reel shows, its clips and their size, whether its video was made, and a note: the route its reel came by (drift: our build played from its own start on the recording's keys; snapshot: built from the recording's state at a scene change), or why the patch falls short.
 
-- **Meets the rule: 146 of 149** (Enhanced shown 96, our build shown 50). Named exceptions: 3. Failing: 0.
-- Still wipes: 45. Live wipes: 13.
+- **Meets the rule: 146 of 150** (Enhanced shown 97, our build shown 49). Named exceptions: 3. Failing: 1.
+- Still wipes: 44. Live wipes: 12.
 - The pack in a release: 15003877 bytes (SHOW.IDX and a file a game).
 
 ## What the reviews taught the batch
@@ -176,18 +176,19 @@ recording in step with the original, and the frames of any stretch are recorded 
 | Castle Master (1990)(Incentive) | our build | our build | yes | no | no | 62 KB | yes | played by the owner; opens on its title picture (the patch has no loading picture) |
 | Cauldron (1985)(Palace) | Enhanced | Enhanced | yes | no | no | 119 KB | yes | drift, published patch; the record's own build is not the published one |
 | Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software) | our build | our build | yes | yes | yes | 63 KB | yes | drift, published patch |
-| Chase H.Q. (1989)(Ocean)(128K) | our build | our build | yes | yes | yes | 171 KB | yes | drift, published patch; machine-played recording |
+| Chase H.Q. (1989)(Ocean)(128K) | our build | our build | yes | no | no | 192 KB | yes | played by the owner |
 | Chuckie Egg (1983)(A'n'F) | Enhanced | Enhanced | yes | no | no | 19 KB | yes | played by the owner |
 | Cisco Heat (1991)(Image Works)(128K) | our build | our build | yes | no | no | 163 KB | yes | drift, published patch |
 | Cobra (1986)(Ocean) | Enhanced | Enhanced | yes | no | no | 261 KB | yes | played by the owner |
 | Comando Quatro (1989)(Zigurat)(ES) | our build | our build | yes | yes | yes | 133 KB | yes | drift, published patch |
 | Comando Tracer (1989)(Dinamic Software)(es) | our build | our build | yes | no | no | 173 KB | yes | played by the owner |
-| Commando (1985)(Elite Systems) | our build | our build | yes | no | no | 82 KB | yes | played by the owner |
+| Commando (1985)(Elite Systems) | Enhanced | Enhanced | yes | no | no | 326 KB | yes | played by the owner |
 | Cookie (1983)(Ultimate Play The Game)[16K] | Enhanced | Enhanced | yes | yes | no | 83 KB | yes | snapshot |
 | Cybernoid - The Fighting Machine (1988)(Hewson Consultants)(128K) | Enhanced | Enhanced | yes | no | no | 124 KB | yes | drift, published patch |
 | Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K) | Enhanced | Enhanced | yes | no | no | 30 KB | yes | start keys and a walk, published patch; machine-played recording |
 | Cyberun (1985)(Ultimate Play The Game) | our build | our build | yes | no | no | 74 KB | yes | played by the owner |
 | Cyclone (1985)(Vortex) | our build | our build | yes | yes | yes | 69 KB | yes | drift, published patch; the record's own build is not the published one |
+| Dan Dare - Pilot of the Future (1986)(Virgin Games) | our build | none | no | no | no |  |  | not captured yet (new patch, 2 Dec) |
 | Darkman (1991)(Ocean)[128K] | our build | our build | yes | no | no | 48 KB | yes | played by the owner |
 | Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters) | Enhanced | Enhanced | yes | yes | no | 109 KB | yes | drift, published patch; the record's own build is not the published one |
 | Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K) | Enhanced | Enhanced | yes | no | no | 231 KB | yes | played by the owner |
@@ -258,7 +259,7 @@ recording in step with the original, and the frames of any stretch are recorded 
 | Official Father Christmas Game, The (1989)(Alternative) | our build | our build | yes | no | no | 84 KB | yes | played by the owner |
 | Olli & Lissa - The Ghost of Shilmoore Castle (1986)(Firebird Software) | Enhanced | Enhanced | yes | no | no | 46 KB | yes | played by the owner |
 | Olli & Lissa II - Halloween (1987)(Silverbird Software) | Enhanced | Enhanced | yes | no | no | 65 KB | yes | start keys and a walk, published patch |
-| Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters) | Enhanced | Enhanced | yes | no | no | 40 KB | yes | played by the owner |
+| Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters) | Enhanced | Enhanced | yes | no | no | 237 KB | yes | played by the owner |
 | Pac-Mania (1988)(Grandslam)(128K) | Enhanced | Enhanced | yes | no | no | 98 KB | yes | drift, published patch; machine-played recording |
 | Page and the Curse of the Pharaoh (2015-01-23)(T.D.F. micro-visions)(48K-128K) | Enhanced | Enhanced | yes | no | no | 68 KB | yes | drift, toolkit build |
 | Pentagram (1986)(Ultimate Play The Game) | Enhanced | Enhanced | yes | yes | no | 95 KB | yes | snapshot |
@@ -301,7 +302,7 @@ recording in step with the original, and the frames of any stretch are recorded 
 | Uridium (1985)(Hewson Consultants) | our build | our build | yes | no | no | 80 KB | yes | played by the owner |
 | Wanted! Monty Mole (1984)(Gremlin Graphics Software) | our build | our build | yes | yes | no | 55 KB | yes | snapshot |
 | Winter Sports (1985)(Electric Dreams Software) | Enhanced | Enhanced | yes | no | no | 44 KB | yes | played by the owner |
-| Yie Ar Kung-Fu (1985)(Imagine Software) | Enhanced | Enhanced | yes | no | no | 37 KB | yes | played by the owner |
+| Yie Ar Kung-Fu (1985)(Imagine Software) | Enhanced | Enhanced | yes | no | no | 226 KB | yes | played by the owner |
 
 ## Drift, and the wipes
 
