@@ -188,7 +188,8 @@ class Base(unittest.TestCase):
             if text:                                                    # (a publisher line may be empty)
                 self.assertIn(COLOURS[colour], {rows[PIC[1] + y + r][PIC[0] + x + c] for r in range(8) for c in range(8)})
         last = max(y for _, y, _, _ in texts)
-        self.assertEqual(read(rows, PIC[0] + 6, PIC[1] + last + 9, 18), "")       # nothing more
+        if last + 9 + 8 <= PIC[3]:                                      # (a card with all its rows has none below)
+            self.assertEqual(read(rows, PIC[0] + 6, PIC[1] + last + 9, 18), "")   # nothing more
         glyph = L.big_glyph(GLYPHS[ch])
         for y in range(32):
             got = [rows[PIC[1] + iy + y][PIC[0] + ix + x] for x in range(32)]
