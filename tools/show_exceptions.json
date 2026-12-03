@@ -2,10 +2,11 @@
  "about": "Published patches allowed, for now, to fall short of the clip rule (tools/show_batch.py, tests/test_show_rule.py): by patch folder (or patch file), with the reason. The coverage table counts them; a patch not named here that falls short fails the batch and the test.",
  "patches": {
   "Dan Dare - Pilot of the Future (1986)(Virgin Games)": "new in this release (1.0, 2026-12-02): no clip yet, until the owner's take comes in from the show pack",
-  "Dragon Ninja (1988)(Imagine Software)[128K]": "new (1.0, 2026-12-03): no clip yet, until its take is made for the show pack",
+  "Dragon Ninja (1988)(Imagine Software)[128K]": "new (1.1, 2026-12-03): no clip yet, until its take is made for the show pack",
   "Elite (1985)(Firebird)[ELITE128].nxc": "another release of Elite: it plays the clips of Elite (1985)(Firebird)[a].nxc (show/same-video.json)",
   "Elite (1985)(Firebird)[ELITEJCV].nxc": "another release of Elite: it plays the clips of Elite (1985)(Firebird)[a].nxc (show/same-video.json)",
   "Inferno (1993)(Proxima Software)": "a type-in: its clip is its loading picture as a card, at the owner's word (2026-12-01)",
-  "Match Day (1984)(Ocean)": "2.3 adds Enhanced colours (2026-12-02): its clip is still the build before, until the owner's Enhanced take comes in from the show pack"
+  "Match Day (1984)(Ocean)": "2.3 adds Enhanced colours (2026-12-02): its clip is still the build before, until the owner's Enhanced take comes in from the show pack",
+  "Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K]": "1.3 adds Enhanced colours (the painted scenery, 2026-12-03): its clip is still the clash fix's, until an Enhanced take is made for the show pack"
  }
 }
