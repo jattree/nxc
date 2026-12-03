@@ -40,8 +40,10 @@ card, and every patch. Each release's notes say what is new in it.
 1. Unzip `nxc-install.zip` and copy the `nxc-install` folder to the top of the SD card.
 2. On the Next, open the Browser, go into `nxc-install` and choose `INSTALL.NEX`.
 3. Choose **1 INSTALL**. When it offers to copy the patches to the card, press **Y**.
-4. Put your own copy of each game in the card's `nxc` folder, beside its patch, for example in
-   `nxc/Jet Pac (1983)(Ultimate Play The Game)(16K)/`.
+4. Put your own copy of each game in the `nxc` folder at the top of the SD card, beside its patch, for example in
+   `nxc/Jet Pac (1983)(Ultimate Play The Game)(16K)/`. On the Next that is `C:/nxc` (C: is the SD card); on a PC it
+   is on the card's own drive, not the PC's C: drive. It is not the `nxc` folder inside `nxc-install`: INSTALL copies
+   only its own files, so a game left in `nxc-install` stays there and NXC Games does not see it.
 5. Choose **NXC Games** in the NextZXOS main menu.
 
 INSTALL checks the card before it changes anything, and if something is wrong it says what to do and changes nothing.
