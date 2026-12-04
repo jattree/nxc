@@ -21,6 +21,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    # A card builder release (tag cardbuilder-v*) is the desktop app's downloads, not an nxc release: nothing is built,
+    # attached or published for it, and the updates site stays as it is.
+    if: github.event_name != 'release' || !startsWith(github.event.release.tag_name, 'cardbuilder-')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

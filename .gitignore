@@ -27,3 +27,6 @@ tests/vectors/__pycache__/
 # Release signing keys never go in this repo (tools/nxc_sign.py keeps the private key in ~/.config/nxc).
 *.key
 release-signing*
+
+# The card builder's build output
+cardbuilder/target/

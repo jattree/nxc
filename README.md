@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/jattree/nxc/releases/latest/download/nxc-install.zip"><b>Download the installer</b></a>
   &nbsp;·&nbsp; <a href="#install">Install</a>
+  &nbsp;·&nbsp; <a href="#nxc-card-builder">Card Builder</a>
   &nbsp;·&nbsp; <a href="#play">Play</a>
   &nbsp;·&nbsp; <a href="#updates">Updates</a>
   &nbsp;·&nbsp; <a href="patches/">The patches</a>
@@ -21,6 +22,8 @@ one whose moving figures are Next sprites in their own colours. Many patches als
 chosen from a menu before the game starts, and the original game is always one switch away.
 
 There are 150 patches so far, for 146 games. No game files are included: you need your own copy of each game.
+[NXC Card Builder](#nxc-card-builder), an app for Windows, macOS and Linux, finds your copies among the games you
+already have and puts each one on the card beside its patch.
 
 ## Download
 
@@ -28,19 +31,26 @@ There are 150 patches so far, for 146 games. No game files are included: you nee
 [latest release](https://github.com/jattree/nxc/releases/latest), holds `INSTALL.NEX`, which sets up your Next's SD
 card, and every patch. Each release's notes say what is new in it.
 
+**NXC Card Builder**, which puts your own games on the card for you, is a separate download for
+[Windows][cb-windows], [macOS][cb-mac] and [Linux][cb-linux], from [its own release][cb-release].
+
 ## What you need
 
 - A ZX Spectrum Next, or a compatible machine, with NextZXOS 2.09 or later, and a way to copy files to its SD card.
 - Your own copy of each game you want to play. Each patch's `.nfo` names the exact file it needs, with its MD5. Your
   copy can have any name, but it must be that file.
 - For updates over Wi-Fi, the Next's Wi-Fi connected to your network. Without it, updates come in the zip.
+- For NXC Card Builder, a computer with Windows 10 or later, macOS 11 or later, or Linux with glibc 2.34 or later
+  (Ubuntu 22.04, Debian 12, Fedora 35 and later), and a way to put the Next's SD card in it.
 
 ## Install
 
 1. Unzip `nxc-install.zip` and copy the `nxc-install` folder to the top of the SD card.
 2. On the Next, open the Browser, go into `nxc-install` and choose `INSTALL.NEX`.
 3. Choose **1 INSTALL**. When it offers to copy the patches to the card, press **Y**.
-4. Put your own copy of each game in the `nxc` folder at the top of the SD card, beside its patch, for example in
+4. Put your own copy of each game on the card, beside its patch. The easy way: put the card in your computer and let
+   [NXC Card Builder](#nxc-card-builder) find your games and copy them. By hand: each game goes in the `nxc` folder
+   at the top of the SD card, in its patch's folder, for example in
    `nxc/Jet Pac (1983)(Ultimate Play The Game)(16K)/`. On the Next that is `C:/nxc` (C: is the SD card); on a PC it
    is on the card's own drive, not the PC's C: drive. It is not the `nxc` folder inside `nxc-install`: INSTALL copies
    only its own files, so a game left in `nxc-install` stays there and NXC Games does not see it.
@@ -58,6 +68,78 @@ each job does.
 
 If `.nxc` files stop opening after a NextZXOS update (an update can replace `browser.cfg`), open `INSTALL.NEX` again
 and choose INSTALL or UPDATE: it puts the line back.
+
+## NXC Card Builder
+
+NXC Card Builder puts your own copy of each game on the card for you. Give it the games you already have, in a folder
+or a zip: a whole collection is fine, zips inside zips too, as TOSEC's packs are. It reads each patch on the card for
+the exact files that patch accepts, finds them among your games whatever they are called, and copies each one into its
+game's folder under the name the patch gives it. It looks like NXC Games, and plays the same clips.
+
+It never downloads a game, and never changes or deletes one of your files, on the computer or on the card. A copy goes
+in under a temporary name, is read back from the card and checked, and only then gets its name, never over a file
+already there. The one file it removes is the launcher's cache, `nxc/LAUNCH.DAT`, which NXC Games makes again so that
+it sees the new games at once.
+
+### Set it up
+
+- **Windows 10 or later**: [NXC-Card-Builder-windows-0.1.0.zip][cb-windows]. Unzip it and run
+  `NXC Card Builder.exe`: there is nothing to install. It is signed. If Windows SmartScreen says it does not
+  recognise the app, choose **More info**, then **Run anyway**.
+- **macOS 11 or later**, Apple silicon or Intel: [NXC-Card-Builder-mac-0.1.0.zip][cb-mac]. Unzip it and open
+  `NXC Card Builder` (drag it to Applications first if you like). It is signed and notarised by Apple, so it opens as
+  any app does. If macOS asks whether it may access files on a removable volume, choose **Allow**: that is the SD card.
+- **Linux**, with glibc 2.34 or later, under X11 or Wayland: [NXC-Card-Builder-linux-0.1.0.tar.gz][cb-linux].
+  Unpack it with `tar -xzf NXC-Card-Builder-linux-0.1.0.tar.gz` and run `NXC Card Builder/nxc-cardbuilder`. It
+  finds a card mounted under `/run/media`, `/media` or `/mnt`. F and Z open your desktop's file chooser (through
+  xdg-desktop-portal, or zenity).
+
+It does not go online or update itself: a new version comes as a new card builder release on the
+[releases page](https://github.com/jattree/nxc/releases).
+
+### Use it
+
+1. Set the card up on the Next first: [Install](#install), steps 1 to 3, with the patches copied. Then put the card
+   in your computer.
+2. Open NXC Card Builder. It finds the card by itself, and shows how many games it has patches for. With more than
+   one card, choose with up and down, then ENTER. A card shown as `run INSTALL.NEX` has the `nxc-install` folder but
+   has not been set up yet; one shown as `no nxc` has neither. If your card is not listed, press **O** and choose its
+   top folder.
+3. Drop the folder or the zip your games are in on its window, or press **F** to choose a folder, **Z** a zip. On
+   Windows you can also drop it on the program's icon. On Linux under Wayland, and on a Mac's app icon, nothing can be
+   dropped: press F or Z. It reads only files of a length some patch accepts, so even a large collection takes
+   seconds. Next time, ENTER looks in the same place again.
+4. The list shows every game on the card and what became of it:
+
+   | On the list | |
+   |---|---|
+   | `Found:` and a file name | found among your games, ready to copy |
+   | `Copied` | copied this time |
+   | `On the card` | its game file is already on the card |
+   | `Not found` | not among the games you gave it. I shows the files its patch accepts, with their MD5s. |
+   | `A wrong file is there` | the card has a file the loader would take for the game, of a length the patch accepts, that is not it: the loader would refuse it, and the app copies nothing over it. I names it. Remove that file, then look again. |
+   | `No patch on the card` | its patch is missing: open `INSTALL.NEX` and choose UPDATE, which puts it back |
+
+5. Press **ENTER** to copy the games found. Then eject the card safely, put it in your Next and choose NXC Games.
+
+| Key | |
+|---|---|
+| ENTER | copy the games found |
+| 0 | the next view: to copy, all, not found, on the card |
+| I or SPACE | what a game needs, and where its file was found |
+| F, Z | look in another folder, or a zip |
+| C | another card |
+| ESC | back, or quit |
+
+Up and down, 6 and 7, and the mouse wheel move; page up and down, 5 and 8, move a page. A click chooses.
+
+When an update brings new patches, run NXC Card Builder again: it copies only what the card does not have yet.
+[cardbuilder/README.md](cardbuilder/README.md) says how it works and how its releases are built.
+
+[cb-windows]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.0/NXC-Card-Builder-windows-0.1.0.zip
+[cb-mac]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.0/NXC-Card-Builder-mac-0.1.0.zip
+[cb-linux]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.0/NXC-Card-Builder-linux-0.1.0.tar.gz
+[cb-release]: https://github.com/jattree/nxc/releases/tag/cardbuilder-v0.1.0
 
 ## Play
 
@@ -95,6 +177,9 @@ Without Wi-Fi, or if your card was set up from a release before v2026.12.03, whi
 download the new `nxc-install.zip`, copy its `nxc-install` folder to the card, open its `INSTALL.NEX` and choose
 **2 UPDATE**.
 
+An update can bring patches for games you already have: run [NXC Card Builder](#nxc-card-builder) again to put them
+on the card.
+
 ## If a game won't start
 
 The loader stops with a message.
@@ -105,7 +190,7 @@ The loader stops with a message.
 | Message | What to do |
 |---|---|
 | `Game not beside the patch` | Put your game file in the same folder as the `.nxc`. |
-| `Wrong game file for this patch` | Your file is a different dump. Check its MD5 against the `.nfo`. If a file has the name the `.nfo` gives but is another dump, remove it: the loader tries that name first. |
+| `Wrong game file for this patch` | Your file is a different dump. Check its MD5 against the `.nfo`. If a file has the name the `.nfo` gives but is another dump, remove it: the loader tries that name first. NXC Card Builder shows such a game as `A wrong file is there`. |
 | `Needs this game file:` and a name | The dump the patch wants, by the name the `.nfo` gives. Your copy can have any name, but must be that dump, in the patch's folder. |
 | `Game file is damaged` | Copy the game to the card again. |
 | `Patch damaged: get it again` or `Not a .nxc file` | Copy the `.nxc` again. |
@@ -199,6 +284,8 @@ holds.
 **Documents**
 
 - [docs/MAKING-A-PATCH.md](docs/MAKING-A-PATCH.md): making a patch, adding to one, what the tools need, and the tests
+- [cardbuilder/README.md](cardbuilder/README.md): NXC Card Builder, how it finds and copies games, and how its releases
+  are built and signed
 - [docs/BUILDING-A-NEX.md](docs/BUILDING-A-NEX.md): building a .nex from a patch on a PC, step by step
 - [spec/NXC-FORMAT.md](spec/NXC-FORMAT.md): the format
 - [spec/SHOW-FORMAT.md](spec/SHOW-FORMAT.md): the launcher's gameplay clips and clash wipes: the pack every release
@@ -219,7 +306,7 @@ holds.
 
 ## Credits and licence
 
-- `.nxc`, its format, the loader, `INSTALL.NEX` and NXC Games: Jon Attree, Fogjaw Games.
+- `.nxc`, its format, the loader, `INSTALL.NEX`, NXC Games and NXC Card Builder: Jon Attree, Fogjaw Games.
 - Each patch: whoever made it, named on its menu and in its `.nfo`.
 - The NexClash toolkit the patches are built with: Dean Woodyatt (Bleugh.biz), with Jon Attree
   ([bleughb/nexclash](https://github.com/bleughb/nexclash), GPL-3.0-or-later).

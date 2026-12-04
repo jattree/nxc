@@ -1,0 +1,29 @@
+[package]
+name = "nxc-cardbuilder"
+version = "0.1.0"
+edition = "2024"
+description = "Copies the games each .nxc patch on a ZX Spectrum Next SD card needs from the player's own copies"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+crc32fast = "1.5.6"
+dirs = "6"
+flate2 = "1.1.11"
+md-5 = "0.10"
+rayon = "1"
+rfd = "0.18.0"
+softbuffer = "0.4"
+walkdir = "2"
+winit = "0.30"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
