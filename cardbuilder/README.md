@@ -6,8 +6,8 @@ so that NXC Games has it ready to play. It looks like NXC Games on the Next, and
 1. Set the card up with `INSTALL.NEX` on the Next, as the main README says, then put the card in your computer.
 2. Open NXC Card Builder. It finds the card by itself.
 3. Drop the folder or the zip your games are in on its window, or on Windows on the program's icon (or press F
-   for a folder, Z for a zip). A whole collection is fine, zips inside zips too, as TOSEC's packs are. On Linux under Wayland the
-   window takes no drops (winit has none there), and a Mac's app icon takes none: press F or Z.
+   for a folder, Z for a zip). A whole collection is fine, zips inside zips too, as TOSEC's packs are. On Linux
+   under Wayland the window takes no drops (winit has none there), and a Mac's app icon takes none: press F or Z.
 4. It lists every game it found that the card does not have yet. Press ENTER to copy them.
 
 It reads each patch on the card for the files that patch accepts (every `.nxc` holds their names, lengths and MD5s in
