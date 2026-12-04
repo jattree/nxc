@@ -1,0 +1,45 @@
+name: NXC Card Builder
+# The card builder (cardbuilder/), the app that copies a player's own games onto their Next's SD card beside each
+# patch. A pull request that changes it builds it and runs its tests on Windows, macOS and Linux, and keeps the three
+# unsigned builds as the run's artifacts, for trying. Release builds are made and signed locally, not here:
+# cardbuilder/README.md, "Releases".
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'cardbuilder/**'
+      - 'firmware/launcher_art.asm'
+      - '.github/workflows/cardbuilder.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            name: linux
+            file: target/release/nxc-cardbuilder
+          - os: windows-latest
+            name: windows
+            file: target/release/nxc-cardbuilder.exe
+          - os: macos-latest
+            name: macos
+            file: target/release/nxc-cardbuilder
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: cardbuilder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --release
+      - run: cargo build --release
+      # in a tar, so the Linux and Mac programs keep their execute bit (an artifact's own zip drops it)
+      - run: tar -cf ../nxc-cardbuilder-${{ matrix.name }}-unsigned.tar -C "$(dirname ${{ matrix.file }})" "$(basename ${{ matrix.file }})"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nxc-cardbuilder-${{ matrix.name }}-unsigned
+          path: nxc-cardbuilder-${{ matrix.name }}-unsigned.tar
