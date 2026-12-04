@@ -81,4 +81,7 @@ the three unsigned builds of that run for trying):
   built on Ubuntu 22.04, so it starts on any Linux with glibc 2.35 or newer (a build here on Arch needs Arch's
   glibc). It checks that, and that the app links only the C library, then puts it in a `.tar.gz`.
 
-The three go on the nxc release as downloads (`gh release upload`).
+The three, with their `SHA256SUMS`, go on a release of their own, tagged `cardbuilder-vVERSION` and never marked
+Latest: the main README's installer link is `releases/latest/download/nxc-install.zip`, and `pages.yml` publishes an
+nxc release (and the updates site) for any other tag. Then move the main README's `[cb-...]` download links to the
+new release.
