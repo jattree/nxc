@@ -1,0 +1,16 @@
+Where Time Stood Still - contributor release
+Ocean, 1988. ZX Spectrum 128K.
+
+Files
+  WTSS.nxc   Base patch. The graphics and sound start in their stock form.
+  WTSS.nxcr  NXCR 1.0 contributor recipe for 105 editable items.
+
+Supply your own original WTSS.z80 (the snapshot may also be renamed).
+  MD5     7f86f36cf14c391af18f073517723893
+  SHA256  2597ab9fc6dd463cc0560a1faa1fd2015b7ee6f3bc212cb8988d13a3aa8aba30
+
+Open the patch in the WTSS contributor editor, export an asset,
+import your edit and save a new NXC. Keep its matching NXCR beside it.
+Includes twelve verified region playfields. Regions 12 and 14 have
+partial scenery coverage. Original game rights belong to their owners.
+Base built with NexClash by Dean Woodyatt (Bleugh.biz).
