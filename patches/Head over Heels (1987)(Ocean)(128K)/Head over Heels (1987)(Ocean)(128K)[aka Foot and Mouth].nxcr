@@ -1,0 +1,170 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.head-over-heels-1987-ocean-128k-aka-foot-and-mouth",
+  "revision": 1,
+  "game": {
+    "id": "head-over-heels",
+    "title": "Head Over Heels"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Head over Heels (1987)(Ocean)(128K)[aka Foot and Mouth].z80",
+          "kind": "z80",
+          "size": 46256,
+          "sha256": "af288dfc21e9704b75bd7586c44ec4d7150a9cc4609c0a0892e5db6eeef9d142"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a814e1ccd1173ca64032ae53b05a99b80d0c2c8747c6b9e8001d97e1e4a4bf3a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1068796f98af01e8665844b93648d884a00e5fcd5046092ee1054570bb3dee5b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a5cad029e71b0add9f4b56ac623ac641bb9e7a940e5539ff4c57a0c54e103f94",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Anthony Lycett",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "e19a211fede47158d589028faef45e53b61b55ebb171ef1839c9d860aa76fc13",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Infinite ammo/specials"
+      },
+      {
+        "number": 4,
+        "name": "Springy jumps"
+      },
+      {
+        "number": 5,
+        "name": "Mega jumps"
+      },
+      {
+        "number": 6,
+        "name": "Respawn special items"
+      },
+      {
+        "number": 7,
+        "name": "Keep hush puppies"
+      },
+      {
+        "number": 8,
+        "name": "All items + 99 shots"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "34577e149dc630b723adf4d8e3addbb14c71a99ef5fd4385cd4f41297212a233"
+  }
+}

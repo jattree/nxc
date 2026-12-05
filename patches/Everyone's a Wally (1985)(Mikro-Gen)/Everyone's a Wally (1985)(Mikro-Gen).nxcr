@@ -1,0 +1,146 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.everyone-s-a-wally-1985-mikro-gen",
+  "revision": 1,
+  "game": {
+    "id": "everyone-s-a-wally",
+    "title": "Everyone's a Wally"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Everyone's a Wally (1985)(Mikro-Gen).z80",
+          "kind": "z80",
+          "size": 35152,
+          "sha256": "412966408a7235a1b0a99e42d29fc0372424324123cd56380cba897b0ef62ff7"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "841eca42b28c5bc9e0c3b4b3eaf53596442766cfe9404c550a6bbff88d95883d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0f85e723247ba72065782eb50a1855f3f5eaf65367f24229bea969b8c980b5ab",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4ac60ccbd6bd5a1bda013b2cc31fa81a2fa6f2c20eec148ae5f5aadec8cb56fd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "c53a03e7b071a642b3da8653b74b23c4cb53f53faaf602d0e727a7b59ae7522d",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Change character anywhere"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "e7bf0123e10fb172082d81ccfe1617e194f591723ae0ee03e1efab2e4896011a"
+  }
+}

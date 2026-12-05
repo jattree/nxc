@@ -1,0 +1,110 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.cauldron-ii-the-pumpkin-strikes-back-1986-palace-software",
+  "revision": 1,
+  "game": {
+    "id": "cauldron-ii-the-pumpkin-strikes-back",
+    "title": "Cauldron II: The Pumpkin Strikes Back"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Palace Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software).tap",
+          "kind": "tap",
+          "size": 49691,
+          "sha256": "e7662c7da4d6687034accef6f293b4440c6a295fa7f53e63457e6a69bf045214"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "75440f27ea3f915b0ff74ae863adf4dd5b213e95df36cb568e3e2c59c5ede81e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "af2767e59f35ed053b470f1ad62ac856bc9cfae7a4912872f4e1b0ba5fd2f29f",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Free spells"
+      },
+      {
+        "number": 4,
+        "name": "No ingredients needed"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "3639b79a0700c5b5b30e53b0c988b7a6490a1ccf51c60b4b33fd20e3c9416279"
+  }
+}

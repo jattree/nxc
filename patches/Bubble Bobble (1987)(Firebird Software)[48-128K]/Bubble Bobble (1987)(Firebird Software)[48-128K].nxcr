@@ -1,0 +1,149 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.bubble-bobble-1987-firebird-software-48-128k",
+  "revision": 1,
+  "game": {
+    "id": "bubble-bobble",
+    "title": "Bubble Bobble"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Firebird, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Bubble Bobble (1987)(Firebird Software)[48-128K].tzx",
+          "kind": "tzx",
+          "size": 55592,
+          "sha256": "bbc71c2cb7c55d7ecc2b9d4ff938d3167635e4486b9d4d840c5e0e112dd219bc"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8a56bdca50afd2a8639b2259cbe2244bed61d2ac2be1ecd0bc09716221228e84",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "One colour"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "65dd271b5a174f718b8a3b16b420692d7fedd8bf68c4e3239e112162f232a199",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "One colour",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "One colour"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select One colour in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "3383371b9dbeec5f4e4def3a500533cd044eaaa58981ba17a23f0aae907a7b2f",
+    "patch_version": "1.0",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "One colour"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Fast bubbles"
+      },
+      {
+        "number": 4,
+        "name": "Long bubbles"
+      },
+      {
+        "number": 5,
+        "name": "Immunity after death"
+      },
+      {
+        "number": 6,
+        "name": "Pause skips the round"
+      },
+      {
+        "number": 7,
+        "name": "Continue on same round"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "34d3cf8469f6b76919e9380e2b49e5969d1349f473aa05743c390b4d703234aa"
+  }
+}

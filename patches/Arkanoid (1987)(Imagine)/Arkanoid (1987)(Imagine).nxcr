@@ -1,0 +1,138 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.arkanoid-1987-imagine",
+  "revision": 1,
+  "game": {
+    "id": "arkanoid",
+    "title": "Arkanoid"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Arkanoid (1987)(Imagine).z80",
+          "kind": "z80",
+          "size": 35539,
+          "sha256": "258b36fb1de2c44110975289f60798790217d01e1f291101681971ade52d8d44"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "49e007c55820c0b2d7fa9b159046761d9385bf3b21b8ac23c7bdd9b99085fdf7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7e7b6a5daef5cb753efff3834b1e004426df36e971a2827cbbfa01387535b7a8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e291f0af497d04a94a6ee685680a83f5e638575cb19fa5df3c156bc8ac353c80",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "9a2f7bd39fa940c3f60d0fdd996c0f7a0e548e7d78010c4bea3d5867e416cf06",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "b3d09df95cf44a76e2124d60c5933e56220e82f7ffe23007df0b6b52e616cfef"
+  }
+}

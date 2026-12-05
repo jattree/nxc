@@ -1,0 +1,154 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.renegade-iii-the-final-chapter-1989-imagine-software-48-128k",
+  "revision": 1,
+  "game": {
+    "id": "renegade-iii-the-final-chapter",
+    "title": "Renegade III - The Final Chapter"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine Software, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K].tap",
+          "kind": "tap",
+          "size": 79244,
+          "sha256": "f59188fd9baf91b8e1f63ad67910761aea86cfe1b023a4911fc40722f89b5308"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e1f287dd3effbd8367a344d4cd00b43ebf286fae7aa856b3653ab456581669b5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "eb81d105ace1e18750ff5deeb84fb193211dc1bb9d252e7ac1596ce39bb955ca",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "364ac28390358fcdbefa1d0bda4c180fa214c19dca3f52fac154be1e45835cc8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "c0bd398ad7bfe5381101bb49912cd7926e9e0bebefc569997458f2341054685e",
+    "patch_version": "1.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 3,
+        "name": "Infinite time"
+      },
+      {
+        "number": 4,
+        "name": "Q+T skips a zone"
+      },
+      {
+        "number": 5,
+        "name": "Start in Egypt"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "e2d690b82d4f78ff3db37f63a243b5d5c9c41e748d9fe66095821517a4911611"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.castle-master-1990-incentive",
+  "revision": 1,
+  "game": {
+    "id": "castle-master",
+    "title": "Castle Master"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Incentive, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Castle Master (1990)(Incentive).tap",
+          "kind": "tap",
+          "size": 50442,
+          "sha256": "f2749d9da90ebde394b60bacb020361506eac9fad17492158c633da34d4cc578"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c09f2000ed6140fa34421f312ed164cccc42e936ae3fb31dcdae096c5e9e6e3a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original colours"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1ba299bc767d26f43a71f292f7e11c55900be18b1c9be310aea19b077938be47",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Original colours",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original colours"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "other",
+      "description": "Select Original colours in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "b6a01de9d11de22227b116df5a7ad40df12e9fb2534d614c24ce9124b614b489",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original colours"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite strength"
+      },
+      {
+        "number": 2,
+        "name": "Bubble does not move"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "61ec8ac22a39fc55415a54669b68e628c1641233b7931c00071354f0fa076c24"
+  }
+}

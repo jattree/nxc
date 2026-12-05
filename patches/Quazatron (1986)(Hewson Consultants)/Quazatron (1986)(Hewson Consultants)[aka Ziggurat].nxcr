@@ -1,0 +1,480 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.quazatron-1986-hewson-consultants-aka-ziggurat",
+  "revision": 1,
+  "game": {
+    "id": "quazatron",
+    "title": "Quazatron"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Hewson, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Hewson Consultants)[aka Ziggurat].z80",
+          "kind": "z80",
+          "size": 32313,
+          "sha256": "934aad01dc9eec122e6c37ab4db342348efab8700104a59226ecbeb187be95a7"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8325b3ecdb3086c2cf4a60ff8768ab39ef57c3b61e076d2899bdb766c2b70da6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e09dd755bae175923675ef53fd68c47199708fac2f2e6a7915e5407b5bfbcfe1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "066db2e49237d9591b57db83871d2068444b89d3670c8ff6922fb52c52a9f404",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3723d8e7d0b9a76a881d46bf3736f98cbc8af5c05440975e443ee74beaf40b12",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "474a1bc948e6af730ac2a9d8a11729889edc9fa57cb5f8c1c842ad475b72d416",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "21e0a482434cd9a7257bdd4975b84b4f025aeeba24d0909d2666243dd9150bb3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d6f14758d837a59133639e576d9e10eab06010d0d836055afd4397e4b84c0e8d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Centred view"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0b26ecf6967b4987f1150a716d95626e18e28be4b5aa52221a27d65086d4109f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a41913dea9ba4e715f7abece16c9a30be6839e8f4a06a2fff94a8ddd9eae2f32",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Centred view"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b50dee7be636d2257991608f1e87f8af40200473056326dba441746cee4c8195",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ddb8e5b5da1df27f038b2d9957196b55a89ce18832d9a7fed714f6f42a3d37aa",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Centred view"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7fd6febb66093c1b224d346b27d131470080c68d41ccf3b342003eb7d5e670da",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Centred view"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "677dac18d138e73d9ea85b2a43e5d2a0927c85bf94fc91ae1a3f94bee04ffe10",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Colour",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Colour"
+      },
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-3",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-2-3"
+      ],
+      "effect": "display",
+      "description": "Select Colour in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Smooth scrolling",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Smooth scrolling"
+      },
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-1-3",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-1-2-3",
+        "set-0-1-2-3"
+      ],
+      "effect": "other",
+      "description": "Select Smooth scrolling in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "Centred view",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Centred view"
+      },
+      "views": [
+        "set-1-2",
+        "set-0-1-2",
+        "set-1-2-3",
+        "set-0-1-2-3"
+      ],
+      "effect": "other",
+      "description": "Select Centred view in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-3": {
+      "label": "Space also fires",
+      "binding": {
+        "stream": 3,
+        "kind": "toggle-logic",
+        "name": "Space also fires"
+      },
+      "views": [
+        "set-3",
+        "set-0-3",
+        "set-1-3",
+        "set-0-1-3",
+        "set-1-2-3",
+        "set-0-1-2-3"
+      ],
+      "effect": "other",
+      "description": "Select Space also fires in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "a5fff284c8f785e3b5ffd2fec2d1ecfdeeb27297f5eb722d54b66f9f95706a78",
+    "patch_version": "1.5",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Colour"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Smooth scrolling"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Centred view"
+      },
+      {
+        "stream": 3,
+        "kind": "toggle-logic",
+        "name": "Space also fires"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite power"
+      }
+    ],
+    "option_rules": [
+      "Centred view implies Smooth scrolling"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "6793b2b5e7902e944aed0906acc1eab3b00b2dae7ab469ff86cef38cd46e582c"
+  }
+}

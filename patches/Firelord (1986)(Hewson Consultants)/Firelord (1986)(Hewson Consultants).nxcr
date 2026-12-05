@@ -1,0 +1,117 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.firelord-1986-hewson-consultants",
+  "revision": 1,
+  "game": {
+    "id": "firelord",
+    "title": "Firelord"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Firelord (1986)(Hewson Consultants).tap",
+          "kind": "tap",
+          "size": 48559,
+          "sha256": "d163e10a95d785cbdba719e5572b3505dd1c01ab913864b01fa0c12eb1b670ff"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fae8d2bd428df4473747fcbe075eca44a8ed4a36b973707562965f537483d3d9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2024b1478f8cee6760b8d590cb32fe323c23f945769bc1225fbe964c16e87f9c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "28ca6f151c14dfa7f994f5ca2408723a608b384f8fa8b599cb4a1f035fdb9a3d",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Unlimited lives"
+      },
+      {
+        "number": 2,
+        "name": "Survive empty energy"
+      },
+      {
+        "number": 3,
+        "name": "Immune to fire"
+      },
+      {
+        "number": 4,
+        "name": "Keep weapon shots"
+      },
+      {
+        "number": 5,
+        "name": "Keep barter power"
+      },
+      {
+        "number": 6,
+        "name": "Skip enemy updates"
+      },
+      {
+        "number": 7,
+        "name": "Trade at empty power"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "d600fcf590db2f02f17573802da40a3bc448a5b6b93155d4ea3a79fc9f8fcb92"
+  }
+}

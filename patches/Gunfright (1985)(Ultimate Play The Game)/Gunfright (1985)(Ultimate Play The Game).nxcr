@@ -1,0 +1,170 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.gunfright-1985-ultimate-play-the-game",
+  "revision": 1,
+  "game": {
+    "id": "gunfright",
+    "title": "Gunfright"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gunfright (1985)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 35141,
+          "sha256": "4867cf53acd91c2054b3cd38473cdc75e5779f3fdc4827640751d4d8c4d66230"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3dd156798bf341aa8035c7674e560b8a1d3ae49a16dc24c63e099d96b44ceac2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c630d714e120618a1ec6b895da5a1044beee34282cbfd482b9985e7016848821",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d95f0726cac4ba3d8bc22a70035160be1c1ca0bc70b3e5e56be408d77ee56bd4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "760e21bea9d8b1d75896fc2433f2a98cb1214fe8abfb8e1b038b7e71c7318c87",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 3,
+        "name": "Infinite money"
+      },
+      {
+        "number": 4,
+        "name": "Bandit cannot move"
+      },
+      {
+        "number": 5,
+        "name": "Bandit cannot shoot"
+      },
+      {
+        "number": 6,
+        "name": "No horses"
+      },
+      {
+        "number": 7,
+        "name": "No jumping boys"
+      },
+      {
+        "number": 8,
+        "name": "No townsfolk"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "7983d00bb18d9f872197a1e4ec741135450b5db48e9020f396750ec5f7a502c9"
+  }
+}

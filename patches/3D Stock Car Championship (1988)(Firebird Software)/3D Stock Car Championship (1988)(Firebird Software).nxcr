@@ -1,0 +1,336 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.3d-stock-car-championship-1988-firebird-software",
+  "revision": 1,
+  "game": {
+    "id": "game-3d-stock-car-championship",
+    "title": "3D Stock Car Championship"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ace Software, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "3D Stock Car Championship (1988)(Firebird Software).z80",
+          "kind": "z80",
+          "size": 41412,
+          "sha256": "d9643c1a011e2939e6dde987a9c57515da7cc8f90d11b65fef98cf7565f46405"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d4922998314e3c42f6cb709127e016f2f9b3875fff361759964edbcb2c62f7f0",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "60976ed10f25a7d9fd7122095910cf5400006f0ffdc14cde96b30f5001f17eb1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "65f1da9bc239d0843bf4c57c008168d637d41cb6428a27d8ec9590c03a759daf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Engines"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "29d770ce29c91b62495145cdad02ccf17337fe512e35c9ca80008095fa6a60f7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Backgrounds"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e81c5de5a728289ebc37ac8a30c419cdfa7c8dd850bfef413d882d2e577f02d8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Engines"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "683b57337125915293580cdf3824cd8ef67c64e0bca0855da35025a8894ce51e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Backgrounds"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a35af83ec0abecdb65d9771f87d28d621b392051b8b1b5ce331c18bf37c1dfdb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-2-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Engines"
+        },
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Backgrounds"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "85008965a2d4d00df15eb47066359ab4e29a457ce61889563e5240989bdccf95",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-2-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Engines"
+        },
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Backgrounds"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e53d7b6f7e96931369d76c3a0d187b92ef8ae8aa129a6a3fd4e832e8baa1611d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-1": {
+      "label": "Enhanced colours",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Enhanced colours"
+      },
+      "views": [
+        "set-1",
+        "set-1-2",
+        "set-1-0",
+        "set-1-2-0"
+      ],
+      "effect": "other",
+      "description": "Select Enhanced colours in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "Engines",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Engines"
+      },
+      "views": [
+        "set-2",
+        "set-1-2",
+        "set-2-0",
+        "set-1-2-0"
+      ],
+      "effect": "other",
+      "description": "Select Engines in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-0": {
+      "label": "Backgrounds",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Backgrounds"
+      },
+      "views": [
+        "set-0",
+        "set-1-0",
+        "set-2-0",
+        "set-1-2-0"
+      ],
+      "effect": "display",
+      "description": "Select Backgrounds in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "68f2bd0ec56f21379d4683dffc1bccb63e833a2696c619c7446cbff8aa5ba631",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Enhanced colours"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Engines"
+      },
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Backgrounds"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "One minute qualifying"
+      },
+      {
+        "number": 2,
+        "name": "Easy computer cars"
+      },
+      {
+        "number": 3,
+        "name": "Hard computer cars"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "a4adb51ffa4139a0bdfc66f394b4382753f06880621fdc81326892821ddea7f2"
+  }
+}

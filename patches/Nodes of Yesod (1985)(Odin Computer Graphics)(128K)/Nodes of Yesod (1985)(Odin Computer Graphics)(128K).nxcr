@@ -1,0 +1,230 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.nodes-of-yesod-1985-odin-computer-graphics-128k",
+  "revision": 1,
+  "game": {
+    "id": "nodes-of-yesod",
+    "title": "Nodes of Yesod"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Odin Computer Graphics, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nodes of Yesod (1985)(Odin Computer Graphics)(128K).z80",
+          "kind": "z80",
+          "size": 63206,
+          "sha256": "8a2b86c9208bd862324d1e094be66a5a2ba0057c6a2213178ba9136f62153813"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "aea800cdebc0ea71cc6aabede142c86562573aacfa6513d3d0b408185f7f1ac5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8ef8b5b7fcd223426f14be38bd46b7c675c15ed430cfb1b6e83e058d36e4bdaa",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5f0ef8a72b45f4e121eb1a6999ea719136bddd2ba6ac6ed37b1d2bfa1b3e17f8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Backdrops"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "dd00f1d6540a66c8e71058172655d5410f54c5c35c6e2e46c320183ce9075b69",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Backdrops"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ca9467a2680a65760dd05c45e18c14339a7d91b37d69790eb60f017f797c7f62",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Backdrops",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Backdrops"
+      },
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "effect": "other",
+      "description": "Select Backdrops in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "0a4936d7a7b8d6294c1629b370156736624a573586056f6e580de8aa6700cc2d",
+    "patch_version": "1.7",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Backdrops"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 4,
+        "name": "Drop from any height"
+      },
+      {
+        "number": 5,
+        "name": "Don't get stunned"
+      },
+      {
+        "number": 6,
+        "name": "Don't get bounced"
+      },
+      {
+        "number": 7,
+        "name": "No alchiem stealing"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "94d9b8d5e9801cc7354f83302f11e9d75e8440ce14324772e047666345c18f02"
+  }
+}

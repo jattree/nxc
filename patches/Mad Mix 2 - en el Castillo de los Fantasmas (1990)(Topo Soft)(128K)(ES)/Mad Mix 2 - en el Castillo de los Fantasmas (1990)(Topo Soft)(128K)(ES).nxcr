@@ -1,0 +1,150 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.mad-mix-2-en-el-castillo-de-los-fantasmas-1990-topo-soft-128k-es",
+  "revision": 1,
+  "game": {
+    "id": "mad-mix-2-en-el-castillo-de-los-fantasmas",
+    "title": "Mad Mix 2 - en el Castillo de los Fantasmas"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Topo Soft, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(128K)(ES).z80",
+          "kind": "z80",
+          "size": 56879,
+          "sha256": "9d0b409672ac5a43b20725ca66087a35ac8fd92e027ff88468dc24028c6a7daf"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b5947090c9395d57c1ab6c6c54ec364c2beb24ff669506776fcd3780336c0fb2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "704903379390af4519a91e9fb58bcb6de751f3492953de7854a8d8f3e74aa5e1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d0378ec6822899ac5e1ac4288d50f15ed022df8dc9f30c8dd9ffb84c3e5d9493",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jao Paulo",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "8125129d693cf9546a81454c31dc02d663c3bd674d79825e5b32c7c9c67577f9",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Kempston joystick"
+      },
+      {
+        "number": 3,
+        "name": "Keys Q A O P space"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "560843630b4beeba204eb662ee55a0e560421d858efe8cf6db0188b9c14e2436"
+  }
+}

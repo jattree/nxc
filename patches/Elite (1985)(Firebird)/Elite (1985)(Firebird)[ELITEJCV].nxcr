@@ -1,0 +1,173 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.elite-1985-firebird-elitejcv",
+  "revision": 1,
+  "game": {
+    "id": "elite",
+    "title": "Elite"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Firebird, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "ELITEJCV.TAP",
+          "kind": "tap",
+          "size": 46476,
+          "sha256": "d9cc556d1b007ead0225194a667e56c0f1cff43189e1377b4f01cfb41f23e06d"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e8eb862aece3bb2d5c666dc0945a46a0bea4087985f5e2575f3c02bd01c3d88e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0d93dcd7cebedf4bf214378d4a551df91956ddf5d1189b098e5e8ce0d7b8a585",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle-logic",
+          "name": "Bigger pirate packs"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8b385ba302f712559d6bef556b4fb0ec8d8316d111044e14cde651907fb7688f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Russian hack gameplay"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4606679537f6e49450e8972c31d8acec7e3127d22fc2fd28cfc36b5e2e92f384",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Bigger pirate packs",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle-logic",
+        "name": "Bigger pirate packs"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "other",
+      "description": "Select Bigger pirate packs in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Russian hack gameplay",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Russian hack gameplay"
+      },
+      "views": [
+        "set-1"
+      ],
+      "effect": "other",
+      "description": "Select Russian hack gameplay in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "6b9351d78b44be40c3a3d1950c8ba9f59d6332f4285a04b2352207bf6d0c3102",
+    "patch_version": "1.0",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle-logic",
+        "name": "Bigger pirate packs"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Russian hack gameplay"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [
+      "Russian hack gameplay excludes Bigger pirate packs"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "b88799aee331642288283d3c85cd429e2cff24cd66c122c6962ecdd2ec483cd7"
+  }
+}

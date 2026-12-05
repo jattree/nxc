@@ -1,0 +1,166 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.robocop-1988-ocean-128k",
+  "revision": 1,
+  "game": {
+    "id": "robocop",
+    "title": "RoboCop"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Robocop (1988)(Ocean)[128K].z80",
+          "kind": "z80",
+          "size": 117752,
+          "sha256": "a2771bb47fe6dc0fe470797023a5476ea8f919a4caa5da62b7ceb6e5d8897214"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1472e87f68927a0ba9dd50421a8560f510a6bb9f3ab60b3bbf7d67a82c1a8a40",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f687e0913c3e43969a04927d1288a4caf8780e08cccf341d3b892ce65fadb68e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Painted"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "40d3baa67efb75fcecb32c9c5afa32ccdee65b8a18be5f6dfcebe930ec99cbb6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Painted",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Painted"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Painted in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "282bec181cceff17a690f27892b5abd1ca19f9135d8818850dc78d5282d2b7cd",
+    "patch_version": "1.0",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Painted"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "No pause when shot"
+      },
+      {
+        "number": 4,
+        "name": "Infinite time"
+      },
+      {
+        "number": 5,
+        "name": "Unlimited bullets"
+      },
+      {
+        "number": 6,
+        "name": "Turbo speed"
+      },
+      {
+        "number": 7,
+        "name": "No damage from shots"
+      },
+      {
+        "number": 8,
+        "name": "Start at level 3"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "c008002f0a7658b2211d062939491f6176bad9d85b19ed2efaa7b26d020d83c5"
+  }
+}

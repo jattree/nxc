@@ -1,0 +1,98 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.finders-keepers-1985-mastertronic-magic-knight-1",
+  "revision": 1,
+  "game": {
+    "id": "finders-keepers",
+    "title": "Finders Keepers"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mastertronic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Finders Keepers (1985)(Mastertronic)[Magic Knight 1].z80",
+          "kind": "z80",
+          "size": 36942,
+          "sha256": "2350dc387c593bee3e8543b5f9c482aff40ed66e5c449c9a05caeeadb09e5c1e"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0204cbfec0338623053c4798186aaddf12fa59d5720f917497fc292f181fd8f9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ee9dd67ce87213fd36e465e3108f7768a408e05a5081c90c2ff979251fc74cdb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "76dcefef11e552d693e20e171a0a9dde14c6d4d75067ee4e8431658b558c3004",
+    "patch_version": "1.2",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite strength"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "a1e047471177c31ae5d5632575c62b9d1b4453775b45493d0c8b479f8f800352"
+  }
+}

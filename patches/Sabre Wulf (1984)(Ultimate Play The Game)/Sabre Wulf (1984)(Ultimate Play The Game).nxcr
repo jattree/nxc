@@ -1,0 +1,296 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.sabre-wulf-1984-ultimate-play-the-game",
+  "revision": 1,
+  "game": {
+    "id": "sabre-wulf",
+    "title": "Sabre Wulf"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sabre Wulf (1984)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 39457,
+          "sha256": "623148e6d60145e5ca0e82a7b317923cf98335b7dea9733278998694bed65222"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "06de7bc7102dd6b0b6056fb8c86261c5397371e1d9f6cbb0c6854cbc7791395c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bca5f6d3c8c3d9d4e1c8b7a5e4fea0b4c43985a2cedbd993c1fd0b837fcc1075",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "205563312da1bd326df5b79236761d808dbbe70dbdc956125ea71c16bd7d88e6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "QAOP + Space"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "46d1a9f17f40ab0e807a37cf1ac9633d573c0f458d5e4f90816bb00ff9ae3232",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "QAOP + Space"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8bb03635be15194bf41aa8c4e0d4e3cbd71366c8f448cd838b2d0cadd21f73a3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Jungle floor"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "52a5d3de3c9bf256fcd3483a54c12ab01a09f28b7a4c2d4087e0e6c99d7bf903",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "QAOP + Space"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Jungle floor"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ce9b0509b260ef4bb22c62fb8922281b8cdc11caa11a7c3e7c8c59bce7f8eb35",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "QAOP + Space",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "QAOP + Space"
+      },
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "Select QAOP + Space in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "Jungle floor",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Jungle floor"
+      },
+      "views": [
+        "set-0-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "Select Jungle floor in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "2d7fb860881f1ef1c75403ec57fa4d1b374936b0e32af2b525846439d2c51520",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "QAOP + Space"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Jungle floor"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "[P1]Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "[P2]Infinite lives"
+      },
+      {
+        "number": 3,
+        "name": "Less enemies"
+      },
+      {
+        "number": 4,
+        "name": "Always walk fast"
+      },
+      {
+        "number": 5,
+        "name": "\"Ghost\" jungle"
+      }
+    ],
+    "option_rules": [
+      "Jungle floor needs Enhanced"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "f181d95f088c03f50e5037594badad6f594850584cbdc170cd4956885652d9f3"
+  }
+}

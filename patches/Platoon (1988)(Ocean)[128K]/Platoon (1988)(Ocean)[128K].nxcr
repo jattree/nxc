@@ -1,0 +1,162 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.platoon-1988-ocean-128k",
+  "revision": 1,
+  "game": {
+    "id": "platoon",
+    "title": "Platoon"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean Software, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Platoon (1988)(Ocean)[128K].z80",
+          "kind": "z80",
+          "size": 106785,
+          "sha256": "6d28682d707149e4a9840e7a6729717d02ba06dfca03661d5ef381cb3ebb7152"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f32254aa8321e9cdfade009c4d2c92f0aa0494fca7f8c8aa1ef727c5f107982b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6b2dc2ed54315838c95f4a551ebcccd7c858cbaeb451740d714053cf3bc4a4c0",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "52d88734d22ef4138cfd77db6c4ff03cd2c1ced411fa6e12d4566da595ba70c1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "ff1ecc8668ebac1e871d1a1e410638e3f5f1bb0091342faf26081ea744b8ff78",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 2,
+        "name": "Infinite grenades"
+      },
+      {
+        "number": 3,
+        "name": "Infinite hits"
+      },
+      {
+        "number": 4,
+        "name": "Infinite morale"
+      },
+      {
+        "number": 5,
+        "name": "Infinite time"
+      },
+      {
+        "number": 6,
+        "name": "Barnes falls in one hit"
+      },
+      {
+        "number": 7,
+        "name": "Five-minute airstrike"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "cc5e0de6cc277ae83e9ac41178200389862f8c03ba6451f1cd97de98ad34dee1"
+  }
+}

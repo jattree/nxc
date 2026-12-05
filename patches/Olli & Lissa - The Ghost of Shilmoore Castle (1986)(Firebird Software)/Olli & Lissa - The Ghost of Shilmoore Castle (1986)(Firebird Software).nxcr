@@ -1,0 +1,157 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.olli-lissa-the-ghost-of-shilmoore-castle-1986-firebird-software",
+  "revision": 1,
+  "game": {
+    "id": "olli-lissa-the-ghost-of-shilmoore-castle",
+    "title": "Olli & Lissa: The Ghost of Shilmoore Castle"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Firebird, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Olli & Lissa - The Ghost of Shilmoore Castle (1986)(Firebird Software).tzx",
+          "kind": "tzx",
+          "size": 44030,
+          "sha256": "7d00dea82182cd348ad2ad3dd38041437fd139aa0b2512ff6203a4373be6067f"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Firebird, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Olli & Lissa - The Ghost of Shilmoore Castle (1986)(Firebird Software)[a].tzx",
+          "kind": "tzx",
+          "size": 44060,
+          "sha256": "51513935d64721388338d0526c31f483d788e9b7daefed3554891847ce40bf81"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "811f479cd76429d884813417a286f17e12d4b4700b885e65d2287d6e3ce4fed6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "ce8cc86f361dcc532b8cc2cbb0534e9e10e74730e96821037d9ccbaf3e2327d1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "b1d1c4281ffd4f485035ecc09cad2ad6d12a4a3c8e23fbdca7b07a8fbeec0072",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "d4ed08efe890f0e304abbe919b4c685a101026c5ddba69c2018bca3561325bf1",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "2cc1ce7ebc72377e57d35413a0e671b4177632fcb83e8629f1194e9fd39759fe"
+  }
+}

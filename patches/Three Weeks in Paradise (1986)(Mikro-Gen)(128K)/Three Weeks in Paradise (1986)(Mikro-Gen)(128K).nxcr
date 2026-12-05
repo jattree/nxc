@@ -1,0 +1,182 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.three-weeks-in-paradise-1986-mikro-gen-128k",
+  "revision": 1,
+  "game": {
+    "id": "three-weeks-in-paradise",
+    "title": "Three Weeks in Paradise"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(128K).z80",
+          "kind": "z80",
+          "size": 57452,
+          "sha256": "bd6ecb47a8327d93449c462e6f8e309780fd11e8528bd9d3c767db5d0ffee772"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "36dfc7343d6adb6daf4b6f2dd9bbe5561aff01901fdad12112dc7a886c58aa3f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3f8c11024c3e317c240fbe7a2d3d745513ffce6082096a746475202ba5ff61f0",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "27d9d642456e3f88d1800b241e720a9664d6cde2566c2493029bc2185567107a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Black outline"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5e57a88d773f53f79fdab7b775305fda95001b58e5b83d87a5e46e36e8f89f2b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Black outline",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Black outline"
+      },
+      "views": [
+        "set-1"
+      ],
+      "effect": "other",
+      "description": "Select Black outline in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "062f4904e9ee12c5e5f53837642d5546906a4eb4f48ee323bbe3de5320592f01",
+    "patch_version": "1.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Black outline"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immune to enemies"
+      }
+    ],
+    "option_rules": [
+      "Enhanced excludes Black outline"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "2ed77d74ab82bdb073de7d0298d9259b7e09b2fe1320765876a46fea7a97a195"
+  }
+}

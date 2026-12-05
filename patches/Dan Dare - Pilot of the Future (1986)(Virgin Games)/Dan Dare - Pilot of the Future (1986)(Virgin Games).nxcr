@@ -1,0 +1,124 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dan-dare-pilot-of-the-future-1986-virgin-games",
+  "revision": 1,
+  "game": {
+    "id": "dan-dare-pilot-of-the-future",
+    "title": "Dan Dare: Pilot of the Future"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Virgin Games, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dan Dare - Pilot of the Future (1986)(Virgin Games).z80",
+          "kind": "z80",
+          "size": 42412,
+          "sha256": "a1d9b302f9a69c0dea7668c6e042f5527a04e8d395939ab589f637b8c645b6bb"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Virgin Games, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dan Dare - Pilot of the Future (1986)(Virgin Games).tzx",
+          "kind": "tzx",
+          "size": 47843,
+          "sha256": "60bf0de2f517363d609a65acf37073536155e8793f819dd81f6acc9a6a18649a"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "b2d2f4cf111013eb98a168dd0caa2eadb02c53ca5b9406008e67aae8b74cdd25",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "f6bf37bf1d5361db6d6a324e55a727c30c1e8d96d52301f84c2d97769c3e51fb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "66c93d5595bee2178941365073211ce7314af7dee2be8f499d912e3be743b49a",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 3,
+        "name": "Infinite time"
+      },
+      {
+        "number": 4,
+        "name": "No roof/wall/floor guns"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "a8b59f9d915eefc86afc615dd75414c7a2445c6d520f60d6952a9597e46ac132"
+  }
+}

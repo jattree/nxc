@@ -1,0 +1,222 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.m-o-v-i-e-1986-imagine-a-a",
+  "revision": 1,
+  "game": {
+    "id": "movie",
+    "title": "Movie"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "M.O.V.I.E. (1986)(Imagine)[a][a].z80",
+          "kind": "z80",
+          "size": 41728,
+          "sha256": "c2a79b8575581c4cf8cd88c09bd52c6f89a289b17d41dccd209385af48a25e6d"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f245541b303990e4396ad73a1562689e9168c439d55f91ef49fd74f284c047f6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4ef4b1dd558a6d4d88985d7c623b83d497eba120cb6dba502ebb9ed2ef1703f0",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "05a4f3aaf6c59659413fc8fc530998e5a7174f8267d30d4f29917565d48e721a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Disable DMA"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a5fad50d4b1a23d78231d222414800d7fe53600b218f6cd7055c3ff527f4eed0",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Disable DMA"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "050877e736606dc03b1662a76df418ad25fcf09fbb632e757fc545c76b53cba3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Disable DMA",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Disable DMA"
+      },
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "effect": "other",
+      "description": "Select Disable DMA in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "95ca024e918e1e22c4622f22c26548f8855ca79d70f1be30cc3cf5124fdd3273",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Disable DMA"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Enemies don't move"
+      },
+      {
+        "number": 3,
+        "name": "Enemies don't shoot"
+      },
+      {
+        "number": 4,
+        "name": "Skip final film check"
+      },
+      {
+        "number": 5,
+        "name": "Start with film reel"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "3f4b972cac1cd21284d8beaa6b31609bf43c33b5ea0c24c85c06bf6034360795"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.exolon-1987-hewson-consultants-128k",
+  "revision": 1,
+  "game": {
+    "id": "exolon",
+    "title": "Exolon"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Hewson Consultants, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Exolon (1987)(Hewson Consultants)(128K).z80",
+          "kind": "z80",
+          "size": 52628,
+          "sha256": "3542840cf9b477459fb03d7fd75df19856d95bbd4ecd23f01bef40f83ce43534"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "50c9019e0469b05f980f7620ff6256edaf6f99b5bdcde0ca022e0f0709c34bdc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "478c6297c22153f4741826900ceab7252316b5e86099c248b5aefcd4825eedf4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bec956f60df0682de0a3e07d13cd75946817db096665a135a661ce2627ebaae1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jao Paulo",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "26b0292458eaa39e815d7857a45f4795f598a08a8962423da2ad2574206a5a7b",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 3,
+        "name": "Infinite grenades"
+      },
+      {
+        "number": 4,
+        "name": "Mines harmless"
+      },
+      {
+        "number": 5,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "fe195c5dfd56a592ed17704cfa46f9779f1d5de07624cfe2098bf1c28b7aa03b"
+  }
+}

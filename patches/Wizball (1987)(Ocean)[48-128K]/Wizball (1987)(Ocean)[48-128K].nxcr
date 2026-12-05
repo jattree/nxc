@@ -1,0 +1,218 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.wizball-1987-ocean-48-128k",
+  "revision": 1,
+  "game": {
+    "id": "wizball",
+    "title": "Wizball"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Wizball (1987)(Ocean)[48-128K].tzx",
+          "kind": "tzx",
+          "size": 53707,
+          "sha256": "477dc2bcc863ce32c3aef9f3d5bd82e18a383a0aa6582d33533f14849c15eaac"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9084a4bb9c6c0037ca7ed2962c03b3b12c43b11b686d6f4aa935556b67f25241",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "12d04d486308f4f56ac029fb1b6be9c59282799387ff096bfd48798f214b1aef",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8fe5a9a77541944a3aebaa24b920d7341129ce443aa8e5d4f7af30671ea44430",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "85b6d87f5897408b586ecc873264a64dd315884ef57f11c91d6987ef4ae92a39",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1f7f27069c797e3c186394131154c377abe97d84750ff5fc981287d0b47841bc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Atari ST music",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "effect": "other",
+      "description": "Select Atari ST music in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "c0e9dcf035d1f26220ced02d59e1c656875ce141bb522df76e45df8d4b7567df",
+    "patch_version": "1.4.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Pass through scenery"
+      },
+      {
+        "number": 4,
+        "name": "Hide enemies (mapping)"
+      },
+      {
+        "number": 5,
+        "name": "Hide Wizball (mapping)"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "e572858f0d0b5ff086bb551647fc73b0405357d9194b7ba171c9ff81d48210eb"
+  }
+}

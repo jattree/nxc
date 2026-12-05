@@ -1,0 +1,150 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.target-renegade-1988-imagine-128k",
+  "revision": 1,
+  "game": {
+    "id": "target-renegade",
+    "title": "Target: Renegade"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Target - Renegade (1988)(Imagine)(128K).z80",
+          "kind": "z80",
+          "size": 108880,
+          "sha256": "c2d62f2fa6c034cb0c41193ffee1b98a9806504f0d6ded8e29043e04973b5417"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7d3140b6dd44dd46eb057f6bc80de252d24cd1cf20559679dafd66e93ba34deb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "10179c1b8bbf5b7b1169e086e417a6c9cb0cfc34c30604bed1324006f917125e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a8ed1379bdb4ce0c464e0ba93ae37c8f8b6d4cca03d3496cd375851c92a4ee75",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "405d80a640a04af7ceb0d0754944a43a90f04f98a4af519abd0a61e0f2fbfbb2",
+    "patch_version": "1.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 3,
+        "name": "Advance level on pause"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "184914f67b9d08e53c404e5170cf4a5576585dc0e3f7994d47c6078050ae4370"
+  }
+}

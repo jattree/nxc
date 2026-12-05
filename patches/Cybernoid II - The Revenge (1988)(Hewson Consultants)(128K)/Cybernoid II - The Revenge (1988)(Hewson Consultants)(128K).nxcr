@@ -1,0 +1,178 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.cybernoid-ii-the-revenge-1988-hewson-consultants-128k",
+  "revision": 1,
+  "game": {
+    "id": "cybernoid-ii-the-revenge",
+    "title": "Cybernoid II - The Revenge"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Hewson Consultants, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K).z80",
+          "kind": "z80",
+          "size": 47925,
+          "sha256": "8b038a319532ef010e4946f6bf1c64b7078a3c010d2764c85c0ad3942cdf56ee"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5c4d00882c3c28aa9aff26169b464a309c55915b4d2fb6aefc3504c3c7ae9694",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8956bd91a6f3b141d95ceb47f72970d0ec3359160692b26751fc6a95026257c1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4e661bba320387402731a2edbdf1ac487bbf97b875eb43e1374dcdc4a5ef3f8d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Armando Quaranta",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "b390c353ed38737956598ff6e2d3242edf86d153fa8cd19977b5d84f5e2b99ef",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "Infinite weapons"
+      },
+      {
+        "number": 4,
+        "name": "Immunity"
+      },
+      {
+        "number": 5,
+        "name": "No guns"
+      },
+      {
+        "number": 6,
+        "name": "No lifts"
+      },
+      {
+        "number": 7,
+        "name": "No snakes"
+      },
+      {
+        "number": 8,
+        "name": "No rockets"
+      },
+      {
+        "number": 9,
+        "name": "No flying aliens"
+      },
+      {
+        "number": 10,
+        "name": "No passage aliens"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "d7c43d8383a920d2727c5915e4b8157618f96944e81ec59b8cd7fd10f5ed6f98"
+  }
+}

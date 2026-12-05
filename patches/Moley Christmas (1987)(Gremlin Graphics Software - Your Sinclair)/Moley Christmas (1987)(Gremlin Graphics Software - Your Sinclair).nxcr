@@ -1,0 +1,98 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.moley-christmas-1987-gremlin-graphics-software-your-sinclair",
+  "revision": 1,
+  "game": {
+    "id": "moley-christmas",
+    "title": "Moley Christmas"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Gremlin / Your Sinclair, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Moley Christmas (1987)(Gremlin Graphics Software - Your Sinclair).z80",
+          "kind": "z80",
+          "size": 32333,
+          "sha256": "501a1edbd88166414f9c2e78ad59843992deec6c4d8e5848117a51988592c563"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cb81bb1828ed045e0bdda2e4648aa496dad30e31249c961eb5bc2352fa9ce3bc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d85c713d378afe4c04bba4d4b10b5b95c7979d072a8592cdab61ac39fe712e4e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "1815cd444e044ff9b0a628972ba77d4628bf957eca0e1ebe37972355546f6c31",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "472c0025b13f71f23f268dc65b0da2df9d2ef164fd6d3b637867ece3a4acbbc9"
+  }
+}

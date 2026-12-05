@@ -1,0 +1,166 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.arc-of-yesod-the-1985-thor-computer-software-128k",
+  "revision": 1,
+  "game": {
+    "id": "the-arc-of-yesod",
+    "title": "The Arc of Yesod"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Thor Computer Software, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Arc of Yesod, The (1985)(Thor Computer Software)[128K].z80",
+          "kind": "z80",
+          "size": 66104,
+          "sha256": "99e744717d38dd3709dc082ae20821550adf33b0ce8fe6d3b6387c408e88c647"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "03f6b5ca73d682c13ef9c1d8bcf9dda5e507ee3bab42d7065f46adc3ce14bac7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1fa2673416513b2c4525cb417b73312da17a2aa3a5774ae694ca7d25e1764a92",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cffb1f62aa32777f4645bec0d8eaf87f2a9ef866331d7175cce018412cf95133",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "a3cbda2691062b116802cd221befa464d4d1329610feb87b5304ab2688de334f",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 4,
+        "name": "Drop from any height"
+      },
+      {
+        "number": 5,
+        "name": "No reversed controls"
+      },
+      {
+        "number": 6,
+        "name": "No bouncing"
+      },
+      {
+        "number": 7,
+        "name": "No crystal stealing"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "8ad84d9840622c3cf14382ab9f2f0e4c7f68c0d70dd35af04a08dcad21d2f3a9"
+  }
+}

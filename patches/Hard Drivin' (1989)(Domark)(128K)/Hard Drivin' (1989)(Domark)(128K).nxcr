@@ -1,0 +1,210 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.hard-drivin-1989-domark-128k",
+  "revision": 1,
+  "game": {
+    "id": "hard-drivin",
+    "title": "Hard Drivin'"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Domark, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "hd.tap",
+          "kind": "tap",
+          "size": 47211,
+          "sha256": "53ee0d3b4316f177e9db394b8d9a267da45a6e3e585e5eb09a858056c09caf67"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Domark, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "hd.tzx",
+          "kind": "tzx",
+          "size": 47435,
+          "sha256": "7c6e5f3c0a8651efc38a64d4c091d9fb989a83c17ea1bd37b579b7b098dc7b2f"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "f0eae720b3f721c96b583a816fcb910f584316f209a8997d9eed7889b76e354d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "5ce3a03743f7c19d2dd0f89fac24d92c2dcde1920508ff19b6c79bcccb82791c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No heading smoothing"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "da13590b93b2e873be8272f47dbe307669ed5297fc306431f4ff3fa1604cb5f1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Original time steps"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "0b770cee57291a427752885929fd365212cdd7e23ad6edede72ffab4a2b3c885",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "No heading smoothing",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No heading smoothing"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "other",
+      "description": "Select No heading smoothing in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Original time steps",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Original time steps"
+      },
+      "views": [
+        "set-1"
+      ],
+      "effect": "other",
+      "description": "Select Original time steps in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "c2d4790b7dcbba6256091db5e4744e160ef7d2e24a5d94d79b82fc2902870ea6",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No heading smoothing"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Original time steps"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      },
+      {
+        "number": 2,
+        "name": "Hard pilot"
+      },
+      {
+        "number": 3,
+        "name": "9 replays"
+      },
+      {
+        "number": 4,
+        "name": "Infinite off-road"
+      },
+      {
+        "number": 5,
+        "name": "No crashes"
+      }
+    ],
+    "option_rules": [
+      "Original time steps excludes No heading smoothing"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "ec9fbfa753008db85601960f739accae877262b57fe31d0c9926f20ca52d32eb"
+  }
+}

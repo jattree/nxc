@@ -1,0 +1,110 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.monty-on-the-run-1985-gremlin-graphics-software",
+  "revision": 1,
+  "game": {
+    "id": "monty-on-the-run",
+    "title": "Monty on the Run"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Monty on the Run (1985)(Gremlin Graphics Software)",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Monty on the Run (1985)(Gremlin Graphics Software).z80",
+          "kind": "z80",
+          "size": 39369,
+          "sha256": "fc32dc4a84e6ef8b664da65b02a80ae8f08d8ea9a9e88b97d7903b0d508266cb"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e3e390e428e6c165684c13b016663cb23cc163b2ca21f889b4cfadb06b04e085",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "682ea7480fa88d163d04f9130e57a6b17309290773975fe93e642d8ac29c6bb8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "ee43a8b1ab5ee3fe596b65b3e36ff0b95e7d55f2c5c5f195db60d8f747f1f57b",
+    "patch_version": "1.2",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Monsters do not kill"
+      },
+      {
+        "number": 3,
+        "name": "Water does not kill"
+      },
+      {
+        "number": 4,
+        "name": "No crushers"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "203f12a8e3251ccf35ea0111f0f062ffc865cb98baa4f05f9157796f10a1a9ba"
+  }
+}

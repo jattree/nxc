@@ -1,0 +1,162 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.gunrunner-1987-hewson-consultants",
+  "revision": 1,
+  "game": {
+    "id": "gunrunner",
+    "title": "Gunrunner"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Hewson, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gunrunner (1987)(Hewson Consultants).z80",
+          "kind": "z80",
+          "size": 41284,
+          "sha256": "adca8f0f154cfaf4699c52d927ad5f07839c8bdfb4fdb1cd4dc5ea87ecf9fe75"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ccb972a127e1d04bd2981e9b3ed44df423e8fc3ad2c2e2e37fdf04d54d23977e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "43d4e7a0eaabb8a75e8e81e0c0d4f208492ab53e5971f72e180e96b306329b7a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d191af96d1f577929666bdef06ff485511e808fb3cd7cc17074226c2ebc196fd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jao Paulo",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "42bfaa96e2a5e11f244f770d978774a12a59d8a6079d53b15e9c773d0e923da9",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "No enemies"
+      },
+      {
+        "number": 3,
+        "name": "Immunity"
+      },
+      {
+        "number": 4,
+        "name": "Infinite poison"
+      },
+      {
+        "number": 5,
+        "name": "Infinite jet pac"
+      },
+      {
+        "number": 6,
+        "name": "Infinite shield"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "8f894a9480d095b18ddfb528a22574778502a44b95e046c9cd3fa94dab8c7beb"
+  }
+}

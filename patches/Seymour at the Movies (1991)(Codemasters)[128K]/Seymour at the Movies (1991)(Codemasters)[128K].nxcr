@@ -1,0 +1,306 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.seymour-at-the-movies-1991-codemasters-128k",
+  "revision": 1,
+  "game": {
+    "id": "seymour-goes-to-hollywood",
+    "title": "Seymour Goes to Hollywood"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Code Masters, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Seymour at the Movies (1991)(Codemasters)[128K].tzx",
+          "kind": "tzx",
+          "size": 55982,
+          "sha256": "3599330efb43d1685d77609ea0d5ed3ca7d86ce9ff6ee026a4ae78cfb84d4909"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "30840f0b41f4009edad6c4b79902d76f803b22675dcf8fb1f57db2dba115c9ef",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original graphics"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7da9a171cd47c3a6cdccca0ddde5b2384b8d42f03928090019634f7c757300c4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "834f981a0218ddb103d735a81328a0e2d30f8242e557573afd0e6f13e4b380d1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite energy"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9a21f77369d92846f410e8b04b88851dc39e778b13751878e57c5433b91e5469",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original graphics"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "84e3fd65f9eaccdc97d4eedf70e1acecd83025022d27557715a8c3ac236e72d9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original graphics"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite energy"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b893735ae3184344da43e74c148096410dba7f7c6838db0538e3997e9b6999a5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite energy"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "25b7297ce11c9bf9bccbd1d6a5f5495c898d27f397fc190d51a88d141600f68f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original graphics"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite energy"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "32d4635ffebc76ccd58860252a57ce16f7b51ea9a2957b8e3ab809b9592ac949",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Original graphics",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original graphics"
+      },
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "Select Original graphics in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Infinite lives",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Infinite lives"
+      },
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "Select Infinite lives in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "Infinite energy",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Infinite energy"
+      },
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "Select Infinite energy in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "95e94dda69347380348c44907cd50335e0a8161d7f0839c6cd9552f92a877782",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original graphics"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Infinite lives"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Infinite energy"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "e4a10ff2c449dcbed00d51af7ee6021919fa113e6c89c8e2f0f202d0bb971c0c"
+  }
+}

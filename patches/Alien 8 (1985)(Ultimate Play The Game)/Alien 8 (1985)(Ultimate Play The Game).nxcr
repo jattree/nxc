@@ -1,0 +1,170 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.alien-8-1985-ultimate-play-the-game",
+  "revision": 1,
+  "game": {
+    "id": "alien-8",
+    "title": "Alien 8"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Alien 8 (1985)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 34809,
+          "sha256": "d7c55e7c54bedcb64654eb31b0abb8d0f092e6bca9742869dad5b459612754e6"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c270deba21d245606570dd24b44d70d81c2d76ec5f5fd72634a3368a3c486b5e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5bafd270ab8dc9811a0567c60f28a64390534cc048a3c4031531a5725fe08ad7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7b330b2ad63121e41dc002c3c810736b2d9d423e72c89c04cbd3f8700ed4f89c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "07766aee85fd9233b8c9930b56ec8d082a5169482062c06803ecb6d9b4efbaf4",
+    "patch_version": "1.6",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "No time-out"
+      },
+      {
+        "number": 3,
+        "name": "Immunity"
+      },
+      {
+        "number": 4,
+        "name": "Freeze objects"
+      },
+      {
+        "number": 5,
+        "name": "Mega jumps"
+      },
+      {
+        "number": 6,
+        "name": "Start 10 lives"
+      },
+      {
+        "number": 7,
+        "name": "Time 999"
+      },
+      {
+        "number": 8,
+        "name": "One room goal"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "0a74b5414ebbe40fce5dd331f3a7714cee363b244445732ef662a10b812aaa1a"
+  }
+}

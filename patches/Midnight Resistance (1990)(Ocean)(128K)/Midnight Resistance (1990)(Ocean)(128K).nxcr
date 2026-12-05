@@ -1,0 +1,114 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.midnight-resistance-1990-ocean-128k",
+  "revision": 1,
+  "game": {
+    "id": "midnight-resistance",
+    "title": "Midnight Resistance"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Midnight Resistance (1990)(Ocean)(128K).z80",
+          "kind": "z80",
+          "size": 112193,
+          "sha256": "0c05fe4c3690c93946cc8017f7313d120abbed86017894e83a9301f19fbe3bd7"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "137eb72a909226a615cf652e24ab40bb86af8e6187031ef34975f0ea50078f1c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e2615e345b7ba4325c0f2a135b5c07bec9653c2bea513ad29aed272543cfaad9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "4e7c7471bf38a83489d43f0f6680a9ea2f2d4e0fcc3627b9599f5e4a101cee4f",
+    "patch_version": "1.3",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite weapons"
+      },
+      {
+        "number": 3,
+        "name": "Infinite backpacks"
+      },
+      {
+        "number": 4,
+        "name": "Infinite keys"
+      },
+      {
+        "number": 5,
+        "name": "Invincible after a death"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "11b9b3302b96d72ddb1353844cff612b50904902afe43d40883e0243e9757f3d"
+  }
+}

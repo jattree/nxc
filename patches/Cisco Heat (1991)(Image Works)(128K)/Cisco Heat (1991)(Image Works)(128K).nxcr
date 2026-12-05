@@ -1,0 +1,311 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.cisco-heat-1991-image-works-128k",
+  "revision": 1,
+  "game": {
+    "id": "cisco-heat",
+    "title": "Cisco Heat"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Image Works, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Ciscoheat.tap",
+          "kind": "tap",
+          "size": 83428,
+          "sha256": "5826523df329c2e69e8c7a43bcec1e4b941cfba4ede554d0e29c9fa21f558acd"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ab035d4dc873312b30e838cc17e962c96b3fed0fb06c941027da61448753b4ff",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "25 pictures a second"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3ec86c39af80f90cbdb66cd61750ef63411abbff149de55a3ecd2c678d094258",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original picture rate"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "af392c651853b29251e566442b8a58836e92d528d8fa74fca4f8d5eb1abba18e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original car colours"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "605ca45ccb0e38df6eee54915dbc61e8cc13b904ee3df03b1b4fd5f15441e4af",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "25 pictures a second"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original picture rate"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a20b3edc02b822b6db0c91342767bb786f3ca9e8e2427621fcb67353489df60f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "25 pictures a second"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original car colours"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e4c93f085f60259fc805c90063e657ad70265b651add86b8619733b8f59cb75f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original picture rate"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original car colours"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "14a448bcd0d2616c37a0eafeb86b11a58fd2c0b6634011bc6010b1ad09b8cd48",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "25 pictures a second"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original picture rate"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original car colours"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5b28a41dd59327056bce77aecee71d9e97ae192b4500c2b4aa76ba7c692848fc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "25 pictures a second",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "25 pictures a second"
+      },
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "Select 25 pictures a second in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Original picture rate",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original picture rate"
+      },
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "Select Original picture rate in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "Original car colours",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Original car colours"
+      },
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "Select Original car colours in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "19ae693bec0b6b85f81ad1db8e92cdcf70512b2bf1720b54776ce30c832a0fba",
+    "patch_version": "1.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "25 pictures a second"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original picture rate"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Original car colours"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "4ea294ef924d76991d5c7872f19a78482f2990f7050398cf05fdaacb9b345525"
+  }
+}

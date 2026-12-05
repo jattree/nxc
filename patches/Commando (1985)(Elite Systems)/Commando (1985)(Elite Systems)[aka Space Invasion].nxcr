@@ -1,0 +1,214 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.commando-1985-elite-systems-aka-space-invasion",
+  "revision": 1,
+  "game": {
+    "id": "commando",
+    "title": "Commando"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Elite Systems",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Elite Systems)[aka Space Invasion].z80",
+          "kind": "z80",
+          "size": 41185,
+          "sha256": "f8b7741653f2ef74a3d42d6993b719594271f7828dbb885944337c2b966446d3"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bde475013b03047139c43df429ce48d905d7a0f5a0812d56ca89b6ed326017e0",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "73b28220f4d856e384e313ba1489f4ead5e03e9960f704383607ade13fe8a8f5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST audio"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "dae582096d5e9e7c728f1cd3b331a0260de54b281ca4180125adeb22e721c279",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ae5c455e121263749fd1fcf17d7e097fc007f56fe232aefd2f40b0ab5c807e8c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST audio"
+        },
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fe3e4b3dc0dcf324b4df01596e414335eb04c1d22830d80b61e8273f73756167",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-1": {
+      "label": "Atari ST audio",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Atari ST audio"
+      },
+      "views": [
+        "set-1",
+        "set-1-0"
+      ],
+      "effect": "other",
+      "description": "Select Atari ST audio in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-1-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "f9fcb79a8c657adc039712cfa128145d2eed0443adee71ae8faa0f806ce6fd6e",
+    "patch_version": "1.5",
+    "sets": [
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Atari ST audio"
+      },
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite grenades"
+      },
+      {
+        "number": 3,
+        "name": "Immunity"
+      },
+      {
+        "number": 4,
+        "name": "Immune to enemy touch"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "1ff9e34db9c39283180266145d6b7f58820830f71ee10e5b447b4a8e35b53ff3"
+  }
+}

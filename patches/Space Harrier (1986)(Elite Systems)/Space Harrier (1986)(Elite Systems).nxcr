@@ -1,0 +1,141 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.space-harrier-1986-elite-systems",
+  "revision": 1,
+  "game": {
+    "id": "space-harrier",
+    "title": "Space Harrier"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Space Harrier (1986)(Elite Systems).z80",
+          "kind": "z80",
+          "size": 46137,
+          "sha256": "cfd0114b4638e8bf1a773ac24a357da3f7abf5ef52e58fe4367fd622af8d3adf"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b9ac3c6c7a5d0dfea43148825c053e4a7aa43c87f29181114f90ff08f9d8c606",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "82e05f578ac78d7ea139f462dd37b82e2f49c5206ec78eff538b9842f7c499c2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4060fe3dc19c26faa94ab450f1bb4ab122c6235944186619ea75cc8195c27d5d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "3f4db167b2eed9e0bd1741c35fd19ecdbf3eaaf1a56eaaaabca4b829a18edfb8",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "255 lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 3,
+        "name": "Hold fire to repeat"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "5f0a01dd309406af5eda4e7721590d33126bd07968f2ca8da2f3530a0482e58b"
+  }
+}

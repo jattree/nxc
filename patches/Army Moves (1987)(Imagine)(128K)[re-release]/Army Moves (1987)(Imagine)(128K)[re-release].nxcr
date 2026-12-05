@@ -1,0 +1,192 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.army-moves-1987-imagine-128k-re-release",
+  "revision": 1,
+  "game": {
+    "id": "army-moves",
+    "title": "Army Moves"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine / Dinamic, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Army Moves (1987)(Imagine)(128K)[re-release].z80",
+          "kind": "z80",
+          "size": 73058,
+          "sha256": "9a865de21b269e4966c1178370db11e03da236bffbb2e7d6186233a95903ce3b"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b5f5083061e0908c87a79239b2ae2dc21e23d13e0aec81cb615e535deefce82e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5366d437f6945dacee0e56fa5a4cecfdfce55550bf0bf39294689d673625ab24",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f5be479cf384e642dbadd1e98a970c28d8c60875c8de80eb6595d946501d79ae",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Backdrop off"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c86b5726d1d5cdf6484bca77fb436117434e9e4f1c8eef1a911ee285427e58b5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Backdrop off",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Backdrop off"
+      },
+      "views": [
+        "set-0-1"
+      ],
+      "effect": "other",
+      "description": "Select Backdrop off in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "David Goti",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "448623f0a6674e950cc7e5652dfd99498d0b0b050f6538e377a3347d369e3bec",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Backdrop off"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [
+      "Backdrop off needs Enhanced"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "4348b0cb98fa4decbf63a971a91f3e8f724b4681db4052fab9c18d3f41bae971"
+  }
+}

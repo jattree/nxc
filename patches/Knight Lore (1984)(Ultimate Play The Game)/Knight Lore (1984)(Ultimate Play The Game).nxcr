@@ -1,0 +1,162 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.knight-lore-1984-ultimate-play-the-game",
+  "revision": 1,
+  "game": {
+    "id": "knight-lore",
+    "title": "Knight Lore"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Knight Lore (1984)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 35916,
+          "sha256": "b19ac5c087eefadaa4f90bcfa44559291c98cb3d8a75cb3d4d21632210781d0e"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1b3356158f8e2c0c5d46298471018862b56cec1d03b106d3a303ef6c70d43d82",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "dc42d73d99b9c3b9c5f9e5a9dd6ce425eb1dfb5f15de5c4ee31bca10c76d2fd9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4c0aca6b639a5f4db0cd5aa2660c431e5b579a572dde9f17454d337e036ccb36",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Spec256 team",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "cc75a00b5eb284a50a1c20efa04ce1c90121303424e0808cd2d7c76c637a30ad",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite days"
+      },
+      {
+        "number": 3,
+        "name": "Stop sundial"
+      },
+      {
+        "number": 4,
+        "name": "Start with 9 lives"
+      },
+      {
+        "number": 5,
+        "name": "Any object in cauldron"
+      },
+      {
+        "number": 6,
+        "name": "Werewolf safe at cauldron"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "8758a0cbb67dca03294fd80722139b34bb39a721e52956de5b1bcf48a5ec419f"
+  }
+}

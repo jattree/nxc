@@ -1,0 +1,158 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.scooby-doo-in-the-castle-mystery-1986-elite-systems",
+  "revision": 1,
+  "game": {
+    "id": "scooby-doo-in-the-castle-mystery",
+    "title": "Scooby Doo in the Castle Mystery"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Elite, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems).z80",
+          "kind": "z80",
+          "size": 32957,
+          "sha256": "2682c3b9c09b0ad43699876afc7078b07f790d3eb4e11af913235f5104aef170"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "06d23738350d2c2d077be596a7bb59cb6087c23469f27bb0e33d136ad75dd74b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a329de33b6c7317394bfe2955568ea893bfbdb99b58ab4502e3781d96b1f3b2c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "177a6128d43e0a0a686b2be73a1c25335e28d63c0ae51e62c0885c74e39e1d66",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Armando Quaranta",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "e9666eedf9d976b14f8ff7641971329609947feb80e55b658aae4bde53bcb223",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immune to nasties"
+      },
+      {
+        "number": 3,
+        "name": "No ghosts"
+      },
+      {
+        "number": 4,
+        "name": "No enemies"
+      },
+      {
+        "number": 5,
+        "name": "Invincibility"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "b338b5f3f8fb15ab6194ed01df32dc70fe27f474071865c33d2ddc3f5118644b"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dizzy-4-magicland-dizzy-1990-code-masters-128k",
+  "revision": 1,
+  "game": {
+    "id": "magicland-dizzy",
+    "title": "Magicland Dizzy"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Code Masters, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 4 - Magicland Dizzy (1990)(Code Masters)(128K).z80",
+          "kind": "z80",
+          "size": 57607,
+          "sha256": "7f069c2ab28bb0acb7667955f02b3e19dbbdd121653ff6af49be1c6dcdb7a789"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cbba4a1b8b77cf12a04c6d3796198d3964aee5052f61e5c264bc159e034b22fb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8079157d71c07b982fab07815ae3b706392bb9cc06643ccf878134447e39b1fb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c0a70196ef99400aa8ce90050a66411c0b939d86a9fd11ed9ac287c73179ade2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "48a4c0e300dba127da510d787f1fb5ecd3c56c786c347520296c10838452cde9",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Walk through walls"
+      },
+      {
+        "number": 3,
+        "name": "Tune continues when dead"
+      },
+      {
+        "number": 4,
+        "name": "Play at double speed"
+      },
+      {
+        "number": 5,
+        "name": "Immune to flame"
+      },
+      {
+        "number": 6,
+        "name": "Immune to swamp ghosts"
+      },
+      {
+        "number": 7,
+        "name": "Immune to rat"
+      },
+      {
+        "number": 8,
+        "name": "Immune to bats"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "212ea9df4a5ce40449b9bb81fe887e90f7945a7e3ae48a60520f062d3c9f150a"
+  }
+}

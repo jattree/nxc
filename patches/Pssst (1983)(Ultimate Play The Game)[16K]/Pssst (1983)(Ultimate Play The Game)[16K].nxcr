@@ -1,0 +1,176 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.pssst-1983-ultimate-play-the-game-16k",
+  "revision": 1,
+  "game": {
+    "id": "pssst",
+    "title": "Pssst"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pssst (1983)(Ultimate Play The Game)[16K].tzx",
+          "kind": "tzx",
+          "size": 16003,
+          "sha256": "2a0e461107685990a4dc71395515331701a0afb84a7023308234fcf2c6768ffd"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pssst (1983)(Ultimate Play The Game)[16K].tap",
+          "kind": "tap",
+          "size": 15927,
+          "sha256": "0472c39a42d9ebc7b2f082d50087889f986af5a62e792676d68c5f0d83ca88c6"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pssst (1983)(Ultimate Play The Game)[a][16K].tzx",
+          "kind": "tzx",
+          "size": 15973,
+          "sha256": "99af4da5a3ad9722a5bbe34513a04ebcfd4900f8a4c4f8bbd786e8e8e529fcc7"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "376ecc49cfa5eaea01a25a66486b033b182df1f5cb0775e6c08e8bae88d0ae9b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "c0f2fd37794b79c58bb97c2253e9410b6678495451f13095582fad67ed1b483e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "a660907643536b3c97a2754b7567a3be7e4222df3788948031e78716673eac05",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "6e1b47df201920b6388e27c36b1932dca43d7fd8ec2627b859c0f81c26d79491",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "f18910b6bd805cd9bd8e7172bdab4231c3bb7dd8fe63366fc9c38ab4c382e62e"
+  }
+}

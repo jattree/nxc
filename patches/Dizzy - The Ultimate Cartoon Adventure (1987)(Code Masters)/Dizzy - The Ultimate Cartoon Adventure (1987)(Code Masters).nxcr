@@ -1,0 +1,154 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dizzy-the-ultimate-cartoon-adventure-1987-code-masters",
+  "revision": 1,
+  "game": {
+    "id": "dizzy-the-ultimate-cartoon-adventure",
+    "title": "Dizzy - The Ultimate Cartoon Adventure"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters).z80",
+          "kind": "z80",
+          "size": 45595,
+          "sha256": "70d2a900e6df8e8539be4a58ec255fe8f98f2ede4dcf976db79510d2e9cf7566"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a624f51b74ee5a0825eef69ec84415f6ecabccd2626358229aba40f9f38c84c9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a975d18ec050851f87e56ca6c265be88d577b0cace6944b158acd867b72f1a38",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "57628e38c3180b2c113854bb27a7250167077ba6a6a8a5252271ca23a454c3e6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    },
+    {
+      "who": "Jao Paulo",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "6ded0d43efd52474705514c30b99b118372ac771f42d7809034654c90afb3c6c",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Walk through walls"
+      },
+      {
+        "number": 4,
+        "name": "Forest floor holds"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "a955f4b211391d514f2ff5a2be61508b04de286f8f613cb2e674dbc7a43ed0a3"
+  }
+}

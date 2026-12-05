@@ -1,0 +1,154 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.ikari-warriors-1988-elite-systems-48k-128k",
+  "revision": 1,
+  "game": {
+    "id": "ikari-warriors",
+    "title": "Ikari Warriors"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Elite Systems, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Ikari Warriors (1988)(Elite Systems)(48K-128K).z80",
+          "kind": "z80",
+          "size": 40849,
+          "sha256": "5a54f3bb37fce1770a0b93871db57040bb12a3b655fa013f443b49d3d142f869"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a4fedbf060bc7a83a870066b3cca52058605f95618474c9fdb40acf544cb3b31",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "20b630456c9d07d60dfe442af2365e2e5b33f1c047cbedd48117297ae228dcb4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8b7467264310ac38c5d5c74f51d64ad209c042ddc13bcf91b91d92680d6a1a22",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "6c9e5b4028cb78ea4f6003988d2f32eeac197b827c0bb6d1285d8a4ff12794a4",
+    "patch_version": "1.6",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite fuel"
+      },
+      {
+        "number": 3,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 4,
+        "name": "Infinite grenades"
+      },
+      {
+        "number": 5,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "b0ee9f82c57fb2134f529c8aba89027012a818998a0a28ec6e198be7be63ab5b"
+  }
+}

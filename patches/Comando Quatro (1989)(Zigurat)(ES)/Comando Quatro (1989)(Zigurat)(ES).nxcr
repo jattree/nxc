@@ -1,0 +1,102 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.comando-quatro-1989-zigurat-es",
+  "revision": 1,
+  "game": {
+    "id": "comando-quatro",
+    "title": "Comando Quatro"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Zigurat / GameSoft, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Quatro (1989)(Zigurat)(ES).z80",
+          "kind": "z80",
+          "size": 46935,
+          "sha256": "af37add5837bc0ca58bdf9cae6c550a0b547201d269c060eca36bbcd05dfde0d"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "623c3448c7c8af248ab1a28b0bc72d6215c919c3ad361035b55c2cc50c0d4ef6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8ce63283bfcdafdb09aaf02224698d3300a904c90d0e5bb57f0ad607ad0f4947",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "31840db96c1f4d7f0ef10feb1c0b0d5e52f0b1713515b1e37009e3f34a0c27b9",
+    "patch_version": "1.1",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "e526fce9a524b2e2e21dd7af344cb62130922464818b7a78de67281cbd67f425"
+  }
+}

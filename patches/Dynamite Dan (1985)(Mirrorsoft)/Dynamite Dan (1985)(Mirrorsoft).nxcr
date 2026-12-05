@@ -1,0 +1,214 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dynamite-dan-1985-mirrorsoft",
+  "revision": 1,
+  "game": {
+    "id": "dynamite-dan",
+    "title": "Dynamite Dan"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mirrorsoft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan (1985)(Mirrorsoft).z80",
+          "kind": "z80",
+          "size": 42664,
+          "sha256": "b2227cec83b05da2a4305f561f48875f7d713b26d19b53203f60ccddd1c9443b"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f52d887d2dac7431a9587e46d42e6fb84a5cd602683ff4e3bf3d517af9d3c39d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "35df5156b28eeaa123e56bef4e9f0286ca6c417c5fbefa357ca11434de9061d7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Original keys (Q,P fixed)"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fb3d4b630cac2ed520c24b0281bb61f37b9307458c156bcc9d0d81bd465ec921",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "41a49b00d2b093e8ee45828d753dee6a6682fafe4e5af4d6584c42c71609ef05",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Original keys (Q,P fixed)"
+        },
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f7e182b81e295d3f0c20193f02b5b46738b8bc31fc56e4e807ca8a9221054a20",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-1": {
+      "label": "Original keys (Q,P fixed)",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Original keys (Q,P fixed)"
+      },
+      "views": [
+        "set-1",
+        "set-1-0"
+      ],
+      "effect": "other",
+      "description": "Select Original keys (Q,P fixed) in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-1-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "5b100e8eb5340556b848cbd6718daf89d0eead1d17aa0fc96705b4ecc836e8e3",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Original keys (Q,P fixed)"
+      },
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "No enemies"
+      },
+      {
+        "number": 3,
+        "name": "Energy never decreases"
+      },
+      {
+        "number": 4,
+        "name": "Disable Q quit key"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "c098de4ca34954c2517e6705aeecdb13d5d3ebce60b4f8cdbcb7efeeaa5cc2dd"
+  }
+}

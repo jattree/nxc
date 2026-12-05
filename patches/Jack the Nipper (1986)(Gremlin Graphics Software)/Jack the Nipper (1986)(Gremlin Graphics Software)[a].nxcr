@@ -1,0 +1,146 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.jack-the-nipper-1986-gremlin-graphics-software-a",
+  "revision": 1,
+  "game": {
+    "id": "jack-the-nipper",
+    "title": "Jack the Nipper"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Gremlin Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper (1986)(Gremlin Graphics Software)[a].z80",
+          "kind": "z80",
+          "size": 37253,
+          "sha256": "1ff53f5d711fb489b7aeeafdb73ead2420aea8ba4ecb0982b43feef119040c9d"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3d8fa15249ffb094b50e3d8fc5053a22f57bd2d3867562a4cfda7288197a2352",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "004755450774b17b73aafb3e99cb9f3fffa791e01fd901332d8a7802a615ff14",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0b2c1b4f5feb12d09371409a61fcf8908decef5a7e2bb7bb0db4989cc75e6484",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "7e1eb7f99c8f6510348d977612c417145d21e10bd593472bd9cac5dcdcc68ef3",
+    "patch_version": "1.0",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Immunity"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "79af2064811c634709f6aab6c5a089820dd2f845edd41d537a9be3233f3eb24a"
+  }
+}

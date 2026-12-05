@@ -1,0 +1,170 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dizzy-6-dizzy-prince-of-the-yolkfolk-1991-code-masters-128k-a-a-aka-dizzy-vi-prince-of-the-yolkfolk",
+  "revision": 1,
+  "game": {
+    "id": "prince-of-the-yolkfolk",
+    "title": "Prince of the Yolkfolk"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Code Masters, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code Masters)(128K)[a][a][aka Dizzy VI - Prince of the Yolkfolk].z80",
+          "kind": "z80",
+          "size": 46802,
+          "sha256": "72958f731644eafc9b6653389e71655dc6a95261bd0faf134f7d26b1da58c43c"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e78ef4fb3103e29bd6b5fa0ee8f08713e988d52499dc41edf50a2d6d3be6a9fb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "92499b458f7436cb2c18c3384ce4343f58589582d1f49908c830af9af66eb1b7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "819603cd8ab7fae69ce594aa4e939070e21b71f65ce2b4cef4aac8ec50b5ae82",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "16bdee9a8d630359acea60ed271138157bcba31303c16bdeb02a5d3670fac981",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immune to bats"
+      },
+      {
+        "number": 3,
+        "name": "Immune to flame of torch"
+      },
+      {
+        "number": 4,
+        "name": "Immune to flames of burnt"
+      },
+      {
+        "number": 5,
+        "name": "Immune to troll"
+      },
+      {
+        "number": 6,
+        "name": "Immune to ferryman"
+      },
+      {
+        "number": 7,
+        "name": "Extra energy"
+      },
+      {
+        "number": 8,
+        "name": "Start with 20 cherries"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "b376edf6063af0e9c0d5023e18b349c3b4fbc9eb658eaa57b3811faca321a774"
+  }
+}

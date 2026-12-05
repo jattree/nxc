@@ -1,0 +1,192 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.chase-h-q-1989-ocean-128k",
+  "revision": 1,
+  "game": {
+    "id": "chase-h-q",
+    "title": "Chase H.Q."
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(128K).z80",
+          "kind": "z80",
+          "size": 114767,
+          "sha256": "7879d29936ed84354ebf14d4e590f5eb0d2489462e33073af7bf9ae861cb21d8"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "19d67fed1c1e70532364546eab5744926f971bf663e2681cd156432cf06d599b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c5b3f2e864edd3ca8b71d6e901b93a868b7568aa067a0ec70aa2ae5529fe1d17",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Speed"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "97f35e780a772412efcc3ad594debe228e7d745d5c4fbf2e3f4bd3188116ccf3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "colours",
+          "name": "Orig. pace"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9db706d620cf205137b25834b3be1d1543c75d5f020bd28ae277eff027e9319e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Speed",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Speed"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Speed in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Orig. pace",
+      "binding": {
+        "stream": 1,
+        "kind": "colours",
+        "name": "Orig. pace"
+      },
+      "views": [
+        "set-1"
+      ],
+      "effect": "display",
+      "description": "Select Orig. pace in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "f523700d38054e091b347ed53ee578f81f0755a236b688deb666c0b89c56495f",
+    "patch_version": "1.5",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Speed"
+      },
+      {
+        "stream": 1,
+        "kind": "colours",
+        "name": "Orig. pace"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite credits"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "1Hit to capture"
+      },
+      {
+        "number": 4,
+        "name": "Infinite turbos"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "d4a5835638d4db48a992181ee67ceadbc9a4464eaacb3e444bdef10351bb49fd"
+  }
+}

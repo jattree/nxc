@@ -1,0 +1,166 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dynamite-dan-ii-dr-blitzen-and-the-islands-of-arcanum-1986-mirrorsoft",
+  "revision": 1,
+  "game": {
+    "id": "dynamite-dan-ii",
+    "title": "Dynamite Dan II"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mirrorsoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft).tzx",
+          "kind": "tzx",
+          "size": 46482,
+          "sha256": "4b89acb397b3d4f1780dc9a3c5facae5ca11d828f0202fc53573a2d8345b3420"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "79d5ef46013231c5e744e0c6ed0a7190f880df69483ba04ca65b6ed72adf9b88",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8bfc016d2e14b310af40fee9087ebf28958b7693b7a010c19b09c10090948b88",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "797515080dfbe1ac63527761a418d6795596e1e429c6ca9ccf4eb0a9f6d5176b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "6a1d62d9012b127721519f2dc1e8893ce206b4e5f9b6e8f4ca028d195f3a331e",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Water is harmless"
+      },
+      {
+        "number": 3,
+        "name": "No enemies"
+      },
+      {
+        "number": 4,
+        "name": "No blitzen"
+      },
+      {
+        "number": 5,
+        "name": "All items immediately"
+      },
+      {
+        "number": 6,
+        "name": "No bombs needed"
+      },
+      {
+        "number": 7,
+        "name": "No fuel needed"
+      },
+      {
+        "number": 8,
+        "name": "Super jump"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "8341ea366b7d1a3535aa8c10edfacd923422f78d73bd31b6586b6f6a1cdc42f2"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.comando-tracer-1989-dinamic-software-es",
+  "revision": 1,
+  "game": {
+    "id": "comando-tracer",
+    "title": "Comando Tracer"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Dinamic Software",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic Software)(es).z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "307d9df8a41f5580bfc6ef513b8be3ff210dbc9fac5de74eee8c46112ac21926"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fe0568dd370aa7a0a91e46dc9335224b488f7cc706ced2ea98959cda5ffde678",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a3801cec3c234640d2540d4e12e15ab0762b5ade9935e3bdb79b04c37181fcf4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "language",
+          "name": "English"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b726950e76019e6e2c49bd5d9012da81d68491a751686ce834900da472d4c5b1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "English",
+      "binding": {
+        "stream": 0,
+        "kind": "language",
+        "name": "English"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "language",
+      "description": "Select English in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Summit Software, 1992",
+      "role": "Translation"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "d94a0d8e332f4515e61a5598dd619256d24d3cc529304970af434a1321a69ab6",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "language",
+        "name": "English"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Ignore time limit"
+      },
+      {
+        "number": 3,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 4,
+        "name": "Keep used colours"
+      },
+      {
+        "number": 5,
+        "name": "Use any colour"
+      },
+      {
+        "number": 6,
+        "name": "Hold to fire"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "04cd1eea197a77e0b26fd52c9ebb6cedfdd635b6f40a744f3894baaff62c17c2"
+  }
+}

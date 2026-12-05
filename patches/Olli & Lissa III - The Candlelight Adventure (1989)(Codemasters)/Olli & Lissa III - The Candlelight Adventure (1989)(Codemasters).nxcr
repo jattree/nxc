@@ -1,0 +1,195 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.olli-lissa-iii-the-candlelight-adventure-1989-codemasters",
+  "revision": 1,
+  "game": {
+    "id": "olli-lissa-iii-the-candlelight-adventure",
+    "title": "Olli & Lissa III: The Candlelight Adventure"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Codemasters, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters).tzx",
+          "kind": "tzx",
+          "size": 44948,
+          "sha256": "ab50878de0e909dc5e99a52660bc488935d742a33ada93948f25ec9a0469de6e"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Codemasters, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters).tap",
+          "kind": "tap",
+          "size": 44914,
+          "sha256": "412334c8563a4d0d8a80eaf86689d030a86fa012462060a4bd9947489559f5f1"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Codemasters, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters)[a].tzx",
+          "kind": "tzx",
+          "size": 49561,
+          "sha256": "8674ea38c99b6d8ad5864384a30d248b78a8c898c543b46b658f459550efdf49"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Codemasters, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters)[a2].tzx",
+          "kind": "tzx",
+          "size": 49880,
+          "sha256": "7f2ac772742796c98a26418199113447ccb1229c28108def1abdcea7bcd1b940"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "f0797b109a618ff5d3f73c7dd3c140115a62af5c453e84126c2a39ba3ac26a74",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "0ea8a99354342def4227058335564a76bb56af61504a3a4a7a298c588f54e2de",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "e61dcd0026a88bfdde9e117bcabb72a57615c3a36e56365087eedffeadc83409",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "af410b000783168b838e48f5db18fd79c82d42dca1aa6860271a42071cfa04de",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Fall any height"
+      },
+      {
+        "number": 3,
+        "name": "Infinite candle light"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "80bf55c2fb3599f1948e77df8b3a7570c4330bc715918e490adba0d6cee3db2b"
+  }
+}

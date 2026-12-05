@@ -1,0 +1,102 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.smash-tv-1991-ocean-128k",
+  "revision": 1,
+  "game": {
+    "id": "smash-tv",
+    "title": "Smash TV"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Smash TV (1991)(Ocean)(128K).z80",
+          "kind": "z80",
+          "size": 59073,
+          "sha256": "64de17207b7d98769a19cd56e68ad880fa7bd218ccc2c61d3d814f2599c216ea"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7160b370b69755cffd8fc72b31d5ccea45986ebb64ade019d1103af4ac9b17a9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "beafec0a2c53640a0b3eb7e5ea0296cfab074130f571b8b4b84ada49b08d6804",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "2177854dcd3a5367a1ced5b60676b31257faf6b6856d44a9d9f8b46aae195d4f",
+    "patch_version": "1.3",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "f75d9d76b0bdba9e2113986bd8c010ff3dd386b1969299bf1a062c065b8caa05"
+  }
+}

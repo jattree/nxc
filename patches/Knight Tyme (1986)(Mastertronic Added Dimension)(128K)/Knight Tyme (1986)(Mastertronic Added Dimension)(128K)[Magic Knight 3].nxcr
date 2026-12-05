@@ -1,0 +1,162 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.knight-tyme-1986-mastertronic-added-dimension-128k-magic-knight-3",
+  "revision": 1,
+  "game": {
+    "id": "knight-tyme",
+    "title": "Knight Tyme"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mastertronic Added Dimension, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[Magic Knight 3].z80",
+          "kind": "z80",
+          "size": 101358,
+          "sha256": "bb7c2df79c2fc239d192081af202f0940acd365e6b10daffcc51e737c744e36e"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5cbb7d3d728e3dfa9718b3027917e41ce6dbcbead4f6e31d61ed0587ad334514",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e7cacff323413507fe9778c22818cb819faf6951d87ec8b2c2798e911e74bb38",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d34f4af6ff262acb9c3f8f5bc098d71f89fdc838da35f99c9c3511e0f17f6729",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "550ae316db04fd25938e0a7a63ae78f805e3e254a96db5494866441c5d8eb72c",
+    "patch_version": "1.6",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      },
+      {
+        "number": 2,
+        "name": "Infinite strength"
+      },
+      {
+        "number": 3,
+        "name": "Infinite fuel"
+      },
+      {
+        "number": 4,
+        "name": "Strength (others)"
+      },
+      {
+        "number": 5,
+        "name": "Happiness (others)"
+      },
+      {
+        "number": 6,
+        "name": "Stamina (others)"
+      },
+      {
+        "number": 7,
+        "name": "Charisma (others)"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "96ab9f30eb0fa95e3f62318344ad72507b6aa6649915aae3841ee4ae2fb77a8f"
+  }
+}

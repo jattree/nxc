@@ -1,0 +1,150 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.r-type-1988-electric-dreams-software-rzx-snapshot",
+  "revision": 1,
+  "game": {
+    "id": "r-type",
+    "title": "R-Type"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "r_type.z80",
+          "kind": "z80",
+          "size": 111966,
+          "sha256": "d9b31a67eb20de060a5a06d661076c476ac5b517be5f7ad75b2c7690ea498801"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e3be468bb53bfac4731f4abc8d41df673126018c7dfd5b651dfbe961bab78a2e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9d833c9afdef98999d8d26caf54c4435091cc898854f92dfbb99e04148693d93",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d5477cce2212c7c0323214157e59ba51abf2d6bc96febfb9d71aa64d6babacdf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Advanced intro screen",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Advanced intro screen"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "other",
+      "description": "Select Advanced intro screen in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "784b78f02cbb5757a6b003b31424f92abda3c7baf81a3254f7485e180f78936d",
+    "patch_version": "1.0",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Advanced intro screen"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Absolute invincibility"
+      },
+      {
+        "number": 4,
+        "name": "Immortality"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "830bf9fda669647d93a88c63d6d9e8d179b4c10d374917b987ab39598e23315a"
+  }
+}

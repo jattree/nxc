@@ -1,0 +1,106 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.flying-shark-1987-firebird",
+  "revision": 1,
+  "game": {
+    "id": "flying-shark",
+    "title": "Flying Shark"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Firebird, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Flying Shark (1987)(Firebird).z80",
+          "kind": "z80",
+          "size": 31869,
+          "sha256": "b28e3ca2f4e6139f19b7fa283a959930c1eb2f5b9e87c796b07312cdc56cd9f6"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0822bd61a42ddd17b139aa96baacc596485b846947febe39f880fe988057545e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1be96953c3342c7566191ab93fe49ecd28d35634e3b84009630226a23c3ba16e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "435916d1073532d0de2bc6f1aca2a06cf889187d8f7f04b2318048e49b537205",
+    "patch_version": "1.1",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Infinite bombs"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "4f20af54820e7e21d26c4189af966bf01be1b586aad5453f81a0542cc78388de"
+  }
+}

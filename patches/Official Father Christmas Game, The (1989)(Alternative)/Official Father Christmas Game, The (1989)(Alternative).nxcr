@@ -1,0 +1,98 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.official-father-christmas-game-the-1989-alternative",
+  "revision": 1,
+  "game": {
+    "id": "the-official-father-christmas-game",
+    "title": "The Official Father Christmas Game"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Alternative Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Official Father Christmas Game, The (1989)(Alternative).z80",
+          "kind": "z80",
+          "size": 32268,
+          "sha256": "cf3f1b3f521d4a33f792e12bb9da8337e9ead9960b01e67eb237767735eecf5a"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "50712407bae0b1b019e7e4869b9e471cedde0407e601c491c5f89757b2261d88",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "277bc36bad04d8d879fa56d991907fa621cf6e054d282f6b26c3b8a18f420372",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "10a4cbadc90e0ebd1997c65fcef73b713067e96b022c4cf26838790d704d93e0",
+    "patch_version": "1.1",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "5cb69e58d6ccc0d8033f8ddb5483e963cce8a2c7e4f16dd78eaa9736d09eea6a"
+  }
+}

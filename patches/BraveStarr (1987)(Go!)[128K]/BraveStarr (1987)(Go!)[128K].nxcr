@@ -1,0 +1,101 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.bravestarr-1987-go-128k",
+  "revision": 1,
+  "game": {
+    "id": "bravestarr",
+    "title": "BraveStarr"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Go!, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "BraveStarr (1987)(Go!)[128K].z80",
+          "kind": "z80",
+          "size": 45011,
+          "sha256": "c421fffc6f5959cae3ea33cd0cbcafe879e51e20733699e54a95b3fc9b410cd5"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "89822fb373807bff07a27400f1cffcbb70fea8b6a68139534b48ef0095fa7095",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a90e10560ca4c883f6a8517e52647e7dc108968c92062f12ed8bca6ed52fedcb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "e7496b70999a63972354d461c3871da190d8fac895fceb8467808b34c27d7961",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "No gargoyles"
+      },
+      {
+        "number": 2,
+        "name": "Keep nine days"
+      },
+      {
+        "number": 3,
+        "name": "Start with full firepower"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "b55016a00502e1c1e1700ac20270af9bb49720c92c8318b2b4bd2d12a25788a4"
+  }
+}

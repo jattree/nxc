@@ -1,0 +1,202 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.renegade-1987-imagine-128k",
+  "revision": 1,
+  "game": {
+    "id": "renegade",
+    "title": "Renegade"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Renegade (1987)(Imagine)(128K).z80",
+          "kind": "z80",
+          "size": 93965,
+          "sha256": "9435e9a01706e3a2b669a5a079c2fedba6ddcc93807028dd273b95c4e7747c64"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "07155e815682e1946120a8737700c2f22246a689d405cc65c1fabc30fe732f68",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cf7c4e8c8ded2ae4b36d47373b014c6fbced234376e83bb0b9b85c06f1aceda0",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "235136a7fec933ebe9affaccb56e5bf41f75e347d9d9d35d99f93f2cb5a368c8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Black outline"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e374ec2acf472c2b051d1001df6e59c42cb830c2ac50fbb0906ffe2ea9e04ef2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Black outline",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Black outline"
+      },
+      "views": [
+        "set-1"
+      ],
+      "effect": "other",
+      "description": "Select Black outline in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "3d806c4ccaaea1900033583b71bbe73bc87eb7ed89aaa534a93e6759782c7ec3",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Black outline"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "No death"
+      },
+      {
+        "number": 4,
+        "name": "Easy fight, one-hit falls"
+      },
+      {
+        "number": 5,
+        "name": "Start at level 2"
+      },
+      {
+        "number": 6,
+        "name": "Start at level 3"
+      },
+      {
+        "number": 7,
+        "name": "Start at level 4"
+      }
+    ],
+    "option_rules": [
+      "Enhanced excludes Black outline"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "c8266484737e178f81595d7382c95f971201e696730053771b40c5aac33403c3"
+  }
+}

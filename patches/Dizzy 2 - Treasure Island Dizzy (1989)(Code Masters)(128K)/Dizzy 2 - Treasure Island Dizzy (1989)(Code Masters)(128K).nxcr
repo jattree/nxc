@@ -1,0 +1,154 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dizzy-2-treasure-island-dizzy-1989-code-masters-128k",
+  "revision": 1,
+  "game": {
+    "id": "treasure-island-dizzy",
+    "title": "Treasure Island Dizzy"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K).z80",
+          "kind": "z80",
+          "size": 55894,
+          "sha256": "9af9fde6dcb7ea862616924fdacb276ae424500e14482a50394559ba5bab6361"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "653f70aba65e083bceb75812810fee3e8adcf87c46509313c7a66caec7f72586",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a85d1f220408d32ee428acd5e29b0c218d3639c5dea21fec4fe27f1f5b6dc8c5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7c2d428647796baaac122246ff7e89a1c3ff48e59e40bd5d064dde943c024090",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "6196c81b2f245b6bbc6473a7e04f7f3c97753f830bec23f00ad9b9e738621ede",
+    "patch_version": "1.6",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Immunity"
+      },
+      {
+        "number": 2,
+        "name": "Walk in water"
+      },
+      {
+        "number": 3,
+        "name": "Walk through walls"
+      },
+      {
+        "number": 4,
+        "name": "Room selector (C)"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "5ba4c1b7d547ea7f42fc16751c20c97c6a87a6f34c443e2b5073fdd42102284c"
+  }
+}

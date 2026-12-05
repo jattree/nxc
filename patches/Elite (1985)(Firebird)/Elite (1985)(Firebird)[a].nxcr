@@ -1,0 +1,173 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.elite-1985-firebird-a",
+  "revision": 1,
+  "game": {
+    "id": "elite",
+    "title": "Elite"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Firebird, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Elite (1985)(Firebird)[a].tap",
+          "kind": "tap",
+          "size": 49289,
+          "sha256": "061c14a661064183f09829b0f28c97df919505dc679550b680394da82fbf78e4"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4af1246de062738e19d109e02c97847e3c3b274f21a693087d5bddddddf5308d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4f2208a35ec8dbe19badb7ccda01304fd484a83e982a1513120fc4e8ed733ec2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle-logic",
+          "name": "Bigger pirate packs"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ba4b836697d30cdcb3a1fbca28a409fd52ad8e40c2787cd93f63f21fd622f5ec",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Russian hack gameplay"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cdd9222f1a81f50a00955660c632c2b67ddb40db133a448508935b0c7d86773f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Bigger pirate packs",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle-logic",
+        "name": "Bigger pirate packs"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "other",
+      "description": "Select Bigger pirate packs in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Russian hack gameplay",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Russian hack gameplay"
+      },
+      "views": [
+        "set-1"
+      ],
+      "effect": "other",
+      "description": "Select Russian hack gameplay in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "b1218426fc7d3d6ce7cb0861b3d824f91fd8a6f1568f10082cfa37ee515f35e8",
+    "patch_version": "1.0",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle-logic",
+        "name": "Bigger pirate packs"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Russian hack gameplay"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [
+      "Russian hack gameplay excludes Bigger pirate packs"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "b88799aee331642288283d3c85cd429e2cff24cd66c122c6962ecdd2ec483cd7"
+  }
+}

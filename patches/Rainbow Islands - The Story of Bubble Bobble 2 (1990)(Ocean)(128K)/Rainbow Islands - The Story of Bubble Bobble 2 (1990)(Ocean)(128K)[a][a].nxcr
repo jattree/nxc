@@ -1,0 +1,106 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.rainbow-islands-the-story-of-bubble-bobble-2-1990-ocean-128k-a-a",
+  "revision": 1,
+  "game": {
+    "id": "rainbow-islands",
+    "title": "Rainbow Islands"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K)[a][a].z80",
+          "kind": "z80",
+          "size": 83138,
+          "sha256": "c225741ad7cee7606ee5c19c4485ac96cb75f786d2a0a9586e2f739cad86a348"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6a17076406a900992f91388d24b27d6fab82cc55b2caa31b1ef4681c8422bf47",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "62344a45ea7667bab775b3141cd33eb3d65fccf8f6e13be0e7df3983342ef338",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "e0c035e2e3375157b451dabd033678c30a54bd7baa21789e10000eeefdaa1816",
+    "patch_version": "1.3",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immune except to water"
+      },
+      {
+        "number": 3,
+        "name": "Press P for next level"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "30b0fcb60fbc559ab7ea09e002e9e260d2fde5a565e26cbfcdcd65b45b253c40"
+  }
+}

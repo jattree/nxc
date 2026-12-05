@@ -1,0 +1,159 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.gauntlet-1986-us-gold",
+  "revision": 1,
+  "game": {
+    "id": "gauntlet",
+    "title": "Gauntlet"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "U.S. Gold, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Gauntlet (1986)(US Gold)(Side A).tzx",
+          "kind": "tzx",
+          "size": 150424,
+          "sha256": "000f8fcbf863b02f9d1133a651bfb24440d22b046d2a7a5116ba009db645b1da"
+        },
+        {
+          "name": "Gauntlet (1986)(US Gold)(Side B).tzx",
+          "kind": "tzx",
+          "size": 95399,
+          "sha256": "563ee4fceb30950266ae3006f21e671416ab668636e09cae4ab354ee971dca1f"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9d8db5e31f74d44227252cd67503d8a2bc13285c30f12df3934dfd117d96f251",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Steady speed"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c3a4ac16eede67569de79a845fdd4be78a695a7f8f33ad8db9c2ed7dc46880aa",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Steady speed",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Steady speed"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "other",
+      "description": "Select Steady speed in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "f244e5854863700e3b34ddd2225d636ec214e7119ce6762c5c0e66b58eb10d5d",
+    "patch_version": "1.6",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Steady speed"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite health"
+      },
+      {
+        "number": 2,
+        "name": "Infinite keys"
+      },
+      {
+        "number": 3,
+        "name": "Infinite magic bottles"
+      },
+      {
+        "number": 4,
+        "name": "Infinite treasure time"
+      },
+      {
+        "number": 5,
+        "name": "Shoot through walls"
+      },
+      {
+        "number": 6,
+        "name": "Infinite amulet's effect"
+      },
+      {
+        "number": 7,
+        "name": "No enemy generation"
+      },
+      {
+        "number": 8,
+        "name": "No non-generated enemies"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "de963ae11d305fce1b7893c0b44c2972b422f8462da47f988ccd5ae1a92206d9"
+  }
+}

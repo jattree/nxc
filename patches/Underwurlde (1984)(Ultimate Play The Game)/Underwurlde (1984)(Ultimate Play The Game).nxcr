@@ -1,0 +1,158 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.underwurlde-1984-ultimate-play-the-game",
+  "revision": 1,
+  "game": {
+    "id": "underwurlde",
+    "title": "Underwurlde"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Underwurlde (1984)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 40155,
+          "sha256": "7f3612fc2feba2951b6b98cffdcfbcec990fcec9fb3d53b3793e66e263557172"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "208fd988a3a22a9b11ce562e61df1cf9f3c50e54cce4b904dc9ab37063c6ba30",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "12dcdd92c5d0d70d2bad86ef73b8358ddd305904cfda015a8d7a0124f7cc7937",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1e6a0908ad8deb12b468ef5382e33d0b3267fa44027c8cb750120a3064d729eb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Spec256 team",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "828a9367fcdba3807dd92f9f536add94b4f5254ec9149128cae8c804d21129a8",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite gems"
+      },
+      {
+        "number": 3,
+        "name": "No enemies"
+      },
+      {
+        "number": 4,
+        "name": "Weapons stay put"
+      },
+      {
+        "number": 5,
+        "name": "Start with 9 lives"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "da3793aa644bc73fa5818ebc2fbf614c2520b3f3c62141b559c2f58b8d03a0ba"
+  }
+}

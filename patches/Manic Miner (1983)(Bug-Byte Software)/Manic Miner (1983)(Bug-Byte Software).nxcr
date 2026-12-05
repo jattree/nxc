@@ -1,0 +1,118 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.manic-miner-1983-bug-byte-software",
+  "revision": 1,
+  "game": {
+    "id": "manic-miner",
+    "title": "Manic Miner"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Bug-Byte, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Bug-Byte Software).tzx",
+          "kind": "tzx",
+          "size": 33738,
+          "sha256": "c2fc117354d15592a42b15826cc7933fa879fa27ae9454770fd71eecd59ba21d"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fa12aa9cc7460e143bb626c227b3d5db54b06b062e4fb6a3d73a5647c3d7607f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5d248ec1c7d6091baeba7857857190bce6e21190da47396a175d38f4661680ec",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "e92b1e4fd9435e1ae15d1af1a71647d6ed2d97d36789549575bdfe37a7ec76a5",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite oxygen"
+      },
+      {
+        "number": 3,
+        "name": "No collision"
+      },
+      {
+        "number": 4,
+        "name": "Fall from any height"
+      },
+      {
+        "number": 5,
+        "name": "No vertical guardians"
+      },
+      {
+        "number": 6,
+        "name": "No horizontal guardians"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "5e279533c91aa84caa80bd27bfa767bf7c405f9746e62d8a5f6410ea42037051"
+  }
+}

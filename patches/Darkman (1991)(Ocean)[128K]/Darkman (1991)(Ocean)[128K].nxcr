@@ -1,0 +1,104 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.darkman-1991-ocean-128k",
+  "revision": 1,
+  "game": {
+    "id": "darkman",
+    "title": "Darkman"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Darkman (1991)(Ocean)[128K].tzx",
+          "kind": "tzx",
+          "size": 182735,
+          "sha256": "de238f8a17538412f0e1ede58c60c0013c7c97b775cc5e4092f2461af5b6eda4"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0af3b2f21e738853f313c73a62a57a1e621f8ae9b2f5fd6e6ab3953e5a0e8018",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "f8a67ed38605a58afc7682ede4b50cf531624ce06e698f485b2522524ec17ce2",
+    "patch_version": "1.2",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Energy (all levels)"
+      },
+      {
+        "number": 2,
+        "name": "Photo timers"
+      },
+      {
+        "number": 3,
+        "name": "Mask timers"
+      },
+      {
+        "number": 4,
+        "name": "Level 3 clock"
+      },
+      {
+        "number": 5,
+        "name": "Level 4 bomb timer"
+      },
+      {
+        "number": 6,
+        "name": "Level 5 lives"
+      },
+      {
+        "number": 7,
+        "name": "Skip level 1"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "14584e49439a5b4bf4f131342756dda005935049930ebea652e05ea05bca6877"
+  }
+}

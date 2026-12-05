@@ -1,0 +1,102 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.game-over-2-1988-dinamic-es-en-part-2-of-2-aka-phantis-re-release",
+  "revision": 1,
+  "game": {
+    "id": "game-over-2-aka-phantis-part-2",
+    "title": "Game Over 2 (aka Phantis), part 2"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Dinamic, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Game Over 2 (1988)(Dinamic)(ES)(en)(Part 2 of 2)[aka Phantis][re-release].z80",
+          "kind": "z80",
+          "size": 41839,
+          "sha256": "55efa15b2f00083cf55e69ceff75ecb93d8d4f5f8165cab8ad33df077658ba30"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c90915808c09b4032762ed8f4d72d84c7dc6ce51042c312e5496996fe6ccd2de",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "323e4f9bacada266c96bab256fc940236f07432d6c04ee70907ffa164de72fd4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "82617e7534f4dd9a8f87868b718151ef1641fbeebc547529802fb3526fafc077",
+    "patch_version": "1.1",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Skip the access code"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "cac1500064e63ea4f6e499f89667037c456901e5c9c1132a5d134b1887a8cf1b"
+  }
+}

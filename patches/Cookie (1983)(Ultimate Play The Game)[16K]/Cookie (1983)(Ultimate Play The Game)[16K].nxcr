@@ -1,0 +1,191 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.cookie-1983-ultimate-play-the-game-16k",
+  "revision": 1,
+  "game": {
+    "id": "cookie",
+    "title": "Cookie"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cookie (1983)(Ultimate Play The Game)[16K].tzx",
+          "kind": "tzx",
+          "size": 15959,
+          "sha256": "4bfa8825a39685cbff9d9eedf471a6835e997a920f7411239a6eb2eb0fad1fdc"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cookie (1983)(Ultimate Play The Game)[16K].tap",
+          "kind": "tap",
+          "size": 15913,
+          "sha256": "54bf940f478323e31f972f475aad875b8e781ed6950526a93d69a7852912f2ea"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cookie (1983)(Ultimate Play The Game)[a][16K].tzx",
+          "kind": "tzx",
+          "size": 15959,
+          "sha256": "9dbef5b1785a6b87d90066a370d6fdd1fb28677464c88178bac0287396b6e322"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cookie (1983)(Ultimate Play The Game)[a2][16K].tzx",
+          "kind": "tzx",
+          "size": 31938,
+          "sha256": "79596b2aa38db599cd26364a9e072430a47616856ccff2eb8bbc3981d25e89e2"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "afca594fa41007f3eddfed8897834a3c2a8863ef195922fdfe4776cf4354640d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "43d801e5a500ddeb72e01e341c0245928b8d33dfc87b5df9bf4366ebf1003f6d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "2abcc232f6e7a0cec60c009b018ac8c20bb22639523ea297cb348bf949914eeb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "84ad6dfdfa205e2a6c4ebf54545c2c673071f9ebebb31d3c484a5f28102c0ee1",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "c19272a8491cae289225ce658ba930ef76dcc38efa0282b8abef32b622c58c7b"
+  }
+}

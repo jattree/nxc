@@ -1,0 +1,201 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.match-day-1984-ocean",
+  "revision": 1,
+  "game": {
+    "id": "match-day",
+    "title": "Match Day"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day (1984)(Ocean).z80",
+          "kind": "z80",
+          "size": 43017,
+          "sha256": "afdace6932516611a9940b66d0a8d278162e4d65cbeb14f45266704474323468"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "50138c064851d362a3df8bee763217969860d58d4f37884cdefd21a4971f41c3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f4df961b0c219d89c273579c79b69914ed58779b4840cd9d8121179dc091d081",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "56261d25431fba08ce0e79114af97e6877a2addf00da21d0ae71b2eef9884e9b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d443d38ef4bd5a80324dcf5c524c91534c6722c7d094c721bcdfbf55c9ecd9d7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5b4e8a10978fc798e00d8915e5b1bd55a2e60c718324aa41d7a20da47f1c89be",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "effect": "other",
+      "description": "Select Painted scenery in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "d83bcf17a578c1d3b9db23ed71607a5a5b0dc082a411657a9cd3a49a1324e060",
+    "patch_version": "2.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "7bb9309b4f15fafd79ec090f9db5d2489fe1af5f8841e0ed6c5cb94c15be0b91"
+  }
+}

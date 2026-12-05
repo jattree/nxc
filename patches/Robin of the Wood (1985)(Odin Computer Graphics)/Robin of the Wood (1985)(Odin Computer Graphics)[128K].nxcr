@@ -1,0 +1,98 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.robin-of-the-wood-1985-odin-computer-graphics-128k",
+  "revision": 1,
+  "game": {
+    "id": "robin-of-the-wood",
+    "title": "Robin of the Wood"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Odin, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Robin of the Wood (1985)(Odin Computer Graphics)[128K].z80",
+          "kind": "z80",
+          "size": 62485,
+          "sha256": "45e3c04449f4c891589d91897e76a0ab3f191bfdc69df27ed4848d9ac8a1a73c"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d23a81441d1ed7c48741a673d721d2845f0fc513cdab6f32afd577b245a65a53",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "84d8efc445101b758fdc8e676c70a007089026a4262ab2fea1f56d1c0366b570",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "954ab73fb20feb417c0dfe4f44dc96a5af83d01aadbf75ccfa6f62124e331086",
+    "patch_version": "1.1",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "af27261c55ec533bb0c5ea7a3198c475327b204be3328796ce1eda3bb19ade34"
+  }
+}

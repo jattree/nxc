@@ -63,6 +63,16 @@ Catalogue a game's painted backdrop under **playfields**. The NXC menu can still
 
 Start with the exact supported originals and the unmodified released NXC. Read target identities, named options, trainers and existing proof, reconstruct each advertised view, and derive its layout hash. Use build sources, engine records or verified extraction to identify individual assets and their owners. Record missing coverage explicitly. Keep historic playtest proof attributed to its original build. A recipe or catalogue update by itself never changes what an old patch runs.
 
+Run the catalogue converter against a patch folder and one or more directories of original games. It requires Python 3 and the `jsonschema` package.
+
+```sh
+python tools/nxcr_catalogue.py patches "/path/to/original games"
+```
+
+The converter checks original filenames, sizes and the NXC keyed identity, including ordered tape sets. It tries alternate local copies when names collide. It reconstructs the legal enhanced option combinations with trainers off and records plain layouts where the original machine's RAM directly represents them. Multiload launches with extra banks get enhanced views only. A new companion is written only after every target for that patch succeeds. Existing companions are schema-checked and preserved. Use `--dry-run` to run the discovery checks for missing companions without writing them.
+
+The optional `catalogue` object records the source patch fingerprint and version, named sets, trainer numbers and names, option rules, and a digest of the patch's proof block when present. Its `unassessed_categories` lists categories the scanner has yet to investigate. Known categories with no editable or preview entries are recorded in view coverage. Engine identification and editable asset mapping can be added in later recipe revisions.
+
 ## Catalogue assets and coverage
 
 Report coverage **per view and category**. The core category IDs are `sprites`, `masks`, `animations`, `tiles`, `maps`, `playfields`, `palettes`, `hud`, `inventory`, `title`, `menus`, `fonts`, `text`, `translations`, `music`, `sfx`, `trainers` and `options`. A missing category means coverage has not been reported. Explicit values are:

@@ -1,0 +1,192 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.great-escape-the-1986-ocean",
+  "revision": 1,
+  "game": {
+    "id": "the-great-escape",
+    "title": "The Great Escape"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Great Escape, The (1986)(Ocean).z80",
+          "kind": "z80",
+          "size": 43738,
+          "sha256": "202c1be654e8596c644e8bcf97e1236d31ff98f8dd5d81b7132c66090493d34a"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5d0ded37c86d0419fbc492ca4c8d4530657ce8d051841c1cfeba04d86834f0ea",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "67e5697a497fc26006b4cf4ab3306a7f8fa945cc917d5bfd9d9206e578e9484e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "960d84c444ace935b29b081ec2326f8d47730c944158353954af82f7eb99d775",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "McQueen player"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "72a766d1cd71bd981e6ccf0db6657066f7f14611fb81b3f3290b8f36942f3d62",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "McQueen player",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "McQueen player"
+      },
+      "views": [
+        "set-0-1"
+      ],
+      "effect": "other",
+      "description": "Select McQueen player in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "19275d579816566d39b90cd9d10d5f304f30805fadc1cf52410fca8bac08e951",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "McQueen player"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite morale"
+      },
+      {
+        "number": 2,
+        "name": "No other people"
+      },
+      {
+        "number": 3,
+        "name": "Pass through doors"
+      }
+    ],
+    "option_rules": [
+      "McQueen player needs Enhanced"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "d6ac1c90e61e76fa2665d06b9e4a9c9bd43cb9326984e01a591aa2ba23a80de4"
+  }
+}

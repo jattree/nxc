@@ -1,0 +1,170 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.booty-1984-firebird",
+  "revision": 1,
+  "game": {
+    "id": "booty",
+    "title": "Booty"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Firebird, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Booty (1984)(Firebird).z80",
+          "kind": "z80",
+          "size": 36251,
+          "sha256": "de6e91cd95bfd89054c77a55bb03e77eef68eaf5a9a601003dc031a21f5b459a"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "89638bbbc6394deaf181f05d23f57b299962a7173767454fba8e1e9a1f253a19",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c6542f86f2fe595becd7ff1de737dd3aeef0f9d3f1c173bd979cc57bccd18b62",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5911b1446cd99788b91fe6aab7a19673ebfd8c6e614fd3de0aa52702b9d948f4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Ynicky",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "f517019cc9b9262df806a7273c1c468f43bf81551872c98f1a7962b40ac07a97",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immune to pirates"
+      },
+      {
+        "number": 3,
+        "name": "Immune to birds & rats"
+      },
+      {
+        "number": 4,
+        "name": "Bombs don't explode"
+      },
+      {
+        "number": 5,
+        "name": "Walk through all doors"
+      },
+      {
+        "number": 6,
+        "name": "No pirates"
+      },
+      {
+        "number": 7,
+        "name": "Don't throw back to start"
+      },
+      {
+        "number": 8,
+        "name": "Access hidden game"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "ae78e571c48bfe47be34e125ef274746b161e5fb037e42f39f72ba19450c4fe6"
+  }
+}

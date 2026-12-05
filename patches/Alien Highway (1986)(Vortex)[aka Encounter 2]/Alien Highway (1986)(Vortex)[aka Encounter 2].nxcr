@@ -1,0 +1,97 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.alien-highway-1986-vortex-aka-encounter-2",
+  "revision": 1,
+  "game": {
+    "id": "alien-highway",
+    "title": "Alien Highway"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Vortex, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Alien Highway (1986)(Vortex)[aka Encounter 2].tap",
+          "kind": "tap",
+          "size": 48086,
+          "sha256": "ff547da85517807a9001bf2ff2e232bec7a0ec724a002f72c7526276417efcee"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "015b243de410280f692e7398d29123412040e676bf88c7ac636e5139fd51ce0c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f09bf5c0fdea094c3d09f960ae4516ec2dfce118faddd80809960476be89aa40",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "f583bdcb91e0d3bf59f687cb4452dd12070f68d820efaf3f51c70fd42df3e683",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      },
+      {
+        "number": 2,
+        "name": "Infinite energy"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "df0666e842f5a515249a6dff6b114d68edc2238d65460a30b90697794656fabb"
+  }
+}

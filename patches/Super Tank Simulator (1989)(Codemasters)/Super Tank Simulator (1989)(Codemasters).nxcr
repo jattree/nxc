@@ -1,0 +1,1086 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.super-tank-simulator-1989-codemasters",
+  "revision": 1,
+  "game": {
+    "id": "super-tank-simulator",
+    "title": "Super Tank Simulator"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Super Tank Simulator (1989)(Codemasters).tap",
+          "kind": "tap",
+          "size": 44848,
+          "sha256": "45c0624f3cafbc4ebaa3b9caed9e15aabaefad1a2ec637f95c2931cd0bdab2aa"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "22bd52272fab4fb5d06313c2a22594e646c4176f905c75fdc18e6b1b831a47a6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9f7ee12e4c537e70b20f6026a4a54d5d8f8ba8ee2fcec51c7370f76f7c374407",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "11f06e2a0be577a289022d19d462b1673ffc6eb33d8ae952eda5735a4c918379",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8bd1cc6cf22088ef6bdea3c2b97e8352dd7f31f64334538312a0afc40da3a521",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d3d4c096db071bc02b2ec6cb8ec82e3b8078a309fad13581a0f2d68900a03ecf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "334e8b777c76823a7c0e50f72dbc2227b6806df313c7a63c998224cfb10d00d7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d2d2c3f19eb12338deb890c0df61172194b0ad7505c2cef079a8282cd1605884",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2f264c98d25e5ef671900b30c60fdd0ee409522048bd22b3ce3293c242efd38e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "edc071e109f0d046cbface172aee2be3829780f30cccc3b915b7a1729afb2873",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fdc1a3aa3f4e47ee6377fba9390c4f0911b516c0e9fd1b4dbd63f49bf4b1dc8d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "306dabb8f5117a626d426fdc248533a3fd2877e74f2b7f277d2ae044d3b90b43",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d18d77bffe85d36b9649e8e8b968c8ed173a0c2f5f25bd6fdc1fe28bd7e805a8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "60bdc67efcbb9451a4d224b22272f13aad659ef1b0e30a046a61d932fd1a63b1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "dbb9682877cea7db0ee3e3e268ffe7ca4aa1853d242542efe761e6493279d3ff",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4238ceb5ad227372a63028363cf0650850c60c7463c5e7e93da8f113c685e223",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b4482fcc48fa8c8aba16ea46518392d8ddab23f02656b9b4ebefc158dddcd51e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d30ede40c7f53569ff6f19d2497b1ffae21dc98beb7fa21ea56ca5599331fe4e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9bf8c7ea49e4da42999cd210c60da6c647a0b510a621ff7f054f2fc6f60a3666",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c3d524928b9d8bcd9ddf6f768820f9a9cf329dbdde99f53e48746a880fdc3c9c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "38ba8ded0161ce619f9b892e82bbcea1a2d2d30ac569776ba7998e6646d02fa7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2a04e73ea4e2e460636a103d46908ef50e79f7b882f807b3b335ab29163a0597",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d6eedbe7b4b33eb0f98616b491b7be0224d3b67a90662c2d6ff407b357ccd0ed",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "65f79fa934db641c26397368828889323072c2fce5bbb8e46236fbfa32eb13d8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f185cbb2e02c84f15d75040945a07e067fa14395c8794405fa37c794cc28ad84",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "dbb129078fc408c12374a1b34fd00b3deff040abeff7a1722543f0ddbbcf8115",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5f2119157b51d6e6717da6dc5059e3040a4e65d3c9eeae744942d0eade63d9d1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "20ec3fec094cc4bc8ad7f91e319a0d2f1b88da5f7e618af5e7673d611dff45d1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b21f9d1fa885cf2ec4c5c43491df8d6845196123edf2f38100a6a0c3878af684",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "87f1b772a5773931a91bbde1c6efdbb11b5dca47549d1762ae7968f156139375",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "14f8496d689e962a37466511d5d6b7b89436667b823b9772c7204fe186edf01d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ce93648f8cdda66e4d95e8f05224be4fcf6c8ae2a02a7cfffad015ec88916fef",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "95a5abf455325b5fc6d4447145169d7e88e3cfe997144c3eb1dcfa7c4752ec4c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-3",
+        "set-0-4",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-4",
+        "set-0-2-3",
+        "set-0-2-4",
+        "set-0-3-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-1-3",
+        "set-1-4",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-4",
+        "set-1-2-3",
+        "set-1-2-4",
+        "set-1-3-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-1-2-3-4",
+        "set-0-1-2-3-4"
+      ],
+      "effect": "other",
+      "description": "Select Painted scenery in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "Infinite lives",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Infinite lives"
+      },
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-2-3",
+        "set-2-4",
+        "set-0-1-2",
+        "set-0-2-3",
+        "set-0-2-4",
+        "set-1-2-3",
+        "set-1-2-4",
+        "set-2-3-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-2-3-4",
+        "set-1-2-3-4",
+        "set-0-1-2-3-4"
+      ],
+      "effect": "other",
+      "description": "Select Infinite lives in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-3": {
+      "label": "Immunity",
+      "binding": {
+        "stream": 3,
+        "kind": "toggle-logic",
+        "name": "Immunity"
+      },
+      "views": [
+        "set-3",
+        "set-0-3",
+        "set-1-3",
+        "set-2-3",
+        "set-3-4",
+        "set-0-1-3",
+        "set-0-2-3",
+        "set-0-3-4",
+        "set-1-2-3",
+        "set-1-3-4",
+        "set-2-3-4",
+        "set-0-1-2-3",
+        "set-0-1-3-4",
+        "set-0-2-3-4",
+        "set-1-2-3-4",
+        "set-0-1-2-3-4"
+      ],
+      "effect": "other",
+      "description": "Select Immunity in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-4": {
+      "label": "Start at level 2",
+      "binding": {
+        "stream": 4,
+        "kind": "toggle-logic",
+        "name": "Start at level 2"
+      },
+      "views": [
+        "set-4",
+        "set-0-4",
+        "set-1-4",
+        "set-2-4",
+        "set-3-4",
+        "set-0-1-4",
+        "set-0-2-4",
+        "set-0-3-4",
+        "set-1-2-4",
+        "set-1-3-4",
+        "set-2-3-4",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-0-2-3-4",
+        "set-1-2-3-4",
+        "set-0-1-2-3-4"
+      ],
+      "effect": "other",
+      "description": "Select Start at level 2 in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "9294b380b040b3748488b21f26179b972e84ccb5870ab49e04d89637407a4db0",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Infinite lives"
+      },
+      {
+        "stream": 3,
+        "kind": "toggle-logic",
+        "name": "Immunity"
+      },
+      {
+        "stream": 4,
+        "kind": "toggle-logic",
+        "name": "Start at level 2"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "fc5bd08c73431a220b53e79dd7226adb14686c7ef285f01161d93302ecbe13cb"
+  }
+}

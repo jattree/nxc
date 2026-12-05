@@ -1,0 +1,173 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dizzy-v-spellbound-dizzy-1991-codemasters-a",
+  "revision": 1,
+  "game": {
+    "id": "spellbound-dizzy",
+    "title": "Spellbound Dizzy"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Code Masters, 1991",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy V - Spellbound Dizzy (1991)(Codemasters)[a].z80",
+          "kind": "z80",
+          "size": 47553,
+          "sha256": "4b31269908ce892f36fdefc7da9d0b88a1735a666fcf7f66d16786036a5a712f"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Code Masters, 1991",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy V - Spellbound Dizzy (1991)(Codemasters).z80",
+          "kind": "z80",
+          "size": 47553,
+          "sha256": "34fdb207f82659b3b9f55f057f8d8ec6f87a5310219e768045d6a0f9761c95d7"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4694594063cb9d18e7ae7c777df4e72940e8ad0516fb773f55d53f253a9ae9b1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "0aae5b14df64e7c5ed9bbc491ad0e1741d570e3723f4fcc498892b8d1d91a383",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "d92f49925f64e9aea3b7df891bcef455af2b59ef3b75e3792b13ebb49bfddeb2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-1": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "b3687cca3afa1a093865ef585dae14c8059df565b8dc37f16a4ab2ee94c5fd89",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jao Paulo",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "669d69ca8ee8237f6fb8f80d64fe79a9612b9458d59ba49bb4800b2f8a650495",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite stars"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "c64e980beaae6ddb9a9fe0d6774c076ef96269500f6936c36a8d64d15440909e"
+  }
+}

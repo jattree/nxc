@@ -1,0 +1,106 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.incredible-shrinking-fireman-the-1986-mastertronic",
+  "revision": 1,
+  "game": {
+    "id": "incredible-shrinking-fireman",
+    "title": "Incredible Shrinking Fireman"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mastertronic",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic).z80",
+          "kind": "z80",
+          "size": 36200,
+          "sha256": "26e46ab725442acfc078dd2552957cf66f0f67b8a7c6ab976ff7f1efc37e6103"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "dba967eaaf21a906be34598b23c6b853c985ea3d5cb33f4a0565080b367973e3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "556c45ab5882c447f091e03b616c040ae6645ae832d4a93f7d0ed70ea38e410b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "817b59e594471f2b9605e788f0ab805d8d3ebe9eca0abb351ba6a0c14273713b",
+    "patch_version": "1.3",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "No enemies"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "4b29efa8a766b90cca50cfcaf11a257627f14a7aae860fabd48e65ccfc3c52a5"
+  }
+}

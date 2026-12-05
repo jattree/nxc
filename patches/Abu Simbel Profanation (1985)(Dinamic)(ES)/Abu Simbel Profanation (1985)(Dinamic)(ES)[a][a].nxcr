@@ -1,0 +1,214 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.abu-simbel-profanation-1985-dinamic-es-a-a",
+  "revision": 1,
+  "game": {
+    "id": "abu-simbel-profanation",
+    "title": "Abu Simbel Profanation"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Dinamic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Abu Simbel Profanation (1985)(Dinamic)(ES)[a][a].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "465a33ca98585691577169c2e85c2aa0b1dc14799999423111632c19ac234c2f"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "63222c471870d5f0643f839c8f9eab46250ea1032f90d241dd35e0583f8cf5cf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b2912edc811e986488aa0bede101338a32b5c8b564c6617ec92cfd593a8deff8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4f9d6a440242021a10b8b1f214746ed25dbb729fa0f4db2de2b001b55200f04f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "language",
+          "name": "English"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1ef212456620ed350b9bab0c5a82d6cdf28df6203560ec0ff6373391bffa607b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "language",
+          "name": "English"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cbd7cca93ef45a3e4f26bcf046bec9950f206a6b3da317e1285d3043534970cf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "English",
+      "binding": {
+        "stream": 1,
+        "kind": "language",
+        "name": "English"
+      },
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "effect": "language",
+      "description": "Select English in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "950733bed51dbab21e329514a5d9221351544f468c68b13acc7549f43b7def66",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "language",
+        "name": "English"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Immunity"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 3,
+        "name": "No enemies"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "bd218fdc35ab7d0edc6ffa6f3a91acbec3a8cd7eabdda3822c527f6e70f62590"
+  }
+}

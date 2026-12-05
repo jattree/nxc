@@ -1,0 +1,88 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.double-dragon-1988-mastertronic-plus",
+  "revision": 1,
+  "game": {
+    "id": "double-dragon",
+    "title": "Double Dragon"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mastertronic Plus",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Double Dragon (1988)(Mastertronic Plus).tap",
+          "kind": "tap",
+          "size": 172027,
+          "sha256": "7818d13a67b93cefe3cedf6663bbeed728b5029f20a3c4992fe138abd0a782fb"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e7e55feafd34bfc3ae8405eccd99496a3ee1bf16cfb3e7b973dcff3765fd338c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "287e3ae1cbbdb03e2d393a2779c19e3e52f98449f2ccd2bb4e347a1f2dfcaa23",
+    "patch_version": "1.1",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite credits"
+      },
+      {
+        "number": 3,
+        "name": "Freeze timer"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "8991eb0263580a2843d2a87e9877e71408e6f0a628dd709090ad55da0b627cce"
+  }
+}

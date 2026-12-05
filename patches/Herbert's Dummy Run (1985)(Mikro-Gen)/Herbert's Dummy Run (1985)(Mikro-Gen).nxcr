@@ -1,0 +1,166 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.herbert-s-dummy-run-1985-mikro-gen",
+  "revision": 1,
+  "game": {
+    "id": "herbert-s-dummy-run",
+    "title": "Herbert's Dummy Run"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Herbert's Dummy Run (1985)(Mikro-Gen).z80",
+          "kind": "z80",
+          "size": 37942,
+          "sha256": "24719ccd39a61c3920918d9654691af74537d9bb5bd99e933e9646a4ba80ec00"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7859b9168d721d7cfa1e79df9f1da4a4a4ce4d2d06a1ddb1229d234308dbd925",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0f3b9187e983931a1184cd3e909fd6d2f224daa2cac0a9bce97ddd60be564116",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "45e29cec3c78532b246e3f191c74b54c235ab4c91806f1e4ca1a20224e02ec6c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "02fdf5809ecefadba09effcc080e61929c968a9320b762ee377a21a1e2bcad09",
+    "patch_version": "1.5",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Partial immunity"
+      },
+      {
+        "number": 3,
+        "name": "Working torch"
+      },
+      {
+        "number": 4,
+        "name": "Loaded pop gun"
+      },
+      {
+        "number": 5,
+        "name": "Loaded catapult"
+      },
+      {
+        "number": 6,
+        "name": "Real ten pence"
+      },
+      {
+        "number": 7,
+        "name": "Remove moving enemies"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "e25d3cf1513d252b7cf89cd14260fc526bbd31c546d4c5df62ffbbcab2c29f9e"
+  }
+}

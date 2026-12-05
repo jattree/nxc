@@ -1,0 +1,609 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.r-type-1988-electric-dreams-software",
+  "revision": 1,
+  "game": {
+    "id": "r-type",
+    "title": "R-Type"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1988)(Electric Dreams)[a2].tap",
+          "kind": "tap",
+          "size": 132823,
+          "sha256": "5c717a51b6eb12dd7848c09e1c389e60ac07ea74c693552d84eb6715f4527f73"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1989)(MCM)(ES)(en)(Side A).tzx",
+          "kind": "tzx",
+          "size": 37952,
+          "sha256": "e531572ca38305e931376714a494305306b4fa901223dd01e5f391760313c651"
+        },
+        {
+          "name": "R-Type (1989)(MCM)(ES)(en)(Side B).tzx",
+          "kind": "tzx",
+          "size": 95341,
+          "sha256": "01cc99f10ddb21484af1c705a7cee4d3e945649052704207ba63925711167d5e"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1988)(Electric Dreams)[+D multiload].tap",
+          "kind": "tap",
+          "size": 137935,
+          "sha256": "5f841cd8c3f95c0c50a5802a63f7c697db6720c902f18d649056c53b2582ab62"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1988)(Electric Dreams).tzx",
+          "kind": "tzx",
+          "size": 139632,
+          "sha256": "5942fe287026e8eb58981c706887b5affe25e82adc326f959788a4ed2e7bd518"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1988)(Electric Dreams)[a3].tzx",
+          "kind": "tzx",
+          "size": 138846,
+          "sha256": "41e3a25bde1d8354f33bac444ecc3a9d94242bded0a445d65af13f2a9bb3421e"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Biz, The - R-Type (1990)(Ocean)(Side A).tzx",
+          "kind": "tzx",
+          "size": 43520,
+          "sha256": "338583a42b7923104a1f9b96e3807a6bedf2d6bc6538e4fc1d30eca064d05cfd"
+        },
+        {
+          "name": "Biz, The - R-Type (1990)(Ocean)(Side B).tzx",
+          "kind": "tzx",
+          "size": 95635,
+          "sha256": "b4cfdab19aba60b44982d41947f26de12939d769db2e9e462258ebc45f14a781"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1988)(Electric Dreams)[a].tzx",
+          "kind": "tzx",
+          "size": 43384,
+          "sha256": "a92a6fe4d5c29099cc58237daf1ba2f5651086227d95f1109c2c488991f57165"
+        },
+        {
+          "name": "Biz, The - R-Type (1990)(Ocean)(Side B).tzx",
+          "kind": "tzx",
+          "size": 95635,
+          "sha256": "b4cfdab19aba60b44982d41947f26de12939d769db2e9e462258ebc45f14a781"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "7fa7360165abbc41e557a476b4e92c75d796a544f29505620c93135909f5e4fc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "80c4d46535d3aaeb11f0e040e7577b303de5273f90db73fd04e1e1c88fa939b6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "860ef56c248e8fe2b6c6a5e37090b6c4f70606bbb571b7b7f95b351d55c5a7cf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "AY effects, no music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "6b6fd56522e54640ae94cad8341e94401d31c52dbdf4d42da183aa9fc2f7a67e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "f4dad1e19867942ead03c99b58c9692cf5e0cb4839d3ae8c3b5595fa8c69d63c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "d3a0fbca89b463a8cca999c16713e24475a2fa0ad01587b8d41036e11beae262",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "AY effects, no music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "035a198175d5b27ec0f402d6c836c5b45cde5d04983cf385b77cdbf09d5ff532",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "6f55e2b5c5a60d8eb0bebc4c7fccdfc8e836601b46920ccedffdddd427c4228a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "7272c70fa37ff9a3fa34b412943a4a6c2fc4c4e397a2e16e55639de542845b79",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "AY effects, no music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "24e9708ec1315bc0a4c73f7a94ab54ba06e9def665867df1ad9b5dc02dd2b073",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "19f7f5c4e87a6bd6a25ee74b98107776c6a34502b9db09264e085f7793318adc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "AY effects, no music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "40322e023c80d33438b54d29556f01430829785483091a73d2c1a98788ec8ef7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Advanced intro screen",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Advanced intro screen"
+      },
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-3",
+        "set-0-1-3",
+        "set-0-2-3"
+      ],
+      "effect": "other",
+      "description": "Select Advanced intro screen in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Music",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Music"
+      },
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-3",
+        "set-0-1-3"
+      ],
+      "effect": "other",
+      "description": "Select Music in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "AY effects, no music",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "AY effects, no music"
+      },
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-2-3",
+        "set-0-2-3"
+      ],
+      "effect": "other",
+      "description": "Select AY effects, no music in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-3": {
+      "label": "Kempston mouse",
+      "binding": {
+        "stream": 3,
+        "kind": "toggle-logic",
+        "name": "Kempston mouse"
+      },
+      "views": [
+        "set-3",
+        "set-0-3",
+        "set-1-3",
+        "set-2-3",
+        "set-0-1-3",
+        "set-0-2-3"
+      ],
+      "effect": "other",
+      "description": "Select Kempston mouse in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "9fb16520b51128b5413c8be97ec50f77eb1b2af9874fea81a25ac07bfc5dbe4e",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Advanced intro screen"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Music"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "AY effects, no music"
+      },
+      {
+        "stream": 3,
+        "kind": "toggle-logic",
+        "name": "Kempston mouse"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Absolute invincibility"
+      },
+      {
+        "number": 4,
+        "name": "Immortality"
+      }
+    ],
+    "option_rules": [
+      "Music excludes AY effects, no music"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "cdd501105df6381aec827965061e03d6df4b859329ef606cb88b8c298117deaf"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.tranz-am-1983-ultimate-play-the-game-16k",
+  "revision": 1,
+  "game": {
+    "id": "tranz-am",
+    "title": "Tranz Am"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Tranz Am (1983)(Ultimate Play The Game)[16K].tzx",
+          "kind": "tzx",
+          "size": 16181,
+          "sha256": "e7ac1347453c833448c2f846259f637352ddeab4d5903d6213129e2b44c23daf"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Tranz Am (1983)(Ultimate Play The Game)[16K].tap",
+          "kind": "tap",
+          "size": 15934,
+          "sha256": "9ec00203cac9120202ed001ae13321b68f79e805d0434742c05f7740f8c2533c"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Tranz Am (1983)(Ultimate Play The Game)[a][16K].tzx",
+          "kind": "tzx",
+          "size": 15991,
+          "sha256": "7084292fa3e1e552938b5a82a745ed54da008deff887064533bf7aaa39860598"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "0a78ffba39e8918a23a6b4a7ca717cb080cb586d121a1d449d3e815c035cfe2e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "d224cc5ae163b6b58df4d9b2657a2f9f761f085b4f7afda5e4fde29009ef9d58",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "ce7c8698c7e35ef9ed1dce5f8e086641311ecab99f8b9d030ff4b0c4e82898bd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "fb6735b48c780c43867f6abfcebe6f643088e67a248e9943d1d91f272162fa6c",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite fuel"
+      },
+      {
+        "number": 3,
+        "name": "Infinite temperature"
+      },
+      {
+        "number": 4,
+        "name": "Immune to cars"
+      },
+      {
+        "number": 5,
+        "name": "Immune to obstacles"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "027f7d125456a7d9321804b86e50d0f7992fbd2dc38137a97afa0b0e7a9a98bb"
+  }
+}

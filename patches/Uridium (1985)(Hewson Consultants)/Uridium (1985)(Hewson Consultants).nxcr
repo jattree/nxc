@@ -1,0 +1,110 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.uridium-1985-hewson-consultants",
+  "revision": 1,
+  "game": {
+    "id": "uridium",
+    "title": "Uridium"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Hewson Consultants, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Uridium (1985)(Hewson Consultants).tap",
+          "kind": "tap",
+          "size": 47591,
+          "sha256": "f750f087d674efc15e6c3fe1c2bf203298a0b06b68d4ea612ca5f82a7a8da377"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "71c695528d39f26824da2583b6bfab8de5b977f98692030c8beb2f4a9d91539a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "168f60aa036cd8bc6c97fe22fa31c9e1ac09ef385c902a768d30e5956f137509",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "da4eb96ff92eccf96ebcd1596369083f66d31422cfd8798caec2fd31acd2952f",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Immune to ships and walls"
+      },
+      {
+        "number": 4,
+        "name": "Start with 9 lives"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "2c2d0195e0bb4f61696680f6084b88c3ba8c9b3b099d6e4943009f6ff0dd187c"
+  }
+}

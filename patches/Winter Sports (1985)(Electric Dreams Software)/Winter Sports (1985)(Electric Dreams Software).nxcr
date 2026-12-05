@@ -1,0 +1,210 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.winter-sports-1985-electric-dreams-software",
+  "revision": 1,
+  "game": {
+    "id": "winter-sports",
+    "title": "Winter Sports"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Electric Dreams Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Winter Sports (1985)(Electric Dreams Software).tap",
+          "kind": "tap",
+          "size": 212620,
+          "sha256": "83446b62c3aca5ef1763e80a1fc8c7cce2111542fc7aa130fa8bb325edf5889b"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1f1c9ac27f1f9918afc0401dbf7d6ba46e3f53182124fda9951136c9063cb80a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7f72b3bc54ece1e011dfd88d60906d8142c3bce034960973ba3fab798a748252",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7f399a310226fa8758b4410255733c9d8f34bad6e251828790ec53a6ceb54e9b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original pace"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d2d331d9c6e5d7bcb98a45e854dafbab15951b6b96900fbe98c3c2af2834170f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original pace"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "12f68eb1a0536db24e044ab79b2a3da9b077da3a16e710e6c1c18c6650be8981",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Original pace",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original pace"
+      },
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "effect": "other",
+      "description": "Select Original pace in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "482a6bbfbc4f3daf65edea507dbcd4b1db4e51512db8c9782846a72fd4630582",
+    "patch_version": "1.0",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original pace"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Your clock stops"
+      },
+      {
+        "number": 2,
+        "name": "Missed gates count"
+      },
+      {
+        "number": 3,
+        "name": "Endless stamina"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "2686b2eccd14e9bbcc4f72ab17df567a66ddff3324307515e2f75d22b983ffc1"
+  }
+}

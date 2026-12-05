@@ -1,0 +1,311 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.turrican-ii-the-final-fight-1991-rainbow-arts-48-128k",
+  "revision": 1,
+  "game": {
+    "id": "turrican-ii-the-final-fight",
+    "title": "Turrican II: The Final Fight"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Rainbow Arts, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K].tzx",
+          "kind": "tzx",
+          "size": 356059,
+          "sha256": "034faa3d7ce18d5e8dff66169e97fd203e5db3db01d2e3e58ce66e50f2ef270d"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6ff8aa5fe32d26af80a8068645bf193538f5ed1b594eafe53fe170c821971787",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Steady speed"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9ac72cc244d8a302ca7cc5f9139ca99c52e57ba32f2e5beb636f5c733c8ab763",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3b6a18e92bb87a337cd0f8c28e2bb420e633bfc54eddee0bfbebd32aa4051683",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6cc50f2e9064aed0f3384f9d6f7f7cb0ac6f5eb68b8e0b97c19ee595ead922dd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Steady speed"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2b1fdc9123412e2c3066ad2cc264aeea68e1a87bd629f0cde16f91f61e0f7c49",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Steady speed"
+        },
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "adb782b27858063767607dc5c1b99338cd1d464c16965e2cf76713f41d2ca53b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-2-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a9691844aaf8f1d1f145e4fed0fe18468f5af55f0a03660cbaf6dc9234e468b9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-2-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Steady speed"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Atari ST music"
+        },
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ad01d2164ce8da7c299dc5ae49c2717641d4ea54ccb427528574c6b05ce391cd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-1": {
+      "label": "Steady speed",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Steady speed"
+      },
+      "views": [
+        "set-1",
+        "set-1-2",
+        "set-1-0",
+        "set-1-2-0"
+      ],
+      "effect": "other",
+      "description": "Select Steady speed in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "Atari ST music",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      "views": [
+        "set-2",
+        "set-1-2",
+        "set-2-0",
+        "set-1-2-0"
+      ],
+      "effect": "other",
+      "description": "Select Atari ST music in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-1-0",
+        "set-2-0",
+        "set-1-2-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "c116c8ac9014fbb4f3ff639b89d4ad9a1fbe43860c4c32dade277fad904fe4c3",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Steady speed"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Atari ST music"
+      },
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives and time"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "09c338acea4992ce8ce915cb8f22cb1c1c8d566609fc8a93f792676ad8183021"
+  }
+}

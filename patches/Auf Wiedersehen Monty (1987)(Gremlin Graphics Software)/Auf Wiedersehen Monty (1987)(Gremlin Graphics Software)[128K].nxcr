@@ -1,0 +1,114 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.auf-wiedersehen-monty-1987-gremlin-graphics-software-128k",
+  "revision": 1,
+  "game": {
+    "id": "auf-wiedersehen-monty",
+    "title": "Auf Wiedersehen Monty"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Auf Wiedersehen Monty (1987)(Gremlin Graphics Software)[128K].z80",
+          "kind": "z80",
+          "size": 69375,
+          "sha256": "845849be41083e70927232af2485979f3679d72ec575833e42d4a2077c5c496f"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b750bd63bfb0e328c1745cc77b3dcece27ac28f1c269c1074a017583316adcc9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "63de13f88f8ea62ee1dafe691fad981f41be352283cc0a95d0fb37c06d894bc3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "f76538aeaec5b492305ae5e68da640bded65a495d76a715a38187b16d220f4eb",
+    "patch_version": "1.3",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Aliens do not kill"
+      },
+      {
+        "number": 3,
+        "name": "No crushers"
+      },
+      {
+        "number": 4,
+        "name": "Water does not kill"
+      },
+      {
+        "number": 5,
+        "name": "No tickets needed to fly"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "986c2c59b082d6e540d140a1bfd3e54e6e88662c43230954f75609ec2589e5d8"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.chuckie-egg-1983-a-n-f-a3-a3",
+  "revision": 1,
+  "game": {
+    "id": "chuckie-egg",
+    "title": "Chuckie Egg"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F)[a3][a3].z80",
+          "kind": "z80",
+          "size": 19515,
+          "sha256": "0eeea28f18c014caa6431bbeef1c68a1a86f82bab7e0f97213de67908eeece96"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b7d6af7c207c7ff6fb9ff5fa42f9253d05e6b213361a3b982a46dc4af8c98b97",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c5120414b44d42bff42d0822e9577b90cfe9d3e0ca3ef85d33ace98c8c2fc24f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "205bd3925ed5ca614ab6e62996174ccbb0ae5a9e9c922bf2e3f72530a4d5b0ab",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "9b7226ab2aa03ecfc2c65f96430d0130351aa842fec66a09db72685f3e3907d6",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite bonus"
+      },
+      {
+        "number": 3,
+        "name": "Infinite time"
+      },
+      {
+        "number": 4,
+        "name": "Very slow big bird"
+      },
+      {
+        "number": 5,
+        "name": "Big bird doesn't exist"
+      },
+      {
+        "number": 6,
+        "name": "Slower hens"
+      },
+      {
+        "number": 7,
+        "name": "No hens"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "d08febbd2e11cb35b8b4c420b2769103b4f2480969d0a1e203155f11de36b716"
+  }
+}

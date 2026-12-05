@@ -1,0 +1,154 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.cabal-1988-ocean-128k",
+  "revision": 1,
+  "game": {
+    "id": "cabal",
+    "title": "Cabal"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean Software, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cabal (1988)(Ocean)[128K].z80",
+          "kind": "z80",
+          "size": 95614,
+          "sha256": "97763411de572a800609130d19a15d667f6fcdae9aebc3d4e6b44211fa820dc6"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "077898201e4649bc7de679cd2e32f4869b4c832989f36bbdaafdeb464e48676c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5d9519cf29ffe4309a297790b520c2e93a7c2b596e95f2f74307cd017219429f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1f6563421fe82399d7ed76aa6dfd0bde5198505218b2c9d59e681a34d2690a68",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "a3182de7b7715292eb0c0a32da214199b91e20caa8123a54130006280f79eb34",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Bullet immunity"
+      },
+      {
+        "number": 3,
+        "name": "Infinite grenades"
+      },
+      {
+        "number": 4,
+        "name": "Hold to throw grenades"
+      },
+      {
+        "number": 5,
+        "name": "Picked-up weapons last"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "7ca297030624125ba3480d2db6b1b3c3aca72c39e0f8495441fbc5b65b9eff40"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.wanted-monty-mole-1984-gremlin-graphics-software",
+  "revision": 1,
+  "game": {
+    "id": "wanted-monty-mole",
+    "title": "Wanted! Monty Mole"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Gremlin Graphics, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted! Monty Mole (1984)(Gremlin Graphics Software).tap",
+          "kind": "tap",
+          "size": 49411,
+          "sha256": "8c4e5a24154c578deb1116b789c4a79a3f9916938a0089d63f183f748d3c8008"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b10bb09e17e041b4732461012d7e5e79fe23a61787510e8d1cce9818adaf1d63",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "f13a89c6b7d03349718d79b79c78115676199c9aee4cdd65bd05d9fc70b7a039",
+    "patch_version": "1.1",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Safe to fall"
+      },
+      {
+        "number": 3,
+        "name": "Stop crushers"
+      },
+      {
+        "number": 4,
+        "name": "Enemy contact immunity"
+      },
+      {
+        "number": 5,
+        "name": "Freeze moving floors"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "88f8a3ca54555af1e11e373e6f9b6c4abe172555992caa42ea141ebf7a9e0855"
+  }
+}

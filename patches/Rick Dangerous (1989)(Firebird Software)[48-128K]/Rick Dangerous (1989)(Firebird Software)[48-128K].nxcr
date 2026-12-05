@@ -1,0 +1,154 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.rick-dangerous-1989-firebird-software-48-128k",
+  "revision": 1,
+  "game": {
+    "id": "rick-dangerous",
+    "title": "Rick Dangerous"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Firebird Software, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rick Dangerous (1989)(Firebird Software)[48-128K].tap",
+          "kind": "tap",
+          "size": 41411,
+          "sha256": "c20d04454f1e7e1199a087c675eb6cd892037d1c4b1fb226076c65db806db350"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "85b2822ff900944b2452fe1f3a1bc390235906d4e1acddbbe7430a49850c2c44",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6975a44edb3bec5abe46b2a9b49f9a30d8669b8d9f1f79498033970fe3f5dcbc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "eb48b68ba762234eddf57d07beb9a943b18cb470260f75bfca8dcdeded3a2146",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "efa1448834e3e620f3843c6fed63977c0459668e744f6cda549cddd239f112a9",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite bullets"
+      },
+      {
+        "number": 3,
+        "name": "Infinite dynamite"
+      },
+      {
+        "number": 4,
+        "name": "Immunity"
+      },
+      {
+        "number": 5,
+        "name": "Enemies die on arrival"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "55478649d9a7b591b34d7a9d672231648ece4d9d0e8a1bef5db8d22a77bd1867"
+  }
+}

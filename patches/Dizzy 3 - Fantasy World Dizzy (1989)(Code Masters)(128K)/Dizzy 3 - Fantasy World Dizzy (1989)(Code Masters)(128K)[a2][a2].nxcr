@@ -1,0 +1,166 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dizzy-3-fantasy-world-dizzy-1989-code-masters-128k-a2-a2",
+  "revision": 1,
+  "game": {
+    "id": "fantasy-world-dizzy",
+    "title": "Fantasy World Dizzy"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K)[a2][a2].z80",
+          "kind": "z80",
+          "size": 61996,
+          "sha256": "758550ff28d0a792b8b64ff139bf30db9697d16dbb635b08e2e1d6c25471f746"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "31d46d4511ac0a9566f2e50b35d618db74bec46d68fca09d7c80a1b33e88774e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cdfd033a2b8b5ed767000a9bd459feb7a0f87ded526fd3a2aaa1b8bd33bec7ec",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "09905f52710bfdf3b729e0fccdd2b58823b005a33b475d7b3003d59370d7425c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "8aaab4050bf4e9b05d0868294127da3aff2ecdaf06e6644e76742f0dc9c9eebb",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immune to flame"
+      },
+      {
+        "number": 3,
+        "name": "Immune to rat"
+      },
+      {
+        "number": 4,
+        "name": "Immune to dragon's fire"
+      },
+      {
+        "number": 5,
+        "name": "Immune to armorog"
+      },
+      {
+        "number": 6,
+        "name": "Immune to gator"
+      },
+      {
+        "number": 7,
+        "name": "Immune to sharp daggers"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "fb7c490ae0cb064535d66fae79f5b2e4afdf4cab9a3dc7021ebfbdc0235bdfc9"
+  }
+}

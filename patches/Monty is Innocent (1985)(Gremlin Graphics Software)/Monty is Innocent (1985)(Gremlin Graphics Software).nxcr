@@ -1,0 +1,102 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.monty-is-innocent-1985-gremlin-graphics-software",
+  "revision": 1,
+  "game": {
+    "id": "monty-is-innocent",
+    "title": "Monty is Innocent"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Monty is Innocent (1985)(Gremlin Graphics Software).z80",
+          "kind": "z80",
+          "size": 43089,
+          "sha256": "980a2b046fe9221106f103cbf9dbec8dc372549450c7dc5cc781c3e031b814ad"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "76fcb6d371f274b58f0bcac47b811c01aec2df13c90a70d999cbd9af2f2a1eee",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c17c43395dea318d44195c13385addbc64045dd8d01345463469704b291dceeb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "3f74695bdea45edff6fac568529611b3e3502bbfc7505943ee571d30e2621cb8",
+    "patch_version": "1.3",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Guards do not catch you"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "2898bd98a398006d4cae3d37e021c2b0bfa0ad9921d7393ea0679893fec627b6"
+  }
+}

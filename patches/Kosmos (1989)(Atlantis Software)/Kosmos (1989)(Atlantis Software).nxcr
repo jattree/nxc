@@ -1,0 +1,227 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.kosmos-1989-atlantis-software",
+  "revision": 1,
+  "game": {
+    "id": "kosmos",
+    "title": "Kosmos"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis).z80",
+          "kind": "z80",
+          "size": 39615,
+          "sha256": "1128fa38d9dfe3237ef66fd338f8584ea977b5c9c7d9b68dc3bea49648e7a893"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis)[a].z80",
+          "kind": "z80",
+          "size": 39609,
+          "sha256": "dba4e528661c9e9bb76699efdedd3d237319ac86f8e63bba87e6420432ad613d"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis Software).z80",
+          "kind": "z80",
+          "size": 39724,
+          "sha256": "3ae9f33075272d2023fd85def7c4e4c36c5ec64d0f983924243f3dc655bb6e89"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis)[a].tzx",
+          "kind": "tzx",
+          "size": 39713,
+          "sha256": "11218d77da18c4941cad4f165b23cdd4cc2e207409d245118b9fc457114cc9e2"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis)[a3].tap",
+          "kind": "tap",
+          "size": 39679,
+          "sha256": "5e6f2ed98c4fdb36ceae12c45fb045a8b390cdae0c8b7876e1696c7ef70b7d39"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis)[a].tap",
+          "kind": "tap",
+          "size": 39622,
+          "sha256": "8d848e46fd6f22d4b407dec9062e0734b578277c05133741610aa6a5bb65e7ef"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis).tzx",
+          "kind": "tzx",
+          "size": 48254,
+          "sha256": "756cbde53a9f4ef4109df916e5e02d5197867dde2f22e2a405ea6f58cb45ad83"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis).tap",
+          "kind": "tap",
+          "size": 48190,
+          "sha256": "f404cb89fcc8658d8b951f7420921ae4e26d22d03445bba084689d955bfedb1e"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-6",
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "bf69bff967da1ecb15c09e689b236a1542370745462ddb6570a4079899350658",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "acd1a246eca26d692360d490c35d2e8f88910fe1c6cca82cf25c79b601aa0243",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-1": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "01e653cd76c9d62e8e660bcc2d94262d11ea36d60d6231206b8882f6b02de06e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "13b892afb7c1059d32d8c99c26e0433ff7f7a325f7d2e617cab7b928b3a54c8d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "4c3ecc505b497446d280235a975f06d387ef5cbc229f244a71d628160fd4e888",
+    "patch_version": "1.2",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite oxygen"
+      },
+      {
+        "number": 2,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 3,
+        "name": "Start with 1000 kredit"
+      },
+      {
+        "number": 4,
+        "name": "Keep purchase money"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "7e58d82609095e56d708440564f68558d82ab284f14bd7dfecfb117714befd5c"
+  }
+}

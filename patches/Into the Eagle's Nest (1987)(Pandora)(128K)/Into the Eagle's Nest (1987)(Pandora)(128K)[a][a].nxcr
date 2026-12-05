@@ -1,0 +1,150 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.into-the-eagle-s-nest-1987-pandora-128k-a-a",
+  "revision": 1,
+  "game": {
+    "id": "into-the-eagle-s-nest",
+    "title": "Into the Eagle's Nest"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Pandora, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Into the Eagle's Nest (1987)(Pandora)(128K)[a][a].z80",
+          "kind": "z80",
+          "size": 49170,
+          "sha256": "8271863062cff130aee417e94c2a1617afa77a11b1f1892b3e0baec7bc07479f"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4e0201f07db9a93b6ae0e36780d17c6a1784a9672a459ad586586c25561394af",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5e77016bd414cab5374fda2363d2cfc02d31bf36fe5844bc41d4dce4891e7c33",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ae2928402c7a12cc36d70e52e826de11d3400435c3fec0102457fe30bc4f4a58",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Ynicky",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "0426ef8e62bd329830f00ac697a607403ac1964e4a4a7bfd6db2441dac67995b",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 2,
+        "name": "Infinite keys"
+      },
+      {
+        "number": 3,
+        "name": "No injury"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "1ae177d0b2620de4abf9bf97b30133052772aea059aed20ce7983cb97ba4fa3d"
+  }
+}

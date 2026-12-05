@@ -1,0 +1,105 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.cyberun-1985-ultimate-play-the-game-a",
+  "revision": 1,
+  "game": {
+    "id": "cyberun",
+    "title": "Cyberun"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate Play The Game, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyberun (1985)(Ultimate Play The Game)[a].z80",
+          "kind": "z80",
+          "size": 42567,
+          "sha256": "c84863f1afaa6e0c930b36819bc080493ec3e91451a9be0669c866375c370135"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a4a99e8226237d4ab0ce2fe1bf8c3cf724fa55c70d00fe6784dcdb85e9f47f2a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9aacea199f74ea691fa0c27f54c9fffdd42fb491e28da3aef9593eec4fe778bb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "b093943246d4cd1c7bcec8df18216ea86ce735699e1fd5720e0c2b0ec831d1ba",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite shields"
+      },
+      {
+        "number": 3,
+        "name": "Infinite fuel"
+      },
+      {
+        "number": 4,
+        "name": "Fully built ship"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "6b71582b48406eeb5ae48cee6f525f79bed3cfc7ed5299622bddb73c4ea283db"
+  }
+}

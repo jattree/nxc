@@ -1,0 +1,93 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.impossamole-1990-gremlin-graphics-software",
+  "revision": 1,
+  "game": {
+    "id": "impossamole",
+    "title": "Impossamole"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Gremlin Graphics, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Impossamole (1990)(Gremlin Graphics Software).tzx",
+          "kind": "tzx",
+          "size": 153113,
+          "sha256": "59deb3041ea40d1255cc663a89d59c510009632f9ef2690fe8a613881c58f584"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8abefc4c628617e14118d6dfef9ca72650d58a877353c7352eb9104943ef079f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "60e26e2e19deabb2a2ae2e248214c452444df88f03d451e298ff238a74fa54ad",
+    "patch_version": "1.1",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "No damage from shots"
+      },
+      {
+        "number": 3,
+        "name": "Infinite lives"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "f731aee3b47b645e7e09334c3acaf227f07706cb05eed66d290b1ec4d4f0420c"
+  }
+}

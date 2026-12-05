@@ -1,0 +1,162 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.ghosts-n-goblins-1986-elite-systems-aka-ghost-n-goblins",
+  "revision": 1,
+  "game": {
+    "id": "ghosts-n-goblins",
+    "title": "Ghosts 'n Goblins"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Elite, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Ghosts 'n Goblins (1986)(Elite Systems)[aka Ghost 'n Goblins].z80",
+          "kind": "z80",
+          "size": 47109,
+          "sha256": "d48f19a671d68ba81304b117877001feff9caa21c3913951a3c5d0d23498f3b9"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f31525404c03f07cd7e9dea866e1024d6af3371b0e3a867d35d60ad1dfe29f4e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "be23191fe347e498db3fadc6c82e4da7b317114fe17e332a7989f8cada6cd053",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d224e896d6ada8ba4c966d3aae3c1857cd050b0bc667faec7b4283506edfe115",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "8b15df874190a70603d56b774b89b4a10c5f8410673862f17d80e2898499944a",
+    "patch_version": "1.8",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "Invincibility"
+      },
+      {
+        "number": 4,
+        "name": "Start at level 2"
+      },
+      {
+        "number": 5,
+        "name": "Start at level 3"
+      },
+      {
+        "number": 6,
+        "name": "Always the dagger"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "91a3092d5259c7aa4ccf2e840a6c6b4929fc6ce184f077d0b591ecd9ba473c36"
+  }
+}

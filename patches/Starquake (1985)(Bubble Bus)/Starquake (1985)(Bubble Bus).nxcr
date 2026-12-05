@@ -1,0 +1,110 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.starquake-1985-bubble-bus",
+  "revision": 1,
+  "game": {
+    "id": "starquake",
+    "title": "Starquake"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Bubble Bus Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Starquake (1985)(Bubble Bus).z80",
+          "kind": "z80",
+          "size": 41999,
+          "sha256": "658cae0461b55aa23c045941abba8e728019b38004ec9797cab3e96e6c8f7467"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "67d85a588dff6bfd9aec2fae0bd57dc828be164446ee7bdaf2a3bc5358946afe",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4b3b6f8237d0e757e71dfa0e7e04fc638b6350dc1b416619d927e9fd27813bb3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "f48809e7085b02e2e5bd80b79fbfe2d5c3dba80c6cb371c275024d0b7b93a67e",
+    "patch_version": "1.2",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 3,
+        "name": "No aliens"
+      },
+      {
+        "number": 4,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "488d580a65e65f27781ff47babb5cdaa8268db107004a5dfcd9aa0ade4a4d7f3"
+  }
+}

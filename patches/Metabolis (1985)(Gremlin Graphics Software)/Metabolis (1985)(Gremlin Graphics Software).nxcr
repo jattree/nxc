@@ -1,0 +1,97 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.metabolis-1985-gremlin-graphics-software",
+  "revision": 1,
+  "game": {
+    "id": "metabolis",
+    "title": "Metabolis"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Gremlin Graphics Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Metabolis (1985)(Gremlin Graphics Software).z80",
+          "kind": "z80",
+          "size": 42745,
+          "sha256": "0b710e1e2071f154a1bca47d7b2baf334936783951e1212b2ac94eede73c98ee"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c833fcefe9fdfa47b7ed18dd96583f396bae56243db4b6f273e87ad2016e6fa7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f247555de38cd0387696033cda171cec11c09ff93c522651165c676e214029cc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "e4c703c75667167659b5c55ccdfe20085706c15ee48777fbf339542ba721bf3f",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "No life-force loss"
+      },
+      {
+        "number": 2,
+        "name": "Steady heartbeat"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "6e004814d74923dde67fac9c1b6df2fa4575db7d09e48da531d3ece0c3054b9d"
+  }
+}

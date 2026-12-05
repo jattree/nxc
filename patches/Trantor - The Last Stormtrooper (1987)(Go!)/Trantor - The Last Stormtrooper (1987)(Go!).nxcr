@@ -1,0 +1,118 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.trantor-the-last-stormtrooper-1987-go",
+  "revision": 1,
+  "game": {
+    "id": "trantor",
+    "title": "Trantor"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Go!, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor - The Last Stormtrooper (1987)(Go!).z80",
+          "kind": "z80",
+          "size": 39785,
+          "sha256": "9fe2111e52f8da06b78d2b8096600ce4e5f93b69da21403767f2b58810d20b1b"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "303ea964d8f2effaaa0ba5292085ba937a6eddc1d6b634a8a3b2f4f8b000888d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cf3397a3a2cf8481e4f6b1bf6dc01e8b6135b87c18e2bff353ae167fe9852dba",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "47ae02d94a9d02ed30ff145816b1a072bad5f32d6d86a20ed08afa74c8024a42",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 4,
+        "name": "Stop enemy respawns"
+      },
+      {
+        "number": 5,
+        "name": "Block lethal contact"
+      },
+      {
+        "number": 6,
+        "name": "Keep collected shield"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "f8fd1e9f13e85f7395048b1a0236478ddfff6fca3ee0ad661d496c06da1ee3fd"
+  }
+}

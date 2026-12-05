@@ -1,0 +1,162 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.spellbound-1985-mastertronic-added-dimension-128k-magic-knight-2",
+  "revision": 1,
+  "game": {
+    "id": "spellbound",
+    "title": "Spellbound"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mastertronic Added Dimension, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Spellbound (1985)(Mastertronic Added Dimension)(128K)[Magic Knight 2].z80",
+          "kind": "z80",
+          "size": 85709,
+          "sha256": "390fa01c891de262fd90e67c5d59c604077bc6b51bf2e72027ca84b986871e87"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3fad985f097fbfc4007c28378c6fc5a971c680eb75aa1a7f18f878db882408f7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0fa3a421f9e21bbab353156af1ccb83e44d56f419ca649186a232ae54a8677e3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a3c76c4f7f92af8ebb44881c8ab17dd012244b4071686f1954949913f867281a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "6187327ff7af41b0d475227bb61e4b29adb148bdfce3d8992e906bcc20c79cdf",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite strength"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "Infinite spell power"
+      },
+      {
+        "number": 4,
+        "name": "Their strength kept"
+      },
+      {
+        "number": 5,
+        "name": "Their spell power kept"
+      },
+      {
+        "number": 6,
+        "name": "Their happiness kept"
+      },
+      {
+        "number": 7,
+        "name": "Their stamina kept"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "c996330711c508a4f466fad7d73e636e1595273d6b36c9cf2895e6d23cd7c594"
+  }
+}

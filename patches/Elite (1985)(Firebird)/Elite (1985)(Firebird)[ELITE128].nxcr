@@ -1,0 +1,93 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.elite-1985-firebird-elite128",
+  "revision": 1,
+  "game": {
+    "id": "elite",
+    "title": "Elite"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Firebird, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "ELITE128.TAP",
+          "kind": "tap",
+          "size": 47911,
+          "sha256": "e980928d23312ddfeffedf73df8ec76c9ae5158085b28fa801ad542928498ac0"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2c7344a673d6ac804a16db7b2674ed99bc01b442c5c4770d56244f1d25675442",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "080c59994bc498da95560f408a4bdb0ef3e4c1cc15f6bf969807c2867a3722e8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "d15dd0f2774cf297b6f0bcb28912fa7f37d290c43a5d8a37728812fa7534c8b7",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "61871e9d726199297b764291aa4b69263900ccc181120da481cb3a2084271995"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.nemesis-the-warlock-1987-erbe-software-re-release",
+  "revision": 1,
+  "game": {
+    "id": "nemesis-the-warlock",
+    "title": "Nemesis the Warlock"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Martech, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Nemesis the Warlock (1987)(Erbe Software)[re-release].tap",
+          "kind": "tap",
+          "size": 59121,
+          "sha256": "c98f675b6af35c6f513773b8db6aecc7dc8b18d7ee5d427eb1dd48c2aa561d84"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Martech, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Nemesis the Warlock (1987)(Erbe Software)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 59368,
+          "sha256": "bf17724c38221b16a8c9b69555e153fc3248712f05017a5ce776a89130bdd928"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "a77ae8e8a6f083e61d6fdcccd5c5e4a39cc816c91e53ba9a46b064a1247844ef",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "b52fac01469e9da455b736823461053737868ec4fbc35f9831a9a4ea9dfd656c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {},
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "c964c6d3923dc660174a6acf3356eaff5b2ce60aaa30b7a3b38970c1a4a9e7d1",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite bullets"
+      },
+      {
+        "number": 3,
+        "name": "Infinite acid"
+      },
+      {
+        "number": 4,
+        "name": "No torquemada's influence"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "9f05ebe513a011665d6a2e7c4e5fe0ad62fa04a5bfbc553b27e61939644e4480"
+  }
+}
