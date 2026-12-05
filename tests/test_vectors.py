@@ -130,7 +130,7 @@ class SpecAgainstVectors(unittest.TestCase):
                 self.assertLess(path.stat().st_size, 200_000, path.name)
         self.assertEqual(sorted(p.name for p in VECTORS.iterdir() if p.is_file()),
                          ["game_v1.z80", "game_v3.z80", "make_pack_vectors.py", "make_tape_vectors.py", "make_vectors.py", "pack_game.z80", "tape.tap",
-                          "tape.tzx", "tape_start.z80", "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector_label.nxc", "vector_pack.nxc", "vector_pack_m0.nxc", "vector_pack_set3.nxc", "vector_pack_set3_high.nxc",
+                          "tape.tzx", "tape_start.z80", "tapeset_a.tap", "tapeset_b.tzx", "vector.nxc", "vector.nxcr", "vector_label.nxc", "vector_pack.nxc", "vector_pack_m0.nxc", "vector_pack_set3.nxc", "vector_pack_set3_high.nxc",
                           "vector_tape.nxc", "vector_tapeset.nxc", "vector_toggle.nxc", "vectors.json", "vectors_label.json", "vectors_pack.json",
                           "vectors_tape.json", "vectors_tapeset.json", "vectors_toggle.json"])
 

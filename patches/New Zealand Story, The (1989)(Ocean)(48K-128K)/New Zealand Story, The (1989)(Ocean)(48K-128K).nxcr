@@ -1,0 +1,387 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.new-zealand-story.ocean",
+  "revision": 1,
+  "game": {
+    "id": "the-new-zealand-story",
+    "title": "The New Zealand Story",
+    "zxdb": "0003399"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "tap-and-side-b": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "New Zealand Story, The (1989)(Ocean)(48K-128K).tap",
+          "kind": "tap",
+          "size": 178176,
+          "sha256": "070d0ed5d0a15d3ae9a0adace64ee66274906c56233f562419fefbbe805d899d"
+        },
+        {
+          "name": "New Zealand Story, The (1989)(Ocean)(48K-128K)(Side B).tzx",
+          "kind": "tzx",
+          "size": 143032,
+          "sha256": "6270716b395a6baf5b51fe6121bf22e92558c8edd217388513401cca380624df"
+        }
+      ]
+    },
+    "tzx-and-side-b": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "New Zealand Story, The (1989)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 178175,
+          "sha256": "04a6eea301a7435b5f28325b78e65d7cbada96cfb84b44791bb8fc7e2641269f"
+        },
+        {
+          "name": "New Zealand Story, The (1989)(Ocean)(48K-128K)(Side B).tzx",
+          "kind": "tzx",
+          "size": 143032,
+          "sha256": "6270716b395a6baf5b51fe6121bf22e92558c8edd217388513401cca380624df"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "targets": [
+        "tap-and-side-b",
+        "tzx-and-side-b"
+      ],
+      "base": "enhanced",
+      "sets": [],
+      "mask": [],
+      "banks_sha256": "43e9f7c0061ed2615edffa2d76f301417dc82ae9f83130e1d49c7095412011a0",
+      "coverage": {
+        "playfields": "unmapped"
+      }
+    },
+    "smooth": {
+      "targets": [
+        "tap-and-side-b",
+        "tzx-and-side-b"
+      ],
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        }
+      ],
+      "mask": [],
+      "banks_sha256": "bac13ea9bb6c43f955d83c24c33dde8da6c4e70fae91fb007d7df013300d9a7a",
+      "coverage": {
+        "playfields": "unmapped"
+      }
+    },
+    "backdrops": {
+      "targets": [
+        "tap-and-side-b",
+        "tzx-and-side-b"
+      ],
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Backdrops"
+        }
+      ],
+      "mask": [
+        {
+          "bank": 41,
+          "offset": 8256,
+          "length": 4096
+        },
+        {
+          "bank": 33,
+          "offset": 8360,
+          "length": 7168
+        },
+        {
+          "bank": 22,
+          "offset": 8288,
+          "length": 7808
+        },
+        {
+          "bank": 40,
+          "offset": 9314,
+          "length": 5760
+        },
+        {
+          "bank": 41,
+          "offset": 12448,
+          "length": 3584
+        }
+      ],
+      "banks_sha256": "4faa1f1b01e91b89461d0cdce59125ae4faf57d924331157f11cb8d5cb505624",
+      "coverage": {
+        "playfields": "partial"
+      }
+    },
+    "both": {
+      "targets": [
+        "tap-and-side-b",
+        "tzx-and-side-b"
+      ],
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Backdrops"
+        }
+      ],
+      "mask": [
+        {
+          "bank": 41,
+          "offset": 8256,
+          "length": 4096
+        },
+        {
+          "bank": 33,
+          "offset": 8360,
+          "length": 7168
+        },
+        {
+          "bank": 22,
+          "offset": 8288,
+          "length": 7808
+        },
+        {
+          "bank": 40,
+          "offset": 9314,
+          "length": 5760
+        },
+        {
+          "bank": 41,
+          "offset": 12448,
+          "length": 3584
+        }
+      ],
+      "banks_sha256": "918bc08febb501e930a5a616a8f90b818519a024f0c9fac93bee3a6a9ca95553",
+      "coverage": {
+        "playfields": "partial"
+      }
+    }
+  },
+  "features": {
+    "pace": {
+      "label": "Busy-scene slowdown removal",
+      "effect": "timing",
+      "binding": "base",
+      "views": [
+        "base",
+        "smooth",
+        "backdrops",
+        "both"
+      ],
+      "description": "The main build reduces busy-scene slowdown.",
+      "verification": "Compare light and busy scenes at game updates. See release 1.6 NFO pace and replay records."
+    },
+    "smooth": {
+      "label": "Smooth scrolling",
+      "effect": "display",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Smooth scrolling"
+      },
+      "views": [
+        "smooth",
+        "both"
+      ],
+      "description": "Interpolate the camera between game updates.",
+      "verification": "Check game state at updates and camera position on intermediate frames."
+    },
+    "backdrops": {
+      "label": "Backdrops",
+      "effect": "display",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Backdrops"
+      },
+      "views": [
+        "backdrops",
+        "both"
+      ],
+      "assets": [
+        "world-1",
+        "world-2",
+        "world-3",
+        "world-4",
+        "world-5"
+      ],
+      "description": "Painted playfield scenery visible through the sky, one tile set per world.",
+      "verification": "Enable alone and with Smooth scrolling. Confirm backdrop-off views are byte-identical after a tile edit.",
+      "source": "nexclash/new_zealand_story_backdrops.py and asm/new_zealand_story_backdrop.asm in bleughb/nexclash"
+    }
+  },
+  "assets": {
+    "world-1": {
+      "label": "World 1 backdrop tiles",
+      "kind": "playfields",
+      "view": "backdrops",
+      "access": "editable",
+      "owner": 1,
+      "file": "world-1.png",
+      "codec": "nxc.nzs.backdrop-tiles@1",
+      "params": {
+        "palette_bank": 40,
+        "palette_offset": 8448
+      },
+      "spans": [
+        {
+          "bank": 41,
+          "offset": 8256,
+          "length": 4096
+        }
+      ]
+    },
+    "world-2": {
+      "label": "World 2 backdrop tiles",
+      "kind": "playfields",
+      "view": "backdrops",
+      "access": "editable",
+      "owner": 1,
+      "file": "world-2.png",
+      "codec": "nxc.nzs.backdrop-tiles@1",
+      "params": {
+        "palette_bank": 40,
+        "palette_offset": 8576
+      },
+      "spans": [
+        {
+          "bank": 33,
+          "offset": 8360,
+          "length": 7168
+        }
+      ]
+    },
+    "world-3": {
+      "label": "World 3 backdrop tiles",
+      "kind": "playfields",
+      "view": "backdrops",
+      "access": "editable",
+      "owner": 1,
+      "file": "world-3.png",
+      "codec": "nxc.nzs.backdrop-tiles@1",
+      "params": {
+        "palette_bank": 40,
+        "palette_offset": 8704
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 8288,
+          "length": 7808
+        }
+      ]
+    },
+    "world-4": {
+      "label": "World 4 backdrop tiles",
+      "kind": "playfields",
+      "view": "backdrops",
+      "access": "editable",
+      "owner": 1,
+      "file": "world-4.png",
+      "codec": "nxc.nzs.backdrop-tiles@1",
+      "params": {
+        "palette_bank": 40,
+        "palette_offset": 8832
+      },
+      "spans": [
+        {
+          "bank": 40,
+          "offset": 9314,
+          "length": 5760
+        }
+      ]
+    },
+    "world-5": {
+      "label": "World 5 backdrop tiles",
+      "kind": "playfields",
+      "view": "backdrops",
+      "access": "editable",
+      "owner": 1,
+      "file": "world-5.png",
+      "codec": "nxc.nzs.backdrop-tiles@1",
+      "params": {
+        "palette_bank": 40,
+        "palette_offset": 8960
+      },
+      "spans": [
+        {
+          "bank": 41,
+          "offset": 12448,
+          "length": 3584
+        }
+      ]
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Released patch"
+    },
+    {
+      "who": "Dean Woodyatt",
+      "role": "NexClash"
+    }
+  ],
+  "checks": [
+    {
+      "view": "backdrops",
+      "target": "tap-and-side-b",
+      "kind": "edited-rebuild",
+      "result": "pass",
+      "who": "NXC conformance tests",
+      "patch_sha256": "6d8894b1997fe3892aefb0efc150c1e178f32351127ed6d0a5589f89b14ca6ac",
+      "evidence": "tests/test_nxcr_nzs.py verifies a temporary one-pixel edit against all four option combinations."
+    },
+    {
+      "view": "both",
+      "target": "tap-and-side-b",
+      "kind": "edited-rebuild",
+      "result": "pass",
+      "who": "NXC conformance tests",
+      "patch_sha256": "6d8894b1997fe3892aefb0efc150c1e178f32351127ed6d0a5589f89b14ca6ac",
+      "evidence": "tests/test_nxcr_nzs.py verifies a temporary one-pixel edit against all four option combinations."
+    },
+    {
+      "view": "backdrops",
+      "target": "tzx-and-side-b",
+      "kind": "edited-rebuild",
+      "result": "pass",
+      "who": "NXC conformance tests",
+      "patch_sha256": "6d8894b1997fe3892aefb0efc150c1e178f32351127ed6d0a5589f89b14ca6ac",
+      "evidence": "tests/test_nxcr_nzs.py verifies a temporary one-pixel edit against all four option combinations."
+    },
+    {
+      "view": "both",
+      "target": "tzx-and-side-b",
+      "kind": "edited-rebuild",
+      "result": "pass",
+      "who": "NXC conformance tests",
+      "patch_sha256": "6d8894b1997fe3892aefb0efc150c1e178f32351127ed6d0a5589f89b14ca6ac",
+      "evidence": "tests/test_nxcr_nzs.py verifies a temporary one-pixel edit against all four option combinations."
+    }
+  ]
+}
