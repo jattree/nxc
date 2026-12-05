@@ -398,7 +398,7 @@ An optional set of byte replacements, on the menu: a colour set, a language. One
 | 2 | 1 | Choice ID: which choice this is within its kind. It stays the same when a patch is remade, and is shared by the versions of one choice on different bases. A writer keeps kind, choice and base unique together |
 | 3 | 1 | Base: 1 the sprite build, 2 the plain game (reserved: see "Snapshot output") |
 | 4 | 1 | Length of the name, 1 to 25 |
-| 5 | | The name in ASCII, in the clear, so a loader can offer it. A name that does not fit in the block is damage. A writer keeps names unique within a kind |
+| 5 | | The name in ASCII, in the clear, so a loader can offer it. A name that does not fit in the block is damage. A writer keeps names unique within a kind on each base. Paired languages use the same choice and name across bases (see the reserved plain-game profile) |
 | | 4 | The CRC-32 of the finished file with this set alone over the base, encrypted under tag `SEB` plus the stream index, index 255 |
 | | | Its chunks, to the end of the block |
 
@@ -591,6 +591,15 @@ No tool or loader here writes or reads this. A language-only patch, for a game w
 - **The output is deterministic:** a `.z80` of whole pages under the input's own header, version 1 becoming version 2, as the clash fix off with a trainer writes now.
 - **The baselines are per input.** Accepted dumps must have the same banks, but may keep different registers, so one CRC of a whole file cannot cover them. `SNP1` holds, encrypted, for each target by its index, the CRC-32 and length of that input's header part. The pages are common to them all: one CRC-32 of the pages, in `SNP1` too. A `SET2` with base 2 gives the CRC-32 of the pages with it alone, and the sum above applies to the pages.
 - **A patch can do both**, with base 1 and base 2 versions of one language sharing a choice ID. The base 2 sets are extras a lower level skips, so that needs no level of its own. With the clash fix off such a language line stays available.
+
+#### Plain-game language authoring profile (reserved base 2)
+
+This specifies the intended behaviour for writers and loaders implementing the reserved snapshot route. Current released loaders offer languages on base 1. A base-2 language entry must be verified separately against the plain game. An existing base-1 language patch continues to select exactly as before.
+
+- **Player selection.** Resolve the language by kind and choice ID on the active base. Where the author supplies both bases, use separate stream indices and the same choice ID and language name. Offer the original game language without a translation set. A missing entry on the selected base makes that translation unavailable there. Separate language, colour and trainer choices may be combined wherever the base and NXC overlap rules permit.
+- **Translated material.** A language may include encoded strings, the game's character bitmaps, pointer tables and a print-routine change in verified RAM. Apply them together as the selected language's bank changes. The menu can use a printable display name such as `Russkiy`; the selected game's font draws its own Cyrillic. English, Spanish, Russian and Polish use the same mechanism.
+- **Applying and checking.** Validate the original against the patch, the target's baseline and the language result against its declared base before applying trainers. Reuse of base-1 offsets requires independent verification of the original RAM layout, any code hooks, dependencies and display behaviour. Match target registers and memory under the snapshot-output rules above. A writer must withhold a target or choice it cannot verify.
+- **Compatibility.** Existing NXC v1 releases keep their wire format, menu choices and outputs. The recipe is optional for playback. A loader advertises plain-game language support only when it implements the snapshot and base-2 checks. Editing capacity, translation layout and font mappings belong in the [contributor recipe](NXCR-FORMAT.md#translating-for-any-game). The player's patch carries the resulting bytes.
 
 ### Reserved: L2B1, Layer 2 backgrounds
 

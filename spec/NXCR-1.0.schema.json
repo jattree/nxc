@@ -19,6 +19,7 @@
     "engine": {"$ref": "#/$defs/engine"},
     "targets": {"$ref": "#/$defs/nonemptyMap", "additionalProperties": {"$ref": "#/$defs/target"}},
     "views": {"$ref": "#/$defs/nonemptyMap", "additionalProperties": {"$ref": "#/$defs/view"}},
+    "features": {"$ref": "#/$defs/idMap", "additionalProperties": {"$ref": "#/$defs/patchFeature"}},
     "assets": {"$ref": "#/$defs/idMap", "additionalProperties": {"$ref": "#/$defs/asset"}},
     "credits": {"type": "array", "items": {"$ref": "#/$defs/credit"}},
     "checks": {"type": "array", "items": {"$ref": "#/$defs/check"}}
@@ -81,6 +82,17 @@
       "properties": {
         "stream": {"$ref": "#/$defs/stream"}, "kind": {"enum": ["colours", "language", "toggle", "toggle-logic"]},
         "name": {"$ref": "#/$defs/label"}
+      }
+    },
+    "patchFeature": {
+      "type": "object", "required": ["label", "effect", "binding", "views", "description", "verification"],
+      "properties": {
+        "label": {"$ref": "#/$defs/label"},
+        "effect": {"enum": ["display", "audio", "timing", "logic", "input", "language", "other"]},
+        "binding": {"oneOf": [{"const": "base"}, {"$ref": "#/$defs/set"}]},
+        "views": {"$ref": "#/$defs/ids", "minItems": 1}, "assets": {"$ref": "#/$defs/ids"},
+        "description": {"$ref": "#/$defs/label"}, "source": {"$ref": "#/$defs/label"},
+        "verification": {"$ref": "#/$defs/label"}
       }
     },
     "view": {

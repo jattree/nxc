@@ -21,6 +21,7 @@ Use one UTF-8 JSON object without a BOM. Reject duplicate member names, invalid 
 | `engine` | Family identification and independently identified components. A target may override the whole engine record for its release. |
 | `views` | Named combinations of original targets, patch options, layout guard and asset coverage. |
 | `assets` | The mapped items, their file formats, locations, owners and editing rules. An empty map is valid during discovery. |
+| `features` | Optional descriptions of changes to how the game plays, looks or sounds. Each names its NXC owner and affected views. |
 | `credits`, `checks` | Contributor roles and verification evidence. Empty lists make no claims. |
 | `requires` | Optional list of capabilities required by the whole recipe. Views and assets can also declare local requirements. |
 
@@ -49,6 +50,18 @@ Check `banks_sha256` as follows:
 3. In ascending **numeric** bank order, hash each bank's single unsigned number byte followed by all 16,384 bytes. Use one SHA-256 over the concatenation, with no prefix or padding between banks. Compare the lowercase hexadecimal digest.
 
 The guard tests the bank layout and the fixed bytes the recipe relies on. Other material, such as a separate loading-screen block or patch metadata, needs its own locator and guard in the codec or owner capability. Every editable bank footprint must be covered by its view's mask. If a legal edit is visible in another supported view, that view must mask the affected bytes too. Hashing the released patch itself is useful for evidence but would reject a contributor's next edit as a different release.
+
+## Functional changes and playfields
+
+Use the optional `features` map for smooth camera movement, a timing fix, a replacement soundtrack, an input mode or another identifiable patch feature. A feature's `binding` names the `base` build or an existing set by stream, kind and name. Its `views` list identifies where it is active. All IDs must resolve. A bound set must be selected in every listed view. A base feature applies to the listed base selections. Validate the binding against the actual NXC. Treat the effect classification as a description. Execution and option dependencies come from NXC.
+
+Give the feature a `description` and a `verification` procedure. The latter tells a tester what to check. Record results separately in `checks`. Optional `source` identifies the implementation or build input; a source reference is informational and editors never execute it. List any editable or preview `assets` by stable ID. A feature can have no exposed assets: editing a sprite still preserves camera code. Expose a tuning parameter only when its codec, range and owner are verified.
+
+Catalogue a game's painted backdrop under **playfields**. The NXC menu can still call the option **Backdrops**. A world sheet shared by two supported option combinations can appear once in its canonical view; the feature lists both views and every affected view masks the shared editable bytes. In release checks, exercise the feature alone and with interacting options, and check the output with it disabled. Camera verification distinguishes logical game updates from intermediate display frames.
+
+### Backfilling a released patch
+
+Start with the exact supported originals and the unmodified released NXC. Read target identities, named options, trainers and existing proof, reconstruct each advertised view, and derive its layout hash. Use build sources, engine records or verified extraction to identify individual assets and their owners. Record missing coverage explicitly. Keep historic playtest proof attributed to its original build. A recipe or catalogue update by itself never changes what an old patch runs.
 
 ## Catalogue assets and coverage
 
@@ -123,3 +136,13 @@ python -m unittest discover -s tests -p test_nxcr.py -v
 ```
 
 Install the Python `jsonschema` package for schema checks and set `NXC_ZX0_DIR` to the folder containing the ZX0 executable for the edited-patch test. The runner reports either missing dependency as a skipped check.
+
+### Released patch examples
+
+The [New Zealand Story recipe](<../patches/New Zealand Story, The (1989)(Ocean)(48K-128K)/New Zealand Story, The (1989)(Ocean)(48K-128K).nxcr>) describes the base timing fix, the Smooth scrolling option and the Backdrops option. Each of the five worlds has a sheet of editable playfield tiles. A single Backdrops edit is inherited by the combination with Smooth scrolling. The timing and scrolling code stays in the patch. The sheets contain the tile artwork used to draw the scenery. Reconstructing a complete level map also requires its layout.
+
+The game-specific codec `nxc.nzs.backdrop-tiles@1` uses one bank span of consecutive 128-byte tiles. Export the 16 × 16 tiles in source order as a single vertical strip in an indexed PNG. Within a tile, byte `8*x + floor(y/2)` holds the palette index for even y in its high nibble and odd y in its low nibble. For the preview, read 16 consecutive two-byte Next colours starting at `palette_offset` in `palette_bank` of the reconstructed view. Decode each as `(first << 1) | (second & 1)` in RRRGGGBBB order and expand each channel as `floor(channel*255/7)`. This is the world's first stage palette. On import require the original dimensions and indices 0–15. Write only the tile span. Colours in the PNG palette describe the indices for painting and do not update the game's palettes.
+
+Run [the released-patch test](../tests/test_nxcr_nzs.py) with `NZS_ORIGINALS` pointing to the folder containing the three tape files named in the recipe, Pillow installed and ZX0 available. It checks both tape sets, a byte-identical round trip and a one-pixel edit across all four option combinations.
+
+[The Abu Simbel Profanation test](../tests/test_nxc_plain_language_profile.py) uses `ABU_ORIGINAL` pointing to the accepted Spanish snapshot. It checks the released English translation with both colour settings, then compares its entire change set with original RAM and constructs a plain translated snapshot for byte-level verification. In-game display and loader selection on the reserved base require separate checks.
