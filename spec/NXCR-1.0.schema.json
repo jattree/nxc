@@ -94,6 +94,14 @@
         "requires": {"$ref": "#/$defs/features"}
       }
     },
+    "textBox": {
+      "type": "object", "required": ["width_px", "lines", "align"],
+      "properties": {
+        "width_px": {"type": "integer", "minimum": 1},
+        "lines": {"type": "integer", "minimum": 1},
+        "align": {"enum": ["left", "centre", "right", "game-defined"]}
+      }
+    },
     "asset": {
       "type": "object", "required": ["label", "kind", "view", "access", "file", "codec", "params", "spans"],
       "properties": {
@@ -108,6 +116,7 @@
         "file": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"},
         "codec": {"$ref": "#/$defs/feature"}, "params": {"type": "object"},
         "spans": {"$ref": "#/$defs/spans"}, "depends_on": {"$ref": "#/$defs/ids"},
+        "text_box": {"$ref": "#/$defs/textBox"},
         "language": {"$ref": "#/$defs/label"}, "notes": {"$ref": "#/$defs/label"},
         "requires": {"$ref": "#/$defs/features"}
       },
@@ -119,6 +128,17 @@
             "width": {"type": "integer", "minimum": 8, "multipleOf": 8},
             "height": {"type": "integer", "minimum": 1}
           }}
+        }}},
+        {"if": {"properties": {"codec": {"const": "nxcr.text-slot@1"}}}, "then": {"properties": {
+          "spans": {"minItems": 1}, "file": {"pattern": "\\.txt$"},
+          "params": {"required": ["glyphs", "first", "end"], "properties": {
+            "glyphs": {"type": "string", "minLength": 1, "maxLength": 256},
+            "first": {"type": "integer", "minimum": 0, "maximum": 255},
+            "end": {"enum": ["length-u8", "terminator"]},
+            "terminator": {"type": "integer", "minimum": 0, "maximum": 255}
+          }, "not": {"required": ["pad"]},
+          "if": {"properties": {"end": {"const": "terminator"}}}, "then": {"required": ["terminator"]},
+          "else": {"not": {"required": ["terminator"]}}}
         }}},
         {"if": {"properties": {"codec": {"const": "nxcr.text@1"}}}, "then": {"properties": {
           "spans": {"minItems": 1}, "file": {"pattern": "\\.txt$"},

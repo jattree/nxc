@@ -81,6 +81,66 @@ class ContributorRecipe(unittest.TestCase):
         richer["catalogue_notes"] = {"source": "optional metadata"}
         validator.validate(richer)
 
+    @unittest.skipIf(Draft202012Validator is None, "install jsonschema for the schema checks")
+    def test_variable_text_recipe(self):
+        validator = Draft202012Validator(read_json(ROOT / "spec" / "NXCR-1.0.schema.json"))
+        recipe = copy.deepcopy(self.recipe)
+        message = recipe["assets"]["message"]
+        message.update(codec="nxcr.text-slot@1", text_box={"width_px": 64, "lines": 1, "align": "centre"})
+        message["params"] = {"glyphs": " АБВ", "first": 0, "end": "length-u8"}
+        validator.validate(recipe)
+        message["params"]["end"] = "terminator"
+        self.assertFalse(validator.is_valid(recipe))
+        message["params"]["terminator"] = 255
+        validator.validate(recipe)
+        message["params"]["pad"] = " "
+        self.assertFalse(validator.is_valid(recipe))
+        del message["params"]["pad"]
+        message["text_box"]["width_px"] = 0
+        self.assertFalse(validator.is_valid(recipe))
+
+    def test_variable_text_examples(self):
+        glyphs = " АБВ"
+
+        def decode(data, end):
+            if end == "length-u8":
+                length = data[0]
+                if length >= len(data):
+                    raise ValueError("Invalid stored byte count")
+                body = data[1:length + 1]
+            else:
+                body = data[:data.index(255)]
+            return "".join(glyphs[b] for b in body)
+
+        def replace(data, end, text):
+            decode(data, end)  # Validate the old logical record before writing.
+            body = bytes(glyphs.index(c) for c in text)
+            if len(body) + 1 > len(data) or (end == "length-u8" and len(body) > 255):
+                raise ValueError("Translation exceeds the slot")
+            record = bytes([len(body)]) + body if end == "length-u8" else body + bytes([255])
+            return record + data[len(record):]
+
+        for end, old, full, short in (
+            ("terminator", "01ff7766", "010203ff", "02ff03ff"),
+            ("length-u8", "01017766", "03010203", "01020203"),
+        ):
+            with self.subTest(end=end):
+                original = bytes.fromhex(old)
+                self.assertEqual(replace(original, end, decode(original, end)), original)
+                grown = replace(original, end, "АБВ")
+                self.assertEqual(grown.hex(), full)
+                shrunk = replace(grown, end, "Б")
+                self.assertEqual(shrunk.hex(), short)
+                self.assertEqual(decode(shrunk, end), "Б")
+                for text in ("", " А "):
+                    self.assertEqual(decode(replace(shrunk, end, text), end), text)
+                with self.assertRaises(ValueError):
+                    replace(original, end, "АБВА")
+                with self.assertRaises(ValueError):
+                    replace(original, end, "X")
+                with self.assertRaises(ValueError):
+                    replace(bytes([5, 0, 0, 0]), end, "")
+
     def test_targets_views_and_exported_bytes(self):
         assets = self.recipe["assets"]
         for target, release in self.recipe["targets"].items():
