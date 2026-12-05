@@ -1,0 +1,112 @@
+# NXC Contributor Recipe 1.0
+
+**Status.** This is the repository specification for `.nxcr` version 1.0. The [schema](NXCR-1.0.schema.json) defines the JSON structure. The rules below define what the fields mean and what a conforming editor does with them. The [worked recipe](../tests/vectors/vector.nxcr) uses the public synthetic NXC test game. The earlier WTSS prototype reads its own version 1 and 2 JSON recipes. Those numbers belong to that prototype.
+
+## Files a contributor needs
+
+For a contributor release, ship `Game.nxc`, `Game.nfo` and `Game.nxcr` together. The player can run any existing patch under the [NXC specification](NXC-FORMAT.md). An editor looks for the recipe with the same stem as the selected patch, or lets the contributor select it explicitly. A contributor supplies their own matching original game. The recipe carries metadata, locations and encoding instructions. Game dumps, extracted art, music, dialogue and executable scripts belong outside it.
+
+The editor applies the **selected patch** to the matching original, exports the current assets, imports the contributor's changes and saves a new patch. A contributor who opens a patch with repainted sprites gets those sprites. Opening a derived patch resumes from the saved work. All steps must work offline with the editor and the codecs it advertises.
+
+## Encoding, names and versions
+
+Use one UTF-8 JSON object without a BOM. Reject duplicate member names, invalid Unicode and non-JSON numbers. Map keys are case-sensitive stable IDs. A label, filename or translation may change without changing the ID. The file's member order has no meaning. Ordered file lists and span lists are significant. Counts, offsets and indices are integers in decimal.
+
+| Field | Meaning |
+| --- | --- |
+| `format`, `format_version` | The literal `NXCR` and a major.minor string, initially `1.0`. |
+| `recipe_id`, `revision` | A stable ID for this recipe line and a positive integer advanced when the recipe changes. The NXC patch has its own release version. |
+| `game` | A stable game ID and display title, with an optional ZXDB entry as digits in a string. Preserve leading zeroes. |
+| `targets` | Named releases, each with a machine ID, release description and an ordered list of original files. |
+| `engine` | Family identification and independently identified components. A target may override the whole engine record for its release. |
+| `views` | Named combinations of original targets, patch options, layout guard and asset coverage. |
+| `assets` | The mapped items, their file formats, locations, owners and editing rules. An empty map is valid during discovery. |
+| `credits`, `checks` | Contributor roles and verification evidence. Empty lists make no claims. |
+| `requires` | Optional list of capabilities required by the whole recipe. Views and assets can also declare local requirements. |
+
+## Identify the release and engine
+
+Each target file gives its media `kind` (NXC v1 uses `z80`, `sna`, `tap` and `tzx`), byte length and lowercase whole-file SHA-256. Optional `name` and `tosec` strings are catalogue hints. A renamed file with the same bytes matches. For a multi-file release, match every file in the supplied order. Run the patch's normal target and integrity checks too. A recipe may cover fewer targets than the patch accepts. The game ID, ZXDB entry, engine claim and filename alone never select byte offsets.
+
+In `engine.family`, give `status` as `unknown`, `suspected` or `verified`. A known or suspected identity includes a stable `id`, human-readable `name` and `evidence` explaining the observation. Add `variant` when known. A valid first record is:
+
+```json
+{"family": {"status": "unknown"}, "components": {}}
+```
+
+The components map uses role keys such as `sprite-renderer`, `map-format`, `text-system`, `compression` and `music-driver`. Its values use the same claim structure. Matching a sound driver can identify that component while the engine family remains unknown. Ingress may use claims to suggest codecs. A released asset identifies its codec explicitly.
+
+## Select a view and verify its layout
+
+A view lists its target IDs and chooses base `enhanced` (the NXC main build) or `plain` (the selected original). Each selected NXC set is identified by its stream index, kind and exact name. Resolve all three against the patch, apply NXC option rules, and require the resulting set selection to agree. All unlisted optional sets and trainers are off. A reader must decline a view it cannot materialise under the applicable NXC version. Options, compatibility and memory limits remain governed by NXC.
+
+The view is the game's initial bank image before execution. For an enhanced view use the bare reconstructed build's listed banks after applying its options. For a plain view use only the original RAM banks supplied by the NXC target reconstruction, followed by any supported plain-game sets. Exclude runtime changes and menu, carrier or emulator scratch banks. Layouts with different bank contents or assignments can have separate views.
+
+Check `banks_sha256` as follows:
+
+1. Copy the resulting bank images. A span uses a physical 16,384-byte bank number, a zero-based byte offset and a byte count. Every referenced bank must exist and every span must end within that bank.
+2. In the copies, zero the union of the view's `mask` spans. Mask only bytes that may vary through supported edits, including duplicate screen copies and other known derived bytes. Apply the mask to copies used for hashing only.
+3. In ascending **numeric** bank order, hash each bank's single unsigned number byte followed by all 16,384 bytes. Use one SHA-256 over the concatenation, with no prefix or padding between banks. Compare the lowercase hexadecimal digest.
+
+The guard tests the bank layout and the fixed bytes the recipe relies on. Other material, such as a separate loading-screen block or patch metadata, needs its own locator and guard in the codec or owner capability. Every editable bank footprint must be covered by its view's mask. If a legal edit is visible in another supported view, that view must mask the affected bytes too. Hashing the released patch itself is useful for evidence but would reject a contributor's next edit as a different release.
+
+## Catalogue assets and coverage
+
+Report coverage **per view and category**. The core category IDs are `sprites`, `masks`, `animations`, `tiles`, `maps`, `playfields`, `palettes`, `hud`, `inventory`, `title`, `menus`, `fonts`, `text`, `translations`, `music`, `sfx`, `trainers` and `options`. A missing category means coverage has not been reported. Explicit values are:
+
+| Value | Claim |
+| --- | --- |
+| `unmapped` | Known category with no exposed items. |
+| `partial` | Some items are exposed. Others may still need research. |
+| `complete` | All known items in that category and view are exposed. Each item's access field says whether it can be edited. |
+| `not-applicable` | The category is absent in this view. |
+
+An asset has a stable ID, label, category (`kind`), one view, `editable` or `preview` access, a portable export filename, a versioned codec, parameters and ordered spans. Every listed asset's category must have `partial` or `complete` coverage. A codec can export a sheet containing many poses. Use separate asset IDs for distinct languages or option-specific copies. `language` is an optional BCP 47 tag such as `en`, `es`, `ru` or `pl`. Glyph maps and text limits belong to the asset's codec. A recipe can declare dependencies on a font and on a print routine.
+
+A batch exporter uses `<view>/<kind>/<file>` under the chosen output directory. The schema restricts filenames to lowercase ASCII basenames. Reject colliding destinations and platform-reserved names (including Windows device stems); report the offending asset. Never interpret a recipe-provided name as a command or an absolute path.
+
+`depends_on` lists other asset IDs required to interpret or update the item. References must resolve and dependencies must be acyclic. Shared spans denote aliases and may also occur without a dependency. Validate an asset's codec and owner independently. A codec may expose the footprint through its declared spans or through parameters with documented addressing semantics. A custom owner must define its own guard and its interaction with other views whenever it writes outside the guarded banks. List shared-tile propagation, mask semantics, duplicated data and editing limits in `notes` for the artist. Put enforceable rules and derived writes in the versioned codec contract.
+
+## Read, import and save
+
+Read all spans from the selected view in declaration order. `owner` identifies where an editable change is recorded. Use `"base"` for the NXC base output and an integer for the stream of one selected set. Never write into an original file. An owner object names a versioned feature and parameters for other storage, for example an NXC trainer definition. A preview has no owner. An unimplemented owner or codec makes that item unavailable for import.
+
+1. Validate the recipe, original, option selection, layout, references, dependencies and codec parameters before using an address. Enforce the codec's size and palette or character constraints on import.
+2. Decode current data and compare imports with what this patch currently exports. Merge actual changes to shared storage. Repeated writes of the same value agree. Report conflicting changes together with the assets involved. Treat the edit batch atomically.
+3. Save changes in the declared owners. Update derived copies, NXC checksums, option tables and other affected patch structures as required. Preserve unrelated assets, options and compatibility with other advertised targets. If the writer cannot preserve them, decline the save.
+4. An unchanged import must produce the input `.nxc` **byte for byte**, including its nonce, block order and proof records. If imported content equals the previous decoded content, reuse its original storage encoding, including padding and alternate compressed representations. For an edited patch, reopen it against the original and verify the intended result before replacing an output file. Prior play-test evidence applies to the build that was tested.
+
+## Codec contracts
+
+A codec ID ends with an immutable positive version, such as `nxcr.mono@1`. The codec defines export and import together. The following two core formats allow independent implementations to exchange simple graphics and text.
+
+| Codec | Contract |
+| --- | --- |
+| `nxcr.mono@1` | Concatenate the span bytes. `width` is a positive multiple of eight. Total bytes must equal `width / 8 × height`. Rows go top to bottom, bytes left to right, most significant bit first. Zero is opaque black, one opaque white. Export a PNG. Accept a same-size PNG whose decoded pixels are all exactly opaque black or white. PNG compression and metadata are immaterial. |
+| `nxcr.text@1` | A fixed-width slot of one byte per glyph. Byte `first + i` denotes the Unicode scalar at zero-based position `i` in `glyphs`. Glyphs must be unique, exclude CR/LF and fit through byte 255. `pad` must be one listed glyph. Export the concatenated spans as UTF-8 without BOM, stripping trailing pad characters and appending one LF. Accept UTF-8 with zero or one final LF or CRLF, with no other line breaks or normalization. Reject unlisted characters or overlong text. Right-pad to the slot length and write the encoded bytes back in span order. |
+
+Driver-specific music, compressed maps, pointer tables, indexed palettes, shaped sprites and translations needing hooks can use additional published codecs. Give each one a namespaced ID, stable version, documented parameters, address and write footprints, constraints, file representation and conformance examples. Reserve `nxcr.*` for formats specified by this repository. Editors ship their supported codecs locally. A recipe contains data only. A WAV rendered for listening can have preview access while an editable score or effect table has a different asset ID.
+
+## Compatibility and release checks
+
+1.x readers retain the meaning of 1.0 fields and codec versions. Additive informational fields can be ignored on read and must be preserved on rewrite. A field that changes how an edit works needs a versioned capability in `requires` at the narrowest affected scope. A new codec or owner feature is itself a requirement for its asset. Unknown requirements at recipe scope block the recipe, at view scope block that view, and at asset scope block that asset and its dependants. Other edits may proceed only where their effect is known to be independent and the writer preserves the unknown data. Reject unsupported major versions. Adding a game, identifying an engine or mapping a new level normally advances only the recipe revision.
+
+The [JSON Schema](NXCR-1.0.schema.json) checks the exact 1.0 structure, using [Draft 2020-12](https://json-schema.org/draft/2020-12). For a newer 1.x minor, a compatible reader checks the major, known fields and capabilities as described above. Schema checks alone cannot establish references, bank bounds, option ownership, codec reversibility or game coverage. ID maps and references always resolve within their own recipe. A check's target must belong to its view, and any assets listed in a check must belong to that view.
+
+In `credits`, record who did which work, optionally scoped to assets. In `checks`, record the target, view, check kind, result, tester and evidence. Omitted asset lists cover the whole view. Include the tested patch's SHA-256 when reporting a release check, so evidence stays attributable after edits.
+
+Before shipping an editable recipe, export and reimport every advertised editable item unchanged for each supported view and target. Compare the resulting patch byte for byte. Exercise an actual edit in each supported codec/owner path, reopen the new patch, check unrelated choices and record what was verified in-game separately. Keep evidence of incomplete coverage. Published recipes and codec vectors should continue to run against later editor releases.
+
+## Worked example
+
+Open the [vector recipe](../tests/vectors/vector.nxcr) beside `vector.nxc` with either listed snapshot in the same directory. The illustration exports eight source bytes from bank 5 as an 8 × 8 monochrome image. The second view exports the language option's four-byte slot as `Text` followed by LF. The base game has four zeros at the same location. Replacing the language text with `Next` must change only the language option and preserve the colour option and trainer. Both snapshots and the patch were made from synthetic data for this repository.
+
+For the bitmap, the eight rows in MSB-first hex are `58 79 ce 4e ad b0 ab 87`. The first row reads black, white, black, white, white, black, black, black. A test runner can compare decoded samples across PNG encoders. The text file exports as hex `54 65 78 74 0a`.
+
+Run the fixture checks from the repository root:
+
+```sh
+python -m unittest discover -s tests -p test_nxcr.py -v
+```
+
+Install the Python `jsonschema` package for schema checks and set `NXC_ZX0_DIR` to the folder containing the ZX0 executable for the edited-patch test. The runner reports either missing dependency as a skipped check.

@@ -6,6 +6,8 @@ By Jon Attree. Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclas
 
 A `.nxc` file is a per-game NexClash patch. With the player's own copy of the game, a loader rebuilds the `.nex` that NexClash built, byte for byte, and starts it.
 
+For offline asset editing, a release can include a [companion contributor recipe](NXCR-FORMAT.md). The recipe has its own version and is optional for playback.
+
 NexClash is by Dean Woodyatt (`bleughb/nexclash`, GPL-3.0-or-later). This format only packages what its engines produce. It does not replace them, and making a patch still needs a working engine for the game.
 
 ## What a patch holds

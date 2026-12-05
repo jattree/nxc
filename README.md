@@ -288,6 +288,7 @@ holds.
   are built and signed
 - [docs/BUILDING-A-NEX.md](docs/BUILDING-A-NEX.md): building a .nex from a patch on a PC, step by step
 - [spec/NXC-FORMAT.md](spec/NXC-FORMAT.md): the format
+- [spec/NXCR-FORMAT.md](spec/NXCR-FORMAT.md) describes the contributor recipe shipped beside an editable patch. It covers game and engine identification, asset export and import, and compatibility.
 - [spec/SHOW-FORMAT.md](spec/SHOW-FORMAT.md): the launcher's gameplay clips and clash wipes: the pack every release
   carries, how `tools/show_batch.py` makes them from our recordings for the whole catalogue (`show/COVERAGE.md` says
   which game has what) and `tools/show_pack.py` packs them
