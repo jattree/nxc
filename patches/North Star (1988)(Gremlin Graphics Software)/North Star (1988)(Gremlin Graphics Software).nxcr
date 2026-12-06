@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.north-star-1988-gremlin-graphics-software",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "north-star",
     "title": "North Star"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.north-star",
+        "name": "north_star",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,11 +58,39 @@
       "banks_sha256": "496715ae803a2b53c73b810478d2c9bfe4c6768b7d57260ffa9674cebdc1fea5",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "8936ebdff74c12f8b51393a54fdbb831ae868a7ebd8c9d9b18c20a2c8aad0695"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {},
   "credits": [
     {
@@ -101,6 +136,32 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "12e4e1932c2d171717e17dd16e43ce59045643ae8dd8d4cab759a79bc37f8c5d"
+    "patch_proof_sha256": "12e4e1932c2d171717e17dd16e43ce59045643ae8dd8d4cab759a79bc37f8c5d",
+    "patch_info": {
+      "publisher": "Gremlin Graphics Software, 1988",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "North Star (1988)(Gremlin Graphics Software)_sprites_loading",
+      "nex_md5": "650eddff57431785a87e4d6bfb04eb2d",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "cheats_source": "Infinite lives is the archive POKE for this release. Unlimited oxygen and Safe enemy contact were found in the game's code and checked in play. The archive's Infinite Ammo (it froze the lance, so you could not strike again) and No Enemies (it removed the pickups too) were left out. All three off by default.",
+      "changes": "1.0: the player, the enemies and the lance are Next hardware sprites in the game's bright white with their black detail and holes, so they no longer take on the machinery's colours. The scenery, panel and timing are the original's."
+    },
+    "patch_proof": {
+      "replay": "OverSpec, 10,817 archive copies, 10,816 matching update intervals; 418,152 beeper gaps within three 28 MHz ticks (NexClash record north_star, verified 2026-11-28; this build is byte-identical to it)",
+      "replay_when": "2026-11-28",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-29"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "north_star",
+        "output": "loading",
+        "engine": "north_star",
+        "nex_sha256": "be2f2353791bfb087d09d5aec87e9635ea4719a0e931dab96e90f3aecdcf1191"
+      }
+    }
   }
 }

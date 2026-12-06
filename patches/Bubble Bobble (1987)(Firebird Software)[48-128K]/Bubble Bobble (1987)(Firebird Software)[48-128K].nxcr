@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bubble-bobble-1987-firebird-software-48-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "bubble-bobble",
     "title": "Bubble Bobble"
@@ -38,7 +38,9 @@
       "banks_sha256": "8a56bdca50afd2a8639b2259cbe2244bed61d2ac2be1ecd0bc09716221228e84",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
       }
     },
     "set-0": {
@@ -57,11 +59,157 @@
       "banks_sha256": "65dd271b5a174f718b8a3b16b420692d7fedd8bf68c4e3239e112162f232a199",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "fe95bfa75d620ad5115d119f2b502785be93036bd25264e706f22d17b8424f8c"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "uploaded-patterns-base": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "base",
+      "access": "preview",
+      "file": "uploaded-patterns-base.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "sha256": "35342ebfe056a10ba9fadb253b53e718eeba340c6dfa15189fa42d3f5efd3a01"
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 9728
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "sha256": "5df0c90a33c76421c83143157fca7b6c9684e2a93a9372e9d7fe1e5b581d81ef"
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 9728
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "One colour",
@@ -74,7 +222,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select One colour in the NXC menu.",
+      "description": "Each kind of figure in a single colour, its main colour in the owner's painting, with the game's black lines kept. Off by default: the painted look is the default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -127,7 +275,6 @@
     ],
     "option_rules": [],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
@@ -144,6 +291,54 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "34d3cf8469f6b76919e9380e2b49e5969d1349f473aa05743c390b4d703234aa"
+    "patch_proof_sha256": "34d3cf8469f6b76919e9380e2b49e5969d1349f473aa05743c390b4d703234aa",
+    "patch_info": {
+      "publisher": "Firebird, 1987",
+      "patch_by": "Jon Attree",
+      "colours_label": "One colour",
+      "version": "1.0",
+      "build_screen": "nex",
+      "colours_on": "Enhanced colours",
+      "build": "bubble_bobble_tape_enhanced_loading",
+      "nex_md5": "9da50918ed40ae74f10f0663ebd32834",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "nexclash": "bleughb/nexclash main d35f6bdc (#417): the bubble_bobble engine with its tape feeder (nexclash/bubble_bobble.py, bubble_bobble_art.py, bubble_bobble_tape.py); record bubble_bobble, verified 2026-11-30",
+      "notes": "Bub, Bob, the enemies, the bubbles and letters, the fruit and power-ups, the rocks, fireballs and bottles, the giant bonus items and the round 80 boss are Next hardware sprites painted in full colour. One colour gives each kind of figure a single colour instead. The patch starts from the original Firebird tape: its loader is handed each block from memory filled from your tape, with the clash fix on or off.",
+      "changes": "1.0: first release.",
+      "tested": "NexClash differential verification on three recordings in both looks; every controls path played to round 1 with one and two players, the clash fix on and off, in OverSpec and JNext. Checked by the owner in OverSpec, 2026-11-30: good. Not yet played on a Next.",
+      "cheats_source": "the archive .pok (Spectrum Computing); Pause skips the round is its PAUSE for next level made safe (the stack kept); Continue on same round is new",
+      "trainers_played": "each played on the original; Pause skips the round three times and Continue on same round over four game overs, the stack and the round checked",
+      "colours_default": "the painted colours",
+      "enhanced_1": "Each kind of figure in a single colour, its main colour in the owner's painting, with the game's black lines kept. Off by default: the painted look is the default."
+    },
+    "patch_proof": {
+      "replay": "Three recordings (154,944 frames: rounds 1 to 81 with the boss, and a two-player game to game over) in lockstep in both looks: every register after every hook, all RAM at every frame end, every figure draw's pixels against its sprites: identical",
+      "emulator": "OverSpec: from this patch's menu to round 1 play in both looks and with a cheat on; pace +0.00% and a 15-minute soak in both looks; the loader fed from the tape checked to the controls menu against the real tape load, every RAM byte",
+      "hardware": "Not yet run on a Spectrum Next; checked by the owner in OverSpec",
+      "hardware_when": "2026-11-30"
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "bubble_bobble",
+          "evidence": [
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "Bubble_Bobble_PAINTING_SPRITES_layout.json",
+              "sha256": "cec6d9a76fa8b225bd6d1bb2fa1a36468d0c5d8d1c31f594d4769e04a0e611ef",
+              "role": "the owner's approved painting's layout (268 boxes, every drawn image): the box table both looks build from"
+            },
+            {
+              "name": "Bubble_Bobble_PAINTING_SPRITES_painted.png",
+              "sha256": "a363545166063a2608017ccf3180c558fca2c47077a6344ed2dfa46f961a89d5",
+              "role": "the owner's painting (approved 2026-11-30); read back into docs/profiles/bubble_bobble_colours.json"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

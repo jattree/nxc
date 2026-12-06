@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.turrican-ii-the-final-fight-1991-rainbow-arts-48-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "turrican-ii-the-final-fight",
     "title": "Turrican II: The Final Fight"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.turrican-2",
+        "name": "turrican_2",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -38,7 +45,7 @@
       "banks_sha256": "6ff8aa5fe32d26af80a8068645bf193538f5ed1b594eafe53fe170c821971787",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial"
       }
     },
     "set-1": {
@@ -76,7 +83,8 @@
       "banks_sha256": "3b6a18e92bb87a337cd0f8c28e2bb420e633bfc54eddee0bfbebd32aa4051683",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "music": "partial"
       }
     },
     "set-0": {
@@ -119,7 +127,8 @@
       "banks_sha256": "2b1fdc9123412e2c3066ad2cc264aeea68e1a87bd629f0cde16f91f61e0f7c49",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "music": "partial"
       }
     },
     "set-1-0": {
@@ -167,7 +176,8 @@
       "banks_sha256": "a9691844aaf8f1d1f145e4fed0fe18468f5af55f0a03660cbaf6dc9234e468b9",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "music": "partial"
       }
     },
     "set-1-2-0": {
@@ -196,11 +206,877 @@
       "banks_sha256": "ad01d2164ce8da7c299dc5ae49c2717641d4ea54ccb427528574c6b05ce391cd",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "music": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "st-tune-29": {
+      "label": "Start Of Game, World Loading · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-29.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          2560
+        ],
+        "loop_segment": 0,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 30,
+          "offset": 6759,
+          "length": 248
+        },
+        {
+          "bank": 30,
+          "offset": 7972,
+          "length": 220
+        },
+        {
+          "bank": 24,
+          "offset": 4008,
+          "length": 548
+        },
+        {
+          "bank": 1,
+          "offset": 8064,
+          "length": 124
+        },
+        {
+          "bank": 38,
+          "offset": 1952,
+          "length": 132
+        },
+        {
+          "bank": 38,
+          "offset": 2084,
+          "length": 132
+        },
+        {
+          "bank": 30,
+          "offset": 7007,
+          "length": 242
+        },
+        {
+          "bank": 38,
+          "offset": 3463,
+          "length": 83
+        }
+      ]
+    },
+    "st-tune-1": {
+      "label": "World 1, Level 1 · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-1.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          10080
+        ],
+        "loop_segment": 0,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 3,
+          "offset": 8192,
+          "length": 2055
+        },
+        {
+          "bank": 19,
+          "offset": 3187,
+          "length": 1191
+        },
+        {
+          "bank": 3,
+          "offset": 14162,
+          "length": 1801
+        },
+        {
+          "bank": 21,
+          "offset": 15833,
+          "length": 550
+        },
+        {
+          "bank": 26,
+          "offset": 10896,
+          "length": 426
+        },
+        {
+          "bank": 3,
+          "offset": 15963,
+          "length": 417
+        },
+        {
+          "bank": 1,
+          "offset": 15429,
+          "length": 951
+        },
+        {
+          "bank": 26,
+          "offset": 14512,
+          "length": 349
+        }
+      ]
+    },
+    "st-tune-3": {
+      "label": "World 1, Level 2 · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-3.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          10624
+        ],
+        "loop_segment": 0,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 1,
+          "offset": 5778,
+          "length": 2286
+        },
+        {
+          "bank": 4,
+          "offset": 14067,
+          "length": 1276
+        },
+        {
+          "bank": 3,
+          "offset": 10247,
+          "length": 2032
+        },
+        {
+          "bank": 21,
+          "offset": 15245,
+          "length": 588
+        },
+        {
+          "bank": 24,
+          "offset": 2897,
+          "length": 562
+        },
+        {
+          "bank": 26,
+          "offset": 10467,
+          "length": 429
+        },
+        {
+          "bank": 19,
+          "offset": 5563,
+          "length": 1179
+        },
+        {
+          "bank": 26,
+          "offset": 13347,
+          "length": 396
+        }
+      ]
+    },
+    "st-tune-8": {
+      "label": "World 2, Level 1 · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-8.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          9728
+        ],
+        "loop_segment": 0,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 1,
+          "offset": 13155,
+          "length": 2274
+        },
+        {
+          "bank": 4,
+          "offset": 3490,
+          "length": 1640
+        },
+        {
+          "bank": 4,
+          "offset": 12785,
+          "length": 1282
+        },
+        {
+          "bank": 24,
+          "offset": 4556,
+          "length": 528
+        },
+        {
+          "bank": 26,
+          "offset": 12950,
+          "length": 397
+        },
+        {
+          "bank": 30,
+          "offset": 1749,
+          "length": 319
+        },
+        {
+          "bank": 19,
+          "offset": 6742,
+          "length": 905
+        },
+        {
+          "bank": 30,
+          "offset": 5994,
+          "length": 256
+        }
+      ]
+    },
+    "st-tune-14": {
+      "label": "World 2, Level 2 Opening · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-14.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          512
+        ],
+        "loop_segment": null,
+        "next_subtune": 12
+      },
+      "spans": [
+        {
+          "bank": 38,
+          "offset": 1667,
+          "length": 145
+        },
+        {
+          "bank": 4,
+          "offset": 8162,
+          "length": 29
+        },
+        {
+          "bank": 31,
+          "offset": 16162,
+          "length": 158
+        },
+        {
+          "bank": 38,
+          "offset": 3707,
+          "length": 14
+        },
+        {
+          "bank": 38,
+          "offset": 3692,
+          "length": 15
+        },
+        {
+          "bank": 38,
+          "offset": 3721,
+          "length": 14
+        },
+        {
+          "bank": 31,
+          "offset": 16320,
+          "length": 58
+        },
+        {
+          "bank": 38,
+          "offset": 3735,
+          "length": 14
+        }
+      ]
+    },
+    "st-tune-12": {
+      "label": "World 2, Level 2 · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-12.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          2688
+        ],
+        "loop_segment": 0,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 5606,
+          "length": 521
+        },
+        {
+          "bank": 24,
+          "offset": 7633,
+          "length": 465
+        },
+        {
+          "bank": 24,
+          "offset": 3459,
+          "length": 549
+        },
+        {
+          "bank": 31,
+          "offset": 15800,
+          "length": 183
+        },
+        {
+          "bank": 31,
+          "offset": 15983,
+          "length": 179
+        },
+        {
+          "bank": 38,
+          "offset": 2610,
+          "length": 120
+        },
+        {
+          "bank": 30,
+          "offset": 6505,
+          "length": 254
+        },
+        {
+          "bank": 38,
+          "offset": 3268,
+          "length": 99
+        }
+      ]
+    },
+    "st-tune-15": {
+      "label": "World 3, Level 1 · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-15.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          6456
+        ],
+        "loop_segment": 0,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6716,
+          "length": 1446
+        },
+        {
+          "bank": 21,
+          "offset": 10219,
+          "length": 876
+        },
+        {
+          "bank": 19,
+          "offset": 4378,
+          "length": 1185
+        },
+        {
+          "bank": 26,
+          "offset": 10028,
+          "length": 439
+        },
+        {
+          "bank": 30,
+          "offset": 4961,
+          "length": 259
+        },
+        {
+          "bank": 31,
+          "offset": 15192,
+          "length": 206
+        },
+        {
+          "bank": 21,
+          "offset": 14630,
+          "length": 615
+        },
+        {
+          "bank": 31,
+          "offset": 15604,
+          "length": 196
+        }
+      ]
+    },
+    "st-tune-17": {
+      "label": "World 3, Level 2 · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-17.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          5568
+        ],
+        "loop_segment": 0,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 1795,
+          "length": 1695
+        },
+        {
+          "bank": 24,
+          "offset": 1165,
+          "length": 586
+        },
+        {
+          "bank": 16,
+          "offset": 15415,
+          "length": 924
+        },
+        {
+          "bank": 30,
+          "offset": 4439,
+          "length": 262
+        },
+        {
+          "bank": 30,
+          "offset": 5220,
+          "length": 258
+        },
+        {
+          "bank": 31,
+          "offset": 14967,
+          "length": 225
+        },
+        {
+          "bank": 24,
+          "offset": 6127,
+          "length": 521
+        },
+        {
+          "bank": 31,
+          "offset": 15398,
+          "length": 206
+        }
+      ]
+    },
+    "st-tune-20": {
+      "label": "World 3, Level 3 · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-20.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          157,
+          1728
+        ],
+        "loop_segment": 1,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 16339,
+          "length": 33
+        },
+        {
+          "bank": 38,
+          "offset": 3749,
+          "length": 14
+        },
+        {
+          "bank": 38,
+          "offset": 3168,
+          "length": 100
+        },
+        {
+          "bank": 38,
+          "offset": 3651,
+          "length": 21
+        },
+        {
+          "bank": 16,
+          "offset": 16372,
+          "length": 8
+        },
+        {
+          "bank": 4,
+          "offset": 16340,
+          "length": 41
+        },
+        {
+          "bank": 38,
+          "offset": 3672,
+          "length": 20
+        },
+        {
+          "bank": 33,
+          "offset": 16349,
+          "length": 31
+        },
+        {
+          "bank": 19,
+          "offset": 7647,
+          "length": 534
+        },
+        {
+          "bank": 24,
+          "offset": 6648,
+          "length": 493
+        },
+        {
+          "bank": 26,
+          "offset": 15886,
+          "length": 325
+        },
+        {
+          "bank": 38,
+          "offset": 3367,
+          "length": 96
+        },
+        {
+          "bank": 24,
+          "offset": 8098,
+          "length": 89
+        },
+        {
+          "bank": 38,
+          "offset": 3546,
+          "length": 76
+        },
+        {
+          "bank": 26,
+          "offset": 16211,
+          "length": 167
+        },
+        {
+          "bank": 28,
+          "offset": 8118,
+          "length": 69
+        }
+      ]
+    },
+    "st-tune-21": {
+      "label": "World 4, Level 1 · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-21.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          10496
+        ],
+        "loop_segment": 0,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 3,
+          "offset": 12279,
+          "length": 1883
+        },
+        {
+          "bank": 4,
+          "offset": 5130,
+          "length": 1586
+        },
+        {
+          "bank": 1,
+          "offset": 10677,
+          "length": 2478
+        },
+        {
+          "bank": 24,
+          "offset": 2328,
+          "length": 569
+        },
+        {
+          "bank": 26,
+          "offset": 15210,
+          "length": 347
+        },
+        {
+          "bank": 24,
+          "offset": 7141,
+          "length": 492
+        },
+        {
+          "bank": 4,
+          "offset": 15343,
+          "length": 997
+        },
+        {
+          "bank": 30,
+          "offset": 1424,
+          "length": 325
+        }
+      ]
+    },
+    "st-tune-23": {
+      "label": "World 4, Level 2 · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-23.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          6144
+        ],
+        "loop_segment": 0,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 8192,
+          "length": 1542
+        },
+        {
+          "bank": 21,
+          "offset": 9337,
+          "length": 882
+        },
+        {
+          "bank": 24,
+          "offset": 1751,
+          "length": 577
+        },
+        {
+          "bank": 26,
+          "offset": 14861,
+          "length": 349
+        },
+        {
+          "bank": 30,
+          "offset": 2385,
+          "length": 316
+        },
+        {
+          "bank": 30,
+          "offset": 3604,
+          "length": 288
+        },
+        {
+          "bank": 21,
+          "offset": 11911,
+          "length": 706
+        },
+        {
+          "bank": 30,
+          "offset": 6250,
+          "length": 255
+        }
+      ]
+    },
+    "st-tune-28": {
+      "label": "World 5, Level 1 · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-28.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          5472
+        ],
+        "loop_segment": 0,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 30,
+          "offset": 3892,
+          "length": 276
+        },
+        {
+          "bank": 30,
+          "offset": 4701,
+          "length": 260
+        },
+        {
+          "bank": 19,
+          "offset": 1986,
+          "length": 1201
+        },
+        {
+          "bank": 38,
+          "offset": 1812,
+          "length": 140
+        },
+        {
+          "bank": 38,
+          "offset": 2216,
+          "length": 132
+        },
+        {
+          "bank": 30,
+          "offset": 3308,
+          "length": 296
+        },
+        {
+          "bank": 24,
+          "offset": 5084,
+          "length": 522
+        },
+        {
+          "bank": 38,
+          "offset": 2348,
+          "length": 131
+        }
+      ]
+    },
+    "st-tune-24": {
+      "label": "World 5, Level 2 · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-24.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          15600
+        ],
+        "loop_segment": 0,
+        "next_subtune": null
+      },
+      "spans": [
+        {
+          "bank": 1,
+          "offset": 0,
+          "length": 3271
+        },
+        {
+          "bank": 1,
+          "offset": 3271,
+          "length": 2507
+        },
+        {
+          "bank": 1,
+          "offset": 8192,
+          "length": 2485
+        },
+        {
+          "bank": 21,
+          "offset": 11095,
+          "length": 816
+        },
+        {
+          "bank": 21,
+          "offset": 12617,
+          "length": 695
+        },
+        {
+          "bank": 21,
+          "offset": 13312,
+          "length": 685
+        },
+        {
+          "bank": 4,
+          "offset": 11261,
+          "length": 1524
+        },
+        {
+          "bank": 26,
+          "offset": 8656,
+          "length": 462
+        }
+      ]
+    },
+    "st-tune-26": {
+      "label": "Game Complete · Atari ST",
+      "kind": "music",
+      "view": "set-2",
+      "access": "preview",
+      "file": "st-tune-26.csv",
+      "codec": "nxc.turrican-ii.ay-streams@1",
+      "params": {
+        "rate_hz": 50,
+        "segments": [
+          1081
+        ],
+        "loop_segment": null,
+        "next_subtune": 29
+      },
+      "spans": [
+        {
+          "bank": 30,
+          "offset": 2701,
+          "length": 309
+        },
+        {
+          "bank": 30,
+          "offset": 3010,
+          "length": 298
+        },
+        {
+          "bank": 38,
+          "offset": 2479,
+          "length": 131
+        },
+        {
+          "bank": 38,
+          "offset": 3064,
+          "length": 104
+        },
+        {
+          "bank": 38,
+          "offset": 2850,
+          "length": 107
+        },
+        {
+          "bank": 35,
+          "offset": 16275,
+          "length": 108
+        },
+        {
+          "bank": 38,
+          "offset": 2957,
+          "length": 107
+        },
+        {
+          "bank": 38,
+          "offset": 3622,
+          "length": 29
+        }
+      ]
+    }
+  },
   "features": {
     "stream-1": {
       "label": "Steady speed",
@@ -215,8 +1091,8 @@
         "set-1-0",
         "set-1-2-0"
       ],
-      "effect": "other",
-      "description": "Select Steady speed in the NXC menu.",
+      "effect": "timing",
+      "description": "Steady speed: the game at 28 MHz, one picture per beat (the original's quiet pace per level). Checked update by update against the default build in all 11 levels (600 updates each: all registers but R and all 128K RAM equal, every sprite picture equal); JNext: the beat held, busy scenes no slower.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-2": {
@@ -232,9 +1108,28 @@
         "set-2-0",
         "set-1-2-0"
       ],
-      "effect": "other",
-      "description": "Select Atari ST music in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "effect": "audio",
+      "description": "Steady speed: the game at 28 MHz, one picture per beat (the original's quiet pace per level). Checked update by update against the default build in all 11 levels (600 updates each: all registers but R and all 128K RAM equal, every sprite picture equal); JNext: the beat held, busy scenes no slower.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "music"
+      ],
+      "assets": [
+        "st-tune-29",
+        "st-tune-1",
+        "st-tune-3",
+        "st-tune-8",
+        "st-tune-14",
+        "st-tune-12",
+        "st-tune-15",
+        "st-tune-17",
+        "st-tune-20",
+        "st-tune-21",
+        "st-tune-23",
+        "st-tune-28",
+        "st-tune-24",
+        "st-tune-26"
+      ]
     },
     "stream-0": {
       "label": "Enhanced",
@@ -303,9 +1198,90 @@
       "fonts",
       "text",
       "translations",
-      "music",
       "sfx"
     ],
-    "patch_proof_sha256": "09c338acea4992ce8ce915cb8f22cb1c1c8d566609fc8a93f792676ad8183021"
+    "patch_proof_sha256": "09c338acea4992ce8ce915cb8f22cb1c1c8d566609fc8a93f792676ad8183021",
+    "patch_info": {
+      "publisher": "Rainbow Arts, 1991",
+      "patch_by": "Jon Attree",
+      "version": "1.4",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "changes": "1.4: Atari ST music, a menu choice that starts off: the Atari ST score (music Chris Huelsbeck, ST conversion Jochen Hippel) in place of the 128K tune, and music in every level, which the Spectrum game never had: each level plays the tune the ST plays there, on the Next's second AY chip, with the ST's drum samples on the DACs; the game's sound effects stay on the first chip. With it off the game is 1.3's. 1.3: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small loader of the patch's own that hands the game each level from memory filled from your tape (the game's own tape messages still show). With the fix on the game is byte for byte 1.2's. 1.2: Enhanced colours, a menu choice that starts off: every figure in the owner's painted colours (370 painted pictures in 7 palette slices; a 1MB Next is enough); with it off the game is 1.1's. 1.1: with the fix on the game no longer shows STOP TAPE, START TAPE or REWIND, and no longer waits for them: every level comes from memory and unpacks at 28 MHz, saving 5 to 10 seconds at every level change, new game, continue and game over; Steady speed, a menu choice that starts off, keeps busy scenes at the game's quiet speed. 1.0: the cheat works with the clash fix off too; release checks. 0.95-test: worlds 3, 4 and 5 with the clash fix. 0.9-test: worlds 1 and 2; message text over the figures.",
+      "notes": "All five worlds have the clash fix: the player and the world 3 ship bright white with black detail, the player's shots and the small round shots bright yellow, enemies, pickups and bosses in their own colours. With the fix on every level loads from memory and the game's START TAPE, STOP TAPE and REWIND messages and their waits are gone: one level goes straight to the next. Steady speed (off to begin with): the game at 28 MHz with a fixed beat per level, the original's pace in quiet scenes, so busy scenes no longer slow down. With the fix off you get the original game, its own START TAPE and REWIND messages included, but every level comes from memory: no tape steps. Enhanced colours (off to begin with): every figure the painted sheet holds in its painted colours (370 pictures, 7 palette slices); off, the per-cell colours. No loading picture: the tape has none. Atari ST music (off to begin with): the ST score by Chris Huelsbeck, ST conversion by Jochen Hippel (the SNDH archive's rip), 14 of its 29 tunes: the title plays the ST's start of game tune (the ST's own title music is a sampled piece, not on its sound chip), each level the tune the ST plays in it, the end screen the ST's game complete fanfare; the ST's boss and mid-level tunes are not used yet. The music keeps the ST's 50 Hz with the Next's CTC timer, so it runs at the ST's tempo whatever the game's speed.",
+      "tested": "NexClash differential verification of all 11 levels (every recording and a scripted route through time out, game over, continue and a second game); level changes without the tape messages against 1.0; Steady speed against the default build update by update; Enhanced colours on every recording against the painted pictures (34,886,213 sprite pixels, 0 wrong); pace, flicker and 15-minute soaks in JNext; OverSpec from this menu. 1.2 played by the owner on a ZX Spectrum Next (KS3): good. 1.3's fix-off start checked against the real tape at every level change. Atari ST music: all 11 recordings and the route in lockstep with the original with it on (its own memory aside); the second AY after every music tick equal to the converted ST tune; pace -0.46% to +0.58%. 1.4 with Atari ST music played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: the music perfect. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: 1.4 good.",
+      "trainers_played": "Infinite lives and time: the archive POKE for this release, put into each level's own code as it loads (11 levels), with the clash fix on or off: the time, the lives and the specials hold; the energy bar still runs down, so the player still dies but keeps the life. Checked in the NexClash simulator in all 11 levels both ways (with the fix off: each level handed over with its POKE in place, the rest as the real tape leaves it).",
+      "cheats_source": "The archive POKE for this release (Spectrum Computing), one per level, applied as each level loads. Off by default.",
+      "nex_md5": "967242018809fca89e81de087e1c28af",
+      "game_language": "en",
+      "build": "turrican_2_start_default; Atari ST music: turrican_2_start_music",
+      "nexclash": "bleughb/nexclash main ce0ba4eb (#424): the turrican_2 engine with Atari ST music (nexclash/turrican_2_music.py, the mu_ blocks of asm/turrican_2_hooks.asm); record turrican_2, verified 2026-11-30"
+    },
+    "patch_proof": {
+      "replay": "All 11 levels against the original 128K game with the same input, every frame: registers with R and all 128K RAM, every sprite picture against an independent reading of the original's draws; scripted route from the boot through five tape loads; the fix-off start (no tape) against the real tape at every level change, the trainer off and on; every level change without the tape messages against 1.0 (the state after it equal, then in lockstep). Atari ST music: all 11 levels and the route with it on, in lockstep with the original (registers with R, all 128K but its banks 1, 3, 4 and 6); the second AY after every music tick equal to the converted ST frames; every Copper drum list a run of a drum sample.",
+      "coverage": "Worlds 1 to 5 (levels 1.1 to 5.2), title, time out, game over, continue, a second game, the ending.",
+      "pace": "ORIGINAL",
+      "display_exact": "Enhanced colours: every sprite pixel of all 11 recordings and the route equal to the painted pictures (0 wrong).",
+      "toggle_1": "Steady speed: the game at 28 MHz, one picture per beat (the original's quiet pace per level). Checked update by update against the default build in all 11 levels (600 updates each: all registers but R and all 128K RAM equal, every sprite picture equal); JNext: the beat held, busy scenes no slower.",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, 1.4 good",
+      "hardware_when": "2026-12-01",
+      "emulator": "OverSpec and JNext. 1.3 with the fix off (the plain .nex) in JNext, 2026-12-01: reaches level 1.2 with no tape. 1.4 from this menu in OverSpec with Atari ST music on (and with Steady speed, and with Enhanced colours), 2026-11-30: the title and level 1.1 played, the sound exported and measured against the ST's.",
+      "toggle_2": "Atari ST music: sound only, the game unchanged: with it on, all 11 level recordings (180,710 frames) and the scripted route in lockstep with the original game (registers with R, all RAM but the music's own banks 1, 3, 4 and 6); the second AY after every music tick equal to the converted ST tune."
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "turrican_2",
+        "output": "default",
+        "engine": "turrican_2",
+        "nex_sha256": "3fc0cb47c1b255009daeb85f3c7f4c5754ce7246d245c685d71a6044e72682fc"
+      },
+      "set-0": {
+        "record": "turrican_2",
+        "output": "enhanced",
+        "engine": "turrican_2",
+        "nex_sha256": "c38b7c2e6d26acd494b5dd727c90864c53a316399c0ac40b3efc9efb4d4b0bb4"
+      },
+      "set-1": {
+        "record": "turrican_2",
+        "output": "steady",
+        "engine": "turrican_2",
+        "nex_sha256": "5010da3e2b7c753bd49b2f9c4c239789ea1b992d559cd87b92a0234ac123770d"
+      },
+      "set-2": {
+        "record": "turrican_2",
+        "output": "music",
+        "engine": "turrican_2",
+        "nex_sha256": "6de0c21cf1fb47c25897b2a307523ef60845d8ea3e0596563369f57d6bb87c32"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "turrican_2",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "Turrican_II_PAINTING_SPRITES.png",
+              "sha256": "98b26d075ab128c9bbfc9f9d9fa3e59c393c57ed3a90d03a0d0bdd213af9ccca"
+            },
+            {
+              "name": "Turrican_II_PAINTING_SPRITES_layout.json",
+              "sha256": "1cc66d45ada628159388d01201908474edb6e8c84e41ba859288d18456e7c4f0"
+            },
+            {
+              "name": "Turrican_2.sndh",
+              "sha256": "6e5dd3af09050b63c544cccd458c57f0ab58a5f21b697625f688851f0c3d66c3"
+            },
+            {
+              "name": "turrican_2_st_trace.bin",
+              "sha256": "33587146d978a7fdd84a914b3f1c6ff914d01f664c9a0257e74a0b6c6d6b59f5"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

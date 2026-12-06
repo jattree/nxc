@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.into-the-eagle-s-nest-1987-pandora-128k-a-a",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "into-the-eagle-s-nest",
     "title": "Into the Eagle's Nest"
@@ -51,7 +51,8 @@
       "banks_sha256": "5e77016bd414cab5374fda2363d2cfc02d31bf36fe5844bc41d4dce4891e7c33",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -70,11 +71,118 @@
       "banks_sha256": "ae2928402c7a12cc36d70e52e826de11d3400435c3fec0102457fe30bc4f4a58",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "f288ce675773cac2ba039fc5c7dc13120c0cac7c0dd77323925ecffa8802cf39"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "uploaded-patterns-set-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "sha256": "ea85ff2ae65a2718f96c7f2cf4c6f8efe74c92022c7dd52d8a2d467c54f8090e"
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 0,
+          "length": 14848
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +195,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "The set's own colours: brown brick walls, grey and green soldiers, the player in green, red and tan fittings, the panel in blue, gold and the night sky with the castle. Menus black with yellow text. Nothing repainted.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -128,7 +236,6 @@
     ],
     "option_rules": [],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
@@ -145,6 +252,56 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "1ae177d0b2620de4abf9bf97b30133052772aea059aed20ce7983cb97ba4fa3d"
+    "patch_proof_sha256": "1ae177d0b2620de4abf9bf97b30133052772aea059aed20ce7983cb97ba4fa3d",
+    "patch_info": {
+      "publisher": "Pandora, 1987",
+      "patch_by": "Jon Attree",
+      "colours_by": "Ynicky",
+      "fix_label": "128K build",
+      "build_screen": "nex",
+      "version": "1.4",
+      "build": "into_the_eagles_nest v1.0 (NexClash main c086e2b + engine into_the_eagles_nest, private clone)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Ynicky (Spec256)",
+      "notes": "Keys: on the menu 1 to 4 pick controls (2 Kempston is set), 6 sound, 7 messages, 8 level, any other key plays, then pick a start level with the joystick and fire. Default: the original game, picture and pace; whole 8x8 tiles, so no colour clash and none claimed fixed. Enhanced, off by default: the Spec256 set's colours as they are. Fits a 1MB Next. Known issues: Enhanced pace in JNext -2.78% to +0.04% over whole runs, slowest 20-update stretch +0.38%; busy rooms lag less than the original; scrolling by rows slightly faster. The set's menus have no blue paper and no highlight bar, as the set has it; the WELCOME screen's thin box is missing. Missing: the archive's No death by TNT (not tested in play) and Infinite lives (no effect, the game has no lives); natural play to the end; hardware untested.",
+      "changes": "1.0: the original game on the Next, start-up only, with the loading screen from the (128K) tape; Enhanced colours from the Spec256 set, off by default: tiles and text on Layer 2, moved by its hardware offsets, the panel as sprites; three cheats from the archive, tested | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.3: Enhanced hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.4: the loading screen was scrambled: the (128K) tape stores it a character at a time along the diagonals, as its loader draws it, and the patch took those bytes as a plain screen; it is now in screen order, the 48K tape's picture",
+      "tested": "1.3: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; 1.2: Tang FPGA board: loads and plays; Run by script through the real loader on a NextZXOS 26.11 card copy, default, Enhanced and cheats; 1.0 not yet played by the owner; published at his request",
+      "enhanced_1": "The set's own colours: brown brick walls, grey and green soldiers, the player in green, red and tan fittings, the panel in blue, gold and the night sky with the castle. Menus black with yellow text. Nothing repainted.",
+      "nex_md5": "50516ee9a1d3b9739754fb4d3e2ae136"
+    },
+    "patch_proof": {
+      "replay": "Default: no hooks, every snapshot bank byte for byte in the .nex, unchanged from the earlier review. Enhanced: 6 scripted recordings, 39171 frames, 629351 hooks run original and build from one state each: every register including R, all 48K RAM bar the site bytes and the dead stack, the clock, the MMU, the game's ports in order: IDENTICAL; 492921 tiles, 3614 characters, 78285 digits, 52 redraws and 576 columns against the set; 3757248 cells against the ULA at each update's end; 12 broken builds caught; 640 ABI cases; the start-up exact with and without NEXLOAD",
+      "replay_when": "2026-11-08",
+      "emulator": "JNext 1.1.104 headless: through the real .NEXCLASH loader on a private NextZXOS 26.11 card copy, default, Enhanced and cheats, output byte for byte as nxc.py makes it, reaching play; 15-minute soak against the original; flicker check",
+      "emulator_when": "2026-11-08",
+      "coverage": "Scripted input, no human play: menus, level select, seven floors (some by test pokes), scrolling in all four directions, deaths and restarts; not natural completion",
+      "coverage_when": "2026-11-08",
+      "hardware": "none",
+      "display_model": "The play area has no colour clash in the original, so none is fixed. Enhanced: every tile and character mirrored in the set's colours on one Layer 2 picture, moved by its hardware offsets, clipped to the play area; the panel as sprites; the original ULA picture underneath, unchanged",
+      "display_when": "2026-11-08",
+      "timing": "Enhanced: the game's update runs at 28 MHz and waits for its own 5 interrupts as ever, so steady play has the original's pace and busy rooms lag less; each scroll step takes the original's time in a K window; the interrupt runs at the game's own clock",
+      "timing_when": "2026-11-08",
+      "pace": "ORIGINAL",
+      "pace_measured": "8300 updates, default +0.00%, Enhanced: see the notes",
+      "pace_where": "JNext 1.1.104, against the original .z80 on a 128K machine",
+      "pace_when": "2026-11-08"
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "into_the_eagles_nest",
+          "evidence": [
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "into_the_eagles_nest_colours.bin",
+              "sha256": "42b9b16caaca918e954a355aaf9f05a4d01b228789d6bf5b8416e51a6fc9c54a",
+              "role": "Enhanced: the colour blob built from the Spec256 set (credited Ynicky), staged beside the snapshot; local only, never in this repo; not a recording."
+            }
+          ]
+        }
+      ]
+    }
   }
 }

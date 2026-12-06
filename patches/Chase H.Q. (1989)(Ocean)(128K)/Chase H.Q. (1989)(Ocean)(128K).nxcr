@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.chase-h-q-1989-ocean-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "chase-h-q",
     "title": "Chase H.Q."
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.chase-hq",
+        "name": "chase_hq",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,7 +58,8 @@
       "banks_sha256": "c5b3f2e864edd3ca8b71d6e901b93a868b7568aa067a0ec70aa2ae5529fe1d17",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -93,7 +101,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Speed",
@@ -106,7 +141,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Speed in the NXC menu.",
+      "description": "Colours on the original Spectrum drawings: a rebuilt grey Porsche with nine steering views and black passengers; coloured traffic, roadside objects, fire, barricades, effects and capture faces on all five stages; a metal dashboard with red and blue sirens; five coloured radio faces and a navy message pane; mountain and city skylines; colour kept in the attract demo and game over. Layer 2 and Next sprites; figures are not converted to hardware sprites. Needs a 2MB Next. On the menu: Speed, drawn at the Speed pace; Orig. pace, at the original pace.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-1": {
@@ -120,7 +155,7 @@
         "set-1"
       ],
       "effect": "display",
-      "description": "Select Orig. pace in the NXC menu.",
+      "description": "The same colours following the original's time update by update, within about 3% over whole runs; stretches of 20 updates can reach +13% in the heaviest scenes. Needs a 2MB Next.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -187,6 +222,78 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "d4a5835638d4db48a992181ee67ceadbc9a4464eaacb3e444bdef10351bb49fd"
+    "patch_proof_sha256": "d4a5835638d4db48a992181ee67ceadbc9a4464eaacb3e444bdef10351bb49fd",
+    "patch_info": {
+      "publisher": "Ocean, 1989",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "fix_label": "Speed",
+      "version": "1.5",
+      "build_screen": "nex",
+      "title": "Chase H.Q.",
+      "build": "chase_hq",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
+      "nex_md5": "26d072e215166d94b4a1050b9b1afb50",
+      "nexclash": "private Chase H.Q. speed engine with an Enhanced colour set, on NexClash refactor ecabb132",
+      "enhanced_1": "Colours on the original Spectrum drawings: a rebuilt grey Porsche with nine steering views and black passengers; coloured traffic, roadside objects, fire, barricades, effects and capture faces on all five stages; a metal dashboard with red and blue sirens; five coloured radio faces and a navy message pane; mountain and city skylines; colour kept in the attract demo and game over. Layer 2 and Next sprites; figures are not converted to hardware sprites. Needs a 2MB Next. On the menu: Speed, drawn at the Speed pace; Orig. pace, at the original pace.",
+      "enhanced_2": "The same colours following the original's time update by update, within about 3% over whole runs; stretches of 20 updates can reach +13% in the heaviest scenes. Needs a 2MB Next.",
+      "changes": "1.0: speed pass: road, scenery and screen copy drawn at 28 MHz, capped at the original quiet-scene pace | 1.1: Enhanced colours on the menu, off by default, for a 2MB Next, at the Speed pace or the original pace; Speed now uses the Enhanced engine with its colours off and still fits a 1MB Next; fixes a crash at the tunnel mouth in Enhanced colours when a wall row has no width | 1.2: Orig. pace follows the original's time on each update, not one fixed time: quiet scenes were 3 to 5% slow and stretches up to 15%; measured figures in the notes replace the old table. Speed and Enhanced Speed are unchanged. | 1.3: two interrupt-safe reads of the CPU speed in Enhanced's sound and pace checks; play unchanged | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: Enhanced colours, at both paces, hide all 128 sprites at the start; sprites another program left switched on could show as squares over the picture",
+      "notes": "Keys: ENTER options, 5 redefine (tested: SPACE gear, Q accelerate, A brake, O left, P right, X quit, H pause, T turbo), 4 keyboard, SPACE to start. Modes: Speed alone keeps the original artwork and is faster on purpose; Enhanced colours [Speed] adds the colours at the Speed pace; Enhanced colours [Orig. pace] follows the original's time update by update; Speed off is your own game. Known issues: time per update against the original, JNext, stage 1, same input: Speed whole -8 to -19%; Enhanced Speed -6 to -14%; Orig. pace whole -3.0 to +0.3%, quiet -3.1 to +1.2%, busy -5.0 to -0.3%, but 20-update stretches reach +13.4%: where the colours' drawing alone takes the original's time it cannot be paid back. The original's synchronous sound effects still stall play for up to about 0.8 s; the Enhanced road motion is approximate and frames can tear. Enhanced needs a 2MB Next. Missing: no full five-stage playthrough or ending checked; joystick not checked.",
+      "cheats_source": "The archive's POKEs for this release. 1Hit to capture and Infinite turbos are written to their source copies in bank 3, which the game copies into place at its intro.",
+      "tested": "1.5: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; Played by the owner in JNext 2026-11-06 (Speed, Enhanced at both paces): approved. Automated JNext checks and the real loader on disposable card copies; 1.2 Orig. pace through the real loader in JNext; 1.2 published at his request; 1.3 through the real loader in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good (the patch takes a long time to apply on the Next)."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (the patch takes a long time to apply on the Next)",
+      "pace": "SLOWDOWN REMOVED",
+      "pace_measured": "Speed, whole, smallest: -8.0%; Speed, whole, largest: -18.8%; Enhanced Speed, whole, smallest: -6.4%; Enhanced Speed, whole, largest: -14.1%; Orig. pace, whole, smallest: +0.3%; Orig. pace, whole, largest: -3.0%; Orig. pace, quiet third, smallest: +1.2%; Orig. pace, quiet third, largest: -3.1%; Orig. pace, slowest stretch: +13.4%",
+      "pace_where": "JNext 1.1.104 headless; probe 0x8444, 90 game addresses equal at every update against the plain build; stage 1, 4 runs of 800 updates and, with the archive POKEs, 2 of 3000",
+      "pace_when": "2026-11-08",
+      "replay": "1.3 (2026-11-08): two LD A,I reads made double reads (24 bytes of the hidden-ROM page, all three modes); stage 1, 4 runs of 800 updates in each mode: 90 game addresses equal at every update, pace within 0.04 points of 1.2. 1.2 (2026-11-08): Orig. pace only, Speed and Enhanced Speed keep their published bytes. 90 game addresses equal at every update in 6 runs; six tunnel routes and stage 2, 4, 5, capture and time-out checkpoints, state against the original's logs: 0 differences, endings and gaps as 1.1. R not compared at the hooks: the game has no LD A,R. Native lockstep in JNext against the original, not RZX. Enhanced at each pace: 4 driving scenes x 3 input trials; Orig. pace also 6 autopilot tunnel routes; Speed: 4 driving scenes x 1 trial: the 57 player-state bytes identical at every update, every AY and beeper write identical by update, port and value. Briefing and attract demo, every mode: registers including R, 384 game bytes and sound identical at every loop end.",
+      "replay_when": "2026-11-08",
+      "emulator_when": "2026-11-08",
+      "coverage": "Stages 1-5 from fixtures, tunnel routes, briefing, attract demo, time-out game over and return to menu. Not covered: a full unassisted playthrough, the final ending, joystick options.",
+      "coverage_when": "2026-11-06",
+      "display_model": "Speed: original ULA pictures (completed screens compared with the original). Enhanced: Layer 2 playfield and sprite dashboard over the original game, judged by eye from native captures.",
+      "hardware_when": "2026-11-26"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "chase_hq",
+        "output": "plain",
+        "engine": "chase_hq",
+        "nex_sha256": "13949ef956d9770236fa26a730cfa0407d0228e4d2dcda566025e6c39da40285"
+      },
+      "set-0": {
+        "record": "chase_hq",
+        "output": "speed",
+        "engine": "chase_hq",
+        "nex_sha256": "9ab5eb2f4c66489ac91003e3a27d10530879afdc1fff9b04e31980f7dff4b4c7"
+      },
+      "set-1": {
+        "record": "chase_hq",
+        "output": "orig_pace",
+        "engine": "chase_hq",
+        "nex_sha256": "9b891a231bbaf07d3beda97cd33bdf162a687178fa55e4644d67483171b92560"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "chase_hq",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "chase_hq_art.bin",
+              "sha256": "dc23df6eb7915b8b91ee3bc08d133e8d630d2eee3d06f3add09dda5b44b3a1da",
+              "role": "The Enhanced art pages of the published builds (banks 9, 11, 15, 29-43, 46-109): Jon Attree's painting compiled over the game's own graphics in the pilot run; game-derived, local only, staged beside the snapshot; not a recording (games/chase_hq.md \"Inputs\")."
+            }
+          ]
+        }
+      ]
+    }
   }
 }

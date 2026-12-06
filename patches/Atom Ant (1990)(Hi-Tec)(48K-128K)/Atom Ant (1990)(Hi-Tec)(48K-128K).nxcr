@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.atom-ant-1990-hi-tec-48k-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "atom-ant",
     "title": "Atom Ant"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.atom-ant",
+        "name": "atom_ant",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,7 +58,8 @@
       "banks_sha256": "ff5171c4522f714774615671ec77a8c8c7d7b419626e2184aaafab989c9d35b5",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +82,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "5bc13b8fe835126e1343376a1d9867585337a0c81006a7d9e1da5ac71f501af2"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +122,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Ynicky's Spec256 colours as the set paints them: a red-brown city with orange bricks, pale windows, green Atom Ant, painted enemies and items, and the coloured panel. Nothing repainted.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -145,6 +180,82 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "b339181748038580e9c80e94a8278637fc332c1bff4a4e09c5f395c4ea0a7edf"
+    "patch_proof_sha256": "b339181748038580e9c80e94a8278637fc332c1bff4a4e09c5f395c4ea0a7edf",
+    "patch_info": {
+      "publisher": "Hi-Tec, 1990",
+      "patch_by": "Jon Attree",
+      "colours_by": "Ynicky",
+      "fix_label": "128K build",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "atom_ant v1.1 (NexClash main c086e2b + module atom_ant, private clone)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Ynicky (Spec256)",
+      "notes": "Keys: on the game's menu 1 keyboard (Q up, A down, O left, P right, SPACE fire), 2 Kempston, 3 Interface 2. In play F pauses, a control key resumes, G quits to the menu. Default: the original look, white on black, with no clash fix to claim, and the 128K tape's AY music. Enhanced, on the menu, off by default: the Spec256 colours on Layer 2 over the unchanged game, all seven levels. Needs the .tap. Fits a 1MB Next. Known issues: pace in JNext: default +0.00%; Enhanced -0.46% to +0.10% over whole runs, quiet thirds -1.13% to -0.29%, busy thirds +0.06% to +0.67%, 12 runs on 4 levels; slowest 20-update stretch +1.02%. In Enhanced the panel's digits and the menus keep the original colours. Missing: natural play to the end (later levels and level ends by a test copy only); Interface 2 not tried.",
+      "enhanced_1": "Ynicky's Spec256 colours as the set paints them: a red-brown city with orange bricks, pale windows, green Atom Ant, painted enemies and items, and the coloured panel. Nothing repainted.",
+      "changes": "1.0: the 128K form of the tape, its AY music kept; the original look; the tape's own loading screen; three cheats from the archive, tested; Enhanced colours from the Spec256 set on a double-buffered Layer 2, off by default | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy, default and Enhanced. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
+      "nex_md5": "90d513dc30b322aa46b0c49d58179e54"
+    },
+    "patch_proof": {
+      "replay": "Enhanced: 6 recordings, 20149 frames, level 1 and levels 3, 5, 7 and every level end by test copies: 27036 hooks run original and build from one state each: every register including R and all 48K RAM: IDENTICAL; 4474 Layer 2 pictures, 137441280 pixels, against a picture built from the map and the plots, and the game's own buffer against the same model in mono: IDENTICAL; 11 of 11 broken builds caught; 320 ABI cases; the start-up exact with and without NEXLOAD. Default: no hooks, byte for byte the 1.0 build",
+      "replay_when": "2026-11-08",
+      "emulator": "JNext 1.1.104 headless: through the real .NEXCLASH loader on a private NextZXOS 26.11 card copy, default, default with cheats, Enhanced and Enhanced with cheats, output byte for byte as nxc.py makes it, reaching play; 15-minute soak of Enhanced against the original with the sheet viewed; flicker check clean; the flip outside the play rows",
+      "emulator_when": "2026-11-08",
+      "coverage": "Scripted input: level 1 at length, deaths, game over; levels 3, 5, 7 and all level ends by test copies; not reached by play: natural level completion, natural end of the game, Interface 2",
+      "coverage_when": "2026-11-08",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "display_model": "The play area has no colour clash in the original, so none is fixed. Default: the ULA as the original's, no layer. Enhanced: Layer 2 over the unchanged ULA in the Spec256 set's colours; the set's value 255 stays transparent and shows the ULA; the panel's digits stay ULA text",
+      "display_when": "2026-11-08",
+      "timing": "Enhanced: the tile draw, the plots and the copy run whole at 28 MHz inside hlib_pace K windows; the picture's work is left out of the window and repaid at its wait",
+      "timing_when": "2026-11-08",
+      "pace": "ORIGINAL",
+      "pace_measured": "Enhanced whole runs, slowest: +0.10%; quiet thirds, slowest: -0.29%; busy thirds, slowest: +0.67%; slowest 20 updates: +1.02%",
+      "pace_where": "JNext 1.1.104, against the tape's start state as a .z80 on a 128K machine, at the player's update, input applied after the game's read, game state in lockstep",
+      "pace_when": "2026-11-08",
+      "hardware_when": "2026-11-26"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "atom_ant",
+        "output": "loading",
+        "engine": "atom_ant",
+        "nex_sha256": "0391cfef93a520c1a62e4df2e60c5c521d1c443f7108057ce7dbf6ce1875720f"
+      },
+      "set-0": {
+        "record": "atom_ant",
+        "output": "enhanced_loading",
+        "engine": "atom_ant",
+        "nex_sha256": "c1344e7f842c49d03d1d57cebb7112f874c1671f9d43d5b6543ae7838e7d0eb4"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "atom_ant",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "atom_ant.256",
+              "sha256": "a925fbc088ad4146de53a1babe9b4ad771abec1518fb7a761fbcc310645238f0",
+              "role": "Enhanced: the Spec256 set as a .256, staged beside the start state; game data, never in this repo; not a recording."
+            },
+            {
+              "name": "atom_ant_panel.bin",
+              "sha256": "689202ffc00a49094c33508ce9c389f4029dbf84a273e4367333daf80a75c245",
+              "role": "Enhanced: the set's panel at moments of play (256 x 32 values then 768 attributes each), dumped from the Spec256 set in the review run; derived from the set, never in this repo; not a recording."
+            },
+            {
+              "name": "atom_ant_palette.json",
+              "sha256": "5932d2ccd890f80cdb231192f55cfae55f4fd0f594db1716da214138ba87e30a",
+              "role": "Enhanced: the set's 256 colours as RGB, from the review run; derived from the set, never in this repo; not a recording."
+            }
+          ]
+        }
+      ]
+    }
   }
 }

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.great-escape-the-1986-ocean",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "the-great-escape",
     "title": "The Great Escape"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.great-escape",
+        "name": "great_escape",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,7 +58,9 @@
       "banks_sha256": "67e5697a497fc26006b4cf4ab3306a7f8fa945cc917d5bfd9d9206e578e9484e",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
       }
     },
     "set-0": {
@@ -70,7 +79,8 @@
       "banks_sha256": "960d84c444ace935b29b081ec2326f8d47730c944158353954af82f7eb99d775",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     },
     "set-0-1": {
@@ -94,11 +104,105 @@
       "banks_sha256": "72a766d1cd71bd981e6ccf0db6657066f7f14611fb81b3f3290b8f36942f3d62",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "uploaded-patterns-base": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "base",
+      "access": "preview",
+      "file": "uploaded-patterns-base.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0
+        ],
+        "sha256": "1c1cbed4b500b15e7da16876c5d4ef31cfcd2577e8991a8b11f0838c12275702"
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 5289,
+          "length": 256
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0
+        ],
+        "sha256": "1c1cbed4b500b15e7da16876c5d4ef31cfcd2577e8991a8b11f0838c12275702"
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 5289,
+          "length": 256
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-1": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-1",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-1.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0
+        ],
+        "sha256": "1c1cbed4b500b15e7da16876c5d4ef31cfcd2577e8991a8b11f0838c12275702"
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 5289,
+          "length": 256
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -112,7 +216,7 @@
         "set-0-1"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "The camp and every figure painted in period colours on Layer 2: prisoners in varied RAF blue, brown, cream and olive, guards in muted uniforms, timber, slate and dusty ground. The game's own black linework, masks and drawing order stay, so depth and the searchlight work as before.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-1": {
@@ -170,7 +274,6 @@
       "McQueen player needs Enhanced"
     ],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
@@ -187,6 +290,85 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "d6ac1c90e61e76fa2665d06b9e4a9c9bd43cb9326984e01a591aa2ba23a80de4"
+    "patch_proof_sha256": "d6ac1c90e61e76fa2665d06b9e4a9c9bd43cb9326984e01a591aa2ba23a80de4",
+    "patch_info": {
+      "publisher": "Ocean, 1986",
+      "patch_by": "Jon Attree",
+      "fix_label": "Presentation",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "great_escape_v1.1",
+      "tested": "NexClash differential verification against four recordings (two play, an abort/restart and a result-screen run); simulated boot of every build; run from its menu in OverSpec in default, Enhanced and McQueen. Played by the owner in OverSpec, 2026-11-27: 1.0 Enhanced and McQueen play; 1.1 (the film look, the cooler ball with McQueen facing the wall) good. Not on real hardware.",
+      "nex_md5": "3afab68205cb2cf33f9034889ed5d516",
+      "enhanced_1": "The camp and every figure painted in period colours on Layer 2: prisoners in varied RAF blue, brown, cream and olive, guards in muted uniforms, timber, slate and dusty ground. The game's own black linework, masks and drawing order stay, so depth and the searchlight work as before.",
+      "changes": "1.0: the camp and every figure in period colours (Enhanced) and the McQueen outfit, both on the menu. | 1.1: McQueen in the film's look (grey cut-off sweatshirt, khaki chinos, a baseball glove), and in the cooler he turns to the wall, throws the ball at it and catches it; the prisoners at the mess-hall tables and in bed are painted as people.",
+      "notes": "Menu: Enhanced turns the colours on; McQueen player (needs Enhanced, turns it on with it) dresses the player as McQueen in the film, and in the cooler he faces the wall and throws a baseball at it; a guard disguise still looks like a guard. Known issues: Enhanced runs within 2% of the original's pace in JNext; the searchlight and movement step as coarsely as in the original. Missing: a natural playthrough to the end and a real Next run.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)"
+    },
+    "patch_proof": {
+      "replay": "Four recordings identical on this build (two play, an abort/restart and a result-screen run): 53158 frames, 457675 hooks, 411 turned cooler draws; units pass, including the cooler ball and the turned figure in every case and their negatives.",
+      "replay_when": "2026-11-27",
+      "coverage": "Two play recordings, an abort/restart run and a controlled result-screen run (not a natural finish). Default keeps the original monochrome picture; Enhanced adds period colours. Fits a 1MB Next.",
+      "emulator": "OverSpec: the owner played 1.0 Enhanced and McQueen from the menu (2026-11-27), and 1.1 with McQueen into the cooler (the ball, facing the wall) and Enhanced. JNext 1.1.104 ran every menu choice of the pilot build through the real .NEXCLASH loader on NextZXOS 26.11 (2026-11-09).",
+      "emulator_when": "2026-11-27",
+      "timing": "Player-update timing in quiet, busy and searchlight scenes: within 2% of the original (18 JNext windows on this art). The beeper stays at 3.5MHz.",
+      "timing_when": "2026-11-26",
+      "display_model": "play area has no colour clash: one attribute for the whole play window",
+      "hardware": "Not tested"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "great_escape",
+        "output": "sprites_loading",
+        "engine": "great_escape",
+        "nex_sha256": "6db1e894db56c633820a111a8d1d469d0ef0a98b3a5f8a19516e88c7465800aa"
+      },
+      "set-0": {
+        "record": "great_escape",
+        "output": "enhanced_loading",
+        "engine": "great_escape",
+        "nex_sha256": "3db2d49f184445f0de2bb823ade6c4902f3ea5e2e5f1ea9c55fc3d37ec627362"
+      },
+      "set-0-1": {
+        "record": "great_escape",
+        "output": "mcqueen_enhanced_loading",
+        "engine": "great_escape",
+        "nex_sha256": "b34f9c815f5651ce9cbd46cc93b39b2ead3f08e468cd92a5d7feb9dc0044174e"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "great_escape",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "colours.bin",
+              "sha256": "a87fe9ffb849a0c6dde64ffc7777c6aff4ec20ce0336d2f0baba77cf1b82f542",
+              "role": "External painting input (Jon's sprite edits of 2026-11-09 and thinner outlines of 2026-11-26, a first scenery pass of 2026-11-26, McQueen's film look and the people drawn into the mess-hall seats and beds, 2026-11-27); not a recording."
+            },
+            {
+              "name": "world.bin",
+              "sha256": "ad4db7b572a87e0367bf6f91571d13054781a941a85d909f43f6ebe8afd02712",
+              "role": "External painting input (Jon's sprite edits of 2026-11-09 and thinner outlines of 2026-11-26, a first scenery pass of 2026-11-26, McQueen's film look and the people drawn into the mess-hall seats and beds, 2026-11-27); not a recording."
+            },
+            {
+              "name": "palette.bin",
+              "sha256": "11acb118b66b3a4ee04f92c6d8854e9589377240d8f2af51794d5a187a08a64d",
+              "role": "External painting input (Jon's sprite edits of 2026-11-09 and thinner outlines of 2026-11-26, a first scenery pass of 2026-11-26, McQueen's film look and the people drawn into the mess-hall seats and beds, 2026-11-27); not a recording."
+            },
+            {
+              "name": "palette-dusk.bin",
+              "sha256": "9dc513d2e92c62b971478a4037770d58e5cb6ad2e56c3484e2c515cff29df879",
+              "role": "External painting input (Jon's sprite edits of 2026-11-09 and thinner outlines of 2026-11-26, a first scenery pass of 2026-11-26, McQueen's film look and the people drawn into the mess-hall seats and beds, 2026-11-27); not a recording."
+            }
+          ]
+        }
+      ]
+    }
   }
 }

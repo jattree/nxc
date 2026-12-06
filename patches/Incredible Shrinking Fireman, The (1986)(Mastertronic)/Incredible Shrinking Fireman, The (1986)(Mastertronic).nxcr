@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.incredible-shrinking-fireman-the-1986-mastertronic",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "incredible-shrinking-fireman",
     "title": "Incredible Shrinking Fireman"
@@ -51,11 +51,39 @@
       "banks_sha256": "556c45ab5882c447f091e03b616c040ae6645ae832d4a93f7d0ed70ea38e410b",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {},
   "credits": [
     {
@@ -101,6 +129,33 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "4b29efa8a766b90cca50cfcaf11a257627f14a7aae860fabd48e65ccfc3c52a5"
+    "patch_proof_sha256": "4b29efa8a766b90cca50cfcaf11a257627f14a7aae860fabd48e65ccfc3c52a5",
+    "patch_info": {
+      "publisher": "Mastertronic",
+      "patch_by": "Dean Woodyatt",
+      "version": "1.3",
+      "build_screen": "nex",
+      "build": "incredible_shrinking_fireman-add-OPUS_sprites (NexClash main 102091f, alt ROM rom3 fill with the v2.10 fix-ups; loading screen)",
+      "nex_md5": "5a8e3cf88921b971f4c7301978a84af2",
+      "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
+      "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (asks the player for a value)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved; 1.2 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies",
+      "notes": "Works on NextZXOS v2.10 from 1.1. Plays at the original's pace: +0.0%, +0.3% and +0.4% over 600 game updates (quiet thirds up to +1.2%, busy thirds up to +0.2%), in JNext, 2026-11-07. Known issues: none found in testing; over 20-update stretches the build was at most about 6% behind the original. Missing: no Enhanced colour set; the pace runs could not be checked for lockstep (no state addresses); earlier builds ran on a real Next for Dean, and the faults he found were fixed."
+    },
+    "patch_proof": {
+      "replay": "1.2 (NexClash main 102091f, selftest --game incredible_shrinking_fireman-add-OPUS --verify): the recording IDENTICAL (32,492 frames, 27,883 plots, 29,891 interrupts), unit PASS; the v2.10 fix checked in NexClash's Next model: no fix-up site holds v2.10's bytes. 1.1: NexClash's ROM path check (nextboot.rom_paths) on the v2.10 ROM3, 1 recording, 32492 frames: every ROM byte the game runs is as recorded, as on v2.09 (1.0: BEEPER 0x03C1-0x03C4 differs). 1.0: RZX (32492 frames) IDENTICAL (registers, memory, interrupt safety, 54 interrupts deferred to a plot exit, sprite layer incl. mask vs model, plot screen change = old ^ new, old + new image covered from plot entry to exit: 5.1M pixels, attribute reads vs the removed painter), unit cases + interrupt injection + 9 negative controls PASS; hook cost mean 2.3K T, max 16.6K T per frame",
+      "replay_when": "2026-11-07",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: 400d0d11 on a real Next (Dean 2026-10-25): corruption in room 5 (ISR plot inside a main-code plot; fixed in 53f2665e); dc65565c: flicker (fixed), mask asked (added))",
+      "hardware_when": "2026-11-27",
+      "emulator_when": "2026-11-07",
+      "coverage": "1.1 changes only the start-up stub: after its copy of the running ROM3 into the alt ROM it puts v2.09's bytes back at 11 sites where that ROM3 holds v2.10's (BEEPER, PLOT, POINT, DRAW, CIRCLE); on v2.09 nothing changes; POINTERS (0x1664) is left as v2.10 has it. 1.0: loading screen stub added in bank 32, 2026-11-03: the replay and hardware lines are of the build without it, whose game memory the stub restores at the original start; the stub is emulator-tested only; cheats proved in a simulator on the original game: Infinite lives: SkoolKit, original file, 2 random walks x 15000 frames: DEC A on lives (0xEB39) ran 2 and 5 times, lives stayed 4 (original fell to 2 and 1); Immunity: SkoolKit, original file, same walks: hits counted 54 and 81 times, life-loss path (0xEB2E) never ran, lives stayed 4 (original lost 2 and 4); No enemies: SkoolKit, original file, same walks: no hit in 2 x 15000 frames (original hit 40 and 80 times), lives stayed 4",
+      "coverage_when": "2026-11-06",
+      "pace": "ORIGINAL",
+      "pace_measured": "play, run 1 (600 updates): +0.00%; run 2: +0.32%; run 3: +0.44%; quiet third, run 1: +0.00%; quiet, run 2: +0.64%; quiet, run 3: +1.17%; busy third, run 1: -0.00%; busy, run 2: -0.00%; busy, run 3: +0.20%",
+      "pace_where": "JNext 1.1.104 headless on the NextZXOS v2.09 card, against the plain build of the same file; probe 0xB950, Kempston bot keyed to updates; no state addresses, so lockstep not checked",
+      "pace_when": "2026-11-07"
+    }
   }
 }

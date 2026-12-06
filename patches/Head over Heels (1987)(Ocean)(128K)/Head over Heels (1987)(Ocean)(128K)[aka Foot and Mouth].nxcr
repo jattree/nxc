@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.head-over-heels-1987-ocean-128k-aka-foot-and-mouth",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "head-over-heels",
     "title": "Head Over Heels"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.head-over-heels",
+        "name": "head_over_heels",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,7 +58,8 @@
       "banks_sha256": "1068796f98af01e8665844b93648d884a00e5fcd5046092ee1054570bb3dee5b",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +82,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "9229f4dd4be35617a826dca22702d77027ba2bf2ddfc133611c5f2136db2a549"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +122,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Anthony Lycett's colours: Head and Heels in their own colours, red and blue brick walls, chequered floors, gold doors and coloured panel icons; the game's printed text keeps its original look.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -165,6 +200,74 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "34577e149dc630b723adf4d8e3addbb14c71a99ef5fd4385cd4f41297212a233"
+    "patch_proof_sha256": "34577e149dc630b723adf4d8e3addbb14c71a99ef5fd4385cd4f41297212a233",
+    "patch_info": {
+      "publisher": "Ocean, 1987",
+      "patch_by": "Jon Attree",
+      "colours_by": "Anthony Lycett",
+      "fix_label": "Next presentation",
+      "version": "1.1",
+      "build_screen": "nex",
+      "title": "Head Over Heels",
+      "build": "head_over_heels_v10",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Anthony Lycett (Spec256)",
+      "nex_md5": "b7ef0e9211c48e54c9d9c44ef229ae8e",
+      "notes": "Keys: the game's own menu sets keys or joystick; Head and Heels swap, join and use items as in the original. The 128K release with its AY music and the original loading screen. Default keeps the original monochrome look: the play area has no colour clash to remove. Enhanced paints the figures, rooms, doors, floors and panel icons in Anthony Lycett's Spec256 colours; off by default. Fits a 1MB Next. Known issues: channel C sound effects can start on a different interrupt phase than the original after faster drawing; music channels A and B match. In JNext pace is within 0.02 percent in quiet scenes and up to 0.41 percent faster in busy ones, slowest 20-update stretch +0.02 percent. Missing: natural play to the end and every room.",
+      "changes": "1.0: Optional Enhanced colours follow the original masked drawing for rooms, figures, doors, floor tiles and static HUD art. Dynamic text retains its original appearance. Original drawing writes and game logic retained. Shared interrupt reads, caller-speed restoration, R preservation and original-pace guard; full hidden ROM for NextZXOS v2.10 (26.11). Fits a 1MB Next. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "tested": "Run by script through the real loader on NextZXOS 26.11 card copies (default, Enhanced, Enhanced with all cheats), 2026-11-08; recorded-input checks of registers with R, game memory and pixels, deliberate faults and interrupt injection. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "cheats_source": "Archive Head Over Heels POK. Use the verified alternate infinite-lives address 42195; first lives entry still decrements. Starter equipment/ammo translated to new-game templates 41602/41609 because archive runtime addresses are reset. Overlapping starter variants consolidated into all items and 99 shots.",
+      "trainers_played": "Eight fixed-value options, all off by default; individual original-function behaviour and exact packaged bytes checked. Native packaged tests supplied separately.",
+      "enhanced_1": "Anthony Lycett's colours: Head and Heels in their own colours, red and blue brick walls, chequered floors, gold doors and coloured panel icons; the game's printed text keeps its original look."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "pace": "ORIGINAL",
+      "pace_measured": "Six trials of 200 actual player updates at A597, two scenes and three seeds. Quiet -0.0111 to +0.0056 percent; busy -0.4144 to +0.0037 percent; worst 20-update window +0.0158 percent. All 201 tracked player states agree per trial. Existing four-IRQ wait retained; original pure rendering accelerated with a shared real-time minimum floor.",
+      "replay": "head_over_heels_walk.rzx; head_over_heels_death.rzx; head_over_heels_game_over.rzx. Death/game-over use declared initial collision/lives setup, no runtime intervention.",
+      "emulator": "JNext 1.1.104; NextZXOS v2.10 (26.11). Full 128K RAM, registers/R and hidden ROM checked at boot, including NEXLOAD workspace overwrite. Disposable-card real-loader evidence supplied separately.",
+      "display_model": "The play area has no colour clash: the default keeps the original monochrome picture. Enhanced draws companion pixels with the original's masked AND/OR order, shifts, mirrors and dirty rectangles, colours mapped onto the exact 128K release; no game code replaced.",
+      "replay_when": "2026-11-08",
+      "pace_when": "2026-11-08",
+      "emulator_when": "2026-11-08",
+      "hardware_when": "2026-11-27"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "head_over_heels",
+        "output": "plain",
+        "engine": "head_over_heels",
+        "nex_sha256": "5b03a66b1fb3353485c531892935add11247488bf5d846cb75c543cd580fcb2f"
+      },
+      "set-0": {
+        "record": "head_over_heels",
+        "output": "enhanced",
+        "engine": "head_over_heels",
+        "nex_sha256": "17d173ae88d18c60607f642840ad85e196c1eceefa8f83f83aae621819f4ff57"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "head_over_heels",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "colours.bin",
+              "sha256": "31075fc28687e62df43059ab55dab4842e83c88c516aa2b6d23a26a42798ba2e",
+              "role": "Private derived drawing/loading data, not a recording; excluded from source contribution"
+            },
+            {
+              "name": "palette.bin",
+              "sha256": "aafc9e4f341627c3f482a743b45158b322a3ea49342a69bcf3e92e63358a5630",
+              "role": "Private derived drawing/loading data, not a recording; excluded from source contribution"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

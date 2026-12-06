@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.3d-stock-car-championship-1988-firebird-software",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "game-3d-stock-car-championship",
     "title": "3D Stock Car Championship"
@@ -51,7 +51,9 @@
       "banks_sha256": "60976ed10f25a7d9fd7122095910cf5400006f0ffdc14cde96b30f5001f17eb1",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
       }
     },
     "set-1": {
@@ -70,7 +72,8 @@
       "banks_sha256": "65f1da9bc239d0843bf4c57c008168d637d41cb6428a27d8ec9590c03a759daf",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     },
     "set-2": {
@@ -89,7 +92,8 @@
       "banks_sha256": "29d770ce29c91b62495145cdad02ccf17337fe512e35c9ca80008095fa6a60f7",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     },
     "set-0": {
@@ -108,7 +112,8 @@
       "banks_sha256": "e81c5de5a728289ebc37ac8a30c419cdfa7c8dd850bfef413d882d2e577f02d8",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     },
     "set-1-2": {
@@ -132,7 +137,8 @@
       "banks_sha256": "683b57337125915293580cdf3824cd8ef67c64e0bca0855da35025a8894ce51e",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     },
     "set-1-0": {
@@ -156,7 +162,8 @@
       "banks_sha256": "a35af83ec0abecdb65d9771f87d28d621b392051b8b1b5ce331c18bf37c1dfdb",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     },
     "set-2-0": {
@@ -180,7 +187,8 @@
       "banks_sha256": "85008965a2d4d00df15eb47066359ab4e29a457ce61889563e5240989bdccf95",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     },
     "set-1-2-0": {
@@ -209,11 +217,655 @@
       "banks_sha256": "e53d7b6f7e96931369d76c3a0d187b92ef8ae8aa129a6a3fd4e832e8baa1611d",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "uploaded-patterns-base": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "base",
+      "access": "preview",
+      "file": "uploaded-patterns-base.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "sha256": "449deb43efc27bc0d19e78242302a51455420a5772df059a40afd58bd12606f0"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "sha256": "449deb43efc27bc0d19e78242302a51455420a5772df059a40afd58bd12606f0"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "sha256": "4a35c27e0365667f09c836ecf84d00d5dc6ab63f1c06f12054c854105f2f2b90"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "sha256": "4a35c27e0365667f09c836ecf84d00d5dc6ab63f1c06f12054c854105f2f2b90"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1-2": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1-2",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1-2.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "sha256": "4a35c27e0365667f09c836ecf84d00d5dc6ab63f1c06f12054c854105f2f2b90"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1-2-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1-2-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1-2-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "sha256": "4a35c27e0365667f09c836ecf84d00d5dc6ab63f1c06f12054c854105f2f2b90"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-2": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-2",
+      "access": "preview",
+      "file": "uploaded-patterns-set-2.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "sha256": "449deb43efc27bc0d19e78242302a51455420a5772df059a40afd58bd12606f0"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-2-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-2-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-2-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "sha256": "449deb43efc27bc0d19e78242302a51455420a5772df059a40afd58bd12606f0"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    }
+  },
   "features": {
     "stream-1": {
       "label": "Enhanced colours",
@@ -263,7 +915,7 @@
         "set-1-2-0"
       ],
       "effect": "display",
-      "description": "Select Backgrounds in the NXC menu.",
+      "description": "Backgrounds: a painted picture for each of the 25 circuits and for the menu, 320 x 256. The game's own stands and trees are covered, its fences and timers kept. Needs a 2MB Next. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -314,7 +966,6 @@
     ],
     "option_rules": [],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
@@ -331,6 +982,33 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "a4adb51ffa4139a0bdfc66f394b4382753f06880621fdc81326892821ddea7f2"
+    "patch_proof_sha256": "a4adb51ffa4139a0bdfc66f394b4382753f06880621fdc81326892821ddea7f2",
+    "patch_info": {
+      "publisher": "Ace Software, 1988",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "fix_label": "Colour",
+      "colours_label": "Backgrounds",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "3d_stock_car_championship_v1_0",
+      "nex_md5": "f10bac24a5c7fa467aad8e72457adfe6",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Painted cars, circuits and menu: Jon Attree",
+      "notes": "The four cars are Next sprites over the game's own cars, which still decide every collision. Game logic is unchanged. The base keeps the game's own car shapes and colours and fits a 1MB Next. Enhanced colours paints the cars, on any Next. Backgrounds adds a painted picture for each of the 25 circuits and the menu, and needs a 2MB Next. Engines adds an engine note for every car and crash and skid noise on the Next's sound chips; the game's own beeper sound stays. Known issues: a short pause while a circuit's picture is unpacked; Engines does not follow the game's SOUND OFF setting. Backgrounds with Enhanced colours or Engines needs the .NEXCLASH loader of 2026-11-30 or later (INSTALL.NEX UPDATE installs it; its date shows on the patch menu footer).",
+      "enhanced_1": "Backgrounds: a painted picture for each of the 25 circuits and for the menu, 320 x 256. The game's own stands and trees are covered, its fences and timers kept. Needs a 2MB Next. Off by default.",
+      "cheats_source": "Written for this patch and tested against this exact release: qualifying of one minute; computer cars slower or faster through the game's own skill setting. All off by default.",
+      "tested": "NexClash differential verification on the build with every option on and on the base build, the others by unit tests; simulated boot of every build; every byte of ROM the game runs as recorded. Emulator: OverSpec. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-30, with the 2026-11-30 loader: Backgrounds, Enhanced colours and Engines together build and race.",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on 1 scripted recording, 10,003 frames: 9,002 car draws, registers, memory and the interrupt state against the original at every hook; 3,232 unit cases; negative control detected",
+      "replay_when": "2026-11-17",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner with Backgrounds, Enhanced colours and Engines, good",
+      "emulator": "OverSpec: every option on, all 25 circuits to FINAL POSITIONS; the patch menu",
+      "emulator_when": "2026-11-17",
+      "coverage": "One race on circuit 1 recorded. Circuits 2 to 25, the text screens, one to three cars and hidden cars by unit tests on the hooks. No human recording yet.",
+      "pace": "ORIGINAL",
+      "hardware_when": "2026-11-30"
+    }
   }
 }

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cyberun-1985-ultimate-play-the-game-a",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "cyberun",
     "title": "Cyberun"
@@ -51,11 +51,39 @@
       "banks_sha256": "9aacea199f74ea691fa0c27f54c9fffdd42fb491e28da3aef9593eec4fe778bb",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "01b943d67bd82519a78027e1ca91e0b113ee9dd55d35576be72f721ff3a8a577"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {},
   "credits": [],
   "checks": [],
@@ -100,6 +128,22 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "6b71582b48406eeb5ae48cee6f525f79bed3cfc7ed5299622bddb73c4ea283db"
+    "patch_proof_sha256": "6b71582b48406eeb5ae48cee6f525f79bed3cfc7ed5299622bddb73c4ea283db",
+    "patch_info": {
+      "publisher": "Ultimate Play The Game, 1985",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "screen",
+      "nex_md5": "f39d3961b7f0182aca6e6bb046c93614",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "cheats_source": "Infinite lives, Infinite shields and Infinite fuel are the archive POKEs for this release, each checked in play. Fully built ship was written for this patch: every life starts with eight parts fitted (the cargo cage left off, so real cargo can still be collected and delivered). All four off by default."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-29",
+      "replay": "Seven recorded cuts: 196,638 figure and 5,149,783 scenery samples with zero errors; 3,600 OverSpec fields checked with no extra or missing figure pixels. Every 20-update window within 2% of the original on four input sequences (worst 1.48%); game state equal at every update; flicker and 45,000-field soaks pass.",
+      "replay_when": "2026-11-29"
+    }
   }
 }

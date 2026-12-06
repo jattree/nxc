@@ -73,6 +73,8 @@ The converter checks original filenames, sizes and the NXC keyed identity, inclu
 
 The optional `catalogue` object records the source patch fingerprint and version, named sets, trainer numbers and names, option rules, and a digest of the patch's proof block when present. Its `unassessed_categories` lists categories the scanner has yet to investigate. Known categories with no editable or preview entries are recorded in view coverage. Engine identification and editable asset mapping can be added in later recipe revisions.
 
+The [release audit and per-game coverage](../docs/NXCR-CATALOGUE.md) list the verified exports. The [catalogue preview codec reference](NXCR-CATALOGUE-CODECS.md) defines the optional PNG and CSV representations.
+
 ## Catalogue assets and coverage
 
 Report coverage **per view and category**. The core category IDs are `sprites`, `masks`, `animations`, `tiles`, `maps`, `playfields`, `palettes`, `hud`, `inventory`, `title`, `menus`, `fonts`, `text`, `translations`, `music`, `sfx`, `trainers` and `options`. A missing category means coverage has not been reported. Explicit values are:

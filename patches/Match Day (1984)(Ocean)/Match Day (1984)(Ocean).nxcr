@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.match-day-1984-ocean",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "match-day",
     "title": "Match Day"
@@ -51,7 +51,8 @@
       "banks_sha256": "f4df961b0c219d89c273579c79b69914ed58779b4840cd9d8121179dc091d081",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -89,7 +90,8 @@
       "banks_sha256": "d443d38ef4bd5a80324dcf5c524c91534c6722c7d094c721bcdfbf55c9ecd9d7",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "partial"
       }
     },
     "set-0-1": {
@@ -113,11 +115,405 @@
       "banks_sha256": "5b4e8a10978fc798e00d8915e5b1bd55a2e60c718324aa41d7a20da47f1c89be",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03"
+        }
+      },
+      "spans": []
+    },
+    "pitch": {
+      "label": "Painted football pitch",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "preview",
+      "file": "pitch.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 1024,
+        "height": 184,
+        "runs": [
+          {
+            "w": 1,
+            "h": 184,
+            "stride": 256,
+            "rows": 1,
+            "cols": 1024
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 10,
+              "offset": 4609,
+              "length": 104
+            },
+            "first": 0
+          }
+        ],
+        "zx0_lengths": [
+          566,
+          679,
+          1081,
+          902,
+          826,
+          770,
+          861,
+          653,
+          622,
+          626,
+          665,
+          626,
+          636,
+          541,
+          663,
+          594,
+          598,
+          716,
+          518,
+          635,
+          564,
+          653,
+          652,
+          649,
+          625,
+          819,
+          754,
+          851,
+          913,
+          1136,
+          694,
+          576
+        ],
+        "tail": 0
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 15278,
+          "length": 566
+        },
+        {
+          "bank": 12,
+          "offset": 8192,
+          "length": 679
+        },
+        {
+          "bank": 10,
+          "offset": 6256,
+          "length": 1081
+        },
+        {
+          "bank": 10,
+          "offset": 9105,
+          "length": 902
+        },
+        {
+          "bank": 10,
+          "offset": 11719,
+          "length": 826
+        },
+        {
+          "bank": 10,
+          "offset": 13364,
+          "length": 770
+        },
+        {
+          "bank": 10,
+          "offset": 10007,
+          "length": 861
+        },
+        {
+          "bank": 12,
+          "offset": 10199,
+          "length": 653
+        },
+        {
+          "bank": 13,
+          "offset": 12304,
+          "length": 622
+        },
+        {
+          "bank": 12,
+          "offset": 14077,
+          "length": 626
+        },
+        {
+          "bank": 12,
+          "offset": 8871,
+          "length": 665
+        },
+        {
+          "bank": 12,
+          "offset": 14703,
+          "length": 626
+        },
+        {
+          "bank": 12,
+          "offset": 12806,
+          "length": 636
+        },
+        {
+          "bank": 15,
+          "offset": 12788,
+          "length": 541
+        },
+        {
+          "bank": 12,
+          "offset": 9536,
+          "length": 663
+        },
+        {
+          "bank": 13,
+          "offset": 13524,
+          "length": 594
+        },
+        {
+          "bank": 13,
+          "offset": 12926,
+          "length": 598
+        },
+        {
+          "bank": 10,
+          "offset": 14888,
+          "length": 716
+        },
+        {
+          "bank": 13,
+          "offset": 15844,
+          "length": 518
+        },
+        {
+          "bank": 12,
+          "offset": 13442,
+          "length": 635
+        },
+        {
+          "bank": 15,
+          "offset": 12224,
+          "length": 564
+        },
+        {
+          "bank": 12,
+          "offset": 10852,
+          "length": 653
+        },
+        {
+          "bank": 12,
+          "offset": 11505,
+          "length": 652
+        },
+        {
+          "bank": 12,
+          "offset": 12157,
+          "length": 649
+        },
+        {
+          "bank": 12,
+          "offset": 15329,
+          "length": 625
+        },
+        {
+          "bank": 10,
+          "offset": 12545,
+          "length": 819
+        },
+        {
+          "bank": 10,
+          "offset": 14134,
+          "length": 754
+        },
+        {
+          "bank": 10,
+          "offset": 10868,
+          "length": 851
+        },
+        {
+          "bank": 10,
+          "offset": 8192,
+          "length": 913
+        },
+        {
+          "bank": 10,
+          "offset": 5120,
+          "length": 1136
+        },
+        {
+          "bank": 10,
+          "offset": 15604,
+          "length": 694
+        },
+        {
+          "bank": 13,
+          "offset": 14702,
+          "length": 576
+        }
+      ]
+    },
+    "crowd": {
+      "label": "Twelve animated crowd tiles",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "preview",
+      "file": "crowd.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 96,
+        "height": 96,
+        "runs": [
+          {
+            "x": 64,
+            "y": 0,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 0
+          },
+          {
+            "x": 32,
+            "y": 0,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 0
+          },
+          {
+            "x": 64,
+            "y": 24,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 0
+          },
+          {
+            "x": 32,
+            "y": 24,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 0
+          },
+          {
+            "x": 0,
+            "y": 24,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 0
+          },
+          {
+            "x": 64,
+            "y": 48,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 0
+          },
+          {
+            "x": 32,
+            "y": 48,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 0
+          },
+          {
+            "x": 0,
+            "y": 48,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 2048
+          },
+          {
+            "x": 64,
+            "y": 72,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 0
+          },
+          {
+            "x": 32,
+            "y": 72,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 0
+          },
+          {
+            "x": 0,
+            "y": 72,
+            "w": 32,
+            "h": 24,
+            "cols": 1,
+            "rows": 1,
+            "skip": 0
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 10,
+              "offset": 4609,
+              "length": 104
+            },
+            "first": 0
+          }
+        ],
+        "zx0_lengths": [
+          584,
+          496
+        ],
+        "tail": 5120
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 14118,
+          "length": 584
+        },
+        {
+          "bank": 15,
+          "offset": 13329,
+          "length": 496
+        }
+      ]
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -131,7 +527,7 @@
         "set-0-1"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "The owner's painted players, 2026-12-01: skin, hair, boots and a dark edge, the team kit with its shading.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-1": {
@@ -145,9 +541,16 @@
         "set-1",
         "set-0-1"
       ],
-      "effect": "other",
+      "effect": "display",
       "description": "Select Painted scenery in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "playfields"
+      ],
+      "assets": [
+        "pitch",
+        "crowd"
+      ]
     }
   },
   "credits": [
@@ -184,7 +587,6 @@
       "animations",
       "tiles",
       "maps",
-      "playfields",
       "palettes",
       "hud",
       "inventory",
@@ -196,6 +598,32 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "7bb9309b4f15fafd79ec090f9db5d2489fe1af5f8841e0ed6c5cb94c15be0b91"
+    "patch_proof_sha256": "7bb9309b4f15fafd79ec090f9db5d2489fe1af5f8841e0ed6c5cb94c15be0b91",
+    "patch_info": {
+      "publisher": "Ocean, 1984",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "2.3",
+      "build_screen": "nex",
+      "build": "match_day_v23_sprites",
+      "nex_md5": "a622ff6cac984cac27ac812c9eea3e5a",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours and painted scenery by Jon Attree",
+      "notes": "Dean Woodyatt's Match Day engine (2.2: the whole alt ROM image, the start-up tail off the trophy screen's data, the original's pace) with two new lines, both off by default, and with both off it is 2.2 byte for byte. Enhanced colours: the owner's painted players; each team's strip and socks still come from the game (Change Team Colours, the controlled player's socks), with a darker shade for each kit colour. Painted scenery (a beta): the owner's painted pitch and crowd on the Next's Layer 2 under the players, following the game's view exactly; the clock box, the score line, the menus, the walk-on and half time stay the game's own. The crowd is the owner's painted crowd tiles, shown where and when the game shows its own. With Painted scenery and without Enhanced colours, 2.2's figures' pitch-green fill is drawn in the darker mown green. Painted scenery is a beta: the backgrounds may still change. Known issues: none found in testing. Not yet checked: the second half, 2-player games, Match Day Special.",
+      "changes": "1.0: Dean Woodyatt's build f0aecd13 | 2.0: whole alt ROM image, start-up tail at 0xBE00 (the trophy screen clean) | 2.1: original pace; hooks restore the game's speed | 2.2: Starts with the Next's DivMMC automap switched off | 2.2: the loading picture shows while the patch applies | 2.3: new lines Enhanced colours (the owner's painted players) and Painted scenery (the owner's painted pitch and crowd), both off by default",
+      "tested": "2.2 played by the owner in JNext 2026-11-06 and on a ZX Spectrum Next (KS3) 2026-11-27: good. 2.3: test copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good; Painted scenery is a beta.",
+      "enhanced_1": "The owner's painted players, 2026-12-01: skin, hair, boots and a dark edge, the team kit with its shading.",
+      "nexclash": "bleughb/nexclash match-day-painted 49c292ad (record match_day, rework v23)"
+    },
+    "patch_proof": {
+      "replay": "engine matchday_v23 (record match_day rework v23, bleughb/nexclash match-day-painted 49c292ad, stamped 2026-12-01): Enhanced colours, Painted scenery and both, each on match_day.rzx (6,211 frames) and match_day_spectrumcomputing.rzx (50,404 frames) with 2.1's verifier: IDENTICAL (413,300 figure calls, 22.4M sprite pixels, registers with R, game memory, pace targets, IM 1 handler at 2,305 interrupts); Layer 2 as shown equal to the painting at the camera after all 26,552 match-loop passes, the crowd's placement checked against the ULA at 22,630 copies, 105,232 palette banks checked; unit 421 PASS; negatives detected: X scroll from the camera's high byte, crowd skipped, kit colours replaced by their shadows; rework v21 (2.2) re-verified; both off = 2.2 (a622ff6c)",
+      "display_exact": "Painted scenery: after every match-loop pass of both recordings, Layer 2 as shown equals the owner's pitch at the game's camera (0xE60B) in every row, and the crowd rows his tiles where the game's copier put its own (that placement checked against the ULA); Enhanced colours: every palette bank its kit shades and the painted colours",
+      "emulator": "OverSpec 72e9179 headless, started from this patch with its lines named: kick-off, both goals (the right in the second half, after half time), a scroll from goal to goal, Change Colours, each line alone and both; Layer 2 off in the menus, the walk-on and half time; the patch menu",
+      "coverage": "first and second halves with player 1 on Kempston (random input, OverSpec, 45,000 frames); the replays' recordings (first halves, a goal, a keeper dive); no 2-player game, no Match Day Special",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good; Painted scenery is a beta",
+      "pace": "ORIGINAL",
+      "pace_measured": "lockstep, no input (match-loop passes 20 to 1,520): 2.2 -2.29%, Enhanced colours -1.76%, Painted scenery -2.04%, both -1.92%, still stand -2.21% (each within +0.54% of 2.2); with input the runs leave lockstep (-3.5 to +2.0%, 3 trials each)",
+      "pace_where": "OverSpec 72e9179 headless, the plain .nex (d6d9e625) as control, frames to the pass count by breakpoint hits at 0x817F; JNext measured 2.2 at -0.61% (2026-11-05)",
+      "hardware_when": "2026-12-02"
+    }
   }
 }

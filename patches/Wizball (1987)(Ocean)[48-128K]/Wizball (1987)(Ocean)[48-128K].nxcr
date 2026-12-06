@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.wizball-1987-ocean-48-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "wizball",
     "title": "Wizball"
@@ -51,7 +51,7 @@
       "banks_sha256": "12d04d486308f4f56ac029fb1b6be9c59282799387ff096bfd48798f214b1aef",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial"
       }
     },
     "set-0": {
@@ -70,7 +70,10 @@
       "banks_sha256": "8fe5a9a77541944a3aebaa24b920d7341129ce443aa8e5d4f7af30671ea44430",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "playfields": "partial",
+        "sprites": "partial",
+        "hud": "partial"
       }
     },
     "set-1": {
@@ -89,7 +92,8 @@
       "banks_sha256": "85b6d87f5897408b586ecc873264a64dd315884ef57f11c91d6987ef4ae92a39",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "music": "partial"
       }
     },
     "set-0-1": {
@@ -113,11 +117,2228 @@
       "banks_sha256": "1f7f27069c797e3c186394131154c377abe97d84750ff5fc981287d0b47841bc",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "music": "partial",
+        "playfields": "partial",
+        "sprites": "partial",
+        "hud": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "world-1": {
+      "label": "World 1 restored sky",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "world-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 512,
+        "height": 160,
+        "runs": [
+          {
+            "w": 8,
+            "h": 128,
+            "cols": 64,
+            "rows": 1
+          },
+          {
+            "w": 8,
+            "h": 32,
+            "cols": 64,
+            "rows": 1,
+            "y": 128
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 22,
+              "offset": 8288,
+              "length": 96
+            },
+            "first": 40
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 8480,
+              "length": 96
+            },
+            "first": 88
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 8672,
+              "length": 96
+            },
+            "first": 136
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 39,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 39,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 40,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 40,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 41,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 41,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 42,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 42,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 43,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 43,
+          "offset": 8192,
+          "length": 8192
+        }
+      ]
+    },
+    "world-2": {
+      "label": "World 2 restored sky",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "world-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 256,
+        "height": 160,
+        "runs": [
+          {
+            "w": 8,
+            "h": 128,
+            "cols": 32,
+            "rows": 1
+          },
+          {
+            "w": 8,
+            "h": 32,
+            "cols": 32,
+            "rows": 1,
+            "y": 128
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 22,
+              "offset": 9056,
+              "length": 96
+            },
+            "first": 40
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 9248,
+              "length": 96
+            },
+            "first": 88
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 9440,
+              "length": 96
+            },
+            "first": 136
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 8,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 8,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 9,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 9,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 23,
+          "offset": 0,
+          "length": 8192
+        }
+      ]
+    },
+    "world-3": {
+      "label": "World 3 restored sky",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "world-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 256,
+        "height": 160,
+        "runs": [
+          {
+            "w": 8,
+            "h": 128,
+            "cols": 32,
+            "rows": 1
+          },
+          {
+            "w": 8,
+            "h": 32,
+            "cols": 32,
+            "rows": 1,
+            "y": 128
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 22,
+              "offset": 9824,
+              "length": 96
+            },
+            "first": 40
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 10016,
+              "length": 96
+            },
+            "first": 88
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 10208,
+              "length": 96
+            },
+            "first": 136
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 16,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 17,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 17,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 18,
+          "offset": 0,
+          "length": 8192
+        }
+      ]
+    },
+    "world-4": {
+      "label": "World 4 restored sky",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "world-4.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 256,
+        "height": 160,
+        "runs": [
+          {
+            "w": 8,
+            "h": 128,
+            "cols": 32,
+            "rows": 1
+          },
+          {
+            "w": 8,
+            "h": 32,
+            "cols": 32,
+            "rows": 1,
+            "y": 128
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 22,
+              "offset": 10592,
+              "length": 96
+            },
+            "first": 40
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 10784,
+              "length": 96
+            },
+            "first": 88
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 10976,
+              "length": 96
+            },
+            "first": 136
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 19,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 19,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        }
+      ]
+    },
+    "world-5": {
+      "label": "World 5 restored sky",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "world-5.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 256,
+        "height": 160,
+        "runs": [
+          {
+            "w": 8,
+            "h": 128,
+            "cols": 32,
+            "rows": 1
+          },
+          {
+            "w": 8,
+            "h": 32,
+            "cols": 32,
+            "rows": 1,
+            "y": 128
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 22,
+              "offset": 11360,
+              "length": 96
+            },
+            "first": 40
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 11552,
+              "length": 96
+            },
+            "first": 88
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 11744,
+              "length": 96
+            },
+            "first": 136
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 27,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 27,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 28,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 28,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 29,
+          "offset": 0,
+          "length": 8192
+        }
+      ]
+    },
+    "world-6": {
+      "label": "World 6 restored sky",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "world-6.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 256,
+        "height": 160,
+        "runs": [
+          {
+            "w": 8,
+            "h": 128,
+            "cols": 32,
+            "rows": 1
+          },
+          {
+            "w": 8,
+            "h": 32,
+            "cols": 32,
+            "rows": 1,
+            "y": 128
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 22,
+              "offset": 12128,
+              "length": 96
+            },
+            "first": 40
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 12320,
+              "length": 96
+            },
+            "first": 88
+          },
+          {
+            "span": {
+              "bank": 22,
+              "offset": 12512,
+              "length": 96
+            },
+            "first": 136
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 29,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 30,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 30,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 31,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 31,
+          "offset": 8192,
+          "length": 8192
+        }
+      ]
+    },
+    "wizball-faces": {
+      "label": "Wizball rolling animation · 32 poses",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "wizball-faces.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 176,
+        "height": 88,
+        "runs": [
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 0,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 11,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 0,
+            "y": 11,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 11,
+            "y": 11,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 22,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 33,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 22,
+            "y": 11,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 33,
+            "y": 11,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 44,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 55,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 44,
+            "y": 11,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 55,
+            "y": 11,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 66,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 77,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 66,
+            "y": 11,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 77,
+            "y": 11,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 88,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 99,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 88,
+            "y": 11,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 99,
+            "y": 11,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 110,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 121,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 110,
+            "y": 11,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 121,
+            "y": 11,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 132,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 143,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 132,
+            "y": 11,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 143,
+            "y": 11,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 154,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 165,
+            "y": 0,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 154,
+            "y": 11,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 165,
+            "y": 11,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 0,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 11,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 0,
+            "y": 33,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 11,
+            "y": 33,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 22,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 33,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 22,
+            "y": 33,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 33,
+            "y": 33,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 44,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 55,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 44,
+            "y": 33,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 55,
+            "y": 33,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 66,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 77,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 66,
+            "y": 33,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 77,
+            "y": 33,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 88,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 99,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 88,
+            "y": 33,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 99,
+            "y": 33,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 110,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 121,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 110,
+            "y": 33,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 121,
+            "y": 33,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 132,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 143,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 132,
+            "y": 33,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 143,
+            "y": 33,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 154,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 165,
+            "y": 22,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 154,
+            "y": 33,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 165,
+            "y": 33,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 0,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 11,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 0,
+            "y": 55,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 11,
+            "y": 55,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 22,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 33,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 22,
+            "y": 55,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 33,
+            "y": 55,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 44,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 55,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 44,
+            "y": 55,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 55,
+            "y": 55,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 66,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 77,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 66,
+            "y": 55,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 77,
+            "y": 55,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 88,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 99,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 88,
+            "y": 55,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 99,
+            "y": 55,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 110,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 121,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 110,
+            "y": 55,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 121,
+            "y": 55,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 132,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 143,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 132,
+            "y": 55,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 143,
+            "y": 55,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 154,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 165,
+            "y": 44,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 154,
+            "y": 55,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 165,
+            "y": 55,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 0,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 11,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 0,
+            "y": 77,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 11,
+            "y": 77,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 22,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 33,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 22,
+            "y": 77,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 33,
+            "y": 77,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 44,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 55,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 44,
+            "y": 77,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 55,
+            "y": 77,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 66,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 77,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 66,
+            "y": 77,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 77,
+            "y": 77,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 88,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 99,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 88,
+            "y": 77,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 99,
+            "y": 77,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 110,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 121,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 110,
+            "y": 77,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 121,
+            "y": 77,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 132,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 143,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 132,
+            "y": 77,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 143,
+            "y": 77,
+            "stride": 149
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 154,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 165,
+            "y": 66,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 154,
+            "y": 77,
+            "stride": 121
+          },
+          {
+            "w": 11,
+            "h": 11,
+            "rows": 1,
+            "cols": 1,
+            "x": 165,
+            "y": 77,
+            "stride": 149
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 12,
+              "offset": 7030,
+              "length": 96
+            },
+            "first": 80
+          }
+        ],
+        "transparent": 255
+      },
+      "spans": [
+        {
+          "bank": 44,
+          "offset": 0,
+          "length": 16384
+        }
+      ]
+    },
+    "power-panel": {
+      "label": "Twelve power-up panel icons",
+      "kind": "hud",
+      "view": "set-0",
+      "access": "preview",
+      "file": "power-panel.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 24,
+        "height": 288,
+        "runs": [
+          {
+            "w": 24,
+            "h": 24,
+            "rows": 12,
+            "cols": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 12,
+              "offset": 7126,
+              "length": 48
+            },
+            "first": 232
+          },
+          {
+            "span": {
+              "bank": 12,
+              "offset": 7174,
+              "length": 70
+            },
+            "first": 1
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 8192,
+          "length": 6912
+        }
+      ]
+    },
+    "flasks": {
+      "label": "Empty and filled paint flasks",
+      "kind": "hud",
+      "view": "set-0",
+      "access": "preview",
+      "file": "flasks.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 96,
+        "height": 48,
+        "runs": [
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 0
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 24
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 1
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 25
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 2
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 26
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 3
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 27
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 4
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 28
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 5
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 29
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 6
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 30
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 7
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 31
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 8
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 32
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 9
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 33
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 10
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 34
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 11
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 35
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 12
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 36
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 13
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 37
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 14
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 38
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 15
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 39
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 16
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 40
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 17
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 41
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 18
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 42
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 19
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 43
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 20
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 44
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 21
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 45
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 22
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 46
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 23
+          },
+          {
+            "w": 96,
+            "h": 1,
+            "rows": 1,
+            "cols": 1,
+            "y": 47
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 12,
+              "offset": 7577,
+              "length": 80
+            },
+            "first": 192
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 15,
+          "offset": 0,
+          "length": 4608
+        }
+      ]
+    },
+    "st-cue-1": {
+      "label": "Atari ST cue 1",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-cue-1.csv",
+      "codec": "nxc.wizball.ay-phrases@1",
+      "params": {
+        "address": 24576,
+        "loop_frame": 32,
+        "rate_hz": 50
+      },
+      "spans": [
+        {
+          "bank": 45,
+          "offset": 0,
+          "length": 7850
+        }
+      ]
+    },
+    "st-cue-2": {
+      "label": "Atari ST cue 2",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-cue-2.csv",
+      "codec": "nxc.wizball.ay-phrases@1",
+      "params": {
+        "address": 24576,
+        "loop_frame": 528,
+        "rate_hz": 50
+      },
+      "spans": [
+        {
+          "bank": 45,
+          "offset": 8192,
+          "length": 3282
+        }
+      ]
+    },
+    "st-cue-3": {
+      "label": "Atari ST cue 3",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-cue-3.csv",
+      "codec": "nxc.wizball.ay-phrases@1",
+      "params": {
+        "address": 28440,
+        "loop_frame": 16,
+        "rate_hz": 50
+      },
+      "spans": [
+        {
+          "bank": 23,
+          "offset": 12056,
+          "length": 3542
+        }
+      ]
+    },
+    "st-cue-4": {
+      "label": "Atari ST cue 4",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-cue-4.csv",
+      "codec": "nxc.wizball.ay-phrases@1",
+      "params": {
+        "address": 27858,
+        "loop_frame": 0,
+        "rate_hz": 50
+      },
+      "spans": [
+        {
+          "bank": 45,
+          "offset": 11474,
+          "length": 4328
+        }
+      ]
+    },
+    "st-cue-5": {
+      "label": "Atari ST cue 5",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-cue-5.csv",
+      "codec": "nxc.wizball.ay-phrases@1",
+      "params": {
+        "address": 29184,
+        "loop_frame": 0,
+        "rate_hz": 50
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 12800,
+          "length": 1118
+        }
+      ]
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -131,8 +2352,19 @@
         "set-0-1"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "description": "Painted skies behind all six zones, grey until each paint award brings their colours back; the Wizball, Catellite and enemies drawn from the 2007 Retrospec remake's artwork, rolling and animated; a glinting pearl, glass paint flasks, framed power-up icons with a gold marker and their names; the title's wordmark in gold and amber and its two faces in jade.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "assets": [
+        "world-1",
+        "world-2",
+        "world-3",
+        "world-4",
+        "world-5",
+        "world-6",
+        "wizball-faces",
+        "power-panel",
+        "flasks"
+      ]
     },
     "stream-1": {
       "label": "Atari ST music",
@@ -145,9 +2377,19 @@
         "set-1",
         "set-0-1"
       ],
-      "effect": "other",
+      "effect": "audio",
       "description": "Select Atari ST music in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "music"
+      ],
+      "assets": [
+        "st-cue-1",
+        "st-cue-2",
+        "st-cue-3",
+        "st-cue-4",
+        "st-cue-5"
+      ]
     }
   },
   "credits": [
@@ -196,23 +2438,36 @@
     ],
     "option_rules": [],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
       "maps",
-      "playfields",
       "palettes",
-      "hud",
       "inventory",
       "title",
       "menus",
       "fonts",
       "text",
       "translations",
-      "music",
       "sfx"
     ],
-    "patch_proof_sha256": "e572858f0d0b5ff086bb551647fc73b0405357d9194b7ba171c9ff81d48210eb"
+    "patch_proof_sha256": "e572858f0d0b5ff086bb551647fc73b0405357d9194b7ba171c9ff81d48210eb",
+    "patch_info": {
+      "publisher": "Ocean, 1987",
+      "patch_by": "Jon Attree",
+      "fix_label": "Colour clash fix",
+      "version": "1.4.1",
+      "pending_option": "Gravious Enhanced Edition",
+      "changes": "1.4.1: Restored the black HUD surround after the enhanced title. 1.4: Repaired title bitmap and shaded the original wordmark and portraits. 1.3.1: Centred HUD numerals and redrew the digit one. 1.3: Five trainers, numbered pending edition, directional fire, pearl glint and highlighted power-ups. 1.2: Retrospec sprites, rolling animation, power-up panel and six restored landscape palettes. 1.1: Optional Atari ST soundtrack, live object masking and enhanced HUD. 1.0: Six worlds, laboratory and ending.",
+      "description": "All six landscape layouts, original progression, colour restoration, enhanced actors and parallax backgrounds.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later) | Wizball sprite artwork adapted from the 2007 Retrospec remake. Graphics by Trevor \"Smila\" Storey. Remake programming by Graham Goring. Source recovered by Peter Hull and maintained by Craig Chandler. https://github.com/craigchandler/wizball-remake/tree/188d71eae0df1b2ad8bb521211eaaa089a3270fd/wizball/wizball/sprites MIT License Copyright (c) 2026 Craig Chandler Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+      "tested": "OverSpec: clean title and controls in all four colour/music combinations, key definition, trainer switches, HUD, collision, respawn and six-zone ending.",
+      "notes": "Remake graphics by Trevor \"Smila\" Storey, adapted from the Retrospec team and Craig Chandler source release. Atari ST music is optional and defaults to off. ST music by Peter Johnson. Spectrum effects are retained. Press 3 at the Ocean controls menu for Kempston, then Fire. The landscape regains its colours as each original paint award is earned. Slot 9 is reserved for Leigh's Gravious Enhanced Edition. The playable menu and optional reader show the disabled row. Older readers show the reservation in menu help.",
+      "enhanced_1": "Painted skies behind all six zones, grey until each paint award brings their colours back; the Wizball, Catellite and enemies drawn from the 2007 Retrospec remake's artwork, rolling and animated; a glinting pearl, glass paint flasks, framed power-up icons with a gold marker and their names; the title's wordmark in gold and amber and its two faces in jade."
+    },
+    "patch_proof": {
+      "coverage": "Debugger-assisted campaign: full paint pots and gate positions supplied. The game handled 18 lab awards, progression, portal travel and the ending.",
+      "hardware": "Physical ZX Spectrum Next testing pending."
+    }
   }
 }

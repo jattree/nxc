@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pac-mania-1988-grandslam-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "pac-mania",
     "title": "Pac-Mania"
@@ -51,7 +51,9 @@
       "banks_sha256": "2e5c949fa04799c1f241a9a9a813361a3df0e28dfdb9331f132c57eebb54c24e",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
       }
     },
     "set-0": {
@@ -70,11 +72,191 @@
       "banks_sha256": "f4bebee8c06e9a6c03dade0836f027d2bc82d916e299c9adcbad75b80b2d2b39",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "uploaded-patterns-base": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "base",
+      "access": "preview",
+      "file": "uploaded-patterns-base.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "sha256": "44a8c16e4a98a724c283232c5d089c6aae4ef9f4da985781dd25fdbdc3cde6f3"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 10240
+        },
+        {
+          "bank": 11,
+          "offset": 10496,
+          "length": 2560
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "sha256": "773d2b82194df4aef4329c8a28408039c6fbce95036bc20b621f595f0e33d878"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 10240
+        },
+        {
+          "bank": 11,
+          "offset": 10496,
+          "length": 2560
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +269,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Pac-Man yellow with a red mouth; the ghosts red, cyan for the ghost that jumps with Pac-Man and orange in their third look; frightened ghosts blue, flashing blue and red; eyes white; fruit, tokens and scores in the Spec256 conversion's colours. The maze and panel are the game's own.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -132,7 +314,6 @@
     ],
     "option_rules": [],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
@@ -149,6 +330,34 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "9dbd75259114896dfbe581f1893f6869f068cd9304143fe23954442652810443"
+    "patch_proof_sha256": "9dbd75259114896dfbe581f1893f6869f068cd9304143fe23954442652810443",
+    "patch_info": {
+      "publisher": "Grandslam, 1988",
+      "patch_by": "Jon Attree",
+      "version": "1.1",
+      "build_screen": "nex",
+      "title": "Pac-Mania",
+      "build": "pac_mania",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours from the MVV package's older Spec256 conversion, painter not established, with Pac-Man and the ghosts repainted for Jon Attree",
+      "nex_md5": "7467b2031b00b3733dc2d42e8404ae63",
+      "notes": "The 128K release with AY music. The game starts at once: its loading screen shows while the .nex loads, and no key is needed to leave it. Every moving figure is a Next sprite: Pac-Man bright yellow and the ghosts in the round's colour, as the original draws them, without the yellow clash around Pac-Man; the maze and panel keep the original's colours. Enhanced colours, off by default, is the look approved on 2026-11-03. With Start with 9 lives the panel still shows at most five faces, as the original does. Known issues: about 0.5% slower than the original in steady play in JNext (whole runs -0.4% to +1.0%). Missing: hardware testing; full natural completion of every round (the all-rounds test used a cheat); the archive's Lives (1-128) value prompt (fixed at 9 here); the 48K release is not a target.",
+      "changes": "1.0: first release: the 128K release with AY music, every figure a sprite, R and CPU speed restored by every hook, whole Sinclair ROM image for NextZXOS v2.10, five tested cheats, the approved Enhanced colours as an option | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies",
+      "tested": "Played by the owner in JNext 2026-11-07: approved; automated replay, JNext pace and real-loader checks the same day",
+      "cheats_source": "The archive's POKEs for Pac-Mania (one .pok serves every release), each tested alone on this 128K release; Lives (1-128) is fixed at 9 and Turbo Pacman is named Turbo speed.",
+      "trainers_played": "Each cheat alone in the 128K model against the same input without it: lives 9, lives never taken, no death at all, credits kept, about 1.5 times the distance moved. All five through the real loader, bytes checked in the rebuilt .nex.",
+      "enhanced_1": "Pac-Man yellow with a red mouth; the ghosts red, cyan for the ghost that jumps with Pac-Man and orange in their third look; frightened ghosts blue, flashing blue and red; eyes white; fruit, tokens and scores in the Spec256 conversion's colours. The maze and panel are the game's own."
+    },
+    "patch_proof": {
+      "hardware": "none",
+      "replay": "8 RZX recordings from the release, 96,520 frames: original and patched replayed side by side, every frame all registers including R and all 128K of RAM (bank 1, the music, too) compared; at each screen copy the ULA plus sprites equal the original's picture; 10 of 10 deliberately broken builds detected.",
+      "coverage": "Title, round picture, intro theatre, play in every round (one recording uses a test cheat to clear each round with one dot), interludes, ending, deaths, game over. Every hook at four incoming CPU speeds and across R's wrap; all 86 figure frames and the score forms at the view's edges against the original plotter.",
+      "pace": "ORIGINAL",
+      "pace_measured": "JNext 1.1.104, original against the build, input keyed to game updates, five runs: +0.50%, +1.03%, -0.40%, -0.30% (round 2), +0.37% (Enhanced); steady play +0.1% to +1.4% per 20 updates; AY writes per second equal.",
+      "display_model": "Every figure a hardware sprite from the game's own masks; Pac-Man's yellow window removed; maze, panel and text are the original's. Enhanced patterns and palette byte-identical to the build approved on 2026-11-03.",
+      "emulator": "JNext 1.1.104: default and Enhanced reach play; boot and NEXLOAD start checked; ROM paths checked over NextZXOS v2.09 and v2.10 ROMs.",
+      "replay_when": "2026-11-07",
+      "pace_when": "2026-11-07",
+      "emulator_when": "2026-11-07"
+    }
   }
 }

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.jack-the-nipper-ii-in-coconut-capers-1987-gremlin-graphics-software-a",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "jack-the-nipper-ii-in-coconut-capers",
     "title": "Jack the Nipper II - In Coconut Capers"
@@ -51,7 +51,8 @@
       "banks_sha256": "cd0bbd82a7b1d1fffdcdaf03edb3b6d470041bb3efbe271e1baa0b08073928ee",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +75,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +115,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Every figure painted in colours of its own: Jack, the jungle's creatures and people, and the pickups. Only sprite colours change.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -145,6 +173,27 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "0de31dd445c465070aa10d6c2c9e05a75d8090fd46fe82ea18efc4a457dc9613"
+    "patch_proof_sha256": "0de31dd445c465070aa10d6c2c9e05a75d8090fd46fe82ea18efc4a457dc9613",
+    "patch_info": {
+      "publisher": "Gremlin Graphics, 1987",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "jack_the_nipper_2_sprites",
+      "nex_md5": "61ff3f9e322a199dc978e3b3df7eaf85",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "NexClash differential verification against a 158,593-frame recording; simulated boot; menus boot and reach play in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "notes": "Jack, the natives, the monkeys, the lion, the hippo, scorpions, snakes, birds and the pickups are hardware sprites, so a figure no longer takes the colours of the scenery it crosses; the scenery, the swinging rope, the panel and the text stay as the game draws them. It runs about 4.5% slower than the original.",
+      "enhanced_1": "Every figure painted in colours of its own: Jack, the jungle's creatures and people, and the pickups. Only sprite colours change.",
+      "cheats_source": "Infinite lives and Infinite ammo are the archive's POKEs; Immunity returns from the death routine after it clears its counters, so a death never starts and a long fall lands. All checked against the code.",
+      "changes": "1.0: figures as Next sprites; Enhanced colours (every figure painted) as a menu choice. | 1.0: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on one recording of 158,593 frames: 142,528 figure blits and 55,675 screen copies checked at every hook, every sprite pixel against the original's drawing; 10 deliberately broken builds detected.",
+      "replay_when": "2026-11-26",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-27"
+    }
   }
 }

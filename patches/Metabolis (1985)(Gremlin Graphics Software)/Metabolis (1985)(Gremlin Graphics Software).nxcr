@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.metabolis-1985-gremlin-graphics-software",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "metabolis",
     "title": "Metabolis"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.metabolis",
+        "name": "metabolis",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,11 +58,39 @@
       "banks_sha256": "f247555de38cd0387696033cda171cec11c09ff93c522651165c676e214029cc",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "999c5defecd869c16e173880e3c488da05836904e297b31f8ad8169526928de0"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {},
   "credits": [],
   "checks": [],
@@ -92,6 +127,34 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "6e004814d74923dde67fac9c1b6df2fa4575db7d09e48da531d3ece0c3054b9d"
+    "patch_proof_sha256": "6e004814d74923dde67fac9c1b6df2fa4575db7d09e48da531d3ece0c3054b9d",
+    "patch_info": {
+      "publisher": "Gremlin Graphics Software, 1985",
+      "fix_label": "Colour clash",
+      "version": "1.0",
+      "build_screen": "nex",
+      "title": "Metabolis",
+      "notes": "Figures as hardware sprites over the original scenery.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "changes": "1.0: the player, the creatures, shots and pickups are Next hardware sprites in their own colours with their black detail; where two figures overlap the colours follow the original's own drawing. The scenery, the HUD and the game's timing are unchanged.",
+      "cheats_source": "No life-force loss replaces the archive's Immunity POKE, which also stopped the life-force gauge filling at the start, so a game began with an empty gauge: this one only stops a segment being removed, and the fill and refills still run. Steady heartbeat was found in the game's code: the heartbeat keeps going but never speeds up. Both off by default.",
+      "nex_md5": "276d0146b6bdf48f1e581b20336392e1"
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-29",
+      "emulator": "OverSpec and JNext.",
+      "replay": "Title and gameplay picture checks matched every sampled sprite pixel (605 and 900 samples). Pace within 2% of the original in every measured window over 600 updates; a 15-minute soak reached play and the flicker check found no transients; all four cheat combinations reach play.",
+      "replay_when": "2026-11-29"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "metabolis",
+        "output": "sprites_loading",
+        "engine": "metabolis",
+        "nex_sha256": "27f0b8a69ac1ad63787ea452800437f4c001a1116da0b8c1c39556c8a21974e5"
+      }
+    }
   }
 }

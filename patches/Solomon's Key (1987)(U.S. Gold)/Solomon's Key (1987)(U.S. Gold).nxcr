@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.solomon-s-key-1987-u-s-gold",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "solomon-s-key",
     "title": "Solomon's Key"
@@ -51,7 +51,8 @@
       "banks_sha256": "907cc5c7d4ab03f2b7b2648aebc4c243b405111edd3bbec9de8f046b0f7f4461",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +75,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "75a0ddc8450596b72710b8ebd24d56ca161ae1c26bbfe2bd51291df4f6b4889f"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +115,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "The Spec256 conversion's colours on every figure: Dana, the goblins, dragons, flames and fireballs in their own colours over the unchanged rooms. No white outlines or edges.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -145,6 +173,35 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "8b640fa3bc958887f99f53de5d2ad4d2a44fca8e467e3dc81dc814d238b64a55"
+    "patch_proof_sha256": "8b640fa3bc958887f99f53de5d2ad4d2a44fca8e467e3dc81dc814d238b64a55",
+    "patch_info": {
+      "publisher": "U.S. Gold, 1987",
+      "patch_by": "Jon Attree",
+      "version": "1.1",
+      "build_screen": "nex",
+      "title": "Solomon's Key",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: from the Spec256 conversion (the Spectrum Magic package, credited to Spec256), painter not established",
+      "build": "solomons_key_sprites (NexClash refactor-final f6b8ac0 + solomons_key 963614d)",
+      "nex_md5": "837c6844996f06816aa1ad1e08653d9a",
+      "notes": "Keys: a key on the loading screen, then hold 1 on the title until the room builds (the tune reads its keys between notes). In play O left, P right, Q jump, A crouch, SPACE makes or breaks a block, V throws a fireball. Every moving figure is a Next sprite, bright white with a black body, the look the owner approved; the rooms, blocks and panel keep the original's colours. The game plays at the original's pace: the hooks' time is repaid from the game's own padding of each pass; passes with ten figures or more have none, and repay it in the next padded passes. All four of the archive's cheats are on the menu, each shown to work in the simulator. Known issues: none found in testing. Missing: no room was solved by play in testing; hardware untested.",
+      "changes": "1.0: figures as Next sprites; the hooks in Sinclair's 48K ROM as the whole alt ROM; the game's speed restored after every hook; R kept as the original's; the original's pace kept from the game's own pass padding; the tape's loading screen; the Spec256 conversion's colours as the Enhanced set | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies",
+      "tested": "Played by the owner in JNext 2026-11-05: approved",
+      "enhanced_1": "The Spec256 conversion's colours on every figure: Dana, the goblins, dragons, flames and fireballs in their own colours over the unchanged rooms. No white outlines or edges."
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on 6 recordings, 202,364 frames, every hook run (362,151 plots, 54,874 commits, 144 clears, 206,127 pads): at every hook original and patched code compared from the same state, every register with R, memory, the screen bit for bit (sprites over the patched screen = the original's), and each hook's debt change against its modelled time over the original's; 12 of 12 negatives detected, a forced 3.5 MHz exit (replayed at 7 MHz) among them; ROM path check clean on both builds, apart from the reads the record accepts: the game's delay copies ROM onto itself, and with 16,384 bytes (sk_o1) reads the hook bytes, which nothing uses; the Enhanced build differs from the default only in its patterns and 16 palette bytes, none of them read by a hook",
+      "replay_when": "2026-11-05",
+      "emulator": "JNext 1.1.104 headless: the tape's loading screen, the title and play reached from the .nxc's menu builds in both colour sets, cheats on and off, frames inspected; flicker check clean in both sets (300 frames); 15-minute soak in both sets: no freeze, loop or crash, play, game overs and restarts on the sheet",
+      "emulator_when": "2026-11-05",
+      "coverage": "Random-walk recordings only, no human play: rooms 0-16 and the secret room 20 with cheats, deaths by enemies and the timer, game over, high score, title, restart; the level end by a poke; not reached: a room solved by play, 4 plot callers (enemy states)",
+      "coverage_when": "2026-11-05",
+      "hardware": "none",
+      "timing": "Every-site matrix: every hook entered at 3.5, 7, 14 and 28 MHz exits at that speed with the same results, 196 cases; R compared at every hook; the pace debt checked at every event",
+      "timing_when": "2026-11-05",
+      "pace": "ORIGINAL",
+      "pace_measured": "quiet: +0.12%; busy: +0.15%; sound: +0.09%; level 10 busy: -0.01%; Enhanced quiet: +0.12%; Enhanced busy: +0.15%; Enhanced sound: +0.09%",
+      "pace_where": "JNext 1.1.104 headless; probe 37799 (the main loop, once a pass); input keyed to passes; lockstep on the pass and bonus counters; 10 trials per scene of 400 passes (level 10: 5, a fixture started there)",
+      "pace_when": "2026-11-05"
+    }
   }
 }

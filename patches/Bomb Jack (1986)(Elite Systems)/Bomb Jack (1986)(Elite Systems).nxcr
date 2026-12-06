@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bomb-jack-1986-elite-systems",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "bomb-jack",
     "title": "Bomb Jack"
@@ -51,7 +51,9 @@
       "banks_sha256": "93ded9b83eb88b75ae68be097e88f9325eb48b9878404e39426c86a5209c1ab8",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
       }
     },
     "set-0": {
@@ -70,11 +72,209 @@
       "banks_sha256": "088696cdee068bb0fdf81be20554fb76545ac065f99666ed97c8091e8aaa8149",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "uploaded-patterns-base": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "base",
+      "access": "preview",
+      "file": "uploaded-patterns-base.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "sha256": "0a97581bbd11d14f2325c7979949c8322fa887322bcd71465ab7cc1320a85a41"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 16384
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "sha256": "24d1ad6ecd2f315129d438bba6b068168344ee28f619f72924fafd0894ee1d2e"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 16384
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +287,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Figures in full colour: Jack blue and red with a white face, white mummies, grey birds with red, red bombs with a yellow glint, orange to yellow platforms. Only sprite colours change.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -124,7 +324,6 @@
     ],
     "option_rules": [],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
@@ -141,6 +340,27 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "7905417db362e796de54577976557fc5808f8567f95610338911ca39839ce63d"
+    "patch_proof_sha256": "7905417db362e796de54577976557fc5808f8567f95610338911ca39839ce63d",
+    "patch_info": {
+      "publisher": "Elite, 1986",
+      "patch_by": "Jon Attree",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "bomb_jack_sprites",
+      "nex_md5": "e864baf6a50a1396b19956c04abe45b4",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Jack, the enemies, the balls, coins and stars are hardware sprites, and the bombs and platforms are drawn over their ULA copies, so a figure no longer takes the colours of the background it crosses. The scenery and the scores stay as the game draws them. Sinclair's whole ROM under the game, so it starts from its BASIC line on NextZXOS. Proven on sixteen recordings.",
+      "enhanced_1": "Figures in full colour: Jack blue and red with a white face, white mummies, grey birds with red, red bombs with a yellow glint, orange to yellow platforms. Only sprite colours change.",
+      "tested": "NexClash differential verification against sixteen recordings; simulated boot on Sinclair's ROM and on a foreign ROM; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
+      "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the collision test's return and the enemy routine's entry. The two lives-count lines ask for a value and are left out.",
+      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",
+      "replay": "IDENTICAL on sixteen recordings (52,185 frames): every plot, erase, bomb, tile and score hook against the original, with 18 broken builds detected. Enhanced differs from the default in the sprite patterns only (bank 11).",
+      "replay_when": "2026-11-21",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: Tang Nano 20K FPGA build of the Next: loads with DivMMC automap on and plays)",
+      "hardware_when": "2026-11-26"
+    }
   }
 }

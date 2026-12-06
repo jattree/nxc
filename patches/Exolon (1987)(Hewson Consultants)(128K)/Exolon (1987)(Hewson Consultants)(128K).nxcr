@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.exolon-1987-hewson-consultants-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "exolon",
     "title": "Exolon"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.exolon",
+        "name": "exolon",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,7 +58,9 @@
       "banks_sha256": "478c6297c22153f4741826900ceab7252316b5e86099c248b5aefcd4825eedf4",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
       }
     },
     "set-0": {
@@ -70,11 +79,101 @@
       "banks_sha256": "bec956f60df0682de0a3e07d13cd75946817db096665a135a661ce2627ebaae1",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "327fa6c5d945415fe627e5c86478e69162cc6317f4a7acfc0512727c8f375654"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "uploaded-patterns-base": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "base",
+      "access": "preview",
+      "file": "uploaded-patterns-base.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "sha256": "667a8e2db99c003ad09e298f96b8cf58e2e222895ddcbbf96d4e437e33a4efdf"
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 13312,
+          "length": 2560
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "sha256": "a3ee17b51dff624962ae142e0926147ce99a58c68b475117f6966dae01233896"
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 13312,
+          "length": 2560
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +186,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Approved painted figures; pixel borders and original foreground occlusion retained. Optional, off by default. Native editable 81-frame sheet.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -136,7 +235,6 @@
     ],
     "option_rules": [],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
@@ -153,6 +251,71 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "fe195c5dfd56a592ed17704cfa46f9779f1d5de07624cfe2098bf1c28b7aa03b"
+    "patch_proof_sha256": "fe195c5dfd56a592ed17704cfa46f9779f1d5de07624cfe2098bf1c28b7aa03b",
+    "patch_info": {
+      "publisher": "Hewson Consultants, 1987",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jao Paulo",
+      "fix_label": "Colour clash",
+      "version": "1.1",
+      "build_screen": "nex",
+      "title": "Exolon",
+      "build": "exolon_v1_0",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",
+      "notes": "Exact 128K release with AY sound. Original figure colours by default; optional approved Enhanced figure colours, off by default. Original loading screen. Fits a 1MB Next. Known issues: individual update and beeper pulse timing vary with video contention; measured pace stays within 2%. Sound deadline uses a working CTC channel 3; missing-clock fallback preserves operation but has no timing acceptance. Missing: natural completion, later-zone exhaustive playthrough, hardware and other-emulator tests.",
+      "enhanced_1": "Approved painted figures; pixel borders and original foreground occlusion retained. Optional, off by default. Native editable 81-frame sheet.",
+      "cheats_source": "Five archive options verified independently against this 128K release: lives, ammo, grenades, mines harmless, immunity. All off by default. Unverified conflicting enemy-control options excluded.",
+      "tested": "Full original registers/R/RAM at boot and hook boundaries; independent figure pixels, speed/IFF/clock phases, original trainer behaviour and deliberately broken builds. Native actual-player-update trials and timestamped AY/beeper comparison. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "nex_md5": "34e7926e29f814e4f23b469f4fef99e4"
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "replay": "Continuous original 128K recordings; exact hook registers including R and game RAM, independent source-pixel oracle; full verification recorded separately.",
+      "coverage": "Menu, gameplay in zones 0-3, deaths, game over and reset; all 81 stored frames and edge positions separately checked. Completion and exhaustive later-zone play remain untested.",
+      "emulator": "JNext 1.1.104; NextZXOS v2.10 (26.11), full hidden ROM; exact-package actual-loader evidence recorded separately.",
+      "pace": "ORIGINAL",
+      "pace_measured": "Two scenes, seeds 2/5/11, both modes, 180 actual player updates each. Probe 81A4 gated by MMU page 4 and caller 75CE, excluding loader alias. All 181 tracked states match. Quiet -1.631..+0.585%, busy -0.969..+0.403%, worst 20 +1.332%. AY/FE values/order equal; AY short intervals exact. Explosion pulse medians Enhanced -5.072..-0.660us,default +6.429..+8us; original-only video phase controls show roughly +/-107us individual jitter.",
+      "display_model": "Original ULA retained; foreground-masked hardware figures with atomic multipart publication, no added outline. Original logic, sound and delays unchanged. Incoming speed and R restored.",
+      "hardware_when": "2026-11-27"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "exolon",
+        "output": "loading",
+        "engine": "exolon",
+        "nex_sha256": "d17258a2048b644263c6647cf97ad2304f05377fe836116f821e59c30c84950e"
+      },
+      "set-0": {
+        "record": "exolon",
+        "output": "enhanced_loading",
+        "engine": "exolon",
+        "nex_sha256": "c2ea838cf46520744cf693eff148c833da986644515bee5e6caf78d9a40eb13a"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "exolon",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "colour-source.256",
+              "sha256": "def73febd337c0d526077d5924b400a3756fc87b07d9729283bb9d20b3b6d911",
+              "role": "External owner build input; never included in source contribution."
+            },
+            {
+              "name": "source-palette.pal",
+              "sha256": "80fb72e22a4d7d8fa906cbc48d022b994ba2a08e70728fad57c254af5c3c502b",
+              "role": "External owner build input; never included in source contribution."
+            }
+          ]
+        }
+      ]
+    }
   }
 }

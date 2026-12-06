@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.lode-runner-1984-software-projects-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "lode-runner",
     "title": "Lode Runner"
@@ -51,7 +51,8 @@
       "banks_sha256": "9a3c0f678341c196979c3ed372260c4f4dcd517c7b86cdb4c8d6076fa5e56139",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -94,11 +95,86 @@
       "banks_sha256": "9efae4f9a1305a198f5d46ff2713c2ad1f50f0e512b7a1e825ce488e766b535b",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "playfields": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "6001d9740b8624aebab178a23d484baf9a6ee898240d2bf71b530b4df11976f1"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "backdrop": {
+      "label": "Playfield backdrop",
+      "kind": "playfields",
+      "view": "set-0-1",
+      "access": "preview",
+      "file": "backdrop.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 256,
+        "height": 192,
+        "runs": [
+          {
+            "w": 256,
+            "h": 192,
+            "rows": 1,
+            "cols": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 11,
+              "offset": 4096,
+              "length": 512
+            },
+            "first": 0
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 15,
+          "offset": 0,
+          "length": 16384
+        }
+      ]
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -112,7 +188,7 @@
         "set-0-1"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Based on the Spec256 colours, with a white runner. Also changed from them: shaded runner and guards, shaded orange-red bricks, cyan ladders with a light and a dark rail, gold as a solid bright bar, a shadow under the yellow bars, shaded status bar. Optional with it: Backdrop, the Spec256 night picture dimmed behind the level.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-1": {
@@ -125,9 +201,15 @@
       "views": [
         "set-0-1"
       ],
-      "effect": "other",
-      "description": "Select Backdrop in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "effect": "display",
+      "description": "Backdrop, display only: Layer 2 behind the ULA and the tile layer, a picture and palette loaded at start-up, nothing per frame; with it off every build is as without it",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "playfields"
+      ],
+      "assets": [
+        "backdrop"
+      ]
     }
   },
   "credits": [
@@ -175,7 +257,6 @@
       "animations",
       "tiles",
       "maps",
-      "playfields",
       "palettes",
       "hud",
       "inventory",
@@ -187,6 +268,36 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "afdd59491cba1da0e9ab5d98397fa87abb43e9e5213db3a0abd2ff7eebd1d610"
+    "patch_proof_sha256": "afdd59491cba1da0e9ab5d98397fa87abb43e9e5213db3a0abd2ff7eebd1d610",
+    "patch_info": {
+      "publisher": "Software Projects, 1984",
+      "patch_by": "Jon Attree",
+      "colours_by": "Spec256 team",
+      "version": "1.2",
+      "build_screen": "nex",
+      "build": "lode_runner_v3 (NexClash fdfbc23, local)",
+      "nex_md5": "52752848f896579d6db8ca5b8feeca4c",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Spec256 team (Spec256)",
+      "notes": "Keys: menu 1 keyboard, 0 start, any key begins a level; I left, P right, Q up, A down, N and M dig; menu 5 redefines. The 128K release, AY music. Default: Dean Woodyatt's engine, runner and guards as hardware sprites in the game's colours. Enhanced (off): a white runner, shaded guards, bricks, ladders and gold on the tile layer. Backdrop (off; turning it on turns Enhanced on): a dimmed night picture behind the level, title and menus. Known issues: pace in JNext against the original, 5 seeds a scene, in lockstep: whole runs default +0.00 to +0.15%, Enhanced and Backdrop -0.20 to +0.00%, slowest 20 updates +0.20%. In Enhanced, bricks being dug or refilling show the game's red frames; between lives the scenery stays up while the text fades; the level editor keeps the game's colours. Missing: a guard carrying gold looks like the others; tape load and save not run; level complete and the hall of fame by a test copy only; the editor's Test and Move, Kempston, Interface 2 and Cursor unchecked; hardware untested.",
+      "changes": "1.0: Dean Woodyatt's Lode Runner engine rebuilt on the 128K release (AY music), with the whole alt ROM image and the start-up checks. 1.1: Enhanced colours, an option on the menu; Backdrop, an option with it; the tape's loading screen; R left as the original's at every hook; the level editor keeps its start positions and guards, which 1.0 lost on leaving the editor | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies",
+      "tested": "Played by the owner in JNext 2026-11-05: approved (1.0); 1.1 through the real loader in JNext on a NextZXOS 26.11 card copy, default, Enhanced, Backdrop and with cheats; 1.1 not yet played by the owner; published at his request",
+      "enhanced_1": "Based on the Spec256 colours, with a white runner. Also changed from them: shaded runner and guards, shaded orange-red bricks, cyan ladders with a light and a dark rail, gold as a solid bright bar, a shadow under the yellow bars, shaded status bar. Optional with it: Backdrop, the Spec256 night picture dimmed behind the level."
+    },
+    "patch_proof": {
+      "replay": "6 recordings and a free run, 92098 frames each in default, Enhanced and Enhanced with Backdrop, IDENTICAL, R compared at every hook: draws 19644 + 26, erases 19669, guard deaths 1, level-start prints 74 + 284, paints 54232, fades 128, clears 129; Enhanced also tile prints 69446, cell XORs 948, the tile layer checked against the ULA on 66361344 cells, 0 wrong. Unit cases: default 6055, Enhanced 7112, Backdrop 7112. Deliberate faults caught: default 4 of 4 replayed plus 24 unit, Enhanced 9 of 9 plus 24, Backdrop 9 of 9 plus 24",
+      "replay_when": "2026-11-08",
+      "emulator": "JNext 1.1.104 headless: the real .NEXCLASH on a private NextZXOS 26.11 card copy wrote each build byte for byte (default, Enhanced, Enhanced with Backdrop, all cheats, menu .nex) and reached play, frames viewed; 15-minute soak of each exact build against the original .z80: no freeze, loop or crash, input reached play on the sheets; AY: music data and player bytes as the original; written blocks all in the original's stream but the start-up's own",
+      "emulator_when": "2026-11-08",
+      "coverage": "Bot recordings and scripted key runs, no human play. Reached: level 1 with deaths, digging, a guard trapped, game over; level complete, next level and the hall of fame name entry with a test copy (a level ends at its first gold, score table lowered); redefine keys, load and save prompts, the level editor; levels 7 and 45 by a test copy's start level. Not reached: a level completed as played; tape load or save; the editor's Test and Move beyond their prompts; other control methods",
+      "coverage_when": "2026-11-08",
+      "hardware": "none",
+      "pace": "ORIGINAL",
+      "pace_measured": "default: quiet +0.00%, busy +0.10 to +0.15%, slowest 20 updates +0.20%; Enhanced: quiet +0.00%, busy -0.20 to -0.14%, slowest 20 updates +0.03%; Backdrop: quiet +0.00%, busy -0.20 to -0.14%, slowest 20 updates +0.03%",
+      "pace_where": "JNext 1.1.104 headless, the original .z80 as control, probe 0x92FC (the runner's update), input keyed to updates, lockstep checked at every update, 5 seeds per scene",
+      "pace_when": "2026-11-08",
+      "timing": "Every-site matrix: every hook entered at 3.5, 7, 14 and 28 MHz exits at that speed with the same results, default 36 cases, Enhanced 44, Backdrop 44; a forced 3.5 MHz exit detected; prints and cell XORs run at 28 MHz in Enhanced, restored at their end",
+      "timing_when": "2026-11-08",
+      "toggle_1": "Backdrop, display only: Layer 2 behind the ULA and the tile layer, a picture and palette loaded at start-up, nothing per frame; with it off every build is as without it"
+    }
   }
 }

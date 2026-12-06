@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hysteria-1987-software-projects",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "hysteria",
     "title": "Hysteria"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.hysteria",
+        "name": "hysteria",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,7 +58,8 @@
       "banks_sha256": "5c82812459ec80031351d27acde0774994d1233b148f0f7df34bf36936d84a00",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +82,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +122,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Every moving figure painted in full colour from Jon Attree's own painting: the time warrior with cream skin, black hair and dark trousers; the Primeval Entity in reds; the horses in brown; the skeletons in bone and grey; the flyers red with gold; the shots, rings, clues and targets in their own colours. The game's black lines are kept, and holes and the edge round each figure show the scenery behind. With the game's COLOUR option on ZX81 the figures stay bright white with black detail.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -141,6 +176,50 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "f65272bc56b9c2b20453d0d81953f1abe72439b29df7d9089bcb881b41d5f27d"
+    "patch_proof_sha256": "f65272bc56b9c2b20453d0d81953f1abe72439b29df7d9089bcb881b41d5f27d",
+    "patch_info": {
+      "publisher": "Software Projects, 1987",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "fix_label": "Colour clash fix",
+      "colours_label": "Enhanced colours",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "hysteria_sprites_loading",
+      "nex_md5": "c5a8e65cc1a7a4f47d7f6cc9538ffee3",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
+      "nexclash": "bleughb/nexclash main 9e0843d2 (#407): the hysteria engine with the Enhanced colour set (asm/hysteria_enhanced.asm, nexclash/hysteria_paint.py); record hysteria, verified 2026-11-30",
+      "notes": "Needs a 2 MB Next. Press 1 at CHOOSE for keyboard. O and P move, Space fires.",
+      "changes": "1.0: every moving figure is a Next hardware sprite in one colour for its kind (the owner's choice), with its black lines and holes: the time warrior bright magenta, the horse and flyer red, the skeleton white, the boss bright red, shots white, the bolt bright red, pickups yellow. The original gives its figures no colour of their own (they took each square's colour), so this is what removes the clash. With the game's COLOUR option on ZX81 the figures go black and white too. Needs a 2MB Next. | 1.1: Enhanced colours, a menu choice that starts off: every moving figure painted in full colour from Jon Attree's own painting, with the game's black lines kept and its holes and the edge round each figure see-through. The default game is unchanged, byte for byte 1.0.",
+      "enhanced_1": "Every moving figure painted in full colour from Jon Attree's own painting: the time warrior with cream skin, black hair and dark trousers; the Primeval Entity in reds; the horses in brown; the skeletons in bone and grey; the flyers red with gold; the shots, rings, clues and targets in their own colours. The game's black lines are kept, and holes and the edge round each figure show the scenery behind. With the game's COLOUR option on ZX81 the figures stay bright white with black detail.",
+      "cheats_source": "Infinite energy is the archive POKE for this release. Move after contact was found in the game's contact routine: after a hit you can move again on the next update. Both off by default.",
+      "tested": "1.1, both colour sets: NexClash differential verification on the whole recording (18,952 frames, 3 level ends), three retail games through game over and three with the ZX81 colour option, every figure pixel in its kind's colour by default or as painted with Enhanced on (39.6 million painted pixels on the recording, holes and edges never drawn); with Enhanced on the retail games keep every original tick and the recording keeps every event in step, its final boss scene up to 1.2 ms late; pace +0.00% in JNext both ways, flicker clean, a 15-minute retail soak without a freeze; all 8 menu choices rebuild exactly; OverSpec from this menu on NextZXOS. 1.0 checked by the owner in OverSpec, 2026-11-29: fine."
+    },
+    "patch_proof": {
+      "replay": "Full 128K recording with three level ends, retail game-over, title and restart comparisons, and three games with the ZX81 colour option, each with and without Enhanced; every figure pixel matches its kind colour (default) or the painting (Enhanced). Two optional trainers. (NexClash record hysteria, verified 2026-11-30; this build is byte-identical to it)",
+      "replay_when": "2026-11-30",
+      "pace": "ORIGINAL",
+      "pace_measured": "retail P: +0.00%; retail O: +0.00%; recording start: -0.00%; ZX81 colour option: -0.00%",
+      "pace_where": "JNext",
+      "pace_when": "2026-11-30",
+      "hardware": "Not yet run on a Spectrum Next (needs a 2MB Next); 1.0 checked by the owner in OverSpec",
+      "hardware_when": "2026-11-30",
+      "emulator": "OverSpec and JNext.",
+      "emulator_when": "2026-11-30"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "hysteria",
+        "output": "loading",
+        "engine": "hysteria",
+        "nex_sha256": "84d3b392d928efddc24664ae44efb94987ca08e1c4ec8d9ecd8a2a1e8a13b9c6"
+      },
+      "set-0": {
+        "record": "hysteria",
+        "output": "enhanced_loading",
+        "engine": "hysteria",
+        "nex_sha256": "417dfa962101f5c47166d37bfdb6e70cf4179f3bfc2d01a7bacce95ffcec6ad8"
+      }
+    }
   }
 }

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.tranz-am-1983-ultimate-play-the-game-16k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "tranz-am",
     "title": "Tranz Am"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.tranz-am",
+        "name": "tranz_am",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -79,7 +86,8 @@
       "banks_sha256": "d224cc5ae163b6b58df4d9b2657a2f9f761f085b4f7afda5e4fde29009ef9d58",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -104,7 +112,37 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "ba0df467e0ea91056b6abf3dc7f3b13167046529b80483e76f19d28f66d8e672",
+          "target-1": "5851cc76bd1dff1bc61d007bb2751cc70f8909cac522e887394f6bb35db5e820",
+          "target-2": "a514eb176e20a527b65f796e88f2b6eaf3a77f914841446e4ccf01fe66583b0a"
+        },
+        "offset": 488
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -117,7 +155,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "All 28 pictures painted with 13 fixed colours: trees, cactus, signs, the pump and the cup in their own colours; the cars keep the game's body colour (red for yours) with painted wheels and trim. A first pass. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -183,6 +221,61 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "027f7d125456a7d9321804b86e50d0f7992fbd2dc38137a97afa0b0e7a9a98bb"
+    "patch_proof_sha256": "027f7d125456a7d9321804b86e50d0f7992fbd2dc38137a97afa0b0e7a9a98bb",
+    "patch_info": {
+      "publisher": "Ultimate Play The Game, 1983",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.2",
+      "build_screen": "488",
+      "build": "tranz_am_sprites",
+      "nex_md5": "62b76f0325fec6055b068f57434bf602",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "The cars and the roadside items are hardware sprites in their own colours, laid on the pixels the game still draws, so the car keeps its colour as it crosses a tree, a rock or a cup and the item keeps its own. Enhanced paints them. Proven on machine-played games and on every graphic through the game's own draw routine; night and the cups are not proven in play. Pace: kept by design, the same method as Jet Pac 1.3; not measured for this game.",
+      "enhanced_1": "All 28 pictures painted with 13 fixed colours: trees, cactus, signs, the pump and the cup in their own colours; the cars keep the game's body colour (red for yours) with painted wheels and trim. A first pass. Off by default.",
+      "tested": "NexClash differential verification against two machine-played recordings and unit cases over every graphic, both builds; simulated boot; run from its menu in OverSpec. Not on real hardware.",
+      "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes. Infinite lives also tested in machine play: the lives count never falls. The others are not played.",
+      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing"
+    },
+    "patch_proof": {
+      "replay": "two machine-played recordings (40164 frames, 14 games), both builds: every register with R and all memory at every hook, 26818 figures and 2796472 sprite pixels identical; 3264 unit cases over all 34 types",
+      "replay_when": "2026-11-20",
+      "pace": "ORIGINAL",
+      "emulator": "OverSpec: from the patch menu with a trainer and Enhanced on, the loading screen, the game's menu and play",
+      "emulator_when": "2026-11-20",
+      "display_model": "sprites over the original screen: each object's sprites lie on the pixels the game still draws, in the object's colour"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "tranz_am",
+        "output": "sprites",
+        "engine": "tranz_am",
+        "nex_sha256": "d1c19145b5cfd635b23f78f60fc76f1d184029eaf00ae83363778f259ca498b6"
+      },
+      "set-0": {
+        "record": "tranz_am",
+        "output": "enhanced",
+        "engine": "tranz_am",
+        "nex_sha256": "32cd06eaebfaa51c8c6a1f720e462619566e76ddaed60c61f7ae761e1a179209"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "tranz_am",
+          "evidence": [
+            "matched-output"
+          ],
+          "inputs": [
+            {
+              "name": "tranz_am_colours.json",
+              "sha256": "8fcf0906bfcaf16c73b70ecd4d5daf0e2b8524eee22a6cad1c5e4919faddced5",
+              "role": "The painted map (28 pictures, 13 fixed colours), staged beside the snapshot; not a recording. It holds the figures, so it is not in the repository."
+            }
+          ]
+        }
+      ]
+    }
   }
 }

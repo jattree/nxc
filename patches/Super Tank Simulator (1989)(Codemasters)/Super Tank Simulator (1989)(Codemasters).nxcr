@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.super-tank-simulator-1989-codemasters",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "super-tank-simulator",
     "title": "Super Tank Simulator"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.super-tank-simulator",
+        "name": "super_tank_simulator",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -38,7 +45,9 @@
       "banks_sha256": "22bd52272fab4fb5d06313c2a22594e646c4176f905c75fdc18e6b1b831a47a6",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "loading-screens": "partial",
+        "sprites": "partial"
       }
     },
     "set-0": {
@@ -57,7 +66,8 @@
       "banks_sha256": "9f7ee12e4c537e70b20f6026a4a54d5d8f8ba8ee2fcec51c7370f76f7c374407",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-1": {
@@ -76,7 +86,10 @@
       "banks_sha256": "11f06e2a0be577a289022d19d462b1673ffc6eb33d8ae952eda5735a4c918379",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "palettes": "partial",
+        "sprites": "partial"
       }
     },
     "set-2": {
@@ -95,7 +108,8 @@
       "banks_sha256": "8bd1cc6cf22088ef6bdea3c2b97e8352dd7f31f64334538312a0afc40da3a521",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-3": {
@@ -114,7 +128,8 @@
       "banks_sha256": "d3d4c096db071bc02b2ec6cb8ec82e3b8078a309fad13581a0f2d68900a03ecf",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-4": {
@@ -133,7 +148,8 @@
       "banks_sha256": "334e8b777c76823a7c0e50f72dbc2227b6806df313c7a63c998224cfb10d00d7",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-0-1": {
@@ -157,7 +173,10 @@
       "banks_sha256": "d2d2c3f19eb12338deb890c0df61172194b0ad7505c2cef079a8282cd1605884",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-0-2": {
@@ -181,7 +200,8 @@
       "banks_sha256": "2f264c98d25e5ef671900b30c60fdd0ee409522048bd22b3ce3293c242efd38e",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-0-3": {
@@ -205,7 +225,8 @@
       "banks_sha256": "edc071e109f0d046cbface172aee2be3829780f30cccc3b915b7a1729afb2873",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-0-4": {
@@ -229,7 +250,8 @@
       "banks_sha256": "fdc1a3aa3f4e47ee6377fba9390c4f0911b516c0e9fd1b4dbd63f49bf4b1dc8d",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-1-2": {
@@ -253,7 +275,10 @@
       "banks_sha256": "306dabb8f5117a626d426fdc248533a3fd2877e74f2b7f277d2ae044d3b90b43",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-1-3": {
@@ -277,7 +302,10 @@
       "banks_sha256": "d18d77bffe85d36b9649e8e8b968c8ed173a0c2f5f25bd6fdc1fe28bd7e805a8",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-1-4": {
@@ -301,7 +329,10 @@
       "banks_sha256": "60bdc67efcbb9451a4d224b22272f13aad659ef1b0e30a046a61d932fd1a63b1",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-2-3": {
@@ -325,7 +356,8 @@
       "banks_sha256": "dbb9682877cea7db0ee3e3e268ffe7ca4aa1853d242542efe761e6493279d3ff",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-2-4": {
@@ -349,7 +381,8 @@
       "banks_sha256": "4238ceb5ad227372a63028363cf0650850c60c7463c5e7e93da8f113c685e223",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-3-4": {
@@ -373,7 +406,8 @@
       "banks_sha256": "b4482fcc48fa8c8aba16ea46518392d8ddab23f02656b9b4ebefc158dddcd51e",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-0-1-2": {
@@ -402,7 +436,10 @@
       "banks_sha256": "d30ede40c7f53569ff6f19d2497b1ffae21dc98beb7fa21ea56ca5599331fe4e",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-0-1-3": {
@@ -431,7 +468,10 @@
       "banks_sha256": "9bf8c7ea49e4da42999cd210c60da6c647a0b510a621ff7f054f2fc6f60a3666",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-0-1-4": {
@@ -460,7 +500,10 @@
       "banks_sha256": "c3d524928b9d8bcd9ddf6f768820f9a9cf329dbdde99f53e48746a880fdc3c9c",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-0-2-3": {
@@ -489,7 +532,8 @@
       "banks_sha256": "38ba8ded0161ce619f9b892e82bbcea1a2d2d30ac569776ba7998e6646d02fa7",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-0-2-4": {
@@ -518,7 +562,8 @@
       "banks_sha256": "2a04e73ea4e2e460636a103d46908ef50e79f7b882f807b3b335ab29163a0597",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-0-3-4": {
@@ -547,7 +592,8 @@
       "banks_sha256": "d6eedbe7b4b33eb0f98616b491b7be0224d3b67a90662c2d6ff407b357ccd0ed",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-1-2-3": {
@@ -576,7 +622,10 @@
       "banks_sha256": "65f79fa934db641c26397368828889323072c2fce5bbb8e46236fbfa32eb13d8",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-1-2-4": {
@@ -605,7 +654,10 @@
       "banks_sha256": "f185cbb2e02c84f15d75040945a07e067fa14395c8794405fa37c794cc28ad84",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-1-3-4": {
@@ -634,7 +686,10 @@
       "banks_sha256": "dbb129078fc408c12374a1b34fd00b3deff040abeff7a1722543f0ddbbcf8115",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-2-3-4": {
@@ -663,7 +718,8 @@
       "banks_sha256": "5f2119157b51d6e6717da6dc5059e3040a4e65d3c9eeae744942d0eade63d9d1",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-0-1-2-3": {
@@ -697,7 +753,10 @@
       "banks_sha256": "20ec3fec094cc4bc8ad7f91e319a0d2f1b88da5f7e618af5e7673d611dff45d1",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-0-1-2-4": {
@@ -731,7 +790,10 @@
       "banks_sha256": "b21f9d1fa885cf2ec4c5c43491df8d6845196123edf2f38100a6a0c3878af684",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-0-1-3-4": {
@@ -765,7 +827,10 @@
       "banks_sha256": "87f1b772a5773931a91bbde1c6efdbb11b5dca47549d1762ae7968f156139375",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-0-2-3-4": {
@@ -799,7 +864,8 @@
       "banks_sha256": "14f8496d689e962a37466511d5d6b7b89436667b823b9772c7204fe186edf01d",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "partial"
       }
     },
     "set-1-2-3-4": {
@@ -833,7 +899,10 @@
       "banks_sha256": "ce93648f8cdda66e4d95e8f05224be4fcf6c8ae2a02a7cfffad015ec88916fef",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     },
     "set-0-1-2-3-4": {
@@ -872,11 +941,783 @@
       "banks_sha256": "95a5abf455325b5fc6d4447145169d7e88e3cfe997144c3eb1dcfa7c4752ec4c",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "playfields": "unmapped",
+        "sprites": "partial",
+        "palettes": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "bfed5f456163c8ccb6c531c6c6d560da0aabf79da7c74c631d4656adc37d9a80"
+        },
+        "offset": 191
+      },
+      "spans": []
+    },
+    "scenery-palette": {
+      "label": "Scenery and panel ULA+ ink and paper palettes",
+      "kind": "palettes",
+      "view": "set-1",
+      "access": "preview",
+      "file": "scenery-palette.png",
+      "codec": "nxc.ula-plus-palette@1",
+      "params": {},
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        }
+      ]
+    },
+    "uploaded-patterns-base": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "base",
+      "access": "preview",
+      "file": "uploaded-patterns-base.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-1": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-1",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-1.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-1-2": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-1-2",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-1-2.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-1-2-3": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-1-2-3",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-1-2-3.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-1-2-3-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-1-2-3-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-1-2-3-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-1-2-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-1-2-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-1-2-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-1-3": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-1-3",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-1-3.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-1-3-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-1-3-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-1-3-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-1-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-1-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-1-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-2": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-2",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-2.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-2-3": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-2-3",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-2-3.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-2-3-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-2-3-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-2-3-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-2-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-2-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-2-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-3": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-3",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-3.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-3-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-3-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-3-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1-2": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1-2",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1-2.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1-2-3": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1-2-3",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1-2-3.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1-2-3-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1-2-3-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1-2-3-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1-2-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1-2-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1-2-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1-3": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1-3",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1-3.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1-3-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1-3-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1-3-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-2": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-2",
+      "access": "preview",
+      "file": "uploaded-patterns-set-2.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-2-3": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-2-3",
+      "access": "preview",
+      "file": "uploaded-patterns-set-2-3.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-2-3-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-2-3-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-2-3-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-2-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-2-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-2-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-3": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-3",
+      "access": "preview",
+      "file": "uploaded-patterns-set-3.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-3-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-3-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-3-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-4": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-4",
+      "access": "preview",
+      "file": "uploaded-patterns-set-4.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1
+        ],
+        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -904,7 +1745,7 @@
         "set-0-1-2-3-4"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "The owner's painted figures: olive tanks, camouflaged aircraft, soldiers and guns in military colours, shaded explosions. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-1": {
@@ -932,9 +1773,15 @@
         "set-1-2-3-4",
         "set-0-1-2-3-4"
       ],
-      "effect": "other",
-      "description": "Select Painted scenery in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "effect": "display",
+      "description": "the operand of SUB 1 on the lives (0xA24B) -> 0; checked in play on the original",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "playfields"
+      ],
+      "assets": [
+        "scenery-palette"
+      ]
     },
     "stream-2": {
       "label": "Infinite lives",
@@ -962,7 +1809,7 @@
         "set-0-1-2-3-4"
       ],
       "effect": "other",
-      "description": "Select Infinite lives in the NXC menu.",
+      "description": "the operand of SUB 1 on the lives (0xA24B) -> 0; checked in play on the original",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-3": {
@@ -991,7 +1838,7 @@
         "set-0-1-2-3-4"
       ],
       "effect": "other",
-      "description": "Select Immunity in the NXC menu.",
+      "description": "JP NZ,0xCE3F in the hit test 0xCDEA -> JP: the shell and contact tests skipped; checked in play on the original",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-4": {
@@ -1020,7 +1867,7 @@
         "set-0-1-2-3-4"
       ],
       "effect": "other",
-      "description": "Select Start at level 2 in the NXC menu.",
+      "description": "new (not in the archive .pok): the first level in the start values 0xAB6D copies (0xABF7) 1 -> 2, the front view; checked in play on the original",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -1064,13 +1911,10 @@
     "trainers": [],
     "option_rules": [],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
       "maps",
-      "playfields",
-      "palettes",
       "hud",
       "inventory",
       "title",
@@ -1081,6 +1925,114 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "fc5bd08c73431a220b53e79dd7226adb14686c7ef285f01161d93302ecbe13cb"
+    "patch_proof_sha256": "fc5bd08c73431a220b53e79dd7226adb14686c7ef285f01161d93302ecbe13cb",
+    "patch_info": {
+      "publisher": "Code Masters, 1989",
+      "patch_by": "Jon Attree",
+      "build_screen": "191",
+      "version": "1.2",
+      "build": "super_tank_simulator_sprites",
+      "nex_md5": "8c0108dbc12e7e94855c4bc95867f67b",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "nexclash": "bleughb/nexclash super-tank-scenery 2b956f47 (record super_tank_simulator)",
+      "changes": "1.1: a new menu choice, Painted scenery, off by default: the owner's painting on the Next's own picture layer behind the play (the desert's sand, roads, tyre tracks and brick walls, the front view's hills and woodland, the blue fortress), scrolling with the game, with the panel and the score strip painted too. The figures stay as they are, in Enhanced colours when chosen; titles, messages and the front view's hit flash show as the game draws them. It takes Military scenery's place on the menu, which holds four choices. | 1.0: every figure the game draws is a Next hardware sprite in its own colour from the owner's sheet, black lines and see-through holes kept (the original gave them the colour of the ground under them). Menu choices, all off by default: Enhanced colours (the owner's painted sheet) and Military scenery (the approved recolour of the scenery, the panel and the score strip). | 1.2: Tape-free play with the clash fix off.",
+      "cheats_source": "Infinite lives and Immunity are the archive POKEs for this release (2011 Super Collection), checked in the game's code and in play. Start at level 2 is new, found in the game's code (the first level in the start values): it starts in the first front view. All off by default.",
+      "tested": "NexClash differential verification: two machine-played recordings (16,063 frames) with every figure plot, shot and shown picture pixel-exact; Painted scenery, alone and with Enhanced colours, mirrored every tile draw, scroll and wipe exactly, and reproduced the owner's three mock-up frames in all 49,152 pixels. Pace within 0.4% of the original, flicker and a 15-minute soak clean in OverSpec. 1.0 checked by the owner in OverSpec, 2026-11-30: good. 1.1 played by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good. 1.2 keeps 1.1's tested builds; its plain start reached tank gameplay in OverSpec. 1.2 played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good.",
+      "enhanced_1": "The owner's painted figures: olive tanks, camouflaged aircraft, soldiers and guns in military colours, shaded explosions. Off by default."
+    },
+    "patch_proof": {
+      "toggle_1": "the operand of SUB 1 on the lives (0xA24B) -> 0; checked in play on the original",
+      "toggle_2": "JP NZ,0xCE3F in the hit test 0xCDEA -> JP: the shell and contact tests skipped; checked in play on the original",
+      "toggle_3": "new (not in the archive .pok): the first level in the start values 0xAB6D copies (0xABF7) 1 -> 2, the front view; checked in play on the original",
+      "replay": "super_tank_simulator-bot.rzx and super_tank_simulator-hiscore.rzx: every hook event IDENTICAL for the default build (1.0's counts) and for Painted scenery alone and with Enhanced: bot tile draws 81,396, moves 550, band shifts 360, characters 851, blits 2,346 (274 hit flashes), wipes 11; hiscore tile draws 14,124, moves 9, characters 507, blits 348, a menu copy, wipes 6; the queue, the shadow and both Layer 2 buffers equal to the model after every event",
+      "replay_when": "2026-11-30",
+      "display_exact": "Painted scenery: Layer 2 shown at frames 4,581, 5,504 and 10,005 of the machine-played recording equal to the owner's painted masters in all 49,152 pixels each",
+      "display_when": "2026-11-30",
+      "pace": "ORIGINAL",
+      "pace_measured": "level 1, 400 updates: +0.33%; level 1 with Enhanced colours: +0.34%; the front view, 400 updates: -0.27%",
+      "pace_where": "OverSpec, headless, the original renderer against the build in lockstep (the same input at every update)",
+      "pace_when": "2026-11-30",
+      "emulator": "OverSpec (1.1: pace, flicker, soak, captures from this menu); 1.0 also JNext.",
+      "emulator_when": "2026-11-30",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-12-02"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "super_tank_simulator",
+        "output": "sprites",
+        "engine": "super_tank_simulator",
+        "nex_sha256": "201475fb30f9f5adb3176cdc4a744b9c7302beae9de346d1f715c7f5e1952e20"
+      },
+      "set-0": {
+        "record": "super_tank_simulator",
+        "output": "option_enhanced",
+        "engine": "super_tank_simulator",
+        "nex_sha256": "e62e86a30dcd08ad910a26a5c25e4508b44e5f427ab55b31230b94f369d3f1f4"
+      },
+      "set-1": {
+        "record": "super_tank_simulator",
+        "output": "option_painted",
+        "engine": "super_tank_simulator",
+        "nex_sha256": "849ebcdeaa1841f2918fc96a6ed8c8db66faa6db62f7b30ce93358837c0fcc2e"
+      },
+      "set-2": {
+        "record": "super_tank_simulator",
+        "output": "option_lives",
+        "engine": "super_tank_simulator",
+        "nex_sha256": "37643c053f691deb68c93bf66fa4ec75f674a7653dbeb303eec3a3ba6d800719"
+      },
+      "set-3": {
+        "record": "super_tank_simulator",
+        "output": "option_immunity",
+        "engine": "super_tank_simulator",
+        "nex_sha256": "e4e82b5122c23730f7b76241720a51a2bc5f51432aa8d4290e50a29cd5af8720"
+      },
+      "set-4": {
+        "record": "super_tank_simulator",
+        "output": "option_level2",
+        "engine": "super_tank_simulator",
+        "nex_sha256": "e55fc1a8f18beaebc5716a05fd09baeb946866ef4edcc02cf86aa940f5ee7445"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "super_tank_simulator",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "Super_Tank_Simulator_SCENERY_TILES_PAINTED.png",
+              "sha256": "cc1c595b9212e09f4b7f4d47de8ab37076ec77748cdf1000ce206ed324431a06",
+              "role": "the owner's painted scenery tiles (approved 2026-11-30): every 8 x 8 tile of the eight levels at its export position, read into the painted build's tile pages"
+            },
+            {
+              "name": "Super_Tank_Simulator_HUD_PAINTED.png",
+              "sha256": "cf7774c01a34c4c2d8a95197cac0e2e1241baf494ceb5a8a9270211195025412",
+              "role": "the owner's painted panel (approved 2026-11-30): Layer 2 outside the see-through 160 x 144 play window"
+            },
+            {
+              "name": "Super_Tank_Simulator_HUD_FONT_PAINTED.png",
+              "sha256": "80ae96e6ee1ccf26dc3ddd6dbb0cbb94b27b364160366510d17a140d7e7fb2c0",
+              "role": "the owner's painted font (approved 2026-11-30): the score strip's characters on Layer 2"
+            },
+            {
+              "name": "Super_Tank_Simulator_SCENERY_TILES_layout.json",
+              "sha256": "70959edad6f7450b082640509e14d6182dcb23b15e4ed0c474b07556da1916fe",
+              "role": "the scenery export's layout (2026-11-29): which box holds which tile of which level section"
+            },
+            {
+              "name": "Super_Tank_Simulator_HUD_layout.json",
+              "sha256": "cbefd09b76b757da8288847135606236cdc345066183e866152d7bd1afbbec95",
+              "role": "the panel export's layout (2026-11-29): which box holds which character"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

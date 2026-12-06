@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.firelord-1986-hewson-consultants",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "firelord",
     "title": "Firelord"
@@ -51,11 +51,40 @@
       "banks_sha256": "2024b1478f8cee6760b8d590cb32fe323c23f945769bc1225fbe964c16e87f9c",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "189272f3c7b1511bc3369d25f394337256efb87523d0e31fb0896ea3e33689a6"
+        },
+        "offset": 111
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {},
   "credits": [],
   "checks": [],
@@ -112,6 +141,24 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "d600fcf590db2f02f17573802da40a3bc448a5b6b93155d4ea3a79fc9f8fcb92"
+    "patch_proof_sha256": "d600fcf590db2f02f17573802da40a3bc448a5b6b93155d4ea3a79fc9f8fcb92",
+    "patch_info": {
+      "publisher": "Hewson Consultants, 1986",
+      "fix_label": "Colour clash",
+      "version": "1.0",
+      "build_screen": "111",
+      "build": "actor",
+      "nex_md5": "fc4aa8eb021599b364ca09636c8ec321",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "changes": "1.0: the knight and every creature in the game's actor list are Next sprites in their own colours with their black detail. Pickups and effects (solid 16 by 16 tiles), the trading screen's cursor and the scenery colours still use the original drawing; they come in a later version.",
+      "cheats_source": "Unlimited lives and Immune to fire are the archive POKEs for this release, checked in play. Survive empty energy, Keep weapon shots, Keep barter power, Skip enemy updates and Trade at empty power were found in the game's code and tested in every combination. All seven off by default."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-29",
+      "replay": "Three recordings: 22,741 actor draws with zero wrong, missing or stale pixels and 3,600,052 screen reads equal to the original. Speed within 0.12% of the original in a six-actor room and on four routes, with the game state equal at every update; flicker and a 15-minute soak pass.",
+      "replay_when": "2026-11-29"
+    }
   }
 }

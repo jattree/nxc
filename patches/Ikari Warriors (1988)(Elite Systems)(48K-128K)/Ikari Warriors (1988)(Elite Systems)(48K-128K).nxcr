@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.ikari-warriors-1988-elite-systems-48k-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "ikari-warriors",
     "title": "Ikari Warriors"
@@ -51,7 +51,7 @@
       "banks_sha256": "20b630456c9d07d60dfe442af2365e2e5b33f1c047cbedd48117297ae228dcb4",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial"
       }
     },
     "set-0": {
@@ -70,11 +70,72 @@
       "banks_sha256": "8b7467264310ac38c5d5c74f51d64ad209c042ddc13bcf91b91d92680d6a1a22",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "title": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "arcade-title": {
+      "label": "Arcade-style title with Elite logo",
+      "kind": "title",
+      "view": "set-0",
+      "access": "preview",
+      "file": "arcade-title.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 256,
+        "height": 192,
+        "runs": [
+          {
+            "w": 256,
+            "h": 192,
+            "cols": 1,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 10,
+              "offset": 5388,
+              "length": 896
+            },
+            "first": 0,
+            "encoding": "nextreg-44"
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 31,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 32,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 33,
+          "offset": 0,
+          "length": 16384
+        }
+      ]
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,8 +148,11 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "description": "Enhanced includes the arcade title, painted playfield, crash site, recoloured sprites and HUD.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "assets": [
+        "arcade-title"
+      ]
     }
   },
   "credits": [
@@ -141,7 +205,6 @@
       "palettes",
       "hud",
       "inventory",
-      "title",
       "menus",
       "fonts",
       "text",
@@ -149,6 +212,26 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "b0ee9f82c57fb2134f529c8aba89027012a818998a0a28ec6e198be7be63ab5b"
+    "patch_proof_sha256": "b0ee9f82c57fb2134f529c8aba89027012a818998a0a28ec6e198be7be63ab5b",
+    "patch_info": {
+      "publisher": "Elite Systems, 1988",
+      "patch_by": "Jon Attree",
+      "version": "1.6",
+      "build": "ikari_warriors_sprites",
+      "nex_md5": "e59046b3b0a604168444a0d9f5da310e",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Figures keep the original silhouettes, with no added outline. The supported 48K snapshot has no AY music. The game reads a few ROM bytes as data; the effect of the Next ROM values on play is unconfirmed. Earlier JNext timing measurements apply to earlier versions. The 1.6 opening and scrolling checks in OverSpec did not cover a level end, driving a tank or a full playthrough.",
+      "tested": "1.6, 2026-12-02: 1.6-rc9 approved by the owner in OverSpec: default and Enhanced booted, Enhanced reached gameplay, and frame captures covered both title transitions. Played by the owner on a ZX Spectrum Next (KS3), reported 2026-12-03: good. 1.4 played OK on the KS3, 2026-12-02 (an earlier 1.4 report had Enhanced flash GAME OVER).",
+      "enhanced_1": "Enhanced includes the arcade title, painted playfield, crash site, recoloured sprites and HUD.",
+      "changes": "1.1: Correct CPU speed handling after sprite updates. | 1.2: Cache sprite images to improve game pacing. | 1.3: Add scrolling Enhanced scenery colours. | 1.4: Disable DivMMC automap at startup and show the loading picture while patching. | 1.6: One Enhanced colours switch combines 45 painted scenery strips, the terrain-scrolling crash site, recoloured original sprites and HUD, and the arcade-style title with the complete Elite logo. Correct title input handling and remove the stock-screen flashes on the way to the controls."
+    },
+    "patch_proof": {
+      "replay": "1.3 (2026-11-08, Enhanced scenery): 8 recordings Enhanced identical through the colour-set checker, tile map and scroll checked at every commit; 11 of 11 negatives detected, three new; game state equal at every update against the plain build in JNext, 6 runs of 600 updates. The default build is byte for byte 1.2's.",
+      "coverage": "level 1 to beyond the bridge, one and two players, wading, game over, attract; no level end; no tank seen driven",
+      "hardware": "ZX Spectrum Next (Kickstarter 3): 1.6 played by the owner, good (reported 2026-12-03; no separate result for each colour setting). Earlier: 1.4 played OK, 2026-12-02.",
+      "replay_when": "2026-11-08",
+      "emulator_when": "2026-11-08",
+      "hardware_when": "2026-12-02"
+    }
   }
 }

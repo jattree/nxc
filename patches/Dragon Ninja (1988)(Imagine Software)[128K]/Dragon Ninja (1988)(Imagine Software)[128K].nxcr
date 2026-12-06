@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dragon-ninja-1988-imagine-software-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "dragon-ninja",
     "title": "Dragon Ninja"
@@ -51,7 +51,8 @@
       "banks_sha256": "ddd8fa877abaa4e3cfbc7304f2656a13db24dca9742a02eb13ae76611b3bd443",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -70,7 +71,8 @@
       "banks_sha256": "559b9016f6ad5adddde0e38c8496d28a4ad6e56720cc88b4cc280abf8d55fbe2",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "palettes": "partial"
       }
     },
     "set-1": {
@@ -89,7 +91,8 @@
       "banks_sha256": "2dd60f7c2384103032cbdce761822d9c3b1d328ec930aea7f26ae848c6ee1bd4",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "music": "partial"
       }
     },
     "set-0-1": {
@@ -113,11 +116,124 @@
       "banks_sha256": "db74c02c2bb54aacde61860d312685515d3b9393dc01dc09d93a4ced06b020b4",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "music": "partial",
+        "palettes": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f"
+        }
+      },
+      "spans": []
+    },
+    "st-opening": {
+      "label": "Atari ST opening cue",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-opening.csv",
+      "codec": "nxc.ay-register-frames@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": 6259
+      },
+      "spans": [
+        {
+          "bank": 36,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 36,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 37,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 37,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 38,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 38,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 39,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 39,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 40,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 40,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 41,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 41,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 42,
+          "offset": 0,
+          "length": 1856
+        }
+      ]
+    },
+    "campaign-palette": {
+      "label": "Campaign colours",
+      "kind": "palettes",
+      "view": "set-0",
+      "access": "preview",
+      "file": "campaign-palette.png",
+      "codec": "nxc.next-palette@1",
+      "params": {},
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 2157,
+          "length": 154
+        }
+      ]
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -131,8 +247,11 @@
         "set-0-1"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "description": "All seven playfields, with fighters and bosses coloured from the stock Spectrum shapes using arcade references.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "assets": [
+        "campaign-palette"
+      ]
     },
     "stream-1": {
       "label": "Atari ST music",
@@ -145,9 +264,15 @@
         "set-1",
         "set-0-1"
       ],
-      "effect": "other",
+      "effect": "audio",
       "description": "Select Atari ST music in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "music"
+      ],
+      "assets": [
+        "st-opening"
+      ]
     }
   },
   "credits": [],
@@ -176,7 +301,6 @@
       "tiles",
       "maps",
       "playfields",
-      "palettes",
       "hud",
       "inventory",
       "title",
@@ -184,9 +308,27 @@
       "fonts",
       "text",
       "translations",
-      "music",
       "sfx"
     ],
-    "patch_proof_sha256": "fb698a742cb732cac2bd10b3f341bd3f62c38a78a7b0d5449aed2e67f79cc7ef"
+    "patch_proof_sha256": "fb698a742cb732cac2bd10b3f341bd3f62c38a78a7b0d5449aed2e67f79cc7ef",
+    "patch_info": {
+      "publisher": "Imagine Software, 1988",
+      "fix_label": "Full game",
+      "version": "1.1",
+      "build_screen": "nex",
+      "title": "Dragon Ninja",
+      "description": "All seven stages from the original game menu. Optional enhanced scenery, fighters and Atari ST music.",
+      "tested": "Full-game emulator replay and separate stage-transition checks.",
+      "notes": "From the NXC patch menu, choose Enhanced colours and optionally Atari ST music. The original control menu uses 0 to start. The ST opening cue plays once. ST composition: Jean Baudlot. SNDH rip and conversion: Grazey / PHF.",
+      "enhanced_1": "All seven playfields, with fighters and bosses coloured from the stock Spectrum shapes using arcade references.",
+      "changes": "1.1: Corrected the rear arm on airborne and punching player poses in both directions.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)"
+    },
+    "patch_proof": {
+      "display_model": "Original Spectrum graphics in the default build. Enhanced draws the playfield and actors on Layer 2.",
+      "replay": "The NXC menu build reached the original congratulations screen in OverSpec. The deterministic run used 104104 recorded keyboard-port reads and the original random reads.",
+      "coverage": "All seven stages and transitions. Stock and enhanced firmware builds from the retail tape matched the reference builder in a Z80 harness configured for a 1 MB Next.",
+      "hardware": "Awaiting a physical Spectrum Next test."
+    }
   }
 }

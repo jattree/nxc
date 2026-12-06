@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-the-ultimate-cartoon-adventure-1987-code-masters",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "dizzy-the-ultimate-cartoon-adventure",
     "title": "Dizzy - The Ultimate Cartoon Adventure"
@@ -51,7 +51,8 @@
       "banks_sha256": "a975d18ec050851f87e56ca6c265be88d577b0cace6944b158acd867b72f1a38",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +75,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +115,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Jao Paulo's colours: Dizzy in Treasure Island Dizzy's Enhanced colours (red and orange, a pink face, yellow gloves and blue boots: the same Dizzy in every Dizzy game), olive and yellow tree tops over brown trunks, timber huts and fences, dark grass on brown earth, a pale green castle and blazing orange dead trees; the panel and score unchanged.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -149,6 +177,39 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "a955f4b211391d514f2ff5a2be61508b04de286f8f613cb2e674dbc7a43ed0a3"
+    "patch_proof_sha256": "a955f4b211391d514f2ff5a2be61508b04de286f8f613cb2e674dbc7a43ed0a3",
+    "patch_info": {
+      "publisher": "Code Masters, 1987",
+      "patch_by": "Dean Woodyatt",
+      "colours_by": "Jao Paulo",
+      "version": "1.4",
+      "build_screen": "nex",
+      "title": "Dizzy - The Ultimate Cartoon Adventure",
+      "build": "dizzy1 rework series (Dizzy series colours; NexClash main 7940c27a)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",
+      "nex_md5": "06e9eff041f76a042609e67968288979",
+      "notes": "Keys: Z and X walk, Space jumps and starts the game, P pauses. The default keeps the published look: the game's own colours with the clash removed. Enhanced repaints the scenery, creatures and items in Jao Paulo's Spec256 colours and Dizzy in Treasure Island Dizzy's (the same Dizzy in every Dizzy game); off by default. The patch carries Sinclair's whole 48K ROM, so it runs on NextZXOS 26.11. The original 48K game with its beeper sound; fits a 1MB Next. Known issues: the game's own screen-copy and rotate effects stay in Spectrum colours; a room redraw can show a brief attribute change, slightly more than the original does (18 cells against 12 in testing); in JNext quiet play runs from 1.8 percent faster to 0.9 percent slower than the original, busy scenes from 2.8 percent faster to 1.3 percent slower. Missing: natural play to the end was not reached in testing; the archive's cheats that ask for a value (Lives, Walk Speed).",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at, at the original's pace. 1.2: Enhanced colours from Jao Paulo's Spec256 conversion, off by default; Sinclair's whole 48K ROM as the alt ROM, so the game's ROM reads get the right bytes; R kept as the original's at every hook; faster particle and scenery drawing. The default look is unchanged. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: Enhanced: Dizzy in Treasure Island Dizzy's Enhanced colours, the same Dizzy in every Dizzy game (he was yellow); the scenery keeps Jao Paulo's Dizzy 1 colours | 1.4: the hooks read the CPU speed right from the first one after start-up (1.3 could take another NextReg's value as the speed)",
+      "tested": "1.2 played by the owner in JNext 1.1.104, 2026-11-07: approved; run by script through the real loader on NextZXOS 26.11 card copies; 1.1 played by the owner in JNext 1.1.104, 2026-11-07: approved; 1.0 played by Jon Attree in JNext through the real loader, 2026-11-03. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.4 checked by the owner in OverSpec, 2026-11-30: good.",
+      "cheats_source": "The archive's Dizzy.pok. Its Infinite Lives address (62745) is wrong for this release; the patch uses the DEC A at 62746. Left out: Lives and Walk Speed, which ask for a value.",
+      "trainers_played": "Each checked on and off against the original routines and both patch modes in the simulator; each changes exactly its expected bytes when applied; all four together through the real loader, the bytes checked in memory; not played by a person.",
+      "enhanced_1": "Jao Paulo's colours: Dizzy in Treasure Island Dizzy's Enhanced colours (red and orange, a pink face, yellow gloves and blue boots: the same Dizzy in every Dizzy game), olive and yellow tree tops over brown trunks, timber huts and fences, dark grass on brown earth, a pale green castle and blazing orange dead trees; the panel and score unchanged."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.3 played by the owner, good; 1.4 checked by the owner in OverSpec",
+      "pace": "ORIGINAL",
+      "pace_measured": "default quiet, slowest of nine: +0.86%; default busy, slowest: +0.03%; default any 20-update stretch, slowest: +1.16%; Enhanced quiet, slowest: -0.02%; Enhanced busy, slowest: +0.04%; Enhanced any 20-update stretch, slowest: +1.10%; Enhanced with deaths: +1.34%; Enhanced with deaths, any 20-update stretch: +1.52%",
+      "replay": "IDENTICAL on a 6,346-frame recording in each mode: every hooked routine against the original, Layer 2 against the shadow model; default 3,976,720 figure pixels, 153 unit cases, 17 of 17 faults caught; Enhanced 4,287,960 pixels, 163 cases, 24 of 24 faults caught; Enhanced Dizzy read back from the built sprites against the carried colours: 6,776 pixels, 0 wrong",
+      "emulator": "JNext 1.1.104 headless: five-minute soaks of the original and Enhanced with deaths and respawns, no errors; the real loader (.NEXCLASH) on private NextZXOS 26.11 card copies: default, Enhanced, Enhanced with all cheats",
+      "display_model": "Dizzy on hardware sprites, other figures on Layer 2 keeping their own colours over the scenery; Enhanced colours from a per-pixel map; the original's code and collisions unchanged",
+      "replay_when": "2026-11-30",
+      "pace_when": "2026-11-07",
+      "emulator_when": "2026-11-07",
+      "pace_where": "JNext 1.1.104 headless; three rooms, three seeds, at the player's own update, all 251 states matched per trial; positive is slower than the original (measured on 1.2)",
+      "timing": "Every hook exits at the CPU speed it was entered at; every beeper write runs at 3.5 MHz, with the same ordered values at the same player updates in two scenes; no new interrupt-off blocks",
+      "coverage": "Recordings and soaks by script: play, movement, several rooms, deaths and respawns; not reached: natural completion, joysticks",
+      "coverage_when": "2026-11-07",
+      "hardware_when": "2026-11-27"
+    }
   }
 }

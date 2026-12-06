@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.space-harrier-1986-elite-systems",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "space-harrier",
     "title": "Space Harrier"
@@ -51,7 +51,8 @@
       "banks_sha256": "82e05f578ac78d7ea139f462dd37b82e2f49c5206ec78eff538b9842f7c499c2",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +75,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "b813a74cf25b6f57aa83650ddebfec746e450ae66b1102ccae33b624255a0d3f"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -136,6 +164,27 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "5f0a01dd309406af5eda4e7721590d33126bd07968f2ca8da2f3530a0482e58b"
+    "patch_proof_sha256": "5f0a01dd309406af5eda4e7721590d33126bd07968f2ca8da2f3530a0482e58b",
+    "patch_info": {
+      "publisher": "Elite Systems, 1986",
+      "fix_label": "Colour clash",
+      "colours_label": "Enhanced colours",
+      "version": "1.2",
+      "build_screen": "nex",
+      "title": "Space Harrier",
+      "notes": "Figures as hardware sprites over the original scenery.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.1 with Enhanced colours (the owner's second painting pass) played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: looks good; his third pass (erasures only) added after. 1.2 checked by the owner in OverSpec, 2026-11-29: good.",
+      "changes": "1.0: the Harrier, enemies, shots and effects are Next hardware sprites with their black lines; flying figures take the stage's sky colours and effects on the ground the ground colours, so they no longer pick up the scenery's colours. The scenery, score and text keep the original colours. Enhanced colours are planned. | 1.1: Enhanced colours, a menu choice, off by default: every figure painted in full colour, with the owner's own clean-up passes; the default game is unchanged (byte for byte 1.0) | 1.2: Enhanced colours the player's shot at every size (the first importer took its ring for black outline), and the owner's final edits to the winged eye and the jellyfish",
+      "cheats_source": "255 lives comes from the archive POKEs for this release. The archive's Infinite Lives NOP broke the end-of-stage check (the game reset to the start), so Infinite lives here redirects the life loss to the panel update instead. Hold fire to repeat was found in the game's code: holding fire keeps shooting. All three off by default.",
+      "nex_md5": "b5cc0fffaf057152186ab08bd9dafefb"
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1 Enhanced (second painting pass) played by the owner, looks good (2026-11-29); 1.0 played by the owner, good; 1.2 (the shot and the last sheet edits) checked in OverSpec only",
+      "hardware_when": "2026-11-29",
+      "replay": "1.1: with Enhanced on, both 27,239-draw replays exact, every stage checked against the painted sheet, pace within 2% over each whole run and its thirds, flicker and a 15-minute soak clean. Whole archive replay: 298,516 figure and effect plots with zero differences in the game's own screen; every sprite pixel checked against the figures the game drew.",
+      "replay_when": "2026-11-29",
+      "emulator": "OverSpec and JNext."
+    }
   }
 }

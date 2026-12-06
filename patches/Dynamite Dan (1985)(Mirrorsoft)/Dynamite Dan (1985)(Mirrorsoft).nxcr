@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dynamite-dan-1985-mirrorsoft",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "dynamite-dan",
     "title": "Dynamite Dan"
@@ -51,7 +51,9 @@
       "banks_sha256": "35df5156b28eeaa123e56bef4e9f0286ca6c417c5fbefa357ca11434de9061d7",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
       }
     },
     "set-1": {
@@ -70,7 +72,8 @@
       "banks_sha256": "fb3d4b630cac2ed520c24b0281bb61f37b9307458c156bcc9d0d81bd465ec921",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     },
     "set-0": {
@@ -89,7 +92,8 @@
       "banks_sha256": "41a49b00d2b093e8ee45828d753dee6a6682fafe4e5af4d6584c42c71609ef05",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     },
     "set-1-0": {
@@ -113,11 +117,223 @@
       "banks_sha256": "f7e182b81e295d3f0c20193f02b5b46738b8bc31fc56e4e807ca8a9221054a20",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "sprites": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "409e3e9b2949911567c4bab58bb64b8943d77cdd89f074bb5ce57e2822ed6ce7"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "uploaded-patterns-base": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "base",
+      "access": "preview",
+      "file": "uploaded-patterns-base.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "sha256": "8e5dbdbd7755142ac0db604aebba127910155b97ad9d33db559108b912c97a25"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 6400
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "sha256": "a92d3a07d7969ba15be94b3d744553f38b6fda19f2d286a01613945a6ec9d183"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 6400
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "sha256": "8e5dbdbd7755142ac0db604aebba127910155b97ad9d33db559108b912c97a25"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 6400
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-1-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-1-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-1-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "sha256": "a92d3a07d7969ba15be94b3d744553f38b6fda19f2d286a01613945a6ec9d183"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 6400
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    }
+  },
   "features": {
     "stream-1": {
       "label": "Original keys (Q,P fixed)",
@@ -130,8 +346,8 @@
         "set-1",
         "set-1-0"
       ],
-      "effect": "other",
-      "description": "Select Original keys (Q,P fixed) in the NXC menu.",
+      "effect": "input",
+      "description": "Original keys (Q,P fixed) gives back v1.0 exactly: with it on, the bare build is v1.0's 1ab3348d byte for byte and every trainer build equals v1.0's, so v1.0's replay (IDENTICAL, 52 recordings) is its proof; JNext 1.1.104: the menu build with it chosen starts in the same state as that bare build, and v1.0 pauses on P and quits on Q",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-0": {
@@ -146,7 +362,7 @@
         "set-1-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Dan and the four kinds of enemy painted as sprites: Dan in a red jacket, blue trousers, an ochre cap and boots, with a skin-toned face and hands; the enemies in their own colours. The lifts and the rest of the scenery stay the game's own. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -192,7 +408,6 @@
     ],
     "option_rules": [],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
@@ -209,6 +424,37 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "c098de4ca34954c2517e6705aeecdb13d5d3ebce60b4f8cdbcb7efeeaa5cc2dd"
+    "patch_proof_sha256": "c098de4ca34954c2517e6705aeecdb13d5d3ebce60b4f8cdbcb7efeeaa5cc2dd",
+    "patch_info": {
+      "publisher": "Mirrorsoft, 1985",
+      "patch_by": "Jon Attree",
+      "version": "1.4",
+      "build_screen": "nex",
+      "title": "Dynamite Dan",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "build": "dynamite_dan_sprites (NexClash refactor-final f6b8ac0 + dynamite_dan e5f00b4) + the v1.1 define-keys code (pilot runs/dynamite_dan/work3/dd_keys.asm)",
+      "nex_md5": "44489103ae5f31f5b2f69fdb489163d8",
+      "notes": "Keys: a key on the loading screen, then ENTER on the menu. In play A left, S right, SPACE jump, P pause, Q quit. On by default, all five can be set on the game's own define-keys page (D on its menu), which now also asks for QUIT and PAUSE; the menu line \"Original keys (Q,P fixed)\" gives 1.0's game exactly. The \"Disable Q quit key\" cheat disables whichever key is set for QUIT. Dan is a bright cyan Next sprite over his own pixels, and in the airship room the hull and cables are drawn in front of him; rooms, enemies and panel keep the original's colours. It starts from the tape's own BASIC. Known issues: about 0.1 to 0.2 percent slower than the original (the game has no padding to repay the hook from); once in a few hundred frames Dan's sprite is a frame ahead of his own pixels. Missing: no Enhanced colour set; five archive cheats (never shown to work, or ask for a value); the ending not reached in testing.",
+      "changes": "1.0: Dan as Next sprites, the airship's hull and cables in front of him; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; R kept as the original's | 1.1: QUIT and PAUSE can be redefined (option, on by default) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: Enhanced colours (a menu choice, off by default): Dan and the enemies painted as sprites | 1.4: the loading picture shows while the patch applies",
+      "tested": "Played by the owner in JNext 2026-11-05, with QUIT and PAUSE redefined: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.4 (Enhanced: Dan and the enemies painted, the owner's own painting) played by the owner in OverSpec, 2026-11-27: good.",
+      "enhanced_1": "Dan and the four kinds of enemy painted as sprites: Dan in a red jacket, blue trousers, an ochre cap and boots, with a skin-toned face and hands; the enemies in their own colours. The lifts and the rest of the scenery stay the game's own. Off by default."
+    },
+    "patch_proof": {
+      "replay": "1.4: IDENTICAL on t1 and n1 for the default and the Enhanced build: every enemy plot (54,231) and every visible enemy pixel (5,231,662) matched, erase and animation negatives caught; all 64 colour, key and cheat combinations. v1.0's hooks: IDENTICAL on 52 recordings, 122,380 frames: 22,117 Dan plots, 269 screen clears (the ending's hide in unit cases only): at every hook original and patched code compared from the same state, every register with R, memory, Dan's sprite pixels against the original plotter's ink, the airship's hull and cables against the live screen in room 43; 27 negative controls detected; ROM path check clean, the BASIC start included. v1.1's keys (246 bytes, disjoint from the hooks): the original against the original with them, in lockstep on the same 52 recordings, every IN served in order (192,925 reads), all 22,425 main-loop passes compared (every register but A and F, dead there; R included; all RAM outside the patch): IDENTICAL with Q and P, and with QUIT X and PAUSE H set by the build's own define routine; 3 broken builds detected (play reading the old P, the old Q; R 4 off); 6,290 unit cases 0 failures (pause, quit, the old P and Q held, every key as PAUSE or QUIT, the Q cheat on and off)",
+      "replay_when": "2026-11-27",
+      "emulator": "JNext 1.1.104 headless, the default build from its own BASIC: the define page without the Q / P warning, five prompts, X and H stored; in play the old P and Q held 30 ticks each do nothing, H pauses and H resumes, X quits to the menu; the same through the .nxc's menu build; the menu build against the bare build (defaults, the toggle, all cheats, both): every listed bank and register but R the same; flicker check over 300 frames: as v1.0 (1 frame with Dan's sprite a frame ahead of his own ULA pixels, 1 one-frame attribute change also in the approved build); 15-minute soak: no freeze, loop or crash",
+      "emulator_when": "2026-11-05",
+      "coverage": "Random-play recordings only: one from the TOSEC file's BASIC start (rooms 0, 43, 44), 48 room-census starts, deaths, water, the airship room; none pauses or quits (those by unit cases and JNext); not reached: the ending (all 8 dynamite sticks and the airship), the lifts measured",
+      "coverage_when": "2026-11-05",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.2 played by the owner, good; the 1.4 Enhanced set not yet run on hardware",
+      "timing": "Every-site matrix: every hook entered at 3.5, 7, 14 and 28 MHz exits at that speed with the same results, 832 cases; R compared at every hook. The keys' code runs at the game's clock: every path 4 M1 longer, the tick's delay one turn (4 M1) shorter, so R is the original's",
+      "timing_when": "2026-11-05",
+      "pace": "ORIGINAL",
+      "pace_measured": "quiet: +0.09%; busy: +0.12%; sound: +0.21%",
+      "pace_where": "JNext 1.1.104 headless, the default build (its keys code adds 3 T a tick); probe 0xC80A (the main loop, once a tick); input keyed to ticks; lockstep on lives and room; 10 trials per scene of up to 300 ticks (the mean; single trials -0.6 to +0.5 percent)",
+      "pace_when": "2026-11-05",
+      "toggle_1": "Original keys (Q,P fixed) gives back v1.0 exactly: with it on, the bare build is v1.0's 1ab3348d byte for byte and every trainer build equals v1.0's, so v1.0's replay (IDENTICAL, 52 recordings) is its proof; JNext 1.1.104: the menu build with it chosen starts in the same state as that bare build, and v1.0 pauses on P and quits on Q",
+      "hardware_when": "2026-11-27"
+    }
   }
 }

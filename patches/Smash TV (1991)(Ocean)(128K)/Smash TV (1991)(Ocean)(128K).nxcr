@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.smash-tv-1991-ocean-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "smash-tv",
     "title": "Smash TV"
@@ -51,11 +51,39 @@
       "banks_sha256": "beafec0a2c53640a0b3eb7e5ea0296cfab074130f571b8b4b84ada49b08d6804",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "ca2443b28434feacff357dff8800823873798959681ae37f25000fb50463174b"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {},
   "credits": [
     {
@@ -97,6 +125,27 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "f75d9d76b0bdba9e2113986bd8c010ff3dd386b1969299bf1a062c065b8caa05"
+    "patch_proof_sha256": "f75d9d76b0bdba9e2113986bd8c010ff3dd386b1969299bf1a062c065b8caa05",
+    "patch_info": {
+      "publisher": "Ocean, 1991",
+      "patch_by": "Dean Woodyatt",
+      "version": "1.3",
+      "build_screen": "nex",
+      "build": "smash_tv_sprites",
+      "nex_md5": "9d84b0c67626cccee1efd31e1759792f",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release",
+      "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy",
+      "notes": "Known issues: pace against the original in JNext, 4 runs of 600 updates with the same input and game state equal at every update: overall -0.30 to -0.27%, quiet scenes -0.34 to -0.23%, busy scenes -0.26 to -0.19%, stretches of 20 updates -1.0 to +0.6% (1.1: overall +7.1 to +7.8%, slowest stretch +9.4%). These runs are arena 1 only, by script; later arenas and the bosses are not measured. One recorded play path runs Next ROM routines that differ from the 48K ROM's, and the game reads a few ROM bytes as data (found by replay; JNext reached play; effect on play not established). Missing: no Enhanced colour set; hardware untested.",
+      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the game now holds the original's pace; 1.1 ran about 7% slower everywhere. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "1.2 (2026-11-08, pace limiter on the blit, nexclash branch nexttang/smash_tv-pace aa54b95): 2 bot recordings from the start state, 18002 frames, IDENTICAL, 12712 plots, unit tests pass, 46 of 46 negatives detected, 3 of 3 limiter negatives detected; Dean's recording from its own snapshot IDENTICAL, 7010 plots; game state equal at every update against the plain build in JNext, 4 runs of 600 updates; R not compared: the game has no LD A,R or LD R,A. 1.1 (2026-11-07, nexclash main 102091f with the clean-release start switch of 1.0, kept local): 2 bot recordings from the start state, 18002 frames, IDENTICAL, 12712 plots, unit tests pass, 46 of 46 negatives detected; Dean's recording from its own snapshot IDENTICAL, 7010 plots, 24 of 24 negatives. 1.0: 2 bot recordings from the start state, 18000 frames: IDENTICAL, 12712 plots, 2712078 sprite pixels. Dean's recording from its own snapshot, same game banks: IDENTICAL, 7010 plots. Negative controls 46/46 detected",
+      "replay_when": "2026-11-08",
+      "emulator_when": "2026-11-08",
+      "hardware": "none",
+      "coverage": "loading screen stub added in bank 14, 2026-11-03: the replay and hardware lines are of the build without it, whose game memory the stub restores at the original start; the stub is emulator-tested only; cheats proved in a simulator on the original game: Infinite lives: archive file free-run (key, key, 1 Kempston, then idle) 8000 frames: lives (24306) held at 6 through 26 deaths (plain 6 to 0 by frame 2694); Immunity: same run: no death in 8000 frames (death code 7F19 never ran; plain 6 deaths)",
+      "coverage_when": "2026-11-03"
+    }
   }
 }

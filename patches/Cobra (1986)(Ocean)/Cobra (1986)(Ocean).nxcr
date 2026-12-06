@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cobra-1986-ocean",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "cobra",
     "title": "Cobra"
@@ -51,7 +51,8 @@
       "banks_sha256": "5bc4f3e4950de5ff8b38727621a1424dae69221d47ae291844f9f91b80bed8ef",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -70,11 +71,3753 @@
       "banks_sha256": "b63641fa3bfe7a96275bb8de64093aab6c826661fadbf5c2e41b3512bcedd757",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "unmapped",
+        "playfields": "partial",
+        "sprites": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "city": {
+      "label": "City scrolling scenery",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "city.png",
+      "codec": "nxc.cobra.scenery@1",
+      "params": {
+        "palette": {
+          "bank": 21,
+          "offset": 1864,
+          "length": 84
+        },
+        "first_tile_page": 45
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 23,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 23,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 24,
+          "offset": 0,
+          "length": 2688
+        }
+      ]
+    },
+    "city-ground": {
+      "label": "City scrolling ground",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "city-ground.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 48,
+        "height": 16,
+        "runs": [
+          {
+            "w": 8,
+            "h": 8,
+            "cols": 6,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 22,
+              "offset": 1536,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 384
+        }
+      ]
+    },
+    "country": {
+      "label": "Country scrolling scenery",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "country.png",
+      "codec": "nxc.cobra.scenery@1",
+      "params": {
+        "palette": {
+          "bank": 21,
+          "offset": 1949,
+          "length": 74
+        },
+        "first_tile_page": 51
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 25,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 26,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 26,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 27,
+          "offset": 0,
+          "length": 896
+        }
+      ]
+    },
+    "country-ground": {
+      "label": "Country scrolling ground",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "country-ground.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 48,
+        "height": 16,
+        "runs": [
+          {
+            "w": 8,
+            "h": 8,
+            "cols": 6,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 25,
+              "offset": 1536,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 0,
+          "length": 384
+        }
+      ]
+    },
+    "factory": {
+      "label": "Factory scrolling scenery",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "factory.png",
+      "codec": "nxc.cobra.scenery@1",
+      "params": {
+        "palette": {
+          "bank": 21,
+          "offset": 2024,
+          "length": 78
+        },
+        "first_tile_page": 57,
+        "stripe_palette": {
+          "bank": 21,
+          "offset": 2134,
+          "length": 16
+        }
+      },
+      "spans": [
+        {
+          "bank": 27,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 28,
+          "offset": 8192,
+          "length": 4480
+        }
+      ]
+    },
+    "factory-ground": {
+      "label": "Factory scrolling ground",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "factory-ground.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 48,
+        "height": 16,
+        "runs": [
+          {
+            "w": 8,
+            "h": 8,
+            "cols": 6,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 28,
+              "offset": 1536,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true
+      },
+      "spans": [
+        {
+          "bank": 28,
+          "offset": 0,
+          "length": 384
+        }
+      ]
+    },
+    "pose-b5d0-burger-0": {
+      "label": "Burger-0 · 0xb5d0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-b5d0-burger-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 0,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-b630-burger-1": {
+      "label": "Burger-1 · 0xb630",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-b630-burger-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 256,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-b690-burger-2": {
+      "label": "Burger-2 · 0xb690",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-b690-burger-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 512,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-b6f0-burger-3": {
+      "label": "Burger-3 · 0xb6f0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-b6f0-burger-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 768,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-b8d0-nightslasherleft-0": {
+      "label": "NightSlasherLeft-0 · 0xb8d0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-b8d0-nightslasherleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 1024,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-b960-nightslasherleft-1": {
+      "label": "NightSlasherLeft-1 · 0xb960",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-b960-nightslasherleft-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 1536,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-b9f0-nightslasherleft-2": {
+      "label": "NightSlasherLeft-2 · 0xb9f0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-b9f0-nightslasherleft-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 2048,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ba80-nightslasherleft-3": {
+      "label": "NightSlasherLeft-3 · 0xba80",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ba80-nightslasherleft-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 2560,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-bb10-nightslasherright-0": {
+      "label": "NightSlasherRight-0 · 0xbb10",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-bb10-nightslasherright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 3072,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-bba0-nightslasherright-1": {
+      "label": "NightSlasherRight-1 · 0xbba0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-bba0-nightslasherright-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 3584,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-bc30-nightslasherright-2": {
+      "label": "NightSlasherRight-2 · 0xbc30",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-bc30-nightslasherright-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 4096,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-bcc0-nightslasherright-3": {
+      "label": "NightSlasherRight-3 · 0xbcc0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-bcc0-nightslasherright-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 4608,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-bd50-bazookaladyleft-0": {
+      "label": "BazookaLadyLeft-0 · 0xbd50",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-bd50-bazookaladyleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 5120,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-be10-bazookaladyleft-1": {
+      "label": "BazookaLadyLeft-1 · 0xbe10",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-be10-bazookaladyleft-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 5632,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-bed0-bazookaladyleft-2": {
+      "label": "BazookaLadyLeft-2 · 0xbed0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-bed0-bazookaladyleft-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 6144,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-bf90-bazookaladyleft-3": {
+      "label": "BazookaLadyLeft-3 · 0xbf90",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-bf90-bazookaladyleft-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 6656,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c050-bazookaladyright-0": {
+      "label": "BazookaLadyRight-0 · 0xc050",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c050-bazookaladyright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 7168,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c110-bazookaladyright-1": {
+      "label": "BazookaLadyRight-1 · 0xc110",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c110-bazookaladyright-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 7680,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c1d0-bazookaladyright-2": {
+      "label": "BazookaLadyRight-2 · 0xc1d0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c1d0-bazookaladyright-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 8192,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c290-bazookaladyright-3": {
+      "label": "BazookaLadyRight-3 · 0xc290",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c290-bazookaladyright-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 8704,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c350-cobrawalkleft-0": {
+      "label": "CobraWalkLeft-0 · 0xc350",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c350-cobrawalkleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 9216,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c410-cobrawalkleft-1": {
+      "label": "CobraWalkLeft-1 · 0xc410",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c410-cobrawalkleft-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 9728,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c4d0-cobrawalkleft-2": {
+      "label": "CobraWalkLeft-2 · 0xc4d0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c4d0-cobrawalkleft-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 10240,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c590-cobrawalkleft-3": {
+      "label": "CobraWalkLeft-3 · 0xc590",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c590-cobrawalkleft-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 10752,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c650-cobrawalkright-0": {
+      "label": "CobraWalkRight-0 · 0xc650",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c650-cobrawalkright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 11264,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c710-cobrawalkright-1": {
+      "label": "CobraWalkRight-1 · 0xc710",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c710-cobrawalkright-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 11776,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c7d0-cobrawalkright-2": {
+      "label": "CobraWalkRight-2 · 0xc7d0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c7d0-cobrawalkright-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 12288,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c890-cobrawalkright-3": {
+      "label": "CobraWalkRight-3 · 0xc890",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c890-cobrawalkright-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 12800,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-c950-cobraheadbuttleft-0": {
+      "label": "CobraHeadbuttLeft-0 · 0xc950",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-c950-cobraheadbuttleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 13312,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ca10-cobraheadbuttright-0": {
+      "label": "CobraHeadbuttRight-0 · 0xca10",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ca10-cobraheadbuttright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 13824,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-cad0-cobrajumpleft-0": {
+      "label": "CobraJumpLeft-0 · 0xcad0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-cad0-cobrajumpleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 14336,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-cb90-cobrajumpright-0": {
+      "label": "CobraJumpRight-0 · 0xcb90",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-cb90-cobrajumpright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 14848,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-cc50-cobraduckleft-0": {
+      "label": "CobraDuckLeft-0 · 0xcc50",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-cc50-cobraduckleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 15360,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-cce0-cobraduckright-0": {
+      "label": "CobraDuckRight-0 · 0xcce0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-cce0-cobraduckright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 15872,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-cfb0-girlfriendleft-3": {
+      "label": "GirlfriendLeft-3 · 0xcfb0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-cfb0-girlfriendleft-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 1024,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d070-girlfriendright-0": {
+      "label": "GirlfriendRight-0 · 0xd070",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d070-girlfriendright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 1536,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d130-girlfriendright-1": {
+      "label": "GirlfriendRight-1 · 0xd130",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d130-girlfriendright-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 2048,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d1f0-girlfriendright-2": {
+      "label": "GirlfriendRight-2 · 0xd1f0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d1f0-girlfriendright-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 2560,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d2b0-girlfriendright-3": {
+      "label": "GirlfriendRight-3 · 0xd2b0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d2b0-girlfriendright-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 3072,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d370-kniferight-0": {
+      "label": "KnifeRight-0 · 0xd370",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d370-kniferight-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 3584,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d3a0-kniferight-1": {
+      "label": "KnifeRight-1 · 0xd3a0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d3a0-kniferight-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d3d0-kniferight-2": {
+      "label": "KnifeRight-2 · 0xd3d0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d3d0-kniferight-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d400-kniferight-3": {
+      "label": "KnifeRight-3 · 0xd400",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d400-kniferight-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 4352,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d430-knifeleft-0": {
+      "label": "KnifeLeft-0 · 0xd430",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d430-knifeleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 4608,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d460-knifeleft-1": {
+      "label": "KnifeLeft-1 · 0xd460",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d460-knifeleft-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 4864,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d490-knifeleft-2": {
+      "label": "KnifeLeft-2 · 0xd490",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d490-knifeleft-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 5120,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d4c0-knifeleft-3": {
+      "label": "KnifeLeft-3 · 0xd4c0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d4c0-knifeleft-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 5376,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d4f0-pistolleft-0": {
+      "label": "PistolLeft-0 · 0xd4f0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d4f0-pistolleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 5632,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d520-pistolright-0": {
+      "label": "PistolRight-0 · 0xd520",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d520-pistolright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 5888,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d550-machinegunleft-0": {
+      "label": "MachineGunLeft-0 · 0xd550",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d550-machinegunleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 6144,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d5b0-machinegunright-0": {
+      "label": "MachineGunRight-0 · 0xd5b0",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d5b0-machinegunright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 6400,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d6d8-explosion-0": {
+      "label": "Explosion-0 · 0xd6d8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d6d8-explosion-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 7168,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d768-explosion-1": {
+      "label": "Explosion-1 · 0xd768",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d768-explosion-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 7680,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d7f8-explosion-2": {
+      "label": "Explosion-2 · 0xd7f8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d7f8-explosion-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 8192,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d888-explosion-3": {
+      "label": "Explosion-3 · 0xd888",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d888-explosion-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 8704,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d918-pirateguyleft-0": {
+      "label": "PirateGuyLeft-0 · 0xd918",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d918-pirateguyleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 9216,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-d9d8-pirateguyleft-1": {
+      "label": "PirateGuyLeft-1 · 0xd9d8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-d9d8-pirateguyleft-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 9728,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-da98-pirateguyleft-2": {
+      "label": "PirateGuyLeft-2 · 0xda98",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-da98-pirateguyleft-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 10240,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-db58-pirateguyleft-3": {
+      "label": "PirateGuyLeft-3 · 0xdb58",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-db58-pirateguyleft-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 10752,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-dc18-pirateguyright-0": {
+      "label": "PirateGuyRight-0 · 0xdc18",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-dc18-pirateguyright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 11264,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-dcd8-pirateguyright-1": {
+      "label": "PirateGuyRight-1 · 0xdcd8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-dcd8-pirateguyright-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 11776,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-dd98-pirateguyright-2": {
+      "label": "PirateGuyRight-2 · 0xdd98",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-dd98-pirateguyright-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 12288,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-de58-pirateguyright-3": {
+      "label": "PirateGuyRight-3 · 0xde58",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-de58-pirateguyright-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 12800,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-df18-knifeguyleft-0": {
+      "label": "KnifeGuyLeft-0 · 0xdf18",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-df18-knifeguyleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 13312,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-dfd8-knifeguyleft-1": {
+      "label": "KnifeGuyLeft-1 · 0xdfd8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-dfd8-knifeguyleft-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 13824,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-e098-knifeguyleft-2": {
+      "label": "KnifeGuyLeft-2 · 0xe098",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-e098-knifeguyleft-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 14336,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-e158-knifeguyleft-3": {
+      "label": "KnifeGuyLeft-3 · 0xe158",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-e158-knifeguyleft-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 14848,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-e218-knifeguyright-0": {
+      "label": "KnifeGuyRight-0 · 0xe218",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-e218-knifeguyright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 15360,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-e2d8-knifeguyright-1": {
+      "label": "KnifeGuyRight-1 · 0xe2d8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-e2d8-knifeguyright-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 15872,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-e398-knifeguyright-2": {
+      "label": "KnifeGuyRight-2 · 0xe398",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-e398-knifeguyright-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-e458-knifeguyright-3": {
+      "label": "KnifeGuyRight-3 · 0xe458",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-e458-knifeguyright-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 512,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-e928-pramleft-0": {
+      "label": "PramLeft-0 · 0xe928",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-e928-pramleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 1024,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-e9b8-pramleft-1": {
+      "label": "PramLeft-1 · 0xe9b8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-e9b8-pramleft-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 1536,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ea48-pramleft-2": {
+      "label": "PramLeft-2 · 0xea48",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ea48-pramleft-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 2048,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ead8-pramleft-3": {
+      "label": "PramLeft-3 · 0xead8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ead8-pramleft-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 2560,
+          "length": 512
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-eb68-burger2-0": {
+      "label": "Burger2-0 · 0xeb68",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-eb68-burger2-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 3072,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ebc8-burger2-1": {
+      "label": "Burger2-1 · 0xebc8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ebc8-burger2-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 3328,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ec28-burger2-2": {
+      "label": "Burger2-2 · 0xec28",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ec28-burger2-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 3584,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ec88-burger2-3": {
+      "label": "Burger2-3 · 0xec88",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ec88-burger2-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ece8-missileleft-0": {
+      "label": "MissileLeft-0 · 0xece8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ece8-missileleft-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ed18-missileleft-1": {
+      "label": "MissileLeft-1 · 0xed18",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ed18-missileleft-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 4352,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ed48-missileleft-2": {
+      "label": "MissileLeft-2 · 0xed48",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ed48-missileleft-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 4608,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ed78-missileleft-3": {
+      "label": "MissileLeft-3 · 0xed78",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ed78-missileleft-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 4864,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-eda8-missileright-0": {
+      "label": "MissileRight-0 · 0xeda8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-eda8-missileright-0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 5120,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-edd8-missileright-1": {
+      "label": "MissileRight-1 · 0xedd8",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-edd8-missileright-1.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 5376,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ee08-missileright-2": {
+      "label": "MissileRight-2 · 0xee08",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ee08-missileright-2.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 5632,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    },
+    "pose-ee38-missileright-3": {
+      "label": "MissileRight-3 · 0xee38",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "pose-ee38-missileright-3.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 2102,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 5888,
+          "length": 256
+        }
+      ],
+      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,8 +3830,103 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "description": "Painted City, Country and Factory scenery with independently scrolling ground, and coloured hardware sprites for Cobretti, the enemies, Ingrid, burgers, weapons and effects. The instrument panel has a jade cobra, boxing gloves, live SKORE, weapon cards and the dissolving duck meter.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "assets": [
+        "city",
+        "city-ground",
+        "country",
+        "country-ground",
+        "factory",
+        "factory-ground",
+        "pose-b5d0-burger-0",
+        "pose-b630-burger-1",
+        "pose-b690-burger-2",
+        "pose-b6f0-burger-3",
+        "pose-b8d0-nightslasherleft-0",
+        "pose-b960-nightslasherleft-1",
+        "pose-b9f0-nightslasherleft-2",
+        "pose-ba80-nightslasherleft-3",
+        "pose-bb10-nightslasherright-0",
+        "pose-bba0-nightslasherright-1",
+        "pose-bc30-nightslasherright-2",
+        "pose-bcc0-nightslasherright-3",
+        "pose-bd50-bazookaladyleft-0",
+        "pose-be10-bazookaladyleft-1",
+        "pose-bed0-bazookaladyleft-2",
+        "pose-bf90-bazookaladyleft-3",
+        "pose-c050-bazookaladyright-0",
+        "pose-c110-bazookaladyright-1",
+        "pose-c1d0-bazookaladyright-2",
+        "pose-c290-bazookaladyright-3",
+        "pose-c350-cobrawalkleft-0",
+        "pose-c410-cobrawalkleft-1",
+        "pose-c4d0-cobrawalkleft-2",
+        "pose-c590-cobrawalkleft-3",
+        "pose-c650-cobrawalkright-0",
+        "pose-c710-cobrawalkright-1",
+        "pose-c7d0-cobrawalkright-2",
+        "pose-c890-cobrawalkright-3",
+        "pose-c950-cobraheadbuttleft-0",
+        "pose-ca10-cobraheadbuttright-0",
+        "pose-cad0-cobrajumpleft-0",
+        "pose-cb90-cobrajumpright-0",
+        "pose-cc50-cobraduckleft-0",
+        "pose-cce0-cobraduckright-0",
+        "pose-cfb0-girlfriendleft-3",
+        "pose-d070-girlfriendright-0",
+        "pose-d130-girlfriendright-1",
+        "pose-d1f0-girlfriendright-2",
+        "pose-d2b0-girlfriendright-3",
+        "pose-d370-kniferight-0",
+        "pose-d3a0-kniferight-1",
+        "pose-d3d0-kniferight-2",
+        "pose-d400-kniferight-3",
+        "pose-d430-knifeleft-0",
+        "pose-d460-knifeleft-1",
+        "pose-d490-knifeleft-2",
+        "pose-d4c0-knifeleft-3",
+        "pose-d4f0-pistolleft-0",
+        "pose-d520-pistolright-0",
+        "pose-d550-machinegunleft-0",
+        "pose-d5b0-machinegunright-0",
+        "pose-d6d8-explosion-0",
+        "pose-d768-explosion-1",
+        "pose-d7f8-explosion-2",
+        "pose-d888-explosion-3",
+        "pose-d918-pirateguyleft-0",
+        "pose-d9d8-pirateguyleft-1",
+        "pose-da98-pirateguyleft-2",
+        "pose-db58-pirateguyleft-3",
+        "pose-dc18-pirateguyright-0",
+        "pose-dcd8-pirateguyright-1",
+        "pose-dd98-pirateguyright-2",
+        "pose-de58-pirateguyright-3",
+        "pose-df18-knifeguyleft-0",
+        "pose-dfd8-knifeguyleft-1",
+        "pose-e098-knifeguyleft-2",
+        "pose-e158-knifeguyleft-3",
+        "pose-e218-knifeguyright-0",
+        "pose-e2d8-knifeguyright-1",
+        "pose-e398-knifeguyright-2",
+        "pose-e458-knifeguyright-3",
+        "pose-e928-pramleft-0",
+        "pose-e9b8-pramleft-1",
+        "pose-ea48-pramleft-2",
+        "pose-ead8-pramleft-3",
+        "pose-eb68-burger2-0",
+        "pose-ebc8-burger2-1",
+        "pose-ec28-burger2-2",
+        "pose-ec88-burger2-3",
+        "pose-ece8-missileleft-0",
+        "pose-ed18-missileleft-1",
+        "pose-ed48-missileleft-2",
+        "pose-ed78-missileleft-3",
+        "pose-eda8-missileright-0",
+        "pose-edd8-missileright-1",
+        "pose-ee08-missileright-2",
+        "pose-ee38-missileright-3"
+      ]
     }
   },
   "credits": [
@@ -124,12 +3962,10 @@
     ],
     "option_rules": [],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
       "maps",
-      "playfields",
       "palettes",
       "hud",
       "inventory",
@@ -141,6 +3977,37 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "9289ed308d2fab439cc57b6e8e5ff279474f918850757a6ecf72d6ca7a2e72dd"
+    "patch_proof_sha256": "9289ed308d2fab439cc57b6e8e5ff279474f918850757a6ecf72d6ca7a2e72dd",
+    "patch_info": {
+      "publisher": "Ocean, 1986",
+      "patch_by": "Jon Attree",
+      "version": "1.4",
+      "build_screen": "nex",
+      "title": "Cobra",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "build": "Cobra 1.2 sprite build with optional painted scenery, sprites and instrument panel",
+      "nex_md5": "507914afde21a27b2fc5b573cb08827f",
+      "notes": "Keys: any key on the loading screen and the credits, then 1 on the menu (5 first swaps COLOUR and MONO; COLOUR is the default). In play P right, O left, Q jump, A duck, M fire, N pause. With Enhanced colours off, Cobretti, the enemies, pickups, explosion pieces and bullets are Next sprites: white bodies, black detail, no outline, the look the owner approved; scenery, stars and panel keep the original's colours. The default build plays at the original's pace, slowdowns and beeper timing included. It starts from the tape's own BASIC, as on a 48K. The archive's Infinite Lives also pokes a graphics pointer (34925); its one-poke version is used. Known issues: if Enter from the Browser is still held, the loading screen may go straight to the credits.",
+      "changes": "1.0: figures and bullets as Next sprites; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; the original's pace kept by a pace limiter and prepared sprite patterns | 1.1: rebuilt on NexClash's shared pace code; plays as 1.0 did, at the original's pace | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: optional Enhanced colours for all three stages and the sprite cast. | 1.4: painted HUD and faster drawing for partially visible figures in busy encounters.",
+      "tested": "Played by the owner in JNext 2026-11-05: approved; 1.1 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. 1.3 tested in OverSpec on 2026-12-02 with Enhanced colours off and on. All three stage types were exercised, with a test-only stage select for Country and Factory. 1.4: the HUD, all four weapon cards, life counts, score and duck timer checked in OverSpec.",
+      "enhanced_1": "Painted City, Country and Factory scenery with independently scrolling ground, and coloured hardware sprites for Cobretti, the enemies, Ingrid, burgers, weapons and effects. The instrument panel has a jade cobra, boxing gloves, live SKORE, weapon cards and the dissolving duck meter."
+    },
+    "patch_proof": {
+      "replay": "1.1 (NexClash main 102091f, selftest --game cobra --verify): 4 recordings IDENTICAL (37,054 frames, 42,192 plots), clock matrix 340 cases at 9 sites, unit PASS. IDENTICAL on 4 recordings, 37,054 frames: 42,192 plots, 1,244 bullets, 9,380 frame hooks, every hook run; 12 of 12 negatives detected, a forced 3.5 MHz exit among them; ROM path check clean on both builds",
+      "replay_when": "2026-11-07",
+      "emulator_when": "2026-12-02",
+      "coverage": "Random-key recordings only: COLOUR and MONO, rounds 1-7, all 3 level types, weapons 1-3, bullets, deaths, game over, high score, menu and restart; not reached: the boss path of level type 2, a real round-end bonus, define keys and the joystick options",
+      "coverage_when": "2026-11-05",
+      "hardware": "Earlier Cobra build: ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good. Enhanced 1.4 awaits physical hardware testing.",
+      "display_model": "Default build: Every plot and bullet checked against the original's screen writes, and at every frame end the patched ULA plus sprites equal the original's pixels in the play window",
+      "display_when": "2026-11-05",
+      "timing": "1.1: the every-site matrix and R check as for 1.0, on NexClash main's verifier (selftest --game cobra --verify PASSED, 2026-11-07). Every-site matrix: every hook entered at 3.5, 7, 14 and 28 MHz exits at that speed with the same results; R bit 7 (the game's frame flag) compared at every hook",
+      "timing_when": "2026-11-07",
+      "pace": "ORIGINAL",
+      "pace_measured": "the pace fixture (the game with its RNG call and lives decrement removed, in the original and the build alike), 300 updates in lockstep, run 1: -0.00%; run 2: -0.00%; quiet third, both runs: +0.00%; busy third, both runs: -0.00%; 1.0 (2026-11-05), quiet, busy and sound, 10 trials each: +0.00%",
+      "pace_where": "Default build only, JNext 1.1.104 headless on the NextZXOS v2.09 card, against the plain build of the same file; probe 0xA5CD (player input, once per game update), input keyed to updates, game state checked at every update; beeper writes 435 and 499 a second against the original's 437 and 500",
+      "pace_when": "2026-11-07",
+      "hardware_when": "2026-11-26"
+    }
   }
 }

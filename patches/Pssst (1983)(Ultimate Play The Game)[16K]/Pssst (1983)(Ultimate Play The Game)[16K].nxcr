@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pssst-1983-ultimate-play-the-game-16k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "pssst",
     "title": "Pssst"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.pssst",
+        "name": "pssst",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -79,7 +86,8 @@
       "banks_sha256": "c0f2fd37794b79c58bb97c2253e9410b6678495451f13095582fad67ed1b483e",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -104,7 +112,37 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "645df15e8b076f731ee65614b0702d5dfc7a173666305b2915f16d5613f0240e",
+          "target-1": "4a88ec5a0ae52f7eb85a44266c9bd47570828d7ae0bd183d53fe01e845192d10",
+          "target-2": "8924fcbf75f4fabd67402bed57af5bbe4378a73c45e22bf9cca1b293ea5d947d"
+        },
+        "offset": 480
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -117,7 +155,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "All 44 pictures painted with 13 fixed colours: Robbie and his cans in turquoise and blue, the pests in raspberry, pink, lemon and gold, leaves in three greens; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -171,6 +209,63 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "f18910b6bd805cd9bd8e7172bdab4231c3bb7dd8fe63366fc9c38ab4c382e62e"
+    "patch_proof_sha256": "f18910b6bd805cd9bd8e7172bdab4231c3bb7dd8fe63366fc9c38ab4c382e62e",
+    "patch_info": {
+      "publisher": "Ultimate Play The Game, 1983",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.1",
+      "build_screen": "480",
+      "build": "pssst_sprites",
+      "nex_md5": "275dcd59c5d7fc9563913619f2f117f2",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Robbie, his spray cans, the spray and the pests are hardware sprites in their own colours, laid on the pixels the game still draws, so a pest no longer colours the leaves, the stalk or Robbie as it crosses them. The flower, the leaves and the lives are drawn once and stay as the game draws them. Enhanced paints the sprites. Proven on machine-played games of the first level and on every graphic through the game's own draw routine; later levels are not proven in play.",
+      "enhanced_1": "All 44 pictures painted with 13 fixed colours: Robbie and his cans in turquoise and blue, the pests in raspberry, pink, lemon and gold, leaves in three greens; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
+      "tested": "NexClash differential verification against two machine-played recordings and unit cases over every graphic, both builds; simulated boot; run from its menu in OverSpec. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes. Infinite lives also tested in machine play: the lives count never falls. Immunity is not played.",
+      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing"
+    },
+    "patch_proof": {
+      "replay": "two machine-played recordings (40181 frames, 14 games of the first level), both builds: every register with R and all memory at every hook, 111080 figures and 13019621 sprite pixels identical, on Enhanced every pixel's colour as the painted map; 2352 unit cases over all 49 graphics",
+      "replay_when": "2026-11-20",
+      "pace": "ORIGINAL",
+      "emulator": "OverSpec: from the patch menu with a trainer and Enhanced on, the loading screen, the game's menu and play",
+      "emulator_when": "2026-11-20",
+      "display_model": "sprites over the original screen: each object's sprites lie on the pixels the game still draws, in the object's colour",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-27"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "pssst",
+        "output": "sprites",
+        "engine": "pssst",
+        "nex_sha256": "90965aa2de1d2d97562aed89e96582c49e1e2042d61f94eb4a53c7a626a33e59"
+      },
+      "set-0": {
+        "record": "pssst",
+        "output": "enhanced",
+        "engine": "pssst",
+        "nex_sha256": "f911a34195067a4e63637e427b50a93008fd6394649ac9f55277e6420ec3fe0b"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "pssst",
+          "evidence": [
+            "matched-output"
+          ],
+          "inputs": [
+            {
+              "name": "pssst_colours.json",
+              "sha256": "aa4ec65382d7c18042dd9812f078a3d2a48ab63e941ffbaaf6b4808929e6a2fc",
+              "role": "The painted map (44 pictures, 13 fixed colours), staged beside the snapshot; not a recording. It holds the figures, so it is not in the repository."
+            }
+          ]
+        }
+      ]
+    }
   }
 }

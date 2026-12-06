@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.abu-simbel-profanation-1985-dinamic-es-a-a",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "abu-simbel-profanation",
     "title": "Abu Simbel Profanation"
@@ -52,8 +52,9 @@
       "banks_sha256": "b2912edc811e986488aa0bede101338a32b5c8b564c6617ec92cfd593a8deff8",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped",
-        "translations": "unmapped"
+        "trainers": "partial",
+        "translations": "unmapped",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -122,7 +123,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "00d98903356c77331a21c60b521dab3d17a7f584861e251286e83504d6741c04"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -136,7 +164,7 @@
         "set-0-1"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "The Spec256 conversion's colours on every figure: Johny Jones and the temple's creatures in their own colours over the game's unchanged rooms; the colour table of the build approved on 2026-11-03, byte for byte.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-1": {
@@ -152,7 +180,10 @@
       ],
       "effect": "language",
       "description": "Select English in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "translations"
+      ]
     }
   },
   "credits": [
@@ -209,6 +240,43 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "bd218fdc35ab7d0edc6ffa6f3a91acbec3a8cd7eabdda3822c527f6e70f62590"
+    "patch_proof_sha256": "bd218fdc35ab7d0edc6ffa6f3a91acbec3a8cd7eabdda3822c527f6e70f62590",
+    "patch_info": {
+      "publisher": "Dinamic, 1985",
+      "patch_by": "Jon Attree",
+      "game_language_name": "Spanish",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "abu_simbel v1.0 (NexClash main 102091f + engine abu_simbel, private clone runs/abu_simbel/nexclash fa8016c)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: from Spectrum Magic's older Spec256 conversion, painter not established",
+      "nex_md5": "30e0d4d78183881b975ed589e643613d",
+      "notes": "Keys: on the menu hold 3 for the keys or 2 for a Kempston joystick (the tune reads its keys between notes; there is no option 1, as in the original). In play O left, P right, Q to T a low jump, A to G a high jump, CAPS SHIFT+SPACE quits. Every figure, Johny Jones and the temple's creatures, is a Next sprite in the game's own colours, so the rooms keep theirs; figures still sink behind water and ice as in the original. Enhanced colours (off by default): the Spec256 conversion's colours on the figures. Language: Spanish, as the game is, or English text. Known issues: in JNext it runs 0.7-1.7% faster than the original by scene; quiet stretches of one room up to 2.1% faster, and one attract-mode stretch 0.2% slower. Missing: hardware testing; the tape's loading screen; a natural playthrough to the ending; the archive's Lives (0-255) cheat (it asks for a number), Invulnerability (hangs in water) and Transform yourself (unclear in testing).",
+      "changes": "1.0: figures as Next sprites; the game's plotter runs whole at 28 MHz with its screen writes kept off the shown screen, and a pace window keeps every plot a little under the original's time, so the game is never slower; Sinclair's 48K ROM as the whole alt ROM (no dependence on NextZXOS's ROM3, 26.11 included); the game's speed restored after every hook; R kept as the original's; the Spec256 Enhanced colours approved on 2026-11-03, unchanged; the English text set; three tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies",
+      "tested": "The look approved by the owner in JNext 2026-11-03 ('game is good'); v1.0 played by the owner in JNext 2026-11-07: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: fine.",
+      "enhanced_1": "The Spec256 conversion's colours on every figure: Johny Jones and the temple's creatures in their own colours over the game's unchanged rooms; the colour table of the build approved on 2026-11-03, byte for byte.",
+      "cheats_source": "The archive's POKEs for this release, each tested alone in the simulator, same keys with and without it: Immunity (no deaths), Infinite lives (lives never fall), No enemies (the archive's 'Transform objects': the moving enemies are neither moved nor drawn). Left out: a second infinite lives (the same effect), Lives (0-255) (asks for a number), Invulnerability (hangs in water), Transform yourself (more deaths in one test).",
+      "trainers_played": "Each POKE tested alone in the simulator (3 seeds x 6,000 frames, same keys with and without it); all three chosen together through the real loader in JNext: their bytes in place at the first play update, play reached. Not a full playthrough with each.",
+      "game_language": "es",
+      "language_codes": "English=en",
+      "text_by": "NextTang"
+    },
+    "patch_proof": {
+      "replay": "10 scripted recordings (attract, game over, play, 6 start rooms), 69,928 frames: 75,427 plots and 87 screen clears run original and build from one state each: every register including R, all memory but the screen and the stack below SP, 6,367,816 figure pixels against the sprites: IDENTICAL; with the Enhanced table on 3 of them (18,609 frames) IDENTICAL; 18 broken builds caught; each hook entered at all 4 CPU speeds",
+      "replay_when": "2026-11-07",
+      "emulator": "JNext 1.1.104 headless: base, Enhanced, English and all options together through the real .NEXCLASH loader on private card copies, each output byte for byte as nxc.py makes it, reaching play",
+      "emulator_when": "2026-11-07",
+      "coverage": "Enemies in all 44 rooms that have them (attract); the player in the rooms the scripted runs reached; deaths, game over and the return to the menu; not reached: the ending, the loader's code prompt, a natural full playthrough",
+      "coverage_when": "2026-11-07",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, fine",
+      "display_model": "Every sprite pixel equals the original plot's ink pixel, coloured by the game's ink or the Enhanced table; figures hidden in BRIGHT cells whose ink equals their paper (water, ice), as in the original; the plotter's screen writes go to a page never shown",
+      "display_when": "2026-11-07",
+      "timing": "Plot windows x K = 100/16 against the measured 110.6-111.6/16 (JNext: the original's plot time over the plotter's 28 MHz time): each plot about 9% shorter than the original's, which keeps the whole game a little under the original's time (the rest of the game ran about 0.4% slower in the Next build than the .z80 on a 48K machine); the hook's pattern work is debt repaid in the same plot. Pace runs: nexclash.pace, input keyed to updates, a test-only fixture whose RND seed does not take FRAMES; 19 runs over rooms 1, 16, 32 and attract, base, Enhanced and English, v2.09 and 26.11 cards; the plain .nex is not the control, as NextZXOS's ROM3 BEEP runs 12% faster than Sinclair's",
+      "timing_when": "2026-11-07",
+      "pace": "ORIGINAL",
+      "pace_measured": "room 16: -1.24%; room 16 quiet third: -1.45%; room 16 busy third: -1.11%; room 1: -1.40%; room 32: -1.63%; attract: -0.74%; attract busy third: -0.31%; Enhanced room 16: -1.30%; Enhanced room 32: -1.67%; English room 16: -1.24%; fastest third of any run: -2.08%; slowest 20-update window of any run (attract): +0.17%",
+      "pace_where": "JNext 1.1.104, against the original .z80 on a 48K machine, game state in lockstep",
+      "pace_when": "2026-11-07",
+      "hardware_when": "2026-11-26"
+    }
   }
 }

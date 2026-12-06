@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dan-dare-pilot-of-the-future-1986-virgin-games",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "dan-dare-pilot-of-the-future",
     "title": "Dan Dare: Pilot of the Future"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.dan-dare",
+        "name": "dan_dare",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -65,11 +72,63 @@
       "banks_sha256": "f6bf37bf1d5361db6d6a324e55a727c30c1e8d96d52301f84c2d97769c3e51fb",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949",
+          "target-1": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "uploaded-patterns-base": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "base",
+      "access": "preview",
+      "file": "uploaded-patterns-base.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          22
+        ],
+        "sha256": "942eecfaf354d486298c8eee5aeff480e54871ab0fa7b65e251be98762bd0084"
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 10221,
+          "length": 256
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    }
+  },
   "features": {},
   "credits": [
     {
@@ -102,7 +161,6 @@
     ],
     "option_rules": [],
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
@@ -119,6 +177,36 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "a8b59f9d915eefc86afc615dd75414c7a2445c6d520f60d6952a9597e46ac132"
+    "patch_proof_sha256": "a8b59f9d915eefc86afc615dd75414c7a2445c6d520f60d6952a9597e46ac132",
+    "patch_info": {
+      "publisher": "Virgin Games, 1986",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "dan_dare_sprites_loading",
+      "nex_md5": "16bb82fb8d095e9006323b63f6fabfce",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: FIRE (SPACE) at the title, or I for the options; Q A O P, SPACE fire. Dan, the Treens, the flying mines, the Mekon, the wall guns' shots and every bullet are Next sprites in colours of their own (a proposal for the owner); the scenery keeps its own colours where they pass, and figures still go behind the scenery the game puts in front of them. The patch starts at the game's own entry: no 'press a key' twice after the loading picture.",
+      "changes": "1.0: figures, shots and bullets as Next sprites, each kind with its own 15 colours; colours per pixel from a map; starts at the game's entry; the original speed kept in busy scenes",
+      "cheats_source": "Kept from the archive (each tested in replay): Infinite ammo, Infinite time, No roof/wall/floor guns. Infinite energy is new: the archive's POKE left the bar empty; this one keeps the refills, so the bar fills and stays full. Dropped: Energy (a map byte) and Lives (the game has none).",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good."
+    },
+    "patch_proof": {
+      "replay": "dandare.rzx (70,869 frames, sectors 1, 2, 4 and 5 to the end of the game) and dandare_mekon.rzx (1,010 frames, machine-played: the Mekon in room 63): every figure, shot, bullet, ink forcing, mirror, clear and fade checked, interrupt safety and the game's speed at every beeper write after every hook instruction: IDENTICAL; unit cases; 12 negatives each; selftest stamped",
+      "pace": "ORIGINAL",
+      "pace_measured": "JNext, lockstep on every figure, start seed 2, 160 updates: -0.01%; start seed 1, 80 updates: -0.01%; sector 2 room 117 (the busiest), 200 updates: -0.06%; sector 1 room 76, 200 updates: -0.13%; sector 1 room 143, 200 updates: -0.00%; the Mekon's room, 100 updates: -0.33%; start seed 5, where the original loses frames, 60 updates: -1.24%",
+      "emulator": "OverSpec (headless): the .nxc's menu with the .tzx beside it, all four trainers on, the loading picture while patching, the game's title, sector 1 play; the trainers' and hooks' bytes read back. JNext 1.1.104 headless for the pace meter: the start and snapshots of the recordings' busiest scenes, lockstep on every figure, the room, the energy and the beeper writes, every 20-update window within 1 %. Not played by a person yet",
+      "coverage": "Not exercised: the options menu, the clock running out, a whole game from the tape start (the recordings start at the title and in sector 5); the Mekon only in machine play; R may part from the original's once a bullet's head meets a figure's or another bullet's byte (the game's own screen read), so random events can differ from the original's for the same keys",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-12-02"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "dan_dare",
+        "output": "sprites_loading",
+        "engine": "dan_dare",
+        "nex_sha256": "d06a618ecb5f7f5263b50933103d89de35932ac2f4a0ac478558115b1c5a03ef"
+      }
+    }
   }
 }

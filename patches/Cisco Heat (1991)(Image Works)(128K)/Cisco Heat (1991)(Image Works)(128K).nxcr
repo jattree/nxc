@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cisco-heat-1991-image-works-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "cisco-heat",
     "title": "Cisco Heat"
@@ -38,7 +38,8 @@
       "banks_sha256": "ab035d4dc873312b30e838cc17e962c96b3fed0fb06c941027da61448753b4ff",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -200,7 +201,35 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "c5b6e5e44ae4c95c57dae3190b5c64637948d99f4e22a908bed54bc38beed603"
+        },
+        "offset": 670
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "25 pictures a second",
@@ -215,7 +244,7 @@
         "set-0-2",
         "set-0-1-2"
       ],
-      "effect": "other",
+      "effect": "timing",
       "description": "Select 25 pictures a second in the NXC menu.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
@@ -306,6 +335,35 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "4ea294ef924d76991d5c7872f19a78482f2990f7050398cf05fdaacb9b345525"
+    "patch_proof_sha256": "4ea294ef924d76991d5c7872f19a78482f2990f7050398cf05fdaacb9b345525",
+    "patch_info": {
+      "publisher": "Image Works, 1991",
+      "patch_by": "Jon Attree",
+      "fix_label": "Smooth engine",
+      "version": "1.3",
+      "build_screen": "670",
+      "build": "cisco_heat v1.3 smooth engine (nexclash cisco-car-opaque), caller CPU speed kept, no loading-screen hold",
+      "game_language": "en",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Bare v1.2 played by the owner on a Spectrum Next, 2026-11-22. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: plays; the player's car showed see-through, fixed in 1.2. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: the player's car is solid now; the other cars can seem to pass through it (being looked at).",
+      "notes": "Keys as the original. Smooth engine: the game's own update at the original pace, with up to 50 in-between pictures a second drawn by the game's own code, and the player's car as red Next sprites, so road lines, posts and other cars beside it no longer turn red. The tape's loading screen shows from ENTER while the patch builds and while the game loads; the game then starts at once. The five stages are kept in memory: no tape loads between stages. Toggles: 25 pictures a second is the v1.1 cadence, more even steps; Original picture rate shows one picture per game update, as the original; Original car colours draws the car in the game's red cells, with the clash. With Original picture rate on, 25 pictures a second does nothing. Known issues: pictures are unevenly spaced at the 50 cadence (1- and 2-frame steps), each at its own in-between position; the car's shadow is black, as in the original.",
+      "trainers_played": "Infinite time: the patched build in the NexClash simulator from a stage 1 state, 60 updates: the time's whole seconds hold while the original's fall from 56 to 45 (the tenths still run); and through the real loader on the Z80 harness, the POKE in place. Left out: No Time Bonus: it skips the stage-end loop that turns the time left into points (simulator, end of stage 1: 90 passes and 17.07 s converted without it, 1 pass and none with it), no help to the player",
+      "cheats_source": "Cheats come from the archive's POKEs for this release (Spectrum Computing, ZXDB entry 968). Infinite time holds the whole seconds; the tenths still run.",
+      "nex_md5": "48188214b5b07cfaaa2221f9543dac38",
+      "changes": "1.3: with the colour fix off the game now plays all five stages and the end with no tape: our own stage loader in the start reads each stage from memory, as the fix on does (nexclash, 2026-12-01) | 1.2: the player's car is solid: road lines, posts and other cars behind it no longer show through it (the original draws it with no mask; inside its outline the road's own colour shows, as in the original where nothing is behind it). 1.1: keeps the CPU speed you choose (the start set 3.5 MHz) and starts with the Next's DivMMC automap switched off (nexclash main, 2026-11-23). 1.0: first NXC patch, from nexclash cisco_heat v1.2 with no loading-screen hold"
+    },
+    "patch_proof": {
+      "replay": "1.2 (2026-11-27, cisco_heat v1.3: the car's outline cleared on the shown screen after each copy): the same checks as 1.0 on the same six recordings, real update and in-between frames IDENTICAL in 159 of 159, 755 in-between frames, none late; the outline: the game's car routine on a random background, the screen after the copy against a model from the game's own drawing, IDENTICAL in 92 car frames (70 mirrored), the build without it caught. 1.1 (2026-11-23, nexclash main e55537e: v1.2 plus the caller's CPU speed kept at the start; same results as 1.0 on the same recordings, selftest --verify PASSED) and 1.0 (2026-11-22, nexclash cisco_heat v1.2 with no loading-screen hold): the real update, run at 28 MHz, against the original 0x8AFE from the same state, and the in-between frames (smooth on against off, every byte they write put back): 159 cases from six recordings (stages 1-5 and the end sequence), real update and in-between frames IDENTICAL in 159 of 159, 754 in-between frames, none late; 43 captured states with the car on, every 10th update, IDENTICAL. Toggles (each display only): 25 pictures a second, stage 3, 37 of 37 IDENTICAL, 131 in-between frames; Original car colours (the car's cells red as the game makes them, no sprites), stage 1, 33 of 33 IDENTICAL, 149 in-between frames; Original picture rate is the update with the in-between frames off, the build every real-update case above runs. Car sprites: the game's car routine on a clear buffer, the sprites inside their clip window show exactly the pixels the game makes red, 111 frames, mirrored images included.",
+      "replay_when": "2026-11-27",
+      "emulator": "JNext 1.2.0 headless, the bare build without the hold's loader screen (v1.2): game state in lockstep with the original for 300 updates on two input seeds; AY writes and interrupts as the original; flicker, 100 frames: 59 picture changes against the original's 11, none out of step, vanished or transient. Not run through the real NXC loader.",
+      "emulator_when": "2026-11-22",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, the player's car is solid now; the other cars can seem to pass through it (being looked at) (earlier: v1.2 as a bare .nex (with the 4 s screen hold) on a Spectrum Next: played by the owner, \"it works great\".)",
+      "hardware_when": "2026-11-27",
+      "coverage": "Stages 1-5 and the end sequence from the owner's recordings. Not covered: a full unassisted playthrough; the 25 pictures a second and Original car colours toggles on stages other than those named; the trainers in JNext or on hardware; joystick.",
+      "pace": "ORIGINAL",
+      "pace_measured": "stage 1, 300 updates in lockstep: -0.09% (seed 1); -1.14% (seed 2)",
+      "pace_where": "JNext 1.2.0 headless",
+      "pace_when": "2026-11-22"
+    }
   }
 }

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pentagram-1986-ultimate-play-the-game",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "pentagram",
     "title": "Pentagram"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.pentagram",
+        "name": "pentagram",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,7 +58,8 @@
       "banks_sha256": "931a3a0e4d5902be4021015db9f92daf7386bd454d0950dfbb14f37c635f6189",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +82,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "1b3ccfe131fc61f21e1993d0bcb1fbcdc2dc2abb2152fbd24ac1077ec47c90c0"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +122,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Owner-painted wizard, enemies, runes, objects, room scenery and HUD parts. Existing lines and original draw order retained; no exterior outline.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -145,6 +180,56 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "a13e4d8db7e7d4239c5e3ff743ede280842990c2e68a30dfdc95d6ede232906c"
+    "patch_proof_sha256": "a13e4d8db7e7d4239c5e3ff743ede280842990c2e68a30dfdc95d6ede232906c",
+    "patch_info": {
+      "publisher": "Ultimate Play The Game, 1986",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "fix_label": "Next compatibility",
+      "version": "1.1",
+      "build_screen": "nex",
+      "title": "Pentagram",
+      "build": "pentagram",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours by Jon Attree",
+      "nex_md5": "795ff97eba947bd9ad3e2a9c976f03cb",
+      "notes": "Original monochrome picture by default. Enhanced is optional and off by default. Both modes fit a 1MB Next. Known issues: individual update intervals retain some raster/publication jitter; tested scene averages are not slower. A complete natural game completion is not verified. Missing: physical Next testing.",
+      "changes": "1.0: Original loading screen, complete hidden Sinclair ROM and NextZXOS v2.10 (26.11) startup. Enhanced paints original drawn parts in exact mask/order, including the approved edits, with cached hardware figures. Quiet pace is preserved; busy-scene slowdown is reduced. Whole beeper effects keep their original clock. Three optional verified trainers. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "tested": "Full 18,000-frame original-input replay in both modes; exact registers/R, working RAM and original bitmap. Enhanced 26,448 ordered plots and 1,970 full publication pictures; 512 hook ABI cases and 144 whole-effect cases. Matched native player-update timing, exact recolour roundtrip and boot tests. No physical hardware claim.",
+      "cheats_source": "Archive POK behaviour verified against this exact 48K release. Immunity relabelled Infinite Lives because it prevents the life decrement only. Starting lives translated to the initialization immediate.",
+      "trainers_played": "Each tested separately in native emulator: natural death four-to-three versus four; start four versus nine; held jump reachesZ156 versus248. All trainer options are off by default.",
+      "enhanced_1": "Owner-painted wizard, enemies, runes, objects, room scenery and HUD parts. Existing lines and original draw order retained; no exterior outline."
+    },
+    "patch_proof": {
+      "hardware": "none",
+      "pace": "SLOWDOWN REMOVED",
+      "pace_measured": "quiet room16: -0.304%; steady room0C: -1.387%; busy room6B: -8.93% to -8.97%",
+      "pace_where": "JNext, player-update boundaries, three R seeds per scene",
+      "pace_when": "2026-11-07",
+      "replay": "18000 original input frames per mode. Default 6,476 and Enhanced 10,279 completed outer hooks; exact registers including R, full 48K except exact patch/checked return/dead stack. Dead-stack read-before-write audit passes. Original bitmap has no exception.",
+      "replay_when": "2026-11-07",
+      "display_samples": "1970 full published Enhanced pictures",
+      "display_exact": "1970",
+      "display_misses": "0",
+      "display_approved": "Owner-approved edited sheet",
+      "display_model": "play area has no colour clash: each room is drawn in one colour; Enhanced paints the original's drawn parts with cached hardware figures and scenery",
+      "display_when": "2026-11-07",
+      "emulator": "Native matched states, quiet/busy/cold measurements and original-clock beeper comparisons. Ordinary and NEXLOAD boot register/R/RAM checks pass.",
+      "emulator_when": "2026-11-07",
+      "coverage": "Recorded menu, rooms, deaths, game over and restart. Initial-room capacity census and targeted boundary/cache/overflow fixtures; not a complete natural playthrough."
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "pentagram",
+        "output": "sprites_loading",
+        "engine": "pentagram",
+        "nex_sha256": "698a825c3d8d95bf97de578556f40f2199bb690a0f7d517ee5ad5895ddb6aa4d"
+      },
+      "set-0": {
+        "record": "pentagram",
+        "output": "enhanced_loading",
+        "engine": "pentagram",
+        "nex_sha256": "77076f5e16502c55a17c7515c516ef0aad0bfebe12e1093caad09bd83680b7d8"
+      }
+    }
   }
 }

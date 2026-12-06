@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.stormbringer-1987-mastertronic-added-dimension-128k-magic-knight-4",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "stormbringer",
     "title": "Stormbringer"
@@ -51,7 +51,8 @@
       "banks_sha256": "b788c1a2b855b9e639e752a21af8ca3060451c56fa97109b954f5a5b213e2c53",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +75,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +115,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "The Magic Knight in silver-grey armour, painted as in Spellbound's Enhanced set (the same pictures); the characters and objects keep the game's own colours.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -141,6 +169,29 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "efef6501abb297612858dbd1d881b4f748436bdb6a57117045054d526f604601"
+    "patch_proof_sha256": "efef6501abb297612858dbd1d881b4f748436bdb6a57117045054d526f604601",
+    "patch_info": {
+      "publisher": "Mastertronic Added Dimension, 1987",
+      "patch_by": "Jon Attree",
+      "version": "1.2",
+      "build_screen": "nex",
+      "build": "stormbringer_sprites",
+      "nex_md5": "6738139b605a9b27109afd0f71a0f364",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: Z and SPACE on the menu (PLAY GAME is the last line); N left, M right, A up, SPACE opens the command window. The Magic Knight, the characters and the objects are hardware sprites, so they keep their own colours instead of the scenery's; the rooms, the windows and the flying things in the castle stay as the game draws them.",
+      "tested": "NexClash differential verification against four recordings; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. 1.2 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "cheats_source": "From an archive .pok, each checked against this release's code: the stores after the strength, magic and time counts go down become loads. Not played.",
+      "changes": "1.1: adds an Enhanced colour set: the Magic Knight in silver-grey armour, carried over from Spellbound's Enhanced set | 1.1: the loading picture shows while the patch applies | 1.2: no added white outline; the figures no longer paint their colour into the scenery: the game's own PLAYER ATTRIBUTE option started on UPDATE, which repainted the scenery around the Knight, and is now held at IGNORE",
+      "enhanced_1": "The Magic Knight in silver-grey armour, painted as in Spellbound's Enhanced set (the same pictures); the characters and objects keep the game's own colours."
+    },
+    "patch_proof": {
+      "display_model": "Figures as sprites in their own colours over the original scenery; the scenery keeps its colours under them (PLAYER ATTRIBUTE held at IGNORE); no added white outline.",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.2 played by the owner, good (2026-11-29); earlier: 1.1 Enhanced (2026-11-21): Tang Nano 20K FPGA build of the Next, with DivMMC automap on and 124 sprites left visible by a previous program: loads, the Knight in grey armour, plays. 1.0: Tang Nano 20K FPGA build of the Next: loads with DivMMC automap on and plays",
+      "replay": "1.2: four recordings (62,450 frames) equal to the original in IGNORE mode, 42 figure cases, 18 of 18 broken-build controls caught (the 1.2 build that repainted the scenery among them). 1.1 Enhanced (2026-11-21): IDENTICAL on the same four recordings, 62,450 frames, with 13,499 checks that no unpainted figure shows the changed palette entry; the default build is unchanged. 1.0: IDENTICAL on four machine-played recordings (62,450 frames: 63 rooms, command windows, the lightning that ends the game), negative controls detected",
+      "replay_when": "2026-11-29",
+      "emulator": "OverSpec from the nxc menu and JNext: at Robin's hut and the tree the bricks, door and trunk keep their colours behind the Knight and Robin (1.2 turned those cells white or green).",
+      "emulator_when": "2026-11-29",
+      "hardware_when": "2026-11-29"
+    }
   }
 }

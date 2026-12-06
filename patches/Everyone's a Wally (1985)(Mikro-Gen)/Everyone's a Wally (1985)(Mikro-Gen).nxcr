@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.everyone-s-a-wally-1985-mikro-gen",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "everyone-s-a-wally",
     "title": "Everyone's a Wally"
@@ -51,7 +51,8 @@
       "banks_sha256": "0f85e723247ba72065782eb50a1855f3f5eaf65367f24229bea969b8c980b5ab",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +75,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +115,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Characters painted as people: Wally in a light-blue jacket and blue trousers with a grey cap and pink face, others with their own hair, skin and clothes colours.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -141,6 +169,33 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "e7bf0123e10fb172082d81ccfe1617e194f591723ae0ee03e1efab2e4896011a"
+    "patch_proof_sha256": "e7bf0123e10fb172082d81ccfe1617e194f591723ae0ee03e1efab2e4896011a",
+    "patch_info": {
+      "publisher": "Mikro-Gen, 1985",
+      "patch_by": "Dean Woodyatt",
+      "version": "1.4",
+      "build_screen": "nex",
+      "build": "everyones_a_wally_updated_sprites (pace limiter on the pixel copy, nexclash branch nexttang/everyones_a_wally-pace; alt ROM rom3 fill with the v2.10 fix-ups; loading screen; Enhanced patterns carried over from 1.0)",
+      "nex_md5": "204962cf04c38e7597a0d747eb0e0618",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); enhanced colours from an older Spec256 conversion (the EmuZWin games package), painter not established",
+      "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Characters don't move (not added: run shows all the gang stay in the start room for good (rooms never assigned); side effects on the puzzles unknown), Freezes the gang members not in your control (asks the player for a value), Food / letters / task-state / item-position / lives-of entries (level or state settings, or ask for a value: not menu cheats), Remove colours from the main characters (junk for a colour patch), Characters can't pick up objects (junk), Start game with tasks completed (not a menu cheat; not proven)",
+      "tested": "1.4: Tang FPGA board: loads and plays; Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy, default and Enhanced. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "enhanced_1": "Characters painted as people: Wally in a light-blue jacket and blue trousers with a grey cap and pink face, others with their own hair, skin and clothes colours.",
+      "notes": "Known issues: pace against the original in JNext, 2026-11-08, 8 runs with the same input and game state equal at every update, default and Enhanced: overall -0.20 to -0.10%, quiet scenes -0.22 to -0.11%, busy scenes -0.15 to -0.05%, stretches of 20 updates -0.6 to +0.2% (1.1: overall +0.3 to +2.2%, quiet up to +3.9%, slowest stretch +5.5%). A yellow figure stays on the TOUGH LUCK game over screen and the control menu after it (not in the plain build). The game's random numbers come from R and differ from the original's with the same keys, as in 1.0 and 1.1. Missing: the Enhanced set was carried over from Dean's build and not replayed on its own (its bytes are 1.0's, on the new hooks); puzzles not reached in testing (few rooms walked).",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at | 1.2: the game now holds the original's pace; 1.1 ran up to 4% slow in quiet rooms. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.4: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "1.2 (2026-11-08, pace limiter on the pixel copy): 2 bot recordings from the start state, 16002 frames, 12770 plots converted, 4800 commits, IDENTICAL; Dean's recording from its own snapshot, 15225 frames, 8360 plots converted, 3938 commits, IDENTICAL; unit tests pass; 4 of 4 limiter negatives detected; R not compared (the hooks replace whole plotters; the game's R reads are random numbers). 1.1 (NexClash main 102091f): selftest --game everyones_a_wally_updated --verify: 1 recording IDENTICAL (15,225 frames), unit PASS, negative control 3/3; from this release's start state: 2 bot recordings IDENTICAL (16,002 frames, 4,800 commits, 2,885,156 Layer 2 pixels), negative control 3/3; the v2.10 fix checked in NexClash's Next model: no fix-up site holds v2.10's bytes. The Enhanced set is 1.0's bytes on the rebuilt build: no byte it changes is one the rebuild changed. 2 bot recordings, 16000 frames: IDENTICAL, 12770 plots, 2885156 Layer 2 pixels. Dean's recording from its own snapshot: IDENTICAL. Negative controls 3/3 detected",
+      "replay_when": "2026-11-08",
+      "emulator_when": "2026-11-08",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "coverage": "Bots walk only: few rooms, no puzzles. Game over screen not in the replays and a figure stays on it in JNext. Run as a 128K wrapper of this file's RAM; Enhanced set moved by byte difference from build/bigset's on Dean's build, whose target a player cannot get: no byte in conflict; the set itself not replayed; loading screen stub added in bank 29, 2026-11-03: the replay and hardware lines are of the build without it, whose game memory the stub restores at the original start; the stub is emulator-tested only; cheats proved in a simulator on the original game: Infinite lives: SkoolKit, original file, 2 Kempston random walks x 15000 frames: DEC (IY+45) became OR, ran 80 and 12 times, Wally's lives (48276) stayed 3 (original fell to 0); Immunity: SkoolKit, original file, same walks: the collision code past the guard (0xE344) never ran (original 41 and 96 frames), no life lost (original lost 3); Change character anywhere: SkoolKit, original file, keys 2, 3, 4, 5, 1 pressed in turn: original refuses every change (characters in other rooms); with it the current character (45213) becomes Wilma, Tom, Dick, Harry, Wally in turn",
+      "coverage_when": "2026-11-03",
+      "pace": "ORIGINAL",
+      "pace_measured": "play, run 1 (600 updates): -0.13%; run 2 (329): -0.20%; run 3 (600): -0.10%; run 4 (361): -0.19%; Enhanced, run 1: -0.13%; quiet third, run 2: -0.22%; busy third, run 4: -0.15%; slowest stretch of 20 updates: +0.2%",
+      "pace_where": "JNext 1.1.104 headless on the NextZXOS v2.09 card, against the plain build of the same start state; probe 0xE79F, Sinclair keys given at the game's reads, R fixed at the audit's four sites in both arms; game state, 90 addresses, equal at every update",
+      "pace_when": "2026-11-08",
+      "hardware_when": "2026-11-27"
+    }
   }
 }

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.olli-lissa-the-ghost-of-shilmoore-castle-1986-firebird-software",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "olli-lissa-the-ghost-of-shilmoore-castle",
     "title": "Olli & Lissa: The Ghost of Shilmoore Castle"
@@ -65,7 +65,8 @@
       "banks_sha256": "ce8cc86f361dcc532b8cc2cbb0534e9e10e74730e96821037d9ccbaf3e2327d1",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -89,7 +90,35 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "ea95c8acf152e57b9dfebe79665e2f980f55bbafb0834d3ba0a76a0642e9e20c",
+          "target-1": "ea95c8acf152e57b9dfebe79665e2f980f55bbafb0834d3ba0a76a0642e9e20c"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -102,7 +131,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "All 68 moving figures painted: Olli green, Lissa pink, Sir Humphrey and the ghosts white, the creatures in their own colours. A first pass. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -152,6 +181,29 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "2cc1ce7ebc72377e57d35413a0e671b4177632fcb83e8629f1194e9fd39759fe"
+    "patch_proof_sha256": "2cc1ce7ebc72377e57d35413a0e671b4177632fcb83e8629f1194e9fd39759fe",
+    "patch_info": {
+      "publisher": "Firebird, 1986",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.2",
+      "build_screen": "nex",
+      "build": "olli_and_lissa_sprites",
+      "nex_md5": "61e0b6d025f05c108a4d7196d4482868",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Every moving figure (Olli, Lissa, Sir Humphrey, the castle's creatures) is a hardware sprite laid on its own pixels, so it no longer takes the colours of the room it crosses; the game underneath is unchanged. Default: the figures in white with a black edge. Enhanced paints them. The pick-ups and the title's pictures do not move and stay as the game draws them. Keys: Enter starts; the game's own redefine screen sets the keys.",
+      "enhanced_1": "All 68 moving figures painted: Olli green, Lissa pink, Sir Humphrey and the ghosts white, the creatures in their own colours. A first pass. Off by default.",
+      "tested": "NexClash differential verification against two whole recordings, both builds; simulated boot; run in OverSpec from its menu, default and Enhanced. Not on real hardware.",
+      "cheats_source": "Infinite energy: the energy routine at 0x8CDC returns at once (RET for its first byte). Found in an archive .pok for this game and checked against this dump by reading the routine; not played.",
+      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on two whole recordings, both builds: 147,152 frames, 154,081 figures, 180 wipes; 9 of 9 broken builds detected",
+      "replay_when": "2026-11-20",
+      "pace": "ORIGINAL",
+      "emulator": "OverSpec: from the patch menu, default and Enhanced, through lost lives to game over and the title, scripted keys",
+      "emulator_when": "2026-11-20",
+      "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws"
+    }
   }
 }

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.batman-1986-ocean-48-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "batman",
     "title": "Batman"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.batman",
+        "name": "batman",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,7 +58,8 @@
       "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +82,35 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "51059a6c0e085e2097b1d2c2787737a192a2512763f1f57919fa960e173106aa"
+        },
+        "offset": 111
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -137,6 +173,76 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "361952d646c31dc5f2bda252edfaea61df658561a2e69cd0df7e27498589025d"
+    "patch_proof_sha256": "361952d646c31dc5f2bda252edfaea61df658561a2e69cd0df7e27498589025d",
+    "patch_info": {
+      "publisher": "Ocean, 1986",
+      "patch_by": "Jon Attree",
+      "fix_label": "Next compatibility",
+      "build_screen": "111",
+      "version": "1.3",
+      "build": "Batman original display",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "changes": "1.3: the first public version. By default the original display with Next compatibility; Enhanced colours, a menu choice, paint every figure and room piece in full colour: Batman as the owner painted him, and the enemies, equipment, Batcraft parts and room fixtures to match, the doorways in shaded stone.",
+      "notes": "Batman draws each room in a single ink, so the original display has no colour clash and the default keeps it. Enhanced draws the whole picture in full colour on the Next's Layer 2.",
+      "cheats_source": "Infinite lives and Immunity are archive POKEs for this release: the Ocean POK has 34 entries, each was run, and these two had their effect confirmed in play. Both off by default.",
+      "nex_md5": "b09d9c7fa45c4a25df8102c73dbbc780"
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-29",
+      "replay": "Simulated boot with and without loader workspace corruption: all 49,152 game RAM bytes equal. The Enhanced picture checked against the painted sheet on the archive recording and in OverSpec room by room; the painting checks for picture, position and flicker pass.",
+      "replay_when": "2026-11-29",
+      "emulator": "OverSpec and JNext.",
+      "display_model": "the play area has no colour clash: each room is drawn in a single ink, and the default keeps the original display"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "batman",
+        "output": "loading",
+        "engine": "batman",
+        "nex_sha256": "1b2b417491af3539b3cbf0bcf266f0950c4f4a8853f73d690cfac2a5a9c918d8"
+      },
+      "set-0": {
+        "record": "batman",
+        "output": "enhanced_loading",
+        "engine": "batman",
+        "nex_sha256": "dd1d1bc0fc5adf0474cc0a4370700272c40dd1f4050d39130f837ed45a63fd1e"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "batman",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "Batman_PAINTING_SPRITES.png",
+              "sha256": "7def812f6c5142979157f6f1c308667d6feb60cc324b39d9f292d29ffc61099e",
+              "role": "Doorway and room-piece cleanup of the owner painting, 2026-11-29"
+            },
+            {
+              "name": "Batman_PAINTING_SPRITES_layout.json",
+              "sha256": "df178b2b9be57f6280283ebc601a086216196136b8a04db740234491c750698a",
+              "role": "Owner painting layout"
+            },
+            {
+              "name": "batman-target.pictures",
+              "sha256": "c0c31f215741144b76de1e6f94f554d09cfa0a41d398aa0874f55d7bd5f9588d",
+              "role": "Independent update picture hashes for the player recording"
+            },
+            {
+              "name": "batman1.pictures",
+              "sha256": "ea2c37189c137f64f721aabe4432237b38e374d5fed6ea09cc0fd06ac488832c",
+              "role": "Independent update picture hashes for the archive recording"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

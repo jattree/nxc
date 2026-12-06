@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pyjamarama-1984-mikro-gen",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "pyjamarama",
     "title": "Pyjamarama"
@@ -51,7 +51,8 @@
       "banks_sha256": "8d22d1bc50828f7670ebe809be5631327a2db72ee18d96e26428103f6494e0b5",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +75,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "8646ab3fa9745b3beb712f69435189158be5711158cfda6926af284bd645e36c"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +115,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Pink skin, blue pyjamas and red slippers; multi-colour collectables, birds, tools, food and other figures. Solid black drawn detail, no outlines. Flat palette and editable native PNG sheets. Scenery retains the game colours.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -145,6 +173,37 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "9e865fc5604534bf265b9d9190736c0c653682bb718fadbe610e5ada22432417"
+    "patch_proof_sha256": "9e865fc5604534bf265b9d9190736c0c653682bb718fadbe610e5ada22432417",
+    "patch_info": {
+      "publisher": "Mikro-Gen, 1984",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.3",
+      "build_screen": "nex",
+      "title": "Pyjamarama",
+      "build": "pyjamarama",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
+      "nex_md5": "fdf535933470740a59b9a3e6b3615052",
+      "nexclash": "toolkit pyjamarama engine 1.3 (branch pyjamarama-video-room 36a1ec95)",
+      "notes": "O/P left/right; M jump/use. Any key past title, ENTER to play. Enhanced is off by default. Known issues: about 1.2 to 1.7 percent slower than the original, about 5 percent in the video games room (the hooks' cost, which this game gives no time to repay). Missing: the cheats were checked in the code, not in play; the ending not reached in testing; hardware untested.",
+      "enhanced_1": "Pink skin, blue pyjamas and red slippers; multi-colour collectables, birds, tools, food and other figures. Solid black drawn detail, no outlines. Flat palette and editable native PNG sheets. Scenery retains the game colours.",
+      "changes": "1.1: Owner art revision 1. flat orange coins from the owner PNG. All 200 graphics may use hardware sprites below the HUD, including collectables. 28 MHz hooks restore incoming CPU speed and R. Full Sinclair hidden ROM image; loading screen and verified trainers. | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: The video games room (behind the VIDEO GAMES door) shows its game: the invaders, Wally, his shots, the bombs and their bursts, as sprites in both colour sets; 1.2 left it dark until Wally lost a life. That room's explosion sound reads the original's bytes again",
+      "tested": "1.3 tested in OverSpec, 2026-12-01. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "pace": "ORIGINAL",
+      "pace_measured": "1.3, OverSpec: the house +0.66%, the video games room +5.0% (1.2 the same there); 1.1, JNext: quiet +1.66%, busy +1.24%, sound +1.62%; default and Enhanced identical",
+      "pace_where": "OverSpec: frames for 300 main-loop passes in room 21 and 400 passes of the video games loop from one entry state, plain .nex control; JNext (1.1): player update 43900, 10 trials a scene",
+      "pace_when": "2026-12-01",
+      "replay_when": "2026-12-01",
+      "emulator_when": "2026-12-01",
+      "coverage_when": "2026-12-01",
+      "replay": "1.3: both sets 64 recordings (1.1's 62 and the video games room won and lost), 221407 frames each IDENTICAL; the sprites never more than 14 frames behind the original's figures; 10/10 broken builds caught, 1.2's dark room among them. Earlier: 224 clock/R cases; owner art revision checks.",
+      "emulator": "OverSpec 72e9179 from the patch menu: the video games room on entering, in play and after a lost life in both colour sets, then back out; 1.2's dark room reproduced first. Earlier, JNext: 220-frame flicker check, 15-minute soak.",
+      "coverage": "192/200 graphics in recordings, all 200 exercised at five position/HUD boundaries, pattern recycling and resets. Menus, natural deaths/game over; 30 injected room starts; the video games room: all seven waves, every life lost. Ending not completed.",
+      "display_model": "Exact positions and uploaded pattern bytes, reconstruction against original ULA. Optional Enhanced paint follows original ink; original black detail, no outline. No hardware test.",
+      "hardware_when": "2026-12-02"
+    }
   }
 }

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cookie-1983-ultimate-play-the-game-16k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "cookie",
     "title": "Cookie"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.cookie",
+        "name": "cookie",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -93,7 +100,8 @@
       "banks_sha256": "43d801e5a500ddeb72e01e341c0245928b8d33dfc87b5df9bf4366ebf1003f6d",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -119,7 +127,38 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "49e414468ad6733497f8c2a8258333f8adcf520775df7d8f5c43de7fc87f610b",
+          "target-1": "4dde8233255aebe34f133d4014a8c0b2eb741340c30d735a491bf2214a7586b5",
+          "target-2": "75039fc8de3a3b420a79a9743d7b06ccc4bc49d89b6054960ef99e777665dc89",
+          "target-3": "12f3dc85ea36cbb2a6115390f7b6bf831a439f09dfb169df220ba55b2205e07a"
+        },
+        "offset": 434
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -132,7 +171,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "All 34 pictures painted with 12 fixed colours: Charlie in ivory with peach skin and a coral neckerchief, the ingredients in butter yellow, caramel and cornflower, the nasties in mint and emerald; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -186,6 +225,63 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "c19272a8491cae289225ce658ba930ef76dcc38efa0282b8abef32b622c58c7b"
+    "patch_proof_sha256": "c19272a8491cae289225ce658ba930ef76dcc38efa0282b8abef32b622c58c7b",
+    "patch_info": {
+      "publisher": "Ultimate Play The Game, 1983",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.1",
+      "build_screen": "434",
+      "build": "cookie_sprites",
+      "nex_md5": "350767afe81d88de4126c88db1e5d7df",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Charlie, his flour bombs, the ingredients and the nasties are hardware sprites in their own colours, laid on the pixels the game still draws, so one figure no longer colours another as they cross. Enhanced paints the sprites. Proven on machine-played games and on every graphic through the game's own draw routine; later levels are not proven in play. Pace: kept by design, the same method as Jet Pac 1.3; not measured for this game.",
+      "enhanced_1": "All 34 pictures painted with 12 fixed colours: Charlie in ivory with peach skin and a coral neckerchief, the ingredients in butter yellow, caramel and cornflower, the nasties in mint and emerald; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
+      "tested": "NexClash differential verification against two machine-played recordings and unit cases over every graphic, both builds; simulated boot; run from its menu in OverSpec. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
+      "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes. Infinite lives also tested in machine play: the lives count never falls. Immunity is not played.",
+      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing"
+    },
+    "patch_proof": {
+      "replay": "two machine-played recordings (40426 frames, 12 games), both builds: every register with R and all memory at every hook, 106799 figures and 12817707 sprite pixels identical, on Enhanced every pixel's colour as the painted map; 1632 unit cases over all 34 graphics",
+      "replay_when": "2026-11-20",
+      "pace": "ORIGINAL",
+      "emulator": "OverSpec: from the patch menu with a trainer and Enhanced on, the loading screen, the game's menu and play",
+      "emulator_when": "2026-11-20",
+      "display_model": "sprites over the original screen: each object's sprites lie on the pixels the game still draws, in the object's colour",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-26"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "cookie",
+        "output": "sprites",
+        "engine": "cookie",
+        "nex_sha256": "4616a1f4e9d1c4409378723183b8aea4858d4f28256d0cef9a89ffa8dda64468"
+      },
+      "set-0": {
+        "record": "cookie",
+        "output": "enhanced",
+        "engine": "cookie",
+        "nex_sha256": "e2ca071ba8acb702dfd8616dadc0ef56100114d91f77da8ddd1aa1df3f4421d3"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "cookie",
+          "evidence": [
+            "matched-output"
+          ],
+          "inputs": [
+            {
+              "name": "cookie_colours.json",
+              "sha256": "0b0eeae06b213a590abf604852a05c44f4ab95bc405d6c2e5807eacfe64ddd9e",
+              "role": "The painted map (34 pictures, 12 fixed colours), staged beside the snapshot; not a recording. It holds the figures, so it is not in the repository."
+            }
+          ]
+        }
+      ]
+    }
   }
 }

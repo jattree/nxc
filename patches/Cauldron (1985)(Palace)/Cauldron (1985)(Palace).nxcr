@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cauldron-1985-palace",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "cauldron",
     "title": "Cauldron"
@@ -51,7 +51,8 @@
       "banks_sha256": "d6a1575c245edec2efb1a277a2b94d741dd4f6517f73a39c8614b7771c243edf",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +75,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +115,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "The owner's own painting of every figure: the witch in purple and green on a yellow broom, orange pumpkins with green stalks, cyan ghosts, bone-white skeletons and skulls, the bats, doors, cauldron, keys and items each in their own shades. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -137,6 +165,34 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "49022bd9e944ccdb3462d57cc0b804a390b9bf7d55c8fcd4bc3eedf65d718196"
+    "patch_proof_sha256": "49022bd9e944ccdb3462d57cc0b804a390b9bf7d55c8fcd4bc3eedf65d718196",
+    "patch_info": {
+      "publisher": "Palace Software, 1985",
+      "patch_by": "Jon Attree",
+      "version": "1.4",
+      "build_screen": "nex",
+      "build": "cauldron_v14_sprites_loading",
+      "nex_md5": "172aab20acae2ce433a74a4a48ddbde8",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Dean Woodyatt's Cauldron engine. 1.4 gives every figure a colour of its own instead of the colour of the scenery cell it starts in: the witch purple, the ghosts, bats, pumpkins, broom and sparkles as in Cauldron II, each other kind of figure one colour from the painted set. Enhanced colours (off by default) is the full painted set: the witch with a green face and an ochre broom, the bats purple and silver, and every other figure painted. The witch, the bats and the other figures are hardware sprites with a black outline; the scenery keeps its colours. Loading screen from the tape. Known issues: in 2 of 30 pace trials with Enhanced on the game held interrupts off longer than the original (60 ms against 40), as 1.3. Missing: 1.4 not yet played on a Next.",
+      "changes": "1.0: Dean Woodyatt's build 43c1ca49 | 1.1: figures painted in their own colour keep it over scenery (the bats over trees); trainer; loading screen; whole alt ROM image and the start-up checks; the hooks sped up (an image cache), the caller's speed kept; no one-frame figure vanish (sprite switches deferred and timed to the beam); pace held to the original's with a limiter on the plot hook | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: when the screen scrolls to the next one, the bats and other figures go with the old screen, as in the original (they stayed on screen until the new screen was in) | 1.3: the loading picture shows while the patch applies | 1.4: every figure in a colour of its own, never the scenery cell's (the figures Cauldron II shares in its colours); Enhanced colours: the painted set, off by default",
+      "tested": "Played by the owner in JNext 2026-11-05: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good: the bats go with the old screen when it scrolls. 1.4: checked headless in OverSpec and JNext (Dean's recording identical on both 1.4 builds, 89,596 frames; pace as 1.3), played by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good.",
+      "nexclash": "bleughb/nexclash cauldron-matchday-colours b9fe2613 (record cauldron, rework v14)",
+      "enhanced_1": "The owner's own painting of every figure: the witch in purple and green on a yellow broom, orange pumpkins with green stalks, cyan ghosts, bone-white skeletons and skulls, the bats, doors, cauldron, keys and items each in their own shades. Off by default."
+    },
+    "patch_proof": {
+      "replay": "cauldron.rzx (89,596 frames, Dean's recording of this release) IDENTICAL on 1.4, both colour sets: 84,638 plots (42,188 draws, 41,855 erases), PR-ALL 53,334, tile 28,399, scrolls 1,760 / 3,552, clears 110, CL-LINE 64; 204.0M sprite pixels a set against the model with the colour map, baked into the image cache; the hooks byte for byte 1.3's; 117 and 94 unit cases PASS (both paths of a map) with 25 and 20 negative controls detected (the two cell-ink controls on the 1.3 build: 117 cases, 27 controls); clock matrix 17 hook sites x 4 incoming clocks = 68 cases, a forced 3.5 MHz exit detected; recolour turns the two sets into each other, and 1.3 into 1.4, byte for byte; ROM paths: as recorded but for the 4 ROM-site JPs (known); CL-SCROLL never reached",
+      "replay_when": "2026-11-30",
+      "emulator": "OverSpec headless, Enhanced on: every menu selection from this menu reached play; flicker 900 frames (600-1499): no sprite gone for a frame, one 1-pixel transient as in 1.3; 15-minute soak: no still picture, no loop. JNext 1.1.104 headless: flicker 0 out of step, 0 vanished, 0 one-frame transients, 1.21 picture changes a game update (the original 1.70); 15-minute soak: no crash, one still picture flagged, the game-over message with another score than the original's (1.3 the same, at the same frames); no person played it",
+      "emulator_when": "2026-11-30",
+      "coverage": "loading screen stub in bank 22 (1.3's, byte for byte), emulator-tested only (the replay is of the builds without it); every menu selection (2 colour sets x 4 cheat choices) rebuilds its build byte for byte; cheats proved in the simulator on the original (Kempston random play, 12,000 frames): Infinite lives: lives 8 held (without: 8 to 3); Infinite magic: magic held at 99 (without: 99 to 0); Infinite Hags dropped (the same counter as the lives), Finish game dropped (no effect: the game resets 41289), the value-asking entries not importable",
+      "coverage_when": "2026-11-30",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.4 played by the owner, good (1.3 earlier: good)",
+      "pace": "ORIGINAL",
+      "pace_measured": "OverSpec quiet (no input, 200 updates, as 1.3): -0.90%; JNext quiet (no input, 10 trials): -0.42%; JNext busy (Kempston play, 10 trials, mean, +0.07 to +1.00): +0.51%; JNext sound (firing, 10 trials, mean, -0.18 to +1.39): +0.57%",
+      "pace_where": "OverSpec headless for the quiet scene (stopped at the main loop 0x809D each update, timed to the raster line) and JNext 1.1.104 headless for busy and sound (input keyed to updates, which OverSpec cannot hold while it runs), Enhanced on (the default colours measured the same), the plain .nex as control, lockstep checked; the colour maps baked into the image cache when the build is made (on the old canvas path the painting ran 17.6 to 23.1% slower); 2 of 30 JNext trials warn that interrupts were held off longer than the original (59.9 ms against 39.9), as 1.3",
+      "pace_when": "2026-11-30",
+      "hardware_when": "2026-11-30"
+    }
   }
 }

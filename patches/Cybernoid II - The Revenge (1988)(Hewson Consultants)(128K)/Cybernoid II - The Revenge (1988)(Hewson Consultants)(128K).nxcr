@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cybernoid-ii-the-revenge-1988-hewson-consultants-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "cybernoid-ii-the-revenge",
     "title": "Cybernoid II - The Revenge"
@@ -51,7 +51,8 @@
       "banks_sha256": "8956bd91a6f3b141d95ceb47f72970d0ec3359160692b26751fc6a95026257c1",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +75,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "13b133263249351e6342bad4303f1e19155ab800c3805709ce81ca5cd5b5ed4c"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +115,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Armando Quaranta's Spec256 colours on the figures: the ship, enemies, weapons and effects in fuller colour over the game's own scenery, as approved for the earlier build.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -173,6 +201,35 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "d7c43d8383a920d2727c5915e4b8157618f96944e81ec59b8cd7fd10f5ed6f98"
+    "patch_proof_sha256": "d7c43d8383a920d2727c5915e4b8157618f96944e81ec59b8cd7fd10f5ed6f98",
+    "patch_info": {
+      "publisher": "Hewson Consultants, 1988",
+      "patch_by": "Jon Attree",
+      "colours_by": "Armando Quaranta",
+      "version": "1.2",
+      "build_screen": "nex",
+      "title": "Cybernoid II - The Revenge",
+      "build": "cybernoid_ii",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "nex_md5": "3c4b1dac908855685e4488641927a23b",
+      "notes": "128K release with AY sound. Original colours with the clash removed by default; approved Enhanced colours optional and off by default. Known issues: none found in testing; two more tested cheats don't fit the loader's eight cheat lines. Missing: hardware testing, natural full-game completion, and the archive's cheat variants that don't apply to this release.",
+      "changes": "1.1: the 128K release with AY music; the original's pace kept by a limiter; works on NextZXOS v2.10; verified 128K cheats; the approved Enhanced colours unchanged | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "tested": "Played by the owner in JNext 2026-11-06: approved. Differential replays, figure and edge tests, deliberately broken builds, JNext pace and AY checks, and the real loader (default, Enhanced, all eight cheats) on disposable card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
+      "cheats_source": "The archive's POKEs, checked against this 128K release, using its own addresses for lives, time, weapons and immunity rather than the 48K ones. Two more tested cheats (No flying aliens, No passage aliens) are in the patch but beyond the loader's eight cheat lines.",
+      "trainers_played": "CPU behaviour checks on all stored trainers; all eight visible trainers selected together and their patched bytes verified in 128K gameplay through the actual loader. Not a full-game playthrough of every trainer.",
+      "enhanced_1": "Armando Quaranta's Spec256 colours on the figures: the ship, enemies, weapons and effects in fuller colour over the game's own scenery, as approved for the earlier build."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "pace": "ORIGINAL",
+      "pace_measured": "quiet +0.011%,-0.011%,+0.010%; busy +0.010%,-0.010%,+0.009%; sound +0.011%,-0.011%,+0.010%",
+      "replay": "All registers including R, working RAM and sprite pixels compared against the original drawing routines: 23,816 replay frames over menus, play, death, game over and restart, 59 room-start fixtures; 13 deliberately broken builds detected.",
+      "emulator": "JNext 1.1.104; four incoming speed values and both IFF states; exact ordered AY stream after accounting for startup phase; direct/NEXLOAD boot checked.",
+      "display_model": "Approved Enhanced pattern/colour banks byte-identical to the earlier approved build. Default uses original figure colours. No added outlines.",
+      "replay_when": "2026-11-06",
+      "pace_when": "2026-11-06",
+      "emulator_when": "2026-11-06",
+      "hardware_when": "2026-11-26"
+    }
   }
 }

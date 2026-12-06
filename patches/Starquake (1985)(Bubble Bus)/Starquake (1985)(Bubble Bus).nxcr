@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.starquake-1985-bubble-bus",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "starquake",
     "title": "Starquake"
@@ -51,11 +51,39 @@
       "banks_sha256": "4b3b6f8237d0e757e71dfa0e7e04fc638b6350dc1b416619d927e9fd27813bb3",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "0eff451b12718323bf488830d7174d26c4326f74c84e29a62b50f5fc4a121712"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {},
   "credits": [
     {
@@ -105,6 +133,30 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "488d580a65e65f27781ff47babb5cdaa8268db107004a5dfcd9aa0ade4a4d7f3"
+    "patch_proof_sha256": "488d580a65e65f27781ff47babb5cdaa8268db107004a5dfcd9aa0ade4a4d7f3",
+    "patch_info": {
+      "publisher": "Bubble Bus Software, 1985",
+      "patch_by": "Jon Attree",
+      "version": "1.2",
+      "build_screen": "nex",
+      "build": "starquake_sprites_loading (NexClash branch nexttang/starquake-pace)",
+      "nex_md5": "e735bacf3fe723e5892203327bf3dcfa",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "game_language": "en",
+      "notes": "No outline on the figures: the owner chose that for this mostly black game. The patch writes the whole alt ROM image, which fixed a crash on the define-keys screen. Plays at the original's pace, measured with the same input and enemy seeds in 6 runs of 590 to 1,000 game updates in JNext: overall -0.12 to +0.00%, quiet scenes -0.06 to +0.03%, busy scenes -0.23 to +0.02%, slowest stretch of 20 updates +0.5%; faster stretches down to -4.9% are single updates where the original itself lags. A lost life takes the original's 249 frames (1.0: up to 292). Known issues: the same keys can give different enemies from the unpatched game's, because the game seeds its random numbers from the frame counter; beeper notes get 3 to 8% more edges a second than the original's, counted, not listened to. Missing: no Enhanced colour set (rated moderate); cheats unplayed by a person; not reached in testing: high-score name entry, the core assembly and the ending; hardware untested.",
+      "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-04; 1.1 through the real loader in JNext; 1.1 not yet played by the owner; published at his request",
+      "changes": "1.1: the game holds the original's pace: 1.0 lost single frames in busy rooms and up to 44 frames in a lost life. Half of the figures' plot now runs at 28 MHz, and the game's own frame sync gives back what is over. | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "1.1 (NexClash branch nexttang/starquake-pace b501ea9, selftest --game starquake --verify --stamp): all 9 recordings IDENTICAL, 40,884 frames, as below; caller speeds 1, 2, 3 IDENTICAL on t1, 1,500 frames; 15 of 15 negatives detected, new: the plot stretch never opened, never closed, at the wrong object; ROM paths pass. R not compared: the game has no LD A,R or LD R,A. Earlier: IDENTICAL on 9 recordings, 40884 frames (t1 2563 from the snapshot; b1-b3 8001/8001/8062 random play from an in-play state with infinite lives, energy and immunity poked; new from the snapshot: m1 4851 define keys, options 1-5, play with the new keys and pause, game over, define keys again from the post-game menu, play; m2-m4 3469/2457/2495 Kempston, cursor and Sinclair play with pause; m5 985 quit prompt N, define keys, quit Y to the goodbye screen and reset); three simulators in lockstep, hook fetches not counted, the patched machine's alt ROM built the way the Next's stub fills it, from NextZXOS ROM3: all memory but the screen against the original, and everything against the original with each frame's paint undone; sprite layer against an independent model every plot; hooks e_pl 28780, e_un 28780, e_rc 218, e_cls 27, none never ran; 118383 figure plots, 17457337 sprite pixels compared, 245 hides checked; 12 negatives each detected on a recording that exercises it, among them the 30763c45 build's alt ROM (NextZXOS ROM3 code left round the hooks) and the old white outline; census over all 196 images: no outline pixel, no see-through hole, nothing at the canvas edge",
+      "replay_when": "2026-11-08",
+      "emulator_when": "2026-11-08",
+      "coverage": "about 130 screens by walking and falling, a Cheops pyramid screen, deaths; the menu, define keys twice (once from the menu after a game over), all five control options, pause, game over, the high-score table, the quit prompt both ways; 128 of the 196 image slots drawn; not reached: high-score name entry, the core assembly, teleports by code (the code screen seen in JNext only), the ending; cheats from the archive's .pok for this release: lives, energy, immunity and no aliens shown in the simulator on the original code, unplayed by a person; no .256, no Enhanced set",
+      "hardware": "none",
+      "pace": "ORIGINAL",
+      "pace_measured": "play, 6 runs of 590 to 1,000 updates, least to most: -0.12%; play, most: +0.00%; quiet third, least: -0.06%; quiet third, most: +0.03%; busy third, least: -0.23%; busy third, most: +0.02%; slowest 20-update stretch: +0.5%; fastest: -4.9%; lost life, 249 frames, most: +0.0%",
+      "pace_where": "JNext 1.1.104 headless on the NextZXOS v2.09 card, against the plain build of the same file; probe 0xC5A9, keys applied after the game's last read; the seed at room entry 0xA489 fixed in both arms; 90 state addresses equal at every update",
+      "pace_when": "2026-11-08"
+    }
   }
 }

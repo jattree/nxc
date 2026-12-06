@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.road-runner-and-wile-e-coyote-1991-hi-tec-software-48-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "road-runner-and-wile-e-coyote",
     "title": "Road Runner and Wile E. Coyote"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.road-runner",
+        "name": "road_runner",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,7 +58,8 @@
       "banks_sha256": "399b04522f515aacfc36b8ba156b755acca0150276346d49380434ec9f525366",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +82,35 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "cdfbde6ae436ef584692d99079a27ce480e518a5a769ddb7b9df0f476149e46a"
+        },
+        "offset": 430
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +123,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Painted Road Runner, Coyote, vehicles, gadgets and film cels.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -140,6 +176,37 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "66884b5756b177f2a20c4be8965ae5ec64e2331fc297301c7d6facb0a841471f"
+    "patch_proof_sha256": "66884b5756b177f2a20c4be8965ae5ec64e2331fc297301c7d6facb0a841471f",
+    "patch_info": {
+      "publisher": "Hi-Tec Software",
+      "version": "1.1",
+      "build_screen": "430",
+      "title": "Road Runner and Wile E. Coyote",
+      "changes": "1.0: the figures and effects are Next hardware sprites with their ink strokes and black lines; each figure takes one ink and paper pair from the original for its whole body, so it no longer splits into the scenery's colours as it crosses sand and sky. The full 128K game, built from the original tape. | 1.1: Enhanced colours, a menu choice that starts off: every figure painted in the cartoon's colours (Road Runner blue and purple with orange legs, Wile E. Coyote in browns with his light muzzle, the trucks, rockets and Acme gadgets); the default game is unchanged, byte for byte 1.0",
+      "enhanced_1": "Painted Road Runner, Coyote, vehicles, gadgets and film cels.",
+      "trainers_played": "Four optional trainers. The capture branch preserves the lives counter.",
+      "cheats_source": "Original archive POKEs with corrected capture flags. Full starting energy uses the game cap of 47.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.1 with Enhanced colours checked by the owner in OverSpec, 2026-11-29: good.",
+      "nex_md5": "41946de3d125e1ebc1f817383a1a1565"
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good; 1.1 (Enhanced colours) checked in OverSpec only",
+      "hardware_when": "2026-11-29"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "road_runner",
+        "output": "sprites",
+        "engine": "road_runner",
+        "nex_sha256": "b1074a32caabb5747c7e4ef7f74250d9724996fbd09f744bb0bd9976b09952f7"
+      },
+      "set-0": {
+        "record": "road_runner",
+        "output": "enhanced",
+        "engine": "road_runner",
+        "nex_sha256": "c3aaac3ba7f16231a06a5cd6ba3ff6683a221ecb17b11bd980e0429c5e8addb3"
+      }
+    }
   }
 }

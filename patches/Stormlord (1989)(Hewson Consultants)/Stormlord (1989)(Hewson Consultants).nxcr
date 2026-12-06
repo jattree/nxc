@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.stormlord-1989-hewson-consultants",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "stormlord",
     "title": "Stormlord"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.stormlord",
+        "name": "stormlord",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,7 +58,8 @@
       "banks_sha256": "fbfbd3e64eff99bbac3020ee9f6c550e753b5566909f5cef93f8fd4be3bc9067",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +82,35 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "96013fe588d2fbc4c989a2212ae0de38770cb7266b07847dbfe8fd5ce6a1320d"
+        },
+        "offset": 215
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +123,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Every figure from the owner's approved painting: Stormlord, each level's creatures, the fairies, the fire balls, bees, drops and hearts, the things carried and the shots. No figure carries a black box.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -145,6 +181,63 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "e388c79753ab9fbc29bde38f80945c46d70202b7490786d3e93d9726cee0a41b"
+    "patch_proof_sha256": "e388c79753ab9fbc29bde38f80945c46d70202b7490786d3e93d9726cee0a41b",
+    "patch_info": {
+      "publisher": "Hewson Consultants, 1989",
+      "patch_by": "Jon Attree",
+      "fix_label": "Colour clash fix",
+      "version": "1.1",
+      "build_screen": "215",
+      "build": "stormlord_sprites",
+      "nex_md5": "b76b02c2b82192d7e8f005b4edd6fd9f",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: at the title 1 keyboard (then press the keys you want for each move), 2 Interface II, 3 Kempston; fire starts. Everything that moves in the play area is a Next hardware sprite, so it no longer takes the colours of the scenery it passes: Stormlord, each level's creatures, the fire balls, bees, drops, hearts, the things carried and the shots. No figure carries a black box: each is its own shape, black only for its outline and inner detail. Enhanced colours (off by default) shows every figure in the owner's approved painting; off, each has the colour the game gives it. The scenery, panel and text are as the game draws them, and so is Stormlord curled up while a springboard throws him. Needs a 1MB Next. Known issues: up to 1.2 percent slower than the original over a level, 2.4 percent in its busiest stretches. On the title, typing BRINGONTHEGIRLS and then 1 to 4 starts on that level (the game's own code; it also gives infinite lives).",
+      "changes": "1.1: no black box round any figure; figures stay in step with the scenery while it scrolls (no flicker); Enhanced colours, off by default: every figure painted. 1.0: every figure the play area draws is a Next hardware sprite in its own colour, so figures no longer take the scenery's colours; the tape's loading picture shows while the Next patches; four cheats, off by default",
+      "cheats_source": "Infinite lives: the game's own switch, set at the start (the archive's address is reset when the game starts). No clock: the archive POKE. Immunity and Keep the key: new, found in the code.",
+      "trainers_played": "Each seen working in emulation: with Infinite lives the same eight deaths leave the counter at 8 and no game over; with No clock the clock stays still for 18,000 frames while the plain copy runs out of time; with Immunity nothing takes a life over the whole game-over run; with Keep the key the key stays carried after each of four doors. In 1.1 each cheat writes only its own bytes in both looks.",
+      "tested": "NexClash differential verification on two recordings, in both looks: stormlord.rzx (61,902 frames, all four levels) and a machine-played recording from the tape's start to GAME OVER (9,660 frames), every object plot against the original, 159,473 plots; with Enhanced colours 24,727,617 sprite pixels match the painting; negative controls caught, 9 of 9 and 11 of 11. Flicker check in JNext on levels 1 and 4: no frame out of step in either look. Pace against the original in JNext, levels 1 to 4, two seeds, both looks: -0.84% to +1.20%. Run from its menu in OverSpec: the loading picture while patching, the title, play on all four levels with Enhanced colours. Played by the owner in OverSpec, 2026-12-01, both looks: good. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: 1.1 good.",
+      "nexclash": "bleughb/nexclash branch stormlord-1.1 9a32d6e9 (record stormlord)",
+      "enhanced_1": "Every figure from the owner's approved painting: Stormlord, each level's creatures, the fairies, the fire balls, bees, drops and hearts, the things carried and the shots. No figure carries a black box."
+    },
+    "patch_proof": {
+      "replay": "stormlord.rzx (61,906 frames, all four levels) and stormlord_gameover.rzx (9,660 frames, tape start to GAME OVER), both looks: every object plot checked",
+      "pace": "JNext, the meter in lockstep, levels 1-4, two seeds, 600 updates, both looks: -0.84% to +1.20%",
+      "coverage": "all four levels, the fairies, every level's creatures, fire, bees, drops, the springboard, the doors and keys, eight deaths and GAME OVER, the return to the title; the options at the title by hand; both looks",
+      "emulator": "OverSpec, from the patch menu: the loading picture while the Next patches, the title, play on all four levels in both looks; JNext for the pace and the flicker check",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, 1.1 good",
+      "hardware_when": "2026-12-01",
+      "replay_when": "2026-12-01"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "stormlord",
+        "output": "sprites",
+        "engine": "stormlord",
+        "nex_sha256": "a7ef7b790dcb069c2de230abd26a0f86f2256a61989de35270047d9540751a1e"
+      },
+      "set-0": {
+        "record": "stormlord",
+        "output": "enhanced",
+        "engine": "stormlord",
+        "nex_sha256": "27b23c9b252952402596bcd512d07a0649026d61693b166ae8dd235c8bf53abb"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "stormlord",
+          "evidence": [
+            "matched-output"
+          ],
+          "inputs": [
+            {
+              "name": "Stormlord_PAINTING_SPRITES_layout.json",
+              "sha256": "5c7a7334238a6096ef1215edc09a38af3a165fe787c7ca8dfe771aa726d124c4"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

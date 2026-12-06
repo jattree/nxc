@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.uridium-1985-hewson-consultants",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "uridium",
     "title": "Uridium"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.uridium",
+        "name": "uridium",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,11 +58,40 @@
       "banks_sha256": "168f60aa036cd8bc6c97fe22fa31c9e1ac09ef385c902a768d30e5956f137509",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "3d2fda5078aa72f959d38407210f16e2b656b1b1e99650ee690a50c838a455ea"
+        },
+        "offset": 117
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {},
   "credits": [
     {
@@ -105,6 +141,39 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "2c2d0195e0bb4f61696680f6084b88c3ba8c9b3b099d6e4943009f6ff0dd187c"
+    "patch_proof_sha256": "2c2d0195e0bb4f61696680f6084b88c3ba8c9b3b099d6e4943009f6ff0dd187c",
+    "patch_info": {
+      "publisher": "Hewson Consultants, 1985",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "117",
+      "build": "uridium_sprites",
+      "nex_md5": "30d1a0428a5b5a60cbe6f19054ce95e7",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "1.0: NexClash differential verification on the archive recording (70,511 frames: all fifteen dreadnoughts landed on and destroyed) and a machine-played one (3,332 frames: six lives lost, GAME OVER twice): every figure, shot and sprite switch checked against the original. Played by the owner, 2026-12-01: good.",
+      "nexclash": "bleughb/nexclash branch add-uridium 9b09d723 (record uridium)",
+      "changes": "1.0: every moving figure is a Next hardware sprite in its own colour: the Manta in all its roll and flip frames, every wave of fighters, the X fighters, the small objects, the explosions and the Manta's shots. The sprites change in the same picture as the scrolling dreadnought, so no figure runs ahead of or behind it. Four cheats, off by default.",
+      "cheats_source": "Infinite lives, Immunity and Immune to ships and walls come from the archive's POKEs (Number of lives, No enemies and a stray store into ROM were left out: they do nothing). Start with 9 lives is new, found in the game's code. Each was tried from the menu.",
+      "trainers_played": "Each of the four cheats tried from the menu in OverSpec: the lives stay at 3 with Infinite lives or Immunity, fall more slowly with Immune to ships and walls (the mines still kill), and run 9, 8, 7 with Start with 9 lives.",
+      "notes": "Colours: the Manta white, the wave fighters magenta, the X fighters red, the small objects orange, the explosions yellow, the shots cyan. The dreadnought, the stars, the flashing ports and the Manta's shadow stay as the Spectrum draws them. The Prepare screen, the destruct sequence and the scores have no figures and are unchanged; the sprites are off there. With Colour clash fix off the patch builds the original game, with any cheats."
+    },
+    "patch_proof": {
+      "replay": "uridium.rzx (70,511 frames, fifteen dreadnoughts destroyed) and uridium_gameover.rzx (3,332 frames, six lives lost, GAME OVER twice): every figure, shot and commit checked",
+      "pace": "ORIGINAL",
+      "replay_when": "2026-12-01",
+      "pace_measured": "title, the slower of two starts: +0.04%; play, the slowest of five busy scenes: +0.00%",
+      "pace_where": "JNext headless, the patched build against the original in lockstep with the same keys, from the title (two starts, 600 updates each) and at five busy scenes (300 updates each); the worst stretch of 20 updates lost one frame",
+      "pace_when": "2026-12-01",
+      "coverage": "the archive recording lands on and destroys all fifteen dreadnoughts; the machine-played one loses six lives and reaches GAME OVER twice; five busy scenes for speed; the four cheats from the menu",
+      "emulator": "OverSpec, from the patch menu: the menu, the picture while the Next patches, the title, play, the Prepare screen and each cheat; JNext for the pace"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "uridium",
+        "output": "sprites",
+        "engine": "uridium",
+        "nex_sha256": "6d753aaee665191cb691516b1eb5953e6b7dce0244fb3eee30c0282c6f77115d"
+      }
+    }
   }
 }

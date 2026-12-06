@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hard-drivin-1989-domark-128k",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "hard-drivin",
     "title": "Hard Drivin'"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.hard-drivin",
+        "name": "hard_drivin",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -65,7 +72,8 @@
       "banks_sha256": "5ce3a03743f7c19d2dd0f89fac24d92c2dcde1920508ff19b6c79bcccb82791c",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -109,7 +117,35 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa",
+          "target-1": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "No heading smoothing",
@@ -122,7 +158,7 @@
         "set-0"
       ],
       "effect": "other",
-      "description": "Select No heading smoothing in the NXC menu.",
+      "description": "Original time steps: the original update once a step, the 3D view drawn at 28 MHz with up to 50 in-between views a second (display only); 3,112 checks of the real update and 3,281 views on the whole recording, 0 fail",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-1": {
@@ -135,8 +171,8 @@
       "views": [
         "set-1"
       ],
-      "effect": "other",
-      "description": "Select Original time steps in the NXC menu.",
+      "effect": "timing",
+      "description": "Original time steps: the original update once a step, the 3D view drawn at 28 MHz with up to 50 in-between views a second (display only); 3,112 checks of the real update and 3,281 views on the whole recording, 0 fail",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -205,6 +241,44 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "ec9fbfa753008db85601960f739accae877262b57fe31d0c9926f20ca52d32eb"
+    "patch_proof_sha256": "ec9fbfa753008db85601960f739accae877262b57fe31d0c9926f20ca52d32eb",
+    "patch_info": {
+      "publisher": "Domark, 1989",
+      "patch_by": "Jon Attree",
+      "fix_label": "Finer time steps",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "hard_drivin steps route phase 1 + loading screen (nexclash hd-phase1), heading smoothing on",
+      "nex_md5": "9d1a130d7e723c9395cca8266181da4b",
+      "game_language": "en",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Phase 1 .nex builds (the steps build with and without the loading screen, and without heading smoothing) played by the owner on a Spectrum Next, core 3.03, 2026-11-24: \"work great\". Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "notes": "Keys as the original. Finer time steps: each game update is split into 2 to 4 sub-steps run at 28 MHz and paced to real time (one race-clock second a second), so the car reads the controls and the 3D view is drawn 2 to 4 times as often; a held gear key shifts once an update, as the original. Heading smoothing (default): during a turn the 3D view's objects and road move in smaller steps between the game's heading steps (display only; the mountain backdrop still steps). The picture stays the original's: no sprites, the same colours. The loading screen (the tape has none; supplied by the owner) shows from ENTER while the patch builds and the game loads. Toggles: No heading smoothing draws the view at the game's own heading, as the original; Original time steps plays the original's own update steps at its own pace, with in-between views of the 3D scene drawn at 28 MHz for a smoother picture (it has no heading smoothing, so the two are never on together).",
+      "changes": "1.1: faster (hardware multiply, DMA view copy), manual-gear fix, heading smoothing (menu toggle), core 3.03 | 1.0: first NXC patch, for the tape, from nexclash hard_drivin (steps route + loading screen; toggle: the smooth route)",
+      "trainers_played": "Each POKE's original bytes checked in the snapshot; the engine's verifiers with all five on, the whole recording (1.0 build): 6,220 steps cases and 3,112 smooth checks, 0 fail; each alone, 6,000 frames, 0 fail. 1.1: each on, both builds boot; no trainer byte on a hook site, step gate or the heading smoothing. Infinite time (the clock holds), Hard pilot and Infinite off-road reached in recorded play; 9 replays and No crashes from synthetic states only. Left out: easy steering (another version of the game: it would write the ROM)",
+      "cheats_source": "Cheats are the archive's POKEs (The Tipshop: Gerard Sweeney, Hippy Smith), checked against this release. Each was read in the game's code and run in the NexClash simulator; easy steering left out."
+    },
+    "patch_proof": {
+      "replay": "1.1 (2026-11-24, nexclash hard_drivin route 2a phase 1, branch hd-phase1; auto PASSED, stamped selftest --verify PASSED): the owner's recording, 22,116 frames, 1,555 updates. Steps build: each update run by the build's model (sub-steps at 28 MHz, the Next's paging, Z80N MUL, zxnDMA) and by an independent spec of the sub-step rules from the same state, adaptive N and fixed N = 1 / 2 / 4: 6,220 cases, 0 mismatches (N = 1 also equals the recording); the multiplies tested exhaustively, the DMA view copy and the gear gate by unit tests; 27 of 27 negative controls caught; model pace per update 10.00 / 10.02 / 10.70 frames (median / p95 / max; 10 = real time). No heading smoothing (display only): game logic IDENTICAL with it on: the spec with and without the smoothing from the same recorded states, 90 runs of 20 updates at N = 1 / 2 / 4, all 128K outside the render's own view bytes and every register but those the view copy loads from them equal, 3,676 smoothed views, 0 fail; on all 1,552 updates every byte it changes is one the render writes and the logic never reads. Its layer: the build equals the spec byte for byte with the view (smoothing on), and with bl_on 0 equals the spec without it; looked at in JNext on a slow turn. Original time steps: 3,112 checks of the real update and 3,281 in-between views, 0 fail. ROM paths: every byte the game runs is as recorded.",
+      "replay_when": "2026-11-24",
+      "emulator": "JNext: the phase 1 steps build, 9,000 frames with and without heading smoothing: update 10.00 frames median, 0 views early; screenshots of a slow turn compared (objects and road edges a pixel or two apart, the backdrop unchanged). 1.0: 120 race-clock seconds in 120.12 s. This patch's build not run in JNext.",
+      "emulator_when": "2026-11-24",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: Spectrum Next, core 3.03, played by the owner 2026-11-24: the phase 1 .nex builds (the steps build with and without the loading screen, and without heading smoothing) \"work great\"; 2026-11-23: the steps build \"plays much better\", the smooth build plays like the original.)",
+      "hardware_when": "2026-11-27",
+      "coverage": "The owner's recording of play from the title screen (22,116 frames). Not covered: stopwatch against the race clock on hardware for phase 1, race end and the replay menus, 9 replays and No crashes on recorded play (synthetic states only), the gear fix on recorded play (synthetic held keys), joystick.",
+      "coverage_when": "2026-11-24",
+      "pace": "SLOWDOWN REMOVED",
+      "toggle_1": "Original time steps: the original update once a step, the 3D view drawn at 28 MHz with up to 50 in-between views a second (display only); 3,112 checks of the real update and 3,281 views on the whole recording, 0 fail",
+      "display_model": "None needed: the play area has no colour clash (the 3D view is one ink on one paper, the dashboard in fixed colours); the default keeps the original picture, no sprites",
+      "logic": "Game logic is changed: each update is split into 2 to 4 finer time steps, with manual gears gated to one shift an update as the original (the menu's Original time steps line gives the original back)."
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "hard_drivin",
+        "output": "loading",
+        "engine": "hard_drivin",
+        "nex_sha256": "4e6caf261ac909546a939e85fa53baf93f7de3d9fecc497082c8288ddd832d16"
+      }
+    }
   }
 }

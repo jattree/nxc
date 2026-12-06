@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.m-o-v-i-e-1986-imagine-a-a",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "movie",
     "title": "Movie"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.movie",
+        "name": "movie",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,7 +58,8 @@
       "banks_sha256": "4ef4b1dd558a6d4d88985d7c623b83d497eba120cb6dba502ebb9ed2ef1703f0",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -117,7 +125,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "7fffacad76b83ba6bb939ee850c0ede6688993e00cb084712f9b955359732acd"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -131,7 +166,7 @@
         "set-0-1"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "Painted 1930s noir colours: the hero, the other characters, furniture, walls and floors, and the icon panel with metal frames, ivory symbols and a wood-gripped pistol; the moving selector keeps its original yellow.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-1": {
@@ -217,6 +252,85 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "3f4b972cac1cd21284d8beaa6b31609bf43c33b5ea0c24c85c06bf6034360795"
+    "patch_proof_sha256": "3f4b972cac1cd21284d8beaa6b31609bf43c33b5ea0c24c85c06bf6034360795",
+    "patch_info": {
+      "publisher": "Imagine, 1986",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "fix_label": "Presentation",
+      "version": "1.1",
+      "build_screen": "nex",
+      "title": "Movie",
+      "build": "movie_v1.0",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
+      "nex_md5": "efb645298dd12a25a6ba6f320e7ff902",
+      "notes": "48K release with its beeper sound and the original loading screen. Default keeps the original monochrome look; no colour-clash-removal claim. Enhanced, off by default: painted 1930s noir colours for the figures, rooms and the icon panel; the moving selector keeps its original yellow. Disable DMA is a CPU-copy fallback. Fits a 1MB Next. Known issues: the female character's Enhanced sprite still needs work. In JNext, Enhanced is up to 1.75 percent slower than the original in sampled windows, within the 2 percent target. Missing: natural play to the end.",
+      "enhanced_1": "Painted 1930s noir colours: the hero, the other characters, furniture, walls and floors, and the icon panel with metal frames, ivory symbols and a wood-gripped pistol; the moving selector keeps its original yellow.",
+      "changes": "1.0: Optional Enhanced colours follow the original masked drawing on Layer 2: native clipping, shared edges and screen copies; the icon panel is painted once at start-up and only over the original set bits. Original game logic, delays and sound untouched. Full hidden 48K ROM; highest bank 47. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "tested": "Recorded-input checks of registers with R, game memory and pixels against an independent painted model, deliberate faults, interrupt and speed injection, and native pace trials. Real-loader runs on disposable NextZXOS 26.11 card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good (DMA left on).",
+      "cheats_source": "Archive Movie POK (MD5 7955ff07). Shooting and final-film entries translated to verified sites; the archive's broad return and film edits were unsafe. The film options are helpers, not instant completion.",
+      "trainers_played": "Five options, all off by default; each checked natively on and off and through the real loader."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (DMA left on)",
+      "replay": "movie_reference.rzx; movie_source_start.rzx; movie_end_reset.rzx: 61472 frames, 143626 complete native plots; registers including R, game RAM and pixels identical to an independent painted model; four deliberately broken builds caught per recording. Selftest verified and stamped with the noir-hud-v1 art.",
+      "replay_when": "2026-11-09",
+      "coverage": "Menus, play, speech, initialisation and reset; all eight drawing paths. Reference recording ends at 16%, not completion.",
+      "emulator": "JNext 1.1.104; NextZXOS v2.10 (26.11). Normal and NEXLOAD boot and full hidden ROM checked. Disposable-card real-loader evidence supplied separately.",
+      "emulator_when": "2026-11-09",
+      "pace": "ORIGINAL",
+      "pace_measured": "Four scenes, three 100-update windows of the player's own update each: -1.568 to +1.753 percent versus the original (positive is slower), within the 2 percent target. All 1,208 player x/y/R samples and 48 beeper values match.",
+      "pace_when": "2026-11-09",
+      "display_model": "The play area has no colour clash: the default keeps the original monochrome picture. Enhanced draws companion pixels on Layer 2 following the original masked drawing, native clipping, shared edges and screen copies; the icon panel is painted once over the original set bits only; no game code replaced.",
+      "hardware_when": "2026-11-27"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "movie",
+        "output": "loading",
+        "engine": "movie",
+        "nex_sha256": "84e0e8d5a858a1e0742ad811ba22066b700772dc57ffe323d9e4595d71364673"
+      },
+      "set-0": {
+        "record": "movie",
+        "output": "enhanced_loading",
+        "engine": "movie",
+        "nex_sha256": "a20459cc79962a9934c5af31dab4ac5ee28113fa69f777cf4cee86f0344b29bc"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "movie",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "colours.bin",
+              "sha256": "145a6aed4084a77a4a018c4d6f3a8ad25328987481eae5ac631597a083b0ba4a",
+              "role": "External painting input; not a recording."
+            },
+            {
+              "name": "palette.bin",
+              "sha256": "7b84958e512708591a1fcb9048658e55f1a4dd3530e500247b690bb0d5ca622c",
+              "role": "External painting input; not a recording."
+            },
+            {
+              "name": "painting.json",
+              "sha256": "52de9d9cb3fe5eec8c532bba4963c25787b0803b64a4c8550576d353987fd3cf",
+              "role": "External painting input; not a recording."
+            },
+            {
+              "name": "hud.bin",
+              "sha256": "c1202b6610e39f3ca9721bffaebcf73f0dfc67ad55d2e21f24e98c7db1d38729",
+              "role": "External optional HUD painting; not a recording."
+            }
+          ]
+        }
+      ]
+    }
   }
 }

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.knight-lore-1984-ultimate-play-the-game",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "knight-lore",
     "title": "Knight Lore"
@@ -51,7 +51,8 @@
       "banks_sha256": "dc42d73d99b9c3b9c5f9e5a9dd6ce425eb1dfb5f15de5c4ee31bca10c76d2fd9",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -74,7 +75,34 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "5c712a45d16ea47136d5aa2925e562db73f8f6b6f018eea8693be652e7ba2fa6"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Enhanced",
@@ -87,7 +115,7 @@
         "set-0"
       ],
       "effect": "display",
-      "description": "Select Enhanced in the NXC menu.",
+      "description": "The Spec256 conversion's colours on every figure: Sabreman in a white pith helmet with fair skin, a yellow shirt and blue shorts; the werewolf, guards, spiked balls in grey and lilac, stone blocks, items and the sun and moon in their own colours. Each room gets a floor chosen from the room: square flagstones, narrow stone in either direction, or grass with fences. Walls, arches and the panel keep the original's one colour per room. No white outlines or edges.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -157,6 +185,41 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "8758a0cbb67dca03294fd80722139b34bb39a721e52956de5b1bcf48a5ec419f"
+    "patch_proof_sha256": "8758a0cbb67dca03294fd80722139b34bb39a721e52956de5b1bcf48a5ec419f",
+    "patch_info": {
+      "publisher": "Ultimate, 1984",
+      "patch_by": "Jon Attree",
+      "colours_by": "Spec256 team",
+      "fix_label": "Original colours",
+      "version": "1.2",
+      "build_screen": "nex",
+      "title": "Knight Lore",
+      "build": "knight_lore (NexClash knight-lore-clip 84039830, profile 35a6f591)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours and floors: the Spec256 team, from their Spec256 conversion of the game",
+      "nex_md5": "77332fd8b21c88e9a808057cbaf704bc",
+      "notes": "Keys: on the game's menu 1 keyboard, 2 Kempston, 3 cursor or 4 Interface II joystick, 5 directional control, then 0 to start. The default is the original game, picture and all: its rooms are drawn in one colour each, so it never had colour clash; the patch gives it Sinclair's whole 48K ROM so it runs on NextZXOS 26.11. Enhanced paints the figures as Next sprites and lays a floor in each room. The original 48K game with its beeper sound. Known issues: with Enhanced on, entering a room takes about 0.2 seconds longer than the original's own room-drawing pause (0.4 to 0.6 seconds); the game makes most of it up over the next second or two. Infinite days and Stop sundial also stop the day count and the sun and moon window being drawn, as the archive's POKEs do in the original. Missing: not reached in testing: natural play to the end (recordings and soaks cover menus, rooms, the werewolf change, deaths, game over and restart), joysticks.",
+      "changes": "1.0: Enhanced figures as Next sprites with the original masks and drawing order, the Spec256 conversion's colours and four floors chosen per room; Sinclair's 48K ROM as the whole alt ROM in both sets; the game's speed restored after every hook; R kept as the original's; original pace; the tape's loading screen; six checked trainers | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced: figures are no longer cut by scenery behind them (the chest by the steps), and the moon no longer shows past its window's frame. The game draws whole objects off screen and copies only the parts it redrew; Enhanced now shows only those parts too, as the original does",
+      "tested": "Played by the owner in JNext 1.1.104, 2026-11-07: approved. Run by script through the real loader on NextZXOS v2.09 and 26.11 card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "cheats_source": "The archive's POKEs for this release, each checked on the game's own code. Werewolf safe at cauldron corrected: the archive's value jumps into the middle of an instruction; the corrected one skips the change cleanly.",
+      "trainers_played": "Each checked on the original game code in the simulator (lives, days, the sundial, start lives, all 112 cauldron cases, all 16 werewolf forms); all six together through the real loader, the bytes checked in memory at the first play update; not played by a person.",
+      "enhanced_1": "The Spec256 conversion's colours on every figure: Sabreman in a white pith helmet with fair skin, a yellow shirt and blue shorts; the werewolf, guards, spiked balls in grey and lilac, stone blocks, items and the sun and moon in their own colours. Each room gets a floor chosen from the room: square flagstones, narrow stone in either direction, or grass with fences. Walls, arches and the panel keep the original's one colour per room. No white outlines or edges."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "pace": "ORIGINAL",
+      "pace_measured": "quiet room 44: +1.77%; busy room 12: +0.23%; beeper room E3: -0.38%",
+      "replay": "1.2: IDENTICAL on 2 recordings, 48,000 frames, Enhanced: after each of 16,212 drawing passes the colours, the sprites and Layer 2 equal a model of the screen built from the original's own copies to it; 1.1's hooks and the clip turned off both caught. 1.1: every register with R, all 48K RAM but the patch bytes and the dead stack, objects, the monochrome bitmap at every hook; menus, transformations, deaths, game over and restart; 9 of 9 negatives; 248 hook cases at 3.5, 7, 14 and 28 MHz",
+      "emulator": "JNext 1.1.104 headless: six 12,000-frame soaks, 20,385 player updates, deaths and game overs, no errors, no sprite overflow, every beeper write at 3.5 MHz; 1,980 publications outside the drawn rows; the real loader (.NEXCLASH) on private card copies, NextZXOS v2.09 and 26.11: default, Enhanced and Enhanced with all six trainers wrote the exact .nex and reached play",
+      "display_model": "Enhanced: the approved figure colours and the four floors, chosen per room from the room data",
+      "replay_when": "2026-11-26",
+      "pace_when": "2026-11-07",
+      "emulator_when": "2026-11-07",
+      "coverage": "Recordings and soaks by script, no human play: menus, 8 rooms in the recordings, transformations, deaths, game over, restart; not reached: natural completion, the cauldron filled by play, joysticks",
+      "coverage_when": "2026-11-07",
+      "timing": "Every hook entered at 3.5, 7, 14 and 28 MHz exits at that speed; whole sound effects at the incoming clock, their beeper edge intervals equal; one publication per update within a 14-line reservation (longest 9.7 lines)",
+      "timing_when": "2026-11-07",
+      "pace_where": "JNext 1.1.104 headless; probe AFC7 with IX 23560 (the player's own update); Enhanced against the unchanged game, 3 R seeds a scene, updates 1-221 averaged; single trials -0.92 to +1.82%; player state equal at all 1,989 updates; a room entry about 0.2 s longer, then repaid; default is the original game",
+      "hardware_when": "2026-11-27"
+    }
   }
 }

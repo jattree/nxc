@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.moley-christmas-1987-gremlin-graphics-software-your-sinclair",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "moley-christmas",
     "title": "Moley Christmas"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.moley-christmas",
+        "name": "moley_christmas",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,11 +58,39 @@
       "banks_sha256": "d85c713d378afe4c04bba4d4b10b5b95c7979d072a8592cdab61ac39fe712e4e",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "fc00dd5f38c8fca6941648b7486342ad6cad2001596730600c8b1b6ff36a3a16"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {},
   "credits": [
     {
@@ -93,6 +128,32 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "472c0025b13f71f23f268dc65b0da2df9d2ef164fd6d3b637867ece3a4acbbc9"
+    "patch_proof_sha256": "472c0025b13f71f23f268dc65b0da2df9d2ef164fd6d3b637867ece3a4acbbc9",
+    "patch_info": {
+      "publisher": "Gremlin / Your Sinclair, 1987",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "Moley Christmas (1987)(Gremlin Graphics Software - Your Sinclair)_sprites_loading",
+      "nex_md5": "b58e8005fbfd2ea5ce4af169cf90e32e",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: Z left, X right, O up, K down, Space jump; Sinclair and Kempston joysticks work without choosing them. Monty, the enemies and the pickups are Next sprites in their own colours, so they no longer take on the scenery's colours; the screen underneath stays exactly as the game draws it, because the game checks it for collisions. Known issues: the picture changes more often per game update than the original's (2.24 against 1.04), so overlapping figures may flicker. Missing: a real Next run.",
+      "changes": "1.0: Monty, the enemies and the pickups as Next sprites; Infinite lives covers both ways of losing a life",
+      "tested": "NexClash differential verification against five recordings (the archive playthrough, and the ordinary and trap deaths with the cheat off and on); simulated boot of every build; run from its menu in OverSpec. Played by the owner in OverSpec, 2026-11-28: good. Not on real hardware.",
+      "cheats_source": "Cheats are the archive's POKEs for this release, both writes, checked on the ordinary and the trap death. A widely shared tape copy already has one of them applied; this patch needs the clean TOSEC file."
+    },
+    "patch_proof": {
+      "replay": "5 recordings, 9,419 frames. 1,564 units and 10 negatives passed. All 4 menu builds matched. (NexClash record moley_christmas, verified 2026-11-28; this build is byte-identical to it)",
+      "replay_when": "2026-11-28",
+      "hardware": "Not tested"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "moley_christmas",
+        "output": "loading",
+        "engine": "moley_christmas",
+        "nex_sha256": "904abd2f7d835623b14c6c633e3b439d3a80ea0cdf7bef2e6d95264e0c2ea70d"
+      }
+    }
   }
 }

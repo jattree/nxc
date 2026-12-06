@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.elite-1985-firebird-elitejcv",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "elite",
     "title": "Elite"
@@ -51,7 +51,8 @@
       "banks_sha256": "0d93dcd7cebedf4bf214378d4a551df91956ddf5d1189b098e5e8ce0d7b8a585",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "loading-screens": "partial"
       }
     },
     "set-0": {
@@ -93,7 +94,23 @@
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "b53daf8c8ba0a49c508d106e542e30000f9afce4cdc3aa36e45f3dcd964753b7"
+        }
+      },
+      "spans": []
+    }
+  },
   "features": {
     "stream-0": {
       "label": "Bigger pirate packs",
@@ -106,7 +123,7 @@
         "set-0"
       ],
       "effect": "other",
-      "description": "Select Bigger pirate packs in the NXC menu.",
+      "description": "Bigger pirate packs, changes the game logic: 3-6 pirates per pack (hack B96F AND 3), std 3-4. Engine build of the toggled start = this variant byte for byte; lockstep verify vs the toggled original 16 cases PASSED; CSpect pack of 5 seen",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     },
     "stream-1": {
@@ -120,7 +137,7 @@
         "set-1"
       ],
       "effect": "other",
-      "description": "Select Russian hack gameplay in the NXC menu.",
+      "description": "Russian hack gameplay, changes the game logic: the hack's code+data swapped in (mkhack.py; its fonts, stars, fills, clipper, stack in screen come along; disk save/load off). Lockstep: build vs the unhooked swapped game, 16 cases PASSED; CSpect boot/status/launch/flight/encounters. Hack logic itself not verified (its own code)",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
     }
   },
@@ -168,6 +185,29 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "b88799aee331642288283d3c85cd429e2cff24cd66c122c6962ecdd2ec483cd7"
+    "patch_proof_sha256": "b88799aee331642288283d3c85cd429e2cff24cd66c122c6962ecdd2ec483cd7",
+    "patch_info": {
+      "publisher": "Firebird, 1985",
+      "patch_by": "Dean Woodyatt",
+      "fix_label": "Next build",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "Elite_t8_loading",
+      "nex_md5": "991a8347c8184a9cd0f89670f0f5e715",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "changes": "1.0: the standard release from its tape, original look and pace; IM 2 fix; 50 fps title ship; Elite.scr loading screen from ENTER; two gameplay toggles",
+      "notes": "The ELITEJCV (Joystick Club) tape: a frozen game with commander MILICEVIC; it starts at \"Press Space, Commander\". Original look and 3.5 MHz. Changes: the IM 2 interrupt works whatever the Next puts on the bus, and the title screens' rotating ship is redrawn every frame (50 fps) at the original turning speed by the game's own draw. Toggles, off by default, one at a time: \"Bigger pirate packs\" (3-6 a pack, not 3-4) and \"Russian hack gameplay\" (the Russian 128K hack's code and data: its ships, fonts, stars, fills; disk save / load off). Keys: M / N roll, S / X pitch, SPACE / SYMBOL SHIFT faster / slower, A laser, T / F target / fire missile, 1-4 views (1 launches), H hyperspace, I / O charts, K market, L status, P data, ENTER inventory. Known issues: hardware untested; the hack toggle's own logic is not verified.",
+      "tested": "Lockstep verify against the original and the CSpect emulator; not yet played on a Next"
+    },
+    "patch_proof": {
+      "toggle_1": "Bigger pirate packs, changes the game logic: 3-6 pirates per pack (hack B96F AND 3), std 3-4. Engine build of the toggled start = this variant byte for byte; lockstep verify vs the toggled original 16 cases PASSED; CSpect pack of 5 seen",
+      "toggle_2": "Russian hack gameplay, changes the game logic: the hack's code+data swapped in (mkhack.py; its fonts, stars, fills, clipper, stack in screen come along; disk save/load off). Lockstep: build vs the unhooked swapped game, 16 cases PASSED; CSpect boot/status/launch/flight/encounters. Hack logic itself not verified (its own code)",
+      "display_model": "Original mono viewport: the game's play area has no colour clash, so none is removed",
+      "logic": "Game logic is unchanged (the two toggles change it, off by default).",
+      "replay": "No recordings of the standard game exist: lockstep of build and original per instruction (PC, registers, all RAM, port writes, many bus bytes at the interrupt) from 24-25 scripted states per version (title, docked pages, launch, flight, charts, hyperspace, the sun, seven kinds of encounter, a missile, a long fight, eight equipment and end-of-game cases); every title render put back exactly; negative builds caught.",
+      "emulator": "CSpect: title frames (every frame differs from the one before), Y / N, status page, launch and flight; both toggles boot and fly.",
+      "coverage": "Scripted input, no human play: title, docked pages, launch, flight, charts, hyperspace, the sun, encounters, and with equipment set by poke the docking computer, escape pod, energy bomb, galactic hyperdrive, in-system jump, game over, an explosion and a missile hit; not reached: docking by hand, a full trading career.",
+      "hardware": "none"
+    }
   }
 }

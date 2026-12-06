@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.nemesis-the-warlock-1987-erbe-software-re-release",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "nemesis-the-warlock",
     "title": "Nemesis the Warlock"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.nemesis",
+        "name": "nemesis",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -65,11 +72,41 @@
       "banks_sha256": "b52fac01469e9da455b736823461053737868ec4fbc35f9831a9a4ea9dfd656c",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "f40cfe9aba82a25bddf000cc7e6d742aeb1efc671815647fdf85d0cb71744d46",
+          "target-1": "7756d6e33f7ca119ee86ff0674a82f6ff4b8241085af2656006824fad91e37a5"
+        },
+        "offset": 1348
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {},
   "credits": [
     {
@@ -119,6 +156,32 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "9f05ebe513a011665d6a2e7c4e5fe0ad62fa04a5bfbc553b27e61939644e4480"
+    "patch_proof_sha256": "9f05ebe513a011665d6a2e7c4e5fe0ad62fa04a5bfbc553b27e61939644e4480",
+    "patch_info": {
+      "publisher": "Martech, 1987",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "1348",
+      "build": "nemesis_the_warlock_sprites",
+      "nex_md5": "9e20d8e7cf40ae4d654bdc59ba7111dd",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: on the menu 1, 2 or 3 picks a control set, 4 defines keys, 5 starts. Nemesis, the creatures and the shots are hardware sprites, so they no longer take the colours of the scenery they cross; the scenery and the panel stay as the game draws them. The Erbe re-release, from its tape. Proven on a long recorded game; later levels and the define-keys screen are not in it.",
+      "tested": "NexClash differential verification against a 134,980-frame recording; simulated boot; run from its menu in OverSpec; played on a Next in a first round (2026-11-03); Tang FPGA board: loads and plays.",
+      "cheats_source": "From an archive .pok for this re-release, each checked against its code: the energy subtraction, the bullet count's decrement, the acid flag and Torquemada's two counters. Not played."
+    },
+    "patch_proof": {
+      "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",
+      "replay": "IDENTICAL on a 134,980-frame recording of play: every plot and restore against the original's; unit cases with a negative control",
+      "replay_when": "2026-11-03",
+      "hardware": "A Next, first round (basic play, 2026-11-03); Tang Nano 20K FPGA build: loads with DivMMC automap on and plays"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "nemesis_the_warlock",
+        "output": "sprites",
+        "engine": "nemesis",
+        "nex_sha256": "3562e7928b9c411dcc8a44f4f90b23c9bc0a69cf6162f1ea0b664488f851bc1d"
+      }
+    }
   }
 }

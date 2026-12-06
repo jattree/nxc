@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.alien-highway-1986-vortex-aka-encounter-2",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "alien-highway",
     "title": "Alien Highway"
@@ -11,7 +11,14 @@
     "family": {
       "status": "unknown"
     },
-    "components": {}
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.alien-highway",
+        "name": "alien_highway",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
   },
   "targets": {
     "target-0": {
@@ -51,11 +58,40 @@
       "banks_sha256": "f09bf5c0fdea094c3d09f960ae4516ec2dfce118faddd80809960476be89aa40",
       "coverage": {
         "options": "unmapped",
-        "trainers": "unmapped"
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
-  "assets": {},
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "d8f918f81d753b60927af0b057abdfb051d671499aa8df6c2e58e5c62b22b753"
+        },
+        "offset": 1989
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
   "features": {},
   "credits": [],
   "checks": [],
@@ -92,6 +128,31 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "df0666e842f5a515249a6dff6b114d68edc2238d65460a30b90697794656fabb"
+    "patch_proof_sha256": "df0666e842f5a515249a6dff6b114d68edc2238d65460a30b90697794656fabb",
+    "patch_info": {
+      "publisher": "Vortex, 1986",
+      "fix_label": "Hardware sprites",
+      "version": "1.0",
+      "build_screen": "1989",
+      "build": "Alien Highway 1.0",
+      "trainers_played": "Timer and damage checked in play. Both trainers start off.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "nex_md5": "4169efbd290b4c136b4023d46ffb68b4"
+    },
+    "patch_proof": {
+      "replay": "53,962 frames, 20,092 road copies. Zero wrong pixels in 63,495,697 recorded-boundary and 58,395,736 scanout samples. Elapsed time +0.155%. (NexClash record alien_highway, verified 2026-11-28; this build is byte-identical to it)",
+      "replay_when": "2026-11-28",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-29"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "alien_highway",
+        "output": "sprites",
+        "engine": "alien_highway",
+        "nex_sha256": "e22848c199a66a993a0756ee4a46d69c666d6e9f1914cb33ef15292671b0dfce"
+      }
+    }
   }
 }
