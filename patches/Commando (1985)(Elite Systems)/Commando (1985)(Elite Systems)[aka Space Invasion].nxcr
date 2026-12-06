@@ -1,0 +1,822 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.commando-1985-elite-systems-aka-space-invasion",
+  "revision": 2,
+  "game": {
+    "id": "commando",
+    "title": "Commando"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Elite Systems",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Elite Systems)[aka Space Invasion].z80",
+          "kind": "z80",
+          "size": 41185,
+          "sha256": "f8b7741653f2ef74a3d42d6993b719594271f7828dbb885944337c2b966446d3"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bde475013b03047139c43df429ce48d905d7a0f5a0812d56ca89b6ed326017e0",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "73b28220f4d856e384e313ba1489f4ead5e03e9960f704383607ade13fe8a8f5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST audio"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "dae582096d5e9e7c728f1cd3b331a0260de54b281ca4180125adeb22e721c279",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "music": "partial",
+        "sfx": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ae5c455e121263749fd1fcf17d7e097fc007f56fe232aefd2f40b0ab5c807e8c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Atari ST audio"
+        },
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fe3e4b3dc0dcf324b4df01596e414335eb04c1d22830d80b61e8273f73756167",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "music": "partial",
+        "sfx": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "st-song-0": {
+      "label": "Atari ST song 0",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-song-0.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": 193
+      },
+      "spans": [
+        {
+          "bank": 8,
+          "offset": 0,
+          "length": 8180
+        },
+        {
+          "bank": 8,
+          "offset": 8192,
+          "length": 293
+        }
+      ]
+    },
+    "st-song-1": {
+      "label": "Atari ST song 1",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-song-1.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": 577
+      },
+      "spans": [
+        {
+          "bank": 8,
+          "offset": 8489,
+          "length": 7887
+        },
+        {
+          "bank": 9,
+          "offset": 0,
+          "length": 2440
+        }
+      ]
+    },
+    "st-song-2": {
+      "label": "Atari ST song 2",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-song-2.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": 1
+      },
+      "spans": [
+        {
+          "bank": 9,
+          "offset": 2444,
+          "length": 5740
+        },
+        {
+          "bank": 9,
+          "offset": 8192,
+          "length": 1597
+        }
+      ]
+    },
+    "st-song-3": {
+      "label": "Atari ST song 3",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-song-3.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": 1
+      },
+      "spans": [
+        {
+          "bank": 9,
+          "offset": 9793,
+          "length": 1887
+        }
+      ]
+    },
+    "st-song-4": {
+      "label": "Atari ST song 4",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-song-4.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": 60
+      },
+      "spans": [
+        {
+          "bank": 9,
+          "offset": 11684,
+          "length": 4684
+        },
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 2734
+        }
+      ]
+    },
+    "st-song-5": {
+      "label": "Atari ST song 5",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-song-5.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": 480
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 2738,
+          "length": 1729
+        }
+      ]
+    },
+    "st-song-6": {
+      "label": "Atari ST song 6",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-song-6.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": 888
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 4471,
+          "length": 2745
+        }
+      ]
+    },
+    "st-song-7": {
+      "label": "Atari ST song 7",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-song-7.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": 306
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 7220,
+          "length": 745
+        }
+      ]
+    },
+    "st-song-8": {
+      "label": "Atari ST song 8",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-song-8.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": 1
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 7969,
+          "length": 212
+        },
+        {
+          "bank": 11,
+          "offset": 8192,
+          "length": 8184
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 1431
+        }
+      ]
+    },
+    "st-song-9": {
+      "label": "Atari ST song 9",
+      "kind": "music",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-song-9.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": 78
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 9627,
+          "length": 323
+        }
+      ]
+    },
+    "st-effect-0": {
+      "label": "Atari ST effect 0",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-0.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 9954,
+          "length": 119
+        }
+      ]
+    },
+    "st-effect-1": {
+      "label": "Atari ST effect 1",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-1.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10074,
+          "length": 44
+        }
+      ]
+    },
+    "st-effect-2": {
+      "label": "Atari ST effect 2",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-2.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10119,
+          "length": 139
+        }
+      ]
+    },
+    "st-effect-3": {
+      "label": "Atari ST effect 3",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-3.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10259,
+          "length": 64
+        }
+      ]
+    },
+    "st-effect-4": {
+      "label": "Atari ST effect 4",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-4.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10324,
+          "length": 123
+        }
+      ]
+    },
+    "st-effect-5": {
+      "label": "Atari ST effect 5",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-5.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10448,
+          "length": 131
+        }
+      ]
+    },
+    "st-effect-6": {
+      "label": "Atari ST effect 6",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-6.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10580,
+          "length": 136
+        }
+      ]
+    },
+    "st-effect-7": {
+      "label": "Atari ST effect 7",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-7.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10717,
+          "length": 369
+        }
+      ]
+    },
+    "st-effect-8": {
+      "label": "Atari ST effect 8",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-8.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11087,
+          "length": 823
+        }
+      ]
+    },
+    "st-effect-9": {
+      "label": "Atari ST effect 9",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-9.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11911,
+          "length": 41
+        }
+      ]
+    },
+    "st-effect-10": {
+      "label": "Atari ST effect 10",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-10.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11953,
+          "length": 41
+        }
+      ]
+    },
+    "st-effect-11": {
+      "label": "Atari ST effect 11",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-11.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 11995,
+          "length": 107
+        }
+      ]
+    },
+    "st-effect-12": {
+      "label": "Atari ST effect 12",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-12.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 12103,
+          "length": 306
+        }
+      ]
+    },
+    "st-effect-13": {
+      "label": "Atari ST effect 13",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-13.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 12410,
+          "length": 79
+        }
+      ]
+    },
+    "st-effect-14": {
+      "label": "Atari ST effect 14",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-14.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 12490,
+          "length": 69
+        }
+      ]
+    },
+    "st-effect-15": {
+      "label": "Atari ST effect 15",
+      "kind": "sfx",
+      "view": "set-1",
+      "access": "preview",
+      "file": "st-effect-15.csv",
+      "codec": "nxc.commando.ay-packets@1",
+      "params": {
+        "rate_hz": 50,
+        "loop_frame": null
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 12560,
+          "length": 69
+        }
+      ]
+    }
+  },
+  "features": {
+    "stream-1": {
+      "label": "Atari ST audio",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Atari ST audio"
+      },
+      "views": [
+        "set-1",
+        "set-1-0"
+      ],
+      "effect": "audio",
+      "description": "Select Atari ST audio in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "music"
+      ],
+      "assets": [
+        "st-song-0",
+        "st-song-1",
+        "st-song-2",
+        "st-song-3",
+        "st-song-4",
+        "st-song-5",
+        "st-song-6",
+        "st-song-7",
+        "st-song-8",
+        "st-song-9",
+        "st-effect-0",
+        "st-effect-1",
+        "st-effect-2",
+        "st-effect-3",
+        "st-effect-4",
+        "st-effect-5",
+        "st-effect-6",
+        "st-effect-7",
+        "st-effect-8",
+        "st-effect-9",
+        "st-effect-10",
+        "st-effect-11",
+        "st-effect-12",
+        "st-effect-13",
+        "st-effect-14",
+        "st-effect-15"
+      ]
+    },
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-1-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "f9fcb79a8c657adc039712cfa128145d2eed0443adee71ae8faa0f806ce6fd6e",
+    "patch_version": "1.5",
+    "sets": [
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Atari ST audio"
+      },
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite grenades"
+      },
+      {
+        "number": 3,
+        "name": "Immunity"
+      },
+      {
+        "number": 4,
+        "name": "Immune to enemy touch"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations"
+    ],
+    "patch_proof_sha256": "1ff9e34db9c39283180266145d6b7f58820830f71ee10e5b447b4a8e35b53ff3",
+    "patch_info": {
+      "publisher": "Elite Systems",
+      "patch_by": "Dean Woodyatt",
+      "build_screen": "nex",
+      "version": "1.5",
+      "build": "commando_start128_sprites (NexClash branch nexttang/commando-pace, alt ROM rom3 fill with the v2.10 fix-ups; loading screen)",
+      "nex_md5": "442d4cb602374e0ee669a3623c8f5369",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (0-127) (asks the player for a value), Grenades (0-99) (asks the player for a value), Immune To Jeeps (not added: sets the same hit flag that Immunity ignores, so Immunity covers it), Immune To Motor Cycles (not added: same hit flag, covered by Immunity), No Ammo Shooting (not added: not a player cheat), No Grenades Shooting (not added: not a player cheat), Double Fire (not added: not proven, outside the published selection), Only One Enemy Moves (not added: not proven, outside the published selection), No Jeeps (not added: not proven, outside the published selection), No Motor Cycles (not added: not proven), No Trucks (not added: not proven), Lots of enemies (not added: makes the game harder)",
+      "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. | 1.5-rc1: Area 1 rifle and grenade tested in OverSpec in all four colour/audio combinations. Jon Attree tested this candidate on a physical ZX Spectrum Next on 2026-12-02.",
+      "notes": "Enhanced colours requires a 2 MB Next. For two-button play, use a Mega Drive compatible pad in Mega Drive mode. At the title press J, then 1 for Kempston, then S to start. B fires the rifle and C throws a grenade. Holding the main fire button can still throw a grenade.",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at | 1.2: the game holds the original's pace in busy scenes, where 1.1 lost whole frames: its logic now pays in advance for the sprite updates' time, down to the game's own frame sync. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: Retire stale soldier sprite slots at the end of each game update. Enhanced: eight painted playfields, live gates, clipped actors and vehicles. Optional Atari ST music and effects mixed on one YM, with a brighter rifle attack. | 1.5: Show player rifle rounds on Enhanced playfields. Kempston Fire 2 throws grenades.",
+      "title": "Commando"
+    },
+    "patch_proof": {
+      "replay": "1.2 (2026-11-08, NexClash branch nexttang/commando-pace, the logic at 28 MHz down to the frame sync, R kept at every hook): from this release's start state: 2 bot recordings IDENTICAL with R compared (24,002 frames, 22,176 plots), 32,256 position cases, negative control 14/14, speed controls 3/3; on Dean's snapshot: selftest --verify --stamp PASSED (3,279 frames, 4,332 plots). Older: 1.1 (NexClash main 102091f): selftest --game commando --verify on Dean's snapshot: 1 recording IDENTICAL (3,279 frames, 4,332 plots), 16,128 position cases, negative control 6/6; from this release's start state (a local verifier switch, output bytes unchanged): 2 bot recordings IDENTICAL (24,002 frames, 22,176 plots), 32,256 position cases, negative control 14/14; the v2.10 fix checked in NexClash's Next model: no fix-up site holds v2.10's bytes. 2 bot recordings from the start state, 24000 frames: IDENTICAL, 22176 plots, 3528833 sprite pixels. Dean's trained-dump recording from its own snapshot: IDENTICAL. All negative controls detected",
+      "replay_when": "2026-11-08",
+      "emulator_when": "2026-12-02",
+      "hardware": "Jon Attree tested 1.5-rc1 on a physical ZX Spectrum Next, 2026-12-02. The 1.5 release produces the same game binaries as that candidate. Earlier: 1.3 only: ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good.",
+      "coverage": "1.2 changes the hooks and adds code at 0x6100 in bank 5; pictures, game banks, loading screen and cheats as 1.1; pace measured in area 1 only, by random keys. Older: 1.1 changes the hooks (the two 28 MHz stretches give back the caller's speed) and the start-up stub (the v2.10 fix-ups); the game's banks, loading screen and cheats are as in 1.0. loading screen stub added in bank 13, 2026-11-03: the replay and hardware lines are of the build without it, whose game memory the stub restores at the original start; the stub is emulator-tested only; cheats proved in a simulator on the original game: Infinite lives: SkoolKit, original file, 2 random walks x 12000 frames: DEC (IY+102) became OR, ran 73 times, lives (64998) stayed 5 (original fell to 0); Infinite grenades: SkoolKit, original file, same walks: grenade store (0x6C7D) ran 10 times, grenades (64999) stayed 6 (original fell to 3 and 4); Immunity: SkoolKit, original file, same walks: the hit handler (0xDE97) never ran though touch set the hit flag 199 and 150 times; lives stayed 5 (original fell to 0); Immune to enemy touch: SkoolKit, original file, 2 random walks x 12000 frames with Immunity on in both (touch only comes once the player survives): enemy touch set the hit flag 199 and 150 times without it, never with it",
+      "coverage_when": "2026-11-08",
+      "hardware_when": "2026-12-02"
+    }
+  }
+}

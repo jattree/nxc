@@ -1,0 +1,199 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.rambo-first-blood-part-ii-1985-ocean",
+  "revision": 2,
+  "game": {
+    "id": "rambo-first-blood-ii",
+    "title": "Rambo: First Blood II"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo - First Blood Part II (1985)(Ocean).z80",
+          "kind": "z80",
+          "size": 39888,
+          "sha256": "ef1e25b5bc7be57988c7c8b7f609cfa08bdb55e334cb9a3abcdfe2f848d3977c"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6637207c720b056270e276cce4558c37db21713785c43e3c6e61cb66e410c1ce",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e39c2f4bb4027a2c701bd743ac74cce3f7c4060766512a6a8f687d5d929553c9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "21ca139f1ece2edf54ccd6990ee4a92f526ec6e8e0983f44fba64a8d5bad8c02",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Layered palm fronds, bark, scrub and shaded rocks on a quieter jungle floor. The right-hand HUD has a shaded red and gold logo, brass frame, painted life portraits and coloured equipment slots.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "4624724b3737bc27ae400fd581391fc4df4a54a3335c9fa5d8d3d17a80e96778",
+    "patch_version": "1.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "No enemy"
+      },
+      {
+        "number": 4,
+        "name": "All weapons"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "e47e29230c1f44f9e44c594eecf8bd555e866dfd92a505426960bebdbb81dccc",
+    "patch_info": {
+      "publisher": "Ocean, 1985",
+      "patch_by": "Jon Attree",
+      "build_screen": "nex",
+      "version": "1.3",
+      "build": "rambo_sprites (NexClash main 102091f; loading screen)",
+      "nex_md5": "b0ffa3ee325376d1b26b1b483be9364b",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "1.3, 2026-12-02: OverSpec opening gameplay and the live HUD checked on the 1.3 art candidate (rc3). Played by the owner on a ZX Spectrum Next (KS3), reported 2026-12-03: good. 1.2 played on the KS3, 2026-12-02.",
+      "enhanced_1": "Layered palm fronds, bark, scrub and shaded rocks on a quieter jungle floor. The right-hand HUD has a shaded red and gold logo, brass frame, painted life portraits and coloured equipment slots.",
+      "notes": "Known issues: when you board the helicopter, its rotor tips are drawn where they belong, where the original wraps them onto the next row (a small difference from the original). Missing: pace against the original not measured like for like: the game has no frame sync and keeps interrupts off, so a run parts from the original's within a few updates; such runs scattered from -4.7% to +2.2% (JNext, 2026-11-07), and against 1.0 this version measured +0.8%; the cheats are unplayed by a person; not reached in testing: the prison camp and several enemy types. Intermittent scenery flashing was reported during the art review. The update aligns newly entering scenery with ground scroll; a longer playtest is pending.",
+      "changes": "1.1: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: Layered palm fronds, bark, scrub and shaded rocks on a quieter jungle floor. The right-hand HUD has a shaded red and gold logo, brass frame, painted life portraits and coloured equipment slots. Scenery paint now follows the ground scroll as new objects enter."
+    },
+    "patch_proof": {
+      "replay": "1.1 (NexClash main 102091f, selftest --game rambo --verify): 3 recordings IDENTICAL for the default and the Enhanced build (55,281 frames each), unit 1,224 cases PASS, negatives 17/17. 3 script recordings, 55281 frames, IDENTICAL, default and Enhanced builds, plus long1 30059 frames IDENTICAL; dirt checked against the scenery at every blit, offset 0; 17/17 negatives detected; heli hand-made state: 2 blits differ, the original's rotor wrap; loading stub unchanged since its JNext check",
+      "coverage": "start of the game, score to about 3900, lives to 0; helicopter (types 4E, 4F, 52) only from a hand-made state, 2 blits differ there where the original wraps rotor bits; prison camp and types 47-4A, 4D, 50, 51, 53 not reached, frames checked on sheets only; cheats unplayed except as noted",
+      "hardware": "ZX Spectrum Next (Kickstarter 3): 1.3 played by the owner, good (reported 2026-12-03; no separate result for each colour setting). Earlier: 1.2 played OK, 2026-12-02.",
+      "replay_when": "2026-11-07",
+      "emulator_when": "2026-11-07",
+      "hardware_when": "2026-12-02"
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.yie-ar-kung-fu-1985-imagine-software-128k",
+  "revision": 2,
+  "game": {
+    "id": "yie-ar-kung-fu-128k",
+    "title": "Yie Ar Kung-Fu (128K)"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.yie-ar-kung-fu",
+        "name": "yie_ar_kung_fu",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Yie Ar Kung-Fu (1985)(Imagine Software)[128K].z80",
+          "kind": "z80",
+          "size": 88055,
+          "sha256": "828e11b68a82fedc5b48d1fe09e2872901d7eab19fa0854d9b2629413fd83770"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2e0bb96d3aa8746221ef3daee7dcbb6539a8d4b11cea47bb296243b715a2d403",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "dd30489f013876479b8bf8137d72ad4fb626dbf09951e21782beb40e3942f26a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7e05d436545d6df6a04c0d6fda164fc5e99210c170e48291ef18c26278b12a0d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "1c5deb0ade450e5447850587902357f777823121a3d0ef1cc577c7c23d2c49aa"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Oolong and all eleven opponents in full colour: clothes, skin, hair and weapons, in flat colours with the game's black lines kept and no white edge. Off by default.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "ef20a46b7a61f565118954c1a9f7802d9a43467ce4c5712ba5155e53598b20eb",
+    "patch_version": "1.0",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "eb2b7e6478eb3feec03df0ffa9dedd4892ceb1721326362ec917b271eab62063",
+    "patch_info": {
+      "publisher": "Imagine, 1985",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "Yie Ar Kung-Fu (1985)(Imagine Software)[128K]_sprites_loading",
+      "nex_md5": "eb58ab251db00cd1ea508b41dc08a2b2",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: Space at the title or the scores, then 1 for one player. In a fight A and D move, hold S with a direction to attack, and Space switches between punches and kicks. Oolong and his opponents, the thrown stars and the chain are Next sprites over the figures the game still draws: black lines, bodies in the ground's colour as in the original (cyan on the lawn, yellow in the courtyard), and the same look wherever they move instead of the colours of the cells they cross; the hit spark no longer colours its cell. At Feedle the waiting fighters stay hidden in the black caves. Known issues: the pace has not been compared with the original on a Next. Missing: a real Next run.",
+      "changes": "1.0: the fighters as Next sprites (the colour clash fix), Enhanced colours, two checked cheats and the loading screen while patching",
+      "tested": "NexClash differential verification against three machine-played recordings; simulated boot of every build; run from its menu in OverSpec with every colour and cheat combination. Played by the owner in OverSpec, 2026-11-28: good. Not on real hardware.",
+      "enhanced_1": "Oolong and all eleven opponents in full colour: clothes, skin, hair and weapons, in flat colours with the game's black lines kept and no white edge. Off by default.",
+      "cheats_source": "Cheats are the archive's POKEs for this release, each checked against the code; dropped: seven entries that hit reloadable opponent data, change a CALL or JP target, or remove a real extra-life award."
+    },
+    "patch_proof": {
+      "replay": "33,008 frames identical across t1, t2 and t3. All 12 hook sites reached. Four CPU speeds. 64 hide cases. Eight negative controls detected.",
+      "replay_when": "2026-11-28",
+      "emulator": "OverSpec desktop: all eight colour and cheat combinations reached the Buchu fight from the patch menu; the owner played it from the menu, 2026-11-28: good.",
+      "emulator_when": "2026-11-28",
+      "coverage": "Enhanced t3 checked 1,144,576 uploaded fighter bytes in 15,004 frames. All 105 sheet poses checked separately.",
+      "coverage_when": "2026-11-28",
+      "hardware": "Not tested"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "yie_ar_kung_fu",
+        "output": "loading",
+        "engine": "yie_ar_kung_fu",
+        "nex_sha256": "20d8a1d31b50d0a8d1f3dd750cb23c4b33d9e90182d4b0d22bf35b44fb2219a6"
+      },
+      "set-0": {
+        "record": "yie_ar_kung_fu",
+        "output": "enhanced_loading",
+        "engine": "yie_ar_kung_fu",
+        "nex_sha256": "dd70617e6e725583718f672c8a769985699efaee6858352ce6ce004a23060b59"
+      }
+    }
+  }
+}

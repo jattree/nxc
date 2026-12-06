@@ -1,0 +1,165 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.midnight-resistance-1990-ocean-128k",
+  "revision": 2,
+  "game": {
+    "id": "midnight-resistance",
+    "title": "Midnight Resistance"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Midnight Resistance (1990)(Ocean)(128K).z80",
+          "kind": "z80",
+          "size": 112193,
+          "sha256": "0c05fe4c3690c93946cc8017f7313d120abbed86017894e83a9301f19fbe3bd7"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "137eb72a909226a615cf652e24ab40bb86af8e6187031ef34975f0ea50078f1c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e2615e345b7ba4325c0f2a135b5c07bec9653c2bea513ad29aed272543cfaad9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "4e7c7471bf38a83489d43f0f6680a9ea2f2d4e0fcc3627b9599f5e4a101cee4f",
+    "patch_version": "1.3",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite weapons"
+      },
+      {
+        "number": 3,
+        "name": "Infinite backpacks"
+      },
+      {
+        "number": 4,
+        "name": "Infinite keys"
+      },
+      {
+        "number": 5,
+        "name": "Invincible after a death"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "11b9b3302b96d72ddb1353844cff612b50904902afe43d40883e0243e9757f3d",
+    "patch_info": {
+      "publisher": "Ocean, 1990",
+      "patch_by": "Dean Woodyatt",
+      "version": "1.3",
+      "build_screen": "nex",
+      "build": "midnight_resistance_sprites (NexClash main ce4b083)",
+      "nex_md5": "bf994ddd780bb2bebb2e756c3398a178",
+      "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
+      "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: [48K]Infinite Lives (entry for the 48K version), [48K]Lives (entry for the 48K version), [48K]Infinite Weapons (entry for the 48K version), [48K]Infinite Backpacks (entry for the 48K version), Resets bullets to maximum amount (POKE 40126,231 writes the value already there (low byte of LD HL,999): no effect)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext, 2026-11-08: approved; through the real loader in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "notes": "Known issues: pace against the original in JNext, 6 runs of 600 updates with the same input: overall -0.81 to +0.35%, quiet scenes -1.59 to +0.73%, busy scenes -0.70 to +0.95% (1.1: quiet -9.3 to +1.1%, busy -1.1 to +5.8%); the game waits for a whole TV frame each update, so where it is close to a frame boundary one update can take a frame more or less than the original, and a stretch of 20 game frames can read up to 7% slow or 5% fast. Missing: no Enhanced colour set; an earlier build ran on a real Next for Dean (2026-10-14), but this one, with the loading screen, has not.",
+      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). 1.2: the game now holds the original's pace: quiet scenes were faster than the original and some busy scenes slower. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "1.2 (2026-11-08, pace limiter): 2 RZX identical, unit, interrupt, level / shop exit, map and limiter checks pass; game state equal at every update against the plain build in JNext, 6 runs of 600 updates. R is not compared at each hook: the game reads it only for its random seed (interrupts off, no hook in between), its frame sync (sign only) and its sound, and no hook writes it.",
+      "replay_when": "2026-11-08",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: 670f9403 tests OK on a real Next (Dean, 2026-10-14))",
+      "hardware_when": "2026-11-27",
+      "emulator_when": "2026-11-07",
+      "coverage": "loading screen stub added in bank 19, 2026-11-03: the replay and hardware lines are of the build without it, whose game memory the stub restores at the original start; the stub is emulator-tested only; cheats proved in a simulator on the original game: Infinite lives: Dean's V2 RZX replayed with the POKE: lives (35398) held at 5 through the deaths at frames 1556 and 3584 (plain 5, 4, 3); DEC A at 8F19 ran; Infinite weapons: free run from RZX frame 3000, weapon 1 with 100 rounds given, SPACE+G 60 frames: ammo 100 held (plain 78); DEC HL at 9CC3 ran 22 times; Infinite backpacks: same state, backpack 1 with 3 given, SPACE+F: count 3 held (plain 1); DEC A at 9CD8 ran; Infinite keys: shop from RZX frame 9000, 6 keys given, Q buys a weapon: keys stay 6 and the weapon is bought (plain 4); Invincible after a death: free run from RZX frame 1540 walking right: plain loses lives at frames 12, 444, 753; with it only the first, and the after-death timer (40360) holds at 48",
+      "coverage_when": "2026-11-03"
+    }
+  }
+}

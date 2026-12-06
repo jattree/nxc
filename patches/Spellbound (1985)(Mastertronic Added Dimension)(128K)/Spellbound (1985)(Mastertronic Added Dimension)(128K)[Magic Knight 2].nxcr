@@ -1,0 +1,216 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.spellbound-1985-mastertronic-added-dimension-128k-magic-knight-2",
+  "revision": 2,
+  "game": {
+    "id": "spellbound",
+    "title": "Spellbound"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mastertronic Added Dimension, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Spellbound (1985)(Mastertronic Added Dimension)(128K)[Magic Knight 2].z80",
+          "kind": "z80",
+          "size": 85709,
+          "sha256": "390fa01c891de262fd90e67c5d59c604077bc6b51bf2e72027ca84b986871e87"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3fad985f097fbfc4007c28378c6fc5a971c680eb75aa1a7f18f878db882408f7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0fa3a421f9e21bbab353156af1ccb83e44d56f419ca649186a232ae54a8677e3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a3c76c4f7f92af8ebb44881c8ab17dd012244b4071686f1954949913f867281a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "e409b648c8746060dd9c8c82f11cbaadd68ceb95264b3b25b3d7b9e81e671008"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "The Magic Knight in silver-grey armour; every character painted by its parts: Florin the dwarf with a winged helmet, red tunic and brown beard, Thor with red hair and a blue tunic, and the rest.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "6187327ff7af41b0d475227bb61e4b29adb148bdfce3d8992e906bcc20c79cdf",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite strength"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "Infinite spell power"
+      },
+      {
+        "number": 4,
+        "name": "Their strength kept"
+      },
+      {
+        "number": 5,
+        "name": "Their spell power kept"
+      },
+      {
+        "number": 6,
+        "name": "Their happiness kept"
+      },
+      {
+        "number": 7,
+        "name": "Their stamina kept"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "c996330711c508a4f466fad7d73e636e1595273d6b36c9cf2895e6d23cd7c594",
+    "patch_info": {
+      "publisher": "Mastertronic Added Dimension, 1985",
+      "patch_by": "Jon Attree",
+      "version": "1.4",
+      "build_screen": "nex",
+      "build": "spellbound_sprites",
+      "nex_md5": "b13df4fe705f65dec61de08da06711e9",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "changes": "1.1: writes the whole alt ROM image (Sinclair's ROM plus the hooks), so the ROM's own interrupt code can never run the hooks. 1.2: the Magic Knight is drawn about three times faster and the game's interrupts stay on while sprites update, so it keeps closer to the original's pace (+1.4% in JNext); the game keeps its own CPU speed after each update; no change to what you see. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: no added white outline: the Knight and the figures keep their black areas in both colour sets, and the cyan bouncing balls lose the added ring too; the loading picture shows while the patch applies",
+      "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.2 approved by the owner in JNext, 2026-11-07. 1.4 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "enhanced_1": "The Magic Knight in silver-grey armour; every character painted by its parts: Florin the dwarf with a winged helmet, red tunic and brown beard, Thor with red hair and a blue tunic, and the rest.",
+      "notes": "Known issues: none found in testing; pace in JNext +1.3 to +1.5% against the original, default and Enhanced alike (+0.5 to +0.7% once walking; the first half-second of play up to +26% while the Knight's pictures are first made). Missing: the cheats are unplayed by a person (only strength and time checked in the simulator); not reached in testing: the puzzles, spells that succeed, orders to characters and the ending; hardware untested."
+    },
+    "patch_proof": {
+      "display_model": "Original game artwork without an added white outline.",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.4 played by the owner, good",
+      "pace": "ORIGINAL",
+      "replay": "1.4: the outline change checked in JNext pictures (137 added white edge pixels before, 0 after, in each colour set) and all 256 selections with the fix on and 128 with it off rebuild. 1.2 (2026-11-07, nexclash main 102091f: faster Knight conversion, interrupts on in the hooks, the caller's CPU speed given back): IDENTICAL on the same 9 recordings, 39222 frames, default and Enhanced, 32 of 32 negatives detected, unit tests pass, ROM path check pass. 1.1: IDENTICAL on 9 recordings, 39222 frames, default colours, and Enhanced IDENTICAL on the same 9, on the whole alt ROM build (2026-11-04: alt ROM image 1 is Sinclair's 48K ROM plus the hooks, 0x0000-0x3FFF all written by the build); the patched machine's ROM 1 modelled as the Next fills it, NextZXOS's ROM3 first then the build's writes, so the IM 1 interrupts at the start run that image; whole 128K compared each frame with screen and buffers built from it excepted, attributes only where the game's paint would differ, sprite layer against an independent model; every hook ran (Enhanced: commits 28438, object plots 67, character plots 20, smoke 35, ball plots 18626, room builds 111, windows 216, palette ink checks 28560); 23 of 23 negatives detected, the new one the previous build's image (hooks only over ROM3), detected by the lockstep at frame 2, and 7 of 7 for the Enhanced palette; unit tests pass; outline census 117 figure frames, 4070 pixels, 0 missing (previous build, same hook code); Gimbal and the Banshee are never plotted on a recording: their Enhanced colours checked by model and hook code only",
+      "replay_when": "2026-11-07",
+      "emulator_when": "2026-11-07",
+      "coverage": "57 room numbers tried by poked exit and walked a little, room 47 dropping straight to 55 as entered there; natural walk rooms 19-24; commands, windows, examine, give, pick up, teleport, a failed spell, game over and new game; puzzles, spells that succeed, orders to characters and the ending not played; loading hold not replayed, JNext only; cheats from the archive's POKEs for this release, unplayed by a person: strength and time held in the simulator on the original code, others not measured; Enhanced is a painted set, no .256 exists, colourist not named; whole alt ROM image from 2026-11-04: the previous build differs only in the alt ROM fill (stub) and the alt ROM image's page bytes",
+      "pace_measured": "the walk, 600 updates: +1.46%; the walk once started (first 20 updates left out): +0.72%; the first 20 updates: +26.1%; Enhanced, 600 updates: +1.46%",
+      "pace_where": "JNext 1.1.104 headless, v2.09 card, against the plain build, input keyed to updates, lockstep checked, 2 seeds (+1.34%, +1.46%)",
+      "pace_when": "2026-11-07",
+      "hardware_when": "2026-11-29"
+    }
+  }
+}

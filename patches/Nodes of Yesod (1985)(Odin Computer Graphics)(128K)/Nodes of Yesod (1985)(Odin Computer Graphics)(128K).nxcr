@@ -1,0 +1,423 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.nodes-of-yesod-1985-odin-computer-graphics-128k",
+  "revision": 2,
+  "game": {
+    "id": "nodes-of-yesod",
+    "title": "Nodes of Yesod"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.nodes-of-yesod",
+        "name": "nodes_of_yesod",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Odin Computer Graphics, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nodes of Yesod (1985)(Odin Computer Graphics)(128K).z80",
+          "kind": "z80",
+          "size": 63206,
+          "sha256": "8a2b86c9208bd862324d1e094be66a5a2ba0057c6a2213178ba9136f62153813"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "aea800cdebc0ea71cc6aabede142c86562573aacfa6513d3d0b408185f7f1ac5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8ef8b5b7fcd223426f14be38bd46b7c675c15ed430cfb1b6e83e058d36e4bdaa",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5f0ef8a72b45f4e121eb1a6999ea719136bddd2ba6ac6ed37b1d2bfa1b3e17f8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Backdrops"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "dd00f1d6540a66c8e71058172655d5410f54c5c35c6e2e46c320183ce9075b69",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "playfields": "partial"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Backdrops"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ca9467a2680a65760dd05c45e18c14339a7d91b37d69790eb60f017f797c7f62",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "playfields": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "ea595a7017c875613c581616568c292a322ed47df380a7694a90c4efd7c9235d"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "aurora": {
+      "label": "Aurora backdrop",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "preview",
+      "file": "aurora.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 256,
+        "height": 192,
+        "runs": [
+          {
+            "w": 256,
+            "h": 192,
+            "rows": 1,
+            "cols": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 10,
+              "offset": 4620,
+              "length": 64
+            },
+            "first": 0
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 19,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 16384
+        }
+      ]
+    },
+    "cavern": {
+      "label": "Cavern backdrop",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "preview",
+      "file": "cavern.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 256,
+        "height": 192,
+        "runs": [
+          {
+            "w": 256,
+            "h": 192,
+            "rows": 1,
+            "cols": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 10,
+              "offset": 4620,
+              "length": 64
+            },
+            "first": 0
+          }
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 23,
+          "offset": 0,
+          "length": 16384
+        }
+      ]
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Latest owner-painted sprites and matching pink/grey/orange HUD portrait. Exact flat colours, including deliberate black detail and painted interior pixels; no outside outline.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Backdrops",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Backdrops"
+      },
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Backdrops: independent and off by default. One setup flag selects original black backgrounds or automatic aurora/cavern scenery. Hidden before room/menu/death/teleport redraw; original BOTTOM selects the correct plane in play.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "playfields"
+      ],
+      "assets": [
+        "aurora",
+        "cavern"
+      ]
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "0a4936d7a7b8d6294c1629b370156736624a573586056f6e580de8aa6700cc2d",
+    "patch_version": "1.7",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Backdrops"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 4,
+        "name": "Drop from any height"
+      },
+      {
+        "number": 5,
+        "name": "Don't get stunned"
+      },
+      {
+        "number": 6,
+        "name": "Don't get bounced"
+      },
+      {
+        "number": 7,
+        "name": "No alchiem stealing"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "94d9b8d5e9801cc7354f83302f11e9d75e8440ce14324772e047666345c18f02",
+    "patch_info": {
+      "publisher": "Odin Computer Graphics, 1985",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.7",
+      "build_screen": "nex",
+      "title": "Nodes of Yesod",
+      "build": "nodes_of_yesod (pace windows; nexclash branch nexttang/nodes_of_yesod-pace)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
+      "nexclash": "private Nodes engine on refactor bd1528cf",
+      "nex_md5": "c129b0decc7c11971581ea57b7337857",
+      "notes": "1 keyboard; Z/X move; Q jump; A mole. Enhanced colours and Backdrops are independent and off by default. Backdrops select surface aurora or distant cavern walls automatically. Plays at the original's pace in JNext, 2026-11-08, same input and game state equal at every update, default, Enhanced and Backdrops, 4 runs of up to 1,500 updates: overall +0.1 to +0.5%, quiet -0.2 to +0.2%, busy 0.0 to +0.9% (1.5, same measure: overall -2.4 to -1.5%, busy down to -3.4%). Measured on a test fixture in both games. Known issues: slowest stretch of 20 updates +3.7% (one of 284; all others within 2.1%; 1.5: +15.7%); now and then the player breaks up into sprite pieces during the death animation, clearing on respawn (not yet reproduced or fixed); the original's collision-loop bug remains. Missing: caverns not measured; the ending not checked; hardware untested.",
+      "enhanced_1": "Latest owner-painted sprites and matching pink/grey/orange HUD portrait. Exact flat colours, including deliberate black detail and painted interior pixels; no outside outline.",
+      "changes": "1.5: final owner sprite pass, 456 exact-palette pixels across 12 mole and enemy-spaceman graphics. Only sprite patterns changed; HUD, code, palettes, backdrops and timing retained. 1.6: the game now holds the original's pace; 1.5 ran up to 3.8% fast in busy scenes and up to 16% slow in short stretches. Art unchanged. | 1.7: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "tested": "Played by the owner in JNext 2026-11-05, default and Enhanced with his final painting pass: approved; 1.6 through the real loader in JNext, default, Enhanced and Backdrops; 1.6 not yet played by the owner; published at his request"
+    },
+    "patch_proof": {
+      "hardware": "none",
+      "pace": "ORIGINAL",
+      "pace_measured": "play, run 1 (1,500 updates): +0.45%; run 2 (1,500): +0.16%; run 3 (1,196): +0.13%; run 4 (1,500): +0.13%; Enhanced, run 1: +0.45%; Backdrops, run 1: +0.45%; quiet third, run 4: +0.24%; busy third, run 1: +0.88%; slowest stretch of 20 updates: +3.7%",
+      "pace_where": "JNext 1.1.104 headless on the NextZXOS v2.09 card, against the plain build of the same start state; probe 40048; both games: 144 timers ticked per update, R per site at 16 sites, the seconds byte at the object spawner's reads held to the update count, Infinite Lives; game state, 208 addresses including all 16 object records, equal at every update counted",
+      "pace_when": "2026-11-08",
+      "replay_when": "2026-11-08",
+      "emulator_when": "2026-11-08",
+      "coverage_when": "2026-11-05",
+      "replay": "1.6 (2026-11-08, pace windows; nexclash branch nexttang/nodes_of_yesod-pace): 48 recordings, 243719 frames, 244490 copies, IDENTICAL against the original at every hook, R included; unit tests pass; 2 new negatives (the copy's wait gone, its target too short) detected on a line clock true to the CPU speed, and b1 replayed IDENTICAL on that clock; 4 older negatives (item paint, game over, teleport, clip window) are not reached in the first recording, as with 1.5. Current: 2 targeted RZX files, 6194 frames. Seven changed graphics covered by replay; five remaining poses covered by the all-graphic unit matrix. Unchanged-engine baseline v1.4: 48 files/243719 frames. Original clipping exception and malformed t1 exclusion remain.",
+      "coverage": "Current Enhanced: all 136 graphics, 2992 positions, 7 interrupted uploads, unknown graphic and 16 object indices. Original engine unchanged: v1.4 clock/R 240 cases and 60 IRQ injections, 16 surface and 43 cavern starts remain baseline evidence.",
+      "display_model": "Sprites and a clipped 32x24 Enhanced HUD tilemap over original ULA. Static Layer 2 bank 18 surface sky or bank 21 cavern wall, behind black paper only. Black ink retained. Surface plane is black below row 47; all backdrops clip above HUD row 168. No screen-memory writes.",
+      "toggle_1": "Backdrops: independent and off by default. One setup flag selects original black backgrounds or automatic aurora/cavern scenery. Hidden before room/menu/death/teleport redraw; original BOTTOM selects the correct plane in play."
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "nodes_of_yesod",
+        "output": "sprites_loading",
+        "engine": "nodes_of_yesod",
+        "nex_sha256": "e2e09b28b5dfeb734a6d3199d314e4b6f69064d57abf1da557f1777be8803683"
+      },
+      "set-0": {
+        "record": "nodes_of_yesod",
+        "output": "enhanced_loading",
+        "engine": "nodes_of_yesod",
+        "nex_sha256": "c8f723b6283cbad48f8d8e07cf343c8981f961dc7a449bd702cc58c34335304b"
+      },
+      "set-0-1": {
+        "record": "nodes_of_yesod",
+        "output": "enhanced_backdrops_loading",
+        "engine": "nodes_of_yesod",
+        "nex_sha256": "a9fa9fe5a6ac355994314b2272c81a941b58d217a7c19bd0b23ffaa4bccaca98"
+      },
+      "set-1": {
+        "record": "nodes_of_yesod",
+        "output": "backdrops_loading",
+        "engine": "nodes_of_yesod",
+        "nex_sha256": "2469b38eb3a99e9bcea283b394326d645269726e5de038b400a59abc62b87991"
+      }
+    }
+  }
+}

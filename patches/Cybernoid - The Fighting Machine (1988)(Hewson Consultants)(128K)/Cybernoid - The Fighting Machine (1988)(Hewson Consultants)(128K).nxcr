@@ -1,0 +1,374 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.cybernoid-the-fighting-machine-1988-hewson-consultants-128k",
+  "revision": 2,
+  "game": {
+    "id": "cybernoid-the-fighting-machine",
+    "title": "Cybernoid - The Fighting Machine"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Hewson Consultants, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cybernoid - The Fighting Machine (1988)(Hewson Consultants)(128K).z80",
+          "kind": "z80",
+          "size": 43712,
+          "sha256": "103670a909be24c33d7a0657840ff916a81f8509b1954d4a238df0135fb21745"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "789e7eef8eda8fb52f03c1b1b56d6d1a1720cbb2342171616ad31c15bd8e6906",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f7c556794d05fc0f5a15bda85f6bd98c9d270e000bb0e681b0167a4bf4e6ae2f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4016c794cb192ea3f5efaf2d39a0ccda31c49f39273c5b71da7008f5b41a0270",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "sprites": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "58d11977fe58ff71e80c6528079b58a381e106da4a68a7bcf03b4e801e246e50"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "uploaded-patterns-base": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "base",
+      "access": "preview",
+      "file": "uploaded-patterns-base.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "sha256": "3c6dabc76f0487b82ed93c05d11efeb6a84b046308aac8c647d6eab1aa816968"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 4608
+        },
+        {
+          "bank": 13,
+          "offset": 5120,
+          "length": 3072
+        },
+        {
+          "bank": 18,
+          "offset": 0,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "uploaded-patterns-set-0": {
+      "label": "Sprite pattern bytes at startup",
+      "kind": "sprites",
+      "view": "set-0",
+      "access": "preview",
+      "file": "uploaded-patterns-set-0.png",
+      "codec": "nxc.next-pattern-bytes@1",
+      "params": {
+        "hardware_slots": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "sha256": "8be0bec1a7d7cff40a9afb0e033c8d8d971ab7909af3dddf81097e70445de549"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 4608
+        },
+        {
+          "bank": 13,
+          "offset": 5120,
+          "length": 3072
+        },
+        {
+          "bank": 18,
+          "offset": 0,
+          "length": 512
+        }
+      ],
+      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "The Spec256 conversion's colours on the figures: the ship, enemies, weapons and effects in fuller colour over the game's own scenery, as approved for the earlier build.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Spec256 team",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "0cff059c544376ceb37f57c89c49d219a3f7667531d88902fef03f4f04157714",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite weapon stock"
+      },
+      {
+        "number": 3,
+        "name": "Immunity"
+      },
+      {
+        "number": 4,
+        "name": "Start with 99 lives"
+      },
+      {
+        "number": 5,
+        "name": "No enemies"
+      },
+      {
+        "number": 6,
+        "name": "No guns"
+      },
+      {
+        "number": 7,
+        "name": "No tunnel aliens"
+      },
+      {
+        "number": 8,
+        "name": "No snakes"
+      },
+      {
+        "number": 9,
+        "name": "No rockets"
+      },
+      {
+        "number": 10,
+        "name": "No flying aliens"
+      },
+      {
+        "number": 11,
+        "name": "Sound off"
+      },
+      {
+        "number": 12,
+        "name": "Keep backshot on death"
+      },
+      {
+        "number": 13,
+        "name": "Keep satellite on death"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "deddd4131373cae402598f529e48e1ef22f6e31f13c5542441bee12d7d0096cc",
+    "patch_info": {
+      "publisher": "Hewson Consultants, 1988",
+      "patch_by": "Jon Attree",
+      "colours_by": "Spec256 team",
+      "version": "1.2",
+      "build_screen": "nex",
+      "title": "Cybernoid - The Fighting Machine",
+      "build": "cybernoid",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "nex_md5": "1e703e077650d6dfbdd31460b37b86b2",
+      "notes": "128K release with AY sound. Original colours with clash removed by default; approved Enhanced colours optional and off by default. Known issues: Very heavy debris can exceed the available small-figure slots, as in the approved earlier build. The loader displays the first eight trainers; additional verified trainers are host-tool options only. Missing: hardware testing, natural full-game completion, and unsupported archive trainer variants.",
+      "changes": "1.1: the 128K release with AY music; the original's pace kept by a limiter; works on NextZXOS v2.10; verified 128K cheats; the approved Enhanced colours unchanged | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "tested": "Played by the owner in JNext 2026-11-06: approved. Differential replays, figure and edge tests, deliberately broken builds, JNext pace and AY checks, and the real loader (default, Enhanced, all eight cheats) on disposable card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
+      "cheats_source": "The archive's POKEs, checked against this 128K release and translated where they differ; Sound off uses the game's own sound-off entry points, as the archive's address is wrong for this version. Five more tested cheats (No rockets, No flying aliens, Sound off, Keep backshot on death, Keep satellite on death) are in the patch but beyond the loader's eight cheat lines.",
+      "trainers_played": "CPU behaviour checks on all stored trainers; all eight visible trainers selected together and their patched bytes verified in 128K gameplay through the actual loader. Not a full-game playthrough of every trainer.",
+      "enhanced_1": "The Spec256 conversion's colours on the figures: the ship, enemies, weapons and effects in fuller colour over the game's own scenery, as approved for the earlier build."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "pace": "ORIGINAL",
+      "pace_measured": "quiet -0.000%,+0.000%,-0.001%; busy -0.693%,-0.687%,-0.691%; sound +0.100%,+0.130%,+0.204%",
+      "replay": "All registers including R, working RAM and sprite pixels compared against the original drawing routines: 25,707 replay frames over menus, play, death, game over and restart, three level-start tours; 17 deliberately broken builds detected.",
+      "emulator": "JNext 1.1.104; four incoming speed values and both IFF states; exact ordered AY stream after accounting for startup phase; direct/NEXLOAD boot checked.",
+      "display_model": "Approved Enhanced pattern/colour banks byte-identical to the earlier approved build. Default uses original figure colours. No added outlines.",
+      "replay_when": "2026-11-06",
+      "pace_when": "2026-11-06",
+      "emulator_when": "2026-11-06",
+      "hardware_when": "2026-11-26"
+    }
+  }
+}

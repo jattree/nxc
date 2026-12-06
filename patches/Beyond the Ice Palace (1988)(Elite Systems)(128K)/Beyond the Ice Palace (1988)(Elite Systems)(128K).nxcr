@@ -1,0 +1,184 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.beyond-the-ice-palace-1988-elite-systems-128k",
+  "revision": 2,
+  "game": {
+    "id": "beyond-the-ice-palace",
+    "title": "Beyond the Ice Palace"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.ice-palace",
+        "name": "ice_palace",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Elite Systems, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Beyond the Ice Palace (1988)(Elite Systems)(128K).z80",
+          "kind": "z80",
+          "size": 48137,
+          "sha256": "26b22cbc9c6aab8fb6352b70076422a6ea7750b16bd9dc34f65633485270e08d"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "06339ae6ecdbadb2c87029b1021096d992a16ca1e375782a36c8153aad6fc036",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "86d4f7bd8f495c82948751ee705f1f8a7b0326c0611529165956c4cf93c44484",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "17f37209e800ca0025e5383834a047255ea910057e673e6068462c311f88d128",
+    "patch_version": "1.1",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Start with 99 lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 3,
+        "name": "Immunity"
+      },
+      {
+        "number": 4,
+        "name": "Immune to bats"
+      },
+      {
+        "number": 5,
+        "name": "Infinite spirits"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "1282101fc38f75f7ab83f7d1003fff2f61c2d1405defb61e10e08c480df96426",
+    "patch_info": {
+      "publisher": "Elite Systems, 1988",
+      "patch_by": "Jon Attree",
+      "version": "1.1",
+      "build_screen": "nex",
+      "title": "Beyond the Ice Palace",
+      "build": "beyond_the_ice_palace",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "nex_md5": "5b05d5236cac7e451d9a6f59bbc2f609",
+      "notes": "Original colours with the colour clash removed: the figures are Next sprites drawn from the game's own masks and pictures, and the scenery keeps its attributes. Original pace (a limiter caps the faster drawing) and the original loading screen. With Start with 99 lives the display still shows at most nine hearts, as the original does. Known issues: sound effects use the same AY writes in the same order, but their timing within an update can differ from the original by a few milliseconds; one of the eight hook sites (a screen-copy caller) was only checked by a direct test, not in play. Missing: no Enhanced colour set; not every level was played to completion; tested through the loader on NextZXOS v2.09, not yet checked on v2.10.",
+      "changes": "1.0: Two original plotter families become hardware sprites with their original masks and colours. Scenery colours restored without changing collision buffers. Incoming CPU speed, MMU and R restored. No added outlines. Archive trainers translated from their mislabelled 48K addresses to this 128K release. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "tested": "Played by the owner in JNext 2026-11-06: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
+      "cheats_source": "The archive's POKEs for this release use 48K addresses that do not match this 128K version; these five were translated to its code and each one was tested."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "replay": "3 RZX recordings, 24700 frames, 105855 paired hook calls. CPU registers including R, working RAM and original sound I/O match. Independent original-plotter pixel oracle passes the same recordings.",
+      "coverage": "Menus, controls, forest and cave play, shooting, jumping, spirit use, death, game over and attract scenes. One-life death fixture is labelled. 7 of 8 hook sites reached by recordings; all 8 tested at four incoming speeds. 298 figure/edge tests cover all 50 large IDs and 14 small IDs. Full natural completion of all levels is not claimed.",
+      "pace": "ORIGINAL",
+      "pace_measured": "quiet: -0.172% updates/s; busy: -0.501% updates/s; sound: -0.372% updates/s; three deterministic repeated JNext trials per scene, 200 measured updates per trial; player state and ordered AY writes identical.",
+      "display_model": "Original artwork and colours. Original drawing/collision buffers preserved; pure scenery attributes plus original-mask hardware sprites. Eight deliberately broken variants detected. No visible-pattern upload, overflow or unknown figure ID in recordings.",
+      "emulator": "JNext 1.1.104. Boot and NEXLOAD printer-buffer restoration pass; native same-update bitmap and palette checks pass. Real-loader result is recorded separately.",
+      "replay_when": "2026-11-06",
+      "pace_when": "2026-11-06",
+      "emulator_when": "2026-11-06",
+      "hardware_when": "2026-11-26"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "beyond_the_ice_palace",
+        "output": "sprites_loading",
+        "engine": "ice_palace",
+        "nex_sha256": "a447115f046be5b61ca3c936c89e4c379555bff302187ff0b4a13b4ef4c1230d"
+      }
+    }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.atic-atac-1983-ultimate-play-the-game-a8-a8",
+  "revision": 2,
+  "game": {
+    "id": "atic-atac",
+    "title": "Atic Atac"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Atic Atac (1983)(Ultimate Play The Game)[a8][a8].z80",
+          "kind": "z80",
+          "size": 35667,
+          "sha256": "e24d14036e692aaef04060f53d2f65b8b37f6c94892fc5076bf88a0a24cf9feb"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "726265ca49509b6bbfb522a335640f18e6bd25dc69c70f65643311008bce77ae",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "15cb17822e6bad263776f26dd065b7f15919d693a65efd7c2d6b0b7aac9b4301",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a80d03fd374de9600d2b1dfb402abd0c17595fd4ccc7590e3f8cc81bc057564a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "QAOP + Space"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7bdd230e2fd8f9a8a268f2ee25bdd9e66921a4e5c2cb31b56d6b9893899b4263",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "QAOP + Space"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6dd5c504942d5d9f33ac5d7993d63d6ff511678c85e50961c3d8300fadada9e1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "a44e0a8cf4c36442225f6dd63fbc65219290a96892889a60bd31ea245aed3129"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "The knight, wizard and serf, and most monsters, in fuller colour with more detail; the knight gets a red hat and green tunic. A few monsters turn a duller brown.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "QAOP + Space",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "QAOP + Space"
+      },
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "effect": "input",
+      "description": "QAOP + Space, changes the game logic: with the keyboard chosen, the game reads Q up, A down, O left, P right, Space fire in place of its Q left, W right, E down, R up, T fire (hook at the key read 0x93CD), and pauses on Caps Shift alone instead of Space or Caps Shift (hook at 0x948A; resuming is the game's own, Caps Shift or Space). Kempston, cursor and the menu keys 0-6 are untouched. Replayed against the original with each recorded QWERT read translated to the QAOP and Space reads: walk1, walk2 and t, default and Enhanced, IDENTICAL, 32296 key reads and 12504 pause checks, every other hook checked as in v1.2. Unit tests on the built bytes: 924 cases (all 32 Q A O P Space combinations with other keys held, the pause keys, Kempston and cursor against the original), 0 failures; the toggle-off builds read the keyboard as the original. Negatives detected: O and P swapped (replay and units fail), the hook active with the keys as recorded (replay fails; units off fail). v1.3 in JNext 1.1.104 headless: Q, A, O and P moved the player up, down, left and right, Space fired (154 shots) with no pause. v1.4: the toggle code is v1.3's; replay and units as above on the v1.4 builds (16148 key reads and 6252 pause checks per toggle build); JNext 1.2.0 and 1.1.104, bare default and Enhanced with the toggle: P moves the player right.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "7cbe69200565bd71af267ba646800ad82cecdf967a923c31c2a21ca3b21acf1c",
+    "patch_version": "1.7",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "QAOP + Space"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite chicken"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "f7c73085e7d30bd5a2e4bdd4aa73496c0f5d2bb19257ff74912d342e20f4ab82",
+    "patch_info": {
+      "publisher": "Ultimate",
+      "patch_by": "Dean Woodyatt",
+      "version": "1.7",
+      "build_screen": "nex",
+      "build": "atic_atac_v14 sprites (room window, catch-up, faster image build; nexclash branch nexttang/atic_atac-pace)",
+      "nex_md5": "ef3f16215ebe79962693a4cdb2a62d39",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); enhanced colours from an older Spec256 conversion (the MVV package), painter not established",
+      "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Infinite Energy (in the published patch, but not infinite: it NOPs only the contact drain at 98B4 (0 drops in 22 contact frames with it, 14 of 14 without), while the time drain at 8E85, which no .pok entry touches, still empties energy; lives lost at the same frames as the original (3036/4333/5713). Misleading on a menu; Infinite chicken does the job), Infinite Lives (alt) (alt duplicate), Stop all energy drains (misleading: covers hits and contact but not the time drain at 8E85; superseded by Infinite chicken), Allows doors to open quickly (not a cheat worth a menu line; unproven), Make the doors decidedly nervous (junk), Set current number of lives (asks for a value), Set starting number of lives (asks for a value)",
+      "changes": "1.1: faster hooks (an image cache, row lookups), no picture change. 1.2: door and furniture cells no longer flash red next to moving figures; the menu's screen clear no longer leaves the icons on screen. 1.3: option QAOP + Space keys (Q A O P to move, Space to fire, Caps Shift pauses). 1.4: original pace, never faster (limiter). 1.5: works on NextZXOS v2.10 (System/Next 26.11). 1.6: the game now holds the original's pace; 1.5 lost 5 to 10 frames at each room change and when monsters appeared. | 1.7: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.7: the loading picture shows while the patch applies",
+      "tested": "Played by the owner in JNext 2026-11-06: approved; 1.5 approved by the owner in JNext, 2026-11-07; 1.6 through the real loader in JNext, default and Enhanced. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
+      "enhanced_1": "The knight, wizard and serf, and most monsters, in fuller colour with more detail; the knight gets a red hat and green tunic. A few monsters turn a duller brown.",
+      "notes": "With QAOP + Space on, Space fires, so only Caps Shift pauses. Plays at the original's pace in JNext, 2026-11-08, same input and game state equal at every pass, default and Enhanced, 4 runs: overall -0.2 to +0.5%, quiet -0.2 to +0.5%, busy -0.2 to +0.8% (1.5, same measure: overall +2.0 to +3.8%, busy up to +4.6%). These rest on a test fixture in both games, as they do not stay in step as shipped; the earlier +0.83% and +14.5% were not like for like. Known issues: slowest stretch of 20 passes +1.7% in 600 passes, +4.0% in 1,500 (1.5: +18.6%, +31.2%), +2.6% with QAOP + Space on; fastest -5.8%, around first room entries and first monsters; enemies differ from run to run on the same keys (the game's chance comes from R, which the hooks change); the game reads a few ROM bytes as data and gets the Next ROM's values (effect on play not established). Missing: few rooms walked by script."
+    },
+    "patch_proof": {
+      "replay": "1.6 (2026-11-08, room window, catch-up, faster image build; nexclash branch nexttang/atic_atac-pace): IDENTICAL on walk1, walk2 and t for all four builds (default, Enhanced, each with QAOP + Space): 21003 frames each, 40623 figure setups, 666275 rows, 45.1M sprite pixels. Units per colour set: 1483 cases, 3 negative controls, 22 rework negatives and 36 limiter-removed detected, 464 incoming-clock cases, catch-up 68 cases with 4 negatives; toggle keys pass with both negatives; 3 replay negatives on t. R is not compared, as since v1.3 (the hooks change it; the game's chance comes from it). 1.5 (2026-11-07, nexclash main 102091f): every game bank byte for byte the published 1.4's; only the start-up stub changed, the v2.10 fix-up; original-game lockstep re-run on these builds: IDENTICAL on walk1, walk2 and t for all four (21003 frames each), negatives 3 of 3 and 22 of 22, unit tests pass. 1.4: Original-game lockstep IDENTICAL on walk1, walk2 and t for all four v1.4 builds (default, Enhanced, each with QAOP + Space): 21003 frames each, 40623 figure setups, 666275 rows, 45.1M sprite pixels; every hook ran (setups, rows, clears, room line, scenery drawers and op writers, text, character setup, figure painter, keys, pause). The limiter waits inside the replay (the video line modelled from the clock); R is not compared, as in v1.3 (the hooks change it). Units per colour set: 1483 cases, 3 negative controls and 22 rework negatives detected, 432 incoming-clock cases pass; limiter 72 cases (interrupts off and on, 0 and 20 lines ahead), limiter removed detected 36 of 36; toggle keys 924 / 832 cases pass, both toggle negatives detected; 3 replay negatives on t detected.",
+      "replay_when": "2026-11-08",
+      "emulator_when": "2026-11-08",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "coverage": "v1.6: one more game-bank site, 0x9159 (the CALL that queues the room's sound); the sound routines' first bytes 0xA3AA and 0xA46E are swapped only while catch-up is on; pattern store and palette bytes as 1.5. Same target, loading screen, default and Enhanced pattern bytes, trainers and credit as v1.0/v1.1. v1.1 hook-speed engine plus: the figure painter's nine LD (HL),E vacated-cell writes are NOPs (as its LD (HL),D writes already were), and the whole-screen clear 0x80B4 is hooked. Original game logic, sound and delays byte-exact; the only changed game-bank bytes are those ten sites. v1.4: the same game-bank bytes as v1.3; the hook code adds the pace limiter (figure setups, text, scenery, room line and character setup hooks) and hook RAM 0x5BA9-0x5BAF.",
+      "coverage_when": "2026-11-08",
+      "display_samples": "1820",
+      "display_exact": "1764",
+      "display_misses": "0",
+      "display_approved": "56",
+      "display_model": "Replay renders of v1.1 and v1.2 at the same recorded instants (ULA ^ shadow, build attributes, sprite layer, actual Enhanced colours); differing frames checked by script and viewed.",
+      "display_when": "2026-11-04",
+      "timing": "v1.6: the room change runs at 28 MHz in a window and waits to the original's time; behind by 64 lines or more at a figure setup, the game's own code runs at 7 MHz to the next setup, the sound routines ending that first. v1.4 limiter: each figure setup waits on the video line (at the caller's clock) until the original's time for the setup and the rows it draws has passed (row savings by shift from JNext means, ULA contention included), carrying what is left; slower hooks are taken off. Published method, JNext 1.2.0, 10 runs a scene, player updates/s original / v1.3 / v1.4: quiet 47.208 / 41.142 / 40.350, busy 43.112 / 43.899 / 42.756, sound 45.177 / 45.964 / 44.937; JNext 1.1.104 gave the same figures. v1.3: busy -1.83%. Limiter removed: busy -1.74%. Quiet and sound vary with the enemies R brings (v1.4 quiet runs without them: -0.3 to +1.2% against the original's median). Same plots timed in both games: busy +1.19%, quiet +0.02%, sound +4.23% (the thrown weapon's image uploads). All beeper writes at 3.5 MHz.",
+      "timing_when": "2026-11-08",
+      "toggle_1": "QAOP + Space, changes the game logic: with the keyboard chosen, the game reads Q up, A down, O left, P right, Space fire in place of its Q left, W right, E down, R up, T fire (hook at the key read 0x93CD), and pauses on Caps Shift alone instead of Space or Caps Shift (hook at 0x948A; resuming is the game's own, Caps Shift or Space). Kempston, cursor and the menu keys 0-6 are untouched. Replayed against the original with each recorded QWERT read translated to the QAOP and Space reads: walk1, walk2 and t, default and Enhanced, IDENTICAL, 32296 key reads and 12504 pause checks, every other hook checked as in v1.2. Unit tests on the built bytes: 924 cases (all 32 Q A O P Space combinations with other keys held, the pause keys, Kempston and cursor against the original), 0 failures; the toggle-off builds read the keyboard as the original. Negatives detected: O and P swapped (replay and units fail), the hook active with the keys as recorded (replay fails; units off fail). v1.3 in JNext 1.1.104 headless: Q, A, O and P moved the player up, down, left and right, Space fired (154 shots) with no pause. v1.4: the toggle code is v1.3's; replay and units as above on the v1.4 builds (16148 key reads and 6252 pause checks per toggle build); JNext 1.2.0 and 1.1.104, bare default and Enhanced with the toggle: P moves the player right.",
+      "pace": "ORIGINAL",
+      "pace_measured": "play, run 1 (600 passes): +0.26%; run 2: +0.45%; run 3: -0.16%; run 4: -0.03%; Enhanced, run 1: +0.26%; run 2: +0.45%; run 3: -0.16%; run 4: -0.03%; QAOP + Space, run 1: +0.87%; run 2: +1.13%; quiet third, run 2: +0.45%; busy third, run 2: +0.77%; slowest stretch of 20 passes: +1.7%; slowest stretch in 1,500 passes: +4.0%; slowest stretch with QAOP + Space: +2.6%",
+      "pace_where": "JNext 1.1.104 headless on the NextZXOS v2.09 card, against the plain build of the same start state; pass probe 0x7E44; R fixed per site at 9 sites, FRAMES at its logic reads and the player group's decision from a table, in both games; game state, 90 addresses, equal at every pass",
+      "pace_when": "2026-11-08",
+      "hardware_when": "2026-11-26"
+    }
+  }
+}

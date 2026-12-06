@@ -1,0 +1,153 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.darkman-1991-ocean-128k",
+  "revision": 2,
+  "game": {
+    "id": "darkman",
+    "title": "Darkman"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Darkman (1991)(Ocean)[128K].tzx",
+          "kind": "tzx",
+          "size": 182735,
+          "sha256": "de238f8a17538412f0e1ede58c60c0013c7c97b775cc5e4092f2461af5b6eda4"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0af3b2f21e738853f313c73a62a57a1e621f8ae9b2f5fd6e6ab3953e5a0e8018",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "99030dc0a815ef73894ef8194ab42b2bef5ad5425159e19980eaac291bc466bd"
+        },
+        "offset": 8018
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "f8a67ed38605a58afc7682ede4b50cf531624ce06e698f485b2522524ec17ce2",
+    "patch_version": "1.2",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Energy (all levels)"
+      },
+      {
+        "number": 2,
+        "name": "Photo timers"
+      },
+      {
+        "number": 3,
+        "name": "Mask timers"
+      },
+      {
+        "number": 4,
+        "name": "Level 3 clock"
+      },
+      {
+        "number": 5,
+        "name": "Level 4 bomb timer"
+      },
+      {
+        "number": 6,
+        "name": "Level 5 lives"
+      },
+      {
+        "number": 7,
+        "name": "Skip level 1"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "14584e49439a5b4bf4f131342756dda005935049930ebea652e05ea05bca6877",
+    "patch_info": {
+      "publisher": "Ocean, 1991",
+      "fix_label": "Colour clash fix",
+      "version": "1.2",
+      "build_screen": "8018",
+      "notes": "Moving figures as hardware sprites over Ocean's own picture. Both tape sides load from memory.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "OverSpec: all 23 street scroll steps and a moving jump checked against native player coordinates. Original mode compared with 1.1 with trainers off and all on.",
+      "changes": "1.1: both sides of the Ocean tape load from memory with the colour clash fix off. | 1.2: The street overlay publishes all body sections after the native frame interrupt and follows each step of the page scroll.",
+      "cheats_source": "Energy, Photo timers, Mask timers, Level 3 clock, Level 4 bomb timer and Level 5 lives come from the archive POKEs for this release, joined across the levels where the archive lists one per level, each checked in play. Skip level 1 was found in the game: a paused debug key (hold 1 and press Enter) skips the first level. All seven off by default.",
+      "nex_md5": "cce7b152dd3aeaabef9ec0ebc326ad5e"
+    },
+    "patch_proof": {
+      "hardware": "1.0 played on a ZX Spectrum Next (KS3). 1.2 awaits a physical Spectrum Next playtest.",
+      "hardware_when": "2026-11-29",
+      "replay": "All six chapters replayed against the original on two cores and two routes: every frame equal (chapter 6: 2,507 frames; chapters 4 and 5: 7,101), interrupts and random reads equal; with all seven cheats on 9,608 frames equal. Pace 0.00%, no flicker; OverSpec from the nxc menu reaches the ending.",
+      "replay_when": "2026-11-29",
+      "emulator": "OverSpec and JNext.",
+      "coverage": "First loader reached from reset. Side two checked by entering the native second loader in the debugger."
+    }
+  }
+}

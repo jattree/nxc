@@ -1,0 +1,298 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.kosmos-1989-atlantis-software",
+  "revision": 2,
+  "game": {
+    "id": "kosmos",
+    "title": "Kosmos"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.kosmos",
+        "name": "kosmos",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis).z80",
+          "kind": "z80",
+          "size": 39615,
+          "sha256": "1128fa38d9dfe3237ef66fd338f8584ea977b5c9c7d9b68dc3bea49648e7a893"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis)[a].z80",
+          "kind": "z80",
+          "size": 39609,
+          "sha256": "dba4e528661c9e9bb76699efdedd3d237319ac86f8e63bba87e6420432ad613d"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis Software).z80",
+          "kind": "z80",
+          "size": 39724,
+          "sha256": "3ae9f33075272d2023fd85def7c4e4c36c5ec64d0f983924243f3dc655bb6e89"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis)[a].tzx",
+          "kind": "tzx",
+          "size": 39713,
+          "sha256": "11218d77da18c4941cad4f165b23cdd4cc2e207409d245118b9fc457114cc9e2"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis)[a3].tap",
+          "kind": "tap",
+          "size": 39679,
+          "sha256": "5e6f2ed98c4fdb36ceae12c45fb045a8b390cdae0c8b7876e1696c7ef70b7d39"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis)[a].tap",
+          "kind": "tap",
+          "size": 39622,
+          "sha256": "8d848e46fd6f22d4b407dec9062e0734b578277c05133741610aa6a5bb65e7ef"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis).tzx",
+          "kind": "tzx",
+          "size": 48254,
+          "sha256": "756cbde53a9f4ef4109df916e5e02d5197867dde2f22e2a405ea6f58cb45ad83"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis).tap",
+          "kind": "tap",
+          "size": 48190,
+          "sha256": "f404cb89fcc8658d8b951f7420921ae4e26d22d03445bba084689d955bfedb1e"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-6",
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "bf69bff967da1ecb15c09e689b236a1542370745462ddb6570a4079899350658",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "acd1a246eca26d692360d490c35d2e8f88910fe1c6cca82cf25c79b601aa0243",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "plain-target-1": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "01e653cd76c9d62e8e660bcc2d94262d11ea36d60d6231206b8882f6b02de06e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "13b892afb7c1059d32d8c99c26e0433ff7f7a325f7d2e617cab7b928b3a54c8d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302",
+          "target-1": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302",
+          "target-2": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302",
+          "target-3": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302",
+          "target-4": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302",
+          "target-5": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302",
+          "target-6": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302",
+          "target-7": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "4c3ecc505b497446d280235a975f06d387ef5cbc229f244a71d628160fd4e888",
+    "patch_version": "1.2",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite oxygen"
+      },
+      {
+        "number": 2,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 3,
+        "name": "Start with 1000 kredit"
+      },
+      {
+        "number": 4,
+        "name": "Keep purchase money"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "7e58d82609095e56d708440564f68558d82ab284f14bd7dfecfb117714befd5c",
+    "patch_info": {
+      "publisher": "Atlantis Software, 1989",
+      "fix_label": "Colour clash fix",
+      "version": "1.2",
+      "build_screen": "nex",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good (1.0). 1.2, 2026-11-30: rebuilt from each of the eight accepted files with all 16 cheat choices, and in OverSpec from this menu with each file beside it; checked by the owner in OverSpec, 2026-11-30: good; not yet played on a Next.",
+      "changes": "1.0: the robot and the other drawn figures are Next hardware sprites in bright white with their black detail, so they keep that colour over every scenery colour; text and shots from the game's own printer keep the colour it gives them. | 1.1: accepts the TOSEC dumps (the .z80, [a].z80, .tzx, [a].tzx, .tap, [a].tap and [a3].tap of the newest TOSEC set; its .tzx and .tap are also ZXDB's) as well as 1.0's snapshot; every one gives exactly the 1.0 game. | 1.2: aliens stay inside the play area's frame, as in the original, and a killed alien no longer stays frozen outside it (reported by Nuno, jattree/nxc#16)",
+      "cheats_source": "Infinite oxygen and Infinite ammo are the archive POKEs for this release. Start with 1000 Kredit and Keep purchase money were found in the game's code (whether they were ever published before is unknown). All four checked in play, off by default.",
+      "notes": "TOSEC 2025-03-13 names these files. Older TOSEC sets call the publisher Atlantis Software and number the [a] tapes differently; the patch finds its files under any name. Not accepted: TOSEC's [a2].tap (MD5 01d3ad2f919fd78a0b6b53740c4c66a3), the [a3].tap with 257 zero bytes after it that end in a stray byte, which the .nxc format refuses as a damaged tape.",
+      "nexclash": "bleughb/nexclash branch kosmos-playfield-clip e22c6b39 (record kosmos)",
+      "build": "kosmos_sprites (the sprite build of Kosmos 1.2, 7542545a)",
+      "nex_md5": "7542545a4ea6bfe4c9b0ca9ea9bd0cfc"
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.0 played by the owner, good. A player saw 1.1 show aliens beyond the frame on a KS2; 1.2 has not yet been loaded on a Next.",
+      "hardware_when": "2026-11-29",
+      "replay": "The whole archive recording (55,747 frames) with zero errors and every attribute read equal; every sprite pixel is one the original shows, none outside the play area's frame; 615 of 634 figure moves on the original frame (the other 19 end within 1.8 ms of a frame edge); pace within 0.3% of the original; flicker clean.",
+      "replay_when": "2026-11-30",
+      "emulator": "OverSpec and JNext. 1.2: the archive recording replayed on OverSpec's core (aliens at the frame, a killed alien and a room change look as in the original), and OverSpec headless from this menu with each accepted file beside it; pace and flicker in JNext."
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "kosmos",
+        "output": "sprites",
+        "engine": "kosmos",
+        "nex_sha256": "fc4844d73790e5dd8f4f3cabea83343cea60c692ad5703f8161b5d3e8ed981e8"
+      }
+    }
+  }
+}

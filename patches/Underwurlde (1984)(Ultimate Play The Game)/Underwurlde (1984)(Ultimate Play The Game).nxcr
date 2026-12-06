@@ -1,0 +1,219 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.underwurlde-1984-ultimate-play-the-game",
+  "revision": 2,
+  "game": {
+    "id": "underwurlde",
+    "title": "Underwurlde"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Underwurlde (1984)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 40155,
+          "sha256": "7f3612fc2feba2951b6b98cffdcfbcec990fcec9fb3d53b3793e66e263557172"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "208fd988a3a22a9b11ce562e61df1cf9f3c50e54cce4b904dc9ab37063c6ba30",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "12dcdd92c5d0d70d2bad86ef73b8358ddd305904cfda015a8d7a0124f7cc7937",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1e6a0908ad8deb12b468ef5382e33d0b3267fa44027c8cb750120a3064d729eb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "The Spec256 conversion's colours on every moving figure: Sabreman with fair hair and skin, brown winged beasts shaded grey, pale-blue jellyfish, orange flying bugs, bubbles, weapons and items in their own colours; rooms, furniture, the rope and the panel unchanged. No white outlines or edges. The palette is fitted to the figures so Sabreman's eyes stay apart from his skin.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Spec256 team",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "828a9367fcdba3807dd92f9f536add94b4f5254ec9149128cae8c804d21129a8",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite gems"
+      },
+      {
+        "number": 3,
+        "name": "No enemies"
+      },
+      {
+        "number": 4,
+        "name": "Weapons stay put"
+      },
+      {
+        "number": 5,
+        "name": "Start with 9 lives"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "da3793aa644bc73fa5818ebc2fbf614c2520b3f3c62141b559c2f58b8d03a0ba",
+    "patch_info": {
+      "publisher": "Ultimate, 1984",
+      "patch_by": "Jon Attree",
+      "colours_by": "Spec256 team",
+      "version": "1.2",
+      "build_screen": "nex",
+      "title": "Underwurlde",
+      "build": "underwurlde_sprites (NexClash main 102091f + underwurlde engine 9f277d99)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: the Spec256 team, from their Spec256 conversion of the game",
+      "nex_md5": "c10ad98f52a4571da2c7ebf18354ff58",
+      "notes": "Keys: on the game's selection screen 1 keyboard, 2 Kempston, 3 cursor or 4 Interface II, then 0 to start; on the keyboard Q, W, E and R move and T fires. Every moving figure (Sabreman, the creatures, weapons and items) is a Next sprite in the game's own colours; plants, stalactites, furniture, the rope, the panel and text stay as the original draws them. The original 48K game with its beeper sound. Known issues: a figure past the far right edge (X over 232) is cut off at the edge, where the original wraps its pixels onto the next screen row; not seen in testing. Missing: not reached in testing: natural play to the end (the deep rooms and the ending reached from labelled cheat and teleport starts only), joysticks; hardware untested.",
+      "changes": "1.0: review build, not published: figures as Next sprites, the Spec256 conversion's colours as Enhanced. | 1.1: Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's; original pace; the game's own interrupt routine at its own clock; the approved Enhanced colours unchanged; the tape's loading screen; five checked trainers | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "tested": "Played by the owner in JNext 1.1.104, 2026-11-07: approved. Run by script through the real loader on NextZXOS v2.09 and 26.11 card copies.",
+      "cheats_source": "The archive's POKEs for this release, translated to the game's loading address. Weapons stay put corrected: the archive's address leaves four weapon layouts, the corrected one gives one.",
+      "trainers_played": "Each checked on the original game code in the simulator (lives, gems, enemy slots, start lives; weapon layout over 256 random seeds); all five together through the real loader, the bytes checked in memory at the first play update; not played by a person.",
+      "enhanced_1": "The Spec256 conversion's colours on every moving figure: Sabreman with fair hair and skin, brown winged beasts shaded grey, pale-blue jellyfish, orange flying bugs, bubbles, weapons and items in their own colours; rooms, furniture, the rope and the panel unchanged. No white outlines or edges. The palette is fitted to the figures so Sabreman's eyes stay apart from his skin."
+    },
+    "patch_proof": {
+      "hardware": "none",
+      "pace": "ORIGINAL",
+      "pace_measured": "quiet room: -0.08%; busy room: +0.01%; beeper effects: -0.34%; Enhanced quiet room: -0.08%; Enhanced busy room: +0.01%; Enhanced beeper effects: -0.34%",
+      "replay": "IDENTICAL on 33 recordings, 131,756 frames, default colours: at every hook original and patched code compared from the same state, every register with R, working RAM, sprite pixels against the original plotter's XOR (249,111 figure plots, 125,499 picture checks, 96 rooms, 66 figure IDs); A' and rope registers overwritten and replayed (dead); 14 of 14 negatives detected; all 113 figures at 9 positions, slot, scenery and row cases; 176 hook cases at 3.5, 7, 14 and 28 MHz with interrupts on and off; 2,114 injected interrupts",
+      "emulator": "JNext 1.1.104 headless: six 12,000-frame soaks (3 seeds a colour set), 32,814 player updates a set, deaths and 151 room changes, no errors, the default and Enhanced counters equal; beeper writes in the original order, all at 3.5 MHz; the real loader (.NEXCLASH) on private card copies, NextZXOS v2.09 and 26.11: default, Enhanced and Enhanced with all five trainers wrote the exact .nex and reached play",
+      "display_model": "Enhanced: the seven pattern pages and the palette byte for byte those of the approved build",
+      "replay_when": "2026-11-07",
+      "pace_when": "2026-11-07",
+      "emulator_when": "2026-11-07",
+      "coverage": "Recordings and soaks by script, no human play: menus, play, ropes, 96 rooms, deaths, game over, restarts; the ending and deep rooms from labelled cheat and teleport starts; not reached: natural completion, joysticks",
+      "coverage_when": "2026-11-07",
+      "timing": "Every hook entered at 3.5, 7, 14 and 28 MHz exits at that speed; longest interrupt-off block 23.75 T at 3.5 MHz equivalent (6.8 us)",
+      "timing_when": "2026-11-07",
+      "pace_where": "JNext 1.1.104 headless; probe 38183 with IX 36634 (the player's own update); 3 trials per scene from the same RAM, each at its own video phase; single trials -0.66 to +0.91%; player position and room equal to the original at every update"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.heartbroken-1989-atlantis-software",
+  "revision": 2,
+  "game": {
+    "id": "heartbroken",
+    "title": "Heartbroken"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.heartbroken",
+        "name": "heartbroken",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartbroken (1989)(Atlantis Software).tap",
+          "kind": "tap",
+          "size": 54856,
+          "sha256": "a644e0217fade6b3d48ab79a9b73ae8816505da85771a787624760a40b35d16f"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4e887aed913a6f1568270803466db898629b902446f03faf8408ce21fd311ac5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "90ecaf45e575a14d5dc3789c433d1277673a4d4a89e20f46c84353d5c79bbe50",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "ff3898facfffd3de31056cbd9fe0622197f88cbff6a2024a4c5aaf7314b48e21"
+        },
+        "offset": 383
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "746b0a18cddf6363a8c459b2ed18b668ac671b54643671bcaf64d0349ac57846",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "One-hit firebolt"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "531f2d9647ec0ff9967aeb88d5cebdac037e0f215bb48534410ac705958324b5",
+    "patch_info": {
+      "publisher": "Atlantis Software, 1989",
+      "fix_label": "Figure colours",
+      "version": "1.0",
+      "build_screen": "383",
+      "nex_md5": "f205cc013390f38571ab188dcef8a70e",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "cheats_source": "Infinite lives and Immunity are the archive POKEs for this release, each checked in play. One-hit firebolt was written for this patch: an enemy hit by a firebolt is defeated at once, with the game's own defeat effect. All three off by default."
+    },
+    "patch_proof": {
+      "replay": "Full archive (24894 frames) and contact (950 frames) passed.",
+      "display_model": "Original ULA and per-pixel figure ownership",
+      "display_samples": "55163 archive pictures and 980 death pictures",
+      "display_misses": "0 wrong pixels and 0 stale sprites",
+      "pace": "ORIGINAL",
+      "pace_measured": "Archive: -0.97%; OverSpec free-running: -0.71%; JNext: +0.82%",
+      "emulator": "OverSpec and JNext.",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-29"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "heartbroken",
+        "output": "sprites",
+        "engine": "heartbroken",
+        "nex_sha256": "e98a6dbe05162081344e53ca98b14f36715387ae83c5b600b75d346dd22a6c40"
+      }
+    }
+  }
+}

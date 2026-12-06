@@ -1,0 +1,254 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.gunfright-1985-ultimate-play-the-game",
+  "revision": 2,
+  "game": {
+    "id": "gunfright",
+    "title": "Gunfright"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.gunfright",
+        "name": "gunfright",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gunfright (1985)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 35141,
+          "sha256": "4867cf53acd91c2054b3cd38473cdc75e5779f3fdc4827640751d4d8c4d66230"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3dd156798bf341aa8035c7674e560b8a1d3ae49a16dc24c63e099d96b44ceac2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c630d714e120618a1ec6b895da5a1044beee34282cbfd482b9985e7016848821",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d95f0726cac4ba3d8bc22a70035160be1c1ca0bc70b3e5e56be408d77ee56bd4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "e0d28fd5055b7e8bda8c77166ba1366e31233ed592196612d0b6ec23a405a0f3"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "The sheriff, townsfolk, horses and street bandits each painted in their own colours, the bandits dressed apart from the townsfolk; the buildings and street scenery painted; each of the twenty duel opponents in their own colours. Drawn on the Next's Layer 2 with no outlines added; the wanted poster, score and the rest of the screen keep the original's look.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "760e21bea9d8b1d75896fc2433f2a98cb1214fe8abfb8e1b038b7e71c7318c87",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 3,
+        "name": "Infinite money"
+      },
+      {
+        "number": 4,
+        "name": "Bandit cannot move"
+      },
+      {
+        "number": 5,
+        "name": "Bandit cannot shoot"
+      },
+      {
+        "number": 6,
+        "name": "No horses"
+      },
+      {
+        "number": 7,
+        "name": "No jumping boys"
+      },
+      {
+        "number": 8,
+        "name": "No townsfolk"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "7983d00bb18d9f872197a1e4ec741135450b5db48e9020f396750ec5f7a502c9",
+    "patch_info": {
+      "publisher": "Ultimate, 1985",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "fix_label": "Original colours",
+      "version": "1.2",
+      "build_screen": "nex",
+      "title": "Gunfright",
+      "build": "gunfright (NexClash 2c6778a + gunfright engine v14; Enhanced: ordered Layer 2 renderer v18)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Patch and colours: Jon Attree, painted over the original game's own figures",
+      "notes": "Keys: on the game's menu 3 starts; on the keyboard X and C move left and right, A up, 1 down and Q fires. The original game's look and pace, its town and duels drawn on the Next's hardware sprite layer, with Sinclair's whole 48K ROM so it runs on NextZXOS 26.11. The original 48K game with its beeper sound; fits a 1MB Next. Enhanced paints the town, its figures and the duel opponents in their own colours on the Next's Layer 2, at the original's pace; off by default. Known issues: in JNext the default runs 0.3 to 1.2 percent faster than the original in every scene measured; Enhanced is within 1 percent of the original in steady play and duels, and the first second or so of a scene or duel can run up to 2.3 percent faster. The wanted poster keeps the original picture in Enhanced. Missing: not reached in testing: natural play to the end, joysticks.",
+      "cheats_source": "The archive's POKEs checked against this exact 48K release, written where the game's loader copies its code from; Infinite ammo and Infinite money corrected so the original display and arithmetic still work.",
+      "tested": "Played and approved by the owner 2026-11-07 (Enhanced in a review build; 1.1 only tunes its pace closer to the original, picture unchanged). Run by script through the real loader in JNext 1.1.104 on NextZXOS v2.09 and 26.11 card copies: default, Enhanced, and Enhanced with all eight cheats. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "changes": "1.0: the town and duels on the Next's hardware sprite layer at the original's pace; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; eight cheats from the archive, ammo and money corrected. | 1.1: Enhanced colours, painted by Jon Attree, chosen on the menu and off by default: the town, its figures and the twenty duel opponents drawn in colour on the Next's Layer 2 at the original's pace. The default build is unchanged from 1.0. | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "trainers_played": "Each checked on the original game code and in both modes; all eight together through the real loader with Enhanced, the bytes checked in memory at play; not played by a person.",
+      "enhanced_1": "The sheriff, townsfolk, horses and street bandits each painted in their own colours, the bandits dressed apart from the townsfolk; the buildings and street scenery painted; each of the twenty duel opponents in their own colours. Drawn on the Next's Layer 2 with no outlines added; the wanted poster, score and the rest of the screen keep the original's look.",
+      "nex_md5": "a0893534af6db797084760dbe867e407"
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "replay": "IDENTICAL on 11,500 recorded frames (town and duel): at every hook original and patched code compared from the same state, every register with R and the original's RAM; 5 deliberately broken builds rejected. Enhanced: 159 complete updates (town, street bandits, all twenty duel opponents, defeat and return to town, opponent collapse) run from the same states as the original, every register with R, all 48K, memory paging and clock equal, and every Layer 2 picture equal pixel for pixel to an independent painting of the original renderer; 7 deliberately broken renderers rejected",
+      "emulator": "JNext 1.1.104 headless: default as 1.0 (18 pace trials, 17 frozen states, 5,650 beeper pulses, a 12,000-frame restart soak). Enhanced: 18 pace trials with player state equal to the original at every update; 9 native Layer 2 readbacks equal to the independent painting on screen; 20,000-frame soaks per mode; beeper writes all at the original clock. The real loader (.NEXCLASH) on private NextZXOS v2.09 and 26.11 card copies",
+      "coverage": "Recordings, soaks and fixtures by script: menu, town, duels with each opponent, deaths, game over and restart; Enhanced also played by the owner; not reached: natural completion, joysticks",
+      "timing": "Player-update pace in every measured cold/steady/whole and contiguous mode window: default within 2%, none slower; Enhanced steady and duel windows within 1.0% (worst +0.18% slower), the first 20 updates of a quiet town or uneven duel up to 2.3% faster",
+      "display_model": "Default: the original monochrome town and duel picture on a cached hardware sprite grid. Enhanced: the same picture painted on a double-buffered Layer 2, flipped outside the playfield; the rest of the original screen unchanged",
+      "replay_when": "2026-11-08",
+      "emulator_when": "2026-11-08",
+      "timing_when": "2026-11-08",
+      "pace": "ORIGINAL",
+      "pace_measured": "quiet: -1.08%; moving: -1.11%; moving and firing: -1.18%; death and respawn: -1.00%; duel then street: -0.81%",
+      "pace_where": "JNext 1.1.104 headless; probe A3C6 (the player's own update); 3 trials per scene with different R seeds; figures are the fastest trial; every trial faster than the original by 0.3 to 1.2%, none slower; player state equal to the original at every update. Enhanced, same method: quiet -0.30..-0.09%, moving -0.19..-0.12%, moving and firing -0.20..-0.04%, death and respawn -0.16..+0.01% (steady); duels -1.00..+0.18%; street after a duel +0.03..+0.12%",
+      "pace_when": "2026-11-08",
+      "coverage_when": "2026-11-08",
+      "hardware_when": "2026-11-27"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "gunfright",
+        "output": "plain",
+        "engine": "gunfright",
+        "nex_sha256": "23e72827729a6f29f2671ad0aa0ce2a1756fdd90ed205b3531897f2886768420"
+      },
+      "set-0": {
+        "record": "gunfright",
+        "output": "enhanced",
+        "engine": "gunfright",
+        "nex_sha256": "e7ef9784705a7cd33b611a22f5a7dd922cfc81ab1907c4275fa40790e7d89181"
+      }
+    }
+  }
+}

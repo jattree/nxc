@@ -1,0 +1,236 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.three-weeks-in-paradise-1986-mikro-gen-128k",
+  "revision": 2,
+  "game": {
+    "id": "three-weeks-in-paradise",
+    "title": "Three Weeks in Paradise"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(128K).z80",
+          "kind": "z80",
+          "size": 57452,
+          "sha256": "bd6ecb47a8327d93449c462e6f8e309780fd11e8528bd9d3c767db5d0ffee772"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "36dfc7343d6adb6daf4b6f2dd9bbe5561aff01901fdad12112dc7a886c58aa3f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3f8c11024c3e317c240fbe7a2d3d745513ffce6082096a746475202ba5ff61f0",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "27d9d642456e3f88d1800b241e720a9664d6cde2566c2493029bc2185567107a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Black outline"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5e57a88d773f53f79fdab7b775305fda95001b58e5b83d87a5e46e36e8f89f2b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "f580d169943fb1b49134df456cffdcb412e7519a101f5c435569b94f1bd3c51a"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Wally and the other characters in the fuller colours of an older Spec256 conversion.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Black outline",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Black outline"
+      },
+      "views": [
+        "set-1"
+      ],
+      "effect": "other",
+      "description": "Select Black outline in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "062f4904e9ee12c5e5f53837642d5546906a4eb4f48ee323bbe3de5320592f01",
+    "patch_version": "1.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Black outline"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immune to enemies"
+      }
+    ],
+    "option_rules": [
+      "Enhanced excludes Black outline"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "2ed77d74ab82bdb073de7d0298d9259b7e09b2fe1320765876a46fea7a97a195",
+    "patch_info": {
+      "publisher": "Mikro-Gen, 1986",
+      "patch_by": "Jon Attree",
+      "version": "1.3",
+      "build_screen": "nex",
+      "build": "three_weeks_128_sprites (NexClash main 102091f, alt ROM rom3 fill with the v2.10 fix-ups)",
+      "nex_md5": "7432b335a1769ec091bede8c715079e7",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours from the MVV package's older Spec256 conversion, painter not established",
+      "notes": "Figures keep their own lines. Select Black outline for an extra black edge on the default colours.",
+      "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-04; 1.1 approved by the owner in JNext, 2026-11-07. 1.3 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "enhanced_1": "Wally and the other characters in the fuller colours of an older Spec256 conversion.",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at; the pace code is now NexClash's shared library (pace as 1.0) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: no added white outline: Wally and the figures start with the ring off in both colour sets, and Black outline stays available with the default colours; the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "display_model": "Original game artwork without an added white outline.",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.3 played by the owner, good",
+      "pace": "ORIGINAL",
+      "replay": "1.3: the outline change checked in JNext pictures (95 added white edge pixels before, 0 after) and all 12 selections with the fix on and 4 with it off rebuild. 1.1 (NexClash main 102091f, selftest --game three_weeks --verify): 16 recordings IDENTICAL (62,696 frames), Enhanced 5 recordings IDENTICAL (59,045 frames), unit PASS, negatives 21 of 21 detected; the v2.10 fix checked in NexClash's Next model: no fix-up site holds v2.10's bytes (1.0: all 11 did). IDENTICAL on 16 recordings, 62696 frames, default colours; Enhanced IDENTICAL on 5, 28930 frames; the game's memory, registers and flags as the original's at every hook, the pace window included; site differential, sprite layer and Layer 2 against an independent model; every hook ran; go-behind by whole room objects, 565 room checks, 0 split; Wally's body least 52.1% (47.5% at the owner's right-edge palm exception); 27 of 27 negatives detected, among them the two new ones for the pace window (the wait loses AF: registers differ 373; the blit left at 28 MHz: MMU / speed not restored 224); plots-survive only on a forced start state and in a unit test; pace (headless JNext, same game state at every update, updates 21-561): 46.80 s against the original's 46.73 s (+0.15%), d386a699 51.29 s (+9.8%); room 2 across 9.63 s against 9.55 (+0.9%), room 3 across 9.04 against 9.07 (-0.3%); timing negatives: no wait -18 to -32%, hook time outside the window ignored +1.2 to +2.7%; captures by update after the blit, d386a699 against this build, 7 of 7 pixel-identical",
+      "replay_when": "2026-11-07",
+      "emulator_when": "2026-11-07",
+      "coverage": "19 rooms walked with cheats, 13 more entered by poked room change; go-behind in 18 rooms, all 18 replayed; deaths, game over, new game; puzzles, Wilma, Herbert and the ending not reached; loading hold not replayed, JNext only; cheats from the archive's 128K POKEs, lives held in the simulator on the original code, effect in the patched build not checked, unplayed by a person; pace measured on the walk from the start through rooms 0, 2, 3 and 16 only; 60 Hz and the line counter on a Next not measured",
+      "pace_measured": "the walk from the start, run 1 (600 updates in lockstep): +0.46%; run 2: +0.16%; Enhanced, run 1: +0.42%; Enhanced, run 2: +0.37%; quiet third, run 1: -0.47%; quiet, run 2: -0.41%; busy third, run 1: +0.76%; busy, run 2: +0.65%; slowest 20-update window, run 1: +7.27%; against 1.0's build, run 1: +0.16%",
+      "pace_where": "JNext 1.1.104 headless on the NextZXOS v2.09 card, against the plain build of the same start state; probe 0xA8ED, keys keyed to updates, game state equal at every update",
+      "pace_when": "2026-11-07",
+      "hardware_when": "2026-11-29"
+    }
+  }
+}

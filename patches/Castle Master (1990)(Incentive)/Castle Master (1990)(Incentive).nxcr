@@ -1,0 +1,199 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.castle-master-1990-incentive",
+  "revision": 2,
+  "game": {
+    "id": "castle-master",
+    "title": "Castle Master"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Incentive, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Castle Master (1990)(Incentive).tap",
+          "kind": "tap",
+          "size": 50442,
+          "sha256": "f2749d9da90ebde394b60bacb020361506eac9fad17492158c633da34d4cc578"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c09f2000ed6140fa34421f312ed164cccc42e936ae3fb31dcdae096c5e9e6e3a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original colours"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1ba299bc767d26f43a71f292f7e11c55900be18b1c9be310aea19b077938be47",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "09f200d93429af7cf004f6ee9558a21c6ac6c5c3922f50919a3db2ed78e8b680"
+        },
+        "offset": 513
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Original colours",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original colours"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "other",
+      "description": "Select Original colours in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "b6a01de9d11de22227b116df5a7ad40df12e9fb2534d614c24ce9124b614b489",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original colours"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite strength"
+      },
+      {
+        "number": 2,
+        "name": "Bubble does not move"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "61ec8ac22a39fc55415a54669b68e628c1641233b7931c00071354f0fa076c24",
+    "patch_info": {
+      "publisher": "Incentive, 1990",
+      "patch_by": "Dean Woodyatt",
+      "fix_label": "Colour and smooth views",
+      "version": "1.2",
+      "build_screen": "513",
+      "build": "castle_master_m3d_09",
+      "nex_md5": "ec3ca12ccccf3cec715f0af83c2da8cc",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Not a sprite build: the 3D view is redrawn by a Next renderer on Layer 2, each surface in its own colour with the original's dither kept, and extra in-between views make movement smoother while the game keeps its own pace. The sight, pointer and messages are sprites over the view. The original loading screen shows from ENTER while the loader builds the game. Original colours on the menu gives the game's own two colours with the smooth views. Keys as the original.",
+      "changes": "1.2: starts with DivMMC automap off, as every catalogue patch; first version in the NXC catalogue | 1.1: the loading screen shows from ENTER while the game is built, with Patching and a dot for each bank, and is no longer held 4 seconds",
+      "tested": "Version 1.1 played by the owner on a Spectrum Next from its patch through the real loader, 2026-11-22; the cheats not played. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good."
+    },
+    "patch_proof": {
+      "replay": "every view of 524 sampled screen updates of one recording equal per pixel to a model of the original's renderer; the game's own RAM and registers equal at each; all 18 dissolve views (version 1.1's build: 1.2 differs only in its start-up)",
+      "replay_when": "2026-11-22",
+      "display_model": "a model of the original's renderer, per pixel; view redrawn by a Next renderer",
+      "emulator": "CSpect 4.5.9: version 1.2 default build starts and shows the first view",
+      "emulator_when": "2026-11-24",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: ZX Spectrum Next (owner's): version 1.1 loaded from its patch through the loader's build screen and played, Original colours too)",
+      "hardware_when": "2026-11-26",
+      "coverage": "one recording (5,233 updates); neither cheat played",
+      "coverage_when": "2026-11-22",
+      "pace": "ORIGINAL",
+      "pace_measured": "screen updates of the recording: +5%",
+      "pace_where": "NexClash simulator",
+      "pace_when": "2026-11-22"
+    }
+  }
+}

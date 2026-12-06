@@ -1,0 +1,158 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.jet-set-willy-1984-software-projects",
+  "revision": 2,
+  "game": {
+    "id": "jet-set-willy",
+    "title": "Jet Set Willy"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Software Projects, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects).z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "1e16f855d67d0075b37f12b1481962ac75e791ae953a4de4e37c9c26d4f5bc90"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5be0cdd0e9007ce068543b1572a7b0aad22cd3ad4af369983ffb7f7477a6b8cc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e8502c0bd2af9dd04d84c07566454b43736d987e34b6a4c99656284e01c3dd97",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "35d2d4281c8daab80da482d6aa1fab4301821aa1dda61b5ed7ac4fad62a6196c",
+    "patch_version": "1.2",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Walk through monsters"
+      },
+      {
+        "number": 3,
+        "name": "No death from falling"
+      },
+      {
+        "number": 4,
+        "name": "Remove maria"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "2a3c5fe63cc235417e81adfbffddaa0e00bcfe523ba2b9dc1ea7d2e40b962eca",
+    "patch_info": {
+      "publisher": "Software Projects, 1984",
+      "patch_by": "Jon Attree",
+      "version": "1.2",
+      "build_screen": "nex",
+      "build": "jet_set_willy (NexClash main + #287)",
+      "nex_md5": "b9b14a1e12813855d8e4062dfd687d30",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: Q and W (and the top row) left and right, SPACE jumps, ENTER starts. Starts at the title with no colour code to type. The Attic bug is fixed (the arrow there no longer wrecks other rooms), so the game can be finished. Willy, the guardians and the arrows are hardware sprites, so Willy is no longer the colour of whatever cell he walks through; the rooms, ropes and the panel stay as the game draws them.",
+      "tested": "NexClash differential verification against recorded play; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the two collision exits in the figure drawing, the fall flag's store and Maria's test. Not played.",
+      "changes": "1.1: The Attic bug fixed (Software Projects' own POKE 59901,82), so the game can be completed. | 1.2: Starts on a Next: the game's stack sits in the printer buffer, which the loader overwrites; it is now put back before the game runs | 1.2: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",
+      "replay": "IDENTICAL on machine-played recordings through many rooms up to The Attic, where the fixed arrow differs by design (the fix is checked present on every pass): every plot against the original, the patch sites and hook state checked intact, negative controls detected",
+      "replay_when": "2026-11-22",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: Tang Nano 20K FPGA build of the Next: loads with DivMMC automap on and plays)",
+      "hardware_when": "2026-11-27"
+    }
+  }
+}

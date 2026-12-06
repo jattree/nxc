@@ -1,0 +1,246 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.herbert-s-dummy-run-1985-mikro-gen",
+  "revision": 2,
+  "game": {
+    "id": "herbert-s-dummy-run",
+    "title": "Herbert's Dummy Run"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.herbert",
+        "name": "herbert",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Herbert's Dummy Run (1985)(Mikro-Gen).z80",
+          "kind": "z80",
+          "size": 37942,
+          "sha256": "24719ccd39a61c3920918d9654691af74537d9bb5bd99e933e9646a4ba80ec00"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7859b9168d721d7cfa1e79df9f1da4a4a4ce4d2d06a1ddb1229d234308dbd925",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0f3b9187e983931a1184cd3e909fd6d2f224daa2cac0a9bce97ddd60be564116",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "45e29cec3c78532b246e3f191c74b54c235ab4c91806f1e4ca1a20224e02ec6c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "6c04cad6036d32610ed339cc85e9cd13c6237379e722941edb8894abf338b806"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Herbert, the other figures and most of the scenery painted in fuller colour: Herbert in a white nappy with pink skin, the balls in solid yellow, no outlines or shading, mirrored facings to match.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "02fdf5809ecefadba09effcc080e61929c968a9320b762ee377a21a1e2bcad09",
+    "patch_version": "1.5",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Partial immunity"
+      },
+      {
+        "number": 3,
+        "name": "Working torch"
+      },
+      {
+        "number": 4,
+        "name": "Loaded pop gun"
+      },
+      {
+        "number": 5,
+        "name": "Loaded catapult"
+      },
+      {
+        "number": 6,
+        "name": "Real ten pence"
+      },
+      {
+        "number": 7,
+        "name": "Remove moving enemies"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "e25d3cf1513d252b7cf89cd14260fc526bbd31c546d4c5df62ffbbcab2c29f9e",
+    "patch_info": {
+      "publisher": "Mikro-Gen, 1985",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.5",
+      "build_screen": "nex",
+      "title": "Herbert's Dummy Run",
+      "build": "herberts_dummy_run",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
+      "nex_md5": "7df91b7cfde9eefb8d4b484ebde02ca0",
+      "nexclash": "bleughb/nexclash (GPL-3.0-or-later): Herbert engine from the Wally family",
+      "notes": "Controls: Q and W move, Caps Shift jumps. Herbert's drawing code is the same family as Everyone's a Wally and Three Weeks in Paradise, so this patch builds on theirs. Plays at the original's pace. Known issues: busy rooms measured about 1.2% slower than the original, and the cube room about 1.8% with Enhanced (measured on 1.2; 1.3 changes colours only). Missing: not a complete walkthrough, so later rooms and the ending are not checked.",
+      "enhanced_1": "Herbert, the other figures and most of the scenery painted in fuller colour: Herbert in a white nappy with pink skin, the balls in solid yellow, no outlines or shading, mirrored facings to match.",
+      "changes": "1.0: the clash fix, every moving figure a sprite. 1.1-1.2: an optional Enhanced colour set for the figures and scenery. 1.3: hand-painted touches by Jon Attree to Herbert and the balls. | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: The default build and Enhanced each had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed",
+      "tested": "1.5: Tang FPGA board: loads and plays; Played by Jon Attree in JNext through the real loader, 2026-11-05. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "pace": "ORIGINAL",
+      "pace_measured": "busy play: +1.21%; quiet play: -0.12%; with sound: -0.14%; cube room: +1.76%",
+      "pace_where": "JNext 1.1.104, 10 runs per scene, Enhanced",
+      "pace_when": "2026-11-05",
+      "replay_when": "2026-11-05",
+      "emulator_when": "2026-11-05",
+      "coverage_when": "2026-11-05",
+      "replay": "v1.3 both sets: 30133 frames IDENTICAL each; 19 sites, 114651 external calls each; 18/18 negatives; 512 clock/R, 1072 pattern and 7490 scenery cases",
+      "emulator": "JNext 1.1.104: six native room starts checked for v1.3. v1.2 two 220-frame flicker checks and 15-minute soak passed; identical engine code retained.",
+      "coverage": "Menus, control choices, deaths, game over and return; 30 injected room starts in replay. 231 figure/facing previews. Not a complete walkthrough.",
+      "display_model": "Independent sprite/scenery pixels and exact positions, native before/after snapshots. No physical hardware run.",
+      "hardware_when": "2026-11-27"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "herberts_dummy_run",
+        "output": "sprites_loading",
+        "engine": "herbert",
+        "nex_sha256": "efe8f70bfe8914bdcd058686d707331191c692cc75f46c6651d4c12830364cb0"
+      },
+      "set-0": {
+        "record": "herberts_dummy_run",
+        "output": "enhanced_loading",
+        "engine": "herbert",
+        "nex_sha256": "50920c8d1dabb78f6702aee8e965c4ebcc3c329b8a43b0c042559f59c623729c"
+      }
+    }
+  }
+}

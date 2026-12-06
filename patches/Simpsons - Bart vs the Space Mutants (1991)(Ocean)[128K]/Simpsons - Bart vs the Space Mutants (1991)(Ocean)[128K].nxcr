@@ -1,0 +1,218 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.simpsons-bart-vs-the-space-mutants-1991-ocean-128k",
+  "revision": 2,
+  "game": {
+    "id": "the-simpsons-bart-vs-the-space-mutants",
+    "title": "The Simpsons: Bart vs. the Space Mutants"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.simpsons",
+        "name": "simpsons",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K].tap",
+          "kind": "tap",
+          "size": 351987,
+          "sha256": "07fee65a15691d31fdfae20273c8818a1c26a60c6b21dc024a6ce6ceea35f332"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e75654f301ced863f5ac5e1cd0f58e33aac2b5df137a908b638eab8f8709b274",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "121b443de7d7f1f26178197f82c0fff94be3dcfe71f4d665487922845a3528e6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "6a789a0a23dbf497df8c00561106e2fde9188e72485e47645b48dbf85c4ff295"
+        },
+        "offset": 1081
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "The figures painted in the cartoon's colours from the sprite sheet the owner reviewed and edited (Bart, Homer, Moe and the others). Off by default.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "4099067ffd022472821121aea7cacc106678715df262c7cebeb475193c20b989",
+    "patch_version": "1.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "39697aefd9e6360c762cb0275dbdaab995b1871b2b5e2a19b321e5cd50537507",
+    "patch_info": {
+      "publisher": "Ocean, 1991",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.3",
+      "build_screen": "1081",
+      "build": "simpsons_sprites",
+      "notes": "All five levels load from memory, with no tape changes. Enhanced uses the sprite sheet the owner reviewed and edited.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "Infinite lives: each level's own code takes one from the lives count with SUB 1; the cheat makes it SUB 0 in every level. Off by default.",
+      "tested": "NexClash differential verification against all five levels' recordings (102,687 frames per build), every painted pixel against the owner's sheet; all five intros and game overs match the tape's artwork. 1.1 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29 (the intro picture fault and the paint fixed in 1.2). 1.2 played by the owner in OverSpec, 2026-11-29.",
+      "enhanced_1": "The figures painted in the cartoon's colours from the sprite sheet the owner reviewed and edited (Bart, Homer, Moe and the others). Off by default.",
+      "nex_md5": "87610d5d4efdf50a309c864a2a5f8b60",
+      "changes": "1.3: with the painted graphics off the game still plays every level with no tape: the start holds the same level reader the painted builds use, in memory the game never touches | 1.0: five patches, one a level, Enhanced in the cartoon's colours (a first pass) | 1.2: one patch for the whole tape, all five levels from memory with no tape changes, and Enhanced from the sprite sheet the owner reviewed and edited (Bart, Homer, Moe and the others repainted to follow Ocean's drawing); the intro and game-over pictures repaired (the original game draws part of each from ROM bytes)"
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1 played by the owner (2026-11-29); 1.2 not yet run on hardware",
+      "hardware_when": "2026-11-29",
+      "emulator": "OverSpec from the patch menu with Enhanced on: every level, its intro and a game over; JNext."
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "simpsons_single",
+        "output": "sprites",
+        "engine": "simpsons",
+        "nex_sha256": "8f63bde81b4a455c6e7ba66e8ae8664efc63f3eb059fcec4460c4acc55bcd562"
+      },
+      "set-0": {
+        "record": "simpsons_single",
+        "output": "enhanced",
+        "engine": "simpsons",
+        "nex_sha256": "cb84cf91e8b2456787f826f51a477beb432343aa3ccc4b5bb297ec1e7d6d8bd5"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "simpsons_single",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "simpsons_colours_1_2.json",
+              "sha256": "1bfa5235d15c7f835a6ba235fde92b7a1467380883196822fad83e8ee01caf43",
+              "role": "Owner-reviewed sheet with traced Bart bodies, spray cans, hands and corrected costume rotations."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

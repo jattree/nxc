@@ -1,0 +1,150 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.monty-is-innocent-1985-gremlin-graphics-software",
+  "revision": 2,
+  "game": {
+    "id": "monty-is-innocent",
+    "title": "Monty is Innocent"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Monty is Innocent (1985)(Gremlin Graphics Software).z80",
+          "kind": "z80",
+          "size": 43089,
+          "sha256": "980a2b046fe9221106f103cbf9dbec8dc372549450c7dc5cc781c3e031b814ad"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "76fcb6d371f274b58f0bcac47b811c01aec2df13c90a70d999cbd9af2f2a1eee",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c17c43395dea318d44195c13385addbc64045dd8d01345463469704b291dceeb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "34fe61ac7f43f67ad40ec7cfd0c0505bdd1592cfbf5b63cfe7fe30d7558b7088"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "3f74695bdea45edff6fac568529611b3e3502bbfc7505943ee571d30e2621cb8",
+    "patch_version": "1.3",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Guards do not catch you"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "2898bd98a398006d4cae3d37e021c2b0bfa0ad9921d7393ea0679893fec627b6",
+    "patch_info": {
+      "publisher": "Gremlin Graphics, 1985",
+      "patch_by": "Jon Attree",
+      "version": "1.3",
+      "build_screen": "nex",
+      "build": "monty_is_innocent (NexClash main 3ade046)",
+      "nex_md5": "d135db566fcadd11f121042e0d91d6a5",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: on the game's menu 1 to 3 choose the controls. Sam Stoat, Monty and the guards are hardware sprites over the pixels the game still draws: the guards in their own colours, Sam and Monty in white, so the coloured blocks each guard painted around itself are gone and nobody changes colour near a guard. Panel icons and the items in the rooms stay as the game draws them. The added work runs at 28 MHz; about 3% more per frame at the original speed.",
+      "cheats_source": "From an archive .pok, each checked against this release's code: the lives counter's DEC A made OR A (the count is kept), and the guard collision test's death routine starts with RET, so the test returns as if Monty had not been caught.",
+      "tested": "1.2: Tang FPGA board: 1.1 plays from the menu into the prison with automap off at start; 1.2 changes only the gun's guard erase, verified against the recording and unit cases; NexClash differential verification against a 6,241-frame recording; Tang FPGA board: loads with DivMMC automap on and sprites left by another program and runs its menu (the board's key input did not get past the menu, as with Monty on the Run); that board run was on the build before a speed-up of the sprite code, which the verification covers. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: a guard the gun catches now disappears at once; before, its sprite stayed on the screen until the next room | 1.3: Keeps the CPU speed you chose (F8): the sprite updates used to drop the Next back to 3.5 MHz | 1.3: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on a 6,241-frame recording through 38 screen clears: at every hook and every painter call original and patched code compared from the same state (every register but R, all 48K RAM), every figure's XOR pixels against its four sprites after each of 7,531 figure plots (1.0 million pixels); 328 unit cases; 6 deliberately broken builds rejected",
+      "replay_when": "2026-11-22",
+      "display_model": "sprites over the original screen: each figure's four sprites lie on the pixels the game still draws",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-27"
+    }
+  }
+}

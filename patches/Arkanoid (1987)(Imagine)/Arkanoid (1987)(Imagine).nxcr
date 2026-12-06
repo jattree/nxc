@@ -1,0 +1,192 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.arkanoid-1987-imagine",
+  "revision": 2,
+  "game": {
+    "id": "arkanoid",
+    "title": "Arkanoid"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Arkanoid (1987)(Imagine).z80",
+          "kind": "z80",
+          "size": 35539,
+          "sha256": "258b36fb1de2c44110975289f60798790217d01e1f291101681971ade52d8d44"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "49e007c55820c0b2d7fa9b159046761d9385bf3b21b8ac23c7bdd9b99085fdf7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7e7b6a5daef5cb753efff3834b1e004426df36e971a2827cbbfa01387535b7a8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e291f0af497d04a94a6ee685680a83f5e638575cb19fa5df3c156bc8ac353c80",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Every figure in its own colours: the Vaus with red ends, aqua bands and a silver body; a white ball; each capsule in its own colour with its letter cut out (S orange, L red, E blue, D aqua, B pink, C green, P grey); orange to red cones, red, green and blue molecules, aqua cubes, green pyramids, a fiery explosion and orange and red pieces from Doh.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "9a2f7bd39fa940c3f60d0fdd996c0f7a0e548e7d78010c4bea3d5867e416cf06",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "b3d09df95cf44a76e2124d60c5933e56220e82f7ffe23007df0b6b52e616cfef",
+    "patch_info": {
+      "publisher": "Imagine, 1987",
+      "patch_by": "Jon Attree",
+      "colours_label": "Enhanced colours",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "arkanoid_sprites",
+      "nex_md5": "ca96fb3d7e3bd03dd20d394723d07278",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: any key past the title, the scores and the story; Z left, M right (bottom rows), A to G or ENTER to launch and fire; a Kempston joystick works. The bat, balls, capsules, aliens and laser are Next sprites over their own pixels, so they keep their own colours instead of a brick's or the background's; the bricks, walls, score panel and Doh's face stay as the game draws them. The original's clash is small (the ball and capsules passing over bricks, Doh's bullets over his face); Enhanced colours are the reason to choose this patch.",
+      "enhanced_1": "Every figure in its own colours: the Vaus with red ends, aqua bands and a silver body; a white ball; each capsule in its own colour with its letter cut out (S orange, L red, E blue, D aqua, B pink, C green, P grey); orange to red cones, red, green and blue molecules, aqua cubes, green pyramids, a fiery explosion and orange and red pieces from Doh.",
+      "cheats_source": "Checked against this release's code: 33702 is the DEC A after the life count is loaded; a NOP there keeps the count. Not played.",
+      "tested": "NexClash differential verification against six recordings; run from its menu in OverSpec with Enhanced colours and the cheat on; Tang FPGA board: default and Enhanced colours load and play. Colours approved by the owner, 2026-11-21. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on 6 machine-played recordings, 65,443 frames (rounds 1-11 without a cheat; rounds 9, 17 and 25 and Doh's round 33 by the game's own round counter; the attract demo), default and Enhanced colours alike: at every hook original and patched code from the same state (every register but R, all memory), every figure's sprite pixels against the game's own XOR pixels (25.6 million compared), and every pattern row sent against the colour model (4.9 million rows); unit tests on every plot kind, graphics and position pass for both sets; 8 of 8 negative controls detected, and 3 more for the colour route (jump left off, a data page empty, the ball's page empty)",
+      "replay_when": "2026-11-21",
+      "emulator": "OverSpec, from the patch menu: Enhanced colours and Infinite lives on, title, story and round 1 reached with the coloured Vaus",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: Tang Nano 20K FPGA build of the Next, with DivMMC automap on and 124 sprites left visible by a previous program: default and Enhanced colours load, play (the floating bus wait the game depends on works), no crash)",
+      "hardware_when": "2026-11-26",
+      "coverage": "Machine-played recordings only: rounds 1-11 with all 7 capsules, rounds 9, 17, 25 and 33 entered by the round counter; rounds 12-16, 19-24 and 27-32 not reached (same engine, level data); beating Doh, the ending and high score entry not reached",
+      "pace": "not measured",
+      "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",
+      "emulator_when": "2026-11-21"
+    }
+  }
+}

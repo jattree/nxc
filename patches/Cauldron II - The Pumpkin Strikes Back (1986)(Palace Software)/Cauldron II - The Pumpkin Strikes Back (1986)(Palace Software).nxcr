@@ -1,0 +1,177 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.cauldron-ii-the-pumpkin-strikes-back-1986-palace-software",
+  "revision": 2,
+  "game": {
+    "id": "cauldron-ii-the-pumpkin-strikes-back",
+    "title": "Cauldron II: The Pumpkin Strikes Back"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.cauldron-2",
+        "name": "cauldron_2",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Palace Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software).tap",
+          "kind": "tap",
+          "size": 49691,
+          "sha256": "e7662c7da4d6687034accef6f293b4440c6a295fa7f53e63457e6a69bf045214"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "75440f27ea3f915b0ff74ae863adf4dd5b213e95df36cb568e3e2c59c5ede81e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "51a644ba15e8f947d252209f8b02d7e121d1430dc88fa93b6d0198429be009b6"
+        },
+        "offset": 1149
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "af2767e59f35ed053b470f1ad62ac856bc9cfae7a4912872f4e1b0ba5fd2f29f",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Free spells"
+      },
+      {
+        "number": 4,
+        "name": "No ingredients needed"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "3639b79a0700c5b5b30e53b0c988b7a6490a1ccf51c60b4b33fd20e3c9416279",
+    "patch_info": {
+      "publisher": "Palace Software, 1986",
+      "patch_by": "Jon Attree",
+      "fix_label": "Colour clash fix",
+      "version": "1.0",
+      "build_screen": "1149",
+      "trainers_played": "Each checked against the game code and in play on the recording.",
+      "cheats_source": "Infinite lives, Immunity: the archive POKEs (Immunity needs both of its writes). Free spells, No ingredients needed: new.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Every moving figure in the play area is a Next hardware sprite in a colour of its own: the colour the game gives it on its black background, Cauldron's painted colours where the two games share a figure (the pumpkin, the bats, the ghosts, the broom, sparkles), and new colours for the rest (approved by the owner) (skeletons white, spiders red). The scenery keeps its colours where figures cross it. The panel (lives, ingredients, the hags) is the game's own drawing. Logic, collisions, speed and sound as the original.",
+      "changes": "1.0: every moving figure in the play area is a Next hardware sprite in a colour of its own, with no outlines: the colour the game gives it on its black background, Cauldron's painted colours where the two games share a figure (the pumpkin, the bats, the ghosts in cyan, the broom, the sparkles, a star burst), and new colours for the rest (skeletons white, spiders red, frog heads magenta, ingredients yellow). The scenery keeps its colours where figures cross it. The top panel is drawn by the game as before.",
+      "tested": "NexClash differential verification: cauldron2.rzx (65,951 frames, the whole game to WELL DONE) and a machine-played game-over recording (4,811 frames), every plot, attribute read and clear against the original with 0 differences, 3.08 million sprite pixels; 1,085 unit cases and 12 negative controls; pace +0.72% in JNext (the game has no frame wait), flicker clean, a 15-minute soak clean; OverSpec from this menu. Checked by the owner in OverSpec, 2026-11-30: good.",
+      "nex_md5": "7a506fdcc4c5de00f6523009fd58f313"
+    },
+    "patch_proof": {
+      "replay": "cauldron2.rzx (65,951 frames, the whole game to WELL DONE) and a machine-played game-over recording (4,811 frames): every plot, attribute read and clear against the original, 0 differences; 3.08M sprite pixels each in its colour; 12 negative controls caught",
+      "emulator": "JNext 1.1.104 headless: play reached, flicker 300 fields clean (0 out of step, 0 vanished), 15-minute soak clean",
+      "pace": "+0.72% (JNext, update-locked, 600 updates in lockstep against the plain .nex)",
+      "coverage": "title, 334 room changes, a death, game over, a new game, the witch and WELL DONE; the room fade (special exits) in unit cases only",
+      "hardware": "Not yet run on a Spectrum Next; checked by the owner in OverSpec",
+      "replay_when": "2026-11-30",
+      "hardware_when": "2026-11-30"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "cauldron_2",
+        "output": "sprites",
+        "engine": "cauldron_2",
+        "nex_sha256": "3867debabd8ade2cf6ca375a659c91859572b04194f61dec2034e908beb53ee7"
+      }
+    }
+  }
+}
