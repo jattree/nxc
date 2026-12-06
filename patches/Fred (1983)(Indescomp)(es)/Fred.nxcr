@@ -1,0 +1,1488 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.fred",
+  "revision": 3,
+  "game": {
+    "id": "fred",
+    "title": "Fred"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Indescomp, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Fred (1983)(Indescomp)(es).tap",
+          "kind": "tap",
+          "size": 30825,
+          "sha256": "37613b12b06415135be654be774b10998d370002d723d7979ae23a90cea79ee2"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Quicksilva, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Fred (1984)(Quicksilva)[re-release].tap",
+          "kind": "tap",
+          "size": 31242,
+          "sha256": "665e0f6d33d5a52c14306770cb3f48efd9722bf93db1c39331efd80835014ce4"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "animations": "unmapped",
+        "menus": "unmapped",
+        "title": "partial",
+        "fonts": "partial",
+        "hud": "unmapped",
+        "loading-screens": "partial",
+        "text": "partial",
+        "tiles": "unmapped",
+        "maps": "unmapped",
+        "music": "unmapped",
+        "sfx": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Original graphics"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "1dbab03e0a19cad8c3bd9bc9a13f55b4159c585e245ddd5ea03dd815b2a10398",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "text": "partial"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "language",
+          "name": "Spanish"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "10b517596a0e209c2412a6352319f8277388f63d58cbe20b3528e769997a374f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "text": "partial"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Original graphics"
+        },
+        {
+          "stream": 1,
+          "kind": "language",
+          "name": "Spanish"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "8285b41b7d17a8fa8d31b3a378a62c2c8bdf4b7c058832759a1899f7d80f8160",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "text": "partial"
+      }
+    },
+    "base-quicksilva": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "animations": "unmapped",
+        "menus": "unmapped",
+        "title": "partial",
+        "fonts": "partial",
+        "hud": "unmapped",
+        "loading-screens": "partial",
+        "text": "partial",
+        "tiles": "unmapped",
+        "maps": "unmapped",
+        "music": "unmapped",
+        "sfx": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "sprite-patterns": {
+      "label": "Sprite patterns (index picture: 0 clear, 1 ink, 2 black body; dark greys by the codec)",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "sprite-patterns.png",
+      "codec": "nxc.next-patterns-4bpp@1",
+      "params": {},
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 4352
+        }
+      ],
+      "view": "base"
+    },
+    "udg-font": {
+      "label": "User-defined characters A-U",
+      "kind": "fonts",
+      "access": "preview",
+      "file": "udg-font.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 8,
+        "height": 168
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 2914,
+          "length": 168
+        }
+      ],
+      "view": "base"
+    },
+    "attract-banner": {
+      "label": "Banner TODAY'S GREATEST",
+      "kind": "title",
+      "access": "preview",
+      "file": "attract-banner.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 256,
+        "height": 20
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12,
+          "length": 640
+        }
+      ],
+      "view": "base"
+    },
+    "attract-picture": {
+      "label": "Four tombstones",
+      "kind": "title",
+      "access": "preview",
+      "file": "attract-picture.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 256,
+        "height": 65
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 834,
+          "length": 2080
+        }
+      ],
+      "view": "base"
+    },
+    "loading-screen": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 58,
+        "sha256": {
+          "target-0": "af6665d4870c70ea5a0df512bd3fd3193500d1dc4c19c5994a69cdc76cf225cc"
+        }
+      },
+      "spans": [],
+      "view": "base"
+    },
+    "sprite-patterns-quicksilva": {
+      "label": "Sprite patterns (index picture: 0 clear, 1 ink, 2 black body; dark greys by the codec)",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "sprite-patterns.png",
+      "codec": "nxc.next-patterns-4bpp@1",
+      "params": {},
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 4352
+        }
+      ],
+      "view": "base-quicksilva"
+    },
+    "udg-font-quicksilva": {
+      "label": "User-defined characters A-U",
+      "kind": "fonts",
+      "access": "preview",
+      "file": "udg-font.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 8,
+        "height": 168
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 2914,
+          "length": 168
+        }
+      ],
+      "view": "base-quicksilva"
+    },
+    "attract-banner-quicksilva": {
+      "label": "Banner TODAY'S GREATEST",
+      "kind": "title",
+      "access": "preview",
+      "file": "attract-banner.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 256,
+        "height": 20
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12,
+          "length": 640
+        }
+      ],
+      "view": "base-quicksilva"
+    },
+    "attract-picture-quicksilva": {
+      "label": "Four tombstones",
+      "kind": "title",
+      "access": "preview",
+      "file": "attract-picture.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 256,
+        "height": 65
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 834,
+          "length": 2080
+        }
+      ],
+      "view": "base-quicksilva"
+    },
+    "loading-screen-quicksilva": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 475,
+        "sha256": {
+          "target-1": "757e606066055280510042ea146e8020697d5304509bd1b5405c4f935df04e5b"
+        }
+      },
+      "spans": [],
+      "view": "base-quicksilva"
+    },
+    "game-over-base": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Game over",
+      "kind": "text",
+      "view": "base",
+      "language": "en",
+      "access": "preview",
+      "file": "game-over.txt",
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 15401,
+          "length": 9
+        }
+      ]
+    },
+    "keyboard-base": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Keyboard menu choice",
+      "kind": "text",
+      "view": "base",
+      "language": "en",
+      "access": "preview",
+      "file": "keyboard.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12505,
+          "length": 8
+        }
+      ]
+    },
+    "redefine-base": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Redefine menu choice",
+      "kind": "text",
+      "view": "base",
+      "language": "en",
+      "access": "preview",
+      "file": "redefine.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12519,
+          "length": 13
+        }
+      ]
+    },
+    "play-base": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Play menu choice",
+      "kind": "text",
+      "view": "base",
+      "language": "en",
+      "access": "preview",
+      "file": "play.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12538,
+          "length": 9
+        }
+      ]
+    },
+    "game-over-set-0": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Game over",
+      "kind": "text",
+      "view": "set-0",
+      "language": "en",
+      "access": "preview",
+      "file": "game-over.txt",
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 15401,
+          "length": 9
+        }
+      ]
+    },
+    "keyboard-set-0": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Keyboard menu choice",
+      "kind": "text",
+      "view": "set-0",
+      "language": "en",
+      "access": "preview",
+      "file": "keyboard.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12505,
+          "length": 8
+        }
+      ]
+    },
+    "redefine-set-0": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Redefine menu choice",
+      "kind": "text",
+      "view": "set-0",
+      "language": "en",
+      "access": "preview",
+      "file": "redefine.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12519,
+          "length": 13
+        }
+      ]
+    },
+    "play-set-0": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Play menu choice",
+      "kind": "text",
+      "view": "set-0",
+      "language": "en",
+      "access": "preview",
+      "file": "play.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12538,
+          "length": 9
+        }
+      ]
+    },
+    "game-over-set-1": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Game over",
+      "kind": "text",
+      "view": "set-1",
+      "language": "es",
+      "access": "preview",
+      "file": "game-over.txt",
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 15401,
+          "length": 9
+        }
+      ]
+    },
+    "keyboard-set-1": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Keyboard menu choice",
+      "kind": "text",
+      "view": "set-1",
+      "language": "es",
+      "access": "preview",
+      "file": "keyboard.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12505,
+          "length": 8
+        }
+      ]
+    },
+    "redefine-set-1": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Redefine menu choice",
+      "kind": "text",
+      "view": "set-1",
+      "language": "es",
+      "access": "preview",
+      "file": "redefine.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12519,
+          "length": 13
+        }
+      ]
+    },
+    "play-set-1": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Play menu choice",
+      "kind": "text",
+      "view": "set-1",
+      "language": "es",
+      "access": "preview",
+      "file": "play.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12538,
+          "length": 9
+        }
+      ]
+    },
+    "game-over-set-0-1": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Game over",
+      "kind": "text",
+      "view": "set-0-1",
+      "language": "es",
+      "access": "preview",
+      "file": "game-over.txt",
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 15401,
+          "length": 9
+        }
+      ]
+    },
+    "keyboard-set-0-1": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Keyboard menu choice",
+      "kind": "text",
+      "view": "set-0-1",
+      "language": "es",
+      "access": "preview",
+      "file": "keyboard.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12505,
+          "length": 8
+        }
+      ]
+    },
+    "redefine-set-0-1": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Redefine menu choice",
+      "kind": "text",
+      "view": "set-0-1",
+      "language": "es",
+      "access": "preview",
+      "file": "redefine.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12519,
+          "length": 13
+        }
+      ]
+    },
+    "play-set-0-1": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Play menu choice",
+      "kind": "text",
+      "view": "set-0-1",
+      "language": "es",
+      "access": "preview",
+      "file": "play.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12538,
+          "length": 9
+        }
+      ]
+    },
+    "game-over-base-quicksilva": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Game over",
+      "kind": "text",
+      "view": "base-quicksilva",
+      "language": "en",
+      "access": "preview",
+      "file": "game-over.txt",
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 15401,
+          "length": 9
+        }
+      ]
+    },
+    "keyboard-base-quicksilva": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Keyboard menu choice",
+      "kind": "text",
+      "view": "base-quicksilva",
+      "language": "en",
+      "access": "preview",
+      "file": "keyboard.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12505,
+          "length": 8
+        }
+      ]
+    },
+    "redefine-base-quicksilva": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Redefine menu choice",
+      "kind": "text",
+      "view": "base-quicksilva",
+      "language": "en",
+      "access": "preview",
+      "file": "redefine.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12519,
+          "length": 13
+        }
+      ]
+    },
+    "play-base-quicksilva": {
+      "codec": "nxcr.text@1",
+      "params": {
+        "first": 32,
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "pad": " "
+      },
+      "label": "Play menu choice",
+      "kind": "text",
+      "view": "base-quicksilva",
+      "language": "en",
+      "access": "preview",
+      "file": "play.txt",
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 12538,
+          "length": 9
+        }
+      ]
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Original graphics",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Original graphics"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Select Colour clash fix OFF, or choose Original graphics on the colour line of a legacy reader.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Spanish",
+      "binding": {
+        "stream": 1,
+        "kind": "language",
+        "name": "Spanish"
+      },
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "effect": "language",
+      "description": "Select Spanish in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "figure-tiles": {
+      "label": "Figures: Fred, enemies, effects, pickups",
+      "binding": "base",
+      "effect": "display",
+      "description": "Every figure of the game, 1 bit per pixel, 8 by 8 tiles one after another, each frame its tiles row by row. Located, not mapped: no codec lays out tile-by-tile frames.",
+      "source": "nexclash/fred.py: FIGS, TILES",
+      "categories": [
+        "sprites",
+        "animations"
+      ],
+      "storage": {
+        "format": "spectrum-tiles-1bpp",
+        "tile_bytes": 8,
+        "spans": [
+          {
+            "bank": 2,
+            "offset": 6400,
+            "length": 4816
+          },
+          {
+            "bank": 2,
+            "offset": 12368,
+            "length": 72
+          }
+        ],
+        "figures": [
+          {
+            "id": "fred",
+            "first_tile": 160,
+            "cols": 4,
+            "rows": 4,
+            "frames": 10,
+            "address": 39168,
+            "length": 1280
+          },
+          {
+            "id": "rat",
+            "first_tile": 320,
+            "cols": 2,
+            "rows": 1,
+            "frames": 4,
+            "address": 40448,
+            "length": 64
+          },
+          {
+            "id": "drop",
+            "first_tile": 328,
+            "cols": 2,
+            "rows": 1,
+            "frames": 7,
+            "address": 40512,
+            "length": 112
+          },
+          {
+            "id": "ghost",
+            "first_tile": 342,
+            "cols": 3,
+            "rows": 4,
+            "frames": 4,
+            "address": 40624,
+            "length": 384
+          },
+          {
+            "id": "mummy",
+            "first_tile": 390,
+            "cols": 3,
+            "rows": 4,
+            "frames": 7,
+            "address": 41008,
+            "length": 672
+          },
+          {
+            "id": "vampire",
+            "first_tile": 474,
+            "cols": 3,
+            "rows": 2,
+            "frames": 4,
+            "address": 41680,
+            "length": 192
+          },
+          {
+            "id": "chameleon",
+            "first_tile": 498,
+            "cols": 1,
+            "rows": 2,
+            "frames": 8,
+            "address": 41872,
+            "length": 128
+          },
+          {
+            "id": "skeleton",
+            "first_tile": 514,
+            "cols": 4,
+            "rows": 4,
+            "frames": 8,
+            "address": 42000,
+            "length": 1024
+          },
+          {
+            "id": "arm",
+            "first_tile": 642,
+            "cols": 3,
+            "rows": 2,
+            "frames": 4,
+            "address": 43024,
+            "length": 192
+          },
+          {
+            "id": "bullet",
+            "first_tile": 666,
+            "cols": 3,
+            "rows": 2,
+            "frames": 1,
+            "address": 43216,
+            "length": 48
+          },
+          {
+            "id": "puff",
+            "first_tile": 672,
+            "cols": 3,
+            "rows": 2,
+            "frames": 3,
+            "address": 43264,
+            "length": 144
+          },
+          {
+            "id": "pickup",
+            "first_tile": 690,
+            "cols": 2,
+            "rows": 2,
+            "frames": 8,
+            "address": 43408,
+            "length": 256
+          },
+          {
+            "id": "exit-hatch",
+            "first_tile": 722,
+            "cols": 4,
+            "rows": 5,
+            "frames": 1,
+            "address": 43664,
+            "length": 160
+          },
+          {
+            "id": "fred-outside",
+            "first_tile": 742,
+            "cols": 4,
+            "rows": 5,
+            "frames": 1,
+            "address": 43824,
+            "length": 160
+          },
+          {
+            "id": "tombstone",
+            "first_tile": 906,
+            "cols": 3,
+            "rows": 3,
+            "frames": 1,
+            "address": 45136,
+            "length": 72
+          }
+        ],
+        "inks": "code operands, one per figure; nexclash/fred.py and games/fred.md"
+      },
+      "verification": "Compare each figure in play with the tiles at its address.",
+      "views": [
+        "base",
+        "base-quicksilva"
+      ]
+    },
+    "sprite-patterns": {
+      "label": "Sprite patterns the build shows",
+      "binding": "base",
+      "effect": "display",
+      "description": "162 16 by 16 Next patterns, 4 bits per pixel (0 clear, 1 ink, 2 black body), made by the build from the figure tiles; a figure uses up to four. Derived data, not a source to edit: mapped for export, preview only in Workbench.",
+      "source": "nexclash/fred.py: tables",
+      "categories": [
+        "sprites"
+      ],
+      "storage": {
+        "format": "next-sprite-4bpp",
+        "count": 162,
+        "width": 16,
+        "height": 16,
+        "spans": [
+          {
+            "bank": 12,
+            "offset": 0,
+            "length": 16384
+          },
+          {
+            "bank": 13,
+            "offset": 0,
+            "length": 4352
+          }
+        ]
+      },
+      "verification": "Compare the figures in play with the patterns.",
+      "views": [
+        "base",
+        "base-quicksilva"
+      ],
+      "assets": [
+        "sprite-patterns",
+        "sprite-patterns-quicksilva"
+      ]
+    },
+    "menu": {
+      "label": "Menu, FRED logo and control keys",
+      "binding": "base",
+      "effect": "display",
+      "description": "The menu is one ROM-printed string of 390 bytes with AT, INK and PAPER codes; its logo is ROM block graphics inside it. Key table and redefine prompt beside it. Located, not mapped: the string carries control codes no text codec keeps.",
+      "source": "games/fred.md Facts",
+      "categories": [
+        "menus",
+        "title"
+      ],
+      "storage": {
+        "format": "rom-print-string",
+        "encoding": "ASCII with control codes 0x10 INK, 0x11 PAPER, 0x16 AT, 0x17 TAB, 0x0D newline; 0x7F copyright; 0x80-0x8F block graphics",
+        "items": [
+          {
+            "id": "menu-text",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 12440,
+                "length": 390
+              }
+            ]
+          },
+          {
+            "id": "key-table",
+            "spans": [
+              {
+                "bank": 5,
+                "offset": 15702,
+                "length": 10
+              }
+            ],
+            "format": "5 x (keyboard row, bit mask)"
+          },
+          {
+            "id": "redefine-prompt",
+            "spans": [
+              {
+                "bank": 5,
+                "offset": 15767,
+                "length": 66
+              },
+              {
+                "bank": 5,
+                "offset": 15833,
+                "length": 8
+              }
+            ]
+          }
+        ]
+      },
+      "verification": "Read the menu on screen against the string.",
+      "views": [
+        "base",
+        "base-quicksilva"
+      ]
+    },
+    "fonts": {
+      "label": "Fonts: the game's 21 user-defined characters",
+      "binding": "base",
+      "effect": "display",
+      "description": "The small digits 0-9, the FRED name cells, the energy bar, gun and flag icons: 21 characters of 8 by 8, copied to the UDG area at start. All other text uses the ROM font, which is not in the game. Mapped for export; preview only in Workbench.",
+      "source": "games/fred.md Facts",
+      "categories": [
+        "fonts",
+        "hud"
+      ],
+      "verification": "Export the sheet and read the digits 0 to 9 from the fourth character down.",
+      "views": [
+        "base",
+        "base-quicksilva"
+      ],
+      "assets": [
+        "udg-font",
+        "udg-font-quicksilva"
+      ]
+    },
+    "high-score-screen": {
+      "label": "High-score screen pictures",
+      "binding": "base",
+      "effect": "display",
+      "description": "The banner TODAY'S GREATEST (256 by 20) and the four tombstones (256 by 65), plain rasters drawn on the high-score screen the menu times out to. Mapped for export; preview only in Workbench. Their attributes (4 values and 72 packed bytes) are located, not mapped.",
+      "source": "games/fred.md Facts",
+      "categories": [
+        "title"
+      ],
+      "storage": {
+        "format": "attribute-table",
+        "items": [
+          {
+            "id": "attract-attr-palette",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 758,
+                "length": 4
+              }
+            ]
+          },
+          {
+            "id": "attract-attrs",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 762,
+                "length": 72
+              }
+            ],
+            "format": "2 bits a cell, low bits first"
+          }
+        ]
+      },
+      "verification": "Let the menu time out and compare the two pictures with the exports.",
+      "views": [
+        "base",
+        "base-quicksilva"
+      ],
+      "assets": [
+        "attract-banner",
+        "attract-picture",
+        "attract-banner-quicksilva",
+        "attract-picture-quicksilva"
+      ]
+    },
+    "loading-screen": {
+      "label": "Loading screen",
+      "binding": "base",
+      "effect": "display",
+      "description": "The tape's loading picture: the first 6912 bytes of its CODE block (byte 58 of the tape file), still in screen memory when the game starts; the menu clears it. Mapped for export from the player's tape; preview only in Workbench.",
+      "source": "nexclash/fred.py: LOADING",
+      "categories": [
+        "loading-screens"
+      ],
+      "storage": {
+        "format": "spectrum-screen",
+        "spans": [
+          {
+            "bank": 5,
+            "offset": 0,
+            "length": 6912
+          }
+        ],
+        "tape": "first 6912 bytes of the CODE block FRED 16384,30766"
+      },
+      "verification": "Load the tape and compare the picture.",
+      "views": [
+        "base",
+        "base-quicksilva"
+      ],
+      "assets": [
+        "loading-screen",
+        "loading-screen-quicksilva"
+      ]
+    },
+    "text": {
+      "label": "Other text: panel, level end, game over, high scores, final and custom-game screens",
+      "binding": "base",
+      "effect": "language",
+      "description": "ROM-printed strings of fixed length with AT, INK and PAPER codes inside, Spanish. Located, not mapped: no text codec keeps the control codes.",
+      "source": "games/fred.md Facts",
+      "categories": [
+        "text",
+        "hud"
+      ],
+      "storage": {
+        "format": "rom-print-string",
+        "items": [
+          {
+            "id": "hud-labels",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 3110,
+                "length": 128
+              }
+            ]
+          },
+          {
+            "id": "hud-bullets",
+            "spans": [
+              {
+                "bank": 5,
+                "offset": 9661,
+                "length": 10
+              }
+            ]
+          },
+          {
+            "id": "hud-level",
+            "spans": [
+              {
+                "bank": 5,
+                "offset": 9671,
+                "length": 10
+              }
+            ]
+          },
+          {
+            "id": "hud-height",
+            "spans": [
+              {
+                "bank": 5,
+                "offset": 9681,
+                "length": 10
+              }
+            ]
+          },
+          {
+            "id": "hud-score-blank",
+            "spans": [
+              {
+                "bank": 5,
+                "offset": 9538,
+                "length": 12
+              }
+            ]
+          },
+          {
+            "id": "level-end",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 11216,
+                "length": 100
+              }
+            ]
+          },
+          {
+            "id": "game-over",
+            "spans": [
+              {
+                "bank": 5,
+                "offset": 15394,
+                "length": 16
+              }
+            ]
+          },
+          {
+            "id": "hiscore-entry",
+            "spans": [
+              {
+                "bank": 5,
+                "offset": 16089,
+                "length": 111
+              }
+            ]
+          },
+          {
+            "id": "hiscore-names",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 0,
+                "length": 12
+              }
+            ],
+            "format": "4 x 3 characters"
+          },
+          {
+            "id": "hiscore-values",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 3082,
+                "length": 24
+              }
+            ],
+            "format": "4 x 6 digit values"
+          },
+          {
+            "id": "final-choice",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 14232,
+                "length": 141
+              }
+            ]
+          },
+          {
+            "id": "custom-game-prompt",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 14082,
+                "length": 54
+              }
+            ]
+          },
+          {
+            "id": "custom-game-lines",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 13721,
+                "length": 208
+              }
+            ],
+            "format": "8 x 26 bytes"
+          }
+        ]
+      },
+      "verification": "Read each message on screen against its string.",
+      "views": [
+        "base",
+        "base-quicksilva"
+      ]
+    },
+    "scenery": {
+      "label": "Scenery blocks and the maze",
+      "binding": "base",
+      "effect": "display",
+      "description": "Eight scenery blocks of 4 by 5 tiles (rope, walls, sky, sand) and the table that picks them. The maze is not stored: the game makes it at each level start. Located, not mapped.",
+      "source": "games/fred.md Facts",
+      "categories": [
+        "tiles",
+        "maps"
+      ],
+      "storage": {
+        "format": "spectrum-tiles-1bpp",
+        "tile_bytes": 8,
+        "items": [
+          {
+            "id": "scenery-blocks",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 5120,
+                "length": 1280
+              }
+            ],
+            "format": "8 blocks x 20 tiles, row by row"
+          },
+          {
+            "id": "block-table",
+            "spans": [
+              {
+                "bank": 5,
+                "offset": 9427,
+                "length": 14
+              }
+            ],
+            "format": "7 cell words: ink << 13 | first tile"
+          },
+          {
+            "id": "maze",
+            "generated": "by 0x61B4 at run time into 0xE000-0xE41F; not in the tape"
+          }
+        ]
+      },
+      "verification": "Compare the walls and ropes in play with the blocks.",
+      "views": [
+        "base",
+        "base-quicksilva"
+      ]
+    },
+    "sound": {
+      "label": "Tunes and effects (ROM beeper)",
+      "binding": "base",
+      "effect": "audio",
+      "description": "Two note tables played through the ROM beeper and the effect calls in code. Located from the code; not compared with audio, not mapped.",
+      "source": "games/fred.md Facts",
+      "categories": [
+        "music",
+        "sfx"
+      ],
+      "storage": {
+        "format": "beeper-notes",
+        "items": [
+          {
+            "id": "attract-tune",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 652,
+                "length": 106
+              }
+            ],
+            "format": "21 x (repeat + 1, pitch word, length word)"
+          },
+          {
+            "id": "level-jingle",
+            "spans": [
+              {
+                "bank": 2,
+                "offset": 12287,
+                "length": 76
+              }
+            ],
+            "format": "19 x (length word, pitch word)"
+          },
+          {
+            "id": "sfx",
+            "spans": [
+              {
+                "bank": 5,
+                "offset": 14827,
+                "length": 203
+              }
+            ],
+            "format": "code"
+          }
+        ]
+      },
+      "verification": "Listen to the high-score tune and the level-end jingle.",
+      "views": [
+        "base",
+        "base-quicksilva"
+      ]
+    },
+    "pause-menu": {
+      "label": "In-game menu",
+      "binding": "base",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-0-1",
+        "base-quicksilva"
+      ],
+      "effect": "input",
+      "description": "Press G and H together during play. Enter resumes. Options controls the game trainers.",
+      "verification": "Open the menu in play, toggle each trainer, restore its original state and resume."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Indescomp and Quicksilva releases",
+      "role": "Translation"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "56bbe1054db3e11cc02ad0da4d31b0165032dd200d9f4fc35658c50d8b9ea9e0",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Original graphics"
+      },
+      {
+        "stream": 1,
+        "kind": "language",
+        "name": "Spanish"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "menus",
+      "music",
+      "sfx"
+    ]
+  }
+}

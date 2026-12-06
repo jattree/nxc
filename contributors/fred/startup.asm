@@ -1,0 +1,52 @@
+; Enter the view selected by the NXC reader, then restore the game MMUs.
+ DEVICE NOSLOT64K
+ OPT --zxnext
+ ORG $fc00
+ push af
+ push bc
+ push de
+ push hl
+ nextreg $52,90
+ nextreg $53,91
+ ld a,($fd00)
+ ld b,a
+ add a,a
+ ld hl,$fd01
+ add a,(hl)
+ add a,a
+ ld l,a
+ ld h,$40
+ ld e,(hl)
+ inc hl
+ ld d,(hl)
+ ex de,hl
+ nextreg $54,89
+ ld de,$8000
+ call dzx0_standard
+ ld hl,$8000
+record:
+ ld a,(hl)
+ inc hl
+ cp 255
+ jr z,done
+ nextreg $52,a
+ ld e,(hl)
+ inc hl
+ ld d,(hl)
+ inc hl
+ ld c,(hl)
+ inc hl
+ ld b,(hl)
+ inc hl
+ ldir
+ jr record
+done:
+ nextreg $54,4
+ nextreg $52,10
+ nextreg $53,11
+ pop hl
+ pop de
+ pop bc
+ pop af
+ jp $de00
+ INCLUDE "dzx0_standard.asm"
