@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 152 released patches against 184 supported original file sets. It reconstructed 666 target and view combinations. The 894 asset entries include 6 with verified edit footprints. The other 888 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 153 released patches against 186 supported original file sets. It reconstructed 674 target and view combinations. The 924 asset entries include 6 with verified edit footprints. The other 918 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-34 games have mapped gameplay art, a title, a menu, a palette or audio. The other 118 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+35 games have mapped gameplay art, a title, a menu, a palette or audio. The other 118 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -88,6 +88,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Finders Keepers (1985)(Mastertronic)[Magic Knight 1] | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Firelord (1986)(Hewson Consultants) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Flying Shark (1987)(Firebird) | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| Fred (1983)(Indescomp)(es) | 2 | 5 | 30 | 0 | fonts, sprites, text, title | Yes | No |
 | Game Over (1987)(Imagine)(128K)[re-release] | 1 | 4 | 196 | 0 | fonts, playfields, sprites | Yes | Yes |
 | Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 1 | 2 | 2 | 0 | — | Yes | Yes |

@@ -21,7 +21,7 @@ Play Spectrum games on your ZX Spectrum Next without colour clash. A `.nxc` patc
 one whose moving figures are Next sprites in their own colours. Many patches also offer Enhanced colours and cheats,
 chosen from a menu before the game starts, and the original game is always one switch away.
 
-There are 150 patches so far, for 146 games. No game files are included: you need your own copy of each game.
+There are 153 patches so far, for 149 games. No game files are included: you need your own copy of each game.
 [NXC Card Builder](#nxc-card-builder), an app for Windows, macOS and Linux, finds your copies among the games you
 already have and puts each one on the card beside its patch.
 

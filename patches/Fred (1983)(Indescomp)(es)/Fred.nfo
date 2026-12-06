@@ -1,0 +1,51 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Fred
+  Publisher   Indescomp, 1983
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Fred (1983)(Indescomp)(es).tap
+  MD5         c5da29e9c6c77eacaeb2a691e54c6ea5
+
+  File        Fred (1984)(Quicksilva)[re-release].tap
+  MD5         10caed8a4db7ee0e62724b47205dee4e
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Select English (the default) or Spanish with either original tape.
+  Turn Colour clash fix on for Next hardware sprites, or off for the game's
+  original graphics. Both languages work with either choice.
+
+-- MENU ----------------------------------------------------------------------
+  Infinite energy starts off. You can enable it before launch or during play.
+  Press G and H together to pause. Press 2 for Options, 3 to toggle infinite
+  energy, 1 to go back, or Enter to resume.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Indescomp, 1983, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+
+  All language and graphics combinations rebuild from both tapes. Engine replay
+  verification used infinite energy. Hardware testing is pending.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
