@@ -1,0 +1,5 @@
+#!/bin/sh
+# Development worker for the Rust front ends. Use the project's Python environment.
+set -eu
+worker_dir=$(CDPATH= cd -- "$(dirname -- "$0")/../../tools" && pwd)
+exec "${NXC_WORKBENCH_PYTHON:-python3}" "$worker_dir/workbench_codec.py"
