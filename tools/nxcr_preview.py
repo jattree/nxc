@@ -362,7 +362,37 @@ def ay_packets(data):
         yield bytes(regs)
 
 
+def slot_text(codec, params, data):
+    glyphs, first = params["glyphs"], params["first"]
+    if (not glyphs or first < 0 or first + len(glyphs) > 256
+            or len(set(glyphs)) != len(glyphs) or any(ch in glyphs for ch in "\r\n")):
+        raise ValueError("Invalid one-byte glyph map")
+    if codec == "nxcr.text-slot@1":
+        if params["end"] == "terminator":
+            end = params["terminator"]
+            if first <= end < first + len(glyphs) or end not in data:
+                raise ValueError("Invalid or missing text terminator")
+            data = data[:data.index(end)]
+        elif params["end"] == "length-u8" and data and data[0] <= len(data) - 1:
+            data = data[1:1 + data[0]]
+        else:
+            raise ValueError("Invalid text length or end convention")
+    if any(byte < first or byte >= first + len(glyphs) for byte in data):
+        raise ValueError("Text contains an unmapped glyph")
+    result = "".join(glyphs[byte - first] for byte in data)
+    if codec == "nxcr.text@1":
+        pad = params["pad"]
+        if len(pad) != 1 or pad not in glyphs:
+            raise ValueError("Invalid text padding glyph")
+        result = result.rstrip(pad)
+    return result
+
+
 def export(asset, banks, nex, first_file, target, output, patch=None):
+    if asset["codec"] in ("nxcr.text@1", "nxcr.text-slot@1"):
+        text = slot_text(asset["codec"], asset["params"], read_spans(banks, asset["spans"]))
+        output.write_bytes((text + "\n").encode("utf-8"))
+        return
     if asset["codec"] == "nxc.trainers@1":
         if patch is None:
             raise ValueError("The trainer table requires its released patch")

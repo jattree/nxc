@@ -56,7 +56,7 @@ BIG_TAG = b'SET3'; BIG_CARRIER_INDEX = 254; BIG_TABLE_INDEX = 253   # an option 
 BIG_KINDS = (KIND_COLOURS, KIND_LANGUAGE); NEXT_1MB = 47; NEXT_2MB = 111   # what a SET3 may be, in this version; the highest 16K bank of each Next
 NEEDS_HELP = 'Needs a 2MB Next'                     # the help a reader shows on the line of an option the machine has too little memory for
 TEXT_READ = 252; CREDIT_NAME = 32  # what a loader reads of INF1, and keeps of a name
-FIX_LABEL = 'Colour clash fix'; FIX_LABEL_MAX = 25; COLOURS_LABEL = 'Enhanced colours'; COLOURS_LABEL_MAX = 16; MENU_KEYS = ('publisher', 'patch_by', 'colours_by', 'fix_label', 'colours_label', 'version', 'game_language_name', 'build_screen', 'colours_on')   # the main line's name without INF1's fix_label
+FIX_LABEL = 'Colour clash fix'; FIX_LABEL_MAX = 25; COLOURS_LABEL = 'Enhanced colours'; COLOURS_LABEL_MAX = 16; MENU_KEYS = ('publisher', 'patch_by', 'colours_by', 'fix_label', 'colours_label', 'version', 'game_language_name', 'build_screen', 'colours_on', 'stock_graphics')   # the main line's name without INF1's fix_label
 VERSION_MAX = 8; DESC_FIXED = 1; DESC_VERSION = 2; DESC_RULES = 4; DESC_LANG = 8   # INF1's version, shown as v and it; the description's flags
 LANGUAGE_NAME_MAX = 12   # INF1's game_language_name: the Language line's value with no language set chosen, as a set's name is cut
 RULES_TAG = b'OPR1'; RULES_MAX = 32; RULE_SIZE = 5; RULE_EXCLUDES = 1; RULE_NEEDS = 2; RULE_MENU_ONLY = 0x80   # OPR1: which options go together
@@ -859,7 +859,17 @@ def import_pok(f, game_path, pok_text, publisher=None, skipped=None, only=None, 
         out.append([t, body])
     return seal(f[:CHECK_AT], out, st)
 
-def original_with_pokes(f, game, chosen, path=None, checked=False, ram_top=None):
+def stock_graphics(f):
+    """Opt-in verified Next build behind the main line's OFF state."""
+    name = 'Original graphics'
+    if (inf1_value(f, 'stock_graphics') != name.encode() or big_sets(f)
+            or toggles_of(f) or rules_of(f)):
+        return None
+    names = colour_sets(f)
+    return name if names and names[-1] == name else None
+
+
+def original_with_pokes(f, game, chosen, path=None, checked=False, ram_top=None, language=None):
     """The player's game with the chosen trainers applied; what the loader writes with the clash fix off. With no trainer it
     is the game file itself, unchecked, as the format says, if it has a target's length: a file of no target's length is
     refused as a loader refuses it (with REJ1's message for a dump known not to work), never handed back. With checked,
@@ -870,6 +880,11 @@ def original_with_pokes(f, game, chosen, path=None, checked=False, ram_top=None)
     when the table makes banks above 7 for a 128K start that leaves the stub's tail a place (plain_room), the plain .nex
     of its start and those banks; a 48K start, or one with no place for the tail, keeps the .z80.
     ram_top: as apply's, for the plain .nex: one listing a bank above it is refused."""
+    stock = stock_graphics(f)
+    if stock:
+        return apply_enter(f, game, chosen=chosen, colours=stock, language=language, ram_top=NEXT_2MB if ram_top is None else ram_top)
+    if language:
+        raise Wrong('this patch does not offer languages with original graphics')
     ts = targets(f)
     if (not chosen and not checked and not isinstance(game, FileSet) and any(matches(t, game) for t in ts)
             and not any(is_tape(t) and matches(t, game) for t in ts)): return game
@@ -1114,6 +1129,12 @@ def make(z80, nex, target, info, nonce=None, level=None, rom=0, proof=None, colo
     table = st.block(b'SIT1')(zx0(struct.pack('<H', count) + bytes(sites))) if count else b''
     info = dict(info); info.setdefault('credit', CREDIT)
     info = {**{k: info[k] for k in MENU_KEYS if k in info}, **{k: v for k, v in info.items() if k not in MENU_KEYS}}   # what the menu shows, first
+    if info.get('stock_graphics'):
+        stock = info['stock_graphics']
+        if stock != 'Original graphics' or not colours or list(colours)[-1] != stock:
+            raise Wrong('stock_graphics requires Original graphics as the last colour set')
+        if not fix_label_seen(text(info), stock, b'stock_graphics'):
+            raise Wrong('stock_graphics must fit in the menu metadata window')
     if info.get('fix_label') not in (None, ''): check_fix_label(info['fix_label'])
     if info.get('colours_label') not in (None, ''): check_fix_label(info['colours_label'], 'colours label', COLOURS_LABEL_MAX)
     if info.get('colours_on') not in (None, ''):
@@ -1211,6 +1232,8 @@ def make(z80, nex, target, info, nonce=None, level=None, rom=0, proof=None, colo
                 + set_use(st, stream_index, BIG_TABLE_INDEX)(struct.pack('<%dI' % len(crcs), *crcs)) + frames)
         bl.append([BIG_TAG, body]); sizes.append(dict(name=name, decoded=plain_size, largest=held, stored=len(frames), banks=len({r[0] for r in ranges}),
                                                       top=top, added=added))
+    if info.get('stock_graphics') and (big_pending or toggles or rules):
+        raise Wrong('the stock graphics profile takes ordinary colour and language sets and trainers')
     for i, one in enumerate(made):
         for other in made[i + 1:]:
             if rules is None and (one[0] != other[0] or one[0] in TOGGLE_KINDS):     # toggles go with everything, even each other; with rules, set_rules checks
@@ -2983,6 +3006,7 @@ def run(argv):
         ap.add_argument('--language', action='append', default=[], metavar='NAME=NEX', help='a language set, the same way; repeatable')
         ap.add_argument('--toggle', action='append', default=[], metavar='NAME=NEX', help='a toggle that changes only what is shown: the same build with it on; repeatable, at most %d' % TOGGLES_MAX)
         ap.add_argument('--toggle-logic', action='append', default=[], metavar='NAME=NEX', help='a toggle that changes the game logic, as a bug fix does; needs a toggle_N proof line')
+        ap.add_argument('--stock-graphics', action='store_true', help='use the last colour set, Original graphics, for the main line off, keeping the language selector')
         ap.add_argument('--game-language', metavar='CODE', help="the language the game itself is in, as an ISO 639 code such as en")
         ap.add_argument('--game-language-name', metavar='NAME', help="the language the game itself is in, as the menu's Language line names it with no language set chosen, such as Spanish; 1 to %d characters" % LANGUAGE_NAME_MAX)
         ap.add_argument('--language-code', action='append', default=[], metavar='NAME=CODE', help="a language set's ISO 639 code; repeatable")
@@ -3011,6 +3035,7 @@ def run(argv):
         with open(a.nex, 'rb') as g: built = g.read()
         info = dict(publisher=a.publisher, patch_by=a.patch_by, colours_by=a.colours_by, fix_label=a.fix_label, colours_label=a.colours_label, version=a.patch_version, game_language_name=a.game_language_name,
                     build=a.build or os.path.splitext(os.path.basename(a.nex))[0], nex_md5=hashlib.md5(built).hexdigest())
+        if a.stock_graphics: info['stock_graphics'] = 'Original graphics'
         if a.credit: info['credit'] = a.credit
         info.update(language_info(a.game_language, a.language_code, a.text_by, named(a.language)))
         tape_banks = [int(x, 0) for item in a.tape_bank for x in item.split(',') if x.strip()]; summary = {}
@@ -3103,7 +3128,7 @@ def run(argv):
             found, game = find_game(a.patch, f)
             print('found beside it:', ', '.join(os.path.basename(x) for x in (found if isinstance(found, list) else [found])))
         refuse_same(output, a.patch, *(a.game, *a.also) if a.game else (found if isinstance(found, list) else [found]))
-        if a.original: d = original_with_pokes(f, game, a.trainer, checked=True, ram_top=ram_top)    # a named file, as one under another name
+        if a.original: d = original_with_pokes(f, game, a.trainer, checked=True, ram_top=ram_top, language=a.language)    # a named file, as one under another name
         elif a.bare and a.packed:
             d = apply_packed(f, game, chosen=a.trainer, colours=a.colours, language=a.language, toggles=a.toggle, ram_top=ram_top)
             if d is None:

@@ -71,6 +71,10 @@ def check_release(path, doc, files):
                     if kind == ".png":
                         with Image.open(dest) as image:
                             image.verify()
+                    elif kind == ".txt":
+                        text = dest.read_bytes().decode("utf-8")
+                        if not text.endswith("\n") or "\n" in text[:-1] or "\r" in text:
+                            raise ValueError(f"{aid}: malformed single-line text")
                     elif kind == ".csv":
                         with dest.open(encoding="utf-8", newline="") as f:
                             reader = csv.reader(f)

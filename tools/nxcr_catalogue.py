@@ -131,7 +131,7 @@ def create(path, index):
         targets[target] = {"release": release, "machine": "spectrum-128k" if snap.is128 else "spectrum-48k", "files": files}
         # Multiload plain launches can add a Next startup stub or omit extra banks.
         # Only claim plain layouts directly represented by the original machine's RAM.
-        if not getattr(snap, "extra", ()):
+        if not getattr(snap, "extra", ()) and not nxc.stock_graphics(patch):
             record("plain", "plain", (), snap.banks, target)
         for selected in combinations(entries, rules):
             key = "-".join(["set", *(str(e["stream"]) for e in selected)]) if selected else "base"
