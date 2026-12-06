@@ -592,6 +592,14 @@ No tool or loader here writes or reads this. A language-only patch, for a game w
 - **The baselines are per input.** Accepted dumps must have the same banks, but may keep different registers, so one CRC of a whole file cannot cover them. `SNP1` holds, encrypted, for each target by its index, the CRC-32 and length of that input's header part. The pages are common to them all: one CRC-32 of the pages, in `SNP1` too. A `SET2` with base 2 gives the CRC-32 of the pages with it alone, and the sum above applies to the pages.
 - **A patch can do both**, with base 1 and base 2 versions of one language sharing a choice ID. The base 2 sets are extras a lower level skips, so that needs no level of its own. With the clash fix off such a language line stays available.
 
+#### Original graphics in a Next build (optional reader and writer profile)
+
+A game may need a Next bootstrap even when the player chooses original graphics. This covers a translated font in alternate ROM and an in-game menu. A writer can put `stock_graphics=Original graphics` in the first menu-readable bytes of INF1 and supply an ordinary base-1 colour SET2 named exactly `Original graphics` last on the colour line. The patch must reconstruct each offered language on this build independently. This profile allows ordinary colour and language sets and trainers. The writer verifies that each trainer works on every route. The base language name describes what starting the game without a language set actually displays. The target metadata continues to identify the original release.
+
+For newly authored multilingual catalogue patches, use English as the initial game language whenever the patch supplies English. Build the verified English output as the base, set `game_language=en` and `game_language_name=English`, and expose the other languages as selectable sets. Every accepted original starts with the same selection. Existing patches retain their declared defaults.
+
+A supporting loader hides that last colour choice from the enhanced colour line. With **Colour clash fix** off, it selects the stock stream, leaves **Language** active and applies the trainers the player chose. ENTER launches the resulting Next build. SPACE with the fix off writes that selected build. Ordinary patches retain their existing behaviour. A reader without this optional presentation can still select **Original graphics** on the colour line with the main switch on. The ordinary SET2 stream identities and CRCs are identical whichever presentation is used. This convention leaves the base-2 snapshot profile below reserved.
+
 #### Plain-game language authoring profile (reserved base 2)
 
 This specifies the intended behaviour for writers and loaders implementing the reserved snapshot route. Current released loaders offer languages on base 1. A base-2 language entry must be verified separately against the plain game. An existing base-1 language patch continues to select exactly as before.

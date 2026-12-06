@@ -28,7 +28,8 @@ def catalogue_preview(project, asset):
             and asset["view"] in project.views
             and not project.views[asset["view"]].get("requires")
             and not asset.get("requires")
-            and asset["codec"] in CATALOGUE_PREVIEWS)
+            and (asset["codec"] in CATALOGUE_PREVIEWS or (asset["access"] == "preview"
+                 and asset["codec"] in ("nxcr.text@1", "nxcr.text-slot@1"))))
 
 
 def render_catalogue(project, asset, output):
@@ -161,7 +162,7 @@ def run(args):
         with tempfile.TemporaryDirectory() as tmp:
             staged = Path(tmp) / "preview"
             render_catalogue(project, item, staged)
-            if item["file"].endswith(".csv"):
+            if item["file"].endswith((".csv", ".txt")):
                 with staged.open(encoding="utf-8") as stream:
                     return {"text": stream.read(4096)}
             with Image.open(staged) as im:

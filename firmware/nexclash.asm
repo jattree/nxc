@@ -8125,25 +8125,6 @@ mp_main:
         ld      de,mp_bigv
         ld      bc,BIG_VARS
         ldir
-        ld      a,'*'                       ; the font, from the card's ROM file
-        ld      hl,mp_rom_name
-        ld      b,FA_READ
-        rst     $08
-        db      F_OPEN
-        ld      hl,msg_rom
-        jp      c,fail_hl
-        push    af
-        ld      hl,mp_rom_at
-        call    seek_file
-        pop     af
-        push    af
-        ld      hl,MP_FONT
-        ld      bc,768
-        ld      de,msg_rom
-        call    read_exact
-        pop     af
-        rst     $08
-        db      F_CLOSE
         ld      hl,0                        ; HLP1, its first 1,024 bytes, if there is one
         ld      (mp_help_len),hl
         call    walk_begin
@@ -8168,7 +8149,7 @@ mp_main:
         jr      z,.hd
         ld      hl,MP_HELP
         call    read_patch
-.hd:
+.hd:    call    mp_stock_init
 ; The description: flags, N, the number of lines, then the strings.
         ld      de,MP_DESC
         xor     a
@@ -8326,6 +8307,10 @@ mp_main:
         call    mp_help
         xor     a                           ; each kind of set offered
 .kd:    ld      (cur_kind),a
+        cp      1
+        jr      nz,.kind_line
+        ld      (mp_lang_record),de
+.kind_line:
         ld      c,a
         ld      b,0
         ld      hl,set_counts
@@ -8451,6 +8436,26 @@ mp_main:
         ld      de,mp_tg
         ld      bc,2 + 2 * TOGGLES_MAX
         ldir
+; Help strings are now copied into the description. Reuse its scratch area for the font.
+        ld      a,'*'                       ; the font, from the card's ROM file
+        ld      hl,mp_rom_name
+        ld      b,FA_READ
+        rst     $08
+        db      F_OPEN
+        ld      hl,msg_rom
+        jp      c,fail_hl
+        push    af
+        ld      hl,mp_rom_at
+        call    seek_file
+        pop     af
+        push    af
+        ld      hl,MP_FONT
+        ld      bc,768
+        ld      de,msg_rom
+        call    read_exact
+        pop     af
+        rst     $08
+        db      F_CLOSE
 ; The menu, then what it chose, in the command's own terms.
         call    mp_cache_in
         ld      hl,MP_DESC
@@ -8519,7 +8524,7 @@ mp_chosen:
         ld      (tg_on),a
         ld      a,(tg_count)
         or      a
-        jr      z,.route
+        jr      z,.check_stock
         ld      b,a
         ld      e,1
 .atg:   push    bc
@@ -8541,6 +8546,21 @@ mp_chosen:
 ; ENTER, or the fix off: the choices fixed in what is written, so the game starts straight after
 ; its title, with no second menu. SPACE with the clash fix on: the .nex that carries its menu,
 ; starting with these choices, over a build with none (a file to keep, not to play from here).
+.check_stock:
+        ld      a,(mp_stock_rank)
+        or      a
+        jr      z,.route
+        ld      b,a
+        ld      a,(ver_original)
+        or      a
+        jr      z,.route
+        xor     a
+        ld      (ver_original),a
+        ld      a,b
+        ld      (set_counts),a
+        ld      (set_choices),a
+        xor     a                       ; write the exact selected stock build on ENTER or SPACE
+        ret
 .route: ld      a,(mp_key)
         or      a
         ret     z
@@ -9183,12 +9203,91 @@ mp_find_any:
         ld      (cur_stream),a
         ret
 
+; Optional stock-graphics Next build. Confirm the marker AND the last colour
+; stream's name. Older patches and unknown profiles keep their normal semantics.
+mp_stock_init:
+        xor     a
+        ld      (mp_stock_rank),a
+        ld      a,(tg_count)
+        or      a
+        ret     nz
+        ld      a,(opr_seen)
+        or      a
+        ret     nz
+        ld      a,(set_counts)
+        or      a
+        ret     z
+        ld      a,(big_seen)
+        or      a
+        ret     nz
+        call    walk_begin
+.find:  call    walk_next
+        ret     z
+        ld      de,magic_inf1
+        call    tag_is
+        jr      nz,.find
+        call    read_text
+        ld      de,mp_stock_key
+        call    text_find
+        ret     c
+        ld      a,b
+        or      a
+        ret     nz
+        ld      a,c
+        cp      mp_stock_len
+        ret     nz
+        call    mp_stock_equal
+        ret     nz
+        xor     a
+        ld      (cur_kind),a
+        ld      a,(set_counts)
+        ld      (cur_n),a
+        call    find_set
+        ld      a,(tagbuf+4)
+        cp      mp_stock_len
+        ret     nz
+        ld      bc,mp_stock_len
+        ld      hl,smallbuf
+        call    read_patch
+        ld      hl,smallbuf
+        call    mp_stock_equal
+        ret     nz
+        ld      hl,set_counts
+        ld      a,(hl)
+        ld      (mp_stock_rank),a
+        dec     (hl)
+        ret
+mp_stock_equal:
+        ld      b,mp_stock_len
+        ld      de,mp_stock_name
+.loop:  ld      a,(de)
+        cp      (hl)
+        ret     nz
+        inc     de
+        inc     hl
+        djnz    .loop
+        ret
+mp_stock_key: db "stock_graphics=",0
+mp_stock_name: db "Original graphics"
+mp_stock_len equ $-mp_stock_name
+mp_kind_allowed:
+        ld      a,(mp_stock_rank)
+        or      a
+        jp      z,md_fix_on
+        ld      de,(mp_lang_record)
+        or      a
+        sbc     hl,de
+        jp      nz,md_fix_on
+        or      1
+        ret
+
 mp_s_needs:     db "Needs a 2MB Next",0
 mp_loader:      db LOADER_DATE,0
 
         define  MENU_RULES
         define  MENU_LOADER mp_loader
         define  MENU_NEEDS
+        define  MENU_STOCK_PROFILE
         define  MENU_IDLE mp_idle
         define  MENU_PAD mp_draw
         define  MENU_LANG
@@ -9891,9 +9990,11 @@ mp_optp         equ mp_end + 23             ; 2: and where it is
 mp_own          equ mp_end + 25             ; LANG_NAME_MAX + 1: the game's language, for the language line
 mp_con          equ mp_own + LANG_NAME_MAX + 1 ; COLOURS_LABEL_MAX + 1: colours_on's name for the colours line
 mp_cpage        equ mp_con + COLOURS_LABEL_MAX + 1 ; the cache's check's page; 0: none
-MENU_RAM        equ mp_cpage + 1            ; MENU_RAM_SIZE
-MP_FONT         equ MENU_RAM + MENU_RAM_SIZE ; 768
-MP_HELP         equ MP_FONT + 768           ; HELP_READ
+mp_stock_rank   equ mp_cpage + 1
+mp_lang_record  equ mp_stock_rank + 1
+MENU_RAM        equ mp_lang_record + 2            ; MENU_RAM_SIZE
+MP_HELP         equ MENU_RAM + MENU_RAM_SIZE ; HELP_READ, used while constructing the lines
+MP_FONT         equ MP_HELP + 256            ; after construction, first bytes reserved for cache feedback
 MP_DESC         equ MP_HELP + HELP_READ
 MP_DESC_ROOM    equ $C000 - MP_DESC
         assert  MP_DESC_ROOM >= 1024, "the menu's page has too little room for its description"

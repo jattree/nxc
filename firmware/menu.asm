@@ -157,7 +157,12 @@ md_act: call    md_line
         jr      z,.fix
         push    af
         push    hl
+        ifdef MENU_STOCK_PROFILE
+        dec     hl                      ; line start
+        call    mp_kind_allowed
+        else
         call    md_fix_on
+        endif
         pop     hl
         pop     bc                      ; B: kind - 1
         ret     z                       ; the main line is off: nothing
@@ -918,7 +923,11 @@ md_value:
         cp      2
         jr      c,.state                ; a trainer, the main line
         push    af
+        ifdef MENU_STOCK_PROFILE
+        call    mp_kind_allowed
+        else
         call    md_fix_on
+        endif
         pop     bc
         ld      a,2
         ret     z
