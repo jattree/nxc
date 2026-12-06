@@ -122,7 +122,7 @@ def native_asset(key, item, items):
     return out
 
 
-def read_profile(doc, original, banks):
+def validate_recipe(doc):
     version = doc.get("format_version", "")
     if not isinstance(version, str) or not version.startswith("1.") or not version[2:].isdecimal():
         raise ValueError("Unsupported NXCR major version.")
@@ -131,6 +131,10 @@ def read_profile(doc, original, banks):
     error = next(validator.iter_errors(dict(doc, format_version="1.0")), None)
     if error:
         raise ValueError(f"Invalid NXCR at {error.json_path}: {error.message}")
+
+
+def read_profile(doc, original, banks):
+    validate_recipe(doc)
     if doc["recipe_id"] != "nxc.wtss.ocean" or set(doc["views"]) != {"base"}:
         raise ValueError("This editor supports the WTSS base contributor recipe.")
     view = doc["views"]["base"]

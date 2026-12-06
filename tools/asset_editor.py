@@ -69,7 +69,80 @@ def atomic_write(path, data):
         temp.unlink(missing_ok=True)
 
 
-class Project:
+class ProjectFiles:
+    def check_destination(self, path):
+        if Path(path).resolve() in (*self.original_paths, self.input_patch, self.recipe_path):
+            raise ValueError("Choose a new output file to keep the original and input patch.")
+
+    def export(self, name, path, data=None):
+        self.check_destination(path)
+        asset = self.assets[name]
+        if asset["type"] == "text":
+            atomic_write(path, (self.text(asset, data) + "\n").encode("utf-8"))
+        elif asset["type"] in ("table", "dialogue", "map"):
+            atomic_write(path, self.text(asset, data).encode("utf-8"))
+        else:
+            self.image(asset, data).save(path, "PNG")
+
+    def export_all(self, folder, edits=None):
+        folder = Path(folder)
+        if folder.exists() and any(folder.iterdir()):
+            raise ValueError("Choose an empty folder for the exported assets.")
+        edits = edits or {}
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, asset in self.assets.items():
+            group = asset.get("group", "assets")
+            target = (folder / asset["view"] if self.is_nxcr else folder) / group
+            target.mkdir(parents=True, exist_ok=True)
+            ext = {"map": "csv", "table": "csv", "text": "txt", "dialogue": "txt"}.get(asset["type"], "png")
+            self.export(name, target / asset.get("file", name + "." + ext), edits.get(name))
+
+    def save(self, edits, path):
+        self.check_destination(path)
+        result = self.rebuild(edits)
+        path = Path(path)
+        created_companion = None
+        if self.is_nxcr:
+            if path.suffix.lower() != ".nxc":
+                raise ValueError("Save the contributor patch with an .nxc extension.")
+            companion = path.with_suffix(".nxcr")
+            # A saved derivative reopens independently from its original folder.
+            try:
+                stream = companion.open("xb")
+            except FileExistsError:
+                if companion.read_bytes() != self.recipe_data:
+                    raise ValueError("The output already has a different contributor recipe.")
+            else:
+                created_companion = companion
+                try:
+                    with stream:
+                        stream.write(self.recipe_data)
+                except OSError:
+                    companion.unlink(missing_ok=True)
+                    raise
+        try:
+            atomic_write(path, result)
+        except OSError:
+            if created_companion and not path.exists():
+                created_companion.unlink(missing_ok=True)
+            raise
+
+
+
+def Project(original, patch, recipe=None):
+    recipe = Path(recipe or find_recipe(patch)).resolve()
+    data = recipe.read_bytes()
+    doc = wtss_recipe.load_json(data)
+    if doc.get("format") == "NXCR" and doc.get("recipe_id") != "nxc.wtss.ocean":
+        from catalogue_editor import CatalogueProject
+        return CatalogueProject(original, patch, recipe, data, doc)
+    paths = original if isinstance(original, (tuple, list)) else [original]
+    if len(paths) != 1 or not paths[0]:
+        raise ValueError("Select the original game snapshot for this recipe.")
+    return WTSSProject(paths[0], patch, recipe)
+
+
+class WTSSProject(ProjectFiles):
     def __init__(self, original, patch, recipe=None):
         self.recipe_path = Path(recipe or find_recipe(patch)).resolve()
         self.recipe_data = self.recipe_path.read_bytes()
@@ -109,6 +182,7 @@ class Project:
             self.font_offset = self.recipe.get("font_offset")
             self.check_legacy_layout()
         self.original = Path(original).resolve()
+        self.original_paths = (self.original,)
         self.input_patch = Path(patch).resolve()
 
     def check_legacy_layout(self):
@@ -165,33 +239,6 @@ class Project:
         if asset.get("leading_zero") and text.startswith("O"):
             return "0" + text[1:]
         return text
-
-    def check_destination(self, path):
-        if Path(path).resolve() in (self.original, self.input_patch, self.recipe_path):
-            raise ValueError("Choose a new output file to keep the original and input patch.")
-
-    def export(self, name, path, data=None):
-        self.check_destination(path)
-        asset = self.assets[name]
-        if asset["type"] == "text":
-            atomic_write(path, (self.text(asset, data) + "\n").encode("utf-8"))
-        elif asset["type"] in ("table", "dialogue", "map"):
-            atomic_write(path, self.text(asset, data).encode("utf-8"))
-        else:
-            self.image(asset, data).save(path, "PNG")
-
-    def export_all(self, folder, edits=None):
-        folder = Path(folder)
-        if folder.exists() and any(folder.iterdir()):
-            raise ValueError("Choose an empty folder for the exported assets.")
-        edits = edits or {}
-        folder.mkdir(parents=True, exist_ok=True)
-        for name, asset in self.assets.items():
-            group = asset.get("group", "assets")
-            target = (folder / asset["view"] if self.is_nxcr else folder) / group
-            target.mkdir(parents=True, exist_ok=True)
-            ext = {"map": "csv", "table": "csv", "text": "txt", "dialogue": "txt"}.get(asset["type"], "png")
-            self.export(name, target / asset.get("file", name + "." + ext), edits.get(name))
 
     def read_edit(self, name, path):
         asset = self.assets[name]
@@ -270,41 +317,12 @@ class Project:
             raise ValueError("The saved patch did not reproduce the edited game.")
         return result
 
-    def save(self, edits, path):
-        self.check_destination(path)
-        result = self.rebuild(edits)
-        path = Path(path)
-        created_companion = None
-        if self.is_nxcr:
-            if path.suffix.lower() != ".nxc":
-                raise ValueError("Save the contributor patch with an .nxc extension.")
-            companion = path.with_suffix(".nxcr")
-            # A saved derivative reopens independently from its original folder.
-            try:
-                stream = companion.open("xb")
-            except FileExistsError:
-                if companion.read_bytes() != self.recipe_data:
-                    raise ValueError("The output already has a different contributor recipe.")
-            else:
-                created_companion = companion
-                try:
-                    with stream:
-                        stream.write(self.recipe_data)
-                except OSError:
-                    companion.unlink(missing_ok=True)
-                    raise
-        try:
-            atomic_write(path, result)
-        except OSError:
-            if created_companion and not path.exists():
-                created_companion.unlink(missing_ok=True)
-            raise
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["list", "export", "export-all", "import"], nargs="?")
-    parser.add_argument("--original", type=Path)
+    parser.add_argument("--original", type=Path, action="append", help="Repeat for multi-file games.")
     parser.add_argument("--patch", type=Path)
     parser.add_argument("--recipe", type=Path)
     parser.add_argument("--asset")
@@ -315,13 +333,20 @@ def main():
         from asset_editor_ui import launch
         launch(args.recipe, args.original, args.patch)
         return
-    if not args.original or not args.patch:
+    if args.recipe and not args.patch:
+        args.patch = args.recipe.with_suffix(".nxc")
+    if not args.patch:
         parser.error("Select --original and --patch.")
     project = Project(args.original, args.patch, args.recipe)
     if args.action == "list":
+        if hasattr(project, "overview"):
+            for key in project.views:
+                print(project.overview(key))
         for key, asset in project.assets.items():
             print(key, asset["label"])
         return
+    if hasattr(project, "game") and project.game is None:
+        parser.error("Attach the matching original game files to export or import.")
     if args.action == "export-all":
         if not args.out:
             parser.error("Select an empty --out directory.")

@@ -1,0 +1,53 @@
+name: NXC Workbench
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'workbench/**'
+      - 'tools/*.py'
+      - 'spec/**'
+      - 'tests/vectors/**'
+      - '.github/workflows/workbench.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            platform: linux-x64
+          - os: windows-2022
+            platform: windows-x64
+          - os: macos-15
+            platform: macos-arm64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: einar-saukas/ZX0
+          ref: ecde3a2ae05061fe06469ed46df81a33b7de7d86
+          path: zx0-source
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r workbench/packaging/requirements.txt
+      - name: Build native package
+        run: |
+          compressor=zx0
+          if [[ "$RUNNER_OS" == Windows ]]; then compressor=zx0.exe; fi
+          gcc -O2 zx0-source/src/{zx0,optimize,compress,memory}.c -o "$compressor"
+          python workbench/packaging/package.py --zx0 "$compressor" --zx0-license zx0-source/LICENSE --output dist
+      - name: Test the extracted package offline
+        run: python workbench/packaging/check_package.py dist/NXC-Workbench-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workbench-${{ matrix.platform }}
+          path: dist/NXC-Workbench-*
+          if-no-files-found: error

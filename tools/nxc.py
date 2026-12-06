@@ -124,12 +124,12 @@ def check_value(f, st):
     return Stream.output(s, bytes(CHECK_SIZE))
 
 def zx0(data):
-    if not os.path.exists(os.path.join(ZX0_DIR, 'zx0')):
+    if not os.path.exists(os.path.join(ZX0_DIR, 'zx0.exe' if os.name == 'nt' else 'zx0')):
         raise Wrong('making a patch needs the zx0 compressor: set NXC_ZX0_DIR to its folder')
     with tempfile.TemporaryDirectory() as d:
         a, b = os.path.join(d, 'i'), os.path.join(d, 'o')
         open(a, 'wb').write(data)
-        subprocess.run([os.path.join(ZX0_DIR, 'zx0'), '-f', a, b], check=True, capture_output=True)
+        subprocess.run([os.path.join(ZX0_DIR, 'zx0.exe' if os.name == 'nt' else 'zx0'), '-f', a, b], check=True, capture_output=True)
         return open(b, 'rb').read()
 
 def unzx0(src, limit=BANK):

@@ -69,6 +69,12 @@ each job does.
 If `.nxc` files stop opening after a NextZXOS update (an update can replace `browser.cfg`), open `INSTALL.NEX` again
 and choose INSTALL or UPDATE: it puts the line back.
 
+## NXC Workbench
+
+Contributors can open an NXCR recipe with their original game, export a mapped asset, edit it in their own tools, and rebuild the patch. The desktop app, command line and MCP server work offline. The packages include the codec worker and catalogue.
+
+[Windows x64 ZIP](https://github.com/jattree/nxc/releases/download/workbench-v0.1.0/NXC-Workbench-0.1.0-windows-x64.zip) · [Apple silicon ZIP](https://github.com/jattree/nxc/releases/download/workbench-v0.1.0/NXC-Workbench-0.1.0-macos-arm64.zip) · [Linux x64 tar.gz](https://github.com/jattree/nxc/releases/download/workbench-v0.1.0/NXC-Workbench-0.1.0-linux-x64.tar.gz) · [Workbench guide and source](workbench/README.md)
+
 ## NXC Card Builder
 
 NXC Card Builder puts your own copy of each game on the card for you. Give it the games you already have, in a folder
