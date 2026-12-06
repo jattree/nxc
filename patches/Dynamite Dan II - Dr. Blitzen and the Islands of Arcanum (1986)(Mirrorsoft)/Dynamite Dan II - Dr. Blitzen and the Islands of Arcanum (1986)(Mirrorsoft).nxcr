@@ -1,0 +1,270 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dynamite-dan-ii-dr-blitzen-and-the-islands-of-arcanum-1986-mirrorsoft",
+  "revision": 2,
+  "game": {
+    "id": "dynamite-dan-ii",
+    "title": "Dynamite Dan II"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.dynamite-dan-2",
+        "name": "dynamite_dan_2",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mirrorsoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft).tzx",
+          "kind": "tzx",
+          "size": 46482,
+          "sha256": "4b89acb397b3d4f1780dc9a3c5facae5ca11d828f0202fc53573a2d8345b3420"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "79d5ef46013231c5e744e0c6ed0a7190f880df69483ba04ca65b6ed72adf9b88",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8bfc016d2e14b310af40fee9087ebf28958b7693b7a010c19b09c10090948b88",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "797515080dfbe1ac63527761a418d6795596e1e429c6ca9ccf4eb0a9f6d5176b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-0": "652b49e6b879657f2a7656890bceb026c5be2e08baed6cbf3650df778b6357d0"
+        },
+        "offset": 652
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Dan from the owner's approved painting, in the first game's colours for him: yellow hair and boots, warm skin, a red shirt shaded in two reds and blue jeans in two blues, in every pose including the shimmer as he appears. The enemies, Dr. Blitzen, his ray, the bombs and the items keep the game's own colours in this version.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "6a1d62d9012b127721519f2dc1e8893ce206b4e5f9b6e8f4ca028d195f3a331e",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Water is harmless"
+      },
+      {
+        "number": 3,
+        "name": "No enemies"
+      },
+      {
+        "number": 4,
+        "name": "No blitzen"
+      },
+      {
+        "number": 5,
+        "name": "All items immediately"
+      },
+      {
+        "number": 6,
+        "name": "No bombs needed"
+      },
+      {
+        "number": 7,
+        "name": "No fuel needed"
+      },
+      {
+        "number": 8,
+        "name": "Super jump"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "8341ea366b7d1a3535aa8c10edfacd923422f78d73bd31b6586b6f6a1cdc42f2",
+    "patch_info": {
+      "publisher": "Mirrorsoft, 1986",
+      "patch_by": "Jon Attree",
+      "version": "1.1",
+      "build_screen": "652",
+      "build": "dynamite_dan_2_sprites",
+      "nex_md5": "970de29cb522cc0f003d2002f24ef766",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: ENTER on the menu (0: Enhanced colours), then any key at the title. In play Sinclair keys 6 left, 7 right, 9 up, 8 down, 0 jump (or Kempston), P pause, Q quit. Dan is a Next sprite, solid over ladders, cables and scenery, in front of enemies, behind the pipes and pillars the original puts in front of him: bright cyan, or painted with Enhanced colours on. Enemies, Blitzen, his ray, bombs, items and the panel keep the original's colours in both. Speed as the original. Changed cheats: Water is harmless and All items immediately use one jump each instead of the archive's RET (it set bombs unasked); Super jump is new. Left out: ray gun immunity and moving while falling (the menu shows 8), No sound (faster game), No items and Bombs turned off (no finish). Missing: Enhanced colours for the enemies, Blitzen, ray, bombs and items (painted, not yet drawn); the end of the game not reached in testing; hardware untested.",
+      "changes": "1.0: Dan is a Next hardware sprite in bright cyan (the owner's colour for him in Dynamite Dan), solid over ladders, cables and scenery; he still goes behind the pipes and pillars the original puts in front of him, cell by cell, and is drawn in front of the enemies. Enemies, Dr. Blitzen, his ray, the bombs and the items keep the game's own colours. The original's pace is kept. 1.1: Enhanced colours, a menu choice that starts off: Dan in every pose painted from the owner's approved painting, in the first game's colours for him; the enemies, Blitzen, the ray, the bombs and the items keep the game's colours; the default game is unchanged, byte for byte 1.0",
+      "tested": "1.1, both colour sets: NexClash differential verification on the whole 90,624-frame recording (islands 0 to 6, 8 airship flights, game over and the title) in lockstep at every hook, Dan's 3,569,751 sprite pixels with 0 wrong, and with Enhanced on each in the painting's colour; every one of Dan's 48 poses in every position; 10 and 15 broken builds caught; pace in JNext +0.35% Enhanced, -0.11% default; no flicker; a 15-minute soak clean; OverSpec from this menu with Enhanced on. Played by the owner in OverSpec: 1.0 on 2026-11-30, 1.1 with Enhanced colours on 2026-12-01: good. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: 1.1 good.",
+      "enhanced_1": "Dan from the owner's approved painting, in the first game's colours for him: yellow hair and boots, warm skin, a red shirt shaded in two reds and blue jeans in two blues, in every pose including the shimmer as he appears. The enemies, Dr. Blitzen, his ray, the bombs and the items keep the game's own colours in this version.",
+      "trainers_played": "Each checked in the simulator from saved states of the recording, with and without: energy never drops; drowning no longer ends the game; enemy drawing stops; Blitzen's routine and ray never run; an item is taken without touching it; a bomb is set with no dynamite; the airship flies with no fuel; the jump is twice as high",
+      "cheats_source": "The archive .pok for this release (spectrumcomputing.co.uk), every entry read and run against the code: 5 used as published, 2 replaced by targeted jumps, 5 left out; Super jump found in the game's code (the jump power-up's length, always)",
+      "nexclash": "bleughb/nexclash branch dynamite-dan-2-enhanced 93992134 (record dynamite_dan_2)"
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on the reference recording with both colour sets (90,624 frames from the title: islands 0-6, 8 airship flights, 20 bombs, game over and the title): at every hook (37,640 plots and their exits, 287 room set-ups, 28 backgrounds put back, the game-over fade) the original and the patched code from the same state, every register with R, memory, MMU, Dan's sprites against the original plot run on a blank screen, and with Enhanced on each of their 3,569,751 pixels' colour against the owner's painting; every hide; 37,641 checks of the shown sprites at the main loop; plot unit cases at four CPU speeds, every pose in every copy and row offset, unknown pictures; 10 (default) and 15 (Enhanced) broken builds detected; ROM path check clean",
+      "replay_when": "2026-12-01",
+      "emulator": "JNext headless: pace and flicker for both colour sets against the plain build, a 15-minute soak with Enhanced on against the .z80 (no freeze, loop or crash); OverSpec headless: the .nxc's menu with Enhanced on, the loading picture while patching, the title, play on the airship deck and in the island room below",
+      "emulator_when": "2026-12-01",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, 1.1 good",
+      "coverage": "One recording (play to game over on islands 0-6 and the airship) and random play, both colour sets; every pose of Dan the game can compose; not reached: the end of the game; the 8 cheats checked in the simulator with and without, not played through",
+      "coverage_when": "2026-12-01",
+      "timing": "Every hook entered at 3.5, 7, 14 and 28 MHz exits at that speed with the same results; R compared at every hook",
+      "timing_when": "2026-12-01",
+      "pace": "ORIGINAL",
+      "pace_measured": "Enhanced all: +0.35%; quiet: +0.42%; busy: +0.11%; default all: -0.11%",
+      "pace_where": "JNext headless, each colour set against the plain build; probe 27826 (the main loop, once a pass); input keyed to passes; lockstep on position, room, energy and score; 300 passes",
+      "pace_when": "2026-12-01",
+      "hardware_when": "2026-12-01"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "dynamite_dan_2",
+        "output": "sprites",
+        "engine": "dynamite_dan_2",
+        "nex_sha256": "872b42a07ac9845eaa006c3ff2a89ab5e706724de63345eb572cdf0b9b6b733b"
+      },
+      "set-0": {
+        "record": "dynamite_dan_2",
+        "output": "enhanced",
+        "engine": "dynamite_dan_2",
+        "nex_sha256": "791314cf007fd62587e74e039bca970205f967f767ac9a5915427da05ccfc2b8"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "dynamite_dan_2",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "Dynamite_Dan_II_PAINTING_SPRITES_painted.png",
+              "sha256": "598c6ad3a5b8e123392643595eb788a8304e0681e26e448cd6421e5c3870b6d1"
+            },
+            {
+              "name": "Dynamite_Dan_II_PAINTING_SPRITES_layout.json",
+              "sha256": "fd7c06dcff9b3de594fce6330a4e021dbe47b18f8be464c32d7ad7ef4fd34209"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

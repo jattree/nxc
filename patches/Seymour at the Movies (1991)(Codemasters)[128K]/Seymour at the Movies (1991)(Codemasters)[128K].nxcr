@@ -1,0 +1,377 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.seymour-at-the-movies-1991-codemasters-128k",
+  "revision": 2,
+  "game": {
+    "id": "seymour-goes-to-hollywood",
+    "title": "Seymour Goes to Hollywood"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.seymour",
+        "name": "seymour",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Code Masters, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Seymour at the Movies (1991)(Codemasters)[128K].tzx",
+          "kind": "tzx",
+          "size": 55982,
+          "sha256": "3599330efb43d1685d77609ea0d5ed3ca7d86ce9ff6ee026a4ae78cfb84d4909"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "30840f0b41f4009edad6c4b79902d76f803b22675dcf8fb1f57db2dba115c9ef",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original graphics"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7da9a171cd47c3a6cdccca0ddde5b2384b8d42f03928090019634f7c757300c4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "834f981a0218ddb103d735a81328a0e2d30f8242e557573afd0e6f13e4b380d1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite energy"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9a21f77369d92846f410e8b04b88851dc39e778b13751878e57c5433b91e5469",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original graphics"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "84e3fd65f9eaccdc97d4eedf70e1acecd83025022d27557715a8c3ac236e72d9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original graphics"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite energy"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b893735ae3184344da43e74c148096410dba7f7c6838db0538e3997e9b6999a5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite energy"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "25b7297ce11c9bf9bccbd1d6a5f5495c898d27f397fc190d51a88d141600f68f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original graphics"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite energy"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "32d4635ffebc76ccd58860252a57ce16f7b51ea9a2957b8e3ab809b9592ac949",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "eaf64c1901e5158502217a21d76160173b327fc740a72c28267031b5c51a0d1d"
+        }
+      },
+      "spans": []
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Original graphics",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original graphics"
+      },
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "DEC (HL) on the lives 0x8869 -> NOP; checked in play on the original",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Infinite lives",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Infinite lives"
+      },
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "DEC (HL) on the lives 0x8869 -> NOP; checked in play on the original",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "Infinite energy",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Infinite energy"
+      },
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "SUB B on the energy 0x886B -> NOP (bank 0); checked in play on the original",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "95e94dda69347380348c44907cd50335e0a8161d7f0839c6cd9552f92a877782",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original graphics"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Infinite lives"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Infinite energy"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "e4a10ff2c449dcbed00d51af7ee6021919fa113e6c89c8e2f0f202d0bb971c0c",
+    "patch_info": {
+      "publisher": "Code Masters, 1991",
+      "patch_by": "Jon Attree",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "seymour_sprites_loading",
+      "nex_md5": "d6515946456b408a635866f6cecaf019",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "changes": "1.1: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small feeder of the patch's own that hands the loader its blocks from memory filled from your tape. The fixed game is byte for byte 1.0's. | 1.0: Seymour is a Next hardware sprite in bright white with his black detail (he has no colour of his own in the original, so he took each square's colour), and the objects are sprites in their own colours. The patch starts from the original Code Masters tape, which unpacks itself, and installs the fix after it does, carrying no game code.",
+      "tested": "1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.1 not yet on hardware.",
+      "cheats_source": "Infinite lives and Infinite energy are the archive POKEs for this release, each checked in play; as menu options they are applied after the game unpacks. Every hazard goes through the one energy routine, so no further cheat was found. Both off by default."
+    },
+    "patch_proof": {
+      "toggle_1": "DEC (HL) on the lives 0x8869 -> NOP; checked in play on the original",
+      "toggle_2": "SUB B on the energy 0x886B -> NOP (bank 0); checked in play on the original",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.0 played by the owner, good",
+      "hardware_when": "2026-11-29",
+      "replay": "A machine-played recording (94 episodes, 41,530 frames, game over twice): every hook equal to the original, 6,465 Seymour plots pixel exact, 918 object draws. Pace within 0.05% of the original; flicker and soak clean.",
+      "replay_when": "2026-11-29",
+      "emulator": "OverSpec and JNext. 1.1 with the fix off (the plain .nex) in JNext, 2026-12-01: plays with no tape."
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "seymour",
+        "output": "loading",
+        "engine": "seymour",
+        "nex_sha256": "5a4a238108d8dc2474fc031446d73fca7fd334e0131acb824682e4b0b9a5056e"
+      },
+      "set-0": {
+        "record": "seymour",
+        "output": "option_orig",
+        "engine": "seymour",
+        "nex_sha256": "3a54198f85840e57b6e05b2786034adf4ea72e9f6ece8b610c2e9b41d48419e5"
+      },
+      "set-1": {
+        "record": "seymour",
+        "output": "option_lives",
+        "engine": "seymour",
+        "nex_sha256": "0ec0dc55ab451d2900a1ca1675d07d91a6da335b8dd7cdefd9145088b3ec11e1"
+      },
+      "set-2": {
+        "record": "seymour",
+        "output": "option_energy",
+        "engine": "seymour",
+        "nex_sha256": "c58e4e95e51f96a61790cdf0f8925d8c2f438e734b6b4061685eecd5adc7f538"
+      }
+    }
+  }
+}

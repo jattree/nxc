@@ -1,0 +1,623 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.quazatron-1986-hewson-consultants-aka-ziggurat",
+  "revision": 2,
+  "game": {
+    "id": "quazatron",
+    "title": "Quazatron"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.quazatron",
+        "name": "quazatron",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Hewson, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Hewson Consultants)[aka Ziggurat].z80",
+          "kind": "z80",
+          "size": 32313,
+          "sha256": "934aad01dc9eec122e6c37ab4db342348efab8700104a59226ecbeb187be95a7"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8325b3ecdb3086c2cf4a60ff8768ab39ef57c3b61e076d2899bdb766c2b70da6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e09dd755bae175923675ef53fd68c47199708fac2f2e6a7915e5407b5bfbcfe1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "palettes": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "066db2e49237d9591b57db83871d2068444b89d3670c8ff6922fb52c52a9f404",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3723d8e7d0b9a76a881d46bf3736f98cbc8af5c05440975e443ee74beaf40b12",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "474a1bc948e6af730ac2a9d8a11729889edc9fa57cb5f8c1c842ad475b72d416",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "21e0a482434cd9a7257bdd4975b84b4f025aeeba24d0909d2666243dd9150bb3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d6f14758d837a59133639e576d9e10eab06010d0d836055afd4397e4b84c0e8d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Centred view"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0b26ecf6967b4987f1150a716d95626e18e28be4b5aa52221a27d65086d4109f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a41913dea9ba4e715f7abece16c9a30be6839e8f4a06a2fff94a8ddd9eae2f32",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Centred view"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b50dee7be636d2257991608f1e87f8af40200473056326dba441746cee4c8195",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ddb8e5b5da1df27f038b2d9957196b55a89ce18832d9a7fed714f6f42a3d37aa",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Centred view"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7fd6febb66093c1b224d346b27d131470080c68d41ccf3b342003eb7d5e670da",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Colour"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Smooth scrolling"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Centred view"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Space also fires"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "677dac18d138e73d9ea85b2a43e5d2a0927c85bf94fc91ae1a3f94bee04ffe10",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "initial-palette": {
+      "label": "Initial Layer 2 deck palette",
+      "kind": "palettes",
+      "view": "base",
+      "access": "preview",
+      "file": "initial-palette.png",
+      "codec": "nxc.next-palette@1",
+      "params": {},
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4224,
+          "length": 64
+        }
+      ]
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Colour",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Colour"
+      },
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-3",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-2-3"
+      ],
+      "effect": "display",
+      "description": "The monochrome decks in colour: floors, walls, ramps, arrow panels, objects and pads each in their own tone, taken from the deck's own colour; every droid painted by its parts as a hardware sprite, the player's droid included. The panel below the play area is unchanged.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Smooth scrolling",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Smooth scrolling"
+      },
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-1-3",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-1-2-3",
+        "set-0-1-2-3"
+      ],
+      "effect": "timing",
+      "description": "Centred view changes the game logic: the scroll trigger. The game's edge bursts are replaced by single steps before an update, per axis, when the player moves that way and has passed the play area's centre (x 128, y 88); the update that follows is a normal one. Checked in the simulator against its rule at every decision on 4 recordings (16,000 frames), every settled scroll's background equal to a full render, the hooks IDENTICAL against that reference in 4 states; droids outside the view stay frozen as in the original (the view decides which are active). Display only: droids and shots glide between updates",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "Centred view",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Centred view"
+      },
+      "views": [
+        "set-1-2",
+        "set-0-1-2",
+        "set-1-2-3",
+        "set-0-1-2-3"
+      ],
+      "effect": "other",
+      "description": "Centred view changes the game logic: the scroll trigger. The game's edge bursts are replaced by single steps before an update, per axis, when the player moves that way and has passed the play area's centre (x 128, y 88); the update that follows is a normal one. Checked in the simulator against its rule at every decision on 4 recordings (16,000 frames), every settled scroll's background equal to a full render, the hooks IDENTICAL against that reference in 4 states; droids outside the view stay frozen as in the original (the view decides which are active). Display only: droids and shots glide between updates",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-3": {
+      "label": "Space also fires",
+      "binding": {
+        "stream": 3,
+        "kind": "toggle-logic",
+        "name": "Space also fires"
+      },
+      "views": [
+        "set-3",
+        "set-0-3",
+        "set-1-3",
+        "set-0-1-3",
+        "set-1-2-3",
+        "set-0-1-2-3"
+      ],
+      "effect": "input",
+      "description": "Space also fires changes one byte of the game's key table: option 2's fire key (0) reads its row together with the SPACE row, so 0 or SPACE fires. Option 4 (Kempston) and every other key are untouched. Checked in JNext with the host arrow keys; game state IDENTICAL with it on in 3 states",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "a5fff284c8f785e3b5ffd2fec2d1ecfdeeb27297f5eb722d54b66f9f95706a78",
+    "patch_version": "1.5",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Colour"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Smooth scrolling"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Centred view"
+      },
+      {
+        "stream": 3,
+        "kind": "toggle-logic",
+        "name": "Space also fires"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite power"
+      }
+    ],
+    "option_rules": [
+      "Centred view implies Smooth scrolling"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "6793b2b5e7902e944aed0906acc1eab3b00b2dae7ab469ff86cef38cd46e582c",
+    "patch_info": {
+      "publisher": "Hewson, 1986",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "fix_label": "Next build",
+      "version": "1.5",
+      "title": "Quazatron",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "build": "quazatron (NexClash branch nexttang/quazatron-pace-lib: the engine on the shared pace library hlib_pace)",
+      "nex_md5": "2d9d30d4d464cc1f678d328e173f3c91",
+      "notes": "Controls: choose 2 on CONTROL SELECTION for the cursor keys (fire 0), or 4 for a Kempston joystick. Space also fires (off by default): with 2, SPACE fires too. Colour (the Enhanced colours line): on, the colour game; off, the game's own picture. Smooth scrolling (off by default) glides the view. Centred view (off by default; turns Smooth scrolling on) keeps your droid mid-screen, about 0.12 s behind; other droids and shots glide between the game's updates. It changes the game: the view decides which droids move. P pauses; fire resumes. Known issues: in Centred view a few pixels at the edge of the play area can show, for some frames, what the game never drew there (the void's colour, or scenery from elsewhere, sometimes black), in about 1 frame in 18 in the simulator; Centred view runs about 1% slower than the original in long scrolling; on fast diagonal walks its view can jump up to 6 px in a frame; with a lot of sound a few more interrupts are missed than in the original. Missing: an even update rhythm, so the camera still wobbles 0.6-1.5 px on steady walks; the play area's edges in Centred view drawn ahead of the camera. JNext only; hardware untested.",
+      "changes": "1.3: the pace limiter now uses NexClash's shared pace library; the game's pace as 1.2 (within 0.4%). 1.2: droids in front of and behind each other as in the original (v1.2's drafts drew them the wrong way round); no black strips from new scenery at the view's edge; Centred view's pace; droids and shots glide in Centred view; fewer missed interrupts; the Space also fires option. 1.1: Centred view toggle. 1.0: colour scenery and painted sprites, Smooth scrolling, the original's pace kept by a pace limiter | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: Colour hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture",
+      "tested": "1.5: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; 1.0 played by the owner in JNext 2026-11-06: approved; 1.1 (Centred view) approved; 1.2 played by the owner in JNext 2026-11-06: approved; 1.3 approved by the owner 2026-11-07, run by script against v1.2 and the original",
+      "enhanced_1": "The monochrome decks in colour: floors, walls, ramps, arrow panels, objects and pads each in their own tone, taken from the deck's own colour; every droid painted by its parts as a hardware sprite, the player's droid included. The panel below the play area is unchanged."
+    },
+    "patch_proof": {
+      "replay": "Game state IDENTICAL in 43 runs, as 1.2's: v1.0's 6 recordings in 4 states, 4 bot recordings against the Centred reference game in 4 states, 3 with Space also fires; every run's verifier log (canvas against the colour model, sprite groups against their records, frames locked, camera filter, depth order, every-site clock matrix, 175,717 frames, 8,664 clock cases) equal to 1.2's line for line, so the picture is 1.2's; negatives detected 16 of 16",
+      "replay_when": "2026-11-08",
+      "emulator": "JNext 1.1.104 headless, v2.09 card read-only: an 8-direction Centred walk captured every frame (1,480 frames); option 2 with the arrow keys, SPACE and 0 firing; option 4 with a joystick (keys ignored); earlier sessions' soaks and flicker runs not repeated",
+      "emulator_when": "2026-11-08",
+      "coverage": "v1.0's coverage, plus the Centred reference: 4 bot recordings toward every side of the deck, scrolls in all four directions, deck edges, deck changes and deaths (r8: no cheats); not reached: lifts, the transfer game, later decks",
+      "coverage_when": "2026-11-08",
+      "hardware": "none",
+      "display_model": "At every commit the canvas equals the colour model (88,174,592 pixels at 2,266 commits over all states and recordings); sprites equal the painted image and the record at every E656 (114,583 groups); every frame the sprites are where the game put them against the scenery, plus a droid's or shot's glide offset in Centred view, or at the shown player (the player's groups), and the Layer 2 scroll is the shown origin (99,689 frames)",
+      "display_when": "2026-11-08",
+      "timing": "Every-site matrix: 8,664 cases over all states; the compositing window's two ends checked as a pair (28 MHz inside, the incoming clock back after); R compared at every hook",
+      "timing_when": "2026-11-08",
+      "pace": "ORIGINAL",
+      "pace_measured": "JNext, 10 trials a scene, lockstep against the original. v1.3 (v1.2 measured the same way, the same day): monochrome quiet +0.88% (+0.52%), busy +0.81% (+0.45%), scroll +1.14% (+1.04%); colour +0.73% (+0.63%), +0.80% (+0.45%), +1.07% (+1.02%); colour + Smooth scrolling +0.90% (+0.56%), +1.01% (+0.71%), +1.06% (+0.90%). The original's own scroll bursts, where it lags: colour +1.49% (+1.73%), monochrome +1.60% (+1.61%). Centred view in lockstep against the Centred reference game, its own scroll-step time left out: quiet -0.20% (-0.16%), scroll +1.00% (+1.47%); busy play leaves that lockstep at once. Every trial between -1.14% and +1.95%",
+      "pace_where": "JNext 1.1.104 headless; the plain .nex against the build, all from a pace fixture (LD A,R at B5B1 and the ISR's RNG call at BD6E made constant in all); probe 0xE0E2; input keyed to updates; 10 trials a scene (quiet: short sparse moves, no fire; busy: fire held; scroll: long pushes); game state compared at every update. Centred view in lockstep against the Centred reference game built the same way (a test-only .nex), its own scroll-step time left out (work/s9/anal9c.py)",
+      "pace_when": "2026-11-08",
+      "toggle_1": "Centred view changes the game logic: the scroll trigger. The game's edge bursts are replaced by single steps before an update, per axis, when the player moves that way and has passed the play area's centre (x 128, y 88); the update that follows is a normal one. Checked in the simulator against its rule at every decision on 4 recordings (16,000 frames), every settled scroll's background equal to a full render, the hooks IDENTICAL against that reference in 4 states; droids outside the view stay frozen as in the original (the view decides which are active). Display only: droids and shots glide between updates",
+      "toggle_2": "Space also fires changes one byte of the game's key table: option 2's fire key (0) reads its row together with the SPACE row, so 0 or SPACE fires. Option 4 (Kempston) and every other key are untouched. Checked in JNext with the host arrow keys; game state IDENTICAL with it on in 3 states"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "quazatron",
+        "output": "mono",
+        "engine": "quazatron",
+        "nex_sha256": "8d2a1719cb09a0c63ea8a59515099cc1ad5763942d4f893e91e853be9f0be62d"
+      },
+      "set-0": {
+        "record": "quazatron",
+        "output": "colour",
+        "engine": "quazatron",
+        "nex_sha256": "ff3a3a1362d2daf15f8a95f723ca3c21a0c47da936ad342d08dd30828056f388"
+      },
+      "set-0-1": {
+        "record": "quazatron",
+        "output": "colour_fastscroll",
+        "engine": "quazatron",
+        "nex_sha256": "e72a0a2b710d64afe3d295b2bea41a84f1fb4efe56500ca3167af044afa23bef"
+      },
+      "set-0-1-2": {
+        "record": "quazatron",
+        "output": "colour_fastscroll_centred",
+        "engine": "quazatron",
+        "nex_sha256": "d0b113c2992f52ed95c3e9c68af44bd5e008f31bb5e71d4e7df62aa78e279c22"
+      },
+      "set-0-1-2-3": {
+        "record": "quazatron",
+        "output": "colour_fastscroll_centred_space",
+        "engine": "quazatron",
+        "nex_sha256": "d35b50c5e4ba43f3ace78e69eae15dd41f7287980650c1be473eed2e23974359"
+      },
+      "set-0-1-3": {
+        "record": "quazatron",
+        "output": "colour_fastscroll_space",
+        "engine": "quazatron",
+        "nex_sha256": "581d7c2fea3eefff5ee1abe11c30237f55069fa61d9b37543f331897156b28e2"
+      },
+      "set-0-3": {
+        "record": "quazatron",
+        "output": "colour_space",
+        "engine": "quazatron",
+        "nex_sha256": "011b03c040a90bf69aa7c604d16e95db6e09541e8d01e6ecf61d176a4fef30d6"
+      },
+      "set-1": {
+        "record": "quazatron",
+        "output": "mono_fastscroll",
+        "engine": "quazatron",
+        "nex_sha256": "95bb6975753a4db20729a1394beea249e0f071ca58a0f5461418b64dfb3e8e35"
+      },
+      "set-1-2": {
+        "record": "quazatron",
+        "output": "mono_fastscroll_centred",
+        "engine": "quazatron",
+        "nex_sha256": "161bf747746e95eff6f3ef5ab3f00a9380f04a512082b1f2bb7af59d7ef6f464"
+      },
+      "set-1-2-3": {
+        "record": "quazatron",
+        "output": "mono_fastscroll_centred_space",
+        "engine": "quazatron",
+        "nex_sha256": "eb9a7092a8911165730da33c4318257e29902d554c5d28ff1c7b0d2d16acbd00"
+      },
+      "set-1-3": {
+        "record": "quazatron",
+        "output": "mono_fastscroll_space",
+        "engine": "quazatron",
+        "nex_sha256": "f8e1e2bc0f7aa5032a8db90ea6c2664aed79ef1bfd0543f91dd697878cc4086c"
+      },
+      "set-3": {
+        "record": "quazatron",
+        "output": "mono_space",
+        "engine": "quazatron",
+        "nex_sha256": "8599a7b18d29eafe8a7d9eb95bd98b70c8b840b858a7628ba30fddd01c36ca59"
+      }
+    }
+  }
+}

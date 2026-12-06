@@ -1,0 +1,269 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.gunrunner-1987-hewson-consultants",
+  "revision": 2,
+  "game": {
+    "id": "gunrunner",
+    "title": "Gunrunner"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.gunrunner",
+        "name": "gunrunner",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Hewson, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gunrunner (1987)(Hewson Consultants).z80",
+          "kind": "z80",
+          "size": 41284,
+          "sha256": "adca8f0f154cfaf4699c52d927ad5f07839c8bdfb4fdb1cd4dc5ea87ecf9fe75"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ccb972a127e1d04bd2981e9b3ed44df423e8fc3ad2c2e2e37fdf04d54d23977e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "43d4e7a0eaabb8a75e8e81e0c0d4f208492ab53e5971f72e180e96b306329b7a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d191af96d1f577929666bdef06ff485511e808fb3cd7cc17074226c2ebc196fd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "d79a04d05dfae4a4eb8dcf9b963820eb45caeec4910567e5a29678a843169c98"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "The Spec256 set's colours as they are, for the play window only: figures, scenery and stars in its 256 colours, the same look on every level, the rails taking the level's attribute as the set's renderer does.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jao Paulo",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "42bfaa96e2a5e11f244f770d978774a12a59d8a6079d53b15e9c773d0e923da9",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "No enemies"
+      },
+      {
+        "number": 3,
+        "name": "Immunity"
+      },
+      {
+        "number": 4,
+        "name": "Infinite poison"
+      },
+      {
+        "number": 5,
+        "name": "Infinite jet pac"
+      },
+      {
+        "number": 6,
+        "name": "Infinite shield"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "8f894a9480d095b18ddfb528a22574778502a44b95e046c9cd3fa94dab8c7beb",
+    "patch_info": {
+      "publisher": "Hewson, 1987",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jao Paulo",
+      "fix_label": "Original colours",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "gunrunner v1.0 (NexClash main c086e2b + engine gunrunner, private clone)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",
+      "notes": "Keys: press a key at the picture, then 1 keyboard (M right, N left, S up, X down, A fire, Symbol Shift poison, P pause), 2 Kempston (Space poison), 3 Sinclair or 4 define keys. Default: the original game, picture and all: each level's play area is one colour on black, so it never had colour clash. Enhanced, on the menu, off by default: the play window in the Spec256 set's colours on Layer 2; one look for every level. Sinclair's whole 48K ROM; the 48K game with its beeper sound; fits a 1MB Next. Known issues: pace in JNext against the original, 12 runs of 800 updates in lockstep: whole -1.87 to -0.08%, quiet thirds -1.64 to -0.07%, busy thirds -2.37 to +0.20%, slowest 20 updates up to +6.59%. Missing: in Enhanced the panel, title, menus and level text stay in the original colours (the set paints them too; the panel's lit items would be lost); natural play past level 1.",
+      "changes": "1.0: the original game with Sinclair's 48K ROM as the whole alt ROM, no game byte changed in the default; Enhanced: the play window in the Spec256 colours on a double-buffered Layer 2, off by default; six tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "enhanced_1": "The Spec256 set's colours as they are, for the play window only: figures, scenery and stars in its 256 colours, the same look on every level, the rails taking the level's attribute as the set's renderer does.",
+      "cheats_source": "The archive's POKEs for this release, each tested in the simulator with the same keys with and without it: Infinite lives, No enemies and Immunity (lives never fall), Infinite poison (three shots leave the count at 3, Immunity on in both runs), Infinite jet pac and Infinite shield (the meter never falls; the pick-up set by a test poke). None omitted.",
+      "nex_md5": "7cb1984f1758022536799ce706d73597"
+    },
+    "patch_proof": {
+      "replay": "9 recordings, 21270 frames, 43206 hook runs, each against the original to the same point: every register with R, all 48K RAM bar the dead stack, MMU, clock; 2931 published pictures, 76206000 pixels against an independent plane model driven by the game's own instructions. Failures: none. 10 broken builds caught of 10; ABI cases 1152.",
+      "replay_when": "2026-11-08",
+      "emulator": "JNext 1.1.104 headless: through the real .NEXCLASH loader on a private NextZXOS 26.11 card copy, default, Enhanced, all cheats in each, output byte for byte as nxc.py makes it, reaching play; soak 15 emulated minutes; flicker",
+      "emulator_when": "2026-11-08",
+      "coverage": "Scripted input: title, options, deaths, game over; all 19 levels by a test poke of the level number; not reached: natural play past level 1, natural game completion",
+      "coverage_when": "2026-11-08",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "display_model": "The play area has no colour clash in the original, so none is fixed. Layer 2 window (208 x 125) double-buffered over the ULA: the canvas mirrors every write to the game's buffer; the ULA picture stays the game's own",
+      "display_when": "2026-11-08",
+      "timing": "Default: no hook, 3.5 MHz. Enhanced: see the review notes. A test-only fixture reads R as a constant so original and build keep one state",
+      "timing_when": "2026-11-08",
+      "pace": "ORIGINAL",
+      "pace_measured": "level 1 seed 1: -0.92% (quiet -0.25%, busy -1.75%); level 5 seed 1: -0.98% (quiet -0.28%, busy -1.21%); level 9 seed 1: -0.63% (quiet -0.22%, busy -0.50%); level 17 seed 1: -0.59% (quiet -0.16%, busy -0.22%)",
+      "pace_where": "JNext 1.1.104, Enhanced against the original .z80 on a 48K machine, game state in lockstep",
+      "pace_when": "2026-11-08",
+      "hardware_when": "2026-11-27"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "gunrunner",
+        "output": "loading",
+        "engine": "gunrunner",
+        "nex_sha256": "ffd27fda8c253db6867c5cd2424ed2b7b3df9fe7205d99b335bf8acf38baee74"
+      },
+      "set-0": {
+        "record": "gunrunner",
+        "output": "enhanced_loading",
+        "engine": "gunrunner",
+        "nex_sha256": "5c56be069efc8b6d326dd26135828ca9f625cc1c31e70ebddcb43b0e112b56c3"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "gunrunner",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "gunrunner.256",
+              "sha256": "1dc4ece7e397bc0eae88ba33d2006c7bf9f84bb38ee93f0ee25ec3a438b718f7",
+              "role": "Enhanced: the Spec256 set \"Gun Runner\" (painter Jao Paulo) as a .256, staged beside the snapshot; game data, never in this repo; not a recording."
+            },
+            {
+              "name": "gunrunner_palette.json",
+              "sha256": "5932d2ccd890f80cdb231192f55cfae55f4fd0f594db1716da214138ba87e30a",
+              "role": "Enhanced: the Spec256 emulator's 256 colours as RGB (emu256 datos.js PALETTE_RGB), staged beside the set; never in this repo; not a recording."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.bravestarr-1987-go-128k",
+  "revision": 2,
+  "game": {
+    "id": "bravestarr",
+    "title": "BraveStarr"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.bravestarr",
+        "name": "bravestarr",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Go!, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "BraveStarr (1987)(Go!)[128K].z80",
+          "kind": "z80",
+          "size": 45011,
+          "sha256": "c421fffc6f5959cae3ea33cd0cbcafe879e51e20733699e54a95b3fc9b410cd5"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "89822fb373807bff07a27400f1cffcbb70fea8b6a68139534b48ef0095fa7095",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a90e10560ca4c883f6a8517e52647e7dc108968c92062f12ed8bca6ed52fedcb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "07cc81dbf190ec85d31d3370bfccb22e3e3f9d7f269532f0682575f3726e38b1"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "e7496b70999a63972354d461c3871da190d8fac895fceb8467808b34c27d7961",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "No gargoyles"
+      },
+      {
+        "number": 2,
+        "name": "Keep nine days"
+      },
+      {
+        "number": 3,
+        "name": "Start with full firepower"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "b55016a00502e1c1e1700ac20270af9bb49720c92c8318b2b4bd2d12a25788a4",
+    "patch_info": {
+      "publisher": "Go!, 1987",
+      "fix_label": "Colour clash fix",
+      "version": "1.0",
+      "build_screen": "nex",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "cheats_source": "No gargoyles is the archive's POKE, checked in play: neither gargoyle type appears. Keep nine days replaces the archive's time POKE, which skipped the timeout, the victory and the restart key: the days stay at nine while the hours still run and the normal victory survives. Start with full firepower was found in this release's code: a new game starts at the top gun level. All three tested in every combination; all off by default.",
+      "nex_md5": "be574f299977ab6a30192e916d35136b"
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-29",
+      "replay": "37,218 frames through victory. 6,524 hardware pictures and 59,165,779 game screen reads match. All 581 sliding pace windows within 2% on each of two routes; three trainers; 16 menu paths. (NexClash record bravestarr, sprite build be574f29)",
+      "replay_when": "2026-11-28"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "bravestarr",
+        "output": "sprites",
+        "engine": "bravestarr",
+        "nex_sha256": "9b8205ace5c40b9ad651e3c46fc21a30266609cb625a43056c27b5cac33991ec"
+      }
+    }
+  }
+}

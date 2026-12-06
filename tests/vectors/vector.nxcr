@@ -1,0 +1,181 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.vector.recipe",
+  "revision": 1,
+  "game": {
+    "id": "nxc.vector",
+    "title": "NXC synthetic vector"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "v3": {
+      "release": "Synthetic v3 snapshot",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "game_v3.z80",
+          "kind": "z80",
+          "size": 1487,
+          "sha256": "c7b533dfcb47588222dec62213044ba1cf678ed4de6d3fa890928c6f8d461fa5"
+        }
+      ]
+    },
+    "v1": {
+      "release": "Synthetic v1 snapshot",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "game_v1.z80",
+          "kind": "z80",
+          "size": 1426,
+          "sha256": "5b4427872bfc778700ea581322a3d723ac3cd91173d97593df79fd16b3d4f800"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "targets": [
+        "v3",
+        "v1"
+      ],
+      "base": "enhanced",
+      "sets": [],
+      "mask": [
+        {
+          "bank": 5,
+          "offset": 200,
+          "length": 8
+        }
+      ],
+      "banks_sha256": "4a53d46b18c4216a505e9fec25ea098f3b9a2c809a23c8c8dc3bb697b6e55e59",
+      "coverage": {
+        "sprites": "partial"
+      }
+    },
+    "translated": {
+      "targets": [
+        "v3",
+        "v1"
+      ],
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "language",
+          "name": "Vector"
+        }
+      ],
+      "mask": [
+        {
+          "bank": 2,
+          "offset": 40,
+          "length": 4
+        },
+        {
+          "bank": 5,
+          "offset": 200,
+          "length": 8
+        }
+      ],
+      "banks_sha256": "4a53d46b18c4216a505e9fec25ea098f3b9a2c809a23c8c8dc3bb697b6e55e59",
+      "coverage": {
+        "translations": "partial"
+      }
+    }
+  },
+  "assets": {
+    "figure": {
+      "label": "Eight synthetic bitmap rows",
+      "kind": "sprites",
+      "view": "base",
+      "access": "editable",
+      "owner": "base",
+      "file": "figure.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 8,
+        "height": 8
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 200,
+          "length": 8
+        }
+      ]
+    },
+    "message": {
+      "label": "Language option text",
+      "kind": "translations",
+      "view": "translated",
+      "access": "editable",
+      "owner": 1,
+      "file": "message.txt",
+      "language": "en",
+      "codec": "nxcr.text@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+        "first": 32,
+        "pad": " "
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 40,
+          "length": 4
+        }
+      ]
+    }
+  },
+  "credits": [
+    {
+      "who": "NXC project",
+      "role": "Synthetic conformance vector"
+    }
+  ],
+  "checks": [
+    {
+      "view": "base",
+      "target": "v3",
+      "kind": "export",
+      "result": "pass",
+      "who": "NXC conformance tests",
+      "evidence": "tests/test_nxcr.py compares the selected bytes with the synthetic vector.",
+      "patch_sha256": "b18c1e976417705192bde8e59c5004205aa17b89ff2ca536ee4f3fb92bb8915d"
+    },
+    {
+      "view": "base",
+      "target": "v1",
+      "kind": "export",
+      "result": "pass",
+      "who": "NXC conformance tests",
+      "evidence": "tests/test_nxcr.py compares the selected bytes with the synthetic vector.",
+      "patch_sha256": "b18c1e976417705192bde8e59c5004205aa17b89ff2ca536ee4f3fb92bb8915d"
+    },
+    {
+      "view": "translated",
+      "target": "v3",
+      "kind": "export",
+      "result": "pass",
+      "who": "NXC conformance tests",
+      "evidence": "tests/test_nxcr.py compares the selected bytes with the synthetic vector.",
+      "patch_sha256": "b18c1e976417705192bde8e59c5004205aa17b89ff2ca536ee4f3fb92bb8915d"
+    },
+    {
+      "view": "translated",
+      "target": "v1",
+      "kind": "export",
+      "result": "pass",
+      "who": "NXC conformance tests",
+      "evidence": "tests/test_nxcr.py compares the selected bytes with the synthetic vector.",
+      "patch_sha256": "b18c1e976417705192bde8e59c5004205aa17b89ff2ca536ee4f3fb92bb8915d"
+    }
+  ]
+}

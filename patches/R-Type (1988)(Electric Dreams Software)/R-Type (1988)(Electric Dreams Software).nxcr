@@ -1,0 +1,696 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.r-type-1988-electric-dreams-software",
+  "revision": 2,
+  "game": {
+    "id": "r-type",
+    "title": "R-Type"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.r-type",
+        "name": "r_type",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1988)(Electric Dreams)[a2].tap",
+          "kind": "tap",
+          "size": 132823,
+          "sha256": "5c717a51b6eb12dd7848c09e1c389e60ac07ea74c693552d84eb6715f4527f73"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1989)(MCM)(ES)(en)(Side A).tzx",
+          "kind": "tzx",
+          "size": 37952,
+          "sha256": "e531572ca38305e931376714a494305306b4fa901223dd01e5f391760313c651"
+        },
+        {
+          "name": "R-Type (1989)(MCM)(ES)(en)(Side B).tzx",
+          "kind": "tzx",
+          "size": 95341,
+          "sha256": "01cc99f10ddb21484af1c705a7cee4d3e945649052704207ba63925711167d5e"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1988)(Electric Dreams)[+D multiload].tap",
+          "kind": "tap",
+          "size": 137935,
+          "sha256": "5f841cd8c3f95c0c50a5802a63f7c697db6720c902f18d649056c53b2582ab62"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1988)(Electric Dreams).tzx",
+          "kind": "tzx",
+          "size": 139632,
+          "sha256": "5942fe287026e8eb58981c706887b5affe25e82adc326f959788a4ed2e7bd518"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1988)(Electric Dreams)[a3].tzx",
+          "kind": "tzx",
+          "size": 138846,
+          "sha256": "41e3a25bde1d8354f33bac444ecc3a9d94242bded0a445d65af13f2a9bb3421e"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Biz, The - R-Type (1990)(Ocean)(Side A).tzx",
+          "kind": "tzx",
+          "size": 43520,
+          "sha256": "338583a42b7923104a1f9b96e3807a6bedf2d6bc6538e4fc1d30eca064d05cfd"
+        },
+        {
+          "name": "Biz, The - R-Type (1990)(Ocean)(Side B).tzx",
+          "kind": "tzx",
+          "size": 95635,
+          "sha256": "b4cfdab19aba60b44982d41947f26de12939d769db2e9e462258ebc45f14a781"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Electric Dreams, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "R-Type (1988)(Electric Dreams)[a].tzx",
+          "kind": "tzx",
+          "size": 43384,
+          "sha256": "a92a6fe4d5c29099cc58237daf1ba2f5651086227d95f1109c2c488991f57165"
+        },
+        {
+          "name": "Biz, The - R-Type (1990)(Ocean)(Side B).tzx",
+          "kind": "tzx",
+          "size": 95635,
+          "sha256": "b4cfdab19aba60b44982d41947f26de12939d769db2e9e462258ebc45f14a781"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "7fa7360165abbc41e557a476b4e92c75d796a544f29505620c93135909f5e4fc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "80c4d46535d3aaeb11f0e040e7577b303de5273f90db73fd04e1e1c88fa939b6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "860ef56c248e8fe2b6c6a5e37090b6c4f70606bbb571b7b7f95b351d55c5a7cf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "music": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "AY effects, no music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "6b6fd56522e54640ae94cad8341e94401d31c52dbdf4d42da183aa9fc2f7a67e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "sfx": "unmapped"
+      }
+    },
+    "set-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "f4dad1e19867942ead03c99b58c9692cf5e0cb4839d3ae8c3b5595fa8c69d63c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "d3a0fbca89b463a8cca999c16713e24475a2fa0ad01587b8d41036e11beae262",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "music": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "AY effects, no music"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "035a198175d5b27ec0f402d6c836c5b45cde5d04983cf385b77cdbf09d5ff532",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "sfx": "unmapped"
+      }
+    },
+    "set-0-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "6f55e2b5c5a60d8eb0bebc4c7fccdfc8e836601b46920ccedffdddd427c4228a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "7272c70fa37ff9a3fa34b412943a4a6c2fc4c4e397a2e16e55639de542845b79",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "music": "unmapped"
+      }
+    },
+    "set-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "AY effects, no music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "24e9708ec1315bc0a4c73f7a94ab54ba06e9def665867df1ad9b5dc02dd2b073",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "sfx": "unmapped"
+      }
+    },
+    "set-0-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "19f7f5c4e87a6bd6a25ee74b98107776c6a34502b9db09264e085f7793318adc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "music": "unmapped"
+      }
+    },
+    "set-0-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Advanced intro screen"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "AY effects, no music"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Kempston mouse"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "40322e023c80d33438b54d29556f01430829785483091a73d2c1a98788ec8ef7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "sfx": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590",
+          "target-1": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590",
+          "target-2": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590",
+          "target-3": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590",
+          "target-4": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590",
+          "target-5": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590",
+          "target-6": "fd76fe285c46ff5314e6f227888ba5df3e0c431188db50348de23ae071a6d590"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Advanced intro screen",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Advanced intro screen"
+      },
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-3",
+        "set-0-1-3",
+        "set-0-2-3"
+      ],
+      "effect": "other",
+      "description": "Music, changes the game logic: Goodboy & Tiboh's AY player and 16 tunes in bank 26, ticked from the game's interrupt (0xBE2D) on its own stack, tunes started at the mod's moments, the music's own AY effects in place of the beeper ones (21 effect numbers, 3 effect calls skipped), as the mod's SOUND=MSX; the AY quietened at the pause. OverSpec 0.8.20261129 headless, levels 1-8 by the game's level-end countdown (5-8 from tape banks 58-61): tune 8 at start and title, the level's own tune 0-7 at each life, 0B each level done, 0D each of the 8 bosses, 0A mission over, 0E continue; the player ticked on every interrupt (bank 26 mapped 77,151 times, only by the glue), the beeper silent, 7FFD written 22 times as in Dean's build. JNext 1.3.5 headless (levels 1, 3, 5, 8): the same tunes at the same moments, bank 26 mapped only by the glue, 7FFD written only by the loader and Dean's level fetch. Unit tests: the glue on a Z80, a 7FFD write caught. Not seen: level 8's boss tune 0F (its object code 0xEFE0 never ran)",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Music",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Music"
+      },
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-3",
+        "set-0-1-3"
+      ],
+      "effect": "audio",
+      "description": "Music, changes the game logic: Goodboy & Tiboh's AY player and 16 tunes in bank 26, ticked from the game's interrupt (0xBE2D) on its own stack, tunes started at the mod's moments, the music's own AY effects in place of the beeper ones (21 effect numbers, 3 effect calls skipped), as the mod's SOUND=MSX; the AY quietened at the pause. OverSpec 0.8.20261129 headless, levels 1-8 by the game's level-end countdown (5-8 from tape banks 58-61): tune 8 at start and title, the level's own tune 0-7 at each life, 0B each level done, 0D each of the 8 bosses, 0A mission over, 0E continue; the player ticked on every interrupt (bank 26 mapped 77,151 times, only by the glue), the beeper silent, 7FFD written 22 times as in Dean's build. JNext 1.3.5 headless (levels 1, 3, 5, 8): the same tunes at the same moments, bank 26 mapped only by the glue, 7FFD written only by the loader and Dean's level fetch. Unit tests: the glue on a Z80, a 7FFD write caught. Not seen: level 8's boss tune 0F (its object code 0xEFE0 never ran)",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "music"
+      ]
+    },
+    "stream-2": {
+      "label": "AY effects, no music",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "AY effects, no music"
+      },
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-2-3",
+        "set-0-2-3"
+      ],
+      "effect": "audio",
+      "description": "AY effects, no music (changes the game logic): the mod's other AY sound effects player in place of the beeper effects (0xF87C-0xFB44), the interrupt's three sound tasks pointed at its tick, 2 effect numbers, as the mod's SOUND=CPC; the AY quietened at the pause. OverSpec 0.8.20261129 headless, levels 1-8, each boss, pause, mission over, name entry, continue: AY written on 1,491 of 1,500 frames of level 1 and 3,393 of 3,400 of level 3, the beeper silent, banks 25-27 never mapped, 7FFD written 22 times as in Dean's build. JNext 1.3.5 headless (levels 1, 3, 5, 8): the same moments, 7FFD written only by the loader and Dean's level fetch",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "sfx"
+      ]
+    },
+    "stream-3": {
+      "label": "Kempston mouse",
+      "binding": {
+        "stream": 3,
+        "kind": "toggle-logic",
+        "name": "Kempston mouse"
+      },
+      "views": [
+        "set-3",
+        "set-0-3",
+        "set-1-3",
+        "set-2-3",
+        "set-0-1-3",
+        "set-0-2-3"
+      ],
+      "effect": "input",
+      "description": "Kempston mouse, changes the game logic: the mod's MOUSE option, its driver in bank 4 (0xF618-0xF796) and hooks (input reader, buttons as keys, name entry, fire test, title loop, the ship placed at a life start), its two 7FFD pagings made MMU7 writes of the same length. OverSpec 0.8.20261129 headless: the mouse's button starts the game (control 2), the ship follows the mouse (x 04 to 0B right, y 0A to 0F down, and back), levels 1-8, name entry and continue by the button; banks 25-27 never mapped, 7FFD written 22 times as in Dean's build. JNext 1.3.5 headless, the driver's reads answered at the CPU (JNext has no scripted mouse): the ship follows (x 04 to 0F and back), levels 1, 3, 5, 8, mission over, continue",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "9fb16520b51128b5413c8be97ec50f77eb1b2af9874fea81a25ac07bfc5dbe4e",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Advanced intro screen"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Music"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "AY effects, no music"
+      },
+      {
+        "stream": 3,
+        "kind": "toggle-logic",
+        "name": "Kempston mouse"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Absolute invincibility"
+      },
+      {
+        "number": 4,
+        "name": "Immortality"
+      }
+    ],
+    "option_rules": [
+      "Music excludes AY effects, no music"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations"
+    ],
+    "patch_proof_sha256": "cdd501105df6381aec827965061e03d6df4b859329ef606cb88b8c298117deaf",
+    "patch_info": {
+      "publisher": "Electric Dreams, 1988",
+      "patch_by": "Bleugh",
+      "version": "1.2",
+      "build_screen": "nex",
+      "build": "r_type_tape_sprites_loading",
+      "nex_md5": "16e4645ef701f4678d4de7d4fb915cac",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Music, AY sound effects and Kempston mouse from Goodboy & Tiboh's R-Type GT mod (2019), their own code and data, with their permission",
+      "notes": "Layer 2 scenery with half-pixel hardware scroll, figures as filled hardware sprites that glide; the original code runs as the logic. 1.2 adds three options from Goodboy & Tiboh's R-Type GT mod (2019), with their permission: Music (16 AY tunes: each level, title, boss, level done, mission over, continue, with the music's own AY sound effects), AY effects, no music (the mod's other AY effects in place of the beeper) and Kempston mouse (the ship follows the mouse; start and fire with its buttons). Music and AY effects, no music are never on together; both off is the original beeper sound. The mod's cheat is trainer 1. Left out of the mod: its longer mission-over wait, music during the pause, its title wait and its level 8 edit. The game file is the tape: plain, MCM, +D or the Speedlock releases (those need the NXC loader with byte maps). Too large for the in-NEX menu: the loader builds it with your choices. Needs a 2MB Next. The 1.0 snapshot patch is kept beside this one as [RZX snapshot].",
+      "changes": "1.0: first NXC patch, from the nexclash r_type SpecNext build with the loading screen at ENTER. | 1.1: accepts the tape dumps (plain, MCM, +D, Speedlock); known-bad dumps are refused with the reason. | 1.2: Music, AY effects, no music and Kempston mouse options from Goodboy & Tiboh's R-Type GT mod (2019).",
+      "tested": "1.0 run on a Spectrum Next through the NXC loader by the owner, 2026-11-22 (works); 1.2 played by the owner with Music on a Spectrum Next (KS3), 2026-12-01: the music fine, first start 40.2 s; 1.1 and 1.2's other options in emulators and on the loader's Z80 harness only; not played through every level by hand. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: 1.2 good.",
+      "nexclash": "bleughb/nexclash 86c9b347 (R-Type tape route), unchanged; the three options are laid over its build by jattree/nxc tools/mods/rtype_gt.py"
+    },
+    "patch_proof": {
+      "replay": "Verify : none: not verified (emulator evidence only; games/r_type.md \"Evidence\"); Result : BUILT, NOT VERIFIED; Checks : COMPLETE: rom_paths not run (no recordings)",
+      "replay_when": "2026-12-01",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, 1.2 good (earlier: Spectrum Next: the owner ran 1.0 (the snapshot patch, same game build) through the NXC loader, 2026-11-22: works. The owner played 1.2 with Music on a Spectrum Next (KS3), 2026-12-01: the music fine, first start 40.2 s. 1.2's other options not yet run on hardware)",
+      "hardware_when": "2026-12-01",
+      "emulator": "JNext headless: the tape build plays level 1 with the fix on and with it off (nexclash games/r_type.md, 2026-12-01); every target rebuilds the same .nex (nxc.py --bare) and the NXC loader's Z80 harness builds it from a plain, a Speedlock and a set target. 1.2: OverSpec 0.8.20261129 headless, the default and each option through levels 1-8, every boss, the level 3 battleship, pause, mission over, name entry, continue and back to the title; JNext 1.3.5 headless as a cross-check (levels 1, 3, 5, 8); the loader's Z80 harness builds every target with every allowed choice of options, as nxc.py does",
+      "emulator_when": "2026-11-30",
+      "coverage": "Not covered: a full playthrough by hand; level 8's boss tune (its object code 0xEFE0 never ran in emulation); the replay equivalence check (no recordings); a 1MB Next (needs 2MB); the Kempston mouse on a real PS/2 mouse; AY effects, no music and Kempston mouse on hardware",
+      "coverage_when": "2026-11-30",
+      "toggle_1": "Music, changes the game logic: Goodboy & Tiboh's AY player and 16 tunes in bank 26, ticked from the game's interrupt (0xBE2D) on its own stack, tunes started at the mod's moments, the music's own AY effects in place of the beeper ones (21 effect numbers, 3 effect calls skipped), as the mod's SOUND=MSX; the AY quietened at the pause. OverSpec 0.8.20261129 headless, levels 1-8 by the game's level-end countdown (5-8 from tape banks 58-61): tune 8 at start and title, the level's own tune 0-7 at each life, 0B each level done, 0D each of the 8 bosses, 0A mission over, 0E continue; the player ticked on every interrupt (bank 26 mapped 77,151 times, only by the glue), the beeper silent, 7FFD written 22 times as in Dean's build. JNext 1.3.5 headless (levels 1, 3, 5, 8): the same tunes at the same moments, bank 26 mapped only by the glue, 7FFD written only by the loader and Dean's level fetch. Unit tests: the glue on a Z80, a 7FFD write caught. Not seen: level 8's boss tune 0F (its object code 0xEFE0 never ran)",
+      "toggle_2": "AY effects, no music (changes the game logic): the mod's other AY sound effects player in place of the beeper effects (0xF87C-0xFB44), the interrupt's three sound tasks pointed at its tick, 2 effect numbers, as the mod's SOUND=CPC; the AY quietened at the pause. OverSpec 0.8.20261129 headless, levels 1-8, each boss, pause, mission over, name entry, continue: AY written on 1,491 of 1,500 frames of level 1 and 3,393 of 3,400 of level 3, the beeper silent, banks 25-27 never mapped, 7FFD written 22 times as in Dean's build. JNext 1.3.5 headless (levels 1, 3, 5, 8): the same moments, 7FFD written only by the loader and Dean's level fetch",
+      "toggle_3": "Kempston mouse, changes the game logic: the mod's MOUSE option, its driver in bank 4 (0xF618-0xF796) and hooks (input reader, buttons as keys, name entry, fire test, title loop, the ship placed at a life start), its two 7FFD pagings made MMU7 writes of the same length. OverSpec 0.8.20261129 headless: the mouse's button starts the game (control 2), the ship follows the mouse (x 04 to 0B right, y 0A to 0F down, and back), levels 1-8, name entry and continue by the button; banks 25-27 never mapped, 7FFD written 22 times as in Dean's build. JNext 1.3.5 headless, the driver's reads answered at the CPU (JNext has no scripted mouse): the ship follows (x 04 to 0F and back), levels 1, 3, 5, 8, mission over, continue"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "r_type",
+        "output": "tape_loading",
+        "engine": "r_type",
+        "nex_sha256": "46894d15ba19b24846a25eeaa43c2b961cac706e6f8ccdb9fef3f6fc7e124ba2"
+      }
+    }
+  }
+}

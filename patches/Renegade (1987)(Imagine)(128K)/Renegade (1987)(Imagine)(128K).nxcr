@@ -1,0 +1,252 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.renegade-1987-imagine-128k",
+  "revision": 2,
+  "game": {
+    "id": "renegade",
+    "title": "Renegade"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Renegade (1987)(Imagine)(128K).z80",
+          "kind": "z80",
+          "size": 93965,
+          "sha256": "9435e9a01706e3a2b669a5a079c2fedba6ddcc93807028dd273b95c4e7747c64"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "07155e815682e1946120a8737700c2f22246a689d405cc65c1fabc30fe732f68",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cf7c4e8c8ded2ae4b36d47373b014c6fbced234376e83bb0b9b85c06f1aceda0",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "235136a7fec933ebe9affaccb56e5bf41f75e347d9d9d35d99f93f2cb5a368c8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Black outline"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e374ec2acf472c2b051d1001df6e59c42cb830c2ac50fbb0906ffe2ea9e04ef2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "deadf6c087b3687bee2b7b635c3e113756d54c6a2140672779e6acdcb3859779"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "The fighters, bikers and gang members in fuller colour with more detail.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Black outline",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Black outline"
+      },
+      "views": [
+        "set-1"
+      ],
+      "effect": "other",
+      "description": "Select Black outline in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "3d806c4ccaaea1900033583b71bbe73bc87eb7ed89aaa534a93e6759782c7ec3",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Black outline"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "No death"
+      },
+      {
+        "number": 4,
+        "name": "Easy fight, one-hit falls"
+      },
+      {
+        "number": 5,
+        "name": "Start at level 2"
+      },
+      {
+        "number": 6,
+        "name": "Start at level 3"
+      },
+      {
+        "number": 7,
+        "name": "Start at level 4"
+      }
+    ],
+    "option_rules": [
+      "Enhanced excludes Black outline"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "c8266484737e178f81595d7382c95f971201e696730053771b40c5aac33403c3",
+    "patch_info": {
+      "publisher": "Imagine, 1987",
+      "patch_by": "Jon Attree",
+      "version": "1.4",
+      "build_screen": "nex",
+      "build": "renegade128_sprites.nex",
+      "nex_md5": "1e2b389b9ca2744109d8d72cdacbb38b",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours from the MVV package's older Spec256 conversion, painter not established",
+      "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy. 1.4 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "enhanced_1": "The fighters, bikers and gang members in fuller colour with more detail.",
+      "notes": "Figures keep their own lines. Select Black outline for an extra black edge on the default colours.",
+      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the game holds the original's pace in busy fights, and skips enemy moves about as often as the original instead of far more: the sprite updates' time is paid back from the game's own logic at once, and interrupts stay on while sprites load. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: no added white outline: the fighters start with the ring off in both colour sets, and Black outline stays available with the default colours; the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "display_model": "Original game artwork without an added white outline.",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.4 played by the owner, good",
+      "replay": "1.4: the outline change checked in JNext pictures (778 added white edge pixels before, 0 after) and all 384 selections with the fix on and 128 with it off rebuild. 1.2 (2026-11-08, NexClash branch nexttang/renegade-pace, K windows, interrupts on through uploads, R kept at every hook): 4 recordings, 106055 frames, IDENTICAL with R compared, 18 of 18 negatives detected, 5 of them new, unit tests pass. Older: 1.1 (2026-11-07, nexclash main 102091f, hooks give back the caller's CPU speed): 4 recordings, 106055 frames, IDENTICAL, 13 of 13 negatives detected, unit tests pass. 1.0: 4 bot recordings, 106055 frames, against the original: IDENTICAL within the counted allowances in games/renegade128.md; hooks ran; 13 of 13 negatives detected; stamped 2026-11-03",
+      "coverage": "all four levels and past the last boss by a bot with cheats; ending frames not looked at; joysticks not exercised",
+      "replay_when": "2026-11-08",
+      "emulator_when": "2026-11-08",
+      "hardware_when": "2026-11-29"
+    }
+  }
+}

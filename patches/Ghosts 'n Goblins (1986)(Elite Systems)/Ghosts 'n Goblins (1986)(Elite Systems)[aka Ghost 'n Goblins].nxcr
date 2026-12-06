@@ -1,0 +1,243 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.ghosts-n-goblins-1986-elite-systems-aka-ghost-n-goblins",
+  "revision": 2,
+  "game": {
+    "id": "ghosts-n-goblins",
+    "title": "Ghosts 'n Goblins"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.gng",
+        "name": "gng",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Elite, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Ghosts 'n Goblins (1986)(Elite Systems)[aka Ghost 'n Goblins].z80",
+          "kind": "z80",
+          "size": 47109,
+          "sha256": "d48f19a671d68ba81304b117877001feff9caa21c3913951a3c5d0d23498f3b9"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f31525404c03f07cd7e9dea866e1024d6af3371b0e3a867d35d60ad1dfe29f4e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "be23191fe347e498db3fadc6c82e4da7b317114fe17e332a7989f8cada6cd053",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d224e896d6ada8ba4c966d3aae3c1857cd050b0bc667faec7b4283506edfe115",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "cfab439d36f88a0e36ee794779e4839503fc0a5e9a7b5dc4ca76faa5ef73d00a"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Owner-painted flat colours on the original Spectrum drawings; armour, faces, zombies and graves painted, climbing poses included. Excess black padding trimmed from unarmoured Arthur. White HUD text and cyan weapon on black.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "8b15df874190a70603d56b774b89b4a10c5f8410673862f17d80e2898499944a",
+    "patch_version": "1.8",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "Invincibility"
+      },
+      {
+        "number": 4,
+        "name": "Start at level 2"
+      },
+      {
+        "number": 5,
+        "name": "Start at level 3"
+      },
+      {
+        "number": 6,
+        "name": "Always the dagger"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "91a3092d5259c7aa4ccf2e840a6c6b4929fc6ce184f077d0b591ecd9ba473c36",
+    "patch_info": {
+      "publisher": "Elite, 1986",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.8",
+      "build_screen": "nex",
+      "title": "Ghosts 'n Goblins",
+      "build": "ghosts_n_goblins",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
+      "nex_md5": "5f2bd47639ddecd8960998536be05f79",
+      "nexclash": "NexClash main c086e2b + local branch nexttang/ghosts_n_goblins-pace (gng engine, 2026-11-08)",
+      "notes": "0 starts/fires; 5 left, 8 right, 7 up, 6 down, SPACE jump. J joystick, R redefine. Enhanced off by default. Original pace and loading screen. Known issues: pace against the original in JNext, same input, game state equal at every update. Level 1, 7 runs of 800 to 3,000 updates: exact, no stretch of 20 updates over +0.0%. Level 3, 6 runs of 1,500 updates: overall +0.00 to +0.36%, quiet up to +0.60%, busy up to +0.35%, but stretches of 20 updates reach +10.0% where many figures are on screen: the game's frame lock makes a late update cost a whole frame (2 to 14 of 1,500 updates; 1.6: up to 880). Level 2, the late levels and bosses are not measured. 1.6's ladder blink on level 3 was not seen in a 250-frame check (no figure out of step). Missing: Enhanced colours for the scenery (planned); not yet checked: the ending, the late bosses, joystick and redefine.",
+      "enhanced_1": "Owner-painted flat colours on the original Spectrum drawings; armour, faces, zombies and graves painted, climbing poses included. Excess black padding trimmed from unarmoured Arthur. White HUD text and cyan weapon on black.",
+      "changes": "1.7: the game now holds the original's pace on level 3, where 1.6 ran 15 to 29% slower; level 1 is exact. Figures' images are found and sent to the sprites faster; pictures and game logic unchanged. | 1.6: the moving platform over the water no longer glitches with Always the dagger on (the cheat corrupted one of its four drawings) | 1.5: real cheats (invincibility; start at level 2 or 3; always the dagger); infinite time no longer stops the game from starting | 1.4: figures move through intermediate positions between the game's two-frame steps; a zombie's pot no longer shows below ground as it emerges; latest owner sprite painting in Enhanced. Game logic, sound and delays unchanged. | 1.8: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "tested": "Played by the owner in JNext 2026-11-06 (1.4 colours and engine, 1.5 cheats): approved; the 1.6 platform fix checked in the simulator and headless JNext; 1.7 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on NextZXOS 26.11 card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "trainers_played": "Owner played the 1.5 cheats in JNext 2026-11-06; 1.6 re-checked in simulator lockstep replay (both sets) and headless JNext, incl. a ride on the water platform with the dagger",
+      "cheats_source": "Infinite lives is the archive's POKE for this release; the other cheats were found in the game's code for this patch, and Infinite time replaces the archive's, which stopped the game from starting."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "pace": "ORIGINAL",
+      "pace_measured": "level 1, 7 runs: -0.00%; level 3, whole, worst of 6 runs: +0.36%; level 3, quiet third, worst: +0.60%; level 3, busy third, worst: +0.35%; level 3, slowest stretch of 20 updates: +10.00%",
+      "pace_where": "JNext 1.1.104 headless, both sets; probe 0x82DC, 90 game addresses equal at every update against the plain build; input keyed to updates; level 1 and level 3 with the patch's cheats",
+      "pace_when": "2026-11-08",
+      "replay": "1.7 (2026-11-08, engine branch nexttang/ghosts_n_goblins-pace): 8 recordings, 52063 frames, default and Enhanced, every screen and memory check IDENTICAL, registers including R; unit cases pass; 23 of 23 negatives detected, 3 new (uploads cut short, byte check cut short, a group on show replaced); game state equal at every update in JNext against the plain build, 13 runs. Both sets: 11 recordings, 53063 frames each, identical game state, registers, positions and 331570 exact painted patterns; every hook ran (125170 plots, 139028 object hooks, 24223 draw passes, 24209 Copper commits). Carried-pot oracle: 567 hidden, 960 partial, 1517 full. Per set 648 clipping cases and 3120 clock/R/IFF cases (incl. 2048 object hook). 34 replay, 5 clipping/atlas and 1 stale-history negative controls caught.",
+      "replay_when": "2026-11-08",
+      "emulator_when": "2026-11-08",
+      "coverage": "152 complete painted images, 315 recorded/audited variants. Six injected section-start fixtures (c0-c10; c6 is not a valid start); natural death, game over and menus; both climbing forms; a natural zombie pot emergence. Ending, late bosses, joystick and redefine paths remain uncovered. v1.5 cheats: 9 cheat recordings (43,030 frames) replay identical in both sets; level 2 and 3 starts played through their first scroll; JNext runs of each cheat; 15-minute all-cheats soak. v1.6: the dagger cheat fixed; 4 more recordings (19,174 frames, incl. a ride on the water platform) replay identical in both sets; the platform drawings stay intact.",
+      "coverage_when": "2026-11-06",
+      "display_model": "Figures as hardware sprites over the original scenery. Intermediate positions between the game's two-frame moves, exact position committed by Copper; scrolling not smoothed. A zombie's carried pot is clipped at its foot line in both sets. Enhanced: owner-painted flat colours on the Spectrum drawings, white/cyan HUD; no added outline. Default: original colours and HUD.",
+      "hardware_when": "2026-11-27"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "ghosts_n_goblins",
+        "output": "loading",
+        "engine": "gng",
+        "nex_sha256": "0f05e7ab7f67a153cc3b3bd3567912990e4fdc6a49f316cb389230849671d00d"
+      },
+      "set-0": {
+        "record": "ghosts_n_goblins",
+        "output": "enhanced_loading",
+        "engine": "gng",
+        "nex_sha256": "497b1b27833e2a5e2d73798b369a75a711be5b35d62ae2e48b5b01bfe06ce3c0"
+      }
+    }
+  }
+}

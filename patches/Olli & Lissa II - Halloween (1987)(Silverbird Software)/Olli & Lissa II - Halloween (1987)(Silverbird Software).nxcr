@@ -1,0 +1,241 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.olli-lissa-ii-halloween-1987-silverbird-software",
+  "revision": 2,
+  "game": {
+    "id": "olli-lissa-ii-halloween",
+    "title": "Olli & Lissa II: Halloween"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Silverbird Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa II - Halloween (1987)(Silverbird Software).tzx",
+          "kind": "tzx",
+          "size": 49561,
+          "sha256": "ecb34a795da8cb628aa5082c8912b7f7b09e2c5ec68ac8990fc41565ac441ad9"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Silverbird Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa II - Halloween (1987)(Silverbird Software).tap",
+          "kind": "tap",
+          "size": 39562,
+          "sha256": "7ca4d28cd55438c8b71ae94688f4735e2d61dcc1bd3e3bbe8b2fa49cb5f66789"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Silverbird Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa II - Halloween (1987)(Silverbird Software)[a].tzx",
+          "kind": "tzx",
+          "size": 49647,
+          "sha256": "f0b012d1463b59f0940923fb5b8909fb918a76bc86e18c0b7043e261597a361c"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Silverbird Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa II - Halloween (1987)(Silverbird Software)[h].tzx",
+          "kind": "tzx",
+          "size": 39590,
+          "sha256": "180ec99163c37c59ba0b44e82a68ba68554a86b6bf2cef6efa6d524d19dfc465"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "d589c603554827d763cfbd4dab0cb9654f37425fdce9ef257e139d5fa5134b9e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "f52d9cd273438cecf6fa1b868b4fe35fdfda8e014fc8e4951f1a1dfc1d1a935f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "4c32d604ae125a154b2191fb321ef6ada18d71c51a19b0b4ef97c018a9ecf662",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-1": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-2": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-3": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "All 70 figures painted: Olli green in a blue hat and robe, the creatures in their own colours. A first pass. Off by default.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "b8aef236eded2bf7578c5b1d6d7e70292a9433db2d44fb1960c8e4c31fb5e6fc",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Time stands still"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "cff63c3396ffe806ecfedaf72763083e677f2e1710271092a0e94a654d77ddd9",
+    "patch_info": {
+      "publisher": "Silverbird Software, 1987",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.2",
+      "build_screen": "nex",
+      "build": "olli_and_lissa_2_sprites",
+      "nex_md5": "dedec792ec315041fde3569de48befbd",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Olli and the creatures are hardware sprites laid on their own pixels, so they no longer take the colours of the room they cross; the game underneath is unchanged. Default: the figures in white, Olli with a black edge. Enhanced paints them. The pick-ups and the panel do not move and stay as the game draws them. Proven on a whole 39-minute recording of the game being played.",
+      "enhanced_1": "All 70 figures painted: Olli green in a blue hat and robe, the creatures in their own colours. A first pass. Off by default.",
+      "tested": "NexClash differential verification against a whole 39-minute recording, both builds; simulated boot; run from its menu in OverSpec. Not on real hardware.",
+      "cheats_source": "Time stands still: the routine that steps the game's clock (0x95D5, 16 steps to the end of the game) returns at once. Found by tracing a whole played recording: the clock is what ends the game, and its 16 steps are that routine's only calls. Checked by reading the routine; not played.",
+      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "116586 frames of a played recording, both builds: every register with R and all game memory after each hook, 193737 figures and 44974516 sprite pixels identical, pace within 0.004%",
+      "replay_when": "2026-11-20",
+      "pace": "ORIGINAL",
+      "emulator": "OverSpec: from the patch menu, Enhanced on, the title and play with scripted keys",
+      "emulator_when": "2026-11-20",
+      "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws"
+    }
+  }
+}

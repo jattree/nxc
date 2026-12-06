@@ -1,0 +1,250 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.highway-encounter-1985-vortex",
+  "revision": 2,
+  "game": {
+    "id": "highway-encounter",
+    "title": "Highway Encounter"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.highway-encounter",
+        "name": "highway_encounter",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Highway Encounter (1985)(Vortex).z80",
+          "kind": "z80",
+          "size": 41836,
+          "sha256": "e7b209f28ecf2d4c52800bf21ae9d2507a6a84b88eb24f5c463bf4d5c1f12f0d"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d5c5bac32064abc7d22ba4b1a6d78d23fd763a10551a433062990a14bfeed6a4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e50e331b84d1bf4ccbfb11c1a7fcea00f57e32c79294d3b56d69518c54983b33",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a32a10d1a141a194459dd9fc13f57074dc6d4da8788cea0e6246594a7c48249d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "f8a3613e4a853904f08902b3eea407149096ca0581324f6d26d4d2e54d5b5343"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Approved figures and scenery colours. Optional, off by default. Native editable figure sheet; no new outline.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "MatGubbins",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "842d6db82e09028c72cc18d5a0291ea7e40b01d2f7000d7e44394ac04cf28c7f",
+    "patch_version": "1.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Objects: shots only"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "a51a280df1158aaae4b128d7283f479a2478d38fe2f361488b9be37b4f67aa67",
+    "patch_info": {
+      "publisher": "Vortex, 1985",
+      "patch_by": "Jon Attree",
+      "colours_by": "MatGubbins",
+      "fix_label": "Presentation",
+      "version": "1.3",
+      "build_screen": "nex",
+      "build": "highway_encounter (NexClash highway-l2-bank): Enhanced Layer 2 on banks 11-13",
+      "nex_md5": "d67f82c483459c4c10b94b4d7730cea0",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: MatGubbins (Spec256)",
+      "enhanced_1": "Approved figures and scenery colours. Optional, off by default. Native editable figure sheet; no new outline.",
+      "cheats_source": "Archive POK checked against this exact 48K release. Infinite time; immunity in both collision directions; objects only destroyed by shots. Conflicting plot-code variants excluded. All off by default.",
+      "notes": "Original monochrome presentation by default, with original-pace drawing windows. Optional approved Enhanced colours preserve the original mask/OR depth and clipping. Original loading screen. Fits a 1MB Next. Known issues: individual updates vary slightly with raster phase; measured quiet/busy pace stays within 0.7%. Beeper pulse spacing differs by up to 1.715us in tested scenes. CPU-only fallback on older cores or hardware-IM2 configurations adds up to 46ms at room changes; original-pace acceptance applies to the normal DMA path. Missing: natural completion and comprehensive collision playthrough, other-emulator testing.",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.3: Enhanced no longer shows a band of noise across the middle of the play area on a real Next: its Layer 2 picture is in memory the display reads (part of the old banks is on-chip memory there, which the display does not show)",
+      "tested": "1.2: Enhanced run by the owner in OverSpec, 2026-11-21: approved; Tang FPGA board: loads and plays; Exact archive entry and original/NEXLOAD boot, full hidden ROM; independent source-pixel and hook registers/R/RAM checks, all 57 figures and four shifts, deliberately broken builds and native player-update/sound comparisons. Emulator evidence only. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26 and 2026-11-27: 1.2 plays; Enhanced showed a band of noise across the middle of the play area, the same with its copies done by the CPU (fixed in 1.3). 1.3 played by the owner on a ZX Spectrum Next (KS3), 2026-11-28: the band is gone."
+    },
+    "patch_proof": {
+      "replay": "1.3 (2026-11-27, Enhanced's Layer 2 moved to banks 11-13): the same full verification on the same three recordings, 22,306 frames per mode: 57,701 default and 202,783 Enhanced hooks against the original from the same state (registers with R, all RAM) IDENTICAL, Enhanced's colours against the independent model, the deliberate faults caught. Original continuous routes and all-zone demo; independent colour model and hook registers/R/RAM. Full verification recorded separately with source and output hashes.",
+      "replay_when": "2026-11-27",
+      "coverage": "Opening menus and gameplay; all 57 figure records and four shifts. Demo covers 30 zones. Unreached final-ship copy paths and collision/timer trainer behaviour have controlled original-code tests.",
+      "emulator": "JNext 1.1.104; NextZXOS v2.10 (26.11); actual-loader acceptance recorded separately against this package SHA256.",
+      "pace": "ORIGINAL",
+      "display_model": "Default keeps the original picture: the ordered mask/OR ULA composition, mostly monochrome. Optional Layer2 mirrors the original colours at pixel resolution; no hardware sprite depth approximation.",
+      "pace_measured": "Enhanced quiet play, worst of three trials: +0.144%; Enhanced busy play, worst of three trials: -0.081%; Enhanced slowest 20 updates: +0.589%; default quiet play, worst of three trials: +0.294%; default busy play, worst of three trials: +0.142%; default slowest 20 updates: +0.441%",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.2 plays, but Enhanced showed a band of noise; 1.3 played by the owner, the band is gone",
+      "hardware_when": "2026-11-28"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "highway_encounter",
+        "output": "loading",
+        "engine": "highway_encounter",
+        "nex_sha256": "238263c019c26b26fe0baf6d0a945f425a4e9ea77d743a4e3ff8572858b1ac72"
+      },
+      "set-0": {
+        "record": "highway_encounter",
+        "output": "enhanced_loading",
+        "engine": "highway_encounter",
+        "nex_sha256": "396cb691779d6b09a53a96247e2130c4abfb40284bbb0c1d56ad5a799ba2cb1d"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "highway_encounter",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "colour-source.256",
+              "sha256": "3224e34afc0f15c3dc64ff97602a97a0344dfc6862576502f70e71d33934c953",
+              "role": "External build input; never included in source contribution."
+            },
+            {
+              "name": "source-palette.pal",
+              "sha256": "80fb72e22a4d7d8fa906cbc48d022b994ba2a08e70728fad57c254af5c3c502b",
+              "role": "External build input; never included in source contribution."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

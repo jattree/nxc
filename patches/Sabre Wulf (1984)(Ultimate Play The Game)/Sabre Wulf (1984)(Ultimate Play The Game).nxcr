@@ -1,0 +1,359 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.sabre-wulf-1984-ultimate-play-the-game",
+  "revision": 2,
+  "game": {
+    "id": "sabre-wulf",
+    "title": "Sabre Wulf"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sabre Wulf (1984)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 39457,
+          "sha256": "623148e6d60145e5ca0e82a7b317923cf98335b7dea9733278998694bed65222"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "06de7bc7102dd6b0b6056fb8c86261c5397371e1d9f6cbb0c6854cbc7791395c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bca5f6d3c8c3d9d4e1c8b7a5e4fea0b4c43985a2cedbd993c1fd0b837fcc1075",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "205563312da1bd326df5b79236761d808dbbe70dbdc956125ea71c16bd7d88e6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "QAOP + Space"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "46d1a9f17f40ab0e807a37cf1ac9633d573c0f458d5e4f90816bb00ff9ae3232",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "QAOP + Space"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8bb03635be15194bf41aa8c4e0d4e3cbd71366c8f448cd838b2d0cadd21f73a3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Jungle floor"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "52a5d3de3c9bf256fcd3483a54c12ab01a09f28b7a4c2d4087e0e6c99d7bf903",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "playfields": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "QAOP + Space"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Jungle floor"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ce9b0509b260ef4bb22c62fb8922281b8cdc11caa11a7c3e7c8c59bce7f8eb35",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "playfields": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "30cbcedc602ceaf09c455815c7519efe730f97e62da9a52b689c8c3ea17128e3"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ],
+      "effect": "display",
+      "description": "The Spec256 conversion's colours on every figure: khaki Sabreman, coloured parrot, pale spider, dusky scorpion, grey rhino; the jungle unchanged. No white outlines or edges. The orchids bloom in the game's own colours, and Sabreman's helmet, shirt and trousers take the colour the game gives him while an orchid acts, as in the original. Optional with it: Jungle floor, a dim floor under the jungle.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "QAOP + Space",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "QAOP + Space"
+      },
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-0-1-2"
+      ],
+      "effect": "input",
+      "description": "QAOP + Space, changes the game logic: with the keyboard chosen, the game reads Q up, A down, O left, P right, Space fight in place of its Q left, W right, E up, R down, T fight (hook at the key read 0xB0FA, the original's flags and R kept), and its pause check (0xAC29-0xAC35, every round) reads Caps Shift's row: Caps Shift pauses, Space does not (the game's own OUT and R; Caps Shift with Z X C V held pauses too; resuming is the game's own, Space or Caps Shift). Kempston, cursor, Interface 2 and the menu keys 0-6 are untouched; with a joystick the pause key is Caps Shift. Replayed against the original with each recorded Q W E R T read given to the build as the same actions on Q A O P Space: 5 recordings, 123,765 frames, IDENTICAL, 70,334 key reads and 27,598 pause checks, every other hook checked as in 1.0 with the Enhanced build beside it (its toggle bytes are the default's), every-site matrix 268 cases in each set. Unit tests on the built bytes: 747 cases (all 32 Q A O P Space combinations with other keys held, W E R T, the three joysticks against the original, the pause keys), 0 failures. Lockstep, fixture with time taken out: SkoolKit, the original on Q W E R T against the original plus the toggle's bytes on Q A O P Space, 30 runs, 25,757 rounds, the game's memory and screen equal at every round; JNext 1.1.104 headless, the build with it off against it on, 30 trials, 7,968 rounds in lockstep, pace +0.04% to +0.14%. Negatives detected: O and P swapped, down read from Caps Shift, R one off, pause bytes left, the original's keys given to the build. JNext: Q A O P move, Space fights with no pause, W E R T do nothing, Caps Shift pauses, through the menu in both colour sets; flicker clean, 15-minute soak clean in both sets. No hardware test.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "Jungle floor",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Jungle floor"
+      },
+      "views": [
+        "set-0-2",
+        "set-0-1-2"
+      ],
+      "effect": "display",
+      "description": "QAOP + Space, changes the game logic: with the keyboard chosen, the game reads Q up, A down, O left, P right, Space fight in place of its Q left, W right, E up, R down, T fight (hook at the key read 0xB0FA, the original's flags and R kept), and its pause check (0xAC29-0xAC35, every round) reads Caps Shift's row: Caps Shift pauses, Space does not (the game's own OUT and R; Caps Shift with Z X C V held pauses too; resuming is the game's own, Space or Caps Shift). Kempston, cursor, Interface 2 and the menu keys 0-6 are untouched; with a joystick the pause key is Caps Shift. Replayed against the original with each recorded Q W E R T read given to the build as the same actions on Q A O P Space: 5 recordings, 123,765 frames, IDENTICAL, 70,334 key reads and 27,598 pause checks, every other hook checked as in 1.0 with the Enhanced build beside it (its toggle bytes are the default's), every-site matrix 268 cases in each set. Unit tests on the built bytes: 747 cases (all 32 Q A O P Space combinations with other keys held, W E R T, the three joysticks against the original, the pause keys), 0 failures. Lockstep, fixture with time taken out: SkoolKit, the original on Q W E R T against the original plus the toggle's bytes on Q A O P Space, 30 runs, 25,757 rounds, the game's memory and screen equal at every round; JNext 1.1.104 headless, the build with it off against it on, 30 trials, 7,968 rounds in lockstep, pace +0.04% to +0.14%. Negatives detected: O and P swapped, down read from Caps Shift, R one off, pause bytes left, the original's keys given to the build. JNext: Q A O P move, Space fights with no pause, W E R T do nothing, Caps Shift pauses, through the menu in both colour sets; flicker clean, 15-minute soak clean in both sets. No hardware test.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "playfields"
+      ]
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "2d7fb860881f1ef1c75403ec57fa4d1b374936b0e32af2b525846439d2c51520",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "QAOP + Space"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Jungle floor"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "[P1]Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "[P2]Infinite lives"
+      },
+      {
+        "number": 3,
+        "name": "Less enemies"
+      },
+      {
+        "number": 4,
+        "name": "Always walk fast"
+      },
+      {
+        "number": 5,
+        "name": "\"Ghost\" jungle"
+      }
+    ],
+    "option_rules": [
+      "Jungle floor needs Enhanced"
+    ],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "f181d95f088c03f50e5037594badad6f594850584cbdc170cd4956885652d9f3",
+    "patch_info": {
+      "publisher": "Ultimate, 1984",
+      "patch_by": "Jon Attree",
+      "version": "1.4",
+      "build_screen": "nex",
+      "title": "Sabre Wulf",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: from the Spec256 conversion (the Spectrum Magic package, credited to Spec256), painter not established; Jungle floor art: Jon Attree",
+      "build": "sabre_wulf_sprites (NexClash refactor-final f6b8ac0 + sabre_wulf f797b53)",
+      "nex_md5": "41f353fff88d16f4d035401ca135ca55",
+      "notes": "Keys: any key on the loading screen, then 0 on the menu (1 or 2 players, 3-6 controls). In play Q left, W right, E up, R down, T fight, SPACE pause. QAOP + Space (menu, off by default; keyboard chosen): Q up, A down, O left, P right, Space fight, Caps Shift pause. Every moving figure is a Next sprite in the game's own colours; the jungle, panel and text keep the original's. Jungle floor (menu, off by default; needs Enhanced): a dim floor of grass tufts, stones and twigs on each room's black ground, with pebbles in the caves. Known issues: about 1.5 to 1.7 percent slower than the original, single trials up to 2.1%, so enemies move a little slower; with Jungle floor the floor shows between the plants' leaves, and the first title screen waits about a tenth of a second while it is drawn. Missing: ten of the archive's cheats (they freeze the game, do nothing, misbehave or ask for a value); not reached in testing: the amulet by play, joysticks; hardware untested.",
+      "changes": "1.0: figures as Next sprites; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; R kept as the original's; faster hooks with a frame cache; the Spec256 conversion's colours as the Enhanced set. 1.1: QAOP + Space option. 1.2: Enhanced colours: orchids show their real colours as they bloom, and Sabreman shows his orchid effects as in the original (reported by Catcher40). 1.3: Jungle floor, an option with Enhanced colours: small dim grass tufts, stones and twigs on the ground, and pebbles in the caves | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: the loading picture shows while the patch applies",
+      "tested": "Played by the owner in JNext 2026-11-05, with and without QAOP + Space: approved; 1.2's Enhanced colours (orchids and Sabreman's effect colours) played by the owner in JNext 2026-11-07: approved; 1.3's Jungle floor played by the owner in JNext 2026-11-07: approved",
+      "enhanced_1": "The Spec256 conversion's colours on every figure: khaki Sabreman, coloured parrot, pale spider, dusky scorpion, grey rhino; the jungle unchanged. No white outlines or edges. The orchids bloom in the game's own colours, and Sabreman's helmet, shirt and trousers take the colour the game gives him while an orchid acts, as in the original. Optional with it: Jungle floor, a dim floor under the jungle."
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on 5 recordings, 123,765 frames, in both colour sets: 142,954 moves, 5,363 toggles, 91 saved-image toggles, 133,780 paints, 821 clears, every hook run; at every hook original and patched code compared from the same state, every register with R, memory, sprite pixels against the original's XOR; the Enhanced build beside the default at all 283,009 hook events; 14 of 14 negatives detected in replays, a forced 3.5 MHz exit and R one off among them, 2 Enhanced negatives detected, controls at 3.5 and 7 MHz clean; ROM path check clean on both builds; 1.2 (2026-11-07): the same 5 recordings IDENTICAL with 1.2's Enhanced hooks beside the default at all 283,009 hook events (Sabreman in palette offsets of his own); a colour model at 85,046 frames, every orchid and Sabreman pixel in the palette the build's setup writes: orchid blooms in the game's colour (768,467 pixels, all five colours), Sabreman's helmet, shirt and trousers in the game's colour under an orchid (505,583) and painted otherwise, against the original's attributes too (cells it has not yet repainted at most 4 frames); 4 colour negatives detected, 1.1's Enhanced among them; 1.3 (2026-11-07), Jungle floor (display only): off, every build is 1.2's byte for byte; on, its bytes are e_clr's CALL and a block in the state page, the same on all four builds. At all 821 clears of the 5 recordings the original and the floor build ran from the same state: every register with R, game memory, screen writes, slots, clock and stack IDENTICAL; Layer 2 against a model at every room shown (798, 158 in the cave): bank, scroll, order, clip, palettes and the 96K pictures, and each room's finished picture composed as the Next shows it: the floor only where the ULA is black; all 256 rooms' arrangement and cave choice in the simulator (caves 135-137, 151-153); 3 negatives detected (the wrong room's arrangement, the floor over the ULA, no cave variant)",
+      "replay_when": "2026-11-07",
+      "emulator": "JNext 1.1.104 headless: loading screen, title and play reached from the build's own BASIC start in both colour sets, frames inspected; flicker check clean in both sets (300 frames); 15-minute soak in both sets: no freeze, loop or crash, play, game overs and restarts on the sheet; the .nxc menu builds of both sets reach play, cheats on and off; 1.2: orchids blooming in all five colours and Sabreman under red, magenta and cyan orchids (yellow poked) seen in JNext from room-entry snapshots; the real loader on a copy of a NextZXOS v2.09 card wrote the exact .nex, default, Enhanced and Enhanced with QAOP + Space, and play was reached; 1.3: Enhanced with Jungle floor in JNext 1.1.104 headless: six rooms from room-entry snapshots, the cave among them, frames inspected, Layer 2's registers as the model; flicker check clean (300 frames); 15-minute soak: no freeze, loop or crash; the real loader on a copy of a NextZXOS v2.09 card, the Jungle floor key alone: Enhanced turned on with it, the exact .nex written, play reached with the floor",
+      "emulator_when": "2026-11-05",
+      "coverage": "Bot recordings only, no human play: rooms near the start and 34 rooms with cheats, deaths, game over, hall of fame, two-player games, the ending by a cheat; not reached: the amulet collected by a player, the cave, joysticks",
+      "coverage_when": "2026-11-05",
+      "hardware": "none",
+      "timing": "Every-site matrix: every hook entered at 3.5, 7, 14 and 28 MHz exits at that speed with the same results, 268 cases in each colour set; R compared at every hook; 1.2's Enhanced hooks: 268 cases",
+      "timing_when": "2026-11-05",
+      "pace": "ORIGINAL",
+      "pace_measured": "quiet: +1.67%; busy: +1.48%; sound: +1.68%; Enhanced quiet: +1.67%; Enhanced busy: +1.48%; Enhanced sound: +1.68%; Enhanced with Jungle floor against 1.2's Enhanced: -0.04% to +0.05% (30 trials); against the original: quiet +1.64%, busy +1.44%, sound +1.72%",
+      "pace_where": "JNext 1.1.104 headless; probe 39453 (the end of a round of the object loop: enemy pace); input keyed to rounds; 10 trials per scene; a fixture with the game's time sources read from its round counter in both runs; 1.2's Enhanced against 1.1's: 30 trials, -0.01 to +0.03%, 29 in lockstep throughout; against the original: quiet +1.61%, busy +1.72%, sound +1.66% (4 trials each)",
+      "pace_when": "2026-11-05",
+      "toggle_1": "QAOP + Space, changes the game logic: with the keyboard chosen, the game reads Q up, A down, O left, P right, Space fight in place of its Q left, W right, E up, R down, T fight (hook at the key read 0xB0FA, the original's flags and R kept), and its pause check (0xAC29-0xAC35, every round) reads Caps Shift's row: Caps Shift pauses, Space does not (the game's own OUT and R; Caps Shift with Z X C V held pauses too; resuming is the game's own, Space or Caps Shift). Kempston, cursor, Interface 2 and the menu keys 0-6 are untouched; with a joystick the pause key is Caps Shift. Replayed against the original with each recorded Q W E R T read given to the build as the same actions on Q A O P Space: 5 recordings, 123,765 frames, IDENTICAL, 70,334 key reads and 27,598 pause checks, every other hook checked as in 1.0 with the Enhanced build beside it (its toggle bytes are the default's), every-site matrix 268 cases in each set. Unit tests on the built bytes: 747 cases (all 32 Q A O P Space combinations with other keys held, W E R T, the three joysticks against the original, the pause keys), 0 failures. Lockstep, fixture with time taken out: SkoolKit, the original on Q W E R T against the original plus the toggle's bytes on Q A O P Space, 30 runs, 25,757 rounds, the game's memory and screen equal at every round; JNext 1.1.104 headless, the build with it off against it on, 30 trials, 7,968 rounds in lockstep, pace +0.04% to +0.14%. Negatives detected: O and P swapped, down read from Caps Shift, R one off, pause bytes left, the original's keys given to the build. JNext: Q A O P move, Space fights with no pause, W E R T do nothing, Caps Shift pauses, through the menu in both colour sets; flicker clean, 15-minute soak clean in both sets. No hardware test.",
+      "toggle_2": "Jungle floor, display only: at each clear the game makes (47964) Layer 2 is shown under the ULA for a room (the caller says so: 45396, 45540, 45579, 41547) and hidden for the title, game over, ending and amulet screens; the room's arrangement is Layer 2's scroll from its number, the cave picture where the room's own item list holds the cave rock; the two pictures drawn once at the first clear. Replay and model as in replay"
+    }
+  }
+}

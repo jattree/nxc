@@ -1,0 +1,216 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.knight-tyme-1986-mastertronic-added-dimension-128k-magic-knight-3",
+  "revision": 2,
+  "game": {
+    "id": "knight-tyme",
+    "title": "Knight Tyme"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mastertronic Added Dimension, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[Magic Knight 3].z80",
+          "kind": "z80",
+          "size": 101358,
+          "sha256": "bb7c2df79c2fc239d192081af202f0940acd365e6b10daffcc51e737c744e36e"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5cbb7d3d728e3dfa9718b3027917e41ce6dbcbead4f6e31d61ed0587ad334514",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e7cacff323413507fe9778c22818cb819faf6951d87ec8b2c2798e911e74bb38",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d34f4af6ff262acb9c3f8f5bc098d71f89fdc838da35f99c9c3511e0f17f6729",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "The Magic Knight in silver-grey armour, painted as in Spellbound's Enhanced set (the same pictures); the characters and objects keep the game's own colours.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "550ae316db04fd25938e0a7a63ae78f805e3e254a96db5494866441c5d8eb72c",
+    "patch_version": "1.6",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      },
+      {
+        "number": 2,
+        "name": "Infinite strength"
+      },
+      {
+        "number": 3,
+        "name": "Infinite fuel"
+      },
+      {
+        "number": 4,
+        "name": "Strength (others)"
+      },
+      {
+        "number": 5,
+        "name": "Happiness (others)"
+      },
+      {
+        "number": 6,
+        "name": "Stamina (others)"
+      },
+      {
+        "number": 7,
+        "name": "Charisma (others)"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "96ab9f30eb0fa95e3f62318344ad72507b6aa6649915aae3841ee4ae2fb77a8f",
+    "patch_info": {
+      "publisher": "Mastertronic Added Dimension, 1986",
+      "patch_by": "Jon Attree",
+      "version": "1.6",
+      "build_screen": "nex",
+      "build": "knight_tyme_sprites_loading",
+      "nex_md5": "82d6f850c7f11088cc865c5e839d8f54",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "changes": "1.1: writes the whole alt ROM image (Sinclair's ROM plus the hooks), so the ROM's own interrupt code can never run the hooks. 1.2: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; no change to what you see. 1.3: the Knight's pictures are made about three times faster, so the start of play and his colour changes no longer slow the game; the same pictures, pixel for pixel. | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: adds an Enhanced colour set: the Magic Knight in silver-grey armour, carried over from Spellbound's Enhanced set | 1.6: no added white outline: the Knight, the crew and the objects keep their own ink and black mask in both colour sets; the loading picture shows while the patch applies",
+      "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.3 approved by the owner, 2026-11-07; run by script through the real loader in JNext on a NextZXOS card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.6 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "notes": "Known issues: the star map reads data from the Next's ROM rather than the 128K machine's; whether it looks different is not checked; plays 0.1% slower than the original in JNext (the same pace once walking; the first second of play +3%). Enhanced: only the Magic Knight is painted so far. Missing: the cheats are unplayed by a person (strength and fuel not run); not reached in testing: the story puzzles, transporter trips by play and the ending; on hardware only a Tang FPGA board run.",
+      "enhanced_1": "The Magic Knight in silver-grey armour, painted as in Spellbound's Enhanced set (the same pictures); the characters and objects keep the game's own colours."
+    },
+    "patch_proof": {
+      "display_model": "Original game artwork without an added white outline.",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.6 played by the owner, good (2026-11-29); 1.5 played by the owner, good (2026-11-27); earlier: 1.5 Enhanced (2026-11-21) on the Tang Nano 20K FPGA build of the Next, with DivMMC automap on and 124 sprites left visible by a previous program: loads, plays in the Transporter Room",
+      "pace": "ORIGINAL",
+      "replay": "1.6: the outline change checked in JNext pictures (74 added white edge pixels before, 0 after, in each colour set) and all 256 selections with the fix on and 128 with it off rebuild. 1.5 Enhanced (2026-11-21): IDENTICAL on the same 4 recordings, 33,534 frames, with 11,916 checks that no unpainted figure shows the changed palette entry; the default build is unchanged. 1.3 (2026-11-07, nexclash PR #154, merged ad8d90b: the Knight's image conversion about 3x faster, same pixels): IDENTICAL on the same 4 recordings, 33534 frames, every hook exit checked (25064), 19 of 19 negatives detected, unit tests pass; old and new conversion code identical on 260 simulator cases (canvas, patterns, sprite table). 1.2 (2026-11-07, nexclash main 102091f, hooks give back the caller's CPU speed): IDENTICAL on the same 4 recordings, 33534 frames, every hook exit checked (25064), 20 of 20 negatives detected, unit tests pass. 1.1: IDENTICAL on 4 recordings, 33534 frames, default colours, on the whole alt ROM build (2026-11-04: alt ROM image 1 is Sinclair's 48K ROM plus the hooks, 0x0000-0x3FFF all written by the build): original and patched machines in lockstep, the patched machine's ROM 1 modelled as the Next fills it, NextZXOS's ROM3 first then the build's writes, so the IM 2 handler's jumps to 0x0038 run that image; hook instructions uncounted, whole 128K compared each frame apart from the screen pixels and the draw buffers built from them; sprite layer and ULA against an independent model at 3625 stable frames, including the Bridge's seated crew as sprite tiles (5 Bridge builds, 512 crew checks); 25,064 hook exits with registers checked; 19 of 19 negatives detected, the 3 crew negatives on a recording that reaches the Bridge, and the new one, the previous build's image (hooks only over ROM3), detected by the lockstep from frame 1; unit tests pass including a full sprite pool and pictures inside windows; the UPDATE attribute option is neutralised and has no lockstep replay, only a check that its flag stays 0",
+      "replay_when": "2026-11-07",
+      "emulator_when": "2026-11-07",
+      "coverage": "all 48 rooms entered by poked room change, with all objects and all 6 character graphics placed by cheat; walking, jumping, menus and commands; game over, new game; story puzzles, transporter trips by play and the ending not reached; cheats from the archive's 128K POKEs, time and others' stats held in the simulator on the original code, strength and fuel not run, all unplayed by a person; whole alt ROM image from 2026-11-04: the previous build differs only in the alt ROM fill (stub) and the alt ROM image's page bytes",
+      "pace_where": "JNext 1.1.104 headless, copy of the v2.09 card, against the plain build, input keyed to updates, 2 seeds (+0.11%, +0.10%); interrupts as the original",
+      "pace_when": "2026-11-07",
+      "hardware_when": "2026-11-29",
+      "pace_measured": "the walk, 600 updates: +0.11%; the walk once started, first 20 updates left out: +0.00%; the first 20 updates: +3.1%"
+    }
+  }
+}

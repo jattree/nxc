@@ -1,0 +1,211 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.rick-dangerous-1989-firebird-software-48-128k",
+  "revision": 2,
+  "game": {
+    "id": "rick-dangerous",
+    "title": "Rick Dangerous"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Firebird Software, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rick Dangerous (1989)(Firebird Software)[48-128K].tap",
+          "kind": "tap",
+          "size": 41411,
+          "sha256": "c20d04454f1e7e1199a087c675eb6cd892037d1c4b1fb226076c65db806db350"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "85b2822ff900944b2452fe1f3a1bc390235906d4e1acddbbe7430a49850c2c44",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6975a44edb3bec5abe46b2a9b49f9a30d8669b8d9f1f79498033970fe3f5dcbc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "eb48b68ba762234eddf57d07beb9a943b18cb470260f75bfca8dcdeded3a2146",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "96a3662429f6b553bc8b5bd5a9a16cd1ce5b214ab7fa4f1eed9f52d8631738ce"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Every figure painted pixel by pixel in the approved colours; off by default.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "efa1448834e3e620f3843c6fed63977c0459668e744f6cda549cddd239f112a9",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite bullets"
+      },
+      {
+        "number": 3,
+        "name": "Infinite dynamite"
+      },
+      {
+        "number": 4,
+        "name": "Immunity"
+      },
+      {
+        "number": 5,
+        "name": "Enemies die on arrival"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "55478649d9a7b591b34d7a9d672231648ece4d9d0e8a1bef5db8d22a77bd1867",
+    "patch_info": {
+      "publisher": "Firebird Software, 1989",
+      "patch_by": "Jon Attree",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "rick1-start_sprites_loading",
+      "nex_md5": "3620e33859af7eef844895006c4b0398",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Moving figures as hardware sprites, each figure kind in its own colour (the approved colours), black lines kept; Enhanced colours paints every figure pixel by pixel. Scenery, HUD and text unchanged.",
+      "changes": "1.1: each figure kind its own colour (1.0 took the colour of the scenery under it), the same colours as Rick Dangerous 2 for Rick, his shot, dynamite and explosions; new Enhanced colours line. 1.0: first release, the colour clash fix with five trainers",
+      "enhanced_1": "Every figure painted pixel by pixel in the approved colours; off by default.",
+      "cheats_source": "archive POK mapped to this release and checked in the code, plus Immunity (new)",
+      "trainers_played": "each checked in the unconverted game: bullets and dynamite counters kept; lives kept through 16 deaths; no death with Immunity; an enemy dies at its first hit test; all 32 combinations ran 3,000 frames",
+      "tested": "NexClash differential verification on the whole RZX archive recording (59,867 frames) in both colour modes; pace in JNext no different from the original in either mode; 15 minutes of play in OverSpec in each mode. 1.0 played on a Spectrum Next 2026-11-29. 1.1 played by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good.",
+      "nexclash": "bleughb/nexclash rick-dangerous-colours (record rick_dangerous)"
+    },
+    "patch_proof": {
+      "replay": "whole RZX archive recording (59,867 frames) in lockstep, the default and the Enhanced colours: registers, RAM, every copier's picture against ULA + sprites, figure colours (Enhanced: each pixel in its painted colour)",
+      "replay_when": "2026-11-30",
+      "emulator": "OverSpec headless: 15-minute soak in both colour modes (no freeze); JNext 1.3.5: pace and flicker (300 frames), both modes",
+      "emulator_when": "2026-11-30",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1 played by the owner, good",
+      "pace": "ORIGINAL",
+      "pace_measured": "all 600 updates, default: +0.00%; all 600 updates, Enhanced: +0.00%; worst window: +0.00%",
+      "pace_where": "JNext 1.3.5",
+      "pace_when": "2026-11-30",
+      "logic": "the game's own code unchanged but for the seven draw stores (now loads of the same T-states) and the hook sites",
+      "hardware_when": "2026-11-30"
+    }
+  }
+}

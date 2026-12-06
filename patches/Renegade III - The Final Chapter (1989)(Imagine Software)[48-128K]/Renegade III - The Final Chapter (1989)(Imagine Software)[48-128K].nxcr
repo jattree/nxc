@@ -1,0 +1,304 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.renegade-iii-the-final-chapter-1989-imagine-software-48-128k",
+  "revision": 2,
+  "game": {
+    "id": "renegade-iii-the-final-chapter",
+    "title": "Renegade III - The Final Chapter"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine Software, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K].tap",
+          "kind": "tap",
+          "size": 79244,
+          "sha256": "f59188fd9baf91b8e1f63ad67910761aea86cfe1b023a4911fc40722f89b5308"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e1f287dd3effbd8367a344d4cd00b43ebf286fae7aa856b3653ab456581669b5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "eb81d105ace1e18750ff5deeb84fb193211dc1bb9d252e7ac1596ce39bb955ca",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "364ac28390358fcdbefa1d0bda4c180fa214c19dca3f52fac154be1e45835cc8",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "playfields": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "3e9792bf2205f9c84f021cd3bda97796ec3208d384bb01437677ba08dd12240c"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "stone-age": {
+      "label": "Stone Age scenery tiles",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "stone-age.png",
+      "codec": "nxc.next-indexed-tiles@1",
+      "params": {
+        "columns": 8,
+        "rows": 8,
+        "tile_size": 16,
+        "palette": {
+          "bank": 12,
+          "offset": 3328,
+          "length": 512
+        }
+      },
+      "spans": [
+        {
+          "bank": 24,
+          "offset": 0,
+          "length": 16384
+        }
+      ]
+    },
+    "egypt": {
+      "label": "Egypt scenery tiles",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "egypt.png",
+      "codec": "nxc.next-indexed-tiles@1",
+      "params": {
+        "columns": 8,
+        "rows": 8,
+        "tile_size": 16,
+        "palette": {
+          "bank": 12,
+          "offset": 3840,
+          "length": 512
+        }
+      },
+      "spans": [
+        {
+          "bank": 25,
+          "offset": 0,
+          "length": 16384
+        }
+      ]
+    },
+    "castle": {
+      "label": "Castle scenery tiles",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "castle.png",
+      "codec": "nxc.next-indexed-tiles@1",
+      "params": {
+        "columns": 8,
+        "rows": 8,
+        "tile_size": 16,
+        "palette": {
+          "bank": 12,
+          "offset": 4352,
+          "length": 512
+        }
+      },
+      "spans": [
+        {
+          "bank": 26,
+          "offset": 0,
+          "length": 16384
+        }
+      ]
+    },
+    "future": {
+      "label": "Future scenery tiles",
+      "kind": "playfields",
+      "view": "set-0",
+      "access": "preview",
+      "file": "future.png",
+      "codec": "nxc.next-indexed-tiles@1",
+      "params": {
+        "columns": 8,
+        "rows": 8,
+        "tile_size": 16,
+        "palette": {
+          "bank": 12,
+          "offset": 4864,
+          "length": 512
+        }
+      },
+      "spans": [
+        {
+          "bank": 27,
+          "offset": 0,
+          "length": 16384
+        }
+      ]
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Select Enhanced in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "assets": [
+        "stone-age",
+        "egypt",
+        "castle",
+        "future"
+      ]
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "c0bd398ad7bfe5381101bb49912cd7926e9e0bebefc569997458f2341054685e",
+    "patch_version": "1.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 3,
+        "name": "Infinite time"
+      },
+      {
+        "number": 4,
+        "name": "Q+T skips a zone"
+      },
+      {
+        "number": 5,
+        "name": "Start in Egypt"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "e2d690b82d4f78ff3db37f63a243b5d5c9c41e748d9fe66095821517a4911611",
+    "patch_info": {
+      "publisher": "Imagine Software, 1989",
+      "patch_by": "Jon Attree",
+      "fix_label": "Colour clash fix",
+      "version": "1.3",
+      "build_screen": "nex",
+      "changes": "1.3: Enhanced colours adds painted scenery in the Stone Age, Egypt, Castle and Future. The original room layouts, 1.2 figures and live status panel are retained.",
+      "hardware": "1.2 awaits a Spectrum Next test.",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "1.3: started through the NXC menu. All four zones and zone cards checked in OverSpec. All 19 camera views per zone compared with the scenery sheets using the room-entry routine.",
+      "cheats_source": "Game-code trainers. Q+T enables the original hidden zone-skip key."
+    },
+    "patch_proof": {
+      "coverage": "All 256 painted tiles built; 76 room views checked against their maps. All 32 trainer combinations verified with scenery on and off.",
+      "hardware": "1.3 scenery awaits a physical Next test."
+    }
+  }
+}

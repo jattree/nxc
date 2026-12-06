@@ -1,0 +1,149 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.cyberun-1985-ultimate-play-the-game-a",
+  "revision": 2,
+  "game": {
+    "id": "cyberun",
+    "title": "Cyberun"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate Play The Game, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyberun (1985)(Ultimate Play The Game)[a].z80",
+          "kind": "z80",
+          "size": 42567,
+          "sha256": "c84863f1afaa6e0c930b36819bc080493ec3e91451a9be0669c866375c370135"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a4a99e8226237d4ab0ce2fe1bf8c3cf724fa55c70d00fe6784dcdb85e9f47f2a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9aacea199f74ea691fa0c27f54c9fffdd42fb491e28da3aef9593eec4fe778bb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "01b943d67bd82519a78027e1ca91e0b113ee9dd55d35576be72f721ff3a8a577"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "b093943246d4cd1c7bcec8df18216ea86ce735699e1fd5720e0c2b0ec831d1ba",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite shields"
+      },
+      {
+        "number": 3,
+        "name": "Infinite fuel"
+      },
+      {
+        "number": 4,
+        "name": "Fully built ship"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "6b71582b48406eeb5ae48cee6f525f79bed3cfc7ed5299622bddb73c4ea283db",
+    "patch_info": {
+      "publisher": "Ultimate Play The Game, 1985",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "screen",
+      "nex_md5": "f39d3961b7f0182aca6e6bb046c93614",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "cheats_source": "Infinite lives, Infinite shields and Infinite fuel are the archive POKEs for this release, each checked in play. Fully built ship was written for this patch: every life starts with eight parts fitted (the cargo cage left off, so real cargo can still be collected and delivered). All four off by default."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-29",
+      "replay": "Seven recorded cuts: 196,638 figure and 5,149,783 scenery samples with zero errors; 3,600 OverSpec fields checked with no extra or missing figure pixels. Every 20-update window within 2% of the original on four input sequences (worst 1.48%); game state equal at every update; flicker and 45,000-field soaks pass.",
+      "replay_when": "2026-11-29"
+    }
+  }
+}

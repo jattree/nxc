@@ -1,0 +1,200 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.lunar-jetman-1983-ultimate-play-the-game",
+  "revision": 2,
+  "game": {
+    "id": "lunar-jetman",
+    "title": "Lunar Jetman"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Lunar Jetman (1983)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 36458,
+          "sha256": "6cd76bb9dcf47639ce6b87b54eaf7da670742703aa834c2ed35093bb1beeccd2"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1136f120e223b8f0579bf287071e0f7a119f7291cc9946d5c280d28bd2a701aa",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "be3f218d565394930c379cdc3cfea55912f647f39bb799e9859ac4d58c10ed09",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8e969c24c4bc0a0442ad9f4972e7df7aa6c24d0b8c142b8f920731bb0ab59873",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "8c6f422a754bb37ec4a500ad0214448e20ee0f4a4f961fa147c6eb7b96232eb5"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Jetman in the suit of the Spec256 Jetpac; every alien family painted by its parts in its own colours; the moon rover in blue and cyan with dark grey tyres and light grey spokes. No white outlines or edges.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "6c3e3fb264905bc9436ce87af240d4d153d21d4f111128a7529412e4ac3fea43",
+    "patch_version": "1.5",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite fuel"
+      },
+      {
+        "number": 3,
+        "name": "No enemies"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "df11339b817c3e887133a3e73b15cb22e230dd55c586bbfae6ad5bd902dbc580",
+    "patch_info": {
+      "publisher": "Ultimate, 1983",
+      "patch_by": "Jon Attree",
+      "version": "1.5",
+      "build_screen": "nex",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Jetman's Enhanced suit from an older Spec256 Jetpac conversion, painter not established",
+      "build": "lunar_jetman_sprites (NexClash lunar-jetman-play-area 0ea57262)",
+      "nex_md5": "0e6d3fe0d739f45d08b4fee9b18df15f",
+      "notes": "The patch writes the whole alt ROM image (Sinclair's ROM plus its hooks), so the ROM's own interrupt code can never run the hooks. From 1.2 the figures and the rover share their sprite images, uploaded only when no pattern already holds them, and the hooks leave R as the original would, so the game's random numbers are the original's. From 1.5 the sprites are clipped to the play area, columns 1 to 30: the original keeps columns 0 and 31 black on black, so nothing it draws there shows. Known issues: about 0.4% slower than the original (replay pace, the same game on both sides: +0.37% to +0.57% over three recordings, up to +1.8% in the quietest third of game updates); 1.0 was about 14% slower, the unreleased 1.1 about 4%. Missing: the cheats are unplayed by a person; not reached in testing: the alien base, the missile's flight, the rover carrying items and later levels.",
+      "tested": "1.5, 2026-11-30: rebuilt and verified (below), OverSpec from this menu; checked by the owner in OverSpec, 2026-12-01: good; not yet played on a Next. 1.4 played by the owner in OverSpec, 2026-11-21: approved; Tang FPGA board: loads and plays; 1.2 played by the owner in JNext 1.1.104, 2026-11-07: approved; 1.1 never released; 1.0 played by Jon Attree in JNext through the real loader, 2026-11-04",
+      "enhanced_1": "Jetman in the suit of the Spec256 Jetpac; every alien family painted by its parts in its own colours; the moon rover in blue and cyan with dark grey tyres and light grey spokes. No white outlines or edges.",
+      "changes": "1.1: (never released) plays closer to the original's pace (about 4% slow, was about 14%); the hooks hand back the CPU speed the game was running at | 1.2: plays within about half a percent of the original's pace; sprite images are shared between figures and uploaded only when no pattern holds them; the game's random numbers (taken from R) as the original's | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: every figure has a black outline in the default build (it was white round figures whose ink is not white), so no white ring shows on the black play area | 1.4: the loading picture shows while the patch applies | 1.5: nothing shows in the black columns at the left and right edges of the screen, as in the original: aliens, Jetman and the rover no longer appear there (jattree/nxc#7)",
+      "nexclash": "bleughb/nexclash branch lunar-jetman-play-area 0ea57262 (record lunar_jetman; the published 1.4's engine with the play area's clip)"
+    },
+    "patch_proof": {
+      "replay": "1.5 (2026-12-01): IDENTICAL on 3 recordings from the title, 22,090 frames, default and Enhanced, with every sprite pixel one the original shows: none in its black-on-black columns 0 and 31 (one screen set-up shows them for one frame in the original, counted), the sprite clip window modelled from the set-up; 25 of 25 negatives detected (new: a clip window at the whole display). Earlier (1.2): at every hook call original and patched code run from the same state to the same point, registers with R and 48K memory compared; at every IM 1 the alt ROM image's handler run against the original's; each object's sprite ink equal to the pixels its own XOR stores put on the original screen; the shared pattern pool checked full and churning",
+      "replay_when": "2026-12-01",
+      "emulator": "OverSpec headless from this menu (1.5, 2026-12-01): one minute of flying with the same keys for 1.4 and 1.5: 1.4 shows sprite pixels in the screen's outer columns in 12 of 119 pictures, 1.5 in none. Earlier: JNext 1.1.104 headless through the real loader (1.2, 2026-11-08), default and Enhanced",
+      "emulator_when": "2026-12-01",
+      "coverage": "random play with infinite lives on 3 recordings: walking, flying, firing, aliens of the first levels, bombs, the rover moving and destroyed, the missile warning, game over and the Hall of Fame; not reached: the alien base, the missile's flight and destruction, bombing the base, the rover carrying items, later levels; cheats from the archive's POKEs for this release (its \"Infinite Lives (corrected)\" bytes, and fuel and no-enemies written for the rotated code), lives, fuel and no enemies held in the simulator on the original code, unplayed by a person; whole alt ROM image from 2026-11-04: the previous build differs only in the alt ROM fill (stub) and the image's low half",
+      "hardware": "ZX Spectrum Next: 1.4 played by a player (jattree/nxc#7) and on the owner's KS3: objects showed in the black columns at the screen's left and right edges, where the original shows nothing; 1.5 not yet on a Next",
+      "pace": "ORIGINAL",
+      "pace_measured": "replay p1 (1,466 updates): +0.37%; replay p2 (4,161): +0.57%; replay p3 (4,289): +0.43%; quiet third, p1: +0.80%; quiet, p2: +1.74%; quiet, p3: +1.36%; busy third, p1: +0.31%; busy, p2: +0.33%; busy, p3: +0.29%; Enhanced, p2: +0.61%; Enhanced quiet, p2: +1.76%; version 1.1, p2: +4.35%; version 1.0, p2: +14.13%; JNext 8 seeds, not in lockstep, mean: +2.18%",
+      "pace_where": "NexClash verifier replay pace: the same recording on both sides (the game takes its randomness from R, so JNext runs of two builds play different games), the hooks' added time at the Next's 28 MHz per game update (0x9ED2), 3 recordings from the title",
+      "pace_when": "2026-11-08"
+    }
+  }
+}

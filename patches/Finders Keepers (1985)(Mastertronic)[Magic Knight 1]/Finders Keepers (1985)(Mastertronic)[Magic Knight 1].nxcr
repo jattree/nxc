@@ -1,0 +1,150 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.finders-keepers-1985-mastertronic-magic-knight-1",
+  "revision": 2,
+  "game": {
+    "id": "finders-keepers",
+    "title": "Finders Keepers"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Mastertronic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Finders Keepers (1985)(Mastertronic)[Magic Knight 1].z80",
+          "kind": "z80",
+          "size": 36942,
+          "sha256": "2350dc387c593bee3e8543b5f9c482aff40ed66e5c449c9a05caeeadb09e5c1e"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0204cbfec0338623053c4798186aaddf12fa59d5720f917497fc292f181fd8f9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ee9dd67ce87213fd36e465e3108f7768a408e05a5081c90c2ff979251fc74cdb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "76dcefef11e552d693e20e171a0a9dde14c6d4d75067ee4e8431658b558c3004",
+    "patch_version": "1.2",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite strength"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "a1e047471177c31ae5d5632575c62b9d1b4453775b45493d0c8b479f8f800352",
+    "patch_info": {
+      "publisher": "Mastertronic, 1985",
+      "patch_by": "Jon Attree",
+      "version": "1.2",
+      "build_screen": "nex",
+      "build": "finders_keepers_sprites",
+      "nex_md5": "68b65246e3c0f6ed76048f233059f177",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: 8 on the menu to play; M right, N left, SPACE to jump, X and the other keys the game lists for its commands. The Magic Knight and the creatures are Next sprites over their own pixels, in their own colours, so they no longer colour the scenery they pass; the rooms, the panel and the few figures the game draws in whole coloured cells (the spinning axe on cyan, the blacked-out dragons) stay as the game draws them.",
+      "tested": "NexClash differential verification against four machine-played recordings; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "cheats_source": "Checked against this release's code: 34169 is the first byte of the routine that takes strength when a creature touches the Knight; a RET there skips it (in a free run, strength stays at 72). Not played.",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Keeps the CPU speed you chose (F8): the sprite updates used to drop the Next back to 3.5 MHz | 1.2: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on 4 machine-played recordings, 52,127 frames (three exploring runs from the start, and one segment for each of the castle's 22 rooms and the ending, entered by the game's own start-of-life code with the room number poked): at every hook original and patched code from the same state to a common resume point (every register but R, all memory but the attribute cells the original's painter colours), every figure's XOR pixels against its sprite at every main loop pass (16.3 million sprite pixels), the painter skipped for every sprite figure and run as the original for the rest; 6,912 unit cases (every colour and mask kind, frame and edge position) pass; 8 of 8 negative controls detected",
+      "replay_when": "2026-11-22",
+      "emulator": "OverSpec, from the patch menu: Infinite strength on, the game's menu, the King's Palace and the Castle Teleport Room reached with the creatures as sprites",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: Tang Nano 20K FPGA build of the Next, with DivMMC automap on and 124 sprites left visible by a previous program: loads, plays through three rooms, no crash)",
+      "hardware_when": "2026-11-27",
+      "coverage": "Machine-played recordings only: rooms 0-21 and the ending by poked room number, three exploring runs (2 to 4 rooms each by walking), creatures, strength loss, the teleport, command windows; not reached by play: trading, the full quest and the escape",
+      "pace": "not measured",
+      "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws, in the figure's own ink",
+      "emulator_when": "2026-11-21"
+    }
+  }
+}

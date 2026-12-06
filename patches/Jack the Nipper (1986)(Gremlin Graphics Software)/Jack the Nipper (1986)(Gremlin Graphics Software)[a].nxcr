@@ -1,0 +1,195 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.jack-the-nipper-1986-gremlin-graphics-software-a",
+  "revision": 2,
+  "game": {
+    "id": "jack-the-nipper",
+    "title": "Jack the Nipper"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Gremlin Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper (1986)(Gremlin Graphics Software)[a].z80",
+          "kind": "z80",
+          "size": 37253,
+          "sha256": "1ff53f5d711fb489b7aeeafdb73ead2420aea8ba4ecb0982b43feef119040c9d"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3d8fa15249ffb094b50e3d8fc5053a22f57bd2d3867562a4cfda7288197a2352",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "004755450774b17b73aafb3e99cb9f3fffa791e01fd901332d8a7802a615ff14",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0b2c1b4f5feb12d09371409a61fcf8908decef5a7e2bb7bb0db4989cc75e6484",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "7bf254a8602066727df3bf67e98e476cf38f4fabd46b471f4393d38adf40b5bc"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Every figure painted in colours of its own instead of the room's ink: Jack, the grown-ups, the pickups and the effects. Only sprite colours change.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "7e1eb7f99c8f6510348d977612c417145d21e10bd593472bd9cac5dcdcc68ef3",
+    "patch_version": "1.0",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Immunity"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "79af2064811c634709f6aab6c5a089820dd2f845edd41d537a9be3233f3eb24a",
+    "patch_info": {
+      "publisher": "Gremlin Graphics, 1986",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "jack_the_nipper_sprites",
+      "nex_md5": "d00526c4c883893bc31781e311649742",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "NexClash differential verification against a 108,043-frame recording; simulated boot; menus boot and reach play in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "notes": "Jack, the grown-ups, the pickups and the effects (the pea, sparkles, smoke) are hardware sprites, so a figure no longer takes the colours of the room it crosses; the rooms, the panel and the text stay as the game draws them. It runs about 2% slower than the original.",
+      "enhanced_1": "Every figure painted in colours of its own instead of the room's ink: Jack, the grown-ups, the pickups and the effects. Only sprite colours change.",
+      "cheats_source": "Immunity is the archive's POKE (the lose-a-life call skipped); Infinite lives jumps over the lives count and its redraw. Both checked against the code.",
+      "changes": "1.0: figures as Next sprites; Enhanced colours (every figure painted) as a menu choice. | 1.0: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on one recording of 108,043 frames: 134,234 figure draws and 28,962 screen copies checked at every hook, every sprite pixel against the original's drawing; 7 deliberately broken builds detected.",
+      "replay_when": "2026-11-26",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-27"
+    }
+  }
+}

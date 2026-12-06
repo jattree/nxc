@@ -1,0 +1,207 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.target-renegade-1988-imagine-128k",
+  "revision": 2,
+  "game": {
+    "id": "target-renegade",
+    "title": "Target: Renegade"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Target - Renegade (1988)(Imagine)(128K).z80",
+          "kind": "z80",
+          "size": 108880,
+          "sha256": "c2d62f2fa6c034cb0c41193ffee1b98a9806504f0d6ded8e29043e04973b5417"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7d3140b6dd44dd46eb057f6bc80de252d24cd1cf20559679dafd66e93ba34deb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "10179c1b8bbf5b7b1169e086e417a6c9cb0cfc34c30604bed1324006f917125e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a8ed1379bdb4ce0c464e0ba93ae37c8f8b6d4cca03d3496cd375851c92a4ee75",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "3275a24810e7c6465bf8e39bef082f41a851ba221d92d59ac702a9ee59c6cf26"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Every figure hand-painted by Jon Attree, pixel by pixel: player 1 in a white vest and blue jeans, player 2 in yellow and red; each level's gangs in their own colours (brown leather bikers with bare arms, red helmets, blonde and violet street gangs, green skinheads and pink mohicans, cap and headband gangs, brown dogs, navy-suited bouncers); steel and wooden weapons; black edges, no white outlines; the bar bouncers' see-through gaps at the waist filled in their suit's colour. Scenery unchanged.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Dean Woodyatt",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "405d80a640a04af7ceb0d0754944a43a90f04f98a4af519abd0a61e0f2fbfbb2",
+    "patch_version": "1.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 3,
+        "name": "Advance level on pause"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "184914f67b9d08e53c404e5170cf4a5576585dc0e3f7994d47c6078050ae4370",
+    "patch_info": {
+      "publisher": "Imagine, 1988",
+      "patch_by": "Dean Woodyatt",
+      "colours_by": "Jon Attree",
+      "version": "1.3",
+      "build_screen": "nex",
+      "build": "target_renegade_sprites",
+      "nex_md5": "7583c8643c7ae82737665d4f73980fc8",
+      "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
+      "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Turbo Speed (removes the repeat of a delay loop (F531), but the game ran at the same rate in a 1000-frame free run (delay called 333 v 337 times, clock the same) and the RZX desyncs at once: no effect shown), [P1]Lives (asks for a value), [P2]Lives (asks for a value), Minutes (1-9) (asks for a value), 1Player mode only (turns LD A,(63797) into LD (63797),A at F6B8; purpose unclear, not proven), Time (minutes) (POKE 63936,0 turns CPL into NOP in a key-wait loop at F9BE: not a time cheat), Turbo speed? (POKE 62765,0 removes DEC BC from the delay loop, which then never ends: junk)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
+      "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-05; 1.2 approved by the owner in JNext, 2026-11-07",
+      "enhanced_1": "Every figure hand-painted by Jon Attree, pixel by pixel: player 1 in a white vest and blue jeans, player 2 in yellow and red; each level's gangs in their own colours (brown leather bikers with bare arms, red helmets, blonde and violet street gangs, green skinheads and pink mohicans, cap and headband gangs, brown dogs, navy-suited bouncers); steel and wooden weapons; black edges, no white outlines; the bar bouncers' see-through gaps at the waist filled in their suit's colour. Scenery unchanged.",
+      "changes": "1.1: an optional Enhanced colour set, hand-painted by Jon Attree; the hooks made faster with the same pictures, so the game plays at the original's pace; the bar bouncers' see-through gaps filled in Enhanced. 1.2: works on NextZXOS v2.10 (System/Next 26.11). | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies",
+      "notes": "Needs a 1MB Next: the faster hooks keep built sprite images in spare RAM. Known issues: Enhanced is a first pass: the level 2 street gangs' sprites still need some clean-up, coming in a later version. Missing: Enhanced on levels 2-5 checked on captured states, not by a replay; player 2's lives cheat not played; hardware untested."
+    },
+    "patch_proof": {
+      "replay": "1.2 (2026-11-07): the 1.1 builds with only the start-up fix for NextZXOS v2.10 added (game banks byte for byte 1.1's); in NexClash's Next model the game starts in the same state on v2.09 but for R, and on v2.10 alt ROM image 1 differs only at the restored fix-up bytes. 1.1: RZX IDENTICAL (level 1), unit + guard + cache / log full + map + 5 negative controls PASS; recolour round trip; Enhanced (v1.1): RZX IDENTICAL (level 1, 7039 frames, 24670 plots, 2257 commits, 3849290 sprite pixels with their palette offsets), unit 530 cases PASS, the commit on 20 JNext captures of levels 1-5 equal to the model, 8 of 8 Enhanced negative controls detected (colour store left out, palette class ignored, store shifted, level signatures wrong, level tables swapped, one graphic repainted, IY written, a palette byte changed); default rebuilt by the engine = e0b246e3 and its RZX replay IDENTICAL again, 5 of 5 negatives; hook-speed build (2026-11-04, both sets): RZX IDENTICAL, 7039 frames, at incoming clocks 3.5, 7, 14 and 28 MHz (every hook site restores the speed it found; a build with a forced 3.5 MHz exit fails 5266 times in 1500 frames); the picture after each of the 2257 commits (ULA and sprite layer) equal to the v1.1 candidate's in both sets; unit tests PASS (default 5 of 5, Enhanced 8 of 8 negatives) and the speed cases PASS (cache hits from RAM, cache full, generation wrap, directory full, hash collision) with 3 more negatives caught (cache kept over the screen clear, the hash trusted without the key, cache kept over a level change); lying-figure repaint (speed2, 2026-11-04): RZX IDENTICAL again in both sets (7039 frames, 2257 commits, 3849290 sprite pixels), also with every hook entered at 28 MHz; unit PASS, default 5 of 5 and Enhanced 8 of 8 negatives, speed cases PASS with 3 of 3 negatives, the forced 3.5 MHz exit caught (5266 failures); the look sheet's flags 0 on every frame of every level; speed3 (2026-11-04): RZX IDENTICAL again in both sets (also at 28 MHz in), unit PASS with default 5 of 5 and Enhanced 8 of 8 negatives, speed cases PASS (3 of 3), forced 3.5 MHz exit caught (5266); look sheet flags 0; speed4 (2026-11-04): RZX IDENTICAL again in both sets (also at 28 MHz in), unit PASS with default 5 of 5 and Enhanced 8 of 8 negatives, speed cases PASS (3 of 3), forced 3.5 MHz exit caught (5266); every frame's opaque pixels as the default's; look sheet flags 0; speed5 (2026-11-05, Jon's hand-painted sheets): RZX IDENTICAL again in both sets (7039 frames, 2257 commits, 3849290 sprite pixels), also with every hook entered at 28 MHz; unit PASS with default 5 of 5 and Enhanced 8 of 8 negatives, speed cases PASS (3 of 3); forced 3.5 MHz exit caught (29186 over the whole replay); silhouette unchanged outside the named exception (20 bouncer hole pixels), its negative caught; look sheet flags 0",
+      "replay_when": "2026-11-07",
+      "hardware": "untested",
+      "hardware_when": "as NexClash records it, 2026-11-03",
+      "emulator_when": "2026-11-07",
+      "coverage": "loading screen stub added in bank 20, 2026-11-03: the replay and hardware lines are of the build without it, whose game memory the stub restores at the original start; the stub is emulator-tested only; cheats proved in a simulator on the original game: Infinite time: Dean's RZX replayed with the POKE: the clock's seconds digit (63762) held through 7039 frames; plain counts down 136 times; Infinite lives: RZX with the POKE: P1 lives (63797) held at 3 at the death at frame 5402 (plain 3 to 2); P2 not played; Advance level on pause: free run from RZX frame 1000, C (pause) pressed: level (63763) 1 to 2, new street and clock 5:55; plain shows PAUSED; same POKE in bank 1 only pauses; Enhanced set 2026-11-04, off by default: figures painted by parts along the drawn lines, palettes per level for enemies, player 1 and player 2; levels 2-5 proved by commit cases on captured states, not by a replay; pace in the replay model: the Enhanced commit costs more than the default's when it builds patterns (median 21058 v 19066 T a game frame, max 86670 v 76475), game frames over the original's HALT wait 393 v 291 of 2257; hook-speed pass 2026-11-04: replay-model hook cost per game frame (3.5 MHz T, NEXTREG counted) 22405 to 11621 default and 25362 to 12268 Enhanced; game frames over the original's HALT wait 312 to 4 and 441 to 9 of 2256; speed2 replay model: Enhanced 12268 T mean, 84311 max, 9 game frames over the HALT wait, as the speed candidate; speed3 replay model: Enhanced 12278 T mean, 84175 max, 10 game frames over the HALT wait of 2256 (speed candidate 12268, 84311, 9); speed4 replay model: Enhanced 12276 T mean, 84020 max, 9 game frames over the HALT wait of 2256, as the speed candidate; speed5 replay model: Enhanced 12277 T mean, 84572 max, 9 game frames over the HALT wait of 2256, as the speed candidate",
+      "coverage_when": "2026-11-04",
+      "pace": "ORIGINAL",
+      "pace_measured": "busy play: +0.18%; quiet play: +0.17%; punches: +0.23%",
+      "pace_where": "JNext 1.1.104, 10 runs per scene, Enhanced",
+      "pace_when": "2026-11-05"
+    }
+  }
+}

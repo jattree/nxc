@@ -1,0 +1,249 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.olli-lissa-iii-the-candlelight-adventure-1989-codemasters",
+  "revision": 2,
+  "game": {
+    "id": "olli-lissa-iii-the-candlelight-adventure",
+    "title": "Olli & Lissa III: The Candlelight Adventure"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Codemasters, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters).tzx",
+          "kind": "tzx",
+          "size": 44948,
+          "sha256": "ab50878de0e909dc5e99a52660bc488935d742a33ada93948f25ec9a0469de6e"
+        }
+      ]
+    },
+    "target-1": {
+      "release": "Codemasters, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters).tap",
+          "kind": "tap",
+          "size": 44914,
+          "sha256": "412334c8563a4d0d8a80eaf86689d030a86fa012462060a4bd9947489559f5f1"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Codemasters, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters)[a].tzx",
+          "kind": "tzx",
+          "size": 49561,
+          "sha256": "8674ea38c99b6d8ad5864384a30d248b78a8c898c543b46b658f459550efdf49"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Codemasters, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters)[a2].tzx",
+          "kind": "tzx",
+          "size": 49880,
+          "sha256": "7f2ac772742796c98a26418199113447ccb1229c28108def1abdcea7bcd1b940"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "f0797b109a618ff5d3f73c7dd3c140115a62af5c453e84126c2a39ba3ac26a74",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "0ea8a99354342def4227058335564a76bb56af61504a3a4a7a298c588f54e2de",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "e61dcd0026a88bfdde9e117bcabb72a57615c3a36e56365087eedffeadc83409",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "5c4049d146ee7a64af212a7c0219e070948744120e9276106b6ab633887e2e5a",
+          "target-1": "5c4049d146ee7a64af212a7c0219e070948744120e9276106b6ab633887e2e5a",
+          "target-2": "5c4049d146ee7a64af212a7c0219e070948744120e9276106b6ab633887e2e5a",
+          "target-3": "5c4049d146ee7a64af212a7c0219e070948744120e9276106b6ab633887e2e5a"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "All 66 figures of the first rooms painted: Olli green, the creatures in their own colours. A first pass. Off by default.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "af410b000783168b838e48f5db18fd79c82d42dca1aa6860271a42071cfa04de",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Fall any height"
+      },
+      {
+        "number": 3,
+        "name": "Infinite candle light"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "80bf55c2fb3599f1948e77df8b3a7570c4330bc715918e490adba0d6cee3db2b",
+    "patch_info": {
+      "publisher": "Codemasters, 1989",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.2",
+      "build_screen": "nex",
+      "build": "olli_and_lissa_3_sprites",
+      "nex_md5": "4eeda9b6d9f83ca885b2df78e86bbf74",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Olli and the creatures are hardware sprites laid on their own pixels, so they no longer take the colours of the room they cross; the game underneath is unchanged. Default: the figures in white, Olli with a black edge. Enhanced paints them. The pick-ups and the panel do not move and stay as the game draws them. Proven on two machine-played recordings of the first seven rooms; a figure the patch does not know is left as the game draws it.",
+      "enhanced_1": "All 66 figures of the first rooms painted: Olli green, the creatures in their own colours. A first pass. Off by default.",
+      "tested": "NexClash differential verification against two whole machine-played recordings, both builds; simulated boot; boots to the title in OverSpec. Not on real hardware.",
+      "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes: the life meter's step becomes 0, the fall check always passes, the candle's count is not taken down. Not played.",
+      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on two whole machine-played recordings (7 rooms), both builds: 40,378 frames, 81,604 adds, 27,012 plays, 56,199 figures; 9 of 9 broken builds detected",
+      "replay_when": "2026-11-20",
+      "pace": "ORIGINAL",
+      "emulator": "OverSpec: the build boots to the game's title; play not driven there",
+      "emulator_when": "2026-11-20",
+      "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws"
+    }
+  }
+}

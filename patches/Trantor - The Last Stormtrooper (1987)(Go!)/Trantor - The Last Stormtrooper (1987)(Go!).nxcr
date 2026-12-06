@@ -1,0 +1,181 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.trantor-the-last-stormtrooper-1987-go",
+  "revision": 2,
+  "game": {
+    "id": "trantor",
+    "title": "Trantor"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.trantor",
+        "name": "trantor",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Go!, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor - The Last Stormtrooper (1987)(Go!).z80",
+          "kind": "z80",
+          "size": 39785,
+          "sha256": "9fe2111e52f8da06b78d2b8096600ce4e5f93b69da21403767f2b58810d20b1b"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "303ea964d8f2effaaa0ba5292085ba937a6eddc1d6b634a8a3b2f4f8b000888d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cf3397a3a2cf8481e4f6b1bf6dc01e8b6135b87c18e2bff353ae167fe9852dba",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "47ae02d94a9d02ed30ff145816b1a072bad5f32d6d86a20ed08afa74c8024a42",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 4,
+        "name": "Stop enemy respawns"
+      },
+      {
+        "number": 5,
+        "name": "Block lethal contact"
+      },
+      {
+        "number": 6,
+        "name": "Keep collected shield"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "f8fd1e9f13e85f7395048b1a0236478ddfff6fca3ee0ad661d496c06da1ee3fd",
+    "patch_info": {
+      "publisher": "Go!, 1987",
+      "patch_by": "Jon Attree",
+      "fix_label": "Original colours",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "Trantor - The Last Stormtrooper (1987)(Go!)_sprites_loading",
+      "nex_md5": "ef270e801843d826eac56bf41afbc7d8",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next.",
+      "cheats_source": "Infinite energy, Infinite time, Infinite ammo, Stop enemy respawns (the archive's No Enemies) and Block lethal contact (the archive's Immunity) are the archive POKEs for this release, renamed where the measured effect is narrower than the old name. Keep collected shield was found by tracing the shield pickup. All six off by default."
+    },
+    "patch_proof": {
+      "replay": "Three native recordings, 3,206 compared pictures with zero wrong pixels, the continuous ending, pace (within 1.4% of the original, every window within 2%) and interrupt checks (NexClash record trantor, verified 2026-11-28; this build is byte-identical to it).",
+      "replay_when": "2026-11-28",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-29",
+      "emulator": "OverSpec and JNext."
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "trantor",
+        "output": "loading",
+        "engine": "trantor",
+        "nex_sha256": "583171ab636bfedeac76b02f45bdfbfc7bcece3e465401c94c21b48344148915"
+      }
+    }
+  }
+}

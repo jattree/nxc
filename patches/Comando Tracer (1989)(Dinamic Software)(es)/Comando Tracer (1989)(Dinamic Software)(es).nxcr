@@ -1,0 +1,236 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.comando-tracer-1989-dinamic-software-es",
+  "revision": 2,
+  "game": {
+    "id": "comando-tracer",
+    "title": "Comando Tracer"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.comando-tracer",
+        "name": "comando_tracer",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Dinamic Software",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic Software)(es).z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "307d9df8a41f5580bfc6ef513b8be3ff210dbc9fac5de74eee8c46112ac21926"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fe0568dd370aa7a0a91e46dc9335224b488f7cc706ced2ea98959cda5ffde678",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a3801cec3c234640d2540d4e12e15ab0762b5ade9935e3bdb79b04c37181fcf4",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "translations": "unmapped",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "language",
+          "name": "English"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b726950e76019e6e2c49bd5d9012da81d68491a751686ce834900da472d4c5b1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "English",
+      "binding": {
+        "stream": 0,
+        "kind": "language",
+        "name": "English"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "language",
+      "description": "Select English in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "translations"
+      ]
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Summit Software, 1992",
+      "role": "Translation"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "d94a0d8e332f4515e61a5598dd619256d24d3cc529304970af434a1321a69ab6",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "language",
+        "name": "English"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Ignore time limit"
+      },
+      {
+        "number": 3,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 4,
+        "name": "Keep used colours"
+      },
+      {
+        "number": 5,
+        "name": "Use any colour"
+      },
+      {
+        "number": 6,
+        "name": "Hold to fire"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "04cd1eea197a77e0b26fd52c9ebb6cedfdd635b6f40a744f3894baaff62c17c2",
+    "patch_info": {
+      "publisher": "Dinamic Software",
+      "patch_by": "Jon Attree",
+      "fix_label": "Colour clash fix",
+      "version": "1.1",
+      "game_language_name": "Spanish",
+      "build_screen": "nex",
+      "game_language": "es",
+      "language_codes": "English=en",
+      "text_by": "Summit Software, 1992",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "changes": "1.0: Hardware sprites retain the foreground, original colours and black lines. | 1.1: English language option, the text of the 1992 English release; Spanish stays the default. The GAME OVER box, the high-score table and the end-of-planet fade and bonus screens now show as in the original (1.0 kept the last playfield picture and its sprites over them).",
+      "tested": "1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.1 (English text, game-over and end-of-planet screens) played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
+      "cheats_source": "Infinite lives, Ignore time limit, Infinite energy, Keep used colours and Use any colour are the TOSEC companion POKEs for this release, each checked in play. Hold to fire was found in the weapon routine: holding Space fires again after the game's own cooldown. All six off by default.",
+      "trainers_played": "Five archive trainers and Hold to fire. All six off by default.",
+      "notes": "Language: Spanish, as the game is, or English: the menu, key labels, intro, briefing, phase title and closing message from the 1992 English release. The text is replaced in place, the same length; the game logic, the sprites and the cheats are the same with either language.",
+      "nex_md5": "6b8d30a7c56e602c18098876e97b9a6a"
+    },
+    "patch_proof": {
+      "replay": "71287 archive frames, 3050 retail frames and a 27240-frame retail route through game over, the score table and a second game. Native renderer checks and uninterrupted retail-ROM input/IRQ replay, with the shown picture compared with the original screen whenever the game draws over the playfield itself; the English set rechecked on the retail recording with English text on both sides.",
+      "emulator": "OverSpec Next core and JNext.",
+      "coverage": "Three planets in archive, each finished with the fade and bonus screens. Game over, score table and a second game on the retail route. Retail ROM for continuous replay. Puzzle reveals and hides. English: menu, key labels, intro, briefing, the zone title and game over in OverSpec; the closing message in a constructed state.",
+      "pace": "ORIGINAL",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.1 played by the owner, good; 1.0 played by the owner, good",
+      "hardware_when": "2026-11-29"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "comando_tracer",
+        "output": "loading",
+        "engine": "comando_tracer",
+        "nex_sha256": "af932c27786d42edee72ac871c09063c88b6d7021882840aec0320d5bcc2f3c7"
+      }
+    }
+  }
+}

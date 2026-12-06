@@ -1,0 +1,147 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.heartland-1986-odin-computer-graphics",
+  "revision": 2,
+  "game": {
+    "id": "heartland",
+    "title": "Heartland"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Odin Computer Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartland (1986)(Odin Computer Graphics).z80",
+          "kind": "z80",
+          "size": 37030,
+          "sha256": "6d29b34c8ef21887563259e7d68e9be0d1d72479e5671da6c3a143132daaff03"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "904b7a37e6644188e5269cbfefb623428d6ae1b881ea0acd7d07801c8e7ccf82",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3011e5b0dbae1ead7c99e52d57c1f98c30d369af0891f7bd9a0fb3220e8bc770",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "5fb896fda541ec58ddc888685fc5798d04e695c735c40123ebf3f93c289ee428",
+    "patch_version": "1.1",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "42cb7a97f9d271cf4e9251b242e67c6b3bfc8f4ba6fe7f389de8704498358506",
+    "patch_info": {
+      "publisher": "Odin Computer Graphics, 1986",
+      "patch_by": "Jon Attree",
+      "version": "1.1",
+      "build_screen": "nex",
+      "build": "heartland_sprites",
+      "nex_md5": "58d0349e8b5ea881278bb3dd505a1936",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "NexClash differential verification against the seven recordings listed under Replay; unit cases; simulated boot. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies"
+    },
+    "patch_proof": {
+      "replay": "Verify : heart_h1.rzx 12178 frames, 2485 steps, 2478 copies, 6 screen clears, 5452 plots, 4210 paints, 118 random bytes, most figures 5, most sprites 26, 1400628 sprite pixels, 562 cells with the paint lifted -> IDENTICAL; Verify : heartR_1.rzx 4020 frames, 548 steps, 544 copies, 3 screen clears, 1300 plots, 977 paints, 36 random bytes, most figures 4, most sprites 16, 358307 sprite pixels, 349 cells with the paint lifted -> IDENTICAL; Verify : heartR_2.rzx 1809 frames, 401 steps, 398 copies, 2 screen clears, 928 plots, 798 paints, 25 random bytes, most figures 4, most sprites 16, 270262 sprite pixels, 284 cells with the paint lifted -> IDENTICAL; Verify : heartR_3.rzx 1837 frames, 400 steps, 399 copies, 2 screen clears, 1001 plots, 798 paints, 14 random bytes, most figures 4, most sprites 16, 291782 sprite pixels, 383 cells with the paint lifted -> IDENTICAL; Verify : heartR_4.rzx 1556 frames, 324 steps, 323 copies, 2 screen clears, 814 plots, 646 paints, 14 random bytes, most figures 4, most sprites 16, 216912 sprite pixels, 208 cells with the paint lifted -> IDENTICAL; Verify : heartR_5.rzx 1887 frames, 404 steps, 401 copies, 2 screen clears, 1007 plots, 802 paints, 25 random bytes, most figures 4, most sprites 16, 281902 sprite pixels, 240 cells with the paint lifted -> IDENTICAL; Verify : heartR_6.rzx 2352 frames, 487 steps, 483 copies, 2 screen clears, 1221 plots, 927 paints, 35 random bytes, most figures 4, most sprites 16, 338317 sprite pixels, 308 cells with the paint lifted -> IDENTICAL; Unit : attribute copy with no paint 2, attribute copy, way 0 2, attribute copy, way 1 2, attribute copy, way 2 2, attribute copy, way 3 2, attribute copy, way 4 2, copy after the figures left 2, copy of 144 lines 2, copy with no figures 2, figure across the buffer's end 1, foreground list of 16 pieces 2, interrupt inside the hook at A56F 13, interrupt inside the hook at A615 13, interrupt inside the hook at A790 13, interrupt inside the hook at A7D4 13, interrupt inside the hook at A837 13, interrupt inside the hook at A88D 13, interrupt inside the hook at BBF4 12, random byte at 256 addresses 1, random byte from a cell with the paint lifted 2, random byte from a cell written since 2, seven paints noted 1, twelve figures noted at A7D4 1, twelve figures noted at A837 1 -> PASS; Result : PASSED; Checks : COMPLETE: rom_paths pass",
+      "replay_when": "2026-11-18",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-11-27"
+    }
+  }
+}

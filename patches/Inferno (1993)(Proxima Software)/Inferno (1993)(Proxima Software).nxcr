@@ -1,0 +1,360 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.inferno-1993-proxima-software",
+  "revision": 2,
+  "game": {
+    "id": "inferno",
+    "title": "Inferno"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Proxima Software, 1993",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Inferno.tzx",
+          "kind": "tzx",
+          "size": 191017,
+          "sha256": "b72f992167d4e6692643ffbb1b94137159a51aa8bc8b3ffce45e855c14bde253"
+        }
+      ]
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4c72fc795fddebdde15caf7a4fb6d651ecdb5ecdf20529ca6f18ed4efe446c41",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable",
+        "translations": "unmapped",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "language",
+          "name": "Czech"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "eadcb6e247e430b082029faa2a0d4bc0e46ca277357182abf772f72a958be529",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable",
+        "translations": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite fuel"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6d3121f1c170316d591f7dfdffe9bf5efd9762a8c8f23823453292c72e1a5763",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable",
+        "translations": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite ammo"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6b60617da6c71631680c05220a24fbae5a09361b1b9c01f664609f13b631a128",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable",
+        "translations": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "language",
+          "name": "Czech"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite fuel"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a47d4e403a4abcaceb8710e8fbbb95f2fc78490b2853d2e6a38d30189bc685cb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable",
+        "translations": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "language",
+          "name": "Czech"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite ammo"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2d26006bbb23e3222e6d626573e119c98408ce99313da07f2b5dad5cb40b0f48",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable",
+        "translations": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite fuel"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite ammo"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "031af309616745bad65a1dd93280fc342b2c654f22873c963f676fa5ed8669b3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable",
+        "translations": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "language",
+          "name": "Czech"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Infinite fuel"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite ammo"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f811bd2554308d70318db88df80e66c1f4677e1ac2c8978659ec2551b24b7291",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "not-applicable",
+        "translations": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "7eeb9e40333e876f1d3d06cf5be137ec58a0d666d84904a11464874e4ea665bd"
+        }
+      },
+      "spans": []
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Czech",
+      "binding": {
+        "stream": 0,
+        "kind": "language",
+        "name": "Czech"
+      },
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ],
+      "effect": "language",
+      "description": "Select Czech in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "translations"
+      ]
+    },
+    "stream-1": {
+      "label": "Infinite fuel",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Infinite fuel"
+      },
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "Infinite fuel: the Tipshop POKEs 44519,0 and 37103,0 (DEC of the fuel counter 44119 made NOP), applied by the build at each play start once the game has unpacked its code, only where the game's own byte is there. JNext, on 1.2: the ship flies on past the frame where the plain build runs dry",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-2": {
+      "label": "Infinite ammo",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Infinite ammo"
+      },
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ],
+      "effect": "other",
+      "description": "Infinite ammo: the Tipshop POKE 44919,0 (DEC of the chosen weapon's count made NOP), applied the same way. JNext, on 1.2: the byte reads NOP in play; not fired",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "792bb25a486e9667b0c67c42e6d1727c05858a190bd01feef72aa5d0a0c0a703",
+    "patch_version": "1.3",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "language",
+        "name": "Czech"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Infinite fuel"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle-logic",
+        "name": "Infinite ammo"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "a24fc07d86b3d2ab7c614f00974ab2fb8a9e5adb6237aea768f89180ca1f730b",
+    "patch_info": {
+      "publisher": "Proxima Software, 1993",
+      "patch_by": "Bleugh",
+      "version": "1.3",
+      "game_language_name": "English",
+      "build_screen": "nex",
+      "build": "nexclash inferno hybrid sprite build (copier window, tilemap + sprites), bleughb/nexclash PRs #294 #295 + cheats; English text from the reviewed translation; 1.3: level-text fix of 2026-11-28 (nexclash 364502d8), built 2026-12-01",
+      "nex_md5": "f320acccb973dfb48354cc8815518f17",
+      "game_language": "en",
+      "language_codes": "Czech=cs",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "The whole game from the tape (intro, six levels, ending) with the figures as Next hardware sprites over a tilemap scenery; the original code runs, with small hooks for the joystick, the saves and the cheats. Needs a 2MB Next. English by default (a reviewed translation: menus, intro, briefings and their title pictures, story, debriefs, credits, command words HELP KEY REP WEA QUI PAS); the Language line gives the original Czech. Kempston: answer Y (A in Czech) at the prompt; weapon and activate stay on Symbol Shift and N. Pilots: SAVE and LOAD use INFERNO.SAV in the game's folder on the SD card (112 pilots, names in either case), and the pilot is saved by itself at each mission start; with no card they stay in RAM. Loading screen: the game's title picture, from ENTER. Cheats: Infinite fuel, Infinite ammo. Never run automap_fix or any DivMMC automap-off step on this build: the saves call esxDOS.",
+      "changes": "1.3: the English level-text hook reads the interrupt state twice, as an interrupt during the first read reported it off (nexclash 364502d8, 2026-11-28); 21 bytes of the build differ from 1.2. 1.2: loading screen (the game's title picture) from ENTER; cheat toggles Infinite fuel and Infinite ammo. 1.1: Kempston joystick works; pilot SAVE and LOAD go to INFERNO.SAV on the SD card, with an autosave at each mission start; English briefing title pictures and attract-mode credits (MUSIC, GRAPHICS); no Czech flash before an English briefing. 1.0: first NXC patch, from nexclash inferno hybrid build with English text; Czech as the language set",
+      "tested": "1.3, 2026-12-01: checked by building: the patch with the tape gives the 1.3 English and Czech builds and each set byte for byte. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good. 1.2: JNext 1.2.0 headless, 2026-11-24: the patch with the tape gives the English build and each set byte for byte; through the menu .nex English and Czech reach level 1 play. Builds: level ends 1 to 5 reach the next level and level 6 the ending; Kempston, pilot SAVE / LOAD through INFERNO.SAV and the autosave; cheats as PRF1 says. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "cheats_source": "The Tipshop's Multiface POKEs for this game (Viktor Drozd), read in the game's unpacked code: fuel 44519,0 + 37103,0 and ammo 44919,0 are DEC made NOP. Its energy POKE 44492,0 is left out: it is not a DEC but the high byte of LD A,(44105), so it makes a test read ROM at 0049, which the Next build pages differently. The code is packed on the tape, so the cheats are build toggles that make the change once the game has unpacked it, not POKEs."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-12-02",
+      "emulator": "1.3: not run in an emulator. 1.2: JNext 1.2.0 headless, 2026-11-23/24: level ends 1 to 5 reach the next level and level 6 the ending; English debriefs, briefing titles (no Czech flash) and attract credits seen; Kempston joystick flies the ship in both languages (Y / A at the prompt); pilot SAVE, RAM wiped, LOAD read back from INFERNO.SAV in one run, also after an autosave at mission start. Cheats: with both on, the three DEC sites read NOP in play and the ship still flies at frame 24,000 with no input, where the plain build has run out of fuel and the pilot died; with them off the sites keep the game's bytes",
+      "emulator_when": "2026-12-01",
+      "coverage": "1.3: nothing of it has been played or run; only the byte checks in Tested were made. 1.2: Not covered: a full playthrough in either language; the shop (cannot be reached headless); INFERNO.SAV kept over a power-off (JNext does not write the card back); Infinite ammo in play (its byte is checked, no weapon fired); the colour clash fix OFF line (the original game from the tape); pace on hardware",
+      "coverage_when": "2026-12-01",
+      "logic": "The game's own code plays unchanged; the build adds a Kempston default at play start and keeps pilots in INFERNO.SAV on the SD card.",
+      "toggle_1": "Infinite fuel: the Tipshop POKEs 44519,0 and 37103,0 (DEC of the fuel counter 44119 made NOP), applied by the build at each play start once the game has unpacked its code, only where the game's own byte is there. JNext, on 1.2: the ship flies on past the frame where the plain build runs dry",
+      "toggle_2": "Infinite ammo: the Tipshop POKE 44919,0 (DEC of the chosen weapon's count made NOP), applied the same way. JNext, on 1.2: the byte reads NOP in play; not fired"
+    }
+  }
+}

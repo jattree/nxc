@@ -1,0 +1,1709 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.green-beret-1986-imagine-a2-a2",
+  "revision": 2,
+  "game": {
+    "id": "green-beret",
+    "title": "Green Beret"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.green-beret",
+        "name": "green_beret",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine)[a2][a2].z80",
+          "kind": "z80",
+          "size": 40661,
+          "sha256": "a7c196ee6254509aeff69a557d529075f15e915e5a3f5803676829b38855d6af"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7dd3ee8ea091dfc786e11e7a242a08a1ce4c433474419e7cb47dc45309784af9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "686934e302a355d659f2199aea88c6ba7626c0a62b517e5f45c069400ee3c81a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6a8527a833da5abc3c5d8219f325237d11641406f0e92213da4e81c7cf8ef683",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d1e85048b4c2de5a8cb40e4d641624a6e4a0cee95deb452021b79320ee84d34f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "playfields": "partial",
+        "stage-intros": "partial"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fbf39dfc854bb84aede4be2a8182a07889db71cdf5d2d7d825d7bcc155fe2f30",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "playfields": "partial",
+        "stage-intros": "partial"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "stage1-missile-base": {
+      "label": "Stage1 Missile Base",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "preview",
+      "file": "stage1-missile-base.png",
+      "codec": "nxc.green-beret.scenery@1",
+      "params": {
+        "tile_chunks": 7,
+        "rows": 18,
+        "columns": 240,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        },
+        "packed_lengths": [
+          1500,
+          1410,
+          1394,
+          1368,
+          1731,
+          1616,
+          1305,
+          2666,
+          269
+        ],
+        "decoded_lengths": [
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          7808,
+          8172,
+          468
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 1500
+        },
+        {
+          "bank": 20,
+          "offset": 1500,
+          "length": 1410
+        },
+        {
+          "bank": 20,
+          "offset": 2910,
+          "length": 1394
+        },
+        {
+          "bank": 20,
+          "offset": 4304,
+          "length": 1368
+        },
+        {
+          "bank": 20,
+          "offset": 5672,
+          "length": 1731
+        },
+        {
+          "bank": 20,
+          "offset": 7403,
+          "length": 789
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 827
+        },
+        {
+          "bank": 20,
+          "offset": 9019,
+          "length": 1305
+        },
+        {
+          "bank": 20,
+          "offset": 10324,
+          "length": 2666
+        },
+        {
+          "bank": 20,
+          "offset": 12990,
+          "length": 269
+        }
+      ],
+      "notes": "green_beret_stage1_missile_base_painted.png"
+    },
+    "stage2-harbour": {
+      "label": "Stage2 Harbour",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "preview",
+      "file": "stage2-harbour.png",
+      "codec": "nxc.green-beret.scenery@1",
+      "params": {
+        "tile_chunks": 3,
+        "rows": 18,
+        "columns": 390,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        },
+        "packed_lengths": [
+          967,
+          963,
+          653,
+          1296,
+          1119
+        ],
+        "decoded_lengths": [
+          8192,
+          8192,
+          5504,
+          8172,
+          5868
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 13259,
+          "length": 967
+        },
+        {
+          "bank": 20,
+          "offset": 14226,
+          "length": 963
+        },
+        {
+          "bank": 20,
+          "offset": 15189,
+          "length": 653
+        },
+        {
+          "bank": 20,
+          "offset": 15842,
+          "length": 542
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 754
+        },
+        {
+          "bank": 21,
+          "offset": 754,
+          "length": 1119
+        }
+      ],
+      "notes": "green_beret_stage2_harbour_painted.png"
+    },
+    "stage3-bridge": {
+      "label": "Stage3 Bridge",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "preview",
+      "file": "stage3-bridge.png",
+      "codec": "nxc.green-beret.scenery@1",
+      "params": {
+        "tile_chunks": 7,
+        "rows": 18,
+        "columns": 364,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        },
+        "packed_lengths": [
+          978,
+          1069,
+          1293,
+          1105,
+          1487,
+          1365,
+          250,
+          1716,
+          1365
+        ],
+        "decoded_lengths": [
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          1664,
+          8172,
+          4932
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 1873,
+          "length": 978
+        },
+        {
+          "bank": 21,
+          "offset": 2851,
+          "length": 1069
+        },
+        {
+          "bank": 21,
+          "offset": 3920,
+          "length": 1293
+        },
+        {
+          "bank": 21,
+          "offset": 5213,
+          "length": 1105
+        },
+        {
+          "bank": 21,
+          "offset": 6318,
+          "length": 1487
+        },
+        {
+          "bank": 21,
+          "offset": 7805,
+          "length": 387
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 978
+        },
+        {
+          "bank": 21,
+          "offset": 9170,
+          "length": 250
+        },
+        {
+          "bank": 21,
+          "offset": 9420,
+          "length": 1716
+        },
+        {
+          "bank": 21,
+          "offset": 11136,
+          "length": 1365
+        }
+      ],
+      "notes": "green_beret_stage3_bridge_painted.png"
+    },
+    "stage4-prison-camp": {
+      "label": "Stage4 Prison Camp",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "preview",
+      "file": "stage4-prison-camp.png",
+      "codec": "nxc.green-beret.scenery@1",
+      "params": {
+        "tile_chunks": 6,
+        "rows": 18,
+        "columns": 499,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        },
+        "packed_lengths": [
+          1050,
+          856,
+          1200,
+          1097,
+          1189,
+          593,
+          1553,
+          1861,
+          198
+        ],
+        "decoded_lengths": [
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          4224,
+          8172,
+          8172,
+          1620
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 12501,
+          "length": 1050
+        },
+        {
+          "bank": 21,
+          "offset": 13551,
+          "length": 856
+        },
+        {
+          "bank": 21,
+          "offset": 14407,
+          "length": 1200
+        },
+        {
+          "bank": 21,
+          "offset": 15607,
+          "length": 777
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 320
+        },
+        {
+          "bank": 22,
+          "offset": 320,
+          "length": 1189
+        },
+        {
+          "bank": 22,
+          "offset": 1509,
+          "length": 593
+        },
+        {
+          "bank": 22,
+          "offset": 2102,
+          "length": 1553
+        },
+        {
+          "bank": 22,
+          "offset": 3655,
+          "length": 1861
+        },
+        {
+          "bank": 22,
+          "offset": 5516,
+          "length": 198
+        }
+      ],
+      "notes": "green_beret_stage4_prison_camp_painted.png"
+    },
+    "stage-intro-1-missile-base": {
+      "label": "Stage Intro 1 Missile Base",
+      "kind": "stage-intros",
+      "view": "set-1",
+      "access": "preview",
+      "file": "stage-intro-1-missile-base.png",
+      "codec": "nxc.green-beret.scenery@1",
+      "params": {
+        "tile_chunks": 2,
+        "rows": 24,
+        "columns": 32,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        },
+        "packed_lengths": [
+          1516,
+          1205,
+          481
+        ],
+        "decoded_lengths": [
+          8192,
+          5632,
+          1536
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 5714,
+          "length": 1516
+        },
+        {
+          "bank": 22,
+          "offset": 7230,
+          "length": 962
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 243
+        },
+        {
+          "bank": 22,
+          "offset": 8435,
+          "length": 481
+        }
+      ],
+      "notes": "green_beret_stage_intro_1_missile_base_painted.png"
+    },
+    "stage-intro-2-harbour": {
+      "label": "Stage Intro 2 Harbour",
+      "kind": "stage-intros",
+      "view": "set-1",
+      "access": "preview",
+      "file": "stage-intro-2-harbour.png",
+      "codec": "nxc.green-beret.scenery@1",
+      "params": {
+        "tile_chunks": 2,
+        "rows": 24,
+        "columns": 32,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        },
+        "packed_lengths": [
+          1214,
+          382,
+          393
+        ],
+        "decoded_lengths": [
+          8192,
+          1664,
+          1536
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 8916,
+          "length": 1214
+        },
+        {
+          "bank": 22,
+          "offset": 10130,
+          "length": 382
+        },
+        {
+          "bank": 22,
+          "offset": 10512,
+          "length": 393
+        }
+      ],
+      "notes": "green_beret_stage_intro_2_harbour_painted.png"
+    },
+    "stage-intro-3-bridge": {
+      "label": "Stage Intro 3 Bridge",
+      "kind": "stage-intros",
+      "view": "set-1",
+      "access": "preview",
+      "file": "stage-intro-3-bridge.png",
+      "codec": "nxc.green-beret.scenery@1",
+      "params": {
+        "tile_chunks": 2,
+        "rows": 24,
+        "columns": 32,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        },
+        "packed_lengths": [
+          1268,
+          510,
+          405
+        ],
+        "decoded_lengths": [
+          8192,
+          2560,
+          1536
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 10905,
+          "length": 1268
+        },
+        {
+          "bank": 22,
+          "offset": 12173,
+          "length": 510
+        },
+        {
+          "bank": 22,
+          "offset": 12683,
+          "length": 405
+        }
+      ],
+      "notes": "green_beret_stage_intro_3_bridge_painted.png"
+    },
+    "stage-intro-4-prison-camp": {
+      "label": "Stage Intro 4 Prison Camp",
+      "kind": "stage-intros",
+      "view": "set-1",
+      "access": "preview",
+      "file": "stage-intro-4-prison-camp.png",
+      "codec": "nxc.green-beret.scenery@1",
+      "params": {
+        "tile_chunks": 2,
+        "rows": 24,
+        "columns": 32,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        },
+        "packed_lengths": [
+          1335,
+          101,
+          391
+        ],
+        "decoded_lengths": [
+          8192,
+          768,
+          1536
+        ]
+      },
+      "spans": [
+        {
+          "bank": 22,
+          "offset": 13088,
+          "length": 1335
+        },
+        {
+          "bank": 22,
+          "offset": 14423,
+          "length": 101
+        },
+        {
+          "bank": 22,
+          "offset": 14524,
+          "length": 391
+        }
+      ],
+      "notes": "green_beret_stage_intro_4_prison_camp_painted.png"
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "The player, soldiers and dogs painted in full colour with black lines (the owner's own painting), and every stage intro (the captives, the brick wall, the text) in colour. Off by default.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "stream-1": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "effect": "display",
+      "description": "Select Painted scenery in the NXC menu.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
+      "categories": [
+        "playfields"
+      ]
+    },
+    "stage1-missile-base": {
+      "label": "Stage1 Missile Base",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "display",
+      "categories": [
+        "playfields"
+      ],
+      "source": "green_beret_stage1_missile_base_painted.png",
+      "storage": {
+        "compression": "zx0",
+        "chunks": [
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 0,
+                "length": 1500
+              }
+            ],
+            "destination_page": 61,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 1500,
+                "length": 1410
+              }
+            ],
+            "destination_page": 62,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 2910,
+                "length": 1394
+              }
+            ],
+            "destination_page": 63,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 4304,
+                "length": 1368
+              }
+            ],
+            "destination_page": 64,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 5672,
+                "length": 1731
+              }
+            ],
+            "destination_page": 65,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 7403,
+                "length": 789
+              },
+              {
+                "bank": 20,
+                "offset": 8192,
+                "length": 827
+              }
+            ],
+            "destination_page": 66,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 9019,
+                "length": 1305
+              }
+            ],
+            "destination_page": 67,
+            "decoded_length": 7808
+          },
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 10324,
+                "length": 2666
+              }
+            ],
+            "destination_page": 68,
+            "decoded_length": 8172
+          },
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 12990,
+                "length": 269
+              }
+            ],
+            "destination_page": 69,
+            "decoded_length": 468
+          }
+        ],
+        "tile_chunks": 7,
+        "columns": 240,
+        "rows": 18,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        }
+      },
+      "description": "green_beret_stage1_missile_base_painted.png uses 890 distinct blocks in a 240 by 18 block map.",
+      "verification": "Enable Painted scenery and compare this stage with the named painting.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "stage1-missile-base"
+      ]
+    },
+    "stage2-harbour": {
+      "label": "Stage2 Harbour",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "display",
+      "categories": [
+        "playfields"
+      ],
+      "source": "green_beret_stage2_harbour_painted.png",
+      "storage": {
+        "compression": "zx0",
+        "chunks": [
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 13259,
+                "length": 967
+              }
+            ],
+            "destination_page": 61,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 14226,
+                "length": 963
+              }
+            ],
+            "destination_page": 62,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 15189,
+                "length": 653
+              }
+            ],
+            "destination_page": 63,
+            "decoded_length": 5504
+          },
+          {
+            "spans": [
+              {
+                "bank": 20,
+                "offset": 15842,
+                "length": 542
+              },
+              {
+                "bank": 21,
+                "offset": 0,
+                "length": 754
+              }
+            ],
+            "destination_page": 68,
+            "decoded_length": 8172
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 754,
+                "length": 1119
+              }
+            ],
+            "destination_page": 69,
+            "decoded_length": 5868
+          }
+        ],
+        "tile_chunks": 3,
+        "columns": 390,
+        "rows": 18,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        }
+      },
+      "description": "green_beret_stage2_harbour_painted.png uses 342 distinct blocks in a 390 by 18 block map.",
+      "verification": "Enable Painted scenery and compare this stage with the named painting.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "stage2-harbour"
+      ]
+    },
+    "stage3-bridge": {
+      "label": "Stage3 Bridge",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "display",
+      "categories": [
+        "playfields"
+      ],
+      "source": "green_beret_stage3_bridge_painted.png",
+      "storage": {
+        "compression": "zx0",
+        "chunks": [
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 1873,
+                "length": 978
+              }
+            ],
+            "destination_page": 61,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 2851,
+                "length": 1069
+              }
+            ],
+            "destination_page": 62,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 3920,
+                "length": 1293
+              }
+            ],
+            "destination_page": 63,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 5213,
+                "length": 1105
+              }
+            ],
+            "destination_page": 64,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 6318,
+                "length": 1487
+              }
+            ],
+            "destination_page": 65,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 7805,
+                "length": 387
+              },
+              {
+                "bank": 21,
+                "offset": 8192,
+                "length": 978
+              }
+            ],
+            "destination_page": 66,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 9170,
+                "length": 250
+              }
+            ],
+            "destination_page": 67,
+            "decoded_length": 1664
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 9420,
+                "length": 1716
+              }
+            ],
+            "destination_page": 68,
+            "decoded_length": 8172
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 11136,
+                "length": 1365
+              }
+            ],
+            "destination_page": 69,
+            "decoded_length": 4932
+          }
+        ],
+        "tile_chunks": 7,
+        "columns": 364,
+        "rows": 18,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        }
+      },
+      "description": "green_beret_stage3_bridge_painted.png uses 794 distinct blocks in a 364 by 18 block map.",
+      "verification": "Enable Painted scenery and compare this stage with the named painting.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "stage3-bridge"
+      ]
+    },
+    "stage4-prison-camp": {
+      "label": "Stage4 Prison Camp",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "display",
+      "categories": [
+        "playfields"
+      ],
+      "source": "green_beret_stage4_prison_camp_painted.png",
+      "storage": {
+        "compression": "zx0",
+        "chunks": [
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 12501,
+                "length": 1050
+              }
+            ],
+            "destination_page": 61,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 13551,
+                "length": 856
+              }
+            ],
+            "destination_page": 62,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 14407,
+                "length": 1200
+              }
+            ],
+            "destination_page": 63,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 21,
+                "offset": 15607,
+                "length": 777
+              },
+              {
+                "bank": 22,
+                "offset": 0,
+                "length": 320
+              }
+            ],
+            "destination_page": 64,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 320,
+                "length": 1189
+              }
+            ],
+            "destination_page": 65,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 1509,
+                "length": 593
+              }
+            ],
+            "destination_page": 66,
+            "decoded_length": 4224
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 2102,
+                "length": 1553
+              }
+            ],
+            "destination_page": 68,
+            "decoded_length": 8172
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 3655,
+                "length": 1861
+              }
+            ],
+            "destination_page": 69,
+            "decoded_length": 8172
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 5516,
+                "length": 198
+              }
+            ],
+            "destination_page": 70,
+            "decoded_length": 1620
+          }
+        ],
+        "tile_chunks": 6,
+        "columns": 499,
+        "rows": 18,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        }
+      },
+      "description": "green_beret_stage4_prison_camp_painted.png uses 706 distinct blocks in a 499 by 18 block map.",
+      "verification": "Enable Painted scenery and compare this stage with the named painting.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "stage4-prison-camp"
+      ]
+    },
+    "stage-intro-1-missile-base": {
+      "label": "Stage Intro 1 Missile Base",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "display",
+      "categories": [
+        "stage-intros"
+      ],
+      "source": "green_beret_stage_intro_1_missile_base_painted.png",
+      "storage": {
+        "compression": "zx0",
+        "chunks": [
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 5714,
+                "length": 1516
+              }
+            ],
+            "destination_page": 58,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 7230,
+                "length": 962
+              },
+              {
+                "bank": 22,
+                "offset": 8192,
+                "length": 243
+              }
+            ],
+            "destination_page": 59,
+            "decoded_length": 5632
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 8435,
+                "length": 481
+              }
+            ],
+            "destination_page": 60,
+            "decoded_length": 1536
+          }
+        ],
+        "tile_chunks": 2,
+        "columns": 32,
+        "rows": 24,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        }
+      },
+      "description": "green_beret_stage_intro_1_missile_base_painted.png uses 216 distinct blocks in a 32 by 24 block map.",
+      "verification": "Enable Painted scenery and compare this stage intro with the named painting.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "stage-intro-1-missile-base"
+      ]
+    },
+    "stage-intro-2-harbour": {
+      "label": "Stage Intro 2 Harbour",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "display",
+      "categories": [
+        "stage-intros"
+      ],
+      "source": "green_beret_stage_intro_2_harbour_painted.png",
+      "storage": {
+        "compression": "zx0",
+        "chunks": [
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 8916,
+                "length": 1214
+              }
+            ],
+            "destination_page": 58,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 10130,
+                "length": 382
+              }
+            ],
+            "destination_page": 59,
+            "decoded_length": 1664
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 10512,
+                "length": 393
+              }
+            ],
+            "destination_page": 60,
+            "decoded_length": 1536
+          }
+        ],
+        "tile_chunks": 2,
+        "columns": 32,
+        "rows": 24,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        }
+      },
+      "description": "green_beret_stage_intro_2_harbour_painted.png uses 154 distinct blocks in a 32 by 24 block map.",
+      "verification": "Enable Painted scenery and compare this stage intro with the named painting.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "stage-intro-2-harbour"
+      ]
+    },
+    "stage-intro-3-bridge": {
+      "label": "Stage Intro 3 Bridge",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "display",
+      "categories": [
+        "stage-intros"
+      ],
+      "source": "green_beret_stage_intro_3_bridge_painted.png",
+      "storage": {
+        "compression": "zx0",
+        "chunks": [
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 10905,
+                "length": 1268
+              }
+            ],
+            "destination_page": 58,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 12173,
+                "length": 510
+              }
+            ],
+            "destination_page": 59,
+            "decoded_length": 2560
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 12683,
+                "length": 405
+              }
+            ],
+            "destination_page": 60,
+            "decoded_length": 1536
+          }
+        ],
+        "tile_chunks": 2,
+        "columns": 32,
+        "rows": 24,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        }
+      },
+      "description": "green_beret_stage_intro_3_bridge_painted.png uses 168 distinct blocks in a 32 by 24 block map.",
+      "verification": "Enable Painted scenery and compare this stage intro with the named painting.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "stage-intro-3-bridge"
+      ]
+    },
+    "stage-intro-4-prison-camp": {
+      "label": "Stage Intro 4 Prison Camp",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "display",
+      "categories": [
+        "stage-intros"
+      ],
+      "source": "green_beret_stage_intro_4_prison_camp_painted.png",
+      "storage": {
+        "compression": "zx0",
+        "chunks": [
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 13088,
+                "length": 1335
+              }
+            ],
+            "destination_page": 58,
+            "decoded_length": 8192
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 14423,
+                "length": 101
+              }
+            ],
+            "destination_page": 59,
+            "decoded_length": 768
+          },
+          {
+            "spans": [
+              {
+                "bank": 22,
+                "offset": 14524,
+                "length": 391
+              }
+            ],
+            "destination_page": 60,
+            "decoded_length": 1536
+          }
+        ],
+        "tile_chunks": 2,
+        "columns": 32,
+        "rows": 24,
+        "palette": {
+          "bank": 19,
+          "offset": 15361,
+          "length": 126
+        }
+      },
+      "description": "green_beret_stage_intro_4_prison_camp_painted.png uses 140 distinct blocks in a 32 by 24 block map.",
+      "verification": "Enable Painted scenery and compare this stage intro with the named painting.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "stage-intro-4-prison-camp"
+      ]
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "929874db705a0b48d21875db7016fbf175d7884e61d6b3c46da4e70bf454ac79",
+    "patch_version": "1.4",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Extra firepower"
+      },
+      {
+        "number": 3,
+        "name": "No mines"
+      },
+      {
+        "number": 4,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 5,
+        "name": "Immunity (except mortars)"
+      },
+      {
+        "number": 6,
+        "name": "Mortars don't shoot"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "c8218d99cb1f619e8d6a0b4e619370fb6edf565c30bb420e8ed9b5ece645ec7b",
+    "patch_info": {
+      "publisher": "Imagine, 1986",
+      "patch_by": "Jon Attree",
+      "version": "1.4",
+      "build_screen": "nex",
+      "title": "Green Beret",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "build": "green_beret_sprites_loading + toggle green_beret_painted (NexClash green-beret-painted-scenery 4cdf314a)",
+      "notes": "Keys: 1 on the game's menu for the keyboard, then your six keys (up, down, left, right, stab, shoot), Y, then stab to start. The player, soldiers, dogs and explosions are Next sprites in white and black over their own pixels; scenery, panel and text keep the original's colours. Each figure has a 1 pixel dark grey ring so its black outline stays clear of dark scenery. Pace is the original's (the game waits for each frame). Tested in JNext on NextZXOS v2.09 and v2.10. Known issues: the beeper makes 5 to 7 percent fewer writes than the original, so some sound effects may sound slightly different; in the sky the figures' white bodies are solid, because the original draws them there without a mask; the weapon shot is drawn behind the figures. Missing: the cheats are the archive's POKEs and were not re-checked in this build. Painted scenery (menu, off by default): the owner's painted stages on the Next's Layer 2 behind the play, scrolling with the game, and his painted stage intros; what the game draws over its scenery (the weapon shot, the stage-end truck, GAME OVER) shows through in the game's own colours.",
+      "changes": "1.0: figures as Next sprites (white body, black dark pixels, a 1 pixel white edge around each outline); Sinclair's 48K ROM as the whole alt ROM; the game's speed restored after every hook | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: The start of play no longer shows a few stray pixels in the scenery for a moment: the start-up code now puts back the game bytes it borrows before the game runs | 1.3: Enhanced colours option: the figures in full colour with black lines, and every stage intro in colour; a dark grey ring round the figures instead of the white one, so their black outline stands out from dark scenery; the game's menu shows over the tape's loading screen again, as the original does, and that screen shows while the Next patches | 1.4: a new menu choice, Painted scenery, off by default: the owner's painting of each stage (the missile base, the harbour, the bridge, the prison camp) on the Next's Layer 2 behind the play, scrolling with the game pixel for pixel, and his four painted stage intros revealed as the game reveals its own; with it off the game is 1.3 byte for byte",
+      "tested": "Played by the owner in JNext 2026-11-06: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 played by the owner in OverSpec, 2026-11-27: good. 1.4 (Painted scenery, with Enhanced colours) played by the owner in OverSpec and on a ZX Spectrum Next (KS3), 2026-12-01: good.",
+      "cheats_source": "Cheats are the archive's POKEs for this release; dropped: Lives and the weapon choice (they ask for a value).",
+      "enhanced_1": "The player, soldiers and dogs painted in full colour with black lines (the owner's own painting), and every stage intro (the captives, the brick wall, the text) in colour. Off by default.",
+      "nexclash": "bleughb/nexclash branch green-beret-painted-scenery 18c45be8 (record green_beret)",
+      "nex_md5": "3bc3373216912fff9f31b76aaf187167"
+    },
+    "patch_proof": {
+      "replay": "IDENTICAL on 4 recordings, 84,814 frames: 22,521 draw passes, 91,412 figure plots, every picture pixel compared for both colour choices (1.3, unchanged). Painted scenery (toggle, display only), both colour choices: the toggle's own hooks run at all 172,914 hook events of the 4 recordings on a model Next, the game's registers (but R) and RAM as the original's after every one; Layer 2 read back after all 22,521 updates (726,437,376 window pixels) equal to the owner's painting at the game's scroll position, but the 236,236 pixels of the truck the game parks at stage 1's end and 20 GAME OVER cells, which show the game's own drawing; all 676,121 pixels changed by 5,828 AB60 plots (weapon shots, the stage-end truck) shown; the four painted intros and the stage reveals read back",
+      "replay_when": "2026-12-01",
+      "emulator": "OverSpec 72e9179 headless, started from the patch menu: all four stages from the intro through play (stage 1 to its end, the stage clear and stage 2), the Painted scenery toggle alone and with Enhanced colours; 1.3 builds 3bc33732 / 75b25faf unchanged with it off",
+      "emulator_when": "2026-12-01",
+      "coverage": "Random-key recordings only, no human play: stages 1-4 reached (lives, immunity and weapon cheats in some recordings' snapshots), deaths, game over and restart, weapons and pickups; not reached: the end of stage 3 by play (by cheat only), stage 4's boss paths, the end of the game",
+      "coverage_when": "2026-11-06",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.2 and 1.4 (Painted scenery with Enhanced colours) played by the owner, good",
+      "timing": "Every-site matrix: every hook (figure, object, bullet and mine plots, frame end, both wipes) entered at 3.5, 7, 14 and 28 MHz exits at that speed with the same registers, memory and sprites, 52 cases; the hooks run at 28 MHz and write the game's clock back at exit",
+      "timing_when": "2026-11-06",
+      "pace": "ORIGINAL",
+      "pace_measured": "quiet: +0.18%; busy: +0.49%; sound: +0.49% (Painted scenery); +0.36 / +0.49 / +0.56% with Enhanced; 0.00% with it off",
+      "pace_where": "JNext 1.1.104 headless, the toolkit's pace meter: probe 0xA38C, input keyed to updates, lockstep on lives and stage at every update, 300 updates per scene, against the plain conversion; longest interrupt gap 79.9 ms (the intro's first column and the stage's first view) against 39.9",
+      "pace_when": "2026-12-01",
+      "hardware_when": "2026-12-01",
+      "display_exact": "Painted scenery: Layer 2 equal to the owner's painted stage at the game's scroll position after every update of the 4 recordings (model Next), the painted intros equal to his screens as revealed",
+      "display_when": "2026-12-01"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "green_beret",
+        "output": "sprites_loading",
+        "engine": "green_beret",
+        "nex_sha256": "089b78293f2ed389c276a9890acc5828d90b243a90b7ed5bf8d6b45779264236"
+      },
+      "set-0": {
+        "record": "green_beret",
+        "output": "enhanced_loading",
+        "engine": "green_beret",
+        "nex_sha256": "4dd43131d884f52813ee21547df1f01e26a9ee6c28d7ce932870aa972c60f16c"
+      },
+      "set-0-1": {
+        "record": "green_beret",
+        "output": "enhanced_painted_loading",
+        "engine": "green_beret",
+        "nex_sha256": "51ac31817a46aae9aa7d3aec4c349490a56b409e7d9d6c5cf5b7c444a19bebe6"
+      },
+      "set-1": {
+        "record": "green_beret",
+        "output": "painted_loading",
+        "engine": "green_beret",
+        "nex_sha256": "96d4c93bcac47d0df809322e387090856d7b08b5b4f68f14ca926fce04f9b5f6"
+      }
+    },
+    "authoring_references": {
+      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
+      "records": [
+        {
+          "record": "green_beret",
+          "evidence": [
+            "matched-output",
+            "shared-original"
+          ],
+          "inputs": [
+            {
+              "name": "green_beret_stage1_missile_base_painted.png",
+              "sha256": "e176ef1d2a8dd0fdb0fb45f446ef00a0bdd675dcb9fb0294ffa1ffea3fd455ce",
+              "role": "The owner's painted stage or stage intro (Gamefield painting/Green Beret, 2026-12-01): the Painted scenery toggle's picture; not a recording."
+            },
+            {
+              "name": "green_beret_stage2_harbour_painted.png",
+              "sha256": "ccb5a86d5bee3ff571065f8d444a45d993140185be92b7c78c7639264a8102c8",
+              "role": "The owner's painted stage or stage intro (Gamefield painting/Green Beret, 2026-12-01): the Painted scenery toggle's picture; not a recording."
+            },
+            {
+              "name": "green_beret_stage3_bridge_painted.png",
+              "sha256": "f499aab938a8fd0a088ed0d5faa87803ca4e8a4d8168116276921fafa89cb725",
+              "role": "The owner's painted stage or stage intro (Gamefield painting/Green Beret, 2026-12-01): the Painted scenery toggle's picture; not a recording."
+            },
+            {
+              "name": "green_beret_stage4_prison_camp_painted.png",
+              "sha256": "4f1bbe108b0e30c816b18c1a4bf983ce6ddf7855dd631bc21321f3186547d200",
+              "role": "The owner's painted stage or stage intro (Gamefield painting/Green Beret, 2026-12-01): the Painted scenery toggle's picture; not a recording."
+            },
+            {
+              "name": "green_beret_stage_intro_1_missile_base_painted.png",
+              "sha256": "bcdcf82e7a3790405c6d544fe2113734815506bfe0ef883bb8def2b9dbf76fb7",
+              "role": "The owner's painted stage or stage intro (Gamefield painting/Green Beret, 2026-12-01): the Painted scenery toggle's picture; not a recording."
+            },
+            {
+              "name": "green_beret_stage_intro_2_harbour_painted.png",
+              "sha256": "1b23d3464d5c187003677db9aed5ca7683ca411fc6d8e31315ed0f2441f63459",
+              "role": "The owner's painted stage or stage intro (Gamefield painting/Green Beret, 2026-12-01): the Painted scenery toggle's picture; not a recording."
+            },
+            {
+              "name": "green_beret_stage_intro_3_bridge_painted.png",
+              "sha256": "4b54cd08b1196363df9028b9fc38a918d062339bf33e52524edc8325ff01c4d3",
+              "role": "The owner's painted stage or stage intro (Gamefield painting/Green Beret, 2026-12-01): the Painted scenery toggle's picture; not a recording."
+            },
+            {
+              "name": "green_beret_stage_intro_4_prison_camp_painted.png",
+              "sha256": "a79aa8b82140ccf3f197843258182651ddd3e43d45752b4e3e90eb7cf9d8d987",
+              "role": "The owner's painted stage or stage intro (Gamefield painting/Green Beret, 2026-12-01): the Painted scenery toggle's picture; not a recording."
+            },
+            {
+              "name": "green_beret_stage1_missile_base.png",
+              "sha256": "ad61f9448df30a088dd67f133eb2b36c5531d5ea404d65cf3efd4241d56691e8",
+              "role": "Stage 1 as the game draws it, with its layout (Gamefield painting/Green Beret): the rocket noses' shape and the stage-end ground under the parked truck; not a recording."
+            },
+            {
+              "name": "green_beret_stage1_missile_base_layout.json",
+              "sha256": "2ba71eeff258ee20a91a52334883188bcef887d7722eb49ace6e5879dc1f78e8",
+              "role": "Stage 1 as the game draws it, with its layout (Gamefield painting/Green Beret): the rocket noses' shape and the stage-end ground under the parked truck; not a recording."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

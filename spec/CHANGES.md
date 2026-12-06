@@ -6,6 +6,11 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## Contributor recipes and the reserved plain-game language profile
+
+- The companion [NXCR standard](NXCR-FORMAT.md) records editable assets, feature ownership and verification. Playing an existing patch still requires only its previously supported inputs.
+- The NXC snapshot-output section now specifies language choices, game fonts and print hooks on the reserved plain-game base. The released writer and loaders continue to implement base-1 languages. This clarification allocates no new block and changes no loader level, flags or binary.
+
 ## 26.12.05: patch files re-saved with the bank blocks last
 
 - **What:** no format change. `tools/nxc.py` now writes every block but `BNK1` first, each group in its own order, then

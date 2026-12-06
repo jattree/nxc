@@ -1,0 +1,213 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.martianoids-1987-ultimate-play-the-game",
+  "revision": 2,
+  "game": {
+    "id": "martianoids",
+    "title": "Martianoids"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ultimate, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Martianoids (1987)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 29813,
+          "sha256": "f7680957398097df5de9f5f25c1000d687e4de0b12e8adf182c810ac40e47e43"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b16587b2d1676b1fe4ab96601dbead2c9b8d6716b4eb09fd7aa46748620958d2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b7d38fd35bd34df2b09c8d4f56380183dba9baeeb65485702fa604d856d9937b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "909b91c2fefb6c1ae331e8890f9958e79ea7146a2556b4bad551cbdb68861df2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "357cdb9630a724ad0592326d11c70fc678302a67a1d7a4f48d1aec8a0b1bffe3"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Your robot in blue with a white dome, the Martianoids in purple, the pylons cyan-striped on orange bases, items in their own colours and explosions orange, on a dark blue checker floor; the panel, score, battery and map unchanged. No outlines added.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "43b6538ca3b2644abcc5a7b386d55b9cf30c9a156ad0d457a5eea3ab4c4f6583",
+    "patch_version": "1.1",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite battery"
+      },
+      {
+        "number": 3,
+        "name": "Protect sectors"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "85e78b33ce8e2c592ce5df5561fa68fff9966a804e2f82d78291ea592e8d062c",
+    "patch_info": {
+      "publisher": "Ultimate, 1987",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "fix_label": "Original colours",
+      "version": "1.1",
+      "build_screen": "nex",
+      "title": "Martianoids",
+      "build": "martianoids (NexClash main 682f749 + martianoids engine 4181ac1)",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: on the game's menu 1 keyboard, 2 Kempston, 3 cursor or 4 Interface II, then 0 to start. The default is the original game, picture and all: its play area is drawn in one colour, so it never had colour clash; the patch gives it Sinclair's whole 48K ROM so it runs on NextZXOS 26.11. Enhanced paints the figures in their own colours and lays a coloured checker floor, drawn on the Next's Layer 2 behind the original's own screen, so the game's masks, XOR effects, panel and map stay as they were. The original 48K game with its beeper sound; fits a 1MB Next. Known issues: the original's low update rate and its small frame-to-frame timing variation remain; in JNext it runs 1.2 to 1.4 percent faster than the original in every scene measured. Missing: not reached in testing: natural play to the end, joysticks.",
+      "changes": "1.0: Enhanced colours, painted by Jon Attree, drawn in order on a double-buffered Layer 2 view inside the original play area; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; three cheats from the archive, corrected. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies",
+      "tested": "Played by the owner in JNext 1.1.104, 2026-11-07: approved. Run by script through the real loader on NextZXOS v2.09 and 26.11 card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "cheats_source": "The archive's POKEs checked against this exact release. Infinite lives covers both of the original's loss paths (the archive missed one); Infinite battery covers the meter and both collision drains; Protect sectors takes the original's own protected-sector branch instead of the archive's unsafe RET.",
+      "enhanced_1": "Your robot in blue with a white dome, the Martianoids in purple, the pylons cyan-striped on orange bases, items in their own colours and explosions orange, on a dark blue checker floor; the panel, score, battery and map unchanged. No outlines added.",
+      "trainers_played": "Each checked on the original game code in the simulator (752 cases); each one alone and all three together through the real loader, the bytes checked in memory; not played by a person.",
+      "nex_md5": "80f9042b7b94e5ddd8d973a4a2e6eab1"
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "timing": "Every hook exits at the CPU speed it was entered at; beeper code runs outside the faster drawing, at the original clock; no new interrupt-off blocks in play",
+      "replay": "IDENTICAL on the archive-start recording (18,000 frames) and a last-life recording (4,000 frames): at every hook original and patched code compared from the same state, every register with R and all 48K RAM; Enhanced 2,936 complete pictures, 144 million pixels checked",
+      "emulator": "JNext 1.1.104; original beeper writes remain outside the accelerated renderer and at the original clock. Whole hidden ROM, original loading screen and sparse BASIC-safe veneers.",
+      "display_model": "Enhanced: double-buffered Layer 2 view in the original play area, figures drawn in the original order with their own masks; the original ULA screen kept",
+      "replay_when": "2026-11-07",
+      "timing_when": "2026-11-07",
+      "emulator_when": "2026-11-07",
+      "pace": "ORIGINAL",
+      "pace_measured": "scene 3 (16-23 figures): -1.37%; scene 6 (18-25 figures): -1.22%; scene 9 (20-28 figures): -1.31%; Enhanced scene 3: -1.29%; Enhanced scene 6: -1.22%; Enhanced scene 9: -1.28%",
+      "pace_where": "JNext 1.1.104 headless; probe 9967 (the player's own update); 3 trials per scene, each at its own R and raster phase, 240 updates; every window and every single update faster than the original, none slower; player state equal to the original at every update",
+      "pace_when": "2026-11-07",
+      "coverage": "Recordings and soaks by script: menus, play, deaths, game over, initials entry and a new game; not reached: natural completion, joysticks",
+      "coverage_when": "2026-11-07",
+      "hardware_when": "2026-11-27"
+    }
+  }
+}

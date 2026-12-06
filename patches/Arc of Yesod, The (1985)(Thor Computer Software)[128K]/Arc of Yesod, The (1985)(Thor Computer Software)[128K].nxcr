@@ -1,0 +1,232 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.arc-of-yesod-the-1985-thor-computer-software-128k",
+  "revision": 2,
+  "game": {
+    "id": "the-arc-of-yesod",
+    "title": "The Arc of Yesod"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.arc-of-yesod",
+        "name": "arc_of_yesod",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Thor Computer Software, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Arc of Yesod, The (1985)(Thor Computer Software)[128K].z80",
+          "kind": "z80",
+          "size": 66104,
+          "sha256": "99e744717d38dd3709dc082ae20821550adf33b0ce8fe6d3b6387c408e88c647"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "03f6b5ca73d682c13ef9c1d8bcf9dda5e507ee3bab42d7065f46adc3ce14bac7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1fa2673416513b2c4525cb417b73312da17a2aa3a5774ae694ca7d25e1764a92",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cffb1f62aa32777f4645bec0d8eaf87f2a9ef866331d7175cce018412cf95133",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "d521b09746e5b3b2debefa76612a696e6bcaa55693224ec25d3bb180028de467"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Every figure painted by Jon Attree: Charlie, Arc's own creatures and items, and the moles and figures it shares with Nodes of Yesod. The scenery keeps the game's own colours. Off by default.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "a3cbda2691062b116802cd221befa464d4d1329610feb87b5304ab2688de334f",
+    "patch_version": "1.2",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time"
+      },
+      {
+        "number": 3,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 4,
+        "name": "Drop from any height"
+      },
+      {
+        "number": 5,
+        "name": "No reversed controls"
+      },
+      {
+        "number": 6,
+        "name": "No bouncing"
+      },
+      {
+        "number": 7,
+        "name": "No crystal stealing"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "8ad84d9840622c3cf14382ab9f2f0e4c7f68c0d70dd35af04a08dcad21d2f3a9",
+    "patch_info": {
+      "publisher": "Thor Computer Software, 1985",
+      "patch_by": "Jon Attree",
+      "colours_by": "Jon Attree",
+      "version": "1.2",
+      "build_screen": "nex",
+      "build": "arc_of_yesod_sprites_loading",
+      "nex_md5": "71f9d93964c723c65568a8b2a2559d67",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
+      "tested": "NexClash differential verification against the eleven recordings listed under Replay, one of them played by hand; simulated boot. Not on real hardware.",
+      "enhanced_1": "Every figure painted by Jon Attree: Charlie, Arc's own creatures and items, and the moles and figures it shares with Nodes of Yesod. The scenery keeps the game's own colours. Off by default.",
+      "changes": "1.2: Enhanced paints every figure, front-facing Charlie included (1.1 had only the 36 graphics shared with Nodes of Yesod) | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing"
+    },
+    "patch_proof": {
+      "replay": "Verify IDENTICAL on 11 recordings, 30,837 frames (R compared): the owner's play in Fuse (arc_h1, 7,880 frames, 37 rooms, autosaves stripped) and 10 scripted (8 from the archive snapshot through the hatch; a teleporter and the out-of-time screen from poked states); unit PASS (1,254 positions, 114 graphics); 31 of 31 broken builds detected (one: front-facing Charlie's live tiles without the painted colours)",
+      "replay_when": "2026-11-26"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "arc_of_yesod",
+        "output": "sprites_loading",
+        "engine": "arc_of_yesod",
+        "nex_sha256": "d2e3122d415cb3f90b0c099b2f7ed9babb41b9313a683247172e576be692bf05"
+      },
+      "set-0": {
+        "record": "arc_of_yesod",
+        "output": "enhanced_loading",
+        "engine": "arc_of_yesod",
+        "nex_sha256": "08f72c64307ed89a448e688c86bcae81e72ff2b312d372a818dc99e2a0514e77"
+      }
+    }
+  }
+}

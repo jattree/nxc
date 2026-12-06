@@ -17,6 +17,8 @@ against the original game, emulator runs, coverage, and hardware runs where ther
 patch too: `patch_by` and `colours_by` on the menu, and the full `credit` (NexClash and Dean Woodyatt always) in the
 `.nfo`.
 
+For every new contributor release, ship the matching `.nxcr` beside the `.nxc` and `.nfo`. Record each verified asset as you map it, including any shared storage and the option that owns the edit. Use the [NXCR standard and release checks](../spec/NXCR-FORMAT.md) and [worked example](../tests/vectors/vector.nxcr) to check that someone else can continue from the release with their own original.
+
 ## The steps
 
 You need a finished `.nex`, usually from [NexClash](https://github.com/bleughb/nexclash), and the exact

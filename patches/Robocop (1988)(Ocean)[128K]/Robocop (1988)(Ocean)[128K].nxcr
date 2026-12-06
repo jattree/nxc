@@ -1,0 +1,222 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.robocop-1988-ocean-128k",
+  "revision": 2,
+  "game": {
+    "id": "robocop",
+    "title": "RoboCop"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-0": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Robocop (1988)(Ocean)[128K].z80",
+          "kind": "z80",
+          "size": 117752,
+          "sha256": "a2771bb47fe6dc0fe470797023a5476ea8f919a4caa5da62b7ceb6e5d8897214"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1472e87f68927a0ba9dd50421a8560f510a6bb9f3ab60b3bbf7d67a82c1a8a40",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f687e0913c3e43969a04927d1288a4caf8780e08cccf341d3b892ce65fadb68e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Painted"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "40d3baa67efb75fcecb32c9c5afa32ccdee65b8a18be5f6dfcebe930ec99cbb6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "assets": {
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46"
+        }
+      },
+      "spans": []
+    },
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Painted",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Painted"
+      },
+      "views": [
+        "set-0"
+      ],
+      "effect": "display",
+      "description": "Every moving figure from the owner's approved painting: RoboCop, every enemy, the hostages and their captors, the lifts and grilles and everyone's shots. With it off, the original game.",
+      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    }
+  },
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "282bec181cceff17a690f27892b5abd1ca19f9135d8818850dc78d5282d2b7cd",
+    "patch_version": "1.0",
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Painted"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "No pause when shot"
+      },
+      {
+        "number": 4,
+        "name": "Infinite time"
+      },
+      {
+        "number": 5,
+        "name": "Unlimited bullets"
+      },
+      {
+        "number": 6,
+        "name": "Turbo speed"
+      },
+      {
+        "number": 7,
+        "name": "No damage from shots"
+      },
+      {
+        "number": 8,
+        "name": "Start at level 3"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "c008002f0a7658b2211d062939491f6176bad9d85b19ed2efaa7b26d020d83c5",
+    "patch_info": {
+      "publisher": "Ocean, 1988",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "build_screen": "nex",
+      "build": "robocop_sprites_base",
+      "nex_md5": "4ea91d8e93d9b98596a0d314d19ed59b",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "changes": "1.0: with Colour clash fix and Enhanced colours on, every moving figure is a Next hardware sprite in the owner's approved painting: RoboCop, every enemy, the hostages and their captors in colours of their own, the lifts and grilles, and everyone's shots; the hostage scenes' crosshair in the painting's two greens, drawn over the figures where the game puts it. With either line off, the original game. ED-209 and the four pickups stay part of the scenery, as the game draws them.",
+      "cheats_source": "Six come from the archive's POKEs (No Enemies, the first Infinite Time and Number of lives were left out: they do nothing or hang the game; Unlimited bullets carries its real guard byte, which the archive lacks); No damage from shots and Start at level 3 are new, found in the game's code. Each was checked in play with the fix on and off.",
+      "tested": "1.0: NexClash differential verification on the archive recording (38,881 frames: all five levels, both hostage scenes, the photofit and the ending text): 0 failures at every hooked site, and every sprite pixel in the painting's colours against the game's own figures; pace in JNext from the title +1.48% and 0.00% to +0.07% at seven scenes. The menu on the Next's own menu program, every combination of its two lines with and without a cheat: the painted build, the game with its hooks left out, or the player's own file, each with only the chosen cheats. OverSpec from this menu. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: good.",
+      "notes": "Keys: on the title press 0 for the controls menu: 1 keyboard, 2 Sinclair, 3 Kempston, 4 define keys. Two looks only: the owner's approved painting, or the original game, each with any cheats. Enhanced colours starts off on every loader's menu (a colour set always does), so turn it on for the painting; with it off the patch builds the game with its hooks left out. The game's play area has one ink and one paper colour per level, so the original has no clash between figures and scenery. The patch carries colours only: each figure's shape comes from the game itself. A dying enemy partly off the left or right edge shows its own outline with static, where the original draws it from the wrong bytes or not at all.",
+      "nexclash": "bleughb/nexclash branch add-robocop 2b765a93 (record robocop)",
+      "trainers_played": "Each of the eight cheats checked in play with the fix on and off: the game behaves the same in both, and each cheat writes only its own bytes.",
+      "enhanced_1": "Every moving figure from the owner's approved painting: RoboCop, every enemy, the hostages and their captors, the lifts and grilles and everyone's shots. With it off, the original game."
+    },
+    "patch_proof": {
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
+      "hardware_when": "2026-12-01",
+      "replay": "robocop.rzx (38,881 frames: all five levels, both hostage scenes, the photofit and the ending text): 0 failures at every hooked site; every sprite pixel in the painting's colours against the game's own figures; the 19 level-start draws checked; 7 of 7 negative controls caught",
+      "replay_when": "2026-12-01",
+      "pace": "ORIGINAL",
+      "coverage": "all five levels, both hostage scenes, the photofit and the ending text; a level start, the street and the final hostage scene for flicker; a 15-minute soak; the eight cheats with the fix on and off; every combination of the menu's two lines",
+      "emulator": "OverSpec, from the patch menu: the menu, the picture while the Next patches, the title, a level start, the street, both hostage scenes, a later level; JNext for the pace, the flicker check and the soak",
+      "pace_measured": "title: +1.48%; play, the slowest of seven scenes: +0.07%",
+      "pace_where": "JNext headless, the patched build against the original from the same state, from the title and at seven scenes",
+      "pace_when": "2026-12-01"
+    }
+  }
+}

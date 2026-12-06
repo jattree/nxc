@@ -1,0 +1,35 @@
+# Catalogue preview codecs
+
+These optional codecs describe assets in released patches. Each reads the canonical view in the asset’s `view` field. A span identifies a physical 16K bank and is read in declaration order. The reference reader is [tools/nxcr_preview.py](../tools/nxcr_preview.py). The catalogue uses these extensions with preview access. They have no write footprint. New Zealand Story and monochrome glyph editing retain the contracts in [NXCR-FORMAT.md](NXCR-FORMAT.md).
+
+## Graphics exchange
+
+PNG dimensions are measured in native pixels unless a swatch enlargement is specified. Consecutive Next palette bytes `hi, lo` give RGB333 as `(hi << 1) | (lo & 1)`. Expand each three-bit channel with integer `channel * 255 / 7`, rounded down. Palette values index pixels directly.
+
+| Codec | Parameters, storage and export |
+| --- | --- |
+| `nxc.spectrum-loading-screen@1` | Read 6912 bytes from the bare NEX ULA screen when `source` is `nex-ula`, or from the first original file at byte `offset` when it is `first-original`. Check the target-specific SHA-256 before rendering. `spans` is empty. Export 256 × 192. Bitmap offset is `2048*(y/64) + 256*(y%8) + 32*((y%64)/8) + x/8` with integer divisions. Attribute offset is `6144 + 32*(y/8) + x/8`. Use ink for set bits, paper for clear bits, and normal FLASH phase. Normal and bright channel levels are 205 and 255. |
+| `nxc.next-pattern-bytes@1` | A 16-pixel-wide indexed PNG, one pixel per byte with a neutral 0–255 ramp. Each 256 bytes is one row-major 16 × 16 hardware slot. `hardware_slots` gives their recorded slot numbers in order. `sha256` covers the concatenated bytes. Runtime modes and palette offsets remain separate. |
+| `nxc.next-patterns-4bpp@1` | A vertical strip of 16 × 16 hardware tiles. Each 128 bytes is a row-major tile. Expand the high nibble first, then the low nibble, with a neutral 0–15 ramp. |
+| `nxc.next-palette@1` | Read RGB333 pairs in span order. Export a swatch grid of 16 columns, with each swatch enlarged to 8 × 8 and any final unused cells black. |
+| `nxc.ula-plus-palette@1` | As for the swatch grid above, with one GGGRRRBB byte per ULA+ entry. Scale the three-bit and two-bit channels to 0–255 with integer division. |
+| `nxc.next-indexed-tiles@1` | Arrange `columns × rows` consecutive square tiles in row-major order, each `tile_size` pixels on a side. Each byte is an index and each tile is row-major. Read the Next colours from the `palette` span. |
+| `nxc.indexed-blocks@1` | Place rectangles stored by scanline using the rules below. This covers native bitmaps, tiled sheets, rectangular HUD items and paintings stored as strips. |
+| `nxc.green-beret.scenery@1` | Split the payload at the specified `packed_lengths`, decode each ZX0 v2 stream and check the corresponding `decoded_lengths`. Concatenate the first `tile_chunks` as row-major 8 × 8 index tiles. The remaining chunks form the map, little-endian 16-bit tile numbers, ordered by column then row. The image is `columns × rows` tiles. Use the Next colours in the `palette` span. |
+| `nxc.cobra.scenery@1` | The first 8192 bytes contain 256 columns of 16 vertical tile references. Each pair is a tile number within a page followed by its physical page. The tile number in the remaining data is `number + 128*(page-first_tile_page)`. Each 64-byte tile is stored by column. The output is 2048 × 128. `palette` holds consecutive RGB333 pairs. Where supplied, `stripe_palette` starts at index 240. The independent ground strip has its own asset. |
+
+For indexed blocks, concatenate the spans. If `zx0_lengths` is present, split by those lengths and decompress each chunk into exactly 8192 bytes. If `packed_nibbles` is true, expand each byte high nibble first. Allocate a zero-filled `width × height` indexed image. For each entry of `runs`, skip `skip` source bytes (default zero) and place `rows × cols` blocks in row-major order. Each block is `w × h` indices read by scanline. Its top left is `(x + col*dx, y + row*dy)`. The defaults for `x,y,dx,dy` are `0,0,w,h`. Advance the source by `stride` indices after each block (default `w*h`). The complete spans must be consumed, including `tail` unused bytes at the end, default zero. Units after nibble expansion are indices.
+
+Start with a black 256-entry palette. Each entry in `palettes` installs the colours from `span` starting at `first`. For `encoding: nextreg-44`, extract the fourth byte from each consecutive four-byte `ED 91 44 value` instruction before decoding RGB333 pairs. Where `ink_markers` is true, index 254 displays opaque black and 255 displays white as a stand-in for the plotter’s current ink. Where `transparent` is present, give that one index a PNG alpha of zero. For example, a 2 × 1 packed block holding byte 0x23 produces indices 2 and 3 from left to right.
+
+## Audio and trainer exchange
+
+Audio CSVs contain decimal columns `frame,R0,…,R13`, starting at frame zero. File order is playback order. Recipes declare the tick rate and any verified loop or transition metadata. A captured 255 in R13 preserves the convention to leave the envelope shape alone on that tick.
+
+| Codec | Decoding |
+| --- | --- |
+| `nxc.ay-register-frames@1` | Sixteen bytes per frame. Export the first fourteen as register values. The last two are padding. |
+| `nxc.commando.ay-packets@1` | Spans follow one traversal of the published packet stream, excluding page jumps and loop or stop instructions. Start the fourteen registers at zero. Each frame resets the R13 marker to 255, applies register/value pairs, and ends at byte 255. Keep other registers across frames. |
+| `nxc.wizball.ay-phrases@1` | All words are little endian pointers relative to the song’s `address`. The header has frame count, sequence pointer, fourteen register-dictionary pointers, then loop frame. A sequence entry for sixteen ticks has three pointers to index groups of four, two and eight bytes. Register r at tick t is dictionary[r][16 × group_index[r] + (t mod 16)]. Emit exactly the declared frame count. |
+| `nxc.turrican-ii.ay-streams@1` | `segments` gives each segment’s frame count. Eight spans per segment hold three 16-bit period-delta streams, three volume/mixer streams, four noise/envelope bytes per tick, and one drum-event stream. Each uses a zero-initialised 2048-byte ring. Tokens below 128 copy token + 1 literal bytes. Other tokens copy (token AND 127) + 3 bytes at the following little-endian distance, with ring wrap and overlap. Reset the three period accumulators per segment and add the deltas modulo 65536. For each volume/mixer byte, bits 0–4 give volume and bits 5 and 6 give the channel’s tone and noise mixer bits. The four-byte stream fills R6, R11, R12, R13. Append the drum event in a separate CSV column. |
+| `nxc.trainers@1` | Read the released NXC’s TRN1 blocks in file order. `spans` is empty. Export UTF-8 CSV with decimal columns `trainer,name,poke,bank,offset,value`. Trainer and poke ordinals start at one. Bank and offset retain their NXC meaning. One row describes one write. Loader compatibility rules still apply when a trainer is selected. |

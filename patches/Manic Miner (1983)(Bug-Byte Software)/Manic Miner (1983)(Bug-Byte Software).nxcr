@@ -1,0 +1,182 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.manic-miner-1983-bug-byte-software",
+  "revision": 2,
+  "game": {
+    "id": "manic-miner",
+    "title": "Manic Miner"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {
+      "nexclash-renderer": {
+        "status": "verified",
+        "id": "nexclash.manic-miner",
+        "name": "manic_miner",
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+      }
+    }
+  },
+  "targets": {
+    "target-0": {
+      "release": "Bug-Byte, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Manic Miner (1983)(Bug-Byte Software).tzx",
+          "kind": "tzx",
+          "size": 33738,
+          "sha256": "c2fc117354d15592a42b15826cc7933fa879fa27ae9454770fd71eecd59ba21d"
+        }
+      ]
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fa12aa9cc7460e143bb626c227b3d5db54b06b062e4fb6a3d73a5647c3d7607f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5d248ec1c7d6091baeba7857857190bce6e21190da47396a175d38f4661680ec",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "sprites": "partial"
+      }
+    }
+  },
+  "assets": {
+    "trainer-table": {
+      "label": "Trainer POKEs in patch order",
+      "kind": "trainers",
+      "view": "base",
+      "access": "preview",
+      "file": "trainer-table.csv",
+      "codec": "nxc.trainers@1",
+      "params": {},
+      "spans": [],
+      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "willy": {
+      "label": "Miner Willy · eight 16 × 16 poses",
+      "kind": "sprites",
+      "view": "base",
+      "access": "preview",
+      "file": "willy.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 16,
+        "height": 128
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 512,
+          "length": 256
+        }
+      ]
+    }
+  },
+  "features": {},
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "checks": [],
+  "catalogue": {
+    "patch_sha256": "e92b1e4fd9435e1ae15d1af1a71647d6ed2d97d36789549575bdfe37a7ec76a5",
+    "patch_version": "1.0",
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite oxygen"
+      },
+      {
+        "number": 3,
+        "name": "No collision"
+      },
+      {
+        "number": 4,
+        "name": "Fall from any height"
+      },
+      {
+        "number": 5,
+        "name": "No vertical guardians"
+      },
+      {
+        "number": 6,
+        "name": "No horizontal guardians"
+      }
+    ],
+    "option_rules": [],
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_proof_sha256": "5e279533c91aa84caa80bd27bfa767bf7c405f9746e62d8a5f6410ea42037051",
+    "patch_info": {
+      "publisher": "Bug-Byte, 1983",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "build": "manic_miner_sprites",
+      "nex_md5": "57e9b6df0fc78205566d09648a9553a5",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "Keys: O and P left and right, SPACE jumps, ENTER starts from the title. Willy, the guardians, Eugene, the Skylabs, Kong, the items and the portal are hardware sprites, so Willy is no longer half the colour of whatever cell he stands in. The caverns and the panel stay as the game draws them; the game-over boot and the swordfish ending keep their clash. The Bug-Byte release, from its tape.",
+      "tested": "NexClash differential verification against four recordings; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
+      "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the air-out jump, the dying flag's store, the fall counter and the two guardian routines. Its lines for other releases are left out."
+    },
+    "patch_proof": {
+      "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",
+      "replay": "IDENTICAL on four recordings (37,345 frames): every blit, guardian, item and portal hook and the whole game in lockstep against the original; 6 broken builds detected",
+      "replay_when": "2026-11-21",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: Tang Nano 20K FPGA build of the Next: loads with DivMMC automap on and plays)",
+      "hardware_when": "2026-11-27"
+    },
+    "nexclash_builds": {
+      "base": {
+        "record": "manic_miner",
+        "output": "sprites",
+        "engine": "manic_miner",
+        "nex_sha256": "f31c55f3184c0ebcce39cd01158fd3e5d20330ad157aa5f95112afea1907e04d"
+      }
+    }
+  }
+}
