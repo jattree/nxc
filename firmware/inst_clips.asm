@@ -103,6 +103,7 @@ copy_clips:
         call    clip_folders_once
         jr      c,.fail
         call    install_file                ; (copy_data moves the bar as it writes)
+        call    c,error_copy_pb
         jr      c,.fail
         or      a
         jr      z,.done
@@ -116,8 +117,10 @@ copy_clips:
         jr      .entry
 .fail:
         pop     de
+        push    af
         xor     a
         ld      (src_whole),a
+        pop     af
         jp      failed
 .said:
         xor     a
@@ -258,8 +261,11 @@ clip_recorded:
         call    clip_listed
         ret     nz
         call    stat_pa
-        jr      c,.no
-        ld      hl,STATBUF+7
+        jr      nc,.size
+        cp      5
+        jp      nz,failed
+        jr      .no
+.size:  ld      hl,STATBUF+7
         ld      de,EB+E_SIZE
         jp      same4
 .no:    or      1
@@ -495,3 +501,140 @@ remove_clips:
         call    step
         ld      hl,r_deleted
         jp      good
+
+; Verify every source UPDATE may copy before it changes either card.
+; Embedded system files are checked by own_check. Skipped clips need no source.
+preflight_update:
+        ld      hl,(cfg_size)                ; browser.cfg backup and replacement
+        add     hl,hl
+        ld      (boot_need),hl
+        ld      hl,0
+        ld      (boot_need+2),hl
+        ld      hl,(need)                    ; new record can include lines from both lists
+        ld      bc,(release_bytes)
+        add     hl,bc
+        ld      (need),hl
+        ld      hl,(need+2)
+        ld      bc,(release_bytes+2)
+        adc     hl,bc
+        ld      (need+2),hl
+        ld      a,(inst_have)
+        or      a
+        jr      z,.start
+        ld      hl,(need)
+        ld      bc,(rec_len)
+        add     hl,bc
+        ld      (need),hl
+        ld      hl,(need+2)
+        ld      bc,(rec_len+2)
+        adc     hl,bc
+        ld      (need+2),hl
+.start: ld      de,0
+.loop:  ld      hl,(r_count)
+        or      a
+        sbc     hl,de
+        ret     z
+        push    de
+        ld      hl,rtab
+        call    ent_load
+        jp      c,.done
+        ld      a,(EB+E_FLAGS)
+        and     RF_ADD | RF_REP
+        jr      nz,.check
+        ld      a,(EB+E_FLAGS)
+        and     RF_LOADER
+        jp      z,.next
+        call    clip_paths
+        jr      z,.clip
+        ld      hl,system_prefix
+        call    set_pa
+        ld      hl,PC
+        call    copy_text
+        call    stat_pa
+        jr      nc,.growth
+        cp      5
+        jr      nz,.problem
+        ld      hl,0
+        ld      (STATBUF+7),hl
+        ld      (STATBUF+9),hl
+.growth:ld      hl,(EB+E_SIZE)
+        ld      bc,(STATBUF+7)
+        or      a
+        sbc     hl,bc
+        ex      de,hl
+        ld      hl,(EB+E_SIZE+2)
+        ld      bc,(STATBUF+9)
+        sbc     hl,bc
+        jr      c,.next
+        ld      bc,(boot_need)
+        ex      de,hl
+        add     hl,bc
+        ld      (boot_need),hl
+        ex      de,hl
+        ld      bc,(boot_need+2)
+        adc     hl,bc
+        ld      (boot_need+2),hl
+        jr      .next
+.clip:  call    clip_recorded
+        jr      z,.next
+        call    add_need
+.check: ld      hl,SRC
+        call    set_pa
+        ld      ix,EB+E_TEXT
+        call    heap_text
+        call    open_source
+        jr      c,.problem
+        call    crc_open_source
+        jr      c,.problem
+        ld      hl,crc_val
+        ld      de,EB+E_CRC
+        call    same4
+        jr      nz,.damaged
+        ld      hl,STATBUF+7
+        ld      de,EB+E_SIZE
+        call    same4
+        jr      z,.next
+.damaged: ld    a,ERR_DAMAGED
+.problem:
+        push    af
+        call    stopped
+        pop     af
+        call    print_error
+        call    newline
+        ld      hl,t_verify_source
+        call    wrap_print
+        call    newline
+        ld      hl,PA
+        call    wrap_print
+        jp      restart
+.done:  pop     de
+        ret
+.next:  pop     de
+        inc     de
+        jp      .loop
+
+; Keep the NextZXOS error in A while recording the operation that failed.
+error_source_pa:
+        ld      hl,t_verify_source
+        ld      de,PA
+        jr      error_context
+error_copy_pb:
+        ld      hl,t_copy_path
+        ld      de,PB
+        jr      error_context
+error_mkdir_pb:
+        ld      hl,t_make_path
+        ld      de,PB
+        jr      error_context
+error_delete_pa:
+        ld      de,PA
+        jr      error_delete
+error_delete_pb:
+        ld      de,PB
+error_delete:
+        ld      hl,t_delete_path
+error_context:
+        ld      (error_label),hl
+        ld      (error_path),de
+        scf
+        ret

@@ -112,7 +112,7 @@ wait_key:
 
 ; ---- the menu
 
-; A: the menu's choice, 1 to 4 (the keys 1 to 4, or U, R, Q), or 5 for I, the info page; or the pad's: FIRE on the
+; A: the menu's choice, 1 to 4 (the keys 1 to 4, or U, R, Q), 5 for I, the info page, or 6 for the library drive; or the pad's: FIRE on the
 ; bar (from UPDATE when nxc is on the card, else INSTALL), A the info page.
 menu_key:
         ld      a,(have_loader)
@@ -129,14 +129,18 @@ menu_key:
         ld      a,$f7                       ; 1 2 3 4 5
         in      a,($fe)
         cpl
-        and     $0f
+        and     $1f
         jr      z,.letters
         ld      c,1
 .bit:
         rrca
-        jr      c,.got
+        jr      c,.digit
         inc     c
         jr      .bit
+.digit: ld      a,c
+        cp      5
+        jr      nz,.got
+        inc     c
 .got:
         xor     a
         ld      (dev_pad),a
@@ -172,9 +176,12 @@ menu_key:
         call    menu_bar_shown
         pop     bc
         ld      a,c
-        and     $50
+        and     $70
         jp      z,.down
 .used:
+        bit     5,c                         ; C: cycle mounted library drives
+        ld      a,6
+        ret     nz
         bit     6,c                         ; A: the info page
         ld      a,5
         ret     nz

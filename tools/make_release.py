@@ -71,7 +71,13 @@ No game files are included, ever. You need your own copy of each game.
 
 2. On the Next, open the Browser, go into {name} and choose INSTALL.NEX.
    After the ident (any key skips it) it shows what is on the card and
-   what this folder offers, and four choices (I shows who made what):
+   what this folder offers, and the options below (I shows who made what).
+   Press 5 (or C on the pad) to choose the game-library drive.
+   The default is C:/nxc.
+   To put the library on your second card, choose its drive and run INSTALL.
+   The OS files stay on C:. Keep the selected card inserted when playing,
+   updating or removing NXC. INSTALL pairs the card using NXCLIB.ID.
+   If upgrading a drive-letter-only install, run INSTALL once to pair it.
 
    INSTALL  copies the loader (dot/NXCLOAD), its hand-off
             (nextzxos/NXCHAND.BAS) and the launcher (dot/NXC), keeps a
@@ -79,8 +85,9 @@ No game files are included, ever. You need your own copy of each game.
             one line to browser.cfg, puts NXC Games in the main menu after
             Browser (nextzxos/enMenus.cfg, kept first as
             enMenus.cfg.bak-pre-nxc), and makes the nxc and tmp folders.
-            Then it offers to copy the patch folders to the card's nxc
-            folder: press Y. A main menu that has ten items already is
+            Choose Y at the initial patch prompt to include the patch
+            folders. INSTALL checks the files and space before copying.
+            A main menu that has ten items already is
             left alone: the Browser still opens every .nxc.
    UPDATE   brings a card set up from an older release up to this one:
             the loader, its hand-off and the launcher replaced by this
@@ -103,7 +110,7 @@ No game files are included, ever. You need your own copy of each game.
 
 3. Put your own copy of each game beside its .nxc, in the nxc folder
    at the top of the SD card, which INSTALL made. On the Next that is
-   C:/nxc (C: is the SD card); on a PC it is on the card's own drive,
+   the selected drive's /nxc folder. On a PC it is on that card's drive,
    not the PC's C: drive. It is not the nxc folder inside nxc-install:
    INSTALL copies only its own files, so a game left in nxc-install
    stays there and NXC Games does not see it. The .nfo beside each

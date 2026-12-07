@@ -686,7 +686,7 @@ class AgainstSetupCard(unittest.TestCase):
         named = lambda leaf: [c for c in machine.calls if c[1] == leaf]
         # the card's copy read once to check it against the list's CRC, the release's not at all
         self.assertEqual(named("Same.nxc"), [("0x9a", "Same.nxc")])
-        self.assertEqual(named("New [a2].nxc"), [("0x9a", "New [a2].nxc"), ("0x9a+w", "New [a2].nxc")])
+        self.assertEqual(named("New [a2].nxc"), [("0x9a", "New [a2].nxc")] * 2 + [("0x9a+w", "New [a2].nxc")])
         self.assertEqual(machine.card.find("nxc/Same (1984)(X)/Same.nxc").read_bytes(), b"same patch")
 
     def test_the_patches_are_not_copied_on_n(self):

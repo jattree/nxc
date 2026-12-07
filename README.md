@@ -47,14 +47,18 @@ card, and every patch. Each release's notes say what is new in it.
 
 1. Unzip `nxc-install.zip` and copy the `nxc-install` folder to the top of the SD card.
 2. On the Next, open the Browser, go into `nxc-install` and choose `INSTALL.NEX`.
-3. Choose **1 INSTALL**. When it offers to copy the patches to the card, press **Y**.
+3. For a second SD card, press **5** (or **C** on the pad) until **Game library** shows its mounted drive. The default is `C:/nxc`. Choose **1 INSTALL**. When it offers to copy the patches to the card, press **Y**.
 4. Put your own copy of each game on the card, beside its patch. The easy way: put the card in your computer and let
    [NXC Card Builder](#nxc-card-builder) find your games and copy them. By hand: each game goes in the `nxc` folder
    at the top of the SD card, in its patch's folder, for example in
-   `nxc/Jet Pac (1983)(Ultimate Play The Game)(16K)/`. On the Next that is `C:/nxc` (C: is the SD card); on a PC it
+   `nxc/Jet Pac (1983)(Ultimate Play The Game)(16K)/`. Use the card you selected for the game library. On a PC it
    is on the card's own drive, not the PC's C: drive. It is not the `nxc` folder inside `nxc-install`: INSTALL copies
    only its own files, so a game left in `nxc-install` stays there and NXC Games does not see it.
 5. Choose **NXC Games** in the NextZXOS main menu.
+
+INSTALL pairs an external library by saving its ID in `NXCLIB.ID` at the card's top and in `C:/nextzxos/NXCLIB.DRV`. NXC Games, Wi-Fi recovery, UPDATE and REMOVE check the ID. If you used the earlier drive-letter-only build, insert the intended card and run INSTALL once to pair it. Keep the library card inserted for those operations. The launcher, Browser integration and temporary files stay on the C: system card. To switch libraries later, choose the new drive in INSTALL.NEX and run INSTALL. If the replacement card uses the same drive letter, first select C: and run INSTALL, then select the replacement and run INSTALL again. Copy your own game files to the new card.
+
+INSTALL and UPDATE check the size and CRC of incoming patch files before copying. They check free space on each destination card. UPDATE and REMOVE check a recorded patch against its original CRC before replacing or deleting it, so a same-length personal edit survives.
 
 INSTALL checks the card before it changes anything, and if something is wrong it says what to do and changes nothing.
 It never changes or deletes your own files: it keeps a list of the files it puts on the card, and the first time it

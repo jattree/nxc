@@ -162,12 +162,24 @@ at:
         ld      a,(hl)
         cp      '/'
         ret     nz
+        ld      a,(at_drive)
+        cp      c
+        jr      z,.drive
         ld      a,c
+        push    af
         rst     8
         db      M_GETSETDRV
         ld      ix,(at_name)
-        ret     c
-        ld      hl,(at_name)
+        jr      nc,.remember
+        pop     bc
+        ld      hl,at_drive
+        ld      (hl),0
+        scf
+        ret
+.remember:
+        pop     af
+        ld      (at_drive),a
+.drive: ld      hl,(at_name)
         ld      d,h
         ld      e,l
 .scan:
@@ -214,10 +226,10 @@ at:
         xor     a
         ld      (cwd_now),a
 .back:
-        pop     af
         ld      hl,(at_end)
         ld      a,(at_byte)
         ld      (hl),a
+        pop     af
         ld      ix,(at_name)
         ret     c
         ld      ix,(at_leaf)
@@ -246,14 +258,22 @@ rename:                                     ; PA to PB, both short, in one folde
 
 stat_pa:                                    ; carry if PA is not a file; otherwise STATBUF
         call    pa_at
+        jr      c,stat_parent_error
         ld      de,STATBUF
         ld      a,'*'
         rst     8
         db      F_STAT
         ret
 
+stat_parent_error:
+        cp      17                          ; F_CHDIR: folder does not exist
+        scf
+        ret     nz
+        ld      a,5
+        ret
 stat_pb:
         call    pb_at
+        jr      c,stat_parent_error
         ld      de,STAT2
         ld      a,'*'
         rst     8
@@ -372,8 +392,12 @@ chmod:
 ; Deletes the file named in PA if it is there, read-only or not. Carry and A if it is there and cannot be.
 remove_pa:
         call    stat_pa
-        ccf
-        ret     nc
+        jr      nc,.exists
+        cp      5                           ; only ENOENT means there is nothing to remove
+        ret     z
+        scf
+        ret
+.exists:
         ld      a,(STATBUF+2)
         and     FAT_RO
         jr      z,.unlink
@@ -436,12 +460,16 @@ install_file:
         call    pb_at
         ld      b,MODE_READ
         call    fopen
-        jp      c,copy_open                 ; PB is not there
+        jr      nc,.opened
+        cp      5
+        jp      z,copy_open
+        jp      close_source_error
+.opened:
         ld      (handle),a
         ld      ix,STAT2
         rst     8
         db      F_FSTAT
-        jr      c,.differ
+        jr      c,.read_failed
         ld      hl,STATBUF+7
         ld      de,STAT2+7
         ld      b,4
@@ -458,7 +486,7 @@ install_file:
         ld      ix,$6000
         ld      bc,4096
         call    src_read
-        jr      c,.differ
+        jr      c,.read_failed
         push    bc
         ld      a,(handle)
         ld      ix,$7000
@@ -466,7 +494,7 @@ install_file:
         rst     8
         db      F_READ
         pop     de
-        jr      c,.differ
+        jr      c,.read_failed
         ld      a,b                         ; the same count from both
         cp      d
         jr      nz,.differ
@@ -493,6 +521,11 @@ install_file:
         call    close_source
         xor     a
         ret
+.read_failed:
+        push    af
+        call    close_handle
+        pop     af
+        jp      close_source_error
 .differ:
         call    close_handle
         call    src_rewind                  ; the source from its start again
@@ -667,6 +700,9 @@ crc_file_pa:
         rst     8
         db      F_FSTAT
         jp      c,close_source_error
+        xor     a
+        ld      (src_own),a
+crc_open_source:
         call    crc_start
 .chunk:
         ld      a,COPY_PAGE_AT
@@ -674,8 +710,7 @@ crc_file_pa:
         ld      a,(handle2)
         ld      ix,$6000
         ld      bc,$2000
-        rst     8
-        db      F_READ
+        call    src_read
         jp      c,close_source_error
         ld      a,b
         or      c
@@ -688,6 +723,39 @@ crc_file_pa:
         jr      .chunk
 .end:
         call    crc_finish
-        call    close_source
-        or      a
+        jp      close_source
+
+; Save and compare the FAT metadata of files read while drawing the installer menu.
+snapshot_stamp:
+        push    de
+        call    stat_pa
+        pop     de
+        jr      c,.invalid
+        call    save_stamp
+        ld      a,1
+        ret
+.invalid:xor    a
+        ret
+save_stamp:
+        ld      hl,STATBUF+2
+        ld      bc,9
+        ldir
+        ret
+; Z if PA still describes the file for which DE holds a stamp.
+matches_stamp:
+        push    de
+        call    stat_pa
+        pop     de
+        jr      nc,match_stat
+        or      1
+        ret
+match_stat:
+        ld      hl,STATBUF+2
+        ld      b,9
+.byte:  ld      a,(de)
+        cp      (hl)
+        ret     nz
+        inc     hl
+        inc     de
+        djnz    .byte
         ret

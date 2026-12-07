@@ -217,6 +217,215 @@ class Jobs(unittest.TestCase):
         self.check_b(root, rid, machine, summary)
         self.assertEqual(machine.result("Record"), "updated")
 
+    def test_update_refuses_missing_or_short_release_file_before_changes(self):
+        for fault in ("missing", "short", "same-length damage"):
+            with self.subTest(fault=fault):
+                root = self.installed_a(fault)
+                self.to_b(root)
+                path = "New Game (1988)(V)/New Game.nxc"
+                source = root / REL / "nxc" / path
+                if fault == "missing":
+                    source.unlink()
+                elif fault == "short":
+                    source.write_bytes(b"x")
+                else:
+                    source.write_bytes(b"x" * source.stat().st_size)
+                before = card_tree(root)
+                machine = self.run_nex(root, ["2", "enter"])
+                self.assertEqual(card_tree(root), before)
+                self.assertIn("Checking release file", flat(machine))
+                self.assertIn("New Game.nxc", flat(machine))
+                with self.assertRaisesRegex(setup_card.Refused, "New Game.nxc"):
+                    setup_card.update(str(root), source=str(root / REL), say=lambda s: None)
+                self.assertEqual(card_tree(root), before)
+
+    def test_same_length_local_edits_survive_update_and_remove(self):
+        for keys in (["2", "enter"], ["3", "y", "y", "enter"]):
+            with self.subTest(job=keys[0]):
+                root = self.installed_a("local" + keys[0])
+                self.to_b(root)
+                for name in ("Renamed (1987)(W)/Old Name.nxc", "Changed (1986)(Z)/Changed.nxc"):
+                    path = root / "nxc" / name
+                    path.write_bytes(b"!" * path.stat().st_size)
+                self.run_nex(root, keys)
+                for name in ("Renamed (1987)(W)/Old Name.nxc", "Changed (1986)(Z)/Changed.nxc"):
+                    data = (root / "nxc" / name).read_bytes()
+                    self.assertTrue(data and set(data) == {33})
+                    if keys[0] == "2":
+                        self.assertNotIn(name.encode(), self.record(root))
+
+    def test_stat_error_keeps_old_record_for_retry(self):
+        root = self.installed_a("read-error")
+        self.to_b(root)
+        record = self.record(root)
+        self.run_nex(root, ["2", "enter"],
+                     fail=lambda f, name: 6 if f == 0xac and name == "Old Name.nxc" else None)
+        self.assertEqual(self.record(root), record)
+        self.assertTrue((root / "nxc/Renamed (1987)(W)/Old Name.nxc").exists())
+        self.run_nex(root, ["2", "enter"])
+        self.assertFalse((root / "nxc/Renamed (1987)(W)/Old Name.nxc").exists())
+
+    def test_fresh_install_checks_payload_and_room_before_changes(self):
+        for fault in ("bad patch", "clip too large"):
+            with self.subTest(fault=fault):
+                root = self.stock(fault)
+                patch = next(iter(PATCHES_A))
+                if fault == "bad patch":
+                    path = root / REL / "nxc" / patch
+                    path.write_bytes(b"x" * path.stat().st_size)
+                    blocks = 100000
+                else:
+                    put_release(root, {**PATCHES_A, "_games/SHOW/A/10000000.PAK": bytes(196608)})
+                    blocks = 300
+                before = card_tree(root)
+                m = self.run_nex(root, ["1", "y", "enter"], free_blocks=blocks)
+                self.assertEqual(wrote(m), [])
+                self.assertEqual(card_tree(root), before)
+
+    def test_install_checks_both_cards_before_copying(self):
+        for small in ("C", "E"):
+            boot = self.stock("boot" + small)
+            library = self.base / ("games" + small)
+            library.mkdir()
+            before = card_tree(boot), card_tree(library)
+            blocks = {(ord(d) - ord("A")) * 8 + 1: (255 if d == small else 10000) for d in ("C", "E")}
+            m = ih.InstallMachine(self.nex, self.symbols, ih.Card(boot, drives={"E": library}),
+                                  keys=["5", "1", "y", "enter"], free_blocks=blocks).run()
+            self.assertIn("nearly full", flat(m))
+            self.assertEqual(wrote(m), [])
+            self.assertEqual((card_tree(boot), card_tree(library)), before)
+
+    def test_256_clips_install_and_repeat(self):
+        root = self.stock("clip-count")
+        clips = {"_games/SHOW/A/%08X.PAK" % i: bytes([i]) for i in range(256)}
+        put_release(root, {**PATCHES_A, **clips})
+        self.run_nex(root, ["1", "y", "enter"])
+        self.assertEqual({p.relative_to(root / "nxc").as_posix(): p.read_bytes()
+                          for p in (root / "nxc").rglob("*.PAK")}, clips)
+        self.assertEqual(wrote(self.run_nex(root, ["2", "enter"])), [])
+
+    def test_update_reports_path_if_an_installed_file_cannot_be_removed(self):
+        root = self.installed_a("locked")
+        self.to_b(root)
+        machine = self.run_nex(root, ["2", "enter"], fail=lambda f, name:
+                               24 if f == 0xAD and name == "Old Name.nxc" else None)
+        output = "".join(flat(machine).lower().split())
+        self.assertIn("removingc:/nxc/renamed(1987)(w)/oldname.nxc", output)
+
+    def test_update_checks_changed_clips_before_removing_old_patches(self):
+        root = self.installed_a("clip")
+        clip = "_games/SHOW/A/12ABCD34.PAK"
+        put_release(root, {**PATCHES_B, clip: b"new clip"}, known=known_lines(PATCHES_A))
+        (root / REL / "nxc" / clip).unlink()
+        before = card_tree(root)
+        machine = self.run_nex(root, ["2", "enter"])
+        self.assertIn("C:/NXC-IN~1/nxc/" + clip, "".join(flat(machine).split()))
+        self.assertEqual(card_tree(root), before)
+        with self.assertRaisesRegex(setup_card.Refused, "12ABCD34.PAK"):
+            setup_card.update(str(root), source=str(root / REL), say=lambda s: None)
+        self.assertEqual(card_tree(root), before)
+
+    def test_secondary_library_install_update_remove(self):
+        boot = self.stock("boot")
+        library = self.base / "games"
+        library.mkdir()
+        def job(keys):
+            card = ih.Card(boot, drives={"E": library})
+            machine = ih.InstallMachine(self.nex, self.symbols, card, keys=keys).run()
+            self.assertEqual(machine.clean(), [])
+            return machine
+        job(["5", "1", "y", "enter"])
+        self.assertEqual((library / "nxc" / next(iter(PATCHES_A))).read_bytes(),
+                         next(iter(PATCHES_A.values())))
+        self.assertTrue(ih.Card(boot).find("C:/dot/NXCLOAD").is_file())
+        self.assertEqual(list((boot / "nxc").iterdir()), [])
+        self.assertFalse((library / "dot").exists())
+        self.assertEqual(ih.Card(boot).find("c:/nextzxos/NXCLIB.DRV").read_bytes(),
+                         b"E" + ih.Card(library).find("c:/NXCLIB.ID").read_bytes())
+        wrong = self.base / "other-card"
+        (wrong / "nxc").mkdir(parents=True)
+        (wrong / "NXCLIB.ID").write_bytes(b"other-id")
+        before = card_tree(boot), card_tree(wrong)
+        for key in ("1", "2", "3"):
+            card = ih.Card(boot, drives={"E": wrong})
+            keys = [key, "y", "y", "enter"] if key == "3" else [key, "enter"]
+            m = ih.InstallMachine(self.nex, self.symbols, card, keys=keys).run()
+            self.assertEqual(wrote(m), [])
+            self.assertEqual((card_tree(boot), card_tree(wrong)), before)
+        # The fallback name covers a power cut between the preference file's renames.
+        cfg = ih.Card(boot).find("c:/nextzxos/NXCLIB.DRV")
+        cfg.rename(cfg.with_suffix(".OLD"))
+        self.to_b(boot)
+        job(["2", "enter"])
+        for name, data in PATCHES_B.items():
+            self.assertEqual((library / "nxc" / name).read_bytes(), data)
+        stage = boot / "nxcupd"
+        stage.mkdir(exist_ok=True)
+        pending = stage / "PLAN.TXT"
+        pending.write_bytes(b"staged")
+        before = card_tree(boot), card_tree(library)
+        job(["5", "1", "enter"])
+        self.assertEqual((card_tree(boot), card_tree(library)), before)
+        pending.unlink()
+        personal = library / "nxc" / "personal.tap"
+        personal.write_bytes(b"mine")
+        job(["3", "y", "y", "enter"])
+        self.assertIsNone(ih.Card(boot).find("c:/nextzxos/NXCLIB.DRV"))
+        self.assertEqual(personal.read_bytes(), b"mine")
+        self.assertFalse((library / "nxc" / next(iter(PATCHES_B))).exists())
+
+    def test_one_letter_external_preference_needs_an_explicit_install(self):
+        boot = self.stock("old-selector")
+        library = self.base / "e"
+        (library / "nxc").mkdir(parents=True)
+        selector = ih.Card(boot).find("nextzxos") / "NXCLIB.DRV"
+        selector.write_bytes(b"E")
+        for key, keys in (("update", ["2", "enter"]), ("install", ["1", "y", "enter"])):
+            card = ih.Card(boot, drives={"E": library})
+            m = ih.InstallMachine(self.nex, self.symbols, card, keys=keys).run()
+            self.assertEqual(m.clean(), [])
+            if key == "update":
+                self.assertEqual(wrote(m), [])
+                self.assertIn("pair this library card", flat(m))
+        self.assertEqual(selector.read_bytes(), b"E" + (library / "NXCLIB.ID").read_bytes())
+
+    def test_release_folder_can_be_on_the_second_card(self):
+        boot = self.stock("boot")
+        library = self.base / "second"
+        library.mkdir()
+        (boot / REL).rename(library / REL)
+        card = ih.Card(boot, drives={"D": library})
+        machine = ih.InstallMachine(self.nex, self.symbols, card, cwd="D:/NXC-IN~1/",
+                                    keys=["5", "1", "y", "enter"]).run()
+        self.assertEqual(machine.clean(), [])
+        self.assertEqual(card.find("c:/nextzxos/NXCLIB.DRV").read_bytes(), b"D" + (library / "NXCLIB.ID").read_bytes())
+        for name, data in PATCHES_A.items():
+            self.assertEqual((library / "nxc" / name).read_bytes(), data)
+
+    def test_update_does_not_touch_boot_with_the_library_card_missing(self):
+        boot = self.installed_a("boot")
+        cfg = ih.Card(boot).find("c:/nextzxos")
+        (cfg / "NXCLIB.DRV").write_bytes(b"E")
+        self.to_b(boot)
+        before = card_tree(boot)
+        machine = self.run_nex(boot, ["2", "enter"])
+        self.assertEqual(card_tree(boot), before)
+        self.assertIn("Insert the NXC library card", flat(machine))
+
+    def test_change_to_manifest_at_menu_invalidates_cached_list(self):
+        root = self.installed_a("menu-change")
+        self.to_b(root)
+        checks = []
+        def change_manifest(fn, name):
+            if fn == 0xac and name == "RELEASE.TXT":
+                checks.append(name)
+                if len(checks) == 2:
+                    (root / REL / name).write_bytes(b"damaged release")
+        machine = self.run_nex(root, ["2", "enter"], fail=change_manifest)
+        self.assertEqual(len(checks), 2)
+        self.assertEqual(wrote(machine), [])
+        self.assertIn("Stopped", flat(machine))
+
     def test_update_twice_is_the_same_as_once(self):
         root = self.installed_a("a")
         self.to_b(root)
@@ -225,6 +434,10 @@ class Jobs(unittest.TestCase):
         machine = self.run_nex(root, ["2", "enter"])
         self.assertEqual(card_tree(root), once)
         self.assertEqual(wrote(machine), [])
+        opened = [name.upper() for fn, name in machine.calls if fn == "0x9a"]
+        for name in ("RELEASE.TXT", "INSTALLED.TXT", "BROWSER.CFG"):
+            self.assertEqual(opened.count(name), 1, name)
+        self.assertEqual(machine.calls.count(("0x89", "")), 1)
         self.assertIn("New games: 0", flat(machine))
         self.assertEqual(machine.result("Record"), "up to date")
 

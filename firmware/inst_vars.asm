@@ -280,3 +280,40 @@ BANK5_END       equ     cwd_now + PATH_SIZE
 ; browser.cfg, in its own page at 0x6000
 CFG             equ     $6000
 CFG_MAX         equ     $2000
+
+; Mutable library selection and display paths.
+c_nxc:          db      "c:/nxc",0
+c_readme:       db      "c:/nxc/README.txt",0
+c_nxc_slash:    db      "c:/nxc/",0
+c_root:         db      "C:/",0
+c_record:       db      "c:/nxc/INSTALLED.TXT",0
+c_news:         db      "c:/nxc/NEWS.TXT",0
+c_launch:       db      "c:/nxc/LAUNCH.DAT",0
+c_show_dir:     db      "c:/nxc/_games/SHOW",0
+c_drive:        db      "c:/",0
+
+; Cached menu files. The directory and drive are fixed for one menu selection.
+cfg_cached: db 0
+cfg_stamp: ds 9
+rel_cached: db 0
+rel_stamp: ds 9
+rec_cached: db 0
+rec_stamp: ds 9
+t_changed_file: db "Locally edited file. Move it before reinstalling: ",0
+release_bytes: ds 4
+boot_need:     ds 4
+system_prefix: db "c:/",0
+at_drive:      db 0
+copy_requested: db 0
+error_label:   dw 0
+error_path:    dw 0
+pair_new: db 0
+library_saved: db 'C'
+library_hint:  db "5/C  Game library  "
+library_label: db "C:/nxc",0
+probe_letter: db 0
+
+library_id:     ds 8
+library_paired: db 0
+library_marker_new: db "E:/NXCLIB.NEW",0
+library_marker: db 'E:/NXCLIB.ID',0

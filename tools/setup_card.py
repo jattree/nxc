@@ -360,7 +360,7 @@ class CardFile:
         self.ours, self.crc = False, None
 
 
-def scan(root, release, record):
+def scan(root, release, record, removing=False):
     """Every file in c:/nxc and in each folder in it, but the record and the clips (which the jobs see to as the
     loader's), each marked as nxc's (with its CRC) or not. Returns (files, {folder: count of entries}) with folders by
     their card names."""
@@ -384,7 +384,9 @@ def scan(root, release, record):
     for f in files:
         rec = (record or {}).get(f.path.lower())
         if rec and rec[2] == f.size:
-            f.ours, f.crc = True, rec[1]
+            target = release.by_path.get(f.path.lower())
+            if (not removing and target and target[1:] == rec[1:]) or crc_of(f.host) == rec[1]:
+                f.ours, f.crc = True, rec[1]
             continue
         want = release.candidates(f.path, f.size)
         if want:
@@ -414,6 +416,9 @@ class Job:
         if cfg_path is None or rom is None:
             raise Refused('%s does not look like a NextZXOS card: it needs NEXTZXOS/BROWSER.CFG and '
                           'MACHINES/NEXT/ENNEXTZX.ROM. Give the card\'s top folder.' % self.root)
+        selector = find(self.root, 'nextzxos', 'NXCLIB.DRV') or find(self.root, 'nextzxos', 'NXCLIB.OLD')
+        if selector and read(selector) != b'C':
+            raise Refused('This card has a separate or unreadable game-library drive. Use INSTALL.NEX on the Next.')
         for path in LOADER:
             if self.release.read(path) is None:
                 raise Refused('%s is missing from the release, and its INSTALL.NEX does not carry it'
@@ -450,18 +455,22 @@ class Job:
             self.do('delete %s, the loader\'s old name' % old, lambda: os.remove(old))
         return written
 
-    def copy_clips(self, record=None):
-        """The release's clip files, each copied unless the card's is already the same, whoever put it there (they
-        are nxc's, as the loader is), their folders made if need be. One the record lists at the release's CRC and
-        size, at that size on the card, is taken to be the same unread, as a patch file is. Returns how many were
-        written."""
-        n = 0
+    def changed_clips(self, record):
         for p, c, size in self.release.clips():
             dst = place(self.root, *p.split('/'))
             rec = (record or {}).get(p.lower())
             if os.path.isfile(dst) and os.path.getsize(dst) == size and (rec and rec[1] == c and rec[2] == size or
                                                                           crc_of(dst) == c):
                 continue
+            yield p, c, size, dst
+
+    def copy_clips(self, record=None):
+        """The release's clip files, each copied unless the card's is already the same, whoever put it there (they
+        are nxc's, as the loader is), their folders made if need be. One the record lists at the release's CRC and
+        size, at that size on the card, is taken to be the same unread, as a patch file is. Returns how many were
+        written."""
+        n = 0
+        for p, c, size, dst in self.changed_clips(record):
             data = self.release.read(p)
 
             def put(d=dst, b=data):
@@ -613,11 +622,33 @@ class Job:
             return
         self.do('write the record %s (%d files)' % (path, len(entries)), lambda: write_atomic(path, new))
 
-    def copy(self, entry, dst):
+    def checked_source(self, entry):
         data = self.release.read(entry[0])
-        if data is None or len(data) != entry[2]:
+        if data is None or len(data) != entry[2] or zlib.crc32(data) != entry[1]:
             raise Refused('%s is not the file the release lists: copy the whole release folder again'
                           % self.release.source(entry[0]))
+        return data
+
+    def preflight(self, record, entries):
+        # Space for the new record, browser.cfg backup and its replacement.
+        total = len(record_bytes(self.release.id, self.release.entries))
+        if record:
+            total += len(record_bytes(self.release.id, record.values()))
+        cfg = find(self.root, 'nextzxos', 'browser.cfg')
+        total += 2 * os.path.getsize(cfg)
+        for entry in entries + [clip[:3] for clip in self.changed_clips(record)]:
+            self.checked_source(entry)
+            total += entry[2]
+        for folder, name in COPIED:
+            entry = self.release.by_path[(folder + '/' + name).lower()]
+            self.checked_source(entry)
+            path = find(self.root, folder, name)
+            old = os.path.getsize(path) if path and os.path.isfile(path) else 0
+            total += max(0, entry[2] - old)
+        self.check_room(total)
+
+    def copy(self, entry, dst):
+        data = self.checked_source(entry)
         def act():
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             write_file(dst, data)
@@ -635,6 +666,8 @@ def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
     job.check_folders()
     job.check_room(0)
     record = load_record(root)
+    copies = patch_copy_plan(job, record) if patches else []
+    job.preflight(record, [entry for entry, _ in copies])
     job.drop_update()
     job.make_folders()
     job.copy_loader()
@@ -647,8 +680,8 @@ def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
         copied_readme = True
     job.put_line(cfg_path, cfg, new)
     job.put_menu_item()
-    if patches and rel.patches():
-        copy_patches(job, record)
+    for entry, dst in copies:
+        job.copy(entry, dst)
     job.copy_clips(record)
     entries = []
     for p, c, n in rel.entries:
@@ -675,7 +708,7 @@ def setup(root, dry_run=False, source=SDCARD, say=print, patches=False):
     return job.done
 
 
-def copy_patches(job, record):
+def patch_copy_plan(job, record):
     """INSTALL's patch folders: each file of the release's that is missing or not the same is copied."""
     rel, root = job.release, job.root
     plan = []
@@ -687,10 +720,10 @@ def copy_patches(job, record):
             rec = (record or {}).get(p.lower())
             if size == n and ((rec and rec[1] == c and rec[2] == n) or crc_of(dst) == c):
                 continue
+            if rec and crc_of(dst) != rec[1]:
+                raise Refused("Locally edited file. Move it before reinstalling: %s" % dst)
         plan.append(((p, c, n), dst or place(root, 'nxc', folder, name)))
-    job.check_room(sum(e[2] for e, _ in plan))
-    for entry, dst in plan:
-        job.copy(entry, dst)
+    return plan
 
 
 def is_game(folder):
@@ -730,7 +763,7 @@ def update(root, source=None, dry_run=False, say=print):
         for f in files:
             if f.ours and f.path.lower() not in wanted:
                 deletes.append(f)
-        job.check_room(sum(e[2] for e, _, _ in writes))
+        job.preflight(record, [entry for entry, _, _ in writes])
         job.drop_update()
         job.make_folders()
         loaders = job.copy_loader()
@@ -818,7 +851,7 @@ def remove(root, source=None, delete_patches=False, dry_run=False, say=print):
         job.drop_clips(record)                         # the clips, as the loader: whether the patches go or not
         job.drop_cache()                               # the loader's build cache, the same
         job.drop_lists()                               # the launcher's favourites and recently played, the same
-        files, entries = scan(root, job.release, record) if delete_patches else ([], {})
+        files, entries = scan(root, job.release, record, removing=True) if delete_patches else ([], {})
         if new != cfg:
             job.do('take the NXC line out of %s' % cfg_path, lambda: write_atomic(cfg_path, new))
         job.take_menu_item()

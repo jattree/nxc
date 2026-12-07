@@ -10,16 +10,20 @@
 upd_at_open:
         ld      hl,s_upd_plan
         call    file_there
+        jr      c,.error
         ld      a,1
         jr      z,.run
         ld      hl,s_upd_nxc_old
         call    file_there
+        jr      c,.error
         jr      z,.quiet
         ld      hl,s_upd_done
         call    file_there
+        jr      c,.error
         jr      z,.quiet
         ld      hl,s_upd_plan_new
         call    file_there
+        jr      c,.error
         ret     nz
 .quiet: xor     a
 .run:   ld      (upd_say),a
@@ -36,6 +40,9 @@ upd_at_open:
         call    draw_text_at
 .go:    call    task_resume
         jr      nc,.go
+        ld      a,(upd_result)
+        cp      E_CARD
+        jr      z,.error
         ld      a,(upd_say)
         or      a
         ret     z
@@ -45,6 +52,9 @@ upd_at_open:
         ld      de,8 << 8 | L_BLACK
         jp      rect
 
+.error: ld      hl,msg_update_card
+        jp      launch_fail
+
 ; HL: a name in full. Z if there is a file of that name (it is opened, then closed).
 file_there:
         call    open_read
@@ -52,9 +62,15 @@ file_there:
         ld      (upd_fh),a
         ld      hl,upd_fh
         call    close_at
+        ret     c
         xor     a
         ret
-.no:    or      1
+.no:    cp      17
+        jr      z,.absent
+        cp      5
+        scf
+        ret     nz
+.absent:or      1
         ret
 
 s_upd_plan:     db      "c:/nxcupd/PLAN.TXT", 0

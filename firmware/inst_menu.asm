@@ -25,6 +25,9 @@ read_state:
         xor     a
         ld      (have_loader),a
         ld      (have_line),a
+        ld      (cfg_cached),a
+        ld      (rel_cached),a
+        ld      (rec_cached),a
         ld      (rel_ok),a
         ld      hl,c_nexclash
         call    set_pa
@@ -52,8 +55,12 @@ read_state:
         or      a
         sbc     hl,de
         jr      nc,.record
+        ld      de,cfg_stamp
+        call    save_stamp
         call    cfg_read_quiet
         jr      c,.record
+        ld      a,1
+        ld      (cfg_cached),a
         call    plan_cfg
         ld      a,(nxc_count)
         or      a
@@ -66,7 +73,17 @@ read_state:
 .line:
         ld      (have_line),a
 .record:
+        ld      hl,c_record
+        call    set_pa
+        ld      de,rec_stamp
+        call    snapshot_stamp
+        ld      (rec_cached),a
         call    load_record
+        ld      hl,s_list
+        call    src_pa
+        ld      de,rel_stamp
+        call    snapshot_stamp
+        ld      (rel_cached),a
         call    load_release
         jr      c,.folders
         ld      a,1
@@ -286,6 +303,13 @@ draw_menu:
         ld      a,b
         cp      4
         jr      c,.option
+        ld      a,(c_drive)
+        ld      (library_label),a
+        ld      hl,library_hint
+        ld      de,MENU_L
+        ld      a,216
+        ld      c,C_IVORY
+        call    draw_text_at
         call    foot_rule                   ; the key help, under a dim rule: the keyboard's and the pad's
         jp      menu_foot
 

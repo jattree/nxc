@@ -642,20 +642,21 @@ load_part:
 
 ; The drive and folder of before.
 restore_cwd:
+        ld      a,(saved_drive)
+        or      a
+        jr      z,.folder
+        rst     $08
+        db      M_GETSETDRV
+.folder:
         ld      a,(saved_cwd)
         or      a
-        jr      z,.drive
+        ret     z
         ld      a,'*'
         ld      hl,saved_cwd
         push    hl
         pop     ix
         rst     $08
         db      F_CHDIR
-.drive: ld      a,(saved_drive)
-        or      a
-        ret     z
-        rst     $08
-        db      M_GETSETDRV
         ret
 
 ; ---- the stub's texts and variables
@@ -743,6 +744,10 @@ show_bgturn:    db      0
 wipe_on:        db      0
 wipe_x:         db      0
 wipe_t:         dw      0
+msg_update_card: db "Update card erro",'r'|$80
+msg_library_pair: db "Run INSTALL.NEX to pair the library car",'d'|$80
+msg_library_cfg: db "Check C:/nextzxos/NXCLIB.DR",'V'|$80
+msg_library_missing: db "Insert library card or choose drive in INSTALL.NE",'X'|$80
 stub_end:
         ASSERT  stub_end <= $3f00
 stub_stack      equ     $4000

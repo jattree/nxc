@@ -114,7 +114,14 @@ ap_apply:
         ld      hl,s_ap_plan
         call    ap_name_full
         call    ap_open_read
-        ret     c
+        jr      nc,.opened
+        cp      17
+        jr      z,.absent
+        cp      5
+        jp      nz,ap_card
+.absent: scf
+        ret
+.opened:
         ld      (ap_h_plan),a
         call    ap_check
         ld      hl,s_ap_done                ; the steps taken already
@@ -410,10 +417,19 @@ ap_step:
         cp      'D'
         jp      z,ap_unlink_if              ; D - PATH: deleted, if it is there
         call    ap_at                       ; R - PATH: the folder removed, if it is there and empty
-        ret     c
+        jr      c,.r_error
         ld      a,'*'
         rst     $08
         db      AP_F_RMDIR
+        ret     nc
+.r_error:cp     17
+        ret     z
+        cp      27                          ; esx_enotempty
+        ret     z
+        cp      9                           ; directory still contains personal files
+        ret     z
+        cp      5
+        jp      nz,ap_card
         ret
 
 ; C SRC PATH: any folder of it made that is not there, then the file written whole from SRC.
@@ -506,7 +522,11 @@ ap_same:
         ld      hl,(ap_path)
         call    ap_name_card
         call    ap_open_read
-        jr      c,.differ
+        jr      nc,.opened
+        cp      5
+        jp      nz,ap_card
+        jr      .differ
+.opened:
         ld      (ap_h_dst),a
         ld      de,ap_len
         call    length_of
@@ -629,12 +649,18 @@ ap_clean:
 .pass:  ld      hl,s_ap_stage
         call    ap_name_full
         call    ap_at
-        ret     c
+        jp      c,ap_card
         ld      a,'*'
         ld      b,DIR_LFN
         rst     $08
         db      F_OPENDIR
-        ret     c
+        jr      nc,.open
+        cp      17
+        ret     z
+        cp      5
+        jp      nz,ap_card
+        ret
+.open:
         ld      (ap_h_dir),a
         xor     a
         ld      (ap_more),a
@@ -750,7 +776,7 @@ ap_name_full:
 ; HL: a path from the card's top: c:/ and it, to NAMEBUF.
 ap_name_card:
         push    hl
-        ld      hl,s_ap_c
+        call    library_root_for
         jr      ap_name_in
 
 ; HL: a name in c:/nxcupd, in full to NAMEBUF.
@@ -834,7 +860,12 @@ ap_stat:
         ld      a,(AP_STATBUF + 2)
         and     $10
         ret
-.no:    or      1
+.no:    cp      17
+        jr      z,.absent
+        cp      5
+        jp      nz,ap_card
+.absent:
+        or      1
         ret
 
 ; HL: a name in full. Deleted if it is there.
@@ -845,6 +876,7 @@ ap_unlink_if:
         call    ap_stat
         ret     nz
         call    ap_at
+        jp      c,ap_card
         ld      a,'*'
         rst     $08
         db      AP_F_UNLINK

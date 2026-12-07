@@ -132,6 +132,7 @@ part_read:
         jr      c,.cut
         cp      $20
         jr      nz,.cut
+        push    bc
         ld      a,c                         ; its tag
         sub     P_NET
         add     a,a
@@ -143,7 +144,9 @@ part_read:
         ex      de,hl
         ld      hl,$7ffc
         call    same4
+        pop     bc
         jr      nz,.cut
+        call    part_library
         pop     hl
         ld      a,(hl)
         or      a

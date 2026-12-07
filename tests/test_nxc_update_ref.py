@@ -766,7 +766,8 @@ class OwnersCard(unittest.TestCase):
         F.install_old(cls.card_old, cls.old)
         F.add_games(cls.card_old, ["Cobra (1986)(Ocean)", "Gauntlet (1986)(US Gold)",
                                    "Hysteria (1987)(Software Projects)"])
-        F.make_release.build(str(w / "new"), make_zip=False, say=F.quiet)
+        # The simulated December 4 update must be newer than the installed release.
+        F.make_release.build(str(w / "new"), date="2026-12-03", make_zip=False, say=F.quiet)
         cls.r0 = w / "new" / "nxc-install"
         cls.card0 = w / "card0"
         shutil.copytree(cls.card_old, cls.card0)

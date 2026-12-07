@@ -145,7 +145,14 @@ ck_fail:
         ld      sp,(ck_sp)
         push    af
         call    d_off
-        ld      a,(ck_fh)
+        ld      a,(obj_handle)
+        or      a
+        jr      z,.outer
+        rst     $08
+        db      F_CLOSE
+        xor     a
+        ld      (obj_handle),a
+.outer: ld      a,(ck_fh)
         or      a
         jr      z,.net
         rst     $08
@@ -216,6 +223,10 @@ upd_main:
         ld      a,E_CARD
         jp      c,ck_fail
         call    net_end
+        call    d_off
+        call    library_guard
+        ld      a,E_CARD
+        jp      c,ck_fail
         call    state_read                  ; STATE.TXT before the commit: seen kept (the larger), ready cleared,
         ld      hl,st_seen                  ; so no cut after it leaves a banner for what is on the card
         ld      de,upd_u1 + 18
@@ -252,17 +263,52 @@ file_is:
         jr      c,.no
         rst     $08
         db      F_CLOSE
+        jr      c,.error
         xor     a
         ret
-.no:    or      1
+.no:    cp      17
+        jr      z,.absent
+        cp      5
+        jr      nz,.error
+.absent:or      1
         ret
+.error: ld      a,E_CARD
+        jp      ck_fail
 
 ; The card's room: free, the bytes still to fetch, the bytes the steps write and 128K more; E_FULL if not.
 room:   call    d_off
-        ld      a,'*'
+        ld      hl,rm_need
+        ld      de,upd_staged
+        call    set32_from
+        ld      a,(library_root)
+        cp      'c'
+        ld      de,upd_written
+        jr      z,.boot
+        ld      de,upd_system_written
+.boot:  ld      hl,rm_need
+        call    add32_
+        ld      a,('C'-'A')*8+1
+        call    .check
+        ld      a,(library_root)
+        cp      'c'
+        ret     z
+        ld      hl,rm_need
+        ld      de,upd_written
+        call    set32_from
+        ld      hl,rm_need
+        ld      de,upd_system_written
+        call    sub32_
+        ld      a,(library_root)
+        sub     'a'
+        rlca
+        rlca
+        rlca
+        or      1
+.check:
         rst     $08
         db      F_GETFREE
-        ret     c                           ; (not known: on, as the card will say)
+        ld      a,E_CARD
+        jp      c,ck_fail
         ld      a,b                         ; 512-byte blocks: 4 GB or more is room enough
         or      a
         ret     nz
@@ -279,12 +325,6 @@ room:   call    d_off
         ld      (rm_free + 2),hl
         xor     a
         ld      (rm_free),a
-        ld      hl,rm_need                  ; staged + written + 128K
-        ld      de,upd_staged
-        call    set32_from
-        ld      hl,rm_need
-        ld      de,upd_written
-        call    add32_
         ld      hl,rm_need
         ld      de,s_128k
         call    add32_
@@ -359,8 +399,25 @@ obj_line:
         ld      hl,s_obj
         call    copyz
         ld      hl,NAMEW3                   ; there already: done (and not counted: upd_staged has it not)
-        call    file_is
+        call    open_r
+        jr      nc,.cached
+        cp      5
+        ld      a,E_CARD
+        jp      nz,ck_fail
+        jr      .missing
+.cached:call    verify_cached
         ret     z
+        ld      hl,NAMEW3
+        call    unlink
+        ld      a,E_CARD
+        jp      c,ck_fail
+        ld      hl,(e_path)
+        ld      de,upd_name
+        ld      bc,63
+        call    copy_max
+        ld      a,E_WRONG_COPY
+        jp      ck_fail                     ; retry recalculates free space before downloading
+.missing:
         ld      hl,upd_size                 ; nothing in it: made empty
         call    is_zero32_
         jr      nz,.fetch
@@ -370,11 +427,19 @@ obj_line:
         ld      b,MODE_CREATE
         rst     $08
         db      F_OPEN
-        ld      a,E_CARD
-        jp      c,ck_fail
+        jr      c,.io
         rst     $08
         db      F_CLOSE
-        jr      .done
+        jr      c,.io
+        ld      hl,NAMEW3
+        call    open_r
+        jr      c,.io
+        call    verify_cached
+        jr      z,.done
+        ld      a,E_WRONG_COPY
+        jp      ck_fail
+.io:    ld      a,E_CARD
+        jp      ck_fail
 .fetch: ld      de,(ow_ext)                 ; NAME.PRT, for NET
         ld      hl,s_prt
         call    copyz
@@ -424,6 +489,62 @@ obj_line:
         jp      add32_
 .bad:   ld      a,E_PLAN
         jp      ck_fail
+
+; A is an existing .OBJ handle. Z only if size and digest both match.
+verify_cached:
+        ld      (obj_handle),a
+        ld      hl,SBUF
+        push    hl
+        pop     ix
+        rst     $08
+        db      F_FSTAT_
+        jr      c,.io
+        ld      hl,SBUF+7
+        ld      de,upd_size
+        ld      b,4
+        call    cmp_text
+        jr      nz,.close
+        ld      a,P_HASH
+        ld      hl,h_init
+        call    lib_call
+.read:  call    yield
+        call    d_off
+        ld      a,(obj_handle)
+        ld      hl,SBUF
+        push    hl
+        pop     ix
+        ld      bc,256
+        rst     $08
+        db      F_READ
+        jr      c,.io
+        ld      a,b
+        or      c
+        jr      z,.digest
+        ld      hl,SBUF
+        call    hash_buffer
+        jr      .read
+.digest:ld      de,ck_digest
+        ld      a,P_HASH
+        ld      hl,h_final
+        call    lib_call
+        ld      hl,ck_digest
+        ld      de,upd_hash
+        ld      b,32
+        call    cmp_text
+.close: push    af
+        call    d_off
+        ld      a,(obj_handle)
+        rst     $08
+        db      F_CLOSE
+        ld      a,0
+        ld      (obj_handle),a
+        jp      c,.error
+        pop     af
+        ret
+.io:
+.error: ld      a,E_CARD
+        jp      ck_fail
+obj_handle: db 0
 
 ; HL's text to DE, at most BC characters, and a 0.
 copy_max:
@@ -1939,6 +2060,7 @@ ln_emit:
 hash_piece:
         ld      hl,IOB
         ld      bc,(ln_left)
+hash_buffer:
 .p:     ld      a,b
         or      c
         ret     z
