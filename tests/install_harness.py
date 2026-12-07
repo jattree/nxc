@@ -69,16 +69,24 @@ def assemble(replace: list[tuple[str, str]] | None = None) -> tuple[bytes, dict[
 
 
 class Card:
-    """A host folder as the card's drive C:, with FAT's attributes kept beside it."""
+    """Host folders as mounted drives, with FAT attributes kept alongside them."""
 
-    def __init__(self, root: Path, attrs: dict[str, int] | None = None) -> None:
+    def __init__(self, root: Path, attrs: dict[str, int] | None = None, drives=None) -> None:
         self.root = root
+        self.drives = {"C": root, **(drives or {})}
+        self.drive = "C"
+        self.directories = dict(self.drives)
         self.cur = root                  # the current folder, for a name without a drive or a leading /
         self.attrs: dict[Path, int] = {}
         for name, value in (attrs or {}).items():
             path = self.find(name)
             assert path is not None, name
             self.attrs[path] = value
+
+    def start_in(self, cwd: str) -> None:
+        if cwd[1:2] == ":":
+            self.drive = cwd[0].upper()
+        self.cur = self.find(cwd) or self.drives[self.drive]
 
     def parts(self, spec: str) -> list[str]:
         """The names from the card's top folder to what spec names."""
@@ -87,7 +95,7 @@ class Card:
             spec = spec[2:]
             if not spec.startswith("/"):
                 raise AssertionError(f"a drive-relative name: {spec!r}")
-        start = [] if spec.startswith("/") else list(self.cur.relative_to(self.root).parts)
+        start = [] if spec.startswith("/") else list(self.cur.relative_to(self.drives[self.drive]).parts)
         out = start
         for p in spec.split("/"):
             if p in ("", "."):
@@ -113,7 +121,9 @@ class Card:
         return None
 
     def find(self, spec: str) -> Path | None:
-        path = self.root
+        path = self.drives.get(spec[0].upper() if spec[1:2] == ":" else self.drive)
+        if path is None:
+            return None
         for part in self.parts(spec):
             path = self.child(path, part)
             if path is None:
@@ -122,13 +132,14 @@ class Card:
 
     def parent_and_name(self, spec: str) -> tuple[Path | None, str]:
         parts = self.parts(spec)
-        folder = self.find("/" + "/".join(parts[:-1])) if parts[:-1] else self.root
+        drive = spec[:2] if spec[1:2] == ":" else ""
+        folder = self.find(drive + "/" + "/".join(parts[:-1]))
         return (folder if folder is not None and folder.is_dir() else None), parts[-1]
 
     def cwd_text(self) -> str:
         """The current folder as F_GETCWD gives it: from C:/, in 8.3 names in capitals, with a final /."""
-        out, path = "C:/", self.root
-        for part in self.cur.relative_to(self.root).parts:
+        out, path = self.drive + ":/", self.drives[self.drive]
+        for part in self.cur.relative_to(path).parts:
             out += short_names(sorted(os.listdir(path)))[part] + "/"
             path = path / part
         return out
@@ -149,7 +160,7 @@ class Card:
 
 class InstallMachine:
     KEYS = {"enter": (0xBF, 0), "space": (0x7F, 0), "y": (0xDF, 4), "n": (0x7F, 3),
-            "1": (0xF7, 0), "2": (0xF7, 1), "3": (0xF7, 2), "4": (0xF7, 3), "i": (0xDF, 2)}
+            "1": (0xF7, 0), "2": (0xF7, 1), "3": (0xF7, 2), "4": (0xF7, 3), "5": (0xF7, 4), "i": (0xDF, 2)}
     # a Kempston joystick's bits (port $1F): FIRE is B on a Mega Drive pad, then C, A and START above it
     JOY = {"joy_right": 1, "joy_left": 2, "joy_down": 4, "joy_up": 8, "joy_fire": 0x10, "joy_c": 0x20, "joy_a": 0x40,
            "joy_start": 0x80}
@@ -174,7 +185,7 @@ class InstallMachine:
         self.free_blocks = free_blocks
         self.fail = fail                       # (function, name) -> an error code to fail the call, or "lost"
         self.os_ok = os_ok
-        card.cur = card.find(cwd) or card.root
+        card.start_in(cwd)
         self.handles: dict[int, list] = {}
         self.next_handle = 1
         self.calls: list[tuple[str, str]] = []
@@ -510,10 +521,16 @@ class InstallMachine:
             self.buffer(m.ix, len(text) + 1, "F_GETCWD's buffer")
             m.set_memory_block(m.ix, text.encode() + b"\0")
             return None
-        if function == 0x89:  # M_GETSETDRV: only C is there
-            if m.a != (2 << 3 | 1):
-                self.problems.append(f"M_GETSETDRV {m.a:#x}")
+        if function == 0x8E:  # M_GETDATE, fixed DOS date/time in the test machine
+            m.bc, m.de = 0x5D86, 0x6789
+            return None
+        if function == 0x89:  # M_GETSETDRV
+            drive = chr(ord("A") + (m.a >> 3))
+            if drive not in card.drives:
                 return 11
+            card.directories[card.drive] = card.cur
+            card.drive = drive
+            card.cur = card.directories[drive]
             return None
         if function == 0xA9:  # F_CHDIR
             path = card.find(name)
@@ -522,7 +539,8 @@ class InstallMachine:
             card.cur = path
             return None
         if function == 0xB1:  # F_GETFREE
-            m.bc, m.de = self.free_blocks >> 16, self.free_blocks & 0xFFFF
+            blocks = self.free_blocks[m.a] if isinstance(self.free_blocks, dict) else self.free_blocks
+            m.bc, m.de = blocks >> 16, blocks & 0xFFFF
             return None
         if function == 0xAC:  # F_STAT
             path = card.find(name)
@@ -578,7 +596,7 @@ class InstallMachine:
                 return 5
             entries = sorted(os.listdir(path))
             shorts = short_names(entries)
-            listed = [] if path == card.root else [(DIR_ATTR, ".", 0), (DIR_ATTR, "..", 0)]
+            listed = [] if path in card.drives.values() else [(DIR_ATTR, ".", 0), (DIR_ATTR, "..", 0)]
             for e in entries:
                 size = 0 if (path / e).is_dir() else (path / e).stat().st_size
                 listed.append((card.attr(path / e), e if m.b & 0x10 else shorts[e], size))
@@ -816,7 +834,7 @@ class InstallMachine:
             self.screens.append(self.screen_text())
             if self.keep_pictures:
                 self.pictures.append(self.layer2())
-        self.card.cur = self.card.root          # for looking at the card afterwards
+        self.card.start_in("C:/")               # for looking at the card afterwards
         return self
 
     def layer2(self) -> list[bytes]:

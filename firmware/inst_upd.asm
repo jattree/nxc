@@ -9,8 +9,11 @@ check_plan:
         ld      hl,k_plan
         call    upd_pa
         call    stat_pa
-        ret     c
-        ld      hl,l_upd
+        jr      nc,.present
+        cp      5
+        ret     z
+        jp      failed
+.present:ld     hl,l_upd
         call    step
         ld      hl,r_unfinished
         ld      de,m_unfinished
@@ -36,7 +39,13 @@ drop_update:
         ld      b,DIR_LFN
         rst     8
         db      F_OPENDIR
-        jr      c,.temps                    ; (no c:/nxcupd)
+        jr      nc,.opened
+        cp      17
+        jr      z,.temps
+        cp      5
+        jp      nz,failed
+        jr      .temps
+.opened:
         ld      (dir1),a
 .entry:
         ld      a,(dir1)
@@ -152,7 +161,11 @@ upd_delete:
         call    upd_pa
 upd_delete_pa:
         call    stat_pa
-        ret     c
+        jr      nc,.present
+        cp      5
+        ret     z
+        jp      failed
+.present:
         call    upd_say
         call    remove_pa
         ret     nc

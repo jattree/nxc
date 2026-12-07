@@ -41,29 +41,21 @@ c_bak:          db      "c:/nextzxos/browser.cfg.bak-pre-nxc",0
 c_new:          db      "c:/nextzxos/browser.cfg.nxc-new",0
 c_old:          db      "c:/nextzxos/browser.cfg.nxc-old",0
 c_dot:          db      "c:/dot",0
-c_nxc:          db      "c:/nxc",0
 c_tmp:          db      "c:/tmp",0
 c_nexclash:     db      "c:/dot/NXCLOAD",0
 c_loader_old:   db      "c:/dot/NEXCLASH",0     ; the loader's name until 26.12.03
 c_hand:         db      "c:/nextzxos/NXCHAND.BAS",0
 c_launcher:     db      "c:/dot/NXC",0
-c_readme:       db      "c:/nxc/README.txt",0
-c_nxc_slash:    db      "c:/nxc/",0
-c_root:         db      "C:/",0
 s_nexclash:     db      "dot/NXCLOAD",0
 s_hand:         db      "nextzxos/NXCHAND.BAS",0
 s_readme:       db      "nxc/README.txt",0
 s_nxc:          db      "nxc",0
 s_nxc_slash:    db      "nxc/",0
 
-c_record:       db      "c:/nxc/INSTALLED.TXT",0
-c_news:         db      "c:/nxc/NEWS.TXT",0
-c_launch:       db      "c:/nxc/LAUNCH.DAT",0
-c_show_dir:     db      "c:/nxc/_games/SHOW",0
+c_system_nxc:   db      "c:/nxc",0
 c_cache:        db      "c:/nxc/_cache",0
 c_cache_slash:  db      "c:/nxc/_cache/",0
 k_cache_name:   db      "_cache",0
-c_drive:        db      "c:/",0
 s_list:         db      "RELEASE.TXT",0
 s_known:        db      "KNOWN.TXT",0
 k_release:      db      "NXC release ",0

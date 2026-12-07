@@ -140,6 +140,10 @@ plan_emit:
         ld      de,upd_written
         ld      bc,4
         ldir
+        ld      hl,pw_system
+        ld      de,upd_system_written
+        ld      bc,4
+        ldir
         ld      hl,pw_staged
         ld      de,upd_staged
         ld      bc,4
@@ -213,7 +217,9 @@ fixed_step:
         ld      h,OB_FIXED
         ld      l,h
         ld      (ob_src + 2),hl
-        ld      hl,(ob_path)
+        ld      hl,pw_system
+        ld      de,ob_size
+        call    add32
         call    need
         ld      hl,(ob_path)
         ld      a,'S'
@@ -670,7 +676,7 @@ show_dirs:
         or      a
         ret     z
         ld      de,NAMEBUF                  ; c:/ and SHOW as the card spells it
-        ld      hl,s_c
+        ld      hl,library_root
         call    copy_text
         ld      hl,RP
         call    copy_text
@@ -1168,7 +1174,8 @@ resolve:
 ; is there, its spelling written into RP at sr_pos, sr_dir 1 if a folder; NZ if not. The name exactly, else the first
 ; the same without regard to case (Card.find).
 search: ld      de,NAMEBUF
-        ld      hl,s_c
+        ld      hl,(rs_in)
+        call    library_root_for
         call    copy_text
         ld      bc,(sr_pos)
         ld      a,b
@@ -1516,6 +1523,7 @@ patch_w:        db      0                   ; a patch file written
 news_n:         db      0                   ; a line of news
 cf_ok:          db      0                   ; a folder kept
 obj_n:          dw      0                   ; objects needed
+pw_system:      ds      4                   ; bytes written to system files
 pw_written:     ds      4                   ; plan.written
 pw_staged:      ds      4                   ; the objects' bytes not in c:/nxcupd
 cnt_new:        dw      0                   ; games new,

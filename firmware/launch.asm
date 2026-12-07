@@ -57,6 +57,8 @@ launch_main:
         jp      c,launch_fail
         ld      (pic_page),a
         call    ui_init
+        call    library_launch
+        jp      c,launch_fail
         call    upd_at_open                 ; a cut update finished first
         ld      a,(job)                     ; the list: the Fogjaw ident first, while it reads
         or      a
@@ -283,6 +285,7 @@ dev_set:
 
 browse:
         call    draw_all
+        call    glow_tick                   ; set the initial badge colours after the list has been drawn
         call    upd_list_shown              ; the update's banner, and its check behind the list
         call    scan_keys                   ; a key down already (the ENTER that chose the menu's item) waits to
         ld      (held),a                    ; be let go, and is no new press
@@ -369,6 +372,13 @@ browse:
         or      a
         jp      nz,.key
         call    task_stop
+        call    io_safe
+        call    library_guard
+        jr      nc,.library_ok
+        xor     a
+        ld      (cache_dirty),a
+        jp      launch_fail
+.library_ok:
         call    update_page
         ld      a,(upd_updated)             ; updated: back to the menu, for NXC Games to be opened again
         or      a
@@ -756,6 +766,8 @@ idle_own:
 TASK_STACK:     ds      TASK_STACK_SIZE     ; the update's task's stack
 TASK_STACK_TOP  equ     $
 
+        define LIB_BUF NAMEBUF
+        include "library_drive.asm"
 code2_end:
         ASSERT  code2_end <= B2_DATA, "bank 2's code runs into its data"
         ds      B2_DATA - $, 0
@@ -783,6 +795,7 @@ b2_end:
         include "launch_box0.asm"
         include "pad_art.asm"
 
+        include "launch_library.asm"
 code0_end:
         ASSERT  code0_end <= PART_TAG_AT, "bank 0 is full"
         ds      PART_TAG_AT - $, 0

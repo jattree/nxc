@@ -236,9 +236,11 @@ replace_file:
         ld      hl,(rf_new)                 ; anything left from a run cut short
         call    set_pa
         call    remove_pa
+        ret     c
         ld      hl,(rf_old)
         call    set_pa
         call    remove_pa
+        ret     c
         ld      hl,(rf_new)
         call    set_pa
         call    pa_at

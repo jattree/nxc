@@ -772,7 +772,9 @@ def make_plan(card, rows, rid, record, known):
     for f in files:
         rec = record.get(f.path.lower())
         if rec and rec[2] == f.size:
-            f.ours, f.crc = True, rec[1]
+            target = by_path.get(f.path.lower())
+            if (target and target[1:3] == rec[1:]) or card.crc(card.find(f.path)) == rec[1]:
+                f.ours, f.crc = True, rec[1]
             continue
         want = candidates(f.path, f.size)
         if want:
@@ -942,7 +944,11 @@ def download(card, site, plan, say=print):
         digest, size, path = plan.objects[name]
         obj, part = '%s/%s.OBJ' % (STAGE, name), '%s/%s.PRT' % (STAGE, name)
         if card.exists(obj):
-            continue
+            cached = card.find(obj)
+            if card.size(cached) == size and nxc_sign.file_hash(card.read(cached)) == digest:
+                continue
+            card.delete(cached)
+            raise Failed('Staged copy of %s is damaged. Retry the update.' % path)
         if size == 0:
             card.write(obj, b'')
             continue

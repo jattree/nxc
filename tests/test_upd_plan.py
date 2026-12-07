@@ -210,8 +210,8 @@ class Twins:
             ref.write_plan, ref.apply = orig_write, orig_apply
         return out, plans[0]
 
-    def launcher(self, root: Path, site: Path, binary: bytes | None = None) -> tuple[nh.Launcher, Stand]:
-        m = nh.Launcher(binary or self.binary, self.symbols, Card(root), steps=[])
+    def launcher(self, root: Path, site: Path, binary: bytes | None = None, drives=None) -> tuple[nh.Launcher, Stand]:
+        m = nh.Launcher(binary or self.binary, self.symbols, Card(root, drives=drives), steps=[])
         stand = Stand(site, self.symbols)
         stand.install(m)
         return m, stand
@@ -312,6 +312,92 @@ class Plan(Twins, unittest.TestCase):
         self.assertTrue((got / "nxc" / "Beta (1985)(B)" / "My own copy 1.z80").exists())
         self.assertFalse((got / "nxc" / "Gamma (1986)(C)").exists())
         self.assertTrue((got / "DOT" / "NXC.OLD").exists())
+
+    def test_two_card_update_matches_reference(self):
+        boot = self.fresh(self.card0)
+        library = boot.with_name(boot.name + "-library")
+        library.mkdir()
+        (boot / "nxc").rename(library / "nxc")
+        cache = library / "nxc" / "_cache"
+        if cache.exists():
+            (boot / "nxc").mkdir()
+            cache.rename(boot / "nxc" / "_cache")
+        selector = Card(boot).find("nextzxos") / "NXCLIB.DRV"
+        selector.write_bytes(b"E12345678")
+        (library / "NXCLIB.ID").write_bytes(b"12345678")
+        machine, _ = self.launcher(boot, self.site1, drives={"E": library})
+        machine.start("update", limit_seconds=600)
+        self.assertEqual(machine.clean(), [])
+        self.assertEqual(self.result(machine), E_UPDATED)
+        want, _ = self.ref_update(self.card0, self.site1)
+        self.assertEqual(tree(library / "nxc"), tree(want / "nxc"))
+        self.assertEqual((boot / "DOT/NXC").read_bytes(), (want / "DOT/NXC").read_bytes())
+        self.assertEqual(tree(boot / "nxcupd"), tree(want / "nxcupd"))
+
+    def test_card_changed_during_download_aborts_before_commit(self):
+        boot = self.fresh(self.card0)
+        library = boot.with_name(boot.name + "-e")
+        library.mkdir()
+        (boot / "nxc").rename(library / "nxc")
+        marker = library / "NXCLIB.ID"
+        marker.write_bytes(b"first-ID")
+        (Card(boot).find("nextzxos") / "NXCLIB.DRV").write_bytes(b"Efirst-ID")
+        before = tree(library / "nxc")
+        reads = []
+        def swap(_, fn, name):
+            if fn == F_OPEN and name.upper().endswith("NXCLIB.ID"):
+                reads.append(name)
+                if len(reads) == 2:
+                    marker.write_bytes(b"other-ID")
+        m, _ = self.launcher(boot, self.site1, drives={"E": library})
+        m.fail = swap
+        m.start("update", limit_seconds=600)
+        self.assertEqual(len(reads), 2)
+        self.assertEqual(self.result(m), 15)
+        self.assertEqual(m.clean(), [])
+        self.assertEqual(tree(library / "nxc"), before)
+        self.assertFalse((boot / "nxcupd/PLAN.TXT").exists())
+
+    def test_menu_stops_before_commit_if_free_space_cannot_be_read(self):
+        root = self.fresh(self.card0)
+        before = tree(root / "nxc")
+        m, _ = self.launcher(root, self.site1)
+        m.fail = lambda _, fn, name: 6 if fn == 0xb1 else None
+        m.start("update", limit_seconds=600)
+        self.assertEqual(self.result(m), 15)
+        self.assertEqual(m.clean(), [])
+        self.assertEqual(tree(root / "nxc"), before)
+        self.assertFalse((root / "nxcupd/PLAN.TXT").exists())
+
+    def test_menu_update_preserves_a_same_length_local_edit(self):
+        card = self.fresh(self.card0)
+        path = Path("nxc/Gamma (1986)(C)/Gamma (1986)(C).nxc")
+        data = b"!" * (card / path).stat().st_size
+        (card / path).write_bytes(data)
+        _, updated, _, _ = self.same_update(card, self.site1)
+        self.assertEqual((updated / path).read_bytes(), data)
+        self.assertNotIn(path.as_posix().encode(), (updated / "nxc/INSTALLED.TXT").read_bytes())
+
+    def test_menu_update_rechecks_a_cached_object_before_commit(self):
+        staged, plan = self.ref_plan(self.card0, self.site1)
+        name = next(name for name, (_, size, _) in plan.objects.items() if size)
+        root = self.fresh(self.card0)
+        stage = root / "nxcupd"
+        stage.mkdir(exist_ok=True)
+        obj = stage / (name + ".OBJ")
+        original = (staged / "nxcupd" / obj.name).read_bytes()
+        obj.write_bytes(bytes([original[0] ^ 1]) + original[1:])
+        before = tree(root / "nxc")
+        m, _ = self.launcher(root, self.site1)
+        m.start("update", limit_seconds=600)
+        self.assertEqual(self.result(m), E_WRONG_COPY)
+        self.assertEqual(m.clean(), [])
+        self.assertEqual(tree(root / "nxc"), before)
+        self.assertFalse((stage / "PLAN.TXT").exists())
+        self.assertFalse(obj.exists())
+        got, m, _ = self.z80_update(root, self.site1, copy=False)
+        self.assertEqual(self.result(m), E_UPDATED)
+        self.assertEqual(tree(got / "nxc"), tree(self.ref_update(self.card0, self.site1)[0] / "nxc"))
 
     def test_clips_gone_and_changed(self):
         """On from R1 to R2: a clip changed, one gone, one new, a patch changed."""

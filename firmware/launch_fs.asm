@@ -200,8 +200,8 @@ at:
         push    hl
         pop     ix
         jr      nc,.drive
-        xor     a                           ; (not made: not known)
-        ld      (at_drive),a
+        ld      hl,at_drive
+        ld      (hl),0                      ; preserve the operating system error
         scf
         ret
 .drive: ld      hl,(at_name)
@@ -249,10 +249,11 @@ at:
 .failed:
         xor     a
         ld      (cwd_now),a
-.back:  pop     af
+.back:
         ld      hl,(at_end)
         ld      a,(at_byte)
         ld      (hl),a
+        pop     af
         ld      hl,(at_name)
         jr      c,.ix
         ld      hl,(at_leaf)

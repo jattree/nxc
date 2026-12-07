@@ -222,6 +222,21 @@ class Apply(unittest.TestCase):
                 self.assertFalse((root / "nxc" / "_cache").exists())
                 self.assertLessEqual(self.depth(m), 160)
 
+    def test_recovery_stops_on_a_stat_error_and_retries_the_step(self):
+        root = self.fresh(self.new_card)
+        plan = root / "nxcupd/PLAN.TXT"
+        victim = next(line.split(" ", 2)[2] for line in plan.read_text().splitlines()
+                      if line.startswith("D - nxc/") and (root / line.split(" ", 2)[2]).is_file())
+        m = self.launcher(root)
+        m.fail = lambda _, fn, name: 6 if fn == 0xac and name == Path(victim).name else None
+        m.start("info")
+        self.assertEqual(m.error, "Update card error")
+        self.assertEqual(m.clean(), [])
+        self.assertTrue(plan.exists())
+        self.assertTrue((root / victim).exists())
+        self.assertEqual(self.result(self.open_z80(root)), E_OK)
+        self.assertFalse((root / victim).exists())
+
     def test_the_plans_have_every_kind_of_step(self):
         for card in (self.new_card, self.old_card):
             plan = (card / "nxcupd" / "PLAN.TXT").read_bytes().decode().split("\r\n")
@@ -337,7 +352,7 @@ class Apply(unittest.TestCase):
         lines = (stage / "PLAN.TXT").read_bytes().split(b"\r\n")
         (stage / "ABCDEFGH.STG").write_bytes(b"a staged file")
         long = "nxc/%s/%s" % ("F" * 117, "y" * 118)                 # (each name within NextZXOS's 193)
-        (stage / "PLAN.TXT").write_bytes(b"\r\n".join(lines[:3] + [b"D - nxc/" + b"x" * 236,
+        (stage / "PLAN.TXT").write_bytes(b"\r\n".join(lines[:3] + [b"D - nxc/" + b"F" * 117 + b"/" + b"x" * 118,
                                                                      b"C ABCDEFGH.STG " + long.encode()] + lines[3:]))
         self.assertIsNotNone(ref.read_plan(ref.HostCard(str(card))))
         root = self.fresh(card)

@@ -20,9 +20,45 @@ job_install:
         call    check_files
         call    check_cfg
         call    check_folders
-        call    check_room_min
         call    newline
         call    load_record_checked
+
+        xor     a                           ; the patches beside it
+        ld      (copy_requested),a
+        ld      hl,SRC                      ; opened from the card's top folder: its nxc/ is c:/nxc
+        ld      ix,c_root
+        call    same_text
+        jr      z,.plan
+        call    count_groups
+        ld      a,h
+        or      l
+        jr      z,.plan
+        push    hl
+        call    newline
+        ld      hl,t_offer1
+        call    wrap_print
+        pop     hl
+        call    print_dec
+        ld      hl,t_offer2
+        call    wrap_print
+        ld      hl,ask_copy
+        call    ask
+        ld      a,0
+        rla
+        ld      (copy_requested),a
+        call    newline
+.plan:  ld      hl,0
+        ld      (need),hl
+        ld      (need+2),hl
+        ld      a,(copy_requested)
+        or      a
+        call    nz,plan_install
+        jp      c,failed
+        call    preflight_update
+        jp      c,failed
+        call    check_planned_room
+        call    pair_library
+        jp      c,failed
 
         xor     a                           ; the changes: first what an update over Wi-Fi left
         call    drop_update
@@ -46,43 +82,21 @@ job_install:
         call    wrap_print
         call    newline
 
-        xor     a                           ; the patches beside it
-        ld      (patches_done),a
-        ld      hl,SRC                      ; opened from the card's top folder: its nxc/ is c:/nxc
-        ld      ix,c_root
-        call    same_text
-        jr      z,.record
-        call    count_groups
-        ld      a,h
-        or      l
-        jr      z,.record
-        push    hl
-        call    newline
-        ld      hl,t_offer1
-        call    wrap_print
-        pop     hl
-        call    print_dec
-        ld      hl,t_offer2
-        call    wrap_print
-        ld      hl,ask_copy
-        call    ask
-        push    af
-        call    newline
-        call    newline
-        pop     af
-        jr      c,.copy
+        ld      a,(copy_requested)
+        or      a
+        jr      nz,.copy
         ld      hl,t_not_copied
-        call    wrap_print
-        call    newline
+        call    say_line
         jr      .record
-.copy:
-        call    install_patches
+.copy:  call    install_patches
         jp      c,failed
 .record:
         call    copy_clips                  ; the launcher's clips, as the loader: whether the patches came or not
         call    mark_install_record
         ld      hl,rel_id
         call    record_step
+        call    library_save
+        jp      c,failed
         jp      finish
 
 ; The number of the release's patch folders, in HL.
@@ -241,24 +255,6 @@ group_fold:
 ; INSTALL's patch folders: each file of the release's copied unless the card has it already, the same (by the
 ; record, or by its CRC). The folders' results in the log. Carry and A if it fails.
 install_patches:
-        xor     a                           ; the card's folders
-        call    scan_top
-        ret     c
-        ld      hl,l_room_patches
-        call    step
-        call    need_install                ; room for what is not known to be there
-        jr      nc,.room
-        ld      hl,r_no
-        call    bad
-        call    stopped_patches
-        ld      hl,m_full_patches
-        call    wrap_print
-        call    newline
-        or      a
-        ret
-.room:
-        ld      hl,r_ok
-        call    good
         call    count_groups                ; the progress: bytes, and a folder's lookups each
         ld      b,h
         ld      c,l
@@ -283,16 +279,6 @@ install_patches:
         ld      hl,scan_name
         call    step
         call    group_fold
-        ret     c
-        ld      hl,(grp_fold)
-        inc     hl
-        ld      a,h
-        or      l
-        jr      z,.decide                   ; no such folder: every file new
-        call    list_group_folder
-        ret     c
-.decide:
-        call    decide_install
         ret     c
         call    copy_group
         ret     c
@@ -378,43 +364,32 @@ progress_folder:
         ld      (prog_done+2),hl
         jp      prog_draw
 
-; need: the bytes of the release's patch files the record does not say are on the card as they are; carry if the
-; card has not that much room and 128K more.
-need_install:
-        ld      hl,0
-        ld      (need),hl
-        ld      (need+2),hl
-        ld      de,0
-.entry:
-        ld      hl,(r_count)
-        or      a
-        sbc     hl,de
-        jr      z,.sum
-        push    de
-        ld      hl,rtab
-        call    ent_load
-        pop     de
+; Identify copies once while the source and destination can still be refused.
+plan_install:
+        xor     a
+        call    scan_top
         ret     c
-        ld      a,(EB+E_FLAGS)
-        and     RF_PATCH
-        jr      z,.next
-        push    de
-        call    recorded_same
-        pop     de
-        jr      z,.next
-        ld      hl,(need)
-        ld      bc,(EB+E_SIZE)
-        add     hl,bc
-        ld      (need),hl
-        ld      hl,(need+2)
-        ld      bc,(EB+E_SIZE+2)
-        adc     hl,bc
-        ld      (need+2),hl
-.next:
-        inc     de
-        jr      .entry
-.sum:
-        jp      room_for_need
+        ld      de,0
+.group: call    group_next
+        jr      c,.end
+        call    group_name
+        ret     c
+        call    group_fold
+        ret     c
+        ld      hl,(grp_fold)
+        inc     hl
+        ld      a,h
+        or      l
+        jr      z,.decide
+        call    list_group_folder
+        ret     c
+.decide:
+        call    decide_install
+        ret     c
+        ld      de,(grp_end)
+        jr      .group
+.end:   or      a
+        ret
 
 ; Z if the record lists EB's path with EB's CRC and size.
 recorded_same:
@@ -441,44 +416,6 @@ recorded_same:
 .no:
         or      1
         ret
-
-; Carry if the card has not need bytes and 128K more free.
-room_for_need:
-        ld      a,'$'
-        rst     8
-        db      F_GETFREE
-        ccf
-        ret     nc                          ; (cannot tell: go on, as a full card fails the write cleanly)
-        push    bc                          ; BCDE: free 512-byte blocks; need / 512 + 256
-        push    de
-        ld      hl,(need)
-        ld      de,(need+2)
-        ld      b,9
-.shift:
-        srl     d
-        rr      e
-        rr      h
-        rr      l
-        djnz    .shift
-        ld      bc,256 + 1
-        add     hl,bc
-        jr      nc,.blocks
-        inc     de
-.blocks:
-        ex      de,hl                       ; free - wanted
-        pop     bc                          ; (free's low half)
-        ex      (sp),hl                     ; HL: free's high half; stack: wanted's high half
-        ex      de,hl                       ; DE: free high; HL: wanted low
-        push    hl
-        ld      h,b
-        ld      l,c                         ; HL: free low
-        pop     bc                          ; BC: wanted low
-        or      a
-        sbc     hl,bc
-        pop     bc                          ; wanted high
-        ex      de,hl
-        sbc     hl,bc
-        ret                                 ; carry: too little
 
 ; Lists the card's folder of the group (scan_name, in c:/nxc): each of its files the group has gets RF_SEEN and its
 ; size in E_OSIZE. Carry if it fails.
@@ -570,7 +507,7 @@ decide_install:
         push    de
         ld      hl,rtab
         call    ent_load
-        jr      c,.fail
+        jp      c,.fail
         ld      a,(EB+E_FLAGS)
         and     RF_SEEN
         ld      a,RF_ADD
@@ -596,8 +533,40 @@ decide_install:
         ld      a,0
         jr      z,.mark
         ld      a,RF_REP
-.mark:
-        ld      hl,EB+E_FLAGS
+.mark:  cp      RF_REP
+        jr      nz,.cost
+        call    find_in_record
+        jr      c,.replace
+        push    ix
+        pop     hl
+        ld      de,E_CRC
+        add     hl,de
+        ld      de,EB+E_OCRC
+        ld      bc,4
+        ldir
+        ld      hl,c_drive
+        call    set_pa
+        ld      ix,EB+E_TEXT
+        call    heap_text
+        call    crc_file_pa
+        jr      c,.fail
+        ld      hl,EB+E_OCRC
+        ld      de,crc_val
+        call    same4
+        jr      z,.replace
+        ld      hl,t_changed_file
+        call    wrap_print
+        ld      hl,PA
+        call    wrap_print
+        jp      restart
+.replace:ld     a,RF_REP
+.cost:
+        or      a
+        jr      z,.keep
+        push    af
+        call    add_need
+        pop     af
+.keep:  ld      hl,EB+E_FLAGS
         or      (hl)
         ld      (hl),a
         pop     de
@@ -607,7 +576,7 @@ decide_install:
         pop     de
         ret     c
         inc     de
-        jr      .entry
+        jp      .entry
 .fail:
         pop     de
         scf
@@ -651,6 +620,7 @@ copy_group:
         call    open_source
         pop     ix
         pop     de
+        call    c,error_source_pa
         jp      c,.close_all
         ld      hl,STATBUF+7                ; the size its list gives?
         push    de
@@ -661,6 +631,7 @@ copy_group:
         jr      z,.sized
         call    close_source
         ld      a,ERR_DAMAGED
+        call    error_source_pa
         jp      .close_all_a
 .sized:
         ld      (ix+0),e
@@ -706,7 +677,9 @@ copy_group:
         db      F_MKDIR
         jr      nc,.made
         cp      ERR_EXISTS
-        jp      nz,.close_all_a
+        jr      z,.made
+        call    error_mkdir_pb
+        jp      .close_all_a
 .made:
         ld      a,1
         ld      (grp_new),a
@@ -750,6 +723,7 @@ copy_group:
 .open:
         call    copy_open
         pop     ix
+        call    c,error_copy_pb
         jr      c,.close_rest
         ld      a,1
         ld      (grp_any),a
@@ -1027,16 +1001,11 @@ job_update:
         call    scan_step                   ; the card's patch files, and whose they are
         call    plan_update
         jp      c,failed
-        ld      hl,l_room
-        call    step
-        call    room_for_need
-        jr      nc,.room
-        ld      hl,r_no
-        ld      de,m_full
-        jp      refuse
-.room:
-        ld      hl,r_ok
-        call    good
+        call    preflight_update
+        jp      c,failed
+        call    check_planned_room
+        call    pair_library
+        jp      c,failed
         call    newline
 
         xor     a                           ; the changes: first what an update over Wi-Fi left
@@ -1059,9 +1028,24 @@ job_update:
         call    write_news
         jp      c,failed
         call    newline
+        call    library_save
+        jp      c,failed
         call    update_summary
         call    say_done
         jp      restart
+
+check_planned_room:
+        ld      hl,l_room
+        call    step
+        call    room_for_need
+        jr      nc,.room
+        ld      hl,r_no
+        ld      de,m_full
+        jp      refuse
+.room:
+        ld      hl,r_ok
+        call    good
+        ret
 
 ; "Patch files": c:/nxc read, every file in it, and each marked nxc's or not, with the progress.
 scan_step:
@@ -1378,6 +1362,7 @@ update_patches:
         call    heap_text
         call    progress_name_pa
         call    remove_pa
+        call    c,error_delete_pa
         jr      c,.fail
         ld      hl,(cnt_deleted)
         inc     hl
@@ -1496,6 +1481,7 @@ remove_empty_folders:
         ld      a,'*'
         rst     8
         db      F_RMDIR
+        call    c,error_delete_pb
         jr      c,.fail
         call    cwd_forget
         ld      hl,(cnt_folders)
@@ -1778,7 +1764,7 @@ job_remove:
         call    check_card
         ld      hl,l_lists                  ; the release's lists, to know nxc's files by
         call    step
-        call    load_release
+        call    release_checked
         jp      c,list_refused
         ld      hl,r_ok
         call    good
@@ -1835,6 +1821,8 @@ job_remove:
         ld      hl,inst_id
         call    record_step
 .said:
+        call    library_forget
+        jp      c,failed
         call    newline
         ld      hl,t_removed
         call    say_line
@@ -2125,6 +2113,7 @@ mark_remove_record:
 ; ---- the checks, shared: nothing is written until every one has passed
 
 check_card:
+        call    library_check
         ld      hl,l_card
         call    step
         rst     8
@@ -2145,7 +2134,12 @@ check_card:
         call    set_pa
         call    stat_pa
         jr      c,.no_cfg
-        ld      a,(STATBUF+2)
+        ld      de,cfg_stamp
+        call    match_stat
+        jr      z,.cfg_ok
+        xor     a
+        ld      (cfg_cached),a
+.cfg_ok:ld      a,(STATBUF+2)
         ld      (cfg_attr),a
         ld      hl,(STATBUF+7)
         ld      (cfg_size),hl
@@ -2193,8 +2187,9 @@ check_files:
         ld      a,(tail_ok)
         or      a
         jr      z,.no_files
-        call    load_release
+        call    release_checked
         jr      c,list_refused
+.checked:
         call    own_check
         jr      c,.not_same
         ld      hl,r_ok
@@ -2214,6 +2209,20 @@ check_files:
 .said:
         ld      hl,r_no
         jp      refuse
+
+release_checked:
+        ld      a,(rel_ok)
+        or      a
+        jr      z,.reload
+        ld      a,(rel_cached)
+        or      a
+        jr      z,.reload
+        ld      hl,s_list
+        call    src_pa
+        ld      de,rel_stamp
+        call    matches_stamp
+        ret     z
+.reload:jp      load_release
 
 list_refused:                               ; A: load_release's answer
         cp      ERR_MEMORY
@@ -2258,6 +2267,9 @@ read_cfg:
 .fits:
         call    cfg_map
         jr      c,.no_memory
+        ld      a,(cfg_cached)
+        or      a
+        ret     nz
         ld      hl,c_cfg
         call    set_pa
         call    pa_at
@@ -2301,6 +2313,13 @@ read_cfg:
 check_folders:
         xor     a
         ld      (missing),a
+        ld      a,(c_drive)
+        cp      'C'
+        jr      z,.system
+        ld      hl,c_system_nxc
+        ld      a,8
+        call    folder_check
+.system:
         ld      hl,c_dot
         ld      a,1
         call    folder_check
@@ -2343,33 +2362,23 @@ folder_step:                                ; "Folder" and PA as a step
         call    print
         jp      step_pad
 
-; "Room on the card": 128K at least.
-check_room_min:
-        ld      hl,l_room
-        call    step
-        ld      a,'$'
-        rst     8
-        db      F_GETFREE
-        jr      c,.full
-        ld      a,b
-        or      c
-        jr      nz,.room
-        ld      hl,255                      ; 128K, in 512-byte blocks
-        or      a
-        sbc     hl,de
-        jr      c,.room
-.full:
-        ld      hl,r_no
-        ld      de,m_full
-        jp      refuse
-.room:
-        ld      hl,r_ok
-        jp      good
-
 ; The record, if the card has one (a check that never refuses but for want of memory).
 load_record_checked:
-        call    load_record
+        ld      a,(inst_have)
+        or      a
+        jr      z,.reload
+        ld      a,(rec_cached)
+        or      a
+        jr      z,.reload
+        ld      hl,c_record
+        call    set_pa
+        ld      de,rec_stamp
+        call    matches_stamp
+        ret     z
+.reload:call    load_record
         ret     nc
+        cp      ERR_MEMORY
+        jp      nz,failed
         ld      hl,l_record
         call    step
         ld      hl,r_no
@@ -2379,6 +2388,13 @@ load_record_checked:
 ; ---- the changes shared by INSTALL and UPDATE
 
 make_folders:
+        ld      a,(c_drive)
+        cp      'C'
+        jr      z,.system
+        ld      hl,c_system_nxc             ; the loader creates /nxc/_cache on the system drive
+        ld      a,8
+        call    make_folder
+.system:
         ld      hl,c_dot
         ld      a,1
         call    make_folder
@@ -2725,6 +2741,15 @@ failed:
         ld      a,ATTR_TEXT
         ld      (cur_attr),a
         ld      hl,t_failed2
+        call    wrap_print
+        ld      hl,(error_label)
+        ld      a,h
+        or      l
+        jr      z,restart
+        call    newline
+        call    wrap_print
+        call    newline
+        ld      hl,(error_path)
         call    wrap_print
 
 restart:

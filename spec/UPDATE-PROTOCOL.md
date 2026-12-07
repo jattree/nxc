@@ -232,12 +232,18 @@ The banner: `Update ready: ` then what applies of `N game(s)`, `launcher`, `load
 2. **The check**, always made (above, steps 1 to 5). A card with no `c:/dot/NXCLOAD` says to use INSTALL.NEX. So
    does one that has only the loader's name until 26.12.03, `c:/dot/NEXCLASH`: its NXC line and menu item call
    `.nexclash`, and only INSTALL.NEX changes those.
+   For an external library the launcher first matches the ID on the selected card to the boot card's saved
+   preference. It checks again when the player presses U and before committing. Recovery requires the paired
+   card too. A filesystem error stops the affected step and preserves the committed plan for retry.
 3. **The plan**, worked out before anything is changed: exactly what INSTALL.NEX's UPDATE does
    (`tools/setup_card.py`, `update`), with the list's `c` lines as the release.
    - Every file in `c:/nxc` and each folder in it is looked at (F_OPENDIR, F_READDIR; a folder's `.` and `..` are not
      entries), but `INSTALLED.TXT`, `NEWS.TXT` and `LAUNCH.DAT` in `c:/nxc`, the clips, and the loader's build cache,
      the folder `c:/nxc/_cache`.
-   - **Whose a file is**: nxc's if the record lists its path (without regard to case) at its size; or else if its
+   - **Patch ownership.** When the record and the new list agree on the path, size and CRC, and the card file has
+     that size, leave it in place without reading it. Before replacing or deleting a recorded file, read its CRC
+     and compare it with the record. A local edit is left in place and omitted from the new record. An unrecorded
+     file can also be identified when its
      path, size and CRC-32 are those of a file of the list, or of KNOWN.TXT. KNOWN.TXT lists only `.nxc`, `.nfo` and
      `nxc/README.txt` (`make_release.history`), so it is fetched (by its hash, from the list's `r` line, 138K today)
      only if such a file is not decided by the record and the list. On a card that has been updated so far, that
@@ -282,7 +288,9 @@ The banner: `Update ready: ` then what applies of `N game(s)`, `launcher`, `load
 
 ### The fetch
 
-For each file the plan needs, in the order of the steps, unless its `.OBJ` is there:
+For each file the plan needs, check any existing `.OBJ` against the signed list's full length and BLAKE2s digest.
+Reuse a matching object. Discard a damaged one and stop before committing the plan. A retry recalculates free
+space and fetches the object. For files still needed, in the order of the steps:
 
 - The `.PRT` holds what has come so far. None: `GET /nxc/o/H16` (no Range). Some: `GET` with
   `Range: bytes=HAVE-LAST`. Every piece of the body is written to the `.PRT` as it comes.

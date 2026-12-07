@@ -213,7 +213,7 @@ PROG_TIME_Y     equ 219
 NAME_COLS       equ 36
 FOLDER_COST     equ 110000                  ; a folder's making, searches, opens and closes, in bytes' worth of
                                             ; time (JNext: 0.57 s a new folder of two files; 205K/s of data)
-        define  INSTALL_DATE "26.12.01"     ; INSTALL.NEX's own version, year.month.day as the loader's LOADER_DATE:
+        define  INSTALL_DATE "26.12.06"     ; INSTALL.NEX's own version, year.month.day as the loader's LOADER_DATE:
                                             ; raise it with every change. The menu shows it under THIS FOLDER and the
                                             ; end of each job under "Done"; tools/make_release.py reads it from here
                                             ; for README-INSTALL.txt, and the package scripts for the zips' names
@@ -271,6 +271,7 @@ start:
         jp      c,txt_fail
         call    ident_play
         call    ui_init
+        call    library_init
 
 ; ---- the menu
 
@@ -286,7 +287,11 @@ menu:
         jp      z,job_remove
         dec     a
         jp      z,reset
-        call    info_page
+        cp      2
+        jr      nz,.info
+        call    library_next
+        jr      menu
+.info:  call    info_page
         jr      menu
 
 start_regs:
@@ -440,7 +445,6 @@ code2_end:
 VARS:
         include "inst_vars.asm"
 vars_end:
-        include "inst_menus.asm"            ; (code too, after them)
 code2b_end:
         ASSERT  code2b_end <= STACK_TOP - STACK_SIZE
 
@@ -508,8 +512,10 @@ n = n + 1
         include "inst_cache.asm"
         include "inst_upd.asm"
         include "inst_txt.asm"
-        include "inst_text.asm"
         include "inst_pad.asm"
+        include "inst_menus.asm"            ; (code too, after them)
+        include "inst_library.asm"
+        include "inst_text.asm"
         include "pad_art.asm"
         include "install_art.asm"
 

@@ -755,10 +755,21 @@ load_list:
         ld      (lst_head),de
         ld      (lst_id),hl
         call    lr_open
-        ld      a,LIST_NONE
-        ret     c
-        call    lr_line
-        jr      c,.bad
+        jr      nc,.open
+        cp      17
+        jr      z,.none
+        cp      5
+        scf
+        ret     nz
+.none:  ld      a,LIST_NONE
+        scf
+        ret
+.open:  call    lr_line
+        jr      nc,.header
+        or      a
+        jr      nz,.fail
+        jr      .bad
+.header:
         ld      hl,LINEBUF
         ld      de,(lst_head)
         call    starts_with
@@ -829,6 +840,10 @@ load_release:
         ld      hl,rel_id
         call    load_list
         ret     c
+        ld      hl,(lr_len)
+        ld      (release_bytes),hl
+        ld      hl,(lr_len+2)
+        ld      (release_bytes+2),hl
         ld      a,(r_loaders)
         cp      3
         ret     z
@@ -843,7 +858,7 @@ add_release:
         ld      a,RF_LOADER
         ld      (EB+E_FLAGS),a
         ld      hl,r_clips
-        inc     (hl)
+        ld      (hl),1
         jp      .store
 .not_clip:
         ld      de,k_loader1
@@ -963,10 +978,12 @@ load_record:
         ld      hl,inst_id
         call    load_list
         jr      nc,.have
-        cp      ERR_MEMORY
+        cp      LIST_NONE
+        jr      z,.none
+        cp      LIST_BAD
         scf
-        ret     z
-        ld      hl,0                        ; none, or not a record: as if there were none
+        ret     nz
+.none:  ld      hl,0                        ; none, or not a record: as if there were none
         ld      (i_count),hl
         ld      (i_nxc),hl
         or      a
@@ -1394,7 +1411,37 @@ own_card:
         ld      l,(ix+E_CRC+2)
         ld      h,(ix+E_CRC+3)
         ld      (EB+E_OCRC+2),hl
-        ld      a,(EB+E_FLAGS)
+        ld      a,(job)
+        cp      3
+        jr      z,.verify
+        ld      hl,rtab
+        ld      bc,(r_count)
+        ld      de,0
+        call    ent_find
+        jr      c,.verify
+        ld      hl,rtab
+        call    ent_at
+        call    eb_size_is_ix
+        jr      nz,.verify
+        push    ix
+        pop     hl
+        ld      de,E_CRC
+        add     hl,de
+        ld      de,EB+E_OCRC
+        call    same4
+        jr      z,.owned
+.verify:
+        ld      hl,c_drive
+        call    set_pa
+        ld      ix,EB+E_TEXT
+        call    heap_text
+        call    crc_file_pa
+        jp      c,.fail_de
+        ld      hl,crc_val
+        ld      de,EB+E_OCRC
+        call    same4
+        jr      nz,.store
+.owned: ld      a,(EB+E_FLAGS)
         or      CF_OURS
         ld      (EB+E_FLAGS),a
         jr      .store

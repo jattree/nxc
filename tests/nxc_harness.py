@@ -186,7 +186,7 @@ class Launcher:
         self.binary = binary
         self.symbols = symbols
         self.card = card
-        card.cur = card.find(cwd) or card.root
+        card.start_in(cwd)
         self.steps = list(steps)
         self.gap = gap
         self.pad = pad                                  # joystick bits down all along (a stuck button; 0xFF: no joystick)
@@ -540,10 +540,15 @@ class Launcher:
         if function == 0x88:
             m.bc, m.de, m.a = ord("N") << 8 | ord("X"), 0x0209, 0
             return None
-        if function == 0x89:                             # M_GETSETDRV: C only
-            if m.a not in (0, 2 << 3 | 1):
-                self.problems.append(f"M_GETSETDRV {m.a:#x}")
-            m.a = 2 << 3 | 1 if m.a == 0 else m.a
+        if function == 0x89:                             # M_GETSETDRV
+            if m.a == 0:
+                m.a = (ord(card.drive) - ord("A")) << 3 | 1
+                return None
+            drive = chr(ord("A") + (m.a >> 3))
+            if drive not in card.drives:
+                return 5
+            card.directories[card.drive] = card.cur
+            card.drive, card.cur = drive, card.directories[drive]
             return None
         if function == 0x8D:
             m.a = OWN_HANDLE
@@ -659,7 +664,7 @@ class Launcher:
                 self.problems.append(f"F_OPENDIR mode {m.b:#x}")
             entries = sorted(os.listdir(path))
             shorts = short_names(entries)                    # B 0: 8.3 names, in the same order
-            listed = [] if path == card.root else [(DIR_ATTR, ".", 0), (DIR_ATTR, "..", 0)]
+            listed = [] if path in card.drives.values() else [(DIR_ATTR, ".", 0), (DIR_ATTR, "..", 0)]
             for e in entries:
                 size = 0 if (path / e).is_dir() else (path / e).stat().st_size
                 listed.append((DIR_ATTR if (path / e).is_dir() else FILE_ATTR, e if m.b & 0x10 else shorts[e], size))

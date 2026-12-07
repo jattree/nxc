@@ -347,17 +347,36 @@ r1_line:
         call    same4
         pop     hl
         ret     nz
-        set     FB_OURS,(hl)
         bit     FB_INLIST,(hl)
-        ret     z
+        jr      z,.verify
+        bit     FB_LSIZE,(hl)
+        jr      z,.verify
         push    hl
         ld      de,5
         add     hl,de
         ld      de,rc_crc
         call    same4
         pop     hl
-        ret     nz
+        jr      nz,.verify
         set     FB_CRCEQ,(hl)
+        set     FB_OURS,(hl)
+        ret
+.verify:ld      hl,library_root
+        ld      de,NAMEBUF
+        call    copy_text
+        ld      hl,(rc_path)
+        call    copy_text
+        call    crc_file
+        jp      c,card_fail
+        ld      hl,cr_val
+        ld      de,rc_crc
+        call    same4
+        ret     nz
+        ld      hl,(pt_i)
+        call    pt_at
+        ld      de,7
+        add     hl,de
+        set     FB_OURS,(hl)
         ret
 .clip:  ld      a,T_CLIP                    ; a clip the list has
         call    pt_find
@@ -625,7 +644,7 @@ l2_line:
         ld      hl,(pt_i)
         ld      (s2_i),hl
         ld      de,NAMEBUF
-        ld      hl,s_c
+        ld      hl,library_root
         call    copy_text
         ld      hl,(rw_path)
         call    copy_text

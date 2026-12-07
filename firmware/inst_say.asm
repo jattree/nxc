@@ -25,7 +25,7 @@ t_done_browser: db      "Done. Choose a .nxc in the Browser to play it.",0
 t_update:       db      "A NextZXOS update can replace browser.cfg. If .nxc files stop opening after one, open"
                 db      " INSTALL.NEX again: it puts the line back.",0
 t_offer1:       db      "Patch folders here: ",0
-t_offer2:       db      ". Copy them to c:/nxc? Each file already there and the same is skipped, and your game files"
+t_offer2:       db      ". Copy them to the game library? Each file already there and the same is skipped, and your game files"
                 db      " are left alone. Press Y or N.",0
 t_not_copied:   db      "The patches were not copied.",0
 t_patches:      db      "Patch folders: ",0
@@ -217,3 +217,12 @@ info_lines:
         db      "Fogjaw Games",0
         db      $ff
 info_lines_end:
+
+t_copy_path:    db "Copying to",0
+t_make_path:    db "Creating folder",0
+t_delete_path:  db "Removing",0
+t_verify_source: db "Checking release file",0
+
+t_library_install: db "Choose INSTALL to set up a different library drive.",0
+t_bad_library: db "Cannot read NXCLIB.DRV on the system card.",0
+t_insert_library: db "Insert the NXC library card, or use 5 to choose another drive.",0

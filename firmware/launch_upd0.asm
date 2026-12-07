@@ -38,6 +38,7 @@ upd_u1:         ds      290                 ; the announcement
 upd_ready:      ds      40                  ; STATE.TXT's ready line's fields
 upd_seen:       ds      14                  ; STATE.TXT's seen
 upd_counts:     ds      6                   ; PLAN's: games new, updated, removed
+upd_system_written: ds  4
 upd_written:    ds      4                   ; bytes the plan's steps write
 upd_staged:     ds      4                   ; bytes still to fetch
 upd_done:       ds      4                   ; fetched so far (the objects whole)

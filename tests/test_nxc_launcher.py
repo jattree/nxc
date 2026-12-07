@@ -171,7 +171,7 @@ class Base(unittest.TestCase):
         return root
 
     def run_it(self, root: Path, steps, argument=None, clean=True, **kw) -> nh.Launcher:
-        machine = nh.Launcher(self.binary, self.symbols, Card(root), steps=steps, **kw).start(argument)
+        machine = nh.Launcher(self.binary, self.symbols, Card(root, drives=kw.pop("drives", None)), steps=steps, **kw).start(argument)
         if clean:
             self.assertEqual(machine.clean(), [])
         if os.environ.get("NXC_SCREENS"):
@@ -254,7 +254,7 @@ class TestReady(Base):
         root = self.card([games_line("Alpha", "Alpha", "alpha.z80*100")], {"nxc/Alpha/alpha.z80": b"a" * 100})
         machine = self.run_it(root, [("key", "space")])
         opened = [n for f, n in machine.calls if f == "0x9a"]
-        update = {"NXC.OLD", "c:/nxcupd/PLAN.TXT", "c:/nxcupd/PLAN.NEW", "c:/nxcupd/DONE.TXT",   # the update's look first,
+        update = {"c:/nextzxos/NXCLIB.DRV", "c:/nextzxos/NXCLIB.OLD", "NXC.OLD", "c:/nxcupd/PLAN.TXT", "c:/nxcupd/PLAN.NEW", "c:/nxcupd/DONE.TXT",   # the update's look first,
                   "c:/nxcupd/STATE.TXT", "c:/nxcupd/STATE.OLD", "c:/nxc/INSTALLED.TXT",    # and its check behind the list;
                   "FAVS.TXT", "FAVS.NEW", "RECENT.TXT", "RECENT.NEW"}                       # favourites, recently played
         self.assertEqual(set(opened) - {"SHOW.IDX"} - update, {"NXCLOAD", "GAMES.TXT", "NEWS.TXT", "LAUNCH.DAT"})  # (the cache:
@@ -431,6 +431,35 @@ class TestEnd(Base):
         self.assertEqual(m.handoff(), L.nxcgame_bas("c:/nxc/Alpha (1987)(Somebody)", '"Alpha (1987)(Somebody).nxc"'))
         self.assertEqual(m.integer_vars, {6: 1})
         self.assertIsNone(m.error)
+
+    def test_second_card_handoff_and_missing_library(self):
+        root, _ = self.one()
+        library = self.tmp / "second"
+        library.mkdir()
+        (root / "nxc").rename(library / "nxc")
+        (root / "nextzxos").mkdir()
+        (root / "nextzxos/NXCLIB.DRV").write_bytes(b"E12345678")
+        (library / "NXCLIB.ID").write_bytes(b"12345678")
+        wrong = self.tmp / "wrong"
+        (wrong / "nxc").mkdir(parents=True)
+        (wrong / "NXCLIB.ID").write_bytes(b"87654321")
+        stage = root / "nxcupd"
+        stage.mkdir(exist_ok=True)
+        pending = stage / "PLAN.NEW"
+        pending.write_bytes(b"pending")
+        for command in ("update", "info"):
+            m = self.run_it(root, [], drives={"E": wrong}, argument=command)
+            self.assertIn("Insert library card", m.error)
+            self.assertEqual(pending.read_bytes(), b"pending")
+        pending.unlink()
+        missing = self.run_it(root, [])
+        self.assertIn("Insert library card", missing.error)
+        self.assertIsNone(missing.handoff())
+        machine = self.run_it(root, [("wait", 10), ("key", "enter")], drives={"E": library})
+        self.assertIsNone(machine.error)
+        self.assertEqual(machine.handoff(), L.nxcgame_bas("e:/nxc/Alpha (1987)(Somebody)", '"Alpha (1987)(Somebody).nxc"'))
+        self.assertTrue((library / "nxc/LAUNCH.DAT").is_file())
+        self.assertFalse((root / "nxc").exists())
 
     def test_break_and_space_go_back(self) -> None:
         for key in ("caps+space", "space"):
