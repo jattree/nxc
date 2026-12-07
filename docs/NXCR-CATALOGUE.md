@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 153 released patches against 186 supported original file sets. It reconstructed 674 target and view combinations. The 924 asset entries include 6 with verified edit footprints. The other 918 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 154 released patches against 187 supported original file sets. It reconstructed 678 target and view combinations. The 1,024 asset entries include 6 with verified edit footprints. The other 1,018 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-35 games have mapped gameplay art, a title, a menu, a palette or audio. The other 118 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+36 games have mapped gameplay art, a title, a menu, a palette or audio. The other 118 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -119,6 +119,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Knight Lore (1984)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Knight Tyme (1986)(Mastertronic Added Dimension)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Kosmos (1989)(Atlantis Software) | 8 | 4 | 2 | 0 | — | Yes | Yes |
+| Light Force (1986)(Faster Than Light) | 1 | 4 | 100 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | No |
 | Lode Runner (1984)(Software Projects)(128K) | 1 | 4 | 3 | 0 | playfields | Yes | Yes |
 | Lunar Jetman (1983)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | M.O.V.I.E. (1986)(Imagine) | 1 | 5 | 2 | 0 | — | Yes | Yes |

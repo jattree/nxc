@@ -1,0 +1,2901 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.light-force",
+  "revision": 2,
+  "game": {
+    "id": "light-force",
+    "title": "Light Force"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Faster Than Light, 1986",
+      "files": [
+        {
+          "name": "Light Force (1986)(Faster Than Light).tzx",
+          "kind": "tzx",
+          "size": 49984,
+          "sha256": "a2f055e414c9c15190daf964c56d20d9889b702beec4dbfbd169c1e6e951e766"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "87ab4da2c9002d4282305bae45d1a79041618f3aa101d2591ecf35ddb134b538",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "tiles": "partial",
+        "loading-screens": "partial",
+        "maps": "unmapped",
+        "playfields": "unmapped",
+        "hud": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "language",
+          "name": "Spanish"
+        }
+      ],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "c3d91989327e3cfe64dad945f91465492facdf61521d2116283f02d39df89760",
+      "coverage": {
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "tiles": "partial",
+        "loading-screens": "partial",
+        "maps": "unmapped",
+        "playfields": "unmapped",
+        "hud": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Original graphics"
+        }
+      ],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "485ce4571f156c783b1ccaa0921ffabe318bd08e4152eabe304ed5d60f895487",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "tiles": "partial",
+        "loading-screens": "partial",
+        "maps": "unmapped",
+        "playfields": "unmapped",
+        "hud": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Original graphics"
+        },
+        {
+          "stream": 1,
+          "kind": "language",
+          "name": "Spanish"
+        }
+      ],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "80d04588c692219e3a9e95d8958513ebfab4ae0179fbacde474ab203e8e97608",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "tiles": "partial",
+        "loading-screens": "partial",
+        "maps": "unmapped",
+        "playfields": "unmapped",
+        "hud": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Original graphics",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Original graphics"
+      },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "Original graphics",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Spanish",
+      "binding": {
+        "stream": 1,
+        "kind": "language",
+        "name": "Spanish"
+      },
+      "effect": "language",
+      "categories": [
+        "translations"
+      ],
+      "description": "Spanish",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "figures": {
+      "label": "Ship, aliens, shots and explosions",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites",
+        "masks",
+        "animations"
+      ],
+      "description": "23 figure graphics and 19 masks from the game's figure table at 0x62BC, shown as hardware sprites. Each sheet is the pixel rows only; a graphic's colour bytes sit before each cell row and are not in the sheet. In a mask a clear bit is the figure. Which pictures follow which in an animation is not decoded.",
+      "source": "nexclash/lightforce.py: features",
+      "verification": "Export a sheet and compare it with the figure in play; preview only, not edited through the Workbench.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ],
+      "assets": [
+        "figure-01",
+        "figure-04",
+        "figure-06",
+        "figure-08",
+        "figure-0a",
+        "figure-0c",
+        "figure-0f",
+        "figure-14",
+        "figure-16",
+        "figure-1b",
+        "figure-1c",
+        "figure-b8",
+        "figure-ba",
+        "figure-0e",
+        "figure-7e",
+        "figure-7b",
+        "figure-7c",
+        "figure-bc",
+        "figure-c1",
+        "figure-c2",
+        "figure-c3",
+        "figure-c4",
+        "figure-12",
+        "mask-02",
+        "mask-05",
+        "mask-07",
+        "mask-09",
+        "mask-0b",
+        "mask-0d",
+        "mask-10",
+        "mask-15",
+        "mask-17",
+        "mask-b9",
+        "mask-bb",
+        "mask-11",
+        "mask-7f",
+        "mask-7d",
+        "mask-b2",
+        "mask-cb",
+        "mask-c9",
+        "mask-ca",
+        "mask-13"
+      ]
+    },
+    "font": {
+      "label": "Game font",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "fonts"
+      ],
+      "description": "59 glyphs of 8 by 8, codes 32 to 90, used by the menu and every message. Codes 35 to 39 hold a second set of the digits 5 to 9.",
+      "source": "nexclash/lightforce.py: features",
+      "verification": "Export the sheet and read the glyphs from top to bottom; preview only.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ],
+      "assets": [
+        "font"
+      ]
+    },
+    "menu-text": {
+      "label": "Menu text",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "menus",
+        "text"
+      ],
+      "description": "The title and menu strings, each ended by code 94. The position code before each string is outside the slot.",
+      "source": "nexclash/lightforce.py: features",
+      "verification": "Export and compare with the menu screens; preview only.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ],
+      "assets": [
+        "text-title",
+        "text-main-menu",
+        "text-joystick-menu",
+        "text-keys-menu"
+      ]
+    },
+    "game-text": {
+      "label": "Messages and end-of-game text",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "text"
+      ],
+      "description": "Level intros, in-game messages and end-of-game lines. Strings with a position code inside them are not mapped.",
+      "source": "nexclash/lightforce.py: features",
+      "verification": "Export and compare with the messages in play; preview only.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ],
+      "assets": [
+        "text-level-1",
+        "text-level-2",
+        "text-level-3",
+        "text-level-4",
+        "text-message-1",
+        "text-message-2",
+        "text-message-3",
+        "text-message-4",
+        "text-message-5",
+        "text-message-6",
+        "text-message-7",
+        "text-message-8",
+        "text-end-title",
+        "text-end-waves",
+        "text-end-centres",
+        "text-end-score",
+        "text-end-hiscore",
+        "text-end-no-hiscore",
+        "text-end-life",
+        "text-name-prompt",
+        "text-name-refused"
+      ]
+    },
+    "pause-menu": {
+      "label": "In-game menu",
+      "binding": "base",
+      "effect": "input",
+      "description": "G and H together in play: the shared NexClash menu. ENTER resumes; Options switches Infinite lives and Immunity on and off in the running game. In every build: sprites or the original graphics, each language (its labels are that language's).",
+      "source": "asm/pause; asm/lightforce_hooks.asm",
+      "verification": "Open it in play, switch each trainer on and off, resume.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "ground-stamps": {
+      "label": "Ground installations",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "tiles"
+      ],
+      "description": "8 ground stamps the game draws into the scenery from the same table; they stay on the ULA.",
+      "source": "nexclash/lightforce.py: features",
+      "verification": "Export a sheet and compare it with the installation in play; preview only.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ],
+      "assets": [
+        "stamp-a3",
+        "stamp-b5",
+        "stamp-ce",
+        "stamp-be",
+        "stamp-bf",
+        "stamp-c0",
+        "stamp-cc",
+        "stamp-cd"
+      ]
+    },
+    "loading-screen": {
+      "label": "Loading screen",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "loading-screens"
+      ],
+      "description": "The tape's loading picture: the first 6,912 bytes of its main block (byte 830 of Light Force (1986)(Faster Than Light).tzx). The build starts at the title screen and does not show it. Mapped for export from the player's tape; preview only.",
+      "source": "nexclash/lightforce.py: LOADING",
+      "verification": "Load the tape and compare the picture.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ],
+      "assets": [
+        "loading-screen"
+      ]
+    },
+    "level-layout": {
+      "label": "Level layout",
+      "binding": "base",
+      "effect": "logic",
+      "categories": [
+        "maps",
+        "playfields"
+      ],
+      "description": "Present in the game (records near 0xB687) and not decoded: nothing mapped. The playfield itself is a scrolling back buffer built at run time.",
+      "source": "games/lightforce.md",
+      "verification": "None: not mapped.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "hud": {
+      "label": "Score line",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "hud"
+      ],
+      "description": "The top row, printed through the ROM and never touched by the build: nothing mapped.",
+      "source": "games/lightforce.md",
+      "verification": "None: not mapped.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "sound": {
+      "label": "Beeper effects",
+      "binding": "base",
+      "effect": "audio",
+      "categories": [
+        "sfx"
+      ],
+      "description": "Five effects, table at 0xDDA1, played by the foreground loop; unchanged by the build and not mapped.",
+      "source": "games/lightforce.md",
+      "verification": "None: not mapped.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "text-es": {
+      "label": "Spanish text",
+      "binding": {
+        "stream": 1,
+        "kind": "language",
+        "name": "Spanish"
+      },
+      "effect": "display",
+      "categories": [
+        "menus",
+        "text"
+      ],
+      "description": "28 of the game's strings in Spanish, in the release's own slots: this build's wording, upper case without accents (the game's font has 59 glyphs). 5 of them are fields of fixed length inside strings that carry a position code: translated, not mapped. The score line and the joystick names stay as released.",
+      "source": "nexclash/lightforce.py: SPANISH",
+      "verification": "Choose Spanish on the patch menu and compare each screen with the export; preview only.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "text-title-es",
+        "text-main-menu-es",
+        "text-keys-menu-es",
+        "text-level-1-es",
+        "text-level-2-es",
+        "text-level-3-es",
+        "text-level-4-es",
+        "text-message-1-es",
+        "text-message-2-es",
+        "text-message-3-es",
+        "text-message-4-es",
+        "text-message-5-es",
+        "text-message-6-es",
+        "text-message-7-es",
+        "text-message-8-es",
+        "text-end-waves-es",
+        "text-end-centres-es",
+        "text-end-score-es",
+        "text-end-hiscore-es",
+        "text-end-no-hiscore-es",
+        "text-end-life-es",
+        "text-name-prompt-es",
+        "text-name-refused-es"
+      ]
+    }
+  },
+  "assets": {
+    "figure-01": {
+      "label": "Figure 01, 32 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-01.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 9922,
+          "length": 32
+        },
+        {
+          "bank": 5,
+          "offset": 9958,
+          "length": 32
+        },
+        {
+          "bank": 5,
+          "offset": 9994,
+          "length": 32
+        }
+      ],
+      "view": "base"
+    },
+    "figure-04": {
+      "label": "Figure 04, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-04.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10125,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10152,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10179,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-06": {
+      "label": "Figure 06, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-06.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10278,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10305,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10332,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-08": {
+      "label": "Figure 08, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-08.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10431,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10458,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10485,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-0a": {
+      "label": "Figure 0A, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-0a.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10584,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10611,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10638,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-0c": {
+      "label": "Figure 0C, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-0c.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10737,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10764,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10791,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-0f": {
+      "label": "Figure 0F, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-0f.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10917,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10944,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 10971,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-14": {
+      "label": "Figure 14, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-14.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11247,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 11274,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 11301,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-16": {
+      "label": "Figure 16, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-16.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11400,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 11427,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 11454,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-1b": {
+      "label": "Figure 1B, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-1b.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11553,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 11580,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 11607,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-1c": {
+      "label": "Figure 1C, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-1c.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11634,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 11661,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 11688,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-b8": {
+      "label": "Figure B8, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-b8.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3275,
+          "length": 24
+        },
+        {
+          "bank": 2,
+          "offset": 3302,
+          "length": 24
+        },
+        {
+          "bank": 2,
+          "offset": 3329,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-ba": {
+      "label": "Figure BA, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-ba.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3428,
+          "length": 24
+        },
+        {
+          "bank": 2,
+          "offset": 3455,
+          "length": 24
+        },
+        {
+          "bank": 2,
+          "offset": 3482,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-0e": {
+      "label": "Figure 0E, 8 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-0e.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 8,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10888,
+          "length": 8
+        },
+        {
+          "bank": 5,
+          "offset": 10897,
+          "length": 8
+        },
+        {
+          "bank": 5,
+          "offset": 10906,
+          "length": 8
+        }
+      ],
+      "view": "base"
+    },
+    "figure-7e": {
+      "label": "Figure 7E, 24 x 8",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-7e.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 8
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11741,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "figure-7b": {
+      "label": "Figure 7B, 8 x 8",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-7b.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 8,
+        "height": 8
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11713,
+          "length": 8
+        }
+      ],
+      "view": "base"
+    },
+    "figure-7c": {
+      "label": "Figure 7C, 8 x 8",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-7c.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 8,
+        "height": 8
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11722,
+          "length": 8
+        }
+      ],
+      "view": "base"
+    },
+    "figure-bc": {
+      "label": "Figure BC, 32 x 32",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-bc.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3582,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 3618,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 3654,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 3690,
+          "length": 32
+        }
+      ],
+      "view": "base"
+    },
+    "figure-c1": {
+      "label": "Figure C1, 32 x 32",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-c1.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3942,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 3978,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 4014,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 4050,
+          "length": 32
+        }
+      ],
+      "view": "base"
+    },
+    "figure-c2": {
+      "label": "Figure C2, 32 x 32",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-c2.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 4086,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 4122,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 4158,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 4194,
+          "length": 32
+        }
+      ],
+      "view": "base"
+    },
+    "figure-c3": {
+      "label": "Figure C3, 32 x 32",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-c3.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 4230,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 4266,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 4302,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 4338,
+          "length": 32
+        }
+      ],
+      "view": "base"
+    },
+    "figure-c4": {
+      "label": "Figure C4, 32 x 32",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-c4.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 4374,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 4410,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 4446,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 4482,
+          "length": 32
+        }
+      ],
+      "view": "base"
+    },
+    "figure-12": {
+      "label": "Figure 12, 24 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-12.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11094,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 11121,
+          "length": 24
+        },
+        {
+          "bank": 5,
+          "offset": 11148,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "mask-02": {
+      "label": "Mask 02, 32 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-02.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10026,
+          "length": 96
+        }
+      ],
+      "view": "base"
+    },
+    "mask-05": {
+      "label": "Mask 05, 24 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-05.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10203,
+          "length": 72
+        }
+      ],
+      "view": "base"
+    },
+    "mask-07": {
+      "label": "Mask 07, 24 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-07.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10356,
+          "length": 72
+        }
+      ],
+      "view": "base"
+    },
+    "mask-09": {
+      "label": "Mask 09, 24 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-09.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10509,
+          "length": 72
+        }
+      ],
+      "view": "base"
+    },
+    "mask-0b": {
+      "label": "Mask 0B, 24 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-0b.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10662,
+          "length": 72
+        }
+      ],
+      "view": "base"
+    },
+    "mask-0d": {
+      "label": "Mask 0D, 24 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-0d.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10815,
+          "length": 72
+        }
+      ],
+      "view": "base"
+    },
+    "mask-10": {
+      "label": "Mask 10, 24 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-10.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 10995,
+          "length": 72
+        }
+      ],
+      "view": "base"
+    },
+    "mask-15": {
+      "label": "Mask 15, 24 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-15.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11325,
+          "length": 72
+        }
+      ],
+      "view": "base"
+    },
+    "mask-17": {
+      "label": "Mask 17, 24 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-17.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11478,
+          "length": 72
+        }
+      ],
+      "view": "base"
+    },
+    "mask-b9": {
+      "label": "Mask B9, 24 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-b9.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3353,
+          "length": 72
+        }
+      ],
+      "view": "base"
+    },
+    "mask-bb": {
+      "label": "Mask BB, 24 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-bb.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3506,
+          "length": 72
+        }
+      ],
+      "view": "base"
+    },
+    "mask-11": {
+      "label": "Mask 11, 8 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-11.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 8,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11067,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "mask-7f": {
+      "label": "Mask 7F, 24 x 8",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-7f.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 8
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11765,
+          "length": 24
+        }
+      ],
+      "view": "base"
+    },
+    "mask-7d": {
+      "label": "Mask 7D, 8 x 8",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-7d.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 8,
+        "height": 8
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11730,
+          "length": 8
+        }
+      ],
+      "view": "base"
+    },
+    "mask-b2": {
+      "label": "Mask B2, 32 x 32",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-b2.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 2604,
+          "length": 128
+        }
+      ],
+      "view": "base"
+    },
+    "mask-cb": {
+      "label": "Mask CB, 32 x 32",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-cb.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 5058,
+          "length": 128
+        }
+      ],
+      "view": "base"
+    },
+    "mask-c9": {
+      "label": "Mask C9, 32 x 32",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-c9.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 4802,
+          "length": 128
+        }
+      ],
+      "view": "base"
+    },
+    "mask-ca": {
+      "label": "Mask CA, 32 x 32",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-ca.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 4930,
+          "length": 128
+        }
+      ],
+      "view": "base"
+    },
+    "mask-13": {
+      "label": "Mask 13, 24 x 24",
+      "kind": "masks",
+      "access": "preview",
+      "file": "mask-13.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 24,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 11172,
+          "length": 72
+        }
+      ],
+      "view": "base"
+    },
+    "font": {
+      "label": "Game font, codes 32 to 90",
+      "kind": "fonts",
+      "access": "preview",
+      "file": "font.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 8,
+        "height": 472
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 8416,
+          "length": 472
+        }
+      ],
+      "view": "base"
+    },
+    "text-title": {
+      "label": "Title",
+      "kind": "menus",
+      "access": "preview",
+      "file": "text-title.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 11658,
+          "length": 31
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-main-menu": {
+      "label": "Main menu",
+      "kind": "menus",
+      "access": "preview",
+      "file": "text-main-menu.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 11695,
+          "length": 66
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-joystick-menu": {
+      "label": "Joystick menu",
+      "kind": "menus",
+      "access": "preview",
+      "file": "text-joystick-menu.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 11862,
+          "length": 66
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-keys-menu": {
+      "label": "Redefine keys",
+      "kind": "menus",
+      "access": "preview",
+      "file": "text-keys-menu.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 11967,
+          "length": 66
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-level-1": {
+      "label": "Level 1 intro",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-level-1.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 13843,
+          "length": 28
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-level-2": {
+      "label": "Level 2 intro",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-level-2.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 13871,
+          "length": 30
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-level-3": {
+      "label": "Level 3 intro",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-level-3.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 13901,
+          "length": 29
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-level-4": {
+      "label": "Level 4 intro",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-level-4.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 13930,
+          "length": 29
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-message-1": {
+      "label": "Message 1",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-1.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14017,
+          "length": 14
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-message-2": {
+      "label": "Message 2",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-2.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14031,
+          "length": 17
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-message-3": {
+      "label": "Message 3",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-3.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14048,
+          "length": 15
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-message-4": {
+      "label": "Message 4",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-4.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14063,
+          "length": 11
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-message-5": {
+      "label": "Message 5",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-5.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14074,
+          "length": 12
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-message-6": {
+      "label": "Message 6",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-6.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14086,
+          "length": 11
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-message-7": {
+      "label": "Message 7",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-7.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14097,
+          "length": 14
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-message-8": {
+      "label": "Message 8",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-8.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14111,
+          "length": 13
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-end-title": {
+      "label": "End of game title",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-title.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7192,
+          "length": 12
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-end-waves": {
+      "label": "Waves line",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-waves.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7309,
+          "length": 12
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-end-centres": {
+      "label": "Control centres line",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-centres.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7327,
+          "length": 32
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-end-score": {
+      "label": "Your score",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-score.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7417,
+          "length": 24
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-end-hiscore": {
+      "label": "Hi-score",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-hiscore.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7464,
+          "length": 28
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-end-no-hiscore": {
+      "label": "Not a hi-score",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-no-hiscore.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7497,
+          "length": 30
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-end-life": {
+      "label": "Life given",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-life.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7613,
+          "length": 11
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-name-prompt": {
+      "label": "Name prompt",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-name-prompt.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 11136,
+          "length": 16
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "text-name-refused": {
+      "label": "Name refused",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-name-refused.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 11152,
+          "length": 15
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "base"
+    },
+    "stamp-a3": {
+      "label": "Ground stamp A3, 32 x 32",
+      "kind": "tiles",
+      "access": "preview",
+      "file": "stamp-a3.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 638,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 674,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 710,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 746,
+          "length": 32
+        }
+      ],
+      "view": "base"
+    },
+    "stamp-b5": {
+      "label": "Ground stamp B5, 32 x 32",
+      "kind": "tiles",
+      "access": "preview",
+      "file": "stamp-b5.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 2880,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 2916,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 2952,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 2988,
+          "length": 32
+        }
+      ],
+      "view": "base"
+    },
+    "stamp-ce": {
+      "label": "Ground stamp CE, 32 x 32",
+      "kind": "tiles",
+      "access": "preview",
+      "file": "stamp-ce.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 5262,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 5298,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 5334,
+          "length": 32
+        },
+        {
+          "bank": 2,
+          "offset": 5370,
+          "length": 32
+        }
+      ],
+      "view": "base"
+    },
+    "stamp-be": {
+      "label": "Ground stamp BE, 16 x 16",
+      "kind": "tiles",
+      "access": "preview",
+      "file": "stamp-be.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 16,
+        "height": 16
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3832,
+          "length": 16
+        },
+        {
+          "bank": 2,
+          "offset": 3850,
+          "length": 16
+        }
+      ],
+      "view": "base"
+    },
+    "stamp-bf": {
+      "label": "Ground stamp BF, 16 x 16",
+      "kind": "tiles",
+      "access": "preview",
+      "file": "stamp-bf.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 16,
+        "height": 16
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3868,
+          "length": 16
+        },
+        {
+          "bank": 2,
+          "offset": 3886,
+          "length": 16
+        }
+      ],
+      "view": "base"
+    },
+    "stamp-c0": {
+      "label": "Ground stamp C0, 16 x 16",
+      "kind": "tiles",
+      "access": "preview",
+      "file": "stamp-c0.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 16,
+        "height": 16
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3904,
+          "length": 16
+        },
+        {
+          "bank": 2,
+          "offset": 3922,
+          "length": 16
+        }
+      ],
+      "view": "base"
+    },
+    "stamp-cc": {
+      "label": "Ground stamp CC, 16 x 16",
+      "kind": "tiles",
+      "access": "preview",
+      "file": "stamp-cc.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 16,
+        "height": 16
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 5188,
+          "length": 16
+        },
+        {
+          "bank": 2,
+          "offset": 5206,
+          "length": 16
+        }
+      ],
+      "view": "base"
+    },
+    "stamp-cd": {
+      "label": "Ground stamp CD, 16 x 16",
+      "kind": "tiles",
+      "access": "preview",
+      "file": "stamp-cd.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 16,
+        "height": 16
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 5224,
+          "length": 16
+        },
+        {
+          "bank": 2,
+          "offset": 5242,
+          "length": 16
+        }
+      ],
+      "view": "base"
+    },
+    "loading-screen": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 830,
+        "sha256": {
+          "target-1": "971a4d2291f8ae868b012a16cd05448d3c4ae9deb152910b99365d9997cd739a"
+        }
+      },
+      "spans": [],
+      "view": "base"
+    },
+    "text-title-es": {
+      "label": "Title (Spanish)",
+      "kind": "menus",
+      "access": "preview",
+      "file": "text-title-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 11658,
+          "length": 31
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-main-menu-es": {
+      "label": "Main menu (Spanish)",
+      "kind": "menus",
+      "access": "preview",
+      "file": "text-main-menu-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 11695,
+          "length": 66
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-keys-menu-es": {
+      "label": "Redefine keys (Spanish)",
+      "kind": "menus",
+      "access": "preview",
+      "file": "text-keys-menu-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 11967,
+          "length": 66
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-level-1-es": {
+      "label": "Level 1 intro (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-level-1-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 13843,
+          "length": 28
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-level-2-es": {
+      "label": "Level 2 intro (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-level-2-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 13871,
+          "length": 30
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-level-3-es": {
+      "label": "Level 3 intro (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-level-3-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 13901,
+          "length": 29
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-level-4-es": {
+      "label": "Level 4 intro (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-level-4-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 13930,
+          "length": 29
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-message-1-es": {
+      "label": "Message 1 (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-1-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14017,
+          "length": 14
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-message-2-es": {
+      "label": "Message 2 (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-2-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14031,
+          "length": 17
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-message-3-es": {
+      "label": "Message 3 (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-3-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14048,
+          "length": 15
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-message-4-es": {
+      "label": "Message 4 (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-4-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14063,
+          "length": 11
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-message-5-es": {
+      "label": "Message 5 (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-5-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14074,
+          "length": 12
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-message-6-es": {
+      "label": "Message 6 (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-6-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14086,
+          "length": 11
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-message-7-es": {
+      "label": "Message 7 (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-7-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14097,
+          "length": 14
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-message-8-es": {
+      "label": "Message 8 (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-message-8-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 14111,
+          "length": 13
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-end-waves-es": {
+      "label": "Waves line (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-waves-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7309,
+          "length": 12
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-end-centres-es": {
+      "label": "Control centres line (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-centres-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7327,
+          "length": 32
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-end-score-es": {
+      "label": "Your score (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-score-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7417,
+          "length": 24
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-end-hiscore-es": {
+      "label": "Hi-score (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-hiscore-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7464,
+          "length": 28
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-end-no-hiscore-es": {
+      "label": "Not a hi-score (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-no-hiscore-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7497,
+          "length": 30
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-end-life-es": {
+      "label": "Life given (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-end-life-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 7613,
+          "length": 11
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-name-prompt-es": {
+      "label": "Name prompt (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-name-prompt-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 11136,
+          "length": 16
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    },
+    "text-name-refused-es": {
+      "label": "Name refused (Spanish)",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-name-refused-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 94
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 11152,
+          "length": 15
+        }
+      ],
+      "notes": "+ starts a new line; # prints one digit of a number",
+      "view": "set-1"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Original graphics"
+      },
+      {
+        "stream": 1,
+        "kind": "language",
+        "name": "Spanish"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "8e5a4c3269e0498769d8d8dfe75f919bd045d056889e9299b09b9164ca57beb9",
+    "unassessed_categories": [
+      "inventory",
+      "title",
+      "music"
+    ],
+    "patch_info": {
+      "publisher": "Faster Than Light, 1986",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "game_language_name": "English",
+      "stock_graphics": "Original graphics",
+      "build": "lightforce_sprites",
+      "nex_md5": "353b79a714f4b9d50651451dd2d629c4",
+      "game_language": "en",
+      "language_codes": "Spanish=es",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "the archive POKEs for the release, each checked against the game's code",
+      "trainers_played": "Each played on this build in OverSpec 0.8 (headless), the ship flown into the enemies without firing. Chosen on the patch menu (the .nex the patch gives from the tape): no trainer, the five lives go and the game ends; Infinite lives, the ship is destroyed and the count stays 5; Immunity, never destroyed, and the count falls unseen on every touch (the score line keeps its 5); both, never destroyed, count 5. Switched on in the in-game menu (G and H, Options) in each of the four builds: never destroyed, count 5; switched off there, the game's own bytes are back. Both start off.",
+      "notes": "Keys: K, your five keys (left, right, up, down, fire), ENTER, then fire. In play G and H together open the in-game menu: ENTER resumes, 2 Options (the two trainers, live). Turn Colour clash fix off for original graphics. English and Spanish work with the fix on or off. Spanish is this patch's own wording, in the game's own font (upper case, no accents); the score line and the joystick names stay English."
+    },
+    "patch_proof_sha256": "3732f386a24025347d5d573ba4506170fc0586d0f3b2b154234b5d95d2f89e70",
+    "patch_proof": {
+      "replay": "Verify : lightforce.rzx 45275 frames: 53435 hooks (40479 figures, 12949 update copies, 7 other copies), 53435 R comparisons, 40479 figures and 14837545 sprite pixels against the game's data, 83093733 display bytes, 12949 updates back at the original's RAM, pace +0.028 lines an update: IDENTICAL; Unit : PASSED: {'ABI cases': 120, 'copy outside the update hook ok': 8, 'position cases': 361, 'position cases with a figure on show': 294, 'position pixels compared': 124700, \"position cases half a cell across (colours by the figure's own cells)\": 47, 'position cases the original itself does not return from': 3, 'guard cases': 18, 'guard: cache generation changes': 2, 'guard: figures left out for want of room': 12}; Result : PASSED; Checks : COMPLETE: negative controls pass, rom_paths pass",
+      "replay_when": "2026-12-07",
+      "hardware": "Untested on a physical Next."
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "85ea3d69744080471d2dc58cf82bcaa6174e29941353bec335bfa70da8c72fe0"
+}
