@@ -216,6 +216,38 @@ class Release(unittest.TestCase):
         with self.assertRaisesRegex(make_release.Refused, "no .nfo"):
             self.build(patches=str(patches))
 
+    def test_refuses_a_name_too_long_for_nextzxos(self):
+        """NextZXOS takes no whole name over 193 characters in one call, and a release folder is at c:/nxc-install:
+        the longest that fits is built, one more character is refused before anything is written (issue 65)."""
+        folder = "Long (1986)(Z)"
+        fits = make_release.NEXT_NAME_MAX - len("c:/nxc-install/nxc/%s/.nxc" % folder)
+        for extra, built in ((0, True), (1, False)):
+            with self.subTest(extra=extra):
+                patches = self.fake_patches()
+                name = "L" * (fits + extra) + ".nxc"
+                (patches / folder).mkdir()
+                (patches / folder / name).write_bytes(b"long")
+                (patches / folder / (name[:-4] + ".nfo")).write_bytes(b"nfo long")
+                with (patches / "manifest.tsv").open("a") as g:
+                    g.write(f"{folder}/{name}\tTitle\tGame.z80\t{hashlib.md5(b'long').hexdigest()}\n")
+                if built:
+                    release = self.build(patches=str(patches), make_zip=False)
+                    self.assertEqual(len("c:/nxc-install/nxc/%s/%s" % (folder, name)), make_release.NEXT_NAME_MAX)
+                    self.assertEqual((release / "nxc" / folder / name).read_bytes(), b"long")
+                    shutil.rmtree(release)
+                else:
+                    with self.assertRaisesRegex(make_release.Refused, "over 193 characters.*the longest 194: "
+                                                "c:/nxc-install/nxc/Long"):
+                        self.build(patches=str(patches))
+                    self.assertFalse((self.out / "nxc-install").exists())
+                shutil.rmtree(patches)
+
+    def test_every_published_file_fits_nextzxos(self):
+        """The catalogue as it is: no file of the release is over the limit from c:/nxc-install."""
+        rows = manifest_rows(ROOT / "patches")
+        names = ["c:/nxc-install/nxc/" + row[0][:-4] + ext for row in rows for ext in make_release.PATCH_TYPES]
+        self.assertLessEqual(max(map(len, names)), make_release.NEXT_NAME_MAX, max(names, key=len))
+
     def test_a_release_is_replaced_but_nothing_else(self):
         self.build(make_zip=False)
         (self.out / "nxc-install" / "stray.z80").write_bytes(b"x")

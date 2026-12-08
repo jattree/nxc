@@ -248,9 +248,12 @@ an archive bit the writing sets is cleared again if it had none, each with a cal
 file each time, is given the old one's attributes the same way, bit by bit, except that a `browser.cfg` that was only
 hidden or only system comes back as both.
 - A name longer than 193 characters is refused (error 7), however it is made up, but a name relative to the current
-  folder works whatever the length of the whole path. Some patch folders and files together are longer (Dizzy 6's
-  source path is 198), so every call that takes a long name first makes that name's drive the default (`M_GETSETDRV`)
-  and its folder the current one (`F_CHDIR`), and passes only the last part.
+  folder works whatever the length of the whole path. Some patch folders and files together were longer (Dizzy 6's
+  source path was 198), so every call that takes a long name first makes that name's drive the default (`M_GETSETDRV`)
+  and its folder the current one (`F_CHDIR`), and passes only the last part. Other programs on the Next need not do
+  that: on one player's card those two Dizzy 6 files, the only ones over the limit, were there under shortened names,
+  and INSTALL and UPDATE stopped at them (issue 65). Since 2026-12-08 Dizzy 6's files have their folder's name, and
+  `tools/make_release.py` refuses a release with a file whose whole name from `c:/nxc-install/` is over 193.
 
 **What INSTALL.NEX carries.** After its two banks (2 and 0, 32K) come the files every release has the same: the loader
 `dot/NXCLOAD` (`dot/NEXCLASH` there), its hand-off `nextzxos/NXCHAND.BAS` and the launcher `dot/NXC` from `../sdcard/`, the nxc folder's
