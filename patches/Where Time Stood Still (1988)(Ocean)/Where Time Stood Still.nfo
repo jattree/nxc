@@ -1,0 +1,82 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Where Time Stood Still
+  Publisher   Ocean, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        where_time_stood_still.z80
+  MD5         4afb5d737841e1f9c3eaf396b6af8c87
+
+  File        Where Time Stood Still (1988)(Erbe)(128K)(ES)(en)[re-
+              release].tap
+  MD5         7aaa28211d7a2d9bbff7f621e3f027f3
+
+  File        Where Time Stood Still (1988)(Erbe)(128K)(ES)(en)[re-
+              release].tzx
+  MD5         c238b9f3ce8f3d7e731e26df91c74755
+
+  File        Where Time Stood Still (1988)(Ocean)(128K)[aka Land That Time
+              Forgot, The][aka Tibet].tap
+  MD5         51c02f444d5780434fe6c4cf4b439b11
+
+  File        Where Time Stood Still (1988)(Ocean)(128K)[a][aka Land That Time
+              Forgot, The][aka Tibet].tzx
+  MD5         9ec7db49f79ecaedf5affb9dc18d245b
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Note        In play G and H together open the in-game menu: ENTER resumes, 2
+              Options (the three trainers, live). The figures are hardware
+              sprites.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite strength
+   2  Infinite food
+   3  Infinite ammo
+
+  the archive POKEs for the release, each checked against the game's code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean, 1988, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Verified against its recording (the whole replay identical,
+              NextZXOS ROM modelled); played headless in OverSpec through the
+              NXC menu (G+H menu, trainers), 2026-12-08; not yet played on a
+              ZX Spectrum Next.
+
+  Replay      replay IDENTICAL on the whole recording (100,038 frames: 86,450
+              hooks, 43,144 plots as sprites, 15,749 flips, 1,058,466,053 hook
+              instructions checked for interrupt safety); unit, in-game menu
+              and original-graphics cases at four CPU speeds; 10 of 10
+              negative controls caught; rom_paths pass (NexClash record
+              where_time_stood_still, verified 2026-12-08; this build is byte-
+              identical to it)
+
+  Hardware    Untested on a physical Next.
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
