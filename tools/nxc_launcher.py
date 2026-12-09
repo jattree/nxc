@@ -378,7 +378,8 @@ def text_fields(body, limit=None):
 
 
 def menu_names(blocks, inf_menu):
-    """The patch menu's option lines as the loader names them, in its order: [(name, help key)] for the main line,
+    """The patch menu's option lines as the loader names them, in its order: [(name, help key)] for the main line (none
+    with INF1's main_line=none),
     the colours line, the language line and the toggles; and the trainers' names, as many as the menu shows."""
     sets2 = [(d[1], d[3], d[5:5 + d[4]]) for t, d in blocks if t == b'SET2' and len(d) >= 5]
     sets3 = [(d[1], d[3], d[5:5 + d[4]]) for t, d in blocks if t == b'SET3' and len(d) >= 5]
@@ -388,6 +389,7 @@ def menu_names(blocks, inf_menu):
         b = [e for e in big if e[0] == kind]
         return b if b else [e for e in sets2 if e[0] == kind and e[1] == 1]
     out = [(printable(inf_menu.get(b'fix_label', b'')[:25]) or FIX_LABEL, 'fix')]
+    main = inf_menu.get(b'main_line') != b'none'                  # main_line=none: no main line (spec, INF1)
     colours = offered(1)
     if colours:
         on = printable(inf_menu.get(b'colours_on', b'')[:16]) if len(colours) == 1 else ''
@@ -398,8 +400,8 @@ def menu_names(blocks, inf_menu):
     toggles = [e for e in sets2 if e[0] in (3, 4) and e[1] == 1][:4]
     out += [(printable(e[2][:NAME_MAX]), 'toggle_%d' % (n + 1)) for n, e in enumerate(toggles)]
     trainers = [printable(d[2:2 + d[1]][:NAME_MAX]) for t, d in blocks if t == b'TRN1' and len(d) >= 3]
-    room = min(8, 10 - len(out))
-    return out, trainers[:room]
+    room = min(8, 10 - len(out))                                 # the main line's room kept, as nxc.py menu_lines
+    return (out if main else out[1:]), trainers[:room]
 
 
 def detail_lines(data, game, ready):
