@@ -1,0 +1,81 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Light Force
+  Publisher   Faster Than Light, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        lightforce.z80
+  MD5         9319573580e2aa892ac17e9878ecc63d
+
+  File        Light Force (1986)(Faster Than Light).tzx
+  MD5         2d4b6d75a55208f4fa03fbdd01bfa6de
+
+  File        Light Force (1986)(Faster Than Light).tap
+  MD5         37cd1ce2b6cae7b80727d99ab238532b
+
+  File        Light Force (1986)(Faster Than Light)[a].tap
+  MD5         c70f25b6cfebb1d4ac4ba7fa9352be83
+
+  File        Light Force (1986)(Faster Than Light)[a3].tzx
+  MD5         82bfa54c1af02c09d5202dc375029e9e
+
+  File        Light Force (1986)(Faster Than Light)[a4].tzx
+  MD5         990a3664ce329881b7d734afc62be850
+
+  File        Light Force (1986)(Faster Than Light)[cr Pche].tzx
+  MD5         6eeb72a1a909a5206733540221872ba5
+
+  File        Light Force (1986)(Rack-It)[re-release].tzx
+  MD5         46419306818c0e5d533c511b875130d5
+
+  File        Light Force (1986)(Rack-It)[a][re-release].tzx
+  MD5         e6b5052b3492955c58eee644556a7077
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+-- MENU ----------------------------------------------------------------------
+  1  Infinite lives     Starts off. Keeps the life count from falling.
+  2  Immunity           Starts off. The ship survives contact with enemies.
+  3  Colour clash fix   On uses the original artwork as Next hardware sprites.
+                       Off uses the original Spectrum graphics routine.
+  4  Language           English (default) or Spanish, with either graphics mode.
+
+  Press G and H together in play to open the pause menu. Choose 2 for the
+  trainer options, or press ENTER to resume. To redefine the controls on the
+  title screen, press K, your five keys (left, right, up, down, fire), ENTER,
+  then fire. The Spanish translation uses the game's uppercase font. The
+  score line and joystick names stay in English.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Faster Than Light, 1986, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+
+  A 45,275-frame replay checked 40,479 moving figures and 12,949 screen
+  updates against the original. All nine accepted inputs rebuilt all four
+  graphics and language combinations with each trainer selection.
+  Physical Spectrum Next testing is pending.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
