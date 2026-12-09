@@ -138,8 +138,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "760e21bea9d8b1d75896fc2433f2a98cb1214fe8abfb8e1b038b7e71c7318c87",
-    "patch_version": "1.2",
+    "patch_sha256": "feef8c5d801b9a9114670d165f24b61408791e9acdaa9cd4200cb941b0f74337",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -206,16 +206,16 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "fix_label": "Original colours",
-      "version": "1.2",
+      "version": "1.3",
       "build_screen": "nex",
       "title": "Gunfright",
       "build": "gunfright (NexClash 2c6778a + gunfright engine v14; Enhanced: ordered Layer 2 renderer v18)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Patch and colours: Jon Attree, painted over the original game's own figures",
       "notes": "Keys: on the game's menu 3 starts; on the keyboard X and C move left and right, A up, 1 down and Q fires. The original game's look and pace, its town and duels drawn on the Next's hardware sprite layer, with Sinclair's whole 48K ROM so it runs on NextZXOS 26.11. The original 48K game with its beeper sound; fits a 1MB Next. Enhanced paints the town, its figures and the duel opponents in their own colours on the Next's Layer 2, at the original's pace; off by default. Known issues: in JNext the default runs 0.3 to 1.2 percent faster than the original in every scene measured; Enhanced is within 1 percent of the original in steady play and duels, and the first second or so of a scene or duel can run up to 2.3 percent faster. The wanted poster keeps the original picture in Enhanced. Missing: not reached in testing: natural play to the end, joysticks.",
-      "cheats_source": "The archive's POKEs checked against this exact 48K release, written where the game's loader copies its code from; Infinite ammo and Infinite money corrected so the original display and arithmetic still work.",
+      "cheats_source": "The archive's POKEs checked against this exact 48K release, written where the game's loader copies its code from; Infinite ammo and Infinite money corrected so the original display and arithmetic still work. Infinite lives also stops the three bonus lives, so lives stay at four, the most the game's display draws.",
       "tested": "Played and approved by the owner 2026-11-07 (Enhanced in a review build; 1.1 only tunes its pace closer to the original, picture unchanged). Run by script through the real loader in JNext 1.1.104 on NextZXOS v2.09 and 26.11 card copies: default, Enhanced, and Enhanced with all eight cheats. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
-      "changes": "1.0: the town and duels on the Next's hardware sprite layer at the original's pace; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; eight cheats from the archive, ammo and money corrected. | 1.1: Enhanced colours, painted by Jon Attree, chosen on the menu and off by default: the town, its figures and the twenty duel opponents drawn in colour on the Next's Layer 2 at the original's pace. The default build is unchanged from 1.0. | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
-      "trainers_played": "Each checked on the original game code and in both modes; all eight together through the real loader with Enhanced, the bytes checked in memory at play; not played by a person.",
+      "changes": "1.0: the town and duels on the Next's hardware sprite layer at the original's pace; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; eight cheats from the archive, ammo and money corrected. | 1.1: Enhanced colours, painted by Jon Attree, chosen on the menu and off by default: the town, its figures and the twenty duel opponents drawn in colour on the Next's Layer 2 at the original's pace. The default build is unchanged from 1.0. | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: Infinite lives also stops the game's bonus lives. The lives display holds four: more, after a duel, made the game write over the screen and the panel (issue 62)",
+      "trainers_played": "Each checked on the original game code and in both modes; all eight together through the real loader with Enhanced, the bytes checked in memory at play; not played by a person. 1.3: Infinite lives taken through a lost Buffalo Bill duel by script in OverSpec, built as the Next's loader builds it: the town and panel come back whole with four lives (issue 62).",
       "enhanced_1": "The sheriff, townsfolk, horses and street bandits each painted in their own colours, the bandits dressed apart from the townsfolk; the buildings and street scenery painted; each of the twenty duel opponents in their own colours. Drawn on the Next's Layer 2 with no outlines added; the wanted poster, score and the rest of the screen keep the original's look.",
       "nex_md5": "a0893534af6db797084760dbe867e407"
     },
