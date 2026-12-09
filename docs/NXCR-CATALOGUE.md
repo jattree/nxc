@@ -88,7 +88,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Finders Keepers (1985)(Mastertronic)[Magic Knight 1] | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Firelord (1986)(Hewson Consultants) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Flying Shark (1987)(Firebird) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Fred (1983)(Indescomp)(es) | 2 | 5 | 30 | 0 | fonts, sprites, text, title | Yes | No |
+| Fred (1983)(Indescomp)(es) | 2 | 5 | 30 | 0 | fonts, sprites, text, title | Yes | — |
 | Game Over (1987)(Imagine)(128K)[re-release] | 1 | 4 | 196 | 0 | fonts, playfields, sprites | Yes | Yes |
 | Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 1 | 2 | 2 | 0 | — | Yes | Yes |
@@ -119,7 +119,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Knight Lore (1984)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Knight Tyme (1986)(Mastertronic Added Dimension)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Kosmos (1989)(Atlantis Software) | 8 | 4 | 2 | 0 | — | Yes | Yes |
-| La Abadia del Crimen (1988)(Opera Soft)(es) | 1 | 3 | 72 | 0 | fonts, hud, sprites, text, tiles | Yes | No |
+| La Abadia del Crimen (1988)(Opera Soft)(es) | 1 | 3 | 72 | 0 | fonts, hud, sprites, text, tiles | Yes | — |
 | Lode Runner (1984)(Software Projects)(128K) | 1 | 4 | 3 | 0 | playfields | Yes | Yes |
 | Lunar Jetman (1983)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | M.O.V.I.E. (1986)(Imagine) | 1 | 5 | 2 | 0 | — | Yes | Yes |
@@ -183,7 +183,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Underwurlde (1984)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Uridium (1985)(Hewson Consultants) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Wanted! Monty Mole (1984)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Where Time Stood Still (1988)(Ocean) | 1 | 2 | 106 | 0 | fonts, hud, inventory, maps, masks, menus, music, playfields, sfx, sprites, text, tiles | Yes | No |
+| Where Time Stood Still (1988)(Ocean) | 1 | 2 | 106 | 0 | fonts, hud, inventory, maps, masks, menus, music, playfields, sfx, sprites, text, tiles | Yes | — |
 | Winter Sports (1985)(Electric Dreams Software) | 1 | 5 | 2 | 0 | — | Yes | Yes |
 | Wizball (1987)(Ocean)[48-128K] | 1 | 5 | 15 | 0 | hud, music, playfields, sprites | — | Yes |
 | Yie Ar Kung-Fu (1985)(Imagine Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
