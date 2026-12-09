@@ -1,0 +1,1894 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.la-abadia-del-crimen",
+  "revision": 1,
+  "game": {
+    "id": "la-abadia-del-crimen",
+    "title": "La Abadia del Crimen"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Opera Soft, 1988",
+      "files": [
+        {
+          "name": "Abadia del Crimen, La (1988)(Opera Soft)(128K)(ES)[a].tzx",
+          "kind": "tzx",
+          "size": 99139,
+          "sha256": "1ceff29b318a74f604162c64041a8fc8448a545735f7fb3e2d5135b9f15ed87d"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "ec9c84a614b4b91e0a83fecdeda48db7e0cdb1e641c415cac8d764cbf10e0e90",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "471db9283c10005a7b52ab7b92818bdb7c83641214eb688a5e07a490392ef08e",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "animations": "unmapped",
+        "tiles": "partial",
+        "playfields": "unmapped",
+        "hud": "partial",
+        "fonts": "partial",
+        "text": "partial",
+        "maps": "unmapped",
+        "loading-screens": "partial",
+        "music": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "language",
+          "name": "Spanish"
+        }
+      ],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "30351ab9fbe5f04c565ed42b4e944dda625a71b1754da71c27aadc8b125eaa68",
+      "coverage": {
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "animations": "unmapped",
+        "tiles": "partial",
+        "playfields": "unmapped",
+        "hud": "partial",
+        "fonts": "partial",
+        "text": "partial",
+        "maps": "unmapped",
+        "loading-screens": "partial",
+        "music": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Spanish",
+      "binding": {
+        "stream": 0,
+        "kind": "language",
+        "name": "Spanish"
+      },
+      "effect": "language",
+      "categories": [
+        "translations"
+      ],
+      "description": "Spanish",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "figures": {
+      "label": "Monks, Adso, William and every other figure",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites",
+        "animations"
+      ],
+      "description": "45 figure graphics the game draws in the recording, shown as hardware sprites in front of the unchanged screen. Which pictures make which animation is not decoded.",
+      "source": "nexclash/abadia_del_crimen.py: features",
+      "verification": "Export a sheet and compare it with the figure in play; preview only.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "figure-4-0c00",
+        "figure-4-0cb4",
+        "figure-4-0d5e",
+        "figure-4-0e08",
+        "figure-4-0eb7",
+        "figure-4-0f66",
+        "figure-4-0fea",
+        "figure-4-108a",
+        "figure-4-112a",
+        "figure-4-11c5",
+        "figure-4-123d",
+        "figure-4-12b5",
+        "figure-4-1349",
+        "figure-4-1459",
+        "figure-4-14db",
+        "figure-4-1553",
+        "figure-4-15cb",
+        "figure-4-1648",
+        "figure-4-16bb",
+        "figure-4-172e",
+        "figure-4-17b0",
+        "figure-4-1828",
+        "figure-4-18a0",
+        "figure-4-191d",
+        "figure-4-1990",
+        "figure-4-1a03",
+        "figure-4-1a35",
+        "figure-4-1a67",
+        "figure-4-1a99",
+        "figure-4-1acb",
+        "figure-4-1afd",
+        "figure-4-1b2f",
+        "figure-4-1b61",
+        "figure-4-1b93",
+        "figure-4-1bc5",
+        "figure-4-1bf7",
+        "figure-4-1c29",
+        "figure-4-1c5b",
+        "figure-4-1c8d",
+        "figure-4-25c0",
+        "figure-4-25f0",
+        "figure-4-3c80",
+        "figure-4-3cb0",
+        "figure-4-3ce0",
+        "figure-4-3d10"
+      ]
+    },
+    "scenery": {
+      "label": "Scenery tiles",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "tiles",
+        "playfields"
+      ],
+      "description": "The 256 isometric tiles every room is built from, in both of their copies.",
+      "source": "nexclash/abadia_del_crimen.py: features",
+      "verification": "Export a sheet and compare a tile with a room in play; preview only.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "tiles-bank4",
+        "tiles-bank7"
+      ]
+    },
+    "hud": {
+      "label": "Panel",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "hud"
+      ],
+      "description": "The panel under the play window: day, hour, the message strip, the objects, obsequium.",
+      "source": "nexclash/abadia_del_crimen.py: features",
+      "verification": "Export it and compare with the bottom of the screen; preview only.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "panel",
+        "hours-en"
+      ]
+    },
+    "font": {
+      "label": "Game font",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "fonts"
+      ],
+      "description": "The 46 glyphs the messages and the panel use.",
+      "source": "nexclash/abadia_del_crimen.py: features",
+      "verification": "Export the sheet and read the glyphs top to bottom; preview only.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "font"
+      ]
+    },
+    "game-text": {
+      "label": "English text",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "text"
+      ],
+      "description": "The default build's words: a new dictionary and phrase table in the release's own pool (1,942 of its 2,276 bytes), the fixed strings at the release's lengths, the hours, and the font's W. My own translation from the Spanish.",
+      "source": "nexclash/abadia_del_crimen.py: features",
+      "verification": "Read back by the game's rules in every build; shown on screen through the game's own scroller (games/abadia_del_crimen.md); preview only.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "words-en",
+        "text-5fcc-en",
+        "text-5fea-en",
+        "text-6018-en",
+        "text-811c-en",
+        "text-8135-en",
+        "text-814e-en",
+        "text-8172-en",
+        "text-81a4-en",
+        "text-8edb-en"
+      ]
+    },
+    "text-es": {
+      "label": "Spanish text",
+      "binding": {
+        "stream": 0,
+        "kind": "language",
+        "name": "Spanish"
+      },
+      "effect": "display",
+      "categories": [
+        "text",
+        "hud"
+      ],
+      "description": "The release's own words (Opera Soft, 1988), in the Spanish builds: the dialogue's dictionary, the end screen, the tape messages, the hours.",
+      "source": "nexclash/abadia_del_crimen.py: features",
+      "verification": "The release's bytes, unchanged; the replay proof runs on the Spanish build; preview only.",
+      "views": [
+        "set-0"
+      ],
+      "assets": [
+        "words-es",
+        "text-5fcc-es",
+        "text-5fea-es",
+        "text-6018-es",
+        "text-811c-es",
+        "text-8135-es",
+        "text-814e-es",
+        "text-8172-es",
+        "text-81a4-es",
+        "text-8edb-es",
+        "hours-es"
+      ]
+    },
+    "pause-menu": {
+      "label": "In-game menu",
+      "binding": "base",
+      "effect": "input",
+      "description": "G and H together in play: the shared NexClash menu. ENTER resumes; Options switches Infinite obedience and Infinite days on and off in the running game. In every build: each language (its labels are that language's).",
+      "source": "asm/pause; asm/abadia_del_crimen_hooks.asm",
+      "verification": "Open it in play, switch each trainer on and off, resume.",
+      "views": [
+        "base",
+        "set-0"
+      ]
+    },
+    "rooms": {
+      "label": "Rooms of the abbey",
+      "binding": "base",
+      "effect": "logic",
+      "categories": [
+        "maps",
+        "playfields"
+      ],
+      "description": "Each room is built into a table of tile layers (pointer at 0x6B45, 96 bytes a row) from the abbey's room data when the player walks in. The room data itself is not decoded: nothing mapped.",
+      "source": "games/abadia_del_crimen.md",
+      "verification": "None: not mapped.",
+      "views": [
+        "base",
+        "set-0"
+      ]
+    },
+    "loading-screen": {
+      "label": "Loading screen",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "loading-screens"
+      ],
+      "description": "The tape's loading picture: its 6,912-byte screen block (byte 447 of Abadia del Crimen, La (1988)(Opera Soft)(128K)(ES)[a].tzx). The build starts in play and does not show it. Mapped for export from the player's tape; preview only.",
+      "source": "nexclash/abadia_del_crimen.py: LOADING",
+      "verification": "Load the tape and compare the picture.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "loading-screen"
+      ]
+    },
+    "music": {
+      "label": "Music and sound",
+      "binding": "base",
+      "effect": "audio",
+      "categories": [
+        "music",
+        "sfx"
+      ],
+      "description": "AY music and effects, played by the interrupt handler (0x67FB, 0x4B30); unchanged by the build and not mapped.",
+      "source": "games/abadia_del_crimen.md",
+      "verification": "None: not mapped.",
+      "views": [
+        "base",
+        "set-0"
+      ]
+    }
+  },
+  "assets": {
+    "figure-4-0c00": {
+      "label": "Figure graphic, bank 4 at CC00, 20 x 36",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-0c00.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 36
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 3072,
+          "length": 180
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-0cb4": {
+      "label": "Figure graphic, bank 4 at CCB4, 20 x 34",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-0cb4.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 34
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 3252,
+          "length": 170
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-0d5e": {
+      "label": "Figure graphic, bank 4 at CD5E, 20 x 34",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-0d5e.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 34
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 3422,
+          "length": 170
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-0e08": {
+      "label": "Figure graphic, bank 4 at CE08, 20 x 35",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-0e08.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 35
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 3592,
+          "length": 175
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-0eb7": {
+      "label": "Figure graphic, bank 4 at CEB7, 20 x 33",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-0eb7.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 33
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 3767,
+          "length": 165
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-0f66": {
+      "label": "Figure graphic, bank 4 at CF66, 16 x 33",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-0f66.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 33
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 3942,
+          "length": 132
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-0fea": {
+      "label": "Figure graphic, bank 4 at CFEA, 20 x 32",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-0fea.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 4074,
+          "length": 160
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-108a": {
+      "label": "Figure graphic, bank 4 at D08A, 20 x 32",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-108a.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 4234,
+          "length": 160
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-112a": {
+      "label": "Figure graphic, bank 4 at D12A, 20 x 31",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-112a.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 31
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 4394,
+          "length": 155
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-11c5": {
+      "label": "Figure graphic, bank 4 at D1C5, 16 x 30",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-11c5.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 30
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 4549,
+          "length": 120
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-123d": {
+      "label": "Figure graphic, bank 4 at D23D, 16 x 30",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-123d.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 30
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 4669,
+          "length": 120
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-12b5": {
+      "label": "Figure graphic, bank 4 at D2B5, 16 x 30",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-12b5.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 30
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 4789,
+          "length": 120
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1349": {
+      "label": "Figure graphic, bank 4 at D349, 24 x 40",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1349.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 48,
+        "height": 40
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 4937,
+          "length": 240
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1459": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D459, 20 x 26",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1459.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 26
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 5209,
+          "length": 130
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-14db": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D4DB, 20 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-14db.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 5339,
+          "length": 120
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1553": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D553, 20 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1553.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 5459,
+          "length": 120
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-15cb": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D5CB, 20 x 25",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-15cb.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 25
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 5579,
+          "length": 125
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1648": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D648, 20 x 23",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1648.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 23
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 5704,
+          "length": 115
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-16bb": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D6BB, 20 x 23",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-16bb.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 23
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 5819,
+          "length": 115
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-172e": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D72E, 20 x 26",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-172e.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 26
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 5934,
+          "length": 130
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-17b0": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D7B0, 20 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-17b0.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6064,
+          "length": 120
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1828": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D828, 20 x 24",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1828.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 24
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6184,
+          "length": 120
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-18a0": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D8A0, 20 x 25",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-18a0.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 25
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6304,
+          "length": 125
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-191d": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D91D, 20 x 23",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-191d.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 23
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6429,
+          "length": 115
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1990": {
+      "label": "Body graphic (a two-part figure's rows from 10 on, through the table at 0x8713), bank 4 at D990, 20 x 23",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1990.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 23
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6544,
+          "length": 115
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1a03": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DA03, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1a03.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6659,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1a35": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DA35, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1a35.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6709,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1a67": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DA67, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1a67.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6759,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1a99": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DA99, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1a99.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6809,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1acb": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DACB, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1acb.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6859,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1afd": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DAFD, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1afd.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6909,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1b2f": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DB2F, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1b2f.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 6959,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1b61": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DB61, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1b61.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 7009,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1b93": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DB93, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1b93.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 7059,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1bc5": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DBC5, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1bc5.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 7109,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1bf7": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DBF7, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1bf7.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 7159,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1c29": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DC29, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1c29.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 7209,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1c5b": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DC5B, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1c5b.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 7259,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-1c8d": {
+      "label": "Head graphic (a two-part figure's first 10 rows), bank 4 at DC8D, 20 x 10",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-1c8d.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 40,
+        "height": 10
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 7309,
+          "length": 50
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-25c0": {
+      "label": "Figure graphic, bank 4 at E5C0, 16 x 12",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-25c0.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 12
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 9664,
+          "length": 48
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-25f0": {
+      "label": "Figure graphic, bank 4 at E5F0, 16 x 12",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-25f0.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 12
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 9712,
+          "length": 48
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-3c80": {
+      "label": "Figure graphic, bank 4 at FC80, 16 x 12",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-3c80.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 12
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 15488,
+          "length": 48
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-3cb0": {
+      "label": "Figure graphic, bank 4 at FCB0, 16 x 12",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-3cb0.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 12
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 15536,
+          "length": 48
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-3ce0": {
+      "label": "Figure graphic, bank 4 at FCE0, 16 x 12",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-3ce0.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 12
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 15584,
+          "length": 48
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "figure-4-3d10": {
+      "label": "Figure graphic, bank 4 at FD10, 16 x 12",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "figure-4-3d10.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 12
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 15632,
+          "length": 48
+        }
+      ],
+      "notes": "Two bits a pixel, four pixels a byte; the game turns each byte into a mask and an ink nibble through its tables at 0xC800 and 0xC900 in bank 4. The sheet shows the bits as they are stored.",
+      "view": "base"
+    },
+    "tiles-bank4": {
+      "label": "Scenery tiles, 256 of 16 x 8 (bank 4)",
+      "kind": "tiles",
+      "access": "preview",
+      "file": "tiles-bank4.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 2048
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 8192,
+          "length": 8192
+        }
+      ],
+      "notes": "Each 32-pixel line is one tile line: mask, ink, mask, ink (a clear mask bit is the tile). Tile n is lines 8n to 8n+7. The same 256 tiles are in bank 4 (drawn into the sprite buffers (0x8DAA)) and bank 7 (drawn straight onto the screen (0x8D88)): change both.",
+      "view": "base"
+    },
+    "tiles-bank7": {
+      "label": "Scenery tiles, 256 of 16 x 8 (bank 7)",
+      "kind": "tiles",
+      "access": "preview",
+      "file": "tiles-bank7.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 32,
+        "height": 2048
+      },
+      "spans": [
+        {
+          "bank": 7,
+          "offset": 6912,
+          "length": 8192
+        }
+      ],
+      "notes": "Each 32-pixel line is one tile line: mask, ink, mask, ink (a clear mask bit is the tile). Tile n is lines 8n to 8n+7. The same 256 tiles are in bank 4 (drawn into the sprite buffers (0x8DAA)) and bank 7 (drawn straight onto the screen (0x8D88)): change both.",
+      "view": "base"
+    },
+    "panel": {
+      "label": "Panel, 256 x 32",
+      "kind": "hud",
+      "access": "preview",
+      "file": "panel.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 256,
+        "height": 32
+      },
+      "spans": [
+        {
+          "bank": 4,
+          "offset": 0,
+          "length": 1024
+        }
+      ],
+      "notes": "The panel under the play window, screen lines 160-191, one line after another; its attributes follow in bank 4 at 0xC400 (4 rows of 32, not mapped: no attribute codec). The hour, the day, the obsequium bar and the objects are drawn over it in play.",
+      "view": "base"
+    },
+    "hours-en": {
+      "label": "Hours of the day",
+      "kind": "hud",
+      "access": "preview",
+      "file": "hours-en.txt",
+      "codec": "nxcr.text@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "pad": " "
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3987,
+          "length": 49
+        }
+      ],
+      "notes": "Seven fields of 7 characters shown on the panel. The Spanish joins letters in the font's - . / > glyphs to fit VISPERAS and COMPLETAS.",
+      "view": "base"
+    },
+    "font": {
+      "label": "Game font, '-' to 'Z'",
+      "kind": "fonts",
+      "access": "preview",
+      "file": "font.png",
+      "codec": "nxcr.mono@1",
+      "params": {
+        "width": 8,
+        "height": 368
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 14558,
+          "length": 368
+        }
+      ],
+      "notes": "Glyphs for codes 0x2D to 0x5A, 8 bytes each, as the default (English) build holds them: there W is the font's own M upside down; in the release (the Spanish builds) W draws an N with a tilde. < a comma, = a full stop, @ an opening question mark; - . / > are joined letters for the Spanish hours. A space is drawn from 0x73C0.",
+      "view": "base"
+    },
+    "words-en": {
+      "label": "Dialogue words (249)",
+      "kind": "text",
+      "access": "preview",
+      "file": "words-en.txt",
+      "codec": "nxcr.text@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ\ue05b\ue05c\ue05d\ue05e\ue05f\ue060\ue061\ue062\ue063\ue064\ue065\ue066\ue067\ue068\ue069\ue06a\ue06b\ue06c\ue06d\ue06e\ue06f\ue070\ue071\ue072\ue073\ue074\ue075\ue076\ue077\ue078\ue079\ue07a\ue07b\ue07c\ue07d\ue07e\ue07f\ue080\ue081\ue082\ue083\ue084\ue085\ue086\ue087\ue088\ue089\ue08a\ue08b\ue08c\ue08d\ue08e\ue08f\ue090\ue091\ue092\ue093\ue094\ue095\ue096\ue097\ue098\ue099\ue09a\ue09b\ue09c\ue09d\ue09e\ue09f\ue0a0\ue0a1\ue0a2\ue0a3\ue0a4\ue0a5\ue0a6\ue0a7\ue0a8\ue0a9\ue0aa\ue0ab\ue0ac\ue0ad\ue0ae\ue0af\ue0b0\ue0b1\ue0b2\ue0b3\ue0b4\ue0b5\ue0b6\ue0b7\ue0b8\ue0b9\ue0ba\ue0bb\ue0bc\ue0bd\ue0be\ue0bf\ue0c0abcdefghijklmnopqrstuvwxyz",
+        "first": 32,
+        "pad": " "
+      },
+      "spans": [
+        {
+          "bank": 3,
+          "offset": 749,
+          "length": 1268
+        }
+      ],
+      "notes": "Every word the phrases use, one after another; a lower-case letter is a word's last (bit 7 set). The 56 phrases at 0xC000 in bank 3 are word numbers (0xF9 joins the next word with no space; 0xFA-0xFE a mark; 0xFF ends a phrase) and are not mapped: no NXCR codec reads them.",
+      "view": "base"
+    },
+    "text-5fcc-en": {
+      "label": "Message at 5FCC",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-5fcc-en.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 8140,
+          "length": 21
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "base"
+    },
+    "text-5fea-en": {
+      "label": "Message at 5FEA",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-5fea-en.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 8170,
+          "length": 26
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "base"
+    },
+    "text-6018-en": {
+      "label": "Message at 6018",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-6018-en.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 8216,
+          "length": 8
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "base"
+    },
+    "text-811c-en": {
+      "label": "Message at 811C",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-811c-en.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 284,
+          "length": 16
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "base"
+    },
+    "text-8135-en": {
+      "label": "Message at 8135",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-8135-en.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 309,
+          "length": 16
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "base"
+    },
+    "text-814e-en": {
+      "label": "Message at 814E",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-814e-en.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 334,
+          "length": 20
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "base"
+    },
+    "text-8172-en": {
+      "label": "Message at 8172",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-8172-en.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 370,
+          "length": 27
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "base"
+    },
+    "text-81a4-en": {
+      "label": "Message at 81A4",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-81a4-en.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 420,
+          "length": 23
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "base"
+    },
+    "text-8edb-en": {
+      "label": "Message at 8EDB",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-8edb-en.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3803,
+          "length": 17
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "base"
+    },
+    "loading-screen": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 447,
+        "sha256": {
+          "target-1": "d8bf32d58f76fdc926bff5b2911d1dc45f293cecf2b5900b6bf77dabce329128"
+        }
+      },
+      "spans": [],
+      "view": "base"
+    },
+    "words-es": {
+      "label": "Dialogue words (248)",
+      "kind": "text",
+      "access": "preview",
+      "file": "words-es.txt",
+      "codec": "nxcr.text@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ\ue05b\ue05c\ue05d\ue05e\ue05f\ue060\ue061\ue062\ue063\ue064\ue065\ue066\ue067\ue068\ue069\ue06a\ue06b\ue06c\ue06d\ue06e\ue06f\ue070\ue071\ue072\ue073\ue074\ue075\ue076\ue077\ue078\ue079\ue07a\ue07b\ue07c\ue07d\ue07e\ue07f\ue080\ue081\ue082\ue083\ue084\ue085\ue086\ue087\ue088\ue089\ue08a\ue08b\ue08c\ue08d\ue08e\ue08f\ue090\ue091\ue092\ue093\ue094\ue095\ue096\ue097\ue098\ue099\ue09a\ue09b\ue09c\ue09d\ue09e\ue09f\ue0a0\ue0a1\ue0a2\ue0a3\ue0a4\ue0a5\ue0a6\ue0a7\ue0a8\ue0a9\ue0aa\ue0ab\ue0ac\ue0ad\ue0ae\ue0af\ue0b0\ue0b1\ue0b2\ue0b3\ue0b4\ue0b5\ue0b6\ue0b7\ue0b8\ue0b9\ue0ba\ue0bb\ue0bc\ue0bd\ue0be\ue0bf\ue0c0abcdefghijklmnopqrstuvwxyz",
+        "first": 32,
+        "pad": " "
+      },
+      "spans": [
+        {
+          "bank": 3,
+          "offset": 1000,
+          "length": 1276
+        }
+      ],
+      "notes": "Every word the phrases use, one after another; a lower-case letter is a word's last (bit 7 set). The 56 phrases at 0xC000 in bank 3 are word numbers (0xF9 joins the next word with no space; 0xFA-0xFE a mark; 0xFF ends a phrase) and are not mapped: no NXCR codec reads them.",
+      "view": "set-0"
+    },
+    "text-5fcc-es": {
+      "label": "Message at 5FCC",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-5fcc-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 8140,
+          "length": 21
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "set-0"
+    },
+    "text-5fea-es": {
+      "label": "Message at 5FEA",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-5fea-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 8170,
+          "length": 26
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "set-0"
+    },
+    "text-6018-es": {
+      "label": "Message at 6018",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-6018-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 5,
+          "offset": 8216,
+          "length": 8
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "set-0"
+    },
+    "text-811c-es": {
+      "label": "Message at 811C",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-811c-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 284,
+          "length": 16
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "set-0"
+    },
+    "text-8135-es": {
+      "label": "Message at 8135",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-8135-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 309,
+          "length": 16
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "set-0"
+    },
+    "text-814e-es": {
+      "label": "Message at 814E",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-814e-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 334,
+          "length": 20
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "set-0"
+    },
+    "text-8172-es": {
+      "label": "Message at 8172",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-8172-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 370,
+          "length": 27
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "set-0"
+    },
+    "text-81a4-es": {
+      "label": "Message at 81A4",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-81a4-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 420,
+          "length": 23
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "set-0"
+    },
+    "text-8edb-es": {
+      "label": "Message at 8EDB",
+      "kind": "text",
+      "access": "preview",
+      "file": "text-8edb-es.txt",
+      "codec": "nxcr.text-slot@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "end": "terminator",
+        "terminator": 255
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3803,
+          "length": 17
+        }
+      ],
+      "notes": "Printed by 0x8FC5 from the bytes after its CALL; the code goes on after the 0xFF, so a new text has the same length. < prints a comma, = a full stop.",
+      "view": "set-0"
+    },
+    "hours-es": {
+      "label": "Hours of the day",
+      "kind": "hud",
+      "access": "preview",
+      "file": "hours-es.txt",
+      "codec": "nxcr.text@1",
+      "params": {
+        "glyphs": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "first": 32,
+        "pad": " "
+      },
+      "spans": [
+        {
+          "bank": 2,
+          "offset": 3987,
+          "length": 49
+        }
+      ],
+      "notes": "Seven fields of 7 characters shown on the panel. The Spanish joins letters in the font's - . / > glyphs to fit VISPERAS and COMPLETAS.",
+      "view": "set-0"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "language",
+        "name": "Spanish"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite obedience"
+      },
+      {
+        "number": 2,
+        "name": "Infinite days"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "a123a35dceea46908c37407baa57aff053cb295e1eecd8749fb8aee58c4e760a",
+    "unassessed_categories": [
+      "masks",
+      "palettes",
+      "inventory",
+      "title",
+      "menus"
+    ],
+    "patch_info": {
+      "publisher": "Opera Soft, 1988",
+      "patch_by": "Jon Attree",
+      "version": "1.0",
+      "game_language_name": "English",
+      "build": "abadia_del_crimen_sprites",
+      "nex_md5": "cd5b5fd3cde06bd8c5a1a30441fc3475",
+      "game_language": "en",
+      "language_codes": "Spanish=es",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "the archive POKEs for the release, each checked against the game's code",
+      "tested": "Verified against its recording (the whole replay identical); started in OverSpec through the NXC menu, 2026-12-08; not yet played on a ZX Spectrum Next.",
+      "notes": "G and H together in play: the in-game menu (resume; Options: Infinite obedience and Infinite days on and off). Language: English, or Spanish (the release's own words). The figures are hardware sprites in the play window's colours. The English is a new translation from the Spanish."
+    },
+    "patch_proof_sha256": "6f55197ff9d37f704999724a8702b523768f2731fbac72babfa2d1d7f9ce13b9",
+    "patch_proof": {
+      "replay": "Verify : abadia_del_crimen.rzx 277028 frames (the sprite build with the release's Spanish text): 412341 hooks run (8335978 sites met), 27063 updates, 50438 copies, 412341 R comparisons, 20267384832 RAM bytes, 3377897472 owner-plane bytes, 44148746 sprite pixels compared: IDENTICAL; Unit : PASSED: {'every site, every speed: cases': 40, 'pool empty at a copy: cases': 3, 'window clear hook ok': 16, 'spiral wipe hook ok': 16, 'room drawn hook ok': 16, 'update window at speed 0: cases': 2, 'update window at speed 1: cases': 2, 'update window at speed 2: cases': 2, 'update window at speed 3: cases': 2}; Result : PASSED; Checks : COMPLETE: negative controls pass, rom_paths pass",
+      "replay_when": "2026-12-08",
+      "hardware": "Untested on a physical Next."
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "03660a084083ae4500d2c7715d0174e808afe27c9f218d7486e2b61dd974d2ae"
+}

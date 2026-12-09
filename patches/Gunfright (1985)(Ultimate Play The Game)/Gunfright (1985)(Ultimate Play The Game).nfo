@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gunfright
   Publisher   Ultimate, 1985
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -59,6 +59,9 @@
               1.2: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.3: Infinite lives also stops the game's bonus lives. The lives
+              display holds four: more, after a duel, made the game write over
+              the screen and the panel (issue 62)
 
   Note        Keys: on the game's menu 3 starts; on the keyboard X and C move
               left and right, A up, 1 down and Q fires. The original game's
@@ -87,7 +90,9 @@
 
   The archive's POKEs checked against this exact 48K release, written where
   the game's loader copies its code from; Infinite ammo and Infinite money
-  corrected so the original display and arithmetic still work.
+  corrected so the original display and arithmetic still work. Infinite lives
+  also stops the three bonus lives, so lives stay at four, the most the game's
+  display draws.
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree

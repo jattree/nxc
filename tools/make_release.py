@@ -51,6 +51,8 @@ FILES = 'FILES.TXT'                 # the signed file list: on the updates site,
 RELEASE_ONLY = ('INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN)   # in the release folder, not put on a card
 ANNOUNCE = 'nxc-update.txt'         # beside the zip: the signed announcement (--sign)
 PATH_MAX = 240
+NEXT_NAME_MAX = 193                 # the longest whole name, drive and folders included, NextZXOS v2.09 takes in one
+                                    # call (firmware/README.md, "What NextZXOS v2.09 was seen to do")
 
 README = """\
 NXC patches for the ZX Spectrum Next
@@ -189,6 +191,24 @@ def published(patches):
 
 def manifest_rows(text):
     return [line.rstrip('\r\n').split('\t') for line in text.splitlines()[1:] if line.strip()]
+
+
+def card_name(name, rel):
+    """A release file's whole name on a card, the release folder at its top, as README-INSTALL.txt says to put it."""
+    return 'c:/%s/%s' % (name, rel)
+
+
+def check_names(name, files):
+    """Refuses a release holding a file whose whole name on the card is over NEXT_NAME_MAX. INSTALL.NEX reads and
+    writes a longer one (it makes the file's folder the current one and passes only the last part), but other programs
+    on the Next need not: on one player's card the only two files over the limit, Dizzy 6's at 201, were there under
+    shortened names, and INSTALL and UPDATE stopped at them (issue 65)."""
+    long = sorted(((len(card_name(name, rel)), rel) for rel in files if len(card_name(name, rel)) > NEXT_NAME_MAX),
+                  reverse=True)
+    if long:
+        raise Refused('%d of the release\'s files would have a name over %d characters on the card, the longest %d: '
+                      '%s. NextZXOS takes no longer name in one call: give the patch a shorter file name'
+                      % (len(long), NEXT_NAME_MAX, long[0][0], card_name(name, long[0][1])))
 
 
 def expected(patch_list, show=()):
@@ -478,6 +498,7 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
         raise Refused('%s is missing: assemble it (firmware/README.md, "INSTALL.NEX")' % nex)
     check_tail(nex, root)
     patch_list = published(patches)
+    check_names(name, expected(patch_list))
     release = os.path.join(out_dir, name)
     if os.path.exists(release):
         if not os.path.isfile(os.path.join(release, 'INSTALL.NEX')):
@@ -505,6 +526,7 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
             found.add(os.path.relpath(os.path.join(top, f), release).replace(os.sep, '/'))
     if found != expected(patch_list, clips):
         raise Refused('the release holds something it should not: %s' % sorted(found ^ expected(patch_list, clips)))
+    check_names(name, found)
     if make_zip:
         archive = os.path.join(out_dir, name + '.zip')
         with zipfile.ZipFile(archive + '.part', 'w', zipfile.ZIP_DEFLATED) as z:

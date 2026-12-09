@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 154 released patches against 187 supported original file sets. It reconstructed 678 target and view combinations. The 1,024 asset entries include 6 with verified edit footprints. The other 1,018 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 156 released patches against 189 supported original file sets. It reconstructed 683 target and view combinations. The 1,202 asset entries include 6 with verified edit footprints. The other 1,196 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-36 games have mapped gameplay art, a title, a menu, a palette or audio. The other 118 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+38 games have mapped gameplay art, a title, a menu, a palette or audio. The other 118 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -88,7 +88,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Finders Keepers (1985)(Mastertronic)[Magic Knight 1] | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Firelord (1986)(Hewson Consultants) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Flying Shark (1987)(Firebird) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Fred (1983)(Indescomp)(es) | 2 | 5 | 30 | 0 | fonts, sprites, text, title | Yes | No |
+| Fred (1983)(Indescomp)(es) | 2 | 5 | 30 | 0 | fonts, sprites, text, title | Yes | — |
 | Game Over (1987)(Imagine)(128K)[re-release] | 1 | 4 | 196 | 0 | fonts, playfields, sprites | Yes | Yes |
 | Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 1 | 2 | 2 | 0 | — | Yes | Yes |
@@ -119,7 +119,8 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Knight Lore (1984)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Knight Tyme (1986)(Mastertronic Added Dimension)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Kosmos (1989)(Atlantis Software) | 8 | 4 | 2 | 0 | — | Yes | Yes |
-| Light Force (1986)(Faster Than Light) | 1 | 4 | 100 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | No |
+| La Abadia del Crimen (1988)(Opera Soft)(es) | 1 | 3 | 72 | 0 | fonts, hud, sprites, text, tiles | Yes | — |
+| Light Force (1986)(Faster Than Light) | 1 | 4 | 100 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | — |
 | Lode Runner (1984)(Software Projects)(128K) | 1 | 4 | 3 | 0 | playfields | Yes | Yes |
 | Lunar Jetman (1983)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | M.O.V.I.E. (1986)(Imagine) | 1 | 5 | 2 | 0 | — | Yes | Yes |
@@ -183,6 +184,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Underwurlde (1984)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Uridium (1985)(Hewson Consultants) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Wanted! Monty Mole (1984)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| Where Time Stood Still (1988)(Ocean) | 1 | 2 | 106 | 0 | fonts, hud, inventory, maps, masks, menus, music, playfields, sfx, sprites, text, tiles | Yes | — |
 | Winter Sports (1985)(Electric Dreams Software) | 1 | 5 | 2 | 0 | — | Yes | Yes |
 | Wizball (1987)(Ocean)[48-128K] | 1 | 5 | 15 | 0 | hud, music, playfields, sprites | — | Yes |
 | Yie Ar Kung-Fu (1985)(Imagine Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |

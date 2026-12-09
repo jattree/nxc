@@ -1,0 +1,80 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       La Abadia del Crimen
+  Publisher   Opera Soft, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        abadia_del_crimen.z80
+  MD5         c91bdbab66124f000879f1146f9c57ac
+
+  File        Abadia del Crimen, La (1988)(Opera Soft)(128K)(ES)[a].tzx
+  MD5         4d69a9142e83880c594fef478ca7fc33
+
+  File        Abadia del Crimen, La (1988)(Opera Soft)(128K)(ES)[a2].tzx
+  MD5         0e97c3d574a4cecdeed09b895153df91
+
+  File        Abadia del Crimen, La (1988)(Opera Soft)(128K)(ES)[a].tap
+  MD5         eca6184a1f114d7c521614c57d4daaab
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Note        G and H together in play: the in-game menu (resume; Options:
+              Infinite obedience and Infinite days on and off). Language:
+              English, or Spanish (the release's own words). The figures are
+              hardware sprites in the play window's colours. The English is a
+              new translation from the Spanish.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite obedience
+   2  Infinite days
+
+  the archive POKEs for the release, each checked against the game's code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Jon Attree
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Opera Soft, 1988, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Verified against its recording (the whole replay identical);
+              started in OverSpec through the NXC menu, 2026-12-08; not yet
+              played on a ZX Spectrum Next.
+
+  Replay      Verify : abadia_del_crimen.rzx 277028 frames (the sprite build
+              with the release's Spanish text): 412341 hooks run (8335978
+              sites met), 27063 updates, 50438 copies, 412341 R comparisons,
+              20267384832 RAM bytes, 3377897472 owner-plane bytes, 44148746
+              sprite pixels compared: IDENTICAL; Unit : PASSED: {'every site,
+              every speed: cases': 40, 'pool empty at a copy: cases': 3,
+              'window clear hook ok': 16, 'spiral wipe hook ok': 16, 'room
+              drawn hook ok': 16, 'update window at speed 0: cases': 2,
+              'update window at speed 1: cases': 2, 'update window at speed 2:
+              cases': 2, 'update window at speed 3: cases': 2}; Result :
+              PASSED; Checks : COMPLETE: negative controls pass, rom_paths
+              pass
+
+  Hardware    Untested on a physical Next.
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
