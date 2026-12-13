@@ -2,6 +2,8 @@
   <img src="assets/readme/hero.svg" width="100%" alt=".nxc: colour-clash-free Spectrum games for the ZX Spectrum Next, from your own copy of the game. Your game plus the patch, which holds no game, becomes the game with its clash fixed, on your Next.">
 </p>
 
+<p align="center"><a href="https://ko-fi.com/jonoverdoesit"><img src="https://img.shields.io/badge/Support%20JonOverDoesIt-Ko--fi-FF5E5B?logo=kofi&logoColor=white" alt="Support JonOverDoesIt on Ko-fi"></a></p>
+
 <p align="center">
   <a href="https://github.com/jattree/nxc/releases/latest/download/nxc-install.zip"><b>Download the installer</b></a>
   &nbsp;·&nbsp; <a href="#install">Install</a>
