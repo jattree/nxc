@@ -18,6 +18,7 @@ then rebuilt for every view and compared with what the edit asks for, and every 
 import hashlib
 import json
 import struct
+import sys
 import tempfile
 import zlib
 from pathlib import Path
@@ -55,7 +56,8 @@ def schema_check(doc):
         from jsonschema import Draft202012Validator
     except ImportError:
         return False
-    schema = Path(__file__).resolve().parents[1] / "spec" / "NXCR-1.0.schema.json"
+    root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))     # the Workbench's frozen codec too
+    schema = root / "spec" / "NXCR-1.0.schema.json"
     checked = dict(doc, format_version="1.0", assets=codecs.every(doc))
     error = next(Draft202012Validator(json.loads(schema.read_bytes())).iter_errors(checked), None)
     if error:
