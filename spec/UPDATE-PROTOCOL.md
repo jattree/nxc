@@ -244,8 +244,8 @@ The banner: `Update ready: ` then what applies of `N game(s)`, `launcher`, `load
      that size, leave it in place without reading it. Before replacing or deleting a recorded file, read its CRC
      and compare it with the record. A local edit is left in place and omitted from the new record. An unrecorded
      file can also be identified when its
-     path, size and CRC-32 are those of a file of the list, or of KNOWN.TXT. KNOWN.TXT lists only `.nxc`, `.nfo` and
-     `nxc/README.txt` (`make_release.history`), so it is fetched (by its hash, from the list's `r` line, 138K today)
+     path, size and CRC-32 are those of a file of the list, or of KNOWN.TXT. KNOWN.TXT lists only `.nxc`, `.nfo`,
+     `.nxb` (a patch's picture pack, since 2026-12-16) and `nxc/README.txt` (`make_release.history`), so it is fetched (by its hash, from the list's `r` line, 138K today)
      only if such a file is not decided by the record and the list. On a card that has been updated so far, that
      never happens.
    - For each `c` line but the loader's three and the clips: no file there, it is written (new); the player's file

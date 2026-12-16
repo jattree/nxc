@@ -117,7 +117,9 @@ none.
   line's bytes the same; and puts NXC Games in the main menu (below). The initial prompt offers to copy the
   release's patch folders to `c:/nxc`: each file the card lacks, or has but not the same, is copied; one the record
   says is there, at the size the card's folder shows, is not read at all, and one with no record is read only for its
-  CRC. Its first change deletes what an update over Wi-Fi left unfinished (below).
+  CRC. A patch's picture pack (`.nxb`, where the release has one) is a file of its folder like the others: checked,
+  copied, updated and deleted with it, and its game counted once. Its first change deletes what an update over Wi-Fi
+  left unfinished (below).
 - **UPDATE** (`--update`): the same setup, but refused if neither `c:/dot/NXCLOAD` nor `c:/dot/NEXCLASH` (its old
   name) is there (INSTALL first); then every
   file in `c:/nxc` and its folders is looked at, and each release file is copied if the card has none there, or copied
@@ -196,8 +198,8 @@ card's top. Its lines follow the release's list, then any the old record had for
 keeps those; UPDATE has deleted them). It is written only if it would differ from the one there, so a job run twice
 writes nothing the second time. **Whose a file is.** A file in `c:/nxc` or one of its folders is nxc's if the record
 lists its current size and CRC, or else if its path, size and CRC are those of a file this release (`RELEASE.TXT`)
-or an earlier one (`KNOWN.TXT`, every `.nxc` that `patches/manifest.tsv` listed at any commit, its `.nfo`, and the
-README) published. Anything else is the player's and is never written, deleted or moved; UPDATE also leaves alone one
+or an earlier one (`KNOWN.TXT`, every `.nxc` that `patches/manifest.tsv` listed at any commit, its `.nfo`, its `.nxb`
+where the manifest gave a pack MD5, and the README) published. Anything else is the player's and is never written, deleted or moved; UPDATE also leaves alone one
 of the player's at a path where the release has a file. So a card set up by the first `INSTALL.NEX` or by
 `setup_card.py`, before there were records, is updated and cleared the same: its files are read once for their CRCs,
 and the record is made.
