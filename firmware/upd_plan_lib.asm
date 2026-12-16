@@ -30,7 +30,7 @@ FB_LSIZE        equ 1                       ; at the card's size
 FB_RSEEN        equ 2                       ; the record's line for it taken
 FB_OURS         equ 3                       ; nxc's
 FB_CRCEQ        equ 4                       ; its CRC the list's
-FB_KIND         equ 5                       ; a .nxc, a .nfo or nxc/README.txt: KNOWN.TXT may know it
+FB_KIND         equ 5                       ; a .nxc, a .nfo, a .nxb or nxc/README.txt: KNOWN.TXT may know it
 FB_TOP          equ 6                       ; in c:/nxc itself
 FB_DEL          equ 7                       ; to be deleted
 ; T_CLIP's; +8 the list's size, +12 its CRC

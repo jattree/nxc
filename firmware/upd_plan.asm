@@ -7,7 +7,7 @@
 ; whose each file on the card is, and hands what it found to PLAN2 in the data pages:
 ;
 ; 1. c:/nxc and each folder in it (scan()): a table entry for each folder (its entries counted) and each file (its
-;    size, whether it is a .nxc, a .nfo or nxc/README.txt).
+;    size, whether it is a .nxc, a .nfo, a .nxb or nxc/README.txt).
 ; 2. FILES.TXT (the list, which CHECK has checked): each file of the card's the list has, at its size or not, and its
 ;    CRC; the loader's three (dot/NXCLOAD, nextzxos/NXCHAND.BAS, dot/NXC) kept aside; an entry for each clip.
 ; 3. The record (c:/nxc/INSTALLED.TXT): a file it has at the card's size is nxc's, its CRC the record's; a clip it has
@@ -137,7 +137,8 @@ s1_fend:
         ld      (hl),d
         ret
 
-; A file: its entry, its size; a .nxc, a .nfo, or nxc/README.txt (KNOWN_KINDS, README) of the kind KNOWN.TXT lists.
+; A file: its entry, its size; a .nxc, a .nfo, a .nxb, or nxc/README.txt (KNOWN_KINDS, README) of the kind KNOWN.TXT
+; lists.
 s1_file:
         ld      a,T_FILE
         call    pt_find
@@ -181,7 +182,12 @@ s1_file:
         call    same_ci
         pop     hl
         jr      z,.yes
+        push    hl
         ld      de,s_nfo_ext
+        call    same_ci
+        pop     hl
+        jr      z,.yes
+        ld      de,s_nxb_ext
         call    same_ci
         jr      z,.yes
 .not:   pop     hl
@@ -907,6 +913,7 @@ s_c:            db      "c:/", 0
 s_readme:       db      "readme.txt", 0
 s_nxc_ext:      db      ".nxc", 0
 s_nfo_ext:      db      ".nfo", 0
+s_nxb_ext:      db      ".nxb", 0
 s_known_name:   db      "KNOWN.TXT", 0
 s_known_file:   db      "c:/nxcupd/KNOWN.TXT", 0
 s_obj_url:      db      "/nxc/o/", 0
