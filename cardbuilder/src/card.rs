@@ -902,6 +902,53 @@ mod tests {
         fs::remove_dir_all(&root).unwrap();
     }
 
+    /// A picture pack (.nxb) beside the patch, which INSTALL.NEX put there with it: the game file is copied beside
+    /// both, and the pack is neither read (it has no length a target has) nor changed.
+    #[test]
+    fn a_picture_pack_beside_the_patch_is_left_alone() {
+        let root = std::env::temp_dir().join(format!("nxc-cb-pack-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let dir = root.join("nxc/Game (1985)");
+        fs::create_dir_all(&dir).unwrap();
+        let pack = [b"NXBP\x01\x00".as_slice(), &[0x5a; 4000]].concat();
+        for (name, data) in [
+            ("Game.nxc", b"the patch".as_slice()),
+            ("Game.nfo", b"its notes"),
+            ("Game.nxb", &pack),
+        ] {
+            fs::write(dir.join(name), data).unwrap();
+        }
+        let cat = Catalogue {
+            root: root.clone(),
+            nxc: root.join("nxc"),
+            games_txt: Vec::new(),
+            games: Vec::new(),
+            dev: None,
+        };
+        let game_file = b"the game's own bytes".to_vec();
+        let g = game(vec![Target {
+            kind: 1,
+            files: vec![file("Game.z80", &game_file)],
+        }]);
+        assert_eq!(on_card(&cat, &g), OnCard::Missing);
+        assert_eq!(beside(&cat, &g).get("game.nxb"), Some(&(4006, None)));
+        let f = &g.targets[0].files[0];
+        assert_eq!(
+            write_game_file(&dir, &f.name, &game_file, &f.md5.unwrap()),
+            Ok(true)
+        );
+        assert_eq!(whole_on_card(&dir, &g.patch, &g.targets[0].files), Ok(()));
+        assert_eq!(on_card(&cat, &g), OnCard::Has);
+        assert_eq!(fs::read(dir.join("Game.nxb")).unwrap(), pack);
+        let mut names: Vec<String> = fs::read_dir(&dir)
+            .unwrap()
+            .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+            .collect();
+        names.sort();
+        assert_eq!(names, ["Game.nfo", "Game.nxb", "Game.nxc", "Game.z80"]);
+        fs::remove_dir_all(&root).unwrap();
+    }
+
     /// A card swapped under the same path, or its GAMES.TXT changed, is no longer the card that was opened; a set's
     /// file checked again is there only with its name, length and MD5.
     #[test]
