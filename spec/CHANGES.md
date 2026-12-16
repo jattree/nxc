@@ -10,14 +10,15 @@ own made-up games, so a reader can be checked without anyone's game files; `test
 
 - **What:** five optional `INF1` keys, `game_id`, `pack_fits`, `pack_codec`, `pack_toggle` and `pack_path`, right after
   the menu's lines and within the first 1,024 bytes of the block, name a picture pack beside the patch, `<stem>.nxb`
-  (spec, "INF1", a picture pack). At its menu the dot command checks the pack's first 512 bytes and its length against
-  them (the `.nxb` draft 1.0's menu check), and the toggle `pack_toggle` names reads `[N/A]`, with its help saying why,
-  when the pack is missing or fails. When it passes, after the output's CRC, it writes the pack's absolute path into the
-  256 bytes at `pack_path`: on ENTER with the toggle on, and always in the `.nex` that carries its menu (whose bytes are
-  then the bare build's but for those 256). Its build cache puts them back to zeros for its CRC, and writes the path again
-  at each start. A packed `.nex` writes `pack_path`'s bank whole. `Reserved: L2B1` is superseded by the pack and never to be
-  used. The dot command also finds the screen-and-banks place of a chosen POKE in its cache by the banks the file lists
-  (it had counted from the position in `.nex` order among banks 0 to 7).
+  ([NXC-FORMAT.md](NXC-FORMAT.md), "INF1", a picture pack beside the patch). At its menu the dot command checks the
+  pack's first 512 bytes and its length against them (the menu check of [NXB-FORMAT.md](NXB-FORMAT.md), "What is
+  checked, and when"), and the toggle `pack_toggle` names reads `[N/A]`, with its help saying why, when the pack is
+  missing or fails. When it passes, after the output's CRC, it writes the pack's absolute path into the 256 bytes at
+  `pack_path`: on ENTER with the toggle on, and always in the `.nex` that carries its menu (whose bytes are then the
+  bare build's but for those 256). Its build cache puts them back to zeros for its CRC, and writes the path again at
+  each start. A packed `.nex` writes `pack_path`'s bank whole. `Reserved: L2B1` is superseded by the pack and never to
+  be used. The dot command also finds the screen-and-banks place of a chosen POKE in its cache by the banks the file
+  lists (it had counted from the position in `.nex` order among banks 0 to 7).
 - **Reader needs:** nothing: no level, no flag. A loader that does not know the keys offers the toggle as any toggle and
   writes no path, and the game then shows its own scenery. A patch without the keys gives the same menu and files as
   before, byte for byte.
@@ -26,6 +27,18 @@ own made-up games, so a reader can be checked without anyone's game files; `test
   `tools/make_nfo.py` name the pack.
 - **Stubs:** none changed.
 - **Vectors:** none changed; `tests/test_nexclash_nxb.py` runs the dot command against made-up packs.
+
+## 26.12.16: how the files fit together; recipes explain everything; the `.nxb` draft
+
+- **What:** no change to the `.nxc` format. [NXC-SYSTEM.md](NXC-SYSTEM.md) is new: how the `.nxc`, `.nfo`, `.nxcr`,
+  `.nxb` and the shared ingredients fit together, and what is supported today. [NXCR-FORMAT.md](NXCR-FORMAT.md) gains
+  "What a recipe explains": a new or updated patch's recipe explains everything its `.nxc` and `.nxb` add or change,
+  works both ways, and has every asset `editable`. [NXB-FORMAT.md](NXB-FORMAT.md) is new: the scenery pack's layout,
+  a draft until it is agreed and frozen as 1.0.
+- **Reader needs:** nothing. No loader reads a `.nxb` yet; the patch's keys for its pack come with the loader that
+  reads them.
+- **Stubs:** none changed.
+- **Vectors:** none changed.
 
 ## Contributor recipes and the reserved plain-game language profile
 
