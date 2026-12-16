@@ -102,7 +102,7 @@ def nfo(d, base):
     o.append('  dump, under that name or any other: anything else is refused, with a')
     o.append('  message naming the file it wants.')
     pack = nxc.pack_of(d)
-    if pack:                                        # INF1's pack keys: the toggle's pictures are in the .nxb beside it
+    if pack:                                        # INF1's nxb key: the toggle's pictures are in the .nxb beside it
         o.append('')
         o.extend('  ' + l for l in textwrap.wrap("The menu's %s line also needs %s.nxb, the patch's picture pack, in the "
                                                  "same folder. Without it, or with a pack for another build, that line reads "

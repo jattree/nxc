@@ -16888,32 +16888,34 @@ lk_stack        equ LK_AT + $2000           ; down from the page's end
 ; ============================================ a picture pack beside the patch: the menu's check
 ; Read in at MP_HELP by nb_menu as the menu starts, before HLP1 is read there, and run on the 8K's
 ; stack with the key's page at 0x8000 for its buffers (pre_call), as nothing is in that page until the
-; menu waits. The keys are in INF1's first PACK_READ bytes (spec, "INF1", a picture pack beside the
-; patch). Without pack_toggle naming a toggle the menu offers that changes only what is shown, or
-; without pack_path as BANK:OFFSET within a 16K bank below 112, there is no pack: nothing changes.
-; Otherwise the pack's absolute path is made from the patch's path as given (NB_KEPT, kept by
-; menu_page before anything changed it): its folder as NextZXOS resolves it (F_GETCWD), then its name
-; with its extension .nxb; the .nxb's first 512 bytes and its length are checked against the keys; and
-; the result goes into the menu's variables (mp_nb_*), with the path, then zeros, at NB_PATH when it
-; passed, for the cache's part to write into the .nex after its CRC (c_pack).
-PACK_AREA       equ 256                     ; pack_path's bytes
-PACK_READ       equ 1024                    ; INF1's bytes the keys are looked for in
+; menu waits. The key, nxb=GAME_ID FITS CHOICE BANK:OFFSET, is in INF1's first TEXT_MAX bytes (spec,
+; "INF1", a picture pack beside the patch). Without it in that shape, CHOICE naming a toggle the menu
+; offers that changes only what is shown, and BANK:OFFSET within a 16K bank below 112, there is no
+; pack: nothing changes. Otherwise the pack's absolute path is made from the patch's path as given
+; (NB_KEPT, kept by menu_page before anything changed it): its folder as NextZXOS resolves it
+; (F_GETCWD), then its name with its extension .nxb; the .nxb's first 512 bytes and its length are
+; checked against the key; and the result goes into the menu's variables (mp_nb_*), with the path,
+; then zeros, at NB_PATH when it passed, for the cache's part to write into the .nex after its CRC
+; (c_pack).
+PACK_AREA       equ 256                     ; the bytes at BANK:OFFSET
+PACK_READ       equ TEXT_MAX                ; INF1's bytes the key is looked for in, as the menu's lines
 NB_AT           equ MP_HELP
 NB_KEPT         equ $C000 - PATH_SIZE       ; in the menu's page: the patch's path as given
 NB_PATH         equ $C000 - PACK_AREA       ; and the pack's, once it passed, kept to the build
 NB_INF          equ PRE_WORK                ; the key's page: INF1's first PACK_READ bytes
-NB_HEAD         equ NB_INF + PACK_READ      ; the .nxb's first 512
+NB_HEAD         equ NB_INF + $100           ; the .nxb's first 512
 NB_FULL         equ NB_HEAD + 512           ; the pack's path as it is made, on a page's start
 NB_FULL_ROOM    equ $300
 NB_STAT         equ NB_FULL + NB_FULL_ROOM  ; F_FSTAT's 11 bytes
 nb_len          equ NB_STAT + 11            ; 2: INF1's bytes read
-nb_choice       equ nb_len + 2              ; pack_toggle
-nb_bank         equ nb_len + 3              ; pack_path's bank
-nb_off          equ nb_len + 4              ; 2: and offset
+nb_choice       equ nb_len + 2              ; CHOICE
+nb_bank         equ nb_len + 3              ; BANK
+nb_off          equ nb_len + 4              ; 2: and OFFSET
 nb_fh           equ nb_len + 6
-nb_fld          equ nb_len + 7              ; 2: a field of the .nxb's header being compared
-nb_fsz          equ nb_len + 9              ; and its size
-nb_tmp          equ nb_len + 10             ; 4
+nb_gid          equ nb_len + 7              ; 3: GAME_ID, its place in NB_INF and its length
+nb_fit          equ nb_len + 10             ; 3: FITS, the same
+nb_tmp          equ nb_len + 13             ; 4
+        assert  PACK_READ <= NB_HEAD - NB_INF
         assert  low NB_FULL == 0 && nb_tmp + 4 <= PRE_WORK + $2000
         disp    NB_AT
 nb_start:
@@ -16945,21 +16947,32 @@ nb_body:
         ret     z
         ld      hl,NB_INF
         call    read_patch
-        ld      de,nb_k_toggle              ; pack_toggle: 1 to 3 digits
+        ld      de,nb_k_nxb                 ; nxb=GAME_ID FITS CHOICE BANK:OFFSET
         call    nb_value
         ret     c
-        ld      a,3
+        ld      ix,nb_gid
+        call    nb_word
+        ret     c
+        ld      ix,nb_fit
+        call    nb_word
+        ret     c
+        ld      a,3                         ; CHOICE: 1 to 3 digits, then a space
         call    nb_dec
         ret     c
-        ld      a,c
-        or      d
+        ld      a,d
+        or      a
         ret     nz
+        ld      a,c
+        or      a
+        ret     z
+        ld      a,(hl)
+        cp      ' '
+        ret     nz
+        inc     hl
+        dec     c
         ld      a,e
         ld      (nb_choice),a
-        ld      de,nb_k_path                ; pack_path: BANK:OFFSET
-        call    nb_value
-        ret     c
-        ld      a,3
+        ld      a,3                         ; BANK:OFFSET, to the value's end
         call    nb_dec
         ret     c
         ld      a,d
@@ -17201,18 +17214,13 @@ nb_check:
         cp      ','
         jr      nz,.sk
         jr      .el
-.mok:   ld      de,nb_k_game                ; and the game, the pictures and their form the keys'
-        ld      hl,NB_HEAD+88
+.mok:   ld      ix,nb_gid                   ; and the game and the pictures the key's (the codec is
+        ld      hl,NB_HEAD+88               ; the game's to check: FITS changes with it)
         ld      a,128
         call    nb_same
         jp      nz,.other
-        ld      de,nb_k_fits
+        ld      ix,nb_fit
         ld      hl,NB_HEAD+216
-        ld      a,64
-        call    nb_same
-        jp      nz,.other
-        ld      de,nb_k_codec
-        ld      hl,NB_HEAD+280
         ld      a,64
         call    nb_same
         jp      nz,.other
@@ -17225,18 +17233,40 @@ nb_check:
 .other: ld      hl,nb_h_other
         ret
 
-; Z when INF1's value for the key at DE is the text in the field at HL, of A bytes: shorter than the
+; A word of the value at HL, C bytes left, ended by a space: its place and length at IX, HL and C past
+; the space. Carry if it is empty or no space ends it.
+nb_word:
+        ld      (ix+0),l
+        ld      (ix+1),h
+        ld      b,0
+.w:     ld      a,c
+        or      a
+        scf
+        ret     z
+        ld      a,(hl)
+        inc     hl
+        dec     c
+        cp      ' '
+        jr      z,.sp
+        inc     b
+        jr      .w
+.sp:    ld      a,b
+        ld      (ix+2),a
+        or      a
+        ret     nz
+        scf
+        ret
+
+; Z when the word at IX (nb_word's) is the text in the field at HL, of A bytes: shorter than the
 ; field, and followed there by a zero.
 nb_same:
-        ld      (nb_fld),hl
-        ld      (nb_fsz),a
-        call    nb_value
-        jr      c,.no
-        ld      a,(nb_fsz)
+        ex      de,hl                       ; DE the field
+        ld      c,(ix+2)
         dec     a
         cp      c
         jr      c,.no
-        ld      de,(nb_fld)
+        ld      l,(ix+0)
+        ld      h,(ix+1)
         ld      b,c
         inc     b
 .c:     dec     b
@@ -17425,11 +17455,7 @@ nb_os:  push    af
         pop     af
         ret
 
-nb_k_toggle:    db "pack_toggle=",0
-nb_k_path:      db "pack_path=",0
-nb_k_game:      db "game_id=",0
-nb_k_fits:      db "pack_fits=",0
-nb_k_codec:     db "pack_codec=",0
+nb_k_nxb:       db "nxb=",0
 nb_magic:       db "NXBP"
 nb_machine:     db "spectrum-next",0
 nb_ext:         db ".nxb",0

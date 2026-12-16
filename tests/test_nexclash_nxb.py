@@ -43,7 +43,7 @@ def nxb(game_id=GAME_ID, fits=FITS, codec=CODEC, machine="spectrum-next,zx-spect
     h[0:4] = b"NXBP"
     h[4] = major
     struct.pack_into("<HIHH", h, 6, 512, 512 + len(body), 1, 16)
-    for (name, off, size), text in zip(nxc.NXB_FIELDS, (machine, game_id, fits, codec)):
+    for off, text in ((24, machine), (88, game_id), (216, fits), (280, codec)):
         h[off:off + len(text)] = text.encode()
     struct.pack_into("<I", h, 508, zlib.crc32(bytes(h[:508])) & 0xFFFFFFFF)
     if not crc:
@@ -51,11 +51,20 @@ def nxb(game_id=GAME_ID, fits=FITS, codec=CODEC, machine="spectrum-next,zx-spect
     return bytes(h) + body
 
 
-def with_keys(patch: bytes, tap: bytes, choice: int) -> bytes:
-    for key, value in (("game_id", GAME_ID), ("pack_fits", FITS), ("pack_codec", CODEC), ("pack_toggle", str(choice)),
-                       ("pack_path", PLACE)):
-        patch = nxc.set_field(patch, tap, key, value)
-    return patch
+def with_keys(patch: bytes, tap: bytes, choice: int, place: str = PLACE) -> bytes:
+    return nxc.set_field(patch, tap, "nxb", f"{GAME_ID} {FITS} {choice} {place}")
+
+
+def with_inf1_line(patch: bytes, game: bytes, *lines: bytes) -> bytes:
+    """The patch with these lines in INF1 right after the menu's, as they are, past nxc.py set's checks."""
+    st, bl = nxc.check_key(patch, game)[:2]
+    out = [[t, d] for t, d in bl]
+    for entry in out:
+        if entry[0] == b"INF1":
+            old = [l + b"\n" for l in entry[1].split(b"\n") if l]
+            menu = [l for l in old if l.partition(b"=")[0].decode() in nxc.MENU_KEYS]
+            entry[1] = b"".join(menu + list(lines) + [l for l in old if l not in menu])
+    return nxc.seal(patch[:nxc.CHECK_AT], out, st)
 
 
 def assemble_old(rev: str):
@@ -143,7 +152,8 @@ class PackLoader(T.Base):
     def test_not_right_is_n_a_with_why(self) -> None:
         for why, pack in (("missing", None), ("other", nxb(machine="zx-spectrum-128,zx-spectrum-48")),
                           ("other", nxb(machine="spectrum-nextx")), ("other", nxb(fits="tape-game.scenery.2")),
-                          ("other", nxb(game_id="tape-game-1987")), ("other", nxb(codec="nxc.layer2-256x192-zx0@1")),
+                          ("other", nxb(game_id="tape-game-1987")), ("other", nxb(game_id="tape-game-198")),
+                          ("other", nxb(fits="tape-game.scenery.10")),
                           ("other", nxb(major=2)), ("damaged", nxb(crc=False)), ("damaged", nxb()[:-1]),
                           ("damaged", nxb()[:300]), ("damaged", b"NXBQ" + nxb()[4:])):
             with self.subTest(why=why, pack=None if pack is None else pack[:64]):
@@ -157,6 +167,63 @@ class PackLoader(T.Base):
                 got = bytes(m.written[NEX])
                 self.assertEqual(got, nxc.apply_menu(self.patch, self.tap, pack_why=why))
                 self.assertIn(PACK_HELP[why].encode() + b"\0", got)
+
+    def test_the_codec_is_the_games_to_check(self) -> None:
+        # The patch does not name the codec (its fits changes with it): a pack with another passes the menu's check.
+        pack = nxb(codec="nxc.layer2-256x192-zx0@1")
+        self.assertIsNone(nxc.nxb_check(pack, nxc.pack_of(self.patch)))
+        m = self.go(self.card(pack), [self.key, "enter"])
+        self.assertEqual(bytes(m.written[NEX]), self.enter(["Painted scenery"], path=PATH))
+
+    def test_a_key_out_of_its_shape_is_no_pack(self) -> None:
+        # The loader takes nxb= only as nxc.py's pack_of does: otherwise its toggle is any toggle, and no path is written,
+        # with a pack there that would pass.
+        choice = nxc.pack_of(self.patch)["choice"]
+        key = f"nxb={GAME_ID} {FITS} {choice} {PLACE}\n".encode()
+        inf1 = dict(nxc.blocks(self.plain)[1])[b"INF1"]
+        menu = len(b"".join(l + b"\n" for l in inf1.split(b"\n")[:-1] if l.partition(b"=")[0].decode() in nxc.MENU_KEYS))
+        filler = lambda past: b"notes=" + b"x" * (nxc.TEXT_READ - menu - len(key) - 7 + past) + b"\n"   # key ends `past` over
+        bad = [f"{GAME_ID}  {FITS} {choice} {PLACE}", f"{GAME_ID} {FITS} {choice}", f"{GAME_ID} {FITS} {choice} {PLACE} ",
+               f"{GAME_ID} {FITS} {choice} 112:0", f"{GAME_ID} {FITS} {choice} 10:16129", f"{GAME_ID} {FITS} 99 {PLACE}",
+               f"{GAME_ID} {FITS} {choice + 256} {PLACE}", f"{GAME_ID} {FITS} {choice}  {PLACE}", f"{GAME_ID} {FITS} {choice} 10:",
+               f" {GAME_ID} {FITS} {choice} {PLACE}", f"{GAME_ID} {FITS} {choice} {PLACE}x", f"{GAME_ID} {FITS} 1234 {PLACE}"]
+        cases = [[f"nxb={v}\n".encode()] for v in bad] + [[filler(1), key]]
+        for lines in cases:
+            with self.subTest(lines=lines[-1]):
+                patch = with_inf1_line(self.plain, self.tap, *lines)
+                self.assertIsNone(nxc.pack_of(patch))
+                m = self.go(self.card(nxb(), patch=patch), [self.key, "enter"])
+                self.assertIn(T.row(self.key, "Painted scenery", "[ ON]"), m.screens[-2])
+                got = bytes(m.written[NEX])
+                self.assertEqual(got, nxc.apply(patch, game=self.tap, toggles=["Painted scenery"]))
+                self.assertEqual(self.area(got), bytes(256))
+        # In its shape: ending on the last byte read; leading zeros; and a GAME_ID and FITS outside nxc.py set's rules,
+        # which the loader takes as they are (the pack's header has the same).
+        for lines, pack in (([filler(0), key], nxb()),
+                            ([f"nxb={GAME_ID} {FITS} {choice:03d} 010:0{PLACE.split(':')[1]}\n".encode()], nxb()),
+                            ([f"nxb=Tape=Game x.1/2 {choice} {PLACE}\n".encode()], nxb(game_id="Tape=Game", fits="x.1/2"))):
+            with self.subTest(lines=lines[-1]):
+                patch = with_inf1_line(self.plain, self.tap, *lines)
+                self.assertIsNotNone(nxc.pack_of(patch))
+                m = self.go(self.card(pack, patch=patch), [self.key, "enter"])
+                got = bytes(m.written[NEX])
+                self.assertEqual(got, nxc.with_pack_toggle(patch, nxc.apply(patch, game=self.tap, toggles=["Painted scenery"]),
+                                                           ["Painted scenery"], PATH))
+                self.assertEqual(self.area(got), PATH.encode() + bytes(256 - len(PATH)))
+
+    def test_nxc_py_set_checks_the_key(self) -> None:
+        choice = nxc.pack_of(self.patch)["choice"]
+        bare = nxc.apply(self.plain, game=self.tap)
+        unlisted = next(b for b in range(8, 112) if not bare[18 + b])
+        for value in (f"{GAME_ID}  {FITS} {choice} {PLACE}", f"{GAME_ID} {FITS} {choice}", f"Tape-Game-1986 {FITS} {choice} {PLACE}",
+                      f"tape-game {FITS} {choice} {PLACE}", f"{GAME_ID} 1scenery {choice} {PLACE}", f"{GAME_ID} {FITS} 99 {PLACE}",
+                      f"{GAME_ID} {FITS} {choice} 10:16129", f"{GAME_ID} {FITS} {choice} 112:0", f"{GAME_ID} {FITS} {choice} {unlisted}:0",
+                      f"{'a' * nxc.TEXT_READ}-1986 {FITS} {choice} {PLACE}"):
+            with self.subTest(value=value[:60]):
+                with self.assertRaises(nxc.Wrong):
+                    nxc.set_field(self.plain, self.tap, "nxb", value)
+        p = nxc.pack_of(nxc.set_field(self.plain, self.tap, "nxb", f"{GAME_ID} {FITS} {choice} {PLACE}"))
+        self.assertEqual((p["game_id"], p["fits"], p["choice"], p["bank"], p["offset"]), (GAME_ID, FITS, choice, 10, 7588))
 
     def test_a_path_too_long(self) -> None:
         name = "Pack Game.nxc"
@@ -265,6 +332,39 @@ class PackLoader(T.Base):
 """, "")])
         m = self.go(self.card(None), [self.key, "enter"], binary=binary, symbols=symbols)
         self.assertNotEqual(bytes(m.written[NEX]), self.enter(), "a loader that lets the toggle on without its pack passed")
+        # The key's end not checked: nxb= with something after BANK:OFFSET taken as a pack.
+        binary, symbols = H.assemble([("""        ld      a,5
+        call    nb_dec
+        ret     c
+        ld      a,c
+        or      a
+        ret     nz
+""", """        ld      a,5
+        call    nb_dec
+        ret     c
+""")])
+        choice = nxc.pack_of(self.patch)["choice"]
+        patch = with_inf1_line(self.plain, self.tap, f"nxb={GAME_ID} {FITS} {choice} {PLACE}x\n".encode())
+        m = self.go(self.card(nxb(), patch=patch), [self.key, "enter"], binary=binary, symbols=symbols)
+        self.assertNotEqual(bytes(m.written[NEX]), nxc.apply(patch, game=self.tap, toggles=["Painted scenery"]),
+                            "a loader that takes nxb= with more after it passed")
+        # An empty word taken: nxb= with two spaces after GAME_ID taken as a pack (FITS empty, and so the header's).
+        binary, symbols = H.assemble([(""".sp:    ld      a,b
+        ld      (ix+2),a
+        or      a
+        ret     nz
+        scf
+        ret
+""", """.sp:    ld      a,b
+        ld      (ix+2),a
+        or      a
+        ret
+""")])
+        patch = with_inf1_line(self.plain, self.tap, f"nxb={GAME_ID}  {choice} {PLACE}\n".encode())
+        self.assertIsNone(nxc.pack_of(patch))
+        m = self.go(self.card(nxb(fits=""), patch=patch), [self.key, "enter"], binary=binary, symbols=symbols)
+        self.assertNotEqual(bytes(m.written[NEX]), nxc.apply(patch, game=self.tap, toggles=["Painted scenery"]),
+                            "a loader that takes an empty word passed")
 
 
 @T.needs_tools
@@ -280,9 +380,7 @@ class PackedPack(unittest.TestCase):
         cls.binary, cls.symbols = H.assemble()
         patch, cls.game = P.made_up()
         choice = next(e["choice"] for e in nxc.sets(patch) if e["name"] == b"Smooth")
-        for key, value in (("game_id", GAME_ID), ("pack_fits", FITS), ("pack_codec", CODEC), ("pack_toggle", str(choice)),
-                           ("pack_path", "13:8000")):
-            patch = nxc.set_field(patch, cls.game, key, value)
+        patch = with_keys(patch, cls.game, choice, "13:8000")
         cls.pak = nxc.with_pak(patch, cls.game)
         assert nxc.pack_bank(cls.pak) == 13
 
