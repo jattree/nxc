@@ -24,8 +24,8 @@ and it imports every asset, changed or not, into a new patch. Every asset in a n
 Taken apart, the assets are the patch's ingredients: an exporter can write them in the shared INGREDIENTS form, for
 the same game on another machine ([NXC-SYSTEM.md](NXC-SYSTEM.md), "Every machine has its own meal").
 
-Recipe 1.0 locates assets in the reconstructed game's banks. Describing `.nxb` entries needs a recipe capability that
-is not defined yet; it comes with the first released `.nxb`.
+Recipe 1.0 locates most assets in the reconstructed game's banks. An asset kept in the `.nxb` beside the patch is a
+pack entry ("Pack entries" below).
 
 ## Encoding, names and versions
 
@@ -43,6 +43,8 @@ Use one UTF-8 JSON object without a BOM. Reject duplicate member names, invalid 
 | `features` | Optional descriptions of changes to how the game plays, looks or sounds. Each names its NXC owner and affected views. |
 | `credits`, `checks` | Contributor roles and verification evidence. Empty lists make no claims. |
 | `requires` | Optional list of capabilities required by the whole recipe. Views and assets can also declare local requirements. |
+| `packs` | Optional list of the `.nxb` packs the patch reads beside it ("Pack entries"). |
+| `pending_assets` | Optional assets in the same form as `assets`, written for tools that may not read them yet ("Pending assets"). |
 
 ## Identify the release and engine
 
@@ -120,6 +122,36 @@ Read all spans from the selected view in declaration order. `owner` identifies w
 3. Save changes in the declared owners. Update derived copies, NXC checksums, option tables and other affected patch structures as required. Preserve unrelated assets, options and compatibility with other advertised targets. If the writer cannot preserve them, decline the save.
 4. An unchanged import must produce the input `.nxc` **byte for byte**, including its nonce, block order and proof records. If imported content equals the previous decoded content, reuse its original storage encoding, including padding and alternate compressed representations. For an edited patch, reopen it against the original and verify the intended result before replacing an output file. Prior play-test evidence applies to the build that was tested.
 
+## Pack entries
+
+A patch with painted scenery reads its pictures from a `.nxb` pack beside it ([NXB-FORMAT.md](NXB-FORMAT.md)). The
+patch ties itself to the pack only by INF1's `nxb` value (game ID, fits ID, option and reader path), never by the pack's
+bytes, so a repaint changes the `.nxb` and leaves the `.nxc` alone.
+
+Each `packs` record describes one pack: `file` (its name as it ships, the patch's stem with `.nxb`), `size`, `sha256`,
+`format` (`NXBP 1.0`), `game_id`, `fits` and `codec` as in its header, and `entries`. Each entry gives `key` (eight hex
+digits after `0x`), `offset`, `length` and `crc32` (eight upper-case hex digits) as in the pack's table, with `kind`,
+`number`, `what` and `sources` describing it. `option`, `path` and `rebuild` say which option shows the pack and how its
+builder makes it. An editor finds the pack beside the patch: with one record, the patch's own stem first, then the
+record's `file`. It runs the tool checks of NXB-FORMAT.md, and the pack must match the record's size, SHA-256, game ID,
+fits ID and codec, or the recipe is not opened.
+
+An asset whose bytes are a pack entry requires `nxcr.pack-entry@1`. Its `spans` list is empty. Its `params` give `pack`
+(the record's `file`), `key`, `offset`, `length` and `crc32`, which must agree with the record and the pack's table; the
+entry must pass its CRC-32 before the codec reads it. `owner` is the stream of the option that shows the pack, for the
+reader's information: the bytes are stored in the pack. Saving a changed entry writes a new pack with the same header
+fields, its entries in key order at the same alignment, a new table, table CRC and header CRC, and the next `revision`;
+the patch is unchanged. The recipe saved with it records the pack's new size and SHA-256, every entry's new place and
+CRC, and the next recipe `revision`. Saved under a new name, the pack takes the new patch's stem.
+
+## Pending assets
+
+`pending_assets` holds assets a writer could not yet describe to every tool, for example pack entries before
+`nxcr.pack-entry@1` was defined, or a codec newer than the tools of the day. Each has every field of an asset, view
+included, and an ID unique across both maps. A reader that supports an asset's codec and requirements treats it as an
+asset: it exports it, imports it and checks it like any other. A release check refuses a recipe while any pending
+asset is one it cannot export.
+
 ## Codec contracts
 
 A codec ID ends with an immutable positive version, such as `nxcr.mono@1`. The codec defines export and import together. The following core formats allow independent implementations to exchange simple graphics and text.
@@ -152,7 +184,7 @@ The [JSON Schema](NXCR-1.0.schema.json) checks the exact 1.0 structure, using [D
 
 In `credits`, record who did which work, optionally scoped to assets. In `checks`, record the target, view, check kind, result, tester and evidence. Omitted asset lists cover the whole view. Include the tested patch's SHA-256 when reporting a release check, so evidence stays attributable after edits.
 
-Before shipping an editable recipe, export and reimport every advertised editable item unchanged for each supported view and target. Compare the resulting patch byte for byte. For a new or updated patch that is every asset in the recipe, and the rebuilt `.nxb` too when there is one. Exercise an actual edit in each supported codec/owner path, reopen the new patch, check unrelated choices and record what was verified in-game separately. Keep evidence of incomplete coverage. Published recipes and codec vectors should continue to run against later editor releases.
+Before shipping an editable recipe, export and reimport every advertised editable item unchanged for each supported view and target. Compare the resulting patch byte for byte. For a new or updated patch that is every asset in the recipe, pending assets included, and the rebuilt `.nxb` too when there is one. `tools/nxcr_check_release.py PATCH ORIGINAL...` does this and reports what is still pending; it also warns about an editable asset whose bytes a view shows but does not mask, which an editor must refuse to change. Exercise an actual edit in each supported codec/owner path, reopen the new patch, check unrelated choices and record what was verified in-game separately. Keep evidence of incomplete coverage. Published recipes and codec vectors should continue to run against later editor releases.
 
 ## Worked example
 

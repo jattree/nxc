@@ -21,6 +21,8 @@
     "views": {"$ref": "#/$defs/nonemptyMap", "additionalProperties": {"$ref": "#/$defs/view"}},
     "features": {"$ref": "#/$defs/idMap", "additionalProperties": {"$ref": "#/$defs/patchFeature"}},
     "assets": {"$ref": "#/$defs/idMap", "additionalProperties": {"$ref": "#/$defs/asset"}},
+    "pending_assets": {"$ref": "#/$defs/idMap", "additionalProperties": {"$ref": "#/$defs/asset"}},
+    "packs": {"type": "array", "items": {"$ref": "#/$defs/pack"}},
     "credits": {"type": "array", "items": {"$ref": "#/$defs/credit"}},
     "checks": {"type": "array", "items": {"$ref": "#/$defs/check"}}
   },
@@ -33,6 +35,24 @@
     "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
     "idMap": {"type": "object", "propertyNames": {"$ref": "#/$defs/id"}},
     "nonemptyMap": {"$ref": "#/$defs/idMap", "minProperties": 1},
+    "packKey": {"type": "string", "pattern": "^0x[0-9A-F]{8}$"},
+    "crc32": {"type": "string", "pattern": "^[0-9A-Fa-f]{8}$"},
+    "pack": {
+      "type": "object", "required": ["file", "size", "sha256", "format", "game_id", "fits", "codec", "entries"],
+      "properties": {
+        "file": {"type": "string", "pattern": "\\.nxb$"}, "size": {"type": "integer", "minimum": 512},
+        "sha256": {"$ref": "#/$defs/hash"}, "format": {"const": "NXBP 1.0"},
+        "game_id": {"type": "string", "minLength": 1}, "fits": {"type": "string", "minLength": 1},
+        "codec": {"$ref": "#/$defs/feature"},
+        "entries": {"type": "array", "items": {
+          "type": "object", "required": ["key", "offset", "length", "crc32"],
+          "properties": {
+            "key": {"$ref": "#/$defs/packKey"}, "offset": {"type": "integer", "minimum": 512},
+            "length": {"type": "integer", "minimum": 0}, "crc32": {"$ref": "#/$defs/crc32"}
+          }
+        }}
+      }
+    },
     "claim": {
       "type": "object", "required": ["status"],
       "properties": {
@@ -134,6 +154,14 @@
       },
       "allOf": [
         {"if": {"properties": {"access": {"const": "editable"}}}, "then": {"required": ["owner"]}, "else": {"not": {"required": ["owner"]}}},
+        {"if": {"required": ["requires"], "properties": {"requires": {"contains": {"const": "nxcr.pack-entry@1"}}}}, "then": {"properties": {
+          "spans": {"maxItems": 0},
+          "params": {"required": ["pack", "key", "offset", "length", "crc32"], "properties": {
+            "pack": {"type": "string", "pattern": "\\.nxb$"}, "key": {"$ref": "#/$defs/packKey"},
+            "offset": {"type": "integer", "minimum": 512}, "length": {"type": "integer", "minimum": 0},
+            "crc32": {"$ref": "#/$defs/crc32"}
+          }}
+        }}},
         {"if": {"properties": {"codec": {"const": "nxcr.mono@1"}}}, "then": {"properties": {
           "spans": {"minItems": 1}, "file": {"pattern": "\\.png$"},
           "params": {"required": ["width", "height"], "properties": {
