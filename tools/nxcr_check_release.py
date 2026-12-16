@@ -32,7 +32,8 @@ def check_file(aid, asset, data):
 
 
 def check_release(path, originals):
-    """-> {"views", "exports", "read_back", "pending", "unmasked"}; ValueError on the first failure."""
+    """-> {"views", "exports", "read_back", "pending", "unmasked", "other_releases"}; ValueError on the first failure.
+    Only the assets of the original's own release are checked: another release's assets are checked with its files."""
     project = RecipeProject(path, originals)
     doc = project.doc
     if not project.schema_checked:
@@ -63,7 +64,8 @@ def check_release(path, originals):
     if patch != project.patch or packs != project.packs or recipe != project.recipe_data:
         raise ValueError("An unchanged import does not rebuild the release byte for byte.")
     return {"views": len(project.views), "exports": len(project.assets), "read_back": len(files),
-            "pending": len(pending), "packs": len(packs), "unmasked": project.unmasked()}
+            "pending": len(pending), "packs": len(packs), "unmasked": project.unmasked(),
+            "other_releases": len(project.other_releases)}
 
 
 def main():
@@ -78,6 +80,9 @@ def main():
     print(f"Verified {r['views']} target/view combinations and {r['exports']} exports.")
     print(f"Read back {r['read_back']} assets unchanged; rebuilt the .nxc, {r['packs']} .nxb and the recipe byte for "
           f"byte; {r['pending']} pending.")
+    if r["other_releases"]:
+        print(f"Not checked: {r['other_releases']} assets of the recipe's other releases (check each with its own "
+              "files).")
     for aid, views in sorted(r["unmasked"].items()):
         print(f"Warning: {aid} is editable but views {', '.join(views)} do not mask its bytes: an edit there is "
               "refused until the recipe masks them.")

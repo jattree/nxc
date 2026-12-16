@@ -7,11 +7,15 @@
 For each recipe found with its originals: every asset (pending ones and .nxb entries too) exports and reads back to
 what it holds; an import of the unchanged export rebuilds the .nxc, the .nxb and the recipe byte for byte; the release
 check reports nothing pending. With the compressor, a real edit of each .nxb entry kind and of a text slot: the new
-patch reopens, the edited asset exports as edited and nothing else changes."""
+patch reopens, the edited asset exports as edited and nothing else changes; and an edit of each base asset: INF1's
+nex_md5 is the new default build's and every set's own assets are as they were.
+
+BaseEdit needs only the compressor: a made-up game, patch and recipe."""
 import hashlib
 import io
 import json
 import os
+import random
 import sys
 import tempfile
 import unittest
@@ -24,6 +28,8 @@ try:
     import nxcr_project
     import nxcr_codecs as codecs
     import nxb
+    import nxc
+    from nxcr_preview import layout_hash
 except ImportError:
     nxcr_project = None
 
@@ -153,6 +159,181 @@ class Releases(unittest.TestCase):
                                   and not places & set(nxcr_project.positions(b["spans"]))
                                   and project.stored(k) != again.stored(k)]
                         self.assertEqual(others, [])
+
+    @unittest.skipUnless(ZX0, "set NXC_ZX0_DIR for the edits")
+    def test_a_base_edit_of_each_asset(self):
+        """Every byte of each editable base asset changed: INF1's nex_md5 is the new default build's, and every set's
+        own assets are as they were (a set keeps its byte where it holds one of its own assets)."""
+        for patch, originals in self.found:
+            project = nxcr_project.RecipeProject(patch, originals)
+            unmasked = project.unmasked()
+            for aid, a in project.assets.items():
+                if a.get("owner") != "base" or a.get("access") != "editable" or aid in unmasked or not a["spans"] \
+                        or codecs.CODECS[a["codec"]].kind != "span":
+                    continue
+                with self.subTest(patch.stem + " " + aid):
+                    new = bytes(x ^ 0xFF for x in project.stored(aid))
+                    with tempfile.TemporaryDirectory() as tmp:
+                        written = project.save({aid: new}, Path(tmp) / patch.name)
+                        again = nxcr_project.RecipeProject(written["nxc"], originals)
+                        self.assertEqual(again.stored(aid), new)
+                        self.assertEqual(nxc.text_fields(again.patch, b"INF1")["nex_md5"],
+                                         hashlib.md5(nxc.apply(again.patch, game=again.game)).hexdigest())
+                        changed = [k for k, b in project.assets.items() if isinstance(b.get("owner"), int)
+                                   and b["spans"] and project.readable(k) and project.stored(k) != again.stored(k)]
+                        self.assertEqual(changed, [])
+
+
+def made_up(tmp, other=False):
+    """(game path, patch path, painted stream) for a made-up 48K game, its patch with one colour set, Painted, and a
+    recipe beside it. The patch adds bank 10: its first 64 bytes are the base asset "pattern"; Painted changes bytes 0
+    to 15 of them and leaves the rest as the base has them, and its own asset "colours" is bytes 0 to 31.
+    other: a re-release too, other.z80 (16 bytes differ, which the patch changes in both: it builds the same .nex from
+    either, as a patch with several releases must), with a base view of its own and its own asset there, "pattern-u",
+    over the same bytes; Painted's view names both releases."""
+    rng = random.Random(1987)
+    ram = bytes(rng.randrange(256) for _ in range(49152))
+    head = bytearray(30)
+    head[6:8] = (0x8000).to_bytes(2, "little")
+    game = tmp / "game.z80"
+    game.write_bytes(bytes(head) + ram)
+    again = tmp / "other.z80"
+    again.write_bytes(bytes(head) + ram[:20000] + bytes(x ^ 0x5A for x in ram[20000:20016]) + ram[20016:])
+    bank2 = bytearray(ram[16384:32768])
+    bank2[3616:3632] = bytes(x ^ 0xA5 for x in bank2[3616:3632])     # RAM 20000 to 20015: sites, in either release
+    banks = {5: ram[:16384], 2: bytes(bank2), 0: ram[32768:],
+             10: bytes(rng.randrange(256) for _ in range(900)).ljust(16384, b"\0")}
+    nex_head = bytearray(512)
+    nex_head[0:8], nex_head[9] = b"NextV1.2", len(banks)
+    for b in banks:
+        nex_head[18 + b] = 1
+    nex = bytes(nex_head) + b"".join(banks[b] for b in nxc.ORDER if b in banks)
+    painted = bytearray(nex)
+    at = len(nex) - nxc.BANK                          # bank 10 is the last
+    for i in range(16):
+        painted[at + i] ^= 0x55
+    (tmp / "o.nex").write_bytes(nex)
+    (tmp / "p.nex").write_bytes(bytes(painted))
+    data, _ = nxc.make(str(game), str(tmp / "o.nex"), dict(title="Made Up", file="game.z80"),  # INF1 as nxc.py make's
+                       dict(build="t", publisher="T, 2026", nex_md5=hashlib.md5(nex).hexdigest()),
+                       colours={"Painted": str(tmp / "p.nex")},
+                       more_dumps=[(str(again), dict(file="other.z80"))] if other else ())
+    patch = tmp / "made.nxc"
+    patch.write_bytes(data)
+    st, bl = nxc.check_key(data, game.read_bytes())[:2]
+    stream = next(nxc.parse_set(d)["stream"] for t, d in bl if t == nxc.SET_TAG)
+    mask = [{"bank": 10, "offset": 0, "length": 64}]
+
+    def view(sets, targets=("t",), **options):
+        built = nxc.nex_banks(nxc.apply(data, game=game.read_bytes(), **options))
+        return {"targets": list(targets), "base": "enhanced", "sets": sets, "mask": mask,
+                "banks_sha256": layout_hash(built, mask), "coverage": {"sprites": "partial"}}
+
+    def release(name, path):
+        return {"release": name, "machine": "spectrum-48k", "files": [
+            {"name": path.name, "kind": "z80", "size": path.stat().st_size,
+             "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}]}
+
+    def asset(name, where, owner, length):
+        return {"label": name, "kind": "sprites", "view": where, "access": "editable", "owner": owner,
+                "file": name + ".png", "codec": "nxcr.mono@1", "params": {"width": length, "height": 8},
+                "spans": [{"bank": 10, "offset": 0, "length": length}]}
+
+    vector = json.loads((Path(__file__).resolve().parent / "vectors" / "vector.nxcr").read_bytes())
+    doc = {k: vector[k] for k in ("format", "format_version", "recipe_id", "revision", "game", "engine", "credits")}
+    both = ("t", "u") if other else ("t",)
+    doc.update(checks=[], targets={"t": release("Made up", game)},
+               views={"base": view([]), "painted": view([{"stream": stream, "kind": "colours", "name": "Painted"}],
+                                                        both, colours="Painted")},
+               assets={"pattern": asset("pattern", "base", "base", 64),
+                       "colours": asset("colours", "painted", stream, 32)})
+    if other:
+        doc["targets"]["u"] = release("Made up again", again)
+        doc["views"]["base-u"] = view([], ("u",))
+        doc["assets"]["pattern-u"] = asset("pattern-u", "base-u", "base", 64)
+    patch.with_suffix(".nxcr").write_bytes(nxcr_project.recipe_text(doc))
+    return game, patch, stream
+
+
+@unittest.skipUnless(nxcr_project and ZX0, "set NXC_ZX0_DIR (and install Pillow)")
+class BaseEdit(unittest.TestCase):
+    """An edit of a base asset on the made-up patch: every byte of "pattern" changed."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        tmp = Path(self.tmp.name)
+        self.game, patch, self.stream = made_up(tmp)
+        self.project = nxcr_project.RecipeProject(patch, [self.game])
+        self.new = bytes(x ^ 0xFF for x in self.project.stored("pattern"))
+        self.out = self.project.save({"pattern": self.new}, tmp / "edited.nxc")
+        self.again = nxcr_project.RecipeProject(self.out["nxc"], [self.game])
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_inf1_nex_md5_is_the_new_default_build(self):
+        game = self.game.read_bytes()
+        old = nxc.text_fields(self.project.patch, b"INF1")["nex_md5"]
+        new = nxc.text_fields(self.again.patch, b"INF1")["nex_md5"]
+        self.assertEqual(old, hashlib.md5(nxc.apply(self.project.patch, game=game)).hexdigest())
+        self.assertEqual(new, hashlib.md5(nxc.apply(self.again.patch, game=game)).hexdigest())
+        self.assertNotEqual(new, old)
+        self.assertEqual(self.again.stored("pattern"), self.new)
+
+    def test_a_set_keeps_its_own_bytes(self):
+        """Painted: bytes 0 to 15 its own change, 16 to 31 (its asset, the base's byte) as they were, 32 to 63 (masked
+        there, the base's byte) the edit."""
+        old, new = self.project.stored("pattern"), self.new
+        before = self.project.banks("painted")[10][:64]
+        after = self.again.banks("painted")[10][:64]
+        self.assertNotEqual(before[:16], old[:16])
+        self.assertEqual(before[16:], old[16:])
+        self.assertEqual(after, before[:32] + new[32:])
+        self.assertEqual(self.again.stored("colours"), self.project.stored("colours"))
+        self.assertEqual(self.again.banks("base")[10][:64], new)
+
+
+@unittest.skipUnless(nxcr_project and ZX0, "set NXC_ZX0_DIR (and install Pillow)")
+class TwoReleases(unittest.TestCase):
+    """A recipe for two releases of the made-up game, each with an asset of its own (pattern, pattern-u)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.game, self.patch, _ = made_up(self.dir, other=True)
+        self.other = self.dir / "other.z80"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_each_release_has_its_own_assets(self):
+        """With either original: its release's assets only, none pending, all read back, rebuilt byte for byte; the
+        other release's asset is not this original's to change."""
+        for n, (original, mine, theirs) in enumerate(((self.game, {"pattern", "colours"}, ["pattern-u"]),
+                                                      (self.other, {"pattern-u", "colours"}, ["pattern"]))):
+            with self.subTest(original.name):
+                project = nxcr_project.RecipeProject(self.patch, [original])
+                self.assertEqual((set(project.assets), project.other_releases, project.pending()), (mine, theirs, []))
+                self.assertFalse(project.exportable(theirs[0]))
+                folder = self.dir / f"export{n}"
+                self.assertEqual(set(project.export_all(folder)), mine)
+                self.assertEqual(project.read_folder(folder), {})
+                written = project.save({}, self.dir / f"same{n}.nxc")
+                self.assertEqual(Path(written["nxc"]).read_bytes(), project.patch)
+                self.assertEqual(Path(written["nxcr"]).read_bytes(), project.recipe_data)
+                with self.assertRaisesRegex(ValueError, "another release's"):
+                    project.read({theirs[0]: b""})
+
+    def test_an_edit_keeps_the_other_release(self):
+        """An edit through one release: the recipe is the same bytes (its entries for the other release too), and the
+        other release opens the new patch, its guard holding; one build serves both, so its asset shows the edit."""
+        project = nxcr_project.RecipeProject(self.patch, [self.game])
+        new = bytes(x ^ 0xFF for x in project.stored("pattern"))
+        written = project.save({"pattern": new}, self.dir / "edited.nxc")
+        self.assertEqual(Path(written["nxcr"]).read_bytes(), project.recipe_data)
+        other = nxcr_project.RecipeProject(written["nxc"], [self.other])
+        self.assertEqual(other.stored("pattern-u"), new)
+        self.assertEqual(other.stored("colours"), project.stored("colours"))
 
 
 if __name__ == "__main__":

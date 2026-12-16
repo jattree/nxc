@@ -151,10 +151,14 @@ class RecipeProject:
         self.opened = nxc.check_key(self.patch, self.game)
         self.views = {vid: v for vid, v in doc["views"].items()
                       if self.target in v["targets"] and not set(v.get("requires") or ()) - codecs.CAPABILITIES}
-        self.assets = codecs.every(doc)
-        for aid, a in self.assets.items():
+        every = codecs.every(doc)
+        for aid, a in every.items():
             if a["view"] not in doc["views"]:
                 raise ValueError(f"Asset {aid} names an unknown view.")
+        # This original's assets: those of a view that names its target, even one these tools cannot build (pending).
+        # Another release's assets are not exported, read or checked here; a save keeps their recipe entries as they are.
+        self.assets = {aid: a for aid, a in every.items() if self.target in doc["views"][a["view"]]["targets"]}
+        self.other_releases = sorted(set(every) - set(self.assets))
         self._nex, self._banks = {}, {}
         self.src = codecs.Source(doc, self.banks, self.patch, self.packs, self.nex, ordered[0], self.target)
         self.paths = self.export_paths()
@@ -190,8 +194,8 @@ class RecipeProject:
     # ------------------------------------------------------------------------------------------ export
 
     def exportable(self, aid):
-        a = self.assets[aid]
-        return a["view"] in self.views and codecs.supported(a)
+        a = self.assets.get(aid)                      # None: another release's asset
+        return a is not None and a["view"] in self.views and codecs.supported(a)
 
     def readable(self, aid):
         return self.exportable(aid) and codecs.readable(self.assets[aid])
@@ -244,6 +248,10 @@ class RecipeProject:
     def read(self, files):
         """{aid: file bytes} -> {aid: what it holds now} for the assets whose file changes them, read in dependency
         order. A preview whose file changes it, or a file for an asset with no reader, is refused."""
+        other = set(files) & set(self.other_releases)
+        if other:
+            raise ValueError("These assets are another release's: open the patch with that release's files to change "
+                             "them: " + ", ".join(sorted(other)))
         unknown = set(files) - set(self.assets)
         if unknown:
             raise ValueError("Unknown assets: " + ", ".join(sorted(unknown)))
@@ -272,9 +280,25 @@ class RecipeProject:
                  if self.readable(aid) and (folder / self.paths[aid]).is_file()}
         return self.read(files)
 
+    def owned(self):
+        """{stream: {(bank, offset)}}: the bytes each set's own assets hold, in the views that select the set."""
+        if not hasattr(self, "_owned"):
+            self._owned = {}
+            for a in self.assets.values():
+                if isinstance(a.get("owner"), int) and a.get("spans"):
+                    self._owned.setdefault(a["owner"], set()).update(positions(a["spans"]))
+        return self._owned
+
+    def pinned(self, stream, chunks, base_writes):
+        """The bytes a base edit changes that the set's own assets hold where the set left the base's byte (its chunks
+        do not write it). Shared spans are aliases: the edit is the base asset's, so the set keeps its byte there and
+        its asset is unchanged (spec/NXCR-FORMAT.md, "Read, import and save")."""
+        return (set(base_writes) & self.owned().get(stream, set())) - covered(chunks)
+
     def unmasked(self):
         """{aid: [views]}: an editable asset's bytes a view shows but does not mask, so its guard fails after an edit
-        there (spec/NXCR-FORMAT.md: every editable footprint is masked in each view it is visible in)."""
+        there (spec/NXCR-FORMAT.md: every editable footprint is masked in each view it is visible in). A base asset is
+        not shown where a set of the view changes the byte or holds it in an asset of its own."""
         st, bl = self.opened[:2]
         chunks = {e["stream"]: covered(dict(nxc.read_set(st, e)[1]))
                   for e in (nxc.parse_set(d) for t, d in bl if t == nxc.SET_TAG)}
@@ -290,8 +314,8 @@ class RecipeProject:
                 if view["base"] == "plain":
                     continue
                 streams = [x["stream"] for x in view["sets"]]
-                if owner == "base":
-                    shown = places - set().union(*(chunks.get(x, set()) for x in streams))
+                if owner == "base":                   # neither a set's changes nor its own assets (kept: pinned)
+                    shown = places - set().union(*(chunks.get(x, set()) | self.owned().get(x, set()) for x in streams))
                 else:
                     shown = places if owner in streams else set()
                 if shown - masks[vid]:
@@ -382,6 +406,8 @@ class RecipeProject:
             if not base_changed and not mine:
                 continue
             alone = bytearray(overlay(new_base, chunks))
+            for b, o in self.pinned(e["stream"], chunks, base_writes):
+                alone[starts[b] + o] = old_base[starts[b] + o]     # the set's own asset keeps its byte
             for (b, o), v in mine.items():
                 alone[starts[b] + o] = v
             alone = bytes(alone)
@@ -402,6 +428,8 @@ class RecipeProject:
                 d = self.set_block(st, d, old_chunks[d[0]], new_chunks[d[0]], crcs[d[0]])
             elif tag == b"OUT1" and base_changed:
                 d = st.block(b"OUT1")(struct.pack("<II", zlib.crc32(new_base), len(new_base)))
+            elif tag == b"INF1" and base_changed:
+                d = self.with_nex_md5(d, new_base)
             elif tag == b"SCR1" and screen is not None:
                 k = struct.unpack_from("<BH", d)[0]
                 part = new_base[512 + k * nxc.SCREEN_CHUNK:512 + min(size, (k + 1) * nxc.SCREEN_CHUNK)]
@@ -430,6 +458,13 @@ class RecipeProject:
             result = nxc.with_pak(result, game)
         self.verify(result, writes, screen, old_chunks, trainers is not None)
         return result
+
+    @staticmethod
+    def with_nex_md5(d, nex):
+        """INF1 with its nex_md5 that of the new default build, as nxc.py make writes it (the MD5 of the .nex it is
+        given, which the patch with every option off rebuilds); the line where it was, and none if it had none."""
+        return b"\n".join(b"nex_md5=" + hashlib.md5(nex).hexdigest().encode() if line.startswith(b"nex_md5=") else line
+                          for line in d.split(b"\n"))
 
     @staticmethod
     def set_block(st, d, old, new, crc):
@@ -487,13 +522,14 @@ class RecipeProject:
                                      f"{e['name'].decode()} and {f['name'].decode()} change the same bytes.")
 
     def expected(self, vid, writes, screen, old_chunks):
-        """What a view must build after the edit: base changes where no set of the view changes the byte, its sets'
-        changes, the new screen."""
+        """What a view must build after the edit: base changes where no set of the view changes the byte or holds it in
+        an asset of its own, its sets' changes, the new screen."""
         view = self.views[vid]
         out = bytearray(self.nex(vid))
         starts = bank_starts(out)
         chosen = [s["stream"] for s in view["sets"]]
-        hidden = set().union(*(covered(old_chunks[s]) for s in chosen)) if chosen else set()
+        base = writes.get("base", {})
+        hidden = set().union(*(covered(old_chunks[s]) | self.pinned(s, old_chunks[s], base) for s in chosen))
         for (b, o), v in writes.get("base", {}).items():
             if (b, o) not in hidden:
                 out[starts[b] + o] = v
@@ -505,8 +541,13 @@ class RecipeProject:
         return bytes(out)
 
     def verify(self, result, writes, screen, old_chunks, trainers):
-        """The new patch against every view: it opens, builds what the edit asks for and keeps the view's guard."""
+        """The new patch against every view: it opens, builds what the edit asks for and keeps the view's guard; INF1's
+        nex_md5, where the edit changed it, is the new default build's."""
         nxc.check_key(result, self.game)
+        md5 = nxc.text_fields(result, b"INF1").get("nex_md5")
+        if md5 != nxc.text_fields(self.patch, b"INF1").get("nex_md5") \
+                and md5 != hashlib.md5(nxc.apply(result, game=self.game)).hexdigest():
+            raise ValueError("The new patch's INF1 nex_md5 is not that of its default build.")
         unguarded = []
         for vid, view in self.views.items():
             if view["base"] == "plain":
