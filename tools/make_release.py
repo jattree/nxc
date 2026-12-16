@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the release a player copies to a Next's SD card: a folder, and a zip of it, holding INSTALL.NEX,
-README-INSTALL.txt, nxc/ with every published patch, each .nxc with its .nfo, and two lists. What does not change from
+README-INSTALL.txt, nxc/ with every published patch, each .nxc with its .nfo (and its .nxb, the picture pack, when its
+INF1 names one), and two lists. What does not change from
 one release to the next is inside INSTALL.NEX itself, after its banks (firmware/install.asm, "the tail"): the loader
 and its hand-off that it installs, the nxc folder's README, and the Fogjaw ident it plays. Python 3 and its standard
 library only.
@@ -9,8 +10,11 @@ library only.
                                           [--sign KEY_FILE]
 
 It writes OUT_DIR/nxc-install/ and OUT_DIR/nxc-install.zip. The published patches are those patches/manifest.tsv lists,
-each checked against the MD5 there. No game file is ever included: only the files named here go in, and the finished
-folder is checked for anything else before the zip is made.
+each checked against the MD5 there. A patch whose INF1 names a picture pack (nxb=GAME_ID FITS CHOICE BANK:OFFSET,
+spec/NXB-FORMAT.md) ships its .nxb beside it: the manifest's fifth column, "pack md5", gives the pack's MD5, and the
+pack must be there, have that MD5, pass the menu's check against the patch's nxb line (tools/nxc.py nxb-check) and the
+whole check spec/NXB-FORMAT.md gives tools (check_pack), or the release is refused. No game file is ever included:
+only the files named here go in, and the finished folder is checked for anything else before the zip is made.
 
 The lists, which INSTALL.NEX and setup_card.py read (CRLF lines, ASCII):
 
@@ -24,15 +28,15 @@ in SHOW/<letter>/, packed by tools/show_pack.py from the clip files in show/ for
 (spec/SHOW-FORMAT.md). They hold rendered pixels only. --no-show leaves them out.
 
 - KNOWN.TXT: "NXC known", then a line, in the same form, for each file an earlier release published that this one
-  does not have in that form: every .nxc that patches/manifest.tsv listed at any commit, its .nfo, and the nxc
-  folder's README.txt, from the repository's history. A card set up before INSTALL.NEX kept a record has its own
+  does not have in that form: every .nxc that patches/manifest.tsv listed at any commit, its .nfo, its .nxb if the
+  manifest gave a pack MD5 for it there, and the nxc folder's README.txt, from the repository's history. A card set up before INSTALL.NEX kept a record has its own
   files recognised by these.
 
 For updates over Wi-Fi (spec/UPDATE-PROTOCOL.md) a release also has a file list, FILES.TXT, which the updates site
 holds and the release folder does not: every file above, each with its BLAKE2s-256 (files_list). --sign KEY_FILE
 signs it (tools/nxc_sign.py): OUT_DIR/nxc-update.txt is the announcement the site serves as nxc/u1.
 """
-import argparse, hashlib, os, re, shutil, subprocess, sys, time, zipfile, zlib
+import argparse, hashlib, json, os, re, shutil, struct, subprocess, sys, time, zipfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -42,6 +46,7 @@ FIXED = (('dot', 'NXCLOAD'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'), ('nxc'
 SOURCE = {('dot', 'NXCLOAD'): ('dot', 'NEXCLASH')}  # the loader is installed as .nxcload; its file here keeps its name
 CARRIED_BEFORE = {'dot/NEXCLASH'}           # what an older INSTALL.NEX carried under another name: still read from it
 PATCH_TYPES = ('.nxc', '.nfo')
+PACK_TYPE = '.nxb'                  # the picture pack, beside a patch whose INF1 names one (spec/NXB-FORMAT.md)
 LIST = 'RELEASE.TXT'
 KNOWN = 'KNOWN.TXT'
 IDENT = (('fogjaw', 'IDENT.GIN'), ('fogjaw', 'IDENT.GMS'))          # firmware/fogjaw/'s, in INSTALL.NEX
@@ -62,8 +67,9 @@ What is here
   INSTALL.NEX      sets up your Next's SD card for .nxc patches, keeps it
                    up to date, and takes nxc off it again. It carries the
                    loader and its hand-off that it puts on the card
-  nxc              every published patch, one folder for each game
-  RELEASE.TXT      this release: its id, then every file, its size and CRC
+  nxc              every published patch, one folder for each game: its
+                   .nxc, its .nfo, and its .nxb picture pack if it has one
+  RELEASE.TXT     this release: its id, then every file, its size and CRC
   KNOWN.TXT        the files earlier releases published, so that INSTALL.NEX
                    can tell its own files from yours on any card
 
@@ -165,8 +171,10 @@ def md5(path):
         return hashlib.md5(g.read()).hexdigest()
 
 
-def published(patches):
-    """(folder, file name) of each published patch, from manifest.tsv, each checked against its MD5 there."""
+def published(patches, packs=None):
+    """(folder, file name) of each published patch, from manifest.tsv, each checked against its MD5 there, and its
+    picture pack, if its INF1 names one, against its pack MD5 there and the patch's nxb line (check_pack). packs, a set
+    if given, gets the (folder, file name) of each patch that ships a pack."""
     manifest = os.path.join(patches, 'manifest.tsv')
     with open(manifest, encoding='utf-8') as g:
         rows = manifest_rows(g.read())
@@ -185,12 +193,124 @@ def published(patches):
             raise Refused('%s does not have the MD5 manifest.tsv gives' % path)
         if not os.path.isfile(path[:-4] + '.nfo'):
             raise Refused('%s has no .nfo beside it' % path)
+        if check_pack(path, pack_md5(row)) and packs is not None:
+            packs.add((folder, name))
         out.append((folder, name))
     return out
 
 
 def manifest_rows(text):
     return [line.rstrip('\r\n').split('\t') for line in text.splitlines()[1:] if line.strip()]
+
+
+def pack_md5(row):
+    """A manifest row's fifth column, the MD5 of the patch's picture pack: '' for a patch without one."""
+    return row[4].strip() if len(row) > 4 else ''
+
+
+def patch_types(folder, name, packs=()):
+    """The extensions of a published patch's files in a release: the .nxc and .nfo, and the .nxb if it ships one."""
+    return PATCH_TYPES + ((PACK_TYPE,) if (folder, name) in packs else ())
+
+
+# ---- the picture pack beside a patch (spec/NXB-FORMAT.md)
+
+def check_pack(path, want):
+    """Refuses a published patch (path, its .nxc) whose picture pack is not right: with an nxb line in its INF1, its .nxb
+    must be beside it, have the MD5 want (the manifest's), pass the menu's check against the line (tools/nxc.py
+    nxb-check: the first 512 bytes and the length) and the whole check below, and have the SHA-256 and size the .nxcr
+    beside it gives for it, if that names it. Without one, the manifest must give no pack MD5 and no .nxb may be
+    beside it. True if the patch ships a pack."""
+    sys.path.insert(0, HERE)
+    import nxc
+    with open(path, 'rb') as g:
+        f = g.read()
+    try:
+        line = nxc.pack_of(f)
+    except Exception:                               # (not a patch nxc.py reads: it names no pack)
+        line = None
+    pack = path[:-4] + PACK_TYPE
+    if line is None:
+        if want:
+            raise Refused('manifest.tsv gives a pack MD5 for %s, whose INF1 names no picture pack (no nxb line)' % path)
+        if os.path.exists(pack):
+            raise Refused('%s is beside %s, whose INF1 names no picture pack (no nxb line): take it away, or give the '
+                          'patch its nxb line' % (pack, path))
+        return False
+    if not os.path.isfile(pack):
+        raise Refused('%s names a picture pack (nxb=%s %s) but has no %s beside it' % (path, line['game_id'],
+                                                                                      line['fits'], PACK_TYPE))
+    if not want:
+        raise Refused('%s names a picture pack, and manifest.tsv gives no pack MD5 for it (its fifth column)' % path)
+    with open(pack, 'rb') as g:
+        data = g.read()
+    if hashlib.md5(data).hexdigest() != want:
+        raise Refused('%s does not have the pack MD5 manifest.tsv gives' % pack)
+    why = nxc.nxb_check(data, line)
+    if why:
+        raise Refused('%s fails the menu\'s check against its patch\'s nxb line (nxb=%s %s): %s, "%s"'
+                      % (pack, line['game_id'], line['fits'], why, nxc.PACK_HELP[why]))
+    why = pack_whole(data)
+    if why:
+        raise Refused('%s is damaged: %s' % (pack, why))
+    recipe = path[:-4] + '.nxcr'
+    if os.path.isfile(recipe):
+        try:
+            with open(recipe, 'rb') as g:
+                listed = json.loads(g.read()).get('packs') or []
+        except ValueError:
+            listed = []
+        for entry in listed:
+            if isinstance(entry, dict) and entry.get('file') == os.path.basename(pack):
+                if entry.get('size') != len(data) or entry.get('sha256') != hashlib.sha256(data).hexdigest():
+                    raise Refused('%s is not the pack %s records (its size and SHA-256)' % (pack, recipe))
+    return True
+
+
+NXB_TEXTS = (('target_system', 24, 64), ('game_id', 88, 128), ('fits', 216, 64), ('codec', 280, 64))
+
+
+def pack_whole(data):
+    """Why a .nxb fails what spec/NXB-FORMAT.md has tools on a computer check beyond the menu's check (nxc.nxb_check):
+    the entry table against table_crc, its keys ascending and its entries in place, every entry's CRC-32, the text
+    fields, the revision, and every byte that is not a field, a table entry or an entry's data zero. None if it
+    passes."""
+    if len(data) < 512:
+        return 'shorter than its header'
+    count, esize, table_crc, revision = struct.unpack_from('<HHIH', data, 12)
+    end = 512 + 16 * count
+    if count < 1 or esize != 16 or len(data) < end:
+        return 'no entry table'
+    if zlib.crc32(data[512:end]) != table_crc:
+        return 'its entry table does not have its table_crc'
+    if revision < 1:
+        return 'its revision is 0'
+    for name, at, size in NXB_TEXTS:
+        raw = data[at:at + size]
+        text = raw.split(b'\0', 1)[0]
+        if not text or len(text) == size or any(raw[len(text):]) or not all(0x21 <= c <= 0x7E for c in text):
+            return 'its %s is not printable ASCII ended by zeros' % name
+    used = [(0, 22 if data[5] == 0 else 24)] + [(at, at + size) for _, at, size in NXB_TEXTS] + \
+        [(508 if data[5] == 0 else 344, end)]     # (a later minor version may use the header's zero bytes)
+    last = None
+    for i in range(count):
+        key, at, length, crc = struct.unpack_from('<IIII', data, 512 + 16 * i)
+        if last is not None and key <= last:
+            return 'its keys are not ascending (entry %d)' % i
+        if at < used[-1][1] or length < 1 or at + length > len(data):
+            return 'entry %d (key %08x) is out of place' % (i, key)
+        if zlib.crc32(data[at:at + length]) != crc:
+            return 'entry %d (key %08x) does not have its CRC-32' % (i, key)
+        used.append((at, at + length))
+        last = key
+    at = 0
+    for start, stop in used:
+        if any(data[at:start]):
+            return 'a byte that should be zero, at %d to %d, is not' % (at, start)
+        at = max(at, stop)
+    if any(data[at:]):
+        return 'a byte after the last entry is not zero'
+    return None
 
 
 def card_name(name, rel):
@@ -211,12 +331,13 @@ def check_names(name, files):
                       % (len(long), NEXT_NAME_MAX, long[0][0], card_name(name, long[0][1])))
 
 
-def expected(patch_list, show=()):
-    """Every file the release holds, by its path in it. show: the clips' paths from nxc/_games/."""
+def expected(patch_list, show=(), packs=()):
+    """Every file the release holds, by its path in it. show: the clips' paths from nxc/_games/; packs: the patches
+    that ship a picture pack (published)."""
     files = {'INSTALL.NEX', 'README-INSTALL.txt', LIST, KNOWN, 'nxc/%s/%s' % GAMES}
     files |= {'nxc/%s/%s' % (GAMES[0], n) for n in show}
     for folder, name in patch_list:
-        for ext in PATCH_TYPES:
+        for ext in patch_types(folder, name, packs):
             files.add('nxc/%s/%s' % (folder, name[:-4] + ext))
     return files
 
@@ -450,7 +571,8 @@ def files_list(release):
 
 def history(root=ROOT):
     """(path, crc, size) of every file a release could have published, from the repository's history: each .nxc
-    patches/manifest.tsv listed at any commit, with its .nfo, and sdcard/nxc/README.txt. Empty outside a repository."""
+    patches/manifest.tsv listed at any commit, with its .nfo and, if the row gave a pack MD5, its .nxb, and
+    sdcard/nxc/README.txt. Empty outside a repository."""
     def git(*args, **kw):
         return subprocess.run(['git', '-C', root] + list(args), capture_output=True, **kw)
     r = git('rev-list', 'HEAD', '--', 'patches/manifest.tsv', 'sdcard/nxc/README.txt')
@@ -473,7 +595,7 @@ def history(root=ROOT):
             rel = row[0]
             if not rel.endswith('.nxc') or rel.count('/') != 1 or not rel.isascii():
                 continue
-            for name in (rel, rel[:-4] + '.nfo'):
+            for name in (rel, rel[:-4] + '.nfo') + ((rel[:-4] + PACK_TYPE,) if pack_md5(row) else ()):
                 if 'patches/' + name in tree:
                     want.add(('nxc/' + name, tree['patches/' + name]))
     blobs = sorted({b for _, b in want})
@@ -497,8 +619,9 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
     if not os.path.isfile(nex):
         raise Refused('%s is missing: assemble it (firmware/README.md, "INSTALL.NEX")' % nex)
     check_tail(nex, root)
-    patch_list = published(patches)
-    check_names(name, expected(patch_list))
+    packs = set()
+    patch_list = published(patches, packs)
+    check_names(name, expected(patch_list, packs=packs))
     release = os.path.join(out_dir, name)
     if os.path.exists(release):
         if not os.path.isfile(os.path.join(release, 'INSTALL.NEX')):
@@ -510,7 +633,7 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
         g.write(README.format(name=name, installer=installer_version(root)))
     for folder, fname in patch_list:
         os.makedirs(os.path.join(release, 'nxc', folder), exist_ok=True)
-        for ext in PATCH_TYPES:
+        for ext in patch_types(folder, fname, packs):
             f = fname[:-4] + ext
             shutil.copyfile(os.path.join(patches, folder, f), os.path.join(release, 'nxc', folder, f))
     os.makedirs(os.path.join(release, 'nxc', GAMES[0]))
@@ -524,8 +647,9 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
     for top, _, files in os.walk(release):
         for f in files:
             found.add(os.path.relpath(os.path.join(top, f), release).replace(os.sep, '/'))
-    if found != expected(patch_list, clips):
-        raise Refused('the release holds something it should not: %s' % sorted(found ^ expected(patch_list, clips)))
+    if found != expected(patch_list, clips, packs):
+        raise Refused('the release holds something it should not: %s' % sorted(found ^ expected(patch_list, clips,
+                                                                                                packs)))
     check_names(name, found)
     if make_zip:
         archive = os.path.join(out_dir, name + '.zip')
@@ -534,8 +658,9 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
                 z.write(os.path.join(release, rel), name + '/' + rel)
         os.replace(archive + '.part', archive)
         say('wrote %s' % archive)
-    say('wrote %s: release %s, INSTALL.NEX and %d patches for %d games' % (release, rid, len(patch_list),
-                                                                           len({f for f, _ in patch_list})))
+    say('wrote %s: release %s, INSTALL.NEX and %d patches for %d games%s' % (
+        release, rid, len(patch_list), len({f for f, _ in patch_list}),
+        ', %d with a picture pack' % len(packs) if packs else ''))
     return release
 
 
