@@ -2624,7 +2624,7 @@ PACK_EXT = '.nxb'
 NXB_MAGIC = b'NXBP'; NXB_HEADER = 512; NXB_ENTRY = 16; NXB_MACHINE = 'spectrum-next'
 NXB_FIELDS = (('target_system', 24, 64), ('game_id', 88, 128), ('fits', 216, 64), ('codec', 280, 64))
 GAME_ID_RULE = r'[a-z0-9]+(-[a-z0-9]+)*-[0-9]{4}'; FITS_RULE = r'[a-z][a-z0-9._-]*'
-PACK_HELP = {'missing': 'Needs its .nxb pack beside the  patch', 'damaged': 'Its .nxb pack is damaged',
+PACK_HELP = {'missing': 'Needs its .nxb beside the patch', 'damaged': 'Its .nxb pack is damaged',
              'other': 'The .nxb is for another build', 'long': 'The path to its .nxb is too long'}   # the line's help when it is N/A
 
 def inf1_head(f, limit=PACK_READ):
