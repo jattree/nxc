@@ -4,9 +4,28 @@
 
 ## Files a contributor needs
 
-For a contributor release, ship `Game.nxc`, `Game.nfo` and `Game.nxcr` together. The player can run any existing patch under the [NXC specification](NXC-FORMAT.md). An editor looks for the recipe with the same stem as the selected patch, or lets the contributor select it explicitly. A contributor supplies their own matching original game. The recipe carries metadata, locations and encoding instructions. Game dumps, extracted art, music, dialogue and executable scripts belong outside it.
+For a contributor release, ship `Game.nxc`, `Game.nfo` and `Game.nxcr` together, and `Game.nxb` when the patch has painted scenery ([NXB-FORMAT.md](NXB-FORMAT.md), a draft). The player can run any existing patch under the [NXC specification](NXC-FORMAT.md). An editor looks for the recipe with the same stem as the selected patch, or lets the contributor select it explicitly. A contributor supplies their own matching original game. The recipe carries metadata, locations and encoding instructions. Game dumps, extracted art, music, dialogue and executable scripts belong outside it.
 
 The editor applies the **selected patch** to the matching original, exports the current assets, imports the contributor's changes and saves a new patch. A contributor who opens a patch with repainted sprites gets those sprites. Opening a derived patch resumes from the saved work. All steps must work offline with the editor and the codecs it advertises.
+
+## What a recipe explains
+
+**Everything in the meal.** Every new or updated patch's recipe explains everything the `.nxc` and its `.nxb` add to
+the game or change in it ([NXC-SYSTEM.md](NXC-SYSTEM.md) has the whole picture):
+
+- **Every asset:** sprites, scenery, tiles, palettes, fonts, text, music and effects, and every `.nxb` entry, each with
+  what it is, where it lives, what it was made from (`credits`, `catalogue.authoring_references`) and its codec.
+- **Every option and cheat**, and **every change to the game's code** as a `feature`: where it patches and what it does.
+- **Coverage** `complete` in every category the patch touches, for every view, never left unreported.
+
+**Both ways.** The recipe takes the meal apart and puts it back. With the player's original it exports every asset,
+and it imports every asset, changed or not, into a new patch. Every asset in a new or updated recipe is `editable`;
+`preview` stays valid in recipes made before this rule (2026-12-16), which reach it when their patch next changes.
+Taken apart, the assets are the patch's ingredients: an exporter can write them in the shared INGREDIENTS form, for
+the same game on another machine ([NXC-SYSTEM.md](NXC-SYSTEM.md), "Every machine has its own meal").
+
+Recipe 1.0 locates assets in the reconstructed game's banks. Describing `.nxb` entries needs a recipe capability that
+is not defined yet; it comes with the first released `.nxb`.
 
 ## Encoding, names and versions
 
@@ -83,7 +102,7 @@ Report coverage **per view and category**. The core category IDs are `sprites`, 
 | --- | --- |
 | `unmapped` | Known category with no exposed items. |
 | `partial` | Some items are exposed. Others may still need research. |
-| `complete` | All known items in that category and view are exposed. Each item's access field says whether it can be edited. |
+| `complete` | All known items in that category and view are exposed. Each item's access field says whether it can be edited; in a new or updated recipe, every item is `editable` ("What a recipe explains"). |
 | `not-applicable` | The category is absent in this view. |
 
 An asset has a stable ID, label, category (`kind`), one view, `editable` or `preview` access, a portable export filename, a versioned codec, parameters and ordered spans. Every listed asset's category must have `partial` or `complete` coverage. A codec can export a sheet containing many poses. Use separate asset IDs for distinct languages or option-specific copies. `language` is an optional BCP 47 tag such as `en`, `es`, `ru` or `pl`. Glyph maps and text limits belong to the asset's codec. A recipe can declare dependencies on a font and on a print routine.
@@ -133,7 +152,7 @@ The [JSON Schema](NXCR-1.0.schema.json) checks the exact 1.0 structure, using [D
 
 In `credits`, record who did which work, optionally scoped to assets. In `checks`, record the target, view, check kind, result, tester and evidence. Omitted asset lists cover the whole view. Include the tested patch's SHA-256 when reporting a release check, so evidence stays attributable after edits.
 
-Before shipping an editable recipe, export and reimport every advertised editable item unchanged for each supported view and target. Compare the resulting patch byte for byte. Exercise an actual edit in each supported codec/owner path, reopen the new patch, check unrelated choices and record what was verified in-game separately. Keep evidence of incomplete coverage. Published recipes and codec vectors should continue to run against later editor releases.
+Before shipping an editable recipe, export and reimport every advertised editable item unchanged for each supported view and target. Compare the resulting patch byte for byte. For a new or updated patch that is every asset in the recipe, and the rebuilt `.nxb` too when there is one. Exercise an actual edit in each supported codec/owner path, reopen the new patch, check unrelated choices and record what was verified in-game separately. Keep evidence of incomplete coverage. Published recipes and codec vectors should continue to run against later editor releases.
 
 ## Worked example
 

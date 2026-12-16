@@ -6,6 +6,18 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.16: how the files fit together; recipes explain everything; the `.nxb` draft
+
+- **What:** no change to the `.nxc` format. [NXC-SYSTEM.md](NXC-SYSTEM.md) is new: how the `.nxc`, `.nfo`, `.nxcr`,
+  `.nxb` and the shared ingredients fit together, and what is supported today. [NXCR-FORMAT.md](NXCR-FORMAT.md) gains
+  "What a recipe explains": a new or updated patch's recipe explains everything its `.nxc` and `.nxb` add or change,
+  works both ways, and has every asset `editable`. [NXB-FORMAT.md](NXB-FORMAT.md) is new: the scenery pack's layout,
+  a draft until it is agreed and frozen as 1.0.
+- **Reader needs:** nothing. No loader reads a `.nxb` yet; the patch's keys for its pack come with the loader that
+  reads them.
+- **Stubs:** none changed.
+- **Vectors:** none changed.
+
 ## Contributor recipes and the reserved plain-game language profile
 
 - The companion [NXCR standard](NXCR-FORMAT.md) records editable assets, feature ownership and verification. Playing an existing patch still requires only its previously supported inputs.

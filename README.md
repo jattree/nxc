@@ -221,9 +221,11 @@ NextZXOS update: open `INSTALL.NEX` again, or set up the card again another way.
 
 ## The patches
 
-[`patches/`](patches/) has a folder for each game, holding its `.nxc` and a `.nfo`. The `.nfo` names the exact game
-file the patch needs, and says what the patch changes, its options and cheats, how it was tested and who made it.
-None of them holds the game: a patch holds only what it adds, and only your own copy of the game unlocks it.
+[`patches/`](patches/) has a folder for each game, holding its `.nxc`, its `.nfo` and its `.nxcr`. The `.nfo` names
+the exact game file the patch needs, and says what the patch changes, its options and cheats, how it was tested and
+who made it. The `.nxcr` is the recipe: where everything the patch adds lives, for anyone who wants to change it. None
+of them holds the game: a patch holds only what it adds, and only your own copy of the game unlocks it. How the files
+fit together, and what is supported today, is in [spec/NXC-SYSTEM.md](spec/NXC-SYSTEM.md).
 
 ## One-time card setup on a computer, or by hand
 
@@ -295,12 +297,15 @@ holds.
 
 **Documents**
 
+- [spec/NXC-SYSTEM.md](spec/NXC-SYSTEM.md): how the `.nxc`, `.nfo`, `.nxcr`, `.nxb` and shared ingredients fit
+  together, and what is supported today
 - [docs/MAKING-A-PATCH.md](docs/MAKING-A-PATCH.md): making a patch, adding to one, what the tools need, and the tests
 - [cardbuilder/README.md](cardbuilder/README.md): NXC Card Builder, how it finds and copies games, and how its releases
   are built and signed
 - [docs/BUILDING-A-NEX.md](docs/BUILDING-A-NEX.md): building a .nex from a patch on a PC, step by step
 - [spec/NXC-FORMAT.md](spec/NXC-FORMAT.md): the format
 - [spec/NXCR-FORMAT.md](spec/NXCR-FORMAT.md) describes the contributor recipe shipped beside an editable patch. It covers game and engine identification, asset export and import, and compatibility.
+- [spec/NXB-FORMAT.md](spec/NXB-FORMAT.md): the painted scenery pack beside a patch, a draft
 - [Where Time Stood Still contributor release](contributors/wtss/README.md) includes the WTSS recipe, matching base patch and instructions for editing 105 mapped assets.
 - [spec/SHOW-FORMAT.md](spec/SHOW-FORMAT.md): the launcher's gameplay clips and clash wipes: the pack every release
   carries, how `tools/show_batch.py` makes them from our recordings for the whole catalogue (`show/COVERAGE.md` says
