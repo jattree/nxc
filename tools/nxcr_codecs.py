@@ -764,16 +764,21 @@ def l2_320_read(a, src, data, entry, done):
     return out
 
 
-def l2_160_decode(entry, fill):
-    if len(entry) < 10:
-        raise ValueError("A 256 x 160 entry starts with its five strips' lengths.")
-    out, at = bytearray(), 10
-    for k in range(5):
+def l2_strips_decode(entry, fill, strips):
+    """nxc.layer2-256x160-zx0@1 (five strips) and nxc.layer2-256x192-zx0@1 (six): a u16 length a strip, then the
+    streams, each an 8K strip of 32 lines; a length of 0 is a strip of the palette number fill."""
+    if len(entry) < 2 * strips:
+        raise ValueError(f"A 256 x {32 * strips} entry starts with its {strips} strips' lengths.")
+    out, at = bytearray(), 2 * strips
+    for k in range(strips):
         n = entry[2 * k] | entry[2 * k + 1] << 8
-        out += nxc.unzx0(bytes(entry[at:at + n]), 8192) if n else bytes((fill,)) * 8192
+        strip = nxc.unzx0(bytes(entry[at:at + n]), 8192) if n else bytes((fill,)) * 8192
+        if len(strip) != 8192:
+            raise ValueError(f"Strip {k} of a 256 x {32 * strips} entry does not give 8K.")
+        out += strip
         at += n
-    if at != len(entry) or len(out) != 256 * 160:
-        raise ValueError("The lengths of a 256 x 160 entry do not add up to it.")
+    if at != len(entry):
+        raise ValueError(f"The lengths of a 256 x {32 * strips} entry do not add up to it.")
     return bytes(out)
 
 
@@ -784,21 +789,26 @@ def l2_palette(a, src):
     return palette
 
 
-def l2_160_export(a, src, entry):
+L2_STRIPS = {"nxc.layer2-256x160-zx0@1": 5, "nxc.layer2-256x192-zx0@1": 6}
+
+
+def l2_strips_export(a, src, entry):
+    """An indexed PNG in the patch's palette; the 256 x 160 export also keeps the palette's bytes in its text chunk."""
+    strips = L2_STRIPS[a["codec"]]
     palette = l2_palette(a, src)
-    im = Image.frombytes("P", (256, 160), l2_160_decode(entry, a["params"]["fill"]))
+    im = Image.frombytes("P", (256, 32 * strips), l2_strips_decode(entry, a["params"]["fill"], strips))
     im.putpalette(palette_of(palette))
-    return png(im, {PALETTE_CHUNK: palette.hex()})
+    return png(im, {PALETTE_CHUNK: palette.hex()} if strips == 5 else None)
 
 
-def l2_160_read(a, src, data, entry, done):
+def l2_strips_read(a, src, data, entry, done):
     """Only the palette numbers are read: the colours are the patch's palette (its own asset)."""
-    fill = a["params"]["fill"]
-    pixels = indexed(data, (256, 160)).tobytes()
-    if pixels == l2_160_decode(entry, fill):
+    strips, fill = L2_STRIPS[a["codec"]], a["params"]["fill"]
+    pixels = indexed(data, (256, 32 * strips)).tobytes()
+    if pixels == l2_strips_decode(entry, fill, strips):
         return entry
     head, body = bytearray(), bytearray()
-    for k in range(5):
+    for k in range(strips):
         strip = pixels[k * 8192:(k + 1) * 8192]
         if set(strip) == {fill}:
             head += bytes(2)
@@ -1320,6 +1330,76 @@ def sts_read(a, src, data, entry, done):
     return out
 
 
+# Nodes of Yesod's planes: nxc.nodes-of-yesod-backdrop-zx0@1 (16 colours, n = 6, n x (page, offset, length), the
+# streams, each an 8K page of the 256 x 192 plane); a pixel is a palette number params.first to params.first + 15.
+NY_PAGES = 6
+
+
+def ny_decode(entry):
+    if len(entry) < 33 + 5 * NY_PAGES or entry[32] != NY_PAGES:
+        raise ValueError("A Nodes of Yesod plane entry starts with 16 colours and its 6 pages.")
+    out, end = bytearray(), 33 + 5 * NY_PAGES
+    for k in range(NY_PAGES):
+        page_no, at, n = struct.unpack_from("<BHH", entry, 33 + 5 * k)
+        if k and page_no != entry[33] + k or at != end or not n:
+            raise ValueError("The pages of a Nodes of Yesod plane entry are not in order.")
+        page = nxc.unzx0(bytes(entry[at:at + n]), 8192)
+        if len(page) != 8192:
+            raise ValueError("A stream of a Nodes of Yesod plane entry does not give 8K.")
+        out += page
+        end = at + n
+    if end != len(entry):
+        raise ValueError("The streams of a Nodes of Yesod plane entry do not add up to it.")
+    return bytes(entry[:32]), bytes(out)
+
+
+def ny_export(a, src, entry):
+    palette, pixels = ny_decode(entry)
+    first = a["params"]["first"]
+    if any(not first <= v < first + 16 for v in pixels):
+        raise ValueError(f"A Nodes of Yesod plane uses palette numbers {first} to {first + 15}.")
+    im = Image.frombytes("P", (256, 192), pixels)
+    rgb = [0] * (3 * (first + 16))
+    for i in range(16):
+        rgb[3 * (first + i):3 * (first + i) + 3] = next_rgb(palette[2 * i], palette[2 * i + 1])
+    im.putpalette(rgb)
+    return png(im, {PALETTE_CHUNK: palette.hex()})
+
+
+def ny_read(a, src, data, entry, done):
+    """The 16 colours at params.first on: a colour whose RGB is the text chunk's keeps the chunk's two bytes; a changed
+    one gets its RGB at nine bits. The pages keep their numbers."""
+    first = a["params"]["first"]
+    im = indexed(data, (256, 192))
+    pixels = im.tobytes()
+    if any(not first <= v < first + 16 for v in pixels):
+        raise ValueError(f"Use palette numbers {first} to {first + 15} only.")
+    rgb = (im.getpalette() or []) + [0] * 768
+    try:
+        kept = bytes.fromhex(im.text.get(PALETTE_CHUNK, ""))
+    except ValueError:
+        kept = b""
+    palette = bytearray()
+    for i in range(16):
+        colour = tuple(rgb[3 * (first + i):3 * (first + i) + 3])
+        hi, lo = (kept[2 * i], kept[2 * i + 1]) if len(kept) == 32 else nine(colour)
+        if next_rgb(hi, lo) != colour:
+            hi, lo = nine(colour)
+        palette += bytes((hi, lo))
+    if (bytes(palette), pixels) == ny_decode(entry):
+        return entry
+    head, body, at = bytearray(palette) + bytes([NY_PAGES]), bytearray(), 33 + 5 * NY_PAGES
+    for k in range(NY_PAGES):
+        z = zx0(pixels[k * 8192:(k + 1) * 8192])
+        window(at + len(body), len(z), f"Page {entry[33] + k}")
+        head += struct.pack("<BHH", entry[33] + k, at + len(body), len(z))
+        body += z
+    out = bytes(head + body)
+    if len(out) > 65535:
+        raise ValueError("The plane packs to more than the game's reader holds (64K).")
+    return out
+
+
 # ---------------------------------------------------------------------------------------------------- the table
 
 CODECS = {
@@ -1342,12 +1422,14 @@ CODECS = {
     "nxc.keep-planes-4bpp@1": Codec(".png", "span", keep_planes_export, keep_planes_read),
     "nxc.tilemap-8bit@1": Codec(".csv", "span", tilemap8_export, tilemap8_read),
     "nxc.layer2-320x256-zx0@1": Codec(".png", "pack", l2_320_export, l2_320_read),
-    "nxc.layer2-256x160-zx0@1": Codec(".png", "pack", l2_160_export, l2_160_read),
+    "nxc.layer2-256x160-zx0@1": Codec(".png", "pack", l2_strips_export, l2_strips_read),
+    "nxc.layer2-256x192-zx0@1": Codec(".png", "pack", l2_strips_export, l2_strips_read),
     "nxc.layer2-256x128@1": Codec(".png", "pack", l2_128_export, l2_128_read),
     "nxc.layer2-blocks8-zx0@1": Codec(".png", "pack", gb_export, gb_read),
     "nxc.cobra-stage-zx0@1": Codec(".png", "pack", cobra_export, cobra_read),
     "nxc.match-day-pitch-zx0@1": Codec(".png", "pack", md_export, md_read),
     "nxc.super-tank-simulator-scenery-zx0@1": Codec(".png", "pack", sts_export, sts_read),
+    "nxc.nodes-of-yesod-backdrop-zx0@1": Codec(".png", "pack", ny_export, ny_read),
 }
 # Exported for a look, never read back: music shown as register frames, or a sheet whose editable form is another asset.
 for _codec in ("nxc.ay-register-frames@1", "nxc.wizball.ay-phrases@1", "nxc.turrican-ii.ay-streams@1",

@@ -23,15 +23,25 @@ except ImportError:
     codecs = None
 
 ZX0 = os.environ.get("NXC_ZX0_DIR")
-# The toolkit's exports of the selfcheck inputs (nexclash/recipe_codecs.py at 36c06988): content digests.
+# The toolkit's exports of the selfcheck inputs (nexclash/recipe_codecs.py at 36c06988, and the two newer codecs at
+# the commits test_the_newer_pack_codecs names): content digests.
 KNOWN = {
     "nxc.layer2-320x256-zx0@1": "ccd791babd733ee0", "nxc.u16-table@1": "a6d097630688bf74",
     "nxc.layer2-256x128@1": "e51c76cea4576e30", "nxc.next-palette-8@1": "bda6275090ea361b",
     "nxc.layer2-256x160-zx0@1": "12304fc994b0dbe6", "nxc.byte-lines@1": "fedbcc8714299a20",
     "image-4bpp 32": "9f73f34359aa2a45", "image-4bpp 8": "4a111dbfbd657636",
     "nxc.keep-planes-4bpp@1": "d7baafbf1cbe27b6", "nxc.tilemap-8bit@1": "affeb61a364a9d5d",
-    "nxc.next-palette-8bit@1": "bda6275090ea361b",
+    "nxc.next-palette-8bit@1": "bda6275090ea361b", "nxc.layer2-256x192-zx0@1": "14887e20dff6a481",
+    "ny 0": "5731d4733aba0da0", "ny 16": "f2be5ad2af7070f2",
 }
+
+
+def selfcheck_palette(rnd):
+    """The toolkit selfcheck's 256 Next colours, its first use of the random stream."""
+    pal = bytearray()
+    for i in range(256):
+        pal += bytes((rnd.randrange(256), rnd.randrange(2) | (0x80 if i % 7 == 0 else 0)))
+    return bytes(pal)
 
 
 def content(data):
@@ -144,10 +154,7 @@ class Codecs(unittest.TestCase):
 
     def test_the_toolkit_selfcheck(self):
         rnd = random.Random(1988)
-        pal = bytearray()
-        for i in range(256):
-            pal += bytes((rnd.randrange(256), rnd.randrange(2) | (0x80 if i % 7 == 0 else 0)))
-        pal = bytes(pal)
+        pal = selfcheck_palette(rnd)
         pix = bytes(rnd.randrange(256) for _ in range(320 * 256))
         entry = pal + struct.pack("<10H", *[len(literal(pix[i:i + 8192])) for i in range(0, len(pix), 8192)])
         entry += b"".join(literal(pix[i:i + 8192]) for i in range(0, len(pix), 8192))
@@ -208,6 +215,44 @@ class Codecs(unittest.TestCase):
                 data = bytes(rnd.randrange(256) for _ in range(n))
             ext = ".csv" if codec == "nxc.tilemap-8bit@1" else ".png"
             self.both_ways(key, self.span_asset(codec, data, params, ext), self.source(data))
+
+    def test_the_newer_pack_codecs(self):
+        """nxc.layer2-256x192-zx0@1 (the toolkit at 5eb212b4) and nxc.nodes-of-yesod-backdrop-zx0@1 (at a4c5982d), on
+        the selfcheck's palette and then their own cases."""
+        rnd = random.Random(1988)
+        pal = selfcheck_palette(rnd)
+        pix = bytes(rnd.randrange(256) for _ in range(256 * 192))
+        span = {"palette": {"bank": 1, "offset": 0, "length": 512}}
+        strips = [literal(pix[k * 8192:(k + 1) * 8192]) for k in range(4)] + [b"", b""]
+        entry = b"".join(len(z).to_bytes(2, "little") for z in strips) + b"".join(strips)
+        asset, src = self.pack_source("nxc.layer2-256x192-zx0@1", entry, dict(span, fill=7), pal)
+        self.assertEqual(Image.open(io.BytesIO(codecs.export(asset, src))).tobytes(),
+                         pix[:4 * 8192] + bytes((7,)) * 16384)
+        self.assertEqual(codecs.read(asset, src, codecs.export(asset, src)), entry)
+        strips = [literal(pix[k * 8192:(k + 1) * 8192]) for k in range(6)]
+        entry = b"".join(len(z).to_bytes(2, "little") for z in strips) + b"".join(strips)
+        self.both_ways("nxc.layer2-256x192-zx0@1",
+                       *self.pack_source("nxc.layer2-256x192-zx0@1", entry, dict(span, fill=0), pal))
+        rnd = random.Random(1988)
+        selfcheck_palette(rnd)
+        for first in (0, 16):
+            ny_pal = bytes(rnd.randrange(256) if k % 2 == 0 else rnd.randrange(2) for k in range(32))
+            ny_pix = bytes(first + rnd.randrange(16) for _ in range(256 * 192))
+            pages = [literal(ny_pix[k * 8192:(k + 1) * 8192]) for k in range(6)]
+            head, at = bytearray(ny_pal) + bytes([6]), 63
+            for k, z in enumerate(pages):
+                head += struct.pack("<BHH", 40 + k, at, len(z))
+                at += len(z)
+            asset, src = self.pack_source("nxc.nodes-of-yesod-backdrop-zx0@1", bytes(head) + b"".join(pages),
+                                          {"first": first})
+            self.both_ways(f"ny {first}", asset, src)
+            bad = Image.open(io.BytesIO(codecs.export(asset, src)))
+            bad.putpalette(bad.getpalette() + [0] * (768 - len(bad.getpalette())))     # an 8-bit PNG, to hold it
+            bad.putpixel((0, 0), first + 16)
+            out = io.BytesIO()
+            bad.save(out, "PNG")
+            with self.assertRaisesRegex(ValueError, "palette numbers"):
+                codecs.read(asset, src, out.getvalue())
 
     def test_text_slot_keeps_the_bytes_after_its_end(self):
         """spec/NXCR-FORMAT.md, the portable example."""
