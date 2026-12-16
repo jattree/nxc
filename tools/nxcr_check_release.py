@@ -1,93 +1,69 @@
-"""Check all views and exported assets for one released NXC and one matching original file set."""
+"""Check a released NXC, its .nxb and its recipe with one matching original file set: every view rebuilds to its guard,
+every asset (pending ones too) exports and reads back to what it holds, and an unchanged import rebuilds the .nxc,
+the .nxb and the recipe byte for byte."""
 
 import argparse
 import csv
-import json
-import tempfile
+import io
 from pathlib import Path
 
-import nxc
-from jsonschema import Draft202012Validator
-from nxcr_preview import digest, export, layout_hash, options, read_spans
+from nxcr_preview import digest
+from nxcr_project import RecipeProject
 from PIL import Image
 
 
-def check_release(path, doc, files):
-    patch = path.read_bytes()
-    fingerprint = doc.get("catalogue", {}).get("patch_sha256")
-    if fingerprint and digest(patch) != fingerprint:
-        raise ValueError("Patch SHA-256 differs from the recipe")
-    ids = [(len(raw), digest(raw)) for raw in files]
-    targets = [
-        t
-        for t, desc in doc["targets"].items()
-        if [(f["size"], f["sha256"]) for f in desc["files"]] == ids
-    ]
-    if not targets:
-        raise ValueError("No recipe target matches the input files in that order")
-    declarations = doc["targets"][targets[0]]["files"]
-    game = (
-        files[0]
-        if len(files) == 1
-        else nxc.FileSet(
-            files, [nxc.kind_of_name("game." + f["kind"]) for f in declarations]
-        )
-    )
-    opened = nxc.check_key(patch, game)
-    validations = exports = 0
-    with tempfile.TemporaryDirectory() as folder:
-        for vid, view in doc["views"].items():
-            tids = set(targets).intersection(view["targets"])
-            if not tids:
-                continue
-            if view["base"] == "plain":
-                if view["sets"]:
-                    raise ValueError(
-                        "Plain-game option reconstruction is unsupported by this checker"
-                    )
-                nex = None
-                banks = nxc.game_snapshot(opened, game).banks
-            else:
-                nex = nxc.apply(patch, game=game, **options(view))
-                banks = nxc.nex_banks(nex)
-            if layout_hash(banks, view["mask"]) != view["banks_sha256"]:
-                raise ValueError(f"{vid}: bank layout differs")
-            validations += len(tids)
-            for aid, asset in doc["assets"].items():
-                if asset["view"] != vid:
-                    continue
-                if view["coverage"].get(asset["kind"]) not in ("partial", "complete"):
-                    raise ValueError(f"{aid}: missing category coverage")
-                kind = Path(asset["file"]).suffix
-                dest = Path(folder) / ("output" + kind)
-                for tid in tids:
-                    if asset["codec"] == "nxc.next-pattern-bytes@1":
-                        raw = read_spans(banks, asset["spans"])
-                        if digest(raw) != asset["params"]["sha256"] or len(
-                            raw
-                        ) != 256 * len(asset["params"]["hardware_slots"]):
-                            raise ValueError(f"{aid}: captured hardware bytes differ")
-                    export(asset, banks, nex, files[0], tid, dest, patch)
-                    if kind == ".png":
-                        with Image.open(dest) as image:
-                            image.verify()
-                    elif kind == ".txt":
-                        text = dest.read_bytes().decode("utf-8")
-                        if not text.endswith("\n") or "\n" in text[:-1] or "\r" in text:
-                            raise ValueError(f"{aid}: malformed single-line text")
-                    elif kind == ".csv":
-                        with dest.open(encoding="utf-8", newline="") as f:
-                            reader = csv.reader(f)
-                            width = len(next(reader))
-                            first = next(reader)
-                            if len(first) != width or any(
-                                len(row) != width for row in reader
-                            ):
-                                raise ValueError(f"{aid}: malformed CSV")
-                    else:
-                        raise ValueError(f"{aid}: unsupported export format {kind}")
-                    exports += 1
-    return validations, exports
+def check_file(aid, asset, data):
+    """The exported file's own shape, whatever its codec."""
+    kind = Path(asset["file"]).suffix
+    if kind == ".png":
+        with Image.open(io.BytesIO(data)) as image:
+            image.verify()
+    elif kind == ".txt":
+        text = data.decode("utf-8")
+        lines = 1 if asset["codec"].startswith("nxcr.text") else None
+        if not text.endswith("\n") or "\r" in text or (lines and "\n" in text[:-1]):
+            raise ValueError(f"{aid}: malformed text")
+    elif kind == ".csv":
+        rows = list(csv.reader(io.StringIO(data.decode("utf-8"), newline="")))
+        if len(rows) < 2 or any(len(row) != len(rows[0]) for row in rows):
+            raise ValueError(f"{aid}: malformed CSV")
+    else:
+        raise ValueError(f"{aid}: unsupported export format {kind}")
+
+
+def check_release(path, originals):
+    """-> {"views", "exports", "read_back", "pending", "unmasked"}; ValueError on the first failure."""
+    project = RecipeProject(path, originals)
+    doc = project.doc
+    if not project.schema_checked:
+        raise ValueError("Install jsonschema: the release check validates the recipe against its schema.")
+    pending = project.pending()
+    if pending:
+        raise ValueError("Pending: no exporter here for " + ", ".join(
+            f"{aid} ({project.assets[aid]['codec']})" for aid in pending))
+    for vid in project.views:
+        project.build(vid)
+    files = {}
+    for aid, asset in project.assets.items():
+        view = doc["views"][asset["view"]]
+        if view["coverage"].get(asset["kind"]) not in ("partial", "complete"):
+            raise ValueError(f"{aid}: missing category coverage")
+        if asset["codec"] == "nxc.next-pattern-bytes@1":
+            raw = project.stored(aid)
+            if digest(raw) != asset["params"]["sha256"] or len(raw) != 256 * len(asset["params"]["hardware_slots"]):
+                raise ValueError(f"{aid}: captured hardware bytes differ")
+        data = project.export(aid)
+        check_file(aid, asset, data)
+        if project.readable(aid):
+            files[aid] = data
+    changed = project.read(files)
+    if changed:
+        raise ValueError("Read back unchanged, these differ from what they hold: " + ", ".join(sorted(changed)))
+    patch, packs, recipe = project.rebuild(changed)
+    if patch != project.patch or packs != project.packs or recipe != project.recipe_data:
+        raise ValueError("An unchanged import does not rebuild the release byte for byte.")
+    return {"views": len(project.views), "exports": len(project.assets), "read_back": len(files),
+            "pending": len(pending), "packs": len(packs), "unmasked": project.unmasked()}
 
 
 def main():
@@ -95,13 +71,16 @@ def main():
     parser.add_argument("patch", type=Path)
     parser.add_argument("original", type=Path, nargs="+")
     args = parser.parse_args()
-    doc = json.loads(args.patch.with_suffix(".nxcr").read_bytes())
-    schema = Path(__file__).resolve().parents[1] / "spec/NXCR-1.0.schema.json"
-    Draft202012Validator(json.loads(schema.read_bytes())).validate(doc)
-    views, assets = check_release(
-        args.patch, doc, [p.read_bytes() for p in args.original]
-    )
-    print(f"Verified {views} target/view combinations and {assets} exports.")
+    try:
+        r = check_release(args.patch, args.original)
+    except ValueError as exc:
+        parser.exit(1, f"{exc}\n")
+    print(f"Verified {r['views']} target/view combinations and {r['exports']} exports.")
+    print(f"Read back {r['read_back']} assets unchanged; rebuilt the .nxc, {r['packs']} .nxb and the recipe byte for "
+          f"byte; {r['pending']} pending.")
+    for aid, views in sorted(r["unmasked"].items()):
+        print(f"Warning: {aid} is editable but views {', '.join(views)} do not mask its bytes: an edit there is "
+              "refused until the recipe masks them.")
 
 
 if __name__ == "__main__":
