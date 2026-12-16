@@ -27,6 +27,8 @@ own made-up games, so a reader can be checked without anyone's game files; `test
 - **Tools:** `nxc.py set PATCH GAME nxb VALUE` sets the key, with its checks; `nxc.py nxb-check PATCH.nxc [PACK.nxb]`
   runs the menu's check; `nxc.py PATCH GAME --pack-path PATH` writes the path as the dot command does; listing a patch
   and `tools/make_nfo.py` name the pack.
+- **Also:** [NXB-FORMAT.md](NXB-FORMAT.md) is 1.0, frozen 2026-12-16: a change to the layout is a new version. Its
+  checks are as above for the menu; the game checks the header's codec at first use.
 - **Stubs:** none changed.
 - **Vectors:** none changed; `tests/test_nexclash_nxb.py` runs the dot command against made-up packs.
 

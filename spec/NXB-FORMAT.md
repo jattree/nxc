@@ -1,8 +1,7 @@
-# NXC scenery pack (`.nxb`), format 1.0: draft
+# NXC scenery pack (`.nxb`), format 1.0
 
-**Status.** Draft, 2026-12-15. It is frozen as 1.0 only when every side that uses it has agreed; until then test
-builds may use it and no released patch does. See [NXC-SYSTEM.md](NXC-SYSTEM.md) for where it fits and what supports
-it today.
+**Status.** 1.0, frozen 2026-12-16: a change to the layout is a new version. No released patch uses it yet; test
+builds do. See [NXC-SYSTEM.md](NXC-SYSTEM.md) for where it fits and what supports it today.
 
 A `.nxb` holds one patch's painted scenery for one machine: a header, a table of entries sorted by key, then the
 entries' bytes. It sits beside the patch with the patch's stem: `Game.nxc` and `Game.nxb`. The patch never holds the
@@ -61,9 +60,9 @@ it. The container never looks inside an entry: what an entry's bytes mean is its
 
 | When | What | If it fails |
 | --- | --- | --- |
-| **The patch menu, each launch** | One 512-byte read and the file's size: `magic`, `version_major`, `header_size`, `entry_size`, `header_crc`, `file_length` equal to the file's size, `target_system` including this machine, `game_id` and `fits` equal to what the patch names. Not the `codec`: the patch does not name it, as `fits` changes whenever it does | The option is unavailable (greyed out), with the reason. The game plays without it |
-| **First use in the game** | The header's `codec` against the game's own reader's, the entry table against `table_crc`, keys ascending, entries in place | No pictures this session. The game plays on |
-| **Each entry, before it is decoded** | Its CRC-32. Proposed for 1.0: the first time the entry is read in a session; a reader may remember which entries passed | No picture for that entry. The game plays on with its own scenery |
+| **The patch menu, each launch** | One 512-byte read and the file's size: `magic`, `version_major`, `header_size`, `header_crc`, `file_length` equal to the file's size, `target_system` including this machine, and `game_id` and `fits` equal to the patch's `nxb=` line. Not the `codec`: the patch does not name it, as `fits` changes whenever it does | The option is unavailable (greyed out), with the reason. The game plays without it |
+| **First use in the game** | The entry table against `table_crc`, keys ascending, entries in place, and the header's `codec` equal to the game's own | No pictures this session (a `codec` that is not the game's included). The game plays on |
+| **Each entry, before it is decoded** | Its CRC-32, the first time the entry is read in a session; a reader may remember that it passed | No picture for that entry. The game plays on with its own scenery |
 | **Tools and installers on a computer** | All of the above, every entry's CRC, the zero bytes, and the whole file's SHA-256 against the one recorded for this pack | Refused |
 
 The whole file's SHA-256 is never inside the pack. On the Next it is recorded in the patch's recipe and the release
@@ -81,7 +80,8 @@ list.
   which is the figures and the items in the scenery.
 - **The loader checks the pack at the menu.** Since loader 26.12.16, the `.nxcload` dot command reads the pack's first
   512 bytes and its size before the menu is drawn, as "What is checked, and when" says for the patch menu: `game_id`
-  and `fits` against the key's `GAME_ID` and `FITS`, not the codec. When the pack
+  and `fits` against the key's `GAME_ID` and `FITS`, not the codec. It also refuses, as damaged, an `entry_size`
+  other than 16, which no 1.0 pack has. When the pack
   is missing or fails, the option's line reads `[N/A]`, its key does nothing, and its help gives the reason:
   - `Needs its .nxb beside the patch`;
   - `Its .nxb pack is damaged`;
