@@ -1092,6 +1092,92 @@ class Jobs(unittest.TestCase):
 
     # ---- INSTALL's record, and the menu
 
+    # ---- picture packs: a .nxb beside its patch is a file of the release like the .nxc
+
+    def packs(self):
+        import pack_fixtures as P
+        same1 = P.pack_bytes(game_id="same-1985", fits="same.rooms.1")
+        same2 = P.pack_bytes(game_id="same-1985", fits="same.rooms.1", entries=((1, b"\x61" * 90),), revision=2)
+        changed = P.pack_bytes(game_id="changed-1986", fits="changed.rooms.1")
+        new = P.pack_bytes(game_id="new-game-1988", fits="new.rooms.1", entries=((1, b"\x62" * 70), (2, b"\x63")))
+        a = {**PATCHES_A, "Same (1985)(Y)/Same.nxb": same1, "Changed (1986)(Z)/Changed.nxb": changed}
+        b = {**PATCHES_B, "Same (1985)(Y)/Same.nxb": same2, "New Game (1988)(V)/New Game.nxb": new}
+        return a, b
+
+    def test_picture_packs_install_update_remove(self):
+        """INSTALL copies each .nxb with its patch, byte for byte, and records it; UPDATE replaces a repainted one (its
+        game updated, though its .nxc is the same), deletes one the release no longer has and copies a new game's; REMOVE
+        deletes them with the patches. Each as setup_card.py does it, file for file."""
+        a, b = self.packs()
+        root = self.base / "packs"
+        make_card(root, CFG, release=False)
+        (root / "TMP").mkdir()
+        put_release(root, a)
+        other = self.copy(root, "packs-py")
+        machine = self.run_nex(root, ["1", "y", "enter"])
+        setup_card.setup(str(other), source=str(root / REL), patches=True, say=lambda s: None)
+        self.assertEqual(card_tree(root), card_tree(other))
+        for path in ("Same (1985)(Y)/Same.nxb", "Changed (1986)(Z)/Changed.nxb"):
+            self.assertEqual((root / "nxc" / path).read_bytes(), a[path], path)
+            self.assertIn(make_release.list_line("nxc/" + path, a[path]), self.record(root))
+        self.assertIn("Patch folders: 6 copied, 0 updated, 0 up to date.", flat(machine))
+        add_mine(root)
+        rid = put_release(root, b, known=known_lines(a))
+        machine, summary = self.update_both(root)
+        nxc = root / "nxc"
+        self.assertEqual((nxc / "Same (1985)(Y)/Same.nxb").read_bytes(), b["Same (1985)(Y)/Same.nxb"])
+        self.assertEqual((nxc / "New Game (1988)(V)/New Game.nxb").read_bytes(), b["New Game (1988)(V)/New Game.nxb"])
+        self.assertFalse((nxc / "Changed (1986)(Z)/Changed.nxb").exists())
+        self.assertEqual(self.record(root), self.b_record(rid, root))
+        self.assertEqual(summary, {"new": 1, "updated": 4, "removed": 1, "left alone": len(MINE)})
+        text = flat(machine)
+        for said in ("New games: 1", "Updated games: 4", "Removed games: 1"):
+            self.assertIn(said, text)
+        self.assertIn(b"U Same (1985)(Y)\r\n", (nxc / "NEWS.TXT").read_bytes())
+        self.remove_both(root, delete=True)
+        self.assertFalse([p for p in root.rglob("*.nxb") if REL not in p.parts])
+        self.check_mine(root)
+
+    def test_picture_pack_refusals_change_nothing(self):
+        """A pack missing from the release folder, damaged (its length the same), or another game's in its place:
+        INSTALL and UPDATE check it as they check the .nxc, against RELEASE.TXT, before any change, and stop with its
+        name; setup_card.py refuses too."""
+        a, b = self.packs()
+        pack = "Same (1985)(Y)/Same.nxb"
+        for fault in ("missing", "damaged", "another game's"):
+            for job in ("install", "update"):
+                with self.subTest(fault=fault, job=job):
+                    name = "%s-%s" % (fault.replace(" ", "_").replace("'", ""), job)
+                    if job == "install":
+                        root = self.base / name
+                        make_card(root, CFG, release=False)
+                        (root / "TMP").mkdir()
+                        put_release(root, a)
+                    else:
+                        root = self.installed_a(name)
+                        put_release(root, b, known=known_lines(PATCHES_A))
+                    source = root / REL / "nxc" / pack
+                    if fault == "missing":
+                        source.unlink()
+                    elif fault == "damaged":
+                        data = bytearray(source.read_bytes())
+                        data[600] ^= 0xFF
+                        source.write_bytes(bytes(data))
+                    else:
+                        source.write_bytes(b["New Game (1988)(V)/New Game.nxb"])
+                    before = card_tree(root)
+                    machine = self.run_nex(root, ["1", "y", "enter"] if job == "install" else ["2", "enter"])
+                    self.assertEqual(card_tree(root), before)
+                    self.assertEqual(wrote(machine), [])
+                    self.assertIn("Checking release file", flat(machine))
+                    self.assertIn("Same.nxb", flat(machine))
+                    with self.assertRaisesRegex(setup_card.Refused, "Same.nxb"):
+                        if job == "install":
+                            setup_card.setup(str(root), source=str(root / REL), patches=True, say=lambda s: None)
+                        else:
+                            setup_card.update(str(root), source=str(root / REL), say=lambda s: None)
+                    self.assertEqual(card_tree(root), before)
+
     def test_install_keeps_a_record_as_setup_card_does(self):
         root = self.stock("a")
         other = self.copy(root, "a-py")
