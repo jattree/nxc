@@ -72,12 +72,27 @@ list.
 ## On the ZX Spectrum Next
 
 - **Where the pack is:** beside the patch, named with the patch's stem and `.nxb`.
-- **How the patch names it:** `INF1` keys for the game ID, `fits`, the codec and the option that uses the pack, added to
-  [NXC-FORMAT.md](NXC-FORMAT.md) with the loader that reads them.
+- **How the patch names it:** five `INF1` keys, `game_id`, `pack_fits`, `pack_codec`, `pack_toggle` (the option that
+  uses the pack) and `pack_path` (where the game keeps the pack's path). [NXC-FORMAT.md](NXC-FORMAT.md), "INF1", has
+  them.
 - **The menu line** for painted scenery is **Painted scenery**, off by default. It is never part of Enhanced colours,
   which is the figures and the items in the scenery.
-- **The game is told where its pack is:** a game started from the patch menu runs with `c:/tmp` as its folder, so the
-  loader writes the pack's full path into the game. With no path, the game shows its own scenery.
+- **The loader checks the pack at the menu.** Since loader 26.12.16, the `.nxcload` dot command reads the pack's first
+  512 bytes and its size before the menu is drawn, as "What is checked, and when" says for the patch menu. When the pack
+  is missing or fails, the option's line reads `[N/A]`, its key does nothing, and its help gives the reason:
+  - `Needs its .nxb beside the patch`;
+  - `Its .nxb pack is damaged`;
+  - `The .nxb is for another build`;
+  - `The path to its .nxb is too long`.
+- **The game is told where its pack is:** a game started from the patch menu runs with `c:/tmp` as its folder. When
+  the pack passed and the option is on, the loader writes the pack's full path into the 256 bytes at `pack_path`, after
+  it has checked the output. With no path, the game shows its own scenery.
+- **Tested:**
+  - **In the test harness:** `tests/test_nexclash_nxb.py`, with made-up packs.
+  - **End to end in OverSpec under NextZXOS (2026-12-16):** with 3D Stock Car's patch in one folder and the game
+    running from `c:/tmp`. With its `.nxb` beside the patch, the game held the pack's path and showed the painted
+    scenery. Without the `.nxb`, the line read `[N/A]` with the help `Needs its .nxb beside the patch`.
+  - **On a Next:** not yet tried with this loader.
 - **Codecs** are defined by the patch engine that writes the pack, in the codec tag form above.
 
 ## Tried on a Next

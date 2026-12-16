@@ -60,15 +60,18 @@ the game's code is in the recipe, and every asset can be taken out and put back.
 | `.nxc` (`NXC1`) | Supported | The loader (the `.nxcload` dot command and NXC Games), `tools/nxc.py`, the release and the update over Wi-Fi, NXC Card Builder. 156 released patches. |
 | `.nfo` | Supported | Beside every released patch. The release and the update over Wi-Fi carry it. |
 | `.nxcr` 1.0 | Supported for contributors | Beside every released patch (156). The released recipes list 1,202 assets: all can be exported to look at, 6 can be edited and rebuilt (The New Zealand Story's five world sheets, Chuckie Egg's font). The Where Time Stood Still contributor release has its own recipe with 105 editable assets. NXC Workbench 0.1.0 reads recipes. The release does not put recipes on the card. |
-| `.nxb` 1.0 | Draft; test builds only | The layout is a draft until both sides that use it agree and freeze it. Test builds of 3D Stock Car read their pictures from a `.nxb` on a ZX Spectrum Next (KS3). Not on main yet: the loader's check and the pack's keys in the patch, the release and the update over Wi-Fi carrying `.nxb` files, NXC Workbench reading them, and a recipe describing their entries. |
+| `.nxb` 1.0 | Draft; test builds only | The layout is a draft until both sides that use it agree and freeze it. Test builds of 3D Stock Car read their pictures from a `.nxb` on a ZX Spectrum Next (KS3). The patch's keys for its pack and the loader's check are in: since loader 26.12.16 the `.nxcload` dot command checks the pack at the menu, shows `[N/A]` with the reason when it is missing or does not fit, and writes the pack's path into the game. That loader is tested in the test harness and end to end in OverSpec under NextZXOS, not yet on a Next. Not yet: the release and the update over Wi-Fi carrying `.nxb` files, NXC Workbench reading them, and a recipe describing their entries. |
 | Ingredients (INGREDIENTS 0.2) | Standard signed; repository created | `tools/` neither writes nor reads ingredients yet. |
 | "The recipe explains everything" | Rule from 2026-12-16 | New and updated patches meet it before they ship. Older patches meet it as each is next changed. |
 
 ## Being built
 
-1. **The loader and `.nxb`:** the patch names its pack (new `INF1` keys); the menu checks the pack's header and greys
-   out the option, with the reason, when the pack is missing or does not fit; the loader tells the game where its
-   pack is.
+1. **The loader and `.nxb`:** in loader 26.12.16, still to be tried on a Next.
+   - The patch names its pack with five new `INF1` keys.
+   - The `.nxcload` dot command's menu checks the pack's header and size. When the pack is missing or does not fit,
+     the option shows `[N/A]` and its help gives the reason.
+   - When the option is on, the loader writes the pack's path into the game, so the game finds the pack from `c:/tmp`.
+   - Tested in `tests/test_nexclash_nxb.py`, and end to end in OverSpec under NextZXOS with 3D Stock Car.
 2. **The first patches with a `.nxb`:** 3D Stock Car Championship, La Abadía del Crimen and Green Beret, then the
    other patches with painted scenery.
 3. **The release, the update over Wi-Fi and NXC Workbench** carrying and reading `.nxb` files, before any pack ships.
