@@ -6,6 +6,27 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.16: a picture pack beside the patch (.nxb)
+
+- **What:** five optional `INF1` keys, `game_id`, `pack_fits`, `pack_codec`, `pack_toggle` and `pack_path`, right after
+  the menu's lines and within the first 1,024 bytes of the block, name a picture pack beside the patch, `<stem>.nxb`
+  (spec, "INF1", a picture pack). At its menu the dot command checks the pack's first 512 bytes and its length against
+  them (the `.nxb` draft 1.0's menu check), and the toggle `pack_toggle` names reads `[N/A]`, with its help saying why,
+  when the pack is missing or fails. When it passes, after the output's CRC, it writes the pack's absolute path into the
+  256 bytes at `pack_path`: on ENTER with the toggle on, and always in the `.nex` that carries its menu (whose bytes are
+  then the bare build's but for those 256). Its build cache puts them back to zeros for its CRC, and writes the path again
+  at each start. A packed `.nex` writes `pack_path`'s bank whole. `Reserved: L2B1` is superseded by the pack and never to be
+  used. The dot command also finds the screen-and-banks place of a chosen POKE in its cache by the banks the file lists
+  (it had counted from the position in `.nex` order among banks 0 to 7).
+- **Reader needs:** nothing: no level, no flag. A loader that does not know the keys offers the toggle as any toggle and
+  writes no path, and the game then shows its own scenery. A patch without the keys gives the same menu and files as
+  before, byte for byte.
+- **Tools:** `nxc.py set` takes the five keys, with their checks; `nxc.py nxb-check PATCH.nxc [PACK.nxb]` runs the
+  menu's check; `nxc.py PATCH GAME --pack-path PATH` writes the path as the dot command does; listing a patch and
+  `tools/make_nfo.py` name the pack.
+- **Stubs:** none changed.
+- **Vectors:** none changed; `tests/test_nexclash_nxb.py` runs the dot command against made-up packs.
+
 ## Contributor recipes and the reserved plain-game language profile
 
 - The companion [NXCR standard](NXCR-FORMAT.md) records editable assets, feature ownership and verification. Playing an existing patch still requires only its previously supported inputs.
