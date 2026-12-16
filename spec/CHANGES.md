@@ -8,23 +8,25 @@ own made-up games, so a reader can be checked without anyone's game files; `test
 
 ## 26.12.16: a picture pack beside the patch (.nxb)
 
-- **What:** five optional `INF1` keys, `game_id`, `pack_fits`, `pack_codec`, `pack_toggle` and `pack_path`, right after
-  the menu's lines and within the first 1,024 bytes of the block, name a picture pack beside the patch, `<stem>.nxb`
-  ([NXC-FORMAT.md](NXC-FORMAT.md), "INF1", a picture pack beside the patch). At its menu the dot command checks the
-  pack's first 512 bytes and its length against them (the menu check of [NXB-FORMAT.md](NXB-FORMAT.md), "What is
-  checked, and when"), and the toggle `pack_toggle` names reads `[N/A]`, with its help saying why, when the pack is
-  missing or fails. When it passes, after the output's CRC, it writes the pack's absolute path into the 256 bytes at
-  `pack_path`: on ENTER with the toggle on, and always in the `.nex` that carries its menu (whose bytes are then the
-  bare build's but for those 256). Its build cache puts them back to zeros for its CRC, and writes the path again at
-  each start. A packed `.nex` writes `pack_path`'s bank whole. `Reserved: L2B1` is superseded by the pack and never to
+- **What:** one optional `INF1` key, `nxb=GAME_ID FITS CHOICE BANK:OFFSET` (single spaces between, decimal numbers),
+  right after the menu's lines and ending within the first 252 bytes of the block, names a picture pack beside the
+  patch, `<stem>.nxb` ([NXC-FORMAT.md](NXC-FORMAT.md), "INF1", a picture pack beside the patch). The patch does not name
+  the codec: `FITS` changes whenever the codec does, and the game's reader checks it at first use. At its menu the dot
+  command checks the pack's first 512 bytes and its length against the key (the menu check of
+  [NXB-FORMAT.md](NXB-FORMAT.md), "What is checked, and when"): the magic, the major version, the sizes, the header's
+  CRC, the length, the machine, `game_id` and `fits`. The toggle `CHOICE` names reads `[N/A]`, with its help saying why,
+  when the pack is missing or fails. When it passes, after the output's CRC, it writes the pack's absolute path into the
+  256 bytes at `BANK:OFFSET`: on ENTER with the toggle on, and always in the `.nex` that carries its menu (whose bytes
+  are then the bare build's but for those 256). Its build cache puts them back to zeros for its CRC, and writes the path
+  again at each start. A packed `.nex` writes that bank whole. `Reserved: L2B1` is superseded by the pack and never to
   be used. The dot command also finds the screen-and-banks place of a chosen POKE in its cache by the banks the file
   lists (it had counted from the position in `.nex` order among banks 0 to 7).
-- **Reader needs:** nothing: no level, no flag. A loader that does not know the keys offers the toggle as any toggle and
-  writes no path, and the game then shows its own scenery. A patch without the keys gives the same menu and files as
+- **Reader needs:** nothing: no level, no flag. A loader that does not know the key offers the toggle as any toggle and
+  writes no path, and the game then shows its own scenery. A patch without the key gives the same menu and files as
   before, byte for byte.
-- **Tools:** `nxc.py set` takes the five keys, with their checks; `nxc.py nxb-check PATCH.nxc [PACK.nxb]` runs the
-  menu's check; `nxc.py PATCH GAME --pack-path PATH` writes the path as the dot command does; listing a patch and
-  `tools/make_nfo.py` name the pack.
+- **Tools:** `nxc.py set PATCH GAME nxb VALUE` sets the key, with its checks; `nxc.py nxb-check PATCH.nxc [PACK.nxb]`
+  runs the menu's check; `nxc.py PATCH GAME --pack-path PATH` writes the path as the dot command does; listing a patch
+  and `tools/make_nfo.py` name the pack.
 - **Stubs:** none changed.
 - **Vectors:** none changed; `tests/test_nexclash_nxb.py` runs the dot command against made-up packs.
 

@@ -67,7 +67,7 @@ the game's code is in the recipe, and every asset can be taken out and put back.
 ## Being built
 
 1. **The loader and `.nxb`:** in loader 26.12.16, still to be tried on a Next.
-   - The patch names its pack with five new `INF1` keys.
+   - The patch names its pack with one new `INF1` key, `nxb=GAME_ID FITS CHOICE BANK:OFFSET`.
    - The `.nxcload` dot command's menu checks the pack's header and size. When the pack is missing or does not fit,
      the option shows `[N/A]` and its help gives the reason.
    - When the option is on, the loader writes the pack's path into the game, so the game finds the pack from `c:/tmp`.

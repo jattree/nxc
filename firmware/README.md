@@ -1119,22 +1119,24 @@ no page to spare, and a `.nex` with its menu whose sets take the look's page on 
 
 ## A picture pack beside the patch
 
-Since 26.12.16 (the spec's "INF1", a picture pack beside the patch). A patch whose `INF1` names a pack (`game_id`,
-`pack_fits`, `pack_codec`, `pack_toggle`, `pack_path`) has its toggle's line checked before the menu is drawn, and the
-pack's absolute path written into the `.nex` after its CRC.
+Since 26.12.16 (the spec's "INF1", a picture pack beside the patch). A patch whose `INF1` names a pack
+(`nxb=GAME_ID FITS CHOICE BANK:OFFSET`) has its toggle's line checked before the menu is drawn, and the pack's absolute
+path written into the `.nex` after its CRC.
 
-**The check** is a part of its own (`nb_*`, "a picture pack beside the patch: the menu's check" in `nexclash.asm`, 1,060
+**The check** is a part of its own (`nb_*`, "a picture pack beside the patch: the menu's check" in `nexclash.asm`, 1,037
 bytes, after the patching look's part in the file). `mp_main` reads it at its start into `MP_HELP` in the menu's page,
 before `HLP1` is read there, and runs it on the 8K's stack with the key's page at 0x8000 for its buffers (`pre_call`), as
 nothing is in that page until the menu waits; with no key's page (`PS_OFF`) the keys are skipped and the toggle is an
-ordinary one. It reads `INF1`'s first 1,024 bytes into that page and takes `pack_toggle` (the first toggle the menu
-offers with that choice, of kind 3) and `pack_path` (`BANK:OFFSET`, the bank below 112, the 256 bytes within it); without
-both there is no pack. The path is the patch's folder as `F_GETCWD` with A=$FF gives it for the patch's path as the
+ordinary one. It reads `INF1`'s first 252 bytes (`TEXT_MAX`, as the menu's lines) into that page and takes `nxb=` only
+in its shape: two words, each ended by one space (`nb_word`); `CHOICE`, 1 to 3 digits, then a space, the first toggle
+the menu offers with that choice and of kind 3; `BANK:OFFSET`, the bank below 112 and the 256 bytes within it, to the
+value's end. Otherwise there is no pack. The path is the patch's folder as `F_GETCWD` with A=$FF gives it for the patch's path as the
 caller gave it, then the patch's name to its last dot, then `.nxb`; at most 255 characters. The patch's path is changed
 before the menu (`build_game_b` writes `.z80` over its extension; a set of tapes writes the set's names over it), so
 `menu_page`, called from `start_menu` before them, now takes the menu's page and copies the path to its end (`NB_KEPT`,
 224 bytes below 0xC000); `menu` no longer takes the page. The pack is opened, `F_FSTAT`ed and its first 512 bytes read and
-checked as `nxc.py nxb_check` does (the header's CRC-32 bit by bit, 508 bytes). The result is in the menu's variables:
+checked as `nxc.py nxb_check` does (the header's CRC-32 bit by bit, 508 bytes), `game_id` and `fits` against the
+key's words as they are (`nb_same`); the codec is the game's to check. The result is in the menu's variables:
 `mp_nb` 0 (no pack), 1 (it passed) or 2 (it did not), the toggle, the bank and offset, and the help; when it passed, the path
 and zeros are at `NB_PATH`, the menu page's last 256 bytes, and the description must end below it. When it did not, the
 toggle's line is recorded (`mp_nb_rec`) and `mp_kind_allowed` gives Z for it, so `md_value` shows `[N/A]` and `md_act`
@@ -1145,7 +1147,7 @@ offered as any toggle, with the reason as its help, and no path is written. `tog
 
 **The path** is written by the cache's part (`c_pack`), which is in at ENTER on every build with the fix on: after `c_keep`
 in `c_done`, and before `c_write_idx` on a start from the cache. It opens `/tmp/NEXCLASH.NEX`, reads its header, and writes
-the 256 bytes where `c_place` puts byte `pack_path` of the bank by that header; nothing if the header does not list the
+the 256 bytes where `c_place` puts the key's `BANK:OFFSET` by that header; nothing if the header does not list the
 bank. `c_place` counts the banks the header lists before the bank in `.nex` order; `c_offsets`, for the trainers' POKEs, now
 uses it too (it had counted every bank before the eighth in `.nex` order as listed, which `order_bank` clobbering E hid).
 A write that fails stops with `Cannot write to /tmp`, and the file is not kept as done.
@@ -1163,13 +1165,18 @@ cache's part 2,727 of 2,932 (C_END moved with the menu part); the menu's cache c
 **Tested** on the Z80 harness (`tests/test_nexclash_nxb.py`, on the made-up tape game and the packed test's made-up
 game): ENTER with the toggle on writes the path, the file otherwise `nxc.py`'s; with it off, or another toggle or a
 trainer on, no path; SPACE writes it whatever the toggle; `[N/A]`, its key doing nothing and the reason in the SPACE
-`.nex`'s description, for a missing pack, another machine, other pictures (game, fits, codec), major version 2, a bad
-CRC, a wrong length, a short file and a bad magic; 255 characters of path written and 256 refused; the cache keeping
+`.nex`'s description, for a missing pack, another machine, another game or build, major version 2, a bad CRC, a wrong
+length, a short file and a bad magic; a pack with another codec passing; `nxb=` out of its shape (two spaces, a field
+missing or added, the bank 112, the 256 bytes over the bank's end, no such toggle, a choice of 4 digits or over 255,
+something after the offset, a key ending on byte 253) taken as no pack, as `nxc.py` takes it, and in its shape (ending
+on byte 252, leading zeros, words outside `nxc.py set`'s rules) taken; `nxc.py set` refusing the key out of its rules;
+255 characters of path written and 256 refused; the cache keeping
 the build with the path, by the menu's check and by ENTER's, and writing the path again when the patch is moved; a
 packed build with the bank written whole, kept, its CRC worked out by either check and taken by the other; a patch
 without the keys, and its SPACE `.nex`, byte for byte as the loader before (`4878336`) writes them; and that loader
 offering the pack's toggle as any other and writing no path. Controls: neither check zeroing, the path not written on a
-start from the cache, and the toggle's key taken with the pack missing, each caught.
+start from the cache, the toggle's key taken with the pack missing, the key's end not checked and an empty word taken,
+each caught.
 
 ## Speed
 
