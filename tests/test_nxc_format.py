@@ -1223,11 +1223,11 @@ class Memory(Case):
 
     def test_controls(self) -> None:
         m, failed, message = self.control([("""        call    check_ram
-        call    toggles_to_slots
+        call    pre_keep
 """, """        nop
         nop
         nop
-        call    toggles_to_slots
+        call    pre_keep
 """)], self.with_bank(48), total_pages=96)
         self.assertFalse(failed, "a loader with no check of the memory refused it, so this test proves nothing")
         m, failed, message = self.control([("""        ld      a,(ram_bank)                ; OPT1 may say more than the header lists, not less
