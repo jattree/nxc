@@ -66,14 +66,8 @@ the game's code is in the recipe, and every asset can be taken out and put back.
 
 ## Being built
 
-1. **The loader and `.nxb`:** in loader 26.12.16, still to be tried on a Next.
-   - The patch names its pack with one new `INF1` key, `nxb=GAME_ID FITS CHOICE BANK:OFFSET`.
-   - The `.nxcload` dot command's menu checks the pack's header and size. When the pack is missing or does not fit,
-     the option shows `[N/A]` and its help gives the reason.
-   - When the option is on, the loader writes the pack's path into the game, so the game finds the pack from `c:/tmp`.
-   - Tested in `tests/test_nexclash_nxb.py`, and end to end in OverSpec under NextZXOS with 3D Stock Car.
-2. **The first patches with a `.nxb`:** 3D Stock Car Championship, La Abadía del Crimen and Green Beret, then the
-   other patches with painted scenery.
-3. **Recipes that explain everything** for each patch as it changes.
-4. **Ingredients:** `tools/` writing a patch's ingredients when it is unmade, and reading them when a game is made a
+1. **Picture packs for the rest:** the first twelve patches with a `.nxb` are out; the other patches with painted
+   scenery follow.
+2. **Recipes that explain everything** for each patch as it changes.
+3. **Ingredients:** `tools/` writing a patch's ingredients when it is unmade, and reading them when a game is made a
    second time.
