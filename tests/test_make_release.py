@@ -103,8 +103,9 @@ class Release(unittest.TestCase):
         stock = next(r for r in rows if r[0] == "3D Stock Car Championship")
         self.assertEqual(stock[1:], ["3D Stock Car Championship (1988)(Firebird Software)",
                                      "3D Stock Car Championship (1988)(Firebird Software).nxc", "Ace Software, 1988",
-                                     stock[4], "nex", "EB", "3",
+                                     stock[4], "nex", "E", "3",
                                      "3D Stock Car Championship (1988)(Firebird Software).z80*41412"])
+        self.assertEqual(next(r for r in rows if r[0] == "Commando")[6], "EB")        # an option that needs a 2MB Next
         for r in rows:
             self.assertTrue((release / "nxc" / r[1] / r[2]).is_file(), r[2])
 
