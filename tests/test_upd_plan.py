@@ -436,6 +436,36 @@ class Plan(Twins, unittest.TestCase):
         _, m, stand = self.z80_update(card, site)
         self.assertIn(known, stand.fetched)
 
+    def test_picture_packs(self):
+        """A .nxb beside its patch, fetched and written with it: Alpha's new (its patch the same), Epsilon's with its
+        patch. Then a card with Delta's .nxb put there by hand, not in the record: KNOWN.TXT knows it (a .nxb is of
+        the kinds it lists), so it is fetched and the pack replaced, as UPDATE and the reference do."""
+        import pack_fixtures as P
+        r = self.tmp.path / "rp" / "nxc-install"
+        shutil.copytree(self.r1, r)
+        F.remake(r, "2026-12-06", patches={"Alpha (1984)(A)/Alpha (1984)(A).nxb": P.pack_bytes(),
+                                           "Epsilon (1990)(F)/Epsilon (1990)(F).nxb": P.pack_bytes(fits="e.rooms.1")})
+        site = F.site_for(r, self.tmp.path / "sp", "20261206100000")
+        want, got, plan, m = self.same_update(self.card0, site, "1 new, 1 updated, 2 removed")
+        self.assertEqual((got / "nxc" / "Alpha (1984)(A)" / "Alpha (1984)(A).nxb").read_bytes(), P.pack_bytes())
+        self.assertIn(b" nxc/Epsilon (1990)(F)/Epsilon (1990)(F).nxb\r\n", (got / "nxc" / "INSTALLED.TXT").read_bytes())
+        card = self.fresh(self.card0)
+        old, new = P.pack_bytes(revision=1), P.pack_bytes(entries=((1, b"\x5a" * 50),), revision=2)
+        (card / "nxc" / "Delta (1987)(D)" / "Delta (1987)(D).nxb").write_bytes(old)       # by hand: no record line
+        r2 = self.tmp.path / "rp2" / "nxc-install"
+        shutil.copytree(self.r1, r2)
+        F.remake(r2, "2026-12-07", patches={"Delta (1987)(D)/Delta (1987)(D).nxb": new})
+        known = (r2 / "KNOWN.TXT").read_bytes()
+        (r2 / "KNOWN.TXT").write_bytes(known + b"%08x %d nxc/Delta (1987)(D)/Delta (1987)(D).nxb\r\n" % (
+            F.make_release.zlib.crc32(old), len(old)))
+        site2 = F.site_for(r2, self.tmp.path / "sp2", "20261207100000")
+        want, got, plan, m = self.same_update(card, site2)
+        self.assertEqual((got / "nxc" / "Delta (1987)(D)" / "Delta (1987)(D).nxb").read_bytes(), new)
+        rows = ref.parse_files(F.make_release.files_list(str(r2)), plan.release)
+        known_obj = ref.object_path(next(h for h, _, _, k, p in rows if p == "KNOWN.TXT"))
+        _, m, stand = self.z80_update(card, site2)
+        self.assertIn(known_obj, stand.fetched)
+
     def test_known_txt_only_when_needed(self):
         got, m, stand = self.z80_update(self.card0, self.site1)
         self.assertFalse(any("KNOWN" in p for p in stand.fetched))

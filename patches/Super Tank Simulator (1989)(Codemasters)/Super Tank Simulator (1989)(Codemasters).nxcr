@@ -1,8 +1,8 @@
 {
   "format": "NXCR",
   "format_version": "1.0",
-  "recipe_id": "nxc.super-tank-simulator-1989-codemasters",
-  "revision": 2,
+  "recipe_id": "nxc.super-tank-simulator",
+  "revision": 1,
   "game": {
     "id": "super-tank-simulator",
     "title": "Super Tank Simulator"
@@ -11,19 +11,11 @@
     "family": {
       "status": "unknown"
     },
-    "components": {
-      "nexclash-renderer": {
-        "status": "verified",
-        "id": "nexclash.super-tank-simulator",
-        "name": "super_tank_simulator",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
-      }
-    }
+    "components": {}
   },
   "targets": {
     "target-0": {
       "release": "Code Masters, 1989",
-      "machine": "spectrum-128k",
       "files": [
         {
           "name": "Super Tank Simulator (1989)(Codemasters).tap",
@@ -31,7 +23,8 @@
           "size": 44848,
           "sha256": "45c0624f3cafbc4ebaa3b9caed9e15aabaefad1a2ec637f95c2931cd0bdab2aa"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     }
   },
   "views": {
@@ -41,33 +34,60 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "22bd52272fab4fb5d06313c2a22594e646c4176f905c75fdc18e6b1b831a47a6",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "loading-screens": "partial",
-        "sprites": "partial"
-      }
-    },
-    "set-0": {
-      "base": "enhanced",
-      "sets": [
+      "mask": [
         {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
         }
       ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "9f7ee12e4c537e70b20f6026a4a54d5d8f8ba8ee2fcec51c7370f76f7c374407",
+      "banks_sha256": "e1f7f7f092b58491ebfb327cd4c042d5c6448dbf8ed60c1ae0293f2a8d0e8705",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "sprites": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
       }
     },
     "set-1": {
@@ -82,14 +102,61 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "11f06e2a0be577a289022d19d462b1673ffc6eb33d8ae952eda5735a4c918379",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "b7ef5efaca0d3b51167a947fc34ac1bcf25a90d6ecf3bc0148c9e38858ba3c19",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "palettes": "partial",
-        "sprites": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
       }
     },
     "set-2": {
@@ -104,12 +171,60 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "8bd1cc6cf22088ef6bdea3c2b97e8352dd7f31f64334538312a0afc40da3a521",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "7957a7d0eabf2e1948f95d36fe79c40d4f799c74f7c59ea5509b16fd974f4a1b",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "sprites": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
       }
     },
     "set-3": {
@@ -124,12 +239,60 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "d3d4c096db071bc02b2ec6cb8ec82e3b8078a309fad13581a0f2d68900a03ecf",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "d896a55d9c65147d82416304cac43df21deea1bb28ce0d01eb043791a0a06f38",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "sprites": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
       }
     },
     "set-4": {
@@ -144,114 +307,60 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "334e8b777c76823a7c0e50f72dbc2227b6806df313c7a63c998224cfb10d00d7",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "sprites": "partial"
-      }
-    },
-    "set-0-1": {
-      "base": "enhanced",
-      "sets": [
+      "mask": [
         {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
         },
         {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "d2d2c3f19eb12338deb890c0df61172194b0ad7505c2cef079a8282cd1605884",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
-      }
-    },
-    "set-0-2": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
         },
         {
-          "stream": 2,
-          "kind": "toggle-logic",
-          "name": "Infinite lives"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "2f264c98d25e5ef671900b30c60fdd0ee409522048bd22b3ce3293c242efd38e",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "sprites": "partial"
-      }
-    },
-    "set-0-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
         },
         {
-          "stream": 3,
-          "kind": "toggle-logic",
-          "name": "Immunity"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "edc071e109f0d046cbface172aee2be3829780f30cccc3b915b7a1729afb2873",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "sprites": "partial"
-      }
-    },
-    "set-0-4": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
         },
         {
-          "stream": 4,
-          "kind": "toggle-logic",
-          "name": "Start at level 2"
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
         }
       ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "fdc1a3aa3f4e47ee6377fba9390c4f0911b516c0e9fd1b4dbd63f49bf4b1dc8d",
+      "banks_sha256": "5195836a50379a521b415becd8190cd4802b019913b1dce64951d0398e5d3cff",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "sprites": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
       }
     },
     "set-1-2": {
@@ -271,14 +380,61 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "306dabb8f5117a626d426fdc248533a3fd2877e74f2b7f277d2ae044d3b90b43",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "9d53f2b70ab57ef4b79c792a4695722ee8d520dcca27af118ffc64055f6c304f",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
       }
     },
     "set-1-3": {
@@ -298,14 +454,61 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "d18d77bffe85d36b9649e8e8b968c8ed173a0c2f5f25bd6fdc1fe28bd7e805a8",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "e436ea371cfe62549a37dee82f3f4d9bdf02cb12cd2e62cb0bda65fe59059a9b",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
       }
     },
     "set-1-4": {
@@ -325,14 +528,61 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "60bdc67efcbb9451a4d224b22272f13aad659ef1b0e30a046a61d932fd1a63b1",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "14a551fed9ba646cb89a65c4c47b50ebc44d25c6d6ead7e5af82b0eb871d26bb",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
       }
     },
     "set-2-3": {
@@ -352,12 +602,60 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "dbb9682877cea7db0ee3e3e268ffe7ca4aa1853d242542efe761e6493279d3ff",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "ab9523d90b965fc18549f983755696d899bd5680c5a37e739cb2dcf5811c45ea",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "sprites": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
       }
     },
     "set-2-4": {
@@ -377,12 +675,60 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "4238ceb5ad227372a63028363cf0650850c60c7463c5e7e93da8f113c685e223",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "b3d7a52ce6552bdeff0396e53b37b5d7668ded4fc2be9749f17e0cbacec64c52",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "sprites": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
       }
     },
     "set-3-4": {
@@ -402,198 +748,60 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "b4482fcc48fa8c8aba16ea46518392d8ddab23f02656b9b4ebefc158dddcd51e",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "sprites": "partial"
-      }
-    },
-    "set-0-1-2": {
-      "base": "enhanced",
-      "sets": [
+      "mask": [
         {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
         },
         {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Painted scenery"
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
         },
         {
-          "stream": 2,
-          "kind": "toggle-logic",
-          "name": "Infinite lives"
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
         }
       ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "d30ede40c7f53569ff6f19d2497b1ffae21dc98beb7fa21ea56ca5599331fe4e",
+      "banks_sha256": "1662075ecc7ab242a131b90ed14dbe3506f5cd10bc5d0d093e03b95c88a383a4",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
-      }
-    },
-    "set-0-1-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle-logic",
-          "name": "Immunity"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "9bf8c7ea49e4da42999cd210c60da6c647a0b510a621ff7f054f2fc6f60a3666",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
-      }
-    },
-    "set-0-1-4": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 4,
-          "kind": "toggle-logic",
-          "name": "Start at level 2"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "c3d524928b9d8bcd9ddf6f768820f9a9cf329dbdde99f53e48746a880fdc3c9c",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
-      }
-    },
-    "set-0-2-3": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle-logic",
-          "name": "Infinite lives"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle-logic",
-          "name": "Immunity"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "38ba8ded0161ce619f9b892e82bbcea1a2d2d30ac569776ba7998e6646d02fa7",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "sprites": "partial"
-      }
-    },
-    "set-0-2-4": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle-logic",
-          "name": "Infinite lives"
-        },
-        {
-          "stream": 4,
-          "kind": "toggle-logic",
-          "name": "Start at level 2"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "2a04e73ea4e2e460636a103d46908ef50e79f7b882f807b3b335ab29163a0597",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "sprites": "partial"
-      }
-    },
-    "set-0-3-4": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle-logic",
-          "name": "Immunity"
-        },
-        {
-          "stream": 4,
-          "kind": "toggle-logic",
-          "name": "Start at level 2"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "d6eedbe7b4b33eb0f98616b491b7be0224d3b67a90662c2d6ff407b357ccd0ed",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "sprites": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
       }
     },
     "set-1-2-3": {
@@ -618,14 +826,61 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "65f79fa934db641c26397368828889323072c2fce5bbb8e46236fbfa32eb13d8",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "9adab1d3219d8a2ddf4807053751bcc14fc16fbc483bf77a0cc05c1553ecfb84",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
       }
     },
     "set-1-2-4": {
@@ -650,14 +905,61 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "f185cbb2e02c84f15d75040945a07e067fa14395c8794405fa37c794cc28ad84",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "ba4e07234fa4c72abee77e0c87f94422ec0c17d61146731e8e0ce1ecd5781da0",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
       }
     },
     "set-1-3-4": {
@@ -682,14 +984,61 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "dbb129078fc408c12374a1b34fd00b3deff040abeff7a1722543f0ddbbcf8115",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "c473a96a3877ba010843e869ee6c17cfb3be35972f6d5146eb1ac71028819b0d",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
       }
     },
     "set-2-3-4": {
@@ -714,158 +1063,60 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "5f2119157b51d6e6717da6dc5059e3040a4e65d3c9eeae744942d0eade63d9d1",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "sprites": "partial"
-      }
-    },
-    "set-0-1-2-3": {
-      "base": "enhanced",
-      "sets": [
+      "mask": [
         {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
         },
         {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Painted scenery"
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
         },
         {
-          "stream": 2,
-          "kind": "toggle-logic",
-          "name": "Infinite lives"
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
         },
         {
-          "stream": 3,
-          "kind": "toggle-logic",
-          "name": "Immunity"
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
         }
       ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "20ec3fec094cc4bc8ad7f91e319a0d2f1b88da5f7e618af5e7673d611dff45d1",
+      "banks_sha256": "85ed79ff7853562a7e85841c34bfc382c3437343c2e29a358aba6ef288252056",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
-      }
-    },
-    "set-0-1-2-4": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle-logic",
-          "name": "Infinite lives"
-        },
-        {
-          "stream": 4,
-          "kind": "toggle-logic",
-          "name": "Start at level 2"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "b21f9d1fa885cf2ec4c5c43491df8d6845196123edf2f38100a6a0c3878af684",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
-      }
-    },
-    "set-0-1-3-4": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
-        },
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Painted scenery"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle-logic",
-          "name": "Immunity"
-        },
-        {
-          "stream": 4,
-          "kind": "toggle-logic",
-          "name": "Start at level 2"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "87f1b772a5773931a91bbde1c6efdbb11b5dca47549d1762ae7968f156139375",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
-      }
-    },
-    "set-0-2-3-4": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
-        },
-        {
-          "stream": 2,
-          "kind": "toggle-logic",
-          "name": "Infinite lives"
-        },
-        {
-          "stream": 3,
-          "kind": "toggle-logic",
-          "name": "Immunity"
-        },
-        {
-          "stream": 4,
-          "kind": "toggle-logic",
-          "name": "Start at level 2"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "14f8496d689e962a37466511d5d6b7b89436667b823b9772c7204fe186edf01d",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "sprites": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
       }
     },
     "set-1-2-3-4": {
@@ -895,14 +1146,1303 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "ce93648f8cdda66e4d95e8f05224be4fcf6c8ae2a02a7cfffad015ec88916fef",
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "ab8f3145faca3d5439e1e1daa01f2da33e42976367b9f199ffac568e92190cf2",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "ddbb0101642e3d0289d3951b22d8e01e60c15a8f1f1ae920b8522cbc023d6ed6",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "1b67c318671dea08ed6b13f60f6dad5fccb795d800cacf067f20994398b0a620",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "930fbd99e3d769fb841416c73337509b7102c31f06495916f062e48c16e6a74f",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
+      }
+    },
+    "set-0-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "5d81c23c81ac9ec373aadd2b3074d922dd1139cc2e6783d126a02aa934552bdf",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
+      }
+    },
+    "set-0-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "3acfce6879706cc35193500d8d07e43be5cf86f4cfe3321ae7ad4b30fb438126",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "8f2771b95bac1370485f548fd4016087023ef5c5faa9d22734f15754c210a8bf",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
+      }
+    },
+    "set-0-1-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "a271e37a4e94b151669cf7b9efc8663e90fa3a9c65cd14502378e199c4633a85",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
+      }
+    },
+    "set-0-1-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "1a13b161da04f1e96c101fbd475e858b2da5dd4675f82dee1ddda6bd22af2fbf",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
+      }
+    },
+    "set-0-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "68a1eaaaf00acd639105b462d8c00b9baec3328a504bb52bb8ab14822a440a3f",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
+      }
+    },
+    "set-0-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "720229bd54b4907e0b53b183d26630adb5bb52f41ef7b58c75472a976d297759",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
+      }
+    },
+    "set-0-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "8deb042bf1ffbdba1b1557a6ad0bf96f480dca3813308b7d3b56e76632fc6d8e",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
+      }
+    },
+    "set-0-1-2-3": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "34048cb9cdef90423ec9c5d0775e01d8e8837c98b56dcfdaeb27de90ed827adc",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
+      }
+    },
+    "set-0-1-2-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "57213e9a14c93f996dd9912190f700cd4665e94a1dac8c8edb539c076276a1d7",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
+      }
+    },
+    "set-0-1-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "81f2484275bcc2f3ef732605daf4f21a07d9e7ad077ca48601f07cdb32a2bbca",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
+      }
+    },
+    "set-0-2-3-4": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle-logic",
+          "name": "Infinite lives"
+        },
+        {
+          "stream": 3,
+          "kind": "toggle-logic",
+          "name": "Immunity"
+        },
+        {
+          "stream": 4,
+          "kind": "toggle-logic",
+          "name": "Start at level 2"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "a2fc6fe96b9eb1ca8affbf70659124e567d83661325bd6da52a48d4fab2f4f1d",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
       }
     },
     "set-0-1-2-3-4": {
@@ -937,785 +2477,67 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "95a5abf455325b5fc6d4447145169d7e88e3cfe997144c3eb1dcfa7c4752ec4c",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "playfields": "unmapped",
-        "sprites": "partial",
-        "palettes": "partial"
-      }
-    }
-  },
-  "assets": {
-    "loading-screen": {
-      "label": "Loading screen shown during patching",
-      "kind": "loading-screens",
-      "view": "base",
-      "access": "preview",
-      "file": "loading-screen.png",
-      "codec": "nxc.spectrum-loading-screen@1",
-      "params": {
-        "source": "first-original",
-        "sha256": {
-          "target-0": "bfed5f456163c8ccb6c531c6c6d560da0aabf79da7c74c631d4656adc37d9a80"
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
         },
-        "offset": 191
-      },
-      "spans": []
-    },
-    "scenery-palette": {
-      "label": "Scenery and panel ULA+ ink and paper palettes",
-      "kind": "palettes",
-      "view": "set-1",
-      "access": "preview",
-      "file": "scenery-palette.png",
-      "codec": "nxc.ula-plus-palette@1",
-      "params": {},
-      "spans": [
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
         {
           "bank": 13,
           "offset": 4352,
           "length": 64
-        }
-      ]
-    },
-    "uploaded-patterns-base": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "base",
-      "access": "preview",
-      "file": "uploaded-patterns-base.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
+        },
         {
           "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
+          "offset": 3840,
+          "length": 256
+        },
         {
           "bank": 13,
-          "offset": 3328,
-          "length": 512
+          "offset": 4096,
+          "length": 256
         }
       ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-1": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-1",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-1.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-1-2": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-1-2",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-1-2.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-1-2-3": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-1-2-3",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-1-2-3.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-1-2-3-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-1-2-3-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-1-2-3-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-1-2-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-1-2-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-1-2-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-1-3": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-1-3",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-1-3.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-1-3-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-1-3-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-1-3-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-1-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-1-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-1-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-2": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-2",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-2.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-2-3": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-2-3",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-2-3.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-2-3-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-2-3-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-2-3-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-2-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-2-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-2-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-3": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-3",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-3.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-3-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-3-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-3-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-0-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-1": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-1-2": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1-2",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1-2.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-1-2-3": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1-2-3",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1-2-3.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-1-2-3-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1-2-3-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1-2-3-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-1-2-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1-2-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1-2-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-1-3": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1-3",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1-3.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-1-3-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1-3-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1-3-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-1-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-2": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-2",
-      "access": "preview",
-      "file": "uploaded-patterns-set-2.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-2-3": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-2-3",
-      "access": "preview",
-      "file": "uploaded-patterns-set-2-3.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-2-3-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-2-3-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-2-3-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-2-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-2-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-2-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-3": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-3",
-      "access": "preview",
-      "file": "uploaded-patterns-set-3.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-3-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-3-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-3-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-4": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-4",
-      "access": "preview",
-      "file": "uploaded-patterns-set-4.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1
-        ],
-        "sha256": "6f0ab1cf30a5b41e730443804ca058a551e8de064ec6b397575994880e44b8f6"
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 3328,
-          "length": 512
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+      "banks_sha256": "9b67233cd7a3b773fa5b93b69805f95579deb1fda4f45f83e04c7e686ec3f892",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "partial",
+        "options": "complete",
+        "playfields": "complete"
+      }
     }
   },
   "features": {
@@ -1726,6 +2548,12 @@
         "kind": "colours",
         "name": "Enhanced"
       },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "The owner's painted figures: olive tanks, camouflaged aircraft, soldiers and guns in military colours, shaded explosions (palette-enhanced, the sprite palette the hook page loads when the option byte OPT_ENH is 1). Off by default.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-0",
         "set-0-1",
@@ -1743,10 +2571,7 @@
         "set-0-1-3-4",
         "set-0-2-3-4",
         "set-0-1-2-3-4"
-      ],
-      "effect": "display",
-      "description": "The owner's painted figures: olive tanks, camouflaged aircraft, soldiers and guns in military colours, shaded explosions. Off by default.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      ]
     },
     "stream-1": {
       "label": "Painted scenery",
@@ -1755,32 +2580,27 @@
         "kind": "toggle",
         "name": "Painted scenery"
       },
+      "effect": "other",
+      "categories": [],
+      "description": "The owner's painting on Layer 2 behind the play, scrolling with the game, with the panel and the score strip painted too (painted-scenery, read at start-up from the .nxb picture pack beside the patch). Its own hooks (the painted build of asm/super_tank_simulator_hooks.asm) mirror the game's back buffer; without the pack, or with another, the game plays as the default build. Off by default.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-1",
-        "set-0-1",
         "set-1-2",
         "set-1-3",
         "set-1-4",
-        "set-0-1-2",
-        "set-0-1-3",
-        "set-0-1-4",
         "set-1-2-3",
         "set-1-2-4",
         "set-1-3-4",
+        "set-1-2-3-4",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-4",
         "set-0-1-2-3",
         "set-0-1-2-4",
         "set-0-1-3-4",
-        "set-1-2-3-4",
         "set-0-1-2-3-4"
-      ],
-      "effect": "display",
-      "description": "the operand of SUB 1 on the lives (0xA24B) -> 0; checked in play on the original",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
-      "categories": [
-        "playfields"
-      ],
-      "assets": [
-        "scenery-palette"
       ]
     },
     "stream-2": {
@@ -1790,27 +2610,28 @@
         "kind": "toggle-logic",
         "name": "Infinite lives"
       },
+      "effect": "logic",
+      "categories": [],
+      "description": "the operand of SUB 1 on the lives (0xA24B) -> 0; checked in play on the original. Written by the installer over its original byte (the option byte at the hook page's 0xF2).",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-2",
-        "set-0-2",
         "set-1-2",
         "set-2-3",
         "set-2-4",
-        "set-0-1-2",
-        "set-0-2-3",
-        "set-0-2-4",
         "set-1-2-3",
         "set-1-2-4",
         "set-2-3-4",
+        "set-1-2-3-4",
+        "set-0-2",
+        "set-0-1-2",
+        "set-0-2-3",
+        "set-0-2-4",
         "set-0-1-2-3",
         "set-0-1-2-4",
         "set-0-2-3-4",
-        "set-1-2-3-4",
         "set-0-1-2-3-4"
-      ],
-      "effect": "other",
-      "description": "the operand of SUB 1 on the lives (0xA24B) -> 0; checked in play on the original",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      ]
     },
     "stream-3": {
       "label": "Immunity",
@@ -1819,27 +2640,28 @@
         "kind": "toggle-logic",
         "name": "Immunity"
       },
+      "effect": "logic",
+      "categories": [],
+      "description": "JP NZ,0xCE3F in the hit test 0xCDEA -> JP: the shell and contact tests skipped; checked in play on the original. Written by the installer over its original byte (the option byte at the hook page's 0xF3).",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-3",
-        "set-0-3",
         "set-1-3",
         "set-2-3",
         "set-3-4",
-        "set-0-1-3",
-        "set-0-2-3",
-        "set-0-3-4",
         "set-1-2-3",
         "set-1-3-4",
         "set-2-3-4",
+        "set-1-2-3-4",
+        "set-0-3",
+        "set-0-1-3",
+        "set-0-2-3",
+        "set-0-3-4",
         "set-0-1-2-3",
         "set-0-1-3-4",
         "set-0-2-3-4",
-        "set-1-2-3-4",
         "set-0-1-2-3-4"
-      ],
-      "effect": "other",
-      "description": "JP NZ,0xCE3F in the hit test 0xCDEA -> JP: the shell and contact tests skipped; checked in play on the original",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      ]
     },
     "stream-4": {
       "label": "Start at level 2",
@@ -1848,39 +2670,350 @@
         "kind": "toggle-logic",
         "name": "Start at level 2"
       },
+      "effect": "logic",
+      "categories": [],
+      "description": "new (not in the archive .pok): the first level in the start values 0xAB6D copies (0xABF7) 1 -> 2, the front view; checked in play on the original. Written by the installer over its original byte (the option byte at the hook page's 0xF4).",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-4",
-        "set-0-4",
         "set-1-4",
         "set-2-4",
         "set-3-4",
-        "set-0-1-4",
-        "set-0-2-4",
-        "set-0-3-4",
         "set-1-2-4",
         "set-1-3-4",
         "set-2-3-4",
+        "set-1-2-3-4",
+        "set-0-4",
+        "set-0-1-4",
+        "set-0-2-4",
+        "set-0-3-4",
         "set-0-1-2-4",
         "set-0-1-3-4",
         "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "hooks": {
+      "label": "The figures as sprites",
+      "effect": "display",
+      "binding": "base",
+      "description": "The alt ROM feeder at 0x0556 copies the tape's blocks from the player's file and installs the game sites (the masked plotter 0xCA77, the shot plotter 0xD96E, the blit's end 0x951D, the menu copier 0x944A, the buffer clear 0xABAF, the wipe 0xA745, the tile colours 0xAA56): every figure is a hardware sprite from the atlas, in the default colours (palette-default).",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash super_tank_simulator.verify: registers, memory, every figure's pixels, every shown sprite; with Painted scenery the shadow and both Layer 2 buffers against an independent model) and unit tests on the paths the recordings do not reach.",
+      "views": [
+        "base",
+        "set-1",
+        "set-2",
+        "set-3",
+        "set-4",
+        "set-1-2",
+        "set-1-3",
+        "set-1-4",
+        "set-2-3",
+        "set-2-4",
+        "set-3-4",
+        "set-1-2-3",
+        "set-1-2-4",
+        "set-1-3-4",
+        "set-2-3-4",
         "set-1-2-3-4",
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-3",
+        "set-0-4",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-4",
+        "set-0-2-3",
+        "set-0-2-4",
+        "set-0-3-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-0-2-3-4",
         "set-0-1-2-3-4"
       ],
+      "assets": [
+        "figures",
+        "shot-patterns"
+      ]
+    },
+    "enhanced-colours": {
+      "label": "The painted figures",
+      "effect": "display",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "description": "The sprite palette the installer loads with Enhanced colours.",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash super_tank_simulator.verify: registers, memory, every figure's pixels, every shown sprite; with Painted scenery the shadow and both Layer 2 buffers against an independent model) and unit tests on the paths the recordings do not reach.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-3",
+        "set-0-4",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-4",
+        "set-0-2-3",
+        "set-0-2-4",
+        "set-0-3-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "military-scenery": {
+      "label": "Military scenery (not on the menu)",
+      "effect": "display",
+      "binding": "base",
+      "description": "The approved recolour of the scenery, the panel and the score strip as ULA+ palettes (option byte 0xF1; 1.0's menu line, which Painted scenery took the place of: the menu holds four).",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash super_tank_simulator.verify: registers, memory, every figure's pixels, every shown sprite; with Painted scenery the shadow and both Layer 2 buffers against an independent model) and unit tests on the paths the recordings do not reach.",
+      "views": [
+        "base",
+        "set-1",
+        "set-2",
+        "set-3",
+        "set-4",
+        "set-1-2",
+        "set-1-3",
+        "set-1-4",
+        "set-2-3",
+        "set-2-4",
+        "set-3-4",
+        "set-1-2-3",
+        "set-1-2-4",
+        "set-1-3-4",
+        "set-2-3-4",
+        "set-1-2-3-4",
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-3",
+        "set-0-4",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-4",
+        "set-0-2-3",
+        "set-0-2-4",
+        "set-0-3-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ],
+      "assets": [
+        "scenery-palette"
+      ]
+    },
+    "painted-hooks": {
+      "label": "Painted scenery's hooks",
+      "effect": "display",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "description": "The painted build: t_tile, t_vsh, t_shr, t_shl, t_rld, t_txt, t_chr, t_bst and t_wcopy queue every tile draw, scroll, text byte and wipe for the shadow (pages 60-63), replayed into the hidden Layer 2 buffer at the blit; installed only when the painting was read (P_ON).",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash super_tank_simulator.verify: registers, memory, every figure's pixels, every shown sprite; with Painted scenery the shadow and both Layer 2 buffers against an independent model) and unit tests on the paths the recordings do not reach.",
+      "views": [
+        "set-1",
+        "set-1-2",
+        "set-1-3",
+        "set-1-4",
+        "set-1-2-3",
+        "set-1-2-4",
+        "set-1-3-4",
+        "set-1-2-3-4",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "setup": {
+      "label": "Set-up (s_pack, the stub at 0xD034)",
       "effect": "other",
-      "description": "new (not in the archive .pok): the first level in the start values 0xAB6D copies (0xABF7) 1 -> 2, the front view; checked in play on the original",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "description": "The painting read from the pack through the shared reader (bank 36, 0xE000 at slot 7; INF1 nxb): the tiles into pages 64-70, the panel into both Layer 2 buffers, the font into page 71, page 27's tables; then P_ON 1, or P_ON 0 and the site table cut before the painted sites.",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash super_tank_simulator.verify: registers, memory, every figure's pixels, every shown sprite; with Painted scenery the shadow and both Layer 2 buffers against an independent model) and unit tests on the paths the recordings do not reach.",
+      "views": [
+        "set-1",
+        "set-1-2",
+        "set-1-3",
+        "set-1-4",
+        "set-1-2-3",
+        "set-1-2-4",
+        "set-1-3-4",
+        "set-1-2-3-4",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-0-1-2-3-4"
+      ]
+    },
+    "loading-screen": {
+      "label": "Loading screen",
+      "effect": "display",
+      "binding": "base",
+      "description": "The tape's own SCREEN$ from the player's file, shown while the patch applies (build_screen 191): not carried in the patch.",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash super_tank_simulator.verify: registers, memory, every figure's pixels, every shown sprite; with Painted scenery the shadow and both Layer 2 buffers against an independent model) and unit tests on the paths the recordings do not reach.",
+      "views": [
+        "base",
+        "set-1",
+        "set-2",
+        "set-3",
+        "set-4",
+        "set-1-2",
+        "set-1-3",
+        "set-1-4",
+        "set-2-3",
+        "set-2-4",
+        "set-3-4",
+        "set-1-2-3",
+        "set-1-2-4",
+        "set-1-3-4",
+        "set-2-3-4",
+        "set-1-2-3-4",
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-3",
+        "set-0-4",
+        "set-0-1-2",
+        "set-0-1-3",
+        "set-0-1-4",
+        "set-0-2-3",
+        "set-0-2-4",
+        "set-0-3-4",
+        "set-0-1-2-3",
+        "set-0-1-2-4",
+        "set-0-1-3-4",
+        "set-0-2-3-4",
+        "set-0-1-2-3-4"
+      ],
+      "assets": [
+        "loading-screen"
+      ]
     }
   },
-  "credits": [
-    {
-      "who": "Jon Attree",
-      "role": "Patch"
+  "assets": {
+    "figures": {
+      "label": "Every figure the game draws (85 atlas entries): four 16 x 16 sprite patterns each, at 4 bits, a palette row per figure kind (0 see-through, 1 black)",
+      "kind": "sprites",
+      "access": "editable",
+      "file": "figures.png",
+      "codec": "nxc.next-patterns-4bpp@1",
+      "params": {
+        "entries": 85,
+        "layout": "entry n at page 40 + n / 16, (n % 16) * 512"
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        }
+      ],
+      "view": "base",
+      "owner": "base"
+    },
+    "shot-patterns": {
+      "label": "The four shots (player and enemy, two alignments): sprite patterns at 4 bits",
+      "kind": "sprites",
+      "access": "editable",
+      "file": "shot-patterns.png",
+      "codec": "nxc.next-patterns-4bpp@1",
+      "params": {
+        "entries": 4
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        }
+      ],
+      "view": "base",
+      "owner": "base"
+    },
+    "scenery-palette": {
+      "label": "Scenery and panel ULA+ ink and paper palettes",
+      "kind": "palettes",
+      "access": "editable",
+      "file": "scenery-palette.png",
+      "codec": "nxc.ula-plus-palette@1",
+      "params": {},
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        }
+      ],
+      "view": "base",
+      "owner": "base"
+    },
+    "loading-screen": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 191,
+        "sha256": {
+          "target-0": "bfed5f456163c8ccb6c531c6c6d560da0aabf79da7c74c631d4656adc37d9a80"
+        }
+      },
+      "spans": [],
+      "view": "base"
     }
-  ],
-  "checks": [],
+  },
   "catalogue": {
-    "patch_sha256": "9294b380b040b3748488b21f26179b972e84ccb5870ab49e04d89637407a4db0",
-    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -1910,6 +3043,8 @@
     ],
     "trainers": [],
     "option_rules": [],
+    "patch_version": "1.3",
+    "patch_sha256": "9d04cd279e1464659558d890caf553e82c4399b7ccc399a77b030f5c543de57f",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -1925,114 +3060,176 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "fc5bd08c73431a220b53e79dd7226adb14686c7ef285f01161d93302ecbe13cb",
     "patch_info": {
       "publisher": "Code Masters, 1989",
       "patch_by": "Jon Attree",
+      "version": "1.3",
       "build_screen": "191",
-      "version": "1.2",
+      "nxb": "super-tank-simulator-1989 super-tank-simulator.scenery.1 1 36:1024",
       "build": "super_tank_simulator_sprites",
-      "nex_md5": "8c0108dbc12e7e94855c4bc95867f67b",
+      "nex_md5": "c3ca92cde600fcd37c8ce18890eb1197",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "nexclash": "bleughb/nexclash super-tank-scenery 2b956f47 (record super_tank_simulator)",
-      "changes": "1.1: a new menu choice, Painted scenery, off by default: the owner's painting on the Next's own picture layer behind the play (the desert's sand, roads, tyre tracks and brick walls, the front view's hills and woodland, the blue fortress), scrolling with the game, with the panel and the score strip painted too. The figures stay as they are, in Enhanced colours when chosen; titles, messages and the front view's hit flash show as the game draws them. It takes Military scenery's place on the menu, which holds four choices. | 1.0: every figure the game draws is a Next hardware sprite in its own colour from the owner's sheet, black lines and see-through holes kept (the original gave them the colour of the ground under them). Menu choices, all off by default: Enhanced colours (the owner's painted sheet) and Military scenery (the approved recolour of the scenery, the panel and the score strip). | 1.2: Tape-free play with the clash fix off.",
+      "nexclash": "bleughb/nexclash nxb-super-tank-simulator (record super_tank_simulator)",
+      "changes": "1.1: a new menu choice, Painted scenery, off by default: the owner's painting on the Next's own picture layer behind the play (the desert's sand, roads, tyre tracks and brick walls, the front view's hills and woodland, the blue fortress), scrolling with the game, with the panel and the score strip painted too. The figures stay as they are, in Enhanced colours when chosen; titles, messages and the front view's hit flash show as the game draws them. It takes Military scenery's place on the menu, which holds four choices. | 1.0: every figure the game draws is a Next hardware sprite in its own colour from the owner's sheet, black lines and see-through holes kept. Menu choices, all off by default: Enhanced colours (the owner's painted sheet) and Military scenery (the approved recolour of the scenery, the panel and the score strip). | 1.2: Tape-free play with the clash fix off. | 1.3: Painted scenery is read from the .nxb picture pack beside the patch; without the pack the game plays as with it off",
       "cheats_source": "Infinite lives and Immunity are the archive POKEs for this release (2011 Super Collection), checked in the game's code and in play. Start at level 2 is new, found in the game's code (the first level in the start values): it starts in the first front view. All off by default.",
-      "tested": "NexClash differential verification: two machine-played recordings (16,063 frames) with every figure plot, shot and shown picture pixel-exact; Painted scenery, alone and with Enhanced colours, mirrored every tile draw, scroll and wipe exactly, and reproduced the owner's three mock-up frames in all 49,152 pixels. Pace within 0.4% of the original, flicker and a 15-minute soak clean in OverSpec. 1.0 checked by the owner in OverSpec, 2026-11-30: good. 1.1 played by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good. 1.2 keeps 1.1's tested builds; its plain start reached tank gameplay in OverSpec. 1.2 played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good.",
+      "notes": "Painted scenery is read at start-up from the picture pack: the .nxb file of the same name, which must be beside this patch. Without it, or with another pack, the game plays as with Painted scenery off. Painted scenery needs the NXC loader of 26.12.16 or later.",
+      "tested": "NexClash differential verification: two machine-played recordings (16,063 frames) with every figure plot, shot and shown picture pixel-exact; Painted scenery, alone and with Enhanced colours, mirrored every tile draw, scroll and wipe exactly; with the pack missing the same build checked as the default build at every hook. The start-up read of the pack by its own unit tests on a simulated card; simulated boot of every build. 1.0 checked by the owner in OverSpec, 2026-11-30: good. 1.1 played by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good. 1.2 played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good. Emulator: OverSpec under NextZXOS with a test build that has the pack's path written in. 1.3 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
       "enhanced_1": "The owner's painted figures: olive tanks, camouflaged aircraft, soldiers and guns in military colours, shaded explosions. Off by default."
     },
+    "patch_proof_sha256": "4a00848c1ace08b868ca7ffda86172950ec8d1f1a4a31af6160c0d8b5ddd45bb",
     "patch_proof": {
       "toggle_1": "the operand of SUB 1 on the lives (0xA24B) -> 0; checked in play on the original",
       "toggle_2": "JP NZ,0xCE3F in the hit test 0xCDEA -> JP: the shell and contact tests skipped; checked in play on the original",
       "toggle_3": "new (not in the archive .pok): the first level in the start values 0xAB6D copies (0xABF7) 1 -> 2, the front view; checked in play on the original",
-      "replay": "super_tank_simulator-bot.rzx and super_tank_simulator-hiscore.rzx: every hook event IDENTICAL for the default build (1.0's counts) and for Painted scenery alone and with Enhanced: bot tile draws 81,396, moves 550, band shifts 360, characters 851, blits 2,346 (274 hit flashes), wipes 11; hiscore tile draws 14,124, moves 9, characters 507, blits 348, a menu copy, wipes 6; the queue, the shadow and both Layer 2 buffers equal to the model after every event",
-      "replay_when": "2026-11-30",
-      "display_exact": "Painted scenery: Layer 2 shown at frames 4,581, 5,504 and 10,005 of the machine-played recording equal to the owner's painted masters in all 49,152 pixels each",
+      "replay": "super_tank_simulator-bot.rzx (13,117 frames) and super_tank_simulator-hiscore.rzx (2,946 frames): every hook event IDENTICAL for the default build (1.0's counts: 14,219 plots, 1,081 shots, 2,694 shows) and for Painted scenery alone and with Enhanced, each with the pack read and again with none (then as the default build): bot tile draws 81,396, moves 550, band shifts 360, characters 851, blits 2,346 (274 hit flashes), wipes 11; hiscore tile draws 14,124, moves 9, characters 507, blits 348, a menu copy, wipes 6; the queue, the shadow and both Layer 2 buffers equal to the model after every event; unit 455 PASS; negative controls 16 of 16 detected (3 with no pack); the pack's start-up read: 60 cases on a simulated card and 6 more negative controls, each caught",
+      "replay_when": "2026-12-16",
+      "display_exact": "Painted scenery (1.1, the same painting as 1.3's pack gives, byte for byte): Layer 2 shown at frames 4,581, 5,504 and 10,005 of the machine-played recording equal to the owner's painted masters in all 49,152 pixels each",
       "display_when": "2026-11-30",
       "pace": "ORIGINAL",
-      "pace_measured": "level 1, 400 updates: +0.33%; level 1 with Enhanced colours: +0.34%; the front view, 400 updates: -0.27%",
+      "pace_measured": "1.1: level 1, 400 updates: +0.33%; level 1 with Enhanced colours: +0.34%; the front view, 400 updates: -0.27%",
       "pace_where": "OverSpec, headless, the original renderer against the build in lockstep (the same input at every update)",
       "pace_when": "2026-11-30",
-      "emulator": "OverSpec (1.1: pace, flicker, soak, captures from this menu); 1.0 also JNext.",
-      "emulator_when": "2026-11-30",
-      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
-      "hardware_when": "2026-12-02"
-    },
-    "nexclash_builds": {
-      "base": {
-        "record": "super_tank_simulator",
-        "output": "sprites",
-        "engine": "super_tank_simulator",
-        "nex_sha256": "201475fb30f9f5adb3176cdc4a744b9c7302beae9de346d1f715c7f5e1952e20"
-      },
-      "set-0": {
-        "record": "super_tank_simulator",
-        "output": "option_enhanced",
-        "engine": "super_tank_simulator",
-        "nex_sha256": "e62e86a30dcd08ad910a26a5c25e4508b44e5f427ab55b31230b94f369d3f1f4"
-      },
-      "set-1": {
-        "record": "super_tank_simulator",
-        "output": "option_painted",
-        "engine": "super_tank_simulator",
-        "nex_sha256": "849ebcdeaa1841f2918fc96a6ed8c8db66faa6db62f7b30ce93358837c0fcc2e"
-      },
-      "set-2": {
-        "record": "super_tank_simulator",
-        "output": "option_lives",
-        "engine": "super_tank_simulator",
-        "nex_sha256": "37643c053f691deb68c93bf66fa4ec75f674a7653dbeb303eec3a3ba6d800719"
-      },
-      "set-3": {
-        "record": "super_tank_simulator",
-        "output": "option_immunity",
-        "engine": "super_tank_simulator",
-        "nex_sha256": "e4e82b5122c23730f7b76241720a51a2bc5f51432aa8d4290e50a29cd5af8720"
-      },
-      "set-4": {
-        "record": "super_tank_simulator",
-        "output": "option_level2",
-        "engine": "super_tank_simulator",
-        "nex_sha256": "e55fc1a8f18beaebc5716a05fd09baeb946866ef4edcc02cf86aa940f5ee7445"
+      "hardware": "ZX Spectrum Next (Kickstarter 3): 1.3 played by the owner, good, in a test build with the pack's path written in",
+      "emulator": "OverSpec 0.8.20261207 under NextZXOS 2.10a (the 26.11a card) with nxc main's loader (18018c5), started from the Browser with Infinite lives and Immunity on and driven through level 1: the test build with its pack, the painted panel and scenery, Layer 2 on at every read, also with Enhanced colours; the pack missing, the game's own scenery and the game plays on; the entry damaged, refused by its CRC-32; another game's pack, refused at its header; Painted scenery off, no read; this release candidate, which carries no path, the game's own scenery",
+      "emulator_when": "2026-12-16",
+      "hardware_when": "2026-12-16"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "packs": [
+    {
+      "file": "Super Tank Simulator (1989)(Codemasters).nxb",
+      "size": 17142,
+      "sha256": "88d6d452576150e82880466dd6f63e5e6cefbac0f5b72377e5bf90833d2f687b",
+      "format": "NXBP 1.0",
+      "game_id": "super-tank-simulator-1989",
+      "fits": "super-tank-simulator.scenery.1",
+      "codec": "nxc.super-tank-simulator-scenery-zx0@1",
+      "option": "Painted scenery",
+      "path": null,
+      "entries": [
+        {
+          "key": "0x00000001",
+          "kind": 0,
+          "number": 1,
+          "what": "the painted scenery tiles (7 sections), the panel and score strip, the font, with their colours",
+          "sources": [
+            {
+              "file": "Super_Tank_Simulator_HUD_FONT_PAINTED.png",
+              "md5": "b11758175b69a493c0bb3483544d47be"
+            },
+            {
+              "file": "Super_Tank_Simulator_HUD_layout.json",
+              "md5": "21f3fae0746b0de3c08f118e8b37df6b"
+            },
+            {
+              "file": "Super_Tank_Simulator_HUD_PAINTED.png",
+              "md5": "4e597b0393394469fec0fbb1043afe38"
+            },
+            {
+              "file": "Super_Tank_Simulator_SCENERY_TILES_PAINTED.png",
+              "md5": "790b00833aaa08585b5ddb09354a417d"
+            },
+            {
+              "file": "Super_Tank_Simulator_SCENERY_TILES_layout.json",
+              "md5": "cc27a4fc3633dab156346379a3896b14"
+            }
+          ],
+          "offset": 528,
+          "length": 16614,
+          "crc32": "CC98D831"
+        }
+      ],
+      "rebuild": "python nexclash.py auto super_tank_simulator.z80 --no-record writes super_tank_simulator.nxb beside the builds (docs/records/super_tank_simulator.json; the painted masters beside the snapshot, or NEXCLASH_ASSETS_FROM=<a recipe's export>)"
+    }
+  ],
+  "pending_assets": {
+    "painted-scenery": {
+      "label": "The painted scenery: the panel and score strip (both Layer 2 buffers), the seven tile sections, the font, their colours and the tile and level tables",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "editable",
+      "owner": 1,
+      "file": "painted-scenery.png",
+      "codec": "nxc.super-tank-simulator-scenery-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "Super Tank Simulator (1989)(Codemasters).nxb",
+        "key": "0x00000001",
+        "offset": 528,
+        "length": 16614,
+        "crc32": "CC98D831",
+        "sources": [
+          {
+            "file": "Super_Tank_Simulator_HUD_FONT_PAINTED.png",
+            "md5": "b11758175b69a493c0bb3483544d47be"
+          },
+          {
+            "file": "Super_Tank_Simulator_HUD_layout.json",
+            "md5": "21f3fae0746b0de3c08f118e8b37df6b"
+          },
+          {
+            "file": "Super_Tank_Simulator_HUD_PAINTED.png",
+            "md5": "4e597b0393394469fec0fbb1043afe38"
+          },
+          {
+            "file": "Super_Tank_Simulator_SCENERY_TILES_PAINTED.png",
+            "md5": "790b00833aaa08585b5ddb09354a417d"
+          },
+          {
+            "file": "Super_Tank_Simulator_SCENERY_TILES_layout.json",
+            "md5": "cc27a4fc3633dab156346379a3896b14"
+          }
+        ]
       }
     },
-    "authoring_references": {
-      "nexclash_revision": "8b18aad46c1fcb5087cb080ba21bc72fb0da72ba",
-      "records": [
+    "palette-default": {
+      "label": "The figures' default colours: sprite palette 0, a row of 16 for each figure kind",
+      "kind": "palettes",
+      "access": "editable",
+      "file": "palette-default.png",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "colours": 256
+      },
+      "spans": [
         {
-          "record": "super_tank_simulator",
-          "evidence": [
-            "matched-output",
-            "shared-original"
-          ],
-          "inputs": [
-            {
-              "name": "Super_Tank_Simulator_SCENERY_TILES_PAINTED.png",
-              "sha256": "cc1c595b9212e09f4b7f4d47de8ab37076ec77748cdf1000ce206ed324431a06",
-              "role": "the owner's painted scenery tiles (approved 2026-11-30): every 8 x 8 tile of the eight levels at its export position, read into the painted build's tile pages"
-            },
-            {
-              "name": "Super_Tank_Simulator_HUD_PAINTED.png",
-              "sha256": "cf7774c01a34c4c2d8a95197cac0e2e1241baf494ceb5a8a9270211195025412",
-              "role": "the owner's painted panel (approved 2026-11-30): Layer 2 outside the see-through 160 x 144 play window"
-            },
-            {
-              "name": "Super_Tank_Simulator_HUD_FONT_PAINTED.png",
-              "sha256": "80ae96e6ee1ccf26dc3ddd6dbb0cbb94b27b364160366510d17a140d7e7fb2c0",
-              "role": "the owner's painted font (approved 2026-11-30): the score strip's characters on Layer 2"
-            },
-            {
-              "name": "Super_Tank_Simulator_SCENERY_TILES_layout.json",
-              "sha256": "70959edad6f7450b082640509e14d6182dcb23b15e4ed0c474b07556da1916fe",
-              "role": "the scenery export's layout (2026-11-29): which box holds which tile of which level section"
-            },
-            {
-              "name": "Super_Tank_Simulator_HUD_layout.json",
-              "sha256": "cbefd09b76b757da8288847135606236cdc345066183e866152d7bd1afbbec95",
-              "role": "the panel export's layout (2026-11-29): which box holds which character"
-            }
-          ]
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
         }
-      ]
+      ],
+      "view": "base",
+      "owner": "base"
+    },
+    "palette-enhanced": {
+      "label": "The figures' Enhanced colours (the owner's painted sheet): sprite palette 0, a row of 16 for each figure kind",
+      "kind": "palettes",
+      "access": "editable",
+      "file": "palette-enhanced.png",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "colours": 256
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 256
+        }
+      ],
+      "view": "set-0",
+      "owner": 0
     }
-  }
+  },
+  "nexclash_export_sha256": "77ace255d7840ddce7ab998738ccb2dc51d3167c53c61018cd43b235221fcf7c"
 }

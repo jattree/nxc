@@ -832,8 +832,11 @@ class Split(Case):
         sizes.append(self.symbols["PAKSTUB_LEN"] + 4)                                       # and its stub, with the tag
         sizes.append(self.symbols["ci_size"])                                               # then the cache's check, in the menu
         sizes.append(self.symbols["look_size"])                                             # then the patching look's, into a page of its own
+        sizes.append(self.symbols["nb_size"])                                               # then the pack's check, in the menu's page
         self.assertEqual(len(self.binary), H.FIRST_PART + sum(sizes))
-        tail = self.symbols["pak_size"] + self.symbols["PAKSTUB_LEN"] + 4 + self.symbols["ci_size"] + self.symbols["look_size"]
+        tail = (self.symbols["pak_size"] + self.symbols["PAKSTUB_LEN"] + 4 + self.symbols["ci_size"] + self.symbols["look_size"] +
+                self.symbols["nb_size"])
+        self.assertEqual(self.symbols["FILE_NXB_AT"], len(self.binary) - self.symbols["nb_size"])
         self.assertEqual(self.symbols["FILE_REJ_AT"], len(self.binary) - self.symbols["rej_size"] - self.symbols["cache_size"] - tail)
         self.assertEqual(self.symbols["FILE_CACHE_AT"], len(self.binary) - self.symbols["cache_size"] - tail)
         self.assertEqual(self.symbols["FILE_PAK_AT"], len(self.binary) - tail)
@@ -1223,11 +1226,11 @@ class Memory(Case):
 
     def test_controls(self) -> None:
         m, failed, message = self.control([("""        call    check_ram
-        call    toggles_to_slots
+        call    pre_keep
 """, """        nop
         nop
         nop
-        call    toggles_to_slots
+        call    pre_keep
 """)], self.with_bank(48), total_pages=96)
         self.assertFalse(failed, "a loader with no check of the memory refused it, so this test proves nothing")
         m, failed, message = self.control([("""        ld      a,(ram_bank)                ; OPT1 may say more than the header lists, not less

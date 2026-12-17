@@ -101,6 +101,12 @@ def nfo(d, base):
     o.append('  The patch carries none of the game\'s code. It only works with that exact')
     o.append('  dump, under that name or any other: anything else is refused, with a')
     o.append('  message naming the file it wants.')
+    pack = nxc.pack_of(d)
+    if pack:                                        # INF1's nxb key: the toggle's pictures are in the .nxb beside it
+        o.append('')
+        o.extend('  ' + l for l in textwrap.wrap("The menu's %s line also needs %s.nxb, the patch's picture pack, in the "
+                                                 "same folder. Without it, or with a pack for another build, that line reads "
+                                                 "N/A and the game keeps its own scenery." % (asc(pack['name']), base), W - 2))
     rejects = nxc.rejects_of(d)
     if rejects:                                     # REJ1: dumps known not to work, which the loader names with the reason
         o.append('')
@@ -206,8 +212,12 @@ def nfo(d, base):
     o.append('')
     o.append('  Nothing here claims a result on real hardware unless the line above says so.')
     rule(o, 'HOW TO USE')
-    o.append('  Put this .nxc and the game file in the same folder on the Next\'s card and')
-    o.append('  choose the .nxc in the Browser. See README.txt.')
+    if pack:
+        o.append('  Put this .nxc, its .nxb and the game file in the same folder on the Next\'s')
+        o.append('  card and choose the .nxc in the Browser. See README.txt.')
+    else:
+        o.append('  Put this .nxc and the game file in the same folder on the Next\'s card and')
+        o.append('  choose the .nxc in the Browser. See README.txt.')
     o.append('-' * W)
     return '\r\n'.join(l.rstrip() for l in o) + '\r\n'
 

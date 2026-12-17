@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Nodes of Yesod
   Publisher   Odin Computer Graphics, 1985
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -18,6 +18,11 @@
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
+
+  The menu's Painted scenery line also needs Nodes of Yesod (1985)(Odin
+  Computer Graphics)(128K).nxb, the patch's picture pack, in the same folder.
+  Without it, or with a pack for another build, that line reads N/A and the
+  game keeps its own scenery.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures are drawn on the Next's own graphics layers, so they keep their
@@ -48,21 +53,27 @@
               1.7: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.8: Backdrops is now Painted scenery; its two pictures are read
+              from the .nxb picture pack beside the patch at start-up and are
+              no longer carried in the .nxc
+              1.8: needs the NXC loader of 26.12.16 or later for Painted
+              scenery
 
   Note        1 keyboard; Z/X move; Q jump; A mole. Enhanced colours and
-              Backdrops are independent and off by default. Backdrops select
-              surface aurora or distant cavern walls automatically. Plays at
-              the original's pace in JNext, 2026-11-08, same input and game
-              state equal at every update, default, Enhanced and Backdrops, 4
-              runs of up to 1,500 updates: overall +0.1 to +0.5%, quiet -0.2
-              to +0.2%, busy 0.0 to +0.9% (1.5, same measure: overall -2.4 to
-              -1.5%, busy down to -3.4%). Measured on a test fixture in both
-              games. Known issues: slowest stretch of 20 updates +3.7% (one of
-              284; all others within 2.1%; 1.5: +15.7%); now and then the
-              player breaks up into sprite pieces during the death animation,
-              clearing on respawn (not yet reproduced or fixed); the
-              original's collision-loop bug remains. Missing: caverns not
-              measured; the ending not checked; hardware untested.
+              Painted scenery are independent and off by default. Painted
+              scenery: a surface aurora or distant cavern walls, chosen
+              automatically, from the .nxb picture pack of the same name
+              beside this patch (without it, black backgrounds; needs the NXC
+              loader of 26.12.16 or later). Plays at the original's pace in
+              JNext, 2026-11-08, same input and game state equal at every
+              update, default, Enhanced and Backdrops, 4 runs of up to 1,500
+              updates: overall +0.1 to +0.5%, quiet -0.2 to +0.2%, busy 0.0 to
+              +0.9%. Known issues: slowest stretch of 20 updates +3.7% (one of
+              284; all others within 2.1%); now and then the player breaks up
+              into sprite pieces during the death animation, clearing on
+              respawn (not yet reproduced or fixed); the original's collision-
+              loop bug remains. Missing: caverns not measured; the ending not
+              checked; hardware untested.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -86,44 +97,53 @@
 -- TESTING -------------------------------------------------------------------
   Tested      Played by the owner in JNext 2026-11-05, default and Enhanced
               with his final painting pass: approved; 1.6 through the real
-              loader in JNext, default, Enhanced and Backdrops; 1.6 not yet
-              played by the owner; published at his request
+              loader in JNext, default, Enhanced and Backdrops. NexClash
+              differential verification of every look on the recordings, with
+              and without the pack; the start-up read of the pack by its own
+              unit tests on a simulated card; simulated boot of every build.
+              Emulator: OverSpec under NextZXOS with a test build that has the
+              pack's path written in. 1.8 played by the owner on a ZX Spectrum
+              Next (KS3), 2026-12-16, in a test build with the pack's path
+              written in: good.
 
-  Replay      1.6 (2026-11-08, pace windows; nexclash branch
-              nexttang/nodes_of_yesod-pace): 48 recordings, 243719 frames,
-              244490 copies, IDENTICAL against the original at every hook, R
-              included; unit tests pass; 2 new negatives (the copy's wait
-              gone, its target too short) detected on a line clock true to the
-              CPU speed, and b1 replayed IDENTICAL on that clock; 4 older
-              negatives (item paint, game over, teleport, clip window) are not
-              reached in the first recording, as with 1.5. Current: 2 targeted
-              RZX files, 6194 frames. Seven changed graphics covered by
-              replay; five remaining poses covered by the all-graphic unit
-              matrix. Unchanged-engine baseline v1.4: 48 files/243719 frames.
+  Replay      1.8 (2026-12-16, nexclash branch nxb-nodes-of-yesod): 48
+              recordings, 243719 frames, 244490 copies, IDENTICAL against the
+              original at every hook, R included, in six looks: default,
+              Enhanced, Painted scenery, both, and the last two again with no
+              pack (then as the default build). With Painted scenery and the
+              pack, Layer 2 at all 148683 player updates (the sky at 6319, the
+              cavern walls at 142364) and hidden at all 667 redraws; never on
+              without it. Unit tests pass; 26 of 26 negatives detected (item
+              paint, game over and teleport by later recordings), 3 more on
+              Layer 2, 6 on the pack's start-up read (44 checks on a simulated
+              card); the pace windows IDENTICAL on a speed-true clock.
               Original clipping exception and malformed t1 exclusion remain.
 
-  Emulator    1.6 (2026-11-08): JNext 1.1.104 headless on a private copy of
-              the NextZXOS 26.11 card, real .NEXCLASH, default, Enhanced,
-              Backdrops and both: /tmp/NEXCLASH.NEX equal to nxc.py, menu
-              v1.6, play reached on surface and in caverns, frames viewed;
-              soak 15 emulated minutes default, 5 Enhanced: no freeze, loop or
-              crash, sheet viewed; no person played it. Current JNext quiet
-              regression: 301 player-update records and timed AY data
-              identical to v1.4. Four actual-loader combinations rebuild byte-
-              exact. Original quiet pace, 59 native room pairs and HUD/bank
-              checks are v1.4 baseline evidence.
+  Emulator    OverSpec 0.8.20261207 under NextZXOS 2.10a (the 26.11a card)
+              with nxc main's loader (18018c5), started from the Browser and
+              played with the keyboard on the surface and into the caverns:
+              the test build with its pack, both pictures read and the sky
+              (bank 18) and the cavern walls (bank 21) on Layer 2 in play,
+              also with Enhanced colours; the pack missing, black backgrounds
+              and the game plays on; the cavern walls' entry damaged, refused
+              by its CRC-32 and both pictures left off; another game's pack,
+              refused at its header; Painted scenery off, no read; this
+              release candidate, which carries no path, black backgrounds
 
   Coverage    Current Enhanced: all 136 graphics, 2992 positions, 7
-              interrupted uploads, unknown graphic and 16 object indices.
-              Original engine unchanged: v1.4 clock/R 240 cases and 60 IRQ
-              injections, 16 surface and 43 cavern starts remain baseline
-              evidence.
+              interrupted uploads, unknown graphic and 16 object indices
+              (unit). Painted scenery: Layer 2 at every player update and
+              redraw of every recording; the pack's start-up read on a
+              simulated card. Original engine unchanged: v1.4 clock/R 240
+              cases and 60 IRQ injections, 16 surface and 43 cavern starts
+              remain baseline evidence.
 
-  Hardware    none
+  Hardware    ZX Spectrum Next (Kickstarter 3): 1.8 played by the owner, good,
+              in a test build with the pack's path written in
 
   Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
-  Put this .nxc and the game file in the same folder on the Next's card and
-  choose the .nxc in the Browser. See README.txt.
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
 ------------------------------------------------------------------------------

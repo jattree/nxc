@@ -13,6 +13,8 @@ nothing beyond that. It has not run on an official Next board.**
 
 The file is longer than 8K, in one piece, which NextZXOS allows. It needs nothing else on the card. It reads sets as `SET2`; a patch made with `SET1` plays with no enhanced line, and has to be made again. It reads a `SET3`, an option that needs more memory and adds banks of its own (spec, "SET3"): it asks NextZXOS for the total of ZX memory (`IDE_BANK` through `M_P3DOS`, H = 0, L = 0, the answer in E) before the menu and at ENTER, shows the line as `[N/A]` with the help `Needs a 2MB Next` when there is too little, and otherwise builds it, its added banks from zeros, with any set of the other kind, toggles and trainers chosen besides, each set's CRC term from the `SET3`'s table (`big_term`), and no chunk of another set taken on a bank it adds (`big_slot`). Since 2026-11-30: a loader from before refuses a `SET3` with another set or toggle as needing a newer loader. SPACE writes the bare `.nex` when a patch has one, as this command writes no carrier. That code runs from the menu's page mapped at 0x6000 (`big_call`), as the command's 8K is full; `check_screen` and `all_banks_available` moved there too, to make room. Tested on the Z80 harness (`tests/test_nexclash_ram.py`) and in JNext 1.1.104 with NextZXOS v2.09 and 26.11 card copies, where 1MB is NextZXOS's answer set to 96 by a script, as JNext's memory is a fixed 2MB. Not run on a Next. A `SET3` with other sets, toggles and trainers: every menu combination of the 31 published patches with a `SET3`, 117 runs, 16 of them 3D Stock Car's (Backgrounds, Enhanced colours, Engines, a trainer), was byte for byte what `nxc.py` writes, on the Z80 harness with NextZXOS saying 2MB, with the games to hand; not in JNext, not on a Next.
 
+INF1's `toggle_on_1` to `toggle_on_4` (from 26.12.16; spec, "INF1"): the toggle line of that choice shows the name given and reads `[ ON]` with its set not chosen and `[OFF]` with it, the other way round, the build unchanged (chosen, the set is built). The pack check's part reads the names (`nb_names`, `mp_ton_in`) and notes each toggle line's choice (`mp_ton_note`); `menu.asm`, only with `MENU_TOGGLE_ON` (the command's own menu, never a stub, whose bytes stay the same), asks it for a line's name (`mp_ton_line`) as it draws the line, its value, and the rules' "Also on/off". The description keeps the set's own name, so that a `.nex` that carries its menu is as `nxc.py` writes it. Tested on the Z80 harness (`tests/test_nexclash_toggle_on.py`). Not in JNext, not on a Next.
+
 With INF1's `build_screen` (spec, "INF1"), ENTER with the main line on reads a screen the game file itself holds, 6,912 bytes at the offset given, straight to the display before anything is checked, with `Patching` on the last line and a dot for each bank made. Tested on the Z80 harness (`tests/test_nexclash_build_screen.py`); on a Next (Dean's, 2026-11-22) one tape patch showed its loading screen from ENTER and started. Not in JNext.
 
 While the menu waits for a key, the command makes the key and the keyed check that the clash fix needs (spec, "INF1", "The key during the menu"): a piece of at most 1K of the game or the patch each time round the menu's key loop, about 2 ms at 28 MHz, in a page of its own taken with the menu's, mapped at 0x8000 only while it works with the stack in the 8K, and freed when the menu ends; ENTER does what is left, 6K at a time into the same page (until 2026-11-30 1K, which in JNext made the rest of a 1.17 MB patch's check 13.3 s, now 6.0 s; the harness gives file calls no time, so it shows no change), and unlock then takes the state as it was left. With `build_screen=nex` the patch's own ULA loading screen (`SCR1`) is decoded to the display at ENTER, once the check has passed. Tested on the Z80 harness: the R-Type patch (577K, its `.z80` 112K) showed its loading screen with `Patching` and wrote the same `.nex` byte for byte, the key 2.9 s after an immediate ENTER and none of it after the menu. Not run in JNext or on a Next.
@@ -117,7 +119,9 @@ none.
   line's bytes the same; and puts NXC Games in the main menu (below). The initial prompt offers to copy the
   release's patch folders to `c:/nxc`: each file the card lacks, or has but not the same, is copied; one the record
   says is there, at the size the card's folder shows, is not read at all, and one with no record is read only for its
-  CRC. Its first change deletes what an update over Wi-Fi left unfinished (below).
+  CRC. A patch's picture pack (`.nxb`, where the release has one) is a file of its folder like the others: checked,
+  copied, updated and deleted with it, and its game counted once. Its first change deletes what an update over Wi-Fi
+  left unfinished (below).
 - **UPDATE** (`--update`): the same setup, but refused if neither `c:/dot/NXCLOAD` nor `c:/dot/NEXCLASH` (its old
   name) is there (INSTALL first); then every
   file in `c:/nxc` and its folders is looked at, and each release file is copied if the card has none there, or copied
@@ -196,8 +200,8 @@ card's top. Its lines follow the release's list, then any the old record had for
 keeps those; UPDATE has deleted them). It is written only if it would differ from the one there, so a job run twice
 writes nothing the second time. **Whose a file is.** A file in `c:/nxc` or one of its folders is nxc's if the record
 lists its current size and CRC, or else if its path, size and CRC are those of a file this release (`RELEASE.TXT`)
-or an earlier one (`KNOWN.TXT`, every `.nxc` that `patches/manifest.tsv` listed at any commit, its `.nfo`, and the
-README) published. Anything else is the player's and is never written, deleted or moved; UPDATE also leaves alone one
+or an earlier one (`KNOWN.TXT`, every `.nxc` that `patches/manifest.tsv` listed at any commit, its `.nfo`, its `.nxb`
+where the manifest gave a pack MD5, and the README) published. Anything else is the player's and is never written, deleted or moved; UPDATE also leaves alone one
 of the player's at a path where the release has a file. So a card set up by the first `INSTALL.NEX` or by
 `setup_card.py`, before there were records, is updated and cleared the same: its files are read once for their CRCs,
 and the record is made.
@@ -713,7 +717,7 @@ then reads `[Spanish]` with no language set chosen and the set's name, such as `
 The command shows the same menu, from the same `menu.asm`, as a `.nex` that carries it (the spec's "The menu"): a blue bar
 with the title and stripes, the publisher in white below, `TRAINER` and `OPTIONS` in yellow, `ON`
 green and `OFF` red, `ENTER play` and `BREAK exit`, the help from `HLP1` of the line last keyed (on the keyboard the number keys are the
-only keys, with no cursor and no highlight; the command's own menu also takes a joystick, below), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.06`), which is also in its refusal `Needs a .nxcload after 26.12.06` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
+only keys, with no cursor and no highlight; the command's own menu also takes a joystick, below), `Colours:` and `Patch:`, then the fixed footer, two bars crediting the format and the engine that no patch can change. The command ends the upper bar with its own date, `LOADER_DATE` in `nexclash.asm` (now `26.12.16`), which is also in its refusal `Needs a .nxcload after 26.12.16` (NextZXOS shows 32 characters of a command's error: the loaders before said `Patch needs a newer .NEXCLASH` and, from 26.11.30, `Needs a .NEXCLASH after` with their date; the loader is installed as `.nxcload` from 26.12.03, so its own texts name it that way, `.nxcload cut or mixed: recopy it` among them), so that a player can tell which `.NEXCLASH` ran; raise it with every change to the command. A `.nex`'s menu has no date. Before the menu the command takes one 8K page for it, reads its menu part from its own file
 (after the tape parts) into the page at 0xA000, with interrupts off, and builds the description there from the patch; the font
 is ROM 3's, read from the card's `C:/MACHINES/NEXT/enNextZX.rom` at 0xFD00, as a dot command cannot see the ROM (without the
 file it stops with `Needs NEXT/enNextZX.rom: no font`). It switches to layer 0 for the menu if the caller is in another, and
@@ -761,6 +765,14 @@ nothing until it is let go, and a stuck one never acts.
   Games and `INSTALL.NEX` do. In I/O mode (111, its pins another device's) it is left alone and never read: no joystick
   in the menu, and no joystick's view for NXC Games' $50.
 - At the end, the rows it drew are blanked again for `Patching...`, which goes in the keys' row as before.
+
+**No main line (from 26.12.16).** A patch whose `INF1` says `main_line=none` (spec, "main_line") has no main line:
+the pack check's part, read in for every patch, reads the key before the lines are counted (`nb_names`, `mp_main_line`, `no_main`), leaves the line out, and every line
+after the trainers takes the key one lower; the trainers keep the room they have with the line. After the menu the
+command does not trust the flag, which a start from the cache never reads, but asks the menu itself whether the line
+after the trainers is a main line (`mp_chosen`): none, and the clash fix is on and the kinds' lines start there; the
+menu `.nex` writer then leaves the line's data out too. A value other than `none`, or the key cut off at 252 bytes, is
+the line as before, and a loader before 26.12.16 shows it. `tests/test_nexclash_main_line.py`.
 
 **Back to NXC Games (from 26.12.06).** As NXC Games starts a game it leaves in NextREG $7F how the game was chosen,
 $50 (`P`) with the joystick or $4C (`L`) with the keyboard; the Browser leaves it alone, $FF since power on. The
@@ -1116,6 +1128,67 @@ word behind him), the patterns made, his place never going back and reaching the
 small steps, the file the same as `nxc.py` makes; packed, bare, with its menu, the clash fix off from a `.z80` with a
 trainer and from a tape with and without one, a start from the cache (a lap in steps of 16), a refusal while it runs,
 no page to spare, and a `.nex` with its menu whose sets take the look's page on a Next with no other. `clean()`, which most tests call, now also wants every sprite hidden and the NextREGs as they were.
+
+## A picture pack beside the patch
+
+Since 26.12.16 (the spec's "INF1", a picture pack beside the patch). A patch whose `INF1` names a pack
+(`nxb=GAME_ID FITS CHOICE BANK:OFFSET`) has its toggle's line checked before the menu is drawn, and the pack's absolute
+path written into the `.nex` after its CRC.
+
+**The check** is a part of its own (`nb_*`, "a picture pack beside the patch: the menu's check" in `nexclash.asm`, 1,037
+bytes, after the patching look's part in the file). `mp_main` reads it at its start into `MP_HELP` in the menu's page,
+before `HLP1` is read there, and runs it on the 8K's stack with the key's page at 0x8000 for its buffers (`pre_call`), as
+nothing is in that page until the menu waits; with no key's page (`PS_OFF`) the keys are skipped and the toggle is an
+ordinary one. It reads `INF1`'s first 252 bytes (`TEXT_MAX`, as the menu's lines) into that page and takes `nxb=` only
+in its shape: two words, each ended by one space (`nb_word`); `CHOICE`, 1 to 3 digits, then a space, the first toggle
+the menu offers with that choice and of kind 3; `BANK:OFFSET`, the bank below 112 and the 256 bytes within it, to the
+value's end. Otherwise there is no pack. The path is the patch's folder as `F_GETCWD` with A=$FF gives it for the patch's path as the
+caller gave it, then the patch's name to its last dot, then `.nxb`; at most 255 characters. The patch's path is changed
+before the menu (`build_game_b` writes `.z80` over its extension; a set of tapes writes the set's names over it), so
+`menu_page`, called from `start_menu` before them, now takes the menu's page and copies the path to its end (`NB_KEPT`,
+224 bytes below 0xC000); `menu` no longer takes the page. The pack is opened, `F_FSTAT`ed and its first 512 bytes read and
+checked as `nxc.py nxb_check` does (the header's CRC-32 bit by bit, 508 bytes), `game_id` and `fits` against the
+key's words as they are (`nb_same`); the codec is the game's to check. The result is in the menu's variables:
+`mp_nb` 0 (no pack), 1 (it passed) or 2 (it did not), the toggle, the bank and offset, and the help; when it passed, the path
+and zeros are at `NB_PATH`, the menu page's last 256 bytes, and the description must end below it. When it did not, the
+toggle's line is recorded (`mp_nb_rec`) and `mp_kind_allowed` gives Z for it, so `md_value` shows `[N/A]` and `md_act`
+does nothing; its help in the description is the reason. The menu `.nex`'s stub has no such hook: on SPACE its line is
+offered as any toggle, with the reason as its help, and no path is written. `toggle_find`, `toggle_bit` and
+`toggles_to_slots` moved from the part before the menu into the menu part, `toggles_to_slots` now called there after
+`mp_chosen`, to make room for `menu_page`.
+
+**The path** is written by the cache's part (`c_pack`), which is in at ENTER on every build with the fix on: after `c_keep`
+in `c_done`, and before `c_write_idx` on a start from the cache. It opens `/tmp/NEXCLASH.NEX`, reads its header, and writes
+the 256 bytes where `c_place` puts the key's `BANK:OFFSET` by that header; nothing if the header does not list the
+bank. `c_place` counts the banks the header lists before the bank in `.nex` order; `c_offsets`, for the trainers' POKEs, now
+uses it too (it had counted every bank before the eighth in `.nex` order as listed, which `order_bank` clobbering E hid).
+A write that fails stops with `Cannot write to /tmp`, and the file is not kept as done.
+
+**The cache** keeps the file with the path in it. `c_verify` (`c_nbat`, `c_zero`) and the menu's check of the cached
+`.nex` (`ci_nbat`, `ci_nbz`, from the file's own header in its first 4K) both put those 256 bytes back to zeros before the
+CRC, so a packed build's CRC, worked out by either, is the other's. A packed `.nex` writes the bank whole (`pk_nbank`, set
+by the cache's part, marked with the entry bank's).
+
+**Room it took:** the part before the menu 53 bytes back (it had 1, now 54, for the resident and it together in 6,684);
+the menu part 199 more (5,708), the description's room 1,311 (from 1,582; the longest published description is 713); the
+cache's part 2,727 of 2,932 (C_END moved with the menu part); the menu's cache check 1,908 with its variables 1,935 of
+2,048; the packed part's tables 7,969 of 8,192.
+
+**Tested** on the Z80 harness (`tests/test_nexclash_nxb.py`, on the made-up tape game and the packed test's made-up
+game): ENTER with the toggle on writes the path, the file otherwise `nxc.py`'s; with it off, or another toggle or a
+trainer on, no path; SPACE writes it whatever the toggle; `[N/A]`, its key doing nothing and the reason in the SPACE
+`.nex`'s description, for a missing pack, another machine, another game or build, major version 2, a bad CRC, a wrong
+length, a short file and a bad magic; a pack with another codec passing; `nxb=` out of its shape (two spaces, a field
+missing or added, the bank 112, the 256 bytes over the bank's end, no such toggle, a choice of 4 digits or over 255,
+something after the offset, a key ending on byte 253) taken as no pack, as `nxc.py` takes it, and in its shape (ending
+on byte 252, leading zeros, words outside `nxc.py set`'s rules) taken; `nxc.py set` refusing the key out of its rules;
+255 characters of path written and 256 refused; the cache keeping
+the build with the path, by the menu's check and by ENTER's, and writing the path again when the patch is moved; a
+packed build with the bank written whole, kept, its CRC worked out by either check and taken by the other; a patch
+without the keys, and its SPACE `.nex`, byte for byte as the loader before (`4878336`) writes them; and that loader
+offering the pack's toggle as any other and writing no path. Controls: neither check zeroing, the path not written on a
+start from the cache, the toggle's key taken with the pack missing, the key's end not checked and an empty word taken,
+each caught.
 
 ## Speed
 

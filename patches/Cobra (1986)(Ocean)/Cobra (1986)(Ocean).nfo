@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cobra
   Publisher   Ocean, 1986
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -19,21 +19,13 @@
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
-  Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
-              a 1MB Next, and is not offered on a smaller one.
+  The menu's Painted scenery line also needs Cobra (1986)(Ocean).nxb, the
+  patch's picture pack, in the same folder. Without it, or with a pack for
+  another build, that line reads N/A and the game keeps its own scenery.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
-
-  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
-              by default.
-  Enhanced    Painted City, Country and Factory scenery with independently
-              scrolling ground, and coloured hardware sprites for Cobretti,
-              the enemies, Ingrid, burgers, weapons and effects. The
-              instrument panel has a jade cobra, boxing gloves, live SKORE,
-              weapon cards and the dissolving duck meter. A painted set,
-              colourist not named.
 
   Pace        original (-0.00% measured in Default build only, JNext 1.1.104
               headless on the NextZXOS v2.09 card, against the plain build of
@@ -56,19 +48,29 @@
               sprite cast.
               1.4: painted HUD and faster drawing for partially visible
               figures in busy encounters.
+              1.5: Painted scenery (was part of Enhanced colours) is its own
+              option, read from the .nxb picture pack beside the patch and no
+              longer carried in the .nxc; Enhanced colours keeps the figures
+              and the panel; both are toggles, alone or together
+              1.5: needs the NXC loader of 26.12.16 or later for Painted
+              scenery
 
   Note        Keys: any key on the loading screen and the credits, then 1 on
-              the menu (5 first swaps COLOUR and MONO; COLOUR is the default).
-              In play P right, O left, Q jump, A duck, M fire, N pause. With
-              Enhanced colours off, Cobretti, the enemies, pickups, explosion
-              pieces and bullets are Next sprites: white bodies, black detail,
-              no outline, the look the owner approved; scenery, stars and
-              panel keep the original's colours. The default build plays at
-              the original's pace, slowdowns and beeper timing included. It
-              starts from the tape's own BASIC, as on a 48K. The archive's
-              Infinite Lives also pokes a graphics pointer (34925); its one-
-              poke version is used. Known issues: if Enter from the Browser is
-              still held, the loading screen may go straight to the credits.
+              the menu (5 first swaps COLOUR and MONO). In play P right, O
+              left, Q jump, A duck, M fire, N pause. Figures and bullets are
+              Next sprites: white bodies, black detail, no outline; scenery,
+              stars and panel keep the original's colours. Enhanced colours
+              paints the figures and the instrument panel. Painted scenery
+              adds painted City, Country and Factory scenery with scrolling
+              ground, read at a round start from the picture pack: the .nxb of
+              the same name beside this patch. Without it, or with another
+              pack, the game shows its own scenery. Painted scenery needs the
+              NXC loader of 26.12.16 or later. The options work alone or
+              together; all fit a 1MB Next. The default build plays at the
+              original's pace and starts from the tape's own BASIC. Known
+              issues: if Enter from the Browser is still held, the loading
+              screen may go straight to the credits; a short pause when a
+              round starts on a new stage while its picture is read.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -80,7 +82,8 @@
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
   Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
-              bleughb/nexclash, GPL-3.0-or-later)
+              bleughb/nexclash, GPL-3.0-or-later); Painted figures, panel and
+              stages: Jon Attree
   Original    Ocean, 1986, by its original authors. All rights to the game
               remain theirs.
 
@@ -91,29 +94,32 @@
               2026-12-02 with Enhanced colours off and on. All three stage
               types were exercised, with a test-only stage select for Country
               and Factory. 1.4: the HUD, all four weapon cards, life counts,
-              score and duck timer checked in OverSpec.
+              score and duck timer checked in OverSpec. 1.5: each option
+              checked against the base at every site the four recordings
+              reach; the picture pack's reader by unit tests on a simulated
+              card. OverSpec under NextZXOS with a test build that has the
+              pack's path written in: the pack, no pack, a damaged entry,
+              another game's pack. 1.5 played by the owner on a ZX Spectrum
+              Next (KS3), 2026-12-16, in a test build with the pack's path
+              written in: good.
 
   Replay      1.1 (NexClash main 102091f, selftest --game cobra --verify): 4
               recordings IDENTICAL (37,054 frames, 42,192 plots), clock matrix
-              340 cases at 9 sites, unit PASS. IDENTICAL on 4 recordings,
-              37,054 frames: 42,192 plots, 1,244 bullets, 9,380 frame hooks,
-              every hook run; 12 of 12 negatives detected, a forced 3.5 MHz
-              exit among them; ROM path check clean on both builds
+              340 cases at 9 sites, unit PASS; 12 of 12 negatives detected.
+              1.5 (NexClash auto, branch nxb-cobra): the base IDENTICAL on the
+              same 4 recordings (42,192 plots, 1,244 bullets, 19,997,328
+              picture pixels); Enhanced colours, Painted scenery and both run
+              against the base at every site the recordings reach, IDENTICAL
+              (54,648 runs, 15 pack reads); the pack's other paths by 110 unit
+              cases, 5 of 5 negative controls caught; ROM path check clean on
+              all five builds
 
-  Emulator    1.1, 2026-11-07: JNext 1.1.104 headless through the Browser and
-              the real loader on a private copy of the v2.09 card: menu v1.1,
-              loading screen, credits, round 1, play to game over and the
-              high-score table; /tmp/NEXCLASH.NEX equal to apply. JNext
-              1.1.104 headless: loading screen, credits, menu and play reached
-              from the build's own start, frames inspected; flicker check
-              clean in 3 windows of 220 frames; 15-minute soak: no freeze,
-              loop or crash. 1.3: OverSpec ran both menu choices. Enhanced
-              City, Country and Factory were checked in motion. The default
-              build matches 1.2 byte for byte. 1.4: in a Factory stress test
-              with seven top-clipped figures changing horizontal phase, the
-              same game-update window took 362 video frames, versus 543 in 1.3
-              and 362 in the default build. All 1022 clipped-frame cases
-              matched the source sprite pixels.
+  Emulator    OverSpec under NextZXOS, 2026-12-16: the test build with the
+              pack read City and showed the painted scenery in play, with
+              Enhanced colours too; without the pack, with City damaged and
+              with another game's pack it showed the game's own scenery; this
+              release with nxc main's loader lists and plays with the game's
+              own scenery (no path to the pack)
 
   Coverage    Random-key recordings only: COLOUR and MONO, rounds 1-7, all 3
               level types, weapons 1-3, bullets, deaths, game over, high
@@ -121,13 +127,13 @@
               type 2, a real round-end bonus, define keys and the joystick
               options
 
-  Hardware    Earlier Cobra build: ZX Spectrum Next (Kickstarter 3),
-              System/Next 26.11a: played by the owner, good. Enhanced 1.4
-              awaits physical hardware testing.
+  Hardware    ZX Spectrum Next (Kickstarter 3): an earlier build played by the
+              owner, good (2026-11-26); 1.5 played by the owner, good, in a
+              test build with the pack's path written in
 
   Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
-  Put this .nxc and the game file in the same folder on the Next's card and
-  choose the .nxc in the Browser. See README.txt.
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
 ------------------------------------------------------------------------------

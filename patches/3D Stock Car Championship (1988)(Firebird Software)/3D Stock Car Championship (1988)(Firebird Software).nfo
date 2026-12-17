@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       3D Stock Car Championship
   Publisher   Ace Software, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -19,40 +19,37 @@
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
-  Memory      Any Next: a 1MB Next has the memory for the game. Backgrounds
-              needs a 2MB Next, and is not offered on a smaller one.
+  The menu's Painted scenery line also needs 3D Stock Car Championship
+  (1988)(Firebird Software).nxb, the patch's picture pack, in the same folder.
+  Without it, or with a pack for another build, that line reads N/A and the
+  game keeps its own scenery.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
-  Colours     Default (the game's own) plus: Backgrounds (needs a 2MB Next),
-              chosen on the menu, off by default.
-  Enhanced    Backgrounds: a painted picture for each of the 25 circuits and
-              for the menu, 320 x 256. The game's own stands and trees are
-              covered, its fences and timers kept. Needs a 2MB Next. Off by
-              default. Source: Painted cars, circuits and menu: Jon Attree.
-
   Pace        original
 
-  Changes     1.1: Starts with the Next's DivMMC automap switched off:
-              NextZXOS leaves it on, and on current cores that could crash the
-              game or spoil its drawing
-              1.1: the loading picture shows while the patch applies
+  Changes     1.2: Painted scenery (was Backgrounds) is read from the .nxb
+              picture pack beside the patch, one picture at a time, and is no
+              longer carried in the .nxc; it is now a toggle, independent of
+              Enhanced colours, and every option fits a 1MB Next
+              1.2: needs the NXC loader of 26.12.16 or later for Painted
+              scenery
 
   Note        The four cars are Next sprites over the game's own cars, which
               still decide every collision. Game logic is unchanged. The base
-              keeps the game's own car shapes and colours and fits a 1MB Next.
-              Enhanced colours paints the cars, on any Next. Backgrounds adds
-              a painted picture for each of the 25 circuits and the menu, and
-              needs a 2MB Next. Engines adds an engine note for every car and
-              crash and skid noise on the Next's sound chips; the game's own
-              beeper sound stays. Known issues: a short pause while a
-              circuit's picture is unpacked; Engines does not follow the
-              game's SOUND OFF setting. Backgrounds with Enhanced colours or
-              Engines needs the .NEXCLASH loader of 2026-11-30 or later
-              (INSTALL.NEX UPDATE installs it; its date shows on the patch
-              menu footer).
+              keeps the game's own car shapes and colours. Enhanced colours
+              paints the cars. Painted scenery adds a painted picture for each
+              of the 25 circuits and the menu, read one at a time from the
+              picture pack: the .nxb file of the same name, which must be
+              beside this patch. Without it, or with another pack, the game
+              plays with its own scenery. Painted scenery needs the NXC loader
+              of 26.12.16 or later. Engines adds an engine note for every car
+              and crash and skid noise on the Next's sound chips; the game's
+              own beeper sound stays. Every option fits a 1MB Next. Known
+              issues: a short pause while a circuit's picture is read and
+              unpacked; Engines does not follow the game's SOUND OFF setting.
 
 -- MENU ----------------------------------------------------------------------
    1  One minute qualifying
@@ -73,31 +70,41 @@
 
 -- TESTING -------------------------------------------------------------------
   Tested      NexClash differential verification on the build with every
-              option on and on the base build, the others by unit tests;
+              option on and on the base build, the others by unit tests; the
+              picture pack's reader by its own unit tests on a simulated card;
               simulated boot of every build; every byte of ROM the game runs
-              as recorded. Emulator: OverSpec. Played by the owner on a ZX
-              Spectrum Next (KS3), 2026-11-30, with the 2026-11-30 loader:
-              Backgrounds, Enhanced colours and Engines together build and
-              race.
+              as recorded. Emulator: OverSpec under NextZXOS with a test build
+              that has the pack's path written in. 1.2 played by the owner on
+              a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the
+              pack's path written in: good.
 
   Replay      IDENTICAL on 1 scripted recording, 10,003 frames: 9,002 car
               draws, registers, memory and the interrupt state against the
-              original at every hook; 3,232 unit cases; negative control
-              detected
+              original at every hook, on the build with every option and on
+              the base; 3,236 unit cases; negative control 6 of 6 detected;
+              the shared picture pack reader: 41 cases on a simulated card, 5
+              negative controls caught
 
-  Emulator    OverSpec: every option on, all 25 circuits to FINAL POSITIONS;
-              the patch menu
+  Emulator    OverSpec 0.8.20261207 under NextZXOS 2.10a (the 26.11a card)
+              with nxc main's loader, a test build with the pack's path
+              written in, Painted scenery on, computer cars racing circuits 1
+              to 3: with the pack, the menu and all three circuits pictured;
+              pack missing, the game's own scenery and the game plays on;
+              circuit 2 damaged in the pack, that circuit its own scenery, the
+              menu and circuits 1 and 3 pictured; another game's pack, refused
+              at its header, the game's own scenery
 
-  Coverage    One race on circuit 1 recorded. Circuits 2 to 25, the text
-              screens, one to three cars and hidden cars by unit tests on the
-              hooks. No human recording yet.
+  Coverage    One race on circuit 1 recorded. Circuits 2 to 25, the menu
+              picture, the text screens, one to three cars and hidden cars by
+              unit tests on the hooks; the picture pack's card calls
+              simulated. No human recording yet.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner with Backgrounds, Enhanced colours and Engines, good
+  Hardware    ZX Spectrum Next (Kickstarter 3): 1.2 played by the owner, good,
+              in a test build with the pack's path written in
 
   Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
-  Put this .nxc and the game file in the same folder on the Next's card and
-  choose the .nxc in the Browser. See README.txt.
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
 ------------------------------------------------------------------------------

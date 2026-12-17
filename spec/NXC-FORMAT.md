@@ -103,7 +103,7 @@ These names and their rules are reserved. They are not defined further, and no t
 | `BUN1` | A bundled `.nex`: a build the owner may distribute whole |
 | `CAC1` | A build cache. Its identity must include the patch's content and every option chosen |
 | `TRN2` | A trainer that asks the player for a value |
-| `L2B1` | Layer 2 backgrounds, with rules below |
+| `L2B1` | Layer 2 backgrounds: superseded by the picture pack beside the patch ("INF1", below), and never to be used |
 | `MNU1` | A picture behind a loader's menu, with rules below |
 | `SNP1` | The per-input baselines of snapshot output, with rules below |
 | `MEM1`, `SPR2` | Extras for machines with more memory or sprites than a Next, such as the Tang |
@@ -196,6 +196,16 @@ Keys: `publisher` (for the menu, such as `Ocean, 1986`; a loader may show the fi
 
 **`fix_label`**, optional: the menu's name for its main line, the rebuilt NexClash game on or off, for a game where "Colour clash fix" is the wrong words, such as `Colour` for a game that never had clash. It is 1 to 25 printable ASCII characters, as a toggle's name is, so `[ON]` keeps its column. A writer refuses a longer one, or one that would end past the first 252 bytes, and writes it after `publisher`, `patch_by` and `colours_by`. A reader that finds it longer shows the first 25, with anything unprintable as `?`. **Absent, the line reads `Colour clash fix`**: a patch without the key, or with it cut off at 252 bytes, shows the menu it always did, and a reader that does not know the key shows that too. It names the line and nothing else: what the line does, its `[ON]` and `[OFF]`, and the `[N/A]` of the lines after it with it off, are the clash fix's. `nxc.py make --fix-label TEXT` sets it.
 
+**`main_line`**, optional: `none` for a patch whose menu has no main line, because the rebuilt NexClash game is the only
+one it offers: a game with no colour to clash, whose own release is no reason to run the patch, and for some not even a
+game a Next can run as it is. With it the menu shows no main line and nothing turns the clash fix off: ENTER always
+starts the rebuilt game, with the choices made. Trainers keep the room they have with the line, so every reader shows
+the same lines; the keys of the lines after it move up by one. Any other value is refused by a writer, and a reader
+takes a value other than `none`, or the key cut off at 252 bytes, as absent: the line, as before, so an older reader
+shows the menu it always did. A writer puts it after `fix_label` among the menu's names (since 26.12.08).
+
+**`toggle_on_1`** to **`toggle_on_4`**, optional (since 26.12.16): `colours_on` for a toggle, for a patch whose default build has something its toggle takes away: La Abadía del Crimen's music, which plays unless its toggle `Music off` is chosen. `toggle_on_N` names the line of the toggle whose choice is N, which then reads `[ ON]` with its set not chosen and `[OFF]` with it chosen, the other way round from every other line. 1 to 16 printable ASCII characters, read as `colours_on` is (the first 16, unprintable as `?`, within the first 252 bytes, the first of the key taken; absent, empty or cut off, none). A writer refuses it for a patch with no toggle of that choice, and writes it with the menu's other keys, after `colours_on`. **It changes no build**: the set is still chosen with its line's state 1. HLP1's `toggle_N` is still the line's help. **A reader that does not know the key** shows the line under the set's own name, the usual way round, so a writer names the set for what choosing it does, such as `Music off`: such a reader then reads `Music off [OFF]` for the default, which is true. So it raises no level and sets no flag. **A `.nex` that carries its menu** shows the line that way too: its description and stubs are unchanged by the key (`tools/nxc.py`'s `menu_description` leaves it out). `nxc.py set PATCH GAME toggle_on_1 TEXT` sets it.
+
 **`colours_label`**, optional: the menu's name for its colours line, for a patch whose colour option is something other than colours: painted backgrounds, say, on a patch that also has a toggle for the colours. It is 1 to 16 printable ASCII characters, the length of `Enhanced colours`, which it replaces. A writer refuses a longer one, or one that would end past the first 252 bytes, and writes it after `fix_label`. A reader that finds it longer shows the first 16, with anything unprintable as `?`. **Absent, the line reads `Enhanced colours`**: a patch without the key, or with it cut off at 252 bytes, shows the menu it always did, and a reader that does not know the key shows that too. It names the line and nothing else: the sets keep their own names, a `SET3`'s `[N/A]` and help on a machine without the memory are unchanged, and `colours_by` is still who made them. `nxc.py make --colours-label TEXT` sets it, and `nxc.py set PATCH GAME colours_label TEXT` changes it.
 
 **`colours_on`**, optional (since 26.12.03), for a patch whose default build is the richer look and whose one colour set
@@ -234,6 +244,32 @@ patch has `colours_label=One colour` and `colours_on=Enhanced colours`.
 A reader that does not know a key skips it, as always, so a patch with them is the same patch to a loader: the same description, menu and output, byte for byte. `trainers_played`, also optional and also not shown on the menu, records how each trainer was tried. `cheats_source`, optional and not shown on the menu, says where the trainers come from, for the `.nfo`; without it the `.nfo` says they are the archive's POKEs for the release. `credit`, `build`, `nex_md5` (32 lower-case hexadecimal digits) and `nexclash` are as above.
 
 **`nxc.py set PATCH GAME FIELD VALUE -o OUT`** sets any one field of `INF1` or of `PRF1` (below), or removes it with `''`, keeping the nonce and key as `credit` and `version` do and needing the game. It refuses a field it does not know, and checks each as this document says: a menu key (`publisher`, `patch_by`, `colours_by`, `fix_label`, `version`, `game_language_name`) goes among the menu's lines, in that order, and is refused if they would then end past the first 252 bytes; `fix_label`, `version` and `game_language_name` keep their own limits; `credit` cannot be removed; `enhanced` alone means `enhanced_N` of a patch's one colour set, and `enhanced_N` must name a colour set the patch offers; `changes` must be entries, each version a valid one. Any other field goes after the menu's lines, in place if it is there, otherwise last. Every block but the one changed is as it was.
+
+**A picture pack beside the patch** (since 26.12.16). A patch's painted backdrops and gamefields may live outside it, in a picture pack, the `.nxb` file with the patch's own name and `.nxb` in place of `.nxc`, in the same folder. The pack's own format, a 512-byte header, a table and its entries, is in [NXB-FORMAT.md](NXB-FORMAT.md) (format 1.0, frozen 2026-12-16); this document says only what the patch and its loader do with it. One optional `INF1` key names the pack. A writer puts it right after the menu's lines, and it must end within the first **252** bytes of the block, which a loader reads for the menu (a line cut off counts as absent):
+
+`nxb=GAME_ID FITS CHOICE BANK:OFFSET`
+
+The four fields are separated by single spaces, and the numbers are in decimal. For example, `nxb=3d-stock-car-championship-1988 stock-car-3d.circuits.1 3 13:1024`.
+
+| Field | Holds |
+|---|---|
+| `GAME_ID` | The game, as the pack's header names it ([NXB-FORMAT.md](NXB-FORMAT.md), "Header", `game_id`): lower-case letters and digits in words joined by `-`, ending in the year, such as `3d-stock-car-championship-1988`; at most 127 characters |
+| `FITS` | The build the pictures fit, as the header's `fits` ([NXB-FORMAT.md](NXB-FORMAT.md), "Header"): a lower-case letter, then lower-case letters, digits, `.`, `_` or `-`; at most 63 characters |
+| `CHOICE` | The choice ID of the toggle that shows the pictures: a toggle of kind 3, among those the menu offers |
+| `BANK:OFFSET` | Where the build keeps the pack's path: 256 bytes in a bank the `.nex` lists, from OFFSET, which must stay within the bank |
+
+The patch does not name the codec. `FITS` changes whenever the codec does, and the game's reader checks the header's `codec` against its own at first use.
+
+A loader takes the pack only when the value has that shape (two words, the choice in 1 to 3 digits, the bank in 1 to 3 and below 112, the offset in 1 to 5, nothing after) and `CHOICE` names such a toggle. Otherwise the key is skipped, and the toggle is an ordinary one. A loader compares `GAME_ID` and `FITS` with the header as they are, without their rules, which are for writers. **The 256 bytes at `BANK:OFFSET` are zero in the build**, with every choice: no trainer, set or toggle may change them. The game reads the pack only with its toggle on, opening the path it finds there. If the bytes are zero, or the pack will not open, it shows its own scenery, as it does with the toggle off.
+
+What the dot command does with it:
+
+- **At its menu**, before the lines are drawn: it makes the pack's absolute path, the folder the patch is in as NextZXOS gives it (`F_GETCWD` for the patch's path) and the patch's name with `.nxb` for its extension, at most 255 characters; opens it; and checks its first 512 bytes and its length as the menu check of [NXB-FORMAT.md](NXB-FORMAT.md) ("What is checked, and when") does: `NXBP`, `version_major` 1, `header_size` 512, `entry_size` 16, `header_crc` the CRC-32 of bytes 0 to 507, `file_length` the file's length, `target_system` (comma-separated) naming `spectrum-next`, and `game_id` and `fits` each the key's `GAME_ID` and `FITS`, ended by a zero within its field. If any of that fails, the toggle's line reads `[N/A]`, its key does nothing, and its help, in place of `HLP1`'s, says why: `Needs its .nxb beside the patch` (not there, or it will not open), `Its .nxb pack is damaged` (the magic, the sizes, the header's CRC or the length), `The .nxb is for another build` (another major version, another machine, game or build), or `The path to its .nxb is too long`. The `.nex` that carries its menu has that help on the line too, but its own menu offers the toggle as any toggle, and no path is in the file.
+- **After the output's CRC is checked**, when the pack passed and its toggle is on (ENTER), or for the `.nex` that carries its menu (SPACE) whatever the toggle: it writes the absolute path, then zeros, into the 256 bytes at `BANK:OFFSET` in the file. The place is found from the file's own header: after the header, the screen and the 16K of each bank it lists before that bank in `.nex` order. Nothing is written if the bank is not in the file. So a `.nex` that carries its menu is the bare build's bytes but for those 256, and with the toggle on the game finds the pack wherever the patch is, though it runs from `c:/tmp`. **A packed `.nex` writes that bank whole**, as it does a trainer's, so that the path can be written into it.
+- **Its build cache** keeps the file with the path in, and before it runs the CRC of a kept file it puts those 256 bytes back to zeros, as built, as it puts back the trainers' bytes; on every start from the cache it writes the path again, so a kept file never runs with an old one.
+- **Without a page for the check** (the menu's page took the last one there was), it skips the key and writes what a loader that does not know it writes.
+
+**A loader that does not know the key** skips it: it offers the toggle as any toggle and writes no path, and the game, with its toggle on, shows its own scenery. So the key raises no level and sets no flag, and the file a loader writes without the path, and every older patch's, is the same file as before, byte for byte. `nxc.py set PATCH GAME nxb 'GAME_ID FITS CHOICE BANK:OFFSET' -o OUT` sets the key with these checks (the shape; `GAME_ID` and `FITS` by their rules; `CHOICE` a kind-3 toggle the menu offers; the bank listed, its 256 bytes zero and unchanged by every choice) and keeps it right after the menu's lines, refusing it if it would end past the first 252 bytes; `nxc.py nxb-check PATCH.nxc [PACK.nxb]` runs the menu's check on a computer; listing a patch names its pack; `nxc.py PATCH GAME --pack-path PATH` writes the path as the dot command does, into a bare `.nex` with the pack's toggle on (`--toggle`) and into a `.nex` that carries its menu; and `tools/make_nfo.py` says that the toggle's line needs the `.nxb` beside the patch.
 
 `tools/make_nfo.py PATCH.nxc` writes the `.nfo` beside it from these fields and the patch's other clear blocks alone, without the game: the files it needs and their MD5s, what it does, each colour set's look, its pace, its changes and notes, its menu, its credits and its proofs.
 
@@ -611,6 +647,8 @@ This specifies the intended behaviour for writers and loaders implementing the r
 
 ### Reserved: L2B1, Layer 2 backgrounds
 
+**Superseded (26.12.16)** by the picture pack beside the patch ("INF1"): a patch's painted pictures live in its `.nxb`, not in the patch, and no writer makes `L2B1`. The name stays reserved so that nothing else takes it; what follows is kept as the record of what was planned.
+
 No tool or loader here writes or reads this. The rules, so that nothing else takes the name or conflicts:
 
 One or more pictures behind the game, each named, offered on the menu as a line of its own, whose key steps from `[OFF]` through the names. OFF is always offered. It is an extra: a loader that skips it plays the game without one, so it raises no level.
@@ -921,9 +959,9 @@ row 23   Engine: Dean Woodyatt     ////            its stripes a column to the l
 **What the lines are** is as before, in this order:
 
 - **Trainers**, one line each, `[OFF]` to begin with (in a `.nex`, where its writer left them), in the file's order.
-- **The main line,** `INF1`'s `fix_label`, or `Colour clash fix` without one. `[ ON]` to begin with: on, the rebuilt NexClash `.nex`; off, the player's own game, with any trainers. Wherever this document says the clash fix, it means this line. **In a `.nex` that carries its menu, the line is shown `[ ON]` and its key does nothing,** by definition: that file is the rebuilt game and holds no copy of the plain one.
+- **The main line,** `INF1`'s `fix_label`, or `Colour clash fix` without one; none with `INF1`'s `main_line=none`, which leaves the clash fix always on. `[ ON]` to begin with: on, the rebuilt NexClash `.nex`; off, the player's own game, with any trainers. Wherever this document says the clash fix, it means this line. **In a `.nex` that carries its menu, the line is shown `[ ON]` and its key does nothing,** by definition: that file is the rebuilt game and holds no copy of the plain one.
 - **One line for each kind of set offered,** `Enhanced colours` (or `INF1`'s `colours_label`), then `Language`. Its key steps from `[OFF]` through the kind's sets, in the file's order, and back. With one set of the kind the line is `[ ON]` or `[OFF]`; otherwise the value names the set. **The `Language` line of a patch with `INF1`'s `game_language_name`** names a language in every state, with one set as with several: the game's own with none chosen, such as `[Spanish]`, where it would say `[OFF]`, and the chosen set's name, such as `[English]`. Only sets with the sprite build as their base are offered.
-- **One line for each toggle,** its name, `[OFF]` to begin with, its key turning it on and off.
+- **One line for each toggle,** its name, `[OFF]` to begin with, its key turning it on and off. **In the dot command,** the toggle that shows a picture pack's pictures (`CHOICE` in `INF1`'s `nxb` key) reads `[N/A]`, its key doing nothing and its help saying why, when its pack is not beside the patch or fails its check ("INF1", a picture pack).
 - With the main line off, every set's and toggle's line reads `[N/A]`, its key does nothing and nothing of it is applied; the choices come back when it is on again.
 - Ten lines are all there are keys for: the main line, one line for each kind of set and one for each toggle come first, and trainers fill what is left, at most 8.
 
@@ -1038,7 +1076,8 @@ The fixed footer changes no patch and no description: it is in `firmware/menu.as
 ## A packed .nex
 
 What the dot command writes on ENTER, with the clash fix on, when it can: the bare `.nex`, with each `BNK1` bank that no
-trainer the menu offers changes, chosen or not (so that a build kept by a cache can take any of them later), and that is
+trainer the menu offers changes, chosen or not (so that a build kept by a cache can take any of them later), that is
+not the bank of `BANK:OFFSET` in `INF1`'s `nxb` key (since 26.12.16, so that the path can be written into it), and that is
 not the entry bank, left out of the file, unless a chosen set, toggle or language changes it in a way the stub cannot
 apply (below). Its stream, as the `BNK1` block holds it decrypted, lies instead in a
 bank above it that the file keeps, or in M0, the bank after the most the game needs (`OPT1`'s byte 2, or a chosen
@@ -1152,6 +1191,6 @@ Same conventions: tagged blocks of three letters and a version digit, skipping w
 | Registers, 7FFD, memory banks, AYS1 | Not needed: from the player's snapshot; changes in `SIT1`, `BNK1` |
 | CFG, RUL1 | No equivalent: hooks do this |
 | GRX1 | No direct equivalent; ROM needs go in `ROM1` |
-| Backgrounds, BGX1, BGX2 | `L2B1` later |
+| Backgrounds, BGX1, BGX2 | A picture pack beside the patch, `.nxb` ("INF1") |
 | CRD1 | `INF1` |
 | OPT1 | `OPT1` |

@@ -1,13 +1,13 @@
      _   _ __  __  ____
     | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
-    |  \| | \  / | |       colour clash removed with hardware sprites
+    |  \| | \  / | |       colour clash removed on Next hardware
     | |\  | /  \ | |___    (built with NexClash)
     |_| \_|/_/\_\ \____|
 
 -- GAME ----------------------------------------------------------------------
   Title       The New Zealand Story
   Publisher   Ocean, 1989
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -29,15 +29,22 @@
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
+  The menu's Painted scenery line also needs New Zealand Story, The
+  (1989)(Ocean)(48K-128K).nxb, the patch's picture pack, in the same folder.
+  Without it, or with a pack for another build, that line reads N/A and the
+  game keeps its own scenery.
+
 -- WHAT IT DOES --------------------------------------------------------------
-  Moving figures become Next hardware sprites, so they keep their own colours
-  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+  Moving figures are drawn on the Next's own graphics layers, so they keep their
+  own colours and no longer take on the scenery's (colour clash). Game logic is
+  unchanged.
 
   Pace        slowdown removed (-9.0% measured in JNext 1.1.104 headless;
               against a stand-in control (the 1.1 work's original .nex, same
               start state and world banks); probe 0xA385 guarded, input
               replayed at it, 87 game addresses equal at every update; level
-              1-1, 4 runs of 800 updates each mode (one to 502))
+              1-1, 4 runs of 800 updates each mode (one to 502). Measured on
+              1.4: every page that runs in play is the same in 1.7)
 
   Changes     1.0: the colour build (tested by Dean Woodyatt). 1.1: busy
               scenes no longer slow down; sprite/scenery handover and
@@ -54,25 +61,30 @@
               1.6: no added white outline: the kiwi, the enemies and the items
               keep their painted colours and black ink in all four modes
               (default, Smooth scrolling, Backdrops, both); the loading
-              picture shows while the patch applies
+              picture shows while the patch applies. 1.7: Backdrops is now
+              Painted scenery: its pictures are read from the .nxb picture
+              pack beside the patch, once, at start-up, and are no longer
+              carried in the .nxc; they need a .NEXCLASH loader that knows
+              picture packs. The main line reads Colour clash fix
 
   Note        The whole game in colour: scenery on the Next's tilemap from the
               game's own map, every figure, fruit and item a painted sprite.
-              Backdrops, a menu toggle (try it on), shows original painted
-              backdrops through the sky on Layer 2: one set per world, varied
-              per stage. Loads from Ocean's two tape files, the Side A .tap
-              (or .tzx) and the Side B .tzx, side by side. Smooth scrolling,
-              off by default, glides the camera between the game's steps.
-              Needs a core with the tilemap. Known issues: pace against the
-              original in JNext, level 1-1, 4 runs of 800 updates each mode:
-              each update takes the original's time up to 81 ms: light scenes
-              within 2% (slowest 20-update stretch +1.9%), busy scenes 14 to
-              26% faster on purpose; one stretch reads +38% where a 1 s pause
-              lands on another update. A stage start or new life takes about a
-              quarter of a second longer while the backdrop is drawn; no
-              parallax. Missing: a backdrop of its own for every stage; other
-              worlds' pace; no complete playthrough checked; hardware
-              untested.
+              Painted scenery, off by default (try it on), shows original
+              painted backdrops behind the stages, one a world, varied per
+              stage, from the .nxb picture pack of the same name beside this
+              patch (without it, the plain sky; needs a .NEXCLASH loader that
+              knows picture packs). Loads from Ocean's two tape files, the
+              Side A .tap (or .tzx) and the Side B .tzx, side by side. Smooth
+              scrolling, off by default, glides the camera between the game's
+              steps. Needs a core with the tilemap. Known issues: pace against
+              the original in JNext, level 1-1, 4 runs of 800 updates each
+              mode: each update takes the original's time up to 81 ms: light
+              scenes within 2% (slowest 20-update stretch +1.9%), busy scenes
+              14 to 26% faster on purpose; one stretch reads +38% where a 1 s
+              pause lands on another update. A stage start or new life takes
+              about a quarter of a second longer while the backdrop is drawn;
+              no parallax. Missing: a backdrop of its own for every stage;
+              other worlds' pace; no complete playthrough checked.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -95,63 +107,44 @@
               JNext, 2026-11-07; 1.4 played by the owner in JNext 1.1.104,
               2026-11-08: approved; through the real loader on NextZXOS 26.11
               card copies. 1.6 played by the owner on a ZX Spectrum Next
-              (KS3), 2026-11-29: good.
+              (KS3), 2026-11-29: good. 1.7 played by the owner on a ZX
+              Spectrum Next (KS3), 2026-12-16, in a test build with the pack's
+              path written in: good.
 
-  Replay      1.6: the outline change checked in JNext pictures (added white
-              edge pixels before and after: default 374 to 0, Smooth 167 to 0,
-              Backdrops 308 to 0, both 323 to 0) and all 128 selections with
-              the fix on and 32 with it off rebuild. 1.4 (2026-11-08): the
-              same suites re-run on these hooks: 34 replays 93000 frames, 18
-              Smooth replays 48000 frames, 34 Backdrops lockstep runs 51000
-              frames with 28780 Layer 2 checks, game state IDENTICAL in all;
-              467 figure cases per option, 20 clock cases; every negative
-              detected. R not compared: the game has no LD A,R or LD R,A. v1.2
-              Backdrops: 34 normalized-time lockstep runs (17 start states:
-              worlds 1-5 and six boss-level starts; default and Smooth
-              scrolling), 51000 frames, 6958 screen copies: game state
-              IDENTICAL at every copy; at every interrupt the play area Layer
-              2 shows equals the backdrop model (28780 checks, 245 of a
-              sampled 600 Smooth frames mid-glide), its palette and the
-              tilemap's transparent paper exact. Negatives detected: Layer 2
-              scroll one pixel off (default and Smooth), the wrong level's
-              backdrop, the sky left opaque. With Backdrops off the build is
-              v1.1 byte for byte (70174ecb, Smooth 7d9898e8); the Backdrops
-              and Smooth toggles change disjoint bytes and compose exactly.
-              v1.1's 52 replays, 467 figure cases and negatives carry over
-              unchanged.
+  Replay      1.7 (2026-12-16, nexclash new_zealand_story_verify.py): the
+              original and each finished build side by side from 17 start
+              states (worlds 1-5 and six boss levels) with the same keys: 104
+              runs, 198000 frames, 28232 screen copies, game state IDENTICAL
+              at every copy in six looks (default, Smooth scrolling, Painted
+              scenery, both, and the last two again with no pack). Every tile,
+              figure and Layer 2 pixel against the maps, the colour rules and
+              the backdrop model: 28780 Layer 2 checks. 15 of 15 deliberate
+              faults detected. The pack's start-up read on a simulated card:
+              59 checks on each Painted scenery build, 4 of 4 faults. 467
+              figure cases on each plain build. No recording of this game
+              exists.
 
-  Emulator    1.4 (2026-11-08): JNext 1.1.104 headless on a private copy of
-              the NextZXOS 26.11 card, real .NEXCLASH with both tape files of
-              both sets: /tmp/NEXCLASH.NEX equal to nxc.py, title, READY and
-              play reached, frames viewed; 15-minute soaks, Backdrops and
-              Smooth, no freeze; no person played it. 1.3 (2026-11-07): JNext
-              1.1.104 headless on a copy of the v2.09 card, Browser, the .nxc,
-              the loader's menu, ENTER: /tmp/NEXCLASH.NEX equal to the bare
-              build (342c8397), and with Backdrops on (679d8c14); title, READY
-              and play reached in both, backdrops shown, frames viewed; no
-              person played it. 1.2: JNext 1.1.104 headless, NextZXOS v2.09
-              card. Pace (nexclash.pace, 10 trials per scene, 60 updates):
-              Backdrops against v1.1 0.00% quiet, +0.08% busy, 0.00% scroll;
-              against the original +2.29%, -9.63%, -1.19% (v1.1 +2.29%,
-              -9.70%, -1.19%). Flicker: none found with Backdrops; with Smooth
-              too, 17 frames where sprites and the ULA screen memory change
-              apart, the ULA being hidden in the play area. 15-minute soak: no
-              freeze, loop or crash. Menu .nex: Backdrops on by default,
-              reaches play. Frame strips for worlds 1-5 viewed. A stage start
-              or new life is about a quarter of a second longer while its
-              backdrop is drawn.
+  Emulator    1.7 (2026-12-16): OverSpec 0.8.20261207, NextZXOS 2.10a from the
+              26.11a card, the Browser and nxc main's loader, a test build
+              with the pack's path written in, both tape files beside it: with
+              the pack all five worlds' entries pass and world 1's backdrop
+              shows in play, alone and with Smooth scrolling; no pack, another
+              game's pack, or the line off: the plain sky; world 1's entry
+              damaged: the plain sky there, the other four read. No person
+              played it.
 
-  Coverage    Worlds 1-5 and six boss-level start states; all 21 levels'
-              backdrops by the model check; stage starts and new lives (the
-              READY-time draw) reached in replay. No new complete-game
+  Coverage    Worlds 1-5 and six boss-level start states; all 21 levels' see-
+              through tiles checked byte for byte after the start-up read;
+              stage starts and new lives reached in replay. No complete
               playthrough is claimed.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.6 played
-              by the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3): 1.6 played by the owner, good
+              (2026-11-29); 1.7 played by the owner, good, in a test build
+              with the pack's path written in
 
   Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
-  Put this .nxc and the game file in the same folder on the Next's card and
-  choose the .nxc in the Browser. See README.txt.
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
 ------------------------------------------------------------------------------

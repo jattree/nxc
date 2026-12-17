@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Super Tank Simulator
   Publisher   Code Masters, 1989
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -18,6 +18,11 @@
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
+
+  The menu's Painted scenery line also needs Super Tank Simulator
+  (1989)(Codemasters).nxb, the patch's picture pack, in the same folder.
+  Without it, or with a pack for another build, that line reads N/A and the
+  game keeps its own scenery.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -44,12 +49,19 @@
               holds four choices.
               1.0: every figure the game draws is a Next hardware sprite in
               its own colour from the owner's sheet, black lines and see-
-              through holes kept (the original gave them the colour of the
-              ground under them). Menu choices, all off by default: Enhanced
+              through holes kept. Menu choices, all off by default: Enhanced
               colours (the owner's painted sheet) and Military scenery (the
               approved recolour of the scenery, the panel and the score
               strip).
               1.2: Tape-free play with the clash fix off.
+              1.3: Painted scenery is read from the .nxb picture pack beside
+              the patch; without the pack the game plays as with it off
+
+  Note        Painted scenery is read at start-up from the picture pack: the
+              .nxb file of the same name, which must be beside this patch.
+              Without it, or with another pack, the game plays as with Painted
+              scenery off. Painted scenery needs the NXC loader of 26.12.16 or
+              later.
 
 -- MENU ----------------------------------------------------------------------
   Toggle  Infinite lives
@@ -73,33 +85,47 @@
               recordings (16,063 frames) with every figure plot, shot and
               shown picture pixel-exact; Painted scenery, alone and with
               Enhanced colours, mirrored every tile draw, scroll and wipe
-              exactly, and reproduced the owner's three mock-up frames in all
-              49,152 pixels. Pace within 0.4% of the original, flicker and a
-              15-minute soak clean in OverSpec. 1.0 checked by the owner in
-              OverSpec, 2026-11-30: good. 1.1 played by the owner on a ZX
-              Spectrum Next (KS3), 2026-11-30: good. 1.2 keeps 1.1's tested
-              builds; its plain start reached tank gameplay in OverSpec. 1.2
-              played by the owner on a ZX Spectrum Next (KS3), 2026-12-02:
-              good.
+              exactly; with the pack missing the same build checked as the
+              default build at every hook. The start-up read of the pack by
+              its own unit tests on a simulated card; simulated boot of every
+              build. 1.0 checked by the owner in OverSpec, 2026-11-30: good.
+              1.1 played by the owner on a ZX Spectrum Next (KS3), 2026-11-30:
+              good. 1.2 played by the owner on a ZX Spectrum Next (KS3),
+              2026-12-02: good. Emulator: OverSpec under NextZXOS with a test
+              build that has the pack's path written in. 1.3 played by the
+              owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build
+              with the pack's path written in: good.
 
-  Replay      super_tank_simulator-bot.rzx and super_tank_simulator-
-              hiscore.rzx: every hook event IDENTICAL for the default build
-              (1.0's counts) and for Painted scenery alone and with Enhanced:
-              bot tile draws 81,396, moves 550, band shifts 360, characters
-              851, blits 2,346 (274 hit flashes), wipes 11; hiscore tile draws
-              14,124, moves 9, characters 507, blits 348, a menu copy, wipes
-              6; the queue, the shadow and both Layer 2 buffers equal to the
-              model after every event
+  Replay      super_tank_simulator-bot.rzx (13,117 frames) and
+              super_tank_simulator-hiscore.rzx (2,946 frames): every hook
+              event IDENTICAL for the default build (1.0's counts: 14,219
+              plots, 1,081 shots, 2,694 shows) and for Painted scenery alone
+              and with Enhanced, each with the pack read and again with none
+              (then as the default build): bot tile draws 81,396, moves 550,
+              band shifts 360, characters 851, blits 2,346 (274 hit flashes),
+              wipes 11; hiscore tile draws 14,124, moves 9, characters 507,
+              blits 348, a menu copy, wipes 6; the queue, the shadow and both
+              Layer 2 buffers equal to the model after every event; unit 455
+              PASS; negative controls 16 of 16 detected (3 with no pack); the
+              pack's start-up read: 60 cases on a simulated card and 6 more
+              negative controls, each caught
 
-  Emulator    OverSpec (1.1: pace, flicker, soak, captures from this menu);
-              1.0 also JNext.
+  Emulator    OverSpec 0.8.20261207 under NextZXOS 2.10a (the 26.11a card)
+              with nxc main's loader (18018c5), started from the Browser with
+              Infinite lives and Immunity on and driven through level 1: the
+              test build with its pack, the painted panel and scenery, Layer 2
+              on at every read, also with Enhanced colours; the pack missing,
+              the game's own scenery and the game plays on; the entry damaged,
+              refused by its CRC-32; another game's pack, refused at its
+              header; Painted scenery off, no read; this release candidate,
+              which carries no path, the game's own scenery
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    ZX Spectrum Next (Kickstarter 3): 1.3 played by the owner, good,
+              in a test build with the pack's path written in
 
   Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
-  Put this .nxc and the game file in the same folder on the Next's card and
-  choose the .nxc in the Browser. See README.txt.
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
 ------------------------------------------------------------------------------

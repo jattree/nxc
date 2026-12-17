@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Green Beret
   Publisher   Imagine, 1986
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -19,6 +19,11 @@
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
+  The menu's Painted scenery line also needs Green Beret
+  (1986)(Imagine)[a2][a2].nxb, the patch's picture pack, in the same folder.
+  Without it, or with a pack for another build, that line reads N/A and the
+  game keeps its own scenery.
+
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
@@ -26,52 +31,52 @@
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
   Enhanced    The player, soldiers and dogs painted in full colour with black
-              lines (the owner's own painting), and every stage intro (the
-              captives, the brick wall, the text) in colour. Off by default. A
-              painted set, colourist not named.
+              lines (Jon Attree's own painting), and every stage intro (the
+              captives, the brick wall, the text) in colour. Off by default.
+              Source: colours: Jon Attree; painted stages and intros: Jon
+              Attree.
 
-  Pace        original
+  Pace        original (+0.18% measured in 1.4's measurement: JNext 1.1.104
+              headless, the toolkit's pace meter, probe 0xA38C, against the
+              plain conversion. 1.5 not measured: the meter runs without a
+              card; its play updates run 1.4's code and a check that the stage
+              has its picture)
 
-  Changes     1.0: figures as Next sprites (white body, black dark pixels, a 1
-              pixel white edge around each outline); Sinclair's 48K ROM as the
-              whole alt ROM; the game's speed restored after every hook
-              1.1: Starts with the Next's DivMMC automap switched off:
-              NextZXOS leaves it on, and on current cores that could crash the
-              game or spoil its drawing
-              1.2: The start of play no longer shows a few stray pixels in the
-              scenery for a moment: the start-up code now puts back the game
-              bytes it borrows before the game runs
-              1.3: Enhanced colours option: the figures in full colour with
-              black lines, and every stage intro in colour; a dark grey ring
-              round the figures instead of the white one, so their black
-              outline stands out from dark scenery; the game's menu shows over
-              the tape's loading screen again, as the original does, and that
-              screen shows while the Next patches
-              1.4: a new menu choice, Painted scenery, off by default: the
-              owner's painting of each stage (the missile base, the harbour,
-              the bridge, the prison camp) on the Next's Layer 2 behind the
-              play, scrolling with the game pixel for pixel, and his four
-              painted stage intros revealed as the game reveals its own; with
-              it off the game is 1.3 byte for byte
+  Changes     1.0: figures as Next sprites (white body, black dark pixels, 1
+              px white edge round each outline); Sinclair's 48K ROM as the
+              whole alt ROM; game speed restored after each hook
+              1.1: DivMMC automap off at start (NextZXOS leaves it on, which
+              on current cores could crash the game or spoil its drawing)
+              1.2: no stray scenery pixels for a moment at the start of play
+              (borrowed game bytes put back first)
+              1.3: Enhanced colours: figures in full colour with black lines,
+              every stage intro in colour; a dark grey ring for the white
+              edge, so black outlines stand out on dark scenery; the game's
+              menu over the tape's loading screen again, as the original,
+              shown while the Next patches
+              1.4: Painted scenery (off by default): Jon Attree's painted
+              stages (missile base, harbour, bridge, prison camp) on Layer 2
+              behind the play, scrolling pixel for pixel, and his four painted
+              intros revealed as the game's own; off, 1.3 byte for byte
+              1.5: pictures from a .nxb beside the patch, not the .nxc;
+              without it, the game's own scenery
 
-  Note        Keys: 1 on the game's menu for the keyboard, then your six keys
-              (up, down, left, right, stab, shoot), Y, then stab to start. The
-              player, soldiers, dogs and explosions are Next sprites in white
-              and black over their own pixels; scenery, panel and text keep
-              the original's colours. Each figure has a 1 pixel dark grey ring
-              so its black outline stays clear of dark scenery. Pace is the
-              original's (the game waits for each frame). Tested in JNext on
-              NextZXOS v2.09 and v2.10. Known issues: the beeper makes 5 to 7
-              percent fewer writes than the original, so some sound effects
-              may sound slightly different; in the sky the figures' white
-              bodies are solid, because the original draws them there without
-              a mask; the weapon shot is drawn behind the figures. Missing:
-              the cheats are the archive's POKEs and were not re-checked in
-              this build. Painted scenery (menu, off by default): the owner's
-              painted stages on the Next's Layer 2 behind the play, scrolling
-              with the game, and his painted stage intros; what the game draws
-              over its scenery (the weapon shot, the stage-end truck, GAME
-              OVER) shows through in the game's own colours.
+  Note        Keys: 1 on the game's menu for the keyboard, your six keys (up,
+              down, left, right, stab, shoot), Y, then stab to start. The
+              player, soldiers, dogs and explosions are Next sprites, white
+              and black over their own pixels, each with a 1 px dark grey ring
+              so its black outline stays clear of dark scenery; scenery, panel
+              and text keep the original's colours. Pace: the original's (it
+              waits for each frame). Known issues: the beeper makes 5-7% fewer
+              writes than the original, so some effects may sound slightly
+              different; in the sky the figures' white bodies are solid (the
+              original has no mask there); the weapon shot is behind the
+              figures. Painted scenery (menu, off by default): Jon Attree's
+              painted stages on Layer 2 behind the play, scrolling with the
+              game, and his painted intros, from the .nxb of the same name
+              beside this patch (none: the game's own scenery); the weapon
+              shot, stage-end truck and GAME OVER show through in the game's
+              colours.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives
@@ -81,42 +86,68 @@
    5  Immunity (except mortars)
    6  Mortars don't shoot
 
-  Cheats are the archive's POKEs for this release; dropped: Lives and the
-  weapon choice (they ask for a value).
+  Cheats are the archive's POKEs for this release, not re-checked in this
+  build; dropped: Lives and the weapon choice (they ask for a value).
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
   Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
-              bleughb/nexclash, GPL-3.0-or-later)
+              bleughb/nexclash, GPL-3.0-or-later); colours: Jon Attree;
+              painted stages and intros: Jon Attree
   Original    Imagine, 1986, by its original authors. All rights to the game
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      Played by the owner in JNext 2026-11-06: approved. Played by the
-              owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 played
-              by the owner in OverSpec, 2026-11-27: good. 1.4 (Painted
-              scenery, with Enhanced colours) played by the owner in OverSpec
-              and on a ZX Spectrum Next (KS3), 2026-12-01: good.
+  Tested      Tested in JNext on NextZXOS v2.09 and v2.10. Played by the owner
+              in JNext 2026-11-06: approved. Played by the owner on a ZX
+              Spectrum Next (KS3), 2026-11-27: good. 1.3 played by the owner
+              in OverSpec, 2026-11-27: good. 1.4 (Painted scenery, with
+              Enhanced colours) played by the owner in OverSpec and on a ZX
+              Spectrum Next (KS3), 2026-12-01: good. 1.5 (Painted scenery from
+              the .nxb) run in OverSpec under NextZXOS with the card's loader,
+              2026-12-16: stages 1 and 2 painted, the pack read only in the
+              stage intros. 1.5 played by the owner on a ZX Spectrum Next
+              (KS3), 2026-12-16, in a test build with the pack's path written
+              in: good.
 
   Replay      IDENTICAL on 4 recordings, 84,814 frames: 22,521 draw passes,
               91,412 figure plots, every picture pixel compared for both
               colour choices (1.3, unchanged). Painted scenery (toggle,
-              display only), both colour choices: the toggle's own hooks run
-              at all 172,914 hook events of the 4 recordings on a model Next,
-              the game's registers (but R) and RAM as the original's after
-              every one; Layer 2 read back after all 22,521 updates
-              (726,437,376 window pixels) equal to the owner's painting at the
-              game's scroll position, but the 236,236 pixels of the truck the
-              game parks at stage 1's end and 20 GAME OVER cells, which show
-              the game's own drawing; all 676,121 pixels changed by 5,828 AB60
-              plots (weapon shots, the stage-end truck) shown; the four
-              painted intros and the stage reveals read back
+              display only), both colour choices, the pack on a model card
+              read through NextZXOS's calls: the toggle's hooks run at all
+              172,914 hook events of the 4 recordings, the game's registers
+              (but R) and RAM as the original's after every one; Layer 2 read
+              back after all 22,521 updates (726,437,376 window pixels) equal
+              to Jon Attree's painting at the game's scroll position, but the
+              truck parked at stage 1's end and GAME OVER cells; the pack read
+              only at the first two columns of a stage intro (14 intros,
+              90,946 bytes), never in play; the longest hook without a card
+              read 75,915 instructions. Without the pack, and with stage 2's
+              and intro 3's or intro 1's and stage 3's entries spoilt, the
+              same 4 recordings identical, the game's own scenery where a
+              picture is missing, no failures; a pack of another game_id, fits
+              or codec: its header read (512 bytes) and refused, the game's
+              own scenery, identical (gb_weap)
 
-  Emulator    OverSpec 72e9179 headless, started from the patch menu: all four
-              stages from the intro through play (stage 1 to its end, the
-              stage clear and stage 2), the Painted scenery toggle alone and
-              with Enhanced colours; 1.3 builds 3bc33732 / 75b25faf unchanged
-              with it off
+  Emulator    OverSpec 0.8.20261207 headless, NextZXOS on the System/Next
+              26.11a card image with nxc's loader (sdcard/dot/NEXCLASH as
+              DOT/NXCLOAD), each copy opened from the Browser in
+              c:/nxc/Tests/Green Beret nxb/: the test copy (the pack's path in
+              it) with Painted scenery on through stage 1, its end and stage
+              2's intro into stage 2, every stage and intro painted, the card
+              read only in the two intros with the game's scroll position at 0
+              throughout, never while it scrolled; Painted scenery off: the
+              game's own scenery, no card access after the patch loaded; the
+              test copy without its .nxb: the game's own scenery, one failed
+              open in stage 1's intro and no card access after. The release
+              copy (no path in it) under the same loader, which does not write
+              a pack's path yet: Painted scenery on gives the game's own
+              scenery; the test copy with stage 2's entry spoilt (one byte
+              changed): stage 1 and both intros painted, stage 2 the game's
+              own scenery; with another game's pack (game_id another-
+              game-1986, its pictures and CRCs good): its header read once in
+              stage 1's intro and refused, the game's own scenery throughout,
+              no card read after
 
   Coverage    Random-key recordings only, no human play: stages 1-4 reached
               (lives, immunity and weapon cheats in some recordings'
@@ -124,13 +155,13 @@
               not reached: the end of stage 3 by play (by cheat only), stage
               4's boss paths, the end of the game
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.2 and
-              1.4 (Painted scenery with Enhanced colours) played by the owner,
-              good
+  Hardware    ZX Spectrum Next (Kickstarter 3): 1.2 and 1.4 played by the
+              owner, good; 1.5 played by the owner, good, in a test build with
+              the pack's path written in
 
   Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
-  Put this .nxc and the game file in the same folder on the Next's card and
-  choose the .nxc in the Browser. See README.txt.
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
 ------------------------------------------------------------------------------

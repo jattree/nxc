@@ -1,8 +1,8 @@
 {
   "format": "NXCR",
   "format_version": "1.0",
-  "recipe_id": "nxc.3d-stock-car-championship-1988-firebird-software",
-  "revision": 2,
+  "recipe_id": "nxc.3d-stock-car-championship",
+  "revision": 1,
   "game": {
     "id": "game-3d-stock-car-championship",
     "title": "3D Stock Car Championship"
@@ -16,7 +16,6 @@
   "targets": {
     "target-0": {
       "release": "Ace Software, 1988",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "3D Stock Car Championship (1988)(Firebird Software).z80",
@@ -24,7 +23,8 @@
           "size": 41412,
           "sha256": "d9643c1a011e2939e6dde987a9c57515da7cc8f90d11b65fef98cf7565f46405"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     }
   },
   "views": {
@@ -37,7 +37,6 @@
       "mask": [],
       "banks_sha256": "d4922998314e3c42f6cb709127e016f2f9b3875fff361759964edbcb2c62f7f0",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped"
       }
     },
@@ -47,13 +46,70 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "60976ed10f25a7d9fd7122095910cf5400006f0ffdc14cde96b30f5001f17eb1",
+      "mask": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        },
+        {
+          "bank": 11,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 12,
+          "offset": 6624,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "6dd0a15507dc58045691c4bb6c2413a5dd2e5fe346c36a864f0723ec1970a0f0",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "partial",
-        "loading-screens": "partial",
-        "sprites": "partial"
+        "trainers": "complete",
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "complete",
+        "options": "complete",
+        "sfx": "partial"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        },
+        {
+          "bank": 11,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 12,
+          "offset": 6624,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "6dd0a15507dc58045691c4bb6c2413a5dd2e5fe346c36a864f0723ec1970a0f0",
+      "coverage": {
+        "trainers": "complete",
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "complete",
+        "options": "complete",
+        "sfx": "partial"
       }
     },
     "set-1": {
@@ -62,18 +118,37 @@
         {
           "stream": 1,
           "kind": "toggle",
-          "name": "Enhanced colours"
+          "name": "Engines"
         }
       ],
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "65f1da9bc239d0843bf4c57c008168d637d41cb6428a27d8ec9590c03a759daf",
+      "mask": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        },
+        {
+          "bank": 11,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 12,
+          "offset": 6624,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "f6d44840b281d56695271aa04f8012c705514b30edbb8f285eb825655fc59a49",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped",
-        "sprites": "partial"
+        "trainers": "complete",
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "complete",
+        "options": "complete",
+        "sfx": "partial"
       }
     },
     "set-2": {
@@ -82,38 +157,129 @@
         {
           "stream": 2,
           "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        },
+        {
+          "bank": 11,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 12,
+          "offset": 6624,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "82207c14555e313896b2cc122f6fd59147eac297b2ebca4e0824924a7d40f05b",
+      "coverage": {
+        "trainers": "complete",
+        "sprites": "complete",
+        "palettes": "partial",
+        "loading-screens": "complete",
+        "options": "complete",
+        "sfx": "partial",
+        "playfields": "partial",
+        "menus": "partial"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
           "name": "Engines"
         }
       ],
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "29d770ce29c91b62495145cdad02ccf17337fe512e35c9ca80008095fa6a60f7",
+      "mask": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        },
+        {
+          "bank": 11,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 12,
+          "offset": 6624,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "f6d44840b281d56695271aa04f8012c705514b30edbb8f285eb825655fc59a49",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped",
-        "sprites": "partial"
+        "trainers": "complete",
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "complete",
+        "options": "complete",
+        "sfx": "partial"
       }
     },
-    "set-0": {
+    "set-0-2": {
       "base": "enhanced",
       "sets": [
         {
           "stream": 0,
-          "kind": "colours",
-          "name": "Backgrounds"
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Painted scenery"
         }
       ],
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "e81c5de5a728289ebc37ac8a30c419cdfa7c8dd850bfef413d882d2e577f02d8",
+      "mask": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        },
+        {
+          "bank": 11,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 12,
+          "offset": 6624,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "82207c14555e313896b2cc122f6fd59147eac297b2ebca4e0824924a7d40f05b",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped",
-        "sprites": "partial"
+        "trainers": "complete",
+        "sprites": "complete",
+        "palettes": "partial",
+        "loading-screens": "complete",
+        "options": "complete",
+        "sfx": "partial",
+        "playfields": "partial",
+        "menus": "partial"
       }
     },
     "set-1-2": {
@@ -122,112 +288,368 @@
         {
           "stream": 1,
           "kind": "toggle",
-          "name": "Enhanced colours"
+          "name": "Engines"
         },
         {
           "stream": 2,
           "kind": "toggle",
-          "name": "Engines"
+          "name": "Painted scenery"
         }
       ],
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "683b57337125915293580cdf3824cd8ef67c64e0bca0855da35025a8894ce51e",
+      "mask": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        },
+        {
+          "bank": 11,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 12,
+          "offset": 6624,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "453f08fe90ed3dc913457d7784e27459c8c8775b6e079d009ea895ab8fde0d8e",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped",
-        "sprites": "partial"
+        "trainers": "complete",
+        "sprites": "complete",
+        "palettes": "partial",
+        "loading-screens": "complete",
+        "options": "complete",
+        "sfx": "partial",
+        "playfields": "partial",
+        "menus": "partial"
       }
     },
-    "set-1-0": {
+    "set-0-1-2": {
       "base": "enhanced",
       "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        },
         {
           "stream": 1,
           "kind": "toggle",
-          "name": "Enhanced colours"
-        },
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Backgrounds"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "a35af83ec0abecdb65d9771f87d28d621b392051b8b1b5ce331c18bf37c1dfdb",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped",
-        "sprites": "partial"
-      }
-    },
-    "set-2-0": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 2,
-          "kind": "toggle",
           "name": "Engines"
-        },
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Backgrounds"
-        }
-      ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "85008965a2d4d00df15eb47066359ab4e29a457ce61889563e5240989bdccf95",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped",
-        "sprites": "partial"
-      }
-    },
-    "set-1-2-0": {
-      "base": "enhanced",
-      "sets": [
-        {
-          "stream": 1,
-          "kind": "toggle",
-          "name": "Enhanced colours"
         },
         {
           "stream": 2,
           "kind": "toggle",
-          "name": "Engines"
-        },
-        {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Backgrounds"
+          "name": "Painted scenery"
         }
       ],
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "e53d7b6f7e96931369d76c3a0d187b92ef8ae8aa129a6a3fd4e832e8baa1611d",
+      "mask": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        },
+        {
+          "bank": 11,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 12,
+          "offset": 6624,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "453f08fe90ed3dc913457d7784e27459c8c8775b6e079d009ea895ab8fde0d8e",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped",
-        "sprites": "partial"
+        "trainers": "complete",
+        "sprites": "complete",
+        "palettes": "partial",
+        "loading-screens": "complete",
+        "options": "complete",
+        "sfx": "partial",
+        "playfields": "partial",
+        "menus": "partial"
       }
     }
   },
-  "assets": {
+  "features": {
+    "stream-0": {
+      "label": "Enhanced colours",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Enhanced colours"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "The four cars painted, each in its own livery: the sprite patterns and colours in bank 11 (cars-painted, cars-painted-palette) in place of the game's own shapes in its own colours. No code changes. Off by default.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-1": {
+      "label": "Engines",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Engines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "An engine note for every car on the Next's sound chips: cars 1 to 3 on chip 1's channels A to C, car 4 on chip 2's channel A, crash and skid noise on chip 2's channel B, each pitch from the car's speed (engine-pitch). Sets one byte of the hooks, engines (bank 12, the alternate ROM, 0x3907), from 0 to 1. The game's own beeper sound stays. Off by default.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-2": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "A painted picture for each of the 25 circuits and for the menu, 320 x 256 on Layer 2, read one at a time from the .nxb picture pack beside the patch (circuit-01 to circuit-25, menu-picture). Adds the hook at 0xD27B and sets pk_on in the pack page (bank 13, 0xF07A). Without the pack, or with another, the game draws its own scenery. Off by default.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "hook-draw": {
+      "label": "Cars as sprites (0xC90D)",
+      "effect": "display",
+      "binding": "base",
+      "description": "0xC90D, the end of the game's \"draw all cars\" (JP e_done, was 3D C2 FD): the four cars are put on hardware sprites over the game's own, in each car's livery, the image picked from the game's own. The game's cars still decide every collision.",
+      "verification": "Replayed against the original game's recording at every hook (nexclash stock_car_3d.verify) and unit tests on the paths the recording does not reach.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "hook-colour": {
+      "label": "No car colour in the screen's cells",
+      "effect": "display",
+      "binding": "base",
+      "description": "0xC8AE, 0xC8B7, 0xC8BF, 0xC8CF, 0xC8D8, 0xC8E0 (LD (HL),B, now NOP): the car's colour is no longer written into the cells under it; the sprite carries it, so the scenery keeps its own.",
+      "verification": "Replayed against the original game's recording at every hook (nexclash stock_car_3d.verify) and unit tests on the paths the recording does not reach.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "hook-cls": {
+      "label": "Screen clear (0xF9D0)",
+      "effect": "display",
+      "binding": "base",
+      "description": "0xF9D0, the game's screen clear before a track or a text screen (JP e_cls, was 26 5B 06): takes the sprites away; with Painted scenery, the menu's picture goes behind a text screen.",
+      "verification": "Replayed against the original game's recording at every hook (nexclash stock_car_3d.verify) and unit tests on the paths the recording does not reach.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "hook-track": {
+      "label": "Circuit picture (0xD27B)",
+      "effect": "display",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "description": "0xD27B, before the game draws a circuit (JP e_track, was 16 D6 D9): its picture is read from the pack and shown on Layer 2 (banks 16 to 20); a picture Layer 2 already holds is not read again. Only with Painted scenery.",
+      "verification": "Replayed against the original game's recording at every hook (nexclash stock_car_3d.verify) and unit tests on the paths the recording does not reach.",
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "setup": {
+      "label": "Set-up (0xD000, the start-up stub)",
+      "effect": "other",
+      "binding": "base",
+      "description": "Before the game starts: the sprite patterns and colours uploaded from bank 11, the sprites and Layer 2 set up, the second sound chip for Engines, and with Painted scenery the menu's picture read from the pack.",
+      "verification": "Replayed against the original game's recording at every hook (nexclash stock_car_3d.verify) and unit tests on the paths the recording does not reach.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "cars": {
+      "label": "The cars",
+      "effect": "display",
+      "binding": "base",
+      "description": "The sprites the base draws: the game's own car shapes in its own colours, made from the game's images at build time.",
+      "verification": "Replayed against the original game's recording at every hook (nexclash stock_car_3d.verify) and unit tests on the paths the recording does not reach.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ],
+      "assets": [
+        "cars-plain",
+        "cars-plain-palette"
+      ]
+    },
+    "painted-cars": {
+      "label": "The painted cars",
+      "effect": "display",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Enhanced colours"
+      },
+      "description": "The sprites Enhanced colours draws: Jon Attree's painted cars, one livery for each car colour the game gives.",
+      "verification": "Replayed against the original game's recording at every hook (nexclash stock_car_3d.verify) and unit tests on the paths the recording does not reach.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ],
+      "assets": [
+        "cars-painted",
+        "cars-painted-palette"
+      ]
+    },
     "loading-screen": {
-      "label": "Loading screen shown during patching",
-      "kind": "loading-screens",
+      "label": "Loading screen",
+      "effect": "display",
+      "binding": "base",
+      "description": "The game's own loading screen, shown while the patch applies.",
+      "verification": "Replayed against the original game's recording at every hook (nexclash stock_car_3d.verify) and unit tests on the paths the recording does not reach.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ],
+      "assets": [
+        "loading-screen"
+      ]
+    },
+    "cheats": {
+      "label": "Cheats",
+      "effect": "logic",
+      "binding": "base",
+      "description": "Written for this patch and tested against this exact release, all off by default (trainer-table): One minute qualifying, POKEs 0xC14F = 1 and 0xC154 = 60; Easy computer cars, POKEs 0xF99B, 0xF99F, 0xF9A3 = 6; Hard computer cars, the same three = 15.",
+      "verification": "Replayed against the original game's recording at every hook (nexclash stock_car_3d.verify) and unit tests on the paths the recording does not reach.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-2",
+        "set-0-1",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ],
+      "assets": [
+        "trainer-table"
+      ]
+    }
+  },
+  "assets": {
+    "cars-plain": {
+      "label": "The four cars, the game's own shapes in its own colours: 28 images each, 16 x 16, 4 bits a pixel",
+      "kind": "sprites",
+      "access": "editable",
+      "file": "cars-plain.png",
+      "codec": "nxc.next-patterns-4bpp@1",
+      "params": {
+        "images": 28,
+        "liveries": 4,
+        "image_rows": "4-11 of each pattern"
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 0,
+          "length": 14336
+        }
+      ],
       "view": "base",
-      "access": "preview",
+      "owner": "base"
+    },
+    "cars-plain-palette": {
+      "label": "Their colours: 16 for each livery (cyan, green, yellow, white car)",
+      "kind": "palettes",
+      "access": "editable",
+      "file": "cars-plain-palette.png",
+      "codec": "nxc.next-palette@1",
+      "params": {
+        "liveries": 4,
+        "colours": 16,
+        "see_through": 0
+      },
+      "spans": [
+        {
+          "bank": 11,
+          "offset": 14336,
+          "length": 128
+        }
+      ],
+      "view": "base",
+      "owner": "base"
+    },
+    "loading-screen": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "editable",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
       "params": {
@@ -236,86 +658,31 @@
           "target-0": "68fbaabc5ea403c39c08ecf07814c159fee66d8afb070bae5d34fdc2d3ffc47d"
         }
       },
-      "spans": []
+      "spans": [],
+      "view": "base",
+      "owner": "base"
     },
     "trainer-table": {
-      "label": "Trainer POKEs in patch order",
+      "label": "Cheats: each one's POKEs (bank, offset, value)",
       "kind": "trainers",
-      "view": "base",
-      "access": "preview",
+      "access": "editable",
       "file": "trainer-table.csv",
       "codec": "nxc.trainers@1",
       "params": {},
       "spans": [],
-      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
-    },
-    "uploaded-patterns-base": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
       "view": "base",
-      "access": "preview",
-      "file": "uploaded-patterns-base.png",
-      "codec": "nxc.next-pattern-bytes@1",
+      "owner": "base"
+    },
+    "cars-painted": {
+      "label": "The four cars, painted, each in its livery: 28 images each, 16 x 16, 4 bits a pixel",
+      "kind": "sprites",
+      "access": "editable",
+      "file": "cars-painted.png",
+      "codec": "nxc.next-patterns-4bpp@1",
       "params": {
-        "hardware_slots": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28,
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55
-        ],
-        "sha256": "449deb43efc27bc0d19e78242302a51455420a5772df059a40afd58bd12606f0"
+        "images": 28,
+        "liveries": 4,
+        "image_rows": "4-11 of each pattern"
       },
       "spans": [
         {
@@ -324,630 +691,47 @@
           "length": 14336
         }
       ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-0": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
       "view": "set-0",
-      "access": "preview",
-      "file": "uploaded-patterns-set-0.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28,
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55
-        ],
-        "sha256": "449deb43efc27bc0d19e78242302a51455420a5772df059a40afd58bd12606f0"
-      },
-      "spans": [
-        {
-          "bank": 11,
-          "offset": 0,
-          "length": 14336
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+      "owner": 0
     },
-    "uploaded-patterns-set-1": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1.png",
-      "codec": "nxc.next-pattern-bytes@1",
+    "cars-painted-palette": {
+      "label": "Their colours: 16 for each livery (cyan, green, yellow, white car)",
+      "kind": "palettes",
+      "access": "editable",
+      "file": "cars-painted-palette.png",
+      "codec": "nxc.next-palette@1",
       "params": {
-        "hardware_slots": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28,
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55
-        ],
-        "sha256": "4a35c27e0365667f09c836ecf84d00d5dc6ab63f1c06f12054c854105f2f2b90"
+        "liveries": 4,
+        "colours": 16,
+        "see_through": 0
       },
       "spans": [
         {
           "bank": 11,
-          "offset": 0,
-          "length": 14336
+          "offset": 14336,
+          "length": 128
         }
       ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-1-0": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1-0",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1-0.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28,
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55
-        ],
-        "sha256": "4a35c27e0365667f09c836ecf84d00d5dc6ab63f1c06f12054c854105f2f2b90"
-      },
-      "spans": [
-        {
-          "bank": 11,
-          "offset": 0,
-          "length": 14336
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-1-2": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1-2",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1-2.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28,
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55
-        ],
-        "sha256": "4a35c27e0365667f09c836ecf84d00d5dc6ab63f1c06f12054c854105f2f2b90"
-      },
-      "spans": [
-        {
-          "bank": 11,
-          "offset": 0,
-          "length": 14336
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-1-2-0": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-1-2-0",
-      "access": "preview",
-      "file": "uploaded-patterns-set-1-2-0.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28,
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55
-        ],
-        "sha256": "4a35c27e0365667f09c836ecf84d00d5dc6ab63f1c06f12054c854105f2f2b90"
-      },
-      "spans": [
-        {
-          "bank": 11,
-          "offset": 0,
-          "length": 14336
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-2": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-2",
-      "access": "preview",
-      "file": "uploaded-patterns-set-2.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28,
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55
-        ],
-        "sha256": "449deb43efc27bc0d19e78242302a51455420a5772df059a40afd58bd12606f0"
-      },
-      "spans": [
-        {
-          "bank": 11,
-          "offset": 0,
-          "length": 14336
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
-    },
-    "uploaded-patterns-set-2-0": {
-      "label": "Sprite pattern bytes at startup",
-      "kind": "sprites",
-      "view": "set-2-0",
-      "access": "preview",
-      "file": "uploaded-patterns-set-2-0.png",
-      "codec": "nxc.next-pattern-bytes@1",
-      "params": {
-        "hardware_slots": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28,
-          29,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42,
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55
-        ],
-        "sha256": "449deb43efc27bc0d19e78242302a51455420a5772df059a40afd58bd12606f0"
-      },
-      "spans": [
-        {
-          "bank": 11,
-          "offset": 0,
-          "length": 14336
-        }
-      ],
-      "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+      "view": "set-0",
+      "owner": 0
     }
   },
-  "features": {
-    "stream-1": {
-      "label": "Enhanced colours",
-      "binding": {
-        "stream": 1,
-        "kind": "toggle",
-        "name": "Enhanced colours"
-      },
-      "views": [
-        "set-1",
-        "set-1-2",
-        "set-1-0",
-        "set-1-2-0"
-      ],
-      "effect": "other",
-      "description": "Select Enhanced colours in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
-    },
-    "stream-2": {
-      "label": "Engines",
-      "binding": {
-        "stream": 2,
-        "kind": "toggle",
-        "name": "Engines"
-      },
-      "views": [
-        "set-2",
-        "set-1-2",
-        "set-2-0",
-        "set-1-2-0"
-      ],
-      "effect": "other",
-      "description": "Select Engines in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
-    },
-    "stream-0": {
-      "label": "Backgrounds",
-      "binding": {
-        "stream": 0,
-        "kind": "colours",
-        "name": "Backgrounds"
-      },
-      "views": [
-        "set-0",
-        "set-1-0",
-        "set-2-0",
-        "set-1-2-0"
-      ],
-      "effect": "display",
-      "description": "Backgrounds: a painted picture for each of the 25 circuits and for the menu, 320 x 256. The game's own stands and trees are covered, its fences and timers kept. Needs a 2MB Next. Off by default.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
-    }
-  },
-  "credits": [
-    {
-      "who": "Jon Attree",
-      "role": "Patch"
-    },
-    {
-      "who": "Jon Attree",
-      "role": "Colours"
-    }
-  ],
-  "checks": [],
   "catalogue": {
-    "patch_sha256": "68f2bd0ec56f21379d4683dffc1bccb63e833a2696c619c7446cbff8aa5ba631",
-    "patch_version": "1.1",
     "sets": [
       {
-        "stream": 1,
+        "stream": 0,
         "kind": "toggle",
         "name": "Enhanced colours"
       },
       {
-        "stream": 2,
+        "stream": 1,
         "kind": "toggle",
         "name": "Engines"
       },
       {
-        "stream": 0,
-        "kind": "colours",
-        "name": "Backgrounds"
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Painted scenery"
       }
     ],
     "trainers": [
@@ -965,50 +749,1384 @@
       }
     ],
     "option_rules": [],
+    "patch_version": "1.2",
+    "patch_sha256": "ed4c4db712fb4ac61b5defa3444cad720c3d738c2869b0ade9f5c670261b5b30",
     "unassessed_categories": [
       "masks",
       "animations",
       "tiles",
       "maps",
-      "playfields",
-      "palettes",
       "hud",
       "inventory",
       "title",
-      "menus",
       "fonts",
       "text",
       "translations",
-      "music",
-      "sfx"
+      "music"
     ],
-    "patch_proof_sha256": "a4adb51ffa4139a0bdfc66f394b4382753f06880621fdc81326892821ddea7f2",
     "patch_info": {
       "publisher": "Ace Software, 1988",
       "patch_by": "Jon Attree",
-      "colours_by": "Jon Attree",
       "fix_label": "Colour",
-      "colours_label": "Backgrounds",
-      "version": "1.1",
+      "version": "1.2",
       "build_screen": "nex",
-      "build": "3d_stock_car_championship_v1_0",
-      "nex_md5": "f10bac24a5c7fa467aad8e72457adfe6",
+      "nxb": "3d-stock-car-championship-1988 stock-car-3d.circuits.1 3 13:1024",
+      "build": "3d_stock_car_championship_v1_2_nxb",
+      "nex_md5": "8520dd4698ebcb55caa0cc5aac80e1ea",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Painted cars, circuits and menu: Jon Attree",
-      "notes": "The four cars are Next sprites over the game's own cars, which still decide every collision. Game logic is unchanged. The base keeps the game's own car shapes and colours and fits a 1MB Next. Enhanced colours paints the cars, on any Next. Backgrounds adds a painted picture for each of the 25 circuits and the menu, and needs a 2MB Next. Engines adds an engine note for every car and crash and skid noise on the Next's sound chips; the game's own beeper sound stays. Known issues: a short pause while a circuit's picture is unpacked; Engines does not follow the game's SOUND OFF setting. Backgrounds with Enhanced colours or Engines needs the .NEXCLASH loader of 2026-11-30 or later (INSTALL.NEX UPDATE installs it; its date shows on the patch menu footer).",
-      "enhanced_1": "Backgrounds: a painted picture for each of the 25 circuits and for the menu, 320 x 256. The game's own stands and trees are covered, its fences and timers kept. Needs a 2MB Next. Off by default.",
+      "notes": "The four cars are Next sprites over the game's own cars, which still decide every collision. Game logic is unchanged. The base keeps the game's own car shapes and colours. Enhanced colours paints the cars. Painted scenery adds a painted picture for each of the 25 circuits and the menu, read one at a time from the picture pack: the .nxb file of the same name, which must be beside this patch. Without it, or with another pack, the game plays with its own scenery. Painted scenery needs the NXC loader of 26.12.16 or later. Engines adds an engine note for every car and crash and skid noise on the Next's sound chips; the game's own beeper sound stays. Every option fits a 1MB Next. Known issues: a short pause while a circuit's picture is read and unpacked; Engines does not follow the game's SOUND OFF setting.",
       "cheats_source": "Written for this patch and tested against this exact release: qualifying of one minute; computer cars slower or faster through the game's own skill setting. All off by default.",
-      "tested": "NexClash differential verification on the build with every option on and on the base build, the others by unit tests; simulated boot of every build; every byte of ROM the game runs as recorded. Emulator: OverSpec. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-30, with the 2026-11-30 loader: Backgrounds, Enhanced colours and Engines together build and race.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies"
+      "tested": "NexClash differential verification on the build with every option on and on the base build, the others by unit tests; the picture pack's reader by its own unit tests on a simulated card; simulated boot of every build; every byte of ROM the game runs as recorded. Emulator: OverSpec under NextZXOS with a test build that has the pack's path written in. 1.2 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
+      "changes": "1.2: Painted scenery (was Backgrounds) is read from the .nxb picture pack beside the patch, one picture at a time, and is no longer carried in the .nxc; it is now a toggle, independent of Enhanced colours, and every option fits a 1MB Next | 1.2: needs the NXC loader of 26.12.16 or later for Painted scenery"
     },
+    "patch_proof_sha256": "38f2f59affda1a3ae6859ab4188426566ef9838a411d6d6839b4c56db34316c5",
     "patch_proof": {
-      "replay": "IDENTICAL on 1 scripted recording, 10,003 frames: 9,002 car draws, registers, memory and the interrupt state against the original at every hook; 3,232 unit cases; negative control detected",
-      "replay_when": "2026-11-17",
-      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner with Backgrounds, Enhanced colours and Engines, good",
-      "emulator": "OverSpec: every option on, all 25 circuits to FINAL POSITIONS; the patch menu",
-      "emulator_when": "2026-11-17",
-      "coverage": "One race on circuit 1 recorded. Circuits 2 to 25, the text screens, one to three cars and hidden cars by unit tests on the hooks. No human recording yet.",
+      "replay": "IDENTICAL on 1 scripted recording, 10,003 frames: 9,002 car draws, registers, memory and the interrupt state against the original at every hook, on the build with every option and on the base; 3,236 unit cases; negative control 6 of 6 detected; the shared picture pack reader: 41 cases on a simulated card, 5 negative controls caught",
+      "replay_when": "2026-12-16",
+      "hardware": "ZX Spectrum Next (Kickstarter 3): 1.2 played by the owner, good, in a test build with the pack's path written in",
+      "coverage": "One race on circuit 1 recorded. Circuits 2 to 25, the menu picture, the text screens, one to three cars and hidden cars by unit tests on the hooks; the picture pack's card calls simulated. No human recording yet.",
       "pace": "ORIGINAL",
-      "hardware_when": "2026-11-30"
+      "emulator": "OverSpec 0.8.20261207 under NextZXOS 2.10a (the 26.11a card) with nxc main's loader, a test build with the pack's path written in, Painted scenery on, computer cars racing circuits 1 to 3: with the pack, the menu and all three circuits pictured; pack missing, the game's own scenery and the game plays on; circuit 2 damaged in the pack, that circuit its own scenery, the menu and circuits 1 and 3 pictured; another game's pack, refused at its header, the game's own scenery",
+      "emulator_when": "2026-12-16",
+      "hardware_when": "2026-12-16"
     }
-  }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    }
+  ],
+  "packs": [
+    {
+      "file": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+      "size": 1102310,
+      "sha256": "cac76117216a6d0515478725bd6afbefa320a29b80d8a59e07f0c28dd341c59a",
+      "format": "NXBP 1.0",
+      "game_id": "3d-stock-car-championship-1988",
+      "fits": "stock-car-3d.circuits.1",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "option": "Painted scenery",
+      "path": null,
+      "entries": [
+        {
+          "key": "0x00000001",
+          "kind": 0,
+          "number": 1,
+          "what": "circuit 1 (track data 0x5E88)",
+          "sources": [
+            {
+              "file": "assets/circuit_01.png",
+              "sha256": "647d8e9792ab4a8e1c571838dcced7b013270b8712b5dab6c3d8aa2ede5e6b05"
+            },
+            {
+              "file": "assets/circuit_01_cover.png",
+              "sha256": "29d7055957955b4988c597e45807c20b277ed01d53d60a6662074f8149d49b97"
+            }
+          ],
+          "offset": 928,
+          "length": 38156,
+          "crc32": "DC531943"
+        },
+        {
+          "key": "0x00000002",
+          "kind": 0,
+          "number": 2,
+          "what": "circuit 2 (track data 0x61E1)",
+          "sources": [
+            {
+              "file": "assets/circuit_02.png",
+              "sha256": "39f970958781e1f18f777b63811edd81cced7bc4b5edd6fe2b14b220c5537310"
+            },
+            {
+              "file": "assets/circuit_02_cover.png",
+              "sha256": "28a90c8855bdd6ea4c6524eab6017681b78351f33ccc5bc4c51deb375b109e67"
+            }
+          ],
+          "offset": 39084,
+          "length": 46588,
+          "crc32": "6365E454"
+        },
+        {
+          "key": "0x00000003",
+          "kind": 0,
+          "number": 3,
+          "what": "circuit 3 (track data 0x6562)",
+          "sources": [
+            {
+              "file": "assets/circuit_03.png",
+              "sha256": "e619e6d2835a65856b429bfcf8ed9c19910843fdeef2cd1288bb06a4af5170fa"
+            },
+            {
+              "file": "assets/circuit_03_cover.png",
+              "sha256": "2bd76f172af3994c658837dd9c895eb342d802fda1c02e662fb83cb07f07bb0c"
+            }
+          ],
+          "offset": 85672,
+          "length": 33926,
+          "crc32": "8FD790DC"
+        },
+        {
+          "key": "0x00000004",
+          "kind": 0,
+          "number": 4,
+          "what": "circuit 4 (track data 0x6948)",
+          "sources": [
+            {
+              "file": "assets/circuit_04.png",
+              "sha256": "092cd339c4aaaf6cf448ae94ab94631b5f493e606ff14473c0ebe4de614f59bf"
+            },
+            {
+              "file": "assets/circuit_04_cover.png",
+              "sha256": "9a6b501b57e1b270d44278622a846598a2b25761b2b3047286cc2a3e1b37fc21"
+            }
+          ],
+          "offset": 119598,
+          "length": 49182,
+          "crc32": "B850D9AC"
+        },
+        {
+          "key": "0x00000005",
+          "kind": 0,
+          "number": 5,
+          "what": "circuit 5 (track data 0x6D20)",
+          "sources": [
+            {
+              "file": "assets/circuit_05.png",
+              "sha256": "1dd0e2fded6d16fc53e14e3a3116a65a8882ace22d5a5a1b3b206ffbe9700c92"
+            },
+            {
+              "file": "assets/circuit_05_cover.png",
+              "sha256": "e9feeb452e2a20cce96026db5990d9bc628f0c23fa1edb5c289d7237cf7e1e21"
+            }
+          ],
+          "offset": 168780,
+          "length": 45432,
+          "crc32": "ADFBF4A5"
+        },
+        {
+          "key": "0x00000006",
+          "kind": 0,
+          "number": 6,
+          "what": "circuit 6 (track data 0x71A5)",
+          "sources": [
+            {
+              "file": "assets/circuit_06.png",
+              "sha256": "2e070496147b9d966f169cc9566ae7836d8ec4864082c6260c91985e405f09ce"
+            },
+            {
+              "file": "assets/circuit_06_cover.png",
+              "sha256": "6ed50a833ec583baba8166058ef21b8d1e6a1918f7fb6fbbfc23ec7bd5923fe1"
+            }
+          ],
+          "offset": 214212,
+          "length": 42704,
+          "crc32": "BACD585B"
+        },
+        {
+          "key": "0x00000007",
+          "kind": 0,
+          "number": 7,
+          "what": "circuit 7 (track data 0x760D)",
+          "sources": [
+            {
+              "file": "assets/circuit_07.png",
+              "sha256": "2613bcac55a68fbac543b17f7a3d1ea212036aff7d2ed66841aee89392d4dcbc"
+            },
+            {
+              "file": "assets/circuit_07_cover.png",
+              "sha256": "46db556ebdfa36cecbd5e7f2971afec8c134bdba86bf2372d39c9b9f85b54d5e"
+            }
+          ],
+          "offset": 256916,
+          "length": 37984,
+          "crc32": "392BD0F1"
+        },
+        {
+          "key": "0x00000008",
+          "kind": 0,
+          "number": 8,
+          "what": "circuit 8 (track data 0x7AA3)",
+          "sources": [
+            {
+              "file": "assets/circuit_08.png",
+              "sha256": "cefb86c84ae8382d84c5d18a8c51f4213816a78b546c945450c1cbc4aa362606"
+            },
+            {
+              "file": "assets/circuit_08_cover.png",
+              "sha256": "86129d1020f4f286ab9abcef8808b1167cb2e4cd91fb54316fbc9f913a821e97"
+            }
+          ],
+          "offset": 294900,
+          "length": 44779,
+          "crc32": "A5A40DA7"
+        },
+        {
+          "key": "0x00000009",
+          "kind": 0,
+          "number": 9,
+          "what": "circuit 9 (track data 0x7EA3)",
+          "sources": [
+            {
+              "file": "assets/circuit_09.png",
+              "sha256": "22dc8e12d27214960de216524e2e829eac6dde19901e140396b15c8abdc0d6ca"
+            },
+            {
+              "file": "assets/circuit_09_cover.png",
+              "sha256": "4e5fa14dede7fe9cb85d39fd6155f3f9e5dde993c2f43b908f2772ff8d58c73b"
+            }
+          ],
+          "offset": 339679,
+          "length": 47294,
+          "crc32": "47CBCF64"
+        },
+        {
+          "key": "0x0000000A",
+          "kind": 0,
+          "number": 10,
+          "what": "circuit 10 (track data 0x8323)",
+          "sources": [
+            {
+              "file": "assets/circuit_10.png",
+              "sha256": "d5059a0db0be20dac1eef15cfe56735502344b5e7ba6b0e89a9054986f454e77"
+            },
+            {
+              "file": "assets/circuit_10_cover.png",
+              "sha256": "751b325e16fae929cbafe9637ac7a1e56a68cc0cfa94b88cad7c8d41c1bd2b0b"
+            }
+          ],
+          "offset": 386973,
+          "length": 30458,
+          "crc32": "FE3CA3A5"
+        },
+        {
+          "key": "0x0000000B",
+          "kind": 0,
+          "number": 11,
+          "what": "circuit 11 (track data 0x86F2)",
+          "sources": [
+            {
+              "file": "assets/circuit_11.png",
+              "sha256": "78ffbd6235bece6fd457f5318e4ec3385914f795a7bd8e0f280b111e06152893"
+            },
+            {
+              "file": "assets/circuit_11_cover.png",
+              "sha256": "e8ef7536f5471e6c4a7ba1f10873a23e2083b48bc14fc883b67058a8083b0c76"
+            }
+          ],
+          "offset": 417431,
+          "length": 42709,
+          "crc32": "946B55D1"
+        },
+        {
+          "key": "0x0000000C",
+          "kind": 0,
+          "number": 12,
+          "what": "circuit 12 (track data 0x8B84)",
+          "sources": [
+            {
+              "file": "assets/circuit_12.png",
+              "sha256": "908ac2140b51ab4f1d9be3a6432bdb0a8622976d1444abd250def1931e9f5dc2"
+            },
+            {
+              "file": "assets/circuit_12_cover.png",
+              "sha256": "e9a18e25c84aaa5eb60eed203bed7322d06c657cb23460fe3032b9fe9f68bb19"
+            }
+          ],
+          "offset": 460140,
+          "length": 44794,
+          "crc32": "E4B2784F"
+        },
+        {
+          "key": "0x0000000D",
+          "kind": 0,
+          "number": 13,
+          "what": "circuit 13 (track data 0x9057)",
+          "sources": [
+            {
+              "file": "assets/circuit_13.png",
+              "sha256": "583a11f9e81bd2719c85666ae19ed85676d34021dd3c773ca8de8a147c17118e"
+            },
+            {
+              "file": "assets/circuit_13_cover.png",
+              "sha256": "a25b77fd61e1a424fb4ffe688fa80797a56e4249343c36ac26c4bd5a97a3f8c4"
+            }
+          ],
+          "offset": 504934,
+          "length": 42494,
+          "crc32": "3A60D897"
+        },
+        {
+          "key": "0x0000000E",
+          "kind": 0,
+          "number": 14,
+          "what": "circuit 14 (track data 0x94C1)",
+          "sources": [
+            {
+              "file": "assets/circuit_14.png",
+              "sha256": "a13548ed2b70ff058a32d4b70b84ef00d187e764f3d651ec02185d5be4a872c4"
+            },
+            {
+              "file": "assets/circuit_14_cover.png",
+              "sha256": "082287e3d45d709e4551d9b48bcda9a22f2d9692233d7d9cfb3ae65fa4eb64dd"
+            }
+          ],
+          "offset": 547428,
+          "length": 58680,
+          "crc32": "CE224C1D"
+        },
+        {
+          "key": "0x0000000F",
+          "kind": 0,
+          "number": 15,
+          "what": "circuit 15 (track data 0x98F0)",
+          "sources": [
+            {
+              "file": "assets/circuit_15.png",
+              "sha256": "679862dc835ea1bde2176afb08ccea02dc61393b4b44dc6a466441cfb0684817"
+            },
+            {
+              "file": "assets/circuit_15_cover.png",
+              "sha256": "bba591c422fa1920e8fd0422a4552604eb864a889602055cbd8f2741150ec285"
+            }
+          ],
+          "offset": 606108,
+          "length": 48263,
+          "crc32": "B79BDFC3"
+        },
+        {
+          "key": "0x00000010",
+          "kind": 0,
+          "number": 16,
+          "what": "circuit 16 (track data 0x9D70)",
+          "sources": [
+            {
+              "file": "assets/circuit_16.png",
+              "sha256": "9ffdcec589603e8b82965d0ccc07779e5125000b194a5dc54b8c982147de6fcf"
+            },
+            {
+              "file": "assets/circuit_16_cover.png",
+              "sha256": "7d2cb983f8d38588dd24f0c15d157cd5b56502ab03b215386f016f73a4212c30"
+            }
+          ],
+          "offset": 654371,
+          "length": 45924,
+          "crc32": "EA011D78"
+        },
+        {
+          "key": "0x00000011",
+          "kind": 0,
+          "number": 17,
+          "what": "circuit 17 (track data 0xA27A)",
+          "sources": [
+            {
+              "file": "assets/circuit_17.png",
+              "sha256": "ca5c4c9f4880d76003a13c9914ad597c3e72f7484b730c10245a5039a02d40d1"
+            },
+            {
+              "file": "assets/circuit_17_cover.png",
+              "sha256": "4b3525da1b1c56cfaf2ce9c40bebe58aac116f1ab9873abd3a8878fbb88a5d4a"
+            }
+          ],
+          "offset": 700295,
+          "length": 44325,
+          "crc32": "64578C54"
+        },
+        {
+          "key": "0x00000012",
+          "kind": 0,
+          "number": 18,
+          "what": "circuit 18 (track data 0xA7F3)",
+          "sources": [
+            {
+              "file": "assets/circuit_18.png",
+              "sha256": "96ed3a3f6ace66e5cb6bd628720c7194c12606287e17647906f6c0883558fd23"
+            },
+            {
+              "file": "assets/circuit_18_cover.png",
+              "sha256": "7904335de1bff47b079a46fcd4c2b9332e34e5b5a07d1cf07e9f1df2ec585d2f"
+            }
+          ],
+          "offset": 744620,
+          "length": 33567,
+          "crc32": "4311F2A7"
+        },
+        {
+          "key": "0x00000013",
+          "kind": 0,
+          "number": 19,
+          "what": "circuit 19 (track data 0xACBE)",
+          "sources": [
+            {
+              "file": "assets/circuit_19.png",
+              "sha256": "2a7848184baa01b37d04096b8ce5193ca47a3983ecfc6af8c8ba41722d03d325"
+            },
+            {
+              "file": "assets/circuit_19_cover.png",
+              "sha256": "720caed01307388eb8405eff3f535beb67af7f930ddc947e2c5b1699354d6c64"
+            }
+          ],
+          "offset": 778187,
+          "length": 51192,
+          "crc32": "5D63FA80"
+        },
+        {
+          "key": "0x00000014",
+          "kind": 0,
+          "number": 20,
+          "what": "circuit 20 (track data 0xB227)",
+          "sources": [
+            {
+              "file": "assets/circuit_20.png",
+              "sha256": "349af26497e751c768c187a32175f608f5909fc2ea6fd2cf0b6233d59122f998"
+            },
+            {
+              "file": "assets/circuit_20_cover.png",
+              "sha256": "bb35444a1fd5acde1ace2792fc611aa50618598257c88eff3c416559562bc9c5"
+            }
+          ],
+          "offset": 829379,
+          "length": 42552,
+          "crc32": "B1C0BEDF"
+        },
+        {
+          "key": "0x00000015",
+          "kind": 0,
+          "number": 21,
+          "what": "circuit 21 (track data 0xB791)",
+          "sources": [
+            {
+              "file": "assets/circuit_21.png",
+              "sha256": "9ee4cdc489cc2e758da9e0dab2aacbc2c44e08433bcf830a81a83c249003c1b1"
+            },
+            {
+              "file": "assets/circuit_21_cover.png",
+              "sha256": "f5dff08922ea92a580e44e8fb01b396015e0d95cc3720fe4aa0ea953a513fd7c"
+            }
+          ],
+          "offset": 871931,
+          "length": 42300,
+          "crc32": "0D31FB82"
+        },
+        {
+          "key": "0x00000016",
+          "kind": 0,
+          "number": 22,
+          "what": "circuit 22 (track data 0xE000)",
+          "sources": [
+            {
+              "file": "assets/circuit_22.png",
+              "sha256": "ab3f201a219bd8c62b774f48b8588078b27073085761940f5449d98870735a52"
+            },
+            {
+              "file": "assets/circuit_22_cover.png",
+              "sha256": "f5dff08922ea92a580e44e8fb01b396015e0d95cc3720fe4aa0ea953a513fd7c"
+            }
+          ],
+          "offset": 914231,
+          "length": 35991,
+          "crc32": "2AFD7B2E"
+        },
+        {
+          "key": "0x00000017",
+          "kind": 0,
+          "number": 23,
+          "what": "circuit 23 (track data 0xE49B)",
+          "sources": [
+            {
+              "file": "assets/circuit_23.png",
+              "sha256": "fbe608a106c0082923d6e84d106af51e6362251a63ae5d91c7b3e76d425da1f8"
+            },
+            {
+              "file": "assets/circuit_23_cover.png",
+              "sha256": "452554d2151056fb8eb91bcd9be0a8cb332e0e9e0b489cffeef71bc38f79667b"
+            }
+          ],
+          "offset": 950222,
+          "length": 50228,
+          "crc32": "6DF958E0"
+        },
+        {
+          "key": "0x00000018",
+          "kind": 0,
+          "number": 24,
+          "what": "circuit 24 (track data 0xE9F5)",
+          "sources": [
+            {
+              "file": "assets/circuit_24.png",
+              "sha256": "dbaf84079c1c30f3c15995b91b55c1d588a5be34516626f2f7568d05fdf646f0"
+            },
+            {
+              "file": "assets/circuit_24_cover.png",
+              "sha256": "2b3aff3184d2c114d61590fa09d6ec92736a9262dbd6ec32bcfae56b5e566496"
+            }
+          ],
+          "offset": 1000450,
+          "length": 42958,
+          "crc32": "AAEF9596"
+        },
+        {
+          "key": "0x00000019",
+          "kind": 0,
+          "number": 25,
+          "what": "circuit 25 (track data 0xF047)",
+          "sources": [
+            {
+              "file": "assets/circuit_25.png",
+              "sha256": "569d781b85e6ce6b64691ef5580ba2018e337e73c5d3006ee300abe293bb8c0a"
+            },
+            {
+              "file": "assets/circuit_25_cover.png",
+              "sha256": "95bfbbdb7429d97164727540c3743a7436f9ec773f4763bbb844756dc6bcafeb"
+            }
+          ],
+          "offset": 1043408,
+          "length": 26523,
+          "crc32": "EC62A696"
+        },
+        {
+          "key": "0x00010000",
+          "kind": 1,
+          "number": 0,
+          "what": "the menu, the instructions and the final positions",
+          "sources": [
+            {
+              "file": "assets/menu.png",
+              "sha256": "9468489719aa5b2058653e678cc8a7115c4e5bccc8ba9795b06a4e8b0eab8684"
+            }
+          ],
+          "offset": 1069931,
+          "length": 32379,
+          "crc32": "71621F44"
+        }
+      ],
+      "rebuild": "python nexclash.py auto <game>.z80 --rzx <game>.rzx writes <game>.nxb beside the .nxc (the toolkit's assets for this game, docs/records/3d_stock_car_championship.json)"
+    }
+  ],
+  "pending_assets": {
+    "engine-pitch": {
+      "label": "Engine note: the tone period for each speed, 0 to 252 in steps of 4 (110837 / (60 + 5.4 n))",
+      "kind": "sfx",
+      "view": "base",
+      "access": "editable",
+      "owner": "base",
+      "file": "engine-pitch.csv",
+      "codec": "nxc.u16-table@1",
+      "params": {
+        "values": 64,
+        "unit": "AY tone period"
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 6624,
+          "length": 128
+        }
+      ]
+    },
+    "circuit-01": {
+      "label": "Circuit 1's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-01.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000001",
+        "offset": 928,
+        "length": 38156,
+        "crc32": "DC531943",
+        "sources": [
+          {
+            "file": "assets/circuit_01.png",
+            "sha256": "647d8e9792ab4a8e1c571838dcced7b013270b8712b5dab6c3d8aa2ede5e6b05"
+          },
+          {
+            "file": "assets/circuit_01_cover.png",
+            "sha256": "29d7055957955b4988c597e45807c20b277ed01d53d60a6662074f8149d49b97"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-02": {
+      "label": "Circuit 2's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-02.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000002",
+        "offset": 39084,
+        "length": 46588,
+        "crc32": "6365E454",
+        "sources": [
+          {
+            "file": "assets/circuit_02.png",
+            "sha256": "39f970958781e1f18f777b63811edd81cced7bc4b5edd6fe2b14b220c5537310"
+          },
+          {
+            "file": "assets/circuit_02_cover.png",
+            "sha256": "28a90c8855bdd6ea4c6524eab6017681b78351f33ccc5bc4c51deb375b109e67"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-03": {
+      "label": "Circuit 3's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-03.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000003",
+        "offset": 85672,
+        "length": 33926,
+        "crc32": "8FD790DC",
+        "sources": [
+          {
+            "file": "assets/circuit_03.png",
+            "sha256": "e619e6d2835a65856b429bfcf8ed9c19910843fdeef2cd1288bb06a4af5170fa"
+          },
+          {
+            "file": "assets/circuit_03_cover.png",
+            "sha256": "2bd76f172af3994c658837dd9c895eb342d802fda1c02e662fb83cb07f07bb0c"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-04": {
+      "label": "Circuit 4's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-04.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000004",
+        "offset": 119598,
+        "length": 49182,
+        "crc32": "B850D9AC",
+        "sources": [
+          {
+            "file": "assets/circuit_04.png",
+            "sha256": "092cd339c4aaaf6cf448ae94ab94631b5f493e606ff14473c0ebe4de614f59bf"
+          },
+          {
+            "file": "assets/circuit_04_cover.png",
+            "sha256": "9a6b501b57e1b270d44278622a846598a2b25761b2b3047286cc2a3e1b37fc21"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-05": {
+      "label": "Circuit 5's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-05.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000005",
+        "offset": 168780,
+        "length": 45432,
+        "crc32": "ADFBF4A5",
+        "sources": [
+          {
+            "file": "assets/circuit_05.png",
+            "sha256": "1dd0e2fded6d16fc53e14e3a3116a65a8882ace22d5a5a1b3b206ffbe9700c92"
+          },
+          {
+            "file": "assets/circuit_05_cover.png",
+            "sha256": "e9feeb452e2a20cce96026db5990d9bc628f0c23fa1edb5c289d7237cf7e1e21"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-06": {
+      "label": "Circuit 6's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-06.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000006",
+        "offset": 214212,
+        "length": 42704,
+        "crc32": "BACD585B",
+        "sources": [
+          {
+            "file": "assets/circuit_06.png",
+            "sha256": "2e070496147b9d966f169cc9566ae7836d8ec4864082c6260c91985e405f09ce"
+          },
+          {
+            "file": "assets/circuit_06_cover.png",
+            "sha256": "6ed50a833ec583baba8166058ef21b8d1e6a1918f7fb6fbbfc23ec7bd5923fe1"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-07": {
+      "label": "Circuit 7's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-07.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000007",
+        "offset": 256916,
+        "length": 37984,
+        "crc32": "392BD0F1",
+        "sources": [
+          {
+            "file": "assets/circuit_07.png",
+            "sha256": "2613bcac55a68fbac543b17f7a3d1ea212036aff7d2ed66841aee89392d4dcbc"
+          },
+          {
+            "file": "assets/circuit_07_cover.png",
+            "sha256": "46db556ebdfa36cecbd5e7f2971afec8c134bdba86bf2372d39c9b9f85b54d5e"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-08": {
+      "label": "Circuit 8's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-08.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000008",
+        "offset": 294900,
+        "length": 44779,
+        "crc32": "A5A40DA7",
+        "sources": [
+          {
+            "file": "assets/circuit_08.png",
+            "sha256": "cefb86c84ae8382d84c5d18a8c51f4213816a78b546c945450c1cbc4aa362606"
+          },
+          {
+            "file": "assets/circuit_08_cover.png",
+            "sha256": "86129d1020f4f286ab9abcef8808b1167cb2e4cd91fb54316fbc9f913a821e97"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-09": {
+      "label": "Circuit 9's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-09.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000009",
+        "offset": 339679,
+        "length": 47294,
+        "crc32": "47CBCF64",
+        "sources": [
+          {
+            "file": "assets/circuit_09.png",
+            "sha256": "22dc8e12d27214960de216524e2e829eac6dde19901e140396b15c8abdc0d6ca"
+          },
+          {
+            "file": "assets/circuit_09_cover.png",
+            "sha256": "4e5fa14dede7fe9cb85d39fd6155f3f9e5dde993c2f43b908f2772ff8d58c73b"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-10": {
+      "label": "Circuit 10's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-10.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x0000000A",
+        "offset": 386973,
+        "length": 30458,
+        "crc32": "FE3CA3A5",
+        "sources": [
+          {
+            "file": "assets/circuit_10.png",
+            "sha256": "d5059a0db0be20dac1eef15cfe56735502344b5e7ba6b0e89a9054986f454e77"
+          },
+          {
+            "file": "assets/circuit_10_cover.png",
+            "sha256": "751b325e16fae929cbafe9637ac7a1e56a68cc0cfa94b88cad7c8d41c1bd2b0b"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-11": {
+      "label": "Circuit 11's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-11.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x0000000B",
+        "offset": 417431,
+        "length": 42709,
+        "crc32": "946B55D1",
+        "sources": [
+          {
+            "file": "assets/circuit_11.png",
+            "sha256": "78ffbd6235bece6fd457f5318e4ec3385914f795a7bd8e0f280b111e06152893"
+          },
+          {
+            "file": "assets/circuit_11_cover.png",
+            "sha256": "e8ef7536f5471e6c4a7ba1f10873a23e2083b48bc14fc883b67058a8083b0c76"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-12": {
+      "label": "Circuit 12's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-12.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x0000000C",
+        "offset": 460140,
+        "length": 44794,
+        "crc32": "E4B2784F",
+        "sources": [
+          {
+            "file": "assets/circuit_12.png",
+            "sha256": "908ac2140b51ab4f1d9be3a6432bdb0a8622976d1444abd250def1931e9f5dc2"
+          },
+          {
+            "file": "assets/circuit_12_cover.png",
+            "sha256": "e9a18e25c84aaa5eb60eed203bed7322d06c657cb23460fe3032b9fe9f68bb19"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-13": {
+      "label": "Circuit 13's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-13.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x0000000D",
+        "offset": 504934,
+        "length": 42494,
+        "crc32": "3A60D897",
+        "sources": [
+          {
+            "file": "assets/circuit_13.png",
+            "sha256": "583a11f9e81bd2719c85666ae19ed85676d34021dd3c773ca8de8a147c17118e"
+          },
+          {
+            "file": "assets/circuit_13_cover.png",
+            "sha256": "a25b77fd61e1a424fb4ffe688fa80797a56e4249343c36ac26c4bd5a97a3f8c4"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-14": {
+      "label": "Circuit 14's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-14.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x0000000E",
+        "offset": 547428,
+        "length": 58680,
+        "crc32": "CE224C1D",
+        "sources": [
+          {
+            "file": "assets/circuit_14.png",
+            "sha256": "a13548ed2b70ff058a32d4b70b84ef00d187e764f3d651ec02185d5be4a872c4"
+          },
+          {
+            "file": "assets/circuit_14_cover.png",
+            "sha256": "082287e3d45d709e4551d9b48bcda9a22f2d9692233d7d9cfb3ae65fa4eb64dd"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-15": {
+      "label": "Circuit 15's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-15.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x0000000F",
+        "offset": 606108,
+        "length": 48263,
+        "crc32": "B79BDFC3",
+        "sources": [
+          {
+            "file": "assets/circuit_15.png",
+            "sha256": "679862dc835ea1bde2176afb08ccea02dc61393b4b44dc6a466441cfb0684817"
+          },
+          {
+            "file": "assets/circuit_15_cover.png",
+            "sha256": "bba591c422fa1920e8fd0422a4552604eb864a889602055cbd8f2741150ec285"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-16": {
+      "label": "Circuit 16's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-16.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000010",
+        "offset": 654371,
+        "length": 45924,
+        "crc32": "EA011D78",
+        "sources": [
+          {
+            "file": "assets/circuit_16.png",
+            "sha256": "9ffdcec589603e8b82965d0ccc07779e5125000b194a5dc54b8c982147de6fcf"
+          },
+          {
+            "file": "assets/circuit_16_cover.png",
+            "sha256": "7d2cb983f8d38588dd24f0c15d157cd5b56502ab03b215386f016f73a4212c30"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-17": {
+      "label": "Circuit 17's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-17.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000011",
+        "offset": 700295,
+        "length": 44325,
+        "crc32": "64578C54",
+        "sources": [
+          {
+            "file": "assets/circuit_17.png",
+            "sha256": "ca5c4c9f4880d76003a13c9914ad597c3e72f7484b730c10245a5039a02d40d1"
+          },
+          {
+            "file": "assets/circuit_17_cover.png",
+            "sha256": "4b3525da1b1c56cfaf2ce9c40bebe58aac116f1ab9873abd3a8878fbb88a5d4a"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-18": {
+      "label": "Circuit 18's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-18.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000012",
+        "offset": 744620,
+        "length": 33567,
+        "crc32": "4311F2A7",
+        "sources": [
+          {
+            "file": "assets/circuit_18.png",
+            "sha256": "96ed3a3f6ace66e5cb6bd628720c7194c12606287e17647906f6c0883558fd23"
+          },
+          {
+            "file": "assets/circuit_18_cover.png",
+            "sha256": "7904335de1bff47b079a46fcd4c2b9332e34e5b5a07d1cf07e9f1df2ec585d2f"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-19": {
+      "label": "Circuit 19's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-19.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000013",
+        "offset": 778187,
+        "length": 51192,
+        "crc32": "5D63FA80",
+        "sources": [
+          {
+            "file": "assets/circuit_19.png",
+            "sha256": "2a7848184baa01b37d04096b8ce5193ca47a3983ecfc6af8c8ba41722d03d325"
+          },
+          {
+            "file": "assets/circuit_19_cover.png",
+            "sha256": "720caed01307388eb8405eff3f535beb67af7f930ddc947e2c5b1699354d6c64"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-20": {
+      "label": "Circuit 20's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-20.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000014",
+        "offset": 829379,
+        "length": 42552,
+        "crc32": "B1C0BEDF",
+        "sources": [
+          {
+            "file": "assets/circuit_20.png",
+            "sha256": "349af26497e751c768c187a32175f608f5909fc2ea6fd2cf0b6233d59122f998"
+          },
+          {
+            "file": "assets/circuit_20_cover.png",
+            "sha256": "bb35444a1fd5acde1ace2792fc611aa50618598257c88eff3c416559562bc9c5"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-21": {
+      "label": "Circuit 21's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-21.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000015",
+        "offset": 871931,
+        "length": 42300,
+        "crc32": "0D31FB82",
+        "sources": [
+          {
+            "file": "assets/circuit_21.png",
+            "sha256": "9ee4cdc489cc2e758da9e0dab2aacbc2c44e08433bcf830a81a83c249003c1b1"
+          },
+          {
+            "file": "assets/circuit_21_cover.png",
+            "sha256": "f5dff08922ea92a580e44e8fb01b396015e0d95cc3720fe4aa0ea953a513fd7c"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-22": {
+      "label": "Circuit 22's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-22.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000016",
+        "offset": 914231,
+        "length": 35991,
+        "crc32": "2AFD7B2E",
+        "sources": [
+          {
+            "file": "assets/circuit_22.png",
+            "sha256": "ab3f201a219bd8c62b774f48b8588078b27073085761940f5449d98870735a52"
+          },
+          {
+            "file": "assets/circuit_22_cover.png",
+            "sha256": "f5dff08922ea92a580e44e8fb01b396015e0d95cc3720fe4aa0ea953a513fd7c"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-23": {
+      "label": "Circuit 23's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-23.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000017",
+        "offset": 950222,
+        "length": 50228,
+        "crc32": "6DF958E0",
+        "sources": [
+          {
+            "file": "assets/circuit_23.png",
+            "sha256": "fbe608a106c0082923d6e84d106af51e6362251a63ae5d91c7b3e76d425da1f8"
+          },
+          {
+            "file": "assets/circuit_23_cover.png",
+            "sha256": "452554d2151056fb8eb91bcd9be0a8cb332e0e9e0b489cffeef71bc38f79667b"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-24": {
+      "label": "Circuit 24's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-24.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000018",
+        "offset": 1000450,
+        "length": 42958,
+        "crc32": "AAEF9596",
+        "sources": [
+          {
+            "file": "assets/circuit_24.png",
+            "sha256": "dbaf84079c1c30f3c15995b91b55c1d588a5be34516626f2f7568d05fdf646f0"
+          },
+          {
+            "file": "assets/circuit_24_cover.png",
+            "sha256": "2b3aff3184d2c114d61590fa09d6ec92736a9262dbd6ec32bcfae56b5e566496"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "circuit-25": {
+      "label": "Circuit 25's picture",
+      "kind": "playfields",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "circuit-25.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00000019",
+        "offset": 1043408,
+        "length": 26523,
+        "crc32": "EC62A696",
+        "sources": [
+          {
+            "file": "assets/circuit_25.png",
+            "sha256": "569d781b85e6ce6b64691ef5580ba2018e337e73c5d3006ee300abe293bb8c0a"
+          },
+          {
+            "file": "assets/circuit_25_cover.png",
+            "sha256": "95bfbbdb7429d97164727540c3743a7436f9ec773f4763bbb844756dc6bcafeb"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    },
+    "menu-picture": {
+      "label": "The menu's picture (menu, instructions, final positions)",
+      "kind": "menus",
+      "view": "set-2",
+      "access": "editable",
+      "owner": 2,
+      "file": "menu-picture.png",
+      "codec": "nxc.layer2-320x256-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "3D Stock Car Championship (1988)(Firebird Software).nxb",
+        "key": "0x00010000",
+        "offset": 1069931,
+        "length": 32379,
+        "crc32": "71621F44",
+        "sources": [
+          {
+            "file": "assets/menu.png",
+            "sha256": "9468489719aa5b2058653e678cc8a7115c4e5bccc8ba9795b06a4e8b0eab8684"
+          }
+        ],
+        "fix": "an opaque 0xE3 colour moves to 0xE7 (the game's Layer 2 transparency)"
+      }
+    }
+  },
+  "nexclash_export_sha256": "54a927f4a9d7628b1f3b5c6dec831cc051d9fccd4ac33898e8e9bcd7d40d7c27"
 }

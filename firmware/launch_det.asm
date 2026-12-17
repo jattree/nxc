@@ -1617,13 +1617,27 @@ options:
         call    map2
         ld      hl,s_options
         call    d_head
-        ld      de,k_fix_label
+        ld      de,k_main_line              ; main_line=none: the menu has no main line
+        call    .menu
+        jr      c,.main
+        ld      hl,d_stage
+        ld      de,s_none
+.nl:    ld      a,(de)
+        cp      (hl)
+        jr      nz,.main
+        inc     hl
+        inc     de
+        or      a
+        jr      nz,.nl
+        jr      .colours
+.main:  ld      de,k_fix_label
         call    .menu
         ld      hl,s_fix
         jr      c,.fix
         ld      hl,d_stage
 .fix:   ld      de,k_help_fix
         call    with_help
+.colours:
         ld      a,(d_bigk)                  ; the colours line: offered?
         cp      1
         ld      a,(d_bign)
@@ -2127,6 +2141,8 @@ k_tested:       db      "tested=", 0
 k_changes:      db      "changes=", 0
 k_credit:       db      "credit=", 0
 k_fix_label:    db      "fix_label=", 0
+k_main_line:    db      "main_line=", 0
+s_none:         db      "none", 0
 k_colours_label: db     "colours_label=", 0
 k_colours_on:   db      "colours_on=", 0
 k_help_fix:     db      "fix=", 0

@@ -1,8 +1,8 @@
 {
   "format": "NXCR",
   "format_version": "1.0",
-  "recipe_id": "nxc.match-day-1984-ocean",
-  "revision": 2,
+  "recipe_id": "nxc.match-day",
+  "revision": 1,
   "game": {
     "id": "match-day",
     "title": "Match Day"
@@ -16,7 +16,6 @@
   "targets": {
     "target-0": {
       "release": "Ocean, 1984",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Match Day (1984)(Ocean).z80",
@@ -24,7 +23,8 @@
           "size": 43017,
           "sha256": "afdace6932516611a9940b66d0a8d278162e4d65cbeb14f45266704474323468"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     }
   },
   "views": {
@@ -37,7 +37,6 @@
       "mask": [],
       "banks_sha256": "50138c064851d362a3df8bee763217969860d58d4f37884cdefd21a4971f41c3",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable"
       }
     },
@@ -47,31 +46,30 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "f4df961b0c219d89c273579c79b69914ed58779b4840cd9d8121179dc091d081",
-      "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable",
-        "loading-screens": "partial"
-      }
-    },
-    "set-0": {
-      "base": "enhanced",
-      "sets": [
+      "mask": [
         {
-          "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
+          "bank": 14,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 15,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
         }
       ],
-      "targets": [
-        "target-0"
-      ],
-      "mask": [],
-      "banks_sha256": "56261d25431fba08ce0e79114af97e6877a2addf00da21d0ae71b2eef9884e9b",
+      "banks_sha256": "8bc1df8dc090678d81237f7ff80931853f63a5fd37afed88726e15486785ba2e",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "not-applicable",
+        "sprites": "complete",
+        "loading-screens": "complete",
+        "options": "complete",
+        "palettes": "unmapped"
       }
     },
     "set-1": {
@@ -86,12 +84,84 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "d443d38ef4bd5a80324dcf5c524c91534c6722c7d094c721bcdfbf55c9ecd9d7",
+      "mask": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 15,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        },
+        {
+          "bank": 10,
+          "offset": 4848,
+          "length": 2
+        }
+      ],
+      "banks_sha256": "da8eb7f1f9b5762fbbc103871c0c03970a32bd44a20e35b29a97a27fc4c85e72",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "partial"
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "complete",
+        "options": "complete",
+        "playfields": "complete"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Enhanced"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 15,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        },
+        {
+          "bank": 12,
+          "offset": 6642,
+          "length": 32
+        },
+        {
+          "bank": 12,
+          "offset": 6674,
+          "length": 22
+        }
+      ],
+      "banks_sha256": "7b1af3149fa933979af017383c6c00218f6d1e7c8c31856f3a49838a2320fc77",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "complete",
+        "options": "complete"
       }
     },
     "set-0-1": {
@@ -111,407 +181,47 @@
       "targets": [
         "target-0"
       ],
-      "mask": [],
-      "banks_sha256": "5b4e8a10978fc798e00d8915e5b1bd55a2e60c718324aa41d7a20da47f1c89be",
+      "mask": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 15,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        },
+        {
+          "bank": 12,
+          "offset": 6642,
+          "length": 32
+        },
+        {
+          "bank": 12,
+          "offset": 6674,
+          "length": 22
+        },
+        {
+          "bank": 10,
+          "offset": 4848,
+          "length": 2
+        }
+      ],
+      "banks_sha256": "6d1e9b6ae97560c7d9610c11187dfd3d4b424bfaa5fc9893e938e1a304f154c8",
       "coverage": {
-        "options": "unmapped",
         "trainers": "not-applicable",
-        "playfields": "partial"
+        "palettes": "complete",
+        "sprites": "complete",
+        "loading-screens": "complete",
+        "options": "complete",
+        "playfields": "complete"
       }
-    }
-  },
-  "assets": {
-    "loading-screen": {
-      "label": "Loading screen shown during patching",
-      "kind": "loading-screens",
-      "view": "base",
-      "access": "preview",
-      "file": "loading-screen.png",
-      "codec": "nxc.spectrum-loading-screen@1",
-      "params": {
-        "source": "nex-ula",
-        "sha256": {
-          "target-0": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03"
-        }
-      },
-      "spans": []
-    },
-    "pitch": {
-      "label": "Painted football pitch",
-      "kind": "playfields",
-      "view": "set-1",
-      "access": "preview",
-      "file": "pitch.png",
-      "codec": "nxc.indexed-blocks@1",
-      "params": {
-        "width": 1024,
-        "height": 184,
-        "runs": [
-          {
-            "w": 1,
-            "h": 184,
-            "stride": 256,
-            "rows": 1,
-            "cols": 1024
-          }
-        ],
-        "palettes": [
-          {
-            "span": {
-              "bank": 10,
-              "offset": 4609,
-              "length": 104
-            },
-            "first": 0
-          }
-        ],
-        "zx0_lengths": [
-          566,
-          679,
-          1081,
-          902,
-          826,
-          770,
-          861,
-          653,
-          622,
-          626,
-          665,
-          626,
-          636,
-          541,
-          663,
-          594,
-          598,
-          716,
-          518,
-          635,
-          564,
-          653,
-          652,
-          649,
-          625,
-          819,
-          754,
-          851,
-          913,
-          1136,
-          694,
-          576
-        ],
-        "tail": 0
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 15278,
-          "length": 566
-        },
-        {
-          "bank": 12,
-          "offset": 8192,
-          "length": 679
-        },
-        {
-          "bank": 10,
-          "offset": 6256,
-          "length": 1081
-        },
-        {
-          "bank": 10,
-          "offset": 9105,
-          "length": 902
-        },
-        {
-          "bank": 10,
-          "offset": 11719,
-          "length": 826
-        },
-        {
-          "bank": 10,
-          "offset": 13364,
-          "length": 770
-        },
-        {
-          "bank": 10,
-          "offset": 10007,
-          "length": 861
-        },
-        {
-          "bank": 12,
-          "offset": 10199,
-          "length": 653
-        },
-        {
-          "bank": 13,
-          "offset": 12304,
-          "length": 622
-        },
-        {
-          "bank": 12,
-          "offset": 14077,
-          "length": 626
-        },
-        {
-          "bank": 12,
-          "offset": 8871,
-          "length": 665
-        },
-        {
-          "bank": 12,
-          "offset": 14703,
-          "length": 626
-        },
-        {
-          "bank": 12,
-          "offset": 12806,
-          "length": 636
-        },
-        {
-          "bank": 15,
-          "offset": 12788,
-          "length": 541
-        },
-        {
-          "bank": 12,
-          "offset": 9536,
-          "length": 663
-        },
-        {
-          "bank": 13,
-          "offset": 13524,
-          "length": 594
-        },
-        {
-          "bank": 13,
-          "offset": 12926,
-          "length": 598
-        },
-        {
-          "bank": 10,
-          "offset": 14888,
-          "length": 716
-        },
-        {
-          "bank": 13,
-          "offset": 15844,
-          "length": 518
-        },
-        {
-          "bank": 12,
-          "offset": 13442,
-          "length": 635
-        },
-        {
-          "bank": 15,
-          "offset": 12224,
-          "length": 564
-        },
-        {
-          "bank": 12,
-          "offset": 10852,
-          "length": 653
-        },
-        {
-          "bank": 12,
-          "offset": 11505,
-          "length": 652
-        },
-        {
-          "bank": 12,
-          "offset": 12157,
-          "length": 649
-        },
-        {
-          "bank": 12,
-          "offset": 15329,
-          "length": 625
-        },
-        {
-          "bank": 10,
-          "offset": 12545,
-          "length": 819
-        },
-        {
-          "bank": 10,
-          "offset": 14134,
-          "length": 754
-        },
-        {
-          "bank": 10,
-          "offset": 10868,
-          "length": 851
-        },
-        {
-          "bank": 10,
-          "offset": 8192,
-          "length": 913
-        },
-        {
-          "bank": 10,
-          "offset": 5120,
-          "length": 1136
-        },
-        {
-          "bank": 10,
-          "offset": 15604,
-          "length": 694
-        },
-        {
-          "bank": 13,
-          "offset": 14702,
-          "length": 576
-        }
-      ]
-    },
-    "crowd": {
-      "label": "Twelve animated crowd tiles",
-      "kind": "playfields",
-      "view": "set-1",
-      "access": "preview",
-      "file": "crowd.png",
-      "codec": "nxc.indexed-blocks@1",
-      "params": {
-        "width": 96,
-        "height": 96,
-        "runs": [
-          {
-            "x": 64,
-            "y": 0,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 0
-          },
-          {
-            "x": 32,
-            "y": 0,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 0
-          },
-          {
-            "x": 64,
-            "y": 24,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 0
-          },
-          {
-            "x": 32,
-            "y": 24,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 0
-          },
-          {
-            "x": 0,
-            "y": 24,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 0
-          },
-          {
-            "x": 64,
-            "y": 48,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 0
-          },
-          {
-            "x": 32,
-            "y": 48,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 0
-          },
-          {
-            "x": 0,
-            "y": 48,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 2048
-          },
-          {
-            "x": 64,
-            "y": 72,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 0
-          },
-          {
-            "x": 32,
-            "y": 72,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 0
-          },
-          {
-            "x": 0,
-            "y": 72,
-            "w": 32,
-            "h": 24,
-            "cols": 1,
-            "rows": 1,
-            "skip": 0
-          }
-        ],
-        "palettes": [
-          {
-            "span": {
-              "bank": 10,
-              "offset": 4609,
-              "length": 104
-            },
-            "first": 0
-          }
-        ],
-        "zx0_lengths": [
-          584,
-          496
-        ],
-        "tail": 5120
-      },
-      "spans": [
-        {
-          "bank": 13,
-          "offset": 14118,
-          "length": 584
-        },
-        {
-          "bank": 15,
-          "offset": 13329,
-          "length": 496
-        }
-      ]
     }
   },
   "features": {
@@ -522,13 +232,16 @@
         "kind": "colours",
         "name": "Enhanced"
       },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "Jon Attree's painted players (2026-12-01): skin, hair, boots and a dark edge, the team kit with its shading. The row tables hold the painted sheet's indices (figures-painted, ball-painted); each team's strip and socks still come from the game, with a darker shade for each kit colour (kit-colours) and eleven painted colours (painted-colours). Adds pg_getbank (a JP at getbank, 0x2D36). Off by default.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
         "set-0",
         "set-0-1"
-      ],
-      "effect": "display",
-      "description": "The owner's painted players, 2026-12-01: skin, hair, boots and a dark edge, the team kit with its shading.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+      ]
     },
     "stream-1": {
       "label": "Painted scenery",
@@ -537,36 +250,286 @@
         "kind": "toggle",
         "name": "Painted scenery"
       },
+      "effect": "other",
+      "categories": [],
+      "description": "Jon Attree's painted pitch and crowd on Layer 2 under the players, following the game's view, read at start-up from the .nxb picture pack beside the patch (pitch-and-crowd). Adds s_frame, s_crowd, s_off and s_setup and the pack's reader in bank 11. Without the pack, or with another, the game plays as with the option off. With Enhanced colours off, the old figures' pitch-green fill is drawn in the mown green (fill-colour). Off by default.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "hooks": {
+      "label": "The figures as sprites (2.2)",
+      "effect": "display",
+      "binding": "base",
+      "description": "matchday_v21's hooks in the alternate ROM (bank 12): the players, keepers, ball and shadow as hardware sprites over the game's own XOR drawing, which is removed; the game decides every move. Unchanged since 2.2.",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash matchday_v23.verify: registers, memory, every sprite pixel, Layer 2 against the painting at the camera) and unit tests on the paths the recordings do not reach.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ],
+      "assets": [
+        "figures",
+        "ball"
+      ]
+    },
+    "painted-players": {
+      "label": "The painted players",
+      "effect": "display",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Enhanced"
+      },
+      "description": "The row tables, kit shades and painted colours Enhanced colours uses.",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash matchday_v23.verify: registers, memory, every sprite pixel, Layer 2 against the painting at the camera) and unit tests on the paths the recordings do not reach.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "assets": [
+        "figures-painted",
+        "ball-painted",
+        "kit-colours",
+        "painted-colours"
+      ]
+    },
+    "hook-frame": {
+      "label": "Pitch and crowd (s_frame, s_crowd)",
+      "effect": "display",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "description": "e_frpost's CALL w_close (0x324B) is CALL s_frame: the world columns that came into view are drawn into Layer 2 from pages 40-71 and the X scroll set from the camera (0xE60B); the crowd tiles from pages 72-73 where the game's copier put its own. Only when s_setup read the painting (PS_OK).",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash matchday_v23.verify: registers, memory, every sprite pixel, Layer 2 against the painting at the camera) and unit tests on the paths the recordings do not reach.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "hook-off": {
+      "label": "Layer 2 off (s_off)",
+      "effect": "display",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "description": "e_cls and e_exit's CALL hideall are CALL s_off: Layer 2 off for the menus, the walk-on and half time.",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash matchday_v23.verify: registers, memory, every sprite pixel, Layer 2 against the painting at the camera) and unit tests on the paths the recordings do not reach.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "setup": {
+      "label": "Set-up (s_setup, the stub at 0xD080)",
+      "effect": "other",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "description": "The setup's last NEXTREG is JP s_setup: the painting read from the pack through the shared reader (bank 11, 0xE000 at slot 7; INF1 nxb), unpacked into pages 40-73 and its colours made Layer 2's; then Layer 2 and the copper list that keeps the clock box and the score line on the ULA; with Enhanced colours off the figures' fill colour.",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash matchday_v23.verify: registers, memory, every sprite pixel, Layer 2 against the painting at the camera) and unit tests on the paths the recordings do not reach.",
       "views": [
         "set-1",
         "set-0-1"
       ],
+      "assets": [
+        "fill-colour"
+      ]
+    },
+    "loading-screen": {
+      "label": "Loading screen",
       "effect": "display",
-      "description": "Select Painted scenery in the NXC menu.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
-      "categories": [
-        "playfields"
+      "binding": "base",
+      "description": "The tape's own loading screen, shown while the patch applies.",
+      "verification": "Replayed against the original game's recordings at every hook (nexclash matchday_v23.verify: registers, memory, every sprite pixel, Layer 2 against the painting at the camera) and unit tests on the paths the recordings do not reach.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
       ],
       "assets": [
-        "pitch",
-        "crowd"
+        "loading-screen"
       ]
     }
   },
-  "credits": [
-    {
-      "who": "Jon Attree",
-      "role": "Patch"
+  "assets": {
+    "figures": {
+      "label": "The figures' row tables: every player and keeper frame and upper body, a row of 16 sprite pixels at 4 bits, the game's own shapes: strip, socks and the pitch-green fill",
+      "kind": "sprites",
+      "access": "editable",
+      "file": "figures.png",
+      "codec": "nxc.next-patterns-4bpp@1",
+      "params": {
+        "rows": 4096,
+        "layout": "one graphics row a PNG row (16 pixels): frames and upper bodies at (address - 0xC460) * 4 in banks 14-15",
+        "colours": "the game's own shapes: strip, socks and the pitch-green fill"
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 15,
+          "offset": 0,
+          "length": 16384
+        }
+      ],
+      "view": "base",
+      "owner": "base"
     },
-    {
-      "who": "Jon Attree",
-      "role": "Colours"
+    "ball": {
+      "label": "The ball's and its shadow's rows, as the figures' (the game's own shapes: strip, socks and the pitch-green fill)",
+      "kind": "sprites",
+      "access": "editable",
+      "file": "ball.png",
+      "codec": "nxc.next-patterns-4bpp@1",
+      "params": {
+        "rows": 64,
+        "layout": "0xA108-0xA187 at (address - 0xA108) * 4"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        }
+      ],
+      "view": "base",
+      "owner": "base"
+    },
+    "loading-screen": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "editable",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "nex-ula",
+        "sha256": {
+          "target-0": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03"
+        }
+      },
+      "spans": [],
+      "view": "base",
+      "owner": "base"
+    },
+    "fill-colour": {
+      "label": "The old figures' pitch-green fill with Painted scenery alone (index 13 of every sprite palette bank)",
+      "kind": "palettes",
+      "access": "editable",
+      "file": "fill-colour.png",
+      "codec": "nxc.next-palette@1",
+      "params": {
+        "colours": 1
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4848,
+          "length": 2
+        }
+      ],
+      "view": "set-1",
+      "owner": 1
+    },
+    "figures-painted": {
+      "label": "The figures' row tables: every player and keeper frame and upper body, a row of 16 sprite pixels at 4 bits, the painted sheet's indices",
+      "kind": "sprites",
+      "access": "editable",
+      "file": "figures-painted.png",
+      "codec": "nxc.next-patterns-4bpp@1",
+      "params": {
+        "rows": 4096,
+        "layout": "one graphics row a PNG row (16 pixels): frames and upper bodies at (address - 0xC460) * 4 in banks 14-15",
+        "colours": "the painted sheet's indices"
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 16384
+        },
+        {
+          "bank": 15,
+          "offset": 0,
+          "length": 16384
+        }
+      ],
+      "view": "set-0",
+      "owner": 0
+    },
+    "ball-painted": {
+      "label": "The ball's and its shadow's rows, as the figures' (the painted sheet's indices)",
+      "kind": "sprites",
+      "access": "editable",
+      "file": "ball-painted.png",
+      "codec": "nxc.next-patterns-4bpp@1",
+      "params": {
+        "rows": 64,
+        "layout": "0xA108-0xA187 at (address - 0xA108) * 4"
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        }
+      ],
+      "view": "set-0",
+      "owner": 0
+    },
+    "kit-colours": {
+      "label": "Each kit colour (0-7) and its shade in the shadow: 16 colours",
+      "kind": "palettes",
+      "access": "editable",
+      "file": "kit-colours.png",
+      "codec": "nxc.next-palette@1",
+      "params": {
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 6642,
+          "length": 32
+        }
+      ],
+      "view": "set-0",
+      "owner": 0
+    },
+    "painted-colours": {
+      "label": "The eleven painted colours (palette entries 5-15)",
+      "kind": "palettes",
+      "access": "editable",
+      "file": "painted-colours.png",
+      "codec": "nxc.next-palette@1",
+      "params": {
+        "colours": 11
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 6674,
+          "length": 22
+        }
+      ],
+      "view": "set-0",
+      "owner": 0
     }
-  ],
-  "checks": [],
+  },
   "catalogue": {
-    "patch_sha256": "d83bcf17a578c1d3b9db23ed71607a5a5b0dc082a411657a9cd3a49a1324e060",
-    "patch_version": "2.3",
     "sets": [
       {
         "stream": 0,
@@ -581,13 +544,13 @@
     ],
     "trainers": [],
     "option_rules": [],
+    "patch_version": "2.4",
+    "patch_sha256": "e19602386e6bb1c82ae8ef6f8b270c0ddfa56cf5082c4592fdd1921f056cc3a0",
     "unassessed_categories": [
-      "sprites",
       "masks",
       "animations",
       "tiles",
       "maps",
-      "palettes",
       "hud",
       "inventory",
       "title",
@@ -598,32 +561,116 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "7bb9309b4f15fafd79ec090f9db5d2489fe1af5f8841e0ed6c5cb94c15be0b91",
     "patch_info": {
       "publisher": "Ocean, 1984",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "2.3",
+      "version": "2.4",
       "build_screen": "nex",
-      "build": "match_day_v23_sprites",
-      "nex_md5": "a622ff6cac984cac27ac812c9eea3e5a",
+      "nxb": "match-day-1984 match-day.pitch.1 1 11:1024",
+      "build": "match_day_v2_4_nxb",
+      "nex_md5": "a66d6fe108946ed83821dbdf9fca00b9",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours and painted scenery by Jon Attree",
-      "notes": "Dean Woodyatt's Match Day engine (2.2: the whole alt ROM image, the start-up tail off the trophy screen's data, the original's pace) with two new lines, both off by default, and with both off it is 2.2 byte for byte. Enhanced colours: the owner's painted players; each team's strip and socks still come from the game (Change Team Colours, the controlled player's socks), with a darker shade for each kit colour. Painted scenery (a beta): the owner's painted pitch and crowd on the Next's Layer 2 under the players, following the game's view exactly; the clock box, the score line, the menus, the walk-on and half time stay the game's own. The crowd is the owner's painted crowd tiles, shown where and when the game shows its own. With Painted scenery and without Enhanced colours, 2.2's figures' pitch-green fill is drawn in the darker mown green. Painted scenery is a beta: the backgrounds may still change. Known issues: none found in testing. Not yet checked: the second half, 2-player games, Match Day Special.",
-      "changes": "1.0: Dean Woodyatt's build f0aecd13 | 2.0: whole alt ROM image, start-up tail at 0xBE00 (the trophy screen clean) | 2.1: original pace; hooks restore the game's speed | 2.2: Starts with the Next's DivMMC automap switched off | 2.2: the loading picture shows while the patch applies | 2.3: new lines Enhanced colours (the owner's painted players) and Painted scenery (the owner's painted pitch and crowd), both off by default",
-      "tested": "2.2 played by the owner in JNext 2026-11-06 and on a ZX Spectrum Next (KS3) 2026-11-27: good. 2.3: test copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good; Painted scenery is a beta.",
+      "notes": "Dean Woodyatt's Match Day engine (2.2) with two lines, both off by default. Enhanced colours: the owner's painted players; each team's strip and socks still come from the game, with a darker shade for each kit colour. Painted scenery (a beta): the owner's painted pitch and crowd on Layer 2 under the players, following the game's view; the clock box, the score line, the menus, the walk-on and half time stay the game's own. The painting is read at start-up from the picture pack: the .nxb file of the same name, which must be beside this patch. Without it, or with another pack, the game plays as with Painted scenery off. Painted scenery needs the NXC loader of 26.12.16 or later. With Painted scenery and without Enhanced colours, the figures' pitch-green fill is the darker mown green. Known issues: none found in testing. Not yet checked: 2-player games, Match Day Special.",
+      "changes": "1.0: Dean Woodyatt's build f0aecd13 | 2.0: whole alt ROM image, start-up tail at 0xBE00 (the trophy screen clean) | 2.1: original pace; hooks restore the game's speed | 2.2: Starts with the Next's DivMMC automap switched off | 2.2: the loading picture shows while the patch applies | 2.3: new lines Enhanced colours (the owner's painted players) and Painted scenery (the owner's painted pitch and crowd), both off by default | 2.4: Painted scenery is read from the .nxb picture pack beside the patch at start-up and is no longer carried in the .nxc | 2.4: needs the NXC loader of 26.12.16 or later for Painted scenery",
+      "tested": "2.2 played by the owner in JNext 2026-11-06 and on a ZX Spectrum Next (KS3) 2026-11-27: good. 2.3 (the painting then in the patch) played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good. NexClash differential verification of every look on both recordings, with and without the pack; the start-up read of the pack by its own unit tests on a simulated card; simulated boot of every build. Emulator: OverSpec under NextZXOS with a test build that has the pack's path written in. 2.4 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
       "enhanced_1": "The owner's painted players, 2026-12-01: skin, hair, boots and a dark edge, the team kit with its shading.",
-      "nexclash": "bleughb/nexclash match-day-painted 49c292ad (record match_day, rework v23)"
+      "nexclash": "bleughb/nexclash nxb-match-day (record match_day, rework v23)"
     },
+    "patch_proof_sha256": "9207a1e36044cbdeefd242219a64b40459a6b1f88abb7eeaa23e618923cd209e",
     "patch_proof": {
-      "replay": "engine matchday_v23 (record match_day rework v23, bleughb/nexclash match-day-painted 49c292ad, stamped 2026-12-01): Enhanced colours, Painted scenery and both, each on match_day.rzx (6,211 frames) and match_day_spectrumcomputing.rzx (50,404 frames) with 2.1's verifier: IDENTICAL (413,300 figure calls, 22.4M sprite pixels, registers with R, game memory, pace targets, IM 1 handler at 2,305 interrupts); Layer 2 as shown equal to the painting at the camera after all 26,552 match-loop passes, the crowd's placement checked against the ULA at 22,630 copies, 105,232 palette banks checked; unit 421 PASS; negatives detected: X scroll from the camera's high byte, crowd skipped, kit colours replaced by their shadows; rework v21 (2.2) re-verified; both off = 2.2 (a622ff6c)",
+      "replay": "engine matchday_v23 (record match_day rework v23, bleughb/nexclash nxb-match-day, 2026-12-16): the base, Enhanced colours, Painted scenery and both, each on match_day.rzx (6,211 frames) and match_day_spectrumcomputing.rzx (50,404 frames) with 2.1's verifier: IDENTICAL (413,300 figure calls and 22.4M sprite pixels a look, registers with R, game memory, IM 1 handler at 2,305 interrupts); with the pack, Layer 2 as shown equal to the painting at the camera after all 26,552 match-loop passes, the crowd's placement checked against the ULA at 22,630 copies; Painted scenery and both again with no pack read: no painting at all 26,552 passes; 105,232 palette banks checked; unit 421 PASS; negatives detected 4 of 4: X scroll from the camera's high byte, crowd skipped, kit colours replaced by their shadows, Layer 2 drawn with no pack read; the pack's start-up read: 43 cases on a simulated card, 6 negative controls caught",
+      "replay_when": "2026-12-16",
       "display_exact": "Painted scenery: after every match-loop pass of both recordings, Layer 2 as shown equals the owner's pitch at the game's camera (0xE60B) in every row, and the crowd rows his tiles where the game's copier put its own (that placement checked against the ULA); Enhanced colours: every palette bank its kit shades and the painted colours",
-      "emulator": "OverSpec 72e9179 headless, started from this patch with its lines named: kick-off, both goals (the right in the second half, after half time), a scroll from goal to goal, Change Colours, each line alone and both; Layer 2 off in the menus, the walk-on and half time; the patch menu",
-      "coverage": "first and second halves with player 1 on Kempston (random input, OverSpec, 45,000 frames); the replays' recordings (first halves, a goal, a keeper dive); no 2-player game, no Match Day Special",
-      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good; Painted scenery is a beta",
+      "display_when": "2026-12-16",
+      "coverage": "the replays' recordings (first halves, a goal, a keeper dive); 2.3 also with player 1 on Kempston (random input, OverSpec, 45,000 frames); the pack's card calls simulated; no 2-player game, no Match Day Special",
+      "hardware": "ZX Spectrum Next (Kickstarter 3): 2.4 played by the owner, good, in a test build with the pack's path written in",
       "pace": "ORIGINAL",
-      "pace_measured": "lockstep, no input (match-loop passes 20 to 1,520): 2.2 -2.29%, Enhanced colours -1.76%, Painted scenery -2.04%, both -1.92%, still stand -2.21% (each within +0.54% of 2.2); with input the runs leave lockstep (-3.5 to +2.0%, 3 trials each)",
+      "pace_measured": "2.3's builds, lockstep, no input (match-loop passes 20 to 1,520): 2.2 -2.29%, Enhanced colours -1.76%, Painted scenery -2.04%, both -1.92%, still stand -2.21% (each within +0.54% of 2.2); with input the runs leave lockstep (-3.5 to +2.0%, 3 trials each); 2.4's hooks in play are 2.3's and one test of the read's result a pass (27 T at 28 MHz); the pack is read once, before the game's first frame (about 25 frames)",
       "pace_where": "OverSpec 72e9179 headless, the plain .nex (d6d9e625) as control, frames to the pass count by breakpoint hits at 0x817F; JNext measured 2.2 at -0.61% (2026-11-05)",
-      "hardware_when": "2026-12-02"
+      "pace_when": "2026-12-01",
+      "emulator": "OverSpec 0.8.20261207 under NextZXOS 2.10a (the 26.11a card) with nxc main's loader (18018c5), started from the Browser, a 1 player game kicked off and played with the joystick: the test build with its pack, the painted pitch and crowd, Layer 2 on in play, also with Enhanced colours; the pack missing, the game's own pitch and the game plays on; the entry damaged, refused by its CRC-32; another game's pack, refused at its header; Painted scenery off, no read; this release candidate, which carries no path, the game's own pitch",
+      "emulator_when": "2026-12-16",
+      "hardware_when": "2026-12-16"
     }
-  }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "packs": [
+    {
+      "file": "Match Day (1984)(Ocean).nxb",
+      "size": 24445,
+      "sha256": "b56df1b50ac2a5bddb481a1d2daf21b162e24010debaaeaefcf179a8a4fc7798",
+      "format": "NXBP 1.0",
+      "game_id": "match-day-1984",
+      "fits": "match-day.pitch.1",
+      "codec": "nxc.match-day-pitch-zx0@1",
+      "option": "Painted scenery",
+      "path": null,
+      "entries": [
+        {
+          "key": "0x00000001",
+          "kind": 0,
+          "number": 1,
+          "what": "the pitch (1024 x 184) and the twelve crowd tiles (32 x 24), with their colours",
+          "sources": [
+            {
+              "file": "match_day_PITCH_painted.png",
+              "sha256": "4f6613f23f859f4ebc0abd8b0b2bee0944ee5040f65edf6a3ff23d2187a97750"
+            },
+            {
+              "file": "match_day_CROWD_TILES_painted.png",
+              "sha256": "14592cb2c9dfa77fb612e4dc9d361c7a2a1b30194fb34a2d44ccb3541b754ea6"
+            }
+          ],
+          "offset": 528,
+          "length": 23917,
+          "crc32": "7D0E4DD9"
+        }
+      ],
+      "rebuild": "NEXCLASH_REWORK=matchday_v23 python nexclash.py auto <game>.z80 --altrom-fill whole writes <game>.nxb beside the builds (docs/records/match_day.json; the paintings beside the snapshot, or NEXCLASH_ASSETS_FROM=<a recipe's export>)"
+    }
+  ],
+  "pending_assets": {
+    "pitch-and-crowd": {
+      "label": "The painted pitch (1024 x 184) and the twelve crowd tiles (32 x 24), with their colours",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "editable",
+      "owner": 1,
+      "file": "pitch-and-crowd.png",
+      "codec": "nxc.match-day-pitch-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "Match Day (1984)(Ocean).nxb",
+        "key": "0x00000001",
+        "offset": 528,
+        "length": 23917,
+        "crc32": "7D0E4DD9",
+        "sources": [
+          {
+            "file": "match_day_PITCH_painted.png",
+            "sha256": "4f6613f23f859f4ebc0abd8b0b2bee0944ee5040f65edf6a3ff23d2187a97750"
+          },
+          {
+            "file": "match_day_CROWD_TILES_painted.png",
+            "sha256": "14592cb2c9dfa77fb612e4dc9d361c7a2a1b30194fb34a2d44ccb3541b754ea6"
+          }
+        ]
+      }
+    }
+  },
+  "nexclash_export_sha256": "f397d9034deb3ee19e6e4d7c2917ac298462f5c6494f0b1f952bf67e8aa34770"
 }

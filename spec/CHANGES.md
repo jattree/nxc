@@ -6,6 +6,95 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.16: a menu without its main line, and a toggle line that reads the other way round
+
+- **What:** two optional `INF1` keys ([NXC-FORMAT.md](NXC-FORMAT.md), "INF1"). `main_line=none`: the menu has no main
+  line and the rebuilt NexClash game is always the one that starts. `toggle_on_1` to `toggle_on_4`: a name for the line
+  of the toggle of that choice, which then reads `[ ON]` with its set not chosen and `[OFF]` with it. Neither changes a
+  build. La Abadia del Crimen 1.1 uses both: no "Colour clash fix" line, and `Music [ ON]`.
+- **Reader needs:** nothing: no level, no flag. A loader that does not know them shows the main line and the toggle's
+  own name, as before.
+- **The dot command:** both keys are read by the pack check's part (`nb_names`), which is now read in for every patch.
+- **Tools:** `nxc.py make --no-main-line`; `nxc.py set PATCH GAME main_line none` and `toggle_on_N NAME`.
+- **Stubs, vectors:** none changed. `tests/test_nxc_main_line.py`, `tests/test_nexclash_main_line.py` and
+  `tests/test_nexclash_toggle_on.py`.
+
+## 26.12.16: the release, INSTALL.NEX and the update over Wi-Fi carry the `.nxb`
+
+- **What:** no change to the `.nxc` format. A published patch whose `INF1` has the `nxb=` line ships its `.nxb` beside
+  it, in the release folder, its zip, `RELEASE.TXT` and `FILES.TXT`. `patches/manifest.tsv` gains a fifth column,
+  `pack md5`. `tools/make_release.py` refuses a release when a patch's pack is missing, is not the MD5 the manifest
+  gives, fails the menu's check against the `nxb=` line (`nxc.py nxb-check`), fails the checks
+  [NXB-FORMAT.md](NXB-FORMAT.md) gives tools on a computer (the table CRC, keys ascending, entries in place, every
+  entry's CRC-32, the text fields, the zero bytes), or is not the size and SHA-256 the `.nxcr` beside it records; and
+  when a patch with no `nxb=` line has a pack MD5 or a `.nxb` beside it. `KNOWN.TXT` lists each `.nxb` an earlier
+  release published. `tools/catalogue_add.py add` brings `PATCH.nxb` along with its MD5.
+- **On the card:** `INSTALL.NEX` and `tools/setup_card.py` needed no change: every file `RELEASE.TXT` lists in a patch
+  folder is checked before any change, copied, updated and removed with the patch, and its game counted once. The
+  update over Wi-Fi fetches a `.nxb` as it fetches any file of the list; the reference client
+  (`tools/nxc_update_ref.py`) and the launcher's PLAN part (`firmware/upd_plan.asm`) now take a `.nxb` as a file
+  `KNOWN.TXT` may know, as they take a `.nxc` or `.nfo` ([UPDATE-PROTOCOL.md](UPDATE-PROTOCOL.md)). NXC Card Builder
+  copies only games and leaves the `.nxb` alone.
+- **Reader needs:** nothing.
+- **Binaries:** `sdcard/dot/NXC` (the launcher, for its PLAN part) and `firmware/INSTALL.NEX`, which carries it, are
+  assembled again. The loader and its hand-off are unchanged.
+- **Tests:** `tests/test_make_release.py` (`Packs`), `tests/test_catalogue_add.py` (`AddWithPack`),
+  `tests/test_nxc_update_ref.py` (`Packs`) and `tests/test_install_jobs.py` (on the Z80 harness, `INSTALL.NEX`
+  against `setup_card.py`) each refuse a missing pack, a damaged one and another patch's, and change nothing.
+  `tests/test_upd_plan.py` (`test_picture_packs`) runs the launcher's PLAN part against the reference client, and
+  `cardbuilder/src/card.rs` (`a_picture_pack_beside_the_patch_is_left_alone`) finds the pack unread and unchanged.
+  End to end in OverSpec under NextZXOS, with a test release (not published) holding 3D Stock Car 1.2 and its pack:
+  INSTALL on a card with no nxc, and UPDATE on a card set up from release 2026-12-02 f49f0b3, each put the `.nxb`
+  beside the `.nxc` the same as the release's, byte for byte, and listed it in the record; the patch menu then offered
+  Painted scenery, the loader wrote the pack's path into the game, and the game showed the painted stadium. The
+  update over Wi-Fi was run with the reference client against that release on a local site, not on a Next or in an
+  emulator.
+- **Vectors:** none changed.
+
+## 26.12.16: recipes describe `.nxb` entries; every recipe asset both ways
+
+- **What:** no change to the `.nxc` format. A recipe can list the packs beside its patch (`packs`) and assets whose
+  bytes are a pack entry (`nxcr.pack-entry@1`), and keeps assets older tools could not read in `pending_assets`
+  ([NXCR-FORMAT.md](NXCR-FORMAT.md), "Pack entries" and "Pending assets"; the schema takes all three). The catalogue
+  codecs all import now, and seventeen are new ([NXCR-CATALOGUE-CODECS.md](NXCR-CATALOGUE-CODECS.md)). `tools/nxb.py`
+  reads and writes packs; `tools/nxcr_project.py` exports every asset, reads an export back and rebuilds the patch,
+  the pack and the recipe; `tools/nxcr_preview.py export` and `import` do it from the command line, and NXC Workbench
+  through the same code. `tools/nxcr_check_release.py` checks pending assets too and reports what stays pending.
+  A base edit sets `INF1`'s `nex_md5` to the new base build's, and a set keeps its byte under a base edit where an
+  asset it owns holds that byte ([NXCR-FORMAT.md](NXCR-FORMAT.md), "Read, import and save"). With one release's
+  files, only the assets of the views that name that release are exported, checked and pending.
+- **Reader needs:** nothing. The loader never reads a recipe.
+- **Stubs:** none changed.
+- **Vectors:** none changed. `tests/test_nxcr_codecs.py` checks the NXB 1.0 vector and each codec on the toolkit's
+  selfcheck inputs; `tests/test_nxcr_packs.py` checks released kits with the player's originals
+  (`NXCR_KITS`, `NXCR_ORIGINALS`).
+
+## 26.12.16: a picture pack beside the patch (.nxb)
+
+- **What:** one optional `INF1` key, `nxb=GAME_ID FITS CHOICE BANK:OFFSET` (single spaces between, decimal numbers),
+  right after the menu's lines and ending within the first 252 bytes of the block, names a picture pack beside the
+  patch, `<stem>.nxb` ([NXC-FORMAT.md](NXC-FORMAT.md), "INF1", a picture pack beside the patch). The patch does not name
+  the codec: `FITS` changes whenever the codec does, and the game's reader checks it at first use. At its menu the dot
+  command checks the pack's first 512 bytes and its length against the key (the menu check of
+  [NXB-FORMAT.md](NXB-FORMAT.md), "What is checked, and when"): the magic, the major version, the sizes, the header's
+  CRC, the length, the machine, `game_id` and `fits`. The toggle `CHOICE` names reads `[N/A]`, with its help saying why,
+  when the pack is missing or fails. When it passes, after the output's CRC, it writes the pack's absolute path into the
+  256 bytes at `BANK:OFFSET`: on ENTER with the toggle on, and always in the `.nex` that carries its menu (whose bytes
+  are then the bare build's but for those 256). Its build cache puts them back to zeros for its CRC, and writes the path
+  again at each start. A packed `.nex` writes that bank whole. `Reserved: L2B1` is superseded by the pack and never to
+  be used. The dot command also finds the screen-and-banks place of a chosen POKE in its cache by the banks the file
+  lists (it had counted from the position in `.nex` order among banks 0 to 7).
+- **Reader needs:** nothing: no level, no flag. A loader that does not know the key offers the toggle as any toggle and
+  writes no path, and the game then shows its own scenery. A patch without the key gives the same menu and files as
+  before, byte for byte.
+- **Tools:** `nxc.py set PATCH GAME nxb VALUE` sets the key, with its checks; `nxc.py nxb-check PATCH.nxc [PACK.nxb]`
+  runs the menu's check; `nxc.py PATCH GAME --pack-path PATH` writes the path as the dot command does; listing a patch
+  and `tools/make_nfo.py` name the pack.
+- **Also:** [NXB-FORMAT.md](NXB-FORMAT.md) is 1.0, frozen 2026-12-16: a change to the layout is a new version. Its
+  checks are as above for the menu; the game checks the header's codec at first use.
+- **Stubs:** none changed.
+- **Vectors:** none changed; `tests/test_nexclash_nxb.py` runs the dot command against made-up packs.
+
 ## 26.12.16: how the files fit together; recipes explain everything; the `.nxb` draft
 
 - **What:** no change to the `.nxc` format. [NXC-SYSTEM.md](NXC-SYSTEM.md) is new: how the `.nxc`, `.nfo`, `.nxcr`,

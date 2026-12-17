@@ -8,6 +8,7 @@ import hashlib
 import io
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -19,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import make_release  # noqa: E402
+import pack_fixtures as P  # noqa: E402
 
 GAME_TYPES = (".z80", ".sna", ".tap", ".tzx", ".rzx", ".nex", ".scr", ".dsk", ".trd")
 
@@ -82,7 +84,10 @@ class Release(unittest.TestCase):
         self.assertFalse([k for k in got if k.startswith("nxc/") and k.count("/") != 2 and
                           not k.startswith("nxc/_games/SHOW/")])                       # only patch folders, and clips
         show = [k for k in got if k.startswith("nxc/_games/SHOW")]                  # and the launcher's clips
-        self.assertEqual(len(got), 4 + 1 + 2 * len(rows) + len(show))              # and the games index
+        packs = [row for row in rows if make_release.pack_md5(row)]                 # and each picture pack
+        for row in packs:
+            self.assertEqual(got["nxc/" + row[0][:-4] + ".nxb"], (ROOT / "patches" / row[0]).with_suffix(".nxb").read_bytes())
+        self.assertEqual(len(got), 4 + 1 + 2 * len(rows) + len(packs) + len(show))  # and the games index
         self.assertEqual(sorted(p.name for p in (ROOT / "patches").glob("*/*.nxc")),
                          sorted(Path(k).name for k in got if k.endswith(".nxc")))
         self.assertFalse([k for k in got if k.lower().endswith(GAME_TYPES) and k != "INSTALL.NEX"])
@@ -98,8 +103,9 @@ class Release(unittest.TestCase):
         stock = next(r for r in rows if r[0] == "3D Stock Car Championship")
         self.assertEqual(stock[1:], ["3D Stock Car Championship (1988)(Firebird Software)",
                                      "3D Stock Car Championship (1988)(Firebird Software).nxc", "Ace Software, 1988",
-                                     stock[4], "nex", "EB", "3",
+                                     stock[4], "nex", "E", "3",
                                      "3D Stock Car Championship (1988)(Firebird Software).z80*41412"])
+        self.assertEqual(next(r for r in rows if r[0] == "Commando")[6], "EB")        # an option that needs a 2MB Next
         for r in rows:
             self.assertTrue((release / "nxc" / r[1] / r[2]).is_file(), r[2])
 
@@ -135,7 +141,7 @@ class Release(unittest.TestCase):
         self.assertFalse(known & now)
         history = make_release.history()
         self.assertEqual(known, history - now)
-        self.assertTrue(all(p.startswith("nxc/") and p.endswith((".nxc", ".nfo", "README.txt")) for p, _, _ in known))
+        self.assertTrue(all(p.startswith("nxc/") and p.endswith((".nxc", ".nfo", ".nxb", "README.txt")) for p, _, _ in known))
         # every earlier form of a patch this release still has is there: its CRC differs, its path does not
         current = {p for p, _, _ in now}
         self.assertTrue(any(p in current for p, _, _ in known))
@@ -245,7 +251,8 @@ class Release(unittest.TestCase):
     def test_every_published_file_fits_nextzxos(self):
         """The catalogue as it is: no file of the release is over the limit from c:/nxc-install."""
         rows = manifest_rows(ROOT / "patches")
-        names = ["c:/nxc-install/nxc/" + row[0][:-4] + ext for row in rows for ext in make_release.PATCH_TYPES]
+        names = ["c:/nxc-install/nxc/" + row[0][:-4] + ext for row in rows for ext in
+                 make_release.PATCH_TYPES + ((make_release.PACK_TYPE,) if make_release.pack_md5(row) else ())]
         self.assertLessEqual(max(map(len, names)), make_release.NEXT_NAME_MAX, max(names, key=len))
 
     def test_a_release_is_replaced_but_nothing_else(self):
@@ -265,6 +272,171 @@ class Release(unittest.TestCase):
             self.assertEqual(make_release.main([str(self.out / "out"), "--no-zip"]), 0)
         self.assertTrue((self.out / "out" / "nxc-install" / "INSTALL.NEX").is_file())
         self.assertFalse((self.out / "out" / "nxc-install.zip").exists())
+
+
+PACK_FOLDER, PACK_NAME = "Pack Game (1986)(Z)", "Pack Game.nxc"
+
+
+class Packs(unittest.TestCase):
+    """A picture pack (.nxb) beside a patch whose INF1 names one: shipped with it, its MD5 the manifest's fifth column,
+    listed in RELEASE.TXT, FILES.TXT and the zip, and in KNOWN.TXT once the history has an earlier one; refused when it
+    is missing, damaged, for another patch, not the manifest's or the recipe's, or beside a patch that names none."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR"))
+        self.out = Path(self.dir.name)
+        self.patch, self.pack = P.patch_with_pack(), P.pack_bytes()
+
+    def tearDown(self):
+        self.dir.cleanup()
+
+    def patches(self, pack: bytes | None = None, md5: str | None = None, patch: bytes | None = None,
+                extra: str = "") -> Path:
+        """Two published patches: Game One, which names no pack, and Pack Game, with its .nxb (pack, unless None is
+        given as b"") and the pack MD5 md5 (by default pack's) in its row."""
+        p = self.out / "patches"
+        if p.exists():
+            shutil.rmtree(p)
+        (p / "Game One (1984)(X)").mkdir(parents=True)
+        (p / PACK_FOLDER).mkdir(parents=True)
+        (p / "Game One (1984)(X)" / "Game One.nxc").write_bytes(b"one")
+        (p / "Game One (1984)(X)" / "Game One.nfo").write_bytes(b"nfo one")
+        patch = self.patch if patch is None else patch
+        pack = self.pack if pack is None else pack
+        (p / PACK_FOLDER / PACK_NAME).write_bytes(patch)
+        (p / PACK_FOLDER / "Pack Game.nfo").write_bytes(b"nfo pack")
+        if pack:
+            (p / PACK_FOLDER / "Pack Game.nxb").write_bytes(pack)
+        md5 = hashlib.md5(pack).hexdigest() if md5 is None else md5
+        rows = ["Game One (1984)(X)/Game One.nxc\tGame One\tGame.z80\t%s%s" % (hashlib.md5(b"one").hexdigest(), extra),
+                "%s/%s\tPack Game\ttape.tap\t%s\t%s" % (PACK_FOLDER, PACK_NAME, hashlib.md5(patch).hexdigest(), md5)]
+        (p / "manifest.tsv").write_text("patch\ttitle\tgame file (target)\tpatch md5\tpack md5\n" + "\n".join(rows) + "\n")
+        return p
+
+    def build(self, patches: Path, **kw) -> Path:
+        return Path(make_release.build(str(self.out / "rel"), patches=str(patches), say=lambda s: None,
+                                       with_history=False, show=False, **kw))
+
+    def refused(self, patches: Path, pattern: str) -> None:
+        with self.assertRaisesRegex(make_release.Refused, pattern):
+            self.build(patches)
+        self.assertFalse((self.out / "rel" / "nxc-install").exists())
+
+    def test_the_pack_ships_beside_its_patch(self):
+        release = self.build(self.patches())
+        got = files(release)
+        self.assertEqual(sorted(k for k in got if k.startswith("nxc/") and "_games" not in k),
+                         ["nxc/Game One (1984)(X)/Game One.nfo", "nxc/Game One (1984)(X)/Game One.nxc",
+                          "nxc/%s/Pack Game.nfo" % PACK_FOLDER, "nxc/%s/Pack Game.nxb" % PACK_FOLDER,
+                          "nxc/%s/%s" % (PACK_FOLDER, PACK_NAME)])
+        self.assertEqual(got["nxc/%s/Pack Game.nxb" % PACK_FOLDER], self.pack)
+        listed = {p: (c, n) for p, c, n in make_release.read_list(str(release / "RELEASE.TXT"))[1]}
+        self.assertEqual(listed["nxc/%s/Pack Game.nxb" % PACK_FOLDER], (zlib.crc32(self.pack), len(self.pack)))
+        paths = [p for p, _, _ in make_release.read_list(str(release / "RELEASE.TXT"))[1]]
+        at = paths.index("nxc/%s/%s" % (PACK_FOLDER, PACK_NAME))     # its folder's files together, by name
+        self.assertEqual(paths[at - 2:at + 1], ["nxc/%s/Pack Game.nfo" % PACK_FOLDER,
+                                                "nxc/%s/Pack Game.nxb" % PACK_FOLDER, "nxc/%s/%s" % (PACK_FOLDER, PACK_NAME)])
+        line = [x for x in make_release.files_list(str(release)).split(b"\r\n") if x.endswith(b"Pack Game.nxb")]
+        self.assertEqual(line, [b"%s %08x %d c nxc/%s/Pack Game.nxb" % (hashlib.blake2s(self.pack).hexdigest().encode(),
+                                                                         zlib.crc32(self.pack), len(self.pack),
+                                                                         PACK_FOLDER.encode())])
+        with zipfile.ZipFile(self.out / "rel" / "nxc-install.zip") as z:
+            self.assertEqual(z.read("nxc-install/nxc/%s/Pack Game.nxb" % PACK_FOLDER), self.pack)
+        self.assertIn(b".nxb picture pack", (release / "README-INSTALL.txt").read_bytes())
+
+    def test_refuses_a_missing_pack(self):
+        self.refused(self.patches(pack=b"", md5=hashlib.md5(self.pack).hexdigest()), r"names a picture pack \(nxb="
+                     r"tape-game-1986 tape-game.scenery.1\) but has no .nxb beside it")
+
+    def test_refuses_a_pack_without_its_md5_in_the_manifest(self):
+        self.refused(self.patches(md5=""), "manifest.tsv gives no pack MD5")
+
+    def test_refuses_a_pack_that_is_not_the_manifests(self):
+        self.refused(self.patches(md5=hashlib.md5(b"another").hexdigest()), "does not have the pack MD5 manifest.tsv")
+
+    def test_refuses_a_damaged_pack(self):
+        """Each with the manifest's MD5 the damaged pack's, so that only the checks of the pack itself refuse it."""
+        good = self.pack
+        table = bytearray(good)
+        table[512 + 8] ^= 1                                   # an entry's length: the table's CRC fails
+        entry = bytearray(good)
+        entry[512 + 48 + 3] ^= 0x80                           # a byte of the first entry: its CRC fails
+        for damage, pattern in (
+                (good[:300], "fails the menu's check.*damaged"),                         # cut short
+                (bytes([good[0] ^ 1]) + good[1:], "fails the menu's check.*damaged"),   # not NXBP
+                (good[:100] + b"X" + good[101:], "fails the menu's check.*damaged"),     # the header's CRC fails
+                (good + b"\0", "fails the menu's check.*damaged"),                       # not its file_length
+                (bytes(table), "is damaged: its entry table does not have its table_crc"),
+                (bytes(entry), r"is damaged: entry 0 \(key 00000001\) does not have its CRC-32"),
+                (P.resealed(good, 400, 1), "is damaged: a byte that should be zero, at 344 to 508"),
+                (P.resealed(good, 280 + 63, 0x41), "is damaged: its codec is not printable ASCII"),
+                (P.resealed(good, 20, 0), "is damaged: its revision is 0")):
+            with self.subTest(pattern=pattern):
+                self.refused(self.patches(pack=damage), pattern)
+
+    def test_refuses_a_pack_for_another_patch(self):
+        for pack, why in ((P.pack_bytes(game_id="other-game-1990"), "other"),
+                          (P.pack_bytes(fits="tape-game.scenery.2"), "other"),
+                          (P.pack_bytes(machine="zx-spectrum-128"), "other")):
+            with self.subTest(why=pack[24:300].replace(b"\0", b"")):
+                self.refused(self.patches(pack=pack), "fails the menu's check against its patch's nxb line "
+                             r"\(nxb=tape-game-1986 tape-game.scenery.1\): other, \"The .nxb is for another build\"")
+        other = P.patch_with_pack(fits="tape-game.scenery.2")        # the patch names another build than the pack
+        self.refused(self.patches(patch=other), r"nxb=tape-game-1986 tape-game.scenery.2\): other")
+
+    def test_refuses_a_pack_md5_for_a_patch_that_names_none(self):
+        self.refused(self.patches(extra="\t" + hashlib.md5(self.pack).hexdigest()),
+                     "manifest.tsv gives a pack MD5 for .*Game One.nxc, whose INF1 names no picture pack")
+
+    def test_refuses_a_pack_beside_a_patch_that_names_none(self):
+        patches = self.patches()
+        (patches / "Game One (1984)(X)" / "Game One.nxb").write_bytes(self.pack)
+        self.refused(patches, "Game One.nxb is beside .*Game One.nxc, whose INF1 names no picture pack")
+        patches = self.patches(patch=P.plain_patch(), md5="")
+        self.refused(patches, "Pack Game.nxb is beside .*Pack Game.nxc, whose INF1 names no picture pack")
+
+    def test_the_recipes_record_of_the_pack(self):
+        """A .nxcr beside the patch that names the pack must give its size and SHA-256; one that names none is not
+        read for it."""
+        import json
+        patches = self.patches()
+        recipe = patches / PACK_FOLDER / "Pack Game.nxcr"
+        right = {"file": "Pack Game.nxb", "size": len(self.pack), "sha256": hashlib.sha256(self.pack).hexdigest()}
+        for packs, ok in (([right], True), ([dict(right, sha256="0" * 64)], False), ([dict(right, size=1)], False),
+                          ([dict(right, file="Other.nxb", sha256="0" * 64)], True), ([], True)):
+            with self.subTest(packs=packs):
+                recipe.write_text(json.dumps({"format": "NXCR", "packs": packs}))
+                if ok:
+                    release = self.build(patches)
+                    self.assertTrue((release / "nxc" / PACK_FOLDER / "Pack Game.nxb").is_file())
+                    shutil.rmtree(release)
+                else:
+                    self.refused(patches, "Pack Game.nxb is not the pack .*Pack Game.nxcr records")
+
+    def test_a_later_minor_version_may_use_the_headers_zero_bytes(self):
+        later = P.resealed(P.resealed(self.pack, 5, 1), 400, 7)
+        self.assertIsNone(make_release.pack_whole(later))
+        self.assertIsNotNone(make_release.pack_whole(P.resealed(self.pack, 400, 7)))
+
+    def test_the_history_knows_each_earlier_pack(self):
+        """KNOWN.TXT: an earlier form of the pack, from a commit whose manifest gave its pack MD5, is known; the one
+        the release has is in RELEASE.TXT instead."""
+        repo = self.out / "repo"
+        repo.mkdir()
+        git = lambda *a: subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True)
+        git("init", "-q")
+        git("config", "user.email", "t@t")
+        git("config", "user.name", "t")
+        old = P.pack_bytes(entries=((1, b"\x44" * 40),))
+        for pack in (old, self.pack):
+            shutil.copytree(self.patches(pack=pack), repo / "patches", dirs_exist_ok=True)
+            git("add", "-A")
+            git("commit", "-q", "-m", "pack")
+        known = make_release.history(str(repo))
+        path = "nxc/%s/Pack Game.nxb" % PACK_FOLDER
+        self.assertEqual({k for k in known if k[0] == path},
+                         {(path, zlib.crc32(old), len(old)), (path, zlib.crc32(self.pack), len(self.pack))})
+        self.assertFalse([k for k in known if k[0].endswith("Game One.nxb")])
 
 
 class Show(unittest.TestCase):

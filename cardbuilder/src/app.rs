@@ -259,6 +259,21 @@ impl App {
         }
     }
 
+    /// A system card whose games are on a second card: that card opened if it is here too, or said.
+    fn open_library_of(&mut self, system: &Path, drive: char) -> bool {
+        let roots: Vec<PathBuf> = self.cards.iter().map(|c| c.root.clone()).collect();
+        match card::library_card(system, &roots) {
+            Some(root) => {
+                self.open_card(&root);
+                self.cat.is_some()
+            }
+            None => {
+                self.say(&card::on_library_card(drive));
+                false
+            }
+        }
+    }
+
     fn say(&mut self, s: &str) {
         self.message = Some((s.to_string(), Instant::now()));
     }
@@ -327,6 +342,10 @@ impl App {
             }
             Some(CardState::NoNxc) => {
                 return self.say("nxc is not on this card yet: see the README");
+            }
+            Some(CardState::LibraryOn(drive)) => {
+                self.open_library_of(&p, drive);
+                return;
             }
             None => {}
         }
@@ -624,6 +643,9 @@ impl App {
                             CardState::NoNxc => {
                                 self.say("nxc is not on this card yet: see the README")
                             }
+                            CardState::LibraryOn(drive) => {
+                                self.open_library_of(&c.root, drive);
+                            }
                         }
                     }
                 }
@@ -843,6 +865,7 @@ impl App {
                 CardState::Ready(n) => (format!("{} games", n), IVORY),
                 CardState::NotInstalled => ("run INSTALL.NEX".to_string(), DIM),
                 CardState::NoNxc => ("no nxc".to_string(), DIM),
+                CardState::LibraryOn(d) => (format!("games in {}:", d), DIM),
             };
             let name: String = c.label.chars().take(20).collect();
             if i == self.card_sel {
@@ -1560,6 +1583,31 @@ mod tests {
         // nor when it is given on the command line: it is refused, and games after it wait for nothing
         assert!(!one.use_card(&other));
         assert!(one.cat.is_none() && one.pending_source.is_none());
+
+        // a system card whose games are on a second card: without that card it says so; with it, that card is opened
+        let system = card.parent().unwrap().join("system-card");
+        std::fs::create_dir_all(system.join("nextzxos")).unwrap();
+        std::fs::write(system.join("nextzxos/NXCLIB.DRV"), b"D12345678").unwrap();
+        let mut two = App::new();
+        two.cards_rx = None;
+        two.dropped(system.clone());
+        assert!(two.cat.is_none() && two.pending_source.is_none() && two.message.is_some());
+        std::fs::write(card.join("NXCLIB.ID"), b"12345678").unwrap();
+        two.cards = vec![
+            CardChoice {
+                root: system.clone(),
+                label: "NEXT".into(),
+                state: CardState::LibraryOn('D'),
+            },
+            CardChoice {
+                root: card.clone(),
+                label: "GAMES".into(),
+                state: CardState::Ready(1),
+            },
+        ];
+        two.card_sel = 0;
+        two.act(Act::Enter);
+        assert_eq!(two.cat.as_ref().map(|c| c.root.clone()), Some(card.clone()));
 
         // the card list after C, with a look still going: choosing a card stops that look
         let cancel = app.looking.as_ref().unwrap().prog.clone();

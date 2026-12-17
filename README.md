@@ -60,7 +60,8 @@ card, and every patch. Each release's notes say what is new in it.
 
 INSTALL pairs an external library by saving its ID in `NXCLIB.ID` at the card's top and in `C:/nextzxos/NXCLIB.DRV`. NXC Games, Wi-Fi recovery, UPDATE and REMOVE check the ID. If you used the earlier drive-letter-only build, insert the intended card and run INSTALL once to pair it. Keep the library card inserted for those operations. The launcher, Browser integration and temporary files stay on the C: system card. To switch libraries later, choose the new drive in INSTALL.NEX and run INSTALL. If the replacement card uses the same drive letter, first select C: and run INSTALL, then select the replacement and run INSTALL again. Copy your own game files to the new card.
 
-INSTALL and UPDATE check the size and CRC of incoming patch files before copying. They check free space on each destination card. UPDATE and REMOVE check a recorded patch against its original CRC before replacing or deleting it, so a same-length personal edit survives.
+INSTALL and UPDATE check the size and CRC of incoming patch files before copying. A patch's picture pack (its
+`.nxb`, below) is one of its files: copied, checked, replaced and removed with it. They check free space on each destination card. UPDATE and REMOVE check a recorded patch against its original CRC before replacing or deleting it, so a same-length personal edit survives.
 
 INSTALL checks the card before it changes anything, and if something is wrong it says what to do and changes nothing.
 It never changes or deletes your own files: it keeps a list of the files it puts on the card, and the first time it
@@ -88,7 +89,9 @@ or a zip: a whole collection is fine, zips inside zips too, as TOSEC's packs are
 the exact files that patch accepts, finds them among your games whatever they are called, and copies each one into its
 game's folder under the name the patch gives it. It looks like NXC Games, and plays the same clips.
 
-It never downloads a game, and never changes or deletes one of your files, on the computer or on the card. A copy goes
+It never downloads a game, and never changes or deletes one of your files, on the computer or on the card. It copies
+only games: a patch, its `.nfo` and its picture pack (`.nxb`) come with `INSTALL.NEX` or an update, and it leaves
+them as they are. A copy goes
 in under a temporary name, is read back from the card and checked, and only then gets its name, never over a file
 already there. The one file it removes is the launcher's cache, `nxc/LAUNCH.DAT`, which NXC Games makes again so that
 it sees the new games at once.
@@ -221,7 +224,9 @@ NextZXOS update: open `INSTALL.NEX` again, or set up the card again another way.
 
 ## The patches
 
-[`patches/`](patches/) has a folder for each game, holding its `.nxc`, its `.nfo` and its `.nxcr`. The `.nfo` names
+[`patches/`](patches/) has a folder for each game, holding its `.nxc`, its `.nfo` and its `.nxcr`. A patch whose
+painted scenery is in a file of its own also has a `.nxb`, its picture pack ([spec/NXB-FORMAT.md](spec/NXB-FORMAT.md)):
+the release, `INSTALL.NEX` and the update over Wi-Fi carry it beside the patch. The `.nfo` names
 the exact game file the patch needs, and says what the patch changes, its options and cheats, how it was tested and
 who made it. The `.nxcr` is the recipe: where everything the patch adds lives, for anyone who wants to change it. None
 of them holds the game: a patch holds only what it adds, and only your own copy of the game unlocks it. How the files
@@ -305,7 +310,7 @@ holds.
 - [docs/BUILDING-A-NEX.md](docs/BUILDING-A-NEX.md): building a .nex from a patch on a PC, step by step
 - [spec/NXC-FORMAT.md](spec/NXC-FORMAT.md): the format
 - [spec/NXCR-FORMAT.md](spec/NXCR-FORMAT.md) describes the contributor recipe shipped beside an editable patch. It covers game and engine identification, asset export and import, and compatibility.
-- [spec/NXB-FORMAT.md](spec/NXB-FORMAT.md): the painted scenery pack beside a patch, a draft
+- [spec/NXB-FORMAT.md](spec/NXB-FORMAT.md): the painted scenery pack beside a patch, 1.0
 - [Where Time Stood Still contributor release](contributors/wtss/README.md) includes the WTSS recipe, matching base patch and instructions for editing 105 mapped assets.
 - [spec/SHOW-FORMAT.md](spec/SHOW-FORMAT.md): the launcher's gameplay clips and clash wipes: the pack every release
   carries, how `tools/show_batch.py` makes them from our recordings for the whole catalogue (`show/COVERAGE.md` says
