@@ -98,7 +98,7 @@ NR_MMU4         equ $54
 NR_MMU5         equ $55
 
 LOADER_LEVEL    equ 2                       ; 1: .z80; 2: and a loading screen; 3 adds .sna only
-        define  LOADER_DATE "26.12.06"      ; this command's own date, year.month.day: raise it with every change. The
+        define  LOADER_DATE "26.12.16"      ; this command's own date, year.month.day: raise it with every change. The
                                             ; menu shows it at the end of the footer's upper bar, and the refusal
                                             ; for a newer loader names it
 OPT_TAPE        equ 1                       ; OPT1's flag for a patch only a tape can play: this loader reads tapes
@@ -1334,6 +1334,7 @@ start_menu:
 
         call    read_header
         call    walk_first
+        call    menu_page                   ; before the path changes (build_game_b, set_list)
         call    build_game_b
         call    next_game
         call    c,scan_game
@@ -2788,6 +2789,34 @@ need_top:
 
 ; ----------------------------------------------------------------- the menu
 
+; The menu's page, taken before anything changes the patch's path, which is kept in it as given
+; (NB_KEPT), for the menu part's check of a picture pack beside the patch (nb_*).
+menu_page:
+        ld      hl,BANK_ALLOC
+        call    ide_bank
+        ld      hl,msg_ram_menu
+        jp      nc,fail_hl
+        ld      a,e
+        ld      (all_pages),a
+        ld      a,1
+        ld      (page_count),a
+        di
+        ld      a,NR_MMU5
+        call    nr_write
+        ld      hl,patch_path
+        ld      de,NB_KEPT
+        ld      bc,PATH_SIZE
+        ldir
+        ld      a,(mmu5)
+        ld      e,a
+        ld      a,NR_MMU5
+        call    nr_write
+        ld      a,(interrupts)
+        or      a
+        ret     z
+        ei
+        ret
+
 ; The menu is firmware/menu.asm, read with what draws it from this file's menu part into a page of
 ; its own, mapped at 0xA000 while it runs, with interrupts off. The page stays the first in the
 ; list, so that the .nex writer can take the stub and the description from it, and is freed with
@@ -2808,15 +2837,7 @@ ram_answer:
         jr      z,.fits
         ld      a,1
         ld      (big_off),a
-.fits:  ld      hl,BANK_ALLOC
-        call    ide_bank
-        ld      hl,msg_ram_menu
-        jp      nc,fail_hl
-        ld      a,e
-        ld      (all_pages),a
-        ld      a,1
-        ld      (page_count),a
-        call    pre_alloc                   ; and one for the key, made during the menu
+.fits:  call    pre_alloc                   ; with the menu's own (menu_page), one for the key, made during the menu
         call    mode_on
         di
         ld      a,1
@@ -2857,7 +2878,6 @@ ram_answer:
         ret                                 ; handoff is 0 until done, and survives the key state)
 .go:
         call    check_ram
-        call    toggles_to_slots
         call    pre_keep
         ret                                 ; the menu stays up, saying so, until finish puts the display back
 
@@ -2914,63 +2934,6 @@ check_ram:
         jp      fail_hl
 
 ; Until no key is down, steadily.
-toggle_find:
-        ld      e,a
-        ld      d,0
-        ld      hl,tg_kind
-        add     hl,de
-        ld      a,(hl)
-        ld      (slot_kinds+SLOTS),a
-        ld      hl,tg_rank
-        add     hl,de
-        ld      a,(hl)
-        ld      (cur_n),a
-        ld      a,SLOTS
-        ld      (cur_kind),a
-        jp      find_set
-
-; HL at tg_on, A the bit of toggle A.
-toggle_bit:
-        ld      b,a
-        inc     b
-        ld      a,$80
-.r:     rlca
-        djnz    .r
-        ld      hl,tg_on
-        ret
-
-; Each toggle on into its slot, KINDS + its number, with the fix on.
-toggles_to_slots:
-        ld      a,(ver_original)
-        or      a
-        ret     nz
-        ld      a,(tg_count)
-        or      a
-        ret     z
-        ld      b,a
-        ld      c,0
-.t:     push    bc
-        ld      a,c
-        call    toggle_bit
-        and     (hl)
-        jr      z,.n
-        ld      b,0                         ; toggle C on: slot KINDS + C, its kind and rank
-        ld      hl,tg_kind
-        add     hl,bc
-        ld      a,(hl)
-        ld      de,TOGGLES_MAX
-        add     hl,de
-        ld      e,(hl)
-        ld      hl,slot_kinds+KINDS
-        add     hl,bc
-        ld      (hl),a
-        ld      hl,set_choices+KINDS
-        add     hl,bc
-        ld      (hl),e
-.n:     pop     bc
-        inc     c
-        djnz    .t
-        ret
 
 ; The line of kind A, if it offers any. Colours with one set is [ON] or [OFF]; otherwise it
 ; says [OFF] or the name, from the patch, at most 17 characters, ending in the last column.
@@ -8125,6 +8088,7 @@ mp_main:
         ld      de,mp_bigv
         ld      bc,BIG_VARS
         ldir
+        call    nb_menu                     ; a picture pack beside the patch, before HLP1 takes MP_HELP
         ld      hl,0                        ; HLP1, its first 1,024 bytes, if there is one
         ld      (mp_help_len),hl
         call    walk_begin
@@ -8392,7 +8356,10 @@ mp_main:
         ld      b,a
         ld      c,0
 .tg:    push    bc
-        ld      a,3
+        call    nb_na                       ; the pack's toggle, its pack not there or not right: its line,
+        jr      nz,.tgh                     ; for mp_kind_allowed
+        ld      (mp_nb_rec),de
+.tgh:   ld      a,3
         call    mp_head
         pop     bc
         push    bc
@@ -8402,11 +8369,16 @@ mp_main:
         call    mp_setname
         pop     bc
         push    bc
-        ld      a,c
+        call    nb_na                       ; and why, as its help
+        ld      hl,mp_nb_help
+        jr      nz,.tgk
+        call    mp_copyz_help
+        jr      .tgn
+.tgk:   ld      a,c
         inc     a
         ld      hl,mp_k_toggle
         call    mp_numbered
-        pop     bc
+.tgn:   pop     bc
         inc     c
         djnz    .tg
 .ptrs:  ld      hl,-MP_DESC                 ; then 3 bytes for each line, filled in by the writer
@@ -8428,7 +8400,11 @@ mp_main:
         add     hl,de
         ld      (mp_desc_len),hl
         ld      bc,MP_DESC_ROOM
-        or      a
+        ld      a,(mp_nb)
+        dec     a
+        jr      nz,.room
+        ld      bc,NB_PATH - MP_DESC        ; the pack's path, at NB_PATH, kept
+.room:  or      a
         sbc     hl,bc
         ld      hl,msg_big
         jp      nc,fail_hl
@@ -8462,6 +8438,11 @@ mp_main:
         ld      de,MP_FONT
         call    menu_run
         call    mp_cache_out
+        call    mp_chosen
+        ret     c                           ; BREAK
+        call    toggles_to_slots
+        or      a
+        ret
 mp_chosen:
         ret     c                           ; BREAK
         ld      (mp_key),a                  ; 0 for ENTER
@@ -9271,7 +9252,15 @@ mp_stock_key: db "stock_graphics=",0
 mp_stock_name: db "Original graphics"
 mp_stock_len equ $-mp_stock_name
 mp_kind_allowed:
-        ld      a,(mp_stock_rank)
+        ld      de,(mp_nb_rec)              ; the line of a pack's toggle, its pack not there or not right:
+        ld      a,d                         ; N/A, as with the main line off
+        or      e
+        jr      z,.st
+        push    hl
+        sbc     hl,de                       ; (carry clear from the or)
+        pop     hl
+        ret     z
+.st:    ld      a,(mp_stock_rank)
         or      a
         jp      z,md_fix_on
         ld      de,(mp_lang_record)
@@ -9279,6 +9268,101 @@ mp_kind_allowed:
         sbc     hl,de
         jp      nz,md_fix_on
         or      1
+        ret
+
+; Toggle A's block found (find_set): its kind and rank into the menu's slot, SLOTS. In the menu part,
+; from 26.12.16, as are toggle_bit and toggles_to_slots, called at its end.
+toggle_find:
+        ld      e,a
+        ld      d,0
+        ld      hl,tg_kind
+        add     hl,de
+        ld      a,(hl)
+        ld      (slot_kinds+SLOTS),a
+        ld      hl,tg_rank
+        add     hl,de
+        ld      a,(hl)
+        ld      (cur_n),a
+        ld      a,SLOTS
+        ld      (cur_kind),a
+        jp      find_set
+
+; HL at tg_on, A the bit of toggle A.
+toggle_bit:
+        ld      b,a
+        inc     b
+        ld      a,$80
+.r:     rlca
+        djnz    .r
+        ld      hl,tg_on
+        ret
+
+; Each toggle on into its slot, KINDS + its number, with the fix on.
+toggles_to_slots:
+        ld      a,(ver_original)
+        or      a
+        ret     nz
+        ld      a,(tg_count)
+        or      a
+        ret     z
+        ld      b,a
+        ld      c,0
+.t:     push    bc
+        ld      a,c
+        call    toggle_bit
+        and     (hl)
+        jr      z,.n
+        ld      b,0                         ; toggle C on: slot KINDS + C, its kind and rank
+        ld      hl,tg_kind
+        add     hl,bc
+        ld      a,(hl)
+        ld      de,TOGGLES_MAX
+        add     hl,de
+        ld      e,(hl)
+        ld      hl,slot_kinds+KINDS
+        add     hl,bc
+        ld      (hl),a
+        ld      hl,set_choices+KINDS
+        add     hl,bc
+        ld      (hl),e
+.n:     pop     bc
+        inc     c
+        djnz    .t
+        ret
+
+; A picture pack beside the patch (spec, "INF1", a picture pack): checked before the description is
+; made, by the nb part, read in at MP_HELP (free until HLP1 is read) and run with the key's page at
+; 0x8000 for its buffers, as that page is free until the menu waits (pre_call: on the 8K's stack).
+; Without the key's page there is no check, and the keys are skipped, as a loader that does not know
+; them skips them.
+nb_menu:
+        xor     a
+        ld      (mp_nb),a
+        ld      h,a
+        ld      l,a
+        ld      (mp_nb_rec),hl
+        dec     a
+        ld      (mp_nb_bank),a
+        ld      a,(pre_step)
+        cp      PS_OFF
+        ret     z
+        rst     $08
+        db      M_GETHANDLE
+        ld      hl,nb_file_at
+        call    seek_file
+        ld      hl,NB_AT
+        ld      bc,nb_size
+        call    load_part
+        ld      hl,NB_AT
+        jp      pre_call
+nb_file_at:     dd FILE_NXB_AT
+
+; Z when toggle C is the pack's, its pack not there or not right (its line N/A).
+nb_na:  ld      a,(mp_nb)
+        cp      2
+        ret     nz
+        ld      a,(mp_nb_tg)
+        cp      c
         ret
 
 mp_s_needs:     db "Needs a 2MB Next",0
@@ -9992,7 +10076,13 @@ mp_con          equ mp_own + LANG_NAME_MAX + 1 ; COLOURS_LABEL_MAX + 1: colours_
 mp_cpage        equ mp_con + COLOURS_LABEL_MAX + 1 ; the cache's check's page; 0: none
 mp_stock_rank   equ mp_cpage + 1
 mp_lang_record  equ mp_stock_rank + 1
-MENU_RAM        equ mp_lang_record + 2            ; MENU_RAM_SIZE
+mp_nb           equ mp_lang_record + 2      ; a picture pack beside the patch (nb_*): 0 none, 1 good, 2 not
+mp_nb_tg        equ mp_nb + 1               ; its toggle, from 0
+mp_nb_bank      equ mp_nb + 2               ; pack_path's bank; 255: no pack keys
+mp_nb_off       equ mp_nb + 3               ; 2: and offset
+mp_nb_rec       equ mp_nb + 5               ; 2: its toggle's line in the description, when it is N/A; 0: none
+mp_nb_help      equ mp_nb + 7               ; HELP_MAX + 1: why, as that line's help
+MENU_RAM        equ mp_nb_help + HELP_MAX + 1 ; MENU_RAM_SIZE
 MP_HELP         equ MENU_RAM + MENU_RAM_SIZE ; HELP_READ, used while constructing the lines
 MP_FONT         equ MP_HELP + 256            ; after construction, first bytes reserved for cache feedback
 MP_DESC         equ MP_HELP + HELP_READ
@@ -11184,13 +11274,20 @@ c_tmp           equ c_n + 16                ; 4
 c_fl            equ c_n + 20                ; 4: the .nex's length, as the .KEY gives it
 c_fc            equ c_n + 24                ; 4: and its CRC, without the trainers' POKEs
 c_bless         equ c_n + 28                ; the menu's check gave a packed one's .KEY its CRC
+c_nbc           equ c_n + 29                ; the picture pack's 256 bytes: their 8K chunk (c_nbat),
+c_nbo           equ c_n + 30                ; 2: and offset there
 C_HSAVE         equ IOBUF + $A00            ; 512: HDR, while the entry's own header is there
         assert  C_IDX + C_IDX_MOST <= C_KF && C_KF + C_KF_MOST <= C_KEY && C_KEY + KEY_SIZE <= C_PX
-        assert  C_PX + 5 * POKES_HELD <= C_UC && C_UC + POKES_HELD <= C_PATH && c_bless < C_HSAVE && C_HSAVE + 512 <= IOBUF + IOBUF_SIZE
+        assert  C_PX + 5 * POKES_HELD <= C_UC && C_UC + POKES_HELD <= C_PATH && c_nbo + 2 <= C_HSAVE && C_HSAVE + 512 <= IOBUF + IOBUF_SIZE
 C_AT            equ WORK + mp_rom_name - MP_AT ; in the menu's page, mapped at 0x6000 (big_call), over its menu
 C_END           equ WORK + md_line - MP_AT  ; code, which is done with once ENTER is pressed
 C_BUF           equ WORK + $2000            ; the .nex read 8K at a time into WORK's second page
 C_CHUNK         equ $2000
+C_NB            equ mp_nb - MP_AT + WORK    ; the menu's check of a picture pack (nb_*), as this part sees it
+C_NB_TG         equ mp_nb_tg - MP_AT + WORK
+C_NB_BANK       equ mp_nb_bank - MP_AT + WORK
+C_NB_OFF        equ mp_nb_off - MP_AT + WORK
+C_NB_PATH       equ NB_PATH - MP_AT + WORK
 
         disp    C_AT
 cache_start:
@@ -11218,6 +11315,7 @@ c_done: ld      hl,crc
         inc     de
         djnz    .len
         call    c_keep
+        call    c_pack                      ; the picture pack's path, if it is wanted
         ld      a,1
         ld      (oh_done),a
         ret
@@ -11272,6 +11370,7 @@ c_look: call    c_setup
         ld      a,(c_bless)
         or      a
 .put:   call    nz,c_put_key
+        call    c_pack                      ; the picture pack's path, as now, if it is wanted
         call    c_write_idx
         ld      a,1
         jp      done
@@ -11345,6 +11444,8 @@ c_look: call    c_setup
         jr      z,.nb
         ld      a,(B_KIND)
 .nb:    ld      (pk_bigk+$2000),a
+        ld      a,(C_NB_BANK)               ; pack_path's bank, written whole (255: none)
+        ld      (pk_nbank+$2000),a
         ld      hl,B_MAP                    ; and the banks it adds (none when it is not chosen)
         ld      de,pk_bmap+$2000
         ld      bc,14
@@ -11696,44 +11797,12 @@ c_offsets:
         ld      ix,C_PX
 .p:     push    bc
         push    hl
-        ld      c,(hl)                      ; its bank
-        ld      b,0
-        ld      e,b                         ; and how many come before it
-.r:     call    order_bank
-        cp      c
-        jr      z,.at
-        push    de
-        call    header_has
-        pop     de
-        jr      z,.nr
-        inc     e
-.nr:    inc     b
-        jr      .r
-.at:    pop     hl
-        push    hl
+        ld      c,(hl)                      ; its bank and offset
         inc     hl
-        ld      c,(hl)
+        ld      e,(hl)
         inc     hl
-        ld      b,(hl)
-        ld      hl,512
-        push    bc
-        ld      bc,(scr_left)
-        add     hl,bc
-        pop     bc
-        add     hl,bc
-        ld      a,0                         ; its 8K chunk, and offset there
-        rla
-        sla     h
-        rla
-        sla     h
-        rla
-        sla     h
-        rla
-        srl     h
-        srl     h
-        srl     h
-        add     a,e
-        add     a,e
+        ld      d,(hl)
+        call    c_place
         ld      (ix+0),a
         ld      (ix+1),l
         ld      (ix+2),h
@@ -11746,10 +11815,183 @@ c_offsets:
         djnz    .p
         ret
 
+; Byte DE of bank C in the .nex whose header is in HDR, screen_size run: A its 8K chunk of the file, HL
+; the offset there. After the header, the screen and the 16K of each bank the header lists before C in
+; .nex order. (Until 26.12.16, c_offsets counted every bank before the eighth as listed.)
+c_place:
+        push    de
+        ld      b,0
+        ld      d,b                         ; the banks listed before it
+.r:     push    de
+        call    order_bank
+        pop     de
+        cp      c
+        jr      z,.at
+        push    de
+        call    header_has
+        pop     de
+        jr      z,.nr
+        inc     d
+.nr:    inc     b
+        jr      .r
+.at:    ld      c,d
+        ld      hl,(scr_left)
+        ld      de,512
+        add     hl,de
+        pop     de
+        add     hl,de
+        ld      a,0                         ; carry: 64K
+        rla
+        sla     h
+        rla
+        sla     h
+        rla
+        sla     h
+        rla
+        srl     h
+        srl     h
+        srl     h
+        add     a,c
+        add     a,c
+        ret
+
+; Where the picture pack's 256 bytes are in the .nex whose header is in HDR, screen_size run: c_nbc
+; its 8K chunk (255: none, without a pack or with its bank not listed), c_nbo the offset there.
+c_nbat: ld      a,$ff
+        ld      (c_nbc),a
+        ld      a,(C_NB_BANK)
+        cp      $ff
+        ret     z
+        ld      c,a
+        call    header_has
+        ret     z
+        ld      de,(C_NB_OFF)
+        call    c_place
+        ld      (c_nbc),a
+        ld      (c_nbo),hl
+        ret
+
+; Those bytes zero where they fall in the chunk read, as built: the path c_pack writes there is not
+; in OUT1's CRC. As ci_nbz does for the menu's check.
+c_zero: ld      a,(c_nbc)
+        cp      $ff
+        ret     z
+        ld      hl,c_pos
+        sub     (hl)
+        ld      de,(c_nbo)
+        jr      z,.here
+        inc     a                           ; the chunk after it: what runs over
+        ret     nz
+        ld      hl,PACK_AREA - C_CHUNK
+        add     hl,de
+        ret     nc
+        ld      b,h
+        ld      c,l
+        ld      hl,C_BUF
+        jr      .z
+.here:  ld      hl,C_CHUNK
+        or      a
+        sbc     hl,de
+        ld      bc,PACK_AREA
+        push    hl
+        sbc     hl,bc
+        pop     hl
+        jr      nc,.n
+        ld      b,h
+        ld      c,l
+.n:     ld      hl,C_BUF
+        add     hl,de
+.z:     ld      a,b
+        or      c
+        ret     z
+        ld      (hl),0
+        inc     hl
+        dec     bc
+        jr      .z
+
+; The picture pack's path into the .nex at /tmp, at pack_path, when the menu's check of the pack
+; passed and its toggle is on, or the .nex carries its menu, whose own menu may turn it on. After the
+; header, the screen and the banks the .nex's own header lists before it. Not when the header does not
+; list its bank. A write that fails: Cannot write to /tmp.
+c_pack: ld      a,(C_NB)
+        dec     a
+        ret     nz
+        ld      a,(menu_route)
+        or      a
+        jr      nz,.go
+        ld      a,(C_NB_TG)
+        ld      e,a
+        ld      d,0
+        ld      hl,set_choices+KINDS
+        add     hl,de
+        ld      a,(hl)
+        or      a
+        ret     z
+.go:    ld      hl,nex_out_name
+        ld      a,'$'
+        ld      b,$03
+        rst     $08
+        db      F_OPEN
+        call    c_di
+        jr      c,.fail
+        ld      (c_fh),a
+        ld      hl,HDR
+        ld      bc,512
+        rst     $08
+        db      F_READ
+        call    c_di
+        jr      c,.shut
+        call    screen_size
+        ld      a,(C_NB_BANK)
+        ld      c,a
+        call    header_has
+        jr      z,.done
+        ld      de,(C_NB_OFF)
+        call    c_place                     ; A x 8K + HL
+        ld      e,l
+        rrca
+        rrca
+        rrca
+        ld      b,a
+        and     $e0
+        or      h
+        ld      d,a
+        ld      a,b
+        and     $1f
+        ld      c,a
+        ld      b,0
+        ld      l,b
+        ld      a,(c_fh)
+        rst     $08
+        db      F_SEEK
+        call    c_di
+        jr      c,.shut
+        ld      a,(c_fh)
+        ld      hl,C_NB_PATH
+        ld      bc,PACK_AREA
+        rst     $08
+        db      F_WRITE
+        call    c_di
+        jr      c,.shut
+.done:  ld      a,(c_fh)
+        rst     $08
+        db      F_CLOSE
+        call    c_di
+        ret     nc
+.fail:  ld      hl,msg_write
+        jp      fail_hl
+.shut:  ld      a,(c_fh)
+        rst     $08
+        db      F_CLOSE
+        call    c_di
+        jr      .fail
+
 ; The .nex read whole, 8K at a time into C_BUF, its CRC run with the bytes at the .KEY's POKEs put
-; back as built, the bytes at the chosen POKEs noted before and after. Carry: not the .KEY's CRC.
+; back as built, the bytes at the chosen POKEs noted before and after, and the picture pack's path,
+; if any, as zeros (c_zero). Carry: not the .KEY's CRC.
 c_verify:
         call    c_offsets
+        call    c_nbat
         ld      hl,$ffff
         ld      (crc),hl
         ld      (crc+2),hl
@@ -11818,6 +12060,7 @@ c_verify:
 .bn:    djnz    .back
 .clean: ld      a,4                         ; the chosen: the bytes as built
         call    c_note
+        call    c_zero
         ld      bc,(c_tmp)
         ld      hl,C_BUF
         call    crc_update
@@ -12780,6 +13023,9 @@ pk_plan:
 .s4:
         ld      a,(HDR+139)                 ; the entry bank, written whole
         call    pk_mark
+        ld      a,(pk_nbank)                ; and pack_path's, as the picture pack's path is written
+        cp      $ff                         ; into it after (c_pack)
+        call    nz,pk_mark
         ld      a,(trainer_count)           ; each bank a trainer the menu offers changes, chosen or not,
         or      a                           ; so that the cache can put any of them in later
         jr      z,.sets
@@ -14629,7 +14875,8 @@ pk_r0           equ pak_end + 35
 pk_ram          equ pak_end + 38            ; ram_total, from the cache's part
 pk_bigk         equ pak_end + 39            ; the chosen SET3's slot, or 255, from the cache's part
 pk_bmap         equ pak_end + 40            ; 14: a bit for each bank it adds (B_MAP), from the cache's part
-pk_got          equ pak_end + 54            ; SLOTS: a PKS1 taken for each
+pk_nbank        equ pak_end + 54            ; pack_path's bank, or 255, from the cache's part
+pk_got          equ pak_end + 55            ; SLOTS: a PKS1 taken for each
 pk_s1           equ pk_got + SLOTS          ; S1, the first bank a chunk is decoded to; from here to
 pk_s2           equ pk_s1 + 1               ; pk_shadow cleared by pk_plan. The third page: S2's first,
                                             ; or M0's second (odd), or 0 for none
@@ -14884,7 +15131,8 @@ ci_piece:
         add     hl,de
         pop     bc
         djnz    .u
-.crc:   ld      bc,(ci_n)
+.crc:   call    ci_nbz
+        ld      bc,(ci_n)
         ld      hl,CI_BUF
         call    ci_crcu
         ld      hl,(ci_k)
@@ -14917,6 +15165,161 @@ ci_piece:
         inc     a
         ld      (ci_state),a
         ret
+
+; The picture pack's 256 bytes zero where they fall in the piece read, as c_zero does at ENTER: the
+; path written into the .nex after its build (c_pack) is not in its CRC. Where they are is found at
+; the first piece, from the .nex's own header (ci_nbat).
+ci_nbz: ld      hl,(ci_k)
+        ld      a,h
+        or      l
+        call    z,ci_nbat
+        ld      a,(ci_nbon)
+        or      a
+        ret     z
+        ld      hl,(ci_k)
+        ld      de,(ci_np)
+        or      a
+        sbc     hl,de
+        ld      de,(ci_no)
+        jr      z,.here
+        dec     hl                          ; the piece after it: what runs over
+        ld      a,h
+        or      l
+        ret     nz
+        ld      hl,PACK_AREA - CI_CHUNK
+        add     hl,de
+        ret     nc
+        ld      b,h
+        ld      c,l
+        ld      hl,CI_BUF
+        jr      .z
+.here:  ld      hl,CI_CHUNK
+        or      a
+        sbc     hl,de
+        ld      bc,PACK_AREA
+        push    hl
+        sbc     hl,bc
+        pop     hl
+        jr      nc,.n
+        ld      b,h
+        ld      c,l
+.n:     ld      hl,CI_BUF
+        add     hl,de
+.z:     ld      a,b
+        or      c
+        ret     z
+        ld      (hl),0
+        inc     hl
+        dec     bc
+        jr      .z
+
+; From the first piece, the .nex's header: ci_np the 4K piece the pack's bytes start in, ci_no the
+; offset there, after the header, the screen and the banks it lists before pack_path's in .nex order
+; (c_place); ci_nbon 0 without a pack, or with its bank not listed.
+ci_nbat:
+        xor     a
+        ld      (ci_nbon),a
+        ld      a,(mp_nb_bank)
+        cp      $ff
+        ret     z
+        ld      c,a
+        ld      hl,CI_BUF+18
+        call    ci_hl_a
+        ld      a,(hl)
+        or      a
+        ret     z
+        ld      b,0
+        ld      e,b
+.r:     ld      a,b
+        cp      8
+        jr      nc,.hi
+        ld      hl,ci_order
+        call    ci_hl_a
+        ld      a,(hl)
+.hi:    cp      c
+        jr      z,.at
+        ld      hl,CI_BUF+18
+        call    ci_hl_a
+        ld      a,(hl)
+        or      a
+        jr      z,.nr
+        inc     e
+.nr:    inc     b
+        jr      .r
+.at:    ld      a,e
+        ld      (ci_np),a
+        ld      hl,0                        ; the screen, as screen_size
+        ld      a,(CI_BUF+10)
+        or      a
+        jr      z,.sd
+        ld      c,a
+        and     $60
+        ret     nz
+        ld      a,c
+        and     $9a
+        jr      nz,.np
+        ld      hl,512
+.np:    ld      de,ci_scr
+        ld      b,5
+.f:     rrc     c
+        jr      nc,.fa
+        ld      a,(de)
+        add     a,l
+        ld      l,a
+        inc     de
+        ld      a,(de)
+        adc     a,h
+        ld      h,a
+        jr      .fb
+.fa:    inc     de
+.fb:    inc     de
+        djnz    .f
+.sd:    ld      de,512
+        add     hl,de
+        ld      de,(mp_nb_off)
+        add     hl,de
+        ld      a,0
+        rla                                 ; A: 64K
+        ld      b,h
+        ld      c,a
+        ld      a,h
+        and     $0f
+        ld      h,a
+        ld      (ci_no),hl
+        ld      a,b
+        rrca
+        rrca
+        rrca
+        rrca
+        and     $0f
+        ld      l,a
+        ld      a,c
+        add     a,a
+        add     a,a
+        add     a,a
+        add     a,a
+        or      l
+        ld      e,a
+        ld      d,0
+        ld      a,(ci_np)
+        ld      l,a
+        ld      h,d
+        add     hl,hl
+        add     hl,hl
+        add     hl,de
+        ld      (ci_np),hl
+        ld      a,1
+        ld      (ci_nbon),a
+        ret
+ci_hl_a:
+        add     a,l
+        ld      l,a
+        adc     a,h
+        sub     l
+        ld      h,a
+        ret
+ci_order:       db 5, 2, 0, 1, 3, 4, 6, 7
+ci_scr:         dw 49152, 6912, 12288, 12288, 12288
 
 ; CI_PATH: /nxc/_cache/, the name in hex (as c_path), the extension at DE.
 ci_path:
@@ -15612,7 +16015,10 @@ ci_tmp          equ ci_end + 12             ; 4
 ci_n            equ ci_end + 16             ; 2
 ci_k            equ ci_end + 18             ; 2: the 4K of the .nex being read
 ci_kc           equ ci_end + 20             ; 2: where the .KEY's own CRC is
-        assert  ci_end + 22 <= CI_T0, "the cache check's part runs into its tables"
+ci_np           equ ci_end + 22             ; 2: the 4K piece the picture pack's 256 bytes start in (ci_nbat)
+ci_no           equ ci_end + 24             ; 2: and their offset there
+ci_nbon         equ ci_end + 26             ; there are such bytes
+        assert  ci_end + 27 <= CI_T0, "the cache check's part runs into its tables"
         assert  CI_PATH + 32 <= CI_AT + $2000, "the cache check's buffers run out of its page"
         display "cache check part: ", /d, ci_size
         ent
@@ -16478,8 +16884,594 @@ lk_stack        equ LK_AT + $2000           ; down from the page's end
         assert  lk_glyphs + 128 + 64 <= lk_stack, "the look's part runs into its stack"
         display "look part: ", /d, look_size, " (", /d, lk_glyphs + 128 - LK_AT, " with its variables) of 8192"
         ent
+
+; ============================================ a picture pack beside the patch: the menu's check
+; Read in at MP_HELP by nb_menu as the menu starts, before HLP1 is read there, and run on the 8K's
+; stack with the key's page at 0x8000 for its buffers (pre_call), as nothing is in that page until the
+; menu waits. The key, nxb=GAME_ID FITS CHOICE BANK:OFFSET, is in INF1's first TEXT_MAX bytes (spec,
+; "INF1", a picture pack beside the patch). Without it in that shape, CHOICE naming a toggle the menu
+; offers that changes only what is shown, and BANK:OFFSET within a 16K bank below 112, there is no
+; pack: nothing changes. Otherwise the pack's absolute path is made from the patch's path as given
+; (NB_KEPT, kept by menu_page before anything changed it): its folder as NextZXOS resolves it
+; (F_GETCWD), then its name with its extension .nxb; the .nxb's first 512 bytes and its length are
+; checked against the key; and the result goes into the menu's variables (mp_nb_*), with the path,
+; then zeros, at NB_PATH when it passed, for the cache's part to write into the .nex after its CRC
+; (c_pack).
+PACK_AREA       equ 256                     ; the bytes at BANK:OFFSET
+PACK_READ       equ TEXT_MAX                ; INF1's bytes the key is looked for in, as the menu's lines
+NB_AT           equ MP_HELP
+NB_KEPT         equ $C000 - PATH_SIZE       ; in the menu's page: the patch's path as given
+NB_PATH         equ $C000 - PACK_AREA       ; and the pack's, once it passed, kept to the build
+NB_INF          equ PRE_WORK                ; the key's page: INF1's first PACK_READ bytes
+NB_HEAD         equ NB_INF + $100           ; the .nxb's first 512
+NB_FULL         equ NB_HEAD + 512           ; the pack's path as it is made, on a page's start
+NB_FULL_ROOM    equ $300
+NB_STAT         equ NB_FULL + NB_FULL_ROOM  ; F_FSTAT's 11 bytes
+nb_len          equ NB_STAT + 11            ; 2: INF1's bytes read
+nb_choice       equ nb_len + 2              ; CHOICE
+nb_bank         equ nb_len + 3              ; BANK
+nb_off          equ nb_len + 4              ; 2: and OFFSET
+nb_fh           equ nb_len + 6
+nb_gid          equ nb_len + 7              ; 3: GAME_ID, its place in NB_INF and its length
+nb_fit          equ nb_len + 10             ; 3: FITS, the same
+nb_tmp          equ nb_len + 13             ; 4
+        assert  PACK_READ <= NB_HEAD - NB_INF
+        assert  low NB_FULL == 0 && nb_tmp + 4 <= PRE_WORK + $2000
+        disp    NB_AT
+nb_start:
+        push    ix
+        call    nb_body
+        pop     ix
+        ret
+
+nb_body:
+        call    walk_begin                  ; INF1's first PACK_READ bytes
+.i:     call    walk_next
+        ret     z
+        ld      de,magic_inf1
+        call    tag_is
+        jr      nz,.i
+        ld      bc,PACK_READ
+        ld      hl,(blk_len+2)
+        ld      a,h
+        or      l
+        jr      nz,.n
+        ld      hl,(blk_len)
+        or      a
+        sbc     hl,bc
+        jr      nc,.n
+        ld      bc,(blk_len)
+.n:     ld      (nb_len),bc
+        ld      a,b
+        or      c
+        ret     z
+        ld      hl,NB_INF
+        call    read_patch
+        ld      de,nb_k_nxb                 ; nxb=GAME_ID FITS CHOICE BANK:OFFSET
+        call    nb_value
+        ret     c
+        ld      ix,nb_gid
+        call    nb_word
+        ret     c
+        ld      ix,nb_fit
+        call    nb_word
+        ret     c
+        ld      a,3                         ; CHOICE: 1 to 3 digits, then a space
+        call    nb_dec
+        ret     c
+        ld      a,d
+        or      a
+        ret     nz
+        ld      a,c
+        or      a
+        ret     z
+        ld      a,(hl)
+        cp      ' '
+        ret     nz
+        inc     hl
+        dec     c
+        ld      a,e
+        ld      (nb_choice),a
+        ld      a,3                         ; BANK:OFFSET, to the value's end
+        call    nb_dec
+        ret     c
+        ld      a,d
+        or      a
+        ret     nz
+        ld      a,e
+        cp      112
+        ret     nc
+        ld      (nb_bank),a
+        ld      a,c
+        or      a
+        ret     z
+        ld      a,(hl)
+        cp      ':'
+        ret     nz
+        inc     hl
+        dec     c
+        ld      a,5
+        call    nb_dec
+        ret     c
+        ld      a,c
+        or      a
+        ret     nz
+        ld      hl,BANK_SIZE - PACK_AREA
+        or      a
+        sbc     hl,de
+        ret     c
+        ld      (nb_off),de
+        ld      a,(tg_count)                ; the first toggle the menu offers with that choice
+        or      a
+        ret     z
+        ld      b,a
+        ld      c,0
+.t:     push    bc
+        ld      a,c
+        call    toggle_find
+        pop     bc
+        ld      a,(tagbuf+2)
+        ld      hl,nb_choice
+        cp      (hl)
+        jr      z,.tf
+        inc     c
+        djnz    .t
+        ret
+.tf:    ld      a,(tagbuf+1)                ; and it changes only what is shown
+        cp      KIND_TOGGLE
+        ret     nz
+        ld      a,c
+        ld      (mp_nb_tg),a
+        ld      a,(nb_bank)
+        ld      (mp_nb_bank),a
+        ld      hl,(nb_off)
+        ld      (mp_nb_off),hl
+        call    nb_check
+        ld      a,h
+        or      l
+        jr      z,.ok
+        ld      de,mp_nb_help               ; why not, as its line's help
+.why:   ld      a,(hl)
+        ld      (de),a
+        inc     hl
+        inc     de
+        or      a
+        jr      nz,.why
+        ld      a,2
+        ld      (mp_nb),a
+        ret
+.ok:    ld      hl,NB_FULL
+        ld      de,NB_PATH
+        ld      bc,PACK_AREA
+        ldir
+        ld      a,1
+        ld      (mp_nb),a
+        ret
+
+; HL: why the pack is not right (its line's help), or 0 when it is, with its path at NB_FULL, then
+; zeros to PACK_AREA.
+nb_check:
+        xor     a
+        ld      (NB_FULL+1),a
+        ld      de,NB_KEPT                  ; the patch's folder, as NextZXOS resolves it
+        ld      hl,NB_FULL
+        ld      a,$ff
+        rst     $08
+        db      F_GETCWD
+        call    nb_os
+        ld      hl,nb_h_missing
+        ld      a,(NB_FULL+1)
+        cp      ':'
+        ret     nz
+        ld      a,(NB_FULL+2)
+        cp      '/'
+        ret     nz
+        ld      hl,NB_FULL                  ; its end
+        ld      bc,NB_FULL_ROOM
+        xor     a
+        cpir
+        jp      nz,.long
+        dec     hl
+        push    hl
+        ld      hl,NB_KEPT                  ; the patch's name, to its last dot (all of it without one)
+        call    name_in
+        push    hl
+        ld      bc,0
+.dot:   ld      a,(hl)
+        or      a
+        jr      z,.dd
+        cp      '.'
+        jr      nz,.nd
+        ld      b,h
+        ld      c,l
+.nd:    inc     hl
+        jr      .dot
+.dd:    ld      a,b
+        or      c
+        jr      nz,.st
+        ld      b,h
+        ld      c,l
+.st:    ld      h,b
+        ld      l,c
+        pop     de                          ; the name's start
+        or      a
+        sbc     hl,de
+        ld      b,h
+        ld      c,l                         ; its stem's length
+        pop     hl                          ; where it goes
+        push    hl
+        push    de
+        ld      de,4 - NB_FULL              ; the folder, the stem and .nxb: at most PACK_AREA - 1
+        add     hl,de
+        add     hl,bc
+        ld      a,h
+        pop     hl
+        pop     de
+        or      a
+        jp      nz,.long
+        ld      a,b
+        or      c
+        jr      z,.ext
+        ldir
+.ext:   ld      hl,nb_ext
+        ld      bc,5
+        ldir
+.zero:  ld      a,d                         ; zeros to PACK_AREA
+        cp      high (NB_FULL + PACK_AREA)
+        jr      z,.open
+        xor     a
+        ld      (de),a
+        inc     de
+        jr      .zero
+.open:  ld      a,'*'
+        ld      hl,NB_FULL
+        ld      b,FA_READ
+        rst     $08
+        db      F_OPEN
+        call    nb_os
+        ld      hl,nb_h_missing
+        ret     c
+        ld      (nb_fh),a
+        ld      hl,NB_STAT
+        rst     $08
+        db      F_FSTAT
+        call    nb_os
+        ld      bc,0
+        jr      c,.shut
+        ld      a,(nb_fh)
+        ld      hl,NB_HEAD
+        ld      bc,512
+        rst     $08
+        db      F_READ
+        call    nb_os
+        jr      nc,.shut
+        ld      bc,0
+.shut:  push    bc
+        ld      a,(nb_fh)
+        rst     $08
+        db      F_CLOSE
+        call    nb_os
+        pop     bc
+        ld      a,b                         ; all 512 read
+        cp      high 512
+        jp      nz,.dmg
+        ld      a,c
+        or      a
+        jp      nz,.dmg
+        ld      hl,NB_HEAD                  ; its magic, its header's and entries' sizes, its CRC,
+        ld      de,nb_magic                 ; its length the file's
+        call    same_tag
+        jp      nz,.dmg
+        ld      hl,(NB_HEAD+6)
+        ld      de,512
+        or      a
+        sbc     hl,de
+        jp      nz,.dmg
+        ld      hl,(NB_HEAD+14)
+        ld      de,16
+        sbc     hl,de
+        jp      nz,.dmg
+        ld      ix,NB_HEAD
+        ld      bc,508
+        call    nb_crc
+        ld      (nb_tmp),hl
+        ld      (nb_tmp+2),de
+        ld      hl,nb_tmp
+        ld      de,NB_HEAD+508
+        call    same_tag
+        jp      nz,.dmg
+        ld      hl,NB_HEAD+8
+        ld      de,NB_STAT+7
+        call    same_tag
+        jp      nz,.dmg
+        ld      a,(NB_HEAD+4)               ; for this loader: major version 1,
+        cp      1
+        jp      nz,.other
+        ld      hl,NB_HEAD+24               ; the Next among its machines,
+        ld      bc,64
+        xor     a
+        cpir
+        jp      nz,.other
+        ld      hl,NB_HEAD+24
+.el:    ld      de,nb_machine
+.mc:    ld      a,(de)
+        or      a
+        jr      z,.me
+        cp      (hl)
+        jr      nz,.sk
+        inc     hl
+        inc     de
+        jr      .mc
+.me:    ld      a,(hl)
+        or      a
+        jr      z,.mok
+        cp      ','
+        jr      z,.mok
+.sk:    ld      a,(hl)
+        or      a
+        jp      z,.other
+        inc     hl
+        cp      ','
+        jr      nz,.sk
+        jr      .el
+.mok:   ld      ix,nb_gid                   ; and the game and the pictures the key's (the codec is
+        ld      hl,NB_HEAD+88               ; the game's to check: FITS changes with it)
+        ld      a,128
+        call    nb_same
+        jp      nz,.other
+        ld      ix,nb_fit
+        ld      hl,NB_HEAD+216
+        ld      a,64
+        call    nb_same
+        jp      nz,.other
+        ld      hl,0
+        ret
+.long:  ld      hl,nb_h_long
+        ret
+.dmg:   ld      hl,nb_h_damaged
+        ret
+.other: ld      hl,nb_h_other
+        ret
+
+; A word of the value at HL, C bytes left, ended by a space: its place and length at IX, HL and C past
+; the space. Carry if it is empty or no space ends it.
+nb_word:
+        ld      (ix+0),l
+        ld      (ix+1),h
+        ld      b,0
+.w:     ld      a,c
+        or      a
+        scf
+        ret     z
+        ld      a,(hl)
+        inc     hl
+        dec     c
+        cp      ' '
+        jr      z,.sp
+        inc     b
+        jr      .w
+.sp:    ld      a,b
+        ld      (ix+2),a
+        or      a
+        ret     nz
+        scf
+        ret
+
+; Z when the word at IX (nb_word's) is the text in the field at HL, of A bytes: shorter than the
+; field, and followed there by a zero.
+nb_same:
+        ex      de,hl                       ; DE the field
+        ld      c,(ix+2)
+        dec     a
+        cp      c
+        jr      c,.no
+        ld      l,(ix+0)
+        ld      h,(ix+1)
+        ld      b,c
+        inc     b
+.c:     dec     b
+        jr      z,.end
+        ld      a,(de)
+        or      a
+        jr      z,.no
+        cp      (hl)
+        jr      nz,.no
+        inc     hl
+        inc     de
+        jr      .c
+.end:   ld      a,(de)
+        or      a
+        ret
+.no:    ld      a,1
+        or      a
+        ret
+
+; INF1's value for the key at DE, its key and '=' zero-terminated: HL at it, C its length, B 0. Carry
+; when there is no such line in the bytes read, it is cut off by them, or it is 256 or more long.
+nb_value:
+        ld      hl,NB_INF
+        ld      bc,(nb_len)
+.line:  ld      a,b
+        or      c
+        scf
+        ret     z
+        push    de
+.cmp:   ld      a,(de)
+        or      a
+        jr      z,.match
+        ld      a,b
+        or      c
+        jr      z,.absent
+        ld      a,(de)
+        cp      (hl)
+        jr      nz,.other
+        inc     hl
+        dec     bc
+        inc     de
+        jr      .cmp
+.absent:
+        pop     de
+        scf
+        ret
+.other: pop     de
+.skip:  ld      a,b
+        or      c
+        scf
+        ret     z
+        ld      a,(hl)
+        inc     hl
+        dec     bc
+        cp      10
+        jr      nz,.skip
+        jr      .line
+.match: pop     de
+        push    hl
+        ld      de,0
+.value: ld      a,b
+        or      c
+        jr      z,.cut
+        ld      a,(hl)
+        cp      10
+        jr      z,.found
+        inc     hl
+        inc     de
+        dec     bc
+        jr      .value
+.cut:   pop     hl
+        scf
+        ret
+.found: pop     hl
+        ld      b,d
+        ld      c,e
+        ld      a,b
+        or      a
+        ret     z
+        scf
+        ret
+
+; DE: the decimal number at HL, of 1 to A digits, ending at the value's end (C bytes left) or at
+; anything not a digit; HL and C past it. Carry: no digit, more than A, or past 65535.
+nb_dec: ld      b,a
+        ld      de,0
+        ld      a,c
+        or      a
+        scf
+        ret     z
+        ld      a,(hl)
+        sub     '0'
+        cp      10
+        ccf
+        ret     c
+.d:     ld      a,c
+        or      a
+        ret     z
+        ld      a,(hl)
+        sub     '0'
+        cp      10
+        jr      nc,.end
+        inc     b
+        dec     b
+        scf
+        ret     z
+        dec     b
+        push    hl
+        push    af
+        ld      h,d
+        ld      l,e
+        add     hl,hl
+        jr      c,.ov
+        add     hl,hl
+        jr      c,.ov
+        add     hl,de
+        jr      c,.ov
+        add     hl,hl
+        jr      c,.ov
+        pop     af
+        ld      e,a
+        ld      d,0
+        add     hl,de
+        ex      de,hl
+        pop     hl
+        ret     c
+        inc     hl
+        dec     c
+        jr      .d
+.ov:    pop     af
+        pop     hl
+        scf
+        ret
+.end:   or      a
+        ret
+
+; DE:HL the CRC-32 of BC bytes at IX, zlib's.
+nb_crc: ld      hl,$ffff
+        ld      d,h
+        ld      e,l
+.b:     ld      a,(ix+0)
+        inc     ix
+        xor     l
+        ld      l,a
+        push    bc
+        ld      b,8
+.r:     srl     d
+        rr      e
+        rr      h
+        rr      l
+        jr      nc,.n
+        ld      a,d
+        xor     $ed
+        ld      d,a
+        ld      a,e
+        xor     $b8
+        ld      e,a
+        ld      a,h
+        xor     $83
+        ld      h,a
+        ld      a,l
+        xor     $20
+        ld      l,a
+.n:     djnz    .r
+        pop     bc
+        dec     bc
+        ld      a,b
+        or      c
+        jr      nz,.b
+        ld      a,l
+        cpl
+        ld      l,a
+        ld      a,h
+        cpl
+        ld      h,a
+        ld      a,e
+        cpl
+        ld      e,a
+        ld      a,d
+        cpl
+        ld      d,a
+        ret
+
+nb_os:  push    af
+        call    after_os
+        pop     af
+        ret
+
+nb_k_nxb:       db "nxb=",0
+nb_magic:       db "NXBP"
+nb_machine:     db "spectrum-next",0
+nb_ext:         db ".nxb",0
+nb_h_missing:   db "Needs its .nxb beside the patch",0
+nb_h_damaged:   db "Its .nxb pack is damaged",0
+nb_h_other:     db "The .nxb is for another build",0
+nb_h_long:      db "The path to its .nxb is too long",0
+        db      "NXQ1"
+nb_end:
+nb_size         equ nb_end - nb_start
+        assert  nb_end <= NB_PATH, "the pack's check runs into the path it keeps"
+        display "pack check part: ", /d, nb_size, " of ", /d, NB_PATH - NB_AT
+        ent
 FILE_CIDLE_AT   equ FILE_PAKSTUB_AT + PAKSTUB_LEN + 4
 FILE_LOOK_AT    equ FILE_CIDLE_AT + ci_size
+FILE_NXB_AT     equ FILE_LOOK_AT + look_size
 FILE_PAK_AT     equ FILE_CACHE_AT + cache_size
 FILE_PAKSTUB_AT equ FILE_PAK_AT + pak_size
 

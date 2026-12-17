@@ -4,7 +4,7 @@
 
 ## Files a contributor needs
 
-For a contributor release, ship `Game.nxc`, `Game.nfo` and `Game.nxcr` together, and `Game.nxb` when the patch has painted scenery ([NXB-FORMAT.md](NXB-FORMAT.md), a draft). The player can run any existing patch under the [NXC specification](NXC-FORMAT.md). An editor looks for the recipe with the same stem as the selected patch, or lets the contributor select it explicitly. A contributor supplies their own matching original game. The recipe carries metadata, locations and encoding instructions. Game dumps, extracted art, music, dialogue and executable scripts belong outside it.
+For a contributor release, ship `Game.nxc`, `Game.nfo` and `Game.nxcr` together, and `Game.nxb` when the patch has painted scenery ([NXB-FORMAT.md](NXB-FORMAT.md), 1.0). The player can run any existing patch under the [NXC specification](NXC-FORMAT.md). An editor looks for the recipe with the same stem as the selected patch, or lets the contributor select it explicitly. A contributor supplies their own matching original game. The recipe carries metadata, locations and encoding instructions. Game dumps, extracted art, music, dialogue and executable scripts belong outside it.
 
 The editor applies the **selected patch** to the matching original, exports the current assets, imports the contributor's changes and saves a new patch. A contributor who opens a patch with repainted sprites gets those sprites. Opening a derived patch resumes from the saved work. All steps must work offline with the editor and the codecs it advertises.
 
