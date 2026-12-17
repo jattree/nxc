@@ -6,6 +6,51 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.16: a menu without its main line, and a toggle line that reads the other way round
+
+- **What:** two optional `INF1` keys ([NXC-FORMAT.md](NXC-FORMAT.md), "INF1"). `main_line=none`: the menu has no main
+  line and the rebuilt NexClash game is always the one that starts. `toggle_on_1` to `toggle_on_4`: a name for the line
+  of the toggle of that choice, which then reads `[ ON]` with its set not chosen and `[OFF]` with it. Neither changes a
+  build. La Abadia del Crimen 1.1 uses both: no "Colour clash fix" line, and `Music [ ON]`.
+- **Reader needs:** nothing: no level, no flag. A loader that does not know them shows the main line and the toggle's
+  own name, as before.
+- **The dot command:** both keys are read by the pack check's part (`nb_names`), which is now read in for every patch.
+- **Tools:** `nxc.py make --no-main-line`; `nxc.py set PATCH GAME main_line none` and `toggle_on_N NAME`.
+- **Stubs, vectors:** none changed. `tests/test_nxc_main_line.py`, `tests/test_nexclash_main_line.py` and
+  `tests/test_nexclash_toggle_on.py`.
+
+## 26.12.16: the release, INSTALL.NEX and the update over Wi-Fi carry the `.nxb`
+
+- **What:** no change to the `.nxc` format. A published patch whose `INF1` has the `nxb=` line ships its `.nxb` beside
+  it, in the release folder, its zip, `RELEASE.TXT` and `FILES.TXT`. `patches/manifest.tsv` gains a fifth column,
+  `pack md5`. `tools/make_release.py` refuses a release when a patch's pack is missing, is not the MD5 the manifest
+  gives, fails the menu's check against the `nxb=` line (`nxc.py nxb-check`), fails the checks
+  [NXB-FORMAT.md](NXB-FORMAT.md) gives tools on a computer (the table CRC, keys ascending, entries in place, every
+  entry's CRC-32, the text fields, the zero bytes), or is not the size and SHA-256 the `.nxcr` beside it records; and
+  when a patch with no `nxb=` line has a pack MD5 or a `.nxb` beside it. `KNOWN.TXT` lists each `.nxb` an earlier
+  release published. `tools/catalogue_add.py add` brings `PATCH.nxb` along with its MD5.
+- **On the card:** `INSTALL.NEX` and `tools/setup_card.py` needed no change: every file `RELEASE.TXT` lists in a patch
+  folder is checked before any change, copied, updated and removed with the patch, and its game counted once. The
+  update over Wi-Fi fetches a `.nxb` as it fetches any file of the list; the reference client
+  (`tools/nxc_update_ref.py`) and the launcher's PLAN part (`firmware/upd_plan.asm`) now take a `.nxb` as a file
+  `KNOWN.TXT` may know, as they take a `.nxc` or `.nfo` ([UPDATE-PROTOCOL.md](UPDATE-PROTOCOL.md)). NXC Card Builder
+  copies only games and leaves the `.nxb` alone.
+- **Reader needs:** nothing.
+- **Binaries:** `sdcard/dot/NXC` (the launcher, for its PLAN part) and `firmware/INSTALL.NEX`, which carries it, are
+  assembled again. The loader and its hand-off are unchanged.
+- **Tests:** `tests/test_make_release.py` (`Packs`), `tests/test_catalogue_add.py` (`AddWithPack`),
+  `tests/test_nxc_update_ref.py` (`Packs`) and `tests/test_install_jobs.py` (on the Z80 harness, `INSTALL.NEX`
+  against `setup_card.py`) each refuse a missing pack, a damaged one and another patch's, and change nothing.
+  `tests/test_upd_plan.py` (`test_picture_packs`) runs the launcher's PLAN part against the reference client, and
+  `cardbuilder/src/card.rs` (`a_picture_pack_beside_the_patch_is_left_alone`) finds the pack unread and unchanged.
+  End to end in OverSpec under NextZXOS, with a test release (not published) holding 3D Stock Car 1.2 and its pack:
+  INSTALL on a card with no nxc, and UPDATE on a card set up from release 2026-12-02 f49f0b3, each put the `.nxb`
+  beside the `.nxc` the same as the release's, byte for byte, and listed it in the record; the patch menu then offered
+  Painted scenery, the loader wrote the pack's path into the game, and the game showed the painted stadium. The
+  update over Wi-Fi was run with the reference client against that release on a local site, not on a Next or in an
+  emulator.
+- **Vectors:** none changed.
+
 ## 26.12.16: recipes describe `.nxb` entries; every recipe asset both ways
 
 - **What:** no change to the `.nxc` format. A recipe can list the packs beside its patch (`packs`) and assets whose

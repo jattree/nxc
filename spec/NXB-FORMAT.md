@@ -1,7 +1,8 @@
 # NXC scenery pack (`.nxb`), format 1.0
 
 **Status.** 1.0, frozen 2026-12-16: a change to the layout is a new version. No released patch uses it yet; test
-builds do. See [NXC-SYSTEM.md](NXC-SYSTEM.md) for where it fits and what supports it today.
+builds do. The release, `INSTALL.NEX` and the update over Wi-Fi carry a patch's pack beside it, and
+`tools/make_release.py` makes the checks below for tools on a computer before it builds a release. See [NXC-SYSTEM.md](NXC-SYSTEM.md) for where it fits and what supports it today.
 
 A `.nxb` holds one patch's painted scenery for one machine: a header, a table of entries sorted by key, then the
 entries' bytes. It sits beside the patch with the patch's stem: `Game.nxc` and `Game.nxb`. The patch never holds the

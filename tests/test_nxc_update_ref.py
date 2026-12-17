@@ -8,10 +8,12 @@ new launcher, changed patches and clips, then to one with changed clip chunks; a
 from __future__ import annotations
 
 import hashlib
+import re
 import shutil
 import subprocess
 import sys
 import unittest
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -747,6 +749,181 @@ class MdirLines(unittest.TestCase):
 
 def setup_card_finds(root: Path, *parts) -> bool:
     return F.setup_card.find(str(root), *parts) is not None
+
+
+ALPHA_PACK = "%s/%s.nxb" % (GAMES[0], GAMES[0])
+OMEGA = "Omega (1991)(G)"
+
+
+class Packs(unittest.TestCase):
+    """A picture pack (.nxb) beside its patch, as a file of the release like the rest. R0: Alpha and Beta, no pack.
+    R1: a pack for Alpha (its patch the same), and Omega new with its pack. R2: Alpha's pack repainted, Omega's gone.
+    Each update fetches the pack with its patch and leaves the card as UPDATE does, the record byte for byte; a game
+    whose pack alone changed counts as updated. A missing, damaged or other patch's pack on the site changes nothing."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(HERE))
+        import pack_fixtures as P
+        cls.tmp = F.TempDir()
+        w = cls.tmp.path
+        cls.pack1, cls.pack2 = P.pack_bytes(), P.pack_bytes(entries=((1, b"\x66" * 60), (2, b"\x77" * 30)), revision=2)
+        cls.omega_pack = P.pack_bytes(game_id="omega-1991", fits="omega.rooms.1")
+        patches = fake_patches(w / "p0", {g: g.encode() + b" v1" for g in GAMES[:2]})
+        cls.r0 = Path(F.make_release.build(str(w / "r0"), patches=str(patches), make_zip=False, say=F.quiet,
+                                           date="2026-12-01", with_history=False, show=False))
+        cls.r1 = w / "r1" / "nxc-install"
+        shutil.copytree(cls.r0, cls.r1)
+        cls.r1_id = F.remake(cls.r1, "2026-12-02", patches={
+            ALPHA_PACK: cls.pack1, "%s/%s.nxc" % (OMEGA, OMEGA): b"Omega v1", "%s/%s.nfo" % (OMEGA, OMEGA): b"nfo O",
+            "%s/%s.nxb" % (OMEGA, OMEGA): cls.omega_pack})
+        cls.r2 = w / "r2" / "nxc-install"
+        shutil.copytree(cls.r1, cls.r2)
+        (cls.r2 / "nxc" / OMEGA / ("%s.nxb" % OMEGA)).unlink()
+        cls.r2_id = F.remake(cls.r2, "2026-12-03", patches={ALPHA_PACK: cls.pack2})
+        cls.card0 = F.fake_card(w / "card0")
+        F.install(cls.card0, cls.r0)
+        cls.site1 = F.site_for(cls.r1, w / "site1", "20261202100000")
+        cls.site2 = F.site_for(cls.r2, w / "site2", "20261203100000", previous=None)
+        cls.server1, cls.server2 = ref.serve(cls.site1), ref.serve(cls.site2)
+        cls.oracle1, cls.summary1 = F.oracle(cls.card0, cls.r1, w / "oracle1")
+        cls.n = 0
+
+    @classmethod
+    def tearDownClass(cls):
+        for s in (cls.server1, cls.server2):
+            s.shutdown()
+            s.server_close()
+        cls.tmp.cleanup()
+
+    def tearDown(self):
+        self.server1.RequestHandlerClass.faults.clear()
+
+    def site(self, server=None) -> ref.Site:
+        return ref.Site("http://127.0.0.1:%d" % (server or self.server1).server_address[1], timeout=5)
+
+    def fresh(self, card=None) -> Path:
+        Packs.n += 1
+        out = self.tmp.path / ("run%d" % Packs.n)
+        shutil.copytree(card or self.card0, out)
+        return out
+
+    def finished(self, root: Path, oracle: Path):
+        ref.start(ref.HostCard(str(root)), say=F.quiet)
+        self.assertEqual(F.diff(F.tree(root), F.tree(oracle)), [])
+        self.assertEqual((root / "nxc" / "INSTALLED.TXT").read_bytes(), (oracle / "nxc" / "INSTALLED.TXT").read_bytes())
+
+    def object_of(self, release: Path, rid: str, path: str) -> str:
+        rows = ref.parse_files(F.make_release.files_list(str(release)), rid)
+        return ref.object_path(next(h for h, _, _, _, p in rows if p == path))
+
+    def test_the_pack_comes_with_its_patch(self):
+        root = self.fresh()
+        card, site = ref.HostCard(str(root)), self.site()
+        self.assertEqual(ref.check(card, site, PUB, today="2026-12-02"), "Update ready: 2 games. Press U")
+        said = ref.update(card, site, PUB, say=F.quiet)
+        self.assertEqual(said, "Updated to %s: 1 new, 1 updated, 0 removed. Open NXC Games again" % self.r1_id)
+        self.assertEqual({k: self.summary1[k] for k in ("new", "updated", "removed")}, {"new": 1, "updated": 1, "removed": 0})
+        self.finished(root, self.oracle1)
+        self.assertEqual((root / "nxc" / ALPHA_PACK).read_bytes(), self.pack1)
+        self.assertEqual((root / "nxc" / OMEGA / ("%s.nxb" % OMEGA)).read_bytes(), self.omega_pack)
+        fetched = {p for p, _, _ in site.log}
+        for path in ("nxc/" + ALPHA_PACK, "nxc/%s/%s.nxb" % (OMEGA, OMEGA), "nxc/%s/%s.nxc" % (OMEGA, OMEGA)):
+            self.assertIn(self.object_of(self.r1, self.r1_id, path), fetched, path)
+        record = (root / "nxc" / "INSTALLED.TXT").read_bytes()
+        self.assertIn(b"%08x %d nxc/%s\r\n" % (zlib.crc32(self.pack1), len(self.pack1), ALPHA_PACK.encode()), record)
+
+    def updated_to_r1(self) -> Path:
+        root = self.fresh()
+        card = ref.HostCard(str(root))
+        ref.update(card, self.site(), PUB, say=F.quiet)
+        ref.start(card, say=F.quiet)
+        ref.start(card, say=F.quiet)
+        return root
+
+    def test_a_pack_repainted_and_a_pack_gone(self):
+        root = self.updated_to_r1()
+        oracle, summary = F.oracle(root, self.r2, self.tmp.path / ("oracle2-%d" % Packs.n))
+        self.assertEqual({k: summary[k] for k in ("new", "updated", "removed")}, {"new": 0, "updated": 2, "removed": 0})
+        site = self.site(self.server2)
+        said = ref.update(ref.HostCard(str(root)), site, PUB, say=F.quiet)
+        self.assertEqual(said, "Updated to %s: 0 new, 2 updated, 0 removed. Open NXC Games again" % self.r2_id)
+        self.finished(root, oracle)
+        self.assertEqual((root / "nxc" / ALPHA_PACK).read_bytes(), self.pack2)
+        self.assertFalse((root / "nxc" / OMEGA / ("%s.nxb" % OMEGA)).exists())
+        self.assertTrue((root / "nxc" / OMEGA / ("%s.nxc" % OMEGA)).exists())
+        fetched = sorted(p for p, _, _ in site.log if p.startswith("/nxc/o/"))
+        self.assertEqual(fetched, [self.object_of(self.r2, self.r2_id, "nxc/" + ALPHA_PACK)])
+
+    def test_an_earlier_pack_not_in_the_record_needs_known_txt(self):
+        """A card whose record lacks Alpha's pack (put there by hand), which is R1's: only KNOWN.TXT says it is nxc's.
+        The client fetches KNOWN.TXT for it and replaces it, as UPDATE does. A pack no release published is the
+        player's: both leave it."""
+        other = self.omega_pack[:-1] + b"\x01"
+        for pack, ours in ((self.pack1, True), (other, False)):
+            with self.subTest(ours=ours):
+                root = self.updated_to_r1()
+                (root / "nxc" / ALPHA_PACK).write_bytes(pack)
+                rec = root / "nxc" / "INSTALLED.TXT"
+                rec.write_bytes(b"".join(l for l in rec.read_bytes().splitlines(keepends=True) if b".nxb" not in l
+                                         or OMEGA.encode() in l))
+                oracle, _ = F.oracle(root, self.r2, self.tmp.path / ("ok%d" % Packs.n))
+                site = self.site(self.server2)
+                ref.update(ref.HostCard(str(root)), site, PUB, say=F.quiet)
+                self.finished(root, oracle)
+                self.assertIn(self.object_of(self.r2, self.r2_id, "KNOWN.TXT"), [p for p, _, _ in site.log])
+                self.assertEqual((root / "nxc" / ALPHA_PACK).read_bytes(), self.pack2 if ours else other)
+
+    def refused_and_unchanged(self, path: str, data: bytes | None, pattern: str):
+        obj = self.object_of(self.r1, self.r1_id, path)
+        root = self.fresh()
+        if data is None:
+            gone = self.site1 / obj.lstrip("/")
+            saved = gone.read_bytes()
+            gone.unlink()
+        else:
+            self.server1.RequestHandlerClass.faults[obj] = data
+        try:
+            with self.assertRaisesRegex(ref.Failed, pattern):
+                ref.update(ref.HostCard(str(root)), self.site(), PUB, say=F.quiet)
+        finally:
+            if data is None:
+                gone.write_bytes(saved)
+        self.assertEqual(F.diff(F.tree(root), F.tree(self.card0)), [])          # nothing outside c:/nxcupd
+        self.assertFalse((root / "nxcupd" / "PLAN.TXT").exists())
+        self.server1.RequestHandlerClass.faults.clear()
+        ref.update(ref.HostCard(str(root)), self.site(), PUB, say=F.quiet)       # and U again finishes it
+        self.finished(root, self.oracle1)
+
+    def test_a_pack_missing_from_the_site(self):
+        self.refused_and_unchanged("nxc/" + ALPHA_PACK, None, "404")
+
+    def test_a_damaged_pack(self):
+        bad = bytearray(self.pack1)
+        bad[600] ^= 1
+        self.refused_and_unchanged("nxc/" + ALPHA_PACK, bytes(bad), "wrong copy of %s.nxb" % re.escape(GAMES[0]))
+
+    def test_another_patchs_pack(self):
+        self.refused_and_unchanged("nxc/" + ALPHA_PACK, self.omega_pack, "wrong copy of %s.nxb" % re.escape(GAMES[0]))
+
+    def test_a_power_cut_at_every_change(self):
+        before, after = F.tree(self.card0), F.tree(self.oracle1)
+        probe = ref.HostCard(str(self.fresh()))
+        ref.update(probe, self.site(), PUB, say=F.quiet)
+        for k in range(probe.changes):
+            root = self.fresh()
+            card = ref.HostCard(str(root))
+            card.cut_at = k
+            with self.assertRaises(ref.PowerCut):
+                ref.update(card, self.site(), PUB, say=F.quiet)
+            card.cut_at = None
+            if not card.exists("dot/NXC"):
+                self.assertTrue(ref.rescue_launcher(card), k)
+            ref.start(card, say=F.quiet)
+            ref.start(card, say=F.quiet)
+            self.assertIn(F.tree(root), (before, after), "cut %d: %s" % (k, F.diff(F.tree(root), after)))
+            ref.update(card, self.site(), PUB, say=F.quiet)
+            self.finished(root, self.oracle1)
 
 
 class OwnersCard(unittest.TestCase):

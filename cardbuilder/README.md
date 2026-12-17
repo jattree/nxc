@@ -20,7 +20,9 @@ What it never does:
 - download a game, or take one from anywhere but the folder or zip you give it;
 - change or delete one of your files, on the computer or on the card: a copy goes in under a temporary name, is
   checked, then renamed, and never over a file already there. The one file it removes is the launcher's own cache,
-  `nxc/LAUNCH.DAT`, which NXC Games makes again, so that it looks at every folder and sees the new games at once.
+  `nxc/LAUNCH.DAT`, which NXC Games makes again, so that it looks at every folder and sees the new games at once;
+- copy a patch, its `.nfo` or its picture pack (`.nxb`): those come with `INSTALL.NEX` or an update, and it leaves
+  them as they are (tested with 3D Stock Car 1.2 and its pack, 2026-12-16).
 
 | Key | |
 |---|---|

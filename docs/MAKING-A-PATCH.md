@@ -17,7 +17,10 @@ against the original game, emulator runs, coverage, and hardware runs where ther
 patch too: `patch_by` and `colours_by` on the menu, and the full `credit` (NexClash and Dean Woodyatt always) in the
 `.nfo`.
 
-For every new contributor release, ship the matching `.nxcr` beside the `.nxc` and `.nfo`. Record each verified asset as you map it, including any shared storage and the option that owns the edit. Use the [NXCR standard and release checks](../spec/NXCR-FORMAT.md) and [worked example](../tests/vectors/vector.nxcr) to check that someone else can continue from the release with their own original. A new or updated patch's recipe explains everything the patch adds, every asset can be exported and imported, and taking everything out and putting it back unchanged rebuilds the patch byte for byte (NXCR-FORMAT.md, "What a recipe explains").
+For every new contributor release, ship the matching `.nxcr` beside the `.nxc` and `.nfo`. A patch whose `INF1` names a
+picture pack (`nxb=`, [NXB-FORMAT.md](../spec/NXB-FORMAT.md)) ships its `.nxb` beside it too: `tools/catalogue_add.py
+add` brings `PATCH.nxb` along, and `patches/manifest.tsv` gives the pack's MD5 in its fifth column, `pack md5`, which
+`tools/make_release.py` checks with the pack itself before it builds a release. Record each verified asset as you map it, including any shared storage and the option that owns the edit. Use the [NXCR standard and release checks](../spec/NXCR-FORMAT.md) and [worked example](../tests/vectors/vector.nxcr) to check that someone else can continue from the release with their own original. A new or updated patch's recipe explains everything the patch adds, every asset can be exported and imported, and taking everything out and putting it back unchanged rebuilds the patch byte for byte (NXCR-FORMAT.md, "What a recipe explains").
 
 ## The steps
 
