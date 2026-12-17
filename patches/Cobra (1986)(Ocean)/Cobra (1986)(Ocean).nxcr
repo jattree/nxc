@@ -1,8 +1,8 @@
 {
   "format": "NXCR",
   "format_version": "1.0",
-  "recipe_id": "nxc.cobra-1986-ocean",
-  "revision": 2,
+  "recipe_id": "nxc.cobra",
+  "revision": 1,
   "game": {
     "id": "cobra",
     "title": "Cobra"
@@ -16,7 +16,6 @@
   "targets": {
     "target-0": {
       "release": "Ocean, 1986",
-      "machine": "spectrum-48k",
       "files": [
         {
           "name": "Cobra (1986)(Ocean).z80",
@@ -24,7 +23,8 @@
           "size": 42218,
           "sha256": "2b51c167e04eebe8a843586c685ac5143aced7ad3a439db58fb36ccde7525cba"
         }
-      ]
+      ],
+      "machine": "spectrum-48k"
     }
   },
   "views": {
@@ -37,7 +37,6 @@
       "mask": [],
       "banks_sha256": "4aacd2d6b5b77fe9cba132212fd74d9639eb6e4ce7339b673fd80f23c2e098b5",
       "coverage": {
-        "options": "unmapped",
         "trainers": "unmapped"
       }
     },
@@ -48,11 +47,11 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "5bc4f3e4950de5ff8b38727621a1424dae69221d47ae291844f9f91b80bed8ef",
+      "banks_sha256": "f53d8eb481167320adf59dbe8bafeb7e77b490913382dd6d9df50dd9fea3c818",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "partial",
-        "loading-screens": "partial"
+        "trainers": "complete",
+        "loading-screens": "complete",
+        "options": "complete"
       }
     },
     "set-0": {
@@ -60,29 +59,306 @@
       "sets": [
         {
           "stream": 0,
-          "kind": "colours",
-          "name": "Enhanced"
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 21,
+          "offset": 1041,
+          "length": 32
+        },
+        {
+          "bank": 21,
+          "offset": 1009,
+          "length": 30
+        }
+      ],
+      "banks_sha256": "65bebac35cb61f78294ab38a9b5db16b3e69e436ef77950bf233fda77fdbaaa0",
+      "coverage": {
+        "trainers": "complete",
+        "sprites": "partial",
+        "palettes": "partial",
+        "hud": "partial",
+        "loading-screens": "complete",
+        "options": "complete"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
         }
       ],
       "targets": [
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "b63641fa3bfe7a96275bb8de64093aab6c826661fadbf5c2e41b3512bcedd757",
+      "banks_sha256": "15d8f5f66b661783c6297d93c6f3ab9b1ac2a51b505de86c9aae8ed476e5fb7c",
       "coverage": {
-        "options": "unmapped",
-        "trainers": "unmapped",
-        "playfields": "partial",
-        "sprites": "partial"
+        "trainers": "complete",
+        "loading-screens": "complete",
+        "options": "complete",
+        "playfields": "complete"
       }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Enhanced colours"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Painted scenery"
+        }
+      ],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 21,
+          "offset": 1041,
+          "length": 32
+        },
+        {
+          "bank": 21,
+          "offset": 1009,
+          "length": 30
+        }
+      ],
+      "banks_sha256": "faf44c50e914b05089af318caf7a39b5e508e39b705cd4915257dfe72dfa8da2",
+      "coverage": {
+        "trainers": "complete",
+        "sprites": "partial",
+        "palettes": "partial",
+        "hud": "partial",
+        "loading-screens": "complete",
+        "options": "complete",
+        "playfields": "complete"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Enhanced colours",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Enhanced colours"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Coloured hardware sprites for Cobretti, the enemies, Ingrid, burgers, weapons and effects (sprite-colours; the painted poses in the prepared-pattern store, banks 18-20), and the painted instrument panel on the tilemap: a jade cobra, boxing-glove lives, a live SKORE, four weapon cards and the dissolving duck meter (panel-colours, banks 30-31). Its code: bank 21 (0xC000 while it runs), the bridge at 0xAE36 and the game sites 0xA241 (e_duck, was 111113181A), 0x8EA4 (e_life, was 32D8FC), 0x9D0B (e_map, was FD21B0FC), 0x8DDD (e_round, was C36239), 0x8F15 (e_sprint, was CD69A3), 0x8F2F (e_swap, was CD1BA9). Off by default.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Painted scenery",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Painted City, Country and Factory scenery on Layer 2 with independently scrolling painted ground on the tilemap (city, country, factory), read from the .nxb picture pack beside the patch at the start of each round, only when the stage changes. Its code: bank 21 (0xE000), the pack's reader in bank 22, the bridge at 0xAE8B and the game sites 0x9E24 (s_cap, was 2AF68B), 0x9D10 (s_ground, was CD539D), 0x8E48 (s_stars, was CD4DA0), 0x8DF9 (s_round, was CD179A), 0x8F08 (s_over, was F1280A), 0x8F32 (s_level, was FD342C). Without the pack, or with another, the game shows its own scenery. Off by default.",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "hook-sprites": {
+      "label": "Figures as sprites",
+      "effect": "display",
+      "binding": "base",
+      "description": "The masked plotter, the bullets, the frame ends, the round start and the text printers (nexclash/cobra.py SITES_ORIG) put the figures on hardware sprites in the game's own colours; the game still decides every collision.",
+      "verification": "The base replayed against the original game's recordings (nexclash cobra.verify); each option against the base at every site the recordings reach (cobra_enhanced.verify_options), unit tests on the paths they do not reach.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "enhanced-colours": {
+      "label": "Painted figures and panel",
+      "effect": "display",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Enhanced colours"
+      },
+      "description": "Coloured hardware sprites for Cobretti, the enemies, Ingrid, burgers, weapons and effects (sprite-colours; the painted poses in the prepared-pattern store, banks 18-20), and the painted instrument panel on the tilemap: a jade cobra, boxing-glove lives, a live SKORE, four weapon cards and the dissolving duck meter (panel-colours, banks 30-31). Its code: bank 21 (0xC000 while it runs), the bridge at 0xAE36 and the game sites 0xA241 (e_duck, was 111113181A), 0x8EA4 (e_life, was 32D8FC), 0x9D0B (e_map, was FD21B0FC), 0x8DDD (e_round, was C36239), 0x8F15 (e_sprint, was CD69A3), 0x8F2F (e_swap, was CD1BA9). Off by default.",
+      "verification": "The base replayed against the original game's recordings (nexclash cobra.verify); each option against the base at every site the recordings reach (cobra_enhanced.verify_options), unit tests on the paths they do not reach.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ],
+      "assets": [
+        "pose-b5d0",
+        "pose-b630",
+        "pose-b690",
+        "pose-b6f0",
+        "pose-b8d0",
+        "pose-b960",
+        "pose-b9f0",
+        "pose-ba80",
+        "pose-bb10",
+        "pose-bba0",
+        "pose-bc30",
+        "pose-bcc0",
+        "pose-bd50",
+        "pose-be10",
+        "pose-bed0",
+        "pose-bf90",
+        "pose-c050",
+        "pose-c110",
+        "pose-c1d0",
+        "pose-c290",
+        "pose-c350",
+        "pose-c410",
+        "pose-c4d0",
+        "pose-c590",
+        "pose-c650",
+        "pose-c710",
+        "pose-c7d0",
+        "pose-c890",
+        "pose-c950",
+        "pose-ca10",
+        "pose-cad0",
+        "pose-cb90",
+        "pose-cc50",
+        "pose-cce0",
+        "pose-cdd0",
+        "pose-ce90",
+        "pose-cfb0",
+        "pose-d070",
+        "pose-d130",
+        "pose-d1f0",
+        "pose-d2b0",
+        "pose-d370",
+        "pose-d3a0",
+        "pose-d3d0",
+        "pose-d400",
+        "pose-d430",
+        "pose-d460",
+        "pose-d490",
+        "pose-d4c0",
+        "pose-d4f0",
+        "pose-d520",
+        "pose-d550",
+        "pose-d5b0",
+        "pose-d610",
+        "pose-d670",
+        "pose-d6d8",
+        "pose-d768",
+        "pose-d7f8",
+        "pose-d888",
+        "pose-d918",
+        "pose-d9d8",
+        "pose-da98",
+        "pose-db58",
+        "pose-dc18",
+        "pose-dcd8",
+        "pose-dd98",
+        "pose-de58",
+        "pose-df18",
+        "pose-dfd8",
+        "pose-e098",
+        "pose-e158",
+        "pose-e218",
+        "pose-e2d8",
+        "pose-e398",
+        "pose-e458",
+        "pose-e928",
+        "pose-e9b8",
+        "pose-ea48",
+        "pose-ead8",
+        "pose-eb68",
+        "pose-ebc8",
+        "pose-ec28",
+        "pose-ec88",
+        "pose-ece8",
+        "pose-ed18",
+        "pose-ed48",
+        "pose-ed78",
+        "pose-eda8",
+        "pose-edd8",
+        "pose-ee08",
+        "pose-ee38",
+        "sprite-colours",
+        "panel-colours"
+      ]
+    },
+    "painted-scenery": {
+      "label": "Painted scenery",
+      "effect": "display",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
+      },
+      "description": "Painted City, Country and Factory scenery on Layer 2 with independently scrolling painted ground on the tilemap (city, country, factory), read from the .nxb picture pack beside the patch at the start of each round, only when the stage changes. Its code: bank 21 (0xE000), the pack's reader in bank 22, the bridge at 0xAE8B and the game sites 0x9E24 (s_cap, was 2AF68B), 0x9D10 (s_ground, was CD539D), 0x8E48 (s_stars, was CD4DA0), 0x8DF9 (s_round, was CD179A), 0x8F08 (s_over, was F1280A), 0x8F32 (s_level, was FD342C). Without the pack, or with another, the game shows its own scenery. Off by default.",
+      "verification": "The base replayed against the original game's recordings (nexclash cobra.verify); each option against the base at every site the recordings reach (cobra_enhanced.verify_options), unit tests on the paths they do not reach.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "loading-screen": {
+      "label": "Loading screen",
+      "effect": "display",
+      "binding": "base",
+      "description": "The game's own loading screen, shown while the patch applies.",
+      "verification": "The base replayed against the original game's recordings (nexclash cobra.verify); each option against the base at every site the recordings reach (cobra_enhanced.verify_options), unit tests on the paths they do not reach.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "loading-screen"
+      ]
+    },
+    "cheats": {
+      "label": "Cheats",
+      "effect": "logic",
+      "binding": "base",
+      "description": "Infinite lives, Immunity, Unlimited weaponry (trainer-table), all off by default.",
+      "verification": "The base replayed against the original game's recordings (nexclash cobra.verify); each option against the base at every site the recordings reach (cobra_enhanced.verify_options), unit tests on the paths they do not reach.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "trainer-table"
+      ]
     }
   },
   "assets": {
     "loading-screen": {
-      "label": "Loading screen shown during patching",
+      "label": "Loading screen",
       "kind": "loading-screens",
-      "view": "base",
-      "access": "preview",
+      "access": "editable",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
       "params": {
@@ -91,258 +367,26 @@
           "target-0": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1"
         }
       },
-      "spans": []
+      "spans": [],
+      "view": "base",
+      "owner": "base"
     },
     "trainer-table": {
-      "label": "Trainer POKEs in patch order",
+      "label": "Cheats: each one's POKEs (bank, offset, value)",
       "kind": "trainers",
-      "view": "base",
-      "access": "preview",
+      "access": "editable",
       "file": "trainer-table.csv",
       "codec": "nxc.trainers@1",
       "params": {},
       "spans": [],
-      "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+      "view": "base",
+      "owner": "base"
     },
-    "city": {
-      "label": "City scrolling scenery",
-      "kind": "playfields",
-      "view": "set-0",
-      "access": "preview",
-      "file": "city.png",
-      "codec": "nxc.cobra.scenery@1",
-      "params": {
-        "palette": {
-          "bank": 21,
-          "offset": 1864,
-          "length": 84
-        },
-        "first_tile_page": 45
-      },
-      "spans": [
-        {
-          "bank": 21,
-          "offset": 8192,
-          "length": 8192
-        },
-        {
-          "bank": 22,
-          "offset": 8192,
-          "length": 8192
-        },
-        {
-          "bank": 23,
-          "offset": 0,
-          "length": 8192
-        },
-        {
-          "bank": 23,
-          "offset": 8192,
-          "length": 8192
-        },
-        {
-          "bank": 24,
-          "offset": 0,
-          "length": 2688
-        }
-      ]
-    },
-    "city-ground": {
-      "label": "City scrolling ground",
-      "kind": "playfields",
-      "view": "set-0",
-      "access": "preview",
-      "file": "city-ground.png",
-      "codec": "nxc.indexed-blocks@1",
-      "params": {
-        "width": 48,
-        "height": 16,
-        "runs": [
-          {
-            "w": 8,
-            "h": 8,
-            "cols": 6,
-            "rows": 2
-          }
-        ],
-        "palettes": [
-          {
-            "span": {
-              "bank": 22,
-              "offset": 1536,
-              "length": 32
-            },
-            "first": 0
-          }
-        ],
-        "packed_nibbles": true
-      },
-      "spans": [
-        {
-          "bank": 22,
-          "offset": 0,
-          "length": 384
-        }
-      ]
-    },
-    "country": {
-      "label": "Country scrolling scenery",
-      "kind": "playfields",
-      "view": "set-0",
-      "access": "preview",
-      "file": "country.png",
-      "codec": "nxc.cobra.scenery@1",
-      "params": {
-        "palette": {
-          "bank": 21,
-          "offset": 1949,
-          "length": 74
-        },
-        "first_tile_page": 51
-      },
-      "spans": [
-        {
-          "bank": 24,
-          "offset": 8192,
-          "length": 8192
-        },
-        {
-          "bank": 25,
-          "offset": 8192,
-          "length": 8192
-        },
-        {
-          "bank": 26,
-          "offset": 0,
-          "length": 8192
-        },
-        {
-          "bank": 26,
-          "offset": 8192,
-          "length": 8192
-        },
-        {
-          "bank": 27,
-          "offset": 0,
-          "length": 896
-        }
-      ]
-    },
-    "country-ground": {
-      "label": "Country scrolling ground",
-      "kind": "playfields",
-      "view": "set-0",
-      "access": "preview",
-      "file": "country-ground.png",
-      "codec": "nxc.indexed-blocks@1",
-      "params": {
-        "width": 48,
-        "height": 16,
-        "runs": [
-          {
-            "w": 8,
-            "h": 8,
-            "cols": 6,
-            "rows": 2
-          }
-        ],
-        "palettes": [
-          {
-            "span": {
-              "bank": 25,
-              "offset": 1536,
-              "length": 32
-            },
-            "first": 0
-          }
-        ],
-        "packed_nibbles": true
-      },
-      "spans": [
-        {
-          "bank": 25,
-          "offset": 0,
-          "length": 384
-        }
-      ]
-    },
-    "factory": {
-      "label": "Factory scrolling scenery",
-      "kind": "playfields",
-      "view": "set-0",
-      "access": "preview",
-      "file": "factory.png",
-      "codec": "nxc.cobra.scenery@1",
-      "params": {
-        "palette": {
-          "bank": 21,
-          "offset": 2024,
-          "length": 78
-        },
-        "first_tile_page": 57,
-        "stripe_palette": {
-          "bank": 21,
-          "offset": 2134,
-          "length": 16
-        }
-      },
-      "spans": [
-        {
-          "bank": 27,
-          "offset": 8192,
-          "length": 8192
-        },
-        {
-          "bank": 28,
-          "offset": 8192,
-          "length": 4480
-        }
-      ]
-    },
-    "factory-ground": {
-      "label": "Factory scrolling ground",
-      "kind": "playfields",
-      "view": "set-0",
-      "access": "preview",
-      "file": "factory-ground.png",
-      "codec": "nxc.indexed-blocks@1",
-      "params": {
-        "width": 48,
-        "height": 16,
-        "runs": [
-          {
-            "w": 8,
-            "h": 8,
-            "cols": 6,
-            "rows": 2
-          }
-        ],
-        "palettes": [
-          {
-            "span": {
-              "bank": 28,
-              "offset": 1536,
-              "length": 32
-            },
-            "first": 0
-          }
-        ],
-        "packed_nibbles": true
-      },
-      "spans": [
-        {
-          "bank": 28,
-          "offset": 0,
-          "length": 384
-        }
-      ]
-    },
-    "pose-b5d0-burger-0": {
-      "label": "Burger-0 · 0xb5d0",
+    "pose-b5d0": {
+      "label": "Painted pose 0xB5D0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-b5d0-burger-0.png",
+      "file": "pose-b5d0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -359,7 +403,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -375,14 +419,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-b630-burger-1": {
-      "label": "Burger-1 · 0xb630",
+    "pose-b630": {
+      "label": "Painted pose 0xB630",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-b630-burger-1.png",
+      "file": "pose-b630.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -399,7 +443,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -415,14 +459,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-b690-burger-2": {
-      "label": "Burger-2 · 0xb690",
+    "pose-b690": {
+      "label": "Painted pose 0xB690",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-b690-burger-2.png",
+      "file": "pose-b690.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -439,7 +483,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -455,14 +499,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-b6f0-burger-3": {
-      "label": "Burger-3 · 0xb6f0",
+    "pose-b6f0": {
+      "label": "Painted pose 0xB6F0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-b6f0-burger-3.png",
+      "file": "pose-b6f0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -479,7 +523,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -495,14 +539,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-b8d0-nightslasherleft-0": {
-      "label": "NightSlasherLeft-0 · 0xb8d0",
+    "pose-b8d0": {
+      "label": "Painted pose 0xB8D0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-b8d0-nightslasherleft-0.png",
+      "file": "pose-b8d0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -519,7 +563,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -535,14 +579,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-b960-nightslasherleft-1": {
-      "label": "NightSlasherLeft-1 · 0xb960",
+    "pose-b960": {
+      "label": "Painted pose 0xB960",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-b960-nightslasherleft-1.png",
+      "file": "pose-b960.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -559,7 +603,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -575,14 +619,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-b9f0-nightslasherleft-2": {
-      "label": "NightSlasherLeft-2 · 0xb9f0",
+    "pose-b9f0": {
+      "label": "Painted pose 0xB9F0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-b9f0-nightslasherleft-2.png",
+      "file": "pose-b9f0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -599,7 +643,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -615,14 +659,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ba80-nightslasherleft-3": {
-      "label": "NightSlasherLeft-3 · 0xba80",
+    "pose-ba80": {
+      "label": "Painted pose 0xBA80",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ba80-nightslasherleft-3.png",
+      "file": "pose-ba80.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -639,7 +683,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -655,14 +699,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-bb10-nightslasherright-0": {
-      "label": "NightSlasherRight-0 · 0xbb10",
+    "pose-bb10": {
+      "label": "Painted pose 0xBB10",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-bb10-nightslasherright-0.png",
+      "file": "pose-bb10.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -679,7 +723,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -695,14 +739,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-bba0-nightslasherright-1": {
-      "label": "NightSlasherRight-1 · 0xbba0",
+    "pose-bba0": {
+      "label": "Painted pose 0xBBA0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-bba0-nightslasherright-1.png",
+      "file": "pose-bba0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -719,7 +763,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -735,14 +779,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-bc30-nightslasherright-2": {
-      "label": "NightSlasherRight-2 · 0xbc30",
+    "pose-bc30": {
+      "label": "Painted pose 0xBC30",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-bc30-nightslasherright-2.png",
+      "file": "pose-bc30.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -759,7 +803,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -775,14 +819,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-bcc0-nightslasherright-3": {
-      "label": "NightSlasherRight-3 · 0xbcc0",
+    "pose-bcc0": {
+      "label": "Painted pose 0xBCC0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-bcc0-nightslasherright-3.png",
+      "file": "pose-bcc0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -799,7 +843,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -815,14 +859,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-bd50-bazookaladyleft-0": {
-      "label": "BazookaLadyLeft-0 · 0xbd50",
+    "pose-bd50": {
+      "label": "Painted pose 0xBD50",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-bd50-bazookaladyleft-0.png",
+      "file": "pose-bd50.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -839,7 +883,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -855,14 +899,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-be10-bazookaladyleft-1": {
-      "label": "BazookaLadyLeft-1 · 0xbe10",
+    "pose-be10": {
+      "label": "Painted pose 0xBE10",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-be10-bazookaladyleft-1.png",
+      "file": "pose-be10.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -879,7 +923,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -895,14 +939,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-bed0-bazookaladyleft-2": {
-      "label": "BazookaLadyLeft-2 · 0xbed0",
+    "pose-bed0": {
+      "label": "Painted pose 0xBED0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-bed0-bazookaladyleft-2.png",
+      "file": "pose-bed0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -919,7 +963,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -935,14 +979,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-bf90-bazookaladyleft-3": {
-      "label": "BazookaLadyLeft-3 · 0xbf90",
+    "pose-bf90": {
+      "label": "Painted pose 0xBF90",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-bf90-bazookaladyleft-3.png",
+      "file": "pose-bf90.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -959,7 +1003,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -975,14 +1019,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c050-bazookaladyright-0": {
-      "label": "BazookaLadyRight-0 · 0xc050",
+    "pose-c050": {
+      "label": "Painted pose 0xC050",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c050-bazookaladyright-0.png",
+      "file": "pose-c050.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -999,7 +1043,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1015,14 +1059,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c110-bazookaladyright-1": {
-      "label": "BazookaLadyRight-1 · 0xc110",
+    "pose-c110": {
+      "label": "Painted pose 0xC110",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c110-bazookaladyright-1.png",
+      "file": "pose-c110.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1039,7 +1083,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1055,14 +1099,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c1d0-bazookaladyright-2": {
-      "label": "BazookaLadyRight-2 · 0xc1d0",
+    "pose-c1d0": {
+      "label": "Painted pose 0xC1D0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c1d0-bazookaladyright-2.png",
+      "file": "pose-c1d0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1079,7 +1123,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1095,14 +1139,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c290-bazookaladyright-3": {
-      "label": "BazookaLadyRight-3 · 0xc290",
+    "pose-c290": {
+      "label": "Painted pose 0xC290",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c290-bazookaladyright-3.png",
+      "file": "pose-c290.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1119,7 +1163,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1135,14 +1179,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c350-cobrawalkleft-0": {
-      "label": "CobraWalkLeft-0 · 0xc350",
+    "pose-c350": {
+      "label": "Painted pose 0xC350",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c350-cobrawalkleft-0.png",
+      "file": "pose-c350.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1159,7 +1203,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1175,14 +1219,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c410-cobrawalkleft-1": {
-      "label": "CobraWalkLeft-1 · 0xc410",
+    "pose-c410": {
+      "label": "Painted pose 0xC410",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c410-cobrawalkleft-1.png",
+      "file": "pose-c410.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1199,7 +1243,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1215,14 +1259,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c4d0-cobrawalkleft-2": {
-      "label": "CobraWalkLeft-2 · 0xc4d0",
+    "pose-c4d0": {
+      "label": "Painted pose 0xC4D0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c4d0-cobrawalkleft-2.png",
+      "file": "pose-c4d0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1239,7 +1283,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1255,14 +1299,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c590-cobrawalkleft-3": {
-      "label": "CobraWalkLeft-3 · 0xc590",
+    "pose-c590": {
+      "label": "Painted pose 0xC590",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c590-cobrawalkleft-3.png",
+      "file": "pose-c590.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1279,7 +1323,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1295,14 +1339,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c650-cobrawalkright-0": {
-      "label": "CobraWalkRight-0 · 0xc650",
+    "pose-c650": {
+      "label": "Painted pose 0xC650",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c650-cobrawalkright-0.png",
+      "file": "pose-c650.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1319,7 +1363,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1335,14 +1379,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c710-cobrawalkright-1": {
-      "label": "CobraWalkRight-1 · 0xc710",
+    "pose-c710": {
+      "label": "Painted pose 0xC710",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c710-cobrawalkright-1.png",
+      "file": "pose-c710.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1359,7 +1403,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1375,14 +1419,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c7d0-cobrawalkright-2": {
-      "label": "CobraWalkRight-2 · 0xc7d0",
+    "pose-c7d0": {
+      "label": "Painted pose 0xC7D0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c7d0-cobrawalkright-2.png",
+      "file": "pose-c7d0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1399,7 +1443,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1415,14 +1459,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c890-cobrawalkright-3": {
-      "label": "CobraWalkRight-3 · 0xc890",
+    "pose-c890": {
+      "label": "Painted pose 0xC890",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c890-cobrawalkright-3.png",
+      "file": "pose-c890.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1439,7 +1483,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1455,14 +1499,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-c950-cobraheadbuttleft-0": {
-      "label": "CobraHeadbuttLeft-0 · 0xc950",
+    "pose-c950": {
+      "label": "Painted pose 0xC950",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-c950-cobraheadbuttleft-0.png",
+      "file": "pose-c950.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1479,7 +1523,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1495,14 +1539,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ca10-cobraheadbuttright-0": {
-      "label": "CobraHeadbuttRight-0 · 0xca10",
+    "pose-ca10": {
+      "label": "Painted pose 0xCA10",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ca10-cobraheadbuttright-0.png",
+      "file": "pose-ca10.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1519,7 +1563,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1535,14 +1579,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-cad0-cobrajumpleft-0": {
-      "label": "CobraJumpLeft-0 · 0xcad0",
+    "pose-cad0": {
+      "label": "Painted pose 0xCAD0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-cad0-cobrajumpleft-0.png",
+      "file": "pose-cad0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1559,7 +1603,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1575,14 +1619,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-cb90-cobrajumpright-0": {
-      "label": "CobraJumpRight-0 · 0xcb90",
+    "pose-cb90": {
+      "label": "Painted pose 0xCB90",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-cb90-cobrajumpright-0.png",
+      "file": "pose-cb90.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1599,7 +1643,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1615,14 +1659,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-cc50-cobraduckleft-0": {
-      "label": "CobraDuckLeft-0 · 0xcc50",
+    "pose-cc50": {
+      "label": "Painted pose 0xCC50",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-cc50-cobraduckleft-0.png",
+      "file": "pose-cc50.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1639,7 +1683,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1655,14 +1699,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-cce0-cobraduckright-0": {
-      "label": "CobraDuckRight-0 · 0xcce0",
+    "pose-cce0": {
+      "label": "Painted pose 0xCCE0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-cce0-cobraduckright-0.png",
+      "file": "pose-cce0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1679,7 +1723,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1695,14 +1739,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-cfb0-girlfriendleft-3": {
-      "label": "GirlfriendLeft-3 · 0xcfb0",
+    "pose-cdd0": {
+      "label": "Painted pose 0xCDD0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-cfb0-girlfriendleft-3.png",
+      "file": "pose-cdd0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1719,7 +1763,87 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 0,
+          "length": 512
+        }
+      ],
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
+    },
+    "pose-ce90": {
+      "label": "Painted pose 0xCE90",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "pose-ce90.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 1041,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 512,
+          "length": 512
+        }
+      ],
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
+    },
+    "pose-cfb0": {
+      "label": "Painted pose 0xCFB0",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "pose-cfb0.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 32,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 2
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1735,14 +1859,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d070-girlfriendright-0": {
-      "label": "GirlfriendRight-0 · 0xd070",
+    "pose-d070": {
+      "label": "Painted pose 0xD070",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d070-girlfriendright-0.png",
+      "file": "pose-d070.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1759,7 +1883,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1775,14 +1899,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d130-girlfriendright-1": {
-      "label": "GirlfriendRight-1 · 0xd130",
+    "pose-d130": {
+      "label": "Painted pose 0xD130",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d130-girlfriendright-1.png",
+      "file": "pose-d130.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1799,7 +1923,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1815,14 +1939,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d1f0-girlfriendright-2": {
-      "label": "GirlfriendRight-2 · 0xd1f0",
+    "pose-d1f0": {
+      "label": "Painted pose 0xD1F0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d1f0-girlfriendright-2.png",
+      "file": "pose-d1f0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1839,7 +1963,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1855,14 +1979,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d2b0-girlfriendright-3": {
-      "label": "GirlfriendRight-3 · 0xd2b0",
+    "pose-d2b0": {
+      "label": "Painted pose 0xD2B0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d2b0-girlfriendright-3.png",
+      "file": "pose-d2b0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1879,7 +2003,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1895,14 +2019,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d370-kniferight-0": {
-      "label": "KnifeRight-0 · 0xd370",
+    "pose-d370": {
+      "label": "Painted pose 0xD370",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d370-kniferight-0.png",
+      "file": "pose-d370.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1919,7 +2043,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1935,14 +2059,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d3a0-kniferight-1": {
-      "label": "KnifeRight-1 · 0xd3a0",
+    "pose-d3a0": {
+      "label": "Painted pose 0xD3A0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d3a0-kniferight-1.png",
+      "file": "pose-d3a0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1959,7 +2083,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -1975,14 +2099,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d3d0-kniferight-2": {
-      "label": "KnifeRight-2 · 0xd3d0",
+    "pose-d3d0": {
+      "label": "Painted pose 0xD3D0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d3d0-kniferight-2.png",
+      "file": "pose-d3d0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -1999,7 +2123,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2015,14 +2139,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d400-kniferight-3": {
-      "label": "KnifeRight-3 · 0xd400",
+    "pose-d400": {
+      "label": "Painted pose 0xD400",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d400-kniferight-3.png",
+      "file": "pose-d400.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2039,7 +2163,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2055,14 +2179,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d430-knifeleft-0": {
-      "label": "KnifeLeft-0 · 0xd430",
+    "pose-d430": {
+      "label": "Painted pose 0xD430",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d430-knifeleft-0.png",
+      "file": "pose-d430.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2079,7 +2203,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2095,14 +2219,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d460-knifeleft-1": {
-      "label": "KnifeLeft-1 · 0xd460",
+    "pose-d460": {
+      "label": "Painted pose 0xD460",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d460-knifeleft-1.png",
+      "file": "pose-d460.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2119,7 +2243,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2135,14 +2259,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d490-knifeleft-2": {
-      "label": "KnifeLeft-2 · 0xd490",
+    "pose-d490": {
+      "label": "Painted pose 0xD490",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d490-knifeleft-2.png",
+      "file": "pose-d490.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2159,7 +2283,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2175,14 +2299,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d4c0-knifeleft-3": {
-      "label": "KnifeLeft-3 · 0xd4c0",
+    "pose-d4c0": {
+      "label": "Painted pose 0xD4C0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d4c0-knifeleft-3.png",
+      "file": "pose-d4c0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2199,7 +2323,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2215,14 +2339,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d4f0-pistolleft-0": {
-      "label": "PistolLeft-0 · 0xd4f0",
+    "pose-d4f0": {
+      "label": "Painted pose 0xD4F0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d4f0-pistolleft-0.png",
+      "file": "pose-d4f0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2239,7 +2363,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2255,14 +2379,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d520-pistolright-0": {
-      "label": "PistolRight-0 · 0xd520",
+    "pose-d520": {
+      "label": "Painted pose 0xD520",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d520-pistolright-0.png",
+      "file": "pose-d520.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2279,7 +2403,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2295,14 +2419,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d550-machinegunleft-0": {
-      "label": "MachineGunLeft-0 · 0xd550",
+    "pose-d550": {
+      "label": "Painted pose 0xD550",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d550-machinegunleft-0.png",
+      "file": "pose-d550.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2319,7 +2443,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2335,14 +2459,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d5b0-machinegunright-0": {
-      "label": "MachineGunRight-0 · 0xd5b0",
+    "pose-d5b0": {
+      "label": "Painted pose 0xD5B0",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d5b0-machinegunright-0.png",
+      "file": "pose-d5b0.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2359,7 +2483,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2375,14 +2499,94 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d6d8-explosion-0": {
-      "label": "Explosion-0 · 0xd6d8",
+    "pose-d610": {
+      "label": "Painted pose 0xD610",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d6d8-explosion-0.png",
+      "file": "pose-d610.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 1041,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 6656,
+          "length": 256
+        }
+      ],
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
+    },
+    "pose-d670": {
+      "label": "Painted pose 0xD670",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "pose-d670.png",
+      "codec": "nxc.indexed-blocks@1",
+      "params": {
+        "width": 32,
+        "height": 16,
+        "runs": [
+          {
+            "w": 16,
+            "h": 16,
+            "cols": 2,
+            "rows": 1
+          }
+        ],
+        "palettes": [
+          {
+            "span": {
+              "bank": 21,
+              "offset": 1041,
+              "length": 32
+            },
+            "first": 0
+          }
+        ],
+        "packed_nibbles": true,
+        "transparent": 0
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 6912,
+          "length": 256
+        }
+      ],
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
+    },
+    "pose-d6d8": {
+      "label": "Painted pose 0xD6D8",
+      "kind": "sprites",
+      "access": "preview",
+      "file": "pose-d6d8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2399,7 +2603,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2415,14 +2619,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d768-explosion-1": {
-      "label": "Explosion-1 · 0xd768",
+    "pose-d768": {
+      "label": "Painted pose 0xD768",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d768-explosion-1.png",
+      "file": "pose-d768.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2439,7 +2643,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2455,14 +2659,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d7f8-explosion-2": {
-      "label": "Explosion-2 · 0xd7f8",
+    "pose-d7f8": {
+      "label": "Painted pose 0xD7F8",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d7f8-explosion-2.png",
+      "file": "pose-d7f8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2479,7 +2683,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2495,14 +2699,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d888-explosion-3": {
-      "label": "Explosion-3 · 0xd888",
+    "pose-d888": {
+      "label": "Painted pose 0xD888",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d888-explosion-3.png",
+      "file": "pose-d888.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2519,7 +2723,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2535,14 +2739,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d918-pirateguyleft-0": {
-      "label": "PirateGuyLeft-0 · 0xd918",
+    "pose-d918": {
+      "label": "Painted pose 0xD918",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d918-pirateguyleft-0.png",
+      "file": "pose-d918.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2559,7 +2763,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2575,14 +2779,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-d9d8-pirateguyleft-1": {
-      "label": "PirateGuyLeft-1 · 0xd9d8",
+    "pose-d9d8": {
+      "label": "Painted pose 0xD9D8",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-d9d8-pirateguyleft-1.png",
+      "file": "pose-d9d8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2599,7 +2803,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2615,14 +2819,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-da98-pirateguyleft-2": {
-      "label": "PirateGuyLeft-2 · 0xda98",
+    "pose-da98": {
+      "label": "Painted pose 0xDA98",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-da98-pirateguyleft-2.png",
+      "file": "pose-da98.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2639,7 +2843,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2655,14 +2859,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-db58-pirateguyleft-3": {
-      "label": "PirateGuyLeft-3 · 0xdb58",
+    "pose-db58": {
+      "label": "Painted pose 0xDB58",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-db58-pirateguyleft-3.png",
+      "file": "pose-db58.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2679,7 +2883,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2695,14 +2899,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-dc18-pirateguyright-0": {
-      "label": "PirateGuyRight-0 · 0xdc18",
+    "pose-dc18": {
+      "label": "Painted pose 0xDC18",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-dc18-pirateguyright-0.png",
+      "file": "pose-dc18.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2719,7 +2923,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2735,14 +2939,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-dcd8-pirateguyright-1": {
-      "label": "PirateGuyRight-1 · 0xdcd8",
+    "pose-dcd8": {
+      "label": "Painted pose 0xDCD8",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-dcd8-pirateguyright-1.png",
+      "file": "pose-dcd8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2759,7 +2963,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2775,14 +2979,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-dd98-pirateguyright-2": {
-      "label": "PirateGuyRight-2 · 0xdd98",
+    "pose-dd98": {
+      "label": "Painted pose 0xDD98",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-dd98-pirateguyright-2.png",
+      "file": "pose-dd98.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2799,7 +3003,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2815,14 +3019,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-de58-pirateguyright-3": {
-      "label": "PirateGuyRight-3 · 0xde58",
+    "pose-de58": {
+      "label": "Painted pose 0xDE58",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-de58-pirateguyright-3.png",
+      "file": "pose-de58.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2839,7 +3043,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2855,14 +3059,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-df18-knifeguyleft-0": {
-      "label": "KnifeGuyLeft-0 · 0xdf18",
+    "pose-df18": {
+      "label": "Painted pose 0xDF18",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-df18-knifeguyleft-0.png",
+      "file": "pose-df18.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2879,7 +3083,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2895,14 +3099,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-dfd8-knifeguyleft-1": {
-      "label": "KnifeGuyLeft-1 · 0xdfd8",
+    "pose-dfd8": {
+      "label": "Painted pose 0xDFD8",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-dfd8-knifeguyleft-1.png",
+      "file": "pose-dfd8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2919,7 +3123,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2935,14 +3139,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-e098-knifeguyleft-2": {
-      "label": "KnifeGuyLeft-2 · 0xe098",
+    "pose-e098": {
+      "label": "Painted pose 0xE098",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-e098-knifeguyleft-2.png",
+      "file": "pose-e098.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2959,7 +3163,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -2975,14 +3179,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-e158-knifeguyleft-3": {
-      "label": "KnifeGuyLeft-3 · 0xe158",
+    "pose-e158": {
+      "label": "Painted pose 0xE158",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-e158-knifeguyleft-3.png",
+      "file": "pose-e158.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -2999,7 +3203,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3015,14 +3219,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-e218-knifeguyright-0": {
-      "label": "KnifeGuyRight-0 · 0xe218",
+    "pose-e218": {
+      "label": "Painted pose 0xE218",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-e218-knifeguyright-0.png",
+      "file": "pose-e218.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3039,7 +3243,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3055,14 +3259,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-e2d8-knifeguyright-1": {
-      "label": "KnifeGuyRight-1 · 0xe2d8",
+    "pose-e2d8": {
+      "label": "Painted pose 0xE2D8",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-e2d8-knifeguyright-1.png",
+      "file": "pose-e2d8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3079,7 +3283,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3095,14 +3299,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-e398-knifeguyright-2": {
-      "label": "KnifeGuyRight-2 · 0xe398",
+    "pose-e398": {
+      "label": "Painted pose 0xE398",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-e398-knifeguyright-2.png",
+      "file": "pose-e398.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3119,7 +3323,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3135,14 +3339,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-e458-knifeguyright-3": {
-      "label": "KnifeGuyRight-3 · 0xe458",
+    "pose-e458": {
+      "label": "Painted pose 0xE458",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-e458-knifeguyright-3.png",
+      "file": "pose-e458.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3159,7 +3363,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3175,14 +3379,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-e928-pramleft-0": {
-      "label": "PramLeft-0 · 0xe928",
+    "pose-e928": {
+      "label": "Painted pose 0xE928",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-e928-pramleft-0.png",
+      "file": "pose-e928.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3199,7 +3403,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3215,14 +3419,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-e9b8-pramleft-1": {
-      "label": "PramLeft-1 · 0xe9b8",
+    "pose-e9b8": {
+      "label": "Painted pose 0xE9B8",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-e9b8-pramleft-1.png",
+      "file": "pose-e9b8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3239,7 +3443,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3255,14 +3459,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ea48-pramleft-2": {
-      "label": "PramLeft-2 · 0xea48",
+    "pose-ea48": {
+      "label": "Painted pose 0xEA48",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ea48-pramleft-2.png",
+      "file": "pose-ea48.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3279,7 +3483,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3295,14 +3499,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ead8-pramleft-3": {
-      "label": "PramLeft-3 · 0xead8",
+    "pose-ead8": {
+      "label": "Painted pose 0xEAD8",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ead8-pramleft-3.png",
+      "file": "pose-ead8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3319,7 +3523,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3335,14 +3539,14 @@
           "length": 512
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-eb68-burger2-0": {
-      "label": "Burger2-0 · 0xeb68",
+    "pose-eb68": {
+      "label": "Painted pose 0xEB68",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-eb68-burger2-0.png",
+      "file": "pose-eb68.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3359,7 +3563,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3375,14 +3579,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ebc8-burger2-1": {
-      "label": "Burger2-1 · 0xebc8",
+    "pose-ebc8": {
+      "label": "Painted pose 0xEBC8",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ebc8-burger2-1.png",
+      "file": "pose-ebc8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3399,7 +3603,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3415,14 +3619,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ec28-burger2-2": {
-      "label": "Burger2-2 · 0xec28",
+    "pose-ec28": {
+      "label": "Painted pose 0xEC28",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ec28-burger2-2.png",
+      "file": "pose-ec28.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3439,7 +3643,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3455,14 +3659,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ec88-burger2-3": {
-      "label": "Burger2-3 · 0xec88",
+    "pose-ec88": {
+      "label": "Painted pose 0xEC88",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ec88-burger2-3.png",
+      "file": "pose-ec88.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3479,7 +3683,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3495,14 +3699,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ece8-missileleft-0": {
-      "label": "MissileLeft-0 · 0xece8",
+    "pose-ece8": {
+      "label": "Painted pose 0xECE8",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ece8-missileleft-0.png",
+      "file": "pose-ece8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3519,7 +3723,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3535,14 +3739,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ed18-missileleft-1": {
-      "label": "MissileLeft-1 · 0xed18",
+    "pose-ed18": {
+      "label": "Painted pose 0xED18",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ed18-missileleft-1.png",
+      "file": "pose-ed18.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3559,7 +3763,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3575,14 +3779,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ed48-missileleft-2": {
-      "label": "MissileLeft-2 · 0xed48",
+    "pose-ed48": {
+      "label": "Painted pose 0xED48",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ed48-missileleft-2.png",
+      "file": "pose-ed48.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3599,7 +3803,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3615,14 +3819,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ed78-missileleft-3": {
-      "label": "MissileLeft-3 · 0xed78",
+    "pose-ed78": {
+      "label": "Painted pose 0xED78",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ed78-missileleft-3.png",
+      "file": "pose-ed78.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3639,7 +3843,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3655,14 +3859,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-eda8-missileright-0": {
-      "label": "MissileRight-0 · 0xeda8",
+    "pose-eda8": {
+      "label": "Painted pose 0xEDA8",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-eda8-missileright-0.png",
+      "file": "pose-eda8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3679,7 +3883,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3695,14 +3899,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-edd8-missileright-1": {
-      "label": "MissileRight-1 · 0xedd8",
+    "pose-edd8": {
+      "label": "Painted pose 0xEDD8",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-edd8-missileright-1.png",
+      "file": "pose-edd8.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3719,7 +3923,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3735,14 +3939,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ee08-missileright-2": {
-      "label": "MissileRight-2 · 0xee08",
+    "pose-ee08": {
+      "label": "Painted pose 0xEE08",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ee08-missileright-2.png",
+      "file": "pose-ee08.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3759,7 +3963,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3775,14 +3979,14 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
     },
-    "pose-ee38-missileright-3": {
-      "label": "MissileRight-3 · 0xee38",
+    "pose-ee38": {
+      "label": "Painted pose 0xEE38",
       "kind": "sprites",
-      "view": "set-0",
       "access": "preview",
-      "file": "pose-ee38-missileright-3.png",
+      "file": "pose-ee38.png",
       "codec": "nxc.indexed-blocks@1",
       "params": {
         "width": 32,
@@ -3799,7 +4003,7 @@
           {
             "span": {
               "bank": 21,
-              "offset": 2102,
+              "offset": 1041,
               "length": 32
             },
             "first": 0
@@ -3815,135 +4019,60 @@
           "length": 256
         }
       ],
-      "notes": "Cached hardware pose in its native 16-pixel tiles, including transparent padding."
-    }
-  },
-  "features": {
-    "stream-0": {
-      "label": "Enhanced",
-      "binding": {
-        "stream": 0,
-        "kind": "colours",
-        "name": "Enhanced"
+      "notes": "The prepared hardware pose in 16-pixel tiles. Made from the painted set's frames (cobra_sprite_<address>_<name>_painted.png) by nexclash/cobra_enhanced.py.",
+      "view": "set-0"
+    },
+    "sprite-colours": {
+      "label": "The figures' 16 colours (0: see-through)",
+      "kind": "palettes",
+      "access": "editable",
+      "file": "sprite-colours.png",
+      "codec": "nxc.next-palette@1",
+      "params": {
+        "colours": 16,
+        "see_through": 0
       },
-      "views": [
-        "set-0"
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 1041,
+          "length": 32
+        }
       ],
-      "effect": "display",
-      "description": "Painted City, Country and Factory scenery with independently scrolling ground, and coloured hardware sprites for Cobretti, the enemies, Ingrid, burgers, weapons and effects. The instrument panel has a jade cobra, boxing gloves, live SKORE, weapon cards and the dissolving duck meter.",
-      "verification": "Reconstruct each listed view from a matched original and compare its bank hash.",
-      "assets": [
-        "city",
-        "city-ground",
-        "country",
-        "country-ground",
-        "factory",
-        "factory-ground",
-        "pose-b5d0-burger-0",
-        "pose-b630-burger-1",
-        "pose-b690-burger-2",
-        "pose-b6f0-burger-3",
-        "pose-b8d0-nightslasherleft-0",
-        "pose-b960-nightslasherleft-1",
-        "pose-b9f0-nightslasherleft-2",
-        "pose-ba80-nightslasherleft-3",
-        "pose-bb10-nightslasherright-0",
-        "pose-bba0-nightslasherright-1",
-        "pose-bc30-nightslasherright-2",
-        "pose-bcc0-nightslasherright-3",
-        "pose-bd50-bazookaladyleft-0",
-        "pose-be10-bazookaladyleft-1",
-        "pose-bed0-bazookaladyleft-2",
-        "pose-bf90-bazookaladyleft-3",
-        "pose-c050-bazookaladyright-0",
-        "pose-c110-bazookaladyright-1",
-        "pose-c1d0-bazookaladyright-2",
-        "pose-c290-bazookaladyright-3",
-        "pose-c350-cobrawalkleft-0",
-        "pose-c410-cobrawalkleft-1",
-        "pose-c4d0-cobrawalkleft-2",
-        "pose-c590-cobrawalkleft-3",
-        "pose-c650-cobrawalkright-0",
-        "pose-c710-cobrawalkright-1",
-        "pose-c7d0-cobrawalkright-2",
-        "pose-c890-cobrawalkright-3",
-        "pose-c950-cobraheadbuttleft-0",
-        "pose-ca10-cobraheadbuttright-0",
-        "pose-cad0-cobrajumpleft-0",
-        "pose-cb90-cobrajumpright-0",
-        "pose-cc50-cobraduckleft-0",
-        "pose-cce0-cobraduckright-0",
-        "pose-cfb0-girlfriendleft-3",
-        "pose-d070-girlfriendright-0",
-        "pose-d130-girlfriendright-1",
-        "pose-d1f0-girlfriendright-2",
-        "pose-d2b0-girlfriendright-3",
-        "pose-d370-kniferight-0",
-        "pose-d3a0-kniferight-1",
-        "pose-d3d0-kniferight-2",
-        "pose-d400-kniferight-3",
-        "pose-d430-knifeleft-0",
-        "pose-d460-knifeleft-1",
-        "pose-d490-knifeleft-2",
-        "pose-d4c0-knifeleft-3",
-        "pose-d4f0-pistolleft-0",
-        "pose-d520-pistolright-0",
-        "pose-d550-machinegunleft-0",
-        "pose-d5b0-machinegunright-0",
-        "pose-d6d8-explosion-0",
-        "pose-d768-explosion-1",
-        "pose-d7f8-explosion-2",
-        "pose-d888-explosion-3",
-        "pose-d918-pirateguyleft-0",
-        "pose-d9d8-pirateguyleft-1",
-        "pose-da98-pirateguyleft-2",
-        "pose-db58-pirateguyleft-3",
-        "pose-dc18-pirateguyright-0",
-        "pose-dcd8-pirateguyright-1",
-        "pose-dd98-pirateguyright-2",
-        "pose-de58-pirateguyright-3",
-        "pose-df18-knifeguyleft-0",
-        "pose-dfd8-knifeguyleft-1",
-        "pose-e098-knifeguyleft-2",
-        "pose-e158-knifeguyleft-3",
-        "pose-e218-knifeguyright-0",
-        "pose-e2d8-knifeguyright-1",
-        "pose-e398-knifeguyright-2",
-        "pose-e458-knifeguyright-3",
-        "pose-e928-pramleft-0",
-        "pose-e9b8-pramleft-1",
-        "pose-ea48-pramleft-2",
-        "pose-ead8-pramleft-3",
-        "pose-eb68-burger2-0",
-        "pose-ebc8-burger2-1",
-        "pose-ec28-burger2-2",
-        "pose-ec88-burger2-3",
-        "pose-ece8-missileleft-0",
-        "pose-ed18-missileleft-1",
-        "pose-ed48-missileleft-2",
-        "pose-ed78-missileleft-3",
-        "pose-eda8-missileright-0",
-        "pose-edd8-missileright-1",
-        "pose-ee08-missileright-2",
-        "pose-ee38-missileright-3"
-      ]
+      "view": "set-0",
+      "owner": 0
+    },
+    "panel-colours": {
+      "label": "The panel's 15 colours (tilemap palette 1)",
+      "kind": "hud",
+      "access": "editable",
+      "file": "panel-colours.png",
+      "codec": "nxc.next-palette@1",
+      "params": {
+        "colours": 15
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 1009,
+          "length": 30
+        }
+      ],
+      "view": "set-0",
+      "owner": 0
     }
   },
-  "credits": [
-    {
-      "who": "Jon Attree",
-      "role": "Patch"
-    }
-  ],
-  "checks": [],
   "catalogue": {
-    "patch_sha256": "b9fbd12656006c1769033b781511f1844b72683e8ec3f08bccfbfdef8dc33a78",
-    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
-        "kind": "colours",
-        "name": "Enhanced"
+        "kind": "toggle",
+        "name": "Enhanced colours"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Painted scenery"
       }
     ],
     "trainers": [
@@ -3961,13 +4090,13 @@
       }
     ],
     "option_rules": [],
+    "patch_version": "1.5",
+    "patch_sha256": "fe587ae2ff78522b871670f587477da70b3779e9cf287427b3cf00310e42450e",
     "unassessed_categories": [
       "masks",
       "animations",
       "tiles",
       "maps",
-      "palettes",
-      "hud",
       "inventory",
       "title",
       "menus",
@@ -3977,28 +4106,28 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "9289ed308d2fab439cc57b6e8e5ff279474f918850757a6ecf72d6ca7a2e72dd",
     "patch_info": {
       "publisher": "Ocean, 1986",
       "patch_by": "Jon Attree",
-      "version": "1.4",
+      "colours_by": "Jon Attree",
+      "version": "1.5",
       "build_screen": "nex",
-      "title": "Cobra",
-      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "build": "Cobra 1.2 sprite build with optional painted scenery, sprites and instrument panel",
-      "nex_md5": "507914afde21a27b2fc5b573cb08827f",
-      "notes": "Keys: any key on the loading screen and the credits, then 1 on the menu (5 first swaps COLOUR and MONO; COLOUR is the default). In play P right, O left, Q jump, A duck, M fire, N pause. With Enhanced colours off, Cobretti, the enemies, pickups, explosion pieces and bullets are Next sprites: white bodies, black detail, no outline, the look the owner approved; scenery, stars and panel keep the original's colours. The default build plays at the original's pace, slowdowns and beeper timing included. It starts from the tape's own BASIC, as on a 48K. The archive's Infinite Lives also pokes a graphics pointer (34925); its one-poke version is used. Known issues: if Enter from the Browser is still held, the loading screen may go straight to the credits.",
-      "changes": "1.0: figures and bullets as Next sprites; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; the original's pace kept by a pace limiter and prepared sprite patterns | 1.1: rebuilt on NexClash's shared pace code; plays as 1.0 did, at the original's pace | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: optional Enhanced colours for all three stages and the sprite cast. | 1.4: painted HUD and faster drawing for partially visible figures in busy encounters.",
-      "tested": "Played by the owner in JNext 2026-11-05: approved; 1.1 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. 1.3 tested in OverSpec on 2026-12-02 with Enhanced colours off and on. All three stage types were exercised, with a test-only stage select for Country and Factory. 1.4: the HUD, all four weapon cards, life counts, score and duck timer checked in OverSpec.",
-      "enhanced_1": "Painted City, Country and Factory scenery with independently scrolling ground, and coloured hardware sprites for Cobretti, the enemies, Ingrid, burgers, weapons and effects. The instrument panel has a jade cobra, boxing gloves, live SKORE, weapon cards and the dissolving duck meter."
+      "nxb": "cobra-1986 cobra.stages.1 2 22:1024",
+      "build": "Cobra 1.5 sprite build with optional painted figures and panel, and painted scenery from a picture pack",
+      "nex_md5": "abe84fc1e44ae86673030f5f31533912",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Painted figures, panel and stages: Jon Attree",
+      "notes": "Keys: any key on the loading screen and the credits, then 1 on the menu (5 first swaps COLOUR and MONO). In play P right, O left, Q jump, A duck, M fire, N pause. Figures and bullets are Next sprites: white bodies, black detail, no outline; scenery, stars and panel keep the original's colours. Enhanced colours paints the figures and the instrument panel. Painted scenery adds painted City, Country and Factory scenery with scrolling ground, read at a round start from the picture pack: the .nxb of the same name beside this patch. Without it, or with another pack, the game shows its own scenery. Painted scenery needs the NXC loader of 26.12.16 or later. The options work alone or together; all fit a 1MB Next. The default build plays at the original's pace and starts from the tape's own BASIC. Known issues: if Enter from the Browser is still held, the loading screen may go straight to the credits; a short pause when a round starts on a new stage while its picture is read.",
+      "tested": "Played by the owner in JNext 2026-11-05: approved; 1.1 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. 1.3 tested in OverSpec on 2026-12-02 with Enhanced colours off and on. All three stage types were exercised, with a test-only stage select for Country and Factory. 1.4: the HUD, all four weapon cards, life counts, score and duck timer checked in OverSpec. 1.5: each option checked against the base at every site the four recordings reach; the picture pack's reader by unit tests on a simulated card. OverSpec under NextZXOS with a test build that has the pack's path written in: the pack, no pack, a damaged entry, another game's pack. 1.5 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
+      "changes": "1.0: figures and bullets as Next sprites; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; the original's pace kept by a pace limiter and prepared sprite patterns | 1.1: rebuilt on NexClash's shared pace code; plays as 1.0 did, at the original's pace | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: optional Enhanced colours for all three stages and the sprite cast. | 1.4: painted HUD and faster drawing for partially visible figures in busy encounters. | 1.5: Painted scenery (was part of Enhanced colours) is its own option, read from the .nxb picture pack beside the patch and no longer carried in the .nxc; Enhanced colours keeps the figures and the panel; both are toggles, alone or together | 1.5: needs the NXC loader of 26.12.16 or later for Painted scenery"
     },
+    "patch_proof_sha256": "21e9eed365432ec1bdbae597d426c03c00b6bc922ccefbcbd176e4ecbe818937",
     "patch_proof": {
-      "replay": "1.1 (NexClash main 102091f, selftest --game cobra --verify): 4 recordings IDENTICAL (37,054 frames, 42,192 plots), clock matrix 340 cases at 9 sites, unit PASS. IDENTICAL on 4 recordings, 37,054 frames: 42,192 plots, 1,244 bullets, 9,380 frame hooks, every hook run; 12 of 12 negatives detected, a forced 3.5 MHz exit among them; ROM path check clean on both builds",
-      "replay_when": "2026-11-07",
-      "emulator_when": "2026-12-02",
+      "replay": "1.1 (NexClash main 102091f, selftest --game cobra --verify): 4 recordings IDENTICAL (37,054 frames, 42,192 plots), clock matrix 340 cases at 9 sites, unit PASS; 12 of 12 negatives detected. 1.5 (NexClash auto, branch nxb-cobra): the base IDENTICAL on the same 4 recordings (42,192 plots, 1,244 bullets, 19,997,328 picture pixels); Enhanced colours, Painted scenery and both run against the base at every site the recordings reach, IDENTICAL (54,648 runs, 15 pack reads); the pack's other paths by 110 unit cases, 5 of 5 negative controls caught; ROM path check clean on all five builds",
+      "replay_when": "2026-12-16",
       "coverage": "Random-key recordings only: COLOUR and MONO, rounds 1-7, all 3 level types, weapons 1-3, bullets, deaths, game over, high score, menu and restart; not reached: the boss path of level type 2, a real round-end bonus, define keys and the joystick options",
       "coverage_when": "2026-11-05",
-      "hardware": "Earlier Cobra build: ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good. Enhanced 1.4 awaits physical hardware testing.",
+      "hardware": "ZX Spectrum Next (Kickstarter 3): an earlier build played by the owner, good (2026-11-26); 1.5 played by the owner, good, in a test build with the pack's path written in",
+      "hardware_when": "2026-12-16",
       "display_model": "Default build: Every plot and bullet checked against the original's screen writes, and at every frame end the patched ULA plus sprites equal the original's pixels in the play window",
       "display_when": "2026-11-05",
       "timing": "1.1: the every-site matrix and R check as for 1.0, on NexClash main's verifier (selftest --game cobra --verify PASSED, 2026-11-07). Every-site matrix: every hook entered at 3.5, 7, 14 and 28 MHz exits at that speed with the same results; R bit 7 (the game's frame flag) compared at every hook",
@@ -4007,7 +4136,152 @@
       "pace_measured": "the pace fixture (the game with its RNG call and lives decrement removed, in the original and the build alike), 300 updates in lockstep, run 1: -0.00%; run 2: -0.00%; quiet third, both runs: +0.00%; busy third, both runs: -0.00%; 1.0 (2026-11-05), quiet, busy and sound, 10 trials each: +0.00%",
       "pace_where": "Default build only, JNext 1.1.104 headless on the NextZXOS v2.09 card, against the plain build of the same file; probe 0xA5CD (player input, once per game update), input keyed to updates, game state checked at every update; beeper writes 435 and 499 a second against the original's 437 and 500",
       "pace_when": "2026-11-07",
-      "hardware_when": "2026-11-26"
+      "emulator": "OverSpec under NextZXOS, 2026-12-16: the test build with the pack read City and showed the painted scenery in play, with Enhanced colours too; without the pack, with City damaged and with another game's pack it showed the game's own scenery; this release with nxc main's loader lists and plays with the game's own scenery (no path to the pack)",
+      "emulator_when": "2026-12-16"
     }
-  }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Jon Attree",
+      "role": "Patch"
+    },
+    {
+      "who": "Jon Attree",
+      "role": "Colours"
+    }
+  ],
+  "packs": [
+    {
+      "file": "Cobra (1986)(Ocean).nxb",
+      "size": 18046,
+      "sha256": "d4442aac84491b39c18d3825b5cc4d1ebca10ca95a47d638a48a643fcce787ca",
+      "format": "NXBP 1.0",
+      "game_id": "cobra-1986",
+      "fits": "cobra.stages.1",
+      "codec": "nxc.cobra-stage-zx0@1",
+      "option": "Painted scenery",
+      "path": null,
+      "entries": [
+        {
+          "key": "0x00000000",
+          "kind": 0,
+          "number": 0,
+          "what": "City stage",
+          "sources": [
+            "cobra_city_painted.png",
+            "cobra_city_ground_painted.png"
+          ],
+          "offset": 560,
+          "length": 7442,
+          "crc32": "4CCEBF60"
+        },
+        {
+          "key": "0x00000001",
+          "kind": 0,
+          "number": 1,
+          "what": "Country stage",
+          "sources": [
+            "cobra_country_painted.png",
+            "cobra_country_ground_painted.png"
+          ],
+          "offset": 8002,
+          "length": 7665,
+          "crc32": "53D49144"
+        },
+        {
+          "key": "0x00000002",
+          "kind": 0,
+          "number": 2,
+          "what": "Factory stage",
+          "sources": [
+            "cobra_factory_painted.png",
+            "cobra_factory_ground_painted.png"
+          ],
+          "offset": 15667,
+          "length": 2379,
+          "crc32": "B7114F65"
+        }
+      ],
+      "rebuild": "python nexclash.py auto <game>.z80 --rzx <game>.rzx with the painted set beside it writes <game>.nxb beside the .nxc (nexclash/cobra_enhanced.py, docs/records/cobra.json)"
+    }
+  ],
+  "pending_assets": {
+    "city": {
+      "label": "City: the stage's painting (rows 0-127) over its ground (rows 128-143, 48 pixels repeated)",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "editable",
+      "owner": 1,
+      "file": "city.png",
+      "codec": "nxc.cobra-stage-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "Cobra (1986)(Ocean).nxb",
+        "key": "0x00000000",
+        "offset": 560,
+        "length": 7442,
+        "crc32": "4CCEBF60",
+        "sources": [
+          "cobra_city_painted.png",
+          "cobra_city_ground_painted.png"
+        ],
+        "picture": "RGB 2048 x 144, at most 239 colours in rows 0-127 and 15 in the ground; Factory's code-0 cells (the game's map at 0x63DE) share one 8-colour stripe, turned with the game's ribs"
+      }
+    },
+    "country": {
+      "label": "Country: the stage's painting (rows 0-127) over its ground (rows 128-143, 48 pixels repeated)",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "editable",
+      "owner": 1,
+      "file": "country.png",
+      "codec": "nxc.cobra-stage-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "Cobra (1986)(Ocean).nxb",
+        "key": "0x00000001",
+        "offset": 8002,
+        "length": 7665,
+        "crc32": "53D49144",
+        "sources": [
+          "cobra_country_painted.png",
+          "cobra_country_ground_painted.png"
+        ],
+        "picture": "RGB 2048 x 144, at most 239 colours in rows 0-127 and 15 in the ground; Factory's code-0 cells (the game's map at 0x63DE) share one 8-colour stripe, turned with the game's ribs"
+      }
+    },
+    "factory": {
+      "label": "Factory: the stage's painting (rows 0-127) over its ground (rows 128-143, 48 pixels repeated)",
+      "kind": "playfields",
+      "view": "set-1",
+      "access": "editable",
+      "owner": 1,
+      "file": "factory.png",
+      "codec": "nxc.cobra-stage-zx0@1",
+      "requires": [
+        "nxcr.pack-entry@1"
+      ],
+      "spans": [],
+      "params": {
+        "pack": "Cobra (1986)(Ocean).nxb",
+        "key": "0x00000002",
+        "offset": 15667,
+        "length": 2379,
+        "crc32": "B7114F65",
+        "sources": [
+          "cobra_factory_painted.png",
+          "cobra_factory_ground_painted.png"
+        ],
+        "picture": "RGB 2048 x 144, at most 239 colours in rows 0-127 and 15 in the ground; Factory's code-0 cells (the game's map at 0x63DE) share one 8-colour stripe, turned with the game's ribs"
+      }
+    }
+  },
+  "nexclash_export_sha256": "b48ab8290256556d3eca694acc152d7003959bf47b23d6624f44e83a853dbaf9"
 }

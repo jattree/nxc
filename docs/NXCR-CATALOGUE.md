@@ -1,6 +1,6 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 156 released patches against 189 supported original file sets. It reconstructed 683 target and view combinations. The 1,202 asset entries include 6 with verified edit footprints. The other 1,196 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 156 released patches against 189 supported original file sets. It reconstructed 710 target and view combinations. The 1,289 asset entries include 597 with verified edit footprints. The other 692 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
 38 games have mapped gameplay art, a title, a menu, a palette or audio. The other 118 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
@@ -34,14 +34,14 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 
 | Release | Targets | Views | Assets | Editable | Gameplay and audio | Loading picture | Trainer table |
 | --- | ---: | ---: | ---: | ---: | --- | :---: | :---: |
-| 3D Stock Car Championship (1988)(Firebird Software) | 1 | 9 | 10 | 0 | sprites | Yes | Yes |
+| 3D Stock Car Championship (1988)(Firebird Software) | 1 | 9 | 6 | 6 | palettes, sprites | Yes | Yes |
 | Abu Simbel Profanation (1985)(Dinamic)(ES) | 1 | 5 | 2 | 0 | — | Yes | Yes |
 | Alien 8 (1985)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Alien Highway (1986)(Vortex)[aka Encounter 2] | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Altered Beast (1988)(Activision)[128K] | 1 | 5 | 2 | 0 | — | Yes | Yes |
 | Arc of Yesod, The (1985)(Thor Computer Software)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Arkanoid (1987)(Imagine) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Army Moves (1987)(Imagine)(128K)[re-release] | 1 | 4 | 161 | 0 | playfields, sprites, tiles | Yes | Yes |
+| Army Moves (1987)(Imagine)(128K)[re-release] | 1 | 4 | 160 | 160 | palettes, sprites, tiles | Yes | Yes |
 | Atic Atac (1983)(Ultimate Play The Game) | 1 | 5 | 2 | 0 | — | Yes | Yes |
 | Atom Ant (1990)(Hi-Tec)(48K-128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Auf Wiedersehen Monty (1987)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
@@ -60,7 +60,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Chase H.Q. (1989)(Ocean)(128K) | 1 | 4 | 2 | 0 | — | Yes | Yes |
 | Chuckie Egg (1983)(A'n'F) | 1 | 3 | 6 | 1 | fonts, sprites | Yes | Yes |
 | Cisco Heat (1991)(Image Works)(128K) | 1 | 8 | 2 | 0 | — | Yes | Yes |
-| Cobra (1986)(Ocean) | 1 | 3 | 95 | 0 | playfields, sprites | Yes | Yes |
+| Cobra (1986)(Ocean) | 1 | 5 | 95 | 4 | hud, palettes, sprites | Yes | Yes |
 | Comando Quatro (1989)(Zigurat)(ES) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Comando Tracer (1989)(Dinamic Software)(es) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Commando (1985)(Elite Systems) | 1 | 5 | 28 | 0 | music, sfx | Yes | Yes |
@@ -91,13 +91,13 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Firelord (1986)(Hewson Consultants) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Flying Shark (1987)(Firebird) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Fred (1983)(Indescomp)(es) | 2 | 5 | 30 | 0 | fonts, sprites, text, title | Yes | — |
-| Game Over (1987)(Imagine)(128K)[re-release] | 1 | 4 | 196 | 0 | fonts, playfields, sprites | Yes | Yes |
+| Game Over (1987)(Imagine)(128K)[re-release] | 1 | 4 | 195 | 195 | fonts, palettes, sprites | Yes | Yes |
 | Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Gauntlet (1986)(US Gold) | 1 | 2 | 8 | 0 | fonts, menus, title | — | Yes |
+| Gauntlet (1986)(US Gold) | 1 | 4 | 4 | 4 | palettes | — | Yes |
 | Ghosts 'n Goblins (1986)(Elite Systems) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Great Escape, The (1986)(Ocean) | 1 | 4 | 5 | 0 | sprites | Yes | Yes |
-| Green Beret (1986)(Imagine) | 1 | 5 | 10 | 0 | playfields, stage-intros | Yes | Yes |
+| Green Beret (1986)(Imagine) | 1 | 5 | 5 | 5 | palettes | Yes | Yes |
 | Gryzor (1987)(Ocean)(48K-128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Gunfright (1985)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Gunrunner (1987)(Hewson Consultants) | 1 | 3 | 2 | 0 | — | Yes | Yes |
@@ -121,7 +121,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Knight Lore (1984)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Knight Tyme (1986)(Mastertronic Added Dimension)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Kosmos (1989)(Atlantis Software) | 8 | 4 | 2 | 0 | — | Yes | Yes |
-| La Abadia del Crimen (1988)(Opera Soft)(es) | 1 | 3 | 72 | 0 | fonts, hud, sprites, text, tiles | Yes | — |
+| La Abadia del Crimen (1988)(Opera Soft)(es) | 1 | 25 | 175 | 174 | fonts, hud, menus, palettes, sprites, text, tiles, title | Yes | Yes |
 | Light Force (1986)(Faster Than Light) | 1 | 4 | 100 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | — |
 | Lode Runner (1984)(Software Projects)(128K) | 1 | 4 | 3 | 0 | playfields | Yes | Yes |
 | Lunar Jetman (1983)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
@@ -129,7 +129,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(128K)(ES) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Manic Miner (1983)(Bug-Byte Software) | 1 | 2 | 2 | 0 | sprites | — | Yes |
 | Martianoids (1987)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Match Day (1984)(Ocean) | 1 | 5 | 3 | 0 | playfields | Yes | — |
+| Match Day (1984)(Ocean) | 1 | 5 | 8 | 8 | palettes, sprites | Yes | — |
 | Match Day II (1987)(Ocean) | 1 | 2 | 3 | 0 | sprites | Yes | Yes |
 | Metabolis (1985)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Midnight Resistance (1990)(Ocean)(128K) | 1 | 2 | 2 | 0 | — | Yes | Yes |
@@ -137,9 +137,9 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Monty is Innocent (1985)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Monty on the Run (1985)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Nemesis the Warlock (1987)(Erbe Software)[re-release] | 2 | 2 | 2 | 0 | — | Yes | Yes |
-| New Zealand Story, The (1989)(Ocean)(48K-128K) | 2 | 4 | 5 | 5 | playfields | — | — |
+| New Zealand Story, The (1989)(Ocean)(48K-128K) | 2 | 4 | 25 | 25 | palettes, sprites | Yes | Yes |
 | Nightshade (1985)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Nodes of Yesod (1985)(Odin Computer Graphics)(128K) | 1 | 5 | 4 | 0 | playfields | Yes | Yes |
+| Nodes of Yesod (1985)(Odin Computer Graphics)(128K) | 1 | 5 | 5 | 5 | palettes, sprites | Yes | Yes |
 | North Star (1988)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Official Father Christmas Game, The (1989)(Alternative) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Olli & Lissa - The Ghost of Shilmoore Castle (1986)(Firebird Software) | 2 | 3 | 2 | 0 | — | Yes | Yes |
@@ -176,9 +176,9 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Starquake (1985)(Bubble Bus) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Stormbringer (1987)(Mastertronic Added Dimension)[128K][Magic Knight 4] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Stormlord (1989)(Hewson Consultants) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Super Tank Simulator (1989)(Codemasters) | 1 | 32 | 34 | 0 | palettes, sprites | Yes | — |
+| Super Tank Simulator (1989)(Codemasters) | 1 | 32 | 4 | 3 | palettes, sprites | Yes | — |
 | Target - Renegade (1988)(Imagine)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| That Sinking Feeling (2017-08-02)(Sunteam)(48K-128K) | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
+| That Sinking Feeling (2017-08-02)(Sunteam)(48K-128K) | 1 | 4 | 7 | 7 | fonts, palettes, sprites, tiles | Yes | Yes |
 | Three Weeks in Paradise (1986)(Mikro-Gen)(128K) | 1 | 4 | 2 | 0 | — | Yes | Yes |
 | Trantor - The Last Stormtrooper (1987)(Go!) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Tranz Am (1983)(Ultimate Play The Game)[16K] | 3 | 3 | 2 | 0 | — | Yes | Yes |

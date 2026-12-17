@@ -1,13 +1,13 @@
      _   _ __  __  ____
     | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
-    |  \| | \  / | |       colour clash removed with hardware sprites
+    |  \| | \  / | |       the original game on Next hardware
     | |\  | /  \ | |___    (built with NexClash)
     |_| \_|/_/\_\ \____|
 
 -- GAME ----------------------------------------------------------------------
   Title       La Abadia del Crimen
   Publisher   Opera Soft, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -22,22 +22,49 @@
   File        Abadia del Crimen, La (1988)(Opera Soft)(128K)(ES)[a2].tzx
   MD5         0e97c3d574a4cecdeed09b895153df91
 
-  File        Abadia del Crimen, La (1988)(Opera Soft)(128K)(ES)[a].tap
-  MD5         eca6184a1f114d7c521614c57d4daaab
-
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
--- WHAT IT DOES --------------------------------------------------------------
-  Moving figures become Next hardware sprites, so they keep their own colours
-  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+  The menu's Painted scenery line also needs La Abadia del Crimen.nxb, the
+  patch's picture pack, in the same folder. Without it, or with a pack for
+  another build, that line reads N/A and the game keeps its own scenery.
 
-  Note        G and H together in play: the in-game menu (resume; Options:
-              Infinite obedience and Infinite days on and off). Language:
-              English, or Spanish (the release's own words). The figures are
-              hardware sprites in the play window's colours. The English is a
-              new translation from the Spanish.
+-- WHAT IT DOES --------------------------------------------------------------
+  The game's play area has no colour clash, so none is removed: the default
+  keeps the original look. The patch adds the menu, its cheats and the Next
+  start-up. Game logic is unchanged. Enhanced colours, an option on the menu,
+  are below.
+
+  Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
+              by default.
+
+  Changes     1.1: Painted scenery (off at first): every room a painted
+              picture, read as it is entered from the .nxb beside the patch
+              (any Next), and the painted panel; Enhanced colours: the figures
+              outlined in black in the remake's colours, the mirror's
+              reflection too, and the scenery's pieces painted; music on the
+              Next's second and third AY, with a Music line on the menu (on at
+              first); Russian; at the start the tape's loading picture held,
+              the story on a scroll and a title screen
+
+  Note        Start: the tape's loading picture while it builds, held a few
+              seconds (any key); the story on a scroll (any key skips it); the
+              title (ENTER plays, 1 controls and keys, 2 the story). Keys: A
+              forward, K and L turn, Z moves Adso, Space drops an object; the
+              Next's arrows the same (Down: Adso); Kempston, Mega Drive,
+              Sinclair and cursor joysticks as the Next's setting has them
+              (fire: Space). G and H together: the pause menu (Infinite
+              obedience, Infinite days, Redefine keys). Enhanced colours ON:
+              every figure and the scenery's pieces painted; OFF: the
+              original's two colours. Painted scenery ON: each room a painted
+              picture, read from the .nxb beside the patch as it is entered
+              (any Next; keep the card in), and the painted panel. Music, on
+              at first, on the Next's second and third AY: the remake's
+              parchment themes (La Abadia del Crimen Extensum, music by David
+              Canadas, used with permission) at the start and the end, four
+              new pieces for the hours. Language: English, Spanish (the
+              release's) or Russian.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite obedience
@@ -48,33 +75,84 @@
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
   Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
-              bleughb/nexclash, GPL-3.0-or-later)
+              bleughb/nexclash, GPL-3.0-or-later); the figures' colours and
+              objects after La Abadia del Crimen Extensum (2016, Daniel
+              Celemin and Manuel Pazos), and its music by David Canadas: the
+              two parchment themes arranged for the AY; used with their
+              permission, never to be sold; the Russian letters after
+              Sunsoft's (Chelyabinsk, 1994), drawn for their Russian
+              Spellbound Dizzy in the font the two games share
   Original    Opera Soft, 1988, by its original authors. All rights to the
               game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
-  Tested      Verified against its recording (the whole replay identical);
-              started in OverSpec through the NXC menu, 2026-12-08; not yet
-              played on a ZX Spectrum Next.
+  Tested      Test build: its whole recording replayed identical (277,028
+              frames) with every option on, the rooms read from the .nxb as
+              the card would give them, and with Enhanced colours alone; the
+              intro, the title, the start and pause menus, the controls and
+              every way a room read can fail by their own cases. 1.1 played by
+              the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test
+              build with the pack's path written in: good.
 
-  Replay      Verify : abadia_del_crimen.rzx 277028 frames (the sprite build
-              with the release's Spanish text): 412341 hooks run (8335978
-              sites met), 27063 updates, 50438 copies, 412341 R comparisons,
-              20267384832 RAM bytes, 3377897472 owner-plane bytes, 44148746
-              sprite pixels compared: IDENTICAL; Unit : PASSED: {'every site,
-              every speed: cases': 40, 'pool empty at a copy: cases': 3,
-              'window clear hook ok': 16, 'spiral wipe hook ok': 16, 'room
-              drawn hook ok': 16, 'update window at speed 0: cases': 2,
-              'update window at speed 1: cases': 2, 'update window at speed 2:
-              cases': 2, 'update window at speed 3: cases': 2}; Result :
-              PASSED; Checks : COMPLETE: negative controls pass, rom_paths
-              pass
+  Replay      Verify : abadia_del_crimen.rzx 277028 frames (the Enhanced
+              colours and Painted scenery (607 rooms read from the pack, 594
+              pictures shown) build with the release's Spanish text): 537418
+              hooks run (9418510 sites met), 27063 updates, 50438 copies,
+              537418 R comparisons, 26414592512 RAM bytes, 4026441728 owner-
+              plane bytes, 32211533824 colour bytes, 2065940480 Layer 2 pixels
+              compared, 44380 keyboard scans (2254 run through the hook):
+              IDENTICAL; Verify : abadia_del_crimen.rzx 277028 frames (the
+              Enhanced colours build with the release's Spanish text): 537418
+              hooks run (9418510 sites met), 27063 updates, 50438 copies,
+              537418 R comparisons, 26414592512 RAM bytes, 4026441728 owner-
+              plane bytes, 32211533824 colour bytes, 2065940480 Layer 2 pixels
+              compared, 44380 keyboard scans (2254 run through the hook):
+              IDENTICAL; Unit : PASSED: {'every site, every speed: cases': 88,
+              'pool empty at a copy: cases': 3, 'window clear hook ok': 16,
+              'spiral wipe hook ok': 16, 'room drawn hook ok': 16, 'update
+              window at speed 0: cases': 2, 'update window at speed 1: cases':
+              2, 'update window at speed 2: cases': 2, 'update window at speed
+              3: cases': 2, 'controls cases': 22, "card, read: the room's
+              picture (6 card calls)": 1, 'card, read again: no F_OPEN, the
+              same picture': 1, 'card: cases with no picture (no path, no
+              file, damaged, too long, F_SEEK, F_READ)': 6, 'card, interrupt
+              latched, on: cases': 1, 'card, interrupt latched, off: cases':
+              1, 'card: a broken build (the handler never run) caught': 1,
+              'music, day2 at hour 4: 1100 frames': 1, 'music, day1 at hour 2:
+              1100 frames': 1, 'music, night at hour 0: 1100 frames': 1,
+              'music, night at hour 6: 50 frames': 1, 'music, bells at hour 1:
+              1100 frames': 1, 'music, the pause menu: silenced, then given
+              back': 1, "music, the end's song whole and round its loop: 2253
+              frames": 1, 'music, the line OFF: silent': 1, ' music day2 frame
+              0 chip 0: 00000000000000000000000000ff, not
+              a201e5040100103c0a04000100ff': 1, ' music day2 frame 0 chip 1:
+              00000000000000000000000000ff, not 010001000100103f0000000100ff':
+              1, 'music: a broken build (a chunk never unpacked) caught': 1};
+              Unit : (Enhanced colours alone) PASSED: {'every site, every
+              speed: cases': 88, 'pool empty at a copy: cases': 3, 'window
+              clear hook ok': 16, 'spiral wipe hook ok': 16, 'room drawn hook
+              ok': 16, 'update window at speed 0: cases': 2, 'update window at
+              speed 1: cases': 2, 'update window at speed 2: cases': 2,
+              'update window at speed 3: cases': 2, 'controls cases': 22,
+              'music, day2 at hour 4: 1100 frames': 1, 'music, day1 at hour 2:
+              1100 frames': 1, 'music, night at hour 0: 1100 frames': 1,
+              'music, night at hour 6: 50 frames': 1, 'music, bells at hour 1:
+              1100 frames': 1, 'music, the pause menu: silenced, then given
+              back': 1, "music, the end's song whole and round its loop: 2253
+              frames": 1, 'music, the line OFF: silent': 1, ' music day2 frame
+              0 chip 0: 00000000000000000000000000ff, not
+              a201e5040100103c0a04000100ff': 1, ' music day2 frame 0 chip 1:
+              00000000000000000000000000ff, not 010001000100103f0000000100ff':
+              1, 'music: a broken build (a chunk never unpacked) caught': 1};
+              Result : PASSED; Checks : COMPLETE: negative controls pass,
+              rom_paths pass
 
-  Hardware    Untested on a physical Next.
+  Hardware    ZX Spectrum Next (Kickstarter 3): 1.1 played by the owner, good,
+              in a test build with the pack's path written in
 
   Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
-  Put this .nxc and the game file in the same folder on the Next's card and
-  choose the .nxc in the Browser. See README.txt.
+  Put this .nxc, its .nxb and the game file in the same folder on the Next's
+  card and choose the .nxc in the Browser. See README.txt.
 ------------------------------------------------------------------------------
