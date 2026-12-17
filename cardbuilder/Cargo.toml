@@ -1,6 +1,6 @@
 [package]
 name = "nxc-cardbuilder"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Copies the games each .nxc patch on a ZX Spectrum Next SD card needs from the player's own copies"
 license = "GPL-3.0-or-later"

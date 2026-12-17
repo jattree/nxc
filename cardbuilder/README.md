@@ -10,6 +10,11 @@ so that NXC Games has it ready to play. It looks like NXC Games on the Next, and
    under Wayland the window takes no drops (winit has none there), and a Mac's app icon takes none: press F or Z.
 4. It lists every game it found that the card does not have yet. Press ENTER to copy them.
 
+**Games on a second card?** If `INSTALL.NEX` put your games on a library card (its key 5), put that card in: it is the one
+the games go on. Choose the Next's system card instead and the app opens its library card, if that is in too (it knows it
+by the identity INSTALL gave the pair), or says which drive's card to put in. An `nxc` folder left on the system card from
+before is not used, as the Next does not read it.
+
 It reads each patch on the card for the files that patch accepts (every `.nxc` holds their names, lengths and MD5s in
 the clear), looks through your games for those exact files, whatever they are called, and copies each one into its
 game's folder under the name the patch gives it. Only a file of a length some patch accepts is read, so even a large

@@ -39,6 +39,54 @@ pub enum CardState {
     NotInstalled,
     /// A Next card without nxc.
     NoNxc,
+    /// The system card of a Next whose games are on a second card, the library card, in this drive of the Next's.
+    LibraryOn(char),
+}
+
+/// Where a system card says the games are: the drive, and the library card's identity once INSTALL has paired it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Library {
+    pub drive: char,
+    pub id: Option<[u8; 8]>,
+}
+
+/// nextzxos/NXCLIB.DRV, as firmware/library_drive.asm reads it: the drive letter, then the library card's eight-byte
+/// identity if it is paired; its old name if a replacement was cut short. None for games on this card itself (no file,
+/// or C), and for a file of any other shape, which INSTALL.NEX and the launcher refuse too.
+pub fn library_of(root: &Path) -> Option<Library> {
+    let os = child(root, "nextzxos")?;
+    let d = fs::read(child(&os, "NXCLIB.DRV").or_else(|| child(&os, "NXCLIB.OLD"))?).ok()?;
+    let drive = *d.first()? as char;
+    if !matches!(drive, 'D'..='P') || drive == 'M' {
+        return None;
+    }
+    match d.len() {
+        1 => Some(Library { drive, id: None }),
+        9 => Some(Library {
+            drive,
+            id: d[1..].try_into().ok(),
+        }),
+        _ => None,
+    }
+}
+
+/// The identity INSTALL gave a library card: NXCLIB.ID in its top folder, eight bytes.
+pub fn library_id(root: &Path) -> Option<[u8; 8]> {
+    fs::read(child(root, "NXCLIB.ID")?).ok()?.try_into().ok()
+}
+
+/// The library card that goes with this system card, if it is one of these.
+pub fn library_card(system: &Path, roots: &[PathBuf]) -> Option<PathBuf> {
+    let want = library_of(system)?.id?;
+    roots
+        .iter()
+        .find(|r| r.as_path() != system && library_id(r) == Some(want))
+        .cloned()
+}
+
+/// What to say when the games are on a card that is not here.
+pub fn on_library_card(drive: char) -> String {
+    format!("Its games are on the card in drive {}: put that in", drive)
 }
 
 #[derive(Clone, Debug)]
@@ -50,6 +98,10 @@ pub struct CardChoice {
 
 /// What a folder is, as a card: None if it is not a NextZXOS card at all.
 pub fn card_state(root: &Path) -> Option<CardState> {
+    // first: an nxc folder left on the system card from before is not the one its Next reads
+    if let Some(l) = library_of(root) {
+        return Some(CardState::LibraryOn(l.drive));
+    }
     if let Some(g) = path_in(root, &["nxc", "_games", "GAMES.TXT"]) {
         let n = fs::read(&g)
             .ok()
@@ -283,6 +335,9 @@ fn real_dir(p: &Path) -> bool {
 
 impl Catalogue {
     pub fn load(root: &Path) -> Result<Catalogue, String> {
+        if let Some(l) = library_of(root) {
+            return Err(on_library_card(l.drive));
+        }
         let nxc_dir = child(root, "nxc").ok_or("this card has no nxc folder")?;
         if !real_dir(&nxc_dir) {
             return Err("the card's nxc folder is a link to somewhere else".into());
@@ -951,6 +1006,51 @@ mod tests {
 
     /// A card swapped under the same path, or its GAMES.TXT changed, is no longer the card that was opened; a set's
     /// file checked again is there only with its name, length and MD5.
+    #[test]
+    fn a_system_card_points_at_its_library_card() {
+        let root = std::env::temp_dir().join(format!("nxc-cb-library-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let (system, library, other) = (root.join("system"), root.join("library"), root.join("other"));
+        let list = b"NXC games 1\r\nG\tG\tG.nxc\tA, 1985\t\t1.0\tG.z80\t1\t00\r\n";
+        fs::create_dir_all(system.join("NEXTZXOS")).unwrap();
+        for r in [&system, &library, &other] {
+            fs::create_dir_all(r.join("nxc/_games")).unwrap();
+            fs::write(r.join("nxc/_games/GAMES.TXT"), list).unwrap();
+        }
+        let id = *b"\x50\x5d\x00\x10\x22\x33\x44\x55";
+        fs::write(library.join("NXCLIB.ID"), id).unwrap();
+        fs::write(other.join("NXCLIB.ID"), b"anotherc").unwrap();
+        let roots = [other.clone(), system.clone(), library.clone()];
+        let drv = system.join("NEXTZXOS/NXCLIB.DRV");
+        // no file, or C: the games are on this card
+        assert!(matches!(card_state(&system), Some(CardState::Ready(_))));
+        fs::write(&drv, b"C").unwrap();
+        assert!(matches!(card_state(&system), Some(CardState::Ready(_))));
+        assert!(Catalogue::load(&system).is_ok());
+        // paired: its own nxc folder, left from before, is not used; its library card is found by its identity
+        let mut paired = b"D".to_vec();
+        paired.extend(id);
+        fs::write(&drv, &paired).unwrap();
+        assert_eq!(card_state(&system), Some(CardState::LibraryOn('D')));
+        assert!(Catalogue::load(&system).is_err());
+        assert_eq!(library_card(&system, &roots), Some(library.clone()));
+        assert_eq!(library_card(&system, &roots[..2]), None);
+        assert!(matches!(card_state(&library), Some(CardState::Ready(_))));
+        assert!(Catalogue::load(&library).is_ok());
+        // the old name, after a replacement cut short; a letter alone names no card
+        fs::rename(&drv, system.join("NEXTZXOS/NXCLIB.OLD")).unwrap();
+        assert_eq!(card_state(&system), Some(CardState::LibraryOn('D')));
+        fs::write(&drv, b"E").unwrap();
+        assert_eq!(card_state(&system), Some(CardState::LibraryOn('E')));
+        assert_eq!(library_card(&system, &roots), None);
+        // any other shape is no library, as on the Next
+        for bad in [&b""[..], b"M", b"Q", b"d", b"D1234567", b"D123456789"] {
+            fs::write(&drv, bad).unwrap();
+            assert_eq!(library_of(&system), None, "{:?}", bad);
+        }
+        let _ = fs::remove_dir_all(&root);
+    }
+
     #[test]
     fn the_card_is_checked_again() {
         let root = std::env::temp_dir().join(format!("nxc-cb-same-{}", std::process::id()));
