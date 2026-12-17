@@ -194,7 +194,7 @@ SMALLBUF_END_HI equ $3F
 SMALLBUF_SIZE   equ $0100
 TEXT_MAX        equ 252
 stack_top       equ $4000
-stack_floor     equ $3F78                   ; 136 of stack (64 the most measured)
+stack_floor     equ $3F79                   ; 135 of stack (64 the most measured)
 rc4_s           equ $3D00                   ; aligned
 statbuf         equ smallbuf                ; read at once, and nothing else is there
 rc4_base        equ $AA00                   ; in the I/O page
@@ -420,6 +420,7 @@ var_at          =   $3F00
         VAR     pre_caller, 2               ; the caller's stack, while on the 8K's (pre_call)
         VAR     walk_tag, 1                 ; 0: walks read the file; $FF: the packed part notes the
                                             ; blocks; a tag's second byte: it walks those it noted
+        VAR     no_main, 1                  ; INF1's main_line=none: the menu has no main line, the fix always on
         assert  var_at <= stack_floor, "the variables run into the stack"
 
 ; ================================================================= resident
@@ -8259,7 +8260,10 @@ mp_main:
         pop     bc
         inc     c
         djnz    .tr
-.fix:   ld      a,1                         ; the main line: on, as the menu starts
+.fix:   ld      a,(no_main)                 ; INF1's main_line=none: no main line
+        or      a
+        jr      nz,.nofix
+        ld      a,1                         ; the main line: on, as the menu starts
         call    mp_head
         ld      hl,fix_label
         ld      a,(hl)
@@ -8269,7 +8273,7 @@ mp_main:
 .fl:    call    mp_copyz
         ld      hl,mp_k_fix
         call    mp_help
-        xor     a                           ; each kind of set offered
+.nofix: xor     a                           ; each kind of set offered
 .kd:    ld      (cur_kind),a
         cp      1
         jr      nz,.kind_line
@@ -8350,7 +8354,11 @@ mp_main:
         inc     a
         cp      KINDS
         jp      c,.kd
-        ld      a,(tg_count)                ; each toggle
+        call    mp_lines                    ; the first toggle line's number, for mp_ton_line
+        ld      hl,tg_count
+        sub     (hl)
+        ld      (mp_tbase),a
+        ld      a,(hl)                      ; each toggle
         or      a
         jr      z,.ptrs
         ld      b,a
@@ -8366,6 +8374,7 @@ mp_main:
         ld      a,c
         push    de
         call    toggle_find
+        call    mp_ton_note
         call    mp_setname
         pop     bc
         push    bc
@@ -8469,13 +8478,28 @@ mp_chosen:
 .af:    ld      a,(trainer_count)
         ld      c,a
         push    bc
+        call    md_count                    ; is the line after the trainers the main line? (no_main
+        pop     bc                          ; from the menu itself: a start from the cache reads no INF1)
+        cp      c
+        jr      z,.afn
+        ld      a,c
+        push    bc
         call    md_line
+        pop     bc
+        ld      a,(hl)
+        cp      1
+        jr      nz,.afn
         inc     hl
         ld      a,(hl)
         xor     1
         ld      (ver_original),a
-        pop     bc
         inc     c
+        xor     a
+        jr      .afk
+.afn:   xor     a                           ; none: the fix on, and the kinds' lines start here
+        ld      (ver_original),a
+        inc     a
+.afk:   ld      (no_main),a
         xor     a
 .ak:    ld      (cur_kind),a
         ld      e,a
@@ -8683,8 +8707,11 @@ mp_option:
         ld      a,(tagbuf+2)
         cp      d
         jr      nz,.w
-        ld      a,(trainer_count)           ; the first kind's line
+        ld      a,(no_main)
+        ld      b,a
+        ld      a,(trainer_count)           ; the first kind's line: after the main line, if there is one
         inc     a
+        sub     b
         ld      b,a
         ld      a,e
         cp      KIND_TOGGLE
@@ -8740,6 +8767,8 @@ mp_option:
 mp_lines:
         ld      a,(trainer_count)
         inc     a
+        ld      hl,no_main                  ; the main line, if there is one
+        sub     (hl)
         ld      hl,set_counts
         ld      b,KINDS
 .k:     inc     (hl)
@@ -8971,6 +9000,63 @@ mp_con_in:
         ld      hl,MP_DESC
         set     3,(hl)
 .no:    pop     de
+        ret
+
+; The toggle find_set has just found (tagbuf): its choice into mp_tch, at its place among the toggles
+; (C of the BC the line loop pushed, under its DE), when INF1 names it (mp_ton_in).
+mp_ton_note:
+        ld      a,(tagbuf+2)
+        dec     a
+        cp      4
+        ret     nc
+        call    mp_ton_at
+        ld      a,(hl)
+        or      a
+        ret     z
+        ld      hl,4
+        add     hl,sp
+        ld      c,(hl)
+        ld      b,0
+        ld      hl,mp_tch
+        add     hl,bc
+        ld      a,(tagbuf+2)
+        ld      (hl),a
+        ret
+
+; HL at the name for the toggle of choice A + 1 (mp_ton). Keeps BC, DE.
+mp_ton_at:
+        ld      hl,mp_ton
+        or      a
+        ret     z
+        push    de
+        ld      de,COLOURS_LABEL_MAX + 1
+.a:     add     hl,de
+        dec     a
+        jr      nz,.a
+        pop     de
+        ret
+
+; MENU_TOGGLE_ON (menu.asm): A a line's number: NZ with HL at its name when it is a toggle's that
+; INF1's toggle_on_N names, the line then reading the other way round; Z otherwise. Keeps BC, DE.
+mp_ton_line:
+        ld      hl,mp_tbase
+        sub     (hl)
+        cp      TOGGLES_MAX
+        jr      nc,.no
+        push    bc
+        ld      c,a
+        ld      b,0
+        ld      hl,mp_tch
+        add     hl,bc
+        pop     bc
+        ld      a,(hl)
+        or      a
+        ret     z
+        dec     a
+        call    mp_ton_at
+        or      1
+        ret
+.no:    xor     a
         ret
 
 ; With the flags' bit 3, the line of kind cur_kind's name for no set chosen at DE: the game's
@@ -9343,9 +9429,6 @@ nb_menu:
         ld      (mp_nb_rec),hl
         dec     a
         ld      (mp_nb_bank),a
-        ld      a,(pre_step)
-        cp      PS_OFF
-        ret     z
         rst     $08
         db      M_GETHANDLE
         ld      hl,nb_file_at
@@ -9353,6 +9436,10 @@ nb_menu:
         ld      hl,NB_AT
         ld      bc,nb_size
         call    load_part
+        call    nb_names                    ; INF1's main_line and toggle_on_N, for any patch
+        ld      a,(pre_step)
+        cp      PS_OFF
+        ret     z
         ld      hl,NB_AT
         jp      pre_call
 nb_file_at:     dd FILE_NXB_AT
@@ -9375,6 +9462,7 @@ mp_loader:      db LOADER_DATE,0
         define  MENU_IDLE mp_idle
         define  MENU_PAD mp_draw
         define  MENU_LANG
+        define  MENU_TOGGLE_ON mp_ton_line
         include "menu.asm"
 
 ; After ENTER or SPACE, while the menu is still up: its keys' row, found by its green ENTER (the only
@@ -10082,7 +10170,11 @@ mp_nb_bank      equ mp_nb + 2               ; pack_path's bank; 255: no pack key
 mp_nb_off       equ mp_nb + 3               ; 2: and offset
 mp_nb_rec       equ mp_nb + 5               ; 2: its toggle's line in the description, when it is N/A; 0: none
 mp_nb_help      equ mp_nb + 7               ; HELP_MAX + 1: why, as that line's help
-MENU_RAM        equ mp_nb_help + HELP_MAX + 1 ; MENU_RAM_SIZE
+mp_ton          equ mp_nb_help + HELP_MAX + 1 ; TON_SIZE: INF1's toggle_on_1 to 4, each a toggle line's name (mp_ton_in)
+TON_SIZE        equ 4 * (COLOURS_LABEL_MAX + 1)
+mp_tch          equ mp_ton + TON_SIZE       ; TOGGLES_MAX: each toggle line's choice when INF1 names it; 0: not
+mp_tbase        equ mp_tch + TOGGLES_MAX    ; the first toggle line's number
+MENU_RAM        equ mp_tbase + 1            ; MENU_RAM_SIZE
 MP_HELP         equ MENU_RAM + MENU_RAM_SIZE ; HELP_READ, used while constructing the lines
 MP_FONT         equ MP_HELP + 256            ; after construction, first bytes reserved for cache feedback
 MP_DESC         equ MP_HELP + HELP_READ
@@ -10401,7 +10493,10 @@ mnx_data:
         pop     bc
         inc     c
         djnz    .tr
-.fix:   ld      hl,mnx_line                 ; the main line: no data
+.fix:   ld      a,(no_main)                 ; INF1's main_line=none: no main line
+        or      a
+        jr      nz,.nofx
+        ld      hl,mnx_line                 ; the main line: no data
         ld      a,(hl)
         inc     (hl)
         call    mnx_ptr
@@ -10410,7 +10505,7 @@ mnx_data:
         ld      (hl),$ff
         inc     hl
         ld      (hl),$ff
-        xor     a
+.nofx:  xor     a
 .kd:    ld      (mnx_kind),a                ; each kind of set: all its sets, in turn
         ld      e,a
         ld      d,0
@@ -16923,6 +17018,83 @@ nb_start:
         call    nb_body
         pop     ix
         ret
+
+; What INF1 says of the menu's lines, for every patch, before the lines are counted: run from nb_menu, in the
+; menu's page as any of its code is, so it costs the menu's part nothing. No pack's check is needed for it.
+nb_names:
+        xor     a
+        ld      (no_main),a
+        ld      hl,mp_ton                   ; and mp_tch after it
+        ld      b,TON_SIZE + TOGGLES_MAX
+.z:     ld      (hl),a
+        inc     hl
+        djnz    .z
+        call    walk_begin
+.i:     call    walk_next
+        ret     z
+        ld      de,magic_inf1
+        call    tag_is
+        jr      nz,.i
+        call    read_text
+        call    mp_ton_in
+; INF1's main_line=none: no_main set (nb_names, before the lines are counted). Its value at HL, BC long
+; (text_find: carry, cut off at what was read, is absent): exactly "none"; any other value is absent (the spec).
+mp_main_line:
+        ld      de,key_main_line
+        call    text_find
+        ret     c
+main_line_none:
+        ld      a,b
+        or      a
+        ret     nz
+        ld      a,c
+        cp      4
+        ret     nz
+        ld      de,str_none
+.l:     ld      a,(de)
+        or      a
+        jr      z,.yes
+        cp      (hl)
+        ret     nz
+        inc     hl
+        inc     de
+        jr      .l
+.yes:   inc     a
+        ld      (no_main),a
+        ret
+key_main_line:  db "main_line=",0
+str_none:       db "none",0
+
+; INF1's toggle_on_1 to toggle_on_4 (spec, "INF1"): each a name for the line of the toggle of that
+; choice, at mp_ton + 17 x (N - 1), which then reads [ ON] with its set not chosen and [OFF] with it
+; (menu.asm's MENU_TOGGLE_ON, mp_ton_line); empty without it, or with it empty. The description keeps
+; the set's own name, as a .nex that carries its menu shows it (tools/nxc.py, on_labels False).
+mp_ton_in:
+        ld      de,mp_ton
+        ld      a,'1'
+.k:     ld      (mp_k_ton+10),a
+        push    af
+        push    de
+        ld      de,mp_k_ton
+        call    text_find
+        pop     de
+        jr      c,.n
+        ld      a,b
+        or      c
+        jr      z,.n
+        push    de
+        ld      a,COLOURS_LABEL_MAX
+        call    copy_text
+        pop     de
+.n:     ld      hl,COLOURS_LABEL_MAX + 1
+        add     hl,de
+        ex      de,hl
+        pop     af
+        inc     a
+        cp      '5'
+        jr      c,.k
+        ret
+mp_k_ton:       db "toggle_on_1=",0         ; the digit set for each
 
 nb_body:
         call    walk_begin                  ; INF1's first PACK_READ bytes

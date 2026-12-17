@@ -36,6 +36,10 @@
 ; With MENU_NEEDS (the dot command's own menu only, never a stub), a kind of set
 ; with no sets is an option the machine has too little memory for: it reads N/A,
 ; and its key changes nothing.
+; With MENU_TOGGLE_ON (the dot command's own menu only, never a stub), the routine named, given a
+; line's number in A, gives NZ and HL at a name for it when it is a toggle INF1's toggle_on_N names
+; (keeping BC, DE): the line shows that name, and reads [ ON] with its set not chosen and [OFF] with
+; it; its state, its key and the rules are as before (spec, "INF1").
 ; With MENU_PAD (the dot command's own menu only, never a stub), the routine named
 ; draws the menu (menu_draw) and then its own over it, and MENU_IDLE gives in A a
 ; key of the includer's, as menu_key would (a joystick's), or 0.
@@ -711,6 +715,16 @@ menu_draw:
         dec     a
         push    af
         ld      a,(hl)
+        ifdef MENU_TOGGLE_ON
+        ld      c,a                     ; INF1's toggle_on_N: the other way round, under its name
+        pop     af
+        push    af
+        call    MENU_TOGGLE_ON
+        ld      a,c
+        jr      z,.ta
+        xor     $80
+.ta:
+        endif
         ld      hl,s_also_on
         rla
         jr      c,.ao
@@ -718,10 +732,20 @@ menu_draw:
 .ao:    ld      b,10
         call    puts_max
         pop     af
+        ifdef MENU_TOGGLE_ON
+        push    af
+        call    MENU_TOGGLE_ON
+        pop     bc
+        jr      nz,.tn
+        ld      a,b
+        endif
         call    md_line
         inc     hl
         inc     hl
         inc     hl
+        ifdef MENU_TOGGLE_ON
+.tn:
+        endif
         ld      b,22
         call    puts_max
 .an:    pop     hl
@@ -874,6 +898,16 @@ draw_line:
         inc     hl
         inc     hl
         inc     hl
+        ifdef MENU_TOGGLE_ON
+        push    hl                      ; INF1's toggle_on_N: its name instead
+        ld      a,(MV_LINE)
+        call    MENU_TOGGLE_ON
+        jr      z,.own_name
+        pop     af
+        push    hl
+.own_name:
+        pop     hl
+        endif
         call    puts_max
         pop     bc
         pop     hl
@@ -933,7 +967,11 @@ md_value:
         ret     z
         ld      a,b
         cp      3
+        ifdef MENU_TOGGLE_ON
+        jr      z,.toggle
+        else
         jr      z,.state
+        endif
         ld      hl,(MV_REC)
         inc     hl
         inc     hl
@@ -998,6 +1036,17 @@ md_value:
         ret     z
         ld      a,1
         ret
+        ifdef MENU_TOGGLE_ON
+.toggle:
+        call    .state                  ; INF1's toggle_on_N: the other way round
+        ld      c,a
+        ld      a,(MV_LINE)
+        call    MENU_TOGGLE_ON
+        ld      a,c
+        ret     z
+        xor     1
+        ret
+        endif
 
         ifdef MENU_LANG
 ; NZ, with DE at it, when the kind of set's line at MV_REC has a name for no set

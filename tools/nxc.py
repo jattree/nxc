@@ -56,7 +56,7 @@ BIG_TAG = b'SET3'; BIG_CARRIER_INDEX = 254; BIG_TABLE_INDEX = 253   # an option 
 BIG_KINDS = (KIND_COLOURS, KIND_LANGUAGE); NEXT_1MB = 47; NEXT_2MB = 111   # what a SET3 may be, in this version; the highest 16K bank of each Next
 NEEDS_HELP = 'Needs a 2MB Next'                     # the help a reader shows on the line of an option the machine has too little memory for
 TEXT_READ = 252; CREDIT_NAME = 32  # what a loader reads of INF1, and keeps of a name
-FIX_LABEL = 'Colour clash fix'; FIX_LABEL_MAX = 25; COLOURS_LABEL = 'Enhanced colours'; COLOURS_LABEL_MAX = 16; MENU_KEYS = ('publisher', 'patch_by', 'colours_by', 'fix_label', 'main_line', 'colours_label', 'version', 'game_language_name', 'build_screen', 'colours_on', 'stock_graphics')   # the main line's name without INF1's fix_label
+FIX_LABEL = 'Colour clash fix'; FIX_LABEL_MAX = 25; COLOURS_LABEL = 'Enhanced colours'; COLOURS_LABEL_MAX = 16; MENU_KEYS = ('publisher', 'patch_by', 'colours_by', 'fix_label', 'main_line', 'colours_label', 'version', 'game_language_name', 'build_screen', 'colours_on', 'stock_graphics', 'toggle_on_1', 'toggle_on_2', 'toggle_on_3', 'toggle_on_4')   # the main line's name without INF1's fix_label
 VERSION_MAX = 8; DESC_FIXED = 1; DESC_VERSION = 2; DESC_RULES = 4; DESC_LANG = 8   # INF1's version, shown as v and it; the description's flags
 LANGUAGE_NAME_MAX = 12   # INF1's game_language_name: the Language line's value with no language set chosen, as a set's name is cut
 RULES_TAG = b'OPR1'; RULES_MAX = 32; RULE_SIZE = 5; RULE_EXCLUDES = 1; RULE_NEEDS = 2; RULE_MENU_ONLY = 0x80   # OPR1: which options go together
@@ -2316,12 +2316,13 @@ def wrap_help(text):
     if len(text) > HELP_MAX: raise Wrong('help does not fit two rows of %d: %r' % (MENU_ROW, text))
     return text
 
-def menu_lines(f, ram_top=None):
+def menu_lines(f, ram_top=None, on_labels=True):
     """The menu's lines as every reader shows them: [(kind, name, help key, payload)], kind 0 trainer, 1 the main line, 2 a
     kind of set (payload its SET2 entries, or its one SET3), 3 a toggle (payload its entry); trainers (payload their POKEs)
     fill what the main line, the kinds and the toggles leave of ten, at most TRAINERS_SHOWN. ram_top: a menu .nex for a
     machine whose highest 16K bank that is leaves out a SET3 option that needs more, as a reader before SET3 does; None
-    keeps it."""
+    keeps it. on_labels False: a toggle's line under its set's own name even with INF1's toggle_on_N (a menu .nex's stub
+    does not invert a line, so it shows what a reader before the key shows)."""
     kinds = [(KIND_NAMES_SET[k], (colours_on(f) or colours_label(f)) if k == KIND_COLOURS else 'Language', [e for e in offered(f, k, big=True) if fits(f, e, ram_top)])
              for k in (KIND_COLOURS, KIND_LANGUAGE)]
     kinds = [x for x in kinds if x[2]]
@@ -2330,7 +2331,7 @@ def menu_lines(f, ram_top=None):
     out = [(0, t[1], 'trainer_%d' % (n + 1), t[2]) for n, t in enumerate(trainers(f)[:room])]
     if has_main_line(f): out.append((1, fix_label(f), 'fix', None))   # room keeps its place: every reader shows the same trainers
     out += [(2, label, key, es) for key, label, es in kinds]
-    out += [(3, e['name'].decode('ascii', 'replace'), 'toggle_%d' % (n + 1), e) for n, e in enumerate(tg)]
+    out += [(3, (on_labels and toggle_on(f, e)) or e['name'].decode('ascii', 'replace'), 'toggle_%d' % (n + 1), e) for n, e in enumerate(tg)]
     return out
 
 def set_help(f, game, texts):
@@ -2393,7 +2394,7 @@ def menu_description(f, st=None, presets=None, ram_top=None, pack_why=None):
     states presets gives ({line: state}, off without). Without st (the patch's key), sets and toggles get no data. A SET3
     option carries only its chunks for the banks the base lists: the menu .nex holds its own banks already. pack_why: the
     pack's check failed, for that reason (PACK_HELP): its toggle's line says so as its help."""
-    lines = menu_lines(f, ram_top); helps = help_texts(f)
+    lines = menu_lines(f, ram_top, on_labels=False); helps = help_texts(f)
     pack = pack_of(f) if pack_why else None
     title = next((t['title'] for t in targets(f) if t.get('title')), b'') or b''
     pub = inf1_value(f, 'publisher') or b''
@@ -2545,6 +2546,18 @@ def colours_on(f):
     if len(offered(f, KIND_COLOURS, big=True)) != 1: return ''
     v = inf1_value(f, 'colours_on') or b''
     return ''.join(chr(c) if 32 <= c < 127 else '?' for c in v[:COLOURS_LABEL_MAX])
+
+def toggle_on(f, e):
+    """INF1's toggle_on_N for toggle e (N its choice; spec, "INF1"): the line's name, the line then reading [ ON] with
+    its set not chosen and [OFF] with it, the other way round; '' when absent, empty or cut off."""
+    if not 1 <= e['choice'] <= 4: return ''
+    v = inf1_value(f, 'toggle_on_%d' % e['choice']) or b''
+    return ''.join(chr(c) if 32 <= c < 127 else '?' for c in v[:COLOURS_LABEL_MAX])
+
+def check_toggle_on(f, n):
+    """Wrong unless the patch offers a toggle of choice n, as toggle_on_N needs."""
+    if not any(e['choice'] == n for e in sets(f) if e['kind'] in TOGGLE_KINDS and e['base'] == BASE_SPRITE):
+        raise Wrong('toggle_on_%d is for a patch with a toggle of choice %d' % (n, n))
 
 def check_colours_on(f):
     """Wrong unless the patch's colours line offers exactly one set, a SET2, as colours_on needs."""
@@ -2745,7 +2758,7 @@ def check_pack_key(f, game, value):
     if set_or_poke_touches(f, check_key(f, game)[0], bank, off, off + PACK_AREA): raise Wrong('a trainer, set or toggle changes nxb\'s bytes at %d:%d' % (bank, off))
 
 NOTE_MAX = 1024     # INF1's notes, enhanced_N, changes and tested: one line each, for the .nfo
-INFO_KEYS = ('publisher', 'patch_by', 'colours_by', 'fix_label', 'main_line', 'colours_label', 'version', 'game_language_name', 'build_screen', 'colours_on', 'build', 'nex_md5', 'nexclash', 'credit',
+INFO_KEYS = ('publisher', 'patch_by', 'colours_by', 'fix_label', 'main_line', 'colours_label', 'version', 'game_language_name', 'build_screen', 'colours_on', 'toggle_on_1', 'toggle_on_2', 'toggle_on_3', 'toggle_on_4', 'build', 'nex_md5', 'nexclash', 'credit',
              'game_language', 'language_codes', 'text_by', 'trainers_played', 'cheats_source', 'notes', 'changes', 'tested', 'colours_default', PACK_KEY)   # and enhanced_N
 NOTE_KEYS = ('notes', 'changes', 'tested')
 PACE_TARGETS = {'ORIGINAL': 'original', 'SLOWDOWN REMOVED': 'slowdown removed', 'TURBO': 'turbo'}
@@ -2794,6 +2807,7 @@ def check_field(key, value):
     if key == 'fix_label': check_fix_label(value)
     elif key == 'main_line': check_main_line(value)
     elif key in ('colours_label', 'colours_on'): check_fix_label(value, key.replace('_', ' '), COLOURS_LABEL_MAX)
+    elif re.fullmatch(r'toggle_on_[1-4]', key): check_fix_label(value, 'toggle on', COLOURS_LABEL_MAX)
     elif key == 'version': check_version(value)
     elif key == 'build_screen' and value != 'nex' and not (value.isdigit() and len(value) <= 5 and int(value) < 65536): raise Wrong('build_screen is the offset in the game file of a 6912-byte screen, 0 to 65535, or nex (the patch holds a ULA loading screen)')
     elif key == 'game_language_name': check_language_name(value)
@@ -2825,6 +2839,7 @@ def set_field(f, game, key, value):
     block_tag, key = field_place(f, key)
     check_field(key, value)
     if key == 'colours_on' and value: check_colours_on(f)
+    if key.startswith('toggle_on_') and value: check_toggle_on(f, int(key[-1]))
     st, bl = check_key(f, game)[:2]
     if key == 'build_screen' and value == 'nex': check_ula_screen(bl)
     if key == PACK_KEY and value: check_pack_key(f, game, value)
