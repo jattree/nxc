@@ -11,7 +11,7 @@ own made-up games, so a reader can be checked without anyone's game files; `test
 - **What:** no change to the `.nxc` format. A recipe can list the packs beside its patch (`packs`) and assets whose
   bytes are a pack entry (`nxcr.pack-entry@1`), and keeps assets older tools could not read in `pending_assets`
   ([NXCR-FORMAT.md](NXCR-FORMAT.md), "Pack entries" and "Pending assets"; the schema takes all three). The catalogue
-  codecs all import now, and sixteen are new ([NXCR-CATALOGUE-CODECS.md](NXCR-CATALOGUE-CODECS.md)). `tools/nxb.py`
+  codecs all import now, and seventeen are new ([NXCR-CATALOGUE-CODECS.md](NXCR-CATALOGUE-CODECS.md)). `tools/nxb.py`
   reads and writes packs; `tools/nxcr_project.py` exports every asset, reads an export back and rebuilds the patch,
   the pack and the recipe; `tools/nxcr_preview.py export` and `import` do it from the command line, and NXC Workbench
   through the same code. `tools/nxcr_check_release.py` checks pending assets too and reports what stays pending.

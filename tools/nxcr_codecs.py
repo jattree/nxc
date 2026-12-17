@@ -1400,6 +1400,113 @@ def ny_read(a, src, data, entry, done):
     return out
 
 
+# The New Zealand Story's backdrops: nxc.nzs-backdrop-zx0@1 (four stages of 16 colours, five levels of number, stage and
+# floor, the tile set's length, the tile set as one stream). The tile set is the game's page from its address on: a 32-byte
+# header, the unit map, the 16 x 16 tiles in order of first use, each by column, two rows a byte.
+NZS_LAYOUT = "nxc-nzs-layout"
+NZS_LEVELS, NZS_STREAM = 5, 150
+
+
+def nzs_set(picture, layout):
+    """Rows of 4-bit pixels, whole tiles, and their layout -> the tile set."""
+    cx, cy, address = len(picture[0]) // 16, len(picture) // 16, layout["address"]
+    sky, band, ground = layout["rows"]
+    tiles, cells = {}, bytearray()
+    for r in range(cy):
+        for c in range(cx):
+            tile = bytes(picture[16 * r + y][16 * c + x] << 4 | picture[16 * r + y + 1][16 * c + x]
+                         for x in range(16) for y in range(0, 16, 2))
+            cells.append(tiles.setdefault(tile, len(tiles)) & 255)
+    if len(tiles) > 256 or not 0 < cx < 256 or not 0 < cy < 256 or (sky + band + ground != cy if sky else band or ground):
+        raise ValueError("A backdrop is whole tiles, at most 256 different ones; its sky, band and ground rows add up.")
+    head = bytes((1 if sky else 0, cx, cy, sky, band, ground, cx // 2, sky * 16 & 255))
+    head += bytes(shift[k] for k in range(3) for shift in layout["shifts"])
+    head += struct.pack("<4H", address + 32 + cx * cy, address + 32, band * 16, sky * 16) + bytes(4)
+    return head + bytes(cells) + b"".join(tiles)
+
+
+def nzs_picture(blob):
+    """The tile set -> (rows of 4-bit pixels, their layout)."""
+    if len(blob) < 32 + 1 + 128:
+        raise ValueError("A New Zealand Story tile set is too short.")
+    cx, cy = blob[1], blob[2]
+    cells, tiles = blob[32:32 + cx * cy], blob[32 + cx * cy:]
+    if not cx or not cy or len(cells) != cx * cy or len(tiles) % 128 or 128 * max(cells) >= len(tiles):
+        raise ValueError("A New Zealand Story tile set whose map does not fit its tiles.")
+    picture = [bytearray(16 * cx) for _ in range(16 * cy)]
+    for k, n in enumerate(cells):
+        top, left = k // cx * 16, k % cx * 16
+        for i, b in enumerate(tiles[128 * n:128 * n + 128]):
+            x, pair = divmod(i, 8)
+            picture[top + 2 * pair][left + x], picture[top + 2 * pair + 1][left + x] = b >> 4, b & 15
+    layout = {"address": (blob[22] | blob[23] << 8) - 32, "rows": list(blob[3:6]),
+              "shifts": [[blob[8 + 4 * k + s] for k in range(3)] for s in range(4)]}
+    if nzs_set(picture, layout) != blob:
+        raise ValueError("A New Zealand Story tile set not in the order its picture gives.")
+    return picture, layout
+
+
+def nzs_decode(entry):
+    """The entry -> (128 palette bytes, [[level, stage, floor]], the tile set)."""
+    if len(entry) <= NZS_STREAM:
+        raise ValueError("A New Zealand Story backdrop entry is too short.")
+    levels = [list(struct.unpack_from("<BBH", entry, 128 + 4 * k)) for k in range(NZS_LEVELS)]
+    levels = [q for q in levels if q[0] != 255]
+    blob = bytes(nxc.unzx0(bytes(entry[NZS_STREAM:]), 8192))
+    if len(blob) != entry[148] | entry[149] << 8 or any(q[0] > 20 or q[1] > 3 for q in levels):
+        raise ValueError("A New Zealand Story backdrop entry whose levels or length are wrong.")
+    return bytes(entry[:128]), levels, blob
+
+
+def nzs_backdrop_export(a, src, entry):
+    palettes, levels, blob = nzs_decode(entry)
+    picture, layout = nzs_picture(blob)
+    wide = max(64, len(picture[0]))
+    rows = [bytes(line).ljust(wide, b"\0") for line in picture]
+    rows += [bytes(16 * s + x // 4 for x in range(64)).ljust(wide, b"\0") for s in range(4) for _ in range(8)]
+    im = Image.frombytes("P", (wide, len(rows)), b"".join(rows))
+    im.putpalette(palette_of(palettes))
+    layout.update(columns=len(picture[0]) // 16, levels=levels)
+    return png(im, {PALETTE_CHUNK: palettes.hex(), NZS_LAYOUT: json.dumps(layout, sort_keys=True)})
+
+
+def nzs_backdrop_read(a, src, data, entry, done):
+    """The picture above its four rows of swatches; a colour whose RGB is the text chunk's keeps the chunk's two bytes."""
+    im = open_png(data)
+    if im.mode != "P":
+        raise ValueError("Use the exported indexed PNG.")
+    wide, high = im.size
+    try:
+        kept, layout = bytes.fromhex(im.text.get(PALETTE_CHUNK, "")), json.loads(im.text.get(NZS_LAYOUT, "{}"))
+    except ValueError as exc:
+        raise ValueError("The PNG's palette or layout chunk is damaged.") from exc
+    if len(kept) != 128 or len(layout.get("shifts", [])) != 4 or not layout.get("levels"):
+        raise ValueError("Keep the PNG's palette chunk (128 bytes) and layout chunk.")
+    across = 16 * layout["columns"]
+    if wide != max(64, across) or high <= 32 or high % 16:
+        raise ValueError("Keep the picture's size.")
+    px, rgb = im.tobytes(), (im.getpalette() or []) + [0] * 192
+    picture = [px[wide * y:wide * y + across] for y in range(high - 32)]
+    if max(max(line) for line in picture) > 15:
+        raise ValueError("The picture uses palette numbers 0 to 15.")
+    palettes = bytearray()
+    for i in range(64):
+        colour, two = tuple(rgb[3 * i:3 * i + 3]), kept[2 * i:2 * i + 2]
+        palettes += two if next_rgb(*two) == colour else bytes(nine(colour))
+    blob = nzs_set(picture, layout)
+    room = a["params"]["room"]
+    if len(blob) > room:
+        over = 32 + (high - 32) // 16 * layout["columns"]
+        raise ValueError(f"{(len(blob) - over) // 128} different tiles: the game has room for {(room - over) // 128}.")
+    if (bytes(palettes), [list(q) for q in layout["levels"]], blob) == nzs_decode(entry):
+        return entry
+    if len(layout["levels"]) > NZS_LEVELS:
+        raise ValueError("A world has at most five levels.")
+    rows = b"".join(struct.pack("<BBH", *q) for q in layout["levels"])
+    rows += bytes((255, 0, 0, 0)) * (NZS_LEVELS - len(layout["levels"]))
+    return bytes(palettes) + rows + len(blob).to_bytes(2, "little") + zx0(blob)
+
+
 # ---------------------------------------------------------------------------------------------------- the table
 
 CODECS = {
@@ -1430,6 +1537,7 @@ CODECS = {
     "nxc.match-day-pitch-zx0@1": Codec(".png", "pack", md_export, md_read),
     "nxc.super-tank-simulator-scenery-zx0@1": Codec(".png", "pack", sts_export, sts_read),
     "nxc.nodes-of-yesod-backdrop-zx0@1": Codec(".png", "pack", ny_export, ny_read),
+    "nxc.nzs-backdrop-zx0@1": Codec(".png", "pack", nzs_backdrop_export, nzs_backdrop_read),
 }
 # Exported for a look, never read back: music shown as register frames, or a sheet whose editable form is another asset.
 for _codec in ("nxc.ay-register-frames@1", "nxc.wizball.ay-phrases@1", "nxc.turrican-ii.ay-streams@1",

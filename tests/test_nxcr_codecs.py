@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import nxb
 
 try:
-    from PIL import Image
+    from PIL import Image, PngImagePlugin
     import nxcr_codecs as codecs
 except ImportError:
     codecs = None
@@ -253,6 +253,37 @@ class Codecs(unittest.TestCase):
             bad.save(out, "PNG")
             with self.assertRaisesRegex(ValueError, "palette numbers"):
                 codecs.read(asset, src, out.getvalue())
+
+    def test_new_zealand_story_backdrops(self):
+        """nxc.nzs-backdrop-zx0@1: a repeating picture (texture and horizon), an edit, and what it refuses."""
+        rnd = random.Random(1989)
+        for address, rows, cx, cy in ((0x6000, [0, 0, 0], 4, 8), (0x7040, [8, 8, 1], 8, 17)):
+            cells = [bytes(rnd.randrange(16) for _ in range(256)) for _ in range(20)]
+            unit = [[rnd.choice(cells) for _ in range(cx)] for _ in range(cy)]
+            picture = [b"".join(t[16 * y:16 * y + 16] for t in line) for line in unit for y in range(16)]
+            layout = dict(address=address, rows=rows, shifts=[[k, k % 2, k & 1] for k in range(4)])
+            blob = codecs.nzs_set(picture, layout)
+            pal = bytes(rnd.randrange(256) if k % 2 == 0 else rnd.randrange(2) for k in range(128))
+            levels = struct.pack("<BBH", 12, 0, 256) + struct.pack("<BBH", 16, 3, 752) + bytes((255, 0, 0, 0)) * 3
+            entry = pal + levels + struct.pack("<H", len(blob)) + literal(blob)
+            asset, src = self.pack_source("nxc.nzs-backdrop-zx0@1", entry, {"room": len(blob)})
+            out = self.both_ways("nzs", asset, src)
+            im = Image.open(io.BytesIO(out))
+            self.assertEqual(im.size, (16 * cx, 16 * cy + 32))
+            self.assertEqual(bytes(im.crop((0, 0, 16 * cx, 16 * cy)).tobytes()), b"".join(picture))
+            with self.assertRaisesRegex(ValueError, "room for"):
+                codecs.read(dict(asset, params=dict(asset["params"], room=len(blob) - 1)), src, out)
+            text = im.text
+            for spot, colour, why in (((0, 0), 16, "0 to 15"), (None, None, "chunk")):
+                bad, info = im.copy(), PngImagePlugin.PngInfo()
+                if spot:
+                    bad.putpixel(spot, colour)
+                    for k, v in text.items():
+                        info.add_text(k, v)
+                hold = io.BytesIO()
+                bad.save(hold, "PNG", pnginfo=info)
+                with self.assertRaisesRegex(ValueError, why):
+                    codecs.read(asset, src, hold.getvalue())
 
     def test_text_slot_keeps_the_bytes_after_its_end(self):
         """spec/NXCR-FORMAT.md, the portable example."""
