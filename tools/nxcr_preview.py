@@ -1,9 +1,15 @@
-"""Export a catalogue preview from the player's matched original and the released patch."""
+"""Export a recipe's assets from the player's matched original, the released patch and its .nxb, and import them back.
+
+    nxcr_preview.py PATCH ASSET ORIGINAL... --output FILE      one asset
+    nxcr_preview.py export PATCH ORIGINAL... --to FOLDER       every asset, and the recipe as recipe.nxcr
+    nxcr_preview.py import PATCH ORIGINAL... --from FOLDER --output NEW.nxc
+                                                              the folder read back: NEW.nxc, .nxcr, .nxb and .nfo
+"""
 
 import argparse
 import csv
 import hashlib
-import json
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -444,59 +450,70 @@ def options(view):
     return result
 
 
-def main():
+def whole(argv):
+    """export: every asset of the patch and its .nxb into a folder; import: that folder read back into a new patch."""
+    from nxcr_project import RecipeProject
+
+    ap = argparse.ArgumentParser(prog="nxcr_preview.py " + argv[0], description=whole.__doc__)
+    ap.add_argument("patch", type=Path)
+    ap.add_argument("original", type=Path, nargs="+")
+    if argv[0] == "export":
+        ap.add_argument("--to", required=True, type=Path, help="an empty folder")
+    else:
+        ap.add_argument("--from", dest="folder", required=True, type=Path, help="an export folder")
+        ap.add_argument("--output", required=True, type=Path, help="the new patch (.nxc); its .nxcr, .nxb, .nfo beside")
+    args = ap.parse_args(argv[1:])
+    try:
+        project = RecipeProject(args.patch, args.original)
+        if argv[0] == "export":
+            done = project.export_all(args.to)
+            print(f"Exported {len(done)} assets of {len(project.assets)} to {args.to}.")
+            for aid in project.pending():
+                print(f"Not exported: {aid} ({project.assets[aid]['codec']}): no exporter here.")
+            return
+        changed = project.read_folder(args.folder)
+        written = project.save(changed, args.output)
+    except (ValueError, OSError, nxc.Wrong) as exc:
+        ap.error(str(exc))
+    print(("Changed: " + ", ".join(sorted(changed)) if changed else "Nothing changed: the same bytes.")
+          + " Wrote " + ", ".join(written.values()) + ".")
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in ("export", "import"):
+        return whole(argv)
+    from nxcr_project import RecipeProject
+
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("patch", type=Path)
     ap.add_argument("asset")
     ap.add_argument("original", type=Path, nargs="+")
     ap.add_argument("--output", required=True, type=Path)
-    args = ap.parse_args()
-    doc = json.loads(args.patch.with_suffix(".nxcr").read_bytes())
-    patch = args.patch.read_bytes()
-    guard = doc.get("catalogue", {}).get("patch_sha256")
-    if guard and digest(patch) != guard:
-        ap.error("Patch SHA-256 differs from the recipe")
-    if (
-        doc.get("format") != "NXCR"
-        or doc.get("format_version") != "1.0"
-        or doc.get("requires")
-    ):
-        ap.error("Unsupported recipe format or required extensions")
-    asset = doc["assets"][args.asset]
-    view = doc["views"][asset["view"]]
-    if view.get("requires") or asset.get("requires"):
-        ap.error("Unsupported required view or asset extension")
-    files = [f.read_bytes() for f in args.original]
-    hashes = [digest(f) for f in files]
-    for tid in view["targets"]:
-        descriptors = doc["targets"][tid]["files"]
-        if hashes == [f["sha256"] for f in descriptors]:
-            break
-    else:
-        ap.error("Original media do not match a target of this view")
-    if view["base"] != "enhanced":
-        ap.error("This preview reader expects a bare NEX view")
-    game = (
-        files[0]
-        if len(files) == 1
-        else nxc.FileSet(
-            files, [nxc.kind_of_name("game." + f["kind"]) for f in descriptors]
-        )
-    )
-    nex = nxc.apply(patch, game=game, **options(view))
-    banks = nxc.nex_banks(nex)
-    if layout_hash(banks, view["mask"]) != view["banks_sha256"]:
-        ap.error("Reconstructed layout differs from the recipe")
+    args = ap.parse_args(argv)
+    try:
+        project = RecipeProject(args.patch, args.original)
+    except (ValueError, OSError, nxc.Wrong) as exc:
+        ap.error(str(exc))
+    asset = project.assets.get(args.asset)
+    if asset is None:
+        ap.error(f"The recipe has no asset {args.asset}")
+    if not project.exportable(args.asset):
+        ap.error(f"No exporter here for {args.asset} ({asset['codec']}) with this original")
     if args.output.suffix.lower() != Path(asset["file"]).suffix:
         ap.error("Output extension must match the recipe filename")
     if args.output.resolve() in {
         p.resolve()
-        for p in [args.patch, args.patch.with_suffix(".nxcr"), *args.original]
+        for p in [args.patch, args.patch.with_suffix(".nxcr"), *args.original, *project.pack_paths.values()]
     }:
         ap.error("Choose an output distinct from the inputs")
+    try:
+        data = project.export(args.asset)
+    except (ValueError, nxc.Wrong) as exc:
+        ap.error(str(exc))
     with TemporaryDirectory(dir=args.output.parent) as tmp:
         staged = Path(tmp) / "preview"
-        export(asset, banks, nex, files[0], tid, staged, patch)
+        staged.write_bytes(data)
         staged.replace(args.output)
 
 

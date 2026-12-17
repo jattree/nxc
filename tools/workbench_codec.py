@@ -1,50 +1,18 @@
 """Single-request offline codec worker for the three Workbench front ends."""
 import hashlib
+import io
 import json
-import os
 from pathlib import Path
 import sys
 import tempfile
 
-import nxc
-import nxcr_preview
-from catalogue_editor import CatalogueProject, options
+import nxcr_codecs
 from PIL import Image
 from asset_editor import Project
+from nxcr_project import RecipeProject
 from wtss_recipe import load_json, validate_recipe
 
-
-CATALOGUE_PREVIEWS = {
-    "nxc.spectrum-loading-screen@1", "nxc.trainers@1", "nxc.indexed-blocks@1",
-    "nxc.next-pattern-bytes@1", "nxc.next-indexed-tiles@1", "nxc.next-patterns-4bpp@1",
-    "nxc.green-beret.scenery@1", "nxc.cobra.scenery@1", "nxcr.mono@1",
-    "nxc.next-palette@1", "nxc.ula-plus-palette@1", "nxc.ay-register-frames@1",
-    "nxc.commando.ay-packets@1", "nxc.turrican-ii.ay-streams@1", "nxc.wizball.ay-phrases@1",
-}
-
-
-def catalogue_preview(project, asset):
-    return (isinstance(project, CatalogueProject)
-            and asset["view"] in project.views
-            and not project.views[asset["view"]].get("requires")
-            and not asset.get("requires")
-            and (asset["codec"] in CATALOGUE_PREVIEWS or (asset["access"] == "preview"
-                 and asset["codec"] in ("nxcr.text@1", "nxcr.text-slot@1"))))
-
-
-def render_catalogue(project, asset, output):
-    guard = project.recipe.get("catalogue", {}).get("patch_sha256")
-    if guard and nxcr_preview.digest(project.patch) != guard:
-        raise ValueError("This preview requires the patch identified by the recipe.")
-    view = project.views[asset["view"]]
-    banks = project.bank_views[asset["view"]]
-    nex, original = None, b""
-    if asset["codec"] == "nxc.spectrum-loading-screen@1":
-        if asset["params"]["source"] == "nex-ula":
-            nex = nxc.apply(project.patch, game=project.game, **options(view))
-        else:
-            original = project.original_paths[0].read_bytes()
-    nxcr_preview.export(asset, banks, nex, original, project.target_id, output, project.patch)
+WTSS = "nxc.wtss.ocean"
 
 
 def originals_in(folder, recipe):
@@ -77,6 +45,14 @@ def image_thumbnail(image):
     return {"width": image.width, "height": image.height, "rgb": image.tobytes().hex()}
 
 
+def file_thumbnail(name, data):
+    """An asset's file as the Workbench shows it: a picture's pixels, or the start of its text."""
+    if Path(name).suffix.lower() == ".png":
+        with Image.open(io.BytesIO(data)) as im:
+            return image_thumbnail(im)
+    return {"text": data.decode("utf-8", "replace")[:4096]}
+
+
 def publish(project, edits, output):
     """Exclusive-create the pair. Roll back files this run created on failure."""
     if output.suffix.lower() != ".nxc":
@@ -102,16 +78,69 @@ def publish(project, edits, output):
     return {"patch": str(output), "recipe": str(companion)}
 
 
-def editable_input(project, doc, key, path):
-    item = doc["assets"].get(key)
-    if item is None:
+def write_new(project, path, data):
+    path = Path(path).resolve()
+    project.check_destination(path)
+    with path.open("xb") as out:
+        out.write(data)
+    return str(path)
+
+
+def recipe_run(args, recipe, doc, op):
+    """An NXCR recipe: every asset (pending ones and .nxb entries too) through nxcr_project."""
+    originals = args.get("originals", [])
+    patch = Path(args.get("patch") or recipe.with_suffix(".nxc")).resolve()
+    every = nxcr_codecs.every(doc)
+    project = RecipeProject(patch, originals, recipe) if originals else None
+    if op == "inspect":
+        if project is None:
+            validate_recipe(doc)
+            if not patch.is_file():
+                raise ValueError("The matching NXC patch is missing.")
+        items = [{"id": k, "label": a["label"], "kind": a["kind"], "view": a["view"], "file": a["file"],
+                  "owner": a.get("owner"),
+                  "access": a["access"] if project is None or project.readable(k) else "preview",
+                  "supported": project.exportable(k) if project else None}
+                 for k, a in every.items()]
+        return {"title": doc["game"]["title"], "id": doc["recipe_id"], "assets": items,
+                "views": {k: {"coverage": v.get("coverage", {}), "sets": v.get("sets", [])}
+                          for k, v in doc["views"].items()},
+                "targets": doc["targets"], "verified": bool(originals)}
+    if project is None:
+        raise ValueError("Attach matching original media before reading or changing assets.")
+    if op == "build":
+        files = {key: Path(path).read_bytes() for key, path in args["edits"].items()}
+        output = Path(args["output"]).resolve()
+        written = project.save(project.read(files), output)
+        return {"patch": written["nxc"], "recipe": written["nxcr"], **({"pack": written["nxb"]} if "nxb" in written else {})}
+    key = args["asset"]
+    asset = every.get(key)
+    if asset is None:
         raise ValueError(f"Unknown asset {key!r} in this recipe.")
-    if catalogue_preview(project, item) or item["access"] == "preview":
-        raise ValueError(f"Asset {key!r} ({item['codec']}) is preview-only in this Workbench. "
-                         "You can export it, but this worker cannot import an edit.")
-    if key not in project.assets:
-        raise ValueError(f"Asset {key!r} has no supported edit mapping for this original.")
-    return project.read_edit(key, path)
+    if not project.exportable(key):
+        raise ValueError(f"Asset {key!r} ({asset['codec']}) has no exporter here for this original.")
+    if op == "thumbnail":
+        return file_thumbnail(asset["file"], project.export(key))
+    if op == "export":
+        return {"asset": key, "file": write_new(project, args["file"], project.export(key))}
+    if op == "preview-import":
+        data = Path(args["file"]).read_bytes()
+        if not project.readable(key) or asset["access"] != "editable":
+            raise ValueError(f"Asset {key!r} ({asset['codec']}) is preview-only: you can export it, not import an edit.")
+        new = project.read({key: data}).get(key)
+        old = project.stored(key)
+        new = old if new is None else new
+        if isinstance(old, (bytes, bytearray)):
+            changed = sum(a != b for a, b in zip(old, new)) + abs(len(old) - len(new))
+            size = len(new)
+        else:
+            changed, size = int(old != new), len(new)
+        owner = asset.get("owner")
+        views = [v for v, view in project.views.items()
+                 if v == asset["view"] or owner == "base" or owner in {s["stream"] for s in view["sets"]}]
+        return {"asset": key, "changed_bytes": changed, "storage_bytes": size, "views": views,
+                "preview": file_thumbnail(asset["file"], data)}
+    raise ValueError(f"Unknown command {op!r}.")
 
 
 def run(args):
@@ -124,10 +153,12 @@ def run(args):
         if not folder.is_dir():
             raise ValueError("Select a directory containing original game files.")
         return {"matches": originals_in(folder, doc)}
+    if doc.get("format") == "NXCR" and doc.get("recipe_id") != WTSS:
+        return recipe_run(args, recipe, doc, op)
     originals = args.get("originals", [])
     patch = Path(args.get("patch") or recipe.with_suffix(".nxc")).resolve()
     project = None
-    if originals or doc["recipe_id"] != "nxc.wtss.ocean":
+    if originals:
         project = Project(originals, patch, recipe)
     else:
         validate_recipe(doc)
@@ -135,45 +166,25 @@ def run(args):
             raise ValueError("The matching NXC patch is missing.")
     if op == "inspect":
         items = [{"id": k, "label": a["label"], "kind": a["kind"], "view": a["view"],
-                  "file": a["file"], "owner": a.get("owner"), "access": "preview" if catalogue_preview(project, a) else a["access"],
-                  "supported": (k in project.assets or catalogue_preview(project, a)) if project else None}
+                  "file": a["file"], "owner": a.get("owner"), "access": a["access"],
+                  "supported": (k in project.assets) if project else None}
                  for k, a in doc["assets"].items()]
         return {"title": doc["game"]["title"], "id": doc["recipe_id"], "assets": items,
                 "views": {k: {"coverage": v.get("coverage", {}), "sets": v.get("sets", [])}
                           for k,v in doc["views"].items()},
                 "targets": doc["targets"], "verified": bool(originals)}
-    if not project or not originals:
+    if not project:
         raise ValueError("Attach matching original media before reading or changing assets.")
     if op == "build":
         edits = {key: editable_input(project, doc, key, path) for key, path in args["edits"].items()}
         return publish(project, edits, Path(args["output"]).resolve())
     key = args["asset"]
-    item = doc["assets"].get(key)
-    if item and catalogue_preview(project, item) and op in ("thumbnail", "export"):
-        if op == "export":
-            path = Path(args["file"]).resolve()
-            project.check_destination(path)
-            with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
-                staged = Path(tmp) / "preview"
-                render_catalogue(project, item, staged)
-                with path.open("xb") as out:
-                    out.write(staged.read_bytes())
-            return {"asset": key, "file": str(path)}
-        with tempfile.TemporaryDirectory() as tmp:
-            staged = Path(tmp) / "preview"
-            render_catalogue(project, item, staged)
-            if item["file"].endswith((".csv", ".txt")):
-                with staged.open(encoding="utf-8") as stream:
-                    return {"text": stream.read(4096)}
-            with Image.open(staged) as im:
-                return image_thumbnail(im)
     if op == "preview-import":
         edit = editable_input(project, doc, key, args["file"])
         asset = project.assets[key]
         raw = project.asset_bytes(asset)
-        views = [k for k in project.views if project.for_view(asset, k)] if hasattr(project, "for_view") else [asset["view"]]
         return {"asset": key, "changed_bytes": sum(a != b for a,b in zip(raw,edit)),
-                "storage_bytes": len(edit), "views": views, "preview": thumbnail(project, asset, edit)}
+                "storage_bytes": len(edit), "views": [asset["view"]], "preview": thumbnail(project, asset, edit)}
     if key not in project.assets:
         raise ValueError(f"Asset {key!r} has no supported mapping for this original.")
     asset = project.assets[key]
@@ -189,6 +200,18 @@ def run(args):
                 out.write(staged.read_bytes())
         return {"asset": key, "file": str(path)}
     raise ValueError(f"Unknown command {op!r}.")
+
+
+def editable_input(project, doc, key, path):
+    item = doc["assets"].get(key)
+    if item is None:
+        raise ValueError(f"Unknown asset {key!r} in this recipe.")
+    if item["access"] == "preview":
+        raise ValueError(f"Asset {key!r} ({item['codec']}) is preview-only in this Workbench. "
+                         "You can export it, but this worker cannot import an edit.")
+    if key not in project.assets:
+        raise ValueError(f"Asset {key!r} has no supported edit mapping for this original.")
+    return project.read_edit(key, path)
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ apart and make their own.
 | `Game.nxc` | the entrée | The patch: what a build adds to the game, unlocked only by the player's own copy of the game. | The loader on the Next, `tools/nxc.py`, NXC Card Builder | Yes |
 | `Game.nfo` | the menu card | The patch's notes: the exact game file it needs, its options and cheats, how it was tested, who made it. | Players, NXC Card Builder | Yes |
 | `Game.nxcr` | the recipe | Where everything the patch adds lives, and how to take it out and put it back. | NXC Workbench, `tools/nxcr_preview.py`, `tools/nxcr_check_release.py` | No: it stays beside the patch in this repository |
-| `Game.nxb` | the garnish | The patch's painted scenery, in a file of its own beside the patch. | The game, told where it is by the loader | Not yet: draft |
+| `Game.nxb` | the garnish | The patch's painted scenery, in a file of its own beside the patch. | The game, told where it is by the loader; NXC Workbench and `tools/nxcr_preview.py` through the recipe | Not yet: draft |
 | ingredients | the ingredients | What is the same for a game on every machine NXC supports. | Each machine's tools | No |
 
 All of a patch's files share its stem: `Game.nxc`, `Game.nfo`, `Game.nxcr`, `Game.nxb`. None of them holds the game.
@@ -60,7 +60,7 @@ the game's code is in the recipe, and every asset can be taken out and put back.
 | `.nxc` (`NXC1`) | Supported | The loader (the `.nxcload` dot command and NXC Games), `tools/nxc.py`, the release and the update over Wi-Fi, NXC Card Builder. 156 released patches. |
 | `.nfo` | Supported | Beside every released patch. The release and the update over Wi-Fi carry it. |
 | `.nxcr` 1.0 | Supported for contributors | Beside every released patch (156). The released recipes list 1,202 assets: all can be exported to look at, 6 can be edited and rebuilt (The New Zealand Story's five world sheets, Chuckie Egg's font). The Where Time Stood Still contributor release has its own recipe with 105 editable assets. NXC Workbench 0.1.0 reads recipes. The release does not put recipes on the card. |
-| `.nxb` 1.0 | Draft; test builds only | The layout is a draft until both sides that use it agree and freeze it. Test builds of 3D Stock Car read their pictures from a `.nxb` on a ZX Spectrum Next (KS3). Not on main yet: the loader's check and the pack's keys in the patch, the release and the update over Wi-Fi carrying `.nxb` files, NXC Workbench reading them, and a recipe describing their entries. |
+| `.nxb` 1.0 | Draft; test builds only | The layout is a draft until both sides that use it agree and freeze it. Test builds of 3D Stock Car read their pictures from a `.nxb` on a ZX Spectrum Next (KS3). A recipe describes a pack and its entries (`packs`, `nxcr.pack-entry@1`), and `tools/nxb.py`, `tools/nxcr_preview.py`, `tools/nxcr_check_release.py` and NXC Workbench export, import and rebuild them. Not on main yet: the loader's check and the pack's keys in the patch, and the release and the update over Wi-Fi carrying `.nxb` files. |
 | Ingredients (INGREDIENTS 0.2) | Standard signed; repository created | `tools/` neither writes nor reads ingredients yet. |
 | "The recipe explains everything" | Rule from 2026-12-16 | New and updated patches meet it before they ship. Older patches meet it as each is next changed. |
 
@@ -71,7 +71,7 @@ the game's code is in the recipe, and every asset can be taken out and put back.
    pack is.
 2. **The first patches with a `.nxb`:** 3D Stock Car Championship, La Abadía del Crimen and Green Beret, then the
    other patches with painted scenery.
-3. **The release, the update over Wi-Fi and NXC Workbench** carrying and reading `.nxb` files, before any pack ships.
-4. **Recipes that explain everything** for each patch as it changes, and recipe entries for `.nxb` contents.
+3. **The release and the update over Wi-Fi** carrying `.nxb` files, before any pack ships.
+4. **Recipes that explain everything** for each patch as it changes.
 5. **Ingredients:** `tools/` writing a patch's ingredients when it is unmade, and reading them when a game is made a
    second time.

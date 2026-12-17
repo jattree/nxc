@@ -10,10 +10,12 @@ The repository includes a standalone Python reader. Install Pillow and jsonschem
 
 ```sh
 python tools/nxcr_preview.py "$PATCH" world-1 "$ORIGINAL" --output world-1.png
+python tools/nxcr_preview.py export "$PATCH" "$ORIGINAL" --to assets
+python tools/nxcr_preview.py import "$PATCH" "$ORIGINAL" --from assets --output "My Game.nxc"
 python tools/nxcr_check_release.py "$PATCH" "$ORIGINAL"
 ```
 
-The first example exports Wizball’s first-zone sky when used with its patch and tape. Use an asset ID from the recipe’s `assets` object. The second command checks every compatible view and writes each export into temporary storage for validation. The preview reader handles the catalogue codecs described in [the codec reference](../spec/NXCR-CATALOGUE-CODECS.md). The playable game still uses the original and its NXC patch.
+The first example exports Wizball’s first-zone sky when used with its patch and tape. Use an asset ID from the recipe’s `assets` or `pending_assets` object. The second exports every asset into an empty folder, with a copy of the recipe; the third reads the folder back and writes `My Game.nxc` with its `.nxcr`, `.nfo` and, when the patch has one, its `.nxb`. An unchanged folder gives the same files byte for byte. An `.nxb` beside the patch with the patch’s stem is found by itself. The check command exports every asset in every compatible view, reads each back, rebuilds the release byte for byte and reports how many assets remain pending; it warns about an editable asset whose bytes a view does not mask, because an editor refuses to change it there. The reader handles the codecs described in [the codec reference](../spec/NXCR-CATALOGUE-CODECS.md). The playable game still uses the original and its NXC patch.
 
 The five existing New Zealand Story world sheets retain their IDs, owners and masks for compatibility with the existing NXC Workbench. Chuckie Egg’s A–Z glyph sheet uses the standard `nxcr.mono@1` codec. All newly mapped scenery, colour streams, hardware patterns and audio have preview access. Preview support in a particular Workbench build depends on its installed codecs. The standalone reader exports these files now.
 

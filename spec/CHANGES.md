@@ -6,6 +6,24 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.16: recipes describe `.nxb` entries; every recipe asset both ways
+
+- **What:** no change to the `.nxc` format. A recipe can list the packs beside its patch (`packs`) and assets whose
+  bytes are a pack entry (`nxcr.pack-entry@1`), and keeps assets older tools could not read in `pending_assets`
+  ([NXCR-FORMAT.md](NXCR-FORMAT.md), "Pack entries" and "Pending assets"; the schema takes all three). The catalogue
+  codecs all import now, and seventeen are new ([NXCR-CATALOGUE-CODECS.md](NXCR-CATALOGUE-CODECS.md)). `tools/nxb.py`
+  reads and writes packs; `tools/nxcr_project.py` exports every asset, reads an export back and rebuilds the patch,
+  the pack and the recipe; `tools/nxcr_preview.py export` and `import` do it from the command line, and NXC Workbench
+  through the same code. `tools/nxcr_check_release.py` checks pending assets too and reports what stays pending.
+  A base edit sets `INF1`'s `nex_md5` to the new base build's, and a set keeps its byte under a base edit where an
+  asset it owns holds that byte ([NXCR-FORMAT.md](NXCR-FORMAT.md), "Read, import and save"). With one release's
+  files, only the assets of the views that name that release are exported, checked and pending.
+- **Reader needs:** nothing. The loader never reads a recipe.
+- **Stubs:** none changed.
+- **Vectors:** none changed. `tests/test_nxcr_codecs.py` checks the NXB 1.0 vector and each codec on the toolkit's
+  selfcheck inputs; `tests/test_nxcr_packs.py` checks released kits with the player's originals
+  (`NXCR_KITS`, `NXCR_ORIGINALS`).
+
 ## 26.12.16: how the files fit together; recipes explain everything; the `.nxb` draft
 
 - **What:** no change to the `.nxc` format. [NXC-SYSTEM.md](NXC-SYSTEM.md) is new: how the `.nxc`, `.nfo`, `.nxcr`,
