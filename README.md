@@ -98,14 +98,14 @@ it sees the new games at once.
 
 ### Set it up
 
-- **Windows 10 or later**: [NXC-Card-Builder-windows-0.1.0.zip][cb-windows]. Unzip it and run
+- **Windows 10 or later**: [NXC-Card-Builder-windows-0.1.1.zip][cb-windows]. Unzip it and run
   `NXC Card Builder.exe`: there is nothing to install. It is signed. If Windows SmartScreen says it does not
   recognise the app, choose **More info**, then **Run anyway**.
-- **macOS 11 or later**, Apple silicon or Intel: [NXC-Card-Builder-mac-0.1.0.zip][cb-mac]. Unzip it and open
+- **macOS 11 or later**, Apple silicon or Intel: [NXC-Card-Builder-mac-0.1.1.zip][cb-mac]. Unzip it and open
   `NXC Card Builder` (drag it to Applications first if you like). It is signed and notarised by Apple, so it opens as
   any app does. If macOS asks whether it may access files on a removable volume, choose **Allow**: that is the SD card.
-- **Linux**, with glibc 2.34 or later, under X11 or Wayland: [NXC-Card-Builder-linux-0.1.0.tar.gz][cb-linux].
-  Unpack it with `tar -xzf NXC-Card-Builder-linux-0.1.0.tar.gz` and run `NXC Card Builder/nxc-cardbuilder`. It
+- **Linux**, with glibc 2.34 or later, under X11 or Wayland: [NXC-Card-Builder-linux-0.1.1.tar.gz][cb-linux].
+  Unpack it with `tar -xzf NXC-Card-Builder-linux-0.1.1.tar.gz` and run `NXC Card Builder/nxc-cardbuilder`. It
   finds a card mounted under `/run/media`, `/media` or `/mnt`. F and Z open your desktop's file chooser (through
   xdg-desktop-portal, or zenity).
 
@@ -151,10 +151,10 @@ Up and down, 6 and 7, and the mouse wheel move; page up and down, 5 and 8, move 
 When an update brings new patches, run NXC Card Builder again: it copies only what the card does not have yet.
 [cardbuilder/README.md](cardbuilder/README.md) says how it works and how its releases are built.
 
-[cb-windows]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.0/NXC-Card-Builder-windows-0.1.0.zip
-[cb-mac]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.0/NXC-Card-Builder-mac-0.1.0.zip
-[cb-linux]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.0/NXC-Card-Builder-linux-0.1.0.tar.gz
-[cb-release]: https://github.com/jattree/nxc/releases/tag/cardbuilder-v0.1.0
+[cb-windows]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.1/NXC-Card-Builder-windows-0.1.1.zip
+[cb-mac]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.1/NXC-Card-Builder-mac-0.1.1.zip
+[cb-linux]: https://github.com/jattree/nxc/releases/download/cardbuilder-v0.1.1/NXC-Card-Builder-linux-0.1.1.tar.gz
+[cb-release]: https://github.com/jattree/nxc/releases/tag/cardbuilder-v0.1.1
 
 ## Play
 
