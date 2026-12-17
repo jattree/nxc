@@ -38,6 +38,16 @@
 
   Colours     Default (the game's own) plus: Enhanced, chosen on the menu, off
               by default.
+  Enhanced    Every figure painted in colour and outlined in black, in the
+              mirror too, and the pieces of scenery they walk behind. Painted
+              by Jon Attree from the remake's sprites. Off, the original's two
+              colours. Source: the figures' colours and objects after La
+              Abadia del Crimen Extensum (2016, Daniel Celemin and Manuel
+              Pazos), and its music by David Canadas: the two parchment themes
+              arranged for the AY; used with their permission, never to be
+              sold; the Russian letters after Sunsoft's (Chelyabinsk, 1994),
+              drawn for their Russian Spellbound Dizzy in the font the two
+              games share.
 
   Changes     1.1: Painted scenery (off at first): every room a painted
               picture, read as it is entered from the .nxb beside the patch

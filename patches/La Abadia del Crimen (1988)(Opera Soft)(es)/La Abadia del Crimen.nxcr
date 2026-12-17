@@ -71917,7 +71917,7 @@
     ],
     "option_rules": [],
     "patch_version": "1.1",
-    "patch_sha256": "9240a3c9100dbe67f0391a506caea0e49b9244f19b9f8356f18c1f79154c5cc4",
+    "patch_sha256": "a8ae6ede9e4ed52ab21c216bb9f42e267b1abad112679b7cc88ae5d1c0c6f404",
     "unassessed_categories": [
       "masks",
       "inventory"
@@ -71939,7 +71939,8 @@
       "cheats_source": "the archive POKEs for the release, each checked against the game's code",
       "tested": "Test build: its whole recording replayed identical (277,028 frames) with every option on, the rooms read from the .nxb as the card would give them, and with Enhanced colours alone; the intro, the title, the start and pause menus, the controls and every way a room read can fail by their own cases. 1.1 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
       "notes": "Start: the tape's loading picture while it builds, held a few seconds (any key); the story on a scroll (any key skips it); the title (ENTER plays, 1 controls and keys, 2 the story). Keys: A forward, K and L turn, Z moves Adso, Space drops an object; the Next's arrows the same (Down: Adso); Kempston, Mega Drive, Sinclair and cursor joysticks as the Next's setting has them (fire: Space). G and H together: the pause menu (Infinite obedience, Infinite days, Redefine keys). Enhanced colours ON: every figure and the scenery's pieces painted; OFF: the original's two colours. Painted scenery ON: each room a painted picture, read from the .nxb beside the patch as it is entered (any Next; keep the card in), and the painted panel. Music, on at first, on the Next's second and third AY: the remake's parchment themes (La Abadia del Crimen Extensum, music by David Canadas, used with permission) at the start and the end, four new pieces for the hours. Language: English, Spanish (the release's) or Russian.",
-      "changes": "1.1: Painted scenery (off at first): every room a painted picture, read as it is entered from the .nxb beside the patch (any Next), and the painted panel; Enhanced colours: the figures outlined in black in the remake's colours, the mirror's reflection too, and the scenery's pieces painted; music on the Next's second and third AY, with a Music line on the menu (on at first); Russian; at the start the tape's loading picture held, the story on a scroll and a title screen"
+      "changes": "1.1: Painted scenery (off at first): every room a painted picture, read as it is entered from the .nxb beside the patch (any Next), and the painted panel; Enhanced colours: the figures outlined in black in the remake's colours, the mirror's reflection too, and the scenery's pieces painted; music on the Next's second and third AY, with a Music line on the menu (on at first); Russian; at the start the tape's loading picture held, the story on a scroll and a title screen",
+      "enhanced_1": "Every figure painted in colour and outlined in black, in the mirror too, and the pieces of scenery they walk behind. Painted by Jon Attree from the remake's sprites. Off, the original's two colours."
     },
     "patch_proof_sha256": "75ab3a435a24b368a40197ad186bd2ae92a83848f455a778e3301c10d2d77a1c",
     "patch_proof": {
@@ -76466,5 +76467,5 @@
       "notes": "A line a phrase, its bytes in hex: word numbers in the dictionary (words-ru), F9 joins the next word with no space, FA-FE a mark, FF ends it."
     }
   },
-  "nexclash_export_sha256": "4a106c1b8b6ac112f3e8ba106d8ab7566c6eeae79d1f12178ef4ab7715079330"
+  "nexclash_export_sha256": "dfe07c85574575e3d31114a14941e53ed4e651ce6c41980512fb6da6af0c11df"
 }
