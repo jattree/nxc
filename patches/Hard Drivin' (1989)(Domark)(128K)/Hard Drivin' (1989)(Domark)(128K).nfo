@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hard Drivin'
   Publisher   Domark, 1989
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,16 @@
 
   File        hd.tzx
   MD5         61f7d04c538e35029ca909e77f82f682
+
+  File        Hard Drivin' (1989)(Domark)(128K)[a].tzx
+  MD5         fc5a86aac12ee84f6baeb7d5af9dcada
+
+  File        ARCADE COLLECTION 40 - Hard Drivin' (1992)(Hit Squad,
+              The)(128K).tzx
+  MD5         dd6afeab17eea39ca3899ff6c13d24e4
+
+  File        Hard Drivin' (1989)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx
+  MD5         1626a5acaa7838a8644d851549d0178f
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -37,6 +47,8 @@
               heading smoothing (menu toggle), core 3.03
               1.0: first NXC patch, for the tape, from nexclash hard_drivin
               (steps route + loading screen; toggle: the smooth route)
+              1.2: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys as the original. Finer time steps: each game update is
               split into 2 to 4 sub-steps run at 28 MHz and paced to real time

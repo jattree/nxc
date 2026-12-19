@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Heartland
   Publisher   Odin Computer Graphics, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Heartland (1986)(Odin Computer Graphics).z80
   MD5         07bfa8f74d60a53ab64e5b092ffd6cca
+
+  File        Heartland (1986)(Odin Computer Graphics)[aka Kimera].tap
+  MD5         bb6356724fade43e2fb385d61d6364bb
+
+  File        Heartland (1986)(Odin Computer Graphics)[a][aka Kimera].z80
+  MD5         7758a2921419fc893184ae47ed6d5d8c
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -27,6 +34,8 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.1: the loading picture shows while the patch applies
+              1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

@@ -7,14 +7,19 @@
 -- GAME ----------------------------------------------------------------------
   Title       Jack the Nipper II - In Coconut Capers
   Publisher   Gremlin Graphics, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics
               Software)[a].z80
   MD5         6f5d708c439f3356a930ea4f176a0c8f
+
+  File        Jack the Nipper II - In Coconut Capers (1987)(Gremlin
+              Graphics)[a].tzx
+  MD5         0f97d2eb7bb518c9a495cc497fc2889a
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -36,6 +41,8 @@
   Changes     1.0: figures as Next sprites; Enhanced colours (every figure
               painted) as a menu choice.
               1.0: the loading picture shows while the patch applies
+              1.1: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Jack, the natives, the monkeys, the lion, the hippo, scorpions,
               snakes, birds and the pickups are hardware sprites, so a figure

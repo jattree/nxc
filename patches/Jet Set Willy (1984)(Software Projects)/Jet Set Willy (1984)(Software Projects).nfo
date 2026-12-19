@@ -7,13 +7,35 @@
 -- GAME ----------------------------------------------------------------------
   Title       Jet Set Willy
   Publisher   Software Projects, 1984
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Jet Set Willy (1984)(Software Projects).z80
   MD5         a4963e747af1145fe0f2710da592abc6
+
+  File        Jet Set Willy (1984)(Software Projects).tap
+  MD5         4e5ed538eb9f56598faff8290644c9d7
+
+  File        Jet Set Willy (1984)(Software Projects)[cr].tzx
+  MD5         b9f3972f5b0646b81bd1cadd535c554d
+
+  File        Jet Set Willy (1984)(Software Projects)[cr][a].tzx
+  MD5         dd7a20d84088ab7644bbac47e0c3a486
+
+  File        Jet Set Willy (1984)(Software Projects)[f].tzx
+  MD5         0fdbe2ba518d70677fd89375ae4c6fb3
+
+  File        Jet Set Willy (1984)(Software Projects).tzx
+  MD5         240ae791996a5794f97d90aa08004e92
+
+  File        Jet Set Willy - Fast Version (2002)(Woodmass, Mark).tzx
+  MD5         1e007555e496eda49d9ca07bca695962
+
+  File        Jet Set Willy (1984)(Software Projects Ltd).tap
+  MD5         fe985241b2b90030a3e717c429ab8597
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -29,6 +51,8 @@
               buffer, which the loader overwrites; it is now put back before
               the game runs
               1.2: the loading picture shows while the patch applies
+              1.3: accepts 7 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: Q and W (and the top row) left and right, SPACE jumps,
               ENTER starts. Starts at the title with no colour code to type.

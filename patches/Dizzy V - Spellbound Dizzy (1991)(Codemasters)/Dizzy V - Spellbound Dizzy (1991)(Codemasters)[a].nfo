@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Spellbound Dizzy
   Publisher   Code Masters, 1991
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,9 @@
 
   File        Dizzy V - Spellbound Dizzy (1991)(Codemasters).z80
   MD5         0b7078da25eaa0e50d679ae03f9f99ff
+
+  File        Dizzy 5 - Spellbound Dizzy (1991)(Code Masters)(128K).tzx
+  MD5         60576ec5d0840091a9ba3a5a1e0ec032
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -42,6 +45,8 @@
               1.1: Enhanced colours, off by default: Dizzy in Treasure Island
               Dizzy's Enhanced colours in the poses the two games share; the 8
               poses only Spellbound has stay white until painted
+              1.2: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Dizzy is hardware sprites, so he no longer takes the colours of
               the scenery he walks through; the rooms, the items and the

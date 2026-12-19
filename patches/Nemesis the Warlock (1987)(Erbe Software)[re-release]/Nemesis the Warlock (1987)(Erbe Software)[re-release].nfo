@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Nemesis the Warlock
   Publisher   Martech, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -19,6 +19,10 @@
   File        Nemesis the Warlock (1987)(Erbe Software)[a][re-release].tzx
   MD5         ac873695b06488f3dc573d20798e1132
 
+  File        Nemesis the Warlock (1987)(Erbe)(48K-128K)(ES)(en)[re-
+              release].tzx
+  MD5         b365f5a06e345af958774bd254271e43
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -26,6 +30,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: on the menu 1, 2 or 3 picks a control set, 4 defines keys,
               5 starts. Nemesis, the creatures and the shots are hardware

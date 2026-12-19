@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Bomb Jack
   Publisher   Elite, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Bomb Jack (1986)(Elite Systems).z80
   MD5         08e760e82721540898b57b8a1f277659
+
+  File        Bomb Jack (1986)(Elite Systems).tap
+  MD5         28d4d80ac0cf1a5408befe064acdeb30
+
+  File        Bomb Jack (1988)(MCM)(ES)(en)[re-release].tzx
+  MD5         f123783ab299d07e6ea460f31021c0e6
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -32,6 +39,8 @@
 
   Changes     1.1: Enhanced colours as a menu choice.
               1.1: the loading picture shows while the patch applies
+              1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Jack, the enemies, the balls, coins and stars are hardware
               sprites, and the bombs and platforms are drawn over their ULA

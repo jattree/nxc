@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cookie
   Publisher   Ultimate Play The Game, 1983
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -24,6 +24,12 @@
 
   File        Cookie (1983)(Ultimate Play The Game)[a2][16K].tzx
   MD5         94820fdd67953c8ed58cd4f305593682
+
+  File        Cookie (1983)(Ultimate Play The Game)(16K)[a2].z80
+  MD5         be8173da315689ba0aa6e9e1643a0f23
+
+  File        Cookie (1983)(Ultimate Play The Game).tap
+  MD5         5bad4c52627f099559d1a3c69dd8024f
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -49,6 +55,8 @@
               the Next's DivMMC automap switched off at the start: NextZXOS
               leaves it on, and on current cores that could crash the game or
               spoil its drawing
+              1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Charlie, his flour bombs, the ingredients and the nasties are
               hardware sprites in their own colours, laid on the pixels the

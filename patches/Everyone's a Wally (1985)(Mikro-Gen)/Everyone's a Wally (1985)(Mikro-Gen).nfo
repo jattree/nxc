@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Everyone's a Wally
   Publisher   Mikro-Gen, 1985
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Everyone's a Wally (1985)(Mikro-Gen).z80
   MD5         6a314faecd0b5e52ad9ef612d72e214f
+
+  File        Everyone's a Wally (1985)(Mikro-Gen)[a5].tap
+  MD5         69eab49be934ef9b30eb0e1e59e5ce76
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -49,6 +53,8 @@
               the picture underneath; it is now E7, the next shade, and
               nothing else in the build changed
               1.4: the loading picture shows while the patch applies
+              1.5: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Known issues: pace against the original in JNext, 2026-11-08, 8
               runs with the same input and game state equal at every update,

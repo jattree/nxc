@@ -7,14 +7,31 @@
 -- GAME ----------------------------------------------------------------------
   Title       Stormbringer
   Publisher   Mastertronic Added Dimension, 1987
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Stormbringer (1987)(Mastertronic Added Dimension)[128K][Magic
               Knight 4].z80
   MD5         d462589b7b7e63cb7e958323d00d165a
+
+  File        Stormbringer (1987)(Mastertronic Added Dimension)(128K)[Magic
+              Knight 4].tap
+  MD5         d7dc0b1fcda3fbfae81fae05123ef3d4
+
+  File        Stormbringer (1987)(Mastertronic Added
+              Dimension)(128K)[a2][Magic Knight 4].tzx
+  MD5         f9c683ad962e621e7d681ccdcc57c51f
+
+  File        Stormbringer (1987)(Mastertronic Added Dimension)(128K)[a][Magic
+              Knight 4].tzx
+  MD5         8008afb2c646969bd9e530fb9a25e833
+
+  File        Stormbringer (1987)(Mastertronic Added Dimension)(128K)[Magic
+              Knight 4].tzx
+  MD5         5695fe1573d23a3a56231493bef8b70f
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -38,6 +55,8 @@
               colour into the scenery: the game's own PLAYER ATTRIBUTE option
               started on UPDATE, which repainted the scenery around the
               Knight, and is now held at IGNORE
+              1.3: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: Z and SPACE on the menu (PLAY GAME is the last line); N
               left, M right, A up, SPACE opens the command window. The Magic

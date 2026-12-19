@@ -7,13 +7,24 @@
 -- GAME ----------------------------------------------------------------------
   Title       Elite
   Publisher   Firebird, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        ELITE128.TAP
   MD5         213ca5957154bf1d3aa5b72448628ef2
+
+  File        Elite (1985)(Firebird)(128K).tzx
+  MD5         7d88b0f84ea9746e312d26c55440a1fa
+
+  File        Elite (1985)(Firebird Software Ltd).tap
+  MD5         0d9d78ee2f8d05edaa1e2dc9e82fa2a7
+
+  File        Supreme Challenge - Elite (1988)(Beau-Jolly)(Tape 1 of 2 Side
+              B).tzx
+  MD5         92c11bdef2da85b106f0923a634e1223
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -26,6 +37,8 @@
 
   Changes     1.0: the standard release from its tape, original look and pace;
               50 fps title ship; Elite.scr loading screen from ENTER
+              1.1: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        The ELITE128 tape, the original Firebird release (a 48K game,
               the same code at other addresses): it starts at "Load New

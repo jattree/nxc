@@ -7,13 +7,38 @@
 -- GAME ----------------------------------------------------------------------
   Title       Movie
   Publisher   Imagine, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        M.O.V.I.E. (1986)(Imagine)[a][a].z80
   MD5         facf9b90032759b7012abd91602b4b45
+
+  File        M.O.V.I.E. (1986)(Imagine)[h Geilsoftware].tap
+  MD5         9271b0999b86b44dfc9d56fedf4e3dff
+
+  File        M.O.V.I.E. (1986)(Imagine)[a2].tzx
+  MD5         8a82de4de738ca90cd7a0943d61fd879
+
+  File        M.O.V.I.E. (1986)(Imagine)[a3].tzx
+  MD5         430acd7c001e7c1f1db45ac62fbd54a1
+
+  File        M.O.V.I.E. (1986)(Imagine)[a4].tzx
+  MD5         e5c13197601fca3df27e59bdd99988df
+
+  File        M.O.V.I.E. (1986)(Imagine)[a5].tzx
+  MD5         4c5166bd17d1c4f98b109ee4a4440c0a
+
+  File        M.O.V.I.E. (1986)(Imagine)[a].tzx
+  MD5         c6e3d9ac3bc3567d1d01b493f4ec37f3
+
+  File        Movie (1986)(Erbe)(ES)(en)[re-release].tzx
+  MD5         f77e3272d39a607afbf60b724561a4d5
+
+  File        M.O.V.I.E. (1986)(Imagine).tap
+  MD5         76d776825468dd75fd4075d66341ad45
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -43,6 +68,8 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: accepts 8 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        48K release with its beeper sound and the original loading
               screen. Default keeps the original monochrome look; no colour-

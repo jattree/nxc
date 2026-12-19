@@ -7,14 +7,24 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cauldron II: The Pumpkin Strikes Back
   Publisher   Palace Software, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Cauldron II - The Pumpkin Strikes Back (1986)(Palace
               Software).tap
   MD5         96a4417aac819d1c40b4ee70280fc506
+
+  File        Cauldron II - The Pumpkin Strikes Back (1986)(Palace).tzx
+  MD5         a39928f41f25f01998db076cc8e0debd
+
+  File        Cauldron II - The Pumpkin Strikes Back (1986)(Palace).tap
+  MD5         dfcc20d350a5f622a74245403367202f
+
+  File        Cauldron I & II (1990)(Hi-Tec)(Side B).tzx
+  MD5         f334d5902caf26938377bbd8fe990996
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -33,6 +43,8 @@
               red, frog heads magenta, ingredients yellow). The scenery keeps
               its colours where figures cross it. The top panel is drawn by
               the game as before.
+              1.1: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Every moving figure in the play area is a Next hardware sprite
               in a colour of its own: the colour the game gives it on its

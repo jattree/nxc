@@ -7,14 +7,26 @@
 -- GAME ----------------------------------------------------------------------
   Title       Knight Tyme
   Publisher   Mastertronic Added Dimension, 1986
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[Magic
               Knight 3].z80
   MD5         8e720b5cc11fe0d9445fe0af4825c8bf
+
+  File        Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[Magic
+              Knight 3].tzx
+  MD5         659d95c34afe122e5a0716021f1f7b6e
+
+  File        Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[Magic
+              Knight 3].tap
+  MD5         abea301b29f7353b1bf0cb0cbd8ca948
+
+  File        Knight Tyme (1986)(Mastertronic Added Dimension)(128K).tzx
+  MD5         c4a9b9c5526a52553e3937f3629fffa4
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -50,6 +62,8 @@
               1.6: no added white outline: the Knight, the crew and the
               objects keep their own ink and black mask in both colour sets;
               the loading picture shows while the patch applies
+              1.7: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Known issues: the star map reads data from the Next's ROM rather
               than the 128K machine's; whether it looks different is not

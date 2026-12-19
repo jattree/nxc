@@ -7,10 +7,11 @@
 -- GAME ----------------------------------------------------------------------
   Title       Castle Master
   Publisher   Incentive, 1990
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Castle Master (1990)(Incentive).tap
   MD5         25850b04407125dfc4cb9a0fd652e71a
@@ -20,6 +21,20 @@
               also convert the English "Castle Master (1990)(Incentive
               Software).tzx" or its [a] variant with tzxtap -o output.tap
               input.tzx. Both produce the MD5 above.
+
+  File        Castle Master + Castle Master II - The Crypt
+              (1990)(Incentive)(Side A).tzx
+  MD5         b5ee3703578462a449ce72c6225a7104
+
+  File        Castle Master (1990)(Domark)[a].tzx
+  MD5         ce31e416de9dd80f5f83cf00143dc0b1
+
+  File        Virtual Worlds - Castle Master (1991)(Domark)(Tape 1 of 2 Side
+              A).tzx
+  MD5         3786389122fddfb02a0fab310663d64e
+
+  File        Castle Master (1990)(Domark).tzx
+  MD5         2f393eacbe631b0efcab491bb1cc6608
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -37,6 +52,8 @@
               1.1: the loading screen shows from ENTER while the game is
               built, with Patching and a dot for each bank, and is no longer
               held 4 seconds
+              1.3: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Not a sprite build: the 3D view is redrawn by a Next renderer on
               Layer 2, each surface in its own colour with the original's

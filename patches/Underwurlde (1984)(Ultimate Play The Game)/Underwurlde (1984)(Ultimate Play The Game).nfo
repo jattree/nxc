@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Underwurlde
   Publisher   Ultimate, 1984
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Underwurlde (1984)(Ultimate Play The Game).z80
   MD5         9a031797ed0cc96a9ec286ed22a32317
+
+  File        Underwurlde (1984)(Ultimate Play The Game).tap
+  MD5         362805ba287e67e472c286c3a090edc3
+
+  File        Underwurlde (1984)(Ultimate Play The Game) [2].tap
+  MD5         bbcd5e6b5d1bdaa6766230fdd21156f8
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -50,6 +57,8 @@
               1.2: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.3: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: on the game's selection screen 1 keyboard, 2 Kempston, 3
               cursor or 4 Interface II, then 0 to start; on the keyboard Q, W,

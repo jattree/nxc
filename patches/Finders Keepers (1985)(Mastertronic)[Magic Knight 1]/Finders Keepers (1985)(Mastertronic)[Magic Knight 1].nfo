@@ -7,13 +7,32 @@
 -- GAME ----------------------------------------------------------------------
   Title       Finders Keepers
   Publisher   Mastertronic, 1985
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Finders Keepers (1985)(Mastertronic)[Magic Knight 1].z80
   MD5         0244e9b61aa18d6a9f1e77d102da1ea9
+
+  File        Finders Keepers (1985)(Mastertronic)[Magic Knight 1].tap
+  MD5         53b62acdcb732845a0d0d5beb600c457
+
+  File        Finders Keepers (1985)(Mastertronic)[a2][Magic Knight 1].tzx
+  MD5         dc561164e03d815e7c9bf3a61dde31f5
+
+  File        Finders Keepers (1985)(Mastertronic)[a3][Magic Knight 1].tzx
+  MD5         7e1ffeb112e2f2a96c2d2d500cb0a01f
+
+  File        Finders Keepers (1985)(Mastertronic)[a][Magic Knight 1].tzx
+  MD5         510c185360ff4974831196b4f51091a8
+
+  File        Finders Keepers (1985)(Mastertronic)[Magic Knight 1].tzx
+  MD5         e25f8f219a6c326cd38c8956131a2f7a
+
+  File        Finders Keepers (1985)(Mastertronic)[a3][Magic Knight 1].tap
+  MD5         1306efb3c3750bd6fd0f70307cec5a05
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -29,6 +48,8 @@
               1.2: Keeps the CPU speed you chose (F8): the sprite updates used
               to drop the Next back to 3.5 MHz
               1.2: the loading picture shows while the patch applies
+              1.3: accepts 6 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: 8 on the menu to play; M right, N left, SPACE to jump, X
               and the other keys the game lists for its commands. The Magic

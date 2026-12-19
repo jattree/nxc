@@ -7,13 +7,31 @@
 -- GAME ----------------------------------------------------------------------
   Title       The Great Escape
   Publisher   Ocean, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Great Escape, The (1986)(Ocean).z80
   MD5         ff5eae3b61188cb5095a6177c3c34a06
+
+  File        Great Escape, The (1986)(Ocean)[a2].tap
+  MD5         e39349b8fdbd07b3121dad9c276c7bd4
+
+  File        Great Escape, The (1986)(Erbe)(ES)(en)[re-release].tzx
+  MD5         f0f869bdec565a2f19fa779f2d7e2c69
+
+  File        Great Escape, The (1986)(Erbe)(ES)(en)[a][re-release].tzx
+  MD5         07402b385d94e197b1535a0311b08e20
+
+  File        Great Escape, The (1986)(Erbe)(ES)(en)[re-release][small
+              case].tzx
+  MD5         c69980f3b975b97e2303c7f50ccdb470
+
+  File        Great Escape, The (1986)(Erbe)(ES)(en)[SpeedLock 2][re-
+              release].tzx
+  MD5         214e55b7a0392617bfade74824583ba6
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -39,6 +57,8 @@
               chinos, a baseball glove), and in the cooler he turns to the
               wall, throws the ball at it and catches it; the prisoners at the
               mess-hall tables and in bed are painted as people.
+              1.2: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Menu: Enhanced turns the colours on; McQueen player (needs
               Enhanced, turns it on with it) dresses the player as McQueen in

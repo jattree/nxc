@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dan Dare: Pilot of the Future
   Publisher   Virgin Games, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,9 @@
 
   File        Dan Dare - Pilot of the Future (1986)(Virgin Games).tzx
   MD5         28e10ee813efcede5c3694cce483482d
+
+  File        Dan Dare - Pilot of the Future (1986)(Virgin Games)[a4].tap
+  MD5         f07752746db1f2b91ee5c3c5ceb20a42
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -32,6 +35,8 @@
   Changes     1.0: figures, shots and bullets as Next sprites, each kind with
               its own 15 colours; colours per pixel from a map; starts at the
               game's entry; the original speed kept in busy scenes
+              1.1: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: FIRE (SPACE) at the title, or I for the options; Q A O P,
               SPACE fire. Dan, the Treens, the flying mines, the Mekon, the
