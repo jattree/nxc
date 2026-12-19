@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Pentagram
   Publisher   Ultimate Play The Game, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Pentagram (1986)(Ultimate Play The Game).z80
   MD5         75b969b9da612b72c7780e11a862dbdd
+
+  File        Pentagram (1986)(Ultimate Play The Game).tzx
+  MD5         17f1d09e5cb6aeed71b5a4cddb3cf72b
+
+  File        Pentagram (1986)(Ultimate Play The Game)[a2].tap
+  MD5         d098c5496d1176e91bd5a740b35882de
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -42,6 +49,8 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Original monochrome picture by default. Enhanced is optional and
               off by default. Both modes fit a 1MB Next. Known issues:

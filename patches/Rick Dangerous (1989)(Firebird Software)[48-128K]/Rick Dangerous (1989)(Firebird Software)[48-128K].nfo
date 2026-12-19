@@ -7,13 +7,30 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rick Dangerous
   Publisher   Firebird Software, 1989
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Rick Dangerous (1989)(Firebird Software)[48-128K].tap
   MD5         84ec8a54ad8c36fcb2017d007662f769
+
+  File        dos_2_RICK.TAP
+  MD5         9cc8c389b13c9be4d90817bfe0b297dd
+
+  File        Rick Dangerous (1989)(IBSA)(48K-128K)(ES)(en)[re-release].tap
+  MD5         eee1d21db51f16c8cdfeeb6d18d8c710
+
+  File        Rick Dangerous (1989)(IBSA)(48K-128K)(ES)(en)[re-release][small
+              case].tzx
+  MD5         16bf689fa1cf93d2789f012c5797ec92
+
+  File        Rick Dangerous (1990)(MCM)(48K-128K)(ES)(en).tzx
+  MD5         2b8c5c239d98b413d5da999bfc8fc9df
+
+  File        Rick Dangerous (1992)(Erbe)(48K-128K)(ES)(en).tzx
+  MD5         ffdd7d230769998afe5d9ea17e9b5b0f
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -37,6 +54,8 @@
               Rick, his shot, dynamite and explosions; new Enhanced colours
               line. 1.0: first release, the colour clash fix with five
               trainers
+              1.2: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Moving figures as hardware sprites, each figure kind in its own
               colour (the approved colours), black lines kept; Enhanced

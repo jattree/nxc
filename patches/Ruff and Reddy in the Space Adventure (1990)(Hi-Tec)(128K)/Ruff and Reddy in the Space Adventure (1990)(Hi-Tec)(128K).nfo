@@ -7,13 +7,30 @@
 -- GAME ----------------------------------------------------------------------
   Title       Ruff and Reddy
   Publisher   Hi-Tec, 1990
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(128K).z80
   MD5         4b6c490438881cb23d0993d4b32788a2
+
+  File        Hanna-Barbera Cartoon Character Collection, The (1991)(Hi-
+              Tec)[a].tzx
+  MD5         15fc41d4ad3d49320674f4de26f21166
+
+  File        Ruff and Reddy in the Space Adventure (1990)(Hi-
+              Tec)(48K-128K).tap
+  MD5         c9f43c82ecdc959c3481395745054e16
+
+  File        Ruff and Reddy in the Space Adventure (1990)(Hi-
+              Tec)(48K-128K).tzx
+  MD5         c6c985d6cd59f150a56016b2f2b221d3
+
+  File        Ruff and Reddy in the Space Adventure (1990)(Hi-
+              Tec)(48K-128K)[a].tzx
+  MD5         ef27c0f325188aa0e6f9e24f34ca2779
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -48,6 +65,8 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: on the game's menu 1 keyboard (Q up, A down, O left, P
               right, SPACE fire), 2 Kempston, 3 Interface 2. In play key 1

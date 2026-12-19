@@ -7,13 +7,29 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cauldron
   Publisher   Palace Software, 1985
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Cauldron (1985)(Palace).z80
   MD5         d0788bcf0f43328508bba9d1a1d7370d
+
+  File        Cauldron (1985)(Palace)(Side A)[m tzxtools].tap
+  MD5         7f75733410a0fcf028a4d37192f7fe33
+
+  File        Cauldron (1985)(Palace)[a].tzx
+  MD5         4bbf07a9056e51dbb37b3d7bacadbe25
+
+  File        Cauldron (1985)(Palace)[a2].z80
+  MD5         fe87c0d10db1af6b9e2f1cd709857d64
+
+  File        Cauldron (1985)(Palace)[a2].tap
+  MD5         ef1193421f384a22f62478edd3ca2be9
+
+  File        Cauldron (1985)(Palace).tzx
+  MD5         7dde43cf1779dc6de14841f6602067e0
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -59,6 +75,8 @@
               1.4: every figure in a colour of its own, never the scenery
               cell's (the figures Cauldron II shares in its colours); Enhanced
               colours: the painted set, off by default
+              1.5: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Dean Woodyatt's Cauldron engine. 1.4 gives every figure a colour
               of its own instead of the colour of the scenery cell it starts

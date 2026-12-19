@@ -7,13 +7,34 @@
 -- GAME ----------------------------------------------------------------------
   Title       Exolon
   Publisher   Hewson Consultants, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Exolon (1987)(Hewson Consultants)(128K).z80
   MD5         87515df87645c4179a9ef90663774c7f
+
+  File        Exolon (1987)(Hewson Consultants)(48K-128K)[a].tzx
+  MD5         fde51393d8932bcccc6605e61baa9ff3
+
+  File        Exolon (1987)(Hewson Consultants)(48K-128K)[Hewson Slowload].tzx
+  MD5         7ba525e945808b0031f479dfb6fb2fd5
+
+  File        Exolon (1987)(Hewson Consultants)(48K-128K)[a2].tzx
+  MD5         443c99b18cbc9f51caf76d8812a0cfb7
+
+  File        Exolon (1987)(Erbe)(48K-128K)(ES)(en)[Hewson Slowload][re-
+              release].tzx
+  MD5         a6c3ef5a8211c04a37ad1491da72ccad
+
+  File        Exolon (1987)(Hewson Consultants)(48K-128K)[a3].tap
+  MD5         ade594f95241aebc12866d34f455194c
+
+  File        Exolon (1987)(Hewson Consultants)(Europe)(128K)(Hewson
+              Consultants)(48K-128K).tzx
+  MD5         baabd3c93dd2412b61d1e93a0082f567
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -34,6 +55,8 @@
   Changes     1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: accepts 6 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Exact 128K release with AY sound. Original figure colours by
               default; optional approved Enhanced figure colours, off by

@@ -7,13 +7,30 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dragon Ninja
   Publisher   Imagine Software, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Dragon Ninja (1988)(Imagine Software)[128K].tap
   MD5         8fe1df4815bfe59fa8dcdc059e89a77c
+
+  File        Bad Dudes vs. Dragon Ninja (1988)(Imagine)(48K-128K)[a2].tzx
+  MD5         c93ebda78219948640cefc9320f6024f
+
+  File        Dragon Ninja (Erbe) -128k.tzx
+  MD5         66bcaea0c76329a5914153427896861b
+
+  File        Dragon Ninja (1988)(Erbe)(128K)(ES)(en)[re-release][small
+              case].tzx
+  MD5         6258541477cc63104a3b6b7702f820bb
+
+  File        Dragon Ninja (1988)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx
+  MD5         ce1ae786edbdcb6d12b1b6c679fc25c0
+
+  File        Dragon Ninja (1988)(IBSA)(128K)(ES)(en)(Side B)[re-release].tzx
+  MD5         02e131a2856f4e8819dddd7b1fe9c240
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -32,6 +49,8 @@
 
   Changes     1.1: Corrected the rear arm on airborne and punching player
               poses in both directions.
+              1.2: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        From the NXC patch menu, choose Enhanced colours and optionally
               Atari ST music. The original control menu uses 0 to start. The

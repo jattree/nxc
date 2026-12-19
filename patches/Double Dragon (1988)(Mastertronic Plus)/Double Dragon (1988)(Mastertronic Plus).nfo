@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Double Dragon
   Publisher   Mastertronic Plus
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Double Dragon (1988)(Mastertronic Plus).tap
   MD5         11bdbca5dedd65688699b1a646ccd36c
+
+  File        Double Dragon (1989)(Mastertronic Plus)[a3][re-release].tzx
+  MD5         37d04c31a5a91a2c265f8d90b7819b6d
+
+  File        Double Dragon (1989)(Melbourne House).tzx
+  MD5         951c6542cecfdcde4ce717fa129474fa
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -31,6 +38,8 @@
               cyan across coloured scenery, with their black detail kept; the
               scenery, score and mission text keep the original colours. Cyan
               fighters can be switched off for the original look.
+              1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keep the tape beside the patch. Each next mission loads
               automatically when you follow the game's prompt, with Cyan

@@ -7,13 +7,29 @@
 -- GAME ----------------------------------------------------------------------
   Title       Wizball
   Publisher   Ocean, 1987
-  Version     1.4.1
+  Version     1.4.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Wizball (1987)(Ocean)[48-128K].tzx
   MD5         574eacf76573df688467aea4d74abd6e
+
+  File        ARCADE COLLECTION 04 - Wizball (1989)(Hit Squad,
+              The)(48K-128K)[SpeedLock 4][re-release].tzx
+  MD5         87c9aa4162d07b10b6487bcd839b0811
+
+  File        Wizball (1987)(Erbe)(48K-128K)(ES)(en)[re-release].tzx
+  MD5         af29d9bb3fe5b2d42762f7a7eb61d630
+
+  File        Wizball (1987)(Erbe)(48K-128K)(ES)(en)[SpeedLock 4][re-
+              release].tzx
+  MD5         ad14c6a0ecde7591baca028734268d81
+
+  File        Wizball (1987)(IBSA)(48K-128K)(ES)(en)[SpeedLock 4][re-
+              release].tzx
+  MD5         c52a88f8dd75f09eb8d51695570bb03e
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -41,6 +57,7 @@
               rolling animation, power-up panel and six restored landscape
               palettes. 1.1: Optional Atari ST soundtrack, live object masking
               and enhanced HUD. 1.0: Six worlds, laboratory and ending.
+              1.4.2: accepts 4 more known dumps
 
   Note        Remake graphics by Trevor "Smila" Storey, adapted from the
               Retrospec team and Craig Chandler source release. Atari ST music

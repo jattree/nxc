@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Olli & Lissa: The Ghost of Shilmoore Castle
   Publisher   Firebird, 1986
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -20,6 +20,10 @@
   File        Olli & Lissa - The Ghost of Shilmoore Castle (1986)(Firebird
               Software)[a].tzx
   MD5         0bdd2f6ca2237e727e93a90903f9b25b
+
+  File        Olli and Lissa (1986)(Firebird)[aka Olli & Lissa - The Ghost of
+              Shilmoore Castle].tap
+  MD5         28331ad0453bf65eefed462c30408653
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -45,6 +49,8 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.2: the loading picture shows while the patch applies
+              1.3: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Every moving figure (Olli, Lissa, Sir Humphrey, the castle's
               creatures) is a hardware sprite laid on its own pixels, so it no

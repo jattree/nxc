@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Tranz Am
   Publisher   Ultimate Play The Game, 1983
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,12 @@
 
   File        Tranz Am (1983)(Ultimate Play The Game)[a][16K].tzx
   MD5         0aa34cabd24c556cabe436a23f7f7e1a
+
+  File        Tranz Am (1983)(Ultimate Play The Game)(16K)[a2].z80
+  MD5         8dc717670aa7fc8817e83e8f63a22f72
+
+  File        Tranz Am (1983)(Ultimate Play The Game).tap
+  MD5         68375a09b5b953d525c7406b894e1a45
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -43,6 +49,8 @@
   Changes     1.2: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.3: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        The cars and the roadside items are hardware sprites in their
               own colours, laid on the pixels the game still draws, so the car

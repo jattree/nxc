@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cobra
   Publisher   Ocean, 1986
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Cobra (1986)(Ocean).z80
   MD5         0268fb4d76200708849269c9747b65ff
+
+  File        Cobra (1986)(Ocean)[t +2].tap
+  MD5         55032a10736b466d0e74ddcebe7f06e3
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a

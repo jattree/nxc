@@ -7,13 +7,23 @@
 -- GAME ----------------------------------------------------------------------
   Title       Impossamole
   Publisher   Gremlin Graphics, 1990
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Impossamole (1990)(Gremlin Graphics Software).tzx
   MD5         66208dd233f9b994ef743f50f97428d7
+
+  File        Impossamole (1990)(Gremlin Graphics)(48K-128K)[a2].tzx
+  MD5         ad152c47e818bd299afc85f27a616459
+
+  File        Impossamole (1990)(Gremlin Graphics)(48K-128K)[a].tzx
+  MD5         7d561a5a6644ca00a94fd24397708917
+
+  File        Chart Attack (1992)(Gremlin Graphics)(Tape 2 of 4 Side B).tzx
+  MD5         3bfa3fd4ef7ecae819ebf042e45e5dfa
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -34,6 +44,8 @@
               bushes, trees and posts the original puts in front of them, and
               the scenery round them keeps its own colours. Every level comes
               from memory: no START TAPE and no level search.
+              1.2: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

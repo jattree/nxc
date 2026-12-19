@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Green Beret
   Publisher   Imagine, 1986
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Green Beret (1986)(Imagine)[a2][a2].z80
   MD5         c1a76349d08289810323bae0e62a9102
+
+  File        Green Beret (1986)(Imagine Software Ltd).tap
+  MD5         a583aaf6faef5f3da91788b510d8c2d1
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a

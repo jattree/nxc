@@ -7,13 +7,35 @@
 -- GAME ----------------------------------------------------------------------
   Title       Ikari Warriors
   Publisher   Elite Systems, 1988
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Ikari Warriors (1988)(Elite Systems)(48K-128K).z80
   MD5         54ad66af6678df22a9d4443e3d04aadb
+
+  File        Ikari Warriors (1988)(Elite Systems)(48K-128K).tzx
+  MD5         b12ce79731f68dd831b8ef015f7aafcf
+
+  File        Ikari Warriors (1988)(Elite Systems)(48K-128K)[Elite Uni-
+              Loader].tzx
+  MD5         611b5b55ee4bb9dede5e3b54b5a4c749
+
+  File        Ikari Warriors (1990)(Encore)(48K-128K)[Elite Uni-Loader].tzx
+  MD5         054b42f778654b98ea30344ba7c4832b
+
+  File        Ikari Warriors (1988)(Elite Systems Ltd).tap
+  MD5         c0499a080258c323dc781b96a3ceb971
+
+  File        Ikari Warriors (1988)(Elite Systems)(48K-128K)[Elite Uni-
+              Loader].tap
+  MD5         c3cf1719c355ffdf181dbd26029e3d1b
+
+  File        Thrill Time Platinum - Ikari Warriors (1990)(Elite
+              Systems)(48K-128K)(Side A).tzx
+  MD5         065814a18cb2ae258c750890d1b0f60d
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -42,6 +64,8 @@
               sprites and HUD, and the arcade-style title with the complete
               Elite logo. Correct title input handling and remove the stock-
               screen flashes on the way to the controls.
+              1.7: accepts 6 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Figures keep the original silhouettes, with no added outline.
               The supported 48K snapshot has no AY music. The game reads a few

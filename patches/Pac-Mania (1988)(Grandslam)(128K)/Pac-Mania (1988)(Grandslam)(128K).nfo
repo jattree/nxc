@@ -7,13 +7,26 @@
 -- GAME ----------------------------------------------------------------------
   Title       Pac-Mania
   Publisher   Grandslam, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Pac-Mania (1988)(Grandslam)(128K).z80
   MD5         e9cb908bc86661ff81732665741393cc
+
+  File        Pac-Mania (1988)(Grandslam)(48K-128K).tzx
+  MD5         6571e1c21f4f971c94f51968f6440a78
+
+  File        Pac-Mania (1988)(Grandslam)(48K-128K)[a].tzx
+  MD5         14aae9b31769ee1db708d77631a29447
+
+  File        Pac-Mania (1988)(Grandslam)(48K-128K).tap
+  MD5         a04bfb9bf0cfc77d2940bab651d8fda5
+
+  File        Pac-Mania (1988)(MCM)(48K-128K)(ES)(en)[re-release].tzx
+  MD5         c5a1346092900599e0862b0757e279bf
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -44,6 +57,8 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.1: the loading picture shows while the patch applies
+              1.2: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        The 128K release with AY music. The game starts at once: its
               loading screen shows while the .nex loads, and no key is needed

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Fred
   Publisher   Indescomp, 1983
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -19,19 +19,42 @@
   File        Fred (1984)(Quicksilva)[re-release].tap
   MD5         10caed8a4db7ee0e62724b47205dee4e
 
+  File        Fred (1984)(Investronica)(ES)[a].tzx
+  MD5         7456dd59b2969585cc27abeb3f0679c7
+
+  File        Fred (1987)(Microbyte)(ES).tzx
+  MD5         f3d14e40d9ac7966f519a2259ad9d2cf
+
+  File        Fred (1984)(Investronica)(ES).tzx
+  MD5         585511ada9b850ea95b372ee7a5096f9
+
+  File        Fred (1984)(Quicksilva)[t][re-release].tzx
+  MD5         1e9e7434431aa263b4911bababa685c7
+
+  File        Fred (1984)(Quicksilva)[re-release].tzx
+  MD5         f562c2e07fbb4548c1340183b0fb4ed8
+
+  File        Fred (1984)(Quicksilva)[t][re-release].tap
+  MD5         f53137771d1c23b21c4f6af751c440bf
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
-  Select English (the default) or Spanish with either original tape.
-  Turn Colour clash fix on for Next hardware sprites, or off for the game's
-  original graphics. Both languages work with either choice.
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Colours     Default (the game's own) plus: Original graphics, chosen on the
+              menu, off by default.
+
+  Changes     1.2: accepts 6 more known dumps (same game memory, tested with
+              the python tool only)
 
 -- MENU ----------------------------------------------------------------------
-  Infinite energy starts off. You can enable it before launch or during play.
-  Press G and H together to pause. Press 2 for Options, 3 to toggle infinite
-  energy, 1 to go back, or Enter to resume.
+   1  Infinite energy
+
+  Cheats come from the archive's POKEs for this release.
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
@@ -42,8 +65,7 @@
 
 -- TESTING -------------------------------------------------------------------
 
-  All language and graphics combinations rebuild from both tapes. Engine replay
-  verification used infinite energy. Hardware testing is pending.
+  Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
   Put this .nxc and the game file in the same folder on the Next's card and
