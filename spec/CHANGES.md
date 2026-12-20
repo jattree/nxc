@@ -6,6 +6,16 @@ whether a stub binary or its hand-off changed, and which test vectors cover it. 
 own made-up games, so a reader can be checked without anyone's game files; `tests/test_vectors.py` checks them against
 `tools/nxc.py`.
 
+## 26.12.xx: the check mark (`INF1` `mark`)
+
+- **What:** one optional `INF1` key ([NXC-FORMAT.md](NXC-FORMAT.md), "INF1"), `mark=beta|bronze|silver|gold`: how well
+  the patch was checked. It changes no build.
+- **Reader needs:** nothing: no level, no flag. A loader that does not know it shows nothing for it.
+- **The dot command:** may show it on the game's card after the version (for example `v1.1 beta`, or a small star in
+  bronze, silver or gold); nothing is needed for the key to be carried.
+- **Tools:** `nxc.py set PATCH GAME mark WORD` (any other word refused).
+- **Stubs, vectors:** none changed.
+
 ## 26.12.16: a menu without its main line, and a toggle line that reads the other way round
 
 - **What:** two optional `INF1` keys ([NXC-FORMAT.md](NXC-FORMAT.md), "INF1"). `main_line=none`: the menu has no main
