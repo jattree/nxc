@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.seymour-at-the-movies-1991-codemasters-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "seymour-goes-to-hollywood",
     "title": "Seymour Goes to Hollywood"
@@ -42,7 +42,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "30840f0b41f4009edad6c4b79902d76f803b22675dcf8fb1f57db2dba115c9ef",
+      "banks_sha256": "b82e6b458476fbef0356b8bf526b120072a6181fed58fab2406ca0d56575c075",
       "coverage": {
         "options": "unmapped",
         "trainers": "not-applicable",
@@ -62,7 +62,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "7da9a171cd47c3a6cdccca0ddde5b2384b8d42f03928090019634f7c757300c4",
+      "banks_sha256": "4fc9df9fb64ba58f11ec3450ee1b408d2c3f5867c6acaac12801c3c8585c1d70",
       "coverage": {
         "options": "unmapped",
         "trainers": "not-applicable"
@@ -81,7 +81,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "834f981a0218ddb103d735a81328a0e2d30f8242e557573afd0e6f13e4b380d1",
+      "banks_sha256": "9b5786c5668afdfa6dca85d22baa80dc5fc318f3d970800ca46406e9e23a47c4",
       "coverage": {
         "options": "unmapped",
         "trainers": "not-applicable"
@@ -100,7 +100,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "9a21f77369d92846f410e8b04b88851dc39e778b13751878e57c5433b91e5469",
+      "banks_sha256": "76498ce136831a981c5bf76f319e1719ff67058c530540d48f9443791b725b97",
       "coverage": {
         "options": "unmapped",
         "trainers": "not-applicable"
@@ -124,7 +124,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "84e3fd65f9eaccdc97d4eedf70e1acecd83025022d27557715a8c3ac236e72d9",
+      "banks_sha256": "4f3aaf24fd7e459ac8cb70623e8f52444cb5fd7aa4c95176c94a5634e3c29f09",
       "coverage": {
         "options": "unmapped",
         "trainers": "not-applicable"
@@ -148,7 +148,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "b893735ae3184344da43e74c148096410dba7f7c6838db0538e3997e9b6999a5",
+      "banks_sha256": "a54bd35c512752b99696faab4e42c62a0d3126c70cb4a152ffbc4ab329b7f71d",
       "coverage": {
         "options": "unmapped",
         "trainers": "not-applicable"
@@ -172,7 +172,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "25b7297ce11c9bf9bccbd1d6a5f5495c898d27f397fc190d51a88d141600f68f",
+      "banks_sha256": "98354e81d9aa4753fc195af7cde0704cbcd658b1852b5cdfe106947a2a315286",
       "coverage": {
         "options": "unmapped",
         "trainers": "not-applicable"
@@ -201,7 +201,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "32d4635ffebc76ccd58860252a57ce16f7b51ea9a2957b8e3ab809b9592ac949",
+      "banks_sha256": "ae2ceee6083726ce0555fe737b808d3340f795de680e300222b046f686dbdd72",
       "coverage": {
         "options": "unmapped",
         "trainers": "not-applicable"
@@ -286,8 +286,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "95e94dda69347380348c44907cd50335e0a8161d7f0839c6cd9552f92a877782",
-    "patch_version": "1.1",
+    "patch_sha256": "058218fc93a292563f5f912bc633ac6f7691875c1ad578d9e1b8cd7e728a3778",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -325,27 +325,27 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "e4a10ff2c449dcbed00d51af7ee6021919fa113e6c89c8e2f0f202d0bb971c0c",
+    "patch_proof_sha256": "932c4c02e7a29eb3b78e45ca5285911e8895808d170691c944fe1a33f25eec2f",
     "patch_info": {
       "publisher": "Code Masters, 1991",
       "patch_by": "Jon Attree",
-      "version": "1.1",
+      "version": "1.2",
       "build_screen": "nex",
       "build": "seymour_sprites_loading",
-      "nex_md5": "d6515946456b408a635866f6cecaf019",
+      "nex_md5": "3aa330de9ba1fc5903eb3d470e03bf65",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.1: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small feeder of the patch's own that hands the loader its blocks from memory filled from your tape. The fixed game is byte for byte 1.0's. | 1.0: Seymour is a Next hardware sprite in bright white with his black detail (he has no colour of his own in the original, so he took each square's colour), and the objects are sprites in their own colours. The patch starts from the original Code Masters tape, which unpacks itself, and installs the fix after it does, carrying no game code.",
-      "tested": "1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.1 not yet on hardware.",
+      "changes": "1.2: speech bubbles and their text cover Seymour and the objects again, as in the original (the figures showed through them and garbled the words). | 1.1: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small feeder of the patch's own that hands the loader its blocks from memory filled from your tape. The fixed game is byte for byte 1.0's. | 1.0: Seymour is a Next hardware sprite in bright white with his black detail (he has no colour of his own in the original, so he took each square's colour), and the objects are sprites in their own colours. The patch starts from the original Code Masters tape, which unpacks itself, and installs the fix after it does, carrying no game code.",
+      "tested": "1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.1 not yet on hardware. 1.2 not yet on hardware.",
       "cheats_source": "Infinite lives and Infinite energy are the archive POKEs for this release, each checked in play; as menu options they are applied after the game unpacks. Every hazard goes through the one energy routine, so no further cheat was found. Both off by default."
     },
     "patch_proof": {
       "toggle_1": "DEC (HL) on the lives 0x8869 -> NOP; checked in play on the original",
       "toggle_2": "SUB B on the energy 0x886B -> NOP (bank 0); checked in play on the original",
-      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.0 played by the owner, good",
+      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.0 played by the owner, good; 1.2 not yet played on a Next.",
       "hardware_when": "2026-11-29",
-      "replay": "A machine-played recording (94 episodes, 41,530 frames, game over twice): every hook equal to the original, 6,465 Seymour plots pixel exact, 918 object draws. Pace within 0.05% of the original; flicker and soak clean.",
-      "replay_when": "2026-11-29",
-      "emulator": "OverSpec and JNext. 1.1 with the fix off (the plain .nex) in JNext, 2026-12-01: plays with no tape."
+      "replay": "1.2 (2026-12-20, a new hook t_char at 0xA091 takes each printed character's cell out of the figures shown under it; nexclash branch fix-report-seymour): full verification passed (selftest --game seymour --verify --stamp, build 3aa330de). seymour-bot.rzx (94 episodes, 41,530 frames): every hook equal to the original, 6,465 plots, 6,448 erases, 41,248 handler calls, 918 object draws, 160 room clears, 173 attribute copies, 11,392 printed characters (10 over a figure, 192 sprite pixels taken out), 45,979 still-drawn checks; seymour-guard.rzx (2,591 frames, the Studio Entrance guard's bubbles twice with Seymour jumping into him): 2,658 characters (12 over a figure, 244 sprite pixels taken out), 397 plots, equal to the original; loader check, unit cases at every speed and all 7 option combinations; 8 negative controls caught, among them box characters leaving the figures on (32 characters on seymour-guard.rzx in 1.1). Pace and soak were measured on 1.0 and not rerun on 1.2. 1.0 and 1.1: A machine-played recording (94 episodes, 41,530 frames, game over twice): every hook equal to the original, 6,465 Seymour plots pixel exact, 918 object draws. Pace within 0.05% of the original; flicker and soak clean.",
+      "replay_when": "2026-12-20",
+      "emulator": "1.2 (2026-12-20): OverSpec headless (desktop build of 2026-12-08, --cold, a data folder of its own for every run), the .nxc beside the tape, its own menu answered by keys: the menu shows v1.2; default and each toggle reached the title and play by themselves, with the fix on and no tape steps. Toggles in play: Original graphics shows no sprites; Infinite lives with energy forced to 1 before the guard's hit keeps 3 lives (default 2); Infinite energy: the guard's hit leaves 20 (default 15); all three together keep both. The reported fault, the Studio Entrance guard's bubbles with Seymour jumping into him (X 38, Y 117): 1.1 shows 52 sprite pixels over the 90 cells the bubble printed, 1.2 shows none, and the whole picture equals the original's (the fix-off start, the plain .nex) pixel for pixel. The fix's menu key did not switch the fix off in OverSpec in 1.1 or 1.2, so the original was run from its own .nex. No person played it; no JNext run, no on-device NXC-loader test. 1.0 and 1.1: OverSpec and JNext. 1.1 with the fix off (the plain .nex) in JNext, 2026-12-01: plays with no tape."
     },
     "nexclash_builds": {
       "base": {
