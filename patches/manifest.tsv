@@ -2,7 +2,7 @@ patch	title	game file (target)	patch md5	pack md5
 Abu Simbel Profanation (1985)(Dinamic)(ES)/Abu Simbel Profanation (1985)(Dinamic)(ES)[a][a].nxc	Abu Simbel Profanation	Abu Simbel Profanation (1985)(Dinamic)(ES)[a][a].z80	45d278b068bade35efd2c9a619362a07
 Alien 8 (1985)(Ultimate Play The Game)/Alien 8 (1985)(Ultimate Play The Game).nxc	Alien 8	Alien 8 (1985)(Ultimate Play The Game).z80	6b26875648882cd6e6d78f75816b9c81
 Army Moves (1987)(Imagine)(128K)[re-release]/Army Moves (1987)(Imagine)(128K)[re-release].nxc	Army Moves	Army Moves (1987)(Imagine)(128K)[re-release].z80	5b4ce179790d6c42ca17c72352d52cb5	f8a9c89f3f4769b32c3020d998cbe130
-Atic Atac (1983)(Ultimate Play The Game)/Atic Atac (1983)(Ultimate Play The Game)[a8][a8].nxc	Atic Atac	Atic Atac (1983)(Ultimate Play The Game)[a8][a8].z80	98e17e4abfdb8fb81ad66d9e686e73b6
+Atic Atac (1983)(Ultimate Play The Game)/Atic Atac (1983)(Ultimate Play The Game)[a8][a8].nxc	Atic Atac	Atic Atac (1983)(Ultimate Play The Game)[a8][a8].z80	a5688090334be52fa23c72d28852308f
 Atom Ant (1990)(Hi-Tec)(48K-128K)/Atom Ant (1990)(Hi-Tec)(48K-128K).nxc	Atom Ant	Atom Ant (1990)(Hi-Tec)(48K-128K).tap	9d425aafba1cd1718d61ba187b949fbe
 Beyond the Ice Palace (1988)(Elite Systems)(128K)/Beyond the Ice Palace (1988)(Elite Systems)(128K).nxc	Beyond the Ice Palace	Beyond the Ice Palace (1988)(Elite Systems)(128K).z80	2d1fc9323d584609857f729bbdfcfc07
 Booty (1984)(Firebird)/Booty (1984)(Firebird).nxc	Booty	Booty (1984)(Firebird).z80	fd84d91ffecad0d38aa7cb1c3f55a724
@@ -22,7 +22,7 @@ Elite (1985)(Firebird)/Elite (1985)(Firebird)[a].nxc	Elite	Elite (1985)(Firebird
 Elite (1985)(Firebird)/Elite (1985)(Firebird)[ELITE128].nxc	Elite	ELITE128.TAP	5f74b1ec0b5f63679e577ae7f901160c
 Elite (1985)(Firebird)/Elite (1985)(Firebird)[ELITEJCV].nxc	Elite	ELITEJCV.TAP	5ca2e7653a49b6568df6adcc1993c5e8
 Everyone's a Wally (1985)(Mikro-Gen)/Everyone's a Wally (1985)(Mikro-Gen).nxc	Everyone's a Wally	Everyone's a Wally (1985)(Mikro-Gen).z80	0b9ca0d281ad5e9f826638c09e32079c
-Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K)/Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K)[a2][a2].nxc	Fantasy World Dizzy	Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K)[a2][a2].z80	8403415e6765482a3c8949d2a6a1ccf6
+Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K)/Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K)[a2][a2].nxc	Fantasy World Dizzy	Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K)[a2][a2].z80	31ed4a880ff842ea1ea121140c6d0fc7
 Flying Shark (1987)(Firebird)/Flying Shark (1987)(Firebird).nxc	Flying Shark	Flying Shark (1987)(Firebird).z80	150631799ba481e2c5f336445a7b8673
 Game Over (1987)(Imagine)(128K)[re-release]/Game Over (1987)(Imagine)(128K)[re-release].nxc	Game Over	Game Over (1987)(Imagine)(128K)[re-release].z80	4b4a8e9e6fc3ef67225f926897300990	f7f059d4cb0359cd8a594581dcb0d98c
 Game Over 2 (1988)(Dinamic)(ES)(en)[re-release]/Game Over 2 (1988)(Dinamic)(ES)(en)(Part 1 of 2)[aka Phantis][re-release].nxc	Game Over 2 (aka Phantis), part 1	Game Over 2 (1988)(Dinamic)(ES)(en)(Part 1 of 2)[aka Phantis][re-release].z80	9136b1d7529d8b898b030d4db7f284d1
@@ -75,7 +75,7 @@ Three Weeks in Paradise (1986)(Mikro-Gen)(128K)/Three Weeks in Paradise (1986)(M
 Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K)/Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K).nxc	Treasure Island Dizzy	Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K).z80	629e0af174fd97176f96c528a63ab702
 Underwurlde (1984)(Ultimate Play The Game)/Underwurlde (1984)(Ultimate Play The Game).nxc	Underwurlde	Underwurlde (1984)(Ultimate Play The Game).z80	9a18d4ea98c4b6b65a58aefe5543f0b6
 Bruce Lee (1985)(U.S. Gold)/Bruce Lee (1985)(U.S. Gold).nxc	Bruce Lee	Bruce Lee (1985)(U.S. Gold).z80	6e07b91993c8f0cd3f2071fa07da2ecb
-Exolon (1987)(Hewson Consultants)(128K)/Exolon (1987)(Hewson Consultants)(128K).nxc	Exolon	Exolon (1987)(Hewson Consultants)(128K).z80	641f2f6bfbba2b08c508ee619087ece4
+Exolon (1987)(Hewson Consultants)(128K)/Exolon (1987)(Hewson Consultants)(128K).nxc	Exolon	Exolon (1987)(Hewson Consultants)(128K).z80	acc6d64af96bfbad508f8bdb28bc5b2a
 Highway Encounter (1985)(Vortex)/Highway Encounter (1985)(Vortex).nxc	Highway Encounter	Highway Encounter (1985)(Vortex).z80	52d1e15579436c3c2705305b960ad479
 Heartland (1986)(Odin Computer Graphics)/Heartland (1986)(Odin Computer Graphics).nxc	Heartland	Heartland (1986)(Odin Computer Graphics).z80	e8cb6aefef2cd96a57ab3e03f2f06883
 Arc of Yesod, The (1985)(Thor Computer Software)[128K]/Arc of Yesod, The (1985)(Thor Computer Software)[128K].nxc	The Arc of Yesod	Arc of Yesod, The (1985)(Thor Computer Software)[128K].z80	b3a3450deab4f7b389f112c81fa22fc7
@@ -132,7 +132,7 @@ Rick Dangerous (1989)(Firebird Software)[48-128K]/Rick Dangerous (1989)(Firebird
 Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K]/Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K].nxc	The Simpsons: Bart vs. the Space Mutants	Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K].tap	1787e88b7621f7335def39504e6a60b9
 Batman (1986)(Ocean)[48-128K]/Batman (1986)(Ocean)[48-128K].nxc	Batman	Batman (1986)(Ocean)[48-128K].tap	87ead8b62a11fbe90e0e0507155abd63
 Kosmos (1989)(Atlantis Software)/Kosmos (1989)(Atlantis Software).nxc	Kosmos	Kosmos (1989)(Atlantis).z80	b8b558201253934e154c71b934681209
-Seymour at the Movies (1991)(Codemasters)[128K]/Seymour at the Movies (1991)(Codemasters)[128K].nxc	Seymour Goes to Hollywood	Seymour at the Movies (1991)(Codemasters)[128K].tzx	00444407d1e3dfb0e3241fed527c78b4
+Seymour at the Movies (1991)(Codemasters)[128K]/Seymour at the Movies (1991)(Codemasters)[128K].nxc	Seymour Goes to Hollywood	Seymour at the Movies (1991)(Codemasters)[128K].tzx	17e097f8e92c25d2c691f76b30fa1f18
 Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K]/Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K].nxc	Turrican II: The Final Fight	Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K].tzx	5ad97a7b4f6f79363056c138d39a3405
 Hysteria (1987)(Software Projects)/Hysteria (1987)(Software Projects).nxc	Hysteria	Hysteria (1987)(Software Projects).z80	c1cd14e1fea68bf2ea0c0b4ba7d0febb
 Platoon (1988)(Ocean)[128K]/Platoon (1988)(Ocean)[128K].nxc	Platoon	Platoon (1988)(Ocean)[128K].z80	c6881bd65fe6ae8757eb601504645bb5
