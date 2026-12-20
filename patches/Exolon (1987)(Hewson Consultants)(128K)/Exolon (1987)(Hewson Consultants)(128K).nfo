@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Exolon
   Publisher   Hewson Consultants, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -34,6 +34,9 @@
   Changes     1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: the walking hero no longer shows two poses at once (new
+              sprite pictures were sent after the screen was drawn, so the old
+              and new poses overlapped)
 
   Note        Exact 128K release with AY sound. Original figure colours by
               default; optional approved Enhanced figure colours, off by
@@ -70,21 +73,51 @@
               trainer behaviour and deliberately broken builds. Native actual-
               player-update trials and timestamped AY/beeper comparison.
               Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27:
-              good.
+              good. 1.2 not yet played on a ZX Spectrum Next.
 
-  Replay      Continuous original 128K recordings; exact hook registers
-              including R and game RAM, independent source-pixel oracle; full
-              verification recorded separately.
+  Replay      1.2 (2026-12-20, new sprite pictures sent before the original's
+              plot, the attribute burst alone after it; nexclash branch fix-
+              report-exolon): full verification passed, default and Enhanced:
+              8494 frames per mode from the two original recordings (6000
+              moving, 2494 lifecycle), 79030 hook and R comparisons per mode,
+              33244 display-order checks per mode (no pattern upload after a
+              plot's first ULA write; first ULA write to last attribute write
+              at most 1821 T), 704 ABI cases, 420 pixel cases and 420 display-
+              order cases per mode; the negative control that rebuilds 1.1's
+              order of uploads is caught (2 per mode) and every other negative
+              of the 1.1 suite is caught as before. The native pace and sound
+              pairs, the long soaks and the actual-loader runs were measured
+              on the 1.1 bytes and were not rerun on 1.2. 1.1: Continuous
+              original 128K recordings; exact hook registers including R and
+              game RAM, independent source-pixel oracle; full verification
+              recorded separately.
 
-  Emulator    JNext 1.1.104; NextZXOS v2.10 (26.11), full hidden ROM; exact-
-              package actual-loader evidence recorded separately.
+  Emulator    1.2 (2026-12-20): OverSpec headless (desktop build of
+              2026-12-08, --cold, a data folder of its own for every run), the
+              .nxc beside the game file, its own menu answered by keys: the
+              menu shows v1.2; default and Enhanced each reached the game's
+              menu and play, the hero walked, frames viewed. The reported
+              fault, 500 frames of walking, turning, jumping and firing,
+              frames whose hero rows match neither the old nor the new pose:
+              default 26 in 1.1 and 2 in 1.2, Enhanced 25 in 1.1 and 11 in 1.2
+              (130 frames of holding right: default 6 and 0, Enhanced 6 and
+              3). Cheats in play, each against the same run without it:
+              Infinite lives kept 9 lives (without it 8, then 7); Infinite
+              ammo held 99 (without it 97 after five bursts); Infinite
+              grenades held 10 (without it 9); Immunity kept 9 lives through
+              the run with no deaths; Mines harmless: a mine hit forced at the
+              game's hit routine (0x9CAA) returns at once (without it the
+              routine goes on to kill the hero), Immunity returns at the kill
+              step. No person played it; no JNext run, no on-device NXC-loader
+              test. 1.1: JNext 1.1.104; NextZXOS v2.10 (26.11), full hidden
+              ROM; exact-package actual-loader evidence recorded separately.
 
   Coverage    Menu, gameplay in zones 0-3, deaths, game over and reset; all 81
               stored frames and edge positions separately checked. Completion
               and exhaustive later-zone play remain untested.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    1.1 on a ZX Spectrum Next (Kickstarter 3), System/Next 26.11a:
+              played by the owner, good. 1.2 not yet played on a Next.
 
   Nothing here claims a result on real hardware unless the line above says so.
 
