@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 158 released patches against 202 supported original file sets. It reconstructed 779 target and view combinations. The 1,289 asset entries include 597 with verified edit footprints. The other 692 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 159 released patches against 204 supported original file sets. It reconstructed 789 target and view combinations. The 1,289 asset entries include 597 with verified edit footprints. The other 692 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-38 games have mapped gameplay art, a title, a menu, a palette or audio. The other 120 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+38 games have mapped gameplay art, a title, a menu, a palette or audio. The other 121 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -107,6 +107,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Heartland (1986)(Odin Computer Graphics) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Herbert's Dummy Run (1985)(Mikro-Gen) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Highway Encounter (1985)(Vortex) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Hudson Hawk (1991)(Ocean)(128K) | 2 | 5 | 0 | 0 | — | — | — |
 | Hysteria (1987)(Software Projects) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Ikari Warriors (1988)(Elite Systems)(48K-128K) | 1 | 3 | 2 | 0 | title | — | Yes |
 | Impossamole (1990)(Gremlin Graphics Software) | 1 | 1 | 2 | 0 | — | Yes | Yes |
