@@ -1,0 +1,431 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.thrust",
+  "revision": 1,
+  "game": {
+    "id": "thrust",
+    "title": "Thrust"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Firebird, 1986",
+      "files": [
+        {
+          "name": "Thrust (1986)(Firebird).tap",
+          "kind": "tap",
+          "size": 48736,
+          "sha256": "c9d636e02977f1e9c134e5fa40424c26b71e8ca3a74fb7621ecf3e10978c8d01"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Firebird, 1986",
+      "files": [
+        {
+          "name": "Thrust (1986)(Firebird).tzx",
+          "kind": "tzx",
+          "size": 48791,
+          "sha256": "78c6ab074c2c4b473c9c391a3aa9b7fec2b5fcdb210bc1e888c55fa7f03b5bd2"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Firebird, 1986",
+      "files": [
+        {
+          "name": "Thrust (1986)(Firebird)[a].tzx",
+          "kind": "tzx",
+          "size": 48761,
+          "sha256": "55c2f48a9696bc673c949699c133d86be7f4ed662518543cbbfdfaab1dfef0eb"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Firebird, 1986",
+      "files": [
+        {
+          "name": "Thrust (1986)(Firebird)[a2].tzx",
+          "kind": "tzx",
+          "size": 48761,
+          "sha256": "4cea63effc73840f2dd9d226d01df030fd764f91e4456b6e3c30c25d06db3fe7"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Firebird, 1986",
+      "files": [
+        {
+          "name": "thrust.z80",
+          "kind": "z80",
+          "size": 33966,
+          "sha256": "4bf1b1c93b9c0a9af2b0b3f31f648a221efb1dd6d0ef5c7d964f880006c69c9f"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fdcee723658ffe67d5e8930ef4f2067b2954e0f2c73acf264e3c7a8ad0ba23ad",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7e474827cf13938257df2d2e46dd05d615fa0b7e4768f884e8376d98cb44ca71",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d524c6455edf84d2d28dcd8656433457797b6befc0198b6509dfabfc2db5379c",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Joystick: keys"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1118130aa5dd6c08de49e667ffd44ee2c5abe65ee096e0b63369e74e0cdc6f71",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "44400039b4a7370b67a06b31e5ea20ead740944aa59ca3f25ebab6cfde88e8ad",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original see-through"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Joystick: keys"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "18ab89c4739594c40ef1a9ffbc6041de89e915863186fd45fea24cc2e33a0ea2",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original see-through"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b2e7dc6c42a7549e8c45ec469958b83899f3b19c13e87e5db45e0b9ae1b32168",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Joystick: keys"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7cc8b13bed844356d53309695d73381a3388faddc3d24f3d77a14dfbc55a866e",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original see-through"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Joystick: keys"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e12d3461907637aa6719018fd84f506eef6d53c20306456b07d2f289e00647a9",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Original see-through",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the figures as the original shows them: the scenery through them (XOR / OR, cell colours); the default build has them solid",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-1": {
+      "label": "Joystick: keys",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Joystick: keys"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "joystick 1 presses right=S,left=A,down=M,up=I,fire=P (core 3.01.10+)",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-2": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Joystick: keys"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite fuel"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.2",
+    "patch_sha256": "c6217ab44ce0d6d5ba4969aac0eabed8f87bb207e02a4766f82eac9ea74f7f2b",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Firebird, 1986",
+      "patch_by": "Bleugh",
+      "version": "1.2",
+      "mark": "bronze",
+      "build": "thrust_sprites",
+      "nex_md5": "5296222578f45eeb102315929cfb2c43",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Joystick plays the game's keys (option); Kempston joystick: press K on the key screen. Options on the menu, all off by default: Original see-through: The figures as in the original: the scenery shows through them; Joystick: keys: A joystick presses the game's own keys. Needs core 3.01.10+; No figure outlines: The figures without the thin line round them.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Bronze. An earlier version was played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26; this version has not been yet."
+    },
+    "patch_proof_sha256": "652cf0bb7fbe1cb9d9bb53974d031759a486430c1e60ab224dea5c43e1cad235",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-27 (NexClash record thrust)",
+      "replay_when": "2026-12-27",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.22%",
+      "pace_when": "2026-12-26"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "90d22221eb8663b6847cc14665eb99a0457f5849ffda38b9e73910b83c272083"
+}

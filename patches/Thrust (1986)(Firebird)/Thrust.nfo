@@ -1,0 +1,73 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Thrust
+  Publisher   Firebird, 1986
+  Version     1.2
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        thrust.z80
+  MD5         54335a1e131a4b2d4e7b391b8b9420a3
+
+  File        Thrust (1986)(Firebird).tap
+  MD5         90f67bc7e6af8e645d06141bc294cc62
+
+  File        Thrust (1986)(Firebird).tzx
+  MD5         25085f194171bcd6f213c2e8166de58f
+
+  File        Thrust (1986)(Firebird)[a].tzx
+  MD5         ce658b1681f4be1a1c5f3f38843f2f7f
+
+  File        Thrust (1986)(Firebird)[a2].tzx
+  MD5         317398d280cc8a66ae94ffbe863906bd
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.22% measured)
+
+  Note        New features: Joystick plays the game's keys (option); Kempston
+              joystick: press K on the key screen. Options on the menu, all
+              off by default: Original see-through: The figures as in the
+              original: the scenery shows through them; Joystick: keys: A
+              joystick presses the game's own keys. Needs core 3.01.10+; No
+              figure outlines: The figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite fuel
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Firebird, 1986, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Bronze. An earlier version was played briefly by a
+              person on a ZX Spectrum Next (KS3), 2026-12-26; this version has
+              not been yet.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record thrust)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
