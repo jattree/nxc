@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 156 released patches against 189 supported original file sets. It reconstructed 710 target and view combinations. The 1,289 asset entries include 597 with verified edit footprints. The other 692 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 157 released patches against 197 supported original file sets. It reconstructed 734 target and view combinations. The 1,289 asset entries include 597 with verified edit footprints. The other 692 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-38 games have mapped gameplay art, a title, a menu, a palette or audio. The other 118 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+38 games have mapped gameplay art, a title, a menu, a palette or audio. The other 119 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -180,6 +180,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Target - Renegade (1988)(Imagine)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | That Sinking Feeling (2017-08-02)(Sunteam)(48K-128K) | 1 | 4 | 7 | 7 | fonts, palettes, sprites, tiles | Yes | Yes |
 | Three Weeks in Paradise (1986)(Mikro-Gen)(128K) | 1 | 4 | 2 | 0 | — | Yes | Yes |
+| Through the Trap Door (1987)(Piranha) | 8 | 3 | 0 | 0 | — | — | — |
 | Trantor - The Last Stormtrooper (1987)(Go!) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Tranz Am (1983)(Ultimate Play The Game)[16K] | 3 | 3 | 2 | 0 | — | Yes | Yes |
 | Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K] | 1 | 8 | 15 | 0 | music | — | Yes |
