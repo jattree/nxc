@@ -48,18 +48,24 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
--- MENU ----------------------------------------------------------------------
-  1  Infinite lives     Starts off. Keeps the life count from falling.
-  2  Immunity           Starts off. The ship survives contact with enemies.
-  3  Colour clash fix   On uses the original artwork as Next hardware sprites.
-                       Off uses the original Spectrum graphics routine.
-  4  Language           English (default) or Spanish, with either graphics mode.
+  Colours     Default (the game's own) plus: Original graphics, chosen on the
+              menu, off by default.
+  Enhanced    The game's own graphics, with its colour clash. A painted set,
+              colourist not named.
 
-  Press G and H together in play to open the pause menu. Choose 2 for the
-  trainer options, or press ENTER to resume. To redefine the controls on the
-  title screen, press K, your five keys (left, right, up, down, fire), ENTER,
-  then fire. The Spanish translation uses the game's uppercase font. The
-  score line and joystick names stay in English.
+  Note        Keys: K, your five keys (left, right, up, down, fire), ENTER,
+              then fire. In play G and H together open the in-game menu: ENTER
+              resumes, 2 Options (the two trainers, live). Turn Colour clash
+              fix off for original graphics. English and Spanish work with the
+              fix on or off. Spanish is this patch's own wording, in the
+              game's own font (upper case, no accents); the score line and the
+              joystick names stay English.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Immunity
+
+  the archive POKEs for the release, each checked against the game's code
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
@@ -69,11 +75,28 @@
               the game remain theirs.
 
 -- TESTING -------------------------------------------------------------------
+  Tested      A 45,275-frame replay checked 40,479 moving figures and 12,949
+              screen updates against the original, and all nine accepted files
+              rebuilt every graphics, language and trainer combination. Not
+              yet played on a physical Next.
 
-  A 45,275-frame replay checked 40,479 moving figures and 12,949 screen
-  updates against the original. All nine accepted inputs rebuilt all four
-  graphics and language combinations with each trainer selection.
-  Physical Spectrum Next testing is pending.
+  Replay      Verify : lightforce.rzx 45275 frames: 53435 hooks (40479
+              figures, 12949 update copies, 7 other copies), 53435 R
+              comparisons, 40479 figures and 14837545 sprite pixels against
+              the game's data, 83093733 display bytes, 12949 updates back at
+              the original's RAM, pace +0.028 lines an update: IDENTICAL; Unit
+              : PASSED: {'ABI cases': 120, 'copy outside the update hook ok':
+              8, 'position cases': 361, 'position cases with a figure on
+              show': 294, 'position pixels compared': 124700, "position cases
+              half a cell across (colours by the figure's own cells)": 47,
+              'position cases the original itself does not return from': 3,
+              'guard cases': 18, 'guard: cache generation changes': 2, 'guard:
+              figures left out for want of room': 12}; Result : PASSED; Checks
+              : COMPLETE: negative controls pass, rom_paths pass
+
+  Hardware    Untested on a physical Next.
+
+  Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
   Put this .nxc and the game file in the same folder on the Next's card and

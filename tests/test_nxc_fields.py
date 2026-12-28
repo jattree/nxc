@@ -85,7 +85,7 @@ class Setter(unittest.TestCase):
             q = (Path(d) / "q.nxc").read_bytes()
             self.assertEqual(nxc.text_fields(q, b"INF1")["tested"], "Played by Ann, 2026-11-04")
             make_nfo.main([str(Path(d) / "q.nxc")])
-            text = (Path(d) / "q.nfo").read_text(newline="")
+            text = (Path(d) / "q.nfo").read_bytes().decode()
             self.assertIn("  Tested      Played by Ann, 2026-11-04\r\n", text)
             self.assertTrue(all(len(line) <= 78 and line.isascii() for line in text.split("\r\n")))
 
@@ -97,7 +97,7 @@ class Published(unittest.TestCase):
         self.assertEqual(len(patches), len(listed))   # every patch is in the manifest, and no more
         for p in patches:
             with self.subTest(p.name):
-                self.assertEqual(make_nfo.nfo(p.read_bytes(), p.stem), p.with_suffix(".nfo").read_text(newline="", encoding="ascii"))
+                self.assertEqual(make_nfo.nfo(p.read_bytes(), p.stem), p.with_suffix(".nfo").read_bytes().decode("ascii"))
                 inf = nxc.text_fields(p.read_bytes(), b"INF1")
                 self.assertTrue(inf.get("tested"))
                 for e in nxc.offered(p.read_bytes(), nxc.KIND_COLOURS):
