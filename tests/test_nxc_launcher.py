@@ -1126,6 +1126,21 @@ class TestCache(Base):
         self.assertEqual(self.flags_at(m, 7, -1), [1, 1, 1, 0, 0, 0, 0])
         self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), want)
 
+    def test_a_cache_of_some_of_the_games(self) -> None:
+        """This card's list and folders, but fewer games, as an open with little memory leaves it: the others' folders are
+        looked at before the list."""
+        root = self.setup_card()
+        want, games, states = self.expected(root)
+        held = L.cache_games(want)
+        for keep in (range(4), (0, 2, 5), ()):
+            with self.subTest(list(keep)):
+                some = L.cache_bytes(held[0], held[1], [states[i] for i in keep], [games[i]["line"] for i in keep])
+                (root / "nxc" / "LAUNCH.DAT").write_bytes(some)
+                m = self.run_it(root, [("wait", 10), ("key", "space")])
+                self.assertEqual(self.looked_at(m), ["nxc"] + [g["folder"] for i, g in enumerate(games) if i not in keep])
+                self.assertEqual(self.flags_at(m, 6, 0), [r for r, _, _ in states])
+                self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), want)
+
     def test_another_list_and_a_damaged_cache(self) -> None:
         """Not whole, and of another list: nothing of it is kept, though its games were read before its sum was."""
         root = self.setup_card()

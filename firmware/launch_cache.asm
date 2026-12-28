@@ -107,7 +107,7 @@ folders_key:
         ret
 
 ; The cache read: no carry if LAUNCH.DAT is whole and its key this card's, each game's ready and NEEDS then from it;
-; carry if not. Whole, but of another GAMES.TXT: cache_kept 1, and each game whose line it has GF_KEPT, its ready and
+; carry if not. Whole, but of another GAMES.TXT, or of other than all its games: cache_kept 1, and each game whose line it has GF_KEPT, its ready and
 ; NEEDS from it. Otherwise cache_kept 0 (and what it had put in the games' entries is for scan_all to put right). A
 ; piece at a time: CACHE_PIECE bytes at most, whole games.
 read_cache:
@@ -161,7 +161,11 @@ read_cache:
         call    same4
         scf
         ret     nz
-        jr      .games
+        ld      hl,(cache_n)                ; all its games (with less memory it was fewer)
+        ld      de,(game_count)
+        or      a
+        sbc     hl,de
+        jr      z,.games
 .other: call    .games                      ; another list: what it has of this one's games
         ret     c
         ld      a,1
