@@ -1167,11 +1167,22 @@ add_record:
         ret
 
 ; Gives each line of KNOWN.TXT, beside INSTALL.NEX, to the routine at HL, parsed (lp_hash, lp_size, lp_crc). Nothing
-; if it is not there. Carry and A if it fails.
+; if it is not there. Carry and A if it fails. The bar and the time left measure its bytes: it has a line for every
+; version of every file nxc has had, and grows with each release.
 known_pass:
         ld      (lst_add),hl
         ld      hl,s_known
         call    src_pa
+        call    stat_pa
+        ccf
+        ret     nc
+        ld      hl,(STATBUF+7)
+        ld      (sum32),hl
+        ld      hl,(STATBUF+9)
+        ld      (sum32+2),hl
+        call    sum_total
+        ld      hl,t_known
+        call    nz,progress_start
         call    lr_open
         ccf
         ret     nc
@@ -1184,6 +1195,13 @@ known_pass:
 .line:
         call    lr_line
         jr      c,.end
+        ld      hl,(lr_len)                 ; as far as it has been read, 8K at a time
+        ld      de,(prog_done)
+        or      a
+        sbc     hl,de
+        ld      b,h
+        ld      c,l
+        call    nz,progress_read
         call    parse_line
         jr      c,.line
         ld      hl,(lst_add)

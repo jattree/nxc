@@ -157,7 +157,8 @@ class Progress(Honest):
     def test_update_to_a_release_that_changes_most_files(self):
         """UPDATE reads what the record lists and the release changes (the player may have edited it), then the
         release's own files, before it changes anything. In OverSpec with 240 patches that was 25 s behind a full bar
-        and 63 s with nothing on the screen (2026-12-28): each has its bar, its file's name and an honest time."""
+        and 63 s with nothing on the screen (2026-12-28): each has its bar, its file's name and an honest time. So has
+        KNOWN.TXT, which grows with every release, read in between for the file the player edited."""
         root = self.base / "card"
         make_card(root, CFG, release=False)
         (root / "TMP").mkdir()
@@ -177,9 +178,10 @@ class Progress(Honest):
         edited = root / "nxc" / "Game 07 (1986)(Somebody)" / "Game 07.nxc"
         mine = b"mine" * (edited.stat().st_size // 4) + edited.read_bytes()[edited.stat().st_size // 4 * 4:]
         edited.write_bytes(mine)                                # (its length kept: only reading it tells)
-        put_release(root, {**PATCHES_B, **games(2), **clip_set(7, keep=clips, same=(3, 30))}, known=known_lines(first))
+        put_release(root, {**PATCHES_B, **games(2), **clip_set(7, keep=clips, same=(3, 30))},
+                    known=known_lines(first) + known_lines({"Other %05d/Other.nxc" % i: b"%d" % i for i in range(20_000)}))
         machine = self.run_nex(root, ["2", "enter"], card_cost=ks3_card, watch_progress=True)
-        for what, step in (("t_own_read", "the card's files"), ("t_preflight", "the new files")):
+        for what, step in (("t_own_read", "the card's files"), ("t_known", "KNOWN.TXT"), ("t_preflight", "the new files")):
             start = next(t for t, w, x in machine.progress_lines if x == "start" and w == self.symbols[what])
             end = next(t for t, w, x in machine.progress_lines if x in ("start", "end") and t > start)
             said = [((t - start) / 28e6, x) for t, w, x in machine.progress_lines
