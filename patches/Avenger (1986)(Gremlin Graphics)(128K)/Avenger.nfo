@@ -1,0 +1,89 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Avenger
+  Publisher   Gremlin Graphics, 1986
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        avenger.z80
+  MD5         f145436ad407285e41ee9708ef4ac510
+
+  File        Avenger (1986)(Erbe)(48K-128K)(ES)(en)[re-release][small
+              case].tzx
+  MD5         5735be310dffb4572e7371f858ff0b95
+
+  File        Avenger (1986)(Gremlin Graphics)(48K-128K)[aka Way of the Tiger
+              2].tap
+  MD5         13517b4e3b2b4ba8f17aa01f2953fcda
+
+  File        Avenger (1986)(Gremlin Graphics)(48K-128K)[aka Way of the Tiger
+              2].tzx
+  MD5         2aff448e0f1311f7d9cca9c7044faf5b
+
+  File        Avenger (1986)(Gremlin Graphics)(48K-128K)[a][aka Way of the
+              Tiger 2].tap
+  MD5         3041fda999999a190c618e44c45fe96e
+
+  File        Avenger (1986)(Gremlin Graphics)(48K-128K)[a][aka Way of the
+              Tiger 2].tzx
+  MD5         60326f560f7aa823f0bec53b818f26dd
+
+  File        Avenger (1986)(Gremlin Graphics)(48K-128K)[a2][aka Way of the
+              Tiger 2].tzx
+  MD5         cddff45f35e0037d2bc3a6e0f1cd3da5
+
+  File        Avenger (1986)(Gremlin Graphics)(48K-128K)[a3][aka Way of the
+              Tiger 2].tzx
+  MD5         f98a56b6ecd97f9ee07b45dcbd0a7a2c
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.02% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them; Ninja bright red: The
+              ninja in bright red, easier to see on white floors.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Infinite time
+   3  Infinite keys
+   4  Infinite shuriken
+   5  Infinite energy
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Gremlin Graphics, 1986, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record avenger)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

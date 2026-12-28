@@ -1,0 +1,75 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Fantastic Voyage
+  Publisher   Quicksilva, 1984
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        fantastic_voyage.z80
+  MD5         f8cb45c3c3eb74f38ab322272007e304
+
+  File        Fantastic Voyage (1984)(Quicksilva).tap
+  MD5         b0a4d1add0ecd90911f064b73dba9a4d
+
+  File        Fantastic Voyage (1984)(Quicksilva).tzx
+  MD5         16f8a1eae2b90b24b66b46e5860c850f
+
+  File        Fantastic Voyage (1984)(Quicksilva)[a].tzx
+  MD5         82a1e11852a17a08dd4db79f2d165258
+
+  File        Fantastic Voyage (1984)(Quicksilva)[h].tzx
+  MD5         29b32bd1a70362bc6d11fbd8cbc4e653
+
+  File        Fantastic Voyage (1984)(Quicksilva)[a3].tap
+  MD5         23a9b6871f31b0e983c8a02095f9dab1
+
+  File        Mutua - Ussl (1984)(Super Spectrum)(it).tzx
+  MD5         635b14ae4a9b1e757fc0990d52433860
+
+  File        Mutua - Ussl (1984)(Super Spectrum)(it)[a].tap
+  MD5         0ebb57f01863490d5dd52f3ca2688e0d
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.63% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Quicksilva, 1984, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Bronze. Played briefly by a person on a ZX Spectrum
+              Next (KS3), 2026-12-26, this version.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-26 (NexClash record fantastic_voyage)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

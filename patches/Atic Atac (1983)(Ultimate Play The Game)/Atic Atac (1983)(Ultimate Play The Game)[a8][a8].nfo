@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Atic Atac
   Publisher   Ultimate
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -49,6 +49,9 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.7: the loading picture shows while the patch applies
+              1.8: a carried key keeps its own colour on the scroll in every
+              room (it took the scroll's colour, which changes from room to
+              room)
 
   Note        With QAOP + Space on, Space fires, so only Caps Shift pauses.
               Plays at the original's pace in JNext, 2026-11-08, same input
@@ -85,38 +88,72 @@
   Tested      Played by the owner in JNext 2026-11-06: approved; 1.5 approved
               by the owner in JNext, 2026-11-07; 1.6 through the real loader
               in JNext, default and Enhanced. Played by the owner on a ZX
-              Spectrum Next (KS3), 2026-11-26: good.
+              Spectrum Next (KS3), 2026-11-26: good. 1.8 not yet played on a
+              ZX Spectrum Next.
 
-  Replay      1.6 (2026-11-08, room window, catch-up, faster image build;
-              nexclash branch nexttang/atic_atac-pace): IDENTICAL on walk1,
-              walk2 and t for all four builds (default, Enhanced, each with
-              QAOP + Space): 21003 frames each, 40623 figure setups, 666275
-              rows, 45.1M sprite pixels. Units per colour set: 1483 cases, 3
-              negative controls, 22 rework negatives and 36 limiter-removed
-              detected, 464 incoming-clock cases, catch-up 68 cases with 4
-              negatives; toggle keys pass with both negatives; 3 replay
-              negatives on t. R is not compared, as since v1.3 (the hooks
-              change it; the game's chance comes from it). 1.5 (2026-11-07,
-              nexclash main 102091f): every game bank byte for byte the
-              published 1.4's; only the start-up stub changed, the v2.10 fix-
-              up; original-game lockstep re-run on these builds: IDENTICAL on
-              walk1, walk2 and t for all four (21003 frames each), negatives 3
-              of 3 and 22 of 22, unit tests pass. 1.4: Original-game lockstep
-              IDENTICAL on walk1, walk2 and t for all four v1.4 builds
-              (default, Enhanced, each with QAOP + Space): 21003 frames each,
-              40623 figure setups, 666275 rows, 45.1M sprite pixels; every
-              hook ran (setups, rows, clears, room line, scenery drawers and
-              op writers, text, character setup, figure painter, keys, pause).
-              The limiter waits inside the replay (the video line modelled
-              from the clock); R is not compared, as in v1.3 (the hooks change
-              it). Units per colour set: 1483 cases, 3 negative controls and
-              22 rework negatives detected, 432 incoming-clock cases pass;
-              limiter 72 cases (interrupts off and on, 0 and 20 lines ahead),
-              limiter removed detected 36 of 36; toggle keys 924 / 832 cases
-              pass, both toggle negatives detected; 3 replay negatives on t
-              detected.
+  Replay      1.8 (2026-12-20, the pocket icons' paint hooked at 0xA174;
+              nexclash branch fix-report-atic_atac): IDENTICAL on walk1, walk2
+              and t for all four builds (default, Enhanced, each with QAOP +
+              Space): 21003 frames each, 40623 figure setups, 666275 rows,
+              230847 painter and 91084 vacate events, 45.1M sprite pixels; the
+              three recordings carry no item, so their pocket paints show only
+              empty slots. Units per colour set: 1483 cases, 3 negative
+              controls, 22 rework negatives, 500 incoming-clock cases, limiter
+              72 cases with 36 of 36 limiter-removed detected, catch-up 68
+              cases with 4 of 4 negatives, pocket units 16 cases (every key
+              colour, 2 to 4 cell rows, empty slots; pick-up at 3.5 MHz, room
+              window at 28 MHz) with the site unhooked detected 12 of 12;
+              toggle keys 924 cases on and 832 off, 0 failing, both negatives
+              detected (O and P swapped: 192 failing; off: 132 failing); 16148
+              key reads and 6252 pause checks translated in the replays. 4
+              replay negatives on t, the new one the pocket paint unhooked
+              (pocket A174: attribute written by one machine only); the
+              published 1.7 under the same verifier fails t the same way, 6
+              pocket events. R is not compared, as since v1.3. 1.6
+              (2026-11-08, room window, catch-up, faster image build; nexclash
+              branch nexttang/atic_atac-pace): IDENTICAL on walk1, walk2 and t
+              for all four builds (default, Enhanced, each with QAOP + Space):
+              21003 frames each, 40623 figure setups, 666275 rows, 45.1M
+              sprite pixels. Units per colour set: 1483 cases, 3 negative
+              controls, 22 rework negatives and 36 limiter-removed detected,
+              464 incoming-clock cases, catch-up 68 cases with 4 negatives;
+              toggle keys pass with both negatives; 3 replay negatives on t. R
+              is not compared, as since v1.3 (the hooks change it; the game's
+              chance comes from it). 1.5 (2026-11-07, nexclash main 102091f):
+              every game bank byte for byte the published 1.4's; only the
+              start-up stub changed, the v2.10 fix-up; original-game lockstep
+              re-run on these builds: IDENTICAL on walk1, walk2 and t for all
+              four (21003 frames each), negatives 3 of 3 and 22 of 22, unit
+              tests pass. 1.4: Original-game lockstep IDENTICAL on walk1,
+              walk2 and t for all four v1.4 builds (default, Enhanced, each
+              with QAOP + Space): 21003 frames each, 40623 figure setups,
+              666275 rows, 45.1M sprite pixels; every hook ran (setups, rows,
+              clears, room line, scenery drawers and op writers, text,
+              character setup, figure painter, keys, pause). The limiter waits
+              inside the replay (the video line modelled from the clock); R is
+              not compared, as in v1.3 (the hooks change it). Units per colour
+              set: 1483 cases, 3 negative controls and 22 rework negatives
+              detected, 432 incoming-clock cases pass; limiter 72 cases
+              (interrupts off and on, 0 and 20 lines ahead), limiter removed
+              detected 36 of 36; toggle keys 924 / 832 cases pass, both toggle
+              negatives detected; 3 replay negatives on t detected.
 
-  Emulator    1.6 (2026-11-08): JNext 1.1.104 headless on a private copy of
+  Emulator    1.8 (2026-12-20): OverSpec headless (desktop build of
+              2026-12-08, --cold, a data folder of its own for every run), the
+              .nxc beside the game file, its own menu answered by keys: the
+              menu shows v1.8; default, Enhanced and QAOP + Space each reached
+              the game's menu and play 400 frames in, the knight moved (Q
+              left; with QAOP + Space O left and Q up; with it off O does
+              nothing), frames viewed. The reported fault: a green key picked
+              up in the start room and carried down into room 7 keeps its
+              colour on the scroll in both rooms, default and Enhanced, as in
+              the original (attribute 0x44 in the first pocket slot; the
+              published 1.7 shows the scroll's colour, 0x05 then 0x02). Cheats
+              in play: Infinite lives kept 3 lives through repeated forced
+              deaths (without it 3, 2, 1, 0); Infinite chicken held the energy
+              byte at 241 for 1050 frames (without it 231 falling to 42). No
+              person played it; no JNext run, no on-device NXC-loader test.
+              1.6 (2026-11-08): JNext 1.1.104 headless on a private copy of
               the NextZXOS 26.11 card, real .NEXCLASH, default and Enhanced:
               /tmp/NEXCLASH.NEX equal to nxc.py, menu v1.6, game selection and
               play reached, frames viewed; soak 15 emulated minutes default, 5
@@ -135,9 +172,20 @@
               minutes: no freeze, loop or crash; play in many rooms, game
               overs and restarts. No on-device NXC-loader test.
 
-  Coverage    v1.6: one more game-bank site, 0x9159 (the CALL that queues the
-              room's sound); the sound routines' first bytes 0xA3AA and 0xA46E
-              are swapped only while catch-up is on; pattern store and palette
+  Coverage    v1.8: one more game-bank site, 0xA174 (the CALL to the figure
+              painter that paints the pocket icons, which stay on the ULA): it
+              now calls a hook that runs the game's painter, then writes the
+              item's colour into the icon's attribute cells as the original's
+              painter does, so a carried key keeps its colour in every room;
+              every register, the hook stack and the caller's speed are kept,
+              and a call costs 313 T more at 3.5 MHz. The hooks after it move
+              up 82 bytes, so the call addresses that point at them change by
+              the same amount (0x9159, with QAOP + Space also 0x93CE and
+              0x948B, and the three places the start-up stub holds the hook
+              code's end); nothing else in the game banks changes. v1.6: one
+              more game-bank site, 0x9159 (the CALL that queues the room's
+              sound); the sound routines' first bytes 0xA3AA and 0xA46E are
+              swapped only while catch-up is on; pattern store and palette
               bytes as 1.5. Same target, loading screen, default and Enhanced
               pattern bytes, trainers and credit as v1.0/v1.1. v1.1 hook-speed
               engine plus: the figure painter's nine LD (HL),E vacated-cell
@@ -148,8 +196,8 @@
               hook code adds the pace limiter (figure setups, text, scenery,
               room line and character setup hooks) and hook RAM 0x5BA9-0x5BAF.
 
-  Hardware    ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by
-              the owner, good
+  Hardware    1.7 on a ZX Spectrum Next (Kickstarter 3), System/Next 26.11a:
+              played by the owner, good. 1.8 not yet played on a Next.
 
   Nothing here claims a result on real hardware unless the line above says so.
 

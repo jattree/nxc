@@ -1,0 +1,82 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Hydrofool
+  Publisher   Faster Than Light, 1987
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        hydrofool.z80
+  MD5         e2a775c6c56256c665c4ba1c03fb488a
+
+  File        Hydrofool (1988)(Rack-It)(48K-128K).tzx
+  MD5         4a64d4a00ea29f51ce633f0d4dc51b1a
+
+  File        Hydrofool (1988)(Rack-It)(48K-128K)[a].tzx
+  MD5         257667fdc6edb88fdf34cbd881ba236b
+
+  File        Hydrofool (1987)(Faster Than Light)(48K-128K).tap
+  MD5         9f7b5a472641b7b2207d711aefed0193
+
+  File        Hydrofool (1987)(Faster Than Light)(48K-128K).tzx
+  MD5         7e9f4bc0d3c862f65c796e727c16886b
+
+  File        Hydrofool (1987)(Faster Than Light)(48K-128K)[a].tzx
+  MD5         0bb9d0f1bb772306fcba6e00c3eb2301
+
+  File        Hydrofool (1987)(Zafi Chip)(48K-128K)(ES)(en)[re-release].tzx
+  MD5         3b4d11ea0925b84b9fdc8f9d856bb04a
+
+  File        Hydrofool (1987)(Faster Than Light)(48K-128K)[a2][Sinclair User
+              Covertape][password RRRRR].tzx
+  MD5         5ec91538b778966113c354f05ca099ee
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.37% measured)
+
+  Note        New features: Every creature and thing in a colour of its own;
+              Black outline round every figure (option); The dotted ball is
+              solid (option to see through). Options on the menu, all off by
+              default: No figure outlines: The figures without the thin line
+              round them; Original see-through: The figures as in the
+              original: the scenery shows through them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite oil
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Faster Than Light, 1987, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record hydrofool)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

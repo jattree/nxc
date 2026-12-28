@@ -1,0 +1,73 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Impossaball
+  Publisher   Hewson Consultants, 1987
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        impossaball.z80
+  MD5         c4136ea5e3a5c49f2854469fed6eec9d
+
+  File        Impossaball (1987)(Hewson Consultants)(48K-128K).tap
+  MD5         d9f69ae9c98bdfae28989375cb757b6d
+
+  File        Impossaball (1987)(Hewson Consultants)(48K-128K).tzx
+  MD5         0799f772965f676e52c8faec4ca324cb
+
+  File        Impossaball (1987)(Hewson Consultants)(48K-128K)[a].tzx
+  MD5         ba6e1a0842bd4acbb4a75adef60ec83b
+
+  File        Impossaball (1987)(Hewson Consultants)(48K-128K)[a2].tzx
+  MD5         b4e44920bd8b309f5d0df1882e00e80d
+
+  File        Impossaball (1987)(Erbe)(48K-128K)(ES)(en)[Hewson Slowload][re-
+              release].tzx
+  MD5         55344266bdf97b9072e2d2f8f93b925c
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.00% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite time
+   2  Immunity
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Hewson Consultants, 1987, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-26 (NexClash record impossaball)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

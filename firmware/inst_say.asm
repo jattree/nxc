@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; What INSTALL.NEX says: its screens' words, in the text page. Assembled in the tail (install.asm, tl_text) at
 ; addresses 0x2000 to 0x3FFF, which no text is ever read from otherwise; read at the start into a page of its own
@@ -105,6 +105,7 @@ l_menu_bak:     db      "enMenus.cfg backup",0
 l_record:       db      "Record",0
 l_installed:    db      "nxc on the card",0
 l_scan:         db      "Patch files",0
+l_scan_ahead:   db      "Room to list them",0
 l_lists:        db      "Release lists",0
 l_room_patches: db      "Room for patches",0
 

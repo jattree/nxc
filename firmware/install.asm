@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX: sets up a NextZXOS card for .nxc patches, keeps it up to date, or takes nxc off it again, on the Next
 ; itself, doing what tools/setup_card.py does from a computer, with the same results byte for byte. Opened from the
@@ -117,9 +117,9 @@ L2_BANK2        equ 18                      ; the ident's second buffer: banks 1
 RESERVED_FIRST  equ 24
 RESERVED_LAST   equ 45
 
-HEAP_PAGES      equ 32                      ; the paths: up to 256K
-TAB_PAGES       equ 8                       ; a table: up to 2048 entries of 32 bytes
-F_PAGES         equ 2                       ; the card's folders: up to 512
+HEAP_PAGES      equ 128                     ; the paths: up to 1 MB. These, and the tables', are taken as needed
+TAB_PAGES       equ 32                      ; a table: up to 8,192 entries of 32 bytes
+F_PAGES         equ 16                      ; the card's folders: up to 4,096
 COPY_PAGE_AT    equ 0                       ; the single pages, in pages1
 STREAM_PAGE_AT  equ 1
 OUT_PAGE_AT     equ 2
@@ -213,7 +213,7 @@ PROG_TIME_Y     equ 219
 NAME_COLS       equ 36
 FOLDER_COST     equ 110000                  ; a folder's making, searches, opens and closes, in bytes' worth of
                                             ; time (JNext: 0.57 s a new folder of two files; 205K/s of data)
-        define  INSTALL_DATE "26.12.06"     ; INSTALL.NEX's own version, year.month.day as the loader's LOADER_DATE:
+        define  INSTALL_DATE "26.12.28"     ; INSTALL.NEX's own version, year.month.day as the loader's LOADER_DATE:
                                             ; raise it with every change. The menu shows it under THIS FOLDER and the
                                             ; end of each job under "Done"; tools/make_release.py reads it from here
                                             ; for README-INSTALL.txt, and the package scripts for the zips' names

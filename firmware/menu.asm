@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The .nxc menu (spec/NXC-FORMAT.md, "The menu"): one source, included by the
 ; .NEXCLASH dot command and by the stub of a .nex that carries its menu

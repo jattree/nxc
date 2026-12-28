@@ -29,7 +29,7 @@ SITE = 'http://' + HOST
 DEFAULT_PUB = os.path.join(ROOT, 'keys', 'release-public.txt')
 ANNOUNCE_PATH = '/nxc/u1'
 NO_UPDATE = 'No update available.'          # the announcement answers 404: none published yet
-CLIENT = 1                              # this client's level: an announcement that needs more is not for it
+CLIENT = 2                              # this client's level: an announcement that needs more is not for it
 STAGE = 'nxcupd'                        # c:/nxcupd: the client's own folder
 STATE = STAGE + '/STATE.TXT'
 ANNOUNCE_COPY = STAGE + '/U1.TXT'       # the last genuine announcement, so it is not checked again
@@ -54,8 +54,8 @@ KNOWN_KINDS = ('.nxc', '.nfo', '.nxb')  # the only files KNOWN.TXT lists, with n
 README = 'nxc/README.txt'
 CHECK_EVERY = 4                         # with no clock, the check is made every 4th open
 ROOM = 128 * 1024                       # free space wanted beyond what the update writes
-ENTRIES_MAX = 1024                      # files in a list
-FILES_MAX = 1 << 20                     # bytes of a list
+ENTRIES_MAX = 8192                      # files in a list
+FILES_MAX = 2 << 20                     # bytes of a list
 TRIES = 3                               # connections in a row that bring nothing new, before giving up
 
 

@@ -1,0 +1,138 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.ms-pac-man",
+  "revision": 1,
+  "game": {
+    "id": "ms-pac-man",
+    "title": "Ms. Pac-Man"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Atarisoft, 1984",
+      "files": [
+        {
+          "name": "Ms. Pac-Man (1984)(Atarisoft).tap",
+          "kind": "tap",
+          "size": 47418,
+          "sha256": "491cc3e942eae28b2e4039ba3394d2e4c88b894d7fb6e524bc8db285a42178f6"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Atarisoft, 1984",
+      "files": [
+        {
+          "name": "Ms. Pac-Man (1984)(Atarisoft).tzx",
+          "kind": "tzx",
+          "size": 48010,
+          "sha256": "cd74693b41bf4f87a92b9c33ab1025655c780939fa7e1a90bb57792da5bb62d2"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Atarisoft, 1984",
+      "files": [
+        {
+          "name": "ms_pac_man.z80",
+          "kind": "z80",
+          "size": 37898,
+          "sha256": "8fff4b5ff51cffc4ce4f334550a40c3fcb25512dcf519ee977870d75031af143"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6cd009a60106371503ff24047ed16d75a54f4d168d8b6484800fdf6411bf4ba5",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e290d2629c1182055e240c05b84abd82c8c6ca5f844f673df32f85f6ac15ec04",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "f33b3108e29f942425ed2b356128702b84ad0f85790270a5d47a05c4353531ff",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Atarisoft, 1984",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "bronze",
+      "build": "ms_pac_man_sprites",
+      "nex_md5": "4f4abe8269f1d2cc36f57cbc801e4afb",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-22, this version."
+    },
+    "patch_proof_sha256": "b5323072e927660ec042363368b07642057d2065de09e1a8869bf93be63acf03",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record ms_pac_man)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.01%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "7daab31e29e27132161ad8da82c5b9a4b39a3b2cd855f7aae4abac2fb775d0f9"
+}

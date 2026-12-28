@@ -1,0 +1,75 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Marsport
+  Publisher   Gargoyle Games, 1985
+  Version     1.2
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        marsport.z80
+  MD5         deb0b6d9c8ef21965976821fbbdf2467
+
+  File        Marsport (1985)(Gargoyle Games).tap
+  MD5         180579b70d0374ca3ca35d883ac4a4f0
+
+  File        Marsport (1985)(Gargoyle Games).tzx
+  MD5         633b5f06d313dbeabd9db8c5f50de145
+
+  File        Marsport (1988)(Dro Soft)(ES)(en).tzx
+  MD5         6a62be70b72fab00326bfd2aa01c9fc4
+
+  File        Marsport (1985)(Gargoyle Games)[a].tzx
+  MD5         53fcf756899c54be387652fe8c343efd
+
+  File        Marsport (1985)(Gargoyle Games)[a2].tzx
+  MD5         510eb36e72160559dd718041033c7d55
+
+  File        Marsport (1985)(Rebound)[re-release].tzx
+  MD5         af5a5975641ecc2d704951aeadc28d1e
+
+  File        Marsport (1985)(Gargoyle Games)[Sinclair User Covertape].tzx
+  MD5         af7c79db4b650ab42e668fca13dfaecf
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.55% measured)
+
+  Note        Options on the menu, all off by default: Outline off: The
+              outline round each figure removed.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Gargoyle Games, 1985, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-26 (NexClash record marsport)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

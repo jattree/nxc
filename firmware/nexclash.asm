@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; .NEXCLASH "GAME.nxc" - rebuild a NexClash .nex from a patch and the
 ; player's own copy of the game, with a menu for trainers, the colour clash fix

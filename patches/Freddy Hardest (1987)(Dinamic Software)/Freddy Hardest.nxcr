@@ -1,0 +1,191 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.freddy-hardest",
+  "revision": 1,
+  "game": {
+    "id": "freddy-hardest",
+    "title": "Freddy Hardest"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Dinamic Software, 1987",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES).tap",
+          "kind": "tap",
+          "size": 95231,
+          "sha256": "616d442dbc0414c73f469efab538b3217b838ea52a2d977b8a6fb889a589deec"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Dinamic Software, 1987",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Dinamic Software).tap",
+          "kind": "tap",
+          "size": 47619,
+          "sha256": "dcf8012bb0bb94c37d094134519f9261d6c1b91b22271448ec3bb762619c56ed"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Dinamic Software, 1987",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES)(Side B).tzx",
+          "kind": "tzx",
+          "size": 47840,
+          "sha256": "2d47c18d7f20a63c8a10b13c47c115b8163f77bb6d62dd1648a9c05ffdcb6bb2"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Dinamic Software, 1987",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Imagine)[re-release].tap",
+          "kind": "tap",
+          "size": 92057,
+          "sha256": "71ad0d574e6e503f21da2d4969d6003b535e93f05af357a74762e97d96589267"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-5": {
+      "release": "Dinamic Software, 1987",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES)(Side B)[a].tzx",
+          "kind": "tzx",
+          "size": 47713,
+          "sha256": "2097462017befd72d72a165aa15ddc16e247ca855ac93daf97c28939755f7f1a"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-6": {
+      "release": "Dinamic Software, 1987",
+      "files": [
+        {
+          "name": "Lo Mejor de Dinamic - Freddy Hardest (1988)(Dinamic)(ES)(Tape 1 of 2 Side A).tap",
+          "kind": "tap",
+          "size": 95400,
+          "sha256": "248830d7be88d272729e5b1f982628901edd08701b7d801f2b945756bd342cf2"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Dinamic Software, 1987",
+      "files": [
+        {
+          "name": "freddy_hardest.z80",
+          "kind": "z80",
+          "size": 38886,
+          "sha256": "266ab577746b858f60a00ec395af29631f1b41da9cfa056489a94b60857f1f68"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c4b363272452359dddb35e185ee1eb1b019f960b6c61d9a1613ef8d53c1f6163",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9af88adf16f0797873fcfd1e9f405460ebc047b85ecf670b0054c83b1a8c4328",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "e6d062fd4c488e7a847cc18fd4c15bbfd38501b3c61c3624b03a9918d0a4b3e7",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Dinamic Software, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "freddy_hardest_sprites",
+      "nex_md5": "99390e892942803c28f1f8f480e6dd96",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "81f7fe01ad217c00ed2209b06546ea227f9f171bcc95fe25e5ac7baf4e51c0a6",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record freddy_hardest)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "9b801f150116c68fe6f38e205592e281a561c9971afb941357705828da7d75ed"
+}

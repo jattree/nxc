@@ -1,0 +1,160 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dragontorc",
+  "revision": 1,
+  "game": {
+    "id": "dragontorc",
+    "title": "Dragontorc"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Hewson Consultants, 1985",
+      "files": [
+        {
+          "name": "Dragontorc of Avalon, The (1985)(Hewson Consultants).tap",
+          "kind": "tap",
+          "size": 40620,
+          "sha256": "8013110c05210a1e407d5f26e29b3b53943b1a6bfe72a8098919fb38b2d528fe"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Hewson Consultants, 1985",
+      "files": [
+        {
+          "name": "Dragontorc (1985)(Erbe)(ES)(en)[passworded][re-release].tzx",
+          "kind": "tzx",
+          "size": 42866,
+          "sha256": "1eb1d577fb33b31e28b27796115102846ddda4bdcb9feafad5f74f8eadd57bba"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Hewson Consultants, 1985",
+      "files": [
+        {
+          "name": "Dragontorc of Avalon, The (1985)(Hewson Consultants)[a][passworded].tzx",
+          "kind": "tzx",
+          "size": 42682,
+          "sha256": "6c815b8a4f5d7b87b8b2f23d1f64d607c7c02d2df7d1fb6009485a22906f8b20"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Hewson Consultants, 1985",
+      "files": [
+        {
+          "name": "dragontorc.z80",
+          "kind": "z80",
+          "size": 42900,
+          "sha256": "f5e5201b52b88b16ccab3874fdd4ca03dbc337f17e8b5f19130828da51755ba1"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "700c40187280e1007fc6958657b8e085a70bc8f660ab16dd1a9f3e6b029acdf8",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6f5adf1a2124b2a693fa8731032eae48b47bf9901d98a924cb253a46b6f0f09d",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 2,
+        "name": "Infinite magic tokens"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "b049989338bbff7df5649c834160e14b23b85b4ad864a8d7cd2b711c6fd3f2f2",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Hewson Consultants, 1985",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "dragontorc_sprites",
+      "nex_md5": "cd6df4b07d20003a1325a6983ab7a71d",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "4b56346cc09b59aee6fcee0835c5301391d8fbd0d20764e39e5140fa68c478bb",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record dragontorc)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "7ac41528df5ab88a06828c2fc7d250c2c0de663c2cbad81576bb7017252ed6d8"
+}

@@ -1,0 +1,68 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Freddy Hardest
+  Publisher   Dinamic Software, 1987
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        freddy_hardest.z80
+  MD5         865bbea7dd54c334f5ae41c24a0f2096
+
+  File        Freddy Hardest (1987)(Dinamic)(ES).tap
+  MD5         681d638f5f1a5c1c9972ad9ddf7fb070
+
+  File        Freddy Hardest (1987)(Dinamic Software).tap
+  MD5         526706384baeb90970aa8ec904b7e5ea
+
+  File        Freddy Hardest (1987)(Dinamic)(ES)(Side B).tzx
+  MD5         3200a82b665bb5385790e7dd6b35db31
+
+  File        Freddy Hardest (1987)(Imagine)[re-release].tap
+  MD5         792a1d8e5805fe1c08fb71295952547d
+
+  File        Freddy Hardest (1987)(Dinamic)(ES)(Side B)[a].tzx
+  MD5         01ecd8e360282f2f748cdcbba7d09b78
+
+  File        Lo Mejor de Dinamic - Freddy Hardest (1988)(Dinamic)(ES)(Tape 1
+              of 2 Side A).tap
+  MD5         db3c3f25b7501cdf279f37167da859bb
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Dinamic Software, 1987, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record freddy_hardest)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

@@ -1,35 +1,38 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part of nxc.asm's launcher, in bank 0: the update as the player sees it (spec/UPDATE-PROTOCOL.md, "What the player
 ; sees"). The work is the parts' (spec/UPDATE-PARTS.md), run as the task.
 
 ; At each open, before anything else ("Recovery: what the launcher does as it opens"): with a plan left by a cut,
 ; "Finishing the update" while APPLY finishes it; with only the launcher replaced last time, or a plan never
-; committed, APPLY clears them, saying nothing. Nothing there: nothing done, no part read.
+; committed, APPLY clears them, saying nothing. Nothing there: nothing done, no part read. If the card does not take a
+; step, or the plan is not one, or APPLY cannot be read in, that is said, with INSTALL.NEX's UPDATE as the way out (it
+; drops the plan), and the list opens: every file is whole, the old or the new, and the next open tries again. (On
+; 2026-12-07 and 08 the launcher did not open.) No other update is begun in this run: it would write over the plan.
 upd_at_open:
         ld      hl,s_upd_plan
         call    file_there
-        jr      c,.error
+        jp      c,.unread
         ld      a,1
         jr      z,.run
         ld      hl,s_upd_nxc_old
         call    file_there
-        jr      c,.error
+        jp      c,.unread
         jr      z,.quiet
         ld      hl,s_upd_done
         call    file_there
-        jr      c,.error
+        jp      c,.unread
         jr      z,.quiet
         ld      hl,s_upd_plan_new
         call    file_there
-        jr      c,.error
+        jp      c,.unread
         ret     nz
 .quiet: xor     a
 .run:   ld      (upd_say),a
         ld      a,UJ_RECOVER
         call    task_start
-        ret     c                           ; (no page, or APPLY not whole: the list as ever)
+        jr      c,.not_begun                ; (no page, or APPLY not whole)
         ld      a,(upd_say)
         or      a
         jr      z,.go
@@ -42,7 +45,9 @@ upd_at_open:
         jr      nc,.go
         ld      a,(upd_result)
         cp      E_CARD
-        jr      z,.error
+        jp      z,.error
+        or      a
+        jr      nz,.not_begun
         ld      a,(upd_say)
         or      a
         ret     z
@@ -52,8 +57,77 @@ upd_at_open:
         ld      de,8 << 8 | L_BLACK
         jp      rect
 
-.error: ld      hl,msg_update_card
+.not_begun:                                 ; A: why not (E_*). Only a clean-up: the list as ever
+        ld      (upd_result),a
+        ld      a,(upd_say)
+        or      a
+        ret     z
+        call    .head
+        call    upd_line
+        jr      .named
+.unread:                                    ; A: why a file could not be looked for
+        ld      l,a
+        ld      h,0
+        ld      (upd_num),hl
+        xor     a
+        ld      (upd_name),a
+.error: call    .head
+        ld      hl,t_upd_error              ; "Card error N: NAME"
+        ld      de,UBUF
+        call    copy_text
+        ld      hl,(upd_num)
+        call    dec_text
+        ld      a,(upd_name)
+        or      a
+        jr      z,.named
+        ld      hl,t_colon
+        call    copy_text
+        ld      hl,upd_name
+        call    copy_text
+.named: xor     a
+        ld      (UBUF + 38),a               ; (a line's worth)
+        ld      hl,UBUF
+        ld      a,CHECK_Y + 12
+        call    .line
+        ld      hl,t_upd_way
+        ld      a,CHECK_Y + 24
+        call    .line
+        call    latch_start                 ; eight seconds, or a key
+        ld      hl,(frames)
+        ld      (up_t),hl
+.wait:  ld      a,(key_latch)
+        or      a
+        jr      nz,.go_on
+        ld      hl,(frames)
+        ld      de,(up_t)
+        or      a
+        sbc     hl,de
+        ld      de,400
+        sbc     hl,de
+        jr      c,.wait
+.go_on: call    .clear
+        ld      a,(job)
+        cp      JOB_CHECK
+        jr      z,.no
+        cp      JOB_UPDATE
+        jr      z,.no
+        ld      a,1
+        ld      (upd_updated),a
+        ld      (upd_bg_done),a
+        jp      wait_release
+.no:    ld      hl,msg_update_card
         jp      launch_fail
+.head:  call    .clear
+        ld      hl,t_upd_not
+        ld      a,CHECK_Y
+.line:  ld      de,CHECK_X
+        ld      bc,L_RED
+        jp      draw_text_at
+.clear: ld      hl,0
+        ld      a,CHECK_Y
+        ld      bc,320
+        ld      de,(8 + 24) << 8 | L_BLACK
+        jp      rect
 
 ; HL: a name in full. Z if there is a file of that name (it is opened, then closed).
 file_there:
@@ -414,9 +488,13 @@ upd_bg_want:    db      0
 ; ---- U: the update, as a page of its own
 
 ; The task UJ_UPDATE in the foreground: what it is doing, and once the plan is made how much is fetched of how much;
-; then its line. Any key returns. Updated: upd_updated, so U is not offered again in this run.
+; then its line. Any key returns. Once files are being put in place, whether they all were or not: upd_updated, so U is
+; not offered again in this run (the next open goes on with a plan that is not done). SHOW.IDX is closed meanwhile, as
+; NextZXOS writes over no open file (error 8), and opened again if the list goes on.
 update_page:
         call    pic_close
+        ld      hl,show_fh
+        call    close_at
         call    cls
         ld      hl,t_checking
         ld      de,CHECK_X
@@ -465,10 +543,20 @@ update_page:
         ld      de,(8 + 12) << 8 | L_BLACK
         call    rect
         call    stops_clear
-        ld      a,(upd_result)
-        cp      E_UPDATED
-        jr      nz,.line
+        ld      a,(upd_phase)
+        cp      UP_APPLY
+        jr      nz,.go_on
         ld      (upd_updated),a
+        jr      .line
+.go_on: ld      a,(show_ok)
+        dec     a
+        jr      nz,.line
+        ld      hl,s_show_idx
+        call    open_read
+        jr      c,.shut
+        ld      (show_fh),a
+        jr      .line
+.shut:  call    show_shut
 .line:  call    upd_banner_set
         call    upd_line
         ld      c,a

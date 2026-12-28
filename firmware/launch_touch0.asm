@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The glint along the header's rule, and draw_icon_split for a row the gliding bar covers a part of (launch_touch.asm
 ; says what both are). Part of nxc.asm's launcher (launch.asm), in bank 0.

@@ -1,0 +1,83 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Mad Mix Game
+  Publisher   Topo Soft, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        mad_mix_game.z80
+  MD5         d67e371de0b2d25aeb775fcc6ab54ed1
+
+  File        Mad Mix Game (1988)(Topo Soft).tap
+  MD5         009cef04ccf6949ffc9d37a9be953693
+
+  File        Mad Mix Game (1988)(Topo Soft)(ES).tap
+  MD5         9fde761b521e100962ae47b193040c38
+
+  File        Mad Mix Game (1988)(Topo Soft)(ES).tzx
+  MD5         842193c6b4706b9d2505742e54150390
+
+  File        Mad Mix Game (1988)(Topo Soft)(ES)[a].tzx
+  MD5         78997a25f04fa2a263566fe406acb06b
+
+  File        Mad Mix Game (1988)(Topo Soft)(ES)[a2].tzx
+  MD5         8651681653d498aa366b88c7471b0253
+
+  File        Mad Mix Game (1988)(Topo Soft)(ES)[a3].tzx
+  MD5         39ad3203865d8e4c220894d430e1fd3a
+
+  File        Mad Mix Game (1988)(Topo Soft)(ES)[a4].tzx
+  MD5         a6983743dfe65d044cd092dd299c2de1
+
+  File        Mad Mix Game (1988)(Topo Soft)(ES)(Side A).tzx
+  MD5         e8fc0b0afe21553c17944d648ab2d273
+
+  File        Mad Mix Game (1988)(IBSA)(ES)[SLS 208][re-release].tzx
+  MD5         dbf5463a211e00e54ad0b88240319343
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+1.44% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Topo Soft, 1988, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record mad_mix_game)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

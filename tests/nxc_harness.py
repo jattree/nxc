@@ -208,7 +208,9 @@ class Launcher:
         self.bank_calls: list[tuple[int, int]] = []
         self.peak = 0
         self.problems: list[str] = []
-        self.handles: dict[int, list] = {OWN_HANDLE: ["file", None, bytearray(binary), FIRST_PART, 1]}
+        self.own_path = card.find("c:/dot/NXC")         # the command's own file, open as NextZXOS has it; its bytes
+        self.own_data = bytearray(binary)               # are the launcher under test's, whatever the card's file holds
+        self.handles: dict[int, list] = {OWN_HANDLE: ["file", self.own_path, self.own_data, FIRST_PART, 1]}
         self.calls: list[tuple[str, str]] = []
         self.integer_vars: dict[int, int] = {}
         self.printed = ""
@@ -435,6 +437,14 @@ class Launcher:
         a = self.symbols[name]
         return int.from_bytes(self.mems[at][a:a + size], "little")
 
+    def entry(self, i: int, at: int | None = None) -> bytes:
+        """The launcher's table (nxc.asm, GT_ENTRY), its i'th: the line's page and offset (3 bytes), the flags, NEEDS (2),
+        and VIEW's i'th game (2). As it was at shot `at`, or as it is now."""
+        mem = self.m.memory if at is None else self.mems[at]
+        page = mem[self.symbols["gt_pages"] + i // 1024]
+        data = self.page(page) if at is None else self.pages_at[at].get(page, bytes(0x2000))
+        return bytes(data[i % 1024 * 8:i % 1024 * 8 + 8])
+
     def string(self, address: int) -> str:
         out = bytearray()
         while self.m.memory[address]:
@@ -620,15 +630,16 @@ class Launcher:
             path = card.find(name)
             if path is None:
                 return 5
+            if any(e[0] == "file" and e[1] == path for e in self.handles.values()):
+                return 8                                 # an open file: "Access denied" (NextZXOS 2.09, 2.10, 2.10a)
             if card.find(to) is not None:
                 return 18
             folder, leaf = card.parent_and_name(to)
             if folder is None:
                 return 5
             path.rename(folder / leaf)
-            for e in self.handles.values():              # an open file renamed: its handle reads on
-                if e[0] == "file" and e[1] == path:
-                    e[1] = folder / leaf
+            if path == self.own_path:
+                self.own_path = folder / leaf
             return None
         if function == 0x9A:
             mode = m.b
@@ -639,6 +650,8 @@ class Launcher:
                 if path.is_dir():
                     return 7
                 data = bytearray(path.read_bytes())
+                if path == self.own_path and OWN_HANDLE not in self.handles:
+                    data = self.own_data                 # (closed to be renamed, and opened again)
             elif mode == 0x0E:
                 if name.rsplit("/", 1)[-1].lower() in self.read_only:
                     return 24
@@ -647,12 +660,14 @@ class Launcher:
                     if folder is None:
                         return 5
                     path = folder / leaf
+                if any(e[0] == "file" and e[1] == path for e in self.handles.values()):
+                    return 8                             # no open file is written over (NextZXOS 2.10a)
                 path.write_bytes(b"")
                 data = bytearray()
             else:
                 self.problems.append(f"F_OPEN mode {mode:#x}")
                 return 10
-            handle = next(h for h in range(1, 256) if h not in self.handles)
+            handle = self.free_handle()
             self.handles[handle] = ["file", path, data, 0, mode]
             m.a = handle
             return None
@@ -668,7 +683,7 @@ class Launcher:
             for e in entries:
                 size = 0 if (path / e).is_dir() else (path / e).stat().st_size
                 listed.append((DIR_ATTR if (path / e).is_dir() else FILE_ATTR, e if m.b & 0x10 else shorts[e], size))
-            handle = next(h for h in range(1, 256) if h not in self.handles)
+            handle = self.free_handle()
             self.handles[handle] = ["dir", path, listed, 0, m.b]
             m.a = handle
             return None
@@ -677,8 +692,6 @@ class Launcher:
             self.problems.append(f"call {function:#x} on handle {m.a}, not open")
             return 13
         if function == 0x9B:
-            if m.a == OWN_HANDLE:
-                self.problems.append("the command's own file closed: NextZXOS does that")
             if entry[0] == "file" and entry[4] != 0x01:
                 entry[1].write_bytes(bytes(entry[2]))
             del self.handles[m.a]
@@ -855,6 +868,10 @@ class Launcher:
         self.traps[address] = fn
         self.m.set_breakpoint(address)
 
+    def free_handle(self) -> int:
+        """The number NextZXOS gives a file opened now: the lowest free, so the command's own again once it is closed."""
+        return OWN_HANDLE if OWN_HANDLE not in self.handles else next(h for h in range(1, 256) if h not in self.handles)
+
     def handoff(self) -> bytes | None:
         path = self.card.find("/tmp/nxcgame.bas")
         return path.read_bytes() if path is not None else None
@@ -863,6 +880,8 @@ class Launcher:
         """What a finished run must leave as it found it."""
         m = self.m
         out = list(self.problems)
+        if OWN_HANDLE not in self.handles:
+            out.append("the command's own file closed: NextZXOS does that")
         left = [str(e[1]) for h, e in self.handles.items() if h != OWN_HANDLE]
         if left:
             out.append(f"left open: {left}")

@@ -1,0 +1,72 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Carlos Sainz - Campeonato del Mundo de Rallies
+  Publisher   Zigurat, 1990
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        carlos_sainz.z80
+  MD5         2f4da0f8dc794e188a9e08352b263c73
+
+  File        Carlos Sainz (1990)(Musical 1)(48K-128K)(ES)[re-release].tap
+  MD5         a607fcadd1375215e0092bc36e649894
+
+  File        Carlos Sainz (1990)(Musical 1)(48K-128K)(ES)[re-release].tzx
+  MD5         ad5b94c32a342e7552f85d1bb41c6751
+
+  File        Carlos Sainz - Campeonato del Mundo de Rallies
+              (1990)(Zigurat)(48K-128K)(ES).tzx
+  MD5         186c1f4f10f8e9eebde22892e759198c
+
+  File        Carlos Sainz - Campeonato del Mundo de Rallies
+              (1990)(Zigurat)(48K-128K)(ES)[a].tzx
+  MD5         777ac2685705e5d415a96046f825d095
+
+  File        Carlos Sainz - Campeonato del Mundo de Rallies
+              (1990)(Zigurat)(48K-128K)(ES)[a2].tzx
+  MD5         08eee1497d6a77874799fa963eb05e79
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.56% measured)
+
+  Note        New features: Smooth road, a new view every frame. Options on
+              the menu, all off by default: New view every frame.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Zigurat, 1990, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record carlos_sainz)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

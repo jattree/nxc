@@ -1,0 +1,71 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Alter Ego
+  Publisher   RetroSouls, 2011
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        alter_ego.z80
+  MD5         5de3d4570e80a2b9c551cddae93d84fa
+
+  File        Alter Ego (2011)(RetroSouls)(RU)(en).tap
+  MD5         4ca5c38d81be0c37bd0ace5a90f847a6
+
+  File        Alter Ego (2011)(RetroSouls)(RU)(en).tzx
+  MD5         7e2986acd5d0c31879e69b25e0d9c62b
+
+  File        Alter Ego (2011)(RetroSouls)(RU)(en)[Custom Loader].tzx
+  MD5         1153232c36536b766bad805e95f90c35
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.00% measured)
+
+  Note        New features: Smooth walking, one pixel a frame; Joystick,
+              Sinclair 1 (option). Options on the menu, all off by default:
+              Original see-through: The figures as in the original: the
+              scenery shows through them; Original steps: The figures move 2
+              pixels every second frame; Joystick: Sinclair 1: A joystick
+              plays as a Sinclair one. Needs core 3.01.10+; No figure
+              outlines: The figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Big enemy immunity
+   2  Infinite phantom jumps
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    RetroSouls, 2011, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record alter_ego)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

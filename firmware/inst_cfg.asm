@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX's browser.cfg: where the NXC line goes, by tools/setup_card.py's rules, or every NXC line taken out
 ; (REMOVE), and the new file written whole and swapped in. browser.cfg is read into its own page at 0x6000 (CFG),

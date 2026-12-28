@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The names INSTALL.NEX uses, and what it must be able to say when its text page (inst_say.asm) cannot be read, in
 ; bank 0. Part of install.asm.

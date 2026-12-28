@@ -1,0 +1,287 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.navy-moves",
+  "revision": 1,
+  "game": {
+    "id": "navy-moves",
+    "title": "Navy Moves"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Dinamic Software, 1988",
+      "files": [
+        {
+          "name": "Navy Moves (1988)(Dinamic)(ES)(en)(Side A).tzx",
+          "kind": "tzx",
+          "size": 47232,
+          "sha256": "eaa31c36846541109de830531224565cd283232108d313c99a96827dfc5a429d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Dinamic Software, 1988",
+      "files": [
+        {
+          "name": "Navy Moves (1988)(IBSA)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 47406,
+          "sha256": "50b889f6e8f9bd1f37f7370fa16b03df4337e81a186f764201b506e965ff4e12"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Dinamic Software, 1988",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 43 - Navy Moves (1992)(Hit Squad, The)(Tape 1 of 2 Side A).tap",
+          "kind": "tap",
+          "size": 47159,
+          "sha256": "da1e855ec4e835a2dba7dccc398227eaf72f2f41c5314067b9aca3e0f474c868"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Dinamic Software, 1988",
+      "files": [
+        {
+          "name": "navy_moves.z80",
+          "kind": "z80",
+          "size": 36628,
+          "sha256": "b8bdafa91da67338665ee751144862776a813c9a7606f9de9bc0f484b6f3c2cb"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "760bf004457e7545e6795520fe0b64b345256b934dec9346d3570a404814aea0",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7b81c5b01b1c002fdc1febd6c61b4805d2d848b19b1bbe4e6a8887e5dd9cab53",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c9b0446626f92e9ee79c8443619461ae02bb71f0be62b1c92994c48bf1bbaf77",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "13e771ae3bfe5bc6bc93a63696f8554a27b07b0b9748bbb193837df4a77c747c",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e43f4902ed19c3354a6647ddc8b1553d12f3faffe907785b9fe13c97ec900ec0",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Original see-through",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the figures as the original shows them: the scenery through them (XOR / OR, cell colours); the default build has them solid",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original see-through"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immune to mines"
+      },
+      {
+        "number": 3,
+        "name": "Infinite bullets"
+      },
+      {
+        "number": 4,
+        "name": "Infinite flame-thrower"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "1a0bcb5e8bc63f59bbaad353e168a3c379e361dd6f968537adcc2ac812ac29cb",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Dinamic Software, 1988",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "navy_moves_sprites",
+      "nex_md5": "66dd8e8a03b51785670a94d4fe6cb7ce",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them."
+    },
+    "patch_proof_sha256": "3c1547725441242468a630849c29aa6054d7989945e3f094b20dba0ff29943fb",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record navy_moves)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.58%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "5286d4f0ab1bceb3bd53b30da892e68f50e7013ae4a21bea155be1c506fbc0b2"
+}

@@ -1,0 +1,62 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Hudson Hawk
+  Publisher   Ocean, 1991
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        hudson_hawk.z80
+  MD5         89aa30f2824f9f5c54e75ac87c2d8d0d
+
+  File        Hudson Hawk (1991)(Ocean)(128K).tap
+  MD5         a09d1ec44d3da1bb3e06ba7ab50fe573
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.52% measured)
+
+  Note        New features: Joystick, Sinclair 1 (option). Options on the
+              menu, all off by default: Joystick: Sinclair 1: A joystick plays
+              as a Sinclair one. Needs core 3.01.10+; No figure outlines: The
+              figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  Immune to enemies
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean, 1991, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Bronze. Played briefly by a person on a ZX Spectrum
+              Next (KS3), 2026-12-24, this version.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record hudson_hawk)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

@@ -1,0 +1,227 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.carlos-sainz-campeonato-del-mundo-de-rallies",
+  "revision": 1,
+  "game": {
+    "id": "carlos-sainz-campeonato-del-mundo-de-rallies",
+    "title": "Carlos Sainz - Campeonato del Mundo de Rallies"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Zigurat, 1990",
+      "files": [
+        {
+          "name": "Carlos Sainz (1990)(Musical 1)(48K-128K)(ES)[re-release].tap",
+          "kind": "tap",
+          "size": 48193,
+          "sha256": "811e373ed0008df12f39cf3c0c750937032dee56bc28d881bfe72a0a6ad3b42b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Zigurat, 1990",
+      "files": [
+        {
+          "name": "Carlos Sainz (1990)(Musical 1)(48K-128K)(ES)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48515,
+          "sha256": "033d04539a6da439b24d8b95e98c9c09a4d3fa748212e78de5baa08dca37e47a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Zigurat, 1990",
+      "files": [
+        {
+          "name": "Carlos Sainz - Campeonato del Mundo de Rallies (1990)(Zigurat)(48K-128K)(ES).tzx",
+          "kind": "tzx",
+          "size": 48391,
+          "sha256": "07cedfddcfd0198d711012409d6c6451c21d3a6204d540e245bdace6633be424"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Zigurat, 1990",
+      "files": [
+        {
+          "name": "Carlos Sainz - Campeonato del Mundo de Rallies (1990)(Zigurat)(48K-128K)(ES)[a].tzx",
+          "kind": "tzx",
+          "size": 48285,
+          "sha256": "56b234718361aaec5484a39ddac43236d30368a5c08cdfb5910d2bef3eef53a2"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Zigurat, 1990",
+      "files": [
+        {
+          "name": "Carlos Sainz - Campeonato del Mundo de Rallies (1990)(Zigurat)(48K-128K)(ES)[a2].tzx",
+          "kind": "tzx",
+          "size": 48356,
+          "sha256": "5d1f9caea011ed404a1ee35646f9bb9a2ce600bbb71dcc96e411103af1729a97"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Zigurat, 1990",
+      "files": [
+        {
+          "name": "carlos_sainz.z80",
+          "kind": "z80",
+          "size": 39891,
+          "sha256": "ae2dcf2def39badf9048149f8653e1b51d7ec89be0838645f6920a97722af1e0"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "5153669840c90f03b91f42f0c329a6ca4d729f81c1cb68bae7ee84eff8f35595",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "00db9601083bdd24eb90a436df6a7bf7e4862c66f1db03eca9c64b8fb2a470e7",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "New view every frame"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1613a2cc17fd4719299e6c32ce45a2ef47de06c5c1eae9fbad1a483bc42c964c",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "New view every frame",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "New view every frame"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the road drawn again every frame between the game's own views (off: the original look)",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "New view every frame"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "c911f52afffb63dbb05be841e1597da9639c2681288dced20baca9f54ba2c2bf",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Zigurat, 1990",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "carlos_sainz_sprites",
+      "nex_md5": "a7eda7b26b036898a5dcf02c640d2def",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Smooth road, a new view every frame. Options on the menu, all off by default: New view every frame.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "72fa86268cff1c982f345ddd035ab58c8180de9bd54f64d079dec1638faf9bdc",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record carlos_sainz)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.56%",
+      "pace_when": "2026-12-24"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "0ffd8ff8e6b98e7118640b68e4fe32910e07fa7cf10284b01492dcc0931e93ef"
+}

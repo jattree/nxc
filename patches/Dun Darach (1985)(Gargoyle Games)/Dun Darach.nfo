@@ -1,0 +1,82 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Dun Darach
+  Publisher   Gargoyle Games, 1985
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        dun_darach.z80
+  MD5         970d6a545bc8acf1cb564b67fc6ae399
+
+  File        Dun Darach (1985)(Gargoyle Games).tap
+  MD5         0ffbda4bce386660919aa37718f0f3bc
+
+  File        Dun Darach (1985)(Gargoyle Games).tzx
+  MD5         c6fa4cef7cb14e16f1de66f78e124909
+
+  File        Dun Darach (1988)(Dro Soft)(ES)(en).tzx
+  MD5         30dec929952eabc5182e4abcf63db2bf
+
+  File        Dun Darach (1985)(Gargoyle Games)[a].tzx
+  MD5         4285c8f1b0951eb73958b47118c0ab14
+
+  File        Dun Darach (1985)(Gargoyle Games)[a2].tap
+  MD5         d4638f171197cd5f739bee47631a63f8
+
+  File        Dun Darach (1985)(Gargoyle Games)[a3].tap
+  MD5         8ffd21230d0fe5bd54b3b60898c54d50
+
+  File        Dun Darach (1985)(Rebound)[re-release].tzx
+  MD5         566d508001d8605f5d4a8d07d0c222dd
+
+  File        4 Crash Smashes - Dun Darach (1986)(Gremlin Graphics).tzx
+  MD5         dec40dff6e9ad131be9100f220575965
+
+  File        Dun Darach (1985)(Gargoyle Games)[Sinclair User Covertape].tzx
+  MD5         12e049e569e194a9933f54f5c6214e51
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.01% measured)
+
+  Note        New features: the street scrolls smoothly, every frame. Options
+              on the menu, all off by default: Original scroll steps.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Gargoyle Games, 1985, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. An earlier version was played briefly by a
+              person on a ZX Spectrum Next (KS3), 2026-12-26; this version has
+              not been yet.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-26 (NexClash record dun_darach)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

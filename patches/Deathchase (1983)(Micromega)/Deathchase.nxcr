@@ -1,0 +1,247 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.deathchase",
+  "revision": 1,
+  "game": {
+    "id": "deathchase",
+    "title": "Deathchase"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Micromega, 1983",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Micromega)(16K).tap",
+          "kind": "tap",
+          "size": 16466,
+          "sha256": "75e72f406af12d1d277d27a02ab3fd597b3b98675148994aa80278f8c20c035a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Micromega, 1983",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Micromega)(16K).tzx",
+          "kind": "tzx",
+          "size": 16515,
+          "sha256": "99bba6a69920f4e67f387adf1f43f6b47bc7fad979bbe9b894b7be91134dfd6a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Micromega, 1983",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Micromega)(16K)[a].tap",
+          "kind": "tap",
+          "size": 16343,
+          "sha256": "81debddbbeb38c434ad2ce2ca66c126e50fe8f0ec262f64e71fdb1bc8da9f794"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Micromega, 1983",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Micromega)(16K)[a].tzx",
+          "kind": "tzx",
+          "size": 16485,
+          "sha256": "3fb8c411693dcfe6c2518297d6c759d7237e4125b192a3c2b4d380f4bdb20e3b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Micromega, 1983",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Micromega)(16K)[a2].tzx",
+          "kind": "tzx",
+          "size": 16515,
+          "sha256": "cb920bb4e49105620ef870bceadabac5e9f13915fa8886c58e52b76ba90cb509"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Micromega, 1983",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Micromega)(16K)[a3].tzx",
+          "kind": "tzx",
+          "size": 16607,
+          "sha256": "658c3fc7095a393f06529a11d90a3e9aa7053f38c26935923aef25b488665406"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Micromega, 1983",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Micromega)(16K)[a4].tzx",
+          "kind": "tzx",
+          "size": 6915,
+          "sha256": "f349ed36a1dfa05cc0ae28c13506578c718f558c45e433d25e132a722e56bbad"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Micromega, 1983",
+      "files": [
+        {
+          "name": "Deathchase (1986)(2.99 Classics)(16K).tzx",
+          "kind": "tzx",
+          "size": 32993,
+          "sha256": "8b138f0bc55b803c0f190319692e5b8ef4662543b4e7be1bf050558ce0ab0ef0"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-9": {
+      "release": "Micromega, 1983",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Zeppelin Games)(16K)[re-release].tzx",
+          "kind": "tzx",
+          "size": 17130,
+          "sha256": "124e7d1c00184592901c8ce0e3e6199d135bfe1793efcb4c0c757439dd3563f4"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-10": {
+      "release": "Micromega, 1983",
+      "files": [
+        {
+          "name": "Deathchase (1983)(Zeppelin Games)(16K)[master tape][re-release].tzx",
+          "kind": "tzx",
+          "size": 17777,
+          "sha256": "e2f32d6c491e557650f1ec31aa5d325a5a26158a3ed255b645969b55f81546b8"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Micromega, 1983",
+      "files": [
+        {
+          "name": "deathchase_1983_micromega_16k.z80",
+          "kind": "z80",
+          "size": 16137,
+          "sha256": "5d9ca855057e0a2488ce3f36bf6c33b1ddcd08072a1d5cc5e9da7d7ba6f2ae20"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ed4ae838d287b602cb9d101d79c5cc88ce5830a75d7a9844d84f401868eb2a31",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0b34d5064689345a7b04738c614b1ff400a2f13e9a9f171a93c336dc808cf73b",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "4d28eebf8a3906ea8c28bde74191ee010de8726a5f370ad672b91efd929991b5",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Micromega, 1983",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "silver",
+      "build": "deathchase_1983_micromega_16k_sprites",
+      "nex_md5": "8a8d25d8a3d40fca196a7e58b55d13d8",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Silver. A replay of a whole recorded play matched the original; not yet played by a person on a ZX Spectrum Next."
+    },
+    "patch_proof_sha256": "d9bfdc49d57adf2e79b6a2d4db923ec4f57f99f5064fa2d34da90877b517c39b",
+    "patch_proof": {
+      "replay": "matched the original on the runner's machine play of the forest chase (6001 frames), 2026-12-20; this build passed the check on the recording 2026-12-25",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "0bc1a1f2977252caeba695966d0282d6a73f45c12c0e07fd36837ab8505edb74"
+}

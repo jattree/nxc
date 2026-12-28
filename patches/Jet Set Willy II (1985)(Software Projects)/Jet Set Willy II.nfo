@@ -1,0 +1,80 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Jet Set Willy II
+  Publisher   Software Projects, 1985
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        jet_set_willy_2.z80
+  MD5         f7acb5c357c1d1dbb0be3a241c3571f5
+
+  File        Jet Set Willy II (1989)(Dro Soft)(48K-128K)(ES)(en).tzx
+  MD5         f4480cdf9ba7769b9d9dd5e9fc9f4b0f
+
+  File        Jet Set Willy II (1985)(Ricochet)(48K-128K)[re-release].tzx
+  MD5         7ccd292d24ad8fb755c417ba51f744e7
+
+  File        Jet Set Willy II - The Final Frontier (1985)(Software
+              Projects)(128K)[aka Jet Set Willy - The Final Frontier!].tap
+  MD5         7560be68421191df406637d86a13e1f2
+
+  File        Jet Set Willy II - The Final Frontier (1985)(Software
+              Projects)(48K-128K)[aka Jet Set Willy - The Final Frontier!].tap
+  MD5         3b51707b0742d750231377b8d197441e
+
+  File        Jet Set Willy II - The Final Frontier (1985)(Software
+              Projects)(48K-128K)[a][aka Jet Set Willy - The Final
+              Frontier!].tzx
+  MD5         16cc07b675bb29370a3840fdf9524e29
+
+  File        Jet Set Willy II - The Final Frontier (1985)(Software
+              Projects)(48K-128K)[a2][aka Jet Set Willy - The Final
+              Frontier!].tzx
+  MD5         2462fafc28febe6948a570fbe8fc9b4a
+
+  File        Jet Set Willy II - The Final Frontier (1985)(Software
+              Projects)(48K-128K)[a3][aka Jet Set Willy - The Final
+              Frontier!].tzx
+  MD5         fac4b8e05c193f377b3298fa1c6c0b74
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.95% measured)
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Software Projects, 1985, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record jet_set_willy_2)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

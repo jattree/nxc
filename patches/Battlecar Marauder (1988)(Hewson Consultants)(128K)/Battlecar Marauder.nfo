@@ -1,0 +1,82 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Battlecar Marauder
+  Publisher   Hewson Consultants, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        marauder.z80
+  MD5         758b6aee4ac65d214fa44939c506e8b1
+
+  File        Battlecar Marauder (1988)(Hewson Consultants)(128K).tap
+  MD5         d6452aba3c1e5961a31b597207b75c3f
+
+  File        Battlecar Marauder (1988)(Hewson Consultants)(128K).tzx
+  MD5         4691fc3345487694183ffe4d62485fdb
+
+  File        Battlecar Marauder (1988)(Hewson Consultants)(48K-128K).tap
+  MD5         d56524719426cefcd50bdc50d0d699f3
+
+  File        Battlecar Marauder (1988)(Hewson Consultants)(48K-128K).tzx
+  MD5         996260a024f14b6063ba25cfcf1985b6
+
+  File        Marauder (1988)(Kixx)(128K)[Hewson Slowload][re-release].tzx
+  MD5         00dd9796374d923b4042264c7def036f
+
+  File        Battlecar Marauder (1988)(Hewson Consultants)(48K-128K)[a3].tap
+  MD5         2c06503cf505b83c2cbdfad6fd0bfeea
+
+  File        Marauder (1988)(Erbe)(128K)(ES)(en)[Hewson Slowload][re-
+              release].tzx
+  MD5         f59f91e91b00ed16570eb72b0952107e
+
+  File        Battlecar Marauder (1988)(Hewson Consultants)(128K)[Hewson
+              Slowload].tzx
+  MD5         a4574b657b9ac81f90f67a46f1eb9e9b
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.01% measured)
+
+  Note        Options on the menu, all off by default: Original see-through:
+              The figures as in the original: the scenery shows through them;
+              No figure outlines: The figures without the thin line round
+              them.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Hewson Consultants, 1988, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record marauder)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

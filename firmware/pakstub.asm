@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The stub of a packed .nex (spec/NXC-FORMAT.md, "A packed .nex"). Its patch's
 ; BNK1 banks are not in the file whole: each one's ZX0 stream, as the patch holds

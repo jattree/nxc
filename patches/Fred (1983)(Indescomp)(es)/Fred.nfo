@@ -47,9 +47,17 @@
 
   Colours     Default (the game's own) plus: Original graphics, chosen on the
               menu, off by default.
+  Enhanced    The game's own graphics, with its colour clash. A painted set,
+              colourist not named.
 
   Changes     1.2: accepts 6 more known dumps (same game memory, tested with
               the python tool only)
+
+  Note        Select English (the default) or Spanish: either original tape
+              gives both. Turn Colour clash fix off for the game's original
+              graphics; both languages work either way. In play, G and H
+              together pause the game: 2 Options (Infinite energy, live), 1
+              back, ENTER resumes.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy
@@ -64,6 +72,9 @@
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
+  Tested      All language and graphics combinations rebuild from both tapes;
+              the engine's replay check was run with infinite energy. Not yet
+              played on a physical Next.
 
   Nothing here claims a result on real hardware unless the line above says so.
 

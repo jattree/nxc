@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The launcher's picture: made a piece at a time while the cursor rests and no key is down, so that any key abandons
 ; it. INF1's build_screen (GAMES.TXT's screen field) says where the picture is: an offset, 6,912 bytes of the game

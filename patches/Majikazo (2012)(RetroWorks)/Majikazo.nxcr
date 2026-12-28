@@ -1,0 +1,214 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.majikazo",
+  "revision": 1,
+  "game": {
+    "id": "majikazo",
+    "title": "Majikazo"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "RetroWorks, 2012",
+      "files": [
+        {
+          "name": "Majikazo (2012)(RetroWorks)(ES)(en)(Side A).tap",
+          "kind": "tap",
+          "size": 41678,
+          "sha256": "bda198e97a169835054fb592f95307a4ddaec7f1fc4ad341c7fa16a69e414cb7"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "RetroWorks, 2012",
+      "files": [
+        {
+          "name": "majikazo.z80",
+          "kind": "z80",
+          "size": 49216,
+          "sha256": "32d620855db3e4da11509bfe1f0c19552bb6631c6ecea1c7038ceed300c4fbe6"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c71ab12c387acaeaa335ce368bcfb67969ccd3a9606fd7823ba1468869dd5535",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8ad51496f82cbcde9e288a2c3353c89757e404dad4c8ca642b8e789ae844f87b",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial"
+      }
+    }
+  },
+  "features": {
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base"
+      ],
+      "assets": [
+        "sprite-patterns"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-patterns": {
+      "label": "All 64 sprite patterns loaded at the start, 16 x 16 each, in the first sprite colours",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 16,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#0000b6",
+          "#0000ff",
+          "#002400",
+          "#00246d",
+          "#0024b6",
+          "#0024ff",
+          "#004800",
+          "#00486d",
+          "#0048b6",
+          "#0048ff",
+          "#006d00",
+          "#006d6d",
+          "#006db6",
+          "#006dff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 8192,
+          "length": 4736
+        },
+        {
+          "bank": 10,
+          "offset": 13568,
+          "length": 1152
+        },
+        {
+          "bank": 10,
+          "offset": 15360,
+          "length": 256
+        },
+        {
+          "bank": 10,
+          "offset": 4329,
+          "length": 640
+        },
+        {
+          "bank": 10,
+          "offset": 16256,
+          "length": 128
+        },
+        {
+          "bank": 10,
+          "offset": 4201,
+          "length": 128
+        },
+        {
+          "bank": 10,
+          "offset": 4969,
+          "length": 1152
+        }
+      ],
+      "file": "sprite-patterns.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "One key needed"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "d9f5944cdcb9062e26cbe542a03d4604478e801ca82b727d7f14b00afd0c86d8",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "RetroWorks, 2012",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "majikazo_sprites",
+      "nex_md5": "6ed402a2c3ec76a024a89938ab03c7e8",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "30a85315b2fb3c7e52334ef000b1f245e8da1596249fa06bc2921c58bbd87a41",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record majikazo)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "40a5f86d3d57a6e79cb5650456a9eabc74cd770384ba5321e92188ecf7e5534b"
+}

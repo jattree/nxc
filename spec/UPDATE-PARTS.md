@@ -74,7 +74,7 @@ in the background, and the same code serves U's screen, `.nxc check` and `.nxc u
   `UJ_RECOVER`). Takes the pages the job's parts need and reads those parts in (each checked by its tag), then starts
   the task at CHECK's or APPLY's entry. Carry and A = `E_NO_RAM` or `E_CUT` if it cannot. Behind the list only CHECK
   is read (one page at each open); once the check is due CHECK calls `upd_need` (bank 2), which reads NET, HASH,
-  VER1 and VER2 and takes the three data pages, from the task, putting 0x6000 and 0x4000 back as they were.
+  VER1 and VER2 and takes the first three data pages, from the task, putting 0x6000 and 0x4000 back as they were.
 - `task_resume` (the launcher): runs the task until it yields or ends. NC: it yielded. Carry: it ended, its result in
   `upd_result` (and the fields below).
 - `task_yield` (a part, on the task's stack): back to the launcher, which runs and later resumes it. Keeps BC, DE,
@@ -246,7 +246,7 @@ background, not due: an open counted with no clock, `E_READY` with the banner's 
 `E_OK`. Otherwise the record into a table in the data pages (each path's hash in lower case, its CRC XOR its size,
 its game folder's hash, its kind), `net_open`, `net_get_mem` of `/nxc/u1` into `upd_u1`, its form, then U1.TXT the
 same or VER1 (`v_start`, then `v_step` with a yield between), its seq against `seen`; U1.TXT written if new; up to
-date or `needs` above 01: `E_UP_TO_DATE`, `E_NEEDS`; else FILES.TXT (the one kept if its length and hash are the
+date or `needs` above the client's level (`CLIENT`, 02): `E_UP_TO_DATE`, `E_NEEDS`; else FILES.TXT (the one kept if its length and hash are the
 signed ones, else `net_fetch` into FILES.NEW and swapped in), read once, hashed and every line checked as
 `parse_files` checks it, and counted against the record (`summary`); STATE.TXT written; `E_READY` with
 `upd_ready`: the release (18 and a 0), games (2), launcher (1), loader (1), clips (2), bytes (4).
@@ -254,7 +254,7 @@ signed ones, else `net_fetch` into FILES.NEW and swapped in), read once, hashed 
 **U** (`UJ_UPDATE`): `nxc_update_ref.update()`. The record, c:/dot/NXCLOAD there (else `E_NO_LOADER`), the
 announcement and FILES.TXT as above (no STATE.TXT written), then:
 
-1. `part_call` PLAN's `plan_make`. In: FILES.TXT and the record on the card, `upd_u1`, the three data pages. Out, on
+1. `part_call` PLAN's `plan_make`. In: FILES.TXT and the record on the card, `upd_u1`, the first three data pages. Out, on
    `E_OK`, in c:/nxcupd: PLAN.NEW (`Plan.text()`), RECORD.STG (`plan.record`), NEWS.STG (`plan.news`, if any),
    OBJS.STG (`HASH SIZE PATH` a line, each object in the order of its first step); in UPD: `upd_counts` (games new,
    updated, removed), `upd_written` (`plan.written`), `upd_staged` (the bytes of the objects whose `.OBJ` is not
@@ -272,11 +272,18 @@ announcement and FILES.TXT as above (no STATE.TXT written), then:
 walked as `scan()` walks them, FILES.TXT, the record, KNOWN.TXT if a file needs it, the CRCs `same()` and
 `candidates()` read (zlib's CRC-32, a table in its page). PLAN2 writes the plan from that, each path as the card
 spells it (a name looked for in its folder with F_READDIR, the same name first, else one the same without regard to
-case; the last path's folder kept). What both use is `upd_plan_lib.asm`, included in each one's `MODULE`. Data pages
-1 and 2 hold a table of 1,024 entries of 16 bytes by the hash of a path in lower case: the files and folders of
-c:/nxc, the clips the list has and the record's the list has not, a folder's name once in NEWS.STG; page 3 its index
-(2,048 slots), up to 448 objects (the first 4 bytes of the hash and where the whole of it is: its line in FILES.TXT,
-read again if another object has the same name) and what PLAN hands PLAN2, at 0x5E00. More than fits: `E_NO_RAM`.
+case; the last path's folder kept). What both use is `upd_plan_lib.asm`, included in each one's `MODULE`. The table
+is `upd_tab.asm`'s, below: the files and folders of c:/nxc, the clips the list has and the record's the list has not, a
+folder's name once in NEWS.STG, and each object (the first 4 bytes of its hash and where the whole of it is: its line in
+FILES.TXT, read again if another object has the same name). What PLAN hands PLAN2 is at 0x5E00 in the index's page.
+
+**The table** (`upd_tab.asm`, 2026-12-28; before it a fixed one of 1,024 entries, two pages). CHECK, PLAN and PLAN2 each
+include it. An entry is 16 bytes, found by the hash of a path in lower case: 32 bits, 16 more, a type, flags, two
+values. Page `DP_INDEX` of `upd_dpages` has 2,048 chains; `DP_LINKS` and those from `DP_LINKS2` a link of 2 bytes for
+each entry; those from `DP_TABLE` the entries, 512 a page. `task_start` and `upd_need` take the first three, for 512
+entries. `dp_page` takes each other page as the first entry in it is made (`page_more`, which maps the part's own page
+back at 0x6000 after). With none left it takes one of NET's window, while that keeps one; then `E_NO_RAM`. At most
+`PT_MAX` entries, 24,576. The pages stay taken until the task's end.
 
 PLAN.NEW, RECORD.STG and NEWS.STG are written before the fetch, not at the commit as the reference writes them: a cut
 before the commit leaves them in c:/nxcupd (the next open deletes PLAN.NEW; U writes them again), and nothing outside
@@ -294,7 +301,7 @@ leaves page 10 at 0x4000 and NC, but `DET_CARD` and `DET_CREDITS` with carry whe
 
 | Entry | At | In | Out |
 |---|---|---|---|
-| `DET_OPEN` | 0x6000 | | FAVS.TXT and RECENT.TXT read (`read_list`): `GF_FAV` in `game_tab`, the recent list, `all_mode` |
+| `DET_OPEN` | 0x6000 | | FAVS.TXT and RECENT.TXT read (`read_list`): `GF_FAV` in the games' table, the recent list, `all_mode` |
 | `DET_VIEW` | 0x6003 | `all_mode` 2 or 3 | `VIEW`, `view_n`: the favourites, or the recent games |
 | `DET_FAV` | 0x6006 | DE a game | its `GF_FAV` the other way, FAVS.TXT written (`favs_bytes`) |
 | `DET_PLAYED` | 0x6009 | DE a game | first in the recent list (`played`), RECENT.TXT written (`recent_bytes`) |

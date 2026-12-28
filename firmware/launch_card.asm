@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The panel's motion and cards (tools/nxc_launcher.py has the rules): the tape-style reveal of a picture, the card
 ; for a game with no picture, the counts ticked up when the launcher opens, the glow of NEW and UPDATED, and the
@@ -572,9 +572,8 @@ intro_step:
         push    af
         call    intro_value
         pop     af
-        call    mul8                        ; value x frames / COUNT_FRAMES
-        ld      de,COUNT_FRAMES
-        call    div16
+        ld      bc,COUNT_FRAMES
+        call    muldiv                      ; value x frames / COUNT_FRAMES
         jr      .show
 .whole: call    intro_value
         ex      de,hl
@@ -605,13 +604,19 @@ intro_step:
         jr      z,.sync
         call    intro_y
         push    af
-        ld      hl,PIC_X + 2
-        ld      bc,COUNT_END_X - PIC_X - 2
+        ld      hl,PIC_X
+        ld      bc,COUNT_END_X + 2 - PIC_X
         ld      de,DIGIT_H << 8 | L_BLACK
         call    rect
         pop     af
         pop     hl
+        push    hl                          ; five digits, up to 70 pixels, end 2 further right: clear of the frame
+        ld      de,-10000
+        add     hl,de
+        pop     hl
         ld      de,COUNT_END_X
+        jp      nc,big_number
+        ld      de,COUNT_END_X + 2
         jp      big_number
 .hold:  ld      hl,(frames)
         ld      de,(intro_tk)

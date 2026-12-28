@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX's files and memory: NextZXOS's esxDOS calls (RST $08), names made short enough for it, and the 8K pages
 ; the lists, the card's names and the copy buffer live in, mapped one at a time at 0x6000 (MMU3). Part of install.asm.
@@ -126,6 +126,19 @@ buf_page:
         ld      hl,pages1
         call    map_slot
         pop     hl
+        ret
+
+; Every single page, had from NextZXOS now if it has not been: before the lists, which take what is left, so that a
+; job short of memory finds out while it reads them and has changed nothing. (Not every use of a buffer asks whether
+; there was a page for it.) Carry and A = ERR_MEMORY if there is not the memory.
+bufs_take:
+        ld      b,SINGLE_PAGES
+.page:
+        ld      a,b
+        dec     a
+        call    buf_page
+        ret     c
+        djnz    .page
         ret
 
 ; ---- names

@@ -1,0 +1,72 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Sir Lancelot
+  Publisher   Melbourne House, 1984
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        sir_lancelot.z80
+  MD5         1432a6fb752b43ef1f22df8c3d0f17c3
+
+  File        Sir Lancelot (1984)(Melbourne House)(16K).tap
+  MD5         b65f79523b0f6cc0c7f20f5b681dffd8
+
+  File        Sir Lancelot (1984)(Melbourne House)(16K).tzx
+  MD5         15d26045095303b9338000e9ffa81666
+
+  File        Sir Lancelot (1984)(Melbourne House)(16K)[a].tzx
+  MD5         edd35532f8347b775c95ad89d5d75466
+
+  File        Sir Lancelot (1984)(Melbourne House)(16K)[a2].tap
+  MD5         6059231ded54f4e0b54f7757682a9cd0
+
+  File        Sir Lancelot (1984)(Melbourne House)(16K)[a2].tzx
+  MD5         b8512590b40180caddcfbb99e78d4be8
+
+  File        Sir Lancelot (1984)(Melbourne House)(16K)(AU)(es).tap
+  MD5         c0c0e6f694b076571658f3316905a5c8
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.91% measured)
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite time
+   2  Loads of time
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Melbourne House, 1984, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Bronze. Played briefly by a person on a ZX Spectrum
+              Next (KS3), 2026-12-26, this version.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record sir_lancelot)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.exolon-1987-hewson-consultants-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "exolon",
     "title": "Exolon"
@@ -55,7 +55,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "478c6297c22153f4741826900ceab7252316b5e86099c248b5aefcd4825eedf4",
+      "banks_sha256": "2cf6e1893334257e7f810a8e9193d10018719e9e19a33222f1e58b8ae091d5db",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -76,7 +76,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "bec956f60df0682de0a3e07d13cd75946817db096665a135a661ce2627ebaae1",
+      "banks_sha256": "8c8945d49fdfd7125e4d6ad6555c7e717d036691c3daed721a53f03fcb600e77",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -202,8 +202,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "26b0292458eaa39e815d7857a45f4795f598a08a8962423da2ad2574206a5a7b",
-    "patch_version": "1.1",
+    "patch_sha256": "dd10e2f23007471e256bb538574b42ba5311ec7d7c2fcc07c68bca689d6bd5a2",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -251,33 +251,32 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "fe195c5dfd56a592ed17704cfa46f9779f1d5de07624cfe2098bf1c28b7aa03b",
+    "patch_proof_sha256": "3b1690f2058040d1fa075c334833bb6cb228a9e2bb7c6165e9fbf75ce0c87ed5",
     "patch_info": {
       "publisher": "Hewson Consultants, 1987",
       "patch_by": "Jon Attree",
       "colours_by": "Jao Paulo",
       "fix_label": "Colour clash",
-      "version": "1.1",
+      "version": "1.2",
       "build_screen": "nex",
-      "title": "Exolon",
-      "build": "exolon_v1_0",
+      "build": "exolon (display order fix; nexclash branch fix-report-exolon)",
+      "nex_md5": "726e58093c33b8c4861420e457a7857b",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",
-      "notes": "Exact 128K release with AY sound. Original figure colours by default; optional approved Enhanced figure colours, off by default. Original loading screen. Fits a 1MB Next. Known issues: individual update and beeper pulse timing vary with video contention; measured pace stays within 2%. Sound deadline uses a working CTC channel 3; missing-clock fallback preserves operation but has no timing acceptance. Missing: natural completion, later-zone exhaustive playthrough, hardware and other-emulator tests.",
-      "enhanced_1": "Approved painted figures; pixel borders and original foreground occlusion retained. Optional, off by default. Native editable 81-frame sheet.",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the walking hero no longer shows two poses at once (new sprite pictures were sent after the screen was drawn, so the old and new poses overlapped)",
       "cheats_source": "Five archive options verified independently against this 128K release: lives, ammo, grenades, mines harmless, immunity. All off by default. Unverified conflicting enemy-control options excluded.",
-      "tested": "Full original registers/R/RAM at boot and hook boundaries; independent figure pixels, speed/IFF/clock phases, original trainer behaviour and deliberately broken builds. Native actual-player-update trials and timestamped AY/beeper comparison. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
-      "nex_md5": "34e7926e29f814e4f23b469f4fef99e4"
+      "enhanced_1": "Approved painted figures; pixel borders and original foreground occlusion retained. Optional, off by default. Native editable 81-frame sheet.",
+      "notes": "Exact 128K release with AY sound. Original figure colours by default; optional approved Enhanced figure colours, off by default. Original loading screen. Fits a 1MB Next. Known issues: individual update and beeper pulse timing vary with video contention; measured pace stays within 2%. Sound deadline uses a working CTC channel 3; missing-clock fallback preserves operation but has no timing acceptance. Missing: natural completion, later-zone exhaustive playthrough, hardware and other-emulator tests.",
+      "tested": "Full original registers/R/RAM at boot and hook boundaries; independent figure pixels, speed/IFF/clock phases, original trainer behaviour and deliberately broken builds. Native actual-player-update trials and timestamped AY/beeper comparison. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.2 not yet played on a ZX Spectrum Next."
     },
     "patch_proof": {
-      "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
-      "replay": "Continuous original 128K recordings; exact hook registers including R and game RAM, independent source-pixel oracle; full verification recorded separately.",
       "coverage": "Menu, gameplay in zones 0-3, deaths, game over and reset; all 81 stored frames and edge positions separately checked. Completion and exhaustive later-zone play remain untested.",
-      "emulator": "JNext 1.1.104; NextZXOS v2.10 (26.11), full hidden ROM; exact-package actual-loader evidence recorded separately.",
+      "display_model": "Original ULA retained; foreground-masked hardware figures with atomic multipart publication, no added outline. Original logic, sound and delays unchanged. Incoming speed and R restored.",
+      "emulator": "1.2 (2026-12-20): OverSpec headless (desktop build of 2026-12-08, --cold, a data folder of its own for every run), the .nxc beside the game file, its own menu answered by keys: the menu shows v1.2; default and Enhanced each reached the game's menu and play, the hero walked, frames viewed. The reported fault, 500 frames of walking, turning, jumping and firing, frames whose hero rows match neither the old nor the new pose: default 26 in 1.1 and 2 in 1.2, Enhanced 25 in 1.1 and 11 in 1.2 (130 frames of holding right: default 6 and 0, Enhanced 6 and 3). Cheats in play, each against the same run without it: Infinite lives kept 9 lives (without it 8, then 7); Infinite ammo held 99 (without it 97 after five bursts); Infinite grenades held 10 (without it 9); Immunity kept 9 lives through the run with no deaths; Mines harmless: a mine hit forced at the game's hit routine (0x9CAA) returns at once (without it the routine goes on to kill the hero), Immunity returns at the kill step. No person played it; no JNext run, no on-device NXC-loader test. 1.1: JNext 1.1.104; NextZXOS v2.10 (26.11), full hidden ROM; exact-package actual-loader evidence recorded separately.",
+      "hardware": "1.1 on a ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good. 1.2 not yet played on a Next.",
+      "hardware_when": "2026-11-27",
       "pace": "ORIGINAL",
       "pace_measured": "Two scenes, seeds 2/5/11, both modes, 180 actual player updates each. Probe 81A4 gated by MMU page 4 and caller 75CE, excluding loader alias. All 181 tracked states match. Quiet -1.631..+0.585%, busy -0.969..+0.403%, worst 20 +1.332%. AY/FE values/order equal; AY short intervals exact. Explosion pulse medians Enhanced -5.072..-0.660us,default +6.429..+8us; original-only video phase controls show roughly +/-107us individual jitter.",
-      "display_model": "Original ULA retained; foreground-masked hardware figures with atomic multipart publication, no added outline. Original logic, sound and delays unchanged. Incoming speed and R restored.",
-      "hardware_when": "2026-11-27"
+      "replay": "1.2 (2026-12-20, new sprite pictures sent before the original's plot, the attribute burst alone after it; nexclash branch fix-report-exolon): full verification passed, default and Enhanced: 8494 frames per mode from the two original recordings (6000 moving, 2494 lifecycle), 79030 hook and R comparisons per mode, 33244 display-order checks per mode (no pattern upload after a plot's first ULA write; first ULA write to last attribute write at most 1821 T), 704 ABI cases, 420 pixel cases and 420 display-order cases per mode; the negative control that rebuilds 1.1's order of uploads is caught (2 per mode) and every other negative of the 1.1 suite is caught as before. The native pace and sound pairs, the long soaks and the actual-loader runs were measured on the 1.1 bytes and were not rerun on 1.2. 1.1: Continuous original 128K recordings; exact hook registers including R and game RAM, independent source-pixel oracle; full verification recorded separately."
     },
     "nexclash_builds": {
       "base": {

@@ -1,0 +1,481 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.operation-wolf",
+  "revision": 1,
+  "game": {
+    "id": "operation-wolf",
+    "title": "Operation Wolf"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Ocean, 1988",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean).tap",
+          "kind": "tap",
+          "size": 131168,
+          "sha256": "c0e1de6633b11c0bfd3c41496797e22737c0854bb5e02607e14f1b06ae7e0471"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Ocean, 1988",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean)(128K).tap",
+          "kind": "tap",
+          "size": 131450,
+          "sha256": "2de225910806860896220d03d001509f12e652bd455625d602c55a59c45b97c9"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Ocean, 1988",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean Software Ltd).tap",
+          "kind": "tap",
+          "size": 131687,
+          "sha256": "e94c8d13f16d0ee6c45e7642199979a9d7deb5098ce4eddb9a0a12b04f49fe0a"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Ocean, 1988",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Erbe)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 131256,
+          "sha256": "ddfa78d350a5e8ff5b7dabbb15cbb9d2c84748c0a881e3c909edd8da51a1ef51"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-5": {
+      "release": "Ocean, 1988",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 131758,
+          "sha256": "668ec6d86bf15f3d4bde6bf07a7c9369aabcfccd9e2f5f38f10931265f3e5a74"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-6": {
+      "release": "Ocean, 1988",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 131475,
+          "sha256": "0283ebc282a0223eafe037905ca176dab46044bc7a16de92e48436f491e08d7e"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Ocean, 1988",
+      "files": [
+        {
+          "name": "operation_wolf.z80",
+          "kind": "z80",
+          "size": 119556,
+          "sha256": "94d6e5b6ff5e05e2490d3345fd9b8422f21451b3dbaaac4b48357035de430e4b"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d6da4bba62ce46f8551001cfead9d9bac8ad315a82d32c7252da09dc6c58eb4b",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6cf61d4a2b8a884143afd2100edea8232bd257305c44be8e95bba2b5dce808db",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "843249b211fcbeca1dc5611194c699f59a5409f69b006c8f3574463818000ac2",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Stray dots at the edge"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3c20329c3e20a8a94d74330732b0ac1a9fdfcf0e12030951204c43cba3189e6b",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original look"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9f7abdeaa4ee9a1514f84eba27c4c5936ac9117052bd59c7a85f01cf4f31375a",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Stray dots at the edge"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ae541de69eaf6546c97b3ffb630392d652e0687a0372f32b2b19ba029a4619f3",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original look"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d761c841e60fc9fa6ed33f0c4a80a759b6b7791f10f66e2fef6b6d569c34916c",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Stray dots at the edge"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original look"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9f6038884b0e773a0f9e8616c4852ed2ff0a632b0e695b39b757efbe4ce768ca",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1-2": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Stray dots at the edge"
+        },
+        {
+          "stream": 2,
+          "kind": "toggle",
+          "name": "Original look"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f54a73086060b9fa804d0d7558a18fd7e1448dfa340dda12a19bb9f848f7fbe9",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1",
+        "set-0-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-1": {
+      "label": "Stray dots at the edge",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Stray dots at the edge"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures at the right side leave a few dots elsewhere, as in the original",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    },
+    "stream-2": {
+      "label": "Original look",
+      "binding": {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Original look"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the view in one colour, figures and landscape alike, as the original shows it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-2",
+        "set-0-2",
+        "set-1-2",
+        "set-0-1-2"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Stray dots at the edge"
+      },
+      {
+        "stream": 2,
+        "kind": "toggle",
+        "name": "Original look"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite magazines"
+      },
+      {
+        "number": 2,
+        "name": "Infinite damage"
+      },
+      {
+        "number": 3,
+        "name": "Infinite grenades"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "fec2f2b86afa0067acdd716b5b86a8d46a736efb88c4dfdc8ca72786e5047c0f",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Ocean, 1988",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "operation_wolf_sprites",
+      "nex_md5": "ac145e3f23c4eb9d45a44a49f688dd3a",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Every figure in a colour of its own kind; Black outline round every figure (option); Dots beside the view are cut off (option); Shooting the boss's gun flash no longer crashes; A soldier falling low no longer resets the game. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Stray dots at the edge: Figures at the right side leave a few dots elsewhere; Original look: The view in one colour, figures and landscape alike.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "5d45768b5e353ac5dda585a350943c2fea093aca49e2547d9761115e3af8cec6",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-27 (NexClash record operation_wolf)",
+      "replay_when": "2026-12-27",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.96%",
+      "pace_when": "2026-12-27"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "3252d6bb9abaf739b7980384f7dbf3e1fcec95c479c5b3494f91d4dbec7dd0f7"
+}

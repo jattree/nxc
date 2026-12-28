@@ -218,10 +218,12 @@ pub struct Game {
 }
 
 const GAMES_MAGIC: &[u8] = b"NXC games 1";
-const GAMES_MAX: usize = 400;
+const GAMES_MAX: usize = 4096;
+const LINE_MAX: usize = 1023;
 
 /// GAMES.TXT's games as the launcher reads them (tools/nxc_launcher.py read_games): CRLF lines of nine tab-separated
-/// fields after the version line; a line of other than nine fields, or over 1,023 bytes, is skipped.
+/// fields after the version line; a line of other than nine fields, or whose first eight are not within its first
+/// 1,023 bytes, is skipped.
 pub fn read_games(data: &[u8]) -> Option<Vec<Game>> {
     let mut lines = data
         .split(|&b| b == b'\n')
@@ -231,7 +233,8 @@ pub fn read_games(data: &[u8]) -> Option<Vec<Game>> {
     }
     let mut out = Vec::new();
     for (row, line) in lines.enumerate() {
-        if line.len() > 1023 || line.iter().filter(|&&b| b == b'\t').count() != 8 {
+        let tabs = |l: &[u8]| l.iter().filter(|&&b| b == b'\t').count();
+        if tabs(line) != 8 || tabs(&line[..line.len().min(LINE_MAX)]) != 8 {
             continue;
         }
         let parts: Vec<String> = line

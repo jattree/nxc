@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The show: a game's clips in the panel, from c:/nxc/_games/SHOW.IDX and the game's own file SHOW/<L>/<NAME>.PAK
 ; (spec/SHOW-FORMAT.md; tools/show_pack.py's read_pack and play are the reference). Once a ready game's picture (or
@@ -169,15 +169,7 @@ show_index:
         ld      hl,SH_HEAD                  ; the row table: GF_SHOW where a game has an entry
         call    show_seek16
         jp      c,show_shut
-        ld      hl,(game_count)
-        add     hl,hl
-        ld      b,h
-        ld      c,l
-        ld      a,(show_fh)
-        ld      hl,IOBUF
-        call    read_to
-        jp      c,show_shut
-        ld      ix,IOBUF
+        ld      ix,IOBUF + IOBUF_SIZE       ; (a piece at a time)
         ld      hl,0
 .row:   push    hl
         ld      de,(game_count)
@@ -185,15 +177,27 @@ show_index:
         sbc     hl,de
         pop     hl
         jr      nc,.good
+        push    ix
+        pop     bc
+        ld      a,b
+        cp      high (IOBUF + IOBUF_SIZE)
+        jr      c,.have
+        push    hl
+        ld      a,(show_fh)
+        ld      hl,IOBUF
+        ld      bc,IOBUF_SIZE
+        call    read_to
+        pop     hl
+        jp      c,show_shut
+        ld      ix,IOBUF
+.have:
         ld      a,(ix+0)
         and     (ix+1)
         inc     a
         jr      z,.none                     ; 0xFFFF: none
         push    hl
-        call    game_entry
-        inc     hl
-        inc     hl
-        inc     hl
+        ld      a,GT_FLAGS
+        call    entry_at
         set     3,(hl)                      ; GF_SHOW
         pop     hl
 .none:  inc     ix

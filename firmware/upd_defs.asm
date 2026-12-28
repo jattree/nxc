@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The update's shared equates (spec/UPDATE-PARTS.md): the parts, their places in c:/dot/NXC, the jump tables'
 ; entries, the results. Included once by nxc.asm, before part 1, so every part sees them.

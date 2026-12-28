@@ -1,0 +1,163 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.international-karate",
+  "revision": 1,
+  "game": {
+    "id": "international-karate",
+    "title": "International Karate"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "System 3, 1985",
+      "files": [
+        {
+          "name": "International Karate (1985)(System 3)(Side B).tzx",
+          "kind": "tzx",
+          "size": 48797,
+          "sha256": "2330de74ae74668476f8d0230b01d8662936b3545bf81329bcea7665d41eaa9e"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "System 3, 1985",
+      "files": [
+        {
+          "name": "International Karate (1986)(Endurance Games)(Side B).tzx",
+          "kind": "tzx",
+          "size": 48901,
+          "sha256": "5147c3c4ba7c7472cb50a2905f162a998fa2122c130eee0ab175f263f0ad3ab4"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "System 3, 1985",
+      "files": [
+        {
+          "name": "International Karate (1985)(System 3)(Side B)[cr Alexandros].tzx",
+          "kind": "tzx",
+          "size": 47231,
+          "sha256": "b005e186576c234005b9f10896918457ee27c4746ee7e1bc10b286b222498aa0"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "System 3, 1985",
+      "files": [
+        {
+          "name": "international_karate.z80",
+          "kind": "z80",
+          "size": 34235,
+          "sha256": "3fb02934ab24ef0b42cd12f8111cdfcdf6812813c45969b22e9042eb8c029cd2"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "43bda5ec0d158c9a7eb30d05ae8b95857262fe7052dc6bfeda84842447b99fb2",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ba3ab06f3a5f12d3732531fb6154f3e318d1cbe98cc9e7717a15f63fa404bfdd",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time (IK A)"
+      },
+      {
+        "number": 2,
+        "name": "Infinite time (IK B)"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "29e64d1fa93645905a743e47b707c8c419481e5e82d21905fc70e279939e9355",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "System 3, 1985",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "international_karate_sprites",
+      "nex_md5": "fd3ae4b119434556bddee9489fe75745",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "c8396caa19817945a666d18e133ffc80559b14daaa86ed4089ffa09628df3bf5",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record international_karate)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +2.90%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "bb48b178cab200b138c3669e1ebd56949b7e478b920143edd4ffe1c12ef4ed54"
+}

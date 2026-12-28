@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The actions box drawn (launch_box.asm has what it does): over the picture, a line each, its keys in the footer.
 ; Part of nxc.asm's launcher, in bank 0.

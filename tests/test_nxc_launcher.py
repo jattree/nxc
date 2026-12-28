@@ -196,9 +196,8 @@ class Base(unittest.TestCase):
             self.assertEqual(got, [LIME if on else BLACK for on in glyph[y]], (ch, y))
 
     def flags(self, machine: nh.Launcher, count: int) -> list[int]:
-        """Each game's flags in game_tab, in the dot command's 8K, which keeps them after the run."""
-        at = self.symbols["game_tab"]
-        return [machine.m.memory[at + 4 * i + 3] for i in range(count)]
+        """Each game's flags in its table, whose page keeps them after the run."""
+        return [machine.entry(i)[3] for i in range(count)]
 
 
 class TestBuild(Base):
@@ -372,6 +371,146 @@ class TestList(Base):
         self.assertEqual(mark, launcher_art.icon_bytes(launcher_art.ICONS["icon_new"]))     # black on the bar
         self.assertEqual({rows[LIST_Y + 2 * ROW_H + 3][c] for c in range(141, 147)} & {GLOW_UPD}, {GLOW_UPD})  # U
         self.assertEqual({rows[VERSION_Y][INFO_RIGHT - 1]}, {GLOW_NEW})                     # NEW's box, glowing
+
+
+class TestLongList(Base):
+    """A list of thousands: read into pages as it needs them, the files each game accepts left on the card."""
+    BIG = dict(total=224, pages=200)                    # a Next with 2 MB
+    COUNTS = ("cat_games", "cat_patches", "cat_enhanced", "cat_cheats")
+
+    def long_card(self, n, targets=lambda i: 1 + i % 3, news=True, cheats=0) -> tuple[Path, list, dict]:
+        """n patches in the order of their titles, every ninth in its neighbour's folder, each accepting targets(i) files;
+        every 50th game's file there."""
+        lines, files = [], {}
+        for i in range(n):
+            folder = "Game %04d (1986)(Some House)" % (i - 1 if i % 9 == 1 else i)
+            accepts = "|".join("%s[a%d].tap*%d" % (folder, k, 1000 + i + k) for k in range(targets(i)))
+            lines.append("\t".join(("%s%s %04d" % ("ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i * 26 // n], "uvwxyz"[i * 26 * 6 // n % 6], i),
+                                    folder, "Patch %04d" % i, "Some House, 1986", "1.%d" % (i % 7), "nex",
+                                    "E" if i % 4 == 0 else "", str(i % 5 + cheats), accepts)))
+            if i % 50 == 0:
+                files["nxc/%s/a file.tap" % folder] = bytes(1000 + i)
+        names = ["Game %04d (1986)(Some House)" % i for i in range(0, n, 18)]
+        root = self.card(lines, files, news="".join("%s %s\r\n" % ("NU"[k % 2], f) for k, f in enumerate(names)).encode()
+                         if news else None)
+        return root, L.read_games((root / "nxc" / "_games" / "GAMES.TXT").read_bytes()), dict(zip(names, "NU" * n))
+
+    def run_long(self, root, steps, **kw) -> nh.Launcher:
+        m = nh.Launcher(self.binary, self.symbols, Card(root), steps=steps, **kw).start(limit_seconds=600)
+        self.assertEqual(m.clean(), [])
+        return m
+
+    def check_scroll(self, m, at, n) -> None:
+        """The scroll bar: its thumb where the page is in a list of n."""
+        size = max(8, 150 * 15 // n)
+        first = 58 + (150 - size) * m.var("top", at=at) // (n - 15)
+        lime = [y for y in range(58, 208) if m.shots[at][y][151] == LIME]
+        self.assertEqual(lime, list(range(first, first + size)))
+
+    def test_as_many_games_as_it_holds(self) -> None:
+        """4,096: the counts tick up to theirs, never past or back (value x frame is more than 16 bits), five digits clear
+        of the panel's frame, and the scroll bar is where the page is to the list's end."""
+        root, games, _ = self.long_card(L.GAMES_MAX, targets=lambda i: 1, news=False, cheats=1)
+        want = L.catalogue(games)
+        self.assertEqual((len(games), want[1]), (4096, 4096))
+        self.assertGreater(want[3], 10000)
+        m = self.run_long(root, [("wait", 3)] * 34 + [("key", "0"), ("key", "z"), ("wait", 40), ("key", "space")], gap=0,
+                          opts=2, **self.BIG)
+        self.assertEqual((m.var("game_count"), m.var("games_lost")), (4096, 0))
+        ticks = 0
+        for i in range(34):
+            k, v = m.var("intro_k", 1, at=i), m.var("intro_v", at=i)
+            if m.var("intro_on", 1, at=i) and k < 4 and v != 0xFFFF:
+                f = m.var("frames", at=i) - m.var("intro_tk", at=i)
+                self.assertIn(v, [L.count_at(want[k], f - d) for d in range(3) if f >= d], (i, k, f))
+                ticks += 1
+        self.assertGreater(ticks, 15)
+        held = next(i for i in range(34) if m.var("intro_k", 1, at=i) == 4)
+        self.assertTrue(m.var("intro_on", 1, at=held))
+        for k, end in ((1, 68), (3, 70)):
+            cols = big_number(str(want[k]))
+            y, x0 = PIC[1] + 8 + 28 * k, PIC[0] + end - len(cols)
+            self.assertGreaterEqual(x0, PIC[0])
+            self.assertTrue(all(m.shots[held][y + yy][x0 + x] == (LIME if on else BLACK)
+                                for x, col in enumerate(cols) for yy, on in enumerate(col)), k)
+        last = len(m.shots) - 1
+        self.assertGreater(m.var("top", at=last), 3900)
+        self.check_scroll(m, last, 4096)
+
+    def test_1500_games(self) -> None:
+        """Past 1,024, the table's first page and SHOW.IDX's and LAUNCH.DAT's first pieces: every game there, counted, its
+        mark and its state right, the last reached by its letter; and the next open takes the list from the cache."""
+        root, games, marks = self.long_card(1500)
+        self.assertEqual(len(games), 1500)
+        steps = [("wait", 5), ("key", "0"), ("key", "z"), ("wait", 40), ("key", "f"), ("wait", 5), ("key", "space")]
+        m = self.run_long(root, steps, **self.BIG)
+        self.assertEqual((m.var("game_count"), m.var("games_lost")), (1500, 0))
+        self.assertEqual(tuple(m.var(k) for k in self.COUNTS), L.catalogue(games))
+        want = [{"N": 2, "U": 4, None: 0}[marks.get(g["folder"])] | (i % 50 == 0) for i, g in enumerate(games)]
+        first_z = next(i for i, g in enumerate(games) if g["title"][0] == "Z")
+        self.assertEqual([f & 7 for f in self.flags(m, 1500)], want)
+        self.assertEqual(self.flags(m, 1500)[first_z] & 16, 16)
+        self.assertEqual(read(m.shots[1], 200, 38, 14).strip(), "of 1500 ready")
+        self.assertEqual(m.var("view_n", at=1), 30)
+        self.assertEqual(list_rows(m.shots[4])[0], L.list_title(games[first_z], marked=bool(want[first_z] & 6)))
+        self.check_card(m.shots[4], games[first_z], "needed")
+        for at in (3, 4):
+            self.check_scroll(m, at, 1500)
+        self.assertGreater(m.var("top", at=4), 1400)
+        cache = (root / "nxc" / "LAUNCH.DAT").read_bytes()
+        folders = [f for f in sorted(os.listdir(root / "nxc")) if (root / "nxc" / f).is_dir()]
+        there = lambda g: [(f.name, f.stat().st_size) for f in (root / "nxc" / g["folder"]).glob("*")]
+        self.assertEqual(cache, L.cache_bytes(L.games_key((root / "nxc" / "_games" / "GAMES.TXT").read_bytes()),
+                                              L.folders_key(folders), [L.state_of(g, there(g)) for g in games]))
+        again = self.run_long(root, [("wait", 1), ("key", "space")], gap=1, **self.BIG)
+        self.assertEqual([f & 7 for f in self.flags(again, 1500)], want)
+        self.assertEqual(self.flags(again, 1500)[first_z] & 16, 16)                     # FAVS.TXT's
+        self.assertEqual(again.var("cache_dirty", 1), 0)
+        opened = [n for f, n in again.calls[:again.first_look] if f == "0xa3"]
+        self.assertEqual(opened, ["nxc"])                                               # no game's folder before the list
+
+    def test_more_than_the_pages_hold(self) -> None:
+        """Lines so long that TEXT_PAGES pages do not hold them all: as many games as the reference reads, the others in
+        the footer's count."""
+        root, _, _ = self.long_card(1, news=False)
+        text = "NXC games 1\r\n" + "".join(
+            "%s\tF%d\tP\tH, 1986\t1\tnex\t\t0\ta.tap*1\r\n" % (("%04d " % i).ljust(900 + i % 90, "w"), i % 7)
+            for i in range(900))
+        (root / "nxc" / "_games" / "GAMES.TXT").write_text(text, newline="")
+        n = len(L.read_games(text.encode()))
+        self.assertTrue(8 * L.TEXT_PAGES <= n < 900, n)
+        m = self.run_long(root, [("wait", 5), ("key", "space")], **self.BIG)
+        self.assertEqual((m.var("game_count"), m.var("games_lost")), (n, 900 - n))
+
+    def test_a_long_line(self) -> None:
+        """A game accepting more files than a line of LINE_MAX holds is there, and found by its last file; one with more
+        than there is room for keeps the targets that are whole."""
+        root, games, _ = self.long_card(5, targets=lambda i: {1: 28, 3: 90}.get(i, 1), news=False)
+        data = (root / "nxc" / "_games" / "GAMES.TXT").read_bytes()
+        self.assertGreater(len(data.split(b"\r\n")[2]), L.LINE_MAX)
+        self.assertGreater(len(data.split(b"\r\n")[4]), L.LINE_SIZE)
+        self.assertEqual([len(g["targets"]) for g in games][:3], [1, 28, 1])
+        self.assertLess(len(games[3]["targets"]), 90)
+        (root / "nxc" / games[1]["folder"] / "x.tap").write_bytes(bytes(1001 + 27))
+        d = root / "nxc" / games[3]["folder"]
+        d.mkdir(parents=True)
+        (d / "y.tap").write_bytes(bytes(1003 + 31))
+        m = self.run_long(root, [("wait", 5), ("key", "space")])
+        self.assertEqual([f & 1 for f in self.flags(m, 5)], [1, 1, 0, 1, 0])
+
+    def test_more_than_the_memory_holds(self) -> None:
+        """With no more memory the games there was room for are shown, and the footer says how many there was not; the list
+        leaves pages for the launcher's own parts, and, once it has twelve, for the update."""
+        root, games, _ = self.long_card(3000, news=False)
+        for pages, least in ((56, 1500), (30, 800), (22, 100)):
+            with self.subTest(pages=pages):
+                m = self.run_long(root, [("wait", 5), ("key", "space")], pages=pages)
+                count, lost = m.var("game_count"), m.var("games_lost")
+                self.assertGreaterEqual(count, least)
+                self.assertGreater(lost, 0)
+                self.assertEqual(count + lost, 3000)
+                self.assertEqual(read(m.shots[-1], 8, KEYS2_Y, 34), "%d games do not fit in memory" % lost)
+                (root / "nxc" / "LAUNCH.DAT").unlink()
 
 
 class TestTexts(Base):
@@ -841,13 +980,11 @@ class TestCache(Base):
         return sum(1 for f, n in m.calls if f == "0x9a" and n == "LAUNCH.DAT")
 
     def flags_at(self, m: nh.Launcher, count: int, at: int) -> list[int]:
-        base = self.symbols["game_tab"]
-        return [m.mems[at][base + 4 * i + 3] & G_READY for i in range(count)]
+        return [m.entry(i, at)[3] & G_READY for i in range(count)]
 
     def cursor_game(self, m: nh.Launcher, at: int = -1) -> int:
         """The cursor's game at shot `at`: VIEW's entry at the cursor."""
-        place = self.symbols["VIEW"] + 2 * m.var("cursor", at=at)
-        return int.from_bytes(m.mems[at][place:place + 2], "little")
+        return int.from_bytes(m.entry(m.var("cursor", at=at), at)[6:8], "little")
 
     def test_written_as_the_reference_has_it(self) -> None:
         """The first open looks at every folder before it shows the list, and writes the cache at the end of that."""
@@ -1347,9 +1484,9 @@ class TestClips(Base):
 
     def test_a_zx0_reel_and_a_card_in_three_records(self) -> None:
         root = self.show_card()
-        m = self.run_it(root, [("key", "6"), ("wait", 2), ("key", "6")] + [("wait", 1)] * 140 + [("key", "space")],
-                        gap=0)
-        self.assertGreaterEqual(len(self.reel_order(m, 3, 143, 3)), 5)
+        m = self.run_it(root, [("wait", 1), ("key", "6"), ("wait", 2), ("key", "6")] + [("wait", 1)] * 140 +
+                        [("key", "space")], gap=0)
+        self.assertGreaterEqual(len(self.reel_order(m, 3, 144, 4)), 5)
         b = self.run_it(root, [("key", "6")] + [("wait", 10)] * 12 + [("key", "space")], gap=2)
         self.assertEqual(self.shown(b, -1, 2), 0)                          # Beta's card, whole,
         self.assertEqual(b.var("pic_state", 1, at=-1), 0)                  # and then nothing more to do
@@ -1409,13 +1546,13 @@ class TestClips(Base):
         the key is still down then."""
         root = self.show_card()
         taps = [("key", "6", 8), ("wait", 10)] * 2
-        m = self.run_it(root, taps + [("wait", 200)] + [("key", "7", 8), ("wait", 10)] * 2 + [("wait", 200)] +
+        m = self.run_it(root, [("wait", 1)] + taps + [("wait", 200)] + [("key", "7", 8), ("wait", 10)] * 2 + [("wait", 200)] +
                         [("key", "6", 8), ("wait", 10)] + [("key", "6", 8), ("wait", 10)] + [("key", "space")], gap=0)
-        self.assertEqual([m.var("cursor", at=i) for i in (2, 4)], [1, 2])
-        self.assertEqual(m.var("pic_state", 1, at=5), self.PS_SHOW)          # Gamma's reel playing,
-        self.assertEqual([m.var("cursor", at=i) for i in (7, 9)], [1, 0])    # and every tap taken
-        self.assertEqual(m.var("pic_state", 1, at=10), self.PS_SHOW)         # Alpha's
-        self.assertEqual([m.var("cursor", at=i) for i in (12, 14)], [1, 2])
+        self.assertEqual([m.var("cursor", at=i) for i in (3, 5)], [1, 2])
+        self.assertEqual(m.var("pic_state", 1, at=6), self.PS_SHOW)          # Gamma's reel playing,
+        self.assertEqual([m.var("cursor", at=i) for i in (8, 10)], [1, 0])    # and every tap taken
+        self.assertEqual(m.var("pic_state", 1, at=11), self.PS_SHOW)         # Alpha's
+        self.assertEqual([m.var("cursor", at=i) for i in (13, 15)], [1, 2])
         short = self.run_it(root, [("key", "6", 8), ("wait", 10), ("key", "6", 8), ("wait", 200)] +
                             [("key", "7", 1), ("wait", 10)] * 2 + [("key", "space")], gap=0)
         self.assertEqual(short.var("pic_state", 1, at=4), self.PS_SHOW)
