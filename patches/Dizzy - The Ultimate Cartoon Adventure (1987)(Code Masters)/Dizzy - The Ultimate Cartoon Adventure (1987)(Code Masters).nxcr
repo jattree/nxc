@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-the-ultimate-cartoon-adventure-1987-code-masters",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "dizzy-the-ultimate-cartoon-adventure",
     "title": "Dizzy - The Ultimate Cartoon Adventure"
@@ -25,6 +25,42 @@
           "sha256": "70d2a900e6df8e8539be4a58ec255fe8f98f2ede4dcf976db79510d2e9cf7566"
         }
       ]
+    },
+    "target-1": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters)(Tape 2 of 2 Side B)[m tzxtools].tap",
+          "kind": "tap",
+          "size": 48857,
+          "sha256": "761bffa30b7b345faa3e37a27b40ea93098a146608a0611a2046ecee57a8f02d"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters)[a].tap",
+          "kind": "tap",
+          "size": 49544,
+          "sha256": "ae6ef74c9e4db083ab7d3f59b820174570ec58e9862bc58ab4b11f573b0cc17b"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Code Masters, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters).tzx",
+          "kind": "tzx",
+          "size": 48885,
+          "sha256": "37752e39f97c1388f50613c276fa1a93df1473e0172495c807bdeca6010cfc76"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +68,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "a624f51b74ee5a0825eef69ec84415f6ecabccd2626358229aba40f9f38c84c9",
@@ -45,7 +84,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "a975d18ec050851f87e56ca6c265be88d577b0cace6944b158acd867b72f1a38",
@@ -65,7 +107,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "57628e38c3180b2c113854bb27a7250167077ba6a6a8a5252271ca23a454c3e6",
@@ -86,7 +131,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed"
+          "target-0": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-1": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-2": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed",
+          "target-3": "bb22b13dfff1d00b2f144a985c95bf665e549d410b4b7a895045a42d309a80ed"
         }
       },
       "spans": []
@@ -131,8 +179,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6ded0d43efd52474705514c30b99b118372ac771f42d7809034654c90afb3c6c",
-    "patch_version": "1.4",
+    "patch_sha256": "a9cd0ae3fac8c28816c4c619c3184142f868d59d1b349c22aa7dad22debfb658",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -182,14 +230,14 @@
       "publisher": "Code Masters, 1987",
       "patch_by": "Dean Woodyatt",
       "colours_by": "Jao Paulo",
-      "version": "1.4",
       "build_screen": "nex",
+      "version": "1.5",
       "title": "Dizzy - The Ultimate Cartoon Adventure",
       "build": "dizzy1 rework series (Dizzy series colours; NexClash main 7940c27a)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",
       "nex_md5": "06e9eff041f76a042609e67968288979",
       "notes": "Keys: Z and X walk, Space jumps and starts the game, P pauses. The default keeps the published look: the game's own colours with the clash removed. Enhanced repaints the scenery, creatures and items in Jao Paulo's Spec256 colours and Dizzy in Treasure Island Dizzy's (the same Dizzy in every Dizzy game); off by default. The patch carries Sinclair's whole 48K ROM, so it runs on NextZXOS 26.11. The original 48K game with its beeper sound; fits a 1MB Next. Known issues: the game's own screen-copy and rotate effects stay in Spectrum colours; a room redraw can show a brief attribute change, slightly more than the original does (18 cells against 12 in testing); in JNext quiet play runs from 1.8 percent faster to 0.9 percent slower than the original, busy scenes from 2.8 percent faster to 1.3 percent slower. Missing: natural play to the end was not reached in testing; the archive's cheats that ask for a value (Lives, Walk Speed).",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at, at the original's pace. 1.2: Enhanced colours from Jao Paulo's Spec256 conversion, off by default; Sinclair's whole 48K ROM as the alt ROM, so the game's ROM reads get the right bytes; R kept as the original's at every hook; faster particle and scenery drawing. The default look is unchanged. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: Enhanced: Dizzy in Treasure Island Dizzy's Enhanced colours, the same Dizzy in every Dizzy game (he was yellow); the scenery keeps Jao Paulo's Dizzy 1 colours | 1.4: the hooks read the CPU speed right from the first one after start-up (1.3 could take another NextReg's value as the speed)",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at, at the original's pace. 1.2: Enhanced colours from Jao Paulo's Spec256 conversion, off by default; Sinclair's whole 48K ROM as the alt ROM, so the game's ROM reads get the right bytes; R kept as the original's at every hook; faster particle and scenery drawing. The default look is unchanged. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: Enhanced: Dizzy in Treasure Island Dizzy's Enhanced colours, the same Dizzy in every Dizzy game (he was yellow); the scenery keeps Jao Paulo's Dizzy 1 colours | 1.4: the hooks read the CPU speed right from the first one after start-up (1.3 could take another NextReg's value as the speed) | 1.5: accepts 3 more known dumps (same game memory, tested with the python tool only)",
       "tested": "1.2 played by the owner in JNext 1.1.104, 2026-11-07: approved; run by script through the real loader on NextZXOS 26.11 card copies; 1.1 played by the owner in JNext 1.1.104, 2026-11-07: approved; 1.0 played by Jon Attree in JNext through the real loader, 2026-11-03. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.4 checked by the owner in OverSpec, 2026-11-30: good.",
       "cheats_source": "The archive's Dizzy.pok. Its Infinite Lives address (62745) is wrong for this release; the patch uses the DEC A at 62746. Left out: Lives and Walk Speed, which ask for a value.",
       "trainers_played": "Each checked on and off against the original routines and both patch modes in the simulator; each changes exactly its expected bytes when applied; all four together through the real loader, the bytes checked in memory; not played by a person.",

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.incredible-shrinking-fireman-the-1986-mastertronic",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "incredible-shrinking-fireman",
     "title": "Incredible Shrinking Fireman"
@@ -25,6 +25,66 @@
           "sha256": "26e46ab725442acfc078dd2552957cf66f0f67b8a7c6ab976ff7f1efc37e6103"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic)[a].tap",
+          "kind": "tap",
+          "size": 46345,
+          "sha256": "5b045706b7a32901ca84bad0972fa8ca175b6bbbd05780935a376cfd4d5c1ed7"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic).tzx",
+          "kind": "tzx",
+          "size": 46403,
+          "sha256": "03dbc39b4158977176ba0ada65832bcb88374da3b80f6f6250987578d5896083"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic)[a2].tzx",
+          "kind": "tzx",
+          "size": 46373,
+          "sha256": "a8fabfd986cf06eabdd5a9085b825fd69df910676f78f66ba8131995f2d10041"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic)[a2].tap",
+          "kind": "tap",
+          "size": 49550,
+          "sha256": "a98bb05f961f712d1b842e7c80b7ee1f790fbbabbc442934a9f35883af3c0723"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic)[a].tzx",
+          "kind": "tzx",
+          "size": 46403,
+          "sha256": "b76ae1de426cc41e197eaeba1a3bea654e5cb1aa3721fcb0dd08b35137d7a611"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +92,12 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "dba967eaaf21a906be34598b23c6b853c985ea3d5cb33f4a0565080b367973e3",
@@ -45,7 +110,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "556c45ab5882c447f091e03b616c040ae6645ae832d4a93f7d0ed70ea38e410b",
@@ -67,7 +137,12 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9"
+          "target-0": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-1": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-2": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-3": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-4": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-5": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9"
         }
       },
       "spans": []
@@ -93,8 +168,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "817b59e594471f2b9605e788f0ab805d8d3ebe9eca0abb351ba6a0c14273713b",
-    "patch_version": "1.3",
+    "patch_sha256": "541abd7680553291ba6c78507f33604cd10877fa630a39a7d79e021c3bdcd50e",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {
@@ -133,15 +208,15 @@
     "patch_info": {
       "publisher": "Mastertronic",
       "patch_by": "Dean Woodyatt",
-      "version": "1.3",
       "build_screen": "nex",
+      "version": "1.4",
       "build": "incredible_shrinking_fireman-add-OPUS_sprites (NexClash main 102091f, alt ROM rom3 fill with the v2.10 fix-ups; loading screen)",
       "nex_md5": "5a8e3cf88921b971f4c7301978a84af2",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (asks the player for a value)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved; 1.2 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 5 more known dumps (same game memory, tested with the python tool only)",
       "notes": "Works on NextZXOS v2.10 from 1.1. Plays at the original's pace: +0.0%, +0.3% and +0.4% over 600 game updates (quiet thirds up to +1.2%, busy thirds up to +0.2%), in JNext, 2026-11-07. Known issues: none found in testing; over 20-update stretches the build was at most about 6% behind the original. Missing: no Enhanced colour set; the pace runs could not be checked for lockstep (no state addresses); earlier builds ran on a real Next for Dean, and the faults he found were fixed."
     },
     "patch_proof": {
@@ -149,6 +224,7 @@
       "replay_when": "2026-11-07",
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: 400d0d11 on a real Next (Dean 2026-10-25): corruption in room 5 (ISR plot inside a main-code plot; fixed in 53f2665e); dc65565c: flicker (fixed), mask asked (added))",
       "hardware_when": "2026-11-27",
+      "emulator": "1.2, 2026-11-07: JNext 1.1.104 headless through the Browser and the real loader on a private copy of the v2.09 card: menu v1.2, title, play; /tmp/NEXCLASH.NEX equal to apply. 1.1, 2026-11-06: JNext 1.1.104 headless, through the Browser and the real loader on System/Next 26.11 (NextZXOS v2.10) and on v2.09: reached play, keys answered, beeper sound in the recorded audio, /tmp/NEXCLASH.NEX equal to apply; 1.0 on 26.11 freezes at the first beep in play (BEEPER runs into RAM). 1.0: JNext 1.1.104 headless, through the real loader, reached play; frames viewed; no person played it; with the loading screen: JNext 1.1.104 headless through the real loader, MD5 exact, reached the screen, the game and play frames, viewed; no person played it; JNext 1.1.104 headless through the real loader, 2026-11-03: chosen in the Browser with every cheat on, /tmp/NEXCLASH.NEX equal to apply",
       "emulator_when": "2026-11-07",
       "coverage": "1.1 changes only the start-up stub: after its copy of the running ROM3 into the alt ROM it puts v2.09's bytes back at 11 sites where that ROM3 holds v2.10's (BEEPER, PLOT, POINT, DRAW, CIRCLE); on v2.09 nothing changes; POINTERS (0x1664) is left as v2.10 has it. 1.0: loading screen stub added in bank 32, 2026-11-03: the replay and hardware lines are of the build without it, whose game memory the stub restores at the original start; the stub is emulator-tested only; cheats proved in a simulator on the original game: Infinite lives: SkoolKit, original file, 2 random walks x 15000 frames: DEC A on lives (0xEB39) ran 2 and 5 times, lives stayed 4 (original fell to 2 and 1); Immunity: SkoolKit, original file, same walks: hits counted 54 and 81 times, life-loss path (0xEB2E) never ran, lives stayed 4 (original lost 2 and 4); No enemies: SkoolKit, original file, same walks: no hit in 2 x 15000 frames (original hit 40 and 80 times), lives stayed 4",
       "coverage_when": "2026-11-06",

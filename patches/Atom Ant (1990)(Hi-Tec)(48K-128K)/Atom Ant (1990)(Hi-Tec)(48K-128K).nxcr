@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.atom-ant-1990-hi-tec-48k-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "atom-ant",
     "title": "Atom Ant"
@@ -32,6 +32,18 @@
           "sha256": "ad54287feaa52b1e784410704ef847b02fae2f08754021a76a26ecc924c5190b"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hi-Tec, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Atom Ant (1990)(Hi-Tec)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 54946,
+          "sha256": "58285599915be5c60c8377ddadb6e5fd8387feeb664e369c4f1c2c014098526f"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "e2cdd09a69d24a1c9df9070c91eec49d2dd33ccea3417dff7126775d6fb6fff4",
@@ -52,7 +65,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "ff5171c4522f714774615671ec77a8c8c7d7b419626e2184aaafab989c9d35b5",
@@ -72,7 +86,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "900bfece3fca999684ec7e1cdb1c800e342b84b06e07c6096492cb720c2846d6",
@@ -93,7 +108,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "5bc13b8fe835126e1343376a1d9867585337a0c81006a7d9e1da5ac71f501af2"
+          "target-0": "5bc13b8fe835126e1343376a1d9867585337a0c81006a7d9e1da5ac71f501af2",
+          "target-1": "5bc13b8fe835126e1343376a1d9867585337a0c81006a7d9e1da5ac71f501af2"
         }
       },
       "spans": []
@@ -138,8 +154,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "483a5689fb0165cd76cf81781fbd36c64bafb8ce8fa90e4a16fc966a76f0ccc2",
-    "patch_version": "1.1",
+    "patch_sha256": "8fd079e2e70ee54b17eff9a36d27c84c001bbc522fb0a99e85ae892212dd8ab6",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -186,13 +202,13 @@
       "patch_by": "Jon Attree",
       "colours_by": "Ynicky",
       "fix_label": "128K build",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "build": "atom_ant v1.1 (NexClash main c086e2b + module atom_ant, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Ynicky (Spec256)",
       "notes": "Keys: on the game's menu 1 keyboard (Q up, A down, O left, P right, SPACE fire), 2 Kempston, 3 Interface 2. In play F pauses, a control key resumes, G quits to the menu. Default: the original look, white on black, with no clash fix to claim, and the 128K tape's AY music. Enhanced, on the menu, off by default: the Spec256 colours on Layer 2 over the unchanged game, all seven levels. Needs the .tap. Fits a 1MB Next. Known issues: pace in JNext: default +0.00%; Enhanced -0.46% to +0.10% over whole runs, quiet thirds -1.13% to -0.29%, busy thirds +0.06% to +0.67%, 12 runs on 4 levels; slowest 20-update stretch +1.02%. In Enhanced the panel's digits and the menus keep the original colours. Missing: natural play to the end (later levels and level ends by a test copy only); Interface 2 not tried.",
       "enhanced_1": "Ynicky's Spec256 colours as the set paints them: a red-brown city with orange bricks, pale windows, green Atom Ant, painted enemies and items, and the coloured panel. Nothing repainted.",
-      "changes": "1.0: the 128K form of the tape, its AY music kept; the original look; the tape's own loading screen; three cheats from the archive, tested; Enhanced colours from the Spec256 set on a double-buffered Layer 2, off by default | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "changes": "1.0: the 128K form of the tape, its AY music kept; the original look; the tape's own loading screen; three cheats from the archive, tested; Enhanced colours from the Spec256 set on a double-buffered Layer 2, off by default | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only)",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy, default and Enhanced. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "nex_md5": "90d513dc30b322aa46b0c49d58179e54"
     },

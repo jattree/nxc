@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Lunar Jetman
   Publisher   Ultimate, 1983
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Lunar Jetman (1983)(Ultimate Play The Game).z80
   MD5         4fd3f151dcf12216cb23618687da04d5
+
+  File        Lunar Jetman (1983)(Ultimate Play The Game).tzx
+  MD5         857b4ce7dc9d6a92ac843b82a1848830
+
+  File        Lunar Jetman (1983)(Ultimate Play The Game).tap
+  MD5         a77900b358a75bb6222c1db6ce016a21
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -54,6 +61,8 @@
               1.5: nothing shows in the black columns at the left and right
               edges of the screen, as in the original: aliens, Jetman and the
               rover no longer appear there (jattree/nxc#7)
+              1.6: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        The patch writes the whole alt ROM image (Sinclair's ROM plus
               its hooks), so the ROM's own interrupt code can never run the

@@ -7,13 +7,28 @@
 -- GAME ----------------------------------------------------------------------
   Title       Treasure Island Dizzy
   Publisher   Code Masters, 1989
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K).z80
   MD5         db6ccbeb2f9c601476efab3cfd28b131
+
+  File        Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K).tap
+  MD5         8e9dda95ae0f73eefda4662a2018f1dd
+
+  File        Dizzy 2 - Treasure Island Dizzy (1989)(Code
+              Masters)(48K-128K)[a].tzx
+  MD5         0e16041c81531ba04cf80bef1643c88d
+
+  File        Dizzy 2 - Treasure Island Dizzy (1989)(Code
+              Masters)(48K-128K)[a2].tzx
+  MD5         487e7c7ff68fcb44d61782110315ede6
+
+  File        Treasure Island Dizzy (1989)(Code Masters)(48K-128K).tzx
+  MD5         e8c31db3f76f35c56f3d9039f7801eab
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -56,6 +71,7 @@
               1.5: in default Dizzy is bright white, as the original draws him
               1.6: Enhanced: every picture painted (Dizzy, the scenery,
               objects, the panel, the lettering); the default is 1.5's
+              1.7: accepts 4 more known dumps
 
   Note        Keys: Z and X walk, Space jumps; the game's controls menu has
               the rest. The 128K release with its AY music. Default: the

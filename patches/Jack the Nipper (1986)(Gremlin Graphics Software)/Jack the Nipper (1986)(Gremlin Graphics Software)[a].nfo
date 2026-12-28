@@ -7,13 +7,26 @@
 -- GAME ----------------------------------------------------------------------
   Title       Jack the Nipper
   Publisher   Gremlin Graphics, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Jack the Nipper (1986)(Gremlin Graphics Software)[a].z80
   MD5         4c5398b8bcfd88ebd83656f01c3aca21
+
+  File        Jack the Nipper (1986)(Gremlin Graphics Software Ltd)[a].tzx
+  MD5         9d3d66a4bd25c98ce5989797f3f616a4
+
+  File        Jack the Nipper (1986)(Gremlin Graphics)[a2].tzx
+  MD5         61676f32b541120baa190423cf8832b9
+
+  File        Jack The Nipper (1986)(Kixx)[Re-Release].tzx
+  MD5         0429017156a8c4fc6623585a54cdb192
+
+  File        Jack the Nipper (1986)(Gremlin Graphics Software Ltd).tzx
+  MD5         f5b1ccc39227a9689fc52845a43ccd8b
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -35,6 +48,8 @@
   Changes     1.0: figures as Next sprites; Enhanced colours (every figure
               painted) as a menu choice.
               1.0: the loading picture shows while the patch applies
+              1.1: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Jack, the grown-ups, the pickups and the effects (the pea,
               sparkles, smoke) are hardware sprites, so a figure no longer

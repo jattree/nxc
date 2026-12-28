@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Pssst
   Publisher   Ultimate Play The Game, 1983
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,15 @@
 
   File        Pssst (1983)(Ultimate Play The Game)[a][16K].tzx
   MD5         27d9876d386785884fd66d0f61aa923d
+
+  File        Pssst (1983)(Ultimate Play The Game)(16K)[a].z80
+  MD5         6515eb52c5216370de6f1ef2bbcaad4c
+
+  File        Pssst (1983)(Ultimate Play The Game).tap
+  MD5         cff058a0aee6279e7a2b004e4519fbab
+
+  File        Pssst (1983)(Ultimate Play The Game)(16k).tap
+  MD5         26193865f680c52a781c67f6fcfe6299
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -46,6 +55,8 @@
               the Next's DivMMC automap switched off at the start: NextZXOS
               leaves it on, and on current cores that could crash the game or
               spoil its drawing
+              1.2: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Robbie, his spray cans, the spray and the pests are hardware
               sprites in their own colours, laid on the pixels the game still

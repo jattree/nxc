@@ -7,13 +7,23 @@
 -- GAME ----------------------------------------------------------------------
   Title       The Arc of Yesod
   Publisher   Thor Computer Software, 1985
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Arc of Yesod, The (1985)(Thor Computer Software)[128K].z80
   MD5         f58236395e737aaa0fac1f8476711ad8
+
+  File        Arc of Yesod, The (1985)(Thor Computer)(128K).tap
+  MD5         cf2e3861e0e602f5c410c8a02b2db855
+
+  File        Arc of Yesod, The (1985)(Thor Computer)(128K).tzx
+  MD5         09b2ed0c71a45978b7079e6523315c58
+
+  File        Arc of Yesod, The (1985)(Thor Computer)(128K)[a].tzx
+  MD5         ab0198db37fce5643c1fdf2ea96f186d
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -35,6 +45,8 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.3: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

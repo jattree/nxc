@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Bubble Bobble
   Publisher   Firebird, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Bubble Bobble (1987)(Firebird Software)[48-128K].tzx
   MD5         05d19da37f3af12f91b1aa8f7a069809
+
+  File        Bubble Bobble (1987)(Firebird)(48K-128K).tap
+  MD5         cc68d60b3f28bdc70dacf6bf05c5e8aa
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -30,6 +34,8 @@
               colourist not named.
 
   Changes     1.0: first release.
+              1.1: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Bub, Bob, the enemies, the bubbles and letters, the fruit and
               power-ups, the rocks, fireballs and bottles, the giant bonus

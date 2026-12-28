@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cyclone-1985-vortex-a-a",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "cyclone",
     "title": "Cyclone"
@@ -25,6 +25,30 @@
           "sha256": "6b3f76b237b3c947a4578b5ba5446fbd00f5c8d5d0f84e85c6ddb4ee8789f59f"
         }
       ]
+    },
+    "target-1": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (19xx)(Vortex Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "bf0f77a75babde023e4f0a8f64bf8a28c1756f463f0517e934a0cdef075f3489"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex)[a2].tap",
+          "kind": "tap",
+          "size": 48533,
+          "sha256": "d5f0b2bea033bcd7b0eae3784abc03f2dd27074bd020b89baffe27f2ddc79a88"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "59a35b2a71ba8e3e21b958656967fb074a02bc1853323ee10a91543755c7aab4",
@@ -45,7 +71,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "e374580b88b276f65a0fb641474dd0b1a4339f8ac08a28d22c1f89fe97218349",
@@ -67,7 +95,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e"
+          "target-0": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-1": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-2": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e"
         }
       },
       "spans": []
@@ -93,8 +123,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "cd2db055099932b6d6f84baa77506ec0be52dc2dcff9c7029ede90f0d4e78a48",
-    "patch_version": "1.4",
+    "patch_sha256": "e4c4ce46ee2aa649ef21d50932db7fcb88b68aedea72b55343fa19d64491f3e2",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -141,14 +171,14 @@
     "patch_info": {
       "publisher": "Vortex, 1985",
       "patch_by": "Dean Woodyatt",
-      "version": "1.4",
       "build_screen": "nex",
+      "version": "1.5",
       "build": "cyclone_sprites (NexClash main 102091f, alt ROM rom3 fill with the v2.10 fix-ups; loading screen)",
       "nex_md5": "d06094fa24f1a4819d7959dee301f363",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release",
       "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved; 1.2 played by the owner in JNext 2026-11-07: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. 1.4 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: plays at the original's pace (1.1 ran about 16 percent slow); the helicopter and aircraft no longer lag a frame behind the scenery | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: the added white outline is gone: the helicopter and aircraft keep their black ink and the white areas inside it, with nothing added outside; the loading picture shows while the patch applies",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: plays at the original's pace (1.1 ran about 16 percent slow); the helicopter and aircraft no longer lag a frame behind the scenery | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: the added white outline is gone: the helicopter and aircraft keep their black ink and the white areas inside it, with nothing added outside; the loading picture shows while the patch applies | 1.5: accepts 2 more known dumps (same game memory, tested with the python tool only)",
       "notes": "Works on NextZXOS v2.10 from 1.1. From 1.2 it plays at the original's pace: three measured runs came to +0.2%, +0.1% and -1.0% against the original (1.1: +16.6%), in JNext, 2026-11-07. Known issues: the pace evens out over a few game updates rather than update by update: in one run the slowest 20-update stretch was 7.6% behind and the quickest third 2.3% ahead. Missing: no Enhanced colour set; on this release's file the replay check did not reach the cyclone, crates, landing or game over (the engine's own recordings with aircraft, a crash and game over replay identically)."
     },
     "patch_proof": {
@@ -156,7 +186,8 @@
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: 1.4 played by the owner, good (2026-11-29); 1.3 played by the owner, good (2026-11-26)",
       "pace": "ORIGINAL",
       "hardware_when": "2026-11-29",
-      "replay": "1.4: the outline change checked in JNext pictures (118 added white edge pixels before, 0 after) and all 32 selections with the fix on and 32 with it off rebuild. 1.2: NexClash main 102091f, selftest --game cyclone --verify on the engine's own snapshot: 5 recordings IDENTICAL (9,851 frames, 1,152 renders, 31 with an aircraft; a crash and game over), unit PASS, negative control 14/14; the v2.10 fix checked in NexClash's Next model: alt ROM image on v2.10 holds v2.09's bytes at all 11 fix-up sites. 1.1: NexClash's ROM path check (nextboot.rom_paths) on the v2.10 ROM3, 7 recordings, 194456 frames: the ROM bytes the game runs are the same as on v2.09 (1.0: BEEPER 0x03C1-0x03C4 differs in all 7). 1.0: 2 bot recordings from this file, 30000 frames: IDENTICAL, 5575 helicopter plots, 1012910 sprite pixels. Negative controls 6/6 detected. Dean's recordings desync on this file at once"
+      "replay": "1.4: the outline change checked in JNext pictures (118 added white edge pixels before, 0 after) and all 32 selections with the fix on and 32 with it off rebuild. 1.2: NexClash main 102091f, selftest --game cyclone --verify on the engine's own snapshot: 5 recordings IDENTICAL (9,851 frames, 1,152 renders, 31 with an aircraft; a crash and game over), unit PASS, negative control 14/14; the v2.10 fix checked in NexClash's Next model: alt ROM image on v2.10 holds v2.09's bytes at all 11 fix-up sites. 1.1: NexClash's ROM path check (nextboot.rom_paths) on the v2.10 ROM3, 7 recordings, 194456 frames: the ROM bytes the game runs are the same as on v2.09 (1.0: BEEPER 0x03C1-0x03C4 differs in all 7). 1.0: 2 bot recordings from this file, 30000 frames: IDENTICAL, 5575 helicopter plots, 1012910 sprite pixels. Negative controls 6/6 detected. Dean's recordings desync on this file at once",
+      "emulator": "1.2, 2026-11-07: JNext 1.1.104 headless through the Browser and the real loader on a private copy of the v2.09 card: menu shows v1.2, loading screen, play reached, the map (M) shown; /tmp/NEXCLASH.NEX equal to apply; flicker check frames 1000-1299: 0 out of step (the engine before this change: 11 in 300, NexClash #119). 1.1, 2026-11-06: JNext 1.1.104 headless, through the Browser and the real loader on System/Next 26.11 (NextZXOS v2.10) and on v2.09: reached play, keys answered, beeper sound in the recorded audio, /tmp/NEXCLASH.NEX equal to apply; 1.0 on 26.11: hangs at the start of play (BEEPER runs into RAM). 1.0: JNext 1.1.104 headless: plain and sprites reach play, nobody played; with the loading screen: JNext 1.1.104 headless through the real loader, MD5 exact, reached the screen, the game and play frames, viewed; no person played it; JNext 1.1.104 headless through the real loader, 2026-11-03: chosen in the Browser with every cheat on, /tmp/NEXCLASH.NEX equal to apply"
     }
   }
 }

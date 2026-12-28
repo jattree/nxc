@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cyclone
   Publisher   Vortex, 1985
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Cyclone (1985)(Vortex)[a][a].z80
   MD5         2f151f785c1b3727cf3187aec2111f76
+
+  File        Cyclone (19xx)(Vortex Software).sna
+  MD5         c8be4e51d87d06d93b4b84051673cefb
+
+  File        Cyclone (1985)(Vortex)[a2].tap
+  MD5         0dfd006a7eca510cf7361eafab7c8c45
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -36,6 +43,8 @@
               aircraft keep their black ink and the white areas inside it,
               with nothing added outside; the loading picture shows while the
               patch applies
+              1.5: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Works on NextZXOS v2.10 from 1.1. From 1.2 it plays at the
               original's pace: three measured runs came to +0.2%, +0.1% and

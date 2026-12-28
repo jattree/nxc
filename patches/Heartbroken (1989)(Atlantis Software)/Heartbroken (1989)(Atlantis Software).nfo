@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Heartbroken
   Publisher   Atlantis Software, 1989
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Heartbroken (1989)(Atlantis Software).tap
   MD5         7d3b5f6c8fefaa84eba29cfb6b1cc2b5
+
+  File        Heartbroken (1989)(Atlantis).tzx
+  MD5         dc9efc4df1be24cfd5f9253cf30440ad
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -24,6 +28,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.97% measured)
+
+  Changes     1.1: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

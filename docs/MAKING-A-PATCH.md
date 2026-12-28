@@ -129,6 +129,18 @@ To accept another dump, which must rebuild the same banks or is refused:
 python tools/nxc.py add-dump Game.nxc Game.z80 Other.z80 -o Out.nxc
 ```
 
+A published patch has its recipe beside it, which names the patch's checksum, its version and every file it accepts. After
+`add-dump`, `version`, `set`, `credit` or `help`, bring the recipe up to date, or the recipe tools refuse the pair:
+
+```sh
+python tools/nxcr_update.py Game.nxc Game.z80 Other.z80
+python tools/nxcr_update.py patches path/to/your/games
+```
+
+It finds the files by size and MD5, whatever their names, rebuilds the recipe's views with each of them, and says which
+accepted files it did not find. Then take the assets out with each file, which it does not do itself:
+`python tools/nxcr_check_release.py Game.nxc Other.z80`. Both need jsonschema, as the other recipe tools do.
+
 A `.nex` with a loading screen is packaged too, in `V1.0` to `V1.2` screen types. Such a screen may be art
 the player's file doesn't hold, and the patch then holds it, encrypted.
 

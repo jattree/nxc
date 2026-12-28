@@ -7,13 +7,38 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cabal
   Publisher   Ocean Software, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Cabal (1988)(Ocean)[128K].z80
   MD5         567b14cb6be3b9cd0c30bdacbb2be0c0
+
+  File        ARCADE COLLECTION 33 - Cabal (1991)(Hit Squad, The)(128K).tzx
+  MD5         63c740461f4a4d2e680fe77ccef31d11
+
+  File        Cabal (1989)(Ocean)(128K).tzx
+  MD5         a7b463bd597e602fca98ade51a9e3f3b
+
+  File        Cabal (1989)(Ocean)(48K-128K)[a2].tzx
+  MD5         5ae15c38a436fdaa41269e2b2d1736d1
+
+  File        Cabal (1989)(IBSA)(128K)(ES)(en)(Side B)[re-release].tzx
+  MD5         d2bab3a8903bc26861fef4d6edba71e2
+
+  File        Cabal (1989)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx
+  MD5         caed2e0f4471f0fb3fe90e06e5334791
+
+  File        Cabal (1989)(Erbe)(128K)(ES)(en)[re-release].tap
+  MD5         7bfcec607d43c854c35e2321b912de16
+
+  File        Cabal (1989)(Ocean)(128K)[a].tap
+  MD5         76c5e8a03ff562d2c89908b0586e6247
+
+  File        Cabal (1989)(Ocean)(128K)[a].tzx
+  MD5         76ce6dbdead62702a23f9ca8ae9c6542
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -55,6 +80,8 @@
               moving figure painted in full colour from the owner's approved
               painting, the game's black lines and holes kept; the default
               game is unchanged, byte for byte 1.0
+              1.2: accepts 8 more known dumps (same game memory, tested with
+              the python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.comando-tracer-1989-dinamic-software-es",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "comando-tracer",
     "title": "Comando Tracer"
@@ -32,6 +32,54 @@
           "sha256": "307d9df8a41f5580bfc6ef513b8be3ff210dbc9fac5de74eee8c46112ac21926"
         }
       ]
+    },
+    "target-1": {
+      "release": "Zigurat, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Quatro (1989)(Zigurat)(ES)[a].tzx",
+          "kind": "tzx",
+          "size": 46682,
+          "sha256": "26a4c7cdbc782e66c8e41d9e28986a9d88a94e8242e133164e17d370c681dc43"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Dinamic, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic)(48K-128K)(ES)[a].tzx",
+          "kind": "tzx",
+          "size": 46650,
+          "sha256": "6402b671c32d5d63ff9c666a80cfe1b834a9bd115aa1999b19c83a37428efc9e"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Dinamic, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic)(48K-128K)(ES).tzx",
+          "kind": "tzx",
+          "size": 46758,
+          "sha256": "3766de68ffa83cedf4f3c9ed0b4256b48a9398249a8a14f4014d8263d2b97833"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Dinamic, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Tracer (1989)(Dinamic)(48K-128K)(ES).tap",
+          "kind": "tap",
+          "size": 46722,
+          "sha256": "83d9d391a40c8db739fd8fc2a3789a20498b0f51a46d2a8a8a24de6b008f795c"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +87,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "fe0568dd370aa7a0a91e46dc9335224b488f7cc706ced2ea98959cda5ffde678",
@@ -53,7 +105,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "a3801cec3c234640d2540d4e12e15ab0762b5ade9935e3bdb79b04c37181fcf4",
@@ -74,7 +130,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "b726950e76019e6e2c49bd5d9012da81d68491a751686ce834900da472d4c5b1",
@@ -96,7 +156,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db"
+          "target-0": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-1": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-2": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-3": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db",
+          "target-4": "8340a583ad0562e255a34b4962b5546f521badde94907da5d7049be513a474db"
         }
       },
       "spans": []
@@ -144,8 +208,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "d94a0d8e332f4515e61a5598dd619256d24d3cc529304970af434a1321a69ab6",
-    "patch_version": "1.1",
+    "patch_sha256": "ed7c5f6a70469aacefe7c5c3de8c47d826683bd50d2196f84858648d9ae1eb13",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -202,14 +266,14 @@
       "publisher": "Dinamic Software",
       "patch_by": "Jon Attree",
       "fix_label": "Colour clash fix",
-      "version": "1.1",
       "game_language_name": "Spanish",
       "build_screen": "nex",
+      "version": "1.2",
       "game_language": "es",
       "language_codes": "English=en",
       "text_by": "Summit Software, 1992",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.0: Hardware sprites retain the foreground, original colours and black lines. | 1.1: English language option, the text of the 1992 English release; Spanish stays the default. The GAME OVER box, the high-score table and the end-of-planet fade and bonus screens now show as in the original (1.0 kept the last playfield picture and its sprites over them).",
+      "changes": "1.0: Hardware sprites retain the foreground, original colours and black lines. | 1.1: English language option, the text of the 1992 English release; Spanish stays the default. The GAME OVER box, the high-score table and the end-of-planet fade and bonus screens now show as in the original (1.0 kept the last playfield picture and its sprites over them). | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only)",
       "tested": "1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.1 (English text, game-over and end-of-planet screens) played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "cheats_source": "Infinite lives, Ignore time limit, Infinite energy, Keep used colours and Use any colour are the TOSEC companion POKEs for this release, each checked in play. Hold to fire was found in the weapon routine: holding Space fires again after the game's own cooldown. All six off by default.",
       "trainers_played": "Five archive trainers and Hold to fire. All six off by default.",

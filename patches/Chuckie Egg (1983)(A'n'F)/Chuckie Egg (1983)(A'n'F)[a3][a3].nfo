@@ -7,13 +7,35 @@
 -- GAME ----------------------------------------------------------------------
   Title       Chuckie Egg
   Publisher   A'n'F, 1983
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Chuckie Egg (1983)(A'n'F)[a3][a3].z80
   MD5         cddc0cfea8259d0c497b50fae0acd27e
+
+  File        Chuckie Egg (1983)(A'n'F)[a2].tap
+  MD5         35890a992341079c72cbb604efb6eaf8
+
+  File        Chuckie Egg (1983)(A'n'F)[a].tzx
+  MD5         9ef2c861827ae648d0b3f69855148c51
+
+  File        Chuckie Egg (1983)(A'n'F)[a3].tzx
+  MD5         970cd36dd4315d0bb2ec725c9313c39c
+
+  File        Chuckie Egg (1983)(A'n'F).tzx
+  MD5         08804f90e4a45aaa8180cc1338248033
+
+  File        Chuckie Egg (1983)(A'n'F)[a4].tzx
+  MD5         b3e6371f1eb3812b709479ed947e0122
+
+  File        Chuckie Egg (1984)(Pick & Choose).tzx
+  MD5         a5dc796f1cd416cba10c3d0073b8dbd9
+
+  File        Chuckie Egg (1983)(A'n'F)[a3].tap
+  MD5         af01e1fc0630a7fab0e5ae997a1dc775
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -35,6 +57,8 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.2: the loading picture shows while the patch applies
+              1.3: accepts 7 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Works on NextZXOS v2.10 from 1.1. Known issues: the game reads a
               few ROM bytes as data and gets the Next ROM's values, not the

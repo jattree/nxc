@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.comando-quatro-1989-zigurat-es",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "comando-quatro",
     "title": "Comando Quatro"
@@ -32,6 +32,42 @@
           "sha256": "af37add5837bc0ca58bdf9cae6c550a0b547201d269c060eca36bbcd05dfde0d"
         }
       ]
+    },
+    "target-1": {
+      "release": "Zigurat, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Quatro (1989)(Zigurat)(ES).tap",
+          "kind": "tap",
+          "size": 49485,
+          "sha256": "5f1357f8988af83fd2403a12618fcabae9f1c72a58cdbf5e63c44810bea9846b"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Zigurat, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Quatro (1989)(Zigurat)(ES).tzx",
+          "kind": "tzx",
+          "size": 49608,
+          "sha256": "19c6cb2a974118898fcb260b00be707df0f856e77f7610665a651d32d613ccad"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Zigurat, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Quatro (1989)(Zigurat)(ES)[a2].tzx",
+          "kind": "tzx",
+          "size": 49510,
+          "sha256": "03838f58631ed7e0c4bb9bbd793c10be9a9a9c234c62d6f27751e8a7cdbed0c8"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +75,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "623c3448c7c8af248ab1a28b0bc72d6215c919c3ad361035b55c2cc50c0d4ef6",
@@ -52,7 +91,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "8ce63283bfcdafdb09aaf02224698d3300a904c90d0e5bb57f0ad607ad0f4947",
@@ -74,7 +116,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066"
+          "target-0": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066",
+          "target-1": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066",
+          "target-2": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066",
+          "target-3": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066"
         }
       },
       "spans": []
@@ -100,8 +145,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "31840db96c1f4d7f0ef10feb1c0b0d5e52f0b1713515b1e37009e3f34a0c27b9",
-    "patch_version": "1.1",
+    "patch_sha256": "89e1bff830db902e006a039165ee54d3b7b67464c32d6e17f5ee76ad86c4c9af",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -136,12 +181,12 @@
     "patch_info": {
       "publisher": "Zigurat / GameSoft, 1989",
       "patch_by": "Jon Attree",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "build": "comando_quatro v1.0 (NexClash main c086e2b + engine comando_quatro, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: any key at the picture; menu 1 keyboard, 2 Kempston, 3 define keys. Q up, A down, O left, P right, Space fire, 1 to 4 pick a commando, C the game's colour switch, 0 pause, 8 abort. The original look with the clash gone: each figure's ink is drawn on Layer 2 over the original bitmap, in the game's own order, and scenery keeps its own colours where the original painted cells in the figure's ink. The menu and a few messages are in Spanish; no text matters in play. The 48K game with its beeper sound; fits a 1MB Next. Known issues: with the C switch off, figures the game then leaves unpainted stay in the cell's ink, as in the original; pace in JNext against the original, 6 runs of 800 updates over the four zones, state in lockstep: whole runs -0.47 to -0.27%, quiet thirds -0.41 to -0.11%, busy thirds -0.74 to -0.55%, slowest 20 updates up to +1.09%. Missing: Enhanced (no source: potential rated only); no English set; natural play past the first rooms of each zone.",
-      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot, restore and copy run whole at 28 MHz in pace windows; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; two tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot, restore and copy run whole at 28 MHz in pace windows; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; two tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only)",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "The archive's POKEs for this release, each tested in the simulator, same keys with and without it, 3 seeds x 12,000 frames: Infinite Energy (no commando loses a life; 8 to 13 lost without) and Infinite Time (the time bar never moves, against all 64 positions without). Both offered.",
       "nex_md5": "4d5b233a4e42580fd2993ea5089ab1ca"

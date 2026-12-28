@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.martianoids-1987-ultimate-play-the-game",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "martianoids",
     "title": "Martianoids"
@@ -25,6 +25,30 @@
           "sha256": "f7680957398097df5de9f5f25c1000d687e4de0b12e8adf182c810ac40e47e43"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Martianoids (1987)(Ultimate Play The Game)[a].tap",
+          "kind": "tap",
+          "size": 36197,
+          "sha256": "0f87764d1ed5304d628281cca66775e18633d686ed623c28bc4ef53a93e51d2c"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Martianoids (1987)(Ultimate Play The Game).tzx",
+          "kind": "tzx",
+          "size": 36255,
+          "sha256": "86d5a8ceec9a59e4ffcc7b6e6366adf14030ea3e8fede9a3801f5cd8a78e126d"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "b16587b2d1676b1fe4ab96601dbead2c9b8d6716b4eb09fd7aa46748620958d2",
@@ -45,7 +71,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "b7d38fd35bd34df2b09c8d4f56380183dba9baeeb65485702fa604d856d9937b",
@@ -65,7 +93,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "909b91c2fefb6c1ae331e8890f9958e79ea7146a2556b4bad551cbdb68861df2",
@@ -86,7 +116,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "357cdb9630a724ad0592326d11c70fc678302a67a1d7a4f48d1aec8a0b1bffe3"
+          "target-0": "357cdb9630a724ad0592326d11c70fc678302a67a1d7a4f48d1aec8a0b1bffe3",
+          "target-1": "357cdb9630a724ad0592326d11c70fc678302a67a1d7a4f48d1aec8a0b1bffe3",
+          "target-2": "357cdb9630a724ad0592326d11c70fc678302a67a1d7a4f48d1aec8a0b1bffe3"
         }
       },
       "spans": []
@@ -131,8 +163,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "43b6538ca3b2644abcc5a7b386d55b9cf30c9a156ad0d457a5eea3ab4c4f6583",
-    "patch_version": "1.1",
+    "patch_sha256": "5aa68fa8d6cb809f7ad4a5e3b150631570d9c39dd58a881349662f8e58dc2d36",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -179,13 +211,13 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "fix_label": "Original colours",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "title": "Martianoids",
       "build": "martianoids (NexClash main 682f749 + martianoids engine 4181ac1)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: on the game's menu 1 keyboard, 2 Kempston, 3 cursor or 4 Interface II, then 0 to start. The default is the original game, picture and all: its play area is drawn in one colour, so it never had colour clash; the patch gives it Sinclair's whole 48K ROM so it runs on NextZXOS 26.11. Enhanced paints the figures in their own colours and lays a coloured checker floor, drawn on the Next's Layer 2 behind the original's own screen, so the game's masks, XOR effects, panel and map stay as they were. The original 48K game with its beeper sound; fits a 1MB Next. Known issues: the original's low update rate and its small frame-to-frame timing variation remain; in JNext it runs 1.2 to 1.4 percent faster than the original in every scene measured. Missing: not reached in testing: natural play to the end, joysticks.",
-      "changes": "1.0: Enhanced colours, painted by Jon Attree, drawn in order on a double-buffered Layer 2 view inside the original play area; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; three cheats from the archive, corrected. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies",
+      "changes": "1.0: Enhanced colours, painted by Jon Attree, drawn in order on a double-buffered Layer 2 view inside the original play area; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; three cheats from the archive, corrected. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only)",
       "tested": "Played by the owner in JNext 1.1.104, 2026-11-07: approved. Run by script through the real loader on NextZXOS v2.09 and 26.11 card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "The archive's POKEs checked against this exact release. Infinite lives covers both of the original's loss paths (the archive missed one); Infinite battery covers the meter and both collision drains; Protect sectors takes the original's own protected-sector branch instead of the archive's unsafe RET.",
       "enhanced_1": "Your robot in blue with a white dome, the Martianoids in purple, the pylons cyan-striped on orange bases, items in their own colours and explosions orange, on a dark blue checker floor; the panel, score, battery and map unchanged. No outlines added.",

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.official-father-christmas-game-the-1989-alternative",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "the-official-father-christmas-game",
     "title": "The Official Father Christmas Game"
@@ -25,6 +25,66 @@
           "sha256": "cf3f1b3f521d4a33f792e12bb9da8337e9ead9960b01e67eb237767735eecf5a"
         }
       ]
+    },
+    "target-1": {
+      "release": "Alternative, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Official Father Christmas Game, The (1989)(Alternative).tap",
+          "kind": "tap",
+          "size": 43745,
+          "sha256": "d8b7a0eda688c6512ebce44b54296e7cafd8487c6989575b9496bfa032793adc"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Alternative, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Official Father Christmas Game, The (1989)(Alternative)[a].tzx",
+          "kind": "tzx",
+          "size": 43779,
+          "sha256": "4c4bc229615b8812ba96978cbb2030df38fddc96e0277a2a971cbcfa180a3956"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Alternative, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Official Father Christmas Game, The (1989)(Alternative)[a2].tzx",
+          "kind": "tzx",
+          "size": 43809,
+          "sha256": "b160a2602b56bf7486442fde261549c44f013335e2589e9e70bc6b99a9aad5bb"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Alternative, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Official Father Christmas Game, The (1989)(Alternative).tzx",
+          "kind": "tzx",
+          "size": 43809,
+          "sha256": "9519384215769f4cccf9d8089ab663997fb26ad61c5ffe018c834ed0ab102acf"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Alternative Software Ltd, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Official Father Christmas Game, The (1989)(Alternative Software Ltd).tap",
+          "kind": "tap",
+          "size": 43761,
+          "sha256": "37e18e25736ee56c671eb6e18730a176494ba5b59ed7b279da5efa835dc4df65"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +92,12 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "50712407bae0b1b019e7e4869b9e471cedde0407e601c491c5f89757b2261d88",
@@ -45,7 +110,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "277bc36bad04d8d879fa56d991907fa621cf6e054d282f6b26c3b8a18f420372",
@@ -67,7 +137,12 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850"
+          "target-0": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-1": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-2": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-3": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-4": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-5": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850"
         }
       },
       "spans": []
@@ -93,8 +168,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "10a4cbadc90e0ebd1997c65fcef73b713067e96b022c4cf26838790d704d93e0",
-    "patch_version": "1.1",
+    "patch_sha256": "fd2ffca482a07379df590d7488b032ae7418a9d1a23a1cb693257f39d0649fca",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -125,12 +200,12 @@
     "patch_info": {
       "publisher": "Alternative Software, 1989",
       "patch_by": "Jon Attree",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "build": "father_christmas v1.0 (NexClash main c086e2b + engine father_christmas, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: on the menu 1 keyboard, 2 Sinclair, 3 Kempston; on the name wheel O and P turn it, Space picks, ED. ends it. In play P right, O left, Q up, A down, Space fire. The original look with the clash gone in level 1, the house: Santa and the elves keep their white at the table, the stool and the ladders, where they used to take the cell's colour; the scenery keeps its own. Their ink is drawn on Layer 2, in the game's order, over the original bitmap. Levels 2 (white on black) and 3 (the sky's bands, by design) are as the original. Fits a 1MB Next. Known issues: pace in JNext -0.15% to -0.09% over whole runs, slowest 20 updates +0.67%. Santa's top rows can lag a frame at the table and ladders. Missing: an Enhanced colour set; natural play to the end; hardware untested.",
-      "changes": "1.0: level 1's figures in their own white on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; their plots and restores at 28 MHz; the overlay off at room builds and text screens | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies",
+      "changes": "1.0: level 1's figures in their own white on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; their plots and restores at 28 MHz; the overlay off at room builds and text screens | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only)",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy; 1.0 not yet played by the owner; published at his request",
       "nex_md5": "e2b5b402605473937a5b7738463c8747"
     },

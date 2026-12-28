@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Atom Ant
   Publisher   Hi-Tec, 1990
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Atom Ant (1990)(Hi-Tec)(48K-128K).tap
   MD5         404e992b4edceb10ef8fae9dfaac364b
+
+  File        Atom Ant (1990)(Hi-Tec)(48K-128K).tzx
+  MD5         5508bf4b524c8a0ad82b63391776333b
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -46,6 +50,8 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: on the game's menu 1 keyboard (Q up, A down, O left, P
               right, SPACE fire), 2 Kempston, 3 Interface 2. In play F pauses,

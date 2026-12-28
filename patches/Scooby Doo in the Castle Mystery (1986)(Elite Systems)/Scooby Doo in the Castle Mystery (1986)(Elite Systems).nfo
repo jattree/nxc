@@ -7,13 +7,21 @@
 -- GAME ----------------------------------------------------------------------
   Title       Scooby Doo in the Castle Mystery
   Publisher   Elite, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Scooby Doo in the Castle Mystery (1986)(Elite Systems).z80
   MD5         8a82e06f6829a2a1c30781491cfbc42e
+
+  File        Scooby Doo in the Castle Mystery (1986)(Elite Systems).tap
+  MD5         7179d7290c009f6c6bba30c81fe142e8
+
+  File        Scooby Doo in the Castle Mystery (1986)(Elite Systems)[cr Rudy -
+              Futuresoft].tzx
+  MD5         ee0d1300113f86eb45ceeba0e06fac4b
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -45,6 +53,8 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: ENTER starts, J then K Kempston (or I, C), K keyboard, P
               practice; X right, Z left, O up, K down, P punch, U pause, Y

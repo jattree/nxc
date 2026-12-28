@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hysteria
   Publisher   Software Projects, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Hysteria (1987)(Software Projects).z80
   MD5         744a9304515fb959cc2cc2abdef7eb80
+
+  File        Hysteria (1987)(Software Projects)[a].tap
+  MD5         7356a290783e96a906d0b6df9e1880bb
+
+  File        Hysteria (1987)(Software Projects).tzx
+  MD5         308dfa4c9ab929fec9d105be2ba48765
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -50,6 +57,8 @@
               painting, with the game's black lines kept and its holes and the
               edge round each figure see-through. The default game is
               unchanged, byte for byte 1.0.
+              1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Needs a 2 MB Next. Press 1 at CHOOSE for keyboard. O and P move,
               Space fires.

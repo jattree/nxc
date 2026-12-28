@@ -7,14 +7,24 @@
 -- GAME ----------------------------------------------------------------------
   Title       RoboCop
   Publisher   Ocean, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Robocop (1988)(Ocean)[128K].z80
   MD5         f983205b12d6617b068a227ce7800ad4
   Source      TOSEC
+
+  File        RoboCop (1988)(Ocean)(48K-128K)[h M.E.R.C.H.E.].tap
+  MD5         7651acda8b3a0e722784868f5fdaf829
+
+  File        RoboCop (1988)(Musical 1)(48K-128K)(ES)(en)[re-release].tzx
+  MD5         5f99dbb47e9aa5cb44029ddefe94ba6d
+
+  File        RoboCop (1988)(Erbe)(48K-128K)(ES)(en)[re-release].tzx
+  MD5         7253fc1516b63a5b84b0cc99e3e60582
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -43,6 +53,8 @@
               greens, drawn over the figures where the game puts it. With
               either line off, the original game. ED-209 and the four pickups
               stay part of the scenery, as the game draws them.
+              1.1: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: on the title press 0 for the controls menu: 1 keyboard, 2
               Sinclair, 3 Kempston, 4 define keys. Two looks only: the owner's

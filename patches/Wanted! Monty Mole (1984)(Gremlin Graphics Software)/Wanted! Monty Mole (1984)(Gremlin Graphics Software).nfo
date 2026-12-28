@@ -7,13 +7,29 @@
 -- GAME ----------------------------------------------------------------------
   Title       Wanted! Monty Mole
   Publisher   Gremlin Graphics, 1984
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Wanted! Monty Mole (1984)(Gremlin Graphics Software).tap
   MD5         b0e0ce98a04c2372e679698f25fd56e1
+
+  File        Wanted - Monty Mole (1984)(Gremlin Graphics)[a].tzx
+  MD5         e2f60f99cbb5261ed275116b36fb4b86
+
+  File        Wanted - Monty Mole (1984)(Gremlin Graphics)[a2].tzx
+  MD5         c60502e9d05c9478607ba61f5f45f0b4
+
+  File        Wanted - Monty Mole (1984)(Gremlin Graphics)[a3].tap
+  MD5         9fde320d46317f71afc3a5f915f037f5
+
+  File        Wanted - Monty Mole (1984)(Gremlin Graphics)[a3].tzx
+  MD5         20fa8d439dec805f3d9a58868f275820
+
+  File        Wanted! Monty Mole (1984)(Gremlin Graphics Software).z80
+  MD5         2435c5b4870ee326f7ebab0de5efa4c2
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -31,6 +47,8 @@
               the original's; option 6 shows the original view.
               1.1: the outdoor player uses the original black silhouette. The
               mine retains the white sprite.
+              1.2: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        The opening yard displays Monty once, on the native bitmap.
               Underground figures retain their independent inks.

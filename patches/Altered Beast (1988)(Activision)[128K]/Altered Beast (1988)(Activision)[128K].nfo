@@ -7,13 +7,26 @@
 -- GAME ----------------------------------------------------------------------
   Title       Altered Beast (128K)
   Publisher   Activision, 1988
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Altered Beast (1988)(Activision)[128K].z80
   MD5         9df49e056fdf38a2f6da21fc4dfbf34f
+
+  File        Toda Maquina II, A - Altered Beast (1990)(Erbe)(ES)(en).tzx
+  MD5         d503af31213934dd58625c56a67418d8
+
+  File        Altered Beast (1989)(Activision)(48K-128K).tzx
+  MD5         ed0e4f70ba7bf6d2eeb50907fff356df
+
+  File        Altered Beast (1989)(Activision)(48K-128K)[a2].tzx
+  MD5         851c2a6c433b430dc355b079cb16d49f
+
+  File        Altered Beast (1989)(MCM)(48K-128K)(ES)(en)[re-release].tzx
+  MD5         06e971dde4e40940e5b7527e5ff208ef
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -39,6 +52,8 @@
               original's pace, the panel stays still; game over goes back to
               the title instead of waiting for a tape
               1.4: the loading screen shows while the Next patches
+              1.5: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: SPACE starts; 6 left, 7 right, 8 duck, 9 jump, 0 punch;
               ENTER on the menu adds a second player. Every figure, graves and

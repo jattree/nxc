@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Elite
   Publisher   Firebird, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Elite (1985)(Firebird)[a].tap
   MD5         dc48f02c5f7424da52a9819c4b76c15b
+
+  File        Elite - Joystick Club Version (1985)(Firebird)(48K-128K).tap
+  MD5         7357800e60f9e230a9a700985a015725
+
+  File        Elite - Joystick Club Version (1985)(Firebird)(48K-128K).tzx
+  MD5         118578ad8c07917486cf16dafdd497ae
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -27,6 +34,8 @@
   Changes     1.0: the standard release from its tape, original look and pace;
               IM 2 fix; 50 fps title ship; Elite.scr loading screen from
               ENTER; two gameplay toggles
+              1.1: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        The "[a]" tape: the Lenslok check is skipped (the build starts
               at the game's entry after it, at the title with "Load New

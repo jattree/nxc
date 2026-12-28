@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Bruce Lee
   Publisher   U.S. Gold, 1985
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Bruce Lee (1985)(U.S. Gold).z80
   MD5         6e088cc665d1cdbcd32effa061ad6e8e
+
+  File        Bruce Lee (1985)(U.S. Gold)[a].tap
+  MD5         30aec7aa1912b6cdcfdc4354962ae3a1
+
+  File        Bruce Lee (1985)(U.S. Gold).tap
+  MD5         a608628755bb0686910189ec9486b3d5
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -36,6 +43,8 @@
               game or spoil its drawing
               1.2: Hides all 128 sprites at the start; sprites another program
               left switched on could show as squares over the picture
+              1.3: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Original figures with colour clash removed by default; optional
               approved Enhanced figures and all 20 room tiles. Original

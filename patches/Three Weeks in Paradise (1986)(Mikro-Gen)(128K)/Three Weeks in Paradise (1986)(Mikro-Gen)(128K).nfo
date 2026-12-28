@@ -7,13 +7,29 @@
 -- GAME ----------------------------------------------------------------------
   Title       Three Weeks in Paradise
   Publisher   Mikro-Gen, 1986
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Three Weeks in Paradise (1986)(Mikro-Gen)(128K).z80
   MD5         bf0eff8438e543f18e76d14940665d7d
+
+  File        Three Weeks in Paradise (1986)(Mikro-Gen)(128K)[a3].tzx
+  MD5         f02856ac9c21f3a246e7f422a54293d1
+
+  File        Three Weeks in Paradise (1986)(Mikro-Gen)(128K)[a2].tzx
+  MD5         1b0a15763d37c94f825f7712c98db9ec
+
+  File        Three Weeks in Paradise (1986)(Mikro-Gen)(128K)[a].tzx
+  MD5         6be44a4cf959d8057aafc5d620384cd8
+
+  File        Three Weeks in Paradise (1986)(Mikro-Gen)(128K)[a].tap
+  MD5         8b42482bc7bbd775cef0830d9ea33258
+
+  File        Three Weeks in Paradise (1986)(Mikro-Gen)(128K).tzx
+  MD5         f0a8ed0af24a7d764269072fa58fdc7e
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -44,6 +60,8 @@
               the ring off in both colour sets, and Black outline stays
               available with the default colours; the loading picture shows
               while the patch applies
+              1.4: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Figures keep their own lines. Select Black outline for an extra
               black edge on the default colours.

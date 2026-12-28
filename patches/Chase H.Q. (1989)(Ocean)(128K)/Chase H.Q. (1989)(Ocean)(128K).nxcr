@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.chase-h-q-1989-ocean-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "chase-h-q",
     "title": "Chase H.Q."
@@ -32,6 +32,150 @@
           "sha256": "7879d29936ed84354ebf14d4e590f5eb0d2489462e33073af7bf9ae861cb21d8"
         }
       ]
+    },
+    "target-1": {
+      "release": "Erbe, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Toda Maquina II, A - Chase H.Q. (1990)(Erbe)(48K-128K)(ES)(en)(Side A).tzx",
+          "kind": "tzx",
+          "size": 117249,
+          "sha256": "99ff13d7dd0d890ae7849a5c3d13fb3e3a59fe580de943a56e93afbc49c2bdf4"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Arcadia - Chase H.Q. (1989)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 162739,
+          "sha256": "f48d50f3932a153e15b39a5462e1f9b1329455f658691a8199154be0a7f7099e"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 35 - Chase H.Q. (1991)(Hit Squad, The)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 117159,
+          "sha256": "300036c4de4742fcd39e361b56a0b9d8358c4684f66b28fe1cc3acb69f99acd3"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 121292,
+          "sha256": "3a81908a299f3d9e7b6ac9126b501c2067343dae7a13fbf2b7dbd1bd2be9c511"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(48K-128K)[t][a].tzx",
+          "kind": "tzx",
+          "size": 117517,
+          "sha256": "9356c92923fb6354faa8ad4fe7161f89d727063db838d5bcb9c82ec61b791620"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 120871,
+          "sha256": "5d00975e2306b532b0a21347eb049c9b51e95add5aa4785eb0f09e0575fbd996"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(48K-128K)[t].tzx",
+          "kind": "tzx",
+          "size": 117550,
+          "sha256": "34e53733a74fcf0d1810ddaac2fef37e938455996a1f48f4beab199f9f132d56"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Erbe, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 117157,
+          "sha256": "102d94e6a8e02068d4edeff700c019c1720ac39846d47919d09ac038658eeceb"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "IBSA, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(IBSA)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 117249,
+          "sha256": "f204e69bbb24464bad5bdab4eae0bcb7600e3abd027354cdcfb0129a764b9fc7"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Power Up - Chase H.Q. (1991)(Ocean)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 162895,
+          "sha256": "753320497ee4d52a8b7a6fdbb124a0f12209ab26ef42378230e16cfe1a58fbf3"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Power Up - Chase H.Q. (1991)(Ocean)(48K-128K)(Side A)[a].tzx",
+          "kind": "tzx",
+          "size": 162739,
+          "sha256": "5109c0f16b8bb8709f7b273b44f63f4f38737a8024e4cf10c7a47b1d57e77bd3"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chase H.Q. (1989)(Ocean)(48K-128K)(Side A)[a].tzx",
+          "kind": "tzx",
+          "size": 121170,
+          "sha256": "5befa3b1690ade84ee0c4fea9c1a2273db5ee363df8a2db3f113ac15d2c513cd"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +183,19 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "19d67fed1c1e70532364546eab5744926f971bf663e2681cd156432cf06d599b",
@@ -52,7 +208,19 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "c5b3f2e864edd3ca8b71d6e901b93a868b7568aa067a0ec70aa2ae5529fe1d17",
@@ -72,7 +240,19 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "97f35e780a772412efcc3ad594debe228e7d745d5c4fbf2e3f4bd3188116ccf3",
@@ -91,7 +271,19 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
       "banks_sha256": "9db706d620cf205137b25834b3be1d1543c75d5f020bd28ae277eff027e9319e",
@@ -112,7 +304,19 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6"
+          "target-0": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-1": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-2": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-3": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-4": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-5": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-6": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-7": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-8": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-9": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-10": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-11": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6",
+          "target-12": "af45ad5f3e4ba83f9d873bcfa4c069b2859546868907ddeabbf82c42c37030a6"
         }
       },
       "spans": []
@@ -171,8 +375,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f523700d38054e091b347ed53ee578f81f0755a236b688deb666c0b89c56495f",
-    "patch_version": "1.5",
+    "patch_sha256": "d61ebdb766f413cec05ae894db391f2615e714b881a37560d473c03f7e6acf5c",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 0,
@@ -228,8 +432,8 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "fix_label": "Speed",
-      "version": "1.5",
       "build_screen": "nex",
+      "version": "1.6",
       "title": "Chase H.Q.",
       "build": "chase_hq",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
@@ -250,6 +454,7 @@
       "pace_when": "2026-11-08",
       "replay": "1.3 (2026-11-08): two LD A,I reads made double reads (24 bytes of the hidden-ROM page, all three modes); stage 1, 4 runs of 800 updates in each mode: 90 game addresses equal at every update, pace within 0.04 points of 1.2. 1.2 (2026-11-08): Orig. pace only, Speed and Enhanced Speed keep their published bytes. 90 game addresses equal at every update in 6 runs; six tunnel routes and stage 2, 4, 5, capture and time-out checkpoints, state against the original's logs: 0 differences, endings and gaps as 1.1. R not compared at the hooks: the game has no LD A,R. Native lockstep in JNext against the original, not RZX. Enhanced at each pace: 4 driving scenes x 3 input trials; Orig. pace also 6 autopilot tunnel routes; Speed: 4 driving scenes x 1 trial: the 57 player-state bytes identical at every update, every AY and beeper write identical by update, port and value. Briefing and attract demo, every mode: registers including R, 384 game bytes and sound identical at every loop end.",
       "replay_when": "2026-11-08",
+      "emulator": "1.3 (2026-11-08): real .NEXCLASH on a private copy of the NextZXOS 26.11 card: default, Enhanced [Speed], Enhanced [Orig. pace] equal to nxc.py, driving reached, frames viewed. 1.2 (2026-11-08): JNext 1.1.104 headless on a private copy of the NextZXOS 26.11 card, real .NEXCLASH: default, Enhanced [Speed], Enhanced [Orig. pace]: /tmp/NEXCLASH.NEX equal to nxc.py, menu and driving reached, frames viewed; 15-minute soak of Orig. pace, no freeze; no person played it. JNext 1.1.104 headless; real-loader results are recorded in the run report.",
       "emulator_when": "2026-11-08",
       "coverage": "Stages 1-5 from fixtures, tunnel routes, briefing, attract demo, time-out game over and return to menu. Not covered: a full unassisted playthrough, the final ending, joystick options.",
       "coverage_when": "2026-11-06",

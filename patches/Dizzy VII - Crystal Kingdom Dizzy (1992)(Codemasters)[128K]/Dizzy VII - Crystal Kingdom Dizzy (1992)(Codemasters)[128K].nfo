@@ -7,13 +7,31 @@
 -- GAME ----------------------------------------------------------------------
   Title       Crystal Kingdom Dizzy
   Publisher   Codemasters, 1992
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Dizzy VII - Crystal Kingdom Dizzy (1992)(Codemasters)[128K].z80
   MD5         0cb1cb260b2f17305ef41c30af0e1f8f
+
+  File        Dizzy 7 - Crystal Kingdom Dizzy (1992)(Code Masters)(128K)[aka
+              Dizzy VII - Crystal Kingdom Dizzy].tap
+  MD5         8acb884364fe28c80a1b726e39d9c202
+
+  File        Dizzy 7 - Crystal Kingdom Dizzy (1992)(Code
+              Masters)(48K-128K)[a][aka Dizzy VII - Crystal Kingdom Dizzy].tzx
+  MD5         f3b17f9e2ed139e0b8ed4c80a534bf5c
+
+  File        Dizzy 7 - Crystal Kingdom Dizzy (1992)(Code
+              Masters)(48K-128K)[a2][aka Dizzy VII - Crystal Kingdom
+              Dizzy].tzx
+  MD5         bce17d7cd58aa645e191bebc56e122bb
+
+  File        Dizzy 7 - Crystal Kingdom Dizzy (1992)(Code
+              Masters)(48K-128K).tzx
+  MD5         413d3b4279300a2ed595d72c817e6cb8
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -50,6 +68,8 @@
               Dizzy's Enhanced colours in the 13 poses the games share (his
               outline in them black, as in the other Dizzy games); the 8 poses
               only Crystal Kingdom has stay white until painted
+              1.4: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: 1 on the options, 1 to start; Z left, X right, SPACE to
               jump, ENTER for the inventory. Dizzy and everything that moves

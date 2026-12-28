@@ -7,13 +7,32 @@
 -- GAME ----------------------------------------------------------------------
   Title       Match Day II
   Publisher   Ocean, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Match Day II (1987)(Ocean).tap
   MD5         5bc9cf45db398bbaaf94425bad836668
+
+  File        Match Day II (1987)(Ocean).tzx
+  MD5         d4f052976bb0e06737843a65fe190704
+
+  File        Match Day 2 (Erbe).tzx
+  MD5         d9a2cc5a110987a6aab017813fe57211
+
+  File        Match Day II (1987)(Erbe)(ES)(en)[a2][re-release].tzx
+  MD5         965146859c89b9e24ded527a65e2ed6c
+
+  File        Match Day II (1987)(Erbe)(ES)(en)[a][re-release].tzx
+  MD5         d69f074f112089a6c8b8fa7734da2065
+
+  File        Match Day II (1987)(Erbe)(ES)(en)[re-release].tzx
+  MD5         f9bdb866764e8e0aac4c376d8afa198b
+
+  File        Match Day II (1987)(IBSA)(ES)(en)[re-release].tzx
+  MD5         f9a998d7768da5fa1d10fd8b6ca14aaa
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -34,6 +53,8 @@
               between the legs stays open
               1.0: every figure as Next sprites in its team's colours from the
               game's own colour scheme, the original's pace kept
+              1.2: accepts 6 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: ENTER on the menu; at SELECT JOYSTICK move the cursor with
               any key and choose with ENTER, then ENTER for 1 PLAYER MATCHDAY

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-2-treasure-island-dizzy-1989-code-masters-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "treasure-island-dizzy",
     "title": "Treasure Island Dizzy"
@@ -25,6 +25,54 @@
           "sha256": "9af9fde6dcb7ea862616924fdacb276ae424500e14482a50394559ba5bab6361"
         }
       ]
+    },
+    "target-1": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K).tap",
+          "kind": "tap",
+          "size": 57678,
+          "sha256": "d4cbffb66908c4d97ebe28149dc86d79532190e03934bc48c27ddf661f03795a"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 57706,
+          "sha256": "ab9773473163956460697e3d8da5761c7c5fefadef21c446e8f78c0abf6684bc"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(48K-128K)[a2].tzx",
+          "kind": "tzx",
+          "size": 57736,
+          "sha256": "e66c71c6e801e362215b09951f81fbe8d34f42d64b4ac471323cba6b28702aaf"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Treasure Island Dizzy (1989)(Code Masters)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 57711,
+          "sha256": "95ca9a8746819c9a88d86576ab436f1b630b86bb55eaffc4094659ca987b2394"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +80,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "653f70aba65e083bceb75812810fee3e8adcf87c46509313c7a66caec7f72586",
@@ -45,7 +97,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "a85d1f220408d32ee428acd5e29b0c218d3639c5dea21fec4fe27f1f5b6dc8c5",
@@ -65,7 +121,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "7c2d428647796baaac122246ff7e89a1c3ff48e59e40bd5d064dde943c024090",
@@ -86,7 +146,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1"
+          "target-0": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
+          "target-1": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
+          "target-2": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
+          "target-3": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
+          "target-4": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1"
         }
       },
       "spans": []
@@ -131,8 +195,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6196c81b2f245b6bbc6473a7e04f7f3c97753f830bec23f00ad9b9e738621ede",
-    "patch_version": "1.6",
+    "patch_sha256": "a76c1085fe936f327a06e1934c19c2a96670b1fd2e8fa71f1f31b739662f111f",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -182,14 +246,14 @@
       "publisher": "Code Masters, 1989",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "1.6",
       "build_screen": "nex",
+      "version": "1.7",
       "title": "Treasure Island Dizzy",
       "build": "tid128_v11 rework v15_default + v11_enhanced, painted (every picture)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
       "nex_md5": "53e32e2c1f15914ef1ce999fa145b702",
       "notes": "Keys: Z and X walk, Space jumps; the game's controls menu has the rest. The 128K release with its AY music. Default: the original colours, with Dizzy bright white on hardware sprites so he no longer takes the colours of the scenery he walks through. Enhanced: every picture painted (Dizzy, the scenery, objects, the panel and the lettering), with black outlines and holes kept; off by default. Fits a 1MB Next. Room selector: press C, then Z/X for columns, K/M for rows, Space to return. Known issues: room redraws keep the original's drawing order, so transitions can show briefly; the room selector can pick unused rooms; in JNext the default's quiet play stays within about 0.3 percent of the original, the slowest 20-update stretch +1.98 percent. Missing: natural play to the end.",
-      "changes": "1.0: Dean Woodyatt's build moved to the 128K release (AY music), his hooks at 28 MHz, whole alt ROM image, loading screen | 1.1: Enhanced colours, off by default; three more cheats (Walk in water, Walk through walls, Room selector); the whole 48K ROM as the alt ROM for NextZXOS 26.11; the caller's CPU speed restored and R kept as the original's; room and bubble drawing faster, sound at its original clock | 1.2: starts with the Next's DivMMC automap switched off (NextZXOS leaves it on; on current cores that could crash the game) | 1.3: all 128 hardware sprites hidden at the start, so sprites left by a game played before no longer show over the rooms | 1.4: an Enhanced colour equal to Layer 2's transparent colour (E3) is now E7, so a real Next shows it | 1.4: the loading picture shows | 1.5: in default Dizzy is bright white, as the original draws him | 1.6: Enhanced: every picture painted (Dizzy, the scenery, objects, the panel, the lettering); the default is 1.5's",
+      "changes": "1.0: Dean Woodyatt's build moved to the 128K release (AY music), his hooks at 28 MHz, whole alt ROM image, loading screen | 1.1: Enhanced colours, off by default; three more cheats (Walk in water, Walk through walls, Room selector); the whole 48K ROM as the alt ROM for NextZXOS 26.11; the caller's CPU speed restored and R kept as the original's; room and bubble drawing faster, sound at its original clock | 1.2: starts with the Next's DivMMC automap switched off (NextZXOS leaves it on; on current cores that could crash the game) | 1.3: all 128 hardware sprites hidden at the start, so sprites left by a game played before no longer show over the rooms | 1.4: an Enhanced colour equal to Layer 2's transparent colour (E3) is now E7, so a real Next shows it | 1.4: the loading picture shows | 1.5: in default Dizzy is bright white, as the original draws him | 1.6: Enhanced: every picture painted (Dizzy, the scenery, objects, the panel, the lettering); the default is 1.5's | 1.7: accepts 4 more known dumps",
       "tested": "1.4: Tang FPGA board: loads and plays; 1.1 played by the owner in JNext 1.1.104, 2026-11-08: approved; run by script through the real loader on NextZXOS 26.11 card copies; 1.0 played by the owner in JNext 2026-11-05: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.5 checked by the owner in OverSpec, 2026-11-30: good. 1.6 (every picture painted as Enhanced colours) checked by the owner, 2026-11-30: good.",
       "cheats_source": "The archive's Treasure Island Dizzy .pok. Walk through walls' address 62242 is mapped to bank 0. The alternate immunity at 29738 is left out because it damages the screen-row table.",
       "trainers_played": "Four fixed-value cheats, off by default; each checked on the original routines and in both colour modes, with the exact changed bytes checked; all together through the real loader; not played by a person.",

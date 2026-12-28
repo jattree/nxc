@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Martianoids
   Publisher   Ultimate, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Martianoids (1987)(Ultimate Play The Game).z80
   MD5         5df07fbd5dabdcb9a909b86cf690a4e8
+
+  File        Martianoids (1987)(Ultimate Play The Game)[a].tap
+  MD5         7444b374fc6b6b0b6e80cc6122e482cc
+
+  File        Martianoids (1987)(Ultimate Play The Game).tzx
+  MD5         cec29d90e5395ae4745450d8f7eb6732
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -47,6 +54,8 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.1: the loading picture shows while the patch applies
+              1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: on the game's menu 1 keyboard, 2 Kempston, 3 cursor or 4
               Interface II, then 0 to start. The default is the original game,
