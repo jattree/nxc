@@ -155,14 +155,7 @@ clip_plan:
         call    clip_paths
         jr      nz,.next
         call    clip_cost
-        ld      hl,(sum32)
-        ld      de,(clip_c)
-        add     hl,de
-        ld      (sum32),hl
-        ld      hl,(sum32+2)
-        ld      de,(clip_c+2)
-        adc     hl,de
-        ld      (sum32+2),hl
+        call    clip_sum
 .next:
         pop     de
         inc     de
@@ -213,12 +206,13 @@ clip_reach:
 ; A file planned as only looked at that has to be written after all (the card's is not at the record's size): its
 ; size and CLIP_FILE, less CLIP_CHECK, added to prog_total and to clip_mark.
 clip_more:
+        ld      bc,CLIP_FILE - CLIP_CHECK
+more_work:                                  ; EB's size and BC, added so
         ld      hl,(EB+E_SIZE)
-        ld      bc,(CLIP_FILE - CLIP_CHECK) & $ffff
         add     hl,bc
         ex      de,hl
         ld      hl,(EB+E_SIZE+2)
-        ld      bc,(CLIP_FILE - CLIP_CHECK) >> 16
+        ld      bc,0
         adc     hl,bc
         ex      de,hl
         push    hl
@@ -503,7 +497,8 @@ remove_clips:
         jp      good
 
 ; Verify every source UPDATE may copy before it changes either card.
-; Embedded system files are checked by own_check. Skipped clips need no source.
+; Embedded system files are checked by own_check. Skipped clips need no source. The bar and the time left measure the
+; bytes to read (pf_cost): a release that changes most files is read for a minute and more here.
 preflight_update:
         ld      hl,(cfg_size)                ; browser.cfg backup and replacement
         add     hl,hl
@@ -529,15 +524,22 @@ preflight_update:
         ld      bc,(rec_len+2)
         adc     hl,bc
         ld      (need+2),hl
-.start: ld      de,0
+.start: call    pf_total
+        ret     c
+        ld      hl,t_preflight
+        call    nz,progress_start
+        ld      de,0
 .loop:  ld      hl,(r_count)
         or      a
         sbc     hl,de
-        ret     z
+        jp      z,.end
         push    de
         ld      hl,rtab
         call    ent_load
         jp      c,.done
+        call    pf_cost
+        ld      (pf_work),a
+        call    nz,clip_mark_set
         ld      a,(EB+E_FLAGS)
         and     RF_ADD | RF_REP
         jr      nz,.check
@@ -577,11 +579,15 @@ preflight_update:
         jr      .next
 .clip:  call    clip_recorded
         jr      z,.next
+        call    clip_listed                 ; the record's, but the card's is gone or another: read after all
+        ld      bc,READ_FILE - READ_LOOK
+        call    z,more_work
         call    add_need
 .check: ld      hl,SRC
         call    set_pa
         ld      ix,EB+E_TEXT
         call    heap_text
+        call    progress_name_pa
         call    open_source
         jr      c,.problem
         call    crc_open_source
@@ -597,6 +603,8 @@ preflight_update:
 .damaged: ld    a,ERR_DAMAGED
 .problem:
         push    af
+        call    progress_end
+        call    prog_clear
         call    stopped
         pop     af
         call    print_error
@@ -609,9 +617,16 @@ preflight_update:
         jp      restart
 .done:  pop     de
         ret
-.next:  pop     de
+.next:  ld      a,(pf_work)
+        or      a
+        call    nz,clip_reach
+        pop     de
         inc     de
         jp      .loop
+.end:   call    progress_end
+        call    prog_clear
+        or      a
+        ret
 
 ; Keep the NextZXOS error in A while recording the operation that failed.
 error_source_pa:

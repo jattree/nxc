@@ -45,6 +45,9 @@ t_copying:      db      "Copying the patches",0
 t_checking:     db      "Looking at the card's patch folders",0
 t_reading:      db      "Checking files set up before records",0
 t_updating:     db      "Updating the patches",0
+t_own_read:     db      "Checking the files on the card",0
+t_known:        db      "Comparing with earlier releases",0
+t_preflight:    db      "Checking the new files",0
 t_deleting:     db      "Deleting the patch files",0
 t_loader:       db      "Loader: ",0
 t_launcher:     db      "Launcher: ",0
