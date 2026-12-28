@@ -154,6 +154,42 @@ class Progress(Honest):
             said, length = step_lines(machine, self.symbols[what])
             self.judge(said, length, step)
 
+    def test_update_to_a_release_that_changes_most_files(self):
+        """UPDATE reads what the record lists and the release changes (the player may have edited it), then the
+        release's own files, before it changes anything. In OverSpec with 240 patches that was 25 s behind a full bar
+        and 63 s with nothing on the screen (2026-12-28): each has its bar, its file's name and an honest time. So has
+        KNOWN.TXT, which grows with every release, read in between for the file the player edited."""
+        root = self.base / "card"
+        make_card(root, CFG, release=False)
+        (root / "TMP").mkdir()
+        rnd = random.Random(5)
+
+        def games(version: int) -> dict[str, bytes]:
+            out = {}
+            for i in range(70):
+                folder = "Game %02d (1986)(Somebody)" % i
+                size = 20_000 + (i * 7919) % 90_000
+                out["%s/Game %02d.nxc" % (folder, i)] = bytes([i, version]) * (size // 2)
+                out["%s/Game %02d.nfo" % (folder, i)] = b"title=Game %02d\r\nversion=%d\r\n" % (i, version)
+            return out
+        first, clips = {**PATCHES_A, **games(1)}, clip_set(6)
+        put_release(root, {**first, **clips})
+        self.run_nex(root, ["1", "y", "enter"])
+        edited = root / "nxc" / "Game 07 (1986)(Somebody)" / "Game 07.nxc"
+        mine = b"mine" * (edited.stat().st_size // 4) + edited.read_bytes()[edited.stat().st_size // 4 * 4:]
+        edited.write_bytes(mine)                                # (its length kept: only reading it tells)
+        put_release(root, {**PATCHES_B, **games(2), **clip_set(7, keep=clips, same=(3, 30))},
+                    known=known_lines(first) + known_lines({"Other %05d/Other.nxc" % i: b"%d" % i for i in range(20_000)}))
+        machine = self.run_nex(root, ["2", "enter"], card_cost=ks3_card, watch_progress=True)
+        for what, step in (("t_own_read", "the card's files"), ("t_known", "KNOWN.TXT"), ("t_preflight", "the new files")):
+            start = next(t for t, w, x in machine.progress_lines if x == "start" and w == self.symbols[what])
+            end = next(t for t, w, x in machine.progress_lines if x in ("start", "end") and t > start)
+            said = [((t - start) / 28e6, x) for t, w, x in machine.progress_lines
+                    if w == self.symbols[what] and start <= t <= end and x not in ("start", "end")]
+            self.judge(said, (end - start) / 28e6, step)
+        self.assertEqual(edited.read_bytes(), mine)             # the player's edit left alone
+        self.assertEqual((root / "nxc" / "Game 08 (1986)(Somebody)" / "Game 08.nxc").read_bytes()[:2], bytes([8, 2]))
+
 
 class Judge(Honest):
     """The judge itself, on lines like the owner's photo and like an honest line."""

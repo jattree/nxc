@@ -170,6 +170,7 @@ scan_folder:    dw      0
 scan_count:     dw      0
 own_cands:      db      0
 own_needk:      db      0
+pf_work:        db      0                   ; preflight_update: this entry has a share of the bar
 sum32:          dd      0
 out_write:      db      0
 out_pos:        dw      0
