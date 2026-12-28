@@ -1501,6 +1501,9 @@ scan_card:
 own_card:
         xor     a
         ld      (own_cands),a
+        ld      hl,0                        ; sum32: what own_read has to read, in bytes' worth
+        ld      (sum32),hl
+        ld      (sum32+2),hl
         ld      de,0
 .entry:
         ld      hl,(c_count)
@@ -1550,16 +1553,13 @@ own_card:
         call    same4
         jr      z,.owned
 .verify:
-        ld      hl,c_drive
-        call    set_pa
-        ld      ix,EB+E_TEXT
-        call    heap_text
-        call    crc_file_pa
-        jp      c,.fail_de
-        ld      hl,crc_val
-        ld      de,EB+E_OCRC
-        call    same4
-        jr      nz,.store
+        ld      a,(EB+E_FLAGS)
+        or      CF_READ
+        ld      (EB+E_FLAGS),a
+        ld      bc,READ_FILE
+        call    size_work
+        call    clip_sum
+        jr      .store
 .owned: ld      a,(EB+E_FLAGS)
         or      CF_OURS
         ld      (EB+E_FLAGS),a
@@ -1594,6 +1594,8 @@ own_card:
         scf
         ret
 .known:
+        call    own_read
+        ret     c
         call    any_unowned                 ; earlier releases' files of their size: candidates too
         jr      z,.crcs
         ld      hl,known_cand
@@ -1607,6 +1609,142 @@ own_card:
         ret     z
         ld      hl,known_match
         jp      known_pass
+
+; Reads each card file marked CF_READ for its CRC: nxc's if it is as the record has it (E_OCRC). Carry if one cannot
+; be read.
+own_read:
+        call    sum_total
+        ret     z
+        ld      hl,t_own_read
+        call    progress_start
+        ld      de,0
+.entry:
+        ld      hl,(c_count)
+        or      a
+        sbc     hl,de
+        ret     z
+        push    de
+        ld      hl,ctab
+        call    ent_load
+        jr      c,.fail
+        ld      a,(EB+E_FLAGS)
+        and     CF_READ
+        jr      z,.next
+        ld      bc,READ_FILE
+        call    size_work
+        call    clip_mark_set
+        ld      hl,c_drive
+        call    set_pa
+        ld      ix,EB+E_TEXT
+        call    heap_text
+        call    progress_name_pa
+        call    crc_file_pa
+        jr      c,.fail
+        call    clip_reach
+        ld      a,(EB+E_FLAGS)
+        and     ~CF_READ
+        ld      (EB+E_FLAGS),a
+        ld      hl,crc_val
+        ld      de,EB+E_OCRC
+        call    same4
+        jr      nz,.store
+        ld      a,(EB+E_FLAGS)
+        or      CF_OURS
+        ld      (EB+E_FLAGS),a
+.store:
+        pop     de
+        push    de
+        ld      hl,ctab
+        call    ent_store
+        jr      c,.fail
+.next:
+        pop     de
+        inc     de
+        jr      .entry
+.fail:
+        pop     de
+        scf
+        ret
+
+; sum32 += clip_c.
+clip_sum:
+        ld      hl,(sum32)
+        ld      de,(clip_c)
+        add     hl,de
+        ld      (sum32),hl
+        ld      hl,(sum32+2)
+        ld      de,(clip_c+2)
+        adc     hl,de
+        ld      (sum32+2),hl
+        ret
+
+; clip_c: EB's size and BC.
+size_work:
+        ld      hl,(EB+E_SIZE)
+        add     hl,bc
+        ld      (clip_c),hl
+        ld      hl,(EB+E_SIZE+2)
+        ld      bc,0
+        adc     hl,bc
+        ld      (clip_c+2),hl
+        ret
+
+; prog_total: what preflight_update has to read, in bytes' worth. Z if nothing. Carry and A if an entry cannot be had.
+pf_total:
+        ld      hl,0
+        ld      (sum32),hl
+        ld      (sum32+2),hl
+        ld      de,0
+.entry: ld      hl,(r_count)
+        or      a
+        sbc     hl,de
+        jr      z,sum_total
+        push    de
+        ld      hl,rtab
+        call    ent_load
+        jr      c,.fail
+        call    pf_cost
+        call    nz,clip_sum
+        pop     de
+        inc     de
+        jr      .entry
+.fail:  pop     de
+        ret
+
+; prog_total from sum32. Z if it is 0. NC.
+sum_total:
+        call    progress_bytes_total        ; (HL: its high word)
+        ld      a,h
+        or      l
+        ld      hl,(sum32)
+        or      h
+        or      l
+        ret
+
+; clip_c: what checking EB's release file is worth, in bytes read: its size and READ_FILE if UPDATE may copy it,
+; READ_LOOK for a clip the record lists as the release has it. A 0 and Z if it is not checked.
+pf_cost:
+        ld      a,(EB+E_FLAGS)
+        and     RF_ADD | RF_REP
+        jr      nz,.read
+        ld      a,(EB+E_FLAGS)
+        and     RF_LOADER
+        ret     z
+        call    clip_paths
+        jr      nz,.none
+        call    clip_listed
+        jr      nz,.read
+        ld      hl,READ_LOOK
+        ld      (clip_c),hl
+        ld      hl,0
+        ld      (clip_c+2),hl
+        jr      .some
+.read:  ld      bc,READ_FILE
+        call    size_work
+.some:  or      1
+        ret
+.none:  xor     a
+        ret
 
 ; NZ if any card file is not yet nxc's.
 any_unowned:

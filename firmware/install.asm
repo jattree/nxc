@@ -158,6 +158,7 @@ CF_CAND         equ 2                       ; its CRC to be read
 CF_NEEDK        equ 4                       ; read, and KNOWN.TXT to be asked
 CF_DEL          equ 8                       ; to be deleted
 CF_WANT         equ 16                      ; the release has a file there
+CF_READ         equ 32                      ; the record's: to be read, whether it is still as nxc put it
 IF_LOADER       equ 1                       ; I flags
 IF_GONE         equ 2                       ; dot/NEXCLASH, the loader's old name: never kept
 IF_OUT          equ 8
@@ -219,6 +220,8 @@ FOLDER_COST     equ 110000                  ; a folder's making, searches, opens
                                             ; for README-INSTALL.txt, and the package scripts for the zips' names
 CLIP_CHECK      equ 4000                    ; the Clips step's work in bytes' worth: a clip file only looked at
 CLIP_FILE       equ 60000                   ; and a clip file's folders, opening and closing, besides its bytes
+READ_FILE       equ 40000                   ; a file read and not written: its opening and closing, in bytes read
+READ_LOOK       equ 13000                   ; and one only looked at
                                             ; (OverSpec: 0.67 s a clip file and 230K/s of data, 154K; the owner's
                                             ; KS3, 13.1 MB in 127 files in about 300 s: 30K to 75K)
 
