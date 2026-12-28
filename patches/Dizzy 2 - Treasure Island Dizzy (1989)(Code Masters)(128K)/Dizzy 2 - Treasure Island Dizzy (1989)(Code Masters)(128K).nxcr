@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-2-treasure-island-dizzy-1989-code-masters-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "treasure-island-dizzy",
     "title": "Treasure Island Dizzy"
@@ -25,6 +25,54 @@
           "sha256": "9af9fde6dcb7ea862616924fdacb276ae424500e14482a50394559ba5bab6361"
         }
       ]
+    },
+    "target-1": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K).tap",
+          "kind": "tap",
+          "size": 57678,
+          "sha256": "d4cbffb66908c4d97ebe28149dc86d79532190e03934bc48c27ddf661f03795a"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 57706,
+          "sha256": "ab9773473163956460697e3d8da5761c7c5fefadef21c446e8f78c0abf6684bc"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(48K-128K)[a2].tzx",
+          "kind": "tzx",
+          "size": 57736,
+          "sha256": "e66c71c6e801e362215b09951f81fbe8d34f42d64b4ac471323cba6b28702aaf"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Treasure Island Dizzy (1989)(Code Masters)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 57711,
+          "sha256": "95ca9a8746819c9a88d86576ab436f1b630b86bb55eaffc4094659ca987b2394"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +80,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "653f70aba65e083bceb75812810fee3e8adcf87c46509313c7a66caec7f72586",
@@ -45,7 +97,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "a85d1f220408d32ee428acd5e29b0c218d3639c5dea21fec4fe27f1f5b6dc8c5",
@@ -65,7 +121,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "7c2d428647796baaac122246ff7e89a1c3ff48e59e40bd5d064dde943c024090",
@@ -86,7 +146,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1"
+          "target-0": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
+          "target-1": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
+          "target-2": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
+          "target-3": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1",
+          "target-4": "08ce85e2946185a25bc530a420e5623f5939414c40478ae65169b0b514740bb1"
         }
       },
       "spans": []
@@ -131,8 +195,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6196c81b2f245b6bbc6473a7e04f7f3c97753f830bec23f00ad9b9e738621ede",
-    "patch_version": "1.6",
+    "patch_sha256": "a76c1085fe936f327a06e1934c19c2a96670b1fd2e8fa71f1f31b739662f111f",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,

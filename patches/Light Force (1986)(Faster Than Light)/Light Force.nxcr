@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.light-force",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "light-force",
     "title": "Light Force"
@@ -25,6 +25,102 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Faster Than Light, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "lightforce.z80",
+          "kind": "z80",
+          "size": 40326,
+          "sha256": "624c43bd141ded727e9a7e0147d6120dc37d5b945576419e0df2654cdf8f1bf4"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Faster Than Light, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Light Force (1986)(Faster Than Light).tap",
+          "kind": "tap",
+          "size": 35646,
+          "sha256": "2547cdac17587c92b71529f546bcac239423de47f4544e16c51fb534541f8599"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Faster Than Light, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Light Force (1986)(Faster Than Light)[a].tap",
+          "kind": "tap",
+          "size": 56885,
+          "sha256": "44c1096ed38c9f981a5e450564084fddeefea3908c06fe9286bf86ff97fbb8dc"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Faster Than Light, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Light Force (1986)(Faster Than Light)[a3].tzx",
+          "kind": "tzx",
+          "size": 49899,
+          "sha256": "1b7588836cd31d7eddffcff5c44240d95cb79175b642b10a34daf6066db10a53"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Faster Than Light, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Light Force (1986)(Faster Than Light)[a4].tzx",
+          "kind": "tzx",
+          "size": 49884,
+          "sha256": "00f0838cbc7cf1a9fa98358f6eb801c7528572806bbaecce5ebdda1851d28163"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Faster Than Light, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Light Force (1986)(Faster Than Light)[cr Pche].tzx",
+          "kind": "tzx",
+          "size": 36304,
+          "sha256": "8d49735d7a6a5325ff621530ac471a41b4ec29ce6c86c32cab2231dcc65a8fbc"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Rack-It, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Light Force (1986)(Rack-It)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50051,
+          "sha256": "05b2ac49323743fc1ea62b9e9b84a4e133c1fb2b7a27886eda6798fd2dcc0a98"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Rack-It, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Light Force (1986)(Rack-It)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 50036,
+          "sha256": "08c1a802348740a395179e531ff19fd3a101ddbd1567e1eb040a36745d1808bc"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +128,15 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-1"
+        "target-1",
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "87ab4da2c9002d4282305bae45d1a79041618f3aa101d2591ecf35ddb134b538",
@@ -63,7 +167,15 @@
         }
       ],
       "targets": [
-        "target-1"
+        "target-1",
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "c3d91989327e3cfe64dad945f91465492facdf61521d2116283f02d39df89760",
@@ -95,7 +207,15 @@
         }
       ],
       "targets": [
-        "target-1"
+        "target-1",
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "485ce4571f156c783b1ccaa0921ffabe318bd08e4152eabe304ed5d60f895487",
@@ -132,7 +252,15 @@
         }
       ],
       "targets": [
-        "target-1"
+        "target-1",
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "80d04588c692219e3a9e95d8958513ebfab4ae0179fbacde474ab203e8e97608",
@@ -140,6 +268,156 @@
         "trainers": "unmapped",
         "palettes": "unmapped",
         "translations": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "tiles": "partial",
+        "loading-screens": "partial",
+        "maps": "unmapped",
+        "playfields": "unmapped",
+        "hud": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "87ab4da2c9002d4282305bae45d1a79041618f3aa101d2591ecf35ddb134b538",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "tiles": "partial",
+        "loading-screens": "partial",
+        "maps": "unmapped",
+        "playfields": "unmapped",
+        "hud": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "base-loading-screen-target-3": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "87ab4da2c9002d4282305bae45d1a79041618f3aa101d2591ecf35ddb134b538",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "tiles": "partial",
+        "loading-screens": "partial",
+        "maps": "unmapped",
+        "playfields": "unmapped",
+        "hud": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "base-loading-screen-target-3-target-4": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "87ab4da2c9002d4282305bae45d1a79041618f3aa101d2591ecf35ddb134b538",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "tiles": "partial",
+        "loading-screens": "partial",
+        "maps": "unmapped",
+        "playfields": "unmapped",
+        "hud": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "base-loading-screen-target-3-target-4-target-5": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "87ab4da2c9002d4282305bae45d1a79041618f3aa101d2591ecf35ddb134b538",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "tiles": "partial",
+        "loading-screens": "partial",
+        "maps": "unmapped",
+        "playfields": "unmapped",
+        "hud": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "base-loading-screen-target-3-target-4-target-5-target-7": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "87ab4da2c9002d4282305bae45d1a79041618f3aa101d2591ecf35ddb134b538",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "tiles": "partial",
+        "loading-screens": "partial",
+        "maps": "unmapped",
+        "playfields": "unmapped",
+        "hud": "unmapped",
+        "sfx": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "base-loading-screen-target-3-target-4-target-5-target-7-target-8": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "87ab4da2c9002d4282305bae45d1a79041618f3aa101d2591ecf35ddb134b538",
+      "coverage": {
+        "trainers": "unmapped",
         "sprites": "partial",
         "masks": "partial",
         "animations": "unmapped",
@@ -209,7 +487,13 @@
         "base",
         "set-1",
         "set-0",
-        "set-0-1"
+        "set-0-1",
+        "base-loading-screen",
+        "base-loading-screen-target-3",
+        "base-loading-screen-target-3-target-4",
+        "base-loading-screen-target-3-target-4-target-5",
+        "base-loading-screen-target-3-target-4-target-5-target-7",
+        "base-loading-screen-target-3-target-4-target-5-target-7-target-8"
       ],
       "assets": [
         "figure-01",
@@ -270,7 +554,13 @@
         "base",
         "set-1",
         "set-0",
-        "set-0-1"
+        "set-0-1",
+        "base-loading-screen",
+        "base-loading-screen-target-3",
+        "base-loading-screen-target-3-target-4",
+        "base-loading-screen-target-3-target-4-target-5",
+        "base-loading-screen-target-3-target-4-target-5-target-7",
+        "base-loading-screen-target-3-target-4-target-5-target-7-target-8"
       ],
       "assets": [
         "font"
@@ -291,7 +581,13 @@
         "base",
         "set-1",
         "set-0",
-        "set-0-1"
+        "set-0-1",
+        "base-loading-screen",
+        "base-loading-screen-target-3",
+        "base-loading-screen-target-3-target-4",
+        "base-loading-screen-target-3-target-4-target-5",
+        "base-loading-screen-target-3-target-4-target-5-target-7",
+        "base-loading-screen-target-3-target-4-target-5-target-7-target-8"
       ],
       "assets": [
         "text-title",
@@ -314,7 +610,13 @@
         "base",
         "set-1",
         "set-0",
-        "set-0-1"
+        "set-0-1",
+        "base-loading-screen",
+        "base-loading-screen-target-3",
+        "base-loading-screen-target-3-target-4",
+        "base-loading-screen-target-3-target-4-target-5",
+        "base-loading-screen-target-3-target-4-target-5-target-7",
+        "base-loading-screen-target-3-target-4-target-5-target-7-target-8"
       ],
       "assets": [
         "text-level-1",
@@ -351,7 +653,13 @@
         "base",
         "set-1",
         "set-0",
-        "set-0-1"
+        "set-0-1",
+        "base-loading-screen",
+        "base-loading-screen-target-3",
+        "base-loading-screen-target-3-target-4",
+        "base-loading-screen-target-3-target-4-target-5",
+        "base-loading-screen-target-3-target-4-target-5-target-7",
+        "base-loading-screen-target-3-target-4-target-5-target-7-target-8"
       ]
     },
     "ground-stamps": {
@@ -368,7 +676,13 @@
         "base",
         "set-1",
         "set-0",
-        "set-0-1"
+        "set-0-1",
+        "base-loading-screen",
+        "base-loading-screen-target-3",
+        "base-loading-screen-target-3-target-4",
+        "base-loading-screen-target-3-target-4-target-5",
+        "base-loading-screen-target-3-target-4-target-5-target-7",
+        "base-loading-screen-target-3-target-4-target-5-target-7-target-8"
       ],
       "assets": [
         "stamp-a3",
@@ -395,7 +709,13 @@
         "base",
         "set-1",
         "set-0",
-        "set-0-1"
+        "set-0-1",
+        "base-loading-screen",
+        "base-loading-screen-target-3",
+        "base-loading-screen-target-3-target-4",
+        "base-loading-screen-target-3-target-4-target-5",
+        "base-loading-screen-target-3-target-4-target-5-target-7",
+        "base-loading-screen-target-3-target-4-target-5-target-7-target-8"
       ],
       "assets": [
         "loading-screen"
@@ -416,7 +736,13 @@
         "base",
         "set-1",
         "set-0",
-        "set-0-1"
+        "set-0-1",
+        "base-loading-screen",
+        "base-loading-screen-target-3",
+        "base-loading-screen-target-3-target-4",
+        "base-loading-screen-target-3-target-4-target-5",
+        "base-loading-screen-target-3-target-4-target-5-target-7",
+        "base-loading-screen-target-3-target-4-target-5-target-7-target-8"
       ]
     },
     "hud": {
@@ -433,7 +759,13 @@
         "base",
         "set-1",
         "set-0",
-        "set-0-1"
+        "set-0-1",
+        "base-loading-screen",
+        "base-loading-screen-target-3",
+        "base-loading-screen-target-3-target-4",
+        "base-loading-screen-target-3-target-4-target-5",
+        "base-loading-screen-target-3-target-4-target-5-target-7",
+        "base-loading-screen-target-3-target-4-target-5-target-7-target-8"
       ]
     },
     "sound": {
@@ -450,7 +782,13 @@
         "base",
         "set-1",
         "set-0",
-        "set-0-1"
+        "set-0-1",
+        "base-loading-screen",
+        "base-loading-screen-target-3",
+        "base-loading-screen-target-3-target-4",
+        "base-loading-screen-target-3-target-4-target-5",
+        "base-loading-screen-target-3-target-4-target-5-target-7",
+        "base-loading-screen-target-3-target-4-target-5-target-7-target-8"
       ]
     },
     "text-es": {
@@ -2328,7 +2666,7 @@
         }
       },
       "spans": [],
-      "view": "base"
+      "view": "base-loading-screen"
     },
     "text-title-es": {
       "label": "Title (Spanish)",
@@ -2835,6 +3173,86 @@
       ],
       "notes": "+ starts a new line; # prints one digit of a number",
       "view": "set-1"
+    },
+    "loading-screen-target-3": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 816,
+        "sha256": {
+          "target-3": "971a4d2291f8ae868b012a16cd05448d3c4ae9deb152910b99365d9997cd739a"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-target-3"
+    },
+    "loading-screen-target-3-target-4": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 745,
+        "sha256": {
+          "target-4": "971a4d2291f8ae868b012a16cd05448d3c4ae9deb152910b99365d9997cd739a"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-target-3-target-4"
+    },
+    "loading-screen-target-3-target-4-target-5": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 730,
+        "sha256": {
+          "target-5": "971a4d2291f8ae868b012a16cd05448d3c4ae9deb152910b99365d9997cd739a"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-target-3-target-4-target-5"
+    },
+    "loading-screen-target-3-target-4-target-5-target-7": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 898,
+        "sha256": {
+          "target-7": "971a4d2291f8ae868b012a16cd05448d3c4ae9deb152910b99365d9997cd739a"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-target-3-target-4-target-5-target-7"
+    },
+    "loading-screen-target-3-target-4-target-5-target-7-target-8": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 883,
+        "sha256": {
+          "target-8": "971a4d2291f8ae868b012a16cd05448d3c4ae9deb152910b99365d9997cd739a"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-target-3-target-4-target-5-target-7-target-8"
     }
   },
   "catalogue": {
@@ -2862,7 +3280,7 @@
     ],
     "option_rules": [],
     "patch_version": "1.0",
-    "patch_sha256": "8e5a4c3269e0498769d8d8dfe75f919bd045d056889e9299b09b9164ca57beb9",
+    "patch_sha256": "67fda120033d058bd1278b254c553094364afa6a8a9f3497af4487d4823d9468",
     "unassessed_categories": [
       "inventory",
       "title",

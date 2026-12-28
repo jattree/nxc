@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.impossamole-1990-gremlin-graphics-software",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "impossamole",
     "title": "Impossamole"
@@ -32,6 +32,42 @@
           "sha256": "59deb3041ea40d1255cc663a89d59c510009632f9ef2690fe8a613881c58f584"
         }
       ]
+    },
+    "target-1": {
+      "release": "Gremlin Graphics, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Impossamole (1990)(Gremlin Graphics)(48K-128K)[a2].tzx",
+          "kind": "tzx",
+          "size": 152968,
+          "sha256": "9592dcd17597d9dafedf6b6120697694a9466b52f7431d36034eb52aaf047d44"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Gremlin Graphics, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Impossamole (1990)(Gremlin Graphics)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 152783,
+          "sha256": "9b82bd423c2f86bd95662a3f57e0b38f6016b0c43357e1a10a65bd9b049f9651"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Gremlin Graphics, 1992",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Chart Attack (1992)(Gremlin Graphics)(Tape 2 of 4 Side B).tzx",
+          "kind": "tzx",
+          "size": 152842,
+          "sha256": "7d7b528488efdc71ec37dd17bf5c871e0a6ec40b792088ef106606356c0e655d"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +75,66 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "8abefc4c628617e14118d6dfef9ca72650d58a877353c7352eb9104943ef079f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
         "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8abefc4c628617e14118d6dfef9ca72650d58a877353c7352eb9104943ef079f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "8abefc4c628617e14118d6dfef9ca72650d58a877353c7352eb9104943ef079f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "8abefc4c628617e14118d6dfef9ca72650d58a877353c7352eb9104943ef079f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "8abefc4c628617e14118d6dfef9ca72650d58a877353c7352eb9104943ef079f",
@@ -54,7 +149,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -77,6 +172,54 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-1": "12328d9aea7e1bc7ee0128353389b3322ee2ec2c45675426bb4a8b923cd6aee9"
+        },
+        "offset": 333
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "12328d9aea7e1bc7ee0128353389b3322ee2ec2c45675426bb4a8b923cd6aee9"
+        },
+        "offset": 161
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-3": "12328d9aea7e1bc7ee0128353389b3322ee2ec2c45675426bb4a8b923cd6aee9"
+        },
+        "offset": 324
+      },
+      "spans": []
     }
   },
   "features": {},
@@ -88,8 +231,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "60e26e2e19deabb2a2ae2e248214c452444df88f03d451e298ff238a74fa54ad",
-    "patch_version": "1.1",
+    "patch_sha256": "dcd9b5612fcc62f0441f535491f8f1ab46981a7a0792c8d9d79ed42d74dfa155",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.robocop-1988-ocean-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "robocop",
     "title": "RoboCop"
@@ -25,6 +25,42 @@
           "sha256": "a2771bb47fe6dc0fe470797023a5476ea8f919a4caa5da62b7ceb6e5d8897214"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop (1988)(Ocean)(48K-128K)[h M.E.R.C.H.E.].tap",
+          "kind": "tap",
+          "size": 101925,
+          "sha256": "c21fea6b08e630dd25e86461f9e41c715bd38ca75b06ddf21679bd4fd69fc517"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Musical 1, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop (1988)(Musical 1)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 102256,
+          "sha256": "7c548f6812535a46b82aedaf1eb477f6a172f52c6dac81d442219150c04dd5b0"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Erbe, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "RoboCop (1988)(Erbe)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 102147,
+          "sha256": "059aa69ee2e4aad33d9fc2906f056ada76e13b8516821a924b5a27de7bfd2e77"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +68,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "1472e87f68927a0ba9dd50421a8560f510a6bb9f3ab60b3bbf7d67a82c1a8a40",
@@ -45,7 +84,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "f687e0913c3e43969a04927d1288a4caf8780e08cccf341d3b892ce65fadb68e",
@@ -65,7 +107,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "40d3baa67efb75fcecb32c9c5afa32ccdee65b8a18be5f6dfcebe930ec99cbb6",
@@ -86,7 +131,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46"
+          "target-0": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
+          "target-1": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
+          "target-2": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46",
+          "target-3": "0c57638170909d4dad65cebf45eebb1200fe8780687e48f647000b9adb05bb46"
         }
       },
       "spans": []
@@ -127,8 +175,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "282bec181cceff17a690f27892b5abd1ca19f9135d8818850dc78d5282d2b7cd",
-    "patch_version": "1.0",
+    "patch_sha256": "5b354966ac4e67cd75996f2f7c867186e852a5ddbc6d7bbb32cfbe05eb108d84",
+    "patch_version": "1.1",
     "sets": [
       {
         "stream": 0,

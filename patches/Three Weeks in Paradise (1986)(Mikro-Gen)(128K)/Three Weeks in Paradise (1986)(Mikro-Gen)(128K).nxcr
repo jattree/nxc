@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.three-weeks-in-paradise-1986-mikro-gen-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "three-weeks-in-paradise",
     "title": "Three Weeks in Paradise"
@@ -25,6 +25,66 @@
           "sha256": "bd6ecb47a8327d93449c462e6f8e309780fd11e8528bd9d3c767db5d0ffee772"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(128K)[a3].tzx",
+          "kind": "tzx",
+          "size": 87935,
+          "sha256": "b93f027390f1c66fe1cdf5a82ea4d33279d26bb858035c75a55d16c3ca570749"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(128K)[a2].tzx",
+          "kind": "tzx",
+          "size": 88035,
+          "sha256": "7f61451315cdb379d60abce5a1ba8d9c15c4c4ed4259d3078ecc5a7e2ec380b7"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(128K)[a].tzx",
+          "kind": "tzx",
+          "size": 87923,
+          "sha256": "f00b2748b0b3cbcf3745a85d94c476d6f98567a3f5a2278596700d6a314780d1"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(128K)[a].tap",
+          "kind": "tap",
+          "size": 87879,
+          "sha256": "5a65d9219e5ca43fd1c6051c55cede94f8200917e2900e30996b7ba91a832eaf"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(128K).tzx",
+          "kind": "tzx",
+          "size": 88220,
+          "sha256": "6d5b68534a88571e8777405b139e95dbd4c00bfe10cc0d3d29b6e815dcb92e02"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +92,12 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "36dfc7343d6adb6daf4b6f2dd9bbe5561aff01901fdad12112dc7a886c58aa3f",
@@ -45,7 +110,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "3f8c11024c3e317c240fbe7a2d3d745513ffce6082096a746475202ba5ff61f0",
@@ -65,7 +135,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "27d9d642456e3f88d1800b241e720a9664d6cde2566c2493029bc2185567107a",
@@ -84,7 +159,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "5e57a88d773f53f79fdab7b775305fda95001b58e5b83d87a5e46e36e8f89f2b",
@@ -105,7 +185,12 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "f580d169943fb1b49134df456cffdcb412e7519a101f5c435569b94f1bd3c51a"
+          "target-0": "f580d169943fb1b49134df456cffdcb412e7519a101f5c435569b94f1bd3c51a",
+          "target-1": "f580d169943fb1b49134df456cffdcb412e7519a101f5c435569b94f1bd3c51a",
+          "target-2": "f580d169943fb1b49134df456cffdcb412e7519a101f5c435569b94f1bd3c51a",
+          "target-3": "f580d169943fb1b49134df456cffdcb412e7519a101f5c435569b94f1bd3c51a",
+          "target-4": "f580d169943fb1b49134df456cffdcb412e7519a101f5c435569b94f1bd3c51a",
+          "target-5": "f580d169943fb1b49134df456cffdcb412e7519a101f5c435569b94f1bd3c51a"
         }
       },
       "spans": []
@@ -160,8 +245,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "062f4904e9ee12c5e5f53837642d5546906a4eb4f48ee323bbe3de5320592f01",
-    "patch_version": "1.3",
+    "patch_sha256": "ed0f48834d66c9cd310019550c65974890aac3520fbadc48ed32d9a0fb0c5fcc",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,

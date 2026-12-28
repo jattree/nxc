@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cookie-1983-ultimate-play-the-game-16k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "cookie",
     "title": "Cookie"
@@ -68,6 +68,30 @@
           "sha256": "79596b2aa38db599cd26364a9e072430a47616856ccff2eb8bbc3981d25e89e2"
         }
       ]
+    },
+    "target-4": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cookie (1983)(Ultimate Play The Game)(16K)[a2].z80",
+          "kind": "z80",
+          "size": 11059,
+          "sha256": "3a868e0e2f3a7707728cd1d692f183f25bfe547e5554c06ee7e5cafbaff96a15"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cookie (1983)(Ultimate Play The Game).tap",
+          "kind": "tap",
+          "size": 15932,
+          "sha256": "0a1ec01dd5912dda8cd1946f77e27e4940ddfddf9a23ef5d288713eca1bb95c0"
+        }
+      ]
     }
   },
   "views": {
@@ -78,7 +102,9 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "afca594fa41007f3eddfed8897834a3c2a8863ef195922fdfe4776cf4354640d",
@@ -94,7 +120,9 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "43d801e5a500ddeb72e01e341c0245928b8d33dfc87b5df9bf4366ebf1003f6d",
@@ -117,7 +145,9 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "2abcc232f6e7a0cec60c009b018ac8c20bb22639523ea297cb348bf949914eeb",
@@ -125,13 +155,44 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "43d801e5a500ddeb72e01e341c0245928b8d33dfc87b5df9bf4366ebf1003f6d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-5": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "43d801e5a500ddeb72e01e341c0245928b8d33dfc87b5df9bf4366ebf1003f6d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
     }
   },
   "assets": {
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -157,6 +218,22 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-5": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-5",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-5": "4dde8233255aebe34f133d4014a8c0b2eb741340c30d735a491bf2214a7586b5"
+        },
+        "offset": 453
+      },
+      "spans": []
     }
   },
   "features": {
@@ -187,8 +264,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "84ad6dfdfa205e2a6c4ebf54545c2c673071f9ebebb31d3c484a5f28102c0ee1",
-    "patch_version": "1.1",
+    "patch_sha256": "62e527fd028b0d00fec891a4d3bd3d78a2db25ca94837e39ee27ea8ef8d88ac9",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

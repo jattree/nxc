@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.incredible-shrinking-fireman-the-1986-mastertronic",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "incredible-shrinking-fireman",
     "title": "Incredible Shrinking Fireman"
@@ -25,6 +25,66 @@
           "sha256": "26e46ab725442acfc078dd2552957cf66f0f67b8a7c6ab976ff7f1efc37e6103"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic)[a].tap",
+          "kind": "tap",
+          "size": 46345,
+          "sha256": "5b045706b7a32901ca84bad0972fa8ca175b6bbbd05780935a376cfd4d5c1ed7"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic).tzx",
+          "kind": "tzx",
+          "size": 46403,
+          "sha256": "03dbc39b4158977176ba0ada65832bcb88374da3b80f6f6250987578d5896083"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic)[a2].tzx",
+          "kind": "tzx",
+          "size": 46373,
+          "sha256": "a8fabfd986cf06eabdd5a9085b825fd69df910676f78f66ba8131995f2d10041"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic)[a2].tap",
+          "kind": "tap",
+          "size": 49550,
+          "sha256": "a98bb05f961f712d1b842e7c80b7ee1f790fbbabbc442934a9f35883af3c0723"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic)[a].tzx",
+          "kind": "tzx",
+          "size": 46403,
+          "sha256": "b76ae1de426cc41e197eaeba1a3bea654e5cb1aa3721fcb0dd08b35137d7a611"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +92,12 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "dba967eaaf21a906be34598b23c6b853c985ea3d5cb33f4a0565080b367973e3",
@@ -45,7 +110,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "556c45ab5882c447f091e03b616c040ae6645ae832d4a93f7d0ed70ea38e410b",
@@ -67,7 +137,12 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9"
+          "target-0": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-1": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-2": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-3": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-4": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-5": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9"
         }
       },
       "spans": []
@@ -93,8 +168,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "817b59e594471f2b9605e788f0ab805d8d3ebe9eca0abb351ba6a0c14273713b",
-    "patch_version": "1.3",
+    "patch_sha256": "541abd7680553291ba6c78507f33604cd10877fa630a39a7d79e021c3bdcd50e",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {

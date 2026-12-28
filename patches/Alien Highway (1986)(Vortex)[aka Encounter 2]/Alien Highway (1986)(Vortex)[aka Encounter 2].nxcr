@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.alien-highway-1986-vortex-aka-encounter-2",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "alien-highway",
     "title": "Alien Highway"
@@ -32,6 +32,18 @@
           "sha256": "ff547da85517807a9001bf2ff2e232bec7a0ec724a002f72c7526276417efcee"
         }
       ]
+    },
+    "target-1": {
+      "release": "Vortex, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Alien Highway (1986)(Vortex)[cr SatanSoft][aka Encounter 2].tzx",
+          "kind": "tzx",
+          "size": 49287,
+          "sha256": "be1789e87b82da66b66c1723ba1280791a39e0bf8a5731cb5f88d8e0073ee098"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "015b243de410280f692e7398d29123412040e676bf88c7ac636e5139fd51ce0c",
@@ -52,7 +65,36 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "f09bf5c0fdea094c3d09f960ae4516ec2dfce118faddd80809960476be89aa40",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
         "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f09bf5c0fdea094c3d09f960ae4516ec2dfce118faddd80809960476be89aa40",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "f09bf5c0fdea094c3d09f960ae4516ec2dfce118faddd80809960476be89aa40",
@@ -67,7 +109,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -90,14 +132,30 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-1": "d8f918f81d753b60927af0b057abdfb051d671499aa8df6c2e58e5c62b22b753"
+        },
+        "offset": 831
+      },
+      "spans": []
     }
   },
   "features": {},
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f583bdcb91e0d3bf59f687cb4452dd12070f68d820efaf3f51c70fd42df3e683",
-    "patch_version": "1.0",
+    "patch_sha256": "96509fffbf3276675dd60528bf41410ba9626bd864deee5d78ca18ce736912d0",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {

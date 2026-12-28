@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.match-day-ii-1987-ocean",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "match-day-ii",
     "title": "Match Day II"
@@ -32,6 +32,78 @@
           "sha256": "486f5f91dca9673bcf82093670ab45fc14390bad13a081d758a195a40ff7f32a"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day II (1987)(Ocean).tzx",
+          "kind": "tzx",
+          "size": 41725,
+          "sha256": "bfd8c9a073843e24212bec0eae425433162a0791cc3d7a7ecf7808fd03fd31ce"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day 2 (Erbe).tzx",
+          "kind": "tzx",
+          "size": 41868,
+          "sha256": "3b4177a2355a1e1f2c4511a0364c64e9af5560f838fd6672ce82ac1bb6e7a25a"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day II (1987)(Erbe)(ES)(en)[a2][re-release].tzx",
+          "kind": "tzx",
+          "size": 41874,
+          "sha256": "1b1e2ff88b8e154ad4acd9d3ba568d29368840f209592a2a8aa9d2bbe83d37f5"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day II (1987)(Erbe)(ES)(en)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 41956,
+          "sha256": "be5d9cda4035d85df633b755be00533196aa8f8ca4c93dbccc9d07be8cf178b6"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day II (1987)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 41893,
+          "sha256": "3ad234d8aaccd301e1055b8023fa3a604cf7c4be6e2851aaa4fad018dcddfb39"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "IBSA, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day II (1987)(IBSA)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 41951,
+          "sha256": "218931a464fb4a0fbaebcf1894023c6fba954f2316ecc67003b7d698c64a485e"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +111,13 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "734030be64ad7f9e0c1a06692a749c75d848716edc6c5402385e8553fb6218d7",
@@ -52,7 +130,118 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
         "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-4": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-4-target-5": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial",
+        "sprites": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-4-target-5-target-6": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
@@ -68,7 +257,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -173,6 +362,102 @@
         }
       ],
       "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-1": "df74d2ee9a69a67239c9d9d85722df8bb0e5945b2709e7f2ea7b6e75e0429092"
+        },
+        "offset": 216
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "df74d2ee9a69a67239c9d9d85722df8bb0e5945b2709e7f2ea7b6e75e0429092"
+        },
+        "offset": 359
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-3": "df74d2ee9a69a67239c9d9d85722df8bb0e5945b2709e7f2ea7b6e75e0429092"
+        },
+        "offset": 365
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-4": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-4",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-4": "df74d2ee9a69a67239c9d9d85722df8bb0e5945b2709e7f2ea7b6e75e0429092"
+        },
+        "offset": 447
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-4-target-5": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-4-target-5",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-5": "df74d2ee9a69a67239c9d9d85722df8bb0e5945b2709e7f2ea7b6e75e0429092"
+        },
+        "offset": 384
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-4-target-5-target-6": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-4-target-5-target-6",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-6": "df74d2ee9a69a67239c9d9d85722df8bb0e5945b2709e7f2ea7b6e75e0429092"
+        },
+        "offset": 442
+      },
+      "spans": []
     }
   },
   "features": {},
@@ -184,8 +469,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "cb614e92f2988beaf40cf0c2af4fcc231cb5f56faca6375975399e52153e2875",
-    "patch_version": "1.1",
+    "patch_sha256": "43517ad482c79ed6477f254ab047d9f2f5a595a4f9b2b67a055e42a0a20c02a0",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {

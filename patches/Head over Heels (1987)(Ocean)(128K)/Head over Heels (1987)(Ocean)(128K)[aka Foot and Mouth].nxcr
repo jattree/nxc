@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.head-over-heels-1987-ocean-128k-aka-foot-and-mouth",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "head-over-heels",
     "title": "Head Over Heels"
@@ -32,6 +32,18 @@
           "sha256": "af288dfc21e9704b75bd7586c44ec4d7150a9cc4609c0a0892e5db6eeef9d142"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Head over Heels (1987)(Ocean)(48K-128K)[aka Foot and Mouth].tap",
+          "kind": "tap",
+          "size": 49966,
+          "sha256": "462ba6d357fe9cebc213aa52dce8f31844f01ef9623a13ea698a0041b436891d"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "a814e1ccd1173ca64032ae53b05a99b80d0c2c8747c6b9e8001d97e1e4a4bf3a",
@@ -52,7 +65,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "1068796f98af01e8665844b93648d884a00e5fcd5046092ee1054570bb3dee5b",
@@ -72,7 +86,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "a5cad029e71b0add9f4b56ac623ac641bb9e7a940e5539ff4c57a0c54e103f94",
@@ -93,7 +108,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "9229f4dd4be35617a826dca22702d77027ba2bf2ddfc133611c5f2136db2a549"
+          "target-0": "9229f4dd4be35617a826dca22702d77027ba2bf2ddfc133611c5f2136db2a549",
+          "target-1": "9229f4dd4be35617a826dca22702d77027ba2bf2ddfc133611c5f2136db2a549"
         }
       },
       "spans": []
@@ -138,8 +154,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e19a211fede47158d589028faef45e53b61b55ebb171ef1839c9d860aa76fc13",
-    "patch_version": "1.1",
+    "patch_sha256": "aefaf56061460b591d31fcc2a35e9dfffe1e24d3ee00b55a1d5db01d5b2094a0",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

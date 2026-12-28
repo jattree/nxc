@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.everyone-s-a-wally-1985-mikro-gen",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "everyone-s-a-wally",
     "title": "Everyone's a Wally"
@@ -25,6 +25,18 @@
           "sha256": "412966408a7235a1b0a99e42d29fc0372424324123cd56380cba897b0ef62ff7"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Everyone's a Wally (1985)(Mikro-Gen)[a5].tap",
+          "kind": "tap",
+          "size": 45667,
+          "sha256": "2bb229aad8adde63d8abb70f288bf26e2baf9a8a23fafc964bd49f0ccbdacb1b"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +44,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "841eca42b28c5bc9e0c3b4b3eaf53596442766cfe9404c550a6bbff88d95883d",
@@ -45,7 +58,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "0f85e723247ba72065782eb50a1855f3f5eaf65367f24229bea969b8c980b5ab",
@@ -65,7 +79,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "4ac60ccbd6bd5a1bda013b2cc31fa81a2fa6f2c20eec148ae5f5aadec8cb56fd",
@@ -86,7 +101,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d"
+          "target-0": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d",
+          "target-1": "0668bd63154c77699e440e44831e3d4030177955838ca67f66dd41f3ee9f4c4d"
         }
       },
       "spans": []
@@ -127,8 +143,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c53a03e7b071a642b3da8653b74b23c4cb53f53faaf602d0e727a7b59ae7522d",
-    "patch_version": "1.4",
+    "patch_sha256": "ed48c8d2db7dd5de3b16a42116e040b95e118bdff51273f964992dcbb13222b5",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,

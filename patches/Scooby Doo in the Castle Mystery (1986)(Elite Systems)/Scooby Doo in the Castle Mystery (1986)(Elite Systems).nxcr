@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.scooby-doo-in-the-castle-mystery-1986-elite-systems",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "scooby-doo-in-the-castle-mystery",
     "title": "Scooby Doo in the Castle Mystery"
@@ -32,6 +32,30 @@
           "sha256": "2682c3b9c09b0ad43699876afc7078b07f790d3eb4e11af913235f5104aef170"
         }
       ]
+    },
+    "target-1": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems).tap",
+          "kind": "tap",
+          "size": 47822,
+          "sha256": "24aebca5771e59337fa90b7e391a1b8f24d04cbcce76d9556ec97ae44a6e5428"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems)[cr Rudy - Futuresoft].tzx",
+          "kind": "tzx",
+          "size": 48132,
+          "sha256": "8c948cc6c008d8a8c58322d98869982af8cf6a5d3db343dc4025345258785f50"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +63,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "06d23738350d2c2d077be596a7bb59cb6087c23469f27bb0e33d136ad75dd74b",
@@ -52,7 +78,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "a329de33b6c7317394bfe2955568ea893bfbdb99b58ab4502e3781d96b1f3b2c",
@@ -72,7 +100,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "177a6128d43e0a0a686b2be73a1c25335e28d63c0ae51e62c0885c74e39e1d66",
@@ -93,7 +123,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9"
+          "target-0": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-1": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-2": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9"
         }
       },
       "spans": []
@@ -138,8 +170,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e9666eedf9d976b14f8ff7641971329609947feb80e55b658aae4bde53bcb223",
-    "patch_version": "1.1",
+    "patch_sha256": "37c9757071513ba0295301b20503dd45507381db5287347752cc7b26503b0476",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

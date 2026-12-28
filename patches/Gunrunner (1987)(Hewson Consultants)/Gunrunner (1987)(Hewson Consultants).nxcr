@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.gunrunner-1987-hewson-consultants",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "gunrunner",
     "title": "Gunrunner"
@@ -32,6 +32,90 @@
           "sha256": "adca8f0f154cfaf4699c52d927ad5f07839c8bdfb4fdb1cd4dc5ea87ecf9fe75"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hewson Consultants, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gunrunner (1987)(Hewson Consultants).tzx",
+          "kind": "tzx",
+          "size": 47174,
+          "sha256": "ba5270656d2729b8a85073c652053efe0abe7e7a71494e626b215d66b610b37b"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Hewson Consultants, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gunrunner (1987)(Hewson Consultants)[a2].tzx",
+          "kind": "tzx",
+          "size": 46832,
+          "sha256": "46c4e593cf95020817252edf01e40f69914169d4c1c45ac1fc3766d033388837"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Hewson Consultants, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gunrunner (1987)(Hewson Consultants)[a3].tzx",
+          "kind": "tzx",
+          "size": 46967,
+          "sha256": "61b4019b0df0f3bab70abbefa2ed839d0936a821e740777183db4201f0d96c26"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Hewson Consultants, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gunrunner (1987)(Hewson Consultants)[a].tzx",
+          "kind": "tzx",
+          "size": 46936,
+          "sha256": "127fe13a09686c966c2138d3de1b8f03438ae90e2bf4b2b56d066a29838a890a"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "IBSA, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gunrunner (1987)(IBSA)(ES)(en)[Hewson Slowload][re-release].tzx",
+          "kind": "tzx",
+          "size": 47021,
+          "sha256": "81d84d86d5c6a5bd59f6e249a345ad036a9e0a5847ae6ffc1bed7ec683438ccf"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gunrunner (1987)(Erbe)(ES)(en)[Hewson Slowload][re-release].tzx",
+          "kind": "tzx",
+          "size": 46969,
+          "sha256": "0d3f890dee90f38d815afb87ca2a2e0bc319e1d734cb964d2f00bfd4e7dfd0a1"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Rack-It, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gunrunner (1989)(Rack-It).tzx",
+          "kind": "tzx",
+          "size": 46862,
+          "sha256": "de80f669c70d744d9253f2925ebe6e795bafaef2c81daccd001b16290665fffb"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +123,14 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "ccb972a127e1d04bd2981e9b3ed44df423e8fc3ad2c2e2e37fdf04d54d23977e",
@@ -52,7 +143,14 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "43d4e7a0eaabb8a75e8e81e0c0d4f208492ab53e5971f72e180e96b306329b7a",
@@ -72,7 +170,14 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "d191af96d1f577929666bdef06ff485511e808fb3cd7cc17074226c2ebc196fd",
@@ -93,7 +198,14 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "d79a04d05dfae4a4eb8dcf9b963820eb45caeec4910567e5a29678a843169c98"
+          "target-0": "d79a04d05dfae4a4eb8dcf9b963820eb45caeec4910567e5a29678a843169c98",
+          "target-1": "d79a04d05dfae4a4eb8dcf9b963820eb45caeec4910567e5a29678a843169c98",
+          "target-2": "d79a04d05dfae4a4eb8dcf9b963820eb45caeec4910567e5a29678a843169c98",
+          "target-3": "d79a04d05dfae4a4eb8dcf9b963820eb45caeec4910567e5a29678a843169c98",
+          "target-4": "d79a04d05dfae4a4eb8dcf9b963820eb45caeec4910567e5a29678a843169c98",
+          "target-5": "d79a04d05dfae4a4eb8dcf9b963820eb45caeec4910567e5a29678a843169c98",
+          "target-6": "d79a04d05dfae4a4eb8dcf9b963820eb45caeec4910567e5a29678a843169c98",
+          "target-7": "d79a04d05dfae4a4eb8dcf9b963820eb45caeec4910567e5a29678a843169c98"
         }
       },
       "spans": []
@@ -138,8 +250,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "42bfaa96e2a5e11f244f770d978774a12a59d8a6079d53b15e9c773d0e923da9",
-    "patch_version": "1.1",
+    "patch_sha256": "6684ee0f3f3aa6259937409c501f17585fbfc325a7ecc8a5b1f1ddb97689d625",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

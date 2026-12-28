@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.jet-pac-1983-ultimate-play-the-game-16k-a2-a2",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "jetpac",
     "title": "Jetpac"
@@ -25,6 +25,54 @@
           "sha256": "08b82e02a76ee1c02a6718cc82c7dca02db028506c40aa8185ea74a6449d3a7e"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Pac (1983)(Ultimate Play The Game)(16K)[a2].tap",
+          "kind": "tap",
+          "size": 15648,
+          "sha256": "31ec9c44a68541b291c3225494c6d4e10a02bf8c902717c5c54075ac5cea4d19"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Pac (1983)(Ultimate Play The Game)(16K)[a].tzx",
+          "kind": "tzx",
+          "size": 15694,
+          "sha256": "76bbe9332673e5cc48b613edd5010e45a5a0ed22c30a256f6ee36b6be17c171c"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Pac (1983)(Ultimate Play The Game)(16K).tzx",
+          "kind": "tzx",
+          "size": 31408,
+          "sha256": "2d9d5d6eac3762f8b6fcda6c6183dbd0916cd870d9db9c8f29942f511d1d94b7"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jetpac (1983)(Ultimate Play The Game).tap",
+          "kind": "tap",
+          "size": 15667,
+          "sha256": "cd0698edc0e47c903363ee0926477e9690dba74283996d8bd396fed16b42eae6"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +80,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "b80b4591e9203f8dccd1aff111aa57d670519dc43f0c5dee0190a3e03caec595",
@@ -45,7 +97,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "cfcdf14ec9ba9087773214aa461f119cb59b1e0088b6d2c6799fb562217044dc",
@@ -65,7 +121,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "df5a537ee847e02499a2e9f9db5f19046db082da7b1cccb11c84739452709023",
@@ -86,7 +146,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3"
+          "target-0": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3",
+          "target-1": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3",
+          "target-2": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3",
+          "target-3": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3",
+          "target-4": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3"
         }
       },
       "spans": []
@@ -127,8 +191,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "de7ce0a8faba40607d433060076b75ffb9f62953b579b24826c013c4abc2df92",
-    "patch_version": "1.4",
+    "patch_sha256": "7a6d722362666ef901f7310383c17362726836ab56c4c9600be442e338ab7103",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,

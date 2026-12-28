@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.comando-quatro-1989-zigurat-es",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "comando-quatro",
     "title": "Comando Quatro"
@@ -32,6 +32,42 @@
           "sha256": "af37add5837bc0ca58bdf9cae6c550a0b547201d269c060eca36bbcd05dfde0d"
         }
       ]
+    },
+    "target-1": {
+      "release": "Zigurat, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Quatro (1989)(Zigurat)(ES).tap",
+          "kind": "tap",
+          "size": 49485,
+          "sha256": "5f1357f8988af83fd2403a12618fcabae9f1c72a58cdbf5e63c44810bea9846b"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Zigurat, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Quatro (1989)(Zigurat)(ES).tzx",
+          "kind": "tzx",
+          "size": 49608,
+          "sha256": "19c6cb2a974118898fcb260b00be707df0f856e77f7610665a651d32d613ccad"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Zigurat, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Comando Quatro (1989)(Zigurat)(ES)[a2].tzx",
+          "kind": "tzx",
+          "size": 49510,
+          "sha256": "03838f58631ed7e0c4bb9bbd793c10be9a9a9c234c62d6f27751e8a7cdbed0c8"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +75,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "623c3448c7c8af248ab1a28b0bc72d6215c919c3ad361035b55c2cc50c0d4ef6",
@@ -52,7 +91,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "8ce63283bfcdafdb09aaf02224698d3300a904c90d0e5bb57f0ad607ad0f4947",
@@ -74,7 +116,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066"
+          "target-0": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066",
+          "target-1": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066",
+          "target-2": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066",
+          "target-3": "fdb42283f6458aafb7879f240c64afc54a1d707657382b7a429c54f827965066"
         }
       },
       "spans": []
@@ -100,8 +145,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "31840db96c1f4d7f0ef10feb1c0b0d5e52f0b1713515b1e37009e3f34a0c27b9",
-    "patch_version": "1.1",
+    "patch_sha256": "89e1bff830db902e006a039165ee54d3b7b67464c32d6e17f5ee76ad86c4c9af",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {

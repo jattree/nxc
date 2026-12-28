@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rainbow-islands-the-story-of-bubble-bobble-2-1990-ocean-128k-a-a",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "rainbow-islands",
     "title": "Rainbow Islands"
@@ -25,6 +25,114 @@
           "sha256": "c225741ad7cee7606ee5c19c4485ac96cb75f786d2a0a9586e2f739cad86a348"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Power Up - Rainbow Islands - The Story of Bubble Bobble 2 (1991)(Ocean)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 94715,
+          "sha256": "9d39e96f725186ee2cb1fc0fd914e6ec85cf4100bd3c06301b03a8987776a971"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Power Up - Rainbow Islands - The Story of Bubble Bobble 2 (1991)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 153858,
+          "sha256": "0b45d517f59f58a458afcd585a37dc50d0b4986c2f23a19b3724862ff88f1b55"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 154334,
+          "sha256": "d71b11368a2b4480ac0f796fcea517f11d97330160fb84e6ef70b74882a1b57a"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Hit Squad, The, 1992",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 41 - Rainbow Islands (1992)(Hit Squad, The)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 154049,
+          "sha256": "249d11065697a9e0a70a24a5c05773b83794458b0d31c24db10b3ff882c113d5"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 94517,
+          "sha256": "aff45aea87d595e7447cd52e648e44089726d950dcc4a5aea78f03474c79d0be"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(48K-128K).tap",
+          "kind": "tap",
+          "size": 94178,
+          "sha256": "7f465f1a15bb779677bb5759341e097ccf6faaaf0ba9701dc34b40f7fcb2254a"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Hit Squad, The, 1992",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 41 - Rainbow Islands (1992)(Hit Squad, The)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 94710,
+          "sha256": "f5fb910a898f295b35fe7b7b2a94708f3c65e337679eb3bae2b6e6fdd74b6c47"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 94678,
+          "sha256": "f5b5e6562320cd77a982861b28a136a0111596b4c52de10cc48ff8eb86cb7d4b"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(48K-128K)(Side A)[a].tzx",
+          "kind": "tzx",
+          "size": 94689,
+          "sha256": "203e67dd99c945f16bf24f23873364464e8d39a0a29d17e0cbd218c8fae1361c"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +140,16 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "6a17076406a900992f91388d24b27d6fab82cc55b2caa31b1ef4681c8422bf47",
@@ -45,7 +162,16 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "62344a45ea7667bab775b3141cd33eb3d65fccf8f6e13be0e7df3983342ef338",
@@ -67,7 +193,16 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096"
+          "target-0": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-1": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-2": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-3": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-4": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-5": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-6": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-7": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-8": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-9": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096"
         }
       },
       "spans": []
@@ -93,8 +228,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e0c035e2e3375157b451dabd033678c30a54bd7baa21789e10000eeefdaa1816",
-    "patch_version": "1.3",
+    "patch_sha256": "6d9bc43569e2d5afd47570e9dbe740b543a3f95725b5f5af31aca624e9dafda9",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {

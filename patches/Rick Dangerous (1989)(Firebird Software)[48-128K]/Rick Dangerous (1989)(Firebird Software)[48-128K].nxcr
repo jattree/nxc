@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rick-dangerous-1989-firebird-software-48-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "rick-dangerous",
     "title": "Rick Dangerous"
@@ -25,6 +25,66 @@
           "sha256": "c20d04454f1e7e1199a087c675eb6cd892037d1c4b1fb226076c65db806db350"
         }
       ]
+    },
+    "target-1": {
+      "release": "Firebird Software, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "dos_2_RICK.TAP",
+          "kind": "tap",
+          "size": 45290,
+          "sha256": "8dcbb0009e1ae277c441b33380ca05f2f3e0b0f51020cb6cebf1d5d99e596fd4"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "IBSA, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rick Dangerous (1989)(IBSA)(48K-128K)(ES)(en)[re-release].tap",
+          "kind": "tap",
+          "size": 48387,
+          "sha256": "6d8ab54ee739cc0e9a606a2979a287526fe26203cb2d20d2affc0e1578f48fe6"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "IBSA, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rick Dangerous (1989)(IBSA)(48K-128K)(ES)(en)[re-release][small case].tzx",
+          "kind": "tzx",
+          "size": 41582,
+          "sha256": "e838a92f1f04d583210f97915f8fd4ff0c923b9b6814d45333a9bb8bdb3a0d99"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "MCM, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rick Dangerous (1990)(MCM)(48K-128K)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 41697,
+          "sha256": "110f4c15cb18e24e478045d9535bde3c267fb7cd0b14fbac66e679f7d2c15eb7"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Erbe, 1992",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rick Dangerous (1992)(Erbe)(48K-128K)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 41612,
+          "sha256": "389132205f15aa30d75b9e165bceba4fa18ba607ed707770031e3b30dbcb1190"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +92,12 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "85b2822ff900944b2452fe1f3a1bc390235906d4e1acddbbe7430a49850c2c44",
@@ -45,7 +110,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "6975a44edb3bec5abe46b2a9b49f9a30d8669b8d9f1f79498033970fe3f5dcbc",
@@ -65,7 +135,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "eb48b68ba762234eddf57d07beb9a943b18cb470260f75bfca8dcdeded3a2146",
@@ -86,7 +161,12 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "96a3662429f6b553bc8b5bd5a9a16cd1ce5b214ab7fa4f1eed9f52d8631738ce"
+          "target-0": "96a3662429f6b553bc8b5bd5a9a16cd1ce5b214ab7fa4f1eed9f52d8631738ce",
+          "target-1": "96a3662429f6b553bc8b5bd5a9a16cd1ce5b214ab7fa4f1eed9f52d8631738ce",
+          "target-2": "96a3662429f6b553bc8b5bd5a9a16cd1ce5b214ab7fa4f1eed9f52d8631738ce",
+          "target-3": "96a3662429f6b553bc8b5bd5a9a16cd1ce5b214ab7fa4f1eed9f52d8631738ce",
+          "target-4": "96a3662429f6b553bc8b5bd5a9a16cd1ce5b214ab7fa4f1eed9f52d8631738ce",
+          "target-5": "96a3662429f6b553bc8b5bd5a9a16cd1ce5b214ab7fa4f1eed9f52d8631738ce"
         }
       },
       "spans": []
@@ -127,8 +207,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "efa1448834e3e620f3843c6fed63977c0459668e744f6cda549cddd239f112a9",
-    "patch_version": "1.1",
+    "patch_sha256": "aff3ac4ab1288438adc3e91acc6d656e763e934234bfc97066b1c669c0004fd5",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.game-over-2-1988-dinamic-es-en-part-1-of-2-aka-phantis-re-release",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "game-over-2-aka-phantis-part-1",
     "title": "Game Over 2 (aka Phantis), part 1"
@@ -32,6 +32,18 @@
           "sha256": "2cd2146f60cdc9e8b3af512f0fe40cbcc8ce18f9827dc71c1197e91be5acd4b8"
         }
       ]
+    },
+    "target-1": {
+      "release": "Dinamic, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Game Over 2 (1988)(Dinamic)(ES)(en)(Tape 1 of 2 Side A)[aka Phantis][re-release].tzx",
+          "kind": "tzx",
+          "size": 48160,
+          "sha256": "190906fc48ed8c3ef22f2a7db299e5f414381cbc1bcd6473a9b6a0d9ddd0cd80"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "158e7e75a96e1e0cff912fa80d2c91f6ddd04e2604b56840a64aba03aac67aab",
@@ -52,7 +65,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "ededa48163a1bc4c7622ffe77feec1c743b75b80289f120140d0a0f799194c12",
@@ -72,7 +86,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "58ff6d0bbbcae67be86037c57e7fee054e20438e11844a8ff648bc2d74296f82",
@@ -93,7 +108,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a"
+          "target-0": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a",
+          "target-1": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a"
         }
       },
       "spans": []
@@ -138,8 +154,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "7f26d5bc8f22d7eb395418de0fef6c4fce624c33e80906956b522a1bc47abc79",
-    "patch_version": "1.1",
+    "patch_sha256": "03ac77e74f248e41bad2240d44971d27d7e0ed75c71794a8f911d2d84d7798b3",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

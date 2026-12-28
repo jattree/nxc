@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cobra",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "cobra",
     "title": "Cobra"
@@ -25,6 +25,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-1": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean)[t +2].tap",
+          "kind": "tap",
+          "size": 47835,
+          "sha256": "58db56cee4c4aaef73a98d7d9246531bd08f2295e3568e09483ff98a4cf88630"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +44,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "4aacd2d6b5b77fe9cba132212fd74d9639eb6e4ce7339b673fd80f23c2e098b5",
@@ -44,7 +57,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "f53d8eb481167320adf59dbe8bafeb7e77b490913382dd6d9df50dd9fea3c818",
@@ -64,7 +78,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [
         {
@@ -98,7 +113,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "15d8f5f66b661783c6297d93c6f3ab9b1ac2a51b505de86c9aae8ed476e5fb7c",
@@ -124,7 +140,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [
         {
@@ -364,7 +381,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1"
+          "target-0": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-1": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1"
         }
       },
       "spans": [],
@@ -4090,8 +4108,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.5",
-    "patch_sha256": "fe587ae2ff78522b871670f587477da70b3779e9cf287427b3cf00310e42450e",
+    "patch_version": "1.6",
+    "patch_sha256": "35f2a169b9815ae03ec7ae0c5add4021a0633f01d015fa23a9754b577218ca7f",
     "unassessed_categories": [
       "masks",
       "animations",

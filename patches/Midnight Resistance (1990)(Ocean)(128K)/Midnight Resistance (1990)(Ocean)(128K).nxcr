@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.midnight-resistance-1990-ocean-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "midnight-resistance",
     "title": "Midnight Resistance"
@@ -25,6 +25,30 @@
           "sha256": "0c05fe4c3690c93946cc8017f7313d120abbed86017894e83a9301f19fbe3bd7"
         }
       ]
+    },
+    "target-1": {
+      "release": "Erbe, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Midnight Resistance (1990)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 133226,
+          "sha256": "deadd7f1779657f88b85aa0017aa314dd51b376f04de91a78c05983a515c36c3"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Midnight Resistance (1990)(Ocean)(128K).tap",
+          "kind": "tap",
+          "size": 133058,
+          "sha256": "8ad317c20b40f77b9be825efa68d084a56e90275ba128dfc6af98fe322a2248f"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "137eb72a909226a615cf652e24ab40bb86af8e6187031ef34975f0ea50078f1c",
@@ -45,7 +71,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "e2615e345b7ba4325c0f2a135b5c07bec9653c2bea513ad29aed272543cfaad9",
@@ -67,7 +95,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6"
+          "target-0": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
+          "target-1": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6",
+          "target-2": "e0df169c48855842ba9917008652288980f48bf9181914fce82a8adc786887d6"
         }
       },
       "spans": []
@@ -93,8 +123,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "4e7c7471bf38a83489d43f0f6680a9ea2f2d4e0fcc3627b9599f5e4a101cee4f",
-    "patch_version": "1.3",
+    "patch_sha256": "f3ae9d1087b1fa38036df9c114d2b4d1396f8b4716f5e47873b830a14ff06d84",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {

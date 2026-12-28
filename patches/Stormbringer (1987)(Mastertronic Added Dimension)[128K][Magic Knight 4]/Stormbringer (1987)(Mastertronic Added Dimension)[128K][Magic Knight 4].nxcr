@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.stormbringer-1987-mastertronic-added-dimension-128k-magic-knight-4",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "stormbringer",
     "title": "Stormbringer"
@@ -25,6 +25,54 @@
           "sha256": "485bcd9015371ca72f07624c7118aef3d7b1f8eaf11e7d3359ace02b6c593b16"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Stormbringer (1987)(Mastertronic Added Dimension)(128K)[Magic Knight 4].tap",
+          "kind": "tap",
+          "size": 102898,
+          "sha256": "4910912721bdf8720ee0fac81f8322558aa2468da7297d9925a04e77d028f52e"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Stormbringer (1987)(Mastertronic Added Dimension)(128K)[a2][Magic Knight 4].tzx",
+          "kind": "tzx",
+          "size": 102950,
+          "sha256": "e31a5217254a9d36efeb8373ba8b3ead8a92e4714f3aeb164c62afe28e17d4cc"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Stormbringer (1987)(Mastertronic Added Dimension)(128K)[a][Magic Knight 4].tzx",
+          "kind": "tzx",
+          "size": 102950,
+          "sha256": "1cd2b08964588f6bab6d00b3e0bf60c4ca7a5ce325ab1012943ee3b6d0b7b2d3"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Stormbringer (1987)(Mastertronic Added Dimension)(128K)[Magic Knight 4].tzx",
+          "kind": "tzx",
+          "size": 102950,
+          "sha256": "bd68beb688181a31a1ca5a290ea80a561c7a5adabcae087315443022f8744cd7"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +80,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "dee9df16a84edc7c6781a454fe1b54418c5e0fecbaf740db3f73e5d7a4012753",
@@ -45,7 +97,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "b788c1a2b855b9e639e752a21af8ca3060451c56fa97109b954f5a5b213e2c53",
@@ -65,7 +121,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "49b5381602fb7f848f6c36a2c7100a6102f60f5668e802c5bbfa2acbef2550eb",
@@ -86,7 +146,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23"
+          "target-0": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23",
+          "target-1": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23",
+          "target-2": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23",
+          "target-3": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23",
+          "target-4": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23"
         }
       },
       "spans": []
@@ -127,8 +191,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "294554b26145b89d494dba346b7477f1313dee83e84269dba0efd788e25649c5",
-    "patch_version": "1.2",
+    "patch_sha256": "072846789c2bd2359781cc9a5fa0c4ab4965dfe1f45e80df77bc627de5b4f907",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,

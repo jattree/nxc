@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.spellbound-1985-mastertronic-added-dimension-128k-magic-knight-2",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "spellbound",
     "title": "Spellbound"
@@ -25,6 +25,18 @@
           "sha256": "390fa01c891de262fd90e67c5d59c604077bc6b51bf2e72027ca84b986871e87"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mastertronic Added Dimension, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Spellbound (1985)(Mastertronic Added Dimension)(128K)[a][Magic Knight 2].tzx",
+          "kind": "tzx",
+          "size": 112484,
+          "sha256": "4231640988a10662c1db16d0c77ad54b4abbc09fe3606fcfb456b0b9900376e6"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +44,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "3fad985f097fbfc4007c28378c6fc5a971c680eb75aa1a7f18f878db882408f7",
@@ -45,7 +58,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "0fa3a421f9e21bbab353156af1ccb83e44d56f419ca649186a232ae54a8677e3",
@@ -65,7 +79,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "a3c76c4f7f92af8ebb44881c8ab17dd012244b4071686f1954949913f867281a",
@@ -86,7 +101,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "e409b648c8746060dd9c8c82f11cbaadd68ceb95264b3b25b3d7b9e81e671008"
+          "target-0": "e409b648c8746060dd9c8c82f11cbaadd68ceb95264b3b25b3d7b9e81e671008",
+          "target-1": "e409b648c8746060dd9c8c82f11cbaadd68ceb95264b3b25b3d7b9e81e671008"
         }
       },
       "spans": []
@@ -127,8 +143,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6187327ff7af41b0d475227bb61e4b29adb148bdfce3d8992e906bcc20c79cdf",
-    "patch_version": "1.4",
+    "patch_sha256": "5ee3a69f006772b7e28a1fd618208cac714bc65654ff8ff11d7c28c9746298e1",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,

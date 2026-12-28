@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.super-tank-simulator",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "super-tank-simulator",
     "title": "Super Tank Simulator"
@@ -25,6 +25,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-1": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Super Tank Simulator (1989)(Code Masters)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 44879,
+          "sha256": "c2a3ededdedb01f72fc8a1f4f877b9ccef8bf5243e39f2c1657898c7374aa23b"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Super Tank Simulator (1989)(Code Masters).tap",
+          "kind": "tap",
+          "size": 44848,
+          "sha256": "d8fc65f18fdaa48d8bd81e4c47b1d05e8595d6a08e271ad19e3927700d4ec52c"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -100,7 +126,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -169,7 +197,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -237,7 +267,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -305,7 +337,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -378,7 +412,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -452,7 +488,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -526,7 +564,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -600,7 +640,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -673,7 +715,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -746,7 +790,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -824,7 +870,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -903,7 +951,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -982,7 +1032,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1061,7 +1113,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1144,7 +1198,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1213,7 +1269,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1291,7 +1349,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1370,7 +1430,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1448,7 +1510,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1526,7 +1590,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1609,7 +1675,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1693,7 +1761,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1777,7 +1847,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1861,7 +1933,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -1944,7 +2018,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -2027,7 +2103,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -2115,7 +2193,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -2204,7 +2284,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -2293,7 +2375,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -2382,7 +2466,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -2475,7 +2561,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -2537,6 +2625,131 @@
         "loading-screens": "partial",
         "options": "complete",
         "playfields": "complete"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-2"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "e1f7f7f092b58491ebfb327cd4c042d5c6448dbf8ed60c1ae0293f2a8d0e8705",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 0,
+          "length": 8192
+        },
+        {
+          "bank": 22,
+          "offset": 8192,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4352,
+          "length": 64
+        },
+        {
+          "bank": 13,
+          "offset": 3840,
+          "length": 256
+        }
+      ],
+      "banks_sha256": "e1f7f7f092b58491ebfb327cd4c042d5c6448dbf8ed60c1ae0293f2a8d0e8705",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "complete",
+        "palettes": "complete",
+        "loading-screens": "partial",
+        "options": "complete"
       }
     }
   },
@@ -2731,7 +2944,9 @@
         "set-0-1-2-4",
         "set-0-1-3-4",
         "set-0-2-3-4",
-        "set-0-1-2-3-4"
+        "set-0-1-2-3-4",
+        "base-loading-screen",
+        "base-loading-screen-target-1"
       ],
       "assets": [
         "figures",
@@ -2805,7 +3020,9 @@
         "set-0-1-2-4",
         "set-0-1-3-4",
         "set-0-2-3-4",
-        "set-0-1-2-3-4"
+        "set-0-1-2-3-4",
+        "base-loading-screen",
+        "base-loading-screen-target-1"
       ],
       "assets": [
         "scenery-palette"
@@ -2907,7 +3124,9 @@
         "set-0-1-2-4",
         "set-0-1-3-4",
         "set-0-2-3-4",
-        "set-0-1-2-3-4"
+        "set-0-1-2-3-4",
+        "base-loading-screen",
+        "base-loading-screen-target-1"
       ],
       "assets": [
         "loading-screen"
@@ -3006,11 +3225,28 @@
         "source": "first-original",
         "offset": 191,
         "sha256": {
-          "target-0": "bfed5f456163c8ccb6c531c6c6d560da0aabf79da7c74c631d4656adc37d9a80"
+          "target-0": "bfed5f456163c8ccb6c531c6c6d560da0aabf79da7c74c631d4656adc37d9a80",
+          "target-2": "bfed5f456163c8ccb6c531c6c6d560da0aabf79da7c74c631d4656adc37d9a80"
         }
       },
       "spans": [],
-      "view": "base"
+      "view": "base-loading-screen"
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 216,
+        "sha256": {
+          "target-1": "bfed5f456163c8ccb6c531c6c6d560da0aabf79da7c74c631d4656adc37d9a80"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-target-1"
     }
   },
   "catalogue": {
@@ -3043,8 +3279,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.3",
-    "patch_sha256": "9d04cd279e1464659558d890caf553e82c4399b7ccc399a77b030f5c543de57f",
+    "patch_version": "1.4",
+    "patch_sha256": "d2ed872825edb025254a4100c8976d5d65a9b5af54fab79dafba2da5c8924134",
     "unassessed_categories": [
       "masks",
       "animations",

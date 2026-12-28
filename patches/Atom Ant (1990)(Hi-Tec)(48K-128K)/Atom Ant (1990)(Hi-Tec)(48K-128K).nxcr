@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.atom-ant-1990-hi-tec-48k-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "atom-ant",
     "title": "Atom Ant"
@@ -32,6 +32,18 @@
           "sha256": "ad54287feaa52b1e784410704ef847b02fae2f08754021a76a26ecc924c5190b"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hi-Tec, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Atom Ant (1990)(Hi-Tec)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 54946,
+          "sha256": "58285599915be5c60c8377ddadb6e5fd8387feeb664e369c4f1c2c014098526f"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "e2cdd09a69d24a1c9df9070c91eec49d2dd33ccea3417dff7126775d6fb6fff4",
@@ -52,7 +65,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "ff5171c4522f714774615671ec77a8c8c7d7b419626e2184aaafab989c9d35b5",
@@ -72,7 +86,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "900bfece3fca999684ec7e1cdb1c800e342b84b06e07c6096492cb720c2846d6",
@@ -93,7 +108,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "5bc13b8fe835126e1343376a1d9867585337a0c81006a7d9e1da5ac71f501af2"
+          "target-0": "5bc13b8fe835126e1343376a1d9867585337a0c81006a7d9e1da5ac71f501af2",
+          "target-1": "5bc13b8fe835126e1343376a1d9867585337a0c81006a7d9e1da5ac71f501af2"
         }
       },
       "spans": []
@@ -138,8 +154,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "483a5689fb0165cd76cf81781fbd36c64bafb8ce8fa90e4a16fc966a76f0ccc2",
-    "patch_version": "1.1",
+    "patch_sha256": "8fd079e2e70ee54b17eff9a36d27c84c001bbc522fb0a99e85ae892212dd8ab6",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

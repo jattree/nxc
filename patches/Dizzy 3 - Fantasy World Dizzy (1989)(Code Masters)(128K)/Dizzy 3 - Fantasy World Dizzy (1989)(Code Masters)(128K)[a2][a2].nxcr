@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-3-fantasy-world-dizzy-1989-code-masters-128k-a2-a2",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "fantasy-world-dizzy",
     "title": "Fantasy World Dizzy"
@@ -25,6 +25,42 @@
           "sha256": "758550ff28d0a792b8b64ff139bf30db9697d16dbb635b08e2e1d6c25471f746"
         }
       ]
+    },
+    "target-1": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K).tap",
+          "kind": "tap",
+          "size": 64845,
+          "sha256": "2e11b582372400b0640c0ee560326fa258325a1ec9f718989c6736f98196515a"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 64878,
+          "sha256": "1458f6b4fbd6acb3882fad40add8a6fe91c870c84f9fac3f5302da746ccb6ea3"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 64873,
+          "sha256": "6180674bbf1da726c3ac582dbf7e63e7f7a135bd23d24c93f6b9070ff0fd56cb"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +68,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "31d46d4511ac0a9566f2e50b35d618db74bec46d68fca09d7c80a1b33e88774e",
@@ -45,7 +84,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "6158a44718f680b428e54a2ce886f8d5eb5ca68597362240a6aebed9bdb62b89",
@@ -65,7 +107,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "4f23922202fb8078e7de0d662a563274499a9f6070df379c5448e3dd6ffc5400",
@@ -86,7 +131,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b"
+          "target-0": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b",
+          "target-1": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b",
+          "target-2": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b",
+          "target-3": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b"
         }
       },
       "spans": []
@@ -131,8 +179,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "1c9a1abdda13fe031e989ade5c49d140427b06690619828dcadbdfc713836092",
-    "patch_version": "1.5",
+    "patch_sha256": "bda1c1f463621c4cbf334a6e2253026c8c7be26212f3cfa554d806d7c56e83a8",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 0,

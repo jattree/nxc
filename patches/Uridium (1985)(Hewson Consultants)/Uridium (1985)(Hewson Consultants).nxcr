@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.uridium-1985-hewson-consultants",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "uridium",
     "title": "Uridium"
@@ -32,6 +32,18 @@
           "sha256": "f750f087d674efc15e6c3fe1c2bf203298a0b06b68d4ea612ca5f82a7a8da377"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Uridium (1986)(Hewson Consultants).tzx",
+          "kind": "tzx",
+          "size": 49867,
+          "sha256": "c055b2a929470ad3187e9cadee915a2cf262066228a21c6b1cdfe03c0b607e72"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "71c695528d39f26824da2583b6bfab8de5b977f98692030c8beb2f4a9d91539a",
@@ -49,6 +62,21 @@
       }
     },
     "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "168f60aa036cd8bc6c97fe22fa31c9e1ac09ef385c902a768d30e5956f137509",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
       "base": "enhanced",
       "sets": [],
       "targets": [
@@ -67,7 +95,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -101,8 +129,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "da4eb96ff92eccf96ebcd1596369083f66d31422cfd8798caec2fd31acd2952f",
-    "patch_version": "1.0",
+    "patch_sha256": "dac219dad79161ed53c095a20692d1babaa8492818f6c229994f68c4bddd51d4",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {

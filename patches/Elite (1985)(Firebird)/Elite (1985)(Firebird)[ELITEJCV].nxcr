@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.elite-1985-firebird-elitejcv",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "elite",
     "title": "Elite"
@@ -25,6 +25,30 @@
           "sha256": "d9cc556d1b007ead0225194a667e56c0f1cff43189e1377b4f01cfb41f23e06d"
         }
       ]
+    },
+    "target-1": {
+      "release": "Firebird, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Elite (1985)(Firebird)(48K-128K).tap",
+          "kind": "tap",
+          "size": 49289,
+          "sha256": "061c14a661064183f09829b0f28c97df919505dc679550b680394da82fbf78e4"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Firebird, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Elite - Joystick Club Version (1985)(Firebird)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 46504,
+          "sha256": "6288f3ba6d7dbb95bc586862dbd799a9b0f58c2dfe60e02c06e1db411d78be8c"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "e8eb862aece3bb2d5c666dc0945a46a0bea4087985f5e2575f3c02bd01c3d88e",
@@ -45,7 +71,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "0d93dcd7cebedf4bf214378d4a551df91956ddf5d1189b098e5e8ce0d7b8a585",
@@ -65,7 +93,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "8b385ba302f712559d6bef556b4fb0ec8d8316d111044e14cde651907fb7688f",
@@ -84,7 +114,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "4606679537f6e49450e8972c31d8acec7e3127d22fc2fd28cfc36b5e2e92f384",
@@ -105,7 +137,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "b53daf8c8ba0a49c508d106e542e30000f9afce4cdc3aa36e45f3dcd964753b7"
+          "target-0": "b53daf8c8ba0a49c508d106e542e30000f9afce4cdc3aa36e45f3dcd964753b7",
+          "target-1": "b53daf8c8ba0a49c508d106e542e30000f9afce4cdc3aa36e45f3dcd964753b7",
+          "target-2": "b53daf8c8ba0a49c508d106e542e30000f9afce4cdc3aa36e45f3dcd964753b7"
         }
       },
       "spans": []
@@ -149,8 +183,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6b9351d78b44be40c3a3d1950c8ba9f59d6332f4285a04b2352207bf6d0c3102",
-    "patch_version": "1.0",
+    "patch_sha256": "a0316824688f62cecd38590bc255189f33dc5b51fa637c4afc31edfb83f82470",
+    "patch_version": "1.1",
     "sets": [
       {
         "stream": 0,

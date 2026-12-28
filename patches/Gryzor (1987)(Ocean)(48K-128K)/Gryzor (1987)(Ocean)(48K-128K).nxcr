@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.gryzor-1987-ocean-48k-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "gryzor",
     "title": "Gryzor"
@@ -32,6 +32,42 @@
           "sha256": "26ded5c6cdcb90b97fcdf137f6071733d5e06f458bc7112783b7e4a74e5fca24"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gryzor (1987)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 124268,
+          "sha256": "f3cf0a7b76b74a0b9aaf817cec46feae05d163bef0f4390d8f395a90a505644d"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gryzor (1987)(Ocean)(48K-128K)[a2].tzx",
+          "kind": "tzx",
+          "size": 123562,
+          "sha256": "8631aa4db3b2c9645f51787de549c3a57afc6278f2348095c43066b051db0327"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gryzor (1987)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 114102,
+          "sha256": "95d1f9ed86f3a318f343b50a00449612911f74cfc9df1debb0d2ef92eb908746"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +75,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "68d74609057983f537acce0dacc2810e0f436635356a9be48c5a5d90c713f8f5",
@@ -52,7 +91,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "fef9212390839deb7cdec71ae92e71e5eb5ce96a07b64df32b15f5d1011e3d10",
@@ -72,7 +114,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "bf7441d3427e89faf00e5edc24241f8720cee64b260c3f7a3d5ea24a786c15d6",
@@ -93,7 +138,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338"
+          "target-0": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
+          "target-1": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
+          "target-2": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
+          "target-3": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338"
         }
       },
       "spans": []
@@ -134,8 +182,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "9e2d477b016876bb878eee5a55d4de9608b8e4439f36f435564d6482b8d6219f",
-    "patch_version": "1.4",
+    "patch_sha256": "afaea8c1a7425b5b30bcb32982b94468d4d53eeed3a5dd8f5e750db860304355",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,

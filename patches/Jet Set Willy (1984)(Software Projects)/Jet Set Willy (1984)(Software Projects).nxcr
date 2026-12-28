@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.jet-set-willy-1984-software-projects",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "jet-set-willy",
     "title": "Jet Set Willy"
@@ -25,6 +25,90 @@
           "sha256": "1e16f855d67d0075b37f12b1481962ac75e791ae953a4de4e37c9c26d4f5bc90"
         }
       ]
+    },
+    "target-1": {
+      "release": "Software Projects, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects).tap",
+          "kind": "tap",
+          "size": 33154,
+          "sha256": "e931c1d6019b3283e6778c5219ac804b875482a53b79571abad3e11632511a94"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Software Projects, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects)[cr].tzx",
+          "kind": "tzx",
+          "size": 43929,
+          "sha256": "f467a850477be27c3911da24210ce7efbcd23da9fc19e82e2a408a7c911ff34e"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Software Projects, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects)[cr][a].tzx",
+          "kind": "tzx",
+          "size": 43827,
+          "sha256": "c8050d301ca937935b3194ee56fb247944d20c061d8ae7d60acdea3bda34cc46"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Software Projects, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects)[f].tzx",
+          "kind": "tzx",
+          "size": 33180,
+          "sha256": "fd9422760cc5928ed9dbd0be8996924f46009f1577de2dde1fe8992510c462d0"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Software Projects, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects).tzx",
+          "kind": "tzx",
+          "size": 33199,
+          "sha256": "d2414588773638d7bb1639c2ef25e089f36d8d7d2959971549e303ff20c358c3"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Woodmass, Mark, 2002",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy - Fast Version (2002)(Woodmass, Mark).tzx",
+          "kind": "tzx",
+          "size": 34307,
+          "sha256": "5add898e4a19d8e022dd3515e42f3559cac4ca09453d6f54c7e2a12c51bf4b09"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Software Projects Ltd, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects Ltd).tap",
+          "kind": "tap",
+          "size": 33128,
+          "sha256": "f1af03ae871dcd581cd340eec72bf3b91575a8909d14881828a97de54e63f0f0"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +116,14 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "5be0cdd0e9007ce068543b1572a7b0aad22cd3ad4af369983ffb7f7477a6b8cc",
@@ -45,7 +136,14 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "e8502c0bd2af9dd04d84c07566454b43736d987e34b6a4c99656284e01c3dd97",
@@ -67,7 +165,14 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696"
+          "target-0": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-1": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-2": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-3": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-4": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-5": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-6": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-7": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696"
         }
       },
       "spans": []
@@ -93,8 +198,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "35d2d4281c8daab80da482d6aa1fab4301821aa1dda61b5ed7ac4fad62a6196c",
-    "patch_version": "1.2",
+    "patch_sha256": "6dec884fe5cf74b71d21e3c81b5c9ff3012c6b84215631fa604e97d0466debc3",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {

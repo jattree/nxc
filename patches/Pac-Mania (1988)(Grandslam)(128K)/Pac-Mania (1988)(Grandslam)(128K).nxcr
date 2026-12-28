@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pac-mania-1988-grandslam-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "pac-mania",
     "title": "Pac-Mania"
@@ -25,6 +25,54 @@
           "sha256": "641f251b6037d2a7cd6c0d6bab8162d094749ec90189f3ff046bbb6b8ec6f21a"
         }
       ]
+    },
+    "target-1": {
+      "release": "Grandslam, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(Grandslam)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 54537,
+          "sha256": "39f2d7fa366bb682f4ea7ac81a599ffcefd29929982d4f792036801b93e0bcf9"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Grandslam, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(Grandslam)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 54562,
+          "sha256": "261ac01a1a7f8f5369b1ac95b8b69569318340253250cc64dd1a4cd1253ef97f"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Grandslam, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(Grandslam)(48K-128K).tap",
+          "kind": "tap",
+          "size": 54492,
+          "sha256": "ffaa5b419bf966bbe48722793f6da6ed380044a6a071d49e841024dc24b31a28"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "MCM, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(MCM)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 54656,
+          "sha256": "506354b600c467b808d5127194c2752ec2c5a88b2544357a46d3a05e94cb4993"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +80,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "045f0e1b3782f3c825804da0cdc8e9f8b30f44c826b54f31aa4a48c7d61d0c54",
@@ -45,7 +97,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "2e5c949fa04799c1f241a9a9a813361a3df0e28dfdb9331f132c57eebb54c24e",
@@ -66,7 +122,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "f4bebee8c06e9a6c03dade0836f027d2bc82d916e299c9adcbad75b80b2d2b39",
@@ -88,7 +148,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99"
+          "target-0": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-1": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-2": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-3": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-4": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99"
         }
       },
       "spans": []
@@ -281,8 +345,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "a56aba0b29969377ef6085f2973ceb1739879a308008e9e93cb864593338181c",
-    "patch_version": "1.1",
+    "patch_sha256": "580157d08a0cef430e22fa043a961f33d5b996cc640c4cad79de6937f0e37739",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

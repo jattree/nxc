@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cybernoid-the-fighting-machine-1988-hewson-consultants-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "cybernoid-the-fighting-machine",
     "title": "Cybernoid - The Fighting Machine"
@@ -25,6 +25,18 @@
           "sha256": "103670a909be24c33d7a0657840ff916a81f8509b1954d4a238df0135fb21745"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hewson Consultants, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cybernoid - The Fighting Machine (1988)(Hewson Consultants)(48K-128K)[a].tap",
+          "kind": "tap",
+          "size": 46731,
+          "sha256": "379db1707f134e40ad53b17a59a24e87e38fdfce4416a51d267bff04f6db28a2"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +44,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "789e7eef8eda8fb52f03c1b1b56d6d1a1720cbb2342171616ad31c15bd8e6906",
@@ -45,7 +58,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "f7c556794d05fc0f5a15bda85f6bd98c9d270e000bb0e681b0167a4bf4e6ae2f",
@@ -66,7 +80,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "4016c794cb192ea3f5efaf2d39a0ccda31c49f39273c5b71da7008f5b41a0270",
@@ -88,7 +103,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "58d11977fe58ff71e80c6528079b58a381e106da4a68a7bcf03b4e801e246e50"
+          "target-0": "58d11977fe58ff71e80c6528079b58a381e106da4a68a7bcf03b4e801e246e50",
+          "target-1": "58d11977fe58ff71e80c6528079b58a381e106da4a68a7bcf03b4e801e246e50"
         }
       },
       "spans": []
@@ -259,8 +275,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "0cff059c544376ceb37f57c89c49d219a3f7667531d88902fef03f4f04157714",
-    "patch_version": "1.2",
+    "patch_sha256": "6b06008d4751cb1260e05d5bf7506177ee6fba8bc98f5c60518d2d0ebb7eb5a4",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,

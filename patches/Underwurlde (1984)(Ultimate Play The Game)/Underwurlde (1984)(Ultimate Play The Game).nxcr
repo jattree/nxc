@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.underwurlde-1984-ultimate-play-the-game",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "underwurlde",
     "title": "Underwurlde"
@@ -25,6 +25,30 @@
           "sha256": "7f3612fc2feba2951b6b98cffdcfbcec990fcec9fb3d53b3793e66e263557172"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Underwurlde (1984)(Ultimate Play The Game).tap",
+          "kind": "tap",
+          "size": 46073,
+          "sha256": "09fae27c4721f40e40dc664b1508b2b25e36070040bdcb046c24101533167ce6"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Underwurlde (1984)(Ultimate Play The Game) [2].tap",
+          "kind": "tap",
+          "size": 46026,
+          "sha256": "ac1a74a59196985c53271e397f5ddee7d4881b3fbf03b27d2cc9f3040063e6ff"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "208fd988a3a22a9b11ce562e61df1cf9f3c50e54cce4b904dc9ab37063c6ba30",
@@ -45,7 +71,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "12dcdd92c5d0d70d2bad86ef73b8358ddd305904cfda015a8d7a0124f7cc7937",
@@ -65,7 +93,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "1e6a0908ad8deb12b468ef5382e33d0b3267fa44027c8cb750120a3064d729eb",
@@ -86,7 +116,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7"
+          "target-0": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7",
+          "target-1": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7",
+          "target-2": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7"
         }
       },
       "spans": []
@@ -131,8 +163,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "828a9367fcdba3807dd92f9f536add94b4f5254ec9149128cae8c804d21129a8",
-    "patch_version": "1.2",
+    "patch_sha256": "583d321b8806c477230d0ed7e0aa5502b23807ddfdd98b2a129c7639c0ae3487",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,

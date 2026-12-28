@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.game-over-2-1988-dinamic-es-en-part-2-of-2-aka-phantis-re-release",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "game-over-2-aka-phantis-part-2",
     "title": "Game Over 2 (aka Phantis), part 2"
@@ -32,6 +32,18 @@
           "sha256": "55efa15b2f00083cf55e69ceff75ecb93d8d4f5f8165cab8ad33df077658ba30"
         }
       ]
+    },
+    "target-1": {
+      "release": "Dinamic, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Game Over 2 (1988)(Dinamic)(ES)(en)(Tape 2 of 2 Side B)[aka Phantis][re-release].tzx",
+          "kind": "tzx",
+          "size": 48160,
+          "sha256": "05395bf0d4371c8296a4eb2290f12a8a21fc1b0869600519fbe44a25bffde04a"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "c90915808c09b4032762ed8f4d72d84c7dc6ce51042c312e5496996fe6ccd2de",
@@ -52,7 +65,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "323e4f9bacada266c96bab256fc940236f07432d6c04ee70907ffa164de72fd4",
@@ -74,7 +88,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a"
+          "target-0": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a",
+          "target-1": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a"
         }
       },
       "spans": []
@@ -100,8 +115,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "82617e7534f4dd9a8f87868b718151ef1641fbeebc547529802fb3526fafc077",
-    "patch_version": "1.1",
+    "patch_sha256": "b62e489ba6bdc7f05d1365d9c0d8affe18ff20a957da5c26f7e51d7793ff9fad",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hysteria-1987-software-projects",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "hysteria",
     "title": "Hysteria"
@@ -32,6 +32,30 @@
           "sha256": "95d9d4f0766b61b46a1e639f62092dc0479d8fa2b53b498add6239d84b74df5b"
         }
       ]
+    },
+    "target-1": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria (1987)(Software Projects)[a].tap",
+          "kind": "tap",
+          "size": 49343,
+          "sha256": "d83a7c5ae0efb75c50d18299d495e3347dab44faa3c57dfcff9c41087a973c20"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Software Projects, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hysteria (1987)(Software Projects).tzx",
+          "kind": "tzx",
+          "size": 49371,
+          "sha256": "fb13c336c5f3b1de7ca3b2a992dea0c4216947f03782d946f36def478e6c777b"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +63,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "63921455e99636e3f6bbdcbe049569d6094b1b1cb61dcbbf32ff472f0d1bf38c",
@@ -52,7 +78,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "5c82812459ec80031351d27acde0774994d1233b148f0f7df34bf36936d84a00",
@@ -72,7 +100,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "ba46b17b0cb935519cf5c732e7d9dc711afe00136af3bbe89cb6d8aab1d8f609",
@@ -93,7 +123,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded"
+          "target-0": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-1": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded",
+          "target-2": "62519cbff834478d3a87c963b3d5156b7a4fd3f0cd51c7ce9bf8da921e1b4ded"
         }
       },
       "spans": []
@@ -138,8 +170,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f2abade82f53b3cb45d1b018ad801907cb217adf3a03d961c6aff15624018a07",
-    "patch_version": "1.1",
+    "patch_sha256": "cc034db8d02c8c9822b704887d05f3f1c78bf46aca5de7e8ee3797320017908d",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

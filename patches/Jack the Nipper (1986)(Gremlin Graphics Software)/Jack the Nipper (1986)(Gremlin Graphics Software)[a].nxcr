@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.jack-the-nipper-1986-gremlin-graphics-software-a",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "jack-the-nipper",
     "title": "Jack the Nipper"
@@ -25,6 +25,54 @@
           "sha256": "1ff53f5d711fb489b7aeeafdb73ead2420aea8ba4ecb0982b43feef119040c9d"
         }
       ]
+    },
+    "target-1": {
+      "release": "Gremlin Graphics Software Ltd, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper (1986)(Gremlin Graphics Software Ltd)[a].tzx",
+          "kind": "tzx",
+          "size": 49586,
+          "sha256": "da74ef0236bcdc4c3cbbff252e29c5e93e6818fda6b7fee62ed92260f2967849"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Gremlin Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper (1986)(Gremlin Graphics)[a2].tzx",
+          "kind": "tzx",
+          "size": 49442,
+          "sha256": "b284d971044188e8434b7c78016f0d6be741dee2b26ee291dcdd2baea7560a2a"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Kixx, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack The Nipper (1986)(Kixx)[Re-Release].tzx",
+          "kind": "tzx",
+          "size": 49602,
+          "sha256": "c9b2d910e4bbfa3735f46beff4ed9d865fb75b2f304719e7197dcdc8c64403f4"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Gremlin Graphics Software Ltd, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper (1986)(Gremlin Graphics Software Ltd).tzx",
+          "kind": "tzx",
+          "size": 49768,
+          "sha256": "7cd280ad7c64da49d841656582deba202d8b48c37080cb4996099c32397877b5"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +80,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "3d8fa15249ffb094b50e3d8fc5053a22f57bd2d3867562a4cfda7288197a2352",
@@ -45,7 +97,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "004755450774b17b73aafb3e99cb9f3fffa791e01fd901332d8a7802a615ff14",
@@ -65,7 +121,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "0b2c1b4f5feb12d09371409a61fcf8908decef5a7e2bb7bb0db4989cc75e6484",
@@ -86,7 +146,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "7bf254a8602066727df3bf67e98e476cf38f4fabd46b471f4393d38adf40b5bc"
+          "target-0": "7bf254a8602066727df3bf67e98e476cf38f4fabd46b471f4393d38adf40b5bc",
+          "target-1": "7bf254a8602066727df3bf67e98e476cf38f4fabd46b471f4393d38adf40b5bc",
+          "target-2": "7bf254a8602066727df3bf67e98e476cf38f4fabd46b471f4393d38adf40b5bc",
+          "target-3": "7bf254a8602066727df3bf67e98e476cf38f4fabd46b471f4393d38adf40b5bc",
+          "target-4": "7bf254a8602066727df3bf67e98e476cf38f4fabd46b471f4393d38adf40b5bc"
         }
       },
       "spans": []
@@ -131,8 +195,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "7e1eb7f99c8f6510348d977612c417145d21e10bd593472bd9cac5dcdcc68ef3",
-    "patch_version": "1.0",
+    "patch_sha256": "60b17266cd5208ac89b99337ef54109e0215dbd19d14ac09c51894463a7de44f",
+    "patch_version": "1.1",
     "sets": [
       {
         "stream": 0,

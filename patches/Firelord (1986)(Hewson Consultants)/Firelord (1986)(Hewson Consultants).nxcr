@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.firelord-1986-hewson-consultants",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "firelord",
     "title": "Firelord"
@@ -25,6 +25,42 @@
           "sha256": "d163e10a95d785cbdba719e5572b3505dd1c01ab913864b01fa0c12eb1b670ff"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Firelord (1986)(Hewson Consultants).tzx",
+          "kind": "tzx",
+          "size": 49867,
+          "sha256": "29bb4282c7bc83745ab56dc992e7a3f2a803774d44c47206acdde1cfb3402f18"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "IBSA, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Firelord (1986)(IBSA)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 51042,
+          "sha256": "3449caf0598d8d69a034d71591360b575493a28842faa96ed669929435dc0f9a"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Firelord (1986)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 51151,
+          "sha256": "832222daa9d873c23b95db63954235c3dc36fa215f87948340f675b656c11f9d"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +68,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "fae8d2bd428df4473747fcbe075eca44a8ed4a36b973707562965f537483d3d9",
@@ -42,6 +81,23 @@
       }
     },
     "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "2024b1478f8cee6760b8d590cb32fe323c23f945769bc1225fbe964c16e87f9c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
       "base": "enhanced",
       "sets": [],
       "targets": [
@@ -60,7 +116,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -89,8 +145,8 @@
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "28ca6f151c14dfa7f994f5ca2408723a608b384f8fa8b599cb4a1f035fdb9a3d",
-    "patch_version": "1.0",
+    "patch_sha256": "75fc0f57a5d9ef37c1b98e8c7d23f379809af34e5a971e7d69d13bece7c6820e",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.tranz-am-1983-ultimate-play-the-game-16k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "tranz-am",
     "title": "Tranz Am"
@@ -56,6 +56,30 @@
           "sha256": "7084292fa3e1e552938b5a82a745ed54da008deff887064533bf7aaa39860598"
         }
       ]
+    },
+    "target-3": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Tranz Am (1983)(Ultimate Play The Game)(16K)[a2].z80",
+          "kind": "z80",
+          "size": 12524,
+          "sha256": "441090d2c23b866d752dc7c2fb962d95681f9865a18bea94bc847be0e1e9a9cd"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Tranz Am (1983)(Ultimate Play The Game).tap",
+          "kind": "tap",
+          "size": 15915,
+          "sha256": "60f2a58ca9a3dcf3eddbbd54e7e40820284c88dda89136215d4a36012cf435d2"
+        }
+      ]
     }
   },
   "views": {
@@ -65,7 +89,9 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "0a78ffba39e8918a23a6b4a7ca717cb080cb586d121a1d449d3e815c035cfe2e",
@@ -80,7 +106,9 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "d224cc5ae163b6b58df4d9b2657a2f9f761f085b4f7afda5e4fde29009ef9d58",
@@ -102,7 +130,9 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "ce7c8698c7e35ef9ed1dce5f8e086641311ecab99f8b9d030ff4b0c4e82898bd",
@@ -110,13 +140,43 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1",
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "d224cc5ae163b6b58df4d9b2657a2f9f761f085b4f7afda5e4fde29009ef9d58",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-4": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "d224cc5ae163b6b58df4d9b2657a2f9f761f085b4f7afda5e4fde29009ef9d58",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
     }
   },
   "assets": {
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -141,6 +201,22 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-4": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-4",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-4": "a514eb176e20a527b65f796e88f2b6eaf3a77f914841446e4ccf01fe66583b0a"
+        },
+        "offset": 436
+      },
+      "spans": []
     }
   },
   "features": {
@@ -171,8 +247,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "fb6735b48c780c43867f6abfcebe6f643088e67a248e9943d1d91f272162fa6c",
-    "patch_version": "1.2",
+    "patch_sha256": "9c7b27b62308d33f05d692c9ee55c90c4008e9418b6733762cc9cc1031c3e511",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,

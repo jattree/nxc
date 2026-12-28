@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.renegade-iii-the-final-chapter-1989-imagine-software-48-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "renegade-iii-the-final-chapter",
     "title": "Renegade III - The Final Chapter"
@@ -234,8 +234,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c0bd398ad7bfe5381101bb49912cd7926e9e0bebefc569997458f2341054685e",
-    "patch_version": "1.3",
+    "patch_sha256": "be97e8d2c50b0688c88e06aac6e79ec11f1fab5f63c4fe5e50042a73d2580100",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.arkanoid-1987-imagine",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "arkanoid",
     "title": "Arkanoid"
@@ -25,6 +25,18 @@
           "sha256": "258b36fb1de2c44110975289f60798790217d01e1f291101681971ade52d8d44"
         }
       ]
+    },
+    "target-1": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Arkanoid (1987)(Erbe)(ES)(en)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 51242,
+          "sha256": "e29ee3ed263cd0bf6bf778ad5109de3faea8c078e6c05cb4dd885905526e866c"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +44,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "49e007c55820c0b2d7fa9b159046761d9385bf3b21b8ac23c7bdd9b99085fdf7",
@@ -45,7 +58,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "7e7b6a5daef5cb753efff3834b1e004426df36e971a2827cbbfa01387535b7a8",
@@ -65,7 +79,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "e291f0af497d04a94a6ee685680a83f5e638575cb19fa5df3c156bc8ac353c80",
@@ -86,7 +101,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8"
+          "target-0": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8",
+          "target-1": "c60a2d3cbc102d5ab3ddcf243744d92c7546e276480a404dba2998e22ffd27a8"
         }
       },
       "spans": []
@@ -127,8 +143,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "9a2f7bd39fa940c3f60d0fdd996c0f7a0e548e7d78010c4bea3d5867e416cf06",
-    "patch_version": "1.1",
+    "patch_sha256": "7120ce3227c77d9902dc87ba4deb62ebd712bebfeaae4be9d3acdb1ba2559da9",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

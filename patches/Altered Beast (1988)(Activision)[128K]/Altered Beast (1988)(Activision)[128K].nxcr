@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.altered-beast-1988-activision-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "altered-beast-128k",
     "title": "Altered Beast (128K)"
@@ -32,6 +32,54 @@
           "sha256": "9f1bc514e5d8f86b353abe0dab1c08ca6c15bf1724ca3e329eda1032dd1fb1bc"
         }
       ]
+    },
+    "target-1": {
+      "release": "Erbe, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Toda Maquina II, A - Altered Beast (1990)(Erbe)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 206999,
+          "sha256": "859273d8cbb51a47b3a2219f2dc89e9b460fb295a6b53f74857cc391a9fbe67d"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Activision, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Altered Beast (1989)(Activision)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 206748,
+          "sha256": "d1352c15190ebd20b68be134b58f551493a1eb5c7cbb7968e311efe5e82584a9"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Activision, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Altered Beast (1989)(Activision)(48K-128K)[a2].tzx",
+          "kind": "tzx",
+          "size": 206776,
+          "sha256": "b1641ba568152b51ed08848f2e4368cc6b0837fe4aba5d3005220964191f854d"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "MCM, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Altered Beast (1989)(MCM)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 206880,
+          "sha256": "ca48eba68d39a2a46fb4e23c82fd4a727e82a422635382727ba4ce7042e72ec0"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +87,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "69bd831cca2ca892bb45ab61b271c12f2da9deb0164352244c89df094c3debfd",
@@ -52,7 +104,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "36037f4c6cb178a11e77b3817c5c030889ba2050d3e2e610ea071bb5e0d29b6e",
@@ -72,7 +128,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "c1459a0c614528636d361e50e48fcb622f153cbdecac469e8b1c20e16dd8aebd",
@@ -91,7 +151,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "a42ead2c76e4077474ea7ea982b8fbacc736af1f478e22a5bfc3cd3ecaae787d",
@@ -115,7 +179,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "41d0475ebe59ea6b478fe5f6ad5cfaa25d9e9800f962f2f117ecd9c1fc628698",
@@ -136,7 +204,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e"
+          "target-0": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
+          "target-1": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
+          "target-2": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
+          "target-3": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
+          "target-4": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e"
         }
       },
       "spans": []
@@ -193,8 +265,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "536e4bd041cf009b80b590348edfa6456f2510a3c139e4475c9a8a0723dae577",
-    "patch_version": "1.4",
+    "patch_sha256": "51d17a9761733cfa0d94ce8c581dbdd8e64d9a30b4ff7b1c6f9d0b1996db122f",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,

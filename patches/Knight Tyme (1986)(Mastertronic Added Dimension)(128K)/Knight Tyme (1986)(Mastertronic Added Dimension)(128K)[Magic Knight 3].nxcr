@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.knight-tyme-1986-mastertronic-added-dimension-128k-magic-knight-3",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "knight-tyme",
     "title": "Knight Tyme"
@@ -25,6 +25,42 @@
           "sha256": "bb7c2df79c2fc239d192081af202f0940acd365e6b10daffcc51e737c744e36e"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mastertronic Added Dimension, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[Magic Knight 3].tzx",
+          "kind": "tzx",
+          "size": 119626,
+          "sha256": "e0e8538120a91596b2d3cc8ddba22e12fbaa20153dadaf06bba9bd19dd9787d2"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Mastertronic Added Dimension, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Knight Tyme (1986)(Mastertronic Added Dimension)(128K)[Magic Knight 3].tap",
+          "kind": "tap",
+          "size": 119348,
+          "sha256": "1218385918e4b55e6c267041e945a1a58e9aaf1e9da32b6ca12f0611d9770bca"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Mastertronic Added Dimension, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Knight Tyme (1986)(Mastertronic Added Dimension)(128K).tzx",
+          "kind": "tzx",
+          "size": 119436,
+          "sha256": "ad23aeb7084d36b4e09e953ad2c8f58255e59ca6539e6a6f01562b7c2b11883e"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +68,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "5cbb7d3d728e3dfa9718b3027917e41ce6dbcbead4f6e31d61ed0587ad334514",
@@ -45,7 +84,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "e7cacff323413507fe9778c22818cb819faf6951d87ec8b2c2798e911e74bb38",
@@ -65,7 +107,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "d34f4af6ff262acb9c3f8f5bc098d71f89fdc838da35f99c9c3511e0f17f6729",
@@ -86,7 +131,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719"
+          "target-0": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
+          "target-1": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
+          "target-2": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719",
+          "target-3": "a6bf2f21cde2632446cc5cffddb51b5b87fb950414a6e8f88c9c16c46d383719"
         }
       },
       "spans": []
@@ -127,8 +175,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "550ae316db04fd25938e0a7a63ae78f805e3e254a96db5494866441c5d8eb72c",
-    "patch_version": "1.6",
+    "patch_sha256": "2bf4a1375b11272de406e7af9032e848eec5c8f423952f6baf932e0e9e295ac3",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,

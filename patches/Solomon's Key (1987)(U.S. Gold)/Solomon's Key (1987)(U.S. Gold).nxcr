@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.solomon-s-key-1987-u-s-gold",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "solomon-s-key",
     "title": "Solomon's Key"
@@ -25,6 +25,18 @@
           "sha256": "eb6dcebbac71ef1b3196d8d60596cab2e5a7083fd665569b0a2844680f1cdf96"
         }
       ]
+    },
+    "target-1": {
+      "release": "U.S. Gold, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Solomon's Key (1987)(U.S. Gold).tap",
+          "kind": "tap",
+          "size": 47085,
+          "sha256": "6670d579b32ae2efbe5cbb3d7dec1c64ec0e9d33a4ed1460934b39885f6f40d0"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +44,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "866fac81504b78aa2e6937465b0620ced1cc797c0dfc119d34fc561b76d29140",
@@ -45,7 +58,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "907cc5c7d4ab03f2b7b2648aebc4c243b405111edd3bbec9de8f046b0f7f4461",
@@ -65,7 +79,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "6638f78872b04fffc39728bbf86aef3cb234f65403d9576860236829a436d9e9",
@@ -86,7 +101,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "75a0ddc8450596b72710b8ebd24d56ca161ae1c26bbfe2bd51291df4f6b4889f"
+          "target-0": "75a0ddc8450596b72710b8ebd24d56ca161ae1c26bbfe2bd51291df4f6b4889f",
+          "target-1": "75a0ddc8450596b72710b8ebd24d56ca161ae1c26bbfe2bd51291df4f6b4889f"
         }
       },
       "spans": []
@@ -127,8 +143,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6c0899235624b4e01fc96b91206107fa6ae7736994f2d959df4f1d27916a5551",
-    "patch_version": "1.1",
+    "patch_sha256": "4bc629db98ce53871f5f55d65f82a864328f98d364ba64e390305e373e2b7bb5",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

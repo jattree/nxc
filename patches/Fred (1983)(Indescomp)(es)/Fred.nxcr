@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.fred",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "fred",
     "title": "Fred"
@@ -37,6 +37,78 @@
           "sha256": "665e0f6d33d5a52c14306770cb3f48efd9722bf93db1c39331efd80835014ce4"
         }
       ]
+    },
+    "target-2": {
+      "release": "Investronica, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Fred (1984)(Investronica)(ES)[a].tzx",
+          "kind": "tzx",
+          "size": 30877,
+          "sha256": "ebb7ce0a76d8a631a2d28aceb69569e39422aa7591a6e1dd2377ebd5f218bbfb"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Microbyte, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Fred (1987)(Microbyte)(ES).tzx",
+          "kind": "tzx",
+          "size": 30913,
+          "sha256": "b59d8625f2788ae3a29b75d1a3eab6a7f7aba5e2df4ee46a9276b907d13bd7c9"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Investronica, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Fred (1984)(Investronica)(ES).tzx",
+          "kind": "tzx",
+          "size": 30974,
+          "sha256": "94f9c8790fe63861c636e6300da6ef617426614cc9f27841b9bdebcdb7d9d835"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Quicksilva, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Fred (1984)(Quicksilva)[t][re-release].tzx",
+          "kind": "tzx",
+          "size": 31300,
+          "sha256": "867b03fb8d15249db537648f53918cc17a9b3155b5b48a4822c125978a64dc56"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Quicksilva, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Fred (1984)(Quicksilva)[re-release].tzx",
+          "kind": "tzx",
+          "size": 31294,
+          "sha256": "69a32d509a8bce32e2fa342d75c4eb1243e49f24fad9f6fad0f06577dc025a89"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Quicksilva, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Fred (1984)(Quicksilva)[t][re-release].tap",
+          "kind": "tap",
+          "size": 31275,
+          "sha256": "5a0c438adc26931cceeba76c6d5fb951665707a6ed298f143a656b92b8b2c892"
+        }
+      ]
     }
   },
   "views": {
@@ -44,7 +116,13 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
@@ -77,7 +155,13 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "1dbab03e0a19cad8c3bd9bc9a13f55b4159c585e245ddd5ea03dd815b2a10398",
@@ -99,7 +183,13 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "10b517596a0e209c2412a6352319f8277388f63d58cbe20b3528e769997a374f",
@@ -126,7 +216,13 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "8285b41b7d17a8fa8d31b3a378a62c2c8bdf4b7c058832759a1899f7d80f8160",
@@ -142,6 +238,188 @@
       "sets": [],
       "targets": [
         "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "animations": "unmapped",
+        "menus": "unmapped",
+        "title": "partial",
+        "fonts": "partial",
+        "hud": "unmapped",
+        "loading-screens": "partial",
+        "text": "partial",
+        "tiles": "unmapped",
+        "maps": "unmapped",
+        "music": "unmapped",
+        "sfx": "unmapped"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "animations": "unmapped",
+        "menus": "unmapped",
+        "title": "partial",
+        "fonts": "partial",
+        "hud": "unmapped",
+        "loading-screens": "partial",
+        "text": "partial",
+        "tiles": "unmapped",
+        "maps": "unmapped",
+        "music": "unmapped",
+        "sfx": "unmapped"
+      }
+    },
+    "base-loading-screen-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "animations": "unmapped",
+        "menus": "unmapped",
+        "title": "partial",
+        "fonts": "partial",
+        "hud": "unmapped",
+        "loading-screens": "partial",
+        "text": "partial",
+        "tiles": "unmapped",
+        "maps": "unmapped",
+        "music": "unmapped",
+        "sfx": "unmapped"
+      }
+    },
+    "base-loading-screen-target-2-target-3": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "animations": "unmapped",
+        "menus": "unmapped",
+        "title": "partial",
+        "fonts": "partial",
+        "hud": "unmapped",
+        "loading-screens": "partial",
+        "text": "partial",
+        "tiles": "unmapped",
+        "maps": "unmapped",
+        "music": "unmapped",
+        "sfx": "unmapped"
+      }
+    },
+    "base-loading-screen-target-2-target-3-target-4": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "animations": "unmapped",
+        "menus": "unmapped",
+        "title": "partial",
+        "fonts": "partial",
+        "hud": "unmapped",
+        "loading-screens": "partial",
+        "text": "partial",
+        "tiles": "unmapped",
+        "maps": "unmapped",
+        "music": "unmapped",
+        "sfx": "unmapped"
+      }
+    },
+    "base-loading-screen-quicksilva-target-5": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "animations": "unmapped",
+        "menus": "unmapped",
+        "title": "partial",
+        "fonts": "partial",
+        "hud": "unmapped",
+        "loading-screens": "partial",
+        "text": "partial",
+        "tiles": "unmapped",
+        "maps": "unmapped",
+        "music": "unmapped",
+        "sfx": "unmapped"
+      }
+    },
+    "base-loading-screen-quicksilva-target-6": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped",
+        "translations": "unmapped",
+        "sprites": "partial",
+        "animations": "unmapped",
+        "menus": "unmapped",
+        "title": "partial",
+        "fonts": "partial",
+        "hud": "unmapped",
+        "loading-screens": "partial",
+        "text": "partial",
+        "tiles": "unmapped",
+        "maps": "unmapped",
+        "music": "unmapped",
+        "sfx": "unmapped"
+      }
+    },
+    "base-loading-screen-quicksilva-target-7": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "d184d71602193252cc9f2d4fb4c0c6ea7bcea1fdb674d102d4b8af5f9649a4af",
@@ -257,7 +535,7 @@
         }
       },
       "spans": [],
-      "view": "base"
+      "view": "base-loading-screen"
     },
     "sprite-patterns-quicksilva": {
       "label": "Sprite patterns (index picture: 0 clear, 1 ink, 2 black body; dark greys by the codec)",
@@ -772,6 +1050,102 @@
           "length": 9
         }
       ]
+    },
+    "loading-screen-target-2": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 110,
+        "sha256": {
+          "target-2": "af6665d4870c70ea5a0df512bd3fd3193500d1dc4c19c5994a69cdc76cf225cc"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-target-2"
+    },
+    "loading-screen-target-2-target-3": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 146,
+        "sha256": {
+          "target-3": "af6665d4870c70ea5a0df512bd3fd3193500d1dc4c19c5994a69cdc76cf225cc"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-target-2-target-3"
+    },
+    "loading-screen-target-2-target-3-target-4": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 207,
+        "sha256": {
+          "target-4": "af6665d4870c70ea5a0df512bd3fd3193500d1dc4c19c5994a69cdc76cf225cc"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-target-2-target-3-target-4"
+    },
+    "loading-screen-quicksilva-target-5": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 533,
+        "sha256": {
+          "target-5": "757e606066055280510042ea146e8020697d5304509bd1b5405c4f935df04e5b"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-quicksilva-target-5"
+    },
+    "loading-screen-quicksilva-target-6": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 527,
+        "sha256": {
+          "target-6": "757e606066055280510042ea146e8020697d5304509bd1b5405c4f935df04e5b"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-quicksilva-target-6"
+    },
+    "loading-screen-quicksilva-target-7": {
+      "label": "Loading screen",
+      "kind": "loading-screens",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 508,
+        "sha256": {
+          "target-7": "757e606066055280510042ea146e8020697d5304509bd1b5405c4f935df04e5b"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-quicksilva-target-7"
     }
   },
   "features": {
@@ -972,7 +1346,14 @@
       "verification": "Compare each figure in play with the tiles at its address.",
       "views": [
         "base",
-        "base-quicksilva"
+        "base-quicksilva",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "base-loading-screen-target-2-target-3",
+        "base-loading-screen-target-2-target-3-target-4",
+        "base-loading-screen-quicksilva-target-5",
+        "base-loading-screen-quicksilva-target-6",
+        "base-loading-screen-quicksilva-target-7"
       ]
     },
     "sprite-patterns": {
@@ -1005,7 +1386,14 @@
       "verification": "Compare the figures in play with the patterns.",
       "views": [
         "base",
-        "base-quicksilva"
+        "base-quicksilva",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "base-loading-screen-target-2-target-3",
+        "base-loading-screen-target-2-target-3-target-4",
+        "base-loading-screen-quicksilva-target-5",
+        "base-loading-screen-quicksilva-target-6",
+        "base-loading-screen-quicksilva-target-7"
       ],
       "assets": [
         "sprite-patterns",
@@ -1067,7 +1455,14 @@
       "verification": "Read the menu on screen against the string.",
       "views": [
         "base",
-        "base-quicksilva"
+        "base-quicksilva",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "base-loading-screen-target-2-target-3",
+        "base-loading-screen-target-2-target-3-target-4",
+        "base-loading-screen-quicksilva-target-5",
+        "base-loading-screen-quicksilva-target-6",
+        "base-loading-screen-quicksilva-target-7"
       ]
     },
     "fonts": {
@@ -1083,7 +1478,14 @@
       "verification": "Export the sheet and read the digits 0 to 9 from the fourth character down.",
       "views": [
         "base",
-        "base-quicksilva"
+        "base-quicksilva",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "base-loading-screen-target-2-target-3",
+        "base-loading-screen-target-2-target-3-target-4",
+        "base-loading-screen-quicksilva-target-5",
+        "base-loading-screen-quicksilva-target-6",
+        "base-loading-screen-quicksilva-target-7"
       ],
       "assets": [
         "udg-font",
@@ -1128,7 +1530,14 @@
       "verification": "Let the menu time out and compare the two pictures with the exports.",
       "views": [
         "base",
-        "base-quicksilva"
+        "base-quicksilva",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "base-loading-screen-target-2-target-3",
+        "base-loading-screen-target-2-target-3-target-4",
+        "base-loading-screen-quicksilva-target-5",
+        "base-loading-screen-quicksilva-target-6",
+        "base-loading-screen-quicksilva-target-7"
       ],
       "assets": [
         "attract-banner",
@@ -1160,7 +1569,14 @@
       "verification": "Load the tape and compare the picture.",
       "views": [
         "base",
-        "base-quicksilva"
+        "base-quicksilva",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "base-loading-screen-target-2-target-3",
+        "base-loading-screen-target-2-target-3-target-4",
+        "base-loading-screen-quicksilva-target-5",
+        "base-loading-screen-quicksilva-target-6",
+        "base-loading-screen-quicksilva-target-7"
       ],
       "assets": [
         "loading-screen",
@@ -1318,7 +1734,14 @@
       "verification": "Read each message on screen against its string.",
       "views": [
         "base",
-        "base-quicksilva"
+        "base-quicksilva",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "base-loading-screen-target-2-target-3",
+        "base-loading-screen-target-2-target-3-target-4",
+        "base-loading-screen-quicksilva-target-5",
+        "base-loading-screen-quicksilva-target-6",
+        "base-loading-screen-quicksilva-target-7"
       ]
     },
     "scenery": {
@@ -1366,7 +1789,14 @@
       "verification": "Compare the walls and ropes in play with the blocks.",
       "views": [
         "base",
-        "base-quicksilva"
+        "base-quicksilva",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "base-loading-screen-target-2-target-3",
+        "base-loading-screen-target-2-target-3-target-4",
+        "base-loading-screen-quicksilva-target-5",
+        "base-loading-screen-quicksilva-target-6",
+        "base-loading-screen-quicksilva-target-7"
       ]
     },
     "sound": {
@@ -1420,7 +1850,14 @@
       "verification": "Listen to the high-score tune and the level-end jingle.",
       "views": [
         "base",
-        "base-quicksilva"
+        "base-quicksilva",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "base-loading-screen-target-2-target-3",
+        "base-loading-screen-target-2-target-3-target-4",
+        "base-loading-screen-quicksilva-target-5",
+        "base-loading-screen-quicksilva-target-6",
+        "base-loading-screen-quicksilva-target-7"
       ]
     },
     "pause-menu": {
@@ -1431,7 +1868,14 @@
         "set-0",
         "set-1",
         "set-0-1",
-        "base-quicksilva"
+        "base-quicksilva",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "base-loading-screen-target-2-target-3",
+        "base-loading-screen-target-2-target-3-target-4",
+        "base-loading-screen-quicksilva-target-5",
+        "base-loading-screen-quicksilva-target-6",
+        "base-loading-screen-quicksilva-target-7"
       ],
       "effect": "input",
       "description": "Press G and H together during play. Enter resumes. Options controls the game trainers.",
@@ -1450,8 +1894,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "56bbe1054db3e11cc02ad0da4d31b0165032dd200d9f4fc35658c50d8b9ea9e0",
-    "patch_version": "1.1",
+    "patch_sha256": "afec00d519fa98a3a543a9949f2e64f192ab93a2d27350a5afec6f504b9a5a77",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

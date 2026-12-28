@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-6-dizzy-prince-of-the-yolkfolk-1991-code-masters-128k-a-a-aka-dizzy-vi-prince-of-the-yolkfolk",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "prince-of-the-yolkfolk",
     "title": "Prince of the Yolkfolk"
@@ -25,6 +25,30 @@
           "sha256": "72958f731644eafc9b6653389e71655dc6a95261bd0faf134f7d26b1da58c43c"
         }
       ]
+    },
+    "target-1": {
+      "release": "Code Masters, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code Masters)(48K-128K)[aka Dizzy VI - Prince of the Yolkfolk].tzx",
+          "kind": "tzx",
+          "size": 47123,
+          "sha256": "f32e69f41515087eb765be74ea5578794d4ab35acdcd7aea9080b1055dda2fa6"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Code Masters, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code Masters)(128K)[aka Dizzy VI - Prince of the Yolkfolk].tap",
+          "kind": "tap",
+          "size": 47088,
+          "sha256": "11333f33651f3dfa1abae54a90ba0dd3963e7fba1962edfd3cd03429ac4cf0b9"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "e78ef4fb3103e29bd6b5fa0ee8f08713e988d52499dc41edf50a2d6d3be6a9fb",
@@ -45,7 +71,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "92499b458f7436cb2c18c3384ce4343f58589582d1f49908c830af9af66eb1b7",
@@ -65,7 +93,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "819603cd8ab7fae69ce594aa4e939070e21b71f65ce2b4cef4aac8ec50b5ae82",
@@ -86,7 +116,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "0099314d0958be858372d5d4021edb96f19806c43de936d7fab030255adc26ca"
+          "target-0": "0099314d0958be858372d5d4021edb96f19806c43de936d7fab030255adc26ca",
+          "target-1": "0099314d0958be858372d5d4021edb96f19806c43de936d7fab030255adc26ca",
+          "target-2": "0099314d0958be858372d5d4021edb96f19806c43de936d7fab030255adc26ca"
         }
       },
       "spans": []
@@ -131,8 +163,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "16bdee9a8d630359acea60ed271138157bcba31303c16bdeb02a5d3670fac981",
-    "patch_version": "1.4",
+    "patch_sha256": "81fafdd0830224a3b578f5e1b24bdadc52dc9de408e0d00f1ebb3b398ef1dc72",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,

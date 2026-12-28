@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cauldron-1985-palace",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "cauldron",
     "title": "Cauldron"
@@ -25,6 +25,66 @@
           "sha256": "3d1785ba7617321b58aa160ca33cdaf9a10c24f4450f1813bf1d72de92fbb756"
         }
       ]
+    },
+    "target-1": {
+      "release": "Palace, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Palace)(Side A)[m tzxtools].tap",
+          "kind": "tap",
+          "size": 48032,
+          "sha256": "f761d300f106038601671a680b99207733c11bc9fa89a4f0b0c5a852f518fa60"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Palace, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Palace)[a].tzx",
+          "kind": "tzx",
+          "size": 48478,
+          "sha256": "8f5b19e37a1b1c418d024e6f9c36f7f2e6f84c88df8128cd8a484e1a85fe0237"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Palace, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Palace)[a2].z80",
+          "kind": "z80",
+          "size": 40827,
+          "sha256": "644a82bba0628adfa9356f774f01a5653792a70de3566744129042b5de1b31e5"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Palace, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Palace)[a2].tap",
+          "kind": "tap",
+          "size": 47993,
+          "sha256": "55feeea21ab5577d19d601290b435e07ac516c23be16b0198a91fbae23c1bb35"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Palace, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Palace).tzx",
+          "kind": "tzx",
+          "size": 48478,
+          "sha256": "934803c238e63505b5bebc8aac7235ff91cba5facf1d202cc5799d59c78cbf97"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +92,12 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "06c5ed693e677c4eeee7eb7ef0b2c7deff502c0af3c4397fcf070fcc04f1044c",
@@ -45,7 +110,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "d6a1575c245edec2efb1a277a2b94d741dd4f6517f73a39c8614b7771c243edf",
@@ -65,7 +135,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "79361f4dc9bc562c7b7b3ff10cae11a36954a67285b38c6b4ec9cbcf417d419c",
@@ -86,7 +161,12 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344"
+          "target-0": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-1": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-2": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-3": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-4": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-5": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344"
         }
       },
       "spans": []
@@ -127,8 +207,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "2b1fa5a55c597e9435379653f66085faac820e934ade0aa5e65c028d0e323291",
-    "patch_version": "1.4",
+    "patch_sha256": "e7f6e7a7e4e61e6f4f523cd5b524cf2176f73fad84d7e325f05430dff4518116",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,

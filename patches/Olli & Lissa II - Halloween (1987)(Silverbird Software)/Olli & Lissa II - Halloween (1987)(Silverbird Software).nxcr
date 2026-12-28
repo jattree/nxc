@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.olli-lissa-ii-halloween-1987-silverbird-software",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "olli-lissa-ii-halloween",
     "title": "Olli & Lissa II: Halloween"
@@ -61,6 +61,18 @@
           "sha256": "180ec99163c37c59ba0b44e82a68ba68554a86b6bf2cef6efa6d524d19dfc465"
         }
       ]
+    },
+    "target-4": {
+      "release": "Silverbird Software Ltd, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa II - Halloween (1990)(Silverbird Software Ltd)(aka Olli & Lissa 2 - Halloween).tap",
+          "kind": "tap",
+          "size": 56582,
+          "sha256": "19d7cc95b3be979399c8d925fb60377e506f3f8e6c62d6396c4295706a2a487b"
+        }
+      ]
     }
   },
   "views": {
@@ -71,7 +83,8 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "d589c603554827d763cfbd4dab0cb9654f37425fdce9ef257e139d5fa5134b9e",
@@ -87,7 +100,8 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "f52d9cd273438cecf6fa1b868b4fe35fdfda8e014fc8e4951f1a1dfc1d1a935f",
@@ -110,7 +124,8 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "4c32d604ae125a154b2191fb321ef6ada18d71c51a19b0b4ef97c018a9ecf662",
@@ -134,7 +149,8 @@
           "target-0": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
           "target-1": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
           "target-2": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
-          "target-3": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3"
+          "target-3": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-4": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3"
         }
       },
       "spans": []
@@ -179,8 +195,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b8aef236eded2bf7578c5b1d6d7e70292a9433db2d44fb1960c8e4c31fb5e6fc",
-    "patch_version": "1.2",
+    "patch_sha256": "3f7c1d6c460c6403c577161fb488f07f2cc7b5b8bdc5fc7b85a9b8d6dedb8d91",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,

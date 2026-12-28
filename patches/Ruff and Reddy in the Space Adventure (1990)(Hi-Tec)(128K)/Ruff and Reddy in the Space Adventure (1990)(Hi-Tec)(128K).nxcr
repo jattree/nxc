@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.ruff-and-reddy-in-the-space-adventure-1990-hi-tec-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "ruff-and-reddy",
     "title": "Ruff and Reddy"
@@ -32,6 +32,54 @@
           "sha256": "5e5e491c14c44517ff8fad7f91b420e076d9911cb6be70af4fea9fe35df9c28a"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hi-Tec, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hanna-Barbera Cartoon Character Collection, The (1991)(Hi-Tec)[a].tzx",
+          "kind": "tzx",
+          "size": 54997,
+          "sha256": "851d7b690fee52888bf94ebbdb399892ec12a4d01a104cdb21cb6406272f42d7"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Hi-Tec, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(48K-128K).tap",
+          "kind": "tap",
+          "size": 54708,
+          "sha256": "eca5701aafa3a033e3bdefbd6b4a5a25d40d88fd76024b4fde084704ce1e48ef"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Hi-Tec, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 54783,
+          "sha256": "b743102c397eacfe53e74f872a726c8d2329c580ee8fcf1404e6202c62d3c7c6"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Hi-Tec, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 54739,
+          "sha256": "d1f3979a7fb4f6471463419364e704ff68229f3c3afbcc4d5f56bc523aed7edf"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +87,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "49b0627e31328308788ab1b3ea8b7335965bbbe1596cded6581178b721da7704",
@@ -52,7 +104,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "b868ff88c1d2b32038d9d0836d11c0da6c8d10b9bb369cfe184cbda851d006e1",
@@ -72,7 +128,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "036788e9ed16eb188ff1453564e01dc195e3896b876d307f8ca5fa80d2d3d7e3",
@@ -93,7 +153,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869"
+          "target-0": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869",
+          "target-1": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869",
+          "target-2": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869",
+          "target-3": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869",
+          "target-4": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869"
         }
       },
       "spans": []
@@ -138,8 +202,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "d9f593e2dae56fb7706c0bea02dcbd9ec64cc52a270ca8e8d4826cb2e0f4da2d",
-    "patch_version": "1.1",
+    "patch_sha256": "6a9a996e81112b849367b80338071db3a1517d207e17ccb68a4ccd2c8ba84c53",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

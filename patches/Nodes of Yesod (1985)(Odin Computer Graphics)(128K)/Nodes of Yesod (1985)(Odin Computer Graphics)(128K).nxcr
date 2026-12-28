@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.nodes-of-yesod",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "nodes-of-yesod",
     "title": "Nodes of Yesod"
@@ -25,6 +25,30 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-1": {
+      "release": "Odin Computer Graphics, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nodes of Yesod (1985)(Odin Computer Graphics)(128K).tzx",
+          "kind": "tzx",
+          "size": 77219,
+          "sha256": "d477c39d473ce6f03775442f880339a7afbc6dd6a3d0c67daa510719720d44be"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Odin Computer Graphics Ltd, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Nodes of Yesod (1985)(Odin Computer Graphics Ltd)(128K).tap",
+          "kind": "tap",
+          "size": 76901,
+          "sha256": "eefa51abfb8fe5a39d42a9caad5765485f2f18b8bfe3c4a54899fa8229c0e3ed"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "aea800cdebc0ea71cc6aabede142c86562573aacfa6513d3d0b408185f7f1ac5",
@@ -44,7 +70,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -122,7 +150,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -201,7 +231,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -310,7 +342,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [
         {
@@ -643,7 +677,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "ea595a7017c875613c581616568c292a322ed47df380a7694a90c4efd7c9235d"
+          "target-0": "ea595a7017c875613c581616568c292a322ed47df380a7694a90c4efd7c9235d",
+          "target-1": "ea595a7017c875613c581616568c292a322ed47df380a7694a90c4efd7c9235d",
+          "target-2": "ea595a7017c875613c581616568c292a322ed47df380a7694a90c4efd7c9235d"
         }
       },
       "spans": [],
@@ -789,8 +825,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.8",
-    "patch_sha256": "7ebde8592eac7c087e757f98b918dd442e6fa6396b57fb12d9899bceb516f96b",
+    "patch_version": "1.9",
+    "patch_sha256": "184127e96a2c3cfaf1cc4142ca52b22babbcf1c6bc9656213498f31b4fb722bc",
     "unassessed_categories": [
       "masks",
       "animations",

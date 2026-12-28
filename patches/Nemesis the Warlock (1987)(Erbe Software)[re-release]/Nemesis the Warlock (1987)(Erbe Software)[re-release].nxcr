@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.nemesis-the-warlock-1987-erbe-software-re-release",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "nemesis-the-warlock",
     "title": "Nemesis the Warlock"
@@ -44,6 +44,18 @@
           "sha256": "bf17724c38221b16a8c9b69555e153fc3248712f05017a5ce776a89130bdd928"
         }
       ]
+    },
+    "target-2": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Nemesis the Warlock (1987)(Erbe)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 59356,
+          "sha256": "b4b689cd1645069c8d641f8e460ff114331e13770482729bb3a732d2e72915c3"
+        }
+      ]
     }
   },
   "views": {
@@ -52,7 +64,8 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "a77ae8e8a6f083e61d6fdcccd5c5e4a39cc816c91e53ba9a46b064a1247844ef",
@@ -66,7 +79,37 @@
       "sets": [],
       "targets": [
         "target-0",
+        "target-1",
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "b52fac01469e9da455b736823461053737868ec4fbc35f9831a9a4ea9dfd656c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
         "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "b52fac01469e9da455b736823461053737868ec4fbc35f9831a9a4ea9dfd656c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "b52fac01469e9da455b736823461053737868ec4fbc35f9831a9a4ea9dfd656c",
@@ -81,7 +124,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -105,6 +148,22 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "f40cfe9aba82a25bddf000cc7e6d742aeb1efc671815647fdf85d0cb71744d46"
+        },
+        "offset": 1559
+      },
+      "spans": []
     }
   },
   "features": {},
@@ -116,8 +175,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c964c6d3923dc660174a6acf3356eaff5b2ce60aaa30b7a3b38970c1a4a9e7d1",
-    "patch_version": "1.0",
+    "patch_sha256": "37d1c1900db1f250e0c6d19716351287967e2e865b4b1c57aed82a0374357fb7",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {

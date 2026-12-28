@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pentagram-1986-ultimate-play-the-game",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "pentagram",
     "title": "Pentagram"
@@ -32,6 +32,30 @@
           "sha256": "82fe5d672df1a5ec51d6dc8f08619fb5b5f31d041d5293e1c7d57b0889d53f3e"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pentagram (1986)(Ultimate Play The Game).tzx",
+          "kind": "tzx",
+          "size": 38560,
+          "sha256": "7e1e7259facd212f415ea34f87cf9dcc43b30db18c876034eb62075f8fbfa539"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pentagram (1986)(Ultimate Play The Game)[a2].tap",
+          "kind": "tap",
+          "size": 38502,
+          "sha256": "d41dec687839a83b8378c47ad4548fd077e3070c6d71fc88f9af8dbc29809d3f"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +63,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "b8d529ccf70dd083613bb90a51e1e537d0a08c589325cbd0db222a8e16a87c8c",
@@ -52,7 +78,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "931a3a0e4d5902be4021015db9f92daf7386bd454d0950dfbb14f37c635f6189",
@@ -72,7 +100,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "cc258dade2d3e75c1b57018b8f5d733630040c9323d413ad88eb873df1da5ed2",
@@ -93,7 +123,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "1b3ccfe131fc61f21e1993d0bcb1fbcdc2dc2abb2152fbd24ac1077ec47c90c0"
+          "target-0": "1b3ccfe131fc61f21e1993d0bcb1fbcdc2dc2abb2152fbd24ac1077ec47c90c0",
+          "target-1": "1b3ccfe131fc61f21e1993d0bcb1fbcdc2dc2abb2152fbd24ac1077ec47c90c0",
+          "target-2": "1b3ccfe131fc61f21e1993d0bcb1fbcdc2dc2abb2152fbd24ac1077ec47c90c0"
         }
       },
       "spans": []
@@ -138,8 +170,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "dbd94c165bad5c92f5d4b741615a3c48deb68098c58d416ac704d904ca4778d3",
-    "patch_version": "1.1",
+    "patch_sha256": "2187d4682b601fcaa57677da6994cd220904fa9dbc4c08fa44d64f4e70a6e904",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

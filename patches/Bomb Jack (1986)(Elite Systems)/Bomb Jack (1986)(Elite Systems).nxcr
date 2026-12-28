@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bomb-jack-1986-elite-systems",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "bomb-jack",
     "title": "Bomb Jack"
@@ -25,6 +25,30 @@
           "sha256": "73787444364c585eb6163795b76cee42c4014b5756762980f557b76782029fb5"
         }
       ]
+    },
+    "target-1": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bomb Jack (1986)(Elite Systems).tap",
+          "kind": "tap",
+          "size": 44642,
+          "sha256": "3e22196772b4aad872cc44b0d372fa95137c3e29bfdd04f4054a1f83c8a7dc22"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "MCM, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bomb Jack (1988)(MCM)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 43370,
+          "sha256": "9e59d2f2f00f74d900381c3841d789ce426e8cc3d85da2fbc664ec8b2b7c27a4"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "6cec2865eb37a070f1987163facdf4516cb34774e07f6bdd986d39766494d9b1",
@@ -45,7 +71,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "93ded9b83eb88b75ae68be097e88f9325eb48b9878404e39426c86a5209c1ab8",
@@ -66,7 +94,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "088696cdee068bb0fdf81be20554fb76545ac065f99666ed97c8091e8aaa8149",
@@ -88,7 +118,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719"
+          "target-0": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719",
+          "target-1": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719",
+          "target-2": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719"
         }
       },
       "spans": []
@@ -299,8 +331,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "9221e6afda7d96ab31d1b182a033efb6a077d27746c556e7ff85ee866eaca8eb",
-    "patch_version": "1.1",
+    "patch_sha256": "cafc8b2062bc3c2b4c60da3cd9f14279b8d02c4e673993645655203f6ed873a3",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

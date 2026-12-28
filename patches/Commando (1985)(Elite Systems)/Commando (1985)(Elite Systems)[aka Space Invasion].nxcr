@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.commando-1985-elite-systems-aka-space-invasion",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "commando",
     "title": "Commando"
@@ -25,6 +25,42 @@
           "sha256": "f8b7741653f2ef74a3d42d6993b719594271f7828dbb885944337c2b966446d3"
         }
       ]
+    },
+    "target-1": {
+      "release": "Elite Systems, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Elite Systems)[a2][aka Space Invasion].tap",
+          "kind": "tap",
+          "size": 48833,
+          "sha256": "aad34b04e4c4dc47d5a003d181cb2b9116ba90bbe7fbb1f64507628c88006d0e"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Elite Systems, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Elite Systems)[cr JanSoft][aka Space Invasion].tzx",
+          "kind": "tzx",
+          "size": 49171,
+          "sha256": "d99f42a7daf65b7ecedf7de3e2321b2a64053f4123d1081fffc38ad0fb57a817"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Elite Systems Ltd, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Elite Systems Ltd).tap",
+          "kind": "tap",
+          "size": 48848,
+          "sha256": "c9cb6dda179d8bede4bd7207b822d060989248a693fc7166b6a2181d8cc92108"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +68,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "bde475013b03047139c43df429ce48d905d7a0f5a0812d56ca89b6ed326017e0",
@@ -45,7 +84,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "73b28220f4d856e384e313ba1489f4ead5e03e9960f704383607ade13fe8a8f5",
@@ -65,7 +107,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "dae582096d5e9e7c728f1cd3b331a0260de54b281ca4180125adeb22e721c279",
@@ -86,7 +131,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "ae5c455e121263749fd1fcf17d7e097fc007f56fe232aefd2f40b0ab5c807e8c",
@@ -110,7 +158,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "fe3e4b3dc0dcf324b4df01596e414335eb04c1d22830d80b61e8273f73756167",
@@ -133,7 +184,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56"
+          "target-0": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
+          "target-1": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
+          "target-2": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
+          "target-3": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56"
         }
       },
       "spans": []
@@ -745,8 +799,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f9fcb79a8c657adc039712cfa128145d2eed0443adee71ae8faa0f806ce6fd6e",
-    "patch_version": "1.5",
+    "patch_sha256": "91bc34129d01aafd60eb249422de8067366011cb34afe0ab70dc07f5e782655c",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 1,

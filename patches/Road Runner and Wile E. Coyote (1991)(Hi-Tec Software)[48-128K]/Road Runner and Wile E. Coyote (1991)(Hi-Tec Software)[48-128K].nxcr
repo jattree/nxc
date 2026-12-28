@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.road-runner-and-wile-e-coyote-1991-hi-tec-software-48-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "road-runner-and-wile-e-coyote",
     "title": "Road Runner and Wile E. Coyote"
@@ -32,6 +32,42 @@
           "sha256": "2b51cbe3be6b02e1d724dd18e96c76b4c2e6b1df879a598aad775096a5986600"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hi-Tec, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Road Runner and Wile E. Coyote (1991)(Hi-Tec)(48K-128K)[a3].tzx",
+          "kind": "tzx",
+          "size": 49948,
+          "sha256": "3ed75e2e69b85f20392773d9235bf6252e3be41c8ac1c14eac0e2f29c4222f86"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Hi-Tec, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Road Runner and Wile E. Coyote (1991)(Hi-Tec)(48K-128K)[a2].tzx",
+          "kind": "tzx",
+          "size": 50060,
+          "sha256": "00d87eb4f551b87e2d7220e53c018fb0deaf9d9c57f86a15c482eebee19072d8"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Hi-Tec Software, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Road Runner and Wile E. Coyote (1991)(Hi-Tec Software).tap",
+          "kind": "tap",
+          "size": 50312,
+          "sha256": "58bd39a28d41d0a80a185d97c3acacf6adaf634e10cbd79a6e75922a8c39d70c"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +75,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "35df3703c653a577b0e2affb4b1e6a815dd05ccd5fc9e94f52fdcb81182846ac",
@@ -52,7 +91,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "399b04522f515aacfc36b8ba156b755acca0150276346d49380434ec9f525366",
@@ -72,7 +114,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "bd003aecba59c4697e12f141d3c78955159115c94a8b31fb1e9fdaeb928a9938",
@@ -80,20 +125,64 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "399b04522f515aacfc36b8ba156b755acca0150276346d49380434ec9f525366",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "399b04522f515aacfc36b8ba156b755acca0150276346d49380434ec9f525366",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-2-target-3": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "399b04522f515aacfc36b8ba156b755acca0150276346d49380434ec9f525366",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
     }
   },
   "assets": {
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
       "params": {
         "source": "first-original",
         "sha256": {
-          "target-0": "cdfbde6ae436ef584692d99079a27ce480e518a5a769ddb7b9df0f476149e46a"
+          "target-0": "cdfbde6ae436ef584692d99079a27ce480e518a5a769ddb7b9df0f476149e46a",
+          "target-1": "cdfbde6ae436ef584692d99079a27ce480e518a5a769ddb7b9df0f476149e46a"
         },
         "offset": 430
       },
@@ -109,6 +198,38 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "cdfbde6ae436ef584692d99079a27ce480e518a5a769ddb7b9df0f476149e46a"
+        },
+        "offset": 542
+      },
+      "spans": []
+    },
+    "loading-screen-target-2-target-3": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-2-target-3",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-3": "cdfbde6ae436ef584692d99079a27ce480e518a5a769ddb7b9df0f476149e46a"
+        },
+        "offset": 797
+      },
+      "spans": []
     }
   },
   "features": {
@@ -130,8 +251,8 @@
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6cf5c74cf7660d09a53f72e7d9e523cbfd630fc707fb03722643c888f72bb5ae",
-    "patch_version": "1.1",
+    "patch_sha256": "ea3e732ee2d317419bc53df9e29f11f0be5c0ac3d2ce4c8623f7d222b873a3e0",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

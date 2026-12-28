@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.stormlord-1989-hewson-consultants",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "stormlord",
     "title": "Stormlord"
@@ -32,6 +32,30 @@
           "sha256": "b5f503191321f139529b784141d7888b7f5eab1cb9a2514ff6a15b2b56b80a7d"
         }
       ]
+    },
+    "target-1": {
+      "release": "Erbe, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Stormlord (1989)(Erbe)(48K-128K)(ES)(en)[re-release].tap",
+          "kind": "tap",
+          "size": 92531,
+          "sha256": "9531a719122131c053101d02e6402df6f31509bfad7a137b472fa817a90bb48c"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Erbe, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Stormlord (1989)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 46522,
+          "sha256": "2c3d21dd6e386ef0cf638b32c8293a27089cc48700051786c7d307b01adc92b6"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +63,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "ca9a4f75bfaf87b0c3fe19861c363f1b8e1d10e90b07639ddd4215442ca19fa7",
@@ -52,7 +78,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "fbfbd3e64eff99bbac3020ee9f6c550e753b5566909f5cef93f8fd4be3bc9067",
@@ -72,7 +100,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "7fa4fbbb1bfae660318c84b5e66b88e6d12ab4e396ce257d6a9578c5a122c368",
@@ -80,20 +110,50 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "fbfbd3e64eff99bbac3020ee9f6c550e753b5566909f5cef93f8fd4be3bc9067",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "fbfbd3e64eff99bbac3020ee9f6c550e753b5566909f5cef93f8fd4be3bc9067",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
     }
   },
   "assets": {
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
       "params": {
         "source": "first-original",
         "sha256": {
-          "target-0": "96013fe588d2fbc4c989a2212ae0de38770cb7266b07847dbfe8fd5ce6a1320d"
+          "target-0": "96013fe588d2fbc4c989a2212ae0de38770cb7266b07847dbfe8fd5ce6a1320d",
+          "target-1": "96013fe588d2fbc4c989a2212ae0de38770cb7266b07847dbfe8fd5ce6a1320d"
         },
         "offset": 215
       },
@@ -109,6 +169,22 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "96013fe588d2fbc4c989a2212ae0de38770cb7266b07847dbfe8fd5ce6a1320d"
+        },
+        "offset": 466
+      },
+      "spans": []
     }
   },
   "features": {
@@ -135,8 +211,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "9ab122727e4566468822ee734984632d5b5fe30a61af6846c410bc03379125ca",
-    "patch_version": "1.1",
+    "patch_sha256": "18b8b0da79a8beed28037ce8fac4b7779aa1d9fca65e6ceccb9922d0fdee9677",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

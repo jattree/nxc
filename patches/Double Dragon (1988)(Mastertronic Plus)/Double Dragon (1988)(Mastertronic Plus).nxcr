@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.double-dragon-1988-mastertronic-plus",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "double-dragon",
     "title": "Double Dragon"
@@ -32,6 +32,30 @@
           "sha256": "7818d13a67b93cefe3cedf6663bbeed728b5029f20a3c4992fe138abd0a782fb"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mastertronic Plus, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Double Dragon (1989)(Mastertronic Plus)[a3][re-release].tzx",
+          "kind": "tzx",
+          "size": 172303,
+          "sha256": "5ca6e642aabac64364a36120729ed259dca43ce8fad7e22a0c60db4d733fdca8"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Melbourne House, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Double Dragon (1989)(Melbourne House).tzx",
+          "kind": "tzx",
+          "size": 172288,
+          "sha256": "b916334d20c2a9a2f5ea8ae6061119dadfc69094215f33162249e5602111dfb6"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +63,51 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
+        "target-0",
+        "target-1",
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "e7e55feafd34bfc3ae8405eccd99496a3ee1bf16cfb3e7b973dcff3765fd338c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
         "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e7e55feafd34bfc3ae8405eccd99496a3ee1bf16cfb3e7b973dcff3765fd338c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "e7e55feafd34bfc3ae8405eccd99496a3ee1bf16cfb3e7b973dcff3765fd338c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "e7e55feafd34bfc3ae8405eccd99496a3ee1bf16cfb3e7b973dcff3765fd338c",
@@ -54,7 +122,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -77,14 +145,46 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-1": "364f12cccd0b4ecb7a7011e77bc5d743777838e5d5bb15c951898b21ad6009f1"
+        },
+        "offset": 4295
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "364f12cccd0b4ecb7a7011e77bc5d743777838e5d5bb15c951898b21ad6009f1"
+        },
+        "offset": 4280
+      },
+      "spans": []
     }
   },
   "features": {},
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "287e3ae1cbbdb03e2d393a2779c19e3e52f98449f2ccd2bb4e347a1f2dfcaa23",
-    "patch_version": "1.1",
+    "patch_sha256": "e36a50e75402703f2d927c8ca6a2656e7c75d35714228b82ff1722c0d2d4f4aa",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {

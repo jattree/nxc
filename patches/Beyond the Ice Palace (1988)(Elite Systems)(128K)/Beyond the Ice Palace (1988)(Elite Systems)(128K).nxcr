@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.beyond-the-ice-palace-1988-elite-systems-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "beyond-the-ice-palace",
     "title": "Beyond the Ice Palace"
@@ -32,6 +32,18 @@
           "sha256": "26b22cbc9c6aab8fb6352b70076422a6ea7750b16bd9dc34f65633485270e08d"
         }
       ]
+    },
+    "target-1": {
+      "release": "MCM, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Beyond the Ice Palace (1988)(MCM)(48K-128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48149,
+          "sha256": "7a00b90078cd3b5fc1b7759b604814955efe2d9f1665cdd8dedad116f5f4e57a"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "06339ae6ecdbadb2c87029b1021096d992a16ca1e375782a36c8153aad6fc036",
@@ -52,7 +65,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "86d4f7bd8f495c82948751ee705f1f8a7b0326c0611529165956c4cf93c44484",
@@ -74,7 +88,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631"
+          "target-0": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631",
+          "target-1": "ce98f117ddd5f6e1b018842e56dc0fce0e65a152020c33f73f8c9558fae37631"
         }
       },
       "spans": []
@@ -100,8 +115,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "17f37209e800ca0025e5383834a047255ea910057e673e6068462c311f88d128",
-    "patch_version": "1.1",
+    "patch_sha256": "4acf492cad5f5bbb24d358287a16c469b856dad0f4e1ecce406ba29a28956cc8",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {

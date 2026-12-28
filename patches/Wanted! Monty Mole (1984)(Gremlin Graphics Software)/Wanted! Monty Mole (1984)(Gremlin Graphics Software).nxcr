@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.wanted-monty-mole-1984-gremlin-graphics-software",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "wanted-monty-mole",
     "title": "Wanted! Monty Mole"
@@ -25,6 +25,66 @@
           "sha256": "8c4e5a24154c578deb1116b789c4a79a3f9916938a0089d63f183f748d3c8008"
         }
       ]
+    },
+    "target-1": {
+      "release": "Gremlin Graphics, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted - Monty Mole (1984)(Gremlin Graphics)[a].tzx",
+          "kind": "tzx",
+          "size": 49447,
+          "sha256": "0cc498430e976e7d359e59c2ab48b2eb717981a6d41aad4919d9a5c257bda384"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Gremlin Graphics, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted - Monty Mole (1984)(Gremlin Graphics)[a2].tzx",
+          "kind": "tzx",
+          "size": 49493,
+          "sha256": "a3aca3c0e4d0842ff11683f5b5d8cc96fbc1481687c3e314c74d49904f58dda2"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Gremlin Graphics, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted - Monty Mole (1984)(Gremlin Graphics)[a3].tap",
+          "kind": "tap",
+          "size": 49425,
+          "sha256": "a2a7d0cd29d17e394e9a175d0ffc555aff130803869992546d66e97c23c0bfbb"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Gremlin Graphics, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted - Monty Mole (1984)(Gremlin Graphics)[a3].tzx",
+          "kind": "tzx",
+          "size": 49450,
+          "sha256": "f43bc9983719a83ac39b075f1a8bd6509485c32461896e7477f02ef2e08fa029"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Gremlin Graphics Software, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Wanted! Monty Mole (1984)(Gremlin Graphics Software).z80",
+          "kind": "z80",
+          "size": 40086,
+          "sha256": "4037843172af4f55e46f32e6ff57ef22895957a7677fe7b2a89d0748d7762be0"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +92,12 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "b10bb09e17e041b4732461012d7e5e79fe23a61787510e8d1cce9818adaf1d63",
@@ -45,7 +110,82 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
         "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-4": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "6edb7332d0e93230a82fb44f6dab08a8b7ed2b842273de0a6fac8157ff790afb",
@@ -60,7 +200,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -83,14 +223,78 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-1": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25"
+        },
+        "offset": 294
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25"
+        },
+        "offset": 313
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-3": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25"
+        },
+        "offset": 262
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-4": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-4",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-4": "32dc919cdc5862baa94ff1cee4f65fe125fd3acf4fc005e12671832d8658ab25"
+        },
+        "offset": 287
+      },
+      "spans": []
     }
   },
   "features": {},
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f13a89c6b7d03349718d79b79c78115676199c9aee4cdd65bd05d9fc70b7a039",
-    "patch_version": "1.1",
+    "patch_sha256": "0d8cfb8ee06e336c27e89289fdec578c84a7646777dbef38756b94d1202a5e21",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {

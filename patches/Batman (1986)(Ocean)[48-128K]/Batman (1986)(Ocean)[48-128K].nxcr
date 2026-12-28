@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.batman-1986-ocean-48-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "batman",
     "title": "Batman"
@@ -32,6 +32,114 @@
           "sha256": "c0619e7f31047563bfb91ba504e002b1ef09c9955a1147b5bb4e10ff5951c427"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bat Man v3 (1986)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 49822,
+          "sha256": "b646778c1e05cbf847fbb7b0b7d7ab48dc6f6778bf5dbf4b2c8d9bd2ea730f1b"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Hit Squad, The, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "MOVIE COLLECTION 03 - Batman (1989)(Hit Squad, The)(48K-128K)[SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 49828,
+          "sha256": "873d0c3d06c80c48aed611476ff30085636d84a827e43dcb6bee2fb03c0a0667"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bat Man (1986)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 49967,
+          "sha256": "ef77eb369bf3bb15fa261d70ef6c9a03ed463e52876c704072f40a683696a7ac"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bat Man (1986)(Ocean)(48K-128K)[SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 49828,
+          "sha256": "332e1503feadba275a7ecbaf9f56b992f3e40a84fa3213f6502914a99b2a5faa"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bat Man v2 (1986)(Ocean)(48K-128K)[SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 50106,
+          "sha256": "39e0487ef5fc1e6279614f71d9c8872ae3b9c80e662c85cf66ca83ff25590f14"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bat Man v1 (1986)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 49967,
+          "sha256": "53e3307a021bc0136bf98d7c4b14e49e3cf96078e897cb92ab51ac0c0e2af66a"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bat Man (1986)(Ocean)(48K-128K)[a4].tap",
+          "kind": "tap",
+          "size": 49945,
+          "sha256": "1110cbc52c040b5786eed4295a5999a82847f0c292bdde21abe9fa8760534d31"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Batman (1986)(Erbe)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50074,
+          "sha256": "6ac6b54149ed259aff7c7fb18e5f3ba44e74165b5568b3df455f5dd4518ef744"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean Software Ltd, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Batman (1986)(Ocean Software Ltd).z80",
+          "kind": "z80",
+          "size": 43014,
+          "sha256": "ebec5f69779e7ceab80c655187583e951d630706f467f40870eb03c46a741328"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +147,16 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "b95da53611e89b4a53bacc999dcbfa899245629aa177e73ea94f2580acf401df",
@@ -52,7 +169,16 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
@@ -72,7 +198,16 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "5a41bdd3f623d8f142976955ca9db779b515460c9d8d2c8d3f1598da6806f2bd",
@@ -80,13 +215,113 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-3",
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-5": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-5-target-7": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-5-target-7-target-8": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "2d2fbeaec9e17a47a77229667e4a08c555ffe7dd07b71b4e632545b90133f242",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
     }
   },
   "assets": {
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -109,6 +344,104 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-1": "51059a6c0e085e2097b1d2c2787737a192a2512763f1f57919fa960e173106aa"
+        },
+        "offset": 2157
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "51059a6c0e085e2097b1d2c2787737a192a2512763f1f57919fa960e173106aa",
+          "target-4": "51059a6c0e085e2097b1d2c2787737a192a2512763f1f57919fa960e173106aa"
+        },
+        "offset": 2163
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-3": "51059a6c0e085e2097b1d2c2787737a192a2512763f1f57919fa960e173106aa",
+          "target-6": "51059a6c0e085e2097b1d2c2787737a192a2512763f1f57919fa960e173106aa"
+        },
+        "offset": 807
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-5": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-5",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-5": "51059a6c0e085e2097b1d2c2787737a192a2512763f1f57919fa960e173106aa"
+        },
+        "offset": 2441
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-5-target-7": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-5-target-7",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-7": "51059a6c0e085e2097b1d2c2787737a192a2512763f1f57919fa960e173106aa"
+        },
+        "offset": 788
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-5-target-7-target-8": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-5-target-7-target-8",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-8": "51059a6c0e085e2097b1d2c2787737a192a2512763f1f57919fa960e173106aa"
+        },
+        "offset": 914
+      },
+      "spans": []
     }
   },
   "features": {
@@ -135,8 +468,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "d21fb5026e1fc3f6db8b46f643f01e92b002e93b27815d92b5bcaade2e5d58fe",
-    "patch_version": "1.3",
+    "patch_sha256": "8afbfd19a7ec425c38a38c4454c5e215c48a95aa82e9fef9839a6e2eec281ad8",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,

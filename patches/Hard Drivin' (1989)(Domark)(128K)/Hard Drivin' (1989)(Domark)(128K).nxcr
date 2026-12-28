@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hard-drivin-1989-domark-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "hard-drivin",
     "title": "Hard Drivin'"
@@ -44,6 +44,42 @@
           "sha256": "7c6e5f3c0a8651efc38a64d4c091d9fb989a83c17ea1bd37b579b7b098dc7b2f"
         }
       ]
+    },
+    "target-2": {
+      "release": "Domark, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hard Drivin' (1989)(Domark)(128K)[a].tzx",
+          "kind": "tzx",
+          "size": 47257,
+          "sha256": "a2f9a6521309806e1084fa7bbf54e33e5bf53ca5d88d4766530a039b17a48298"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Hit Squad, The, 1992",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 40 - Hard Drivin' (1992)(Hit Squad, The)(128K).tzx",
+          "kind": "tzx",
+          "size": 47287,
+          "sha256": "3c81715010fb26c38ebeb656fc064b21dc4a994e7ae166c355ce6a20c7eac623"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Erbe, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hard Drivin' (1989)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 47363,
+          "sha256": "da6769443c6e016c9076c51a3bc084ce0c275c24f01e895bc2b412e059d5dd35"
+        }
+      ]
     }
   },
   "views": {
@@ -52,7 +88,10 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "f0eae720b3f721c96b583a816fcb910f584316f209a8997d9eed7889b76e354d",
@@ -66,7 +105,10 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "5ce3a03743f7c19d2dd0f89fac24d92c2dcde1920508ff19b6c79bcccb82791c",
@@ -87,7 +129,10 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "da13590b93b2e873be8272f47dbe307669ed5297fc306431f4ff3fa1604cb5f1",
@@ -107,7 +152,10 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "0b770cee57291a427752885929fd365212cdd7e23ad6edede72ffab4a2b3c885",
@@ -129,7 +177,10 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa",
-          "target-1": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa"
+          "target-1": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa",
+          "target-2": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa",
+          "target-3": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa",
+          "target-4": "9c2f1969641cab562036e5c3fa0f7a66015ccce64393b0c0ab4129fc119259aa"
         }
       },
       "spans": []
@@ -184,8 +235,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c2d4790b7dcbba6256091db5e4744e160ef7d2e24a5d94d79b82fc2902870ea6",
-    "patch_version": "1.1",
+    "patch_sha256": "2a1e05f20e801695f3bd887d780ab9dc27cb985d9884e01ba770bfad1ec2b824",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

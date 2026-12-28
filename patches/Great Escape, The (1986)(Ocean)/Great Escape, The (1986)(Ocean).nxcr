@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.great-escape-the-1986-ocean",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "the-great-escape",
     "title": "The Great Escape"
@@ -32,6 +32,66 @@
           "sha256": "202c1be654e8596c644e8bcf97e1236d31ff98f8dd5d81b7132c66090493d34a"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Great Escape, The (1986)(Ocean)[a2].tap",
+          "kind": "tap",
+          "size": 48547,
+          "sha256": "1d00e7cd283a663c40c43023939b124fdd7fa2b66121d03b947fa55d5d3a89e6"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Great Escape, The (1986)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 51156,
+          "sha256": "7ad38d6dd3c7948e33eedb418ca11f0d39b7e00420af4e2016fec5600d014bce"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Great Escape, The (1986)(Erbe)(ES)(en)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 51156,
+          "sha256": "674e2526c545d58a6ef1790e564866adeda8606f00b00745633e77e2fa5bf323"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Great Escape, The (1986)(Erbe)(ES)(en)[re-release][small case].tzx",
+          "kind": "tzx",
+          "size": 51304,
+          "sha256": "d9c31c1e4184548b180d9299ca9aed27188beda83553d02ae8cf2f8889b43107"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Great Escape, The (1986)(Erbe)(ES)(en)[SpeedLock 2][re-release].tzx",
+          "kind": "tzx",
+          "size": 51327,
+          "sha256": "0066c7de71d82cc8253aaf813259811ca6aca752e5c3ddd939dd91efc1c56708"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +99,12 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "5d0ded37c86d0419fbc492ca4c8d4530657ce8d051841c1cfeba04d86834f0ea",
@@ -52,7 +117,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "67e5697a497fc26006b4cf4ab3306a7f8fa945cc917d5bfd9d9206e578e9484e",
@@ -73,7 +143,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "960d84c444ace935b29b081ec2326f8d47730c944158353954af82f7eb99d775",
@@ -98,7 +173,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "72a766d1cd71bd981e6ccf0db6657066f7f14611fb81b3f3290b8f36942f3d62",
@@ -120,7 +200,12 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d"
+          "target-0": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
+          "target-1": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
+          "target-2": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
+          "target-3": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
+          "target-4": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
+          "target-5": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d"
         }
       },
       "spans": []
@@ -242,8 +327,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "19275d579816566d39b90cd9d10d5f304f30805fadc1cf52410fca8bac08e951",
-    "patch_version": "1.1",
+    "patch_sha256": "b3153f64425d51f7bb68b29734c3d062268f1f1ac21b9933b8517cc459057f7f",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

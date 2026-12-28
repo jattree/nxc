@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.mad-mix-2-en-el-castillo-de-los-fantasmas-1990-topo-soft-128k-es",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "mad-mix-2-en-el-castillo-de-los-fantasmas",
     "title": "Mad Mix 2 - en el Castillo de los Fantasmas"
@@ -32,6 +32,54 @@
           "sha256": "9d0b409672ac5a43b20725ca66087a35ac8fd92e027ff88468dc24028c6a7daf"
         }
       ]
+    },
+    "target-1": {
+      "release": "Topo Soft, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(48K-128K)(ES)(Tape 2 of 2 Side A)[m tzxtools].tap",
+          "kind": "tap",
+          "size": 80610,
+          "sha256": "be759917b542960d91c3de375302528d942e9cbfdc88da477a4aeea610ef6dd8"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Topo Soft, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(48K-128K)(ES).tzx",
+          "kind": "tzx",
+          "size": 66327,
+          "sha256": "35fa23312dfd01a62e02357b6113acd775c61c17a2bb6bf4c83026dc01664e22"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Topo Soft, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Mad Mix 2 (1990)(Topo Soft)(48K-128K)(ES)(Tape 2 of 2 Side A).tzx",
+          "kind": "tzx",
+          "size": 80786,
+          "sha256": "59baa40ad94e8445b680b1c0d2f714e7595e1c08ef01a23356cc44a4d7c0a083"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Topo Soft, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(48K-128K)(ES)[a].tzx",
+          "kind": "tzx",
+          "size": 80912,
+          "sha256": "9c5cf9a65d758d5bc15b584578fbfae51bdefb508a59154b8d3ade308309ede2"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +87,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "b5947090c9395d57c1ab6c6c54ec364c2beb24ff669506776fcd3780336c0fb2",
@@ -52,7 +104,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "704903379390af4519a91e9fb58bcb6de751f3492953de7854a8d8f3e74aa5e1",
@@ -72,7 +128,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "d0378ec6822899ac5e1ac4288d50f15ed022df8dc9f30c8dd9ffb84c3e5d9493",
@@ -93,7 +153,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0"
+          "target-0": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0",
+          "target-1": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0",
+          "target-2": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0",
+          "target-3": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0",
+          "target-4": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0"
         }
       },
       "spans": []
@@ -138,8 +202,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "8125129d693cf9546a81454c31dc02d663c3bd674d79825e5b32c7c9c67577f9",
-    "patch_version": "1.1",
+    "patch_sha256": "45f25f3b9290697032b0df12b040c4561c1d8d944ca77c7c5579cd6af4d25f6d",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,

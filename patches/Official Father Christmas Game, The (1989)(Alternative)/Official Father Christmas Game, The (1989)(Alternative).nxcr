@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.official-father-christmas-game-the-1989-alternative",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "the-official-father-christmas-game",
     "title": "The Official Father Christmas Game"
@@ -25,6 +25,66 @@
           "sha256": "cf3f1b3f521d4a33f792e12bb9da8337e9ead9960b01e67eb237767735eecf5a"
         }
       ]
+    },
+    "target-1": {
+      "release": "Alternative, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Official Father Christmas Game, The (1989)(Alternative).tap",
+          "kind": "tap",
+          "size": 43745,
+          "sha256": "d8b7a0eda688c6512ebce44b54296e7cafd8487c6989575b9496bfa032793adc"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Alternative, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Official Father Christmas Game, The (1989)(Alternative)[a].tzx",
+          "kind": "tzx",
+          "size": 43779,
+          "sha256": "4c4bc229615b8812ba96978cbb2030df38fddc96e0277a2a971cbcfa180a3956"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Alternative, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Official Father Christmas Game, The (1989)(Alternative)[a2].tzx",
+          "kind": "tzx",
+          "size": 43809,
+          "sha256": "b160a2602b56bf7486442fde261549c44f013335e2589e9e70bc6b99a9aad5bb"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Alternative, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Official Father Christmas Game, The (1989)(Alternative).tzx",
+          "kind": "tzx",
+          "size": 43809,
+          "sha256": "9519384215769f4cccf9d8089ab663997fb26ad61c5ffe018c834ed0ab102acf"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Alternative Software Ltd, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Official Father Christmas Game, The (1989)(Alternative Software Ltd).tap",
+          "kind": "tap",
+          "size": 43761,
+          "sha256": "37e18e25736ee56c671eb6e18730a176494ba5b59ed7b279da5efa835dc4df65"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +92,12 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "50712407bae0b1b019e7e4869b9e471cedde0407e601c491c5f89757b2261d88",
@@ -45,7 +110,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "277bc36bad04d8d879fa56d991907fa621cf6e054d282f6b26c3b8a18f420372",
@@ -67,7 +137,12 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850"
+          "target-0": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-1": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-2": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-3": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-4": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-5": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850"
         }
       },
       "spans": []
@@ -93,8 +168,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "10a4cbadc90e0ebd1997c65fcef73b713067e96b022c4cf26838790d704d93e0",
-    "patch_version": "1.1",
+    "patch_sha256": "fd2ffca482a07379df590d7488b032ae7418a9d1a23a1cb693257f39d0649fca",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.inferno-1993-proxima-software",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "inferno",
     "title": "Inferno"
@@ -25,6 +25,30 @@
           "sha256": "b72f992167d4e6692643ffbb1b94137159a51aa8bc8b3ffce45e855c14bde253"
         }
       ]
+    },
+    "target-1": {
+      "release": "Proxima, 1993",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Inferno (1993)(Proxima)(128K)(CZ)[a2].tzx",
+          "kind": "tzx",
+          "size": 191071,
+          "sha256": "537cae467fa061dfcd993a9886804a907e0f4543f6802505acc775275e8022be"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Proxima, 1993",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Inferno (1993)(Proxima)(128K)(CZ)[m tzxtools].tap",
+          "kind": "tap",
+          "size": 190878,
+          "sha256": "b09b051d906ebb6cc6d8da2c35e66ab24498377d0e4a911c4c47373ce3e8ce81"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "4c72fc795fddebdde15caf7a4fb6d651ecdb5ecdf20529ca6f18ed4efe446c41",
@@ -53,7 +79,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "eadcb6e247e430b082029faa2a0d4bc0e46ca277357182abf772f72a958be529",
@@ -73,7 +101,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "6d3121f1c170316d591f7dfdffe9bf5efd9762a8c8f23823453292c72e1a5763",
@@ -93,7 +123,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "6b60617da6c71631680c05220a24fbae5a09361b1b9c01f664609f13b631a128",
@@ -118,7 +150,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "a47d4e403a4abcaceb8710e8fbbb95f2fc78490b2853d2e6a38d30189bc685cb",
@@ -143,7 +177,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "2d26006bbb23e3222e6d626573e119c98408ce99313da07f2b5dad5cb40b0f48",
@@ -168,7 +204,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "031af309616745bad65a1dd93280fc342b2c654f22873c963f676fa5ed8669b3",
@@ -198,7 +236,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "f811bd2554308d70318db88df80e66c1f4677e1ac2c8978659ec2551b24b7291",
@@ -220,7 +260,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "7eeb9e40333e876f1d3d06cf5be137ec58a0d666d84904a11464874e4ea665bd"
+          "target-0": "7eeb9e40333e876f1d3d06cf5be137ec58a0d666d84904a11464874e4ea665bd",
+          "target-1": "7eeb9e40333e876f1d3d06cf5be137ec58a0d666d84904a11464874e4ea665bd",
+          "target-2": "7eeb9e40333e876f1d3d06cf5be137ec58a0d666d84904a11464874e4ea665bd"
         }
       },
       "spans": []
@@ -290,8 +332,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "792bb25a486e9667b0c67c42e6d1727c05858a190bd01feef72aa5d0a0c0a703",
-    "patch_version": "1.3",
+    "patch_sha256": "dffbce0a57de2a3b57236e6b12f68773b9e871ba7b591bf4e1fb60ce7cf0a748",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rambo-first-blood-part-ii-1985-ocean",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "rambo-first-blood-ii",
     "title": "Rambo: First Blood II"
@@ -25,6 +25,18 @@
           "sha256": "ef1e25b5bc7be57988c7c8b7f609cfa08bdb55e334cb9a3abcdfe2f848d3977c"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ocean, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Rambo - First Blood Part II (1985)(Ocean)[a2].tap",
+          "kind": "tap",
+          "size": 49410,
+          "sha256": "98b55b8c82c5cbc570dae50d8cf52f3496af200678c8adc930b13a6176c34707"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +44,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "6637207c720b056270e276cce4558c37db21713785c43e3c6e61cb66e410c1ce",
@@ -45,7 +58,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "e39c2f4bb4027a2c701bd743ac74cce3f7c4060766512a6a8f687d5d929553c9",
@@ -65,7 +79,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "21ca139f1ece2edf54ccd6990ee4a92f526ec6e8e0983f44fba64a8d5bad8c02",
@@ -86,7 +101,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918"
+          "target-0": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918",
+          "target-1": "605eccefa4f3bdae171072fc8d6b354d600a60c216fdda4de805ab1c7f7ac918"
         }
       },
       "spans": []
@@ -127,8 +143,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "4624724b3737bc27ae400fd581391fc4df4a54a3335c9fa5d8d3d17a80e96778",
-    "patch_version": "1.3",
+    "patch_sha256": "de0355d051de85c6cf3cc5ddfdb1cb8a64de793ef8f904cd2c373d697780a899",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,

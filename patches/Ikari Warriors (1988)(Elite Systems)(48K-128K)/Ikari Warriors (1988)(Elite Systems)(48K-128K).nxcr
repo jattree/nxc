@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.ikari-warriors-1988-elite-systems-48k-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "ikari-warriors",
     "title": "Ikari Warriors"
@@ -25,6 +25,78 @@
           "sha256": "5a54f3bb37fce1770a0b93871db57040bb12a3b655fa013f443b49d3d142f869"
         }
       ]
+    },
+    "target-1": {
+      "release": "Elite Systems, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Ikari Warriors (1988)(Elite Systems)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 49236,
+          "sha256": "6b9e04f863ff39dcd4be8bca004d203e84b5017e216d9ff3910f7fcb9b5025fb"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Elite Systems, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Ikari Warriors (1988)(Elite Systems)(48K-128K)[Elite Uni-Loader].tzx",
+          "kind": "tzx",
+          "size": 49266,
+          "sha256": "bd9bed02d6f76d30417b7c74fbad723ad28d16d0c2bcf20b6a3b844a26a67bd4"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Encore, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Ikari Warriors (1990)(Encore)(48K-128K)[Elite Uni-Loader].tzx",
+          "kind": "tzx",
+          "size": 49261,
+          "sha256": "d0556be5142ad5b245bf28e5364e3da051ba03dc6074c2fe7b6ce8323bbbcd71"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Elite Systems Ltd, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Ikari Warriors (1988)(Elite Systems Ltd).tap",
+          "kind": "tap",
+          "size": 49453,
+          "sha256": "354846f60f28d3147e92bd81cf1caef4c329910d29ac96c58c884ec6cc0bc4d3"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Elite Systems, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Ikari Warriors (1988)(Elite Systems)(48K-128K)[Elite Uni-Loader].tap",
+          "kind": "tap",
+          "size": 49176,
+          "sha256": "1766ea4f1cd86f8370c5d2b18d92bb688f607ddecf74f025e288ca6f1941d92a"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Elite Systems, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Thrill Time Platinum - Ikari Warriors (1990)(Elite Systems)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 49364,
+          "sha256": "18cd3ec10e25840c743aba28494621cc9bdf91e2b1293d9b43b26d18c515426d"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +104,13 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "a4fedbf060bc7a83a870066b3cca52058605f95618474c9fdb40acf544cb3b31",
@@ -45,7 +123,13 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "20b630456c9d07d60dfe442af2365e2e5b33f1c047cbedd48117297ae228dcb4",
@@ -64,7 +148,13 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "8b7467264310ac38c5d5c74f51d64ad209c042ddc13bcf91b91d92680d6a1a22",
@@ -163,8 +253,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6c9e5b4028cb78ea4f6003988d2f32eeac197b827c0bb6d1285d8a4ff12794a4",
-    "patch_version": "1.6",
+    "patch_sha256": "76dcfda83d030cb0af7111140999f765677aa857cf7bc7031d90bbb6bbd6b43e",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,

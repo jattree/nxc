@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.winter-sports-1985-electric-dreams-software",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "winter-sports",
     "title": "Winter Sports"
@@ -25,6 +25,30 @@
           "sha256": "83446b62c3aca5ef1763e80a1fc8c7cce2111542fc7aa130fa8bb325edf5889b"
         }
       ]
+    },
+    "target-1": {
+      "release": "Electric Dreams, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Winter Sports (1985)(Electric Dreams).z80",
+          "kind": "z80",
+          "size": 17816,
+          "sha256": "ea42d6ccf9ca2c63e183c5ba1d73f8f41dbff5dbe24d1d33dee6278f1003725b"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Electric Dreams, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Winter Sports (1985)(Electric Dreams)[h].tzx",
+          "kind": "tzx",
+          "size": 212714,
+          "sha256": "9e50173f7c4235faaffc57782406e6ae2c4b8f22f81d2b5c58d7683b0cb0bf5f"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "1f1c9ac27f1f9918afc0401dbf7d6ba46e3f53182124fda9951136c9063cb80a",
@@ -45,7 +71,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "7f72b3bc54ece1e011dfd88d60906d8142c3bce034960973ba3fab798a748252",
@@ -65,7 +93,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "7f399a310226fa8758b4410255733c9d8f34bad6e251828790ec53a6ceb54e9b",
@@ -84,7 +114,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "d2d331d9c6e5d7bcb98a45e854dafbab15951b6b96900fbe98c3c2af2834170f",
@@ -108,7 +140,9 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "12f68eb1a0536db24e044ab79b2a3da9b077da3a16e710e6c1c18c6650be8981",
@@ -116,13 +150,41 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7f72b3bc54ece1e011dfd88d60906d8142c3bce034960973ba3fab798a748252",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "7f72b3bc54ece1e011dfd88d60906d8142c3bce034960973ba3fab798a748252",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
     }
   },
   "assets": {
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -145,6 +207,22 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "34234bea45c7111e5e06eb3304bd693d5ffb863a1f641dc815c655623c4ca4aa"
+        },
+        "offset": 275
+      },
+      "spans": []
     }
   },
   "features": {
@@ -187,8 +265,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "482a6bbfbc4f3daf65edea507dbcd4b1db4e51512db8c9782846a72fd4630582",
-    "patch_version": "1.0",
+    "patch_sha256": "42283aab0561f98bc643d83d98c3b19793466098fa04d8a4875730fce5fd499b",
+    "patch_version": "1.1",
     "sets": [
       {
         "stream": 0,

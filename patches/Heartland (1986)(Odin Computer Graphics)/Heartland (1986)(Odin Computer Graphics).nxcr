@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.heartland-1986-odin-computer-graphics",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "heartland",
     "title": "Heartland"
@@ -25,6 +25,30 @@
           "sha256": "6d29b34c8ef21887563259e7d68e9be0d1d72479e5671da6c3a143132daaff03"
         }
       ]
+    },
+    "target-1": {
+      "release": "Odin Computer Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartland (1986)(Odin Computer Graphics)[aka Kimera].tap",
+          "kind": "tap",
+          "size": 40550,
+          "sha256": "7dd823b87549dfca880a0dedb3901fdf7a4d9cb7355e1b8d7761b87cfbbceba2"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Odin Computer Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartland (1986)(Odin Computer Graphics)[a][aka Kimera].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "60427ef5783ff19bf3cff35372fdcebbd1a654104ee512ece3586064ae9345c1"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +56,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "904b7a37e6644188e5269cbfefb623428d6ae1b881ea0acd7d07801c8e7ccf82",
@@ -45,7 +71,9 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "3011e5b0dbae1ead7c99e52d57c1f98c30d369af0891f7bd9a0fb3220e8bc770",
@@ -67,7 +95,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305"
+          "target-0": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305",
+          "target-1": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305",
+          "target-2": "d9bb0559db6f764b90dd7e58fa74cf0a90ac35d2b8019968f62c47b357eb4305"
         }
       },
       "spans": []
@@ -93,8 +123,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "5fb896fda541ec58ddc888685fc5798d04e695c735c40123ebf3f93c289ee428",
-    "patch_version": "1.1",
+    "patch_sha256": "96d1301cc3fa6ce7cf27f8ccfc8153b36da7a18f27c2032ad7e945c05c7d6ce9",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {

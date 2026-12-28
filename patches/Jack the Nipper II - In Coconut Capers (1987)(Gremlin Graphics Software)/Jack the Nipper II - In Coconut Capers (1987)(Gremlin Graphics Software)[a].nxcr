@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.jack-the-nipper-ii-in-coconut-capers-1987-gremlin-graphics-software-a",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "jack-the-nipper-ii-in-coconut-capers",
     "title": "Jack the Nipper II - In Coconut Capers"
@@ -25,6 +25,18 @@
           "sha256": "e7918e9199ce5a0dbef514dab56f82ba7133eb6ffff9ef2c692676e83a9bbac9"
         }
       ]
+    },
+    "target-1": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics)[a].tzx",
+          "kind": "tzx",
+          "size": 61958,
+          "sha256": "f8dad6a80fa4389473bf8e0eeb7b6f15da6eff2762a5a9d8a7491c3bbc79511d"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +44,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "13c963d0aabdde60c3c032350185d407ae5c194333979502d4ccb08c5a19b842",
@@ -45,7 +58,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "cd0bbd82a7b1d1fffdcdaf03edb3b6d470041bb3efbe271e1baa0b08073928ee",
@@ -65,7 +79,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "e01f791897aebbc98a079d9f06c48c5e7e7ff2cf131d69f754653d90bfbe4dd5",
@@ -86,7 +101,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee"
+          "target-0": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee",
+          "target-1": "101e009b3eee61d00de39050e9318001995dbf471ed8beb9f750ac6f06d681ee"
         }
       },
       "spans": []
@@ -131,8 +147,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "0afcbf1d4627c9939959a273f736b24e7721db4a3a6f36c4660854c6ed335b18",
-    "patch_version": "1.0",
+    "patch_sha256": "c59fd8f990978127b29e90cf8040c761cce83ce683a88fc66ec2e53182e35fdd",
+    "patch_version": "1.1",
     "sets": [
       {
         "stream": 0,

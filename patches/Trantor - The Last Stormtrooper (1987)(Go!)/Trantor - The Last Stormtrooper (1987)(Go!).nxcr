@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.trantor-the-last-stormtrooper-1987-go",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "trantor",
     "title": "Trantor"
@@ -32,6 +32,54 @@
           "sha256": "9fe2111e52f8da06b78d2b8096600ce4e5f93b69da21403767f2b58810d20b1b"
         }
       ]
+    },
+    "target-1": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor (1987)(Erbe)(ES)(en)[re-release].tap",
+          "kind": "tap",
+          "size": 47883,
+          "sha256": "20d2028cb817fb146d317a5415147e6653d5833bef034905936fa4b963ae8b2b"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor (1987)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48135,
+          "sha256": "7a5b775cd2fad960effe7374279e4918e6f2c02f91bfa889609e5f5bde524788"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Go!, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor - The Last Stormtrooper (1987)(Go!)[m].tzx",
+          "kind": "tzx",
+          "size": 47913,
+          "sha256": "a3db893aa243c6695651c83105717c480e0b2824a44391cf11867821e21aebf1"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Go!, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor - The Last Stormtrooper (1987)(Go!).tap",
+          "kind": "tap",
+          "size": 47841,
+          "sha256": "1a54c463c0f9719c2c6de3f644435d50bdf87fbbf915dd42be2e22f55ed14254"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +87,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "303ea964d8f2effaaa0ba5292085ba937a6eddc1d6b634a8a3b2f4f8b000888d",
@@ -52,7 +104,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "cf3397a3a2cf8481e4f6b1bf6dc01e8b6135b87c18e2bff353ae167fe9852dba",
@@ -74,7 +130,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84"
+          "target-0": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
+          "target-1": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
+          "target-2": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
+          "target-3": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
+          "target-4": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84"
         }
       },
       "spans": []
@@ -100,8 +160,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "47ae02d94a9d02ed30ff145816b1a072bad5f32d6d86a20ed08afa74c8024a42",
-    "patch_version": "1.0",
+    "patch_sha256": "d612d4aae744d6ab523948e27386126da45f183266ed27e2d82dffa4c42766af",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {

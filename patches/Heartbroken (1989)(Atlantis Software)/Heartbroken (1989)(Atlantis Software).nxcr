@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.heartbroken-1989-atlantis-software",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "heartbroken",
     "title": "Heartbroken"
@@ -32,6 +32,18 @@
           "sha256": "a644e0217fade6b3d48ab79a9b73ae8816505da85771a787624760a40b35d16f"
         }
       ]
+    },
+    "target-1": {
+      "release": "Atlantis, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartbroken (1989)(Atlantis).tzx",
+          "kind": "tzx",
+          "size": 54896,
+          "sha256": "c1e85a06e7c071bdb9e4157937686b1edcbfd5673f85fd1bc19e2862e3d0db88"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "4e887aed913a6f1568270803466db898629b902446f03faf8408ce21fd311ac5",
@@ -52,7 +65,36 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "90ecaf45e575a14d5dc3789c433d1277673a4d4a89e20f46c84353d5c79bbe50",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
         "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "90ecaf45e575a14d5dc3789c433d1277673a4d4a89e20f46c84353d5c79bbe50",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "90ecaf45e575a14d5dc3789c433d1277673a4d4a89e20f46c84353d5c79bbe50",
@@ -67,7 +109,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -90,14 +132,30 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-1": "ff3898facfffd3de31056cbd9fe0622197f88cbff6a2024a4c5aaf7314b48e21"
+        },
+        "offset": 405
+      },
+      "spans": []
     }
   },
   "features": {},
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "746b0a18cddf6363a8c459b2ed18b668ac671b54643671bcaf64d0349ac57846",
-    "patch_version": "1.0",
+    "patch_sha256": "5f8da4fc70afd4d0cb905da2ed16621157bbf0d39be56024b527385cc482f85b",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {

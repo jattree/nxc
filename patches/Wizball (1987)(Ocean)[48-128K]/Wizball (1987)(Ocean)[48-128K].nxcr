@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.wizball-1987-ocean-48-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "wizball",
     "title": "Wizball"
@@ -25,6 +25,54 @@
           "sha256": "477dc2bcc863ce32c3aef9f3d5bd82e18a383a0aa6582d33533f14849c15eaac"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hit Squad, The, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 04 - Wizball (1989)(Hit Squad, The)(48K-128K)[SpeedLock 4][re-release].tzx",
+          "kind": "tzx",
+          "size": 54828,
+          "sha256": "66b2da69f72a5eec95df7242c4b41e04d3c7cf2020f2107b0c4f1747056483d7"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Wizball (1987)(Erbe)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 54883,
+          "sha256": "6ea3199212790b8af8f09c115e72a914036949d7fdc4642b6188aa67d2e9712b"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Wizball (1987)(Erbe)(48K-128K)(ES)(en)[SpeedLock 4][re-release].tzx",
+          "kind": "tzx",
+          "size": 57315,
+          "sha256": "b6a430f665bdf31b022941563bad12a7e84341495b2105b96a2cef1ade2208bb"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "IBSA, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Wizball (1987)(IBSA)(48K-128K)(ES)(en)[SpeedLock 4][re-release].tzx",
+          "kind": "tzx",
+          "size": 57323,
+          "sha256": "fe39424d76371883cb4861172cfe4792feb8e5396031670408fd87883f9555dc"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +80,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "9084a4bb9c6c0037ca7ed2962c03b3b12c43b11b686d6f4aa935556b67f25241",
@@ -45,7 +97,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "12d04d486308f4f56ac029fb1b6be9c59282799387ff096bfd48798f214b1aef",
@@ -64,7 +120,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "8fe5a9a77541944a3aebaa24b920d7341129ce443aa8e5d4f7af30671ea44430",
@@ -86,7 +146,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "85b6d87f5897408b586ecc873264a64dd315884ef57f11c91d6987ef4ae92a39",
@@ -111,7 +175,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "1f7f27069c797e3c186394131154c377abe97d84750ff5fc981287d0b47841bc",
@@ -2400,8 +2468,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c0e9dcf035d1f26220ced02d59e1c656875ce141bb522df76e45df8d4b7567df",
-    "patch_version": "1.4.1",
+    "patch_sha256": "7b8638e827222156bcca020473a638a48a2e0398a3f3af75aeadf0ff40823c5e",
+    "patch_version": "1.4.2",
     "sets": [
       {
         "stream": 0,
