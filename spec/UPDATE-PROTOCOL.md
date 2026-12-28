@@ -104,11 +104,13 @@ taken from them. At most 1,024 lines after the first. Today's release has 300 li
 ## A release from main
 
 `.github/workflows/release.yml` runs on each push to main. It builds the release folder; if its files are the ones the
-site has already (the second part of a release's id is made from them, and `nxc/latest` gives the site's), it stops.
-Otherwise it runs every test, makes a GitHub Release (tag vYYYY.MM.DD, then .2, .3 and on in the same day; its notes
-from `patches/manifest.tsv` against the last release's) once the owner has approved it, signed, and has `pages.yml` lay
-out the site from that tag. So the list the Next reads, FILES.TXT, is what main's `patches/` holds. Merges that come
-while one is on its way wait, and only the newest of them is then released.
+newest release published has already (the second part of a release's id is made from them), it stops. Otherwise it runs
+every test and asks the owner; once approved it makes a GitHub Release (tag vYYYY.MM.DD, then .2, .3 and on in the same
+day; its notes from `patches/manifest.tsv` against the last release's), signed, and has `pages.yml` lay out the site
+from that tag. So the list the Next reads, FILES.TXT, is what main's `patches/` holds. A merge that comes while a
+release waits or is being made takes its place: only the newest main is ever asked about. A commit that is older than
+the newest release published is refused, and so is a site whose announcement would go back in time. If a release was
+published but its site was not laid out, the next run of `release.yml` does that, with nothing to approve.
 
 A release main cannot make fails there and changes nothing a player sees: a stale INSTALL.NEX, a list the launcher
 would not show whole (`make_release.check_fits`), a test that does not pass.
@@ -157,8 +159,8 @@ approved: `release.yml` stops before the job `release` and asks. So a merge alon
 key is no secret of the whole repository, so no other job can read it. If it is missing the job fails there, and
 nothing is published.
 
-A release that waits for approval holds back those of later merges. Approve it, or reject it to be asked about the
-newest instead; GitHub drops it by itself after 30 days.
+A release that waits for approval is dropped when a later merge asks in its place, when it is rejected, or after 30
+days.
 
 **By hand,** if the workflow cannot sign: make the release (tag and zip) and, in a clean checkout of its tag,
 

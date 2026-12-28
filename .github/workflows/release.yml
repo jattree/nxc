@@ -13,14 +13,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
+concurrency:                                # a newer merge takes the place of one that still waits for its approval
   group: release-main
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   look:
     runs-on: ubuntu-latest
     outputs:
       new: ${{ steps.cut.outputs.new }}
+      site: ${{ steps.cut.outputs.site }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,9 +29,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build it, and see whether the site has the same files already
+      - name: Build it, and see whether the newest release has the same files already
         id: cut
         shell: bash                         # (its pipes fail when a part of them does)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python tools/make_release.py build
           python tools/cut_release.py build/nxc-install --notes build/notes.md | tee -a "$GITHUB_OUTPUT"
@@ -56,9 +59,12 @@ jobs:
       - name: Build the release folder and zip, its name and its notes
         id: cut
         shell: bash                         # (its pipes fail when a part of them does)
-        run: |
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |                              # (asked again: another release may be out since)
           python tools/make_release.py build
-          python tools/cut_release.py build/nxc-install --notes build/notes.md --site '' | tee -a "$GITHUB_OUTPUT"
+          python tools/cut_release.py build/nxc-install --notes build/notes.md | tee -a "$GITHUB_OUTPUT"
+          grep -qx new=yes "$GITHUB_OUTPUT" || { echo "::error::It has been published already"; exit 1; }
       - name: Sign it
         env:
           NXC_SIGNING_KEY: ${{ secrets.NXC_SIGNING_KEY }}
@@ -77,6 +83,16 @@ jobs:
         run: |
           gh release create "$TAG" build/nxc-install.zip build/nxc-update.txt --target "$GITHUB_SHA" \
             --title "$TITLE" --notes-file build/notes.md
+  again:                                    # published, but the site does not offer it: its layout was cut short
+    needs: look
+    if: needs.look.outputs.site != ''
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      tag: ${{ needs.look.outputs.site }}
   site:
     needs: release
     permissions:

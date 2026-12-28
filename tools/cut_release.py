@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """The name and the notes of a release cut from main (.github/workflows/release.yml), from a built release folder:
 
-    python3 tools/cut_release.py RELEASE_DIR --notes FILE [--site URL] [--date YYYY-MM-DD]
+    python3 tools/cut_release.py RELEASE_DIR --notes FILE [--site URL] [--repo OWNER/NAME] [--date YYYY-MM-DD]
 
-Prints lines for a GitHub workflow's output: `new=yes` or `new=no`, then `tag=` and `title=`. A release's id is made
-from its files (make_release.release_id), so `new=no` is a merge that changed nothing a player gets: the site already
-offers a release of the same files (nxc/latest). The tag is vYYYY.MM.DD, and .2, .3 and on after a day's first.
+Prints lines for a GitHub workflow's output. `new=yes`, `tag=` and `title=`: a release to make. `new=no`: the newest
+one published has the same files already (a release's id is made from its files: make_release.release_id), so this
+merge changed nothing a player gets; and `site=TAG` too if the site does not offer that one yet, its last layout having
+been cut short. Refused if the newest one published is not in this commit's history: this commit is the older then.
+GitHub's own list of releases is what counts, asked with gh; the site's answer may be ten minutes old.
 
-The notes list the games new and changed since the last release that main holds, by patches/manifest.tsv, and whether
-the launcher or the loader changed."""
-import argparse, datetime, os, re, subprocess, sys, urllib.error, urllib.request
+The tag is vYYYY.MM.DD, and .2, .3 and on after a day's first. The notes list the games new and changed since the
+newest release published, by patches/manifest.tsv, and whether the launcher or the loader changed."""
+import argparse, datetime, json, os, re, subprocess, sys, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -18,6 +20,7 @@ import make_release  # noqa: E402
 
 SITE = 'http://updates.fogjaw.com'
 MANIFEST = 'patches/manifest.tsv'
+SIGNED = 'nxc-update.txt'       # a release's signed announcement, which names its id
 TAG = re.compile(r'v(\d{4})\.(\d\d)\.(\d\d)(?:\.(\d+))?')
 NAMES_MAX = 60                  # games named in a list of the notes: more are counted
 
@@ -30,6 +33,14 @@ def git(*args, root=ROOT):
     r = subprocess.run(['git', '-C', root] + list(args), capture_output=True)
     if r.returncode:
         raise Refused('git %s: %s' % (' '.join(args), r.stderr.decode('utf-8', 'replace').strip()))
+    return r.stdout
+
+
+def gh(*args):
+    """What the GitHub CLI prints. Refused if it fails: no answer is not "nothing published"."""
+    r = subprocess.run(['gh'] + list(args), capture_output=True)
+    if r.returncode:
+        raise Refused('gh %s: %s' % (' '.join(args), r.stderr.decode('utf-8', 'replace').strip()))
     return r.stdout
 
 
@@ -46,6 +57,23 @@ def next_tag(tags, day):
     return '%s.%d' % (base, max(same) + 1) if same else base
 
 
+def published(repo, ask=gh):
+    """(tag, id as "DATE SHORT") of the newest release published (None: none; its id None: it was not signed)."""
+    found = {r['tag_name']: [a['name'] for a in r['assets']]
+             for r in json.loads(ask('api', 'repos/%s/releases?per_page=100' % repo))
+             if order(r['tag_name']) and not r['draft'] and not r['prerelease']}
+    if not found:
+        return None
+    tag = max(found, key=order)
+    if SIGNED not in found[tag]:
+        return tag, None
+    text = ask('release', 'download', tag, '--repo', repo, '-p', SIGNED, '-O', '-')
+    m = re.search(rb'^release (\d{4}-\d\d-\d\d [0-9a-f]{7})\r$', text, re.M)
+    if not m:
+        raise Refused('%s of %s names no release' % (SIGNED, tag))
+    return tag, m.group(1).decode()
+
+
 def site_release(url):
     """The id the site's nxc/latest gives, as "DATE SHORT" (None: no answer, or not one)."""
     try:
@@ -57,12 +85,12 @@ def site_release(url):
 
 
 def games(manifest):
-    """{patch's path: (title, md5)} of a manifest.tsv's text."""
+    """{patch's path: (title, md5s)} of a manifest.tsv's text: the patch's, and its picture pack's if it has one."""
     out = {}
     for line in manifest.splitlines()[1:]:
         cells = line.split('\t')
         if len(cells) >= 4:
-            out[cells[0]] = (cells[1], cells[3])
+            out[cells[0]] = (cells[1], ' '.join(cells[3:5]).strip())
     return out
 
 
@@ -100,23 +128,20 @@ def notes(repo, tag, old, new, launcher, loader):
     return '\n'.join(out)
 
 
-def last_release(root=ROOT):
-    """The newest release tag that HEAD holds (None: none)."""
-    tags = [t for t in git('tag', '--merged', 'HEAD', root=root).decode().split() if order(t)]
-    return max(tags, key=order) if tags else None
-
-
-def cut(release, notes_file, site=SITE, day=None, repo='jattree/nxc', root=ROOT):
+def cut(release, notes_file, site=SITE, day=None, repo='jattree/nxc', root=ROOT, ask=gh):
     """The lines for the workflow; the notes written if there is something new."""
     rid = make_release.read_list(os.path.join(release, make_release.LIST))[0][len('NXC release '):]
-    live = site_release(site) if site else None
-    if live and live.split()[1] == rid.split()[1]:
-        return ['new=no']
+    last, last_id = published(repo, ask) or (None, None)
+    if last_id and last_id.split()[1] == rid.split()[1]:
+        return ['new=no'] + ['site=%s' % last] * (site_release(site) != last_id)
+    if last and subprocess.run(['git', '-C', root, 'merge-base', '--is-ancestor', last, 'HEAD'],
+                               capture_output=True).returncode:
+        raise Refused('%s is published and is not in the history of this commit: release a newer one' % last)
     day = day or datetime.datetime.now(datetime.timezone.utc).date()
     tag = next_tag(git('tag', root=root).decode().split(), day)
     with open(os.path.join(root, MANIFEST), encoding='utf-8') as g:
         new = games(g.read())
-    old, launcher, loader, last = {}, True, True, last_release(root)
+    old, launcher, loader = {}, True, True
     if last:
         old = games(git('show', '%s:%s' % (last, MANIFEST), root=root).decode('utf-8'))
         differ = git('diff', '--name-only', last, 'HEAD', '--', 'sdcard/dot', root=root).decode().split()

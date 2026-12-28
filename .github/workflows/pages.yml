@@ -51,9 +51,14 @@ jobs:
         if: hashFiles('keys/release-public.txt') != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download "$TAG" -p nxc-update.txt -D build/signed \
-            || echo "::warning::$TAG has no signed announcement: the site goes on offering the release it signed last"
+        shell: bash                         # (its pipes fail when a part of them does)
+        run: |                              # (fails for a tag, or a branch, that is no release)
+          assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          if grep -qx nxc-update.txt <<< "$assets"; then
+            gh release download "$TAG" -p nxc-update.txt -D build/signed
+          else
+            echo "::warning::$TAG has no signed announcement: the site goes on offering the release it signed last"
+          fi
       - name: Lay out the site
         run: |
           if [ -f keys/release-public.txt ]; then

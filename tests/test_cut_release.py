@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime
+import json
 import subprocess
 import sys
 import tempfile
@@ -78,8 +79,19 @@ class Cut(unittest.TestCase):
         if tag:
             self.git("tag", tag)
 
-    def cut(self, site: str) -> list[str]:
-        return C.cut(str(self.release), str(self.root / "notes.md"), site, DAY, "o/r", str(self.repo))
+    def cut(self, site: str = "http://127.0.0.1:9", signed: str | None = "2026-12-27 fedcba9",
+            tag: str = "v2026.12.27") -> list[str]:
+        """signed: the id in the announcement of the newest release published, tag (None: it has none)."""
+        def ask(*args: str) -> bytes:
+            if args[0] == "api":
+                def row(name: str, draft: bool = False, assets: tuple[str, ...] = ()) -> dict:
+                    return {"tag_name": name, "draft": draft, "prerelease": False, "assets": [{"name": a} for a in assets]}
+                return json.dumps([row("v2026.12.30", draft=True), row("cardbuilder-v9.9.9"), row("v2026.12.3"),
+                                   row(tag, assets=("nxc-install.zip",) + (("nxc-update.txt",) if signed else ())),
+                                   row("v2026.12.08")]).encode()
+            self.assertEqual(args[:3], ("release", "download", tag))
+            return b"NXC update 1\r\nseq 20261227000000\r\nrelease %s\r\nfiles 1 0\r\n" % (signed or "").encode()
+        return C.cut(str(self.release), str(self.root / "notes.md"), site, DAY, "o/r", str(self.repo), ask)
 
     def site(self, latest: bytes) -> str:
         (self.root / "site" / "nxc").mkdir(parents=True)
@@ -90,20 +102,50 @@ class Cut(unittest.TestCase):
         return "http://127.0.0.1:%d" % server.server_address[1]
 
     def test_something_new(self) -> None:
-        got = self.cut(self.site(b"2026-12-27-fedcba9\r\n3 files\r\n3 bytes\r\n"))
+        got = self.cut()
         self.assertEqual(got, ["new=yes", "tag=v2026.12.28", "title=NXC 2026.12.28: 1 new game, 1 changed"])
         text = (self.root / "notes.md").read_text()
         self.assertIn("**New (1):** Beta.", text)
         self.assertIn("**Changed (1):** Alpha.", text)
         self.assertIn("**Also new:** the launcher (NXC Games).", text)
 
+    def test_after_a_release_that_was_not_signed(self) -> None:
+        self.assertEqual(self.cut(signed=None)[0], "new=yes")
+
     def test_the_same_files_make_no_release(self) -> None:
-        """The site's release has the same files, on an earlier day: the id's second part is made from them."""
-        self.assertEqual(self.cut(self.site(b"2026-12-20-0123abc\r\n3 files\r\n3 bytes\r\n")), ["new=no"])
+        """The newest release has them, from an earlier day: the id's second part is made from the files."""
+        site = self.site(b"2026-12-20-0123abc\r\n3 files\r\n3 bytes\r\n")
+        self.assertEqual(self.cut(site, "2026-12-20 0123abc"), ["new=no"])
         self.assertFalse((self.root / "notes.md").exists())
 
-    def test_no_answer_from_the_site_is_something_new(self) -> None:
-        self.assertEqual(self.cut("http://127.0.0.1:9")[0], "new=yes")
+    def test_a_site_behind_the_newest_release_is_laid_out_again(self) -> None:
+        site = self.site(b"2026-12-19-1111111\r\n3 files\r\n3 bytes\r\n")
+        self.assertEqual(self.cut(site, "2026-12-20 0123abc"), ["new=no", "site=v2026.12.27"])
+
+    def test_what_the_site_says_is_not_what_counts(self) -> None:
+        """Its answer may be old: a merge taken back is a release though the site still shows the one before."""
+        site = self.site(b"2026-12-28-0123abc\r\n3 files\r\n3 bytes\r\n")
+        self.assertEqual(self.cut(site)[0], "new=yes")
+
+    def test_a_commit_older_than_the_newest_release_is_refused(self) -> None:
+        """Approved after a newer one went out."""
+        self.git("checkout", "-q", "-b", "newer")
+        (self.repo / "patches" / "x").write_text("x")
+        self.commit("v2026.12.28")
+        self.git("checkout", "-q", "-")
+        with self.assertRaisesRegex(C.Refused, "v2026.12.28 is published and is not in the history"):
+            self.cut(tag="v2026.12.28")
+
+    def test_no_answer_from_github_is_refused(self) -> None:
+        def ask(*args: str) -> bytes:
+            raise C.Refused("gh api: HTTP 502")
+        with self.assertRaises(C.Refused):
+            C.cut(str(self.release), str(self.root / "notes.md"), "", DAY, "o/r", str(self.repo), ask)
+
+    def test_a_picture_pack_alone_is_a_change(self) -> None:
+        old = C.games(HEAD + "A/a.nxc\tAlpha\tg.z80\t1\t7\nB/b.nxc\tBeta\tg.z80\t1\n")
+        new = C.games(HEAD + "A/a.nxc\tAlpha\tg.z80\t1\t8\nB/b.nxc\tBeta\tg.z80\t1\t\n")
+        self.assertEqual(C.changes(old, new), ([], ["Alpha"], []))
 
 
 if __name__ == "__main__":

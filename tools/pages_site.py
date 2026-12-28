@@ -145,9 +145,14 @@ def lay_out(release, out, announce=None, pub=None, previous=None, say=print):
     write(os.path.join(out, 'nxc', 'latest'), ('%s\r\n%d files\r\n%d bytes\r\n' % (rid, count, total)).encode('ascii'))
     if previous and pub is not None:
         old = carry_previous(previous, out, pub, have, say)
-        if signed is None and old is not None:
+        if signed is None and old is None:
+            raise Refused('this release is not signed, and the one the site offers could not be carried over: the site '
+                          'would offer none')
+        if signed is None:
             signed = old
             say('no announcement for this release: the site keeps offering the one it signed last')
+        elif old is not None and nxc_sign.check_announcement(old, pub)['seq'] > fields['seq']:
+            raise Refused('the site offers a release signed later than this one: a Next would take this one for older')
     if signed is not None:
         write(os.path.join(out, 'nxc', 'u1'), signed)
     write(os.path.join(out, 'test', 'hello.txt'), b'nxc updates site: hello from GitHub Pages\r\n')
