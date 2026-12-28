@@ -461,7 +461,8 @@ class TestLongList(Base):
         folders = [f for f in sorted(os.listdir(root / "nxc")) if (root / "nxc" / f).is_dir()]
         there = lambda g: [(f.name, f.stat().st_size) for f in (root / "nxc" / g["folder"]).glob("*")]
         self.assertEqual(cache, L.cache_bytes(L.games_key((root / "nxc" / "_games" / "GAMES.TXT").read_bytes()),
-                                              L.folders_key(folders), [L.state_of(g, there(g)) for g in games]))
+                                              L.folders_key(folders), [L.state_of(g, there(g)) for g in games],
+                                              [g["line"] for g in games]))
         again = self.run_long(root, [("wait", 1), ("key", "space")], gap=1, **self.BIG)
         self.assertEqual([f & 7 for f in self.flags(again, 1500)], want)
         self.assertEqual(self.flags(again, 1500)[first_z] & 16, 16)                     # FAVS.TXT's
@@ -502,7 +503,7 @@ class TestLongList(Base):
         """With no more memory the games there was room for are shown, and the footer says how many there was not; the list
         leaves pages for the launcher's own parts, and, once it has twelve, for the update."""
         root, games, _ = self.long_card(3000, news=False)
-        for pages, least in ((56, 1500), (30, 800), (22, 100)):
+        for pages, least in ((56, 1500), (30, 800), (22, 90)):
             with self.subTest(pages=pages):
                 m = self.run_long(root, [("wait", 5), ("key", "space")], pages=pages)
                 count, lost = m.var("game_count"), m.var("games_lost")
@@ -511,6 +512,12 @@ class TestLongList(Base):
                 self.assertEqual(count + lost, 3000)
                 self.assertEqual(read(m.shots[-1], 8, KEYS2_Y, 34), "%d games do not fit in memory" % lost)
                 (root / "nxc" / "LAUNCH.DAT").unlink()
+        m = self.run_long(root, [("wait", 5), ("key", "space")])        # kept with room for all of them: used, and left
+        self.assertEqual((m.var("game_count"), m.var("games_lost")), (3000, 0))    # as it is, with less
+        kept = (root / "nxc" / "LAUNCH.DAT").read_bytes()
+        m = self.run_long(root, [("wait", 5), ("key", "space")], pages=22)
+        self.assertGreater(m.var("games_lost"), 0)
+        self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), kept)
 
 
 class TestTexts(Base):
@@ -969,7 +976,7 @@ class TestCache(Base):
             return [(f.name, f.stat().st_size) for f in sorted(d.iterdir()) if f.is_file()] if d.is_dir() else []
 
         states = [L.state_of(g, files(g)) for g in games]
-        return L.cache_bytes(L.games_key(data), L.folders_key(folders), states), games, states
+        return L.cache_bytes(L.games_key(data), L.folders_key(folders), states, [g["line"] for g in games]), games, states
 
     def looked_at(self, m: nh.Launcher, before: bool = True) -> list[str]:
         """The folders opened before the list was there to see (or after)."""
@@ -1003,7 +1010,7 @@ class TestCache(Base):
         root = self.setup_card()
         self.run_it(root, [("wait", 10), ("key", "space")])
         first = (root / "nxc" / "LAUNCH.DAT").read_bytes()
-        m = self.run_it(root, [("wait", 60), ("key", "space")], gap=1)
+        m = self.run_it(root, [("wait", 180), ("key", "space")], gap=1)
         _, games, _ = self.expected(root)
         self.assertEqual(self.looked_at(m), ["nxc"])
         self.assertEqual(self.flags_at(m, 6, 0), [1, 0, 1, 0, 1, 0])
@@ -1012,12 +1019,23 @@ class TestCache(Base):
         self.assertEqual(self.cache_opens(m), 1)               # read, not written
         self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), first)
 
+    def test_the_pass_waits_for_two_seconds_without_a_move(self) -> None:
+        """NextZXOS keeps the interrupts off while it searches, so a short press may be lost: none of it between moves."""
+        root = self.setup_card()
+        self.run_it(root, [("wait", 10), ("key", "space")])
+        moves = [("wait", 80), ("key", "6"), ("wait", 80), ("key", "7"), ("wait", 80), ("key", "6"), ("wait", 80)]
+        m = self.run_it(root, moves + [("key", "space")], gap=1)
+        cursors = {"Alpha", "Charlie", "Echo"}                  # (the cursor's game is looked at for its picture)
+        self.assertLessEqual(set(self.looked_at(m, False)), cursors)
+        m = self.run_it(root, moves + [("wait", 120), ("key", "space")], gap=1)
+        self.assertLessEqual({"Bravo", "Delta"}, set(self.looked_at(m, False)))
+
     def test_not_used_when_not_the_cards(self) -> None:
-        """GAMES.TXT changed (same length), a folder added or renamed, or the file cut, damaged or of another
+        """GAMES.TXT changed in every line, a folder added or renamed, or the file cut, damaged or of another
         format: every folder is looked at before the list, and the cache written again as it should be."""
         def games_changed(root):
             p = root / "nxc" / "_games" / "GAMES.TXT"
-            p.write_bytes(p.read_bytes().replace(b"Somebody, 1987", b"Somebody, 1988", 1))
+            p.write_bytes(p.read_bytes().replace(b"Somebody, 1987", b"Somebody, 1988"))
 
         def cut(root):
             p = root / "nxc" / "LAUNCH.DAT"
@@ -1026,12 +1044,12 @@ class TestCache(Base):
         def flipped(root):
             p = root / "nxc" / "LAUNCH.DAT"
             data = bytearray(p.read_bytes())
-            data[24 + 3 * 1] ^= 1                              # Bravo ready, and the sum not
+            data[24 + 7 * 1] ^= 1                              # Bravo ready, and the sum not
             p.write_bytes(bytes(data))
 
         def magic(root):
             p = root / "nxc" / "LAUNCH.DAT"
-            p.write_bytes(b"NXCLDAT2" + p.read_bytes()[8:])
+            p.write_bytes(b"NXCLDAT1" + p.read_bytes()[8:])
 
         cases = {
             "GAMES.TXT": games_changed,
@@ -1053,6 +1071,107 @@ class TestCache(Base):
                 self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), want)
                 shutil.rmtree(self.tmp / "card")
 
+    def update(self, root: Path, change) -> None:
+        """GAMES.TXT's lines after its first, changed by change."""
+        p = root / "nxc" / "_games" / "GAMES.TXT"
+        first, *lines = p.read_bytes().decode("latin-1").removesuffix("\r\n").split("\r\n")
+        p.write_bytes("\r\n".join([first] + change(lines)).encode("latin-1") + b"\r\n")
+
+    def test_after_an_update_only_what_is_new_is_looked_at(self) -> None:
+        """Another GAMES.TXT, and folders with it: before the list only the folders of the games whose lines are new or
+        changed (also in the files they accept alone), the others' states the cache's; the cache then as the reference
+        has it; and every folder behind the list."""
+        def line(lines, name):
+            return next(i for i, x in enumerate(lines) if x.startswith(name + "\t"))
+
+        def added(root):
+            (root / "nxc" / "Beta").mkdir()
+            (root / "nxc" / "Beta" / "beta.z80").write_bytes(bytes(90))
+            self.update(root, lambda t: t[:1] + [games_line("Beta", "Beta", "beta.z80*90")] + t[1:])
+
+        def accepts(root):                                      # Bravo's file as it is on the card
+            self.update(root, lambda t: [x.replace("bravo.z80*110", "bravo.z80*109") for x in t])
+
+        def gone(root):
+            shutil.rmtree(root / "nxc" / "Charlie")
+            self.update(root, lambda t: [x for x in t if not x.startswith("Charlie\t")])
+
+        def all_three(root):
+            added(root), accepts(root), gone(root)
+            self.update(root, lambda t: t + [games_line("Zulu", "Zulu", "zulu.z80*70")])
+
+        def first_and_last(root):
+            self.update(root, lambda t: [games_line("Aaron", "Aaron", "a.z80*1")] + t[1:-1])
+
+        cases = {"one added": (added, ["Beta"], [1, 1, 0, 1, 0, 1, 0]),
+                 "the files one accepts": (accepts, ["Bravo"], [1, 1, 1, 0, 1, 0]),
+                 "one gone": (gone, [], [1, 0, 0, 1, 0]),
+                 "all of these": (all_three, ["Beta", "Bravo", "Zulu"], [1, 1, 1, 0, 1, 0, 0]),
+                 "the first another, the last gone": (first_and_last, ["Aaron"], [0, 0, 1, 0, 1])}
+        for name, (change, looked, ready) in cases.items():
+            with self.subTest(name):
+                root = self.setup_card()
+                self.run_it(root, [("wait", 10), ("key", "space")])
+                before = (root / "nxc" / "LAUNCH.DAT").read_bytes()
+                change(root)
+                m = self.run_it(root, [("wait", 200), ("key", "space")], gap=1)
+                want, games, states = self.expected(root)
+                self.assertEqual([r for r, _, _ in states], ready)
+                self.assertEqual(self.looked_at(m), ["nxc"] + looked)
+                self.assertEqual(self.flags_at(m, len(games), 0), ready)
+                self.assertEqual(m.var("ready_count", at=0), sum(ready))
+                there = {g["folder"] for g in games if (root / "nxc" / g["folder"]).is_dir()}
+                self.assertTrue(there <= set(self.looked_at(m, False)))
+                self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), want)
+                self.assertEqual(self.cache_opens(m), 2)       # read, then written once
+                data = (root / "nxc" / "_games" / "GAMES.TXT").read_bytes()
+                kept = L.read_cache(before, L.games_key(data), (0, 0), [g["line"] for g in games])
+                self.assertEqual([g["folder"] for g, k in zip(games, kept, strict=True) if k is None], looked)
+                shutil.rmtree(self.tmp / "card")
+
+    def test_after_an_update_a_game_file_added_too(self) -> None:
+        """A kept game whose file came or went since: the list opens as the cache has it, and the pass puts it right."""
+        root = self.setup_card()
+        self.run_it(root, [("wait", 10), ("key", "space")])
+        self.update(root, lambda t: t + [games_line("Zulu", "Zulu", "zulu.z80*70")])
+        (root / "nxc" / "Bravo" / "bravo.z80").write_bytes(bytes(110))
+        (root / "nxc" / "Echo" / "echo.z80").unlink()
+        m = self.run_it(root, [("wait", 220), ("key", "space")], gap=1)
+        want, games, _ = self.expected(root)
+        self.assertEqual(self.looked_at(m), ["nxc", "Zulu"])
+        self.assertEqual(self.flags_at(m, 7, 0), [1, 0, 1, 0, 1, 0, 0])
+        self.assertEqual(self.flags_at(m, 7, -1), [1, 1, 1, 0, 0, 0, 0])
+        self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), want)
+
+    def test_a_cache_of_some_of_the_games(self) -> None:
+        """This card's list and folders, but fewer games, as an open with little memory leaves it: the others' folders are
+        looked at before the list."""
+        root = self.setup_card()
+        want, games, states = self.expected(root)
+        held = L.cache_games(want)
+        for keep in (range(4), (0, 2, 5), ()):
+            with self.subTest(list(keep)):
+                some = L.cache_bytes(held[0], held[1], [states[i] for i in keep], [games[i]["line"] for i in keep])
+                (root / "nxc" / "LAUNCH.DAT").write_bytes(some)
+                m = self.run_it(root, [("wait", 10), ("key", "space")])
+                self.assertEqual(self.looked_at(m), ["nxc"] + [g["folder"] for i, g in enumerate(games) if i not in keep])
+                self.assertEqual(self.flags_at(m, 6, 0), [r for r, _, _ in states])
+                self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), want)
+
+    def test_another_list_and_a_damaged_cache(self) -> None:
+        """Not whole, and of another list: nothing of it is kept, though its games were read before its sum was."""
+        root = self.setup_card()
+        self.run_it(root, [("wait", 10), ("key", "space")])
+        p = root / "nxc" / "LAUNCH.DAT"
+        data = bytearray(p.read_bytes())
+        data[24] ^= 1                                          # Alpha not ready
+        p.write_bytes(bytes(data))
+        self.update(root, lambda t: t + [games_line("Zulu", "Zulu", "zulu.z80*70")])
+        m = self.run_it(root, [("wait", 10), ("key", "space")])
+        want, games, _ = self.expected(root)
+        self.assertEqual(self.looked_at(m), ["nxc"] + [g["folder"] for g in games])
+        self.assertEqual(p.read_bytes(), want)
+
     def test_the_pass_behind_the_list(self) -> None:
         """A game file added and one removed between opens: the list opens as the cache has it, then the pass puts
         both right, the cursor kept on its game, and writes the cache again; the screen then is the one a full scan
@@ -1062,7 +1181,7 @@ class TestCache(Base):
         (root / "nxc" / "Bravo" / "bravo.z80").write_bytes(bytes(110))     # Bravo ready now, above the cursor
         (root / "nxc" / "Delta" / "d2.tap").write_bytes(self.TAP_B)        # Delta too
         (root / "nxc" / "Echo" / "echo.z80").unlink()                       # Echo not
-        m = self.run_it(root, [("key", "6"), ("wait", 90), ("key", "space")], gap=1)
+        m = self.run_it(root, [("key", "6"), ("wait", 200), ("key", "space")], gap=1)
         want, _, states = self.expected(root)
         self.assertEqual([r for r, _, _ in states], [1, 1, 1, 1, 0, 0])
         self.assertEqual(self.flags_at(m, 6, 0), [1, 0, 1, 0, 1, 0])        # the cache's
@@ -1075,7 +1194,7 @@ class TestCache(Base):
         fresh = self.tmp / "fresh"                                         # the same card with no cache
         shutil.copytree(root, fresh)
         (fresh / "nxc" / "LAUNCH.DAT").unlink()
-        full = self.run_it(fresh, [("key", "6"), ("key", "6"), ("wait", 90), ("key", "space")], gap=1)
+        full = self.run_it(fresh, [("key", "6"), ("key", "6"), ("wait", 200), ("key", "space")], gap=1)
         self.assertEqual(self.cursor_game(full, 3), 2)
         self.assertEqual(full.shots[3], m.shots[2])
 
@@ -1664,30 +1783,41 @@ class TestCacheReference(unittest.TestCase):
 
     def test_key_match(self) -> None:
         data, games = self.games()
-        states = [(1, 0, 1), (0, 0, 2)]
-        blob = L.cache_bytes(L.games_key(data), L.folders_key(["Alpha", "Delta"]), states)
-        self.assertEqual(len(blob), 28 + 3 * 2)
-        self.assertEqual(L.read_cache(blob, L.games_key(data), L.folders_key(["Alpha", "Delta"]), 2), states)
+        states, lines = [(1, 0, 1), (0, 0, 2)], [g["line"] for g in games]
+        blob = L.cache_bytes(L.games_key(data), L.folders_key(["Alpha", "Delta"]), states, lines)
+        self.assertEqual(len(blob), 28 + 7 * 2)
+        self.assertEqual(L.read_cache(blob, L.games_key(data), L.folders_key(["Alpha", "Delta"]), lines), states)
+
+    def test_a_games_line(self) -> None:
+        """Its whole line, its CRLF with it; the last without one as it is."""
+        data, games = self.games()
+        whole = data.split(b"\r\n")[1:-1]
+        self.assertEqual([g["line"] for g in games], [L.sum32(x + b"\r\n") for x in whole])
+        self.assertEqual(L.read_games(data[:-2])[-1]["line"], L.sum32(whole[-1]))
 
     def test_key_mismatch(self) -> None:
         data, games = self.games()
         gk, fk = L.games_key(data), L.folders_key(["Alpha", "Delta"])
-        blob = L.cache_bytes(gk, fk, [(1, 0, 1), (0, 0, 2)])
-        other = data.replace(b"1987", b"1988", 1)
-        self.assertEqual(len(other), len(data))
-        self.assertIsNone(L.read_cache(blob, L.games_key(other), fk, 2))
-        self.assertIsNone(L.read_cache(blob, gk, L.folders_key(["Alpha", "Delta", "Zulu"]), 2))
-        self.assertIsNone(L.read_cache(blob, gk, L.folders_key(["Alpha", "Delte"]), 2))
-        self.assertIsNone(L.read_cache(blob, gk, fk, 3))
+        lines = [g["line"] for g in games]
+        blob = L.cache_bytes(gk, fk, [(1, 0, 1), (0, 0, 2)], lines)
+        self.assertEqual(L.read_cache(blob, gk, L.folders_key(["Alpha", "Delta", "Zulu"]), lines), [None] * 2)
+        self.assertEqual(L.read_cache(blob, gk, L.folders_key(["Alpha", "Delte"]), lines), [None] * 2)
+        other = data.replace(b"1987", b"1988", 1)               # the first game's line, the second's as it was
+        now = [g["line"] for g in L.read_games(other)]
+        self.assertEqual((len(other), now[0] == lines[0], now[1] == lines[1]), (len(data), False, True))
+        self.assertEqual(L.read_cache(blob, L.games_key(other), fk, now), [None, (0, 0, 2)])
+        self.assertEqual(L.read_cache(blob, L.games_key(other), (3, 9), [5] + lines + [6]), [None, (1, 0, 1), (0, 0, 2), None])
+        self.assertEqual(L.read_cache(blob, L.games_key(other), fk, lines[::-1]), [None, (1, 0, 1)])   # (in its order)
 
     def test_damaged(self) -> None:
         data, games = self.games()
         gk, fk = L.games_key(data), L.folders_key(["Alpha", "Delta"])
-        blob = L.cache_bytes(gk, fk, [(1, 0, 1), (0, 0, 2)])
+        lines = [g["line"] for g in games]
+        blob = L.cache_bytes(gk, fk, [(1, 0, 1), (0, 0, 2)], lines)
         flipped = bytearray(blob)
         flipped[25] ^= 1
-        for bad in (None, b"", blob[:-1], blob[:20], bytes(flipped), b"NXCLDAT2" + blob[8:], blob + b"\0"):
-            self.assertIsNone(L.read_cache(bad, gk, fk, 2))
+        for bad in (None, b"", blob[:-1], blob[:20], bytes(flipped), b"NXCLDAT1" + blob[8:], blob + b"\0"):
+            self.assertEqual(L.read_cache(bad, gk, fk, lines), [None] * 2)
 
     def test_the_pass_finds_a_file_added_and_one_removed(self) -> None:
         data, games = self.games()
@@ -1698,8 +1828,10 @@ class TestCacheReference(unittest.TestCase):
         shown, now = L.open_states(games, cached, after)
         self.assertEqual(shown, cached)                         # the list opens as the cache has it,
         self.assertEqual(now, [(0, 0, 1), (1, 0, 0)])           # then the pass puts both right
-        shown, now = L.open_states(games, None, after)
+        shown, now = L.open_states(games, [None] * 2, after)
         self.assertEqual(shown, now)                            # with none, the scan's from the start
+        shown, now = L.open_states(games, [None, cached[1]], after)
+        self.assertEqual(shown, [now[0], cached[1]])            # with some, theirs, and the others' the scan's
 
     def test_state_of(self) -> None:
         _, games = self.games()

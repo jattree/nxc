@@ -2,18 +2,21 @@
 ; Copyright (C) 2026 NXC contributors
 ;
 ; The launcher's cache of its scan, c:/nxc/LAUNCH.DAT, written by it alone, so that it opens at once after the first
-; time: looking at each folder costs NextZXOS a search of c:/nxc (66 ms a folder in OverSpec), and nothing cheaper
-; says reliably that a folder's files have changed. Its key is GAMES.TXT (its length and the checksum of all of it,
-; which the launcher reads anyway) and c:/nxc's folders (how many, and the checksum of their names, from one pass over
-; c:/nxc); when the key is the card's, the list is shown from the cache, and every folder is looked at again a folder
-; at a time while the cursor rests (bg_step), the list put right where a game has changed, and the cache written again
-; at the end if anything did. The cursor's game is looked at again when its picture starts, and once more on ENTER.
-; tools/nxc_launcher.py has the format (cache_bytes, read_cache). A card that cannot be written to is used without a
-; cache. Part of nxc.asm's launcher.
+; time: looking at each folder costs NextZXOS a search of c:/nxc (66 ms a folder in OverSpec with 240 of them, and as
+; much more as there are more), and nothing cheaper says reliably that a folder's files have changed. Its key is
+; GAMES.TXT (its length and the checksum of all of it, which the launcher reads anyway) and c:/nxc's folders (how many,
+; and the checksum of their names, from one pass over c:/nxc); when the key is the card's, the list is shown from the
+; cache, and every folder is looked at again a folder at a time while the cursor rests (bg_step), the list put right
+; where a game has changed, and the cache written again at the end if anything did. The cursor's game is looked at again
+; when its picture starts, and once more on ENTER. Another GAMES.TXT, as after an update: each game has the checksum of
+; its line there too, and one whose line is as it was keeps its state, so that only the new and changed games' folders
+; are looked at before the list is shown, and all of them behind it. tools/nxc_launcher.py has the format (cache_bytes,
+; read_cache). A card that cannot be written to is used without a cache. Part of nxc.asm's launcher.
 
-CACHE_PIECE     equ 2046                    ; of the games' part, read or written at once: 682 games
+CACHE_GAME      equ 7                       ; a game: its flags, its NEEDS (2), its line's sums (4)
+CACHE_PIECE     equ 292 * CACHE_GAME        ; of the games' part, read or written at once
 CACHE_HEAD      equ 24                      ; the magic (8), GAMES.TXT's length (4) and sum (4), folders (2) and
-                                            ; their sum (4), games (2); then 3 bytes a game, then the sum of all (4)
+                                            ; their sum (4), games (2); then the games, then the sum of all (4)
 
 ; HL: bytes, BC: how many. Into the sums at sum_acc: a, of the bytes, and b, of a after each (16 bits each).
 sum_add:
@@ -104,9 +107,12 @@ folders_key:
         ret
 
 ; The cache read: no carry if LAUNCH.DAT is whole and its key this card's, each game's ready and NEEDS then from it;
-; carry if not (and what it had put in the games' entries is for scan_all to put right). A piece at a time: CACHE_PIECE
-; bytes at most, whole games.
+; carry if not. Whole, but of another GAMES.TXT, or of fewer games than now: cache_kept 1, and each game whose line it has GF_KEPT, its ready and
+; NEEDS from it. Otherwise cache_kept 0 (and what it had put in the games' entries is for scan_all to put right). A
+; piece at a time: CACHE_PIECE bytes at most, whole games.
 read_cache:
+        xor     a
+        ld      (cache_kept),a
         ld      hl,s_cache
         call    open_read
         ret     c
@@ -131,16 +137,19 @@ read_cache:
         inc     hl
         inc     de
         djnz    .m
+        ld      hl,(IOBUF + 22)             ; its games
+        ld      (cache_n),hl
+        ld      hl,0                        ; from the first
+        ld      (cache_game),hl
+        ld      (cache_at),hl
         ld      hl,IOBUF + 8                ; the key: GAMES.TXT's length and sum
         ld      de,games_len
         call    same4
-        scf
-        ret     nz
+        jr      nz,.other
         ld      hl,IOBUF + 12
         ld      de,games_sum
         call    same4
-        scf
-        ret     nz
+        jr      nz,.other
         ld      hl,(IOBUF + 16)             ; c:/nxc's folders: how many, their sum
         ld      de,(folders_n)
         or      a
@@ -152,34 +161,25 @@ read_cache:
         call    same4
         scf
         ret     nz
-        ld      hl,(IOBUF + 22)             ; as many games
-        ld      de,(game_count)
+        ld      hl,(cache_n)                ; all its games, or more than there is memory for now; fewer: there was less
+        ld      de,(game_count)             ; memory then
         or      a
         sbc     hl,de
+        jr      nc,.games
+.other: call    .games                      ; another list: what it has of this one's games
+        ret     c
+        ld      a,1
+        ld      (cache_kept),a
         scf
-        ret     nz
-        ld      h,l                         ; (0) from the first
-        ld      (cache_game),hl
-.games: call    cache_part                  ; each game: ready, and NEEDS
+        ret
+.games: call    cache_part                  ; each game
         jr      z,.sum
         call    .piece
         ret     c
         ld      ix,IOBUF
 .game:  call    cache_next
         jr      z,.games
-        ld      a,GT_FLAGS
-        call    entry_at
-        ld      a,(ix+0)
-        xor     (hl)
-        and     GF_READY
-        xor     (hl)
-        ld      (hl),a
-        inc     l
-        ld      a,(ix+1)
-        ld      (hl),a
-        inc     l
-        ld      a,(ix+2)
-        ld      (hl),a
+        call    cache_match
         call    cache_step
         jr      .game
 .sum:   ld      hl,sum_acc                  ; the sum of all of it, and nothing after
@@ -219,14 +219,100 @@ read_cache:
         or      a
         ret
 
-; BC: the next piece's bytes, 3 a game from cache_game on, cache_end the game after them; Z if there are no more.
+; IX: a game of the cache's. The list's next game with its line (from cache_at on): its ready and NEEDS from it, and
+; GF_KEPT. None, and nothing is done: it is gone from the list, or its line has changed.
+cache_match:
+        ld      hl,(cache_at)
+.look:  ld      de,(game_count)
+        push    hl
+        or      a
+        sbc     hl,de
+        pop     hl
+        ret     nc
+        push    hl
+        call    game_line                   ; its key is in front of it
+        push    ix
+        pop     de
+        inc     de
+        inc     de
+        inc     de
+        dec     hl
+        dec     hl
+        dec     hl
+        dec     hl
+        call    same4
+        pop     hl
+        inc     hl
+        jr      nz,.look
+        ld      (cache_at),hl
+        dec     hl
+        ld      a,GT_FLAGS
+        call    entry_at
+        ld      a,(ix+0)
+        xor     (hl)
+        and     GF_READY
+        xor     (hl)
+        or      GF_KEPT
+        ld      (hl),a
+        inc     l
+        ld      a,(ix+1)
+        ld      (hl),a
+        inc     l
+        ld      a,(ix+2)
+        ld      (hl),a
+        ret
+
+; HL: where to put the key of the line lines_of has just read, 4 bytes: the sums of the line alone, from those before it
+; (line_from) and after it (sum_acc): a's difference, and b's less a's before it for each of its bytes. HL: after them.
+; Keeps DE.
+line_key:
+        push    de
+        push    hl
+        ld      de,(line_from)
+        ld      bc,(line_n)
+        ld      hl,0                        ; DE x BC
+        ld      a,16
+.bit:   add     hl,hl
+        sla     c
+        rl      b
+        jr      nc,.no
+        add     hl,de
+.no:    dec     a
+        jr      nz,.bit
+        ld      bc,(line_from + 2)
+        add     hl,bc
+        ex      de,hl
+        ld      hl,(sum_acc + 2)
+        or      a
+        sbc     hl,de
+        ex      de,hl                       ; b
+        ld      hl,(sum_acc)
+        ld      bc,(line_from)
+        or      a
+        sbc     hl,bc
+        ld      b,h                         ; a
+        ld      c,l
+        pop     hl
+        ld      (hl),c
+        inc     hl
+        ld      (hl),b
+        inc     hl
+        ld      (hl),e
+        inc     hl
+        ld      (hl),d
+        inc     hl
+        pop     de
+        ret
+
+; BC: the next piece's bytes, CACHE_GAME a game from cache_game to cache_n, cache_end the game after them; Z if there are
+; no more.
 cache_part:
-        ld      hl,(game_count)
+        ld      hl,(cache_n)
         ld      de,(cache_game)
         or      a
         sbc     hl,de
         ret     z
-        ld      bc,CACHE_PIECE / 3
+        ld      bc,CACHE_PIECE / CACHE_GAME
         push    hl
         sbc     hl,bc
         pop     hl
@@ -237,8 +323,10 @@ cache_part:
         ld      l,e
         add     hl,bc
         ld      (cache_end),hl
-        ld      h,b
+        ld      h,b                         ; x 7
         ld      l,c
+        add     hl,hl
+        add     hl,bc
         add     hl,hl
         add     hl,bc
         ld      b,h
@@ -258,9 +346,8 @@ cache_step:
         ld      hl,(cache_game)
         inc     hl
         ld      (cache_game),hl
-        inc     ix
-        inc     ix
-        inc     ix
+        ld      de,CACHE_GAME
+        add     ix,de
         ret
 
 ; The cache written, as it is now: each game's ready and NEEDS under the key. A card that cannot take it is left
@@ -303,6 +390,7 @@ write_cache:
         ldir
         ld      hl,(game_count)
         ld      (IOBUF + 22),hl
+        ld      (cache_n),hl
         ld      hl,0
         ld      (cache_game),hl
         ld      bc,CACHE_HEAD
@@ -311,7 +399,7 @@ write_cache:
 .games: call    cache_part
         jr      z,.sum
         push    bc
-        ld      ix,IOBUF                    ; each game's 3 bytes
+        ld      ix,IOBUF                    ; each game
 .game:  call    cache_next
         jr      z,.full
         ld      a,GT_FLAGS
@@ -325,6 +413,17 @@ write_cache:
         inc     l
         ld      a,(hl)
         ld      (ix+2),a
+        ld      hl,(cache_game)
+        call    game_line                   ; its key is in front of it
+        ld      de,-4
+        add     hl,de
+        push    ix
+        pop     de
+        inc     de
+        inc     de
+        inc     de
+        ld      bc,4
+        ldir
         call    cache_step
         jr      .game
 .full:  pop     bc

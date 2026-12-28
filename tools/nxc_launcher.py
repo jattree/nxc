@@ -51,24 +51,26 @@ def read_games(data):
     """The games GAMES.TXT lists, in its order, each a dict of FIELDS and its targets: a list of lists of (name,
     length). None if it is not a games list of this version. A line of other than nine fields, or whose first eight
     are not within LINE_MAX, is skipped; at most GAMES_MAX are read, and as many as TEXT_PAGES pages of 8K hold (a
-    game takes its first eight fields and 5 bytes, all in one page). A folder starting with _ is no game's. Of a line
+    game takes its first eight fields and 9 bytes, all in one page). A folder starting with _ is no game's. Of a line
     longer than LINE_SIZE the targets that are whole within it are kept, and of those the first TARGETS_MAX, naming
-    ITEMS_MAX files at most."""
+    ITEMS_MAX files at most. A game's 'line' is the checksum of its whole line, its end with it (sum32): what tells the
+    scan's cache that a game is as it was in the list before."""
     lines = data.split(b'\r\n')
     if lines[0] != GAMES_MAGIC.encode():
         return None
     out, pages, used = [], 0, 8192
-    for line in lines[1:]:
+    for i, line in enumerate(lines[1:], 2):
         parts = line.split(b'\t')
         if len(parts) != len(FIELDS) or line[:LINE_MAX].count(b'\t') != len(FIELDS) - 1 or parts[1][:1] == b'_':
             continue
-        size = len(line) - len(parts[-1]) + 5
+        size = len(line) - len(parts[-1]) + 9
         if used + size > 8192:
             if pages == TEXT_PAGES:
                 break
             pages, used = pages + 1, 0
         used += size
         g = dict(zip(FIELDS, (p.decode('latin-1') for p in parts)))
+        g['line'] = sum32(line + (b'\r\n' if i < len(lines) else b''))
         room = LINE_SIZE - 1 - sum(len(p) + 1 for p in parts[:-1])
         if len(parts[-1]) >= room:
             g['accepts'] = g['accepts'][:room].rpartition('|')[0]
@@ -485,7 +487,7 @@ def detail_lines(data, game, ready):
 
 # ---- the scan's cache, c:/nxc/LAUNCH.DAT
 
-CACHE_MAGIC = b'NXCLDAT1'           # its format, version 1
+CACHE_MAGIC = b'NXCLDAT2'           # its format, version 2: each game's line with its state
 CACHE_NAME = 'nxc/LAUNCH.DAT'
 
 
@@ -527,33 +529,51 @@ def state_of(game, files):
     return int(ready(game, files)), target, mask
 
 
-def cache_bytes(gkey, fkey, states):
+def cache_bytes(gkey, fkey, states, lines):
     """LAUNCH.DAT: the magic, GAMES.TXT's length and checksum, the folders' count and checksum, the games' count, each
-    game's state (flags, bit 0 ready; target; missing bits), then the checksum of all before it. Little-endian."""
+    game's state (flags, bit 0 ready; target; missing bits) and its line's checksum (read_games, 'line'), then the
+    checksum of all before it. Little-endian."""
     body = CACHE_MAGIC + struct.pack('<IIHIH', gkey[0], gkey[1], fkey[0], fkey[1], len(states))
-    body += b''.join(bytes((r, t, m)) for r, t, m in states)
+    body += b''.join(struct.pack('<BBBI', *s, line) for s, line in zip(states, lines, strict=True))
     return body + struct.pack('<I', sum32(body))
 
 
-def read_cache(data, gkey, fkey, count):
-    """The states LAUNCH.DAT holds if it is whole and its key is this card's (GAMES.TXT and c:/nxc's folders as they
-    are now, as many games); None otherwise, and then the launcher looks at every folder before it shows the list."""
+def cache_games(data):
+    """What LAUNCH.DAT holds, if it is whole: (GAMES.TXT's part of its key, the folders' part, [(state, line)])."""
     if data is None or len(data) < 28 or data[:8] != CACHE_MAGIC:
         return None
     if struct.unpack_from('<I', data, len(data) - 4)[0] != sum32(data[:-4]):
         return None
     g_len, g_hash, f_count, f_hash, n = struct.unpack_from('<IIHIH', data, 8)
-    if (g_len, g_hash) != tuple(gkey) or (f_count, f_hash) != tuple(fkey) or n != count or len(data) != 28 + 3 * n:
+    if len(data) != 28 + 7 * n:
         return None
-    return [tuple(data[24 + 3 * i:27 + 3 * i]) for i in range(n)]
+    games = [struct.unpack_from('<BBBI', data, 24 + 7 * i) for i in range(n)]
+    return (g_len, g_hash), (f_count, f_hash), [(g[:3], g[3]) for g in games]
+
+
+def read_cache(data, gkey, fkey, lines):
+    """The states LAUNCH.DAT gives the list's games (their lines' checksums in lines), None for one whose folder is
+    looked at before the list is shown. Its key this card's (GAMES.TXT and c:/nxc's folders as they are now): every
+    game's. Another GAMES.TXT, as after an update: those of the games whose lines are as they were, taken in the order
+    of the list before, each from after the last one found. The same GAMES.TXT with other folders, or a file that is
+    not whole: no game's."""
+    held = cache_games(data)
+    if held is None or (held[0] == tuple(gkey) and held[1] != tuple(fkey)):
+        return [None] * len(lines)
+    out, at = [None] * len(lines), 0
+    for state, line in held[2]:
+        if line in lines[at:]:
+            at = lines.index(line, at) + 1
+            out[at - 1] = state
+    return out
 
 
 def open_states(games, cached, folders):
     """(shown, after): the states the list opens with, and those once the launcher has looked at every folder again
-    in its own time. cached: read_cache's answer; folders: {folder: [(name, length)]} as the card is now. With no
-    cache the list waits for the scan, so both are the scan's."""
+    in its own time. cached: read_cache's answer; folders: {folder: [(name, length)]} as the card is now. The list
+    waits for the scan of the games the cache does not have."""
     now = [state_of(g, folders.get(g['folder'], [])) for g in games]
-    return (cached if cached is not None else now), now
+    return [n if c is None else c for c, n in zip(cached, now, strict=True)], now
 
 
 def enter_plays(game, files):
