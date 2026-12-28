@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import update_fixtures as F  # noqa: E402
 import nxc_harness as nh  # noqa: E402
+from test_nxc_launcher import read  # noqa: E402
 from install_harness import Card  # noqa: E402
 
 ref = F.ref
@@ -183,14 +184,12 @@ class Apply(unittest.TestCase):
         ref.apply(ref.HostCard(str(out)), say=F.quiet)
         return out
 
-    def launcher(self, root: Path, run: bool = False, own: bool = False) -> nh.Launcher:
+    def launcher(self, root: Path, run: bool = False) -> nh.Launcher:
         m = nh.Launcher(self.binary_run if run else self.binary, self.symbols, Card(root), steps=list(STEPS))
-        if own:                                     # the command's own handle on c:/dot/NXC, as NextZXOS has it
-            m.handles[nh.OWN_HANDLE][1] = Card(root).find("dot/NXC")
         return m
 
-    def open_z80(self, root: Path, run: bool = False, own: bool = False) -> nh.Launcher:
-        m = self.launcher(root, run, own).start("info")
+    def open_z80(self, root: Path, run: bool = False) -> nh.Launcher:
+        m = self.launcher(root, run).start("info")
         self.assertEqual(m.clean(), [])
         self.assertIsNone(m.error)
         return m
@@ -228,14 +227,85 @@ class Apply(unittest.TestCase):
         victim = next(line.split(" ", 2)[2] for line in plan.read_text().splitlines()
                       if line.startswith("D - nxc/") and (root / line.split(" ", 2)[2]).is_file())
         m = self.launcher(root)
+        m.steps += STEPS                                # (a key for the message, one for the page)
         m.fail = lambda _, fn, name: 6 if fn == 0xac and name == Path(victim).name else None
         m.start("info")
-        self.assertEqual(m.error, "Update card error")
+        self.assertIsNone(m.error)                      # (said, and on with what was asked for)
+        self.assertEqual((self.result(m), m.var("upd_num")), (E_CARD, 6))
         self.assertEqual(m.clean(), [])
         self.assertTrue(plan.exists())
         self.assertTrue((root / victim).exists())
         self.assertEqual(self.result(self.open_z80(root)), E_OK)
         self.assertFalse((root / victim).exists())
+
+    def failing(self, function, name, error, job, steps):
+        """The launcher opened on a card that refuses one call for one name each time."""
+        root = self.fresh(self.new_card)
+        m = nh.Launcher(self.binary, self.symbols, Card(root), steps=steps)
+        m.fail = lambda _, fn, n: error if fn == function and n.lower() == name.lower() else None
+        m.start(job)
+        self.assertEqual(m.clean(), [])
+        return root, m
+
+    def test_a_launcher_that_cannot_be_renamed_opens_all_the_same(self):
+        """The step that fails at each open is said, with the way out, and the list comes: until 2026-12-28 the
+        launcher did not open again (issue 82). U and the check behind the list stay away from the plan."""
+        steps = [("wait", 60), ("key", "space"), ("wait", 150), ("key", "u"), ("wait", 20), ("key", "space")]
+        root, m = self.failing(0xb0, "NXC", 6, "", steps)
+        self.assertIsNone(m.error)
+        lines = [read(m.shots[1], 8, 80 + 12 * k, 39).strip() for k in range(3)]
+        self.assertEqual(lines, ["The update could not be finished", "Card error 6: NXC",
+                                 "INSTALL.NEX, 2 UPDATE, puts it right"])
+        self.assertGreater(m.var("game_count"), 0)
+        self.assertEqual((m.var("upd_updated", 1), m.var("upd_bg_done", 1)), (1, 1))
+        self.assertEqual(m.var("upd_pages", 16) >> 8 * self.symbols["P_CHECK"] & 0xFF, 0)    # CHECK was never read in
+        self.assertTrue((root / "nxcupd" / "PLAN.TXT").exists())
+        self.assertEqual((root / "DOT" / "NXC").read_bytes(), self.old_launcher)
+        self.assertEqual(self.result(self.open_z80(root)), E_OK)                    # the card well again: finished
+        self.assertEqual((root / "DOT" / "NXC").read_bytes(), self.new_launcher)
+
+    def said(self, m: nh.Launcher) -> list[str]:
+        return [read(m.shots[1], 8, 80 + 12 * k, 39).strip() for k in range(3)]
+
+    def test_a_swap_that_cannot_be_ended_is_undone(self):
+        """PATH renamed PATH.OLD, then PATH.NEW refused as PATH: PATH.OLD is PATH again, so the launcher opens the next
+        time and a game still has its loader. The launcher's own file is closed for that too, and read on after it."""
+        for path, renamed in (("DOT/NXC", "NXC.NEW"), ("DOT/NXCLOAD", "NXCLOAD.NEW")):
+            with self.subTest(path):
+                before = (self.new_card / path).read_bytes()
+                steps = [("wait", 60), ("key", "space"), ("wait", 100), ("key", "q")]
+                root, m = self.failing(0xb0, renamed, 6, "info", steps)
+                self.assertIsNone(m.error)
+                self.assertEqual(self.said(m)[:2], ["The update could not be finished",
+                                                    "Card error 6: " + path.split("/")[1]])
+                self.assertEqual((root / path).read_bytes(), before)
+                self.assertFalse((root / (path + ".OLD")).exists())
+                self.assertEqual(self.result(self.open_z80(root)), E_OK)
+                self.assertEqual((root / "DOT" / "NXC").read_bytes(), self.new_launcher)
+
+    def test_an_error_after_a_step_does_not_name_its_file(self):
+        root, m = self.failing(0x9a, "DONE.TXT", 6, "info", [("wait", 60), ("key", "space"), ("wait", 100), ("key", "q")])
+        self.assertEqual(self.said(m)[1], "Card error 6")
+
+    def test_a_plan_that_is_not_one_is_said_and_no_update_begun(self):
+        card = self.fresh(self.new_card)
+        (card / "nxcupd" / "PLAN.TXT").write_bytes(b"not a plan")
+        root = self.fresh(card)
+        steps = [("wait", 60), ("key", "space"), ("wait", 150), ("key", "u"), ("wait", 20), ("key", "space")]
+        m = nh.Launcher(self.binary, self.symbols, Card(root), steps=steps)
+        m.start("")
+        self.assertEqual(m.clean(), [])
+        self.assertEqual(self.said(m), ["The update could not be finished", "The plan is not one",
+                                        "INSTALL.NEX, 2 UPDATE, puts it right"])
+        self.assertEqual((self.result(m), m.var("upd_updated", 1)), (E_PLAN, 1))
+        self.assertEqual((root / "nxcupd" / "PLAN.TXT").read_bytes(), b"not a plan")
+
+    def test_no_update_over_a_plan_that_cannot_be_finished(self):
+        for job in ("check", "update"):
+            with self.subTest(job):
+                root, m = self.failing(0xb0, "NXC", 6, job, [("wait", 60), ("key", "space")])
+                self.assertEqual(m.error, "Update card error")
+                self.assertTrue((root / "nxcupd" / "PLAN.TXT").exists())
 
     def test_the_plans_have_every_kind_of_step(self):
         for card in (self.new_card, self.old_card):
@@ -304,11 +374,11 @@ class Apply(unittest.TestCase):
 
     def test_the_launchers_own_file_is_renamed_under_it_and_deleted_at_the_next_open(self):
         root = self.fresh(self.new_card)
-        m = self.open_z80(root, own=True)            # (no F_UNLINK of the open file: clean() would say so)
+        m = self.open_z80(root)            # (no F_UNLINK of the open file: clean() would say so)
         self.assertEqual(m.handles[nh.OWN_HANDLE][1].name, "NXC.OLD")
         self.assertEqual((root / "DOT" / "NXC.OLD").read_bytes(), self.old_launcher)
         self.assertEqual((root / "DOT" / "NXC").read_bytes(), self.new_launcher)
-        m = self.open_z80(root, own=True)
+        m = self.open_z80(root)
         self.assertEqual(self.result(m), E_OK)
         self.assertFalse((root / "DOT" / "NXC.OLD").exists())
         twice = self.opened(self.opened(self.new_card))
@@ -340,7 +410,11 @@ class Apply(unittest.TestCase):
                 (card / "nxcupd" / "PLAN.TXT").write_bytes(data)
                 self.assertIsNone(ref.read_plan(ref.HostCard(str(card))))       # the reference's word too
                 root = self.fresh(card)
-                m = self.open_z80(root)
+                m = self.launcher(root)
+                m.steps += STEPS                        # (a key for the message, one for the page)
+                m.start("info")
+                self.assertEqual(m.clean(), [])
+                self.assertEqual(self.said(m)[1], "The plan is not one")
                 self.assertEqual(self.result(m), E_PLAN)
                 self.assertEqual(diff(tree(root), tree(card)), [])
 

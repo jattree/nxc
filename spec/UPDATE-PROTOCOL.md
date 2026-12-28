@@ -79,13 +79,23 @@ Exactly 289 bytes, ASCII, CRLF lines, every field fixed in width so a Z80 can ta
 | 14 | 20 | `seq YYYYMMDDHHMMSS`: when it was signed, UTC; a later announcement always has a larger one |
 | 34 | 28 | `release DATE SHORT`: the release id as RELEASE.TXT's first line has it, such as `2026-12-04 abcd123` |
 | 62 | 83 | `files SIZE HASH`: FILES.TXT's length in 10 digits and its BLAKE2s-256 in 64 lower-case hex digits |
-| 145 | 10 | `needs NN`: the lowest client level that can install it, 2 digits; this protocol is level `01` |
+| 145 | 10 | `needs NN`: the lowest client level that can install it, 2 digits: `01` or `02`, below |
 | 155 | 134 | `sig SIG`: the Ed25519 signature of bytes 0 to 154, 128 lower-case hex digits |
 
-Anything else (another length, a byte out of place) is not an announcement. `needs` is the escape hatch: a release
-that needs something only INSTALL.NEX does (a new browser.cfg line, a new menu item, a new place on the card) is
-signed with `needs 02` or more, and today's client then says `A new release needs INSTALL.NEX` and fetches nothing.
-The client never changes browser.cfg or enMenus.cfg.
+Anything else (another length, a byte out of place) is not an announcement. `needs` is the escape hatch: a client
+below it says `A new release needs INSTALL.NEX` and fetches nothing. The client never changes browser.cfg or
+enMenus.cfg, so a release that needs something only INSTALL.NEX does (a new browser.cfg line, a new menu item, a new
+place on the card) is signed with a level above every client's.
+
+| Level | Clients | Takes |
+|---|---|---|
+| `01` | the launchers of 2026-12-03 to 2026-12-20 | no release with another launcher in it, so none any more (below) |
+| `02` | the launchers after them | 8,192 lines and 2 MB of FILES.TXT; as many files on the card as its memory holds |
+
+**Every release is signed `needs 02`** (`nxc_sign.NEEDS`). A level 01 launcher renames its own file while NextZXOS has
+it open, which NextZXOS refuses ("The launcher's own file", below): the update's last step fails, at that update and at
+each open after it, and the launchers of 2026-12-07 and 2026-12-08 then do not open. So those cards are brought up to
+date by INSTALL.NEX once, which also clears an update that was left so; from then on they update over Wi-Fi.
 
 ## The file list: `nxc/DATE-SHORT/FILES.TXT`
 
@@ -99,7 +109,8 @@ ASCII, CRLF lines (`make_release.files_list`):
 HASH is BLAKE2s-256 (64 hex digits), CRC the CRC-32 (8 hex digits, as RELEASE.TXT and the record have it), SIZE the
 length in decimal (at most 10 digits), then `c` (the file goes on the card, PATH from the card's top) or `r` (in the
 release folder only). The `c` lines are RELEASE.TXT's lines with the hash added, so the record the client writes is
-taken from them. At most 1,024 lines after the first. Today's release has 300 lines and 53,089 bytes.
+taken from them. At most 8,192 lines after the first (1,024 for a client of level 01). The release of 2026-12-28 has
+649 lines and 99,313 bytes.
 
 ## The site
 
@@ -258,7 +269,7 @@ The banner: `Update ready: ` then what applies of `N game(s)`, `launcher`, `load
      it, and is not in the record.
    - UPDATE also sees to browser.cfg's NXC line, the main menu's item and the folders `c:/dot`, `c:/nxc` and
      `c:/tmp`; the client does not. On a card whose launcher has the client, INSTALL.NEX has left them as UPDATE
-     would, and a release that needs them changed is signed `needs 02`.
+     would, and a release that needs them changed is signed for a level above every client's.
    - **The clips** (`nxc/_games/SHOW.IDX` and `nxc/_games/SHOW/<letter>/NAME.PAK`) are nxc's own, as the loader is:
      each file the record names that the new list has not is deleted; then, if one was, each folder of
      `nxc/_games/SHOW` named `0` or a letter that holds nothing but files so deleted is removed, then `SHOW` if
@@ -357,6 +368,13 @@ Before anything else, every open:
    again, so no `.OBJ` is left behind.
 4. Otherwise `PLAN.NEW` there: delete it (a plan that was never committed; the fetched files stay for U).
 
+If the card does not take a step (NextZXOS answers an error), the launcher says so for eight seconds or until a key:
+`The update could not be finished`, `Card error N: NAME` (or the error's own line, as `The plan is not one`), `INSTALL.NEX, 2 UPDATE, puts it right`. Then the list opens,
+since every file is whole, the old or the new. U and the check behind the list are not there in that run, and `.nxc
+check` and `.nxc update` end with `Update card error`: another update would write over the plan. The next open tries
+the step again. INSTALL.NEX's INSTALL and UPDATE drop the plan (below). The launchers of 2026-12-07 and 2026-12-08 did
+not open at all; that of 2026-12-03 went on and said nothing.
+
 The card is then always one of two things: as it was (the cut came before the commit), or as UPDATE would leave it,
 record and all (after it). `tests/test_nxc_update_ref.py` cuts the power at every one of the 140 or so changes an
 update makes to a small card and at every step of the owner's card's update, opens the launcher again, and checks
@@ -365,11 +383,19 @@ exactly that.
 ### The launcher's own file
 
 The launcher is running from `c:/dot/NXC` (NextZXOS keeps the file open for it, and it reads its parts from it), so
-it is never written over. Its step is the plan's last: `NXC.NEW` written, `NXC` renamed `NXC.OLD`, `NXC.NEW` renamed
-`NXC`. The running launcher's handle still reads the old file's clusters, which stay allocated as `NXC.OLD`, so the
-rest of this run works; the next open runs the new launcher, which deletes `NXC.OLD`. (A FAT rename moves no data.
-**To prove in JNext, OverSpec and on the KS3**: renaming the running dot command's own file, then reading from its
-handle.) After a swap U is not offered again in that run, so `NXC.OLD` is never deleted while it runs.
+it is never written over. Its step is the plan's last: `NXC.NEW` written, the running file closed, `NXC` renamed
+`NXC.OLD` and opened again under that name, `NXC.NEW` renamed `NXC`. If the second rename is refused, the first is
+undone the same way, for this file and for every other swap, so the card is as it was before the step. The rest of this run reads its parts from
+`NXC.OLD`; the next open runs the new launcher, which deletes it. After a swap U is not offered again in that run, so
+`NXC.OLD` is never deleted while it runs.
+
+**The file must be closed first**: NextZXOS renames no open file. F_RENAME gives error 8 ("Access denied"), and the
+handle reads on. Measured on 2026-12-28 in OverSpec with NextZXOS 2.09, 2.10 and 2.10a, with a dot command of 48K that
+made the launcher's calls: refused with its own file open, done with it closed, and the file read on correctly once
+opened again. The launchers of level 01 did not close it (issue 82). Not tried on a Next yet.
+
+The same goes for every file a step writes: F_OPEN to write over an open file gives error 8 too. The launcher keeps
+`SHOW.IDX` open once a clip has played, so U closes it first, and opens it again if the list goes on.
 
 **The one window**: between the two renames there is no `c:/dot/NXC`, so a power cut there leaves a card whose NXC
 Games item says the command is missing. The window is two directory writes long. Three ways out, simplest first:
@@ -445,14 +471,17 @@ about 700 bytes of answer header. Plan for 8 kB/s:
 | The owner's next update, 573c08e to a release with all the clips | tens of MB | 30 min to 2 h |
 
 So: **clips dominate**. A chunk is the unit an update fetches, so smaller chunks make smaller updates; this protocol
-allows 1,024 files, so the show pack's 27-file limit (set by today's check's 400-line table) could be lifted. For the
+allows 8,192 files, so the show pack's 27-file limit (set by the first check's 400-line table) could be lifted. For the
 first clips on a card, the zip is quicker (INSTALL.NEX's UPDATE), and U's screen should say the time before it starts.
 A faster UART (`AT+UART_CUR` and the Next's prescaler, restored after) multiplies all of this, if the KS3's ESP takes
 it: to measure on the KS3 (`AT+GMR`, then a 1 MB file at 115200, 460800 and 921600).
 
-Limits the client enforces: the announcement 289 bytes; FILES.TXT at most 1,024 lines and 1 MB; a file at most
-9,999,999,999 bytes by its field (the card is the real limit); a path at most 240 characters. The plan's tables need
-about 16 bytes a file on the Next: 1,024 files, 16K, two 8K pages.
+Limits the client enforces: the announcement 289 bytes; FILES.TXT at most 8,192 lines and 2 MB; a file at most
+9,999,999,999 bytes by its field (the card is the real limit); a path at most 240 characters. The plan's table takes
+18 bytes for each file and folder on the Next, its pages taken as it grows, and stops at 24,576 entries. Short of
+memory the client says `Not enough free RAM` and has changed nothing. On the harness, 460 games of which 450 changed
+need 31 free pages. FILES.TXT itself is fetched whole for each release and hashed at about 4 ms for 64 bytes: a list of
+1.4 MB (some 8,000 files) takes 3 minutes to fetch and 90 seconds to hash, behind the list.
 
 ## What it costs on the Z80
 

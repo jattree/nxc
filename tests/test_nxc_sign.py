@@ -78,7 +78,7 @@ class Ed25519(unittest.TestCase):
         """spec/UPDATE-PROTOCOL.md counts one verify in field operations: it must stay the count."""
         f = nxc_sign.Counted()
         pub = nxc_sign.public_key(SEED)
-        msg = nxc_sign.announcement_body("20261201000000", "2026-12-01 0123456", b"x")
+        msg = nxc_sign.announcement_body("20261201000000", "2026-12-01 0123456", b"x", needs=1)
         self.assertTrue(nxc_sign.next_verify(nxc_sign.next_tables(pub), pub, msg, nxc_sign.sign(SEED, msg), f))
         self.assertLessEqual(f.ops["mul"], 1700)
         self.assertLessEqual(f.ops["sq"], 1270)
@@ -94,10 +94,10 @@ class Announcement(unittest.TestCase):
         lines = data.split(b"\r\n")
         self.assertEqual(lines[:5], [b"NXC update 1", b"seq 20261204153000", b"release 2026-12-04 0123456",
                                      b"files %010d %s" % (len(FILES), nxc_sign.file_hash(FILES).hex().encode()),
-                                     b"needs 01"])
+                                     b"needs 02"])
         self.assertTrue(lines[5].startswith(b"sig ") and len(lines[5]) == 132 and lines[6] == b"")
         fields = nxc_sign.check_announcement(data, nxc_sign.public_key(SEED))
-        self.assertEqual((fields["seq"], fields["release"], fields["needs"]), ("20261204153000", "2026-12-04 0123456", 1))
+        self.assertEqual((fields["seq"], fields["release"], fields["needs"]), ("20261204153000", "2026-12-04 0123456", 2))
 
     def test_every_byte_counts(self):
         data = nxc_sign.announce(SEED, "20261204153000", "2026-12-04 0123456", FILES)

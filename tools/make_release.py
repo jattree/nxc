@@ -407,6 +407,19 @@ def check_fits(index, patch_list, release=None):
 
 # ---- what INSTALL.NEX carries
 
+def check_update(files):
+    """The release's file list is one the launcher's update can read (tools/nxc_update_ref.py's limits, which are its
+    own), else Refused."""
+    sys.path.insert(0, HERE)
+    import nxc_update_ref as ref
+    try:
+        if len(files) > ref.FILES_MAX:
+            raise ref.Failed('its file list is %d bytes, more than %d' % (len(files), ref.FILES_MAX))
+        ref.parse_files(files, files.split(b'\r\n', 1)[0].decode('ascii')[len('NXC files 1 '):])
+    except ref.Failed as e:
+        raise Refused('the launcher could not update to this release: %s' % e) from None
+
+
 def tail_files(nex):
     """{path: bytes} of the files INSTALL.NEX carries after its banks, by its tail's list (firmware/install.asm, "the
     tail"). Empty if it has none: an INSTALL.NEX from before releases carried them."""
@@ -678,6 +691,7 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
         raise Refused('the release holds something it should not: %s' % sorted(found ^ expected(patch_list, clips,
                                                                                                 packs)))
     check_names(name, found)
+    check_update(files_list(release))
     if make_zip:
         archive = os.path.join(out_dir, name + '.zip')
         with zipfile.ZipFile(archive + '.part', 'w', zipfile.ZIP_DEFLATED) as z:
@@ -711,7 +725,9 @@ def sign_release(release, out, key_file=None, key_env=None, seq=None, needs=None
     try:
         seed = nxc_sign.read_key(key_file, key_env)
         rid = read_list(os.path.join(release, LIST))[0][len('NXC release '):]
-        data = nxc_sign.announce(seed, seq or nxc_sign.seq_now(), rid, files_list(release), needs or nxc_sign.NEEDS)
+        files = files_list(release)
+        check_update(files)
+        data = nxc_sign.announce(seed, seq or nxc_sign.seq_now(), rid, files, needs or nxc_sign.NEEDS)
     except nxc_sign.Refused as e:
         raise Refused(str(e)) from None
     with open(out, 'wb') as g:

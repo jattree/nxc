@@ -7,7 +7,6 @@
 ; check works behind it.
 
 TASK_STACK_SIZE equ 320
-DATA_PAGES      equ 3                       ; for the check's and the plan's tables (upd_dpages)
 WIN_PAGES       equ 8                       ; NET's window, 64K, mapped at 0x4000 a page at a time (upd_win_pages)
 
 ; ---- the parts
@@ -83,6 +82,20 @@ upd_load:
         dec     a
         ld      (mmu3),a
         pop     af
+        ret
+
+; A page more, for a part running at 0x6000 (page_take leaves that unmapped); page 10 at 0x4000. A: the page; carry if
+; there is none. Keeps HL.
+page_more:
+        push    hl
+        ld      a,(mmu3)
+        ld      h,a
+        call    page_take                   ; (keeps HL)
+        push    af
+        ld      a,h
+        call    map3
+        pop     af
+        pop     hl
         ret
 
 ; A: a part. Read in if it is not (upd_load's work, without its care for the pages mapped).
