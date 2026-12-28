@@ -9,7 +9,8 @@ loading screen read from the original itself (first-original) is listed for the 
 once a file joins that has it elsewhere, or has another. A file that is not among ORIGINALS is left out and named. The
 recipe's assets, views and guards are otherwise as they were. Every file the recipe lists already is checked against its
 views if it is among ORIGINALS, and one must be; a patch whose options, cheats or banks are not the ones the recipe
-describes is refused, as that recipe needs its author."""
+describes is refused, as that recipe needs its author. It does not take the assets out: nxcr_check_release.py does, with
+each file, and is the check to run after it."""
 import argparse
 import copy
 import hashlib
@@ -59,8 +60,12 @@ def identity(files):
 
 def notes(block):
     """A patch's INF1 or PRF1 as a recipe keeps it: {field: its text}, in the patch's order."""
-    pairs = (line.partition(b"=")[::2] for line in block.split(b"\n") if b"=" in line)
-    return {k.decode("utf-8"): v.decode("utf-8") for k, v in pairs}
+    out = {}
+    for line in block.split(b"\n"):
+        key, sep, value = line.partition(b"=")
+        if sep:
+            out.setdefault(key.decode("utf-8"), value.decode("utf-8"))  # (the first counts: spec/NXC-FORMAT.md)
+    return out
 
 
 def digest(data):
@@ -72,7 +77,7 @@ class Update:
         self.patch, self.index = patch, index
         self.doc = load_recipe(recipe)
         self.targets = nxc.targets(patch)
-        self.left_out, self.added, self.proved = [], [], False
+        self.left_out, self.added, self.unchecked, self.proved = [], [], [], False
 
     def same_options(self):
         """ValueError unless the patch's options and cheats are the ones the recipe's views were made with."""
@@ -116,8 +121,12 @@ class Update:
             return kept[json.dumps(options(view), sort_keys=True)][1]
         return snap, nex, banks
 
+    def unknown(self, view):
+        """A view that the recipe tools cannot rebuild: one that requires more than they have, or the original with sets."""
+        return bool(set(view.get("requires") or ()) - codecs.CAPABILITIES or view["base"] == "plain" and view["sets"])
+
     def fits(self, view, banks):
-        if set(view.get("requires") or ()) - codecs.CAPABILITIES:
+        if self.unknown(view):
             return False
         got = banks(view)                               # (a 48K file has not all the banks a 128K one's view may mask)
         return (all(s["offset"] + s["length"] <= len(got.get(s["bank"], b"")) for s in view["mask"])
@@ -149,14 +158,14 @@ class Update:
         the build's own loading screens."""
         _, nex, banks = self.rebuilder(files)
         for vid, view in self.doc["views"].items():
-            if tid not in view["targets"] or set(view.get("requires") or ()) - codecs.CAPABILITIES:
+            if tid not in view["targets"] or self.unknown(view):
                 continue
             if not self.fits(view, banks):
                 raise ValueError(f"The patch no longer rebuilds view {vid}: the recipe needs its author.")
             for aid, a in self.built_screens(vid).items():
                 if a["params"]["sha256"].get(tid) != digest(nxc.nex_screen(nex(view))):
                     raise ValueError(f"{aid} is another picture in this build: the recipe needs its author.")
-        self.proved = True
+            self.proved |= view["base"] == "enhanced"
 
     # ---- the loading screens read from the original
 
@@ -273,12 +282,18 @@ class Update:
         """-> the recipe, brought up to date. self.added and self.left_out name the files."""
         doc = self.doc
         before = copy.deepcopy(doc)
+        if set(doc.get("requires") or ()) - codecs.CAPABILITIES:
+            raise ValueError("The recipe requires more than these tools have.")
         self.same_options()
         opened = [self.files(t) for t in self.targets]
         listed = self.listed(opened)
         for i, tid in listed.items():
             if opened[i]:
                 self.prove(tid, opened[i])
+                for f, (name, _, _) in zip(doc["targets"][tid]["files"], opened[i]):
+                    f.update({"name": name} if "name" in f else {})
+            else:
+                self.unchecked.append(" + ".join(n for n, _, _ in self.targets[i]["files"]))
         if not self.proved:
             raise ValueError("None of the files the recipe lists is among the originals, so nothing can be checked.")
         usual = next(iter(doc["targets"].values()))["release"]
@@ -303,9 +318,9 @@ class Update:
         catalogue["patch_version"] = nxc.patch_version(self.patch)
         blocks = dict(nxc.blocks(self.patch)[1])
         proof = blocks.get(b"PRF1")
+        if not proof and {"patch_proof_sha256", "patch_proof"} & set(catalogue):
+            raise ValueError("The patch has no proof any more, which the recipe has: the recipe needs its author.")
         if "patch_proof_sha256" in catalogue:
-            if not proof:
-                raise ValueError("The patch has no proof any more, which the recipe has: the recipe needs its author.")
             catalogue["patch_proof_sha256"] = digest(proof)
         for key, tag in (("patch_info", b"INF1"), ("patch_proof", b"PRF1")):
             if key in catalogue:
@@ -326,11 +341,12 @@ def written(doc, before):
 
 
 def update(path, index):
-    """-> (the recipe's new bytes, the ids added, the files left out) for the recipe beside a patch."""
+    """-> (the recipe's new bytes, the ids added, the files left out, those listed but not checked) for the recipe beside
+    a patch."""
     recipe = path.with_suffix(".nxcr").read_bytes()
     job = Update(path.read_bytes(), recipe, index)
     doc = job.run()
-    return (recipe if doc == load_recipe(recipe) else written(doc, recipe)), job.added, job.left_out
+    return (recipe if doc == load_recipe(recipe) else written(doc, recipe)), job.added, job.left_out, job.unchecked
 
 
 def main():
@@ -348,7 +364,7 @@ def main():
     for path in paths:
         recipe = path.with_suffix(".nxcr")
         try:
-            data, added, left_out = update(path, index)
+            data, added, left_out, unchecked = update(path, index)
         except (OSError, ValueError, KeyError) as exc:
             print(f"{path.name}: {exc}", file=sys.stderr, flush=True)
             errors += 1
@@ -361,6 +377,8 @@ def main():
             print(f"{recipe.name}: {'would be ' if args.dry_run else ''}up to date, {len(added)} files more.", flush=True)
         for name in left_out:
             print(f"{recipe.name}: {name} is not among the originals: not listed.", flush=True)
+        for name in unchecked:
+            print(f"{recipe.name}: {name} is not among the originals: listed as it was, not checked.", flush=True)
     return int(bool(errors))
 
 

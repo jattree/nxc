@@ -95,7 +95,7 @@ class UpdateTest(unittest.TestCase):
 
     def test_nothing_new_changes_nothing(self):
         path = self.pair()
-        data, added, left_out = update.update(path, self.index(path))
+        data, added, left_out, _ = update.update(path, self.index(path))
         self.assertEqual((data, added, left_out), (path.with_suffix(".nxcr").read_bytes(), [], []))
 
     def test_files_with_the_picture_elsewhere_and_without_it(self):
@@ -105,7 +105,7 @@ class UpdateTest(unittest.TestCase):
         self.accept(path, "packed.z80", self.packed)
         with self.assertRaisesRegex(ValueError, "The patch differs from the one the recipe describes"):
             nxcr_check_release.check_release(path, [self.games / "game.sna"])
-        data, added, left_out = update.update(path, self.index(path))
+        data, added, left_out, _ = update.update(path, self.index(path))
         path.with_suffix(".nxcr").write_bytes(data)
         recipe = json.loads(data)
         self.assertEqual((added, left_out, recipe["revision"]), (["target-1", "target-2"], [], 2))
@@ -126,7 +126,7 @@ class UpdateTest(unittest.TestCase):
                         shown.setdefault(tid, []).append(a["params"]["offset"])
         self.assertEqual({k: set(v) for k, v in shown.items()}, {"target-0": {27}, "target-1": {30}})
         # And again: nothing more to do.
-        self.assertEqual(update.update(path, self.index(path)), (data, [], []))
+        self.assertEqual(update.update(path, self.index(path)), (data, [], [], []))
 
     def test_a_file_with_the_picture_at_the_same_place(self):
         path = self.pair()
@@ -140,7 +140,7 @@ class UpdateTest(unittest.TestCase):
     def test_a_file_that_is_not_there_is_named_and_left_out(self):
         path = self.pair()
         self.accept(path, "packed.z80", self.packed)
-        data, added, left_out = update.update(path, self.index(path, "packed.z80"))
+        data, added, left_out, _ = update.update(path, self.index(path, "packed.z80"))
         self.assertEqual((added, left_out), ([], ["packed.z80"]))
         self.assertEqual(json.loads(data)["catalogue"]["patch_sha256"], sha(path.read_bytes()))
         with self.assertRaisesRegex(ValueError, "None of the files"):
@@ -159,6 +159,11 @@ class UpdateTest(unittest.TestCase):
         self.assertEqual(now["catalogue"]["patch_info"], update.notes(dict(nxc.blocks(path.read_bytes())[1])[b"INF1"]))
         self.assertEqual((now["catalogue"]["patch_info"]["title"], now["revision"]), ("Made up", 2))
         self.assertEqual(list(now["catalogue"]), list(recipe["catalogue"]))
+        self.assertEqual(update.notes(b"publisher=First\nno sign\nurl=a=b\npublisher=Second\n"), {"publisher": "First", "url": "a=b"})
+        recipe["catalogue"]["patch_proof"] = {"pace": "ORIGINAL"}
+        self.write(path, recipe)
+        with self.assertRaisesRegex(ValueError, "no proof any more"):
+            update.update(path, self.index(path))
 
     def test_a_file_replaced_by_another_of_its_name_and_length(self):
         path = self.pair()
@@ -176,7 +181,32 @@ class UpdateTest(unittest.TestCase):
         self.write(path, recipe)
         with self.assertRaisesRegex(ValueError, "no longer rebuilds view second"):
             update.update(path, self.index(path))
-        self.assertEqual(update.update(path, self.index(path, "packed.z80"))[1:], ([], []))     # (it is not there)
+        self.assertEqual(update.update(path, self.index(path, "packed.z80"))[1:], ([], [], ["packed.z80"]))   # (it is not there)
+
+    def test_a_file_the_patch_names_anew(self):
+        path = self.pair()
+        (self.games / "Made up (1986)(Somebody).sna").write_bytes(self.sna)
+        path.write_bytes(self.make(self.nex, "Made up (1986)(Somebody).sna"))
+        targets = json.loads(update.update(path, self.index(path))[0])["targets"]
+        self.assertEqual([[f["name"] for f in t["files"]] for t in targets.values()], [["Made up (1986)(Somebody).sna"]])
+
+    def test_what_the_tools_cannot_rebuild_proves_nothing(self):
+        """A view that requires more than they have, the original with sets, or the original alone; and a recipe that
+        requires more is not touched."""
+        path = self.pair()
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        recipe["views"]["with-sets"] = {**recipe["views"]["plain"], "banks_sha256": "0" * 64,
+                                        "sets": [{"stream": 0, "kind": "language", "name": "English"}]}
+        self.write(path, recipe)
+        self.assertEqual(update.update(path, self.index(path))[1:], ([], [], []))
+        recipe["views"]["base"]["requires"] = ["nxcr.future@1"]
+        self.write(path, recipe)
+        with self.assertRaisesRegex(ValueError, "None of the files"):
+            update.update(path, self.index(path))
+        recipe["requires"] = ["nxcr.future@1"]
+        self.write(path, recipe)
+        with self.assertRaisesRegex(ValueError, "requires more"):
+            update.Update(path.read_bytes(), path.with_suffix(".nxcr").read_bytes(), self.index(path)).run()
 
     def test_another_loading_screen_of_the_builds_is_refused(self):
         """The same memory, another picture while patching: with no file more, too."""
