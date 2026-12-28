@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part 10, NXD1, run at 0x6000 (slot A, part_call): what the launcher's banks have no room for. Favourites and
 ; recently played (c:/nxc/_games/FAVS.TXT and RECENT.TXT: read once at the open, written whole and swapped in at each

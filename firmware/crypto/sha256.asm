@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; SHA-256 compression of one 64-byte block (FIPS 180-4), for the update verifier. sha256_compress: HL -> the block;
 ; the state is sha256_h, eight 32-bit words, each little-endian (the Z80's order). Padding and the length are the

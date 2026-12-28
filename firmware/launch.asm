@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part 1 of nxc.asm: the launcher, a 32K image for 0x8000-0xFFFF that the stub reads into banks 2 and 0. Bank 2
 ; (0x8000) holds the code that works with files and the picture's key, its variables, its buffers for NextZXOS, the

@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part 9 of nxc.asm, APPLY (spec/UPDATE-PARTS.md): 8K, read into a page of its own and run at 0x6000 (slot A) on the
 ; update's task. It takes the committed plan, c:/nxcupd/PLAN.TXT, from the step DONE.TXT counts, then clears

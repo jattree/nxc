@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part of nxc.asm's launcher, in bank 2: what the update's parts need of it (spec/UPDATE-PARTS.md). The parts after
 ; part 1 read into pages of their own, each checked by its tag; part_call and lib_call to run one at 0x6000 (slot A)

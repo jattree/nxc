@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX and the loader's build cache, c:/nxc/_cache, by tools/setup_card.py's drop_cache: files the loader
 ; makes there (INDEX.DAT, and a .NEX and a .KEY for each build it keeps) are neither the record's nor the player's.

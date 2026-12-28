@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; SHA-512 compression of one 128-byte block (FIPS 180-4), for the update verifier. sha512_compress: HL -> the block;
 ; the state is sha512_h, eight 64-bit words, each little-endian. Padding and the length are the caller's. Interrupts

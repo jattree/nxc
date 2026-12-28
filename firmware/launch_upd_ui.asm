@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part of nxc.asm's launcher, in bank 0: the update as the player sees it (spec/UPDATE-PROTOCOL.md, "What the player
 ; sees"). The work is the parts' (spec/UPDATE-PARTS.md), run as the task.

@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part 6 of nxc.asm: CHECK, the update's check (spec/UPDATE-PROTOCOL.md, "The daily check"; spec/UPDATE-PARTS.md).
 ; Slot A: runs at 0x6000 in a page of its own, on the task's stack, as the task's first part. tools/nxc_update_ref.py's

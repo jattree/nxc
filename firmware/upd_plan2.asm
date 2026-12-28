@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part 8 of nxc.asm: PLAN2, the update's plan, second half (spec/UPDATE-PARTS.md, "CHECK, PLAN, PLAN2, APPLY"). Slot A,
 ; at 0x6000, called by PLAN (part 7) with part_call once it has found whose each file is. It writes, in c:/nxcupd,

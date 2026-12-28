@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Arithmetic in GF(2^255-19) for the update verifier: fe_mul, fe_sq, fe_add, fe_sub. A field element is 32 bytes,
 ; little-endian, any value below 2^256 (weakly reduced); results are below 2^256 and right mod p. Each routine takes

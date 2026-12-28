@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The launcher's games: c:/nxc/_games/GAMES.TXT read into pages (each line its fields, each ended by a 0, and a line
 ; never across two pages), c:/nxc/NEWS.TXT's marks, the loader's date, each game's folder looked at for its files,

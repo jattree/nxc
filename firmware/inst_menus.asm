@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX's item in the NextZXOS main menu, menu 0 of c:/nextzxos/enMenus.cfg, by tools/setup_card.py's
 ; with_menu_item (INSTALL and UPDATE) and without_menu_item (REMOVE), byte for byte. enMenus.cfg is read into a page

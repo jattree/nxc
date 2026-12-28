@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The launcher's screens, as the agreed mock-up has them (320x256): INSTALL.NEX's header, with the count of ready
 ; games at its right; the titles at the left, a lime bar on the chosen one, a scroll bar; the chosen game's picture,

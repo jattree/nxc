@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The picture drawn: the ULA screen in the picture's page, box-filtered to 160x120 into the frame in Layer 2's own
 ; colours, byte for byte as tools/nxc_launcher.py's picture: each 8x8 cell becomes 5x5 pixels, each covering 1.6 x

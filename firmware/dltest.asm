@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; DLTEST, a dot command to try the update's downloader on a Next: NET (net.asm, part 2 of c:/dot/NXC) fetches one
 ; file into c:/nxcupd/DLTEST.PRT, hashed with BLAKE2s-256 as it comes (crypto/blake2s.asm), and says how long it

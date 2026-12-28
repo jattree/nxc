@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The launcher's variables and buffers, in bank 2 below its stack: read in with it from the file, so that each run
 ; starts from these values. Part of nxc.asm's launcher (launch.asm).

@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; What PLAN (part 7, upd_plan.asm) and PLAN2 (part 8, upd_plan2.asm) both use, included in each one's MODULE, so each
 ; part has its own copy: the table of paths in the data pages, the hash of a path, a file read a line at a time, a

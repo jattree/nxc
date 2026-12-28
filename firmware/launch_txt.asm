@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; What the launcher says is in part 11 (launch_say.asm), at addresses below 0x2000, where no text is ever read from
 ; otherwise. The routines that draw or copy a text (draw_text_at, draw_marked, str_len, copy_text) give

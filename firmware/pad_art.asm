@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The pad's arrows, for the hints that name its buttons: four glyphs beside the font, as character codes G_UP to
 ; G_RIGHT (draw_glyph). Each 8 bytes, a column each, bit 0 the top row; the last column and row blank, as the

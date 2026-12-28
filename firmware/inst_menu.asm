@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX's menu: what the card has (nxc or not, the release its record names, its patches) beside what this
 ; folder offers, and the four jobs. Part of install.asm.

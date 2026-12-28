@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The launcher's cache of its scan, c:/nxc/LAUNCH.DAT, written by it alone, so that it opens at once after the first
 ; time: looking at each folder costs NextZXOS a search of c:/nxc (66 ms a folder in OverSpec), and nothing cheaper

@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The text page: what INSTALL.NEX says (inst_say.asm), read from its tail into a page of its own at the start, so that
 ; bank 0 has room. Its texts have the addresses 0x2000 to 0x3FFF, the ROM's, where no text is ever read from

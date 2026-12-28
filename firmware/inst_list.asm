@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX's lists: CRC-32, the release's RELEASE.TXT and KNOWN.TXT, the card's record c:/nxc/INSTALLED.TXT, and
 ; what is in c:/nxc, each as a table of 32-byte entries in pages mapped at 0x6000, the paths in a heap of pages beside

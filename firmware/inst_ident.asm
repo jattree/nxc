@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The Fogjaw ident, played the way the Gods Fogjaw edition plays it (its next/intro.asm and next/sdstream.asm, the
 ; method copied, the code cut down to what an ident needs): IDENT.GIN is keyframes of column spans and a palette
