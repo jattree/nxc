@@ -228,7 +228,9 @@ class Update:
                 held = self.doc["assets"] if aid in self.doc["assets"] else self.doc["pending_assets"]
                 a = copy.deepcopy(held[aid])
                 a["params"].update(offset=at, sha256={tid: sha})
+                covered = self.doc["views"][held[aid]["view"]]["coverage"]
                 a["view"] = self.new_view(f"{like}-{aid}-{tid}", like, [tid])
+                self.doc["views"][a["view"]]["coverage"].setdefault(a["kind"], covered.get(a["kind"], "partial"))
                 name, n = f"{aid}-{tid}", 2
                 while name in codecs.every(self.doc):
                     name, n = f"{aid}-{tid}-{n}", n + 1
@@ -241,12 +243,13 @@ class Update:
         """The target in one view of each layout it rebuilds."""
         views, layouts = self.doc["views"], {}
         for vid, view in views.items():
-            key = json.dumps([view["base"], view["sets"], view["mask"], view["banks_sha256"], view.get("requires")])
+            key = json.dumps([view["base"], view["sets"], view["mask"], view["banks_sha256"], view.get("requires") or []],
+                             sort_keys=True)
             layouts.setdefault(key, []).append(vid)
         first, plain = files[0][2], None
         for vids in layouts.values():
             view = views[vids[0]]
-            if view["base"] == "plain":
+            if view["base"] == "plain" and not self.unknown(view):
                 plain = plain or vids[0]
             if not self.fits(view, banks):
                 continue
@@ -257,14 +260,14 @@ class Update:
                 return all(digest(first[a["params"]["offset"]:][:SCREEN]) in a["params"]["sha256"].values()
                            for a in self.screens(vid).values())
             into = next((v for v in others if self.screens(v) and has(v)), others[0])
+            held = [(v, t) for v in vids for a in self.screens(v).values() for t in a["params"]["sha256"]]
+            if any([t for _, t in held].count(t) > 1 and (v != into or not has(into)) for v, t in held):
+                raise ValueError(f"The recipe has two of the original's loading screens for one file ({into}), and "
+                                 f"{files[0][0]} does not join both: the recipe needs its author.")
             if self.screens(into) and has(into):
                 for a in self.screens(into).values():
                     a["params"]["sha256"][tid] = digest(first[a["params"]["offset"]:][:SCREEN])
             else:
-                for vid in vids:
-                    if len(self.screens(vid)) > 1:
-                        raise ValueError(f"View {vid} has two loading screens of the original's, which {files[0][0]} does "
-                                         "not have as they are there: the recipe needs its author.")
                 for aid in self.screens(into):
                     self.set_apart(aid)
                     screens.append(codecs.every(self.doc)[aid]["view"])

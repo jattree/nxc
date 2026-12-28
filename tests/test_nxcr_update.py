@@ -260,8 +260,37 @@ class UpdateTest(unittest.TestCase):
         self.assertEqual([set(both["assets"][a]["params"]["sha256"]) for a in ("loading-screen", "other-screen")],
                          [{"target-0", "target-1"}] * 2)
         self.accept(path, "packed.z80", self.packed)
-        with self.assertRaisesRegex(ValueError, "has two loading screens"):
+        with self.assertRaisesRegex(ValueError, "has two of the original's loading screens"):
             update.update(path, self.index(path))
+        # And in views of their own, for a file that has them both.
+        path = self.pair()
+        recipe["views"]["base-other"] = {**recipe["views"]["base"], "targets": ["target-0"]}
+        recipe["assets"]["other-screen"]["view"] = "base-other"
+        self.write(path, recipe)
+        self.accept(path, "other.sna", bytes(27) + self.sna[27:])
+        with self.assertRaisesRegex(ValueError, "has two of the original's loading screens"):
+            update.update(path, self.index(path))
+
+    def test_views_of_one_layout_written_differently(self):
+        """The same guard with its members in another order, and no requires or an empty one: one layout, so one screen
+        for a file; and a view for a screen covers its kind though the view it is made from does not."""
+        path = self.pair()
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        base = recipe["views"]["base"]
+        base.pop("requires", None)
+        apart = {**json.loads(json.dumps(base)), "requires": [],
+                 "mask": [dict(reversed(s.items())) for s in base["mask"]]}
+        del base["coverage"]["loading-screens"]
+        recipe["views"]["apart"] = apart
+        recipe["assets"]["loading-screen"]["view"] = "apart"
+        self.write(path, recipe)
+        self.accept(path, "plain.z80", self.v1)
+        now = json.loads(update.update(path, self.index(path))[0])
+        held = [a for a in now["assets"].values() if "target-1" in a["params"].get("sha256", {}) and a["kind"] == "loading-screens"]
+        self.assertEqual([a["params"]["offset"] for a in held], [30])
+        self.assertEqual(now["views"][held[0]["view"]]["coverage"]["loading-screens"], "partial")
+        self.assertEqual([v for v, x in now["views"].items() if "target-1" in x["targets"] and x["base"] == "enhanced"],
+                         ["base", held[0]["view"]])
 
     def test_a_screen_that_is_pending_and_a_name_that_is_taken(self):
         """The screen for a file that has it elsewhere stays pending as the first is, under a name no other has."""
