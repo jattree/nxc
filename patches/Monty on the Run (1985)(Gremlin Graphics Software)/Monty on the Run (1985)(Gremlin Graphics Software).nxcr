@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.monty-on-the-run-1985-gremlin-graphics-software",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "monty-on-the-run",
     "title": "Monty on the Run"
@@ -25,6 +25,42 @@
           "sha256": "fc32dc4a84e6ef8b664da65b02a80ae8f08d8ea9a9e88b97d7903b0d508266cb"
         }
       ]
+    },
+    "target-1": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Monty On The Run (1985)(Gremlin Graphics).tzx",
+          "kind": "tzx",
+          "size": 56593,
+          "sha256": "9356ff80ea04cdc40aebd028cadca165681e5a9031a1283789884332ecd97a0e"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Monty On The Run (1985)(Gremlin Graphics)[a2].tzx",
+          "kind": "tzx",
+          "size": 56563,
+          "sha256": "23e9a18411ab6376438528c7fba67aced8293c0c39049c5296fe7a0f3af73f8d"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Monty On The Run (1985)(Gremlin Graphics)[a].tzx",
+          "kind": "tzx",
+          "size": 56563,
+          "sha256": "7c63147ce22592f295c315292b1824373ffacffdcbf92af75f07f76b5c625271"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +68,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "e3e390e428e6c165684c13b016663cb23cc163b2ca21f889b4cfadb06b04e085",
@@ -45,7 +84,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "682ea7480fa88d163d04f9130e57a6b17309290773975fe93e642d8ac29c6bb8",
@@ -67,7 +109,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1"
+          "target-0": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1",
+          "target-1": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1",
+          "target-2": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1",
+          "target-3": "928e5b578a02be1fc1497d3842d94eaa7dc35a0de4a32f95841d9b2a1b2a27e1"
         }
       },
       "spans": []
@@ -93,8 +138,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "ee43a8b1ab5ee3fe596b65b3e36ff0b95e7d55f2c5c5f195db60d8f747f1f57b",
-    "patch_version": "1.2",
+    "patch_sha256": "21de26c532267b95ec7ea66977d1040b53d6dbfd819609f8cba02eebfa83c3c9",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -136,8 +181,8 @@
     "patch_proof_sha256": "203f12a8e3251ccf35ea0111f0f062ffc865cb98baa4f05f9157796f10a1a9ba",
     "patch_info": {
       "patch_by": "Jon Attree",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.3",
       "build": "Monty on the Run 1.1 with startup, menu and platform repairs",
       "nex_md5": "52c3509188641b0e54ee72d48dea4369",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",

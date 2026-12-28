@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.knight-lore-1984-ultimate-play-the-game",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "knight-lore",
     "title": "Knight Lore"
@@ -25,6 +25,42 @@
           "sha256": "b19ac5c087eefadaa4f90bcfa44559291c98cb3d8a75cb3d4d21632210781d0e"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Knight Lore (1984)(Ultimate Play The Game).tap",
+          "kind": "tap",
+          "size": 38012,
+          "sha256": "419a21e0529f782bcecd65acad1e7c554ff1b2f2d680e7a435e9a60a9fa49192"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Knight Lore (1984)(Ultimate Play The Game)[a2].tap",
+          "kind": "tap",
+          "size": 38015,
+          "sha256": "6efc31f70e2ae2365b600f2c0286eb4ba8e07508c2ffb5081ca437ae5e5495b9"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ultimate Play The Game, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Knight Lore (1984)(Ultimate Play The Game)[a].tap",
+          "kind": "tap",
+          "size": 37830,
+          "sha256": "b0c4deb80141417320a21da899a11ffed557700719f761d42c43d4462a3236bf"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +68,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "1b3356158f8e2c0c5d46298471018862b56cec1d03b106d3a303ef6c70d43d82",
@@ -45,7 +84,10 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "dc42d73d99b9c3b9c5f9e5a9dd6ce425eb1dfb5f15de5c4ee31bca10c76d2fd9",
@@ -65,7 +107,10 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "4c0aca6b639a5f4db0cd5aa2660c431e5b579a572dde9f17454d337e036ccb36",
@@ -86,7 +131,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "5c712a45d16ea47136d5aa2925e562db73f8f6b6f018eea8693be652e7ba2fa6"
+          "target-0": "5c712a45d16ea47136d5aa2925e562db73f8f6b6f018eea8693be652e7ba2fa6",
+          "target-1": "5c712a45d16ea47136d5aa2925e562db73f8f6b6f018eea8693be652e7ba2fa6",
+          "target-2": "5c712a45d16ea47136d5aa2925e562db73f8f6b6f018eea8693be652e7ba2fa6",
+          "target-3": "5c712a45d16ea47136d5aa2925e562db73f8f6b6f018eea8693be652e7ba2fa6"
         }
       },
       "spans": []
@@ -131,8 +179,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "cc75a00b5eb284a50a1c20efa04ce1c90121303424e0808cd2d7c76c637a30ad",
-    "patch_version": "1.2",
+    "patch_sha256": "9a1133c21fbde0fe9656e09752e33a4ffb5658bf89bdf2da3e23b5cee3bc7770",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -191,14 +239,14 @@
       "patch_by": "Jon Attree",
       "colours_by": "Spec256 team",
       "fix_label": "Original colours",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.3",
       "title": "Knight Lore",
       "build": "knight_lore (NexClash knight-lore-clip 84039830, profile 35a6f591)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours and floors: the Spec256 team, from their Spec256 conversion of the game",
       "nex_md5": "77332fd8b21c88e9a808057cbaf704bc",
       "notes": "Keys: on the game's menu 1 keyboard, 2 Kempston, 3 cursor or 4 Interface II joystick, 5 directional control, then 0 to start. The default is the original game, picture and all: its rooms are drawn in one colour each, so it never had colour clash; the patch gives it Sinclair's whole 48K ROM so it runs on NextZXOS 26.11. Enhanced paints the figures as Next sprites and lays a floor in each room. The original 48K game with its beeper sound. Known issues: with Enhanced on, entering a room takes about 0.2 seconds longer than the original's own room-drawing pause (0.4 to 0.6 seconds); the game makes most of it up over the next second or two. Infinite days and Stop sundial also stop the day count and the sun and moon window being drawn, as the archive's POKEs do in the original. Missing: not reached in testing: natural play to the end (recordings and soaks cover menus, rooms, the werewolf change, deaths, game over and restart), joysticks.",
-      "changes": "1.0: Enhanced figures as Next sprites with the original masks and drawing order, the Spec256 conversion's colours and four floors chosen per room; Sinclair's 48K ROM as the whole alt ROM in both sets; the game's speed restored after every hook; R kept as the original's; original pace; the tape's loading screen; six checked trainers | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced: figures are no longer cut by scenery behind them (the chest by the steps), and the moon no longer shows past its window's frame. The game draws whole objects off screen and copies only the parts it redrew; Enhanced now shows only those parts too, as the original does",
+      "changes": "1.0: Enhanced figures as Next sprites with the original masks and drawing order, the Spec256 conversion's colours and four floors chosen per room; Sinclair's 48K ROM as the whole alt ROM in both sets; the game's speed restored after every hook; R kept as the original's; original pace; the tape's loading screen; six checked trainers | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced: figures are no longer cut by scenery behind them (the chest by the steps), and the moon no longer shows past its window's frame. The game draws whole objects off screen and copies only the parts it redrew; Enhanced now shows only those parts too, as the original does | 1.3: accepts 3 more known dumps (same game memory, tested with the python tool only)",
       "tested": "Played by the owner in JNext 1.1.104, 2026-11-07: approved. Run by script through the real loader on NextZXOS v2.09 and 26.11 card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "The archive's POKEs for this release, each checked on the game's own code. Werewolf safe at cauldron corrected: the archive's value jumps into the middle of an instruction; the corrected one skips the change cleanly.",
       "trainers_played": "Each checked on the original game code in the simulator (lives, days, the sundial, start lives, all 112 cauldron cases, all 16 werewolf forms); all six together through the real loader, the bytes checked in memory at the first play update; not played by a person.",

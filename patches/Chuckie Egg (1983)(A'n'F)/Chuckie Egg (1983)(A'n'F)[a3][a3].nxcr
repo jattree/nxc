@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.chuckie-egg-1983-a-n-f-a3-a3",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "chuckie-egg",
     "title": "Chuckie Egg"
@@ -25,6 +25,90 @@
           "sha256": "0eeea28f18c014caa6431bbeef1c68a1a86f82bab7e0f97213de67908eeece96"
         }
       ]
+    },
+    "target-1": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F)[a2].tap",
+          "kind": "tap",
+          "size": 20559,
+          "sha256": "b1e335f62a78388b0a0b0cbce1c0856eb41a63b679e7e763f83803242419ae89"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F)[a].tzx",
+          "kind": "tzx",
+          "size": 20585,
+          "sha256": "80fa330a582ac6c2d861d565c6223b1b3fd9e339b236f3b1ac6bedd3093c2009"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F)[a3].tzx",
+          "kind": "tzx",
+          "size": 20585,
+          "sha256": "4ec951f2925f3e34855fdbd3a38384068ac98cc04d4d2ae6938f21388c3903f1"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F).tzx",
+          "kind": "tzx",
+          "size": 20611,
+          "sha256": "ad9bcdc83e9fe504445b012197a025f8cb91c0e5ad994cd76f88c6bf4d87e62e"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F)[a4].tzx",
+          "kind": "tzx",
+          "size": 20611,
+          "sha256": "154c969df185584f9f4167a811ee1d32663b2ed3d415b4f8169921663bd7a0c9"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Pick & Choose, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1984)(Pick & Choose).tzx",
+          "kind": "tzx",
+          "size": 20581,
+          "sha256": "9082c6d98f129dbf890d7101fe0c216aa9ff65b8c81263f24959bab9e462f623"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "A'n'F, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chuckie Egg (1983)(A'n'F)[a3].tap",
+          "kind": "tap",
+          "size": 20563,
+          "sha256": "fab32434d76a90f1bc0cca21b5c4702687cf2add9747426dccdd6067d001e6f0"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +116,14 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "b7d6af7c207c7ff6fb9ff5fa42f9253d05e6b213361a3b982a46dc4af8c98b97",
@@ -45,7 +136,14 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [
         {
@@ -73,7 +171,14 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [
         {
@@ -102,7 +207,14 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b"
+          "target-0": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-1": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-2": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-3": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-4": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-5": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-6": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b",
+          "target-7": "004d297020391277817c32d5e14d0fb77b4b7ae352af8456143ddd866623a96b"
         }
       },
       "spans": []
@@ -270,8 +382,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "9b7226ab2aa03ecfc2c65f96430d0130351aa842fec66a09db72685f3e3907d6",
-    "patch_version": "1.2",
+    "patch_sha256": "8a61703f727c13563f4885fffb29c7c22506eca1ae3d209d697d6855e3c10872",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -330,15 +442,15 @@
     "patch_info": {
       "publisher": "A'n'F, 1983",
       "patch_by": "Dean Woodyatt",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.3",
       "build": "chuckie_egg_sprites_rom3fix",
       "nex_md5": "3504e89a3ec81de05907f0eef569e5d7",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Pass level instead of dying (in the published patch; it does pass the level at a death (simulator: level 1->2 at frame 4971, lives held), but it swaps JP NZ for JP Z at A672, so a level finished by collecting all eggs (6EE6=0, exit at 9A10-9A16) takes the death path instead: harmful in normal play), Return to BASIC (junk), Infinite Lives (alt) (alt duplicate), Infinite Lives (alt) (alt) (alt duplicate), [P1]Lives .. [P4]Lives, Starting lives (all players) (ask for a value), No Sound after death, No Sound after death (alt) (not a cheat)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); enhanced colours from an older Spec256 conversion (the MVV package), painter not established",
       "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "enhanced_1": "Harry gets a brown hat, skin and a blue-and-white outfit; the hens and the caged duck turn bright yellow.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only)",
       "notes": "Works on NextZXOS v2.10 from 1.1. Known issues: the game reads a few ROM bytes as data and gets the Next ROM's values, not the 48K ROM's (found by replay; effect on play not established). Missing: pace not measured against the original; the Enhanced colours (from the Spec256 version) were judged by eye in one room only; the archive's Pass level cheat is left out (a level finished by collecting the eggs would take the death path)."
     },
     "patch_proof": {
@@ -346,6 +458,7 @@
       "replay_when": "2026-11-06",
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",
       "hardware_when": "2026-11-26",
+      "emulator": "1.1, 2026-11-06: JNext 1.1.104 headless, through the Browser and the real loader on System/Next 26.11 (NextZXOS v2.10) and on v2.09: reached play, keys answered, beeper sound in the recorded audio, /tmp/NEXCLASH.NEX equal to apply; 1.0 on 26.11: plays, but its BEEPER runs with IX never loaded. 1.0: JNext 1.1.104 headless, through the real loader, reached play with the default and with Spec256 on, with Infinite lives on; frames viewed; no person played it; JNext 1.1.104 headless through the real loader, 2026-11-03: chosen in the Browser with every cheat on and with Enhanced, /tmp/NEXCLASH.NEX equal to apply",
       "emulator_when": "2026-11-06",
       "coverage": "1.1 changes only the start-up stub: after its copy of the running ROM3 into the alt ROM it puts v2.09's bytes back at 11 sites where that ROM3 holds v2.10's (BEEPER, PLOT, POINT, DRAW, CIRCLE); on v2.09 nothing changes; POINTERS (0x1664) is left as v2.10 has it. 1.0: Spec256 colours judged by eye in one room; cheats proved in a simulator on the original game: Infinite lives: simulator (1 player, idle): DEC (HL) at A755 runs at the death at frame 5182; lives 5->4 without, held at 5 with; Infinite bonus: simulator (idle, 7000 frames): bonus held at 1000 with; falls 1000->0530 without; Infinite time: simulator (idle, 7000 frames): time held at 900 with; falls to 669 without; Very slow big bird: simulator, level 9 (bird free), 1500 frames: bird routine A0C8 runs 34 times with, 82 without; Big bird doesn't exist: simulator, level 9 (bird free), 1500 frames: bird routine A0C8 never runs and the bird never moves with; 82 runs, 112 moves without; Slower hens: simulator (idle, 7000 frames): hen-move routine 911E runs 876 times with, 2669 without; no death with, a hen kills the player at frame 4869 without; No hens: simulator (idle, 7000 frames): no hens on screen and no death with; a hen kills the player at frame 4869 without (frames shots/nohens_compare_f2000.png)",
       "coverage_when": "2026-11-06"

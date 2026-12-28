@@ -7,13 +7,54 @@
 -- GAME ----------------------------------------------------------------------
   Title       Chase H.Q.
   Publisher   Ocean, 1989
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Chase H.Q. (1989)(Ocean)(128K).z80
   MD5         cedb31d5860815ef7e871ee249744de5
+
+  File        Toda Maquina II, A - Chase H.Q.
+              (1990)(Erbe)(48K-128K)(ES)(en)(Side A).tzx
+  MD5         debcf59dc08303a79f0f5a26e292dddb
+
+  File        Arcadia - Chase H.Q. (1989)(Ocean)(48K-128K).tzx
+  MD5         65c248b698adf8c16325633c1d0b9e88
+
+  File        ARCADE COLLECTION 35 - Chase H.Q. (1991)(Hit Squad,
+              The)(48K-128K)(Side A).tzx
+  MD5         a68677a80f2f9cd06f316a5d350aaf17
+
+  File        Chase H.Q. (1989)(Ocean)(48K-128K).tzx
+  MD5         9863f899fbad5b047e0964ebe047e141
+
+  File        Chase H.Q. (1989)(Ocean)(48K-128K)[t][a].tzx
+  MD5         8f49dfa034f75a9f1ef03185d08f632c
+
+  File        Chase H.Q. (1989)(Ocean)(48K-128K)[a].tzx
+  MD5         5fb4205026b99216960238ba02242a29
+
+  File        Chase H.Q. (1989)(Ocean)(48K-128K)[t].tzx
+  MD5         c926f5ec69ae326225b3141ee498d2fe
+
+  File        Chase H.Q. (1989)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         abe4be6d2e91fd71c6eb148985ece9a5
+
+  File        Chase H.Q. (1989)(IBSA)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         15f45f3998f2b7f813fbf3d4920e8ad1
+
+  File        Power Up - Chase H.Q. (1991)(Ocean)(48K-128K)(Side A).tzx
+  MD5         51200f4d142a0d482a2fbe89dd82468d
+
+  File        Power Up - Chase H.Q. (1991)(Ocean)(48K-128K)(Side A)[a].tzx
+  MD5         f6a11fdfd862fab0483ffe5e2bd433aa
+
+  File        Chase H.Q. (1989)(Ocean)(48K-128K)(Side A)[a].tzx
+  MD5         29f9dc0ca786a13d8cde957ad3255adc
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a

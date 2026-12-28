@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.renegade-iii-the-final-chapter-1989-imagine-software-48-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "renegade-iii-the-final-chapter",
     "title": "Renegade III - The Final Chapter"
@@ -234,8 +234,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c0bd398ad7bfe5381101bb49912cd7926e9e0bebefc569997458f2341054685e",
-    "patch_version": "1.3",
+    "patch_sha256": "be97e8d2c50b0688c88e06aac6e79ec11f1fab5f63c4fe5e50042a73d2580100",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -288,9 +288,9 @@
       "publisher": "Imagine Software, 1989",
       "patch_by": "Jon Attree",
       "fix_label": "Colour clash fix",
-      "version": "1.3",
       "build_screen": "nex",
-      "changes": "1.3: Enhanced colours adds painted scenery in the Stone Age, Egypt, Castle and Future. The original room layouts, 1.2 figures and live status panel are retained.",
+      "version": "1.4",
+      "changes": "1.3: Enhanced colours adds painted scenery in the Stone Age, Egypt, Castle and Future. The original room layouts, 1.2 figures and live status panel are retained. | 1.4: accepts 2 more known dumps (same game memory, tested with the python tool only)",
       "hardware": "1.2 awaits a Spectrum Next test.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.3: started through the NXC menu. All four zones and zone cards checked in OverSpec. All 19 camera views per zone compared with the scenery sheets using the room-entry routine.",

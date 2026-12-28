@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.head-over-heels-1987-ocean-128k-aka-foot-and-mouth",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "head-over-heels",
     "title": "Head Over Heels"
@@ -32,6 +32,18 @@
           "sha256": "af288dfc21e9704b75bd7586c44ec4d7150a9cc4609c0a0892e5db6eeef9d142"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Head over Heels (1987)(Ocean)(48K-128K)[aka Foot and Mouth].tap",
+          "kind": "tap",
+          "size": 49966,
+          "sha256": "462ba6d357fe9cebc213aa52dce8f31844f01ef9623a13ea698a0041b436891d"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "a814e1ccd1173ca64032ae53b05a99b80d0c2c8747c6b9e8001d97e1e4a4bf3a",
@@ -52,7 +65,8 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "1068796f98af01e8665844b93648d884a00e5fcd5046092ee1054570bb3dee5b",
@@ -72,7 +86,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "a5cad029e71b0add9f4b56ac623ac641bb9e7a940e5539ff4c57a0c54e103f94",
@@ -93,7 +108,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "9229f4dd4be35617a826dca22702d77027ba2bf2ddfc133611c5f2136db2a549"
+          "target-0": "9229f4dd4be35617a826dca22702d77027ba2bf2ddfc133611c5f2136db2a549",
+          "target-1": "9229f4dd4be35617a826dca22702d77027ba2bf2ddfc133611c5f2136db2a549"
         }
       },
       "spans": []
@@ -138,8 +154,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e19a211fede47158d589028faef45e53b61b55ebb171ef1839c9d860aa76fc13",
-    "patch_version": "1.1",
+    "patch_sha256": "aefaf56061460b591d31fcc2a35e9dfffe1e24d3ee00b55a1d5db01d5b2094a0",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -206,14 +222,14 @@
       "patch_by": "Jon Attree",
       "colours_by": "Anthony Lycett",
       "fix_label": "Next presentation",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "title": "Head Over Heels",
       "build": "head_over_heels_v10",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Anthony Lycett (Spec256)",
       "nex_md5": "b7ef0e9211c48e54c9d9c44ef229ae8e",
       "notes": "Keys: the game's own menu sets keys or joystick; Head and Heels swap, join and use items as in the original. The 128K release with its AY music and the original loading screen. Default keeps the original monochrome look: the play area has no colour clash to remove. Enhanced paints the figures, rooms, doors, floors and panel icons in Anthony Lycett's Spec256 colours; off by default. Fits a 1MB Next. Known issues: channel C sound effects can start on a different interrupt phase than the original after faster drawing; music channels A and B match. In JNext pace is within 0.02 percent in quiet scenes and up to 0.41 percent faster in busy ones, slowest 20-update stretch +0.02 percent. Missing: natural play to the end and every room.",
-      "changes": "1.0: Optional Enhanced colours follow the original masked drawing for rooms, figures, doors, floor tiles and static HUD art. Dynamic text retains its original appearance. Original drawing writes and game logic retained. Shared interrupt reads, caller-speed restoration, R preservation and original-pace guard; full hidden ROM for NextZXOS v2.10 (26.11). Fits a 1MB Next. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "changes": "1.0: Optional Enhanced colours follow the original masked drawing for rooms, figures, doors, floor tiles and static HUD art. Dynamic text retains its original appearance. Original drawing writes and game logic retained. Shared interrupt reads, caller-speed restoration, R preservation and original-pace guard; full hidden ROM for NextZXOS v2.10 (26.11). Fits a 1MB Next. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only)",
       "tested": "Run by script through the real loader on NextZXOS 26.11 card copies (default, Enhanced, Enhanced with all cheats), 2026-11-08; recorded-input checks of registers with R, game memory and pixels, deliberate faults and interrupt injection. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "Archive Head Over Heels POK. Use the verified alternate infinite-lives address 42195; first lives entry still decrements. Starter equipment/ammo translated to new-game templates 41602/41609 because archive runtime addresses are reset. Overlapping starter variants consolidated into all items and 99 shots.",
       "trainers_played": "Eight fixed-value options, all off by default; individual original-function behaviour and exact packaged bytes checked. Native packaged tests supplied separately.",

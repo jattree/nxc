@@ -7,13 +7,23 @@
 -- GAME ----------------------------------------------------------------------
   Title       Firelord
   Publisher   Hewson Consultants, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Firelord (1986)(Hewson Consultants).tap
   MD5         b4a945e13e2f86e29bc523428820fc66
+
+  File        Firelord (1986)(Hewson Consultants).tzx
+  MD5         a86b9cc73e3b92c06e00f6bb4ba79784
+
+  File        Firelord (1986)(IBSA)(ES)(en)[re-release].tzx
+  MD5         092523b37f6f9cdf52cf627dbf8be938
+
+  File        Firelord (1986)(Erbe)(ES)(en)[re-release].tzx
+  MD5         360eb753760c66e794d640e588df1f59
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -28,6 +38,8 @@
               Pickups and effects (solid 16 by 16 tiles), the trading screen's
               cursor and the scenery colours still use the original drawing;
               they come in a later version.
+              1.1: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Unlimited lives

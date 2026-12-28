@@ -7,13 +7,32 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cybernoid II - The Revenge
   Publisher   Hewson Consultants, 1988
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K).z80
   MD5         23f65550c22b654775a6f0dba9a76a4e
+
+  File        Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K).tap
+  MD5         b56a2c4d6b87a8338bbff8d5d7321ce7
+
+  File        Cybernoid II - The Revenge (1988)(Hewson
+              Consultants)(48K-128K)[a].tzx
+  MD5         dada19c0b711b73d126dc6d8cea34765
+
+  File        Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K).tzx
+  MD5         35346a5e935600db9b2ba9fc2e937883
+
+  File        Cybernoid II - The Revenge (1988)(Erbe)(128K)(ES)(en)(Side
+              B)[re-release].tzx
+  MD5         8e41c71f9f8cc40df69fe4902434cb37
+
+  File        Cybernoid II - The Revenge (1988)(IBSA)(128K)(ES)(en)(Side
+              B)[re-release].tzx
+  MD5         fd73e2911a4d5da5d8beae4d9b90f5e9
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -38,6 +57,8 @@
               1.2: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.3: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        128K release with AY sound. Original colours with the clash
               removed by default; approved Enhanced colours optional and off

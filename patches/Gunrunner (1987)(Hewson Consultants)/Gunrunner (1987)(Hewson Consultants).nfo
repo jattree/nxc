@@ -7,13 +7,35 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gunrunner
   Publisher   Hewson, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Gunrunner (1987)(Hewson Consultants).z80
   MD5         c9d8ff6b87d413df486a42c988c7079e
+
+  File        Gunrunner (1987)(Hewson Consultants).tzx
+  MD5         df520a117e84a989d3f558a942b6b113
+
+  File        Gunrunner (1987)(Hewson Consultants)[a2].tzx
+  MD5         35658b4edc13cdb6598bc9014159d655
+
+  File        Gunrunner (1987)(Hewson Consultants)[a3].tzx
+  MD5         e0a02d3858942d9901af489754bf4f7b
+
+  File        Gunrunner (1987)(Hewson Consultants)[a].tzx
+  MD5         979d4159592c1bc1a4cf48a5f7836ba3
+
+  File        Gunrunner (1987)(IBSA)(ES)(en)[Hewson Slowload][re-release].tzx
+  MD5         812e8b5b9b48ef1cf9dba5ec48a9cac4
+
+  File        Gunrunner (1987)(Erbe)(ES)(en)[Hewson Slowload][re-release].tzx
+  MD5         6043283c562ab7c06754f8678d92ce34
+
+  File        Gunrunner (1989)(Rack-It).tzx
+  MD5         a8392b66a93863d64ce5263002aba44b
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -44,6 +66,8 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: accepts 7 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: press a key at the picture, then 1 keyboard (M right, N
               left, S up, X down, A fire, Symbol Shift poison, P pause), 2

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.kosmos-1989-atlantis-software",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "kosmos",
     "title": "Kosmos"
@@ -116,6 +116,18 @@
           "sha256": "f404cb89fcc8658d8b951f7420921ae4e26d22d03445bba084689d955bfedb1e"
         }
       ]
+    },
+    "target-8": {
+      "release": "Atlantis Software, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kosmos (1989)(Atlantis Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "e25670b35ad1edbf2742a83f69e34414081bced45ae28508d8caef015fbd4608"
+        }
+      ]
     }
   },
   "views": {
@@ -145,7 +157,8 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "acd1a246eca26d692360d490c35d2e8f88910fe1c6cca82cf25c79b601aa0243",
@@ -183,6 +196,19 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "a7b00944eccb2986a1e81a8564c74563791e568d08189434d724bb04d19252e5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
     }
   },
   "assets": {
@@ -203,7 +229,8 @@
           "target-4": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302",
           "target-5": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302",
           "target-6": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302",
-          "target-7": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302"
+          "target-7": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302",
+          "target-8": "857f5fb74393343917ca41ef8858a067acc341149256df9605de4459b9f19302"
         }
       },
       "spans": []
@@ -224,8 +251,8 @@
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "4c3ecc505b497446d280235a975f06d387ef5cbc229f244a71d628160fd4e888",
-    "patch_version": "1.2",
+    "patch_sha256": "a42f918c331c40e8584e29ecb38f6e265f960c57ae7779481d04a8754442dd35",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -268,11 +295,11 @@
     "patch_info": {
       "publisher": "Atlantis Software, 1989",
       "fix_label": "Colour clash fix",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.3",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good (1.0). 1.2, 2026-11-30: rebuilt from each of the eight accepted files with all 16 cheat choices, and in OverSpec from this menu with each file beside it; checked by the owner in OverSpec, 2026-11-30: good; not yet played on a Next.",
-      "changes": "1.0: the robot and the other drawn figures are Next hardware sprites in bright white with their black detail, so they keep that colour over every scenery colour; text and shots from the game's own printer keep the colour it gives them. | 1.1: accepts the TOSEC dumps (the .z80, [a].z80, .tzx, [a].tzx, .tap, [a].tap and [a3].tap of the newest TOSEC set; its .tzx and .tap are also ZXDB's) as well as 1.0's snapshot; every one gives exactly the 1.0 game. | 1.2: aliens stay inside the play area's frame, as in the original, and a killed alien no longer stays frozen outside it (reported by Nuno, jattree/nxc#16)",
+      "changes": "1.0: the robot and the other drawn figures are Next hardware sprites in bright white with their black detail, so they keep that colour over every scenery colour; text and shots from the game's own printer keep the colour it gives them. | 1.1: accepts the TOSEC dumps (the .z80, [a].z80, .tzx, [a].tzx, .tap, [a].tap and [a3].tap of the newest TOSEC set; its .tzx and .tap are also ZXDB's) as well as 1.0's snapshot; every one gives exactly the 1.0 game. | 1.2: aliens stay inside the play area's frame, as in the original, and a killed alien no longer stays frozen outside it (reported by Nuno, jattree/nxc#16) | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only)",
       "cheats_source": "Infinite oxygen and Infinite ammo are the archive POKEs for this release. Start with 1000 Kredit and Keep purchase money were found in the game's code (whether they were ever published before is unknown). All four checked in play, off by default.",
       "notes": "TOSEC 2025-03-13 names these files. Older TOSEC sets call the publisher Atlantis Software and number the [a] tapes differently; the patch finds its files under any name. Not accepted: TOSEC's [a2].tap (MD5 01d3ad2f919fd78a0b6b53740c4c66a3), the [a3].tap with 257 zero bytes after it that end in a stray byte, which the .nxc format refuses as a damaged tape.",
       "nexclash": "bleughb/nexclash branch kosmos-playfield-clip e22c6b39 (record kosmos)",

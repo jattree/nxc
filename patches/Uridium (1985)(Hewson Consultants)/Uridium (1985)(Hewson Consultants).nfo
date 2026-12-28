@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Uridium
   Publisher   Hewson Consultants, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Uridium (1985)(Hewson Consultants).tap
   MD5         25133fe6eb27ce5b11f3182720169389
+
+  File        Uridium (1986)(Hewson Consultants).tzx
+  MD5         64ccb88c36305ea68f73570fe7abe61f
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -35,6 +39,8 @@
               the Manta's shots. The sprites change in the same picture as the
               scrolling dreadnought, so no figure runs ahead of or behind it.
               Four cheats, off by default.
+              1.1: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Colours: the Manta white, the wave fighters magenta, the X
               fighters red, the small objects orange, the explosions yellow,

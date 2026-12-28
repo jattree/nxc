@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cabal-1988-ocean-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "cabal",
     "title": "Cabal"
@@ -32,6 +32,102 @@
           "sha256": "97763411de572a800609130d19a15d667f6fcdae9aebc3d4e6b44211fa820dc6"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 33 - Cabal (1991)(Hit Squad, The)(128K).tzx",
+          "kind": "tzx",
+          "size": 111885,
+          "sha256": "72094ba9fdfeac94bd93f861efda3a792ea7fa0cc261e2c6cded2331a9ad04ea"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cabal (1989)(Ocean)(128K).tzx",
+          "kind": "tzx",
+          "size": 107883,
+          "sha256": "60231c3d5cd3a07f8371df1a659351385fc2df5b56766868254c4ebb52e4edd5"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cabal (1989)(Ocean)(48K-128K)[a2].tzx",
+          "kind": "tzx",
+          "size": 191578,
+          "sha256": "8379f0ce2c94d3cf382689076a00f07fa4159a6430429f44f157e889f9419310"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "IBSA, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cabal (1989)(IBSA)(128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 107902,
+          "sha256": "9bc39091b9916758c4e5031f84d3adc8b5d9601334628f659b2bbf2bd446c952"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Erbe, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cabal (1989)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 107976,
+          "sha256": "a32b5b96d0541d6dfff9f2eeaa32bac20decfdd8da4d23bd13cafed8041309d6"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Erbe, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cabal (1989)(Erbe)(128K)(ES)(en)[re-release].tap",
+          "kind": "tap",
+          "size": 107829,
+          "sha256": "1b8dbc6bda6540acbcd8bd63b781d2d0d8444da9d0ab688859d80668b66927e3"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cabal (1989)(Ocean)(128K)[a].tap",
+          "kind": "tap",
+          "size": 108019,
+          "sha256": "01238b3b70e887b44d7ae6955c668b56263ba7063e10c2ed1fe47d2d4e8ac77a"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cabal (1989)(Ocean)(128K)[a].tzx",
+          "kind": "tzx",
+          "size": 111920,
+          "sha256": "243b7ed3c8dd1fd21d80214c37bb7f6edb88ffda151892685902ca00d1507967"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +135,15 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "077898201e4649bc7de679cd2e32f4869b4c832989f36bbdaafdeb464e48676c",
@@ -52,7 +156,15 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "5d9519cf29ffe4309a297790b520c2e93a7c2b596e95f2f74307cd017219429f",
@@ -73,7 +185,15 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "1f6563421fe82399d7ed76aa6dfd0bde5198505218b2c9d59e681a34d2690a68",
@@ -95,7 +215,15 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "29732d04a14c16ef95ca9cf138900cfd08b7871f1119690a4f7947b41d4add3b"
+          "target-0": "29732d04a14c16ef95ca9cf138900cfd08b7871f1119690a4f7947b41d4add3b",
+          "target-1": "29732d04a14c16ef95ca9cf138900cfd08b7871f1119690a4f7947b41d4add3b",
+          "target-2": "29732d04a14c16ef95ca9cf138900cfd08b7871f1119690a4f7947b41d4add3b",
+          "target-3": "29732d04a14c16ef95ca9cf138900cfd08b7871f1119690a4f7947b41d4add3b",
+          "target-4": "29732d04a14c16ef95ca9cf138900cfd08b7871f1119690a4f7947b41d4add3b",
+          "target-5": "29732d04a14c16ef95ca9cf138900cfd08b7871f1119690a4f7947b41d4add3b",
+          "target-6": "29732d04a14c16ef95ca9cf138900cfd08b7871f1119690a4f7947b41d4add3b",
+          "target-7": "29732d04a14c16ef95ca9cf138900cfd08b7871f1119690a4f7947b41d4add3b",
+          "target-8": "29732d04a14c16ef95ca9cf138900cfd08b7871f1119690a4f7947b41d4add3b"
         }
       },
       "spans": []
@@ -306,8 +434,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "a3182de7b7715292eb0c0a32da214199b91e20caa8123a54130006280f79eb34",
-    "patch_version": "1.1",
+    "patch_sha256": "be2b8a67ab0200839f02e6289fa13089d2f96d70fe5ed6c81b3b4f86c3a94b06",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -361,13 +489,13 @@
       "patch_by": "Jon Attree",
       "fix_label": "Colour clash fix",
       "colours_label": "Enhanced colours",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "build": "Cabal (1988)(Ocean)[128K]_sprites_loading",
       "nex_md5": "61d34110ff8426f76c9ba9bf709002ef",
       "nexclash": "bleughb/nexclash branch cabal-renegade3-enhanced from main 91da3d3b: the cabal engine with the Enhanced colour set (asm/cabal_enhanced.asm, nexclash/cabal_paint.py); record cabal, verified 2026-11-30",
       "cheats_source": "Lives, bullet immunity and grenades come from the archive's POKEs, corrected so that they hold on every boss. Hold to throw grenades and Picked-up weapons last were found in the game's code. Each was checked in play.",
-      "changes": "1.0: every moving figure is a Next hardware sprite in one colour for its kind, with the game's black lines kept: the street soldiers bright red, the tank bright green, the truck bright cyan, pickups bright cyan, enemy bullets white, thrown grenades yellow, explosions orange, the helicopters bright magenta, the submarine black with yellow guns, your soldier white with black detail; bosses 3 to 5 as their own silhouettes in the cell's ink, black inside. The aiming cross no longer paints the scenery around it. In the original the figures have no colour of their own: they take each cell's colours. | 1.1: Enhanced colours, a menu choice that starts off: every moving figure painted in full colour from the owner's approved painting, the game's black lines and holes kept; the default game is unchanged, byte for byte 1.0",
+      "changes": "1.0: every moving figure is a Next hardware sprite in one colour for its kind, with the game's black lines kept: the street soldiers bright red, the tank bright green, the truck bright cyan, pickups bright cyan, enemy bullets white, thrown grenades yellow, explosions orange, the helicopters bright magenta, the submarine black with yellow guns, your soldier white with black detail; bosses 3 to 5 as their own silhouettes in the cell's ink, black inside. The aiming cross no longer paints the scenery around it. In the original the figures have no colour of their own: they take each cell's colours. | 1.1: Enhanced colours, a menu choice that starts off: every moving figure painted in full colour from the owner's approved painting, the game's black lines and holes kept; the default game is unchanged, byte for byte 1.0 | 1.2: accepts 8 more known dumps (same game memory, tested with the python tool only)",
       "enhanced_1": "Every moving figure painted in full colour: your soldier in a blue uniform with bare arms; the enemy soldiers in olive and khaki with dark helmets and rifles; the tank in olive armour with dark treads; the lorry in ochre canvas and grey; the top helicopter in olive and grey, the first boss's helicopter in warm ivory with red and pale blue; the submarine in dark steel with grey gun housings; the missile convoy with a blue cab and steel trailers with red tips; the gun bunkers in pale sage; the last battery in graphite on olive; orange and gold bullets, steel grenades, red, orange and yellow explosions, blue pickups, and a gold and orange aiming cross with blue, which no longer cycles its colour. The black lines and holes are the game's own.",
       "tested": "1.1, both colour sets: NexClash differential verification on the archive recording (84,718 frames: all five levels, the ending and the high-score entry) and a game-over route (12,480 frames), 0 failures at every hooked site, every sprite slot, the player's poses, the boss tiles and the palettes; with Enhanced on, pace in JNext street -0.03%, boss 1 +1.23%, bosses 2 to 5 within 0.08%; flicker checked in every scene and a 15-minute soak clean; all 64 menu selections rebuild exactly; OverSpec from this menu. 1.0 checked by the owner in OverSpec, 2026-11-30: fine. 1.1 played by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)"

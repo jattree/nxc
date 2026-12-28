@@ -7,13 +7,27 @@
 -- GAME ----------------------------------------------------------------------
   Title       Robin of the Wood
   Publisher   Odin, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Robin of the Wood (1985)(Odin Computer Graphics)[128K].z80
   MD5         d2fa7f2eeb8ccb75c30edbacb432a8b5
+
+  File        Robin Of The Wood (1985)(Odin Computer Graphics)(128k).tzx
+  MD5         4dd19c47deddb5f14f9e193ec0089422
+
+  File        Robin of the Wood (1985)(Odin Computer Graphics)(128K)[a2].tzx
+  MD5         bf350faf13fb31077aa2d79257c01589
+
+  File        Robin of the Wood (1985)(Odin Computer Graphics
+              Ltd)(128K)[a].tzx
+  MD5         6c2dfa9bab6c9420ad17ac62a5fe6d42
+
+  File        Robin of the Wood (1985)(Odin Computer Graphics)(128K)[a].tap
+  MD5         6dd979ef47ee6c4294c4ae4238138a57
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -27,6 +41,8 @@
               buffer, which the loader overwrites; it is now put back before
               the game runs
               1.1: the loading picture shows while the patch applies
+              1.2: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Robin, the outlaws, the guards and the creatures are hardware
               sprites, so they no longer take the colours of the forest they

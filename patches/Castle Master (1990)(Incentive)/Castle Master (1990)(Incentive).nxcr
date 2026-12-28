@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.castle-master-1990-incentive",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "castle-master",
     "title": "Castle Master"
@@ -25,6 +25,54 @@
           "sha256": "f2749d9da90ebde394b60bacb020361506eac9fad17492158c633da34d4cc578"
         }
       ]
+    },
+    "target-1": {
+      "release": "Incentive, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Castle Master + Castle Master II - The Crypt (1990)(Incentive)(Side A).tzx",
+          "kind": "tzx",
+          "size": 50515,
+          "sha256": "bbf0791a864755a578f3612581472ec94a13bfec6524ef15cdb614b7cf788596"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Domark, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Castle Master (1990)(Domark)[a].tzx",
+          "kind": "tzx",
+          "size": 50559,
+          "sha256": "e2a77ea9b60cfee415a3e9b8e044ea0dd1b6acba026abe37840cce2294ed4b0b"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Domark, 1991",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Virtual Worlds - Castle Master (1991)(Domark)(Tape 1 of 2 Side A).tzx",
+          "kind": "tzx",
+          "size": 50721,
+          "sha256": "85f6b79f65bcf2c0859b59cb1f3a6738e456b8630aa1d3fe63339f1e31503d94"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Domark, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Castle Master (1990)(Domark).tzx",
+          "kind": "tzx",
+          "size": 50545,
+          "sha256": "7097c3db0fed8855851a8d6f2191560d6755af44a016e09e320ae429bc57ddb9"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +80,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "c09f2000ed6140fa34421f312ed164cccc42e936ae3fb31dcdae096c5e9e6e3a",
@@ -45,7 +97,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
@@ -65,7 +121,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "1ba299bc767d26f43a71f292f7e11c55900be18b1c9be310aea19b077938be47",
@@ -73,13 +133,83 @@
         "options": "unmapped",
         "trainers": "unmapped"
       }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2-target-3-target-4": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
     }
   },
   "assets": {
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -102,6 +232,70 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-1": "09f200d93429af7cf004f6ee9558a21c6ac6c5c3922f50919a3db2ed78e8b680"
+        },
+        "offset": 552
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "09f200d93429af7cf004f6ee9558a21c6ac6c5c3922f50919a3db2ed78e8b680"
+        },
+        "offset": 596
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-3": "09f200d93429af7cf004f6ee9558a21c6ac6c5c3922f50919a3db2ed78e8b680"
+        },
+        "offset": 758
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2-target-3-target-4": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2-target-3-target-4",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-4": "09f200d93429af7cf004f6ee9558a21c6ac6c5c3922f50919a3db2ed78e8b680"
+        },
+        "offset": 582
+      },
+      "spans": []
     }
   },
   "features": {
@@ -128,8 +322,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b6a01de9d11de22227b116df5a7ad40df12e9fb2534d614c24ce9124b614b489",
-    "patch_version": "1.2",
+    "patch_sha256": "e3d0f644fabb8cce58790d95a00b0affc37da624fa2397220c93b7eeabf02a21",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -171,13 +365,13 @@
       "publisher": "Incentive, 1990",
       "patch_by": "Dean Woodyatt",
       "fix_label": "Colour and smooth views",
-      "version": "1.2",
       "build_screen": "513",
+      "version": "1.3",
       "build": "castle_master_m3d_09",
       "nex_md5": "ec3ca12ccccf3cec715f0af83c2da8cc",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Not a sprite build: the 3D view is redrawn by a Next renderer on Layer 2, each surface in its own colour with the original's dither kept, and extra in-between views make movement smoother while the game keeps its own pace. The sight, pointer and messages are sprites over the view. The original loading screen shows from ENTER while the loader builds the game. Original colours on the menu gives the game's own two colours with the smooth views. Keys as the original.",
-      "changes": "1.2: starts with DivMMC automap off, as every catalogue patch; first version in the NXC catalogue | 1.1: the loading screen shows from ENTER while the game is built, with Patching and a dot for each bank, and is no longer held 4 seconds",
+      "changes": "1.2: starts with DivMMC automap off, as every catalogue patch; first version in the NXC catalogue | 1.1: the loading screen shows from ENTER while the game is built, with Patching and a dot for each bank, and is no longer held 4 seconds | 1.3: accepts 4 more known dumps (same game memory, tested with the python tool only)",
       "tested": "Version 1.1 played by the owner on a Spectrum Next from its patch through the real loader, 2026-11-22; the cheats not played. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good."
     },
     "patch_proof": {

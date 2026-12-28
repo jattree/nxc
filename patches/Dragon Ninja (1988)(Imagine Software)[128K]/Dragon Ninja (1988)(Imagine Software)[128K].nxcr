@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dragon-ninja-1988-imagine-software-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "dragon-ninja",
     "title": "Dragon Ninja"
@@ -25,6 +25,66 @@
           "sha256": "4a36fe90ed3064cdfd6316c9df0e5285e07498654ccce3fdd06abdf12f29b374"
         }
       ]
+    },
+    "target-1": {
+      "release": "Imagine, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Bad Dudes vs. Dragon Ninja (1988)(Imagine)(48K-128K)[a2].tzx",
+          "kind": "tzx",
+          "size": 219765,
+          "sha256": "258de8ea7d1d9fcc6c86e4e0d010785ac6111310479ca55451f89f444e03a8ec"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Imagine Software, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dragon Ninja (Erbe) -128k.tzx",
+          "kind": "tzx",
+          "size": 118611,
+          "sha256": "ab696ad706743aea55588204bbf20f357cb5925dc428a3a446e0f8842797f60e"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Erbe, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dragon Ninja (1988)(Erbe)(128K)(ES)(en)[re-release][small case].tzx",
+          "kind": "tzx",
+          "size": 118701,
+          "sha256": "8ee40c2282553ffee13521529a342204c9e00aee6d099a2f70570ac1fba8c749"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Erbe, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dragon Ninja (1988)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 118786,
+          "sha256": "4af42e54b6d6e44f211fdb1f5f9531c74c261bd764bb5202be74befd793ad6c3"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "IBSA, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dragon Ninja (1988)(IBSA)(128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 118777,
+          "sha256": "df81aa00de21a0cbb6ed66a7b3016229645d9716af65fe5d6fc365e5bbb53352"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +92,12 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "69263f2674f822f746bafdb9481f228bd58dfffdcaec33822ef8a50edc3f2902",
@@ -45,7 +110,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "ddd8fa877abaa4e3cfbc7304f2656a13db24dca9742a02eb13ae76611b3bd443",
@@ -65,7 +135,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "559b9016f6ad5adddde0e38c8496d28a4ad6e56720cc88b4cc280abf8d55fbe2",
@@ -85,7 +160,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "2dd60f7c2384103032cbdce761822d9c3b1d328ec930aea7f26ae848c6ee1bd4",
@@ -110,7 +190,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "db74c02c2bb54aacde61860d312685515d3b9393dc01dc09d93a4ced06b020b4",
@@ -133,7 +218,12 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f"
+          "target-0": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
+          "target-1": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
+          "target-2": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
+          "target-3": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
+          "target-4": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
+          "target-5": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f"
         }
       },
       "spans": []
@@ -278,8 +368,8 @@
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "951f7b2bf811e94cb7080e6dd3b7b457e0f0685263c82126e5fc31bbc693740d",
-    "patch_version": "1.1",
+    "patch_sha256": "a0f748981e591fa78c7748ee8ce4817b766c7ad89e9d21f77f1e27866ed3206c",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -314,14 +404,14 @@
     "patch_info": {
       "publisher": "Imagine Software, 1988",
       "fix_label": "Full game",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "title": "Dragon Ninja",
       "description": "All seven stages from the original game menu. Optional enhanced scenery, fighters and Atari ST music.",
       "tested": "Full-game emulator replay and separate stage-transition checks.",
       "notes": "From the NXC patch menu, choose Enhanced colours and optionally Atari ST music. The original control menu uses 0 to start. The ST opening cue plays once. ST composition: Jean Baudlot. SNDH rip and conversion: Grazey / PHF.",
       "enhanced_1": "All seven playfields, with fighters and bosses coloured from the stock Spectrum shapes using arcade references.",
-      "changes": "1.1: Corrected the rear arm on airborne and punching player poses in both directions.",
+      "changes": "1.1: Corrected the rear arm on airborne and punching player poses in both directions. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)"
     },
     "patch_proof": {

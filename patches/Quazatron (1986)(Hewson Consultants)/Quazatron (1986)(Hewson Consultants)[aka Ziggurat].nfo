@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Quazatron
   Publisher   Hewson, 1986
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Quazatron (1986)(Hewson Consultants)[aka Ziggurat].z80
   MD5         ac51eb58af87fdac9c0c7077db98c90a
+
+  File        Quazatron (1986)(Hewson Consultants)[a2][aka Ziggurat].tap
+  MD5         d99c00405f97744319c69f96595bbab0
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -48,6 +52,8 @@
               game or spoil its drawing
               1.5: Colour hides all 128 sprites at the start; sprites another
               program left switched on could show as squares over the picture
+              1.6: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Controls: choose 2 on CONTROL SELECTION for the cursor keys
               (fire 0), or 4 for a Kempston joystick. Space also fires (off by

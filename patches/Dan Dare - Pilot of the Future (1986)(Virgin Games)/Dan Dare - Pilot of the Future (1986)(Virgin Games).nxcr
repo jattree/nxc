@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dan-dare-pilot-of-the-future-1986-virgin-games",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "dan-dare-pilot-of-the-future",
     "title": "Dan Dare: Pilot of the Future"
@@ -44,6 +44,18 @@
           "sha256": "60bf0de2f517363d609a65acf37073536155e8793f819dd81f6acc9a6a18649a"
         }
       ]
+    },
+    "target-2": {
+      "release": "Virgin Games, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Dan Dare - Pilot of the Future (1986)(Virgin Games)[a4].tap",
+          "kind": "tap",
+          "size": 56277,
+          "sha256": "5561515c424a9233835ca741a6ae3ce3794f9e26bae6fb8df9a09facc5b8d0f2"
+        }
+      ]
     }
   },
   "views": {
@@ -52,7 +64,8 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "b2d2f4cf111013eb98a168dd0caa2eadb02c53ca5b9406008e67aae8b74cdd25",
@@ -66,7 +79,8 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "f6bf37bf1d5361db6d6a324e55a727c30c1e8d96d52301f84c2d97769c3e51fb",
@@ -90,7 +104,8 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949",
-          "target-1": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949"
+          "target-1": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949",
+          "target-2": "63513bf51872f72cfec4949951dbcb3db2af3b164dba3a74338ec3e9d6a4f949"
         }
       },
       "spans": []
@@ -138,8 +153,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "66c93d5595bee2178941365073211ce7314af7dee2be8f499d912e3be743b49a",
-    "patch_version": "1.0",
+    "patch_sha256": "20937dd1b5a566fa0bcc53e7faadaaf89adbce615254cf1c2867605ce1e55777",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {
@@ -181,13 +196,13 @@
     "patch_info": {
       "publisher": "Virgin Games, 1986",
       "patch_by": "Jon Attree",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "build": "dan_dare_sprites_loading",
       "nex_md5": "16bb82fb8d095e9006323b63f6fabfce",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: FIRE (SPACE) at the title, or I for the options; Q A O P, SPACE fire. Dan, the Treens, the flying mines, the Mekon, the wall guns' shots and every bullet are Next sprites in colours of their own (a proposal for the owner); the scenery keeps its own colours where they pass, and figures still go behind the scenery the game puts in front of them. The patch starts at the game's own entry: no 'press a key' twice after the loading picture.",
-      "changes": "1.0: figures, shots and bullets as Next sprites, each kind with its own 15 colours; colours per pixel from a map; starts at the game's entry; the original speed kept in busy scenes",
+      "changes": "1.0: figures, shots and bullets as Next sprites, each kind with its own 15 colours; colours per pixel from a map; starts at the game's entry; the original speed kept in busy scenes | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)",
       "cheats_source": "Kept from the archive (each tested in replay): Infinite ammo, Infinite time, No roof/wall/floor guns. Infinite energy is new: the archive's POKE left the bar empty; this one keeps the refills, so the bar fills and stays full. Dropped: Energy (a map byte) and Lives (the game has none).",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good."
     },

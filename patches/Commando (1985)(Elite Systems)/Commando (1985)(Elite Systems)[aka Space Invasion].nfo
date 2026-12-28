@@ -7,13 +7,24 @@
 -- GAME ----------------------------------------------------------------------
   Title       Commando
   Publisher   Elite Systems
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Commando (1985)(Elite Systems)[aka Space Invasion].z80
   MD5         ddd8f28cd0db568cf6eee01945d4332c
+
+  File        Commando (1985)(Elite Systems)[a2][aka Space Invasion].tap
+  MD5         7d87084b7abbddf415abbf85c593ff08
+
+  File        Commando (1985)(Elite Systems)[cr JanSoft][aka Space
+              Invasion].tzx
+  MD5         25e23a0a3a7b8edb16d04e4c2b415bfa
+
+  File        Commando (1985)(Elite Systems Ltd).tap
+  MD5         3ef6756af19e78d01c7e4dec2f49882b
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -44,6 +55,8 @@
               on one YM, with a brighter rifle attack.
               1.5: Show player rifle rounds on Enhanced playfields. Kempston
               Fire 2 throws grenades.
+              1.6: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Enhanced colours requires a 2 MB Next. For two-button play, use
               a Mega Drive compatible pad in Mega Drive mode. At the title

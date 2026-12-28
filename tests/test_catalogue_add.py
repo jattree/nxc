@@ -1,7 +1,6 @@
 """tools/catalogue_add.py: every released recipe gives its catalogue row, and a recount of the committed catalogue
 changes nothing (README.md's count and docs/NXCR-CATALOGUE.md's opening totals agree with the manifest and the table)."""
 import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -21,14 +20,12 @@ class CatalogueAdd(unittest.TestCase):
                 self.assertIn(got, rows)
 
     def test_recount_of_the_committed_catalogue_changes_nothing(self):
-        if subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True).returncode:
-            self.skipTest("not a git checkout")
         with tempfile.TemporaryDirectory() as d:
             saved = {p: Path(d) / p.name for p in (ca.README, ca.CATALOGUE)}
             for p, q in saved.items():
                 shutil.copyfile(p, q)
             try:
-                ca.recount("HEAD")
+                ca.recount()
                 for p, q in saved.items():
                     self.assertEqual(p.read_bytes(), q.read_bytes(), p.name)
             finally:
@@ -54,7 +51,7 @@ class AddWithPack(unittest.TestCase):
         self.saved = (ca.ROOT, ca.MANIFEST, ca.CATALOGUE, ca.recount)
         ca.ROOT, ca.MANIFEST, ca.CATALOGUE = d / "repo", d / "repo" / "patches" / "manifest.tsv", \
             d / "repo" / "docs" / "NXCR-CATALOGUE.md"
-        ca.recount = lambda base=None: {}
+        ca.recount = lambda: {}
         self.src = d / "src"
         self.src.mkdir()
         recipe = sorted((ROOT / "patches").glob("*/*.nxcr"))[0]

@@ -6,11 +6,10 @@
         picture pack, as NAME.nxb if its INF1 names one (checked as tools/make_release.py checks it), writes its .nfo
         (make_nfo), appends its patches/manifest.tsv row (with the pack's MD5 in its fifth column), puts its row in
         docs/NXCR-CATALOGUE.md's table, then recounts.
-    catalogue_add.py recount [--base REF]
+    catalogue_add.py recount
         README.md's "There are N patches so far, for M games" from the manifest, and docs/NXCR-CATALOGUE.md's opening
-        totals from its own table. The target and view combinations come from the reconstruction pass, not the table:
-        the count at REF (default origin/main) plus Targets x Views for each table row REF does not have. Run it after
-        merging main into a catalogue branch: the two branches' new rows then add up instead of conflicting.
+        totals from its own table, the target and view combinations from the recipes. Run it after merging main into a
+        catalogue branch: the two branches' new rows then add up instead of conflicting.
     catalogue_add.py row RECIPE.nxcr "Release ..."    print the table row a recipe gives (no file changed)
 
 A row: Targets, Views and Assets counted in the recipe; Editable = assets with access "editable"; Gameplay and audio =
@@ -23,7 +22,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -71,7 +69,7 @@ def table(text):
     return [[c.strip() for c in l.strip().strip('|').split('|')] for l in lines[start + 1:end]], start, end
 
 
-def recount(base='origin/main'):
+def recount():
     """Rewrite README.md's count and the catalogue's opening totals. -> the numbers written."""
     rows = [l for l in MANIFEST.read_text(encoding='utf-8').splitlines()[1:] if l.strip()]
     games = len({r.split('\t')[0].split('/')[0] for r in rows})
@@ -82,15 +80,8 @@ def recount(base='origin/main'):
                       newline='')
     text = CATALOGUE.read_text(encoding='utf-8')
     cells, _, _ = table(text)
-    old = subprocess.run(['git', '-C', str(ROOT), 'show', '%s:docs/NXCR-CATALOGUE.md' % base], capture_output=True,
-                         text=True)
-    if old.returncode:
-        raise SystemExit('git show %s:docs/NXCR-CATALOGUE.md: %s' % (base, old.stderr.strip()))
-    m = INTRO.search(old.stdout)
-    have = {'|'.join(c) for c in table(old.stdout)[0]}
-    combos = int(m.group(3).replace(',', '')) + sum(int(c[1]) * int(c[2]) for c in cells if '|'.join(c) not in have)
-    gone = [c for c in table(old.stdout)[0] if '|'.join(c) not in {'|'.join(x) for x in cells}]
-    combos -= sum(int(c[1]) * int(c[2]) for c in gone)
+    recipes = [json.loads(p.read_bytes()) for p in MANIFEST.parent.glob('*/*.nxcr')]
+    combos = sum(len(v['targets']) for d in recipes for v in d['views'].values())
     files = sum(int(c[1]) for c in cells)
     assets = sum(int(c[3]) for c in cells)
     editable = sum(int(c[4]) for c in cells)
@@ -106,7 +97,7 @@ def recount(base='origin/main'):
                 editable=editable, gameplay=gameplay)
 
 
-def add(patch, recipe, release, name=None, base='origin/main'):
+def add(patch, recipe, release, name=None):
     data = Path(patch).read_bytes()
     name = name or nxc.text_fields(data, b'INF1').get('title')
     if not name:
@@ -144,7 +135,7 @@ def add(patch, recipe, release, name=None, base='origin/main'):
     body.sort(key=lambda l: l.strip().strip('|').split('|')[0].strip().casefold())
     lines[start + 1:end] = body
     CATALOGUE.write_text('\n'.join(lines), encoding='utf-8', newline='')
-    return recount(base)
+    return recount()
 
 
 def main(argv=None):
@@ -152,18 +143,16 @@ def main(argv=None):
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('add')
     p.add_argument('patch'); p.add_argument('recipe'); p.add_argument('release'); p.add_argument('--name')
-    p.add_argument('--base', default='origin/main')
     p = sub.add_parser('recount')
-    p.add_argument('--base', default='origin/main')
     p = sub.add_parser('row')
     p.add_argument('recipe'); p.add_argument('release')
     a = ap.parse_args(argv)
     if a.cmd == 'row':
         print(row(a.recipe, a.release))
     elif a.cmd == 'recount':
-        print(json.dumps(recount(a.base)))
+        print(json.dumps(recount()))
     else:
-        print(json.dumps(add(a.patch, a.recipe, a.release, a.name, a.base)))
+        print(json.dumps(add(a.patch, a.recipe, a.release, a.name)))
 
 
 if __name__ == '__main__':

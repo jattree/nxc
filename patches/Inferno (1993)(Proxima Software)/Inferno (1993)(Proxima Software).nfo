@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Inferno
   Publisher   Proxima Software, 1993
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Inferno.tzx
   MD5         335eec35a526f2044455cb87e8c77206
+
+  File        Inferno (1993)(Proxima)(128K)(CZ)[a2].tzx
+  MD5         8af50066d04f602b346c23db7801daf0
+
+  File        Inferno (1993)(Proxima)(128K)(CZ)[m tzxtools].tap
+  MD5         d740aec4f201783237f35bd11a490d2d
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -36,6 +43,8 @@
               GRAPHICS); no Czech flash before an English briefing. 1.0: first
               NXC patch, from nexclash inferno hybrid build with English text;
               Czech as the language set
+              1.4: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        The whole game from the tape (intro, six levels, ending) with
               the figures as Next hardware sprites over a tilemap scenery; the

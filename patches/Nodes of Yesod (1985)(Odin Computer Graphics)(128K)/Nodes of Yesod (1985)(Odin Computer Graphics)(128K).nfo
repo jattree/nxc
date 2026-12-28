@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Nodes of Yesod
   Publisher   Odin Computer Graphics, 1985
-  Version     1.8
+  Version     1.9
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Nodes of Yesod (1985)(Odin Computer Graphics)(128K).z80
   MD5         4dd5e967592f0eabd20f113cb64f740e
+
+  File        Nodes of Yesod (1985)(Odin Computer Graphics)(128K).tzx
+  MD5         1dd687da1487fc2e214d60f4032a6c9b
+
+  File        Nodes of Yesod (1985)(Odin Computer Graphics Ltd)(128K).tap
+  MD5         34e1fb666d18d8825f73b41d636205f2
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -58,6 +65,8 @@
               no longer carried in the .nxc
               1.8: needs the NXC loader of 26.12.16 or later for Painted
               scenery
+              1.9: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        1 keyboard; Z/X move; Q jump; A mole. Enhanced colours and
               Painted scenery are independent and off by default. Painted

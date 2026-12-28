@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Olli & Lissa III: The Candlelight Adventure
   Publisher   Codemasters, 1989
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -28,6 +28,9 @@
   File        Olli & Lissa III - The Candlelight Adventure
               (1989)(Codemasters)[a2].tzx
   MD5         50191f8f29336f94c5f6f0ea564e9c06
+
+  File        Olli & Lissa 3 (1989)(Cartoon Time)(48K-128K).z80
+  MD5         ae77b4f151932e0228b99f6a257ea4de
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -52,6 +55,8 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.2: the loading picture shows while the patch applies
+              1.3: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Olli and the creatures are hardware sprites laid on their own
               pixels, so they no longer take the colours of the room they

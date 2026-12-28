@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Arkanoid
   Publisher   Imagine, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Arkanoid (1987)(Imagine).z80
   MD5         1f0faef52a701cfc9434e2745ccb7fc2
+
+  File        Arkanoid (1987)(Erbe)(ES)(en)[a][re-release].tzx
+  MD5         bc270380f522d3d6e42912d04caeab0e
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -37,6 +41,8 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.1: the loading picture shows while the patch applies
+              1.2: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: any key past the title, the scores and the story; Z left,
               M right (bottom rows), A to G or ENTER to launch and fire; a

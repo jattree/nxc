@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.uridium-1985-hewson-consultants",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "uridium",
     "title": "Uridium"
@@ -32,6 +32,18 @@
           "sha256": "f750f087d674efc15e6c3fe1c2bf203298a0b06b68d4ea612ca5f82a7a8da377"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Uridium (1986)(Hewson Consultants).tzx",
+          "kind": "tzx",
+          "size": 49867,
+          "sha256": "c055b2a929470ad3187e9cadee915a2cf262066228a21c6b1cdfe03c0b607e72"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "71c695528d39f26824da2583b6bfab8de5b977f98692030c8beb2f4a9d91539a",
@@ -49,6 +62,21 @@
       }
     },
     "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "168f60aa036cd8bc6c97fe22fa31c9e1ac09ef385c902a768d30e5956f137509",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
       "base": "enhanced",
       "sets": [],
       "targets": [
@@ -67,7 +95,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -101,8 +129,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "da4eb96ff92eccf96ebcd1596369083f66d31422cfd8798caec2fd31acd2952f",
-    "patch_version": "1.0",
+    "patch_sha256": "dac219dad79161ed53c095a20692d1babaa8492818f6c229994f68c4bddd51d4",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {
@@ -145,14 +173,14 @@
     "patch_info": {
       "publisher": "Hewson Consultants, 1985",
       "patch_by": "Jon Attree",
-      "version": "1.0",
       "build_screen": "117",
+      "version": "1.1",
       "build": "uridium_sprites",
       "nex_md5": "30d1a0428a5b5a60cbe6f19054ce95e7",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.0: NexClash differential verification on the archive recording (70,511 frames: all fifteen dreadnoughts landed on and destroyed) and a machine-played one (3,332 frames: six lives lost, GAME OVER twice): every figure, shot and sprite switch checked against the original. Played by the owner, 2026-12-01: good.",
       "nexclash": "bleughb/nexclash branch add-uridium 9b09d723 (record uridium)",
-      "changes": "1.0: every moving figure is a Next hardware sprite in its own colour: the Manta in all its roll and flip frames, every wave of fighters, the X fighters, the small objects, the explosions and the Manta's shots. The sprites change in the same picture as the scrolling dreadnought, so no figure runs ahead of or behind it. Four cheats, off by default.",
+      "changes": "1.0: every moving figure is a Next hardware sprite in its own colour: the Manta in all its roll and flip frames, every wave of fighters, the X fighters, the small objects, the explosions and the Manta's shots. The sprites change in the same picture as the scrolling dreadnought, so no figure runs ahead of or behind it. Four cheats, off by default. | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)",
       "cheats_source": "Infinite lives, Immunity and Immune to ships and walls come from the archive's POKEs (Number of lives, No enemies and a stray store into ROM were left out: they do nothing). Start with 9 lives is new, found in the game's code. Each was tried from the menu.",
       "trainers_played": "Each of the four cheats tried from the menu in OverSpec: the lives stay at 3 with Infinite lives or Immunity, fall more slowly with Immune to ships and walls (the mines still kill), and run 9, 8, 7 with Start with 9 lives.",
       "notes": "Colours: the Manta white, the wave fighters magenta, the X fighters red, the small objects orange, the explosions yellow, the shots cyan. The dreadnought, the stars, the flashing ports and the Manta's shadow stay as the Spectrum draws them. The Prepare screen, the destruct sequence and the scores have no figures and are unchanged; the sprites are off there. With Colour clash fix off the patch builds the original game, with any cheats."

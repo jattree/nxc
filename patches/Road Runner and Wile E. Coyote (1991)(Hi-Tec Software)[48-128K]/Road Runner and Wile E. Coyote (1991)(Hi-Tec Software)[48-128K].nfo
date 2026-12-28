@@ -7,14 +7,24 @@
 -- GAME ----------------------------------------------------------------------
   Title       Road Runner and Wile E. Coyote
   Publisher   Hi-Tec Software
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Road Runner and Wile E. Coyote (1991)(Hi-Tec
               Software)[48-128K].tzx
   MD5         06239d172b509dce5c78598a7c63ccd6
+
+  File        Road Runner and Wile E. Coyote (1991)(Hi-Tec)(48K-128K)[a3].tzx
+  MD5         488ce54a4f62d0c07c14d105acf89327
+
+  File        Road Runner and Wile E. Coyote (1991)(Hi-Tec)(48K-128K)[a2].tzx
+  MD5         f301e1da6fdd6754b50afeb0068982e1
+
+  File        Road Runner and Wile E. Coyote (1991)(Hi-Tec Software).tap
+  MD5         749e220908e0eb9b2fe74faa90c8caa8
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -39,6 +49,8 @@
               purple with orange legs, Wile E. Coyote in browns with his light
               muzzle, the trucks, rockets and Acme gadgets); the default game
               is unchanged, byte for byte 1.0
+              1.2: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  254 starting lives

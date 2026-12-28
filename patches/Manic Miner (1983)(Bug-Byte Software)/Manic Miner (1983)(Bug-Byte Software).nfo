@@ -7,13 +7,38 @@
 -- GAME ----------------------------------------------------------------------
   Title       Manic Miner
   Publisher   Bug-Byte, 1983
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Manic Miner (1983)(Bug-Byte Software).tzx
   MD5         e0e83ec300013f0c326407e1d1c14cc2
+
+  File        Manic Miner (1983)(Bug-Byte).tap
+  MD5         6d42a417bf9496b6c0160fb1c4793b91
+
+  File        Manic Miner (1983)(Bug-Byte)[alternate cover].tzx
+  MD5         e9216d135d2c0ff06bc10281bb342447
+
+  File        Manic Miner (1983)(Bug-Byte)[a2].tzx
+  MD5         f9a2907264f0aebb694f148675d37b9d
+
+  File        Manic Miner (1983)(Bug-Byte)[a3].tzx
+  MD5         2a68955bd7cd1f10b8efb4188cf0b2bf
+
+  File        Manic Miner (1983)(Bug-Byte).tzx
+  MD5         2750ccb6c240d14516c448e94f8d200e
+
+  File        Manic Miner (1983)(Bug-Byte Software Ltd).tap
+  MD5         eb001e471e8430d8e0f9c4826e2e5eb3
+
+  File        Manic Miner (1983)(Bug-Byte)[a3].tap
+  MD5         81bb77fce835f654e6025e428f65cfb5
+
+  File        Manic Miner Screen Editor - Loader (1998)(Broadsoft)(128K).tap
+  MD5         3b1da75182d27e1ddc3e8cd5d5f75b7e
 
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
@@ -22,6 +47,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 8 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Keys: O and P left and right, SPACE jumps, ENTER starts from the
               title. Willy, the guardians, Eugene, the Skylabs, Kong, the
