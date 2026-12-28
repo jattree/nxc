@@ -1,0 +1,68 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       H.E.R.O.
+  Publisher   Activision, 1984
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        h_e_r_o.z80
+  MD5         2a562432b458a7fd413a1341c2d4f5ef
+
+  File        H.E.R.O. (1984)(Activision)[aka Helicopter Emergency Rescue
+              Operation].tzx
+  MD5         6de66f51d4ee448053bb6c897b4a7df8
+
+  File        H.E.R.O. (1984)(Activision)[a][aka Helicopter Emergency Rescue
+              Operation].tzx
+  MD5         0d9dd908b4699760b0719241677c3a6d
+
+  File        H.E.R.O. (1984)(Activision)[a2][aka Helicopter Emergency Rescue
+              Operation].tap
+  MD5         9d1ae3016e59f177a176b3484bfb1b59
+
+  File        H.E.R.O. (1984)(Activision)[a3][aka Helicopter Emergency Rescue
+              Operation].tap
+  MD5         4e5a4f20493560d48d7e8480d2e1db25
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite power
+   2  Infinite bombs
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Activision, 1984, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record h_e_r_o)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

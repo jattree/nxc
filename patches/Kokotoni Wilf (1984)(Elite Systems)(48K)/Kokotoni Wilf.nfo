@@ -1,0 +1,76 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Kokotoni Wilf
+  Publisher   Elite Systems, 1984
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        kokotoni_wilf_1984_elite_systems.z80
+  MD5         87961dc4ef3ddad3df3851796ef34fa2
+
+  File        Kokotoni Wilf (1984)(Elite Systems).tap
+  MD5         57a3861675f0e300119d022c9f47d5fe
+
+  File        Kokotoni Wilf (1984)(Elite Systems).tzx
+  MD5         b67da9cae44615309df1286d39c68546
+
+  File        Kokotoni Wilf (1984)(Elite Systems)[a].tzx
+  MD5         ca64ccf92077c042f10b7569827b3b7b
+
+  File        Kokotoni Wilf (1984)(Elite Systems)[a2].tap
+  MD5         e5b98677be23f195eb26a99c761d7ecb
+
+  File        Kokotoni Wilf (1984)(Elite Systems)[a2].tzx
+  MD5         69c9b09227394ea2b8c3b414243c7ef9
+
+  File        Kokotoni Wilf (1984)(Elite Systems)[a3].tzx
+  MD5         50f137587f2ac8b4f40a1038d0ac033e
+
+  File        Kokotoni Wilf (1989)(Encore)[re-release].tzx
+  MD5         4604a3644b25b8e8801cc82388ae381a
+
+  File        Kokotoni Wilf (1989)(MCM)(ES)(en)[re-release].tzx
+  MD5         084b6a13aa5c1f17b51e1fc790b49b97
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.28% measured)
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Elite Systems, 1984, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record
+              kokotoni_wilf_1984_elite_systems)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

@@ -1,0 +1,149 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.three-weeks-in-paradise",
+  "revision": 1,
+  "game": {
+    "id": "three-weeks-in-paradise",
+    "title": "Three Weeks in Paradise"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Mikro-Gen, 1985",
+      "files": [
+        {
+          "name": "Threeweeks_sk.tap",
+          "kind": "tap",
+          "size": 47269,
+          "sha256": "87f400539c4a8de01ad720f4d4cebb91106b291bd3fd0a012bf5a35a48c609a1"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Mikro-Gen, 1985",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(48K-128K)[h Cv].tap",
+          "kind": "tap",
+          "size": 46013,
+          "sha256": "8c520f735b8a502609f0076e380f0363bf3926084a7bfabcf5e72944bf812ff5"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Mikro-Gen, 1985",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(48K-128K)[cr EV].tzx",
+          "kind": "tzx",
+          "size": 46041,
+          "sha256": "f665cf745d8517de5c2bf2cffc6738b7792d2553ebdb69c2e66c4e269f8cd6c0"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Mikro-Gen, 1985",
+      "files": [
+        {
+          "name": "three_weeks_in_paradise.z80",
+          "kind": "z80",
+          "size": 42009,
+          "sha256": "6d21ac80f2945429dde888fc301d5804fb596663c0161202080d996b38742e18"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "0e7b83dca1cb079b0751e98b3e13052aaa9cfa4452b5c66637af15677dc79fea",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ef50e9fc93daec800f8d0d9437cf6527ae6cec16a4d84b786bc2a87525cde4fd",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "29ab08512a1792635451af7d9c5fc1b5bec0df0c7e8f782296aecd5bd55aefb3",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Mikro-Gen, 1985",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "three_weeks_in_paradise_sprites",
+      "nex_md5": "c02b34683dfc3fb06e88ccd51bac793f",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "1dd29e30e4aac61d7047f473d84701085cc0746a41ab32002984fe55fd0f5b16",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record three_weeks_in_paradise)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "6e7d3e7fc0b8434aa7a42d5f3e68abbeaa4296f389e11252020a12c708ffe751"
+}

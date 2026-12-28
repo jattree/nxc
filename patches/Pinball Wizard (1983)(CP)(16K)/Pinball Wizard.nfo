@@ -1,0 +1,67 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Pinball Wizard
+  Publisher   CP, 1983
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        pinball.z80
+  MD5         3e761ca21baea679bd36287d88139713
+
+  File        Pinball Wizard (1983)(CP)(16K)[re-release].tap
+  MD5         aa293ff781d24bcd62cdb77e54d8edb2
+
+  File        Pinball Wizard (1983)(CP)(16K)[re-release].tzx
+  MD5         c3336725e4358e0d8559582178a29fa5
+
+  File        Pinball Wizard (1983)(CP)(16K)[a][re-release].tzx
+  MD5         e824e26427ce11916eedf31703ef2805
+
+  File        Pinball Wizard (1983)(CP)(16K)[h][re-release].tap
+  MD5         7e825b2879762fbe4ad0e033f41c7387
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.74% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them; Original see-through:
+              The figures as in the original: the scenery shows through them.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    CP, 1983, by its original authors. All rights to the game remain
+              theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-26 (NexClash record pinball)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

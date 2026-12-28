@@ -1,0 +1,58 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Action Force II
+  Publisher   Virgin Games, 1988
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        action_force_2.z80
+  MD5         b470d299593deb5a917739c17de475a8
+
+  File        Action Force II - International Heroes (1988)(Virgin
+              Games)(128K)[h Fuxoft].tap
+  MD5         8448ef03e549eef2b7cb2033a5f95d8f
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.58% measured)
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Virgin Games, 1988, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Silver. Played briefly by a person on a ZX Spectrum
+              Next (KS3), 2026-12-26, this version.
+
+  Replay      matched the original on a person's play of the shooting gallery
+              (741,314 frames), 2026-12-21; this build passed the check on the
+              recording 2026-12-25
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

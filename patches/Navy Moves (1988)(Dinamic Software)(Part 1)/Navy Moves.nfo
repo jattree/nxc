@@ -1,0 +1,70 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Navy Moves
+  Publisher   Dinamic Software, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        navy_moves.z80
+  MD5         d41ea35f410b311e941c02f45739a440
+
+  File        Navy Moves (1988)(Dinamic)(ES)(en)(Side A).tzx
+  MD5         c7eb0139911186f0242ccb926cda6b66
+
+  File        Navy Moves (1988)(IBSA)(ES)(en)(Side A)[re-release].tzx
+  MD5         c73fc5ca64e72fa4cea34846eb7ca51b
+
+  File        ARCADE COLLECTION 43 - Navy Moves (1992)(Hit Squad, The)(Tape 1
+              of 2 Side A).tap
+  MD5         f4696eea118dda92d825d7319d1fc70f
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.58% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them; Original see-through:
+              The figures as in the original: the scenery shows through them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Immune to mines
+   3  Infinite bullets
+   4  Infinite flame-thrower
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Dinamic Software, 1988, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record navy_moves)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

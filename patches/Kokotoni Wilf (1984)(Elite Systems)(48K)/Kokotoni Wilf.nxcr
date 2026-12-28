@@ -1,0 +1,222 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.kokotoni-wilf",
+  "revision": 1,
+  "game": {
+    "id": "kokotoni-wilf",
+    "title": "Kokotoni Wilf"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Elite Systems, 1984",
+      "files": [
+        {
+          "name": "Kokotoni Wilf (1984)(Elite Systems).tap",
+          "kind": "tap",
+          "size": 48488,
+          "sha256": "12bb808f0aeec1d16b3ee91fa970d22f2b4a344867a943fa63ff6765027d41db"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Elite Systems, 1984",
+      "files": [
+        {
+          "name": "Kokotoni Wilf (1984)(Elite Systems).tzx",
+          "kind": "tzx",
+          "size": 48943,
+          "sha256": "f7f87d303574f991c421ce82a73f65babe715d73ebbd161cdb8f2eba9e70925c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Elite Systems, 1984",
+      "files": [
+        {
+          "name": "Kokotoni Wilf (1984)(Elite Systems)[a].tzx",
+          "kind": "tzx",
+          "size": 48696,
+          "sha256": "a5cc11f976dcb831cd679ba68fe920a3ead99bef5df4f39ec20a2dc1aa9f573b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Elite Systems, 1984",
+      "files": [
+        {
+          "name": "Kokotoni Wilf (1984)(Elite Systems)[a2].tap",
+          "kind": "tap",
+          "size": 48662,
+          "sha256": "bd471022a0f5a9613680e91145dd5f833f0750530377c94cdc2e8202b89abd3b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Elite Systems, 1984",
+      "files": [
+        {
+          "name": "Kokotoni Wilf (1984)(Elite Systems)[a2].tzx",
+          "kind": "tzx",
+          "size": 48696,
+          "sha256": "4501f6fa17b3ef26d9d43af75b0a2c55206ac92ed9cfbb690dd8d15533641032"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Elite Systems, 1984",
+      "files": [
+        {
+          "name": "Kokotoni Wilf (1984)(Elite Systems)[a3].tzx",
+          "kind": "tzx",
+          "size": 48943,
+          "sha256": "80be0798ea3945c75f4e5b01820d64371728ca28044ecfd68bce6b12954d356b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Elite Systems, 1984",
+      "files": [
+        {
+          "name": "Kokotoni Wilf (1989)(Encore)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48746,
+          "sha256": "5a333389116c757dd0ad8cc448e822b687f04bdda9e61cf143642a0850323f37"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Elite Systems, 1984",
+      "files": [
+        {
+          "name": "Kokotoni Wilf (1989)(MCM)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48668,
+          "sha256": "0bb2d54fef18a690588ff5d581db6c5e45419dc3afd723201016a9b0c455ccfb"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Elite Systems, 1984",
+      "files": [
+        {
+          "name": "kokotoni_wilf_1984_elite_systems.z80",
+          "kind": "z80",
+          "size": 38994,
+          "sha256": "092f35129d27609fa4140744b03438d092254509cd207794e43ee1a10a370f18"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b843452948567713ebcfde93248b339f6e6e8786f15c91c84c6695cf18a4f71f",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "fb36aecd0cde273debe7136952a49076fd81feb273b17f4b3dbced99836066e4",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "b5461b5617c1aa4f83c87f42196a66b9d7d0b9e670c3fc16236f6685fbba08d7",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Elite Systems, 1984",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "kokotoni_wilf_1984_elite_systems_sprites",
+      "nex_md5": "2936cabc1f9a4a9e652dd45ab8a83553",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "550fa99632842784a1ebbbcbed354f7ab74a61a10d3f3c2a927bd714cb94f2ca",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record kokotoni_wilf_1984_elite_systems)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.28%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "ffeef41f3f4f3a36d0e286fb47bc0d559e019c4f641fb3f4661a4a417ccb3e9b"
+}

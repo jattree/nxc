@@ -1,0 +1,345 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.venturama",
+  "revision": 1,
+  "game": {
+    "id": "venturama",
+    "title": "Venturama"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Your Sinclair, 1992",
+      "files": [
+        {
+          "name": "Venturama (1992)(Your Sinclair).tzx",
+          "kind": "tzx",
+          "size": 46908,
+          "sha256": "84b367cf9890d2f89ed76598b05382e60220b1029884ed72d143eb7eb77514f5"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Your Sinclair, 1992",
+      "files": [
+        {
+          "name": "venturama.z80",
+          "kind": "z80",
+          "size": 41017,
+          "sha256": "61ddd881bbfbd08862ec69ff6d5ecb0b89936737067ad2f884a9edb765bbaa18"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "475548d127a2505e1caf7cae3822512274e413759bffd9cf6da5b5860afb136a",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b72b762fae48d7b8a8ec3a9572e953f53eada6e8f9ed9a9c9aae7f31d20cc25a",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a8670ba84b6b039b1adc416fabf2809547d39e80fbce92fd2dd27be3188807d6",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original steps"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7604df8ebc73c9cba7daea91679d5a0c6beb1e63ccc0ed0c89d040947e09bfd8",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original steps"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "47882b4da94287f439915ad9bad85f5235b722dbecd2a826426dd2c682b47514",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Original steps",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original steps"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures jump from cell to cell as in the original, no gliding",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "sprite-patterns"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-patterns": {
+      "label": "All 44 sprite patterns loaded at the start, 16 x 16 each, in the first sprite colours",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 16,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ffffff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 12288,
+          "length": 384
+        },
+        {
+          "bank": 12,
+          "offset": 12928,
+          "length": 256
+        },
+        {
+          "bank": 12,
+          "offset": 13312,
+          "length": 384
+        },
+        {
+          "bank": 12,
+          "offset": 13952,
+          "length": 256
+        },
+        {
+          "bank": 12,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 2176,
+          "length": 640
+        },
+        {
+          "bank": 13,
+          "offset": 2944,
+          "length": 1024
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 896
+        },
+        {
+          "bank": 13,
+          "offset": 5120,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 5760,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 896
+        }
+      ],
+      "file": "sprite-patterns.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original steps"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "b0d1afe75bdcbf919a366c51a93b3ff5e0525e0e57d15615d6da5e88dce2d07a",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Your Sinclair, 1992",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "venturama_sprites",
+      "nex_md5": "d5771f63064d4ac67b0c123fde88a01c",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Smooth movement instead of whole-cell jumps. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original steps: Figures jump from cell to cell as in the original.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "a24cd124f0621cfe109406b67d0e969054a572cd8d017c972dcc6b1e8aef3898",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record venturama)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -2.84%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "c4bad3e89836e48512affac05b27667b546a49ab8eb39983d1d7a69be24474db"
+}

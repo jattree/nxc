@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 159 released patches against 204 supported original file sets. It reconstructed 789 target and view combinations. The 1,289 asset entries include 597 with verified edit footprints. The other 692 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 195 released patches against 407 supported original file sets. It reconstructed 1,480 target and view combinations. The 1,742 asset entries include 882 with verified edit footprints. The other 860 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-38 games have mapped gameplay art, a title, a menu, a palette or audio. The other 121 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+54 games have mapped gameplay art, a title, a menu, a palette or audio. The other 141 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -36,24 +36,31 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | --- | ---: | ---: | ---: | ---: | --- | :---: | :---: |
 | 3D Stock Car Championship (1988)(Firebird Software) | 1 | 9 | 6 | 6 | palettes, sprites | Yes | Yes |
 | Abu Simbel Profanation (1985)(Dinamic)(ES) | 1 | 5 | 2 | 0 | — | Yes | Yes |
+| Action Force II (1988)(Virgin Games) | 2 | 2 | 1 | 0 | palettes | — | — |
 | Alien 8 (1985)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Alien Highway (1986)(Vortex)[aka Encounter 2] | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Altered Beast (1988)(Activision)[128K] | 1 | 5 | 2 | 0 | — | Yes | Yes |
+| Antiquity Jones (2012)(Paul Jenkinson) | 2 | 2 | 1 | 0 | sprites | — | — |
 | Arc of Yesod, The (1985)(Thor Computer Software)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Arkanoid (1987)(Imagine) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Army Moves (1987)(Imagine)(128K)[re-release] | 1 | 4 | 160 | 160 | palettes, sprites, tiles | Yes | Yes |
 | Atic Atac (1983)(Ultimate Play The Game) | 1 | 5 | 2 | 0 | — | Yes | Yes |
 | Atom Ant (1990)(Hi-Tec)(48K-128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Auf Wiedersehen Monty (1987)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| B.C. Bill (1984)(Imagine Software) | 4 | 2 | 0 | 0 | — | — | — |
 | Batman (1986)(Ocean)[48-128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Batman - The Caped Crusader - A Fete Worse than Death (1988)(Ocean) | 4 | 5 | 52 | 45 | sprites | — | — |
+| Battlecar Marauder (1988)(Hewson Consultants)(128K) | 9 | 5 | 144 | 25 | sprites | — | — |
 | Beyond the Ice Palace (1988)(Elite Systems)(128K) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Bomb Jack (1986)(Elite Systems) | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
 | Booty (1984)(Firebird) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Bounder (1986)(Gremlin Graphics) | 5 | 3 | 1 | 0 | palettes | — | — |
 | BraveStarr (1987)(Go!)[128K] | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Bruce Lee (1985)(U.S. Gold) | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
 | Bubble Bobble (1987)(Firebird Software)[48-128K] | 1 | 2 | 4 | 0 | sprites | Yes | Yes |
 | Bubbler (1987)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Cabal (1988)(Ocean)[128K] | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
+| Carlos Sainz - Campeonato del Mundo de Rallies (1990)(Zigurat)(48K-128K)(ES) | 6 | 3 | 0 | 0 | — | — | — |
 | Castle Master (1990)(Incentive) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Cauldron (1985)(Palace) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
@@ -64,6 +71,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Comando Quatro (1989)(Zigurat)(ES) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Comando Tracer (1989)(Dinamic Software)(es) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Commando (1985)(Elite Systems) | 1 | 5 | 28 | 0 | music, sfx | Yes | Yes |
+| Contact Sam Cruise (1986)(Microsphere) | 5 | 5 | 0 | 0 | — | — | — |
 | Cookie (1983)(Ultimate Play The Game)[16K] | 4 | 3 | 2 | 0 | — | Yes | Yes |
 | Cybernoid - The Fighting Machine (1988)(Hewson Consultants)(128K) | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
 | Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
@@ -71,6 +79,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Cyclone (1985)(Vortex) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Dan Dare - Pilot of the Future (1986)(Virgin Games) | 2 | 2 | 3 | 0 | sprites | Yes | Yes |
 | Darkman (1991)(Ocean)[128K] | 1 | 1 | 2 | 0 | — | Yes | Yes |
+| Deathchase (1983)(Micromega) | 11 | 2 | 0 | 0 | — | — | — |
 | Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
@@ -80,11 +89,14 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Dizzy VII - Crystal Kingdom Dizzy (1992)(Codemasters)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Double Dragon (1988)(Mastertronic Plus) | 1 | 1 | 2 | 0 | — | Yes | Yes |
 | Dragon Ninja (1988)(Imagine Software)[128K] | 1 | 5 | 3 | 0 | music, palettes | Yes | — |
+| Druid (1986)(Firebird) | 2 | 2 | 0 | 0 | — | — | — |
+| Dustin (1987)(Dinamic)(ES) | 14 | 3 | 1 | 0 | palettes | — | — |
 | Dynamite Dan (1985)(Mirrorsoft) | 1 | 5 | 6 | 0 | sprites | Yes | Yes |
 | Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Elite (1985)(Firebird) | 1 | 2 | 1 | 0 | — | Yes | — |
 | Elite (1985)(Firebird) | 1 | 4 | 1 | 0 | — | Yes | — |
 | Elite (1985)(Firebird) | 1 | 4 | 1 | 0 | — | Yes | — |
+| Eugene - Lord of the Bathroom (1999)(Manic Miner Technologies) | 4 | 2 | 0 | 0 | — | — | — |
 | Everyone's a Wally (1985)(Mikro-Gen) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Exolon (1987)(Hewson Consultants)(128K) | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
 | Finders Keepers (1985)(Mastertronic)[Magic Knight 1] | 1 | 2 | 2 | 0 | — | Yes | Yes |
@@ -101,15 +113,19 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Gryzor (1987)(Ocean)(48K-128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Gunfright (1985)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Gunrunner (1987)(Hewson Consultants) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Gyroscope (1985)(Melbourne House) | 4 | 5 | 2 | 0 | palettes, sprites | — | — |
+| H.E.R.O. (1984)(Activision) | 5 | 2 | 0 | 0 | — | — | — |
 | Hard Drivin' (1989)(Domark)(128K) | 2 | 4 | 2 | 0 | — | Yes | Yes |
 | Head over Heels (1987)(Ocean)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Heartbroken (1989)(Atlantis Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Heartland (1986)(Odin Computer Graphics) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Herbert's Dummy Run (1985)(Mikro-Gen) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Highway Encounter (1985)(Vortex) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Hop 'n' Chop v1 (1995)(Redwood Designs)(48K-128K) | 3 | 5 | 1 | 0 | sprites | — | — |
 | Hudson Hawk (1991)(Ocean)(128K) | 2 | 5 | 0 | 0 | — | — | — |
 | Hysteria (1987)(Software Projects) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Ikari Warriors (1988)(Elite Systems)(48K-128K) | 1 | 3 | 2 | 0 | title | — | Yes |
+| Impossaball (1987)(Hewson Consultants)(48K-128K) | 6 | 3 | 0 | 0 | — | — | — |
 | Impossamole (1990)(Gremlin Graphics Software) | 1 | 1 | 2 | 0 | — | Yes | Yes |
 | Incredible Shrinking Fireman, The (1986)(Mastertronic) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Inferno (1993)(Proxima Software) | 1 | 8 | 1 | 0 | — | Yes | — |
@@ -118,9 +134,11 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Jet Pac (1983)(Ultimate Play The Game)(16K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Jet Set Willy (1984)(Software Projects) | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| Jet Set Willy II (1985)(Software Projects) | 8 | 2 | 0 | 0 | — | — | — |
 | Jilly's Farm Volume 1 - SokoBAArn! (2017)(Bob's Stuff) | 1 | 3 | 1 | 0 | — | Yes | — |
 | Knight Lore (1984)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Knight Tyme (1986)(Mastertronic Added Dimension)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Kokotoni Wilf (1984)(Elite Systems)(48K) | 9 | 2 | 0 | 0 | — | — | — |
 | Kosmos (1989)(Atlantis Software) | 8 | 4 | 2 | 0 | — | Yes | Yes |
 | La Abadia del Crimen (1988)(Opera Soft)(es) | 1 | 25 | 175 | 174 | fonts, hud, menus, palettes, sprites, text, tiles, title | Yes | Yes |
 | Light Force (1986)(Faster Than Light) | 1 | 4 | 100 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | — |
@@ -128,7 +146,9 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Lunar Jetman (1983)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | M.O.V.I.E. (1986)(Imagine) | 1 | 5 | 2 | 0 | — | Yes | Yes |
 | Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(128K)(ES) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Mad Mix Game (1988)(Topo Soft)(ES) | 10 | 3 | 64 | 41 | palettes, sprites | — | — |
 | Manic Miner (1983)(Bug-Byte Software) | 1 | 2 | 2 | 0 | sprites | — | Yes |
+| Marsport (1985)(Gargoyle Games) | 8 | 3 | 0 | 0 | — | — | — |
 | Martianoids (1987)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Match Day (1984)(Ocean) | 1 | 5 | 8 | 8 | palettes, sprites | Yes | — |
 | Match Day II (1987)(Ocean) | 1 | 2 | 3 | 0 | sprites | Yes | Yes |
@@ -137,6 +157,9 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Moley Christmas (1987)(Gremlin Graphics Software - Your Sinclair) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Monty is Innocent (1985)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Monty on the Run (1985)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| Ms. Pac-Man (1984)(Atarisoft)(128K) | 3 | 2 | 0 | 0 | — | — | — |
+| Navy Moves (1988)(Dinamic Software)(Part 1) | 4 | 5 | 0 | 0 | — | — | — |
+| Nebulus (1987)(Hewson Consultants) | 6 | 3 | 0 | 0 | — | — | — |
 | Nemesis the Warlock (1987)(Erbe Software)[re-release] | 2 | 2 | 2 | 0 | — | Yes | Yes |
 | New Zealand Story, The (1989)(Ocean)(48K-128K) | 2 | 4 | 25 | 25 | palettes, sprites | Yes | Yes |
 | Nightshade (1985)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
@@ -149,7 +172,9 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Pac-Mania (1988)(Grandslam)(128K) | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
 | Page and the Curse of the Pharaoh (2015-01-23)(T.D.F. micro-visions)(48K-128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Pentagram (1986)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Pinball Wizard (1983)(CP)(16K) | 5 | 5 | 1 | 0 | sprites | — | — |
 | Platoon (1988)(Ocean)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Pogo (1984)(Ocean Software) | 6 | 9 | 0 | 0 | — | — | — |
 | Pssst (1983)(Ultimate Play The Game)[16K] | 3 | 3 | 2 | 0 | — | Yes | Yes |
 | Pyjamarama (1984)(Mikro-Gen) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Quazatron (1986)(Hewson Consultants) | 1 | 13 | 2 | 0 | palettes | — | Yes |
@@ -157,6 +182,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | R-Type (1988)(Electric Dreams Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Rambo - First Blood Part II (1985)(Ocean) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Rebelstar - 1 Player (1986)(Firebird) | 5 | 2 | 1 | 0 | sprites | — | — |
 | Renegade (1987)(Imagine)(128K) | 1 | 4 | 2 | 0 | — | Yes | Yes |
 | Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K] | 1 | 3 | 6 | 0 | playfields | Yes | Yes |
 | Rick Dangerous (1989)(Firebird Software)[48-128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
@@ -174,22 +200,32 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Solomon's Key (1987)(U.S. Gold) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Space Harrier (1986)(Elite Systems) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Spellbound (1985)(Mastertronic Added Dimension)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Spindizzy (1986)(Electric Dreams) | 6 | 3 | 0 | 0 | — | — | — |
 | Starquake (1985)(Bubble Bus) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Stormbringer (1987)(Mastertronic Added Dimension)[128K][Magic Knight 4] | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Stormlord (1989)(Hewson Consultants) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Super Tank Simulator (1989)(Codemasters) | 1 | 32 | 4 | 3 | palettes, sprites | Yes | — |
+| Switchblade (1991)(Gremlin Graphics) | 5 | 2 | 1 | 0 | palettes | — | — |
 | Target - Renegade (1988)(Imagine)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Terra Cresta (1986)(Imagine)(128K) | 2 | 3 | 0 | 0 | — | — | — |
+| Terramex (1987)(Grandslam Entertainments)(128K) | 6 | 5 | 0 | 0 | — | — | — |
 | That Sinking Feeling (2017-08-02)(Sunteam)(48K-128K) | 1 | 4 | 7 | 7 | fonts, palettes, sprites, tiles | Yes | Yes |
+| Three Weeks in Paradise (1985)(Mikro-Gen)(48K) | 4 | 2 | 0 | 0 | — | — | — |
 | Three Weeks in Paradise (1986)(Mikro-Gen)(128K) | 1 | 4 | 2 | 0 | — | Yes | Yes |
 | Through the Trap Door (1987)(Piranha) | 8 | 3 | 0 | 0 | — | — | — |
 | Thrust (1986)(Firebird) | 5 | 9 | 0 | 0 | — | — | — |
+| Tir Na Nog (1984)(Gargoyle Games) | 6 | 9 | 180 | 174 | palettes, sprites | — | — |
 | Trantor - The Last Stormtrooper (1987)(Go!) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Tranz Am (1983)(Ultimate Play The Game)[16K] | 3 | 3 | 2 | 0 | — | Yes | Yes |
 | Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K] | 1 | 8 | 15 | 0 | music | — | Yes |
+| Under Ground (1988)(System 4)(ES) | 6 | 4 | 1 | 0 | sprites | — | — |
 | Underwurlde (1984)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Uridium (1985)(Hewson Consultants) | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| Venturama (1992)(Your Sinclair) | 2 | 5 | 1 | 0 | sprites | — | — |
 | Wanted! Monty Mole (1984)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| Way of the Tiger (1986)(Kixx) | 7 | 2 | 0 | 0 | — | — | — |
 | Where Time Stood Still (1988)(Ocean) | 1 | 2 | 106 | 0 | fonts, hud, inventory, maps, masks, menus, music, playfields, sfx, sprites, text, tiles | Yes | — |
 | Winter Sports (1985)(Electric Dreams Software) | 1 | 5 | 2 | 0 | — | Yes | Yes |
 | Wizball (1987)(Ocean)[48-128K] | 1 | 5 | 15 | 0 | hud, music, playfields, sprites | — | Yes |
 | Yie Ar Kung-Fu (1985)(Imagine Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Zynaps (1987)(Hewson Consultants) | 9 | 2 | 1 | 0 | palettes | — | — |

@@ -1,0 +1,198 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.way-of-the-tiger",
+  "revision": 1,
+  "game": {
+    "id": "way-of-the-tiger",
+    "title": "Way of the Tiger"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Kixx, 1986",
+      "files": [
+        {
+          "name": "Way of the Tiger, The (1986)(Gremlin Graphics).tap",
+          "kind": "tap",
+          "size": 131750,
+          "sha256": "ec0efcd5188f9d4e2514f168fd390de3dcec2176c94aac2cd18956cdd83d2f19"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Kixx, 1986",
+      "files": [
+        {
+          "name": "Way of the Tiger, The (1986)(Gremlin Graphics).tzx",
+          "kind": "tzx",
+          "size": 132065,
+          "sha256": "3cc00eccad62ccf3b4bf55f9ba83e84acf2f168f8752ab952517762b11526554"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Kixx, 1986",
+      "files": [
+        {
+          "name": "Way of the Tiger, The (1986)(Kixx)[re-release].tzx",
+          "kind": "tzx",
+          "size": 131939,
+          "sha256": "91801aeab219d588c58bc898fa7e1c1f6a114476e6026d5459fed7eb0ed3d910"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Kixx, 1986",
+      "files": [
+        {
+          "name": "Way of the Tiger, The (1986)(Gremlin Graphics)[h].tzx",
+          "kind": "tzx",
+          "size": 131823,
+          "sha256": "6228c867d3efcd6dc19cf6b32161dfae3728791f73a7e591264c1af35b79efa3"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Kixx, 1986",
+      "files": [
+        {
+          "name": "Way of the Tiger, The (1986)(Boots)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50502,
+          "sha256": "f6f878ffb1d0c5849e7b7fe5627f380f3e2ba2e1f653ea036c3bf64a33fd5f44"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Kixx, 1986",
+      "files": [
+        {
+          "name": "Star Games One - Way of the Tiger, The (1987)(Gremlin Graphics)(Tape 1 of 2 Side A).tzx",
+          "kind": "tzx",
+          "size": 132188,
+          "sha256": "6dc2c6f7e3a5658b30328dcfb49912cd98abb36a9235aa1f5740cea5c3281e61"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Kixx, 1986",
+      "files": [
+        {
+          "name": "way_of_the_tiger_1986_kixx.z80",
+          "kind": "z80",
+          "size": 37581,
+          "sha256": "37a77e39626c2ea8de8cf88aaada0692beea453c61d66ab475618b9a5a0d834d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cfb859db522ace0dcc988bc65a4a131d9a618b8545f685c2244386c6cdd9b7d5",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2eb00e0245855c9578364692e81f790ecd12a891d23d6e16bbe70417497dd69f",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives, unarmed c"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "2b1fe6e7771442ce77c2b12b54fbb2862c3b8edc093f7571649c4a022bd55435",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Kixx, 1986",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "way_of_the_tiger_1986_kixx_sprites",
+      "nex_md5": "89e8f8cd6bf1b9d9d3f89cdedf1a9a1c",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "d05c35d45f571be8fbbcc29ebadefe8c034c2a82005e1be022ba4c514f3512d6",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record way_of_the_tiger_1986_kixx)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "d387493fb1f69e5eb056231b16c046612fb22f1aa92e8513fbb78c3786a513b6"
+}

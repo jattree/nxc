@@ -1,0 +1,168 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.action-force-ii",
+  "revision": 1,
+  "game": {
+    "id": "action-force-ii",
+    "title": "Action Force II"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Virgin Games, 1988",
+      "files": [
+        {
+          "name": "Action Force II - International Heroes (1988)(Virgin Games)(128K)[h Fuxoft].tap",
+          "kind": "tap",
+          "size": 46813,
+          "sha256": "3f3d24b9ed213d606d45303d03709efdcaf7a467794bea51a4a0c292c6678d26"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Virgin Games, 1988",
+      "files": [
+        {
+          "name": "action_force_2.z80",
+          "kind": "z80",
+          "size": 49216,
+          "sha256": "a3d3994db1c769450f4a258ba63ff15e85c7f578d7e604a1541bb2bf6ecf292a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "cd738f5904248b163b0901ad9581d355ad400c8c60304a284a730fe38890d1e6",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1f981a1a911a6b1eb08766eb28a43a288d84016f2d79cec667f0cbb173b842f8",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial"
+      }
+    }
+  },
+  "features": {
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base"
+      ],
+      "assets": [
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4141,
+          "length": 16
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "44f320f62636925cfb3fa290a031b54f8c0f622b4c9fde932879c963feb3427a",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Virgin Games, 1988",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "silver",
+      "build": "action_force_2_sprites",
+      "nex_md5": "f27a26f2ddb10d29c28150ab2504f617",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Silver. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version."
+    },
+    "patch_proof_sha256": "83cafbedc43c62d6e22ebb3ed488bafae18f3389eb71cc937c99d9f077491bc7",
+    "patch_proof": {
+      "replay": "matched the original on a person's play of the shooting gallery (741,314 frames), 2026-12-21; this build passed the check on the recording 2026-12-25",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.58%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "af0b5c24a86ea23cfac5682c09f27a5a611c0813db539ec9a77ef5457cff7cc5"
+}

@@ -1,0 +1,163 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.eugene-lord-of-the-bathroom",
+  "revision": 1,
+  "game": {
+    "id": "eugene-lord-of-the-bathroom",
+    "title": "Eugene - Lord of the Bathroom"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Manic Miner Technologies, 1999",
+      "files": [
+        {
+          "name": "Eugene - Lord of the Bathroom (1999)(Manic Miner Technologies)(NO)(en).tap",
+          "kind": "tap",
+          "size": 33095,
+          "sha256": "e35a7270318e6c685b3a759d256e7f69347d5fc921cc779f956155b1828c4253"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Manic Miner Technologies, 1999",
+      "files": [
+        {
+          "name": "Eugene - Lord of the Bathroom (1999)(Manic Miner Technologies)(NO)(en).tzx",
+          "kind": "tzx",
+          "size": 33147,
+          "sha256": "3e993c369bdcfd1379da6493450aed33d65548386493a6790080fcdf4cf0db38"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Manic Miner Technologies, 1999",
+      "files": [
+        {
+          "name": "Eugene - Lord of the Bathroom (1999)(Manic Miner Technologies)(NO)(en)[a].tzx",
+          "kind": "tzx",
+          "size": 33117,
+          "sha256": "78a1c7988b2b76241555fa9a066e5ce791a2bcbcd5e6785e129e8ca62a11f2f4"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Manic Miner Technologies, 1999",
+      "files": [
+        {
+          "name": "eugene_lord_of_the_bathroom.z80",
+          "kind": "z80",
+          "size": 37328,
+          "sha256": "551bb11caf7236784292198242d6a81e0faff25a3b683d3922f8d80620ae345f"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "dd005a1dc5f8ad3605324d8b876a748b8366382241c5b1dc017ffea7798fb1e3",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6152945570d1b59d4316b0c02442c13a483a5ca07ba639005d67da8cef616402",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite air (software pr"
+      },
+      {
+        "number": 2,
+        "name": "Infinite air (bug byte)"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "405cd65c3ec750ca77826ac1e744d152edb5d8fde8f3b787089048b28deff99d",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Manic Miner Technologies, 1999",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "eugene_lord_of_the_bathroom_sprites",
+      "nex_md5": "41d9cef25d5ee150d0fee2957fdb488a",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "be2785700f52e3bd6cb156c62582c0a49e1f34f010d0e74cd182d9c7230f7beb",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record eugene_lord_of_the_bathroom)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +1.50%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "594ff91da4567257654dad209b539efcb362f9b7f313f129c98a29878d3c08c8"
+}

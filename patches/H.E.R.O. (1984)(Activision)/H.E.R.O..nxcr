@@ -1,0 +1,174 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.h-e-r-o",
+  "revision": 1,
+  "game": {
+    "id": "h-e-r-o",
+    "title": "H.E.R.O."
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Activision, 1984",
+      "files": [
+        {
+          "name": "H.E.R.O. (1984)(Activision)[aka Helicopter Emergency Rescue Operation].tzx",
+          "kind": "tzx",
+          "size": 38131,
+          "sha256": "325ac608774403d0ea005d7fb1cc14782bb4152d6630fd0b15771c8d246fe4a9"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Activision, 1984",
+      "files": [
+        {
+          "name": "H.E.R.O. (1984)(Activision)[a][aka Helicopter Emergency Rescue Operation].tzx",
+          "kind": "tzx",
+          "size": 38132,
+          "sha256": "c34e49f6ed7434046ac77f5e812c71694ebbea14c925a58306890c4b33151ea1"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Activision, 1984",
+      "files": [
+        {
+          "name": "H.E.R.O. (1984)(Activision)[a2][aka Helicopter Emergency Rescue Operation].tap",
+          "kind": "tap",
+          "size": 38104,
+          "sha256": "ce5fd240af1529048d09e541346daf474377089e7ce04a4ba8ba376eb356a220"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Activision, 1984",
+      "files": [
+        {
+          "name": "H.E.R.O. (1984)(Activision)[a3][aka Helicopter Emergency Rescue Operation].tap",
+          "kind": "tap",
+          "size": 37534,
+          "sha256": "beb9e2a7723d6c60e87439815c7937f4ea7346d3435f01bcb7444157d706d40e"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Activision, 1984",
+      "files": [
+        {
+          "name": "h_e_r_o.z80",
+          "kind": "z80",
+          "size": 49216,
+          "sha256": "d6c8307919619e95ec024d4d200a2ab33040563dd5e2f7e328bc4b89ee218e14"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e462ff2f1ba58a8c370704757f9b65f8ba7e7c2575ea6cd74b0ebdf48df77a27",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2be4249683eb56e03209ca5bc37643826417bea8359fb696c3fee101152e1c2e",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite power"
+      },
+      {
+        "number": 2,
+        "name": "Infinite bombs"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "91ae5ade15e4bfcb87fc137a686d6afea270d36fca18c753baf8b9c03b44d14a",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Activision, 1984",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "h_e_r_o_sprites",
+      "nex_md5": "cc220287f475ee911ca9506f6eaf1851",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "aaa26a3bc64bd93c7ab7b945d5739fa2d52dc6b06944c15daf3c50af076f332a",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record h_e_r_o)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "3c9e8696902a81da147dae818b6af403e20b0a532b2b6686b3f0dd684bf6f13e"
+}

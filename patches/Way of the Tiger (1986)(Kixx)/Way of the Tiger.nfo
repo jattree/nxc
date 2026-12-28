@@ -1,0 +1,71 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Way of the Tiger
+  Publisher   Kixx, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        way_of_the_tiger_1986_kixx.z80
+  MD5         a933d0af2c9fc8ff18bf087a4db9ad54
+
+  File        Way of the Tiger, The (1986)(Gremlin Graphics).tap
+  MD5         53066cf59a36ec5d7480738b733a438d
+
+  File        Way of the Tiger, The (1986)(Gremlin Graphics).tzx
+  MD5         2077c8b1841d2951521d0b8dc71ad36a
+
+  File        Way of the Tiger, The (1986)(Kixx)[re-release].tzx
+  MD5         c3f6eb72fea744cb0308f0bba5c64ae6
+
+  File        Way of the Tiger, The (1986)(Gremlin Graphics)[h].tzx
+  MD5         9388e781e8031b35ad1e9dfc8ff0ff3d
+
+  File        Way of the Tiger, The (1986)(Boots)(Side A)[re-release].tzx
+  MD5         e52bae1d57bf962c1de8eca7d617b863
+
+  File        Star Games One - Way of the Tiger, The (1987)(Gremlin
+              Graphics)(Tape 1 of 2 Side A).tzx
+  MD5         a1628f94a9801059f8e66c2e5c740781
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives, unarmed c
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Kixx, 1986, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record
+              way_of_the_tiger_1986_kixx)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
