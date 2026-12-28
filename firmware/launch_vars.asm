@@ -44,7 +44,15 @@ line_over:      db      0
 line_room:      dw      0
 text_n:         db      0
 text_off:       dw      0
-text_pages:     ds      TEXT_PAGES
+line_at:        ds      4                   ; where GAMES.TXT's line starts in the file
+acc_fh:         db      0                   ; GAMES.TXT, open for the files a game accepts (targets_prepare)
+acc_keep:       db      0                   ; 1: left open for the next game (scan_all)
+acc_to:         dw      0
+cache_game:     dw      0                   ; LAUNCH.DAT: the game next,
+cache_end:      dw      0                   ; and the piece's end
+hash_page:      db      0                   ; the list's folders by their names' hashes, while it is read
+news_flag:      db      0
+games_lost:     dw      0                   ; games there was no room for
 games_seen:     db      0
 game_count:     dw      0
 ready_count:    dw      0

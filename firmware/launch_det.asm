@@ -85,25 +85,46 @@ e_nc:   call    d_basic
 
 ; ---- a game's line, with its text page at 0x4000
 
-; DE: a game. HL: its line, its page mapped at 0x4000 (MMU2).
-d_line: ex      de,hl
-        add     hl,hl
-        add     hl,hl
-        ld      de,game_tab
-        add     hl,de
-        ld      a,(hl)
+; DE: a game (or VIEW's place), A: where in its entry (GT_ENTRY). HL: there, its page mapped at 0x4000 (MMU2). Keeps
+; BC, DE.
+d_entry:
+        push    af
+        push    de
+        ex      de,hl
         push    hl
+        call    entry_page
+        ld      a,(hl)
+        call    map2
+        pop     hl
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        ld      a,h
+        and     $1f
+        or      $40
+        ld      h,a
+        pop     de
+        pop     af
+        add     a,l
+        ld      l,a
+        ret
+
+; DE: a game. HL: its line, its page mapped at 0x4000 (MMU2).
+d_line: xor     a
+        call    d_entry
+        ld      a,(hl)
+        inc     l
+        ld      e,(hl)
+        inc     l
+        ld      d,(hl)
+        push    de
         ld      e,a
         ld      d,0
         ld      hl,text_pages
         add     hl,de
         ld      a,(hl)
         call    map2
-        pop     hl
-        inc     hl
-        ld      e,(hl)
-        inc     hl
-        ld      d,(hl)
+        pop     de
         ld      hl,$4000
         add     hl,de
         ret
@@ -152,13 +173,13 @@ d_copy0:
         djnz    .c
         ret
 
-; DE: a game. Its entry's flags at HL.
+; DE: a game. A: its flags, BASIC_MMU2 put back. Keeps BC, DE.
 d_flags:
-        ex      de,hl
-        add     hl,hl
-        add     hl,hl
-        ld      de,game_tab + 3
-        add     hl,de
+        ld      a,GT_FLAGS
+        call    d_entry
+        ld      l,(hl)
+        call    d_basic
+        ld      a,l
         ret
 
 ; ---- the two files, read a line at a time
@@ -258,22 +279,43 @@ d_same: ld      de,d_lineb
         inc     de
         jr      .c
 
-; The game d_lineb names (its folder, a tab, its patch), in DE; carry if GAMES.TXT has none.
+; The game d_lineb names (its folder, a tab, its patch), in DE; carry if GAMES.TXT has none. Its texts compared where
+; they are, so that a long list is soon gone through.
 d_find: ld      de,0
 .game:  ld      hl,(game_count)
         or      a
         sbc     hl,de
         scf
-        jr      z,.none
+        jp      z,d_basic
         push    de
-        call    d_key
-        ld      hl,d_keyb
-        call    d_same
-        pop     de
-        ret     z
+        call    d_line
+        xor     a                           ; its folder: the second field
+        ld      bc,0
+        cpir
+        ld      de,d_lineb
+        call    .same
+        cp      9                           ; (the line's tab where the folder ends)
+        jr      nz,.no
+        inc     de
+        call    .same                       ; its patch: the third
+        or      a
+.no:    pop     de
+        jp      z,d_basic                   ; (NC)
         inc     de
         jr      .game
-.none:  ret
+.same:  ld      a,(hl)                      ; HL's text at DE: A what DE has after it, HL past its 0; else A 1
+        inc     hl
+        or      a
+        jr      z,.end
+        ld      c,a
+        ld      a,(de)
+        inc     de
+        cp      c
+        jr      z,.same
+        ld      a,1
+        ret
+.end:   ld      a,(de)
+        ret
 
 ; ---- at the open
 
@@ -292,8 +334,10 @@ det_open:
         jr      c,.fdone
         call    d_find
         jr      c,.fav
-        call    d_flags
+        ld      a,GT_FLAGS
+        call    d_entry
         set     4,(hl)                      ; GF_FAV
+        call    d_basic
         jr      .fav
 .fdone: call    rd_close
 .recent:
@@ -381,7 +425,6 @@ rc_put_end:
 det_view:
         ld      hl,0
         ld      (view_n),hl
-        ld      ix,VIEW
         ld      a,(all_mode)
         cp      3
         jr      z,.recent
@@ -390,10 +433,8 @@ det_view:
         or      a
         sbc     hl,de
         ret     z
-        push    de
         call    d_flags
-        pop     de
-        bit     4,(hl)
+        and     GF_FAV
         call    nz,.add
         inc     de
         jr      .fav
@@ -410,26 +451,29 @@ det_view:
         call    .add
         djnz    .r
         ret
-.add:   ld      (ix+0),e
-        ld      (ix+1),d
-        inc     ix
-        inc     ix
-        push    hl
-        ld      hl,(view_n)
-        inc     hl
-        ld      (view_n),hl
+.add:   push    hl
+        push    de
+        ld      de,(view_n)
+        ld      a,GT_VIEW
+        call    d_entry
+        inc     de
+        ld      (view_n),de
+        pop     de
+        ld      (hl),e
+        inc     l
+        ld      (hl),d
         pop     hl
         ret
 
 ; ---- the changes, and the files written
 
 det_fav:
-        push    de
-        call    d_flags
+        ld      a,GT_FLAGS
+        call    d_entry
         ld      a,(hl)
         xor     GF_FAV
         ld      (hl),a
-        pop     de
+        call    d_basic
 favs_write:
         ld      hl,s_favs
         call    wr_open
@@ -441,10 +485,8 @@ favs_write:
         or      a
         sbc     hl,de
         jp      z,wr_close
-        push    de
         call    d_flags
-        pop     de
-        bit     4,(hl)
+        and     GF_FAV
         jr      z,.next
         push    de
         call    d_key
@@ -980,8 +1022,8 @@ det_card:
         call    .field
         pop     hl
         push    hl
-        ld      a,F_ACCEPTS
-        call    d_field
+        ld      a,F_ACCEPTS                 ; (LINE's: card_show read them from the card)
+        call    field
         ld      de,d_acc
         ld      b,250
         call    .field
@@ -1007,7 +1049,6 @@ det_card:
         call    d_basic
         ld      de,(d_game)
         call    d_flags
-        ld      a,(hl)
         ld      (d_ready),a
         call    walk_patch
         call    card_lines

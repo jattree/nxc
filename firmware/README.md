@@ -417,10 +417,11 @@ copies banks 2 and 0 (pages 4, 5, 0, 1) into them; on a stack in its 8K, interru
 launcher, a 32K image, into those pages through MMU3, and runs it at 0x8000 (code that makes esxDOS calls from 0xC000
 must be in bank 0 itself: see "Memory" above). The launcher runs in the Next's IM2 mode with vectors of its own in
 bank 2 and its stack there, and takes, through `IDE_BANK`, ten pages in a row for Layer 2 (reserved from the highest
-it can get, 16K-aligned), one for the picture, one or more for GAMES.TXT's lines (four for 143 games), and for the update
+it can get, 16K-aligned), one for the picture, one or more for GAMES.TXT's lines (four for 240 games), one
+for each 1,024 games' table and one for their folders' names ("The list's size", below), and for the update
 (below) one page at each open for its check's part, then once a check is due its other parts (four), three data
 pages and up to eight for the network's window, and for U the plan's and the apply's parts too: about 20 pages, 160K,
-with no update work, at most 40 or so during U, on a 1MB Next's 72 (the table of pages taken holds 56). At the end the stub puts back every
+with no update work, at most 40 or so during U, on a 1MB Next's 72 (the table of pages taken holds 149). At the end the stub puts back every
 NextREG it changed (speed, Layer 2's bank, mode, clip window and whole first palette, the layers, transparency,
 fallback, interrupt control, MMU3 to MMU7), IM 1 and I, banks 2 and 0 from their copies, the drive and folder, gives
 every page back, and sets `%G` with `IDE_INTEGER_VAR`. `M_P3DOS` is never called on a stack in the 8K, and every
@@ -562,10 +563,10 @@ shows goes in `launch_say.asm`.
 
 | Where | Free | What it holds |
 |---|---:|---|
-| stub, 0x2000-0x3EFF | 137 | the stub's code and messages, the games' table, the view, a line, the reveal's and the clip's state |
-| bank 2 code, 0x8000-0xA9FF | 299 | the launcher's code but the screen's, the actions box (`launch_box.asm`), the update's task stack |
+| stub, 0x2000-0x3EFF | 73 | the stub's code and messages, the pages taken, a line with the files it accepts, the reveal's and the clip's state |
+| bank 2 code, 0x8000-0xA9FF | 159 | the launcher's code but the screen's, the actions box (`launch_box.asm`), the update's task stack |
 | bank 2 data, 0xAA00-0xBEFF | 141 | (before the page boundary the key's states start on) variables, names, paths, a folder entry, IOBUF |
-| bank 0, 0xC000-0xFFFB | 452 (+136) | the screen's code, the box's drawing, the picture's tables, the art and arrows, the texts it keeps, the update's shared area |
+| bank 0, 0xC000-0xFFFB | 323 | the screen's code, the list's lines and counts (`launch_list0.asm`), the box's drawing, the picture's tables, the art and arrows, the texts it keeps, the update's shared area |
 | part 10, slot A | 1,701 | the detail part's code and variables |
 | part 11 | 6,321 | the launcher's texts |
 
@@ -582,6 +583,23 @@ only), `inst_cfg.asm` (1K) or the ident's player (`inst_ident.asm`, 1.5K, which 
 be a page read from the tail like the texts). The art (`install_art.asm`, 4.8K) can follow the texts later: it is read
 inside the drawing loops (every glyph, every picture), so its page would have to be mapped around each one, and the
 texts alone free the room asked for.
+
+**The list's size.** Up to 4,096 games (2026-12-28; before that 400, or 64K of GAMES.TXT, which 240 patches filled, and
+the games past it were left out with nothing said). A game takes 8 bytes of a table in pages of its own (its line's
+place, its flags, what it needs, and the view's game at that place: `GT_ENTRY` in `nxc.asm`), mapped at 0x6000, or at
+0x4000 for the detail part; and its line, of GAMES.TXT, in the text pages, some 80 to 100 bytes, without the files it
+accepts, which are half of the file: the line has where they are, and `accepts_read` reads them from the card when a
+folder is looked at or a card drawn (the first pass over the folders keeps GAMES.TXT open for it). A line of the file
+may so be any length, as long as its first eight fields are within 1,023 bytes, and the files a game accepts within
+3,072 with them, 32 targets and 64 files; `make_release.py` refuses a release past any of these, or with more games
+(`check_fits`). Pages are taken
+as the list needs them. It leaves 20 for the launcher's parts, the clips and the update, but has its first 12 before
+all but 4 of those: the harness, given the 72 pages a 1MB Next has free, lists some 2,000 games of today's lengths,
+and all 4,096 with 200. Where there is no more, the
+games there was room for are listed, and the footer's second line says how many do not fit. The folders are counted, and
+NEWS.TXT's marks set, by a table of the names' hashes, so that a list ten times as long takes ten times as long to
+read, not a hundred. `tests/test_nxc_launcher.py`, `TestLongList`: 1,500 games, and 4,096, on the
+harness. Not on a Next.
 
 **The cache.** Looking at a folder costs NextZXOS a search of `c:/nxc` (66 ms a folder in OverSpec), so the launcher
 keeps what it found in `c:/nxc/LAUNCH.DAT`, which it alone writes (`launch_cache.asm`; `cache_bytes` and `read_cache`

@@ -2,7 +2,8 @@
 ; Copyright (C) 2026 NXC contributors
 ;
 ; The launcher's games: c:/nxc/_games/GAMES.TXT read into pages (each line its fields, each ended by a 0, and a line
-; never across two pages), c:/nxc/NEWS.TXT's marks, the loader's date, each game's folder looked at for its files,
+; never across two pages; the files a game accepts, the longest field by far, stay on the card, and the line has where
+; they are in the file: ACC_AT, read by targets_prepare), c:/nxc/NEWS.TXT's marks, the loader's date, each game's folder looked at for its files,
 ; and the hand-off file. tools/nxc_launcher.py holds the same rules. Part of nxc.asm's launcher (launch.asm).
 
 FIELDS          equ 9                       ; title, folder, name, publisher, version, screen, badges, trainers, accepts
@@ -14,12 +15,14 @@ F_VERSION       equ 4
 F_SCREEN        equ 5
 F_BADGES        equ 6
 F_TRAINERS      equ 7
-F_ACCEPTS       equ 8
+F_ACCEPTS       equ 8                       ; in a page: where it is in GAMES.TXT, 7 bits a byte, bit 7 set, the lowest
+ACC_AT          equ 4                       ; first (ACC_AT bytes)
 
 ; ---- lines of a file
 
-; HL: a file's name in full; DE: what to call for each line, with it in LINE (line_len long, line_over if it was
-; longer than LINE_MAX and cut). Lines end in LF; a CR is dropped. Carry if the file cannot be opened.
+; HL: a file's name in full; DE: what to call for each line, with it in LINE (line_len long; line_over if it was
+; longer than LINE_MAX, and cut there). Lines end in LF; a CR before it is dropped. GAMES.TXT (lines_sum): its length
+; and sum as well, the cache's key, and line_at where each line starts. Carry if the file cannot be opened.
 lines_of:
         ld      (line_call),de
         call    open_read
@@ -30,6 +33,8 @@ lines_of:
         ld      h,a
         ld      l,a
         ld      (line_len),hl
+        ld      (line_at),hl
+        ld      (line_at + 2),hl
 .chunk: call    ident_tick                  ; (the ident runs on while files are read)
         ld      a,(fh)
         ld      hl,IOBUF
@@ -39,7 +44,7 @@ lines_of:
         ld      a,b
         or      c
         jr      z,.end
-        ld      a,(lines_sum)               ; GAMES.TXT: its length and sum, the cache's key
+        ld      a,(lines_sum)
         or      a
         jr      z,.lines
         push    bc
@@ -54,47 +59,92 @@ lines_of:
         call    add32
         pop     bc
 .lines: ld      hl,IOBUF
-.byte:  ld      a,(hl)
-        inc     hl
-        push    hl
-        push    bc
-        call    .take
-        pop     bc
-        pop     hl
-        dec     bc
-        ld      a,b
+.next:  ld      a,b                         ; to the next LF, or the piece's end
         or      c
-        jr      nz,.byte
-        jr      .chunk
+        jr      z,.chunk
+        ld      d,h
+        ld      e,l
+        ld      a,10
+        cpir
+        push    bc
+        push    hl
+        push    af
+        jr      nz,.piece
+        dec     hl                          ; (without the LF)
+.piece: or      a
+        sbc     hl,de
+        call    .keep
+        pop     af
+        call    z,.line
+        pop     hl
+        pop     bc
+        jr      .next
 .end:   ld      hl,(line_len)               ; a last line with no LF
         ld      a,h
         or      l
-        call    nz,.line
+        call    nz,.go_line
         ld      hl,fh
         call    close_at
         or      a
         ret
-.take:  cp      13
-        ret     z
-        cp      10
-        jr      z,.line
-        ld      hl,(line_len)
-        ld      de,LINE_MAX
+.keep:  push    hl                          ; HL bytes at DE after what LINE has, to LINE_MAX
+        ld      hl,LINE_MAX
+        ld      bc,(line_len)
         or      a
-        sbc     hl,de
-        jr      nc,.over
-        add     hl,de
+        sbc     hl,bc                       ; the room
+        pop     bc
+        push    hl
+        sbc     hl,bc
+        pop     hl
+        jr      nc,.fits
+        ld      a,1
+        ld      (line_over),a
+        ld      b,h
+        ld      c,l
+.fits:  ld      a,b
+        or      c
+        ret     z
+        push    de
+        ld      hl,(line_len)
         ld      de,LINE
         add     hl,de
-        ld      (hl),a
-        ld      hl,(line_len)
-        inc     hl
+        ex      de,hl
+        pop     hl
+        ldir
+        ld      hl,-LINE
+        add     hl,de
         ld      (line_len),hl
         ret
-.over:  ld      a,1
-        ld      (line_over),a
+.line:  call    .go_line                    ; a line's end: BC, on the stack, the bytes left after it
+        pop     de                          ; (the return)
+        pop     hl
+        pop     bc
+        push    bc
+        push    hl
+        push    de
+        ld      hl,(games_len)              ; the next starts there
+        or      a
+        sbc     hl,bc
+        ld      (line_at),hl
+        ld      hl,(games_len + 2)
+        ld      bc,0
+        sbc     hl,bc
+        ld      (line_at + 2),hl
         ret
-.line:  ld      hl,(line_len)               ; its end, then the call
+.go_line:                                   ; its end, without its CR, then the call
+        ld      hl,(line_len)
+        ld      a,h
+        or      l
+        jr      z,.ended
+        ld      de,LINE - 1
+        add     hl,de
+        ld      a,(hl)
+        cp      13
+        jr      nz,.ended
+        ld      hl,(line_len)
+        dec     hl
+        ld      (line_len),hl
+.ended: ld      hl,(line_len)
         ld      de,LINE
         add     hl,de
         ld      (hl),0
@@ -118,9 +168,17 @@ load_games:
         ld      h,a
         ld      l,a
         ld      (game_count),hl
+        ld      (games_lost),hl
         ld      (text_off),hl
         ld      (games_len),hl
         ld      (games_len + 2),hl
+        ld      (cat_games),hl
+        ld      (cat_enhanced),hl
+        ld      (cat_cheats),hl
+        call    hash_start
+        ld      hl,msg_ram
+        ret     c
+        call    keep_free
         call    sum_start
         ld      a,1
         ld      (lines_sum),a
@@ -128,6 +186,7 @@ load_games:
         ld      de,games_line
         call    lines_of
         push    af
+        call    keep_give
         xor     a
         ld      (lines_sum),a
         ld      hl,sum_acc
@@ -143,116 +202,6 @@ load_games:
         scf
         ret
 
-; One line of GAMES.TXT: the first must be its magic; then each of nine fields a game.
-games_line:
-        ld      a,(games_seen)
-        or      a
-        jr      nz,.game
-        ld      hl,LINE
-        ld      ix,s_games_magic
-        call    same_exact
-        ret     nz
-        ld      a,1
-        ld      (games_seen),a
-        ret
-.game:  ld      hl,(line_len)               ; a line (the show's rows count them all)
-        ld      a,h
-        or      l
-        jr      z,.counted0
-        ld      hl,(games_rows)
-        inc     hl
-        ld      (games_rows),hl
-.counted0:
-        ld      a,(line_over)
-        or      a
-        ret     nz
-        ld      hl,(game_count)
-        ld      de,GAMES_MAX
-        or      a
-        sbc     hl,de
-        ret     nc
-        ld      hl,LINE                     ; tabs to 0s: exactly eight
-        ld      bc,(line_len)
-        ld      e,0
-.tab:   ld      a,b
-        or      c
-        jr      z,.counted
-        ld      a,(hl)
-        cp      9
-        jr      nz,.next
-        ld      (hl),0
-        inc     e
-.next:  inc     hl
-        dec     bc
-        jr      .tab
-.counted:
-        ld      a,e
-        cp      FIELDS - 1
-        ret     nz
-        xor     a                           ; a folder starting with _ (nxc/_games) is never a game
-        ld      bc,0
-        ld      hl,LINE
-        cpir
-        ld      a,(hl)
-        cp      '_'
-        ret     z
-        ld      hl,(line_len)               ; room in this page for it and its 0?
-        inc     hl
-        ld      (line_room),hl
-        ld      de,(text_off)
-        add     hl,de
-        ld      de,$2001
-        or      a
-        sbc     hl,de
-        jr      c,.room
-        ld      hl,0                        ; the next page
-        ld      (text_off),hl
-.room:  ld      hl,(text_off)
-        ld      a,h
-        or      l
-        jr      nz,.have
-        ld      a,(text_n)
-        cp      TEXT_PAGES
-        ret     nc
-        call    page_take
-        ret     c
-        ld      hl,text_n
-        ld      e,(hl)
-        inc     (hl)
-        ld      d,0
-        ld      hl,text_pages
-        add     hl,de
-        ld      (hl),a
-.have:  ld      a,(text_n)                  ; its entry: the page's place, the offset, no flags
-        dec     a
-        ld      c,a
-        ld      hl,(game_count)
-        call    game_entry
-        ld      (hl),c
-        inc     hl
-        ld      de,(text_off)
-        ld      (hl),e
-        inc     hl
-        ld      (hl),d
-        inc     hl
-        ld      (hl),0
-        ld      a,c                         ; the line into the page
-        call    text_map
-        ld      hl,$6000
-        add     hl,de
-        ex      de,hl
-        ld      hl,LINE
-        ld      bc,(line_room)
-        ldir
-        ld      hl,(text_off)
-        ld      de,(line_room)
-        add     hl,de
-        ld      (text_off),hl
-        ld      hl,(game_count)
-        inc     hl
-        ld      (game_count),hl
-        ret
-
 ; Z if the texts at HL and IX are the same, byte for byte.
 same_exact:
         ld      a,(ix)
@@ -264,24 +213,63 @@ same_exact:
         inc     ix
         jr      same_exact
 
-; HL: a game. HL: its entry in game_tab (page's place, offset 2, flags). Keeps BC.
+; HL: a game. HL: its entry (GT_ENTRY), its page mapped at 0x6000: an entry never crosses 256 bytes. Keeps BC.
 game_entry:
+        push    hl
+        call    entry_page
+        ld      a,(hl)
+        call    map3
+        pop     hl
         add     hl,hl
         add     hl,hl
-        ld      de,game_tab
+        add     hl,hl
+        ld      a,h
+        and     $1f
+        or      $60
+        ld      h,a
+        ret
+
+; HL: a game. HL: its table page's place in gt_pages. Keeps BC.
+entry_page:
+        ld      a,h
+        rrca
+        rrca
+        and     GT_PAGES - 1
+        ld      e,a
+        ld      d,0
+        ld      hl,gt_pages
         add     hl,de
         ret
 
-; HL: a game. A: its flags. Keeps BC, HL.
+; HL: a game. A: its flags; what was at 0x6000 there again. Keeps BC, HL.
 game_flags:
         push    hl
-        call    game_entry
-        inc     hl
-        inc     hl
-        inc     hl
-        ld      a,(hl)
+        ld      a,GT_FLAGS
+        call    entry_word
+        ld      a,l
         pop     hl
         ret
+
+; HL: a game (or VIEW's place), A: where in its entry. HL: the two bytes there; what was at 0x6000 there again. Keeps BC.
+entry_word:
+        push    bc
+        ld      c,a
+        ld      a,(mmu3)
+        ld      b,a
+        call    game_entry
+        ld      a,l
+        add     a,c
+        ld      l,a
+        ld      e,(hl)
+        inc     hl
+        ld      d,(hl)
+        ex      de,hl
+        ld      a,b
+        pop     bc
+        inc     a
+        ret     z                           ; (not known: the table's stays)
+        dec     a
+        jp      map3
 
 ; A: a text page's place. Maps it.
 text_map:
@@ -301,11 +289,11 @@ text_map:
 game_line:
         call    game_entry
         ld      a,(hl)
-        call    text_map
-        inc     hl
+        inc     l
         ld      e,(hl)
-        inc     hl
+        inc     l
         ld      d,(hl)
+        call    text_map
         ld      hl,$6000
         add     hl,de
         ret
@@ -354,149 +342,6 @@ fetch_title:
         ld      (de),a
         ret
 
-; ---- what GAMES.TXT holds, counted (the counts the panel ticks up when the launcher opens)
-
-; cat_games: its folders, each once; cat_patches: its games' lines; cat_enhanced: those with the E badge;
-; cat_cheats: every patch's trainers added up (tools/nxc_launcher.py, catalogue). Each folder's name's hash is kept
-; in NEEDS meanwhile (filled later by the scan or the cache), and two names compared only when their hashes are one.
-count_catalogue:
-        ld      hl,0
-        ld      (cat_games),hl
-        ld      (cat_enhanced),hl
-        ld      (cat_cheats),hl
-        ld      hl,(game_count)
-        ld      (cat_patches),hl
-        ld      hl,0
-.game:  push    hl
-        ld      de,(game_count)
-        or      a
-        sbc     hl,de
-        pop     hl
-        ret     nc
-        push    hl
-        call    fetch_line
-        ld      a,F_BADGES
-        call    field
-.badge: ld      a,(hl)
-        or      a
-        jr      z,.trainers
-        inc     hl
-        cp      'E'
-        jr      nz,.badge
-        ld      hl,(cat_enhanced)
-        inc     hl
-        ld      (cat_enhanced),hl
-.trainers:
-        ld      a,F_TRAINERS
-        call    field
-        ld      de,0
-.digit: ld      a,(hl)
-        call    is_digit
-        jr      nc,.added
-        sub     '0'
-        inc     hl
-        push    hl
-        ld      h,d                         ; DE x 10 + the digit
-        ld      l,e
-        add     hl,hl
-        add     hl,hl
-        add     hl,de
-        add     hl,hl
-        ld      e,a
-        ld      d,0
-        add     hl,de
-        ex      de,hl
-        pop     hl
-        jr      .digit
-.added: ld      hl,(cat_cheats)
-        add     hl,de
-        ld      (cat_cheats),hl
-        ld      a,F_FOLDER                  ; its folder: one not seen before?
-        call    field
-        push    hl
-        ld      de,TBUF
-        call    copy_text
-        pop     hl
-        call    hash16
-        pop     hl
-        push    hl
-        add     hl,hl
-        ld      bc,NEEDS
-        add     hl,bc
-        ld      (hl),e
-        inc     hl
-        ld      (hl),d
-        pop     hl
-        push    hl
-        call    folder_seen
-        jr      z,.next
-        ld      hl,(cat_games)
-        inc     hl
-        ld      (cat_games),hl
-.next:  pop     hl
-        inc     hl
-        jr      .game
-
-; HL: a game; DE its folder's hash, TBUF its folder. Z if an earlier game's folder is the same.
-folder_seen:
-        ld      b,h
-        ld      c,l
-        ld      hl,NEEDS
-.j:     ld      a,b
-        or      c
-        jr      z,.none
-        ld      a,(hl)
-        inc     hl
-        cp      e
-        jr      nz,.n
-        ld      a,(hl)
-        cp      d
-        jr      nz,.n
-        push    hl                          ; the same hash: the names compared
-        push    bc
-        push    de
-        ld      de,NEEDS + 1
-        or      a
-        sbc     hl,de
-        srl     h
-        rr      l                           ; the earlier game
-        call    fetch_line
-        ld      a,F_FOLDER
-        call    field
-        ld      ix,TBUF
-        call    same_exact
-        pop     de
-        pop     bc
-        pop     hl
-        ret     z
-.n:     inc     hl
-        dec     bc
-        jr      .j
-.none:  or      1
-        ret
-
-; HL: a text. DE: its hash (h x 33 + each byte, 16 bits).
-hash16: ld      de,5381
-.c:     ld      a,(hl)
-        or      a
-        ret     z
-        inc     hl
-        push    hl
-        ld      h,d
-        ld      l,e
-        add     hl,hl
-        add     hl,hl
-        add     hl,hl
-        add     hl,hl
-        add     hl,hl
-        add     hl,de
-        ld      e,a
-        ld      d,0
-        add     hl,de
-        ex      de,hl
-        pop     hl
-        jr      .c
-
 ; ---- NEWS.TXT: "N folder" or "U folder", CRLF lines; the first line for a folder counts. None, no marks.
 
 read_news:
@@ -504,58 +349,6 @@ read_news:
         ld      de,news_line
         call    lines_of
         ret
-
-news_line:
-        ld      a,(line_over)
-        or      a
-        ret     nz
-        ld      hl,(line_len)
-        ld      de,3
-        or      a
-        sbc     hl,de
-        ret     c
-        ld      a,(LINE + 1)
-        cp      ' '
-        ret     nz
-        ld      a,(LINE)
-        ld      c,GF_NEW
-        cp      'N'
-        jr      z,.mark
-        ld      c,GF_UPDATED
-        cp      'U'
-        ret     nz
-.mark:  ld      hl,0
-.game:  push    hl
-        ld      de,(game_count)
-        or      a
-        sbc     hl,de
-        pop     hl
-        ret     nc
-        push    hl
-        push    bc
-        call    game_line                   ; its folder: the second field
-        xor     a
-        ld      bc,0
-        cpir
-        ld      ix,LINE + 2
-        call    same_exact
-        pop     bc
-        pop     hl
-        jr      nz,.other
-        push    hl
-        call    game_entry
-        inc     hl
-        inc     hl
-        inc     hl
-        ld      a,(hl)
-        and     GF_NEW | GF_UPDATED
-        jr      nz,.had
-        ld      a,(hl)
-        or      c
-        ld      (hl),a
-.had:   pop     hl
-.other: inc     hl
-        jr      .game
 
 ; ---- the loader's date: the first dd.dd.dd and a 0 in c:/dot/NEXCLASH, into loader_date; nothing if none
 
@@ -668,6 +461,8 @@ scan_all:
         ld      hl,(frames)
         ld      (scan_t0),hl
         call    draw_scanning
+        ld      a,1                         ; GAMES.TXT left open from one game to the next
+        ld      (acc_keep),a
         ld      hl,0
 .game:  push    hl
         ld      de,(game_count)
@@ -679,16 +474,7 @@ scan_all:
         call    scan_game
         pop     hl
         push    hl
-        call    game_entry
-        inc     hl
-        inc     hl
-        inc     hl
-        ld      a,(hl)
-        and     ~GF_READY
-        ld      c,a
-        ld      a,(scan_ready)
-        or      c
-        ld      (hl),a
+        call    ready_put
         pop     hl
         inc     hl
         push    hl
@@ -696,11 +482,26 @@ scan_all:
         call    ident_tick
         pop     hl
         jr      .game
-.done:  ld      hl,(frames)
+.done:  xor     a
+        ld      (acc_keep),a
+        ld      hl,acc_fh
+        call    close_at
+        ld      hl,(frames)
         ld      de,(scan_t0)
         or      a
         sbc     hl,de
         ld      (scan_frames),hl
+        ret
+
+; HL: a game. GF_READY as scan_ready says.
+ready_put:
+        ld      a,GT_FLAGS
+        call    entry_at
+        ld      a,(scan_ready)
+        xor     (hl)
+        and     GF_READY
+        xor     (hl)
+        ld      (hl),a
         ret
 
 ; HL: games looked at so far. Shown, with a bar, once the looking has taken a second: every fourth, and the last.
@@ -880,9 +681,8 @@ note_needs:
         inc     c
         djnz    .t
 .store: ld      hl,(cur_line)               ; NEEDS: the target, its files' bits
-        add     hl,hl
-        ld      de,NEEDS
-        add     hl,de
+        ld      a,GT_NEEDS
+        call    entry_at
         ld      a,(nb_t)
         ld      (hl),a
         inc     hl
@@ -890,11 +690,103 @@ note_needs:
         ld      (hl),a
         ret
 
+; The files the game in LINE accepts, read from GAMES.TXT (ACC_AT) after its other fields: to the line's end, or to
+; LINE's, and then without the target cut short. HL: them, a 0 after; none if the file cannot be read.
+accepts_read:
+        ld      a,F_ACCEPTS
+        call    field
+        ld      (acc_to),hl
+        ld      a,(hl)
+        rla
+        ret     nc                          ; (read already)
+        ld      de,ACC_AT                   ; its place: 7 bits a byte, the lowest first
+        add     hl,de
+        ex      de,hl
+        ld      hl,0
+        ld      b,ACC_AT
+        xor     a                           ; AHL
+.seven: push    bc
+        ld      b,7
+.bit:   add     hl,hl
+        rla
+        djnz    .bit
+        dec     de
+        ld      c,a
+        ld      a,(de)
+        and     $7f
+        or      l
+        ld      l,a
+        ld      a,c
+        pop     bc
+        djnz    .seven
+        ld      (work32),hl
+        ld      l,a
+        ld      h,0
+        ld      (work32 + 2),hl
+        ld      hl,(acc_to)
+        ld      (hl),0                      ; none until it is read
+        ld      a,(acc_fh)
+        or      a
+        jr      nz,.open
+        ld      hl,s_games_txt
+        call    open_read
+        jr      c,.none
+        ld      (acc_fh),a
+.open:  ld      hl,work32
+        call    seek_to
+        jr      c,.end
+.piece: ld      a,(acc_fh)
+        ld      hl,IOBUF
+        ld      bc,ACC_PIECE
+        call    read_to
+        jr      c,.end
+        ld      a,b
+        or      c
+        jr      z,.end
+        ld      hl,IOBUF
+        ld      de,(acc_to)
+.byte:  ld      a,(hl)
+        cp      ' '                         ; its CR (or LF)
+        jr      c,.stop
+        ld      (de),a
+        inc     hl
+        inc     de
+        push    hl
+        ld      hl,LINE + LINE_SIZE - 1
+        or      a
+        sbc     hl,de
+        pop     hl
+        jr      z,.full
+        dec     bc
+        ld      a,b
+        or      c
+        jr      nz,.byte
+        ld      (acc_to),de
+        jr      .piece
+.full:  dec     de                          ; back to the last whole target
+        ld      a,(de)
+        or      a
+        jr      z,.first                    ; (not one is whole)
+        cp      '|'
+        jr      nz,.full
+        jr      .stop
+.first: inc     de
+        jr      .stop
+.end:   ld      de,(acc_to)
+.stop:  xor     a
+        ld      (de),a
+        ld      a,(acc_keep)
+        or      a
+        ld      hl,acc_fh
+        call    z,close_at
+.none:  ld      a,F_ACCEPTS
+        jp      field
+ACC_PIECE       equ 512
+
 ; The targets of LINE's accepts as items, ITEM_SIZE each: target, its file, length, name in LINE (ended by '*'); and
 ; target_files each target's count of files, or 0 for one this loader does not read (a .sna); target_have cleared.
 targets_prepare:
-        ld      a,F_ACCEPTS
-        call    field
+        call    accepts_read
         xor     a
         ld      (target_n),a
         ld      (item_n),a

@@ -36,6 +36,7 @@ t_keys2:        db      1, "A-Z", 2, " jump ", 1, "6 7", 2, " move ", 1, "5 8", 
 t_pkeys1:       db      4, "FIRE", 2, " play  hold ", 4, "FIRE", 2, " or ", 4, "START", 2, " actions", 0
 t_pkeys2:       db      4, G_UP, G_DOWN, 2, " move ", 4, G_LEFT, G_RIGHT, 2, " page ", 4, "A", 2, " info ", 4, "C", 2
                 db      " menu", 0
+t_lost:         db      " games do not fit in memory", 0
 t_view_ready:   db      "ready", 0
 t_view_all:     db      "all", 0
 t_view_favs:    db      "favs", 0

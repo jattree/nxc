@@ -435,6 +435,14 @@ class Launcher:
         a = self.symbols[name]
         return int.from_bytes(self.mems[at][a:a + size], "little")
 
+    def entry(self, i: int, at: int | None = None) -> bytes:
+        """The launcher's table (nxc.asm, GT_ENTRY), its i'th: the line's page and offset (3 bytes), the flags, NEEDS (2),
+        and VIEW's i'th game (2). As it was at shot `at`, or as it is now."""
+        mem = self.m.memory if at is None else self.mems[at]
+        page = mem[self.symbols["gt_pages"] + i // 1024]
+        data = self.page(page) if at is None else self.pages_at[at].get(page, bytes(0x2000))
+        return bytes(data[i % 1024 * 8:i % 1024 * 8 + 8])
+
     def string(self, address: int) -> str:
         out = bytearray()
         while self.m.memory[address]:
