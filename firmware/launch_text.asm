@@ -23,7 +23,7 @@ s_cache:        db      "c:/nxc/LAUNCH.DAT", 0
 s_show_idx:     db      "c:/nxc/_games/SHOW.IDX", 0
 s_show_pak:     db      "c:/nxc/_games/SHOW/0/00000000.PAK", 0
 s_show_magic:   db      "NXSH"
-s_cache_magic:  db      "NXCLDAT1"
+s_cache_magic:  db      "NXCLDAT2"
 s_handoff:      db      "c:/tmp/nxcgame.bas", 0
 s_plus3dos:     db      "PLUS3DOS", $1a, 1, 0
 s_sna:          db      ".SNA"

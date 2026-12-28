@@ -84,9 +84,9 @@ games_line:
         djnz    .seven
         ld      (hl),0
         inc     hl
-        ld      de,-LINE
+        ld      de,4 - LINE
         add     hl,de
-        ld      (line_room),hl              ; its length in a page
+        ld      (line_room),hl              ; its length in a page, its key (line_key) in front of it
         ld      hl,(game_count)
         ld      de,GAMES_MAX
         or      a
@@ -133,6 +133,10 @@ games_line:
         ld      (hl),c
         inc     l
         ld      de,(text_off)
+        inc     de
+        inc     de
+        inc     de
+        inc     de
         ld      (hl),e
         inc     l
         ld      (hl),d
@@ -140,11 +144,16 @@ games_line:
         ld      (hl),0
         ld      a,c                         ; the line into the page
         call    text_map
-        ld      hl,$6000
+        ld      hl,$6000 - 4
         add     hl,de
+        call    line_key
         ex      de,hl
         ld      hl,LINE
         ld      bc,(line_room)
+        dec     bc
+        dec     bc
+        dec     bc
+        dec     bc
         ldir
         ld      hl,(text_off)
         ld      de,(line_room)
