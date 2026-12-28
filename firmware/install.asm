@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX: sets up a NextZXOS card for .nxc patches, keeps it up to date, or takes nxc off it again, on the Next
 ; itself, doing what tools/setup_card.py does from a computer, with the same results byte for byte. Opened from the

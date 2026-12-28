@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part of nxc.asm's launcher, in bank 0: the update's shared area, UPD (spec/UPDATE-PARTS.md). Never given to
 ; NextZXOS: a part copies a name to NAMEBUF, or data to its own page, before a call.

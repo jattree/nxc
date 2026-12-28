@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX and the launcher's gameplay clips, by tools/setup_card.py's copy_clips and drop_clips: c:/nxc/_games's
 ; SHOW.IDX and SHOW/L/NAME.PAK (a file a game, L its folder's first letter or 0), which RELEASE.TXT lists. They are

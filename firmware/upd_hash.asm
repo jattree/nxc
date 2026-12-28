@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part 3 of c:/dot/NXC, HASH (spec/UPDATE-PARTS.md): BLAKE2s-256 streaming, the update's file hash, in slot B at
 ; 0x4000. nxc.asm includes it between disp $4000 and ent. Pure computation: its state lives in this page, so a hash

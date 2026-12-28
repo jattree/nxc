@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The launcher's screen: Layer 2 at 320x256 in its own ten pages, its memory a column at a time, 256 bytes from the
 ; top, 32 columns to a page, each mapped at 0x6000 to be drawn in. Copied from INSTALL.NEX's inst_ui.asm (col_map,

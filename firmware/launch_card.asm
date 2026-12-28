@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The panel's motion and cards (tools/nxc_launcher.py has the rules): the tape-style reveal of a picture, the card
 ; for a game with no picture, the counts ticked up when the launcher opens, the glow of NEW and UPDATED, and the

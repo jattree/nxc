@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX with a pad: a Kempston joystick, or a Mega Drive pad in Kempston mode, read as the launcher and the
 ; loader read it (launch.asm's scan_pad, each button by itself: one counts as it goes down, so one held from before or

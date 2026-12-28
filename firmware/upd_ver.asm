@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part 4 of c:/dot/NXC, VER1 (spec/UPDATE-PARTS.md): Ed25519 (RFC 8032) of the update's announcement, in slices, in
 ; slot B at 0x4000. nxc.asm includes it between disp $4000 and ent. VER2 (upd_ver2.asm) does the SHA-512 and the

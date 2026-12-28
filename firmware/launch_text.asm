@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; What the launcher says, and the names it uses. The names are copied into bank 2 before NextZXOS is given them.
 ; Part of nxc.asm's launcher (launch.asm).

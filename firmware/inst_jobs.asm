@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX's three jobs, INSTALL, UPDATE and REMOVE, each as tools/setup_card.py does them, with the checks they
 ; share and the ends of each route. Part of install.asm.

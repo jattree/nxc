@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; What the launcher says on its screens: part 11 (nxc.asm), a part of its own. Assembled at addresses below 0x2000
 ; (TXT_AT), where no text is ever read from otherwise; the routines that draw or copy a text give it to txt

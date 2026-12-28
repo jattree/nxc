@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part 7 of nxc.asm: PLAN, the update's plan, first half (spec/UPDATE-PARTS.md, "CHECK, PLAN, PLAN2, APPLY"). Slot A:
 ; runs at 0x6000 in a page of its own, on the task's stack, called by CHECK during U with part_call. Its second half,

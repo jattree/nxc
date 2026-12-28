@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The launcher's files and memory: NextZXOS's esxDOS calls (RST $08), names made short enough for it, and the 8K
 ; pages it takes, mapped one at a time at 0x6000 (MMU3). Copied from INSTALL.NEX's inst_fs.asm (map3, ide_bank, at,

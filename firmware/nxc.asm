@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; .NXC, the NXC Games launcher: a NextZXOS dot command (c:/dot/NXC) that lists the games the card has .nxc patches
 ; for, shows each one's loading picture, and hands the one chosen to the loader (.nxcload) through the main menu's

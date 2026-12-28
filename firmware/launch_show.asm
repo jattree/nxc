@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The show: a game's clips in the panel, from c:/nxc/_games/SHOW.IDX and the game's own file SHOW/<L>/<NAME>.PAK
 ; (spec/SHOW-FORMAT.md; tools/show_pack.py's read_pack and play are the reference). Once a ready game's picture (or

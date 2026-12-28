@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The stub of a .nex that carries its menu (spec/NXC-FORMAT.md, "A .nex that
 ; carries its menu"). It lies at the start of the first menu bank, M0, which the

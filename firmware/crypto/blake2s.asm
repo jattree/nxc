@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; BLAKE2s-256 (RFC 7693), unkeyed, streaming: the file hash of the update protocol (spec/UPDATE-PROTOCOL.md).
 ;
