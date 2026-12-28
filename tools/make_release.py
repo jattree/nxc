@@ -420,6 +420,21 @@ def check_update(files):
         raise Refused('the launcher could not update to this release: %s' % e) from None
 
 
+INSTALL_FILES, INSTALL_FOLDERS = 32 * 256, 16 * 256     # INSTALL.NEX's tables (TAB_PAGES and F_PAGES, firmware/install.asm)
+INSTALL_SPARE = 1024                                    # of each, left for the player's own
+
+
+def check_install(files):
+    """The release is one INSTALL.NEX can install and update to, with room for the player's own files and folders beside
+    it, else Refused. (What its memory holds is less: some 1,000 games on a 1MB Next. It says so, and changes nothing.)"""
+    paths = [line.split(b' ', 4)[4] for line in files.split(b'\r\n')[1:] if line and line.split(b' ', 4)[3] == b'c']
+    folders = {p.rsplit(b'/', 1)[0] for p in paths if b'/' in p}
+    for what, n, most in (('files', len(paths), INSTALL_FILES), ('folders', len(folders), INSTALL_FOLDERS)):
+        if n > most - INSTALL_SPARE:
+            raise Refused('INSTALL.NEX could not install this release: %d %s, and it holds %d with %d kept for the '
+                          "player's own (firmware/install.asm)" % (n, what, most, INSTALL_SPARE))
+
+
 def tail_files(nex):
     """{path: bytes} of the files INSTALL.NEX carries after its banks, by its tail's list (firmware/install.asm, "the
     tail"). Empty if it has none: an INSTALL.NEX from before releases carried them."""
@@ -692,6 +707,7 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
                                                                                                 packs)))
     check_names(name, found)
     check_update(files_list(release))
+    check_install(files_list(release))
     if make_zip:
         archive = os.path.join(out_dir, name + '.zip')
         with zipfile.ZipFile(archive + '.part', 'w', zipfile.ZIP_DEFLATED) as z:

@@ -105,6 +105,7 @@ l_menu_bak:     db      "enMenus.cfg backup",0
 l_record:       db      "Record",0
 l_installed:    db      "nxc on the card",0
 l_scan:         db      "Patch files",0
+l_scan_ahead:   db      "Room to list them",0
 l_lists:        db      "Release lists",0
 l_room_patches: db      "Room for patches",0
 

@@ -128,6 +128,19 @@ buf_page:
         pop     hl
         ret
 
+; Every single page, had from NextZXOS now if it has not been: before the lists, which take what is left, so that a
+; job short of memory finds out while it reads them and has changed nothing. (Not every use of a buffer asks whether
+; there was a page for it.) Carry and A = ERR_MEMORY if there is not the memory.
+bufs_take:
+        ld      b,SINGLE_PAGES
+.page:
+        ld      a,b
+        dec     a
+        call    buf_page
+        ret     c
+        djnz    .page
+        ret
+
 ; ---- names
 
 ; HL: a name in full, from its drive. Makes that drive the default and the name's folder the current one, and leaves

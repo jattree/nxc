@@ -792,6 +792,9 @@ class InstallMachine:
                         m.f &= ~1
                     elif code == "p3ok":
                         m.f |= 1
+                    elif function == 0x94:          # +3DOS's answers, passed on: carry clear is failure
+                        m.a = code
+                        m.f &= ~1
                     else:
                         m.a = code
                         m.f |= 1

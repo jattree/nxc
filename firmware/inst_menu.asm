@@ -22,6 +22,7 @@ lists_reset:
 ; c:/nxc (f_count).
 read_state:
         call    lists_reset
+        call    bufs_take                   ; (check_card asks again, and says so if they are not to be had)
         xor     a
         ld      (have_loader),a
         ld      (have_line),a

@@ -7,6 +7,7 @@ import contextlib
 import hashlib
 import io
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -92,6 +93,22 @@ class Release(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in (ROOT / "patches").glob("*/*.nxc")),
                          sorted(Path(k).name for k in got if k.endswith(".nxc")))
         self.assertFalse([k for k in got if k.lower().endswith(GAME_TYPES) and k != "INSTALL.NEX"])
+
+    def test_refuses_what_install_nex_does_not_hold(self):
+        """As many files and folders as its tables (firmware/install.asm) hold, less room for the player's own."""
+        L = make_release
+        source = (ROOT / "firmware" / "install.asm").read_text()
+        pages = lambda name: int(re.search(r"(?m)^%s +equ (\d+)" % name, source)[1])
+        self.assertEqual((L.INSTALL_FILES, L.INSTALL_FOLDERS), (256 * pages("TAB_PAGES"), 256 * pages("F_PAGES")))
+        line = lambda path, kind="c": "%s %08x 5 %s %s\r\n" % ("ab" * 32, 1, kind, path)
+        head = "NXC files 1 2026-12-28 1234567\r\n"
+        files = lambda n, folders: (head + "".join(line("nxc/F%d/g%d.nxc" % (i % folders, i)) for i in range(n))
+                                    + line("INSTALL.NEX", "r")).encode()
+        L.check_install(files(7168, 3072))
+        with self.assertRaisesRegex(L.Refused, "7169 files, and it holds 8192"):
+            L.check_install(files(7169, 3072))
+        with self.assertRaisesRegex(L.Refused, "3073 folders, and it holds 4096"):
+            L.check_install(files(7168, 3073))
 
     def test_refuses_games_the_launcher_would_not_list(self):
         """Every patch is one the launcher lists, with every file it accepts, and the clips' index one it reads."""
