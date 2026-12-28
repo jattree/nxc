@@ -24,14 +24,24 @@
   message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
-  Select English (the default) or Spanish with either original tape.
-  Turn Colour clash fix on for Next hardware sprites, or off for the game's
-  original graphics. Both languages work with either choice.
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Colours     Default (the game's own) plus: Original graphics, chosen on the
+              menu, off by default.
+  Enhanced    The game's own graphics, with its colour clash. A painted set,
+              colourist not named.
+
+  Note        Select English (the default) or Spanish: either original tape
+              gives both. Turn Colour clash fix off for the game's original
+              graphics; both languages work either way. In play, G and H
+              together pause the game: 2 Options (Infinite energy, live), 1
+              back, ENTER resumes.
 
 -- MENU ----------------------------------------------------------------------
-  Infinite energy starts off. You can enable it before launch or during play.
-  Press G and H together to pause. Press 2 for Options, 3 to toggle infinite
-  energy, 1 to go back, or Enter to resume.
+   1  Infinite energy
+
+  Cheats come from the archive's POKEs for this release.
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Jon Attree
@@ -41,9 +51,11 @@
               remain theirs.
 
 -- TESTING -------------------------------------------------------------------
+  Tested      All language and graphics combinations rebuild from both tapes;
+              the engine's replay check was run with infinite energy. Not yet
+              played on a physical Next.
 
-  All language and graphics combinations rebuild from both tapes. Engine replay
-  verification used infinite energy. Hardware testing is pending.
+  Nothing here claims a result on real hardware unless the line above says so.
 
 -- HOW TO USE ----------------------------------------------------------------
   Put this .nxc and the game file in the same folder on the Next's card and

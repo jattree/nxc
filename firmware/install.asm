@@ -213,7 +213,7 @@ PROG_TIME_Y     equ 219
 NAME_COLS       equ 36
 FOLDER_COST     equ 110000                  ; a folder's making, searches, opens and closes, in bytes' worth of
                                             ; time (JNext: 0.57 s a new folder of two files; 205K/s of data)
-        define  INSTALL_DATE "26.12.06"     ; INSTALL.NEX's own version, year.month.day as the loader's LOADER_DATE:
+        define  INSTALL_DATE "26.12.28"     ; INSTALL.NEX's own version, year.month.day as the loader's LOADER_DATE:
                                             ; raise it with every change. The menu shows it under THIS FOLDER and the
                                             ; end of each job under "Done"; tools/make_release.py reads it from here
                                             ; for README-INSTALL.txt, and the package scripts for the zips' names

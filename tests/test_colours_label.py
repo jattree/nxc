@@ -247,7 +247,7 @@ class ColoursOnLoader(T.Base):
 
     def test_the_loader_before_it(self) -> None:
         # 26.12.02 (main before this): the line is colours_label's, One colour, the usual way round.
-        old = subprocess.run(["git", "-C", str(T.ROOT), "show", "518c511:firmware/nexclash.asm"], capture_output=True, text=True, check=True).stdout
+        old = subprocess.run(["git", "-C", str(T.ROOT), "show", "6ce1c507:firmware/nexclash.asm"], capture_output=True, text=True, check=True).stdout
         binary, symbols = assemble_text(old)
         m = self.go(["enter"], binary, symbols)
         self.assertIn(T.row("2", "One colour", "[OFF]"), m.screens[1])

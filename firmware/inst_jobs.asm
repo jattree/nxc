@@ -54,6 +54,10 @@ job_install:
         or      a
         call    nz,plan_install
         jp      c,failed
+        ld      hl,(need)                   ; the patches' own bytes: what their step has to do (preflight_update
+        ld      (patch_need),hl             ; adds the clips' and the loader's to need)
+        ld      hl,(need+2)
+        ld      (patch_need+2),hl
         call    preflight_update
         jp      c,failed
         call    check_planned_room
@@ -258,8 +262,8 @@ install_patches:
         call    count_groups                ; the progress: bytes, and a folder's lookups each
         ld      b,h
         ld      c,l
-        ld      hl,(need)
-        ld      de,(need+2)
+        ld      hl,(patch_need)
+        ld      de,(patch_need+2)
         ld      (sum32),hl
         ld      (sum32+2),de
         call    add_folder_costs

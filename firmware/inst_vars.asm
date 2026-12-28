@@ -305,6 +305,7 @@ boot_need:     ds 4
 system_prefix: db "c:/",0
 at_drive:      db 0
 copy_requested: db 0
+patch_need:     ds 4                        ; INSTALL's patches' bytes to copy, without the clips and the loader
 error_label:   dw 0
 error_path:    dw 0
 pair_new: db 0
