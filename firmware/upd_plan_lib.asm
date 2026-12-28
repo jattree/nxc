@@ -6,23 +6,16 @@
 ; line of FILES.TXT or of the record taken apart, the walk over c:/nxc as tools/nxc_update_ref.py's scan() makes it,
 ; and the yield. The block of values PLAN hands PLAN2 (sh_start to sh_end) is laid out the same in both.
 ;
-; The table (two data pages, 1,024 entries of 16 bytes) holds a path's facts by the hash of its name in lower case:
-; +0 the hash (32 bits) and +4 a second one (16 bits), +6 its type, +7 its flags, +8 and +12 two values. Data page 3
-; holds the index (2,048 slots, each an entry's number + 1, by the hash's low 11 bits), the objects of the plan, and
-; the block PLAN hands PLAN2.
-
-PT_MAX          equ 1024
-HI_AT           equ $4000                   ; data page 3: the index,
-HI_HIGH_MASK    equ 7                       ; (2,048 slots: the hash's low 11 bits)
-OT_AT           equ $5000                   ; the objects (PLAN2's), 8 bytes each,
-OT_MAX          equ 448
-SH_AT           equ $5e00                   ; and what PLAN hands PLAN2
+; The table (upd_tab.asm) holds a path's facts by the hash of its name in lower case, and the plan's objects by the
+; first 4 bytes of theirs. What PLAN hands PLAN2 is after its index.
 
 T_FILE          equ 1                       ; a file of c:/nxc or a folder in it, as scan() lists it
 T_FOLDER        equ 2                       ; a folder of c:/nxc, or one a new file of the list goes in
 T_CLIP          equ 3                       ; a clip the list has
 T_GONE          equ 4                       ; a clip of the record the list has not
 T_MARK          equ 5                       ; a folder's name as NEWS.TXT has it once
+T_OBJ           equ 6                       ; an object of the plan (PLAN2's need), by its hash's first 4 bytes;
+                                            ; +8 where the whole of it is
 
 ; T_FILE's flags; +8 its size on the card, +12 the list's CRC, then the card's own
 FB_INLIST       equ 0                       ; the list has it
@@ -72,6 +65,7 @@ SH_SIZE         equ     sh_end - sh_start
 
 ; A: the result. Every file open closed, from anywhere in the part.
 pl_end:
+tab_fail:
         ld      sp,(pl_sp)
         push    af
         ld      hl,HND
@@ -120,205 +114,7 @@ d_off:  push    af
 hclose: call    d_off
         jp      close_at
 
-; ---- the table
-
-; HL: an entry's number. Its page at 0x4000, HL its place.
-pt_at:  push    de
-        push    hl
-        ld      a,h                         ; the page: number / 512
-        srl     a
-        ld      e,a
-        ld      d,0
-        ld      hl,upd_dpages
-        add     hl,de
-        ld      a,(hl)
-        call    map2
-        pop     hl
-        ld      a,h
-        and     1
-        ld      h,a
-        add     hl,hl
-        add     hl,hl
-        add     hl,hl
-        add     hl,hl
-        ld      de,$4000
-        add     hl,de
-        pop     de
-        ret
-
-; HL: a slot of the index. Data page 3 at 0x4000, HL its place.
-hi_at:  ld      a,(upd_dpages + 2)
-        call    map2
-        add     hl,hl
-        ld      de,HI_AT
-        add     hl,de
-        ret
-
-; A: a type. Z if the entry of hk_a, hk_b and that type is there: HL its place (its page mapped), pt_i its number.
-; NZ if not: pt_slot the slot a new one takes.
-pt_find:
-        ld      (pf_type),a
-        ld      hl,(hk_a)
-        ld      a,h
-        and     HI_HIGH_MASK
-        ld      h,a
-.probe: ld      (pt_slot),hl
-        call    hi_at
-        ld      e,(hl)
-        inc     hl
-        ld      d,(hl)
-        ld      a,d
-        or      e
-        jr      z,.none
-        dec     de
-        ld      (pt_i),de
-        ex      de,hl
-        call    pt_at
-        push    hl
-        ld      de,hk_a
-        ld      b,6
-.cmp:   ld      a,(de)
-        cp      (hl)
-        jr      nz,.next
-        inc     hl
-        inc     de
-        djnz    .cmp
-        ld      a,(pf_type)
-        cp      (hl)
-        jr      nz,.next
-        pop     hl
-        ret
-.next:  pop     hl
-        ld      hl,(pt_slot)
-        inc     hl
-        ld      a,h
-        and     HI_HIGH_MASK
-        ld      h,a
-        jr      .probe
-.none:  or      1
-        ret
-
-; A: a type. After pt_find has not found it: the entry made, its flags and values 0. HL its place, pt_i its
-; number. E_NO_RAM if the table is full.
-pt_add: ld      (pf_type),a
-        ld      hl,(pt_n)
-        ld      de,PT_MAX
-        or      a
-        sbc     hl,de
-        ld      a,E_NO_RAM
-        jp      nc,pl_end
-        ld      hl,(pt_slot)
-        call    hi_at
-        ld      de,(pt_n)
-        ld      (pt_i),de
-        inc     de
-        ld      (hl),e
-        inc     hl
-        ld      (hl),d
-        ld      (pt_n),de
-        ld      hl,(pt_i)
-        call    pt_at
-        push    hl
-        ex      de,hl
-        ld      hl,hk_a
-        ld      bc,6
-        ldir
-        ld      a,(pf_type)
-        ld      (de),a
-        inc     de
-        ld      h,d
-        ld      l,e
-        ld      (hl),0
-        inc     de
-        ld      bc,8
-        ldir
-        pop     hl
-        ret
-
-; The type and flags of entry HL (its number): A the type, C the flags, HL its place.
-pt_kind:
-        call    pt_at
-        push    hl
-        ld      de,6
-        add     hl,de
-        ld      a,(hl)
-        inc     hl
-        ld      c,(hl)
-        pop     hl
-        ret
-
-; ---- the hash of a name
-
-; The hash begun: h x 33 + each byte from 5381 (32 bits), and a second: rotated by 3, each byte XORed in (16 bits).
-hash_init:
-        ld      hl,5381
-        ld      (hk_a),hl
-        ld      hl,0
-        ld      (hk_a + 2),hl
-        ld      (hk_b),hl
-        ret
-
-; HL: a text: each character to its 0 added (in lower case, as every hash but T_MARK's). HL at its 0.
-hash_text:
-        ld      a,(hl)
-        or      a
-        ret     z
-        call    hash_ch
-        inc     hl
-        jr      hash_text
-
-; HL: a text, B (1 or more) characters of it added. HL after them.
-hash_n: ld      a,(hl)
-        call    hash_ch
-        inc     hl
-        djnz    hash_n
-        ret
-
-; A: a character added, in lower case unless hk_cs. Keeps BC, DE, HL.
-hash_ch:
-        push    hl
-        push    de
-        push    bc
-        ld      c,a
-        ld      a,(hk_cs)
-        or      a
-        ld      a,c
-        call    z,lower
-        ld      (hk_c),a
-        ld      hl,(hk_b)
-        ld      b,3
-.r:     add     hl,hl
-        jr      nc,.r0
-        inc     l
-.r0:    djnz    .r
-        xor     l
-        ld      l,a
-        ld      (hk_b),hl
-        ld      hl,(hk_a)
-        ld      de,(hk_a + 2)
-        ld      b,5
-.sh:    add     hl,hl
-        rl      e
-        rl      d
-        djnz    .sh
-        ld      bc,(hk_a)
-        add     hl,bc
-        ex      de,hl
-        ld      bc,(hk_a + 2)
-        adc     hl,bc
-        ex      de,hl
-        ld      a,(hk_c)
-        ld      c,a
-        ld      b,0
-        add     hl,bc
-        jr      nc,.n
-        inc     de
-.n:     ld      (hk_a),hl
-        ld      (hk_a + 2),de
-        pop     bc
-        pop     de
-        pop     hl
-        ret
+        include "upd_tab.asm"
 
 ; HL: a path. The hash of its folder: its text to its second '/', that '/' too (in lower case). Z if it has exactly
 ; two (nxc/FOLDER/NAME), NZ if not (and no hash made).

@@ -95,8 +95,15 @@ KEEP_MORE       equ 16                      ; and these left for the clips and t
 KEEP_PAGES      equ KEEP_FIRST + LIST_FIRST + KEEP_MORE
 LINE_MAX        equ 1023                    ; what is kept of a file's line: of GAMES.TXT's, its first eight fields
 LINE_SIZE       equ 3072                    ; and room after them for the files the game accepts, read when wanted
-MY_PAGES_MAX    equ 48 + TEXT_PAGES + GT_PAGES + 1  ; the pages the launcher takes: Layer 2's 10, the picture, the
-                                            ; list's, its folders' (1), the clips', the update's
+PT_MAX          equ 24576                   ; the check's and the plan's table (upd_tab.asm): entries at most,
+DP_INDEX        equ 0                       ; and its places in upd_dpages: the index's page,
+DP_LINKS        equ 1                       ; the links' (4,096 entries a page),
+DP_TABLE        equ 2                       ; the entries' (512 a page)
+DATA_PAGES      equ 3                       ; (these three taken with the parts, the others as the table grows)
+DP_LINKS2       equ DP_TABLE + PT_MAX / 512 ; and the links' others
+DP_MAX          equ DP_LINKS2 + PT_MAX / 4096 - 1
+MY_PAGES_MAX    equ 48 + TEXT_PAGES + GT_PAGES + 1 + DP_MAX     ; the pages the launcher takes: Layer 2's 10, the
+                                            ; picture, the list's, its folders' (1), the clips', the update's
 PATH_SIZE       equ 600                     ; c:/nxc/, a folder (to 260), /, a name (to 260)
 DIR_SIZE        equ 288                     ; F_READDIR's entry: attributes, a long name to 260 and 0, 8 more
 TARGETS_MAX     equ 32                      ; a game's targets, and the

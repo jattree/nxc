@@ -117,9 +117,9 @@ L2_BANK2        equ 18                      ; the ident's second buffer: banks 1
 RESERVED_FIRST  equ 24
 RESERVED_LAST   equ 45
 
-HEAP_PAGES      equ 32                      ; the paths: up to 256K
-TAB_PAGES       equ 8                       ; a table: up to 2048 entries of 32 bytes
-F_PAGES         equ 2                       ; the card's folders: up to 512
+HEAP_PAGES      equ 128                     ; the paths: up to 1 MB. These, and the tables', are taken as needed
+TAB_PAGES       equ 32                      ; a table: up to 8,192 entries of 32 bytes
+F_PAGES         equ 16                      ; the card's folders: up to 4,096
 COPY_PAGE_AT    equ 0                       ; the single pages, in pages1
 STREAM_PAGE_AT  equ 1
 OUT_PAGE_AT     equ 2

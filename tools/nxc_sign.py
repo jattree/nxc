@@ -20,7 +20,7 @@ The announcement (nxc/u1 on the site) is a fixed 289 bytes, CRLF lines, ASCII:
     release DATE SHORT            the release's id, as RELEASE.TXT's first line has it
     files SIZE HASH               the release's file list (nxc/DATE-SHORT/FILES.TXT): its length, 10 digits, and its
                                   BLAKE2s-256, 64 hex digits
-    needs NN                      the lowest update client that can install it (01 now)
+    needs NN                      the lowest update client that can install it (01, or 02 if it is too big for that)
     sig SIG                       Ed25519 over every byte before "sig ", 128 hex digits
 """
 import argparse, datetime, hashlib, os, re, subprocess, sys
@@ -29,7 +29,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_KEY = os.path.join(os.path.expanduser('~'), '.config', 'nxc', 'release-signing.key')
 KEY_HEAD = 'NXC release signing key 1'
 ANNOUNCE_SIZE = 289
-NEEDS = 1                       # the update client this protocol version is (spec/UPDATE-PROTOCOL.md, "needs")
+NEEDS = 2                       # the least an announcement asks of the update client: no launcher of client 1 (2026-12-03
+                                # to 2026-12-20) can put a new one in its own place (spec/UPDATE-PROTOCOL.md, "needs")
 
 
 class Refused(Exception):
@@ -508,7 +509,7 @@ def main(argv=None):
     a.add_argument('--key', default=DEFAULT_KEY)
     a.add_argument('--key-env', help='read the private key from this environment variable instead')
     a.add_argument('--seq', help='YYYYMMDDHHMMSS (default: now, UTC)')
-    a.add_argument('--needs', type=int, default=NEEDS)
+    a.add_argument('--needs', type=int, help='the lowest update client that can install it (default: by its size)')
     v = sub.add_parser('verify', help='check an announcement, and a release folder against it')
     v.add_argument('announce')
     v.add_argument('--pub', required=True)
@@ -561,7 +562,7 @@ def main(argv=None):
         elif args.cmd == 'cost':
             seed = bytes(range(32))
             pub = public_key(seed)
-            message = announcement_body('20261201000000', '2026-12-01 0123456', b'x')
+            message = announcement_body('20261201000000', '2026-12-01 0123456', b'x', needs=1)   # (the spec's)
             f = Counted()
             assert next_verify(next_tables(pub), pub, message, sign(seed, message), f)
             print('one verify: %(mul)d multiplies, %(sq)d squares, %(add)d adds, %(sub)d subtracts' % f.ops)

@@ -304,6 +304,69 @@ class Jobs(unittest.TestCase):
                           for p in (root / "nxc").rglob("*.PAK")}, clips)
         self.assertEqual(wrote(self.run_nex(root, ["2", "enter"])), [])
 
+    MANY = 520
+
+    def many(self, changed: int = 0) -> dict[str, bytes]:
+        """More than INSTALL.NEX's tables held until 2026-12-28 (2,048 files, 512 folders): 520 games of four files."""
+        return {"Game %04d (1986)(H)/Game %04d.%s" % (i, i, kind): b"%s %d%s" % (kind.encode(), i, b" new" * (i < changed))
+                for i in range(self.MANY) for kind in ("nxc", "nfo", "nxcr", "nxb")}
+
+    def many_card(self) -> Path:
+        root = self.base / "many"
+        make_card(root, CFG, release=False)
+        put_release(root, self.many())
+        return root
+
+    def many_to_update(self) -> Path:
+        """That release installed, and the next beside it: ten games changed, one gone, one new."""
+        root = self.many_card()
+        setup_card.setup(str(root), source=str(root / REL), say=lambda s: None, patches=True)
+        b = {k: v for k, v in self.many(10).items() if not k.startswith("Game %04d" % (self.MANY - 1))}
+        put_release(root, dict(b, **{"New (1988)(V)/New.nxc": b"new"}), known=known_lines(self.many()))
+        return root
+
+    def test_thousands_of_files_installed(self):
+        root = self.many_card()
+        other = self.copy(root, "many-py")
+        self.run_nex(root, ["1", "y", "enter"])
+        setup_card.setup(str(other), source=str(other / REL), say=lambda s: None, patches=True)
+        self.assertEqual(card_tree(root), card_tree(other))
+
+    def test_thousands_of_files_updated(self):
+        machine, summary = self.update_both(self.many_to_update())
+        self.assertEqual((summary["new"], summary["updated"], summary["removed"]), (1, 10, 1))
+        self.assertIn("Updated games: 10", flat(machine))
+
+    def test_too_little_memory_changes_nothing(self):
+        """However far it gets before NextZXOS has no more pages, it says so, and the card is as it was."""
+        root = self.many_to_update()
+        before = card_tree(root)
+        for pages in (24, 34, 44, 50):
+            with self.subTest(pages=pages):
+                machine = self.run_nex(root, ["2", "enter"], pages=pages)
+                self.assertIn("not enough free memory", flat(machine))
+                self.assertNotIn("Updated games", flat(machine))
+                self.assertEqual(card_tree(root), before)
+
+    def test_thousands_of_files_removed(self):
+        """The card's files are listed twice, the first time to see that the memory does; the counts are the second's."""
+        machine = self.remove_both(self.many_to_update(), True)
+        self.assertIn("Room to list them", flat(machine))
+        self.assertIn("Games removed: %d Left alone, not nxc's: 0" % self.MANY, flat(machine))
+
+    def test_too_little_memory_removes_nothing(self):
+        """REMOVE with the patches too: the card's files are listed before the first is deleted."""
+        root = self.many_to_update()
+        for name in ("_games/favs.txt", "_games/recent.txt", "_cache/1.nex"):
+            (root / "nxc" / name).parent.mkdir(exist_ok=True)
+            (root / "nxc" / name).write_bytes(b"the player's")
+        before = card_tree(root)
+        for pages in (50, 60, 64, 68):
+            with self.subTest(pages=pages):
+                machine = self.run_nex(root, ["3", "y", "y", "enter"], pages=pages)
+                self.assertIn("not enough free memory", flat(machine))
+                self.assertEqual(card_tree(root), before)
+
     def test_update_reports_path_if_an_installed_file_cannot_be_removed(self):
         root = self.installed_a("locked")
         self.to_b(root)

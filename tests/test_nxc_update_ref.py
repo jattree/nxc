@@ -332,7 +332,8 @@ class Small(unittest.TestCase):
 
     def test_an_announcement_that_needs_a_newer_client(self):
         rid = self.r1_id
-        newer = F.nxc_sign.announce(F.TEST_SEED, "20261202100000", rid, F.make_release.files_list(str(self.r1)), needs=2)
+        newer = F.nxc_sign.announce(F.TEST_SEED, "20261202100000", rid, F.make_release.files_list(str(self.r1)),
+                                    needs=ref.CLIENT + 1)
         self.tampered("/nxc/u1", newer)
         root = self.fresh()
         self.assertIn("needs INSTALL.NEX", ref.update(ref.HostCard(str(root)), self.site(), PUB, say=F.quiet))

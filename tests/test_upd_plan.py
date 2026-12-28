@@ -28,7 +28,7 @@ ref = F.ref
 HAVE = shutil.which("sjasmplus") is not None and nh.z80 is not None
 NET_AT, VER_AT = 40960, 40960 + 2 * 8192            # parts 2 and 4 in the file
 APPLY_AT = 40960 + 7 * 8192                          # part 9
-E_OK, E_STATUS, E_WRONG_COPY, E_SAME_NAME, E_UPDATED = 0, 3, 11, 24, 25
+E_OK, E_STATUS, E_WRONG_COPY, E_NO_RAM, E_SAME_NAME, E_UPDATED = 0, 3, 11, 18, 24, 25
 F_OPEN, F_CLOSE, F_WRITE, F_MKDIR, F_RMDIR, F_UNLINK, F_RENAME = 0x9A, 0x9B, 0x9E, 0xAA, 0xAB, 0xAD, 0xB0
 MODE_CREATE = 0x0E
 CANARY = 0xA5
@@ -313,6 +313,40 @@ class Plan(Twins, unittest.TestCase):
         self.assertFalse((got / "nxc" / "Gamma (1986)(C)").exists())
         self.assertTrue((got / "DOT" / "NXC.OLD").exists())
 
+    def from_the_list(self, fail=None) -> tuple[Path, nh.Launcher]:
+        """U pressed in the list with SHOW.IDX open, as it is once a clip has played. The card's games are stand-ins with
+        no picture, so it is opened here, as the launcher first reads GAMES.TXT."""
+        root = self.fresh(self.card0)
+        (root / "nxc" / "_games" / "SHOW.IDX").write_bytes(b"NXSH idx 0")
+        m, _ = self.launcher(root, self.site1)
+        at = []
+
+        def hook(_, fn, name):
+            if not at and fn == F_OPEN and name.upper().endswith("GAMES.TXT"):
+                at.append(m.free_handle())
+                m.handles[at[0]] = ["file", m.card.find("c:/nxc/_games/SHOW.IDX"), bytearray(b"NXSH idx 0"), 0, 1]
+                m.m.memory[self.symbols["show_fh"]], m.m.memory[self.symbols["show_ok"]] = at[0], 1
+            return fail(fn) if fail else None
+        m.fail = hook
+        m.steps = [("wait", 100), ("key", "u"), ("wait", 20), ("key", "space"), ("wait", 60), ("key", "space")]
+        m.start("", limit_seconds=600)
+        self.assertEqual(m.clean(), [])
+        self.assertEqual((m.var("show_ok", 1, at=1), m.var("show_fh", 1, at=1)), (1, at[0]))     # as U is pressed
+        return root, m
+
+    def test_the_clips_index_open_in_the_list_is_closed_for_the_update(self):
+        """NextZXOS writes over no open file: with it open the update stopped at SHOW.IDX (seen in OverSpec)."""
+        root, m = self.from_the_list()
+        self.assertEqual((self.result(m), m.var("upd_num")), (E_UPDATED, 0))
+        self.assertEqual((root / "nxc" / "_games" / "SHOW.IDX").read_bytes(), b"NXSH idx 1")
+        self.assertFalse((root / "nxcupd" / "PLAN.TXT").exists())
+
+    def test_the_clips_go_on_after_an_update_that_changed_nothing(self):
+        root, m = self.from_the_list(lambda fn: 6 if fn == 0xb1 else None)
+        self.assertEqual(self.result(m), 15)
+        self.assertEqual((m.var("show_ok", 1), m.var("upd_updated", 1)), (1, 0))
+        self.assertGreater(m.var("show_fh", 1), 0)
+
     def test_two_card_update_matches_reference(self):
         boot = self.fresh(self.card0)
         library = boot.with_name(boot.name + "-library")
@@ -568,6 +602,65 @@ class Plan(Twins, unittest.TestCase):
             self.assertEqual(diff(tree(root, skip=("DOT/NXC.OLD",)), done), [], "cut %d" % k)
             shutil.rmtree(root)
         print("\nU on the small card: %d cuts, %d cards" % (total[0], len(seen)), file=sys.stderr)
+
+
+@unittest.skipUnless(HAVE, "needs sjasmplus and the z80 package")
+class Large(Twins, unittest.TestCase):
+    """More than the first client's tables held (1,024 files and folders, 448 of the files to fetch): 460 games on the
+    card, 450 of them changed, one gone, one new, and the player's own files."""
+
+    GAMES, CHANGED = 460, 450
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = F.TempDir()
+        w = cls.tmp.path
+        cls.binary, cls.symbols = build()
+        cls.binary_noapply, _ = build(apply=False)
+        names = ["Game %04d (1986)(Some Software House)" % i for i in range(cls.GAMES)]
+        patches = fake_patches(w / "p0", {g: g.encode() + b" v1" for g in names})
+        r0 = Path(F.make_release.build(str(w / "r0"), patches=str(patches), make_zip=False, say=F.quiet,
+                                       date="2026-12-01", with_history=False))
+        cls.card0 = F.fake_card(w / "card0")
+        F.install(cls.card0, r0)
+        F.add_games(cls.card0, names[::3])
+        F.remake(r0, "2026-12-02", drop=[names[-1]], patches=dict(
+            {"%s/%s.nxc" % (g, g): g.encode() + b" v2" for g in names[:cls.CHANGED]}, **{"New/New.nxc": b"new"}))
+        cls.site1 = F.site_for(r0, w / "site1", "20261202100000", needs=2)
+        cls.n = 0
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_as_the_reference(self):
+        want, line = self.ref_update(self.card0, self.site1)
+        self.assertIn("1 new, %d updated, 1 removed" % self.CHANGED, line)
+        got, m, stand = self.z80_update(self.card0, self.site1)
+        self.assertEqual(self.result(m), E_UPDATED)
+        self.assertEqual(diff(tree(got), tree(want)), [])
+
+    def with_pages(self, pages, result):
+        before = tree(self.card0)
+        root = self.fresh(self.card0)
+        m, _ = self.launcher(root, self.site1, self.binary_noapply)
+        del m.free_pages[pages:]
+        m.start("update", limit_seconds=600)
+        self.assertEqual(m.clean(), [])
+        self.assertEqual(self.result(m), result)
+        self.assertLess(m.var("upd_win", 1), 8)
+        return [p for p in diff(tree(root), before)]
+
+    def test_with_no_page_left_the_window_gives_some(self):
+        """Too few free pages for the table as it grows: it takes them from NET's window, which goes on with what is
+        left (APPLY is stubbed: what is fetched is in c:/nxcupd, and nothing else on the card has changed)."""
+        changed = self.with_pages(33, E_UPDATED)
+        self.assertIn("nxcupd", changed)
+        self.assertEqual([p for p in changed if p.split("/")[0] != "nxcupd"], [])
+
+    def test_with_too_few_pages_nothing_is_changed(self):
+        """With fewer still, "Not enough free RAM", and nothing on the card changed."""
+        self.assertEqual(self.with_pages(26, E_NO_RAM), [])
 
 
 @unittest.skipUnless(HAVE, "needs sjasmplus and the z80 package")

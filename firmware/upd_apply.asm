@@ -18,6 +18,7 @@ AP_HALF         equ $0800                   ; a comparison's: as much of each fi
 AP_LINE_MAX     equ 255                     ; a step's line at most: its letter, a staged file and a path to 240
 AP_PBUF_SIZE    equ 512                     ; the plan, read a piece at a time
 AP_NAME2        equ NAMEBUF + 300           ; F_RENAME's new name
+UPD_NAME_MAX    equ 63                      ; of upd_name's 64
 AP_F_MKDIR      equ $aa
 AP_F_RMDIR      equ $ab
 AP_F_STAT       equ $ac
@@ -83,8 +84,31 @@ apply_run:
         jr      c,ap_end
         jr      ap_ok
 
+; A step the card did not take. A: NextZXOS's error, mostly. upd_num: it, and upd_name: the last name of the step's
+; path (none before the first), for the launcher to say.
 ap_card:
-        ld      a,E_CARD
+        ld      l,a
+        ld      h,0
+        ld      (upd_num),hl
+        ld      a,h
+        ld      (upd_name),a
+        ld      hl,(ap_path)
+        ld      a,h
+        or      l
+        jr      z,.end
+        call    ap_leaf
+        ld      de,upd_name
+        ld      b,UPD_NAME_MAX
+.name:  ld      a,(hl)
+        ld      (de),a
+        or      a
+        jr      z,.end
+        inc     hl
+        inc     de
+        djnz    .name
+        xor     a
+        ld      (de),a
+.end:   ld      a,E_CARD
         jr      ap_end
 ap_not_plan:
         ld      a,E_PLAN
@@ -96,6 +120,8 @@ ap_init:
         ld      (ap_h_src),a
         ld      (ap_h_dst),a
         ld      (ap_h_dir),a
+        ld      hl,0
+        ld      (ap_path),hl
         ret
 
 ; NC: go on; the launcher wants the task to end: E_CANCEL at once, every file closed.
@@ -156,6 +182,8 @@ ap_apply:
         jr      c,.step
         jr      z,.step
         call    ap_step
+        ld      hl,0                        ; (an error from here on is not of that step's file)
+        ld      (ap_path),hl
         call    ap_mark
         call    ap_yield
         jr      .step
@@ -500,8 +528,12 @@ ap_step_s:
         call    ap_name_card
         call    ap_stat
         jr      nz,.in
+        call    ap_launcher
+        jr      z,.own
         call    ap_rename
-        jp      c,ap_card
+        jr      .old
+.own:   call    ap_rename_own
+.old:   jp      c,ap_card
 .in:    ld      hl,(ap_path)                ; PATH.NEW renamed PATH
         call    ap_leaf
         ld      de,AP_NAME2
@@ -509,12 +541,26 @@ ap_step_s:
         ld      a,'N'
         call    ap_temp
         call    ap_rename
-        jp      c,ap_card
+        jr      c,.undo
         call    ap_launcher
         ret     z
         ld      a,'O'
         call    ap_temp
         jp      ap_unlink_if
+.undo:  push    af                          ; it cannot be: PATH.OLD renamed PATH again (AP_NAME2), as the card was
+        ld      a,'O'
+        call    ap_temp
+        call    ap_stat                     ; (none if there was no PATH)
+        jr      nz,.undone
+        call    ap_launcher
+        jr      z,.undo_own
+        call    ap_rename
+        jr      .undone
+.undo_own:
+        call    ap_rename_own
+.undone:
+        pop     af
+        jp      ap_card
 
 ; Z if PATH is there and holds SRC's bytes (its length, then each byte).
 ap_same:
@@ -891,6 +937,35 @@ ap_rename:
         ld      a,'*'
         rst     $08
         db      AP_F_RENAME
+        ret
+
+; The same for the file the launcher runs from (NXC, or NXC.OLD when that is undone). NextZXOS renames no file that is
+; open ("Access denied", 8; tried on 2.09, 2.10 and 2.10a), and it holds this one open to read the launcher's parts
+; from. So the file is closed, renamed and opened again under the name it has then, with nothing else run in between
+; (own_handle is what launch_upd.asm reads parts from; NextZXOS gives it its old number again, the lowest free). Carry
+; and A: the rename's error. If the file cannot be opened again, own_handle is no file's: no part can be read any more,
+; and each says so.
+ap_rename_own:
+        ld      a,(own_handle)
+        rst     $08
+        db      F_CLOSE
+        call    ap_rename
+        push    af
+        jr      c,.same                     ; not renamed: NAMEBUF as it is
+        ld      hl,AP_NAME2                 ; (its folder is the current one still)
+        push    hl
+        pop     ix
+        ld      a,'*'
+        ld      b,MODE_READ
+        rst     $08
+        db      F_OPEN
+        jr      .opened
+.same:  call    ap_open_read
+.opened:
+        jr      nc,.lost
+        ld      a,$ff                       ; (no file's: the next one opened may get the old number)
+.lost:  ld      (own_handle),a
+        pop     af
         ret
 
 ; NAMEBUF opened to read. A: its handle; carry if it cannot be.

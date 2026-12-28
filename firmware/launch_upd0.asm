@@ -5,7 +5,7 @@
 ; NextZXOS: a part copies a name to NAMEBUF, or data to its own page, before a call.
 
 upd_pages:      ds      P_LAST + 1          ; each part's page once read (0: not yet)
-upd_dpages:     ds      DATA_PAGES          ; the data pages, mapped at 0x4000 by CHECK, PLAN and APPLY
+upd_dpages:     ds      DP_MAX              ; the data pages, mapped at 0x4000 by CHECK and PLAN (0: not taken)
 upd_win:        db      0                   ; NET's window: how many pages (1 to WIN_PAGES, taken with the data pages),
 upd_win_pages:  ds      WIN_PAGES           ; and which
 mmu2:           db      BASIC_MMU2          ; what lib_call last put at 0x4000
@@ -22,8 +22,8 @@ pl_mmu2:        db      0                   ; and 0x4000
 upd_job:        db      0                   ; UJ_*
 upd_result:     db      0                   ; E_*
 upd_status:     dw      0                   ; the HTTP status, for E_STATUS
-upd_num:        ds      4                   ; for E_FULL
-upd_name:       ds      64                  ; for E_WRONG_COPY
+upd_num:        ds      4                   ; for E_FULL, and APPLY's E_CARD
+upd_name:       ds      64                  ; for E_WRONG_COPY, and APPLY's E_CARD
 upd_rx:         db      0                   ; NET: an answer is coming in
 upd_url:        ds      48                  ; NET's input: the site's path
 upd_file:       ds      32                  ; the card file to fetch into

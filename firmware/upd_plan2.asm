@@ -23,6 +23,7 @@
 
 OUT_MAX         equ 540                     ; a line written: a step's path is at most the card's two names
 OB_FIXED        equ $ff                     ; an object's source: the top byte, for one of the loader's three
+ND_KEEP_N       equ 12                      ; hk_a to pt_i, which need keeps
 RP_MAX          equ 256                     ; a path looked for (the list's are at most 240)
 
         jp      plan_emit                   ; 0x6000: from PLAN
@@ -36,7 +37,7 @@ plan_emit:
 .h:     ld      (hl),0
         inc     hl
         djnz    .h
-        ld      a,(upd_dpages + 2)          ; what PLAN found
+        ld      a,(upd_dpages + DP_INDEX)   ; what PLAN found
         call    map2
         ld      hl,SH_AT
         ld      de,sh_start
@@ -397,7 +398,18 @@ row_need:
 ; the loader's three): needed by a step (Plan.need). nm_src: NAME.OBJ, its name in c:/nxcupd. Its first use: its
 ; line in OBJS.STG, and its bytes counted in upd_staged if NAME.OBJ is not there yet. An object of that name already:
 ; the same if its whole hash is (read again from where it came), else E_SAME_NAME. plan.written counts it each time.
-need:   ld      hl,pw_written
+; Keeps the hash looked for and the entry found (hk_a to pt_i).
+need:   ld      hl,hk_a
+        ld      de,nd_keep
+        ld      bc,ND_KEEP_N
+        ldir
+        call    .need
+        ld      hl,nd_keep
+        ld      de,hk_a
+        ld      bc,ND_KEEP_N
+        ldir
+        ret
+.need:  ld      hl,pw_written
         ld      de,ob_size
         call    add32
         ld      hl,DIG
@@ -409,41 +421,24 @@ need:   ld      hl,pw_written
         djnz    .n
         ld      hl,s_obj_ext
         call    copy_text
-        ld      a,(upd_dpages + 2)          ; the objects so far
-        call    map2
-        ld      hl,OT_AT
-        ld      bc,(obj_n)
-.o:     ld      a,b
-        or      c
-        jr      z,.new
-        push    hl
-        ld      de,DIG
-        call    same4
-        jr      nz,.on
-        pop     hl
+        ld      hl,DIG                      ; the objects so far
+        ld      de,hk_a
+        ld      bc,4
+        ldir
+        ld      hl,0
+        ld      (hk_b),hl
+        ld      a,T_OBJ
+        call    pt_find
+        jr      nz,.new
         call    same_obj
         jp      z,d_off
         ld      a,E_SAME_NAME
         jp      pl_end
-.on:    pop     hl
+.new:   ld      a,T_OBJ
+        call    pt_add
         ld      de,8
         add     hl,de
-        dec     bc
-        jr      .o
-.new:   ld      bc,(obj_n)
-        push    hl
-        ld      hl,OT_MAX - 1
-        or      a
-        sbc     hl,bc
-        pop     hl
-        ld      a,E_NO_RAM
-        jp      c,pl_end
-        inc     bc
-        ld      (obj_n),bc
         ex      de,hl
-        ld      hl,DIG
-        ld      bc,4
-        ldir
         ld      hl,ob_src
         ld      bc,4
         ldir
@@ -481,7 +476,7 @@ need:   ld      hl,pw_written
 ; HL: an object of the table (its name DIG's). Z if its whole hash is DIG's: fx_dig's for one of the loader's three,
 ; else read again from its line of FILES.TXT.
 same_obj:
-        ld      de,4
+        ld      de,8
         add     hl,de
         ld      de,so_at
         ld      bc,4
@@ -1522,7 +1517,6 @@ loaders:        db      0                   ; the loader or its hand-off swapped
 patch_w:        db      0                   ; a patch file written
 news_n:         db      0                   ; a line of news
 cf_ok:          db      0                   ; a folder kept
-obj_n:          dw      0                   ; objects needed
 pw_system:      ds      4                   ; bytes written to system files
 pw_written:     ds      4                   ; plan.written
 pw_staged:      ds      4                   ; the objects' bytes not in c:/nxcupd
@@ -1554,6 +1548,7 @@ cf_len:         dw      0
 cf_st:          db      0
 ob_size:        ds      4                   ; an object's size,
 ob_path:        dw      0                   ; path,
+nd_keep:        ds      ND_KEEP_N           ; need's: the hash and entry of whoever called
 ob_src:         ds      4                   ; where its hash is,
 so_at:          ds      4
 DIG:            ds      32                  ; hash
@@ -1565,6 +1560,7 @@ RP:             ds      RP_MAX + 1
 CF_IN:          ds      RP_MAX
 CF_OUT:         ds      RP_MAX
 plan2_end:
+        ASSERT  pf_type - hk_a == ND_KEEP_N
         ASSERT  plan2_end <= $7ffc, "PLAN2 is full"
         ds      $7ffc - $, 0
         db      "NXP2"

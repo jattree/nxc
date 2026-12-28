@@ -7,8 +7,8 @@
 ;
 ; 1. STATE.TXT (or STATE.OLD) read. In the background, not due: with no clock one more open counted; the banner from
 ;    its ready line.
-; 2. The record, c:/nxc/INSTALLED.TXT, into a table in the data pages: each file's path (in lower case) as a 32-bit
-;    hash, its CRC XOR its size, the hash of its game's folder, what kind of file it is.
+; 2. The record, c:/nxc/INSTALLED.TXT, into a table in the data pages (upd_tab.asm): each file's path (in lower case)
+;    as a hash, its CRC XOR its size, the hash of its game's folder, what kind of file it is.
 ; 3. The Wi-Fi chip (NET), GET /nxc/u1: its form, then U1.TXT, or else the signature (VER1, a frame at a time); its
 ;    seq against the largest seen.
 ; 4. Up to date, or a release that needs INSTALL.NEX: said, STATE.TXT written. Otherwise FILES.TXT: the one kept if
@@ -18,15 +18,17 @@
 
 CK_LINE_MAX     equ 336                     ; a line kept: a file list's is at most 327
 CK_IOB_SIZE     equ 1024
-REC_MAX         equ 1024                    ; files of the record in the table
-REC_SIZE        equ 16                      ; hash, CRC XOR size, folder's hash, flags
-RF_SEEN         equ 1                       ; the list has it
+C_FILE          equ 1                       ; the table's types: a file of the record or of the list; +8 the record's
+                                            ; CRC XOR its size, +12 its game's folder's hash
+C_GAME          equ 2                       ; a game touched, by its folder's hash
+RF_SEEN         equ 1                       ; a file's flags: the list has it, for the card
 RF_CLIP         equ 2
 RF_LAUNCHER     equ 4
 RF_LOADER       equ 8
-LIST_MAX        equ 1024                    ; lines after the list's first
-LIST_HASHES     equ $4000                   ; data page 3: the list's paths' hashes (4K),
-GAME_HASHES     equ $5000                   ; and the games touched (4K)
+RF_REC          equ 16                      ; it is of the record
+RF_LISTED       equ 32                      ; a line of the list has its path
+LIST_MAX        equ 8192                    ; lines after the list's first
+CLIENT          equ 2                       ; this client's level (nxc_update_ref.py's CLIENT): what `needs` may ask
 U1_SIZE         equ 289
 F_FSTAT_        equ $a1
 F_UNLINK        equ $ad
@@ -106,11 +108,11 @@ chk_main:
 .seen:  call    is_current
         ld      a,E_UP_TO_DATE
         jr      z,.none
-        ld      a,(upd_u1 + 151)            ; needs: 01 or less
+        ld      a,(upd_u1 + 151)            ; needs: CLIENT or less
         cp      '0'
         jr      nz,.needs
         ld      a,(upd_u1 + 152)
-        cp      '1' + 1
+        cp      '0' + CLIENT + 1
         jr      c,.files
 .needs: ld      a,E_NEEDS
 .none:  push    af
@@ -142,6 +144,7 @@ ready_result:                               ; E_READY with upd_ready filled, or 
 
 ; A: what went wrong. Back to the task from any depth: the file closed, the chip let go; STATE.TXT as it was.
 ck_fail:
+tab_fail:
         ld      sp,(ck_sp)
         push    af
         call    d_off
@@ -200,7 +203,7 @@ upd_main:
         cp      '0'
         jr      nz,.needs
         ld      a,(upd_u1 + 152)
-        cp      '1' + 1
+        cp      '0' + CLIENT + 1
         jr      c,.files
 .needs: ld      a,E_NEEDS
         jp      ck_fail
@@ -954,13 +957,14 @@ rec_id_only:
 record_read:
         xor     a
         ld      (rec_state),a
-        ld      hl,0
-        ld      (rec_n),hl
+        call    tab_init
         xor     a
         ld      hl,s_record
         ld      de,record_line
         call    lines
         jr      c,.no
+        ld      hl,(pt_n)
+        ld      (rec_n),hl
         ld      a,(rec_state)
         cp      1
         ret     z
@@ -1020,21 +1024,20 @@ record_line:
         or      a
         ret     z
         ld      (e_path),hl
-        call    path_hash                   ; e_hash
-        call    rec_find                    ; the first of a path counts
-        ret     z
-        ld      hl,(rec_n)
-        ld      de,REC_MAX
-        or      a
-        sbc     hl,de
-        ret     nc                          ; (more than the table holds: not counted)
         call    classify                    ; e_folder, e_flags
-        ld      hl,(rec_n)
-        call    rec_addr
+        call    path_hash
+        ld      a,C_FILE
+        call    pt_find                     ; the first of a path counts
+        jp      z,d_off
+        ld      a,C_FILE
+        call    pt_add
+        ld      de,7
+        add     hl,de
+        ld      a,(e_flags)
+        or      RF_REC
+        ld      (hl),a
+        inc     hl
         ex      de,hl
-        ld      hl,e_hash
-        ld      bc,4
-        ldir
         ld      hl,e_crc                    ; CRC XOR size
         ld      ix,e_size
         ld      b,4
@@ -1046,13 +1049,9 @@ record_line:
         inc     de
         djnz    .x
         ld      hl,e_folder
-        ld      bc,5                        ; the folder's hash and the flags
+        ld      bc,4
         ldir
-        call    d_off
-        ld      hl,(rec_n)
-        inc     hl
-        ld      (rec_n),hl
-        ret
+        jp      d_off
 
 ; e_path's kind: e_folder, the hash of its game's folder (nxc/FOLDER/NAME, FOLDER not starting with _), 0 if none;
 ; e_flags: a clip (nxc/_games/show...), the launcher, the loader or its hand-off. Without regard to case.
@@ -1126,11 +1125,14 @@ classify:
         push    de
         xor     a
         ld      (de),a
-        call    hash_text                   ; DEHL... into phash
+        push    hl
+        call    hash_init
+        pop     hl
+        call    hash_text
         pop     de
         pop     af
         ld      (de),a
-        ld      hl,phash
+        ld      hl,hk_a
         ld      de,e_folder
         ld      bc,4
         ldir
@@ -1145,131 +1147,13 @@ classify:
         ld      (e_folder),a
         ret
 
-; e_path's hash, in lower case, to e_hash.
+; e_path's hash, in lower case, to hk_a and hk_b.
 path_hash:
+        call    hash_init
         ld      hl,(e_path)
-        call    hash_text
-        ld      hl,phash
-        ld      de,e_hash
-        ld      bc,4
-        ldir
-        ret
+        jp      hash_text
 
-; HL: a text, to its 0. phash: its hash in lower case, h x 33 + each byte from 5381, 32 bits.
-hash_text:
-        push    hl
-        ld      hl,5381
-        ld      (phash),hl
-        ld      hl,0
-        ld      (phash + 2),hl
-        pop     hl
-.c:     ld      a,(hl)
-        or      a
-        ret     z
-        inc     hl
-        cp      'A'
-        jr      c,.low
-        cp      'Z' + 1
-        jr      nc,.low
-        or      $20
-.low:   push    hl
-        push    af
-        ld      hl,(phash)                     ; x 33: x 32, + itself
-        ld      de,(phash + 2)
-        ld      b,5
-.sh:    add     hl,hl
-        rl      e
-        rl      d
-        djnz    .sh
-        ld      bc,(phash)
-        add     hl,bc
-        ex      de,hl
-        ld      bc,(phash + 2)
-        adc     hl,bc
-        ex      de,hl
-        pop     af                          ; + the byte
-        ld      c,a
-        ld      b,0
-        add     hl,bc
-        jr      nc,.n
-        inc     de
-.n:     ld      (phash),hl
-        ld      (phash + 2),de
-        pop     hl
-        jr      .c
-
-; HL: an index in the table. Its page mapped at 0x4000, HL its entry.
-rec_addr:
-        push    de
-        ld      a,h                         ; the page: index / 512
-        srl     a
-        ld      e,a
-        ld      d,0
-        push    hl
-        ld      hl,upd_dpages
-        add     hl,de
-        ld      a,(hl)
-        call    map2
-        pop     hl
-        ld      a,h                         ; (index mod 512) x 16
-        and     1
-        ld      h,a
-        add     hl,hl
-        add     hl,hl
-        add     hl,hl
-        add     hl,hl
-        ld      de,$4000
-        add     hl,de
-        pop     de
-        ret
-
-; Z if e_hash is in the table: rec_i its index, HL its entry (its page mapped). From the one after the last found,
-; as the list and the record are in the same order.
-rec_find:
-        ld      hl,(rec_n)
-        ld      a,h
-        or      l
-        jr      z,.none
-        ld      (rf_left),hl
-        ld      hl,(rec_hint)
-.probe: ld      de,(rec_n)                  ; (an index past the end: from the start)
-        or      a
-        sbc     hl,de
-        add     hl,de
-        jr      c,.in
-        ld      hl,0
-.in:    ld      (rec_i),hl
-        call    rec_addr
-        push    hl
-        ld      de,e_hash
-        ld      b,4
-.cmp:   ld      a,(de)
-        cp      (hl)
-        jr      nz,.next
-        inc     hl
-        inc     de
-        djnz    .cmp
-        pop     hl                          ; found
-        push    hl
-        ld      hl,(rec_i)
-        inc     hl
-        ld      (rec_hint),hl
-        pop     hl
-        xor     a
-        ret
-.next:  pop     hl
-        ld      hl,(rf_left)
-        dec     hl
-        ld      (rf_left),hl
-        ld      a,h
-        or      l
-        jr      z,.none
-        ld      hl,(rec_i)
-        inc     hl
-        jr      .probe
-.none:  call    d_off
-        or      1
-        ret
+        include "upd_tab.asm"
 
 ; ---- the announcement
 
@@ -1384,7 +1268,7 @@ is_current_hl:                              ; HL: the release offered
 ; The list the announcement names: c:/nxcupd/FILES.TXT if it is that one (its length, its hash), else fetched into
 ; FILES.NEW and swapped in; read through once, hashed, every line checked and counted (cnt_*).
 files_get:
-        ld      hl,upd_u1 + 68              ; its length: 10 digits, at most 1 MB
+        ld      hl,upd_u1 + 68              ; its length: 10 digits, at most 2 MB
         ld      de,s_files_max
         ld      b,10
         call    cmp_text
@@ -1525,22 +1409,49 @@ count_start:
         ld      (cnt_clips),hl
         ld      (cnt_bytes),hl
         ld      (cnt_bytes + 2),hl
-        ld      (rec_hint),hl
-        ld      hl,0                        ; the record's: not seen
+        ld      hl,(rec_n)                  ; the table as the record left it: what a list read before added taken out
+        ld      (pt_n),hl                   ; of each chain, whose newest entries are first,
+        ld      hl,0
+.chain: push    hl
+        call    hi_at
+.new:   ld      e,(hl)
+        inc     hl
+        ld      d,(hl)
+        ld      hl,(rec_n)
+        or      a
+        sbc     hl,de                       ; (an entry's number + 1: at most rec_n for the record's)
+        jr      nc,.head
+        ex      de,hl
+        dec     hl
+        call    lk_at
+        jr      .new
+.head:  pop     hl
+        push    hl
+        call    hi_at
+        ld      (hl),e
+        inc     hl
+        ld      (hl),d
+        pop     hl
+        inc     hl
+        ld      a,h
+        cp      high (HI_SLOTS)
+        jr      c,.chain
+        ld      hl,0                        ; and the record's not seen
 .e:     ld      de,(rec_n)
         or      a
         sbc     hl,de
         add     hl,de
-        jr      nc,.done
+        jp      nc,d_off
         push    hl
-        call    rec_addr
-        ld      de,12
+        call    pt_at
+        ld      de,7
         add     hl,de
-        res     0,(hl)                      ; RF_SEEN
+        ld      a,(hl)
+        and     255 - RF_SEEN - RF_LISTED
+        ld      (hl),a
         pop     hl
         inc     hl
         jr      .e
-.done:  jp      d_off
 
 ; A line of FILES.TXT: the first "NXC files 1 DATE SHORT" of the release; each other "HASH CRC SIZE KIND PATH"
 ; checked as nxc_update_ref.parse_files checks it, and a card file counted against the record.
@@ -1572,7 +1483,7 @@ list_line:
         or      a
         jp      nz,ls_bad_line
         ret
-.row:   ld      hl,(ls_lines)               ; at most 1,024 after the first
+.row:   ld      hl,(ls_lines)               ; at most LIST_MAX after the first
         inc     hl
         ld      (ls_lines),hl
         ld      de,LIST_MAX + 1
@@ -1628,8 +1539,17 @@ list_line:
         call    path_ok
         jp      nz,ls_bad_line
         call    path_hash                   ; one line a path, without regard to case
-        call    list_seen
-        jp      z,ls_bad_line
+        ld      a,C_FILE
+        call    pt_find
+        jr      z,.known
+        ld      a,C_FILE
+        call    pt_add
+.known: ld      de,7
+        add     hl,de
+        bit     5,(hl)                      ; RF_LISTED
+        jp      nz,ls_bad_line
+        set     5,(hl)
+        call    d_off
         ld      a,(e_kind)
         cp      'c'
         ret     nz
@@ -1638,15 +1558,14 @@ list_line:
         ld      hl,(e_crcat)                ; its CRC, XOR its size
         call    hex32
         call    crc_take
-        call    rec_find
-        jr      nz,.changed
-        push    hl                          ; seen; changed if its CRC XOR size is another
-        ld      de,12
+        ld      hl,(pt_i)
+        call    pt_at
+        ld      de,7
         add     hl,de
-        set     0,(hl)
-        pop     hl
-        ld      de,4
-        add     hl,de
+        bit     4,(hl)                      ; RF_REC
+        jr      z,.changed_m
+        set     0,(hl)                      ; RF_SEEN; changed if its CRC XOR size is another
+        inc     hl
         ld      de,e_crc
         ld      ix,e_size
         ld      b,4
@@ -1661,7 +1580,6 @@ list_line:
         jp      d_off
 .changed_m:
         call    d_off
-.changed:
         ld      hl,cnt_bytes                ; its bytes to fetch
         ld      de,e_size
         call    add32_
@@ -1672,56 +1590,6 @@ ls_bad_line:
         ld      a,1
         ld      (ls_bad),a
         jp      d_off
-
-; Z if e_hash was a line's before; added if not. NZ else.
-list_seen:
-        ld      a,(upd_dpages + 2)
-        call    map2
-        ld      hl,(ls_lines)               ; (this line's number, from 1)
-        dec     hl
-        ld      b,h
-        ld      c,l
-        ld      hl,LIST_HASHES
-.c:     ld      a,b
-        or      c
-        jr      z,.add
-        push    hl
-        ld      de,e_hash
-        ld      a,(de)
-        cp      (hl)
-        jr      nz,.n
-        inc     hl
-        inc     de
-        ld      a,(de)
-        cp      (hl)
-        jr      nz,.n
-        inc     hl
-        inc     de
-        ld      a,(de)
-        cp      (hl)
-        jr      nz,.n
-        inc     hl
-        inc     de
-        ld      a,(de)
-        cp      (hl)
-.n:     pop     hl
-        jr      z,.dup
-        inc     hl
-        inc     hl
-        inc     hl
-        inc     hl
-        dec     bc
-        jr      .c
-.add:   ex      de,hl
-        ld      hl,e_hash
-        ld      bc,4
-        ldir
-        call    d_off
-        or      1
-        ret
-.dup:   call    d_off
-        xor     a
-        ret
 
 crc_take:                                   ; hx32 to e_crc
         push    hl
@@ -1755,39 +1623,16 @@ touched:
         or      h
         or      l
         ret     z
-        ld      a,(upd_dpages + 2)
-        call    map2
-        ld      bc,(cnt_games)
-        ld      hl,GAME_HASHES
-.c:     ld      a,b
-        or      c
-        jr      z,.add
-        push    hl
-        push    bc
-        ld      de,e_folder
-        ld      b,4
-.cmp:   ld      a,(de)
-        cp      (hl)
-        jr      nz,.n
-        inc     hl
-        inc     de
-        djnz    .cmp
-.n:     pop     bc
-        pop     hl
+        ld      (hk_a + 2),hl
+        ld      hl,(e_folder)
+        ld      (hk_a),hl
+        ld      hl,0
+        ld      (hk_b),hl
+        ld      a,C_GAME
+        call    pt_find
         jp      z,d_off
-        inc     hl
-        inc     hl
-        inc     hl
-        inc     hl
-        dec     bc
-        jr      .c
-.add:   ld      a,(cnt_games + 1)           ; (at most 1,024: the list's lines)
-        cp      high (LIST_MAX)
-        jp      nc,d_off
-        ex      de,hl
-        ld      hl,e_folder
-        ld      bc,4
-        ldir
+        ld      a,C_GAME
+        call    pt_add
         ld      hl,(cnt_games)
         inc     hl
         ld      (cnt_games),hl
@@ -1802,11 +1647,15 @@ count_gone:
         add     hl,de
         jp      nc,d_off
         push    hl
-        call    rec_addr
-        ld      de,8
+        call    pt_at
+        ld      de,7
+        add     hl,de
+        ld      a,(hl)
+        ld      (e_flags),a
+        ld      de,5
         add     hl,de
         ld      de,e_folder
-        ld      bc,5
+        ld      bc,4
         ldir
         call    d_off
         ld      a,(e_flags)
@@ -2662,7 +2511,7 @@ s_old:          db      ".OLD", 0
 s_u1_url:       db      "/nxc/u1", 0
 s_nxc_url:      db      "/nxc/", 0
 s_files_tail:   db      "/FILES.TXT", 0
-s_files_max:    db      "0001048576"
+s_files_max:    db      "0002097152"
 s_installed:    db      "NXC installed ", 0
 s_files_head:   db      "NXC files 1 ", 0
 s_clips:        db      "nxc/_games/show", 0
@@ -2714,13 +2563,17 @@ st_rid_tmp:     ds      18
 st_tmp:         ds      10
 rec_state:      db      0
 rec_id:         ds      18
-rec_n:          dw      0
-rec_i:          dw      0
-rec_hint:       dw      0
-rf_left:        dw      0
+rec_n:          dw      0                   ; the record's files, the table's first
+pt_n:           dw      0                   ; entries in the table
+hk_a:           ds      4                   ; the hash (hk_b straight after it: the 6 bytes an entry starts with)
+hk_b:           dw      0
+hk_cs:          db      0
+hk_c:           db      0
+pt_slot:        dw      0
+pt_i:           dw      0
+pf_type:        db      0
 u1_kept:        db      0
-e_hash:         ds      4                   ; a line's: its path's hash,
-e_crc:          ds      4                   ; CRC,
+e_crc:          ds      4                   ; a line's: its CRC,
 e_size:         ds      4                   ; size,
 e_folder:       ds      4                   ; game's folder's hash,
 e_flags:        db      0                   ; kind
@@ -2728,7 +2581,6 @@ e_kind:         db      0
 e_path:         dw      0
 e_crcat:        dw      0
 pn_start:       dw      0
-phash:             ds      4
 n32:            ds      4
 n32b:           ds      4
 ls_bad:         db      0

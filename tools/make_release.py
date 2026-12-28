@@ -407,6 +407,34 @@ def check_fits(index, patch_list, release=None):
 
 # ---- what INSTALL.NEX carries
 
+def check_update(files):
+    """The release's file list is one the launcher's update can read (tools/nxc_update_ref.py's limits, which are its
+    own), else Refused."""
+    sys.path.insert(0, HERE)
+    import nxc_update_ref as ref
+    try:
+        if len(files) > ref.FILES_MAX:
+            raise ref.Failed('its file list is %d bytes, more than %d' % (len(files), ref.FILES_MAX))
+        ref.parse_files(files, files.split(b'\r\n', 1)[0].decode('ascii')[len('NXC files 1 '):])
+    except ref.Failed as e:
+        raise Refused('the launcher could not update to this release: %s' % e) from None
+
+
+INSTALL_FILES, INSTALL_FOLDERS = 32 * 256, 16 * 256     # INSTALL.NEX's tables (TAB_PAGES and F_PAGES, firmware/install.asm)
+INSTALL_SPARE = 1024                                    # of each, left for the player's own
+
+
+def check_install(files):
+    """The release is one INSTALL.NEX can install and update to, with room for the player's own files and folders beside
+    it, else Refused. (What its memory holds is less: some 1,000 games on a 1MB Next. It says so, and changes nothing.)"""
+    paths = [line.split(b' ', 4)[4] for line in files.split(b'\r\n')[1:] if line and line.split(b' ', 4)[3] == b'c']
+    folders = {p.rsplit(b'/', 1)[0] for p in paths if b'/' in p}
+    for what, n, most in (('files', len(paths), INSTALL_FILES), ('folders', len(folders), INSTALL_FOLDERS)):
+        if n > most - INSTALL_SPARE:
+            raise Refused('INSTALL.NEX could not install this release: %d %s, and it holds %d with %d kept for the '
+                          "player's own (firmware/install.asm)" % (n, what, most, INSTALL_SPARE))
+
+
 def tail_files(nex):
     """{path: bytes} of the files INSTALL.NEX carries after its banks, by its tail's list (firmware/install.asm, "the
     tail"). Empty if it has none: an INSTALL.NEX from before releases carried them."""
@@ -678,6 +706,8 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
         raise Refused('the release holds something it should not: %s' % sorted(found ^ expected(patch_list, clips,
                                                                                                 packs)))
     check_names(name, found)
+    check_update(files_list(release))
+    check_install(files_list(release))
     if make_zip:
         archive = os.path.join(out_dir, name + '.zip')
         with zipfile.ZipFile(archive + '.part', 'w', zipfile.ZIP_DEFLATED) as z:
@@ -711,7 +741,9 @@ def sign_release(release, out, key_file=None, key_env=None, seq=None, needs=None
     try:
         seed = nxc_sign.read_key(key_file, key_env)
         rid = read_list(os.path.join(release, LIST))[0][len('NXC release '):]
-        data = nxc_sign.announce(seed, seq or nxc_sign.seq_now(), rid, files_list(release), needs or nxc_sign.NEEDS)
+        files = files_list(release)
+        check_update(files)
+        data = nxc_sign.announce(seed, seq or nxc_sign.seq_now(), rid, files, needs or nxc_sign.NEEDS)
     except nxc_sign.Refused as e:
         raise Refused(str(e)) from None
     with open(out, 'wb') as g:
