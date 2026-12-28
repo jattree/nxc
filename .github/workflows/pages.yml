@@ -5,7 +5,7 @@ name: Publish a release
 # hand (workflow_dispatch) on a release's tag to republish it, for example after attaching its signed announcement.
 #
 # Updates over Wi-Fi (spec/UPDATE-PROTOCOL.md): the site serves a release's signed announcement as nxc/u1 only when
-# the release has one attached (nxc-update.txt, made by tools/nxc_sign.py where the private key is) and it signs this
+# the release has one attached (nxc-update.txt, which release.yml makes with tools/nxc_sign.py) and it signs this
 # very build. The public key is keys/release-public.txt; with none in the repository there is no signed part yet.
 # Without an announcement the site goes on offering the release it signed last.
 on:

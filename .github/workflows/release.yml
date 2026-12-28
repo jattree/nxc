@@ -4,10 +4,9 @@ name: Release what main holds
 # reads its list of patches and fetches those that changed. A merge that changes none of it (tests, notes, the desktop
 # applications) makes no release. Several merges close together may come out as one.
 #
-# Updates over Wi-Fi (spec/UPDATE-PROTOCOL.md): the Next takes a release only if it is signed. With the private key in
-# the secret NXC_SIGNING_KEY (environment "release", for main alone) it is signed here. Without it the release and the
-# site go up unsigned, the Next goes on being offered the last signed one, and the release is signed where the key is
-# (spec/UPDATE-PROTOCOL.md, "Signing a release").
+# Updates over Wi-Fi (spec/UPDATE-PROTOCOL.md): the Next takes a release only if it is signed. The private key is the
+# secret NXC_SIGNING_KEY of the environment "release", which gives it only to a job on main the owner has approved. So
+# the job "release" waits for that; nothing is published before it, or without the key ("Signing a release" there).
 on:
   push:
     branches: [main]
@@ -60,26 +59,24 @@ jobs:
         run: |
           python tools/make_release.py build
           python tools/cut_release.py build/nxc-install --notes build/notes.md --site '' | tee -a "$GITHUB_OUTPUT"
-      - name: Sign it, if the key is here
-        id: sign
+      - name: Sign it
         env:
           NXC_SIGNING_KEY: ${{ secrets.NXC_SIGNING_KEY }}
         run: |
-          if [ -n "$NXC_SIGNING_KEY" ]; then
-            python tools/nxc_sign.py announce build/nxc-install -o build/nxc-update.txt --key-env NXC_SIGNING_KEY
-            python tools/nxc_sign.py verify build/nxc-update.txt --pub keys/release-public.txt --release build/nxc-install
-          else
-            echo "::warning::No NXC_SIGNING_KEY: this release is not signed, so no Next is offered it over Wi-Fi yet"
+          if [ -z "$NXC_SIGNING_KEY" ]; then
+            echo "::error::The environment 'release' has no NXC_SIGNING_KEY, so nothing is published"
+            exit 1
           fi
+          python tools/nxc_sign.py announce build/nxc-install -o build/nxc-update.txt --key-env NXC_SIGNING_KEY
+          python tools/nxc_sign.py verify build/nxc-update.txt --pub keys/release-public.txt --release build/nxc-install
       - name: Publish it
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.cut.outputs.tag }}
           TITLE: ${{ steps.cut.outputs.title }}
         run: |
-          set -- build/nxc-install.zip
-          if [ -f build/nxc-update.txt ]; then set -- "$@" build/nxc-update.txt; fi
-          gh release create "$TAG" "$@" --target "$GITHUB_SHA" --title "$TITLE" --notes-file build/notes.md
+          gh release create "$TAG" build/nxc-install.zip build/nxc-update.txt --target "$GITHUB_SHA" \
+            --title "$TITLE" --notes-file build/notes.md
   site:
     needs: release
     permissions:

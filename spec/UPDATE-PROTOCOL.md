@@ -29,7 +29,7 @@ simple and automatic as possible."
 
 | Where | What | Status |
 |---|---|---|
-| The owner's computer (proposed, see "Signing a release") | the private key; signs each release's announcement | `tools/nxc_sign.py` |
+| GitHub's environment `release`, and the owner's computer | the private key; signs each release's announcement once the owner has approved it ("Signing a release") | `release.yml`, `tools/nxc_sign.py` |
 | GitHub Actions | makes a release of each push to main that changes one, lays out the site, publishes it on GitHub Pages | `release.yml`, `cut_release.py`, `pages.yml`, `pages_site.py` |
 | http://updates.fogjaw.com | plain HTTP (GitHub Pages, HTTPS not enforced on purpose: the Next's Wi-Fi chip cannot do TLS) | live |
 | The launcher, c:/dot/NXC | the daily check, U: downloader, verifier, apply, recovery | to build (Z80) |
@@ -106,9 +106,9 @@ taken from them. At most 1,024 lines after the first. Today's release has 300 li
 `.github/workflows/release.yml` runs on each push to main. It builds the release folder; if its files are the ones the
 site has already (the second part of a release's id is made from them, and `nxc/latest` gives the site's), it stops.
 Otherwise it runs every test, makes a GitHub Release (tag vYYYY.MM.DD, then .2, .3 and on in the same day; its notes
-from `patches/manifest.tsv` against the last release's), signs it if it has the key, and has `pages.yml` lay out the
-site from that tag. So the list the Next reads, FILES.TXT, is what main's `patches/` holds. Merges that come while one
-is on its way wait, and only the newest of them is then released.
+from `patches/manifest.tsv` against the last release's) once the owner has approved it, signed, and has `pages.yml` lay
+out the site from that tag. So the list the Next reads, FILES.TXT, is what main's `patches/` holds. Merges that come
+while one is on its way wait, and only the newest of them is then released.
 
 A release main cannot make fails there and changes nothing a player sees: a stale INSTALL.NEX, a list the launcher
 would not show whole (`make_release.check_fits`), a test that does not pass.
@@ -151,22 +151,25 @@ folder 700; refused inside any git work tree; never over an existing file; never
 printed as 64 hex digits. The public key goes in the repository as `keys/release-public.txt` and into the launcher.
 `.gitignore` keeps `*.key` and `release-signing*` out of the repository, and a test checks nothing tracked holds a key.
 
-**Not decided yet: where the private key lives.** Two ways, both supported by the tools. Until it is, `release.yml`
-publishes each release unsigned: it can be downloaded, and the Next goes on being offered the last signed one.
+**Where the private key lives** (decided 2026-12-28): in the secret NXC_SIGNING_KEY of GitHub's environment `release`,
+with the owner's own copy on the owner's computer. The environment gives it only to a job on main that the owner has
+approved: `release.yml` stops before the job `release` and asks. So a merge alone reaches no Next, whoever made it. The
+key is no secret of the whole repository, so no other job can read it. If it is missing the job fails there, and
+nothing is published.
 
-1. **On the owner's computer.** The signature then means "the owner approved this release", even if the GitHub account
-   or a workflow were compromised. For a release `release.yml` made, in a clean checkout of its tag:
+A release that waits for approval holds back those of later merges. Approve it, or reject it to be asked about the
+newest instead; GitHub drops it by itself after 30 days.
 
-       python3 tools/make_release.py build --no-zip --sign ~/.config/nxc/release-signing.key
-       gh release upload TAG build/nxc-update.txt
-       gh workflow run pages.yml --ref TAG                # the workflow builds, checks and publishes
+**By hand,** if the workflow cannot sign: make the release (tag and zip) and, in a clean checkout of its tag,
 
-   The workflow builds the release again from the tag and lays out the site only if the uploaded announcement signs
-   that very build (same FILES.TXT, byte for byte); otherwise it fails and the site is not changed. The build is
-   reproducible (the date is the commit's, KNOWN.TXT comes from the history), so a clean checkout of the tag on the
-   owner's computer gives the same list.
-2. **As a GitHub Actions secret,** NXC_SIGNING_KEY of the environment `release` (for main alone), with which
-   `release.yml` signs. Each merge then reaches every Next by itself, but whoever can push to main can sign.
+    python3 tools/make_release.py build --no-zip --sign ~/.config/nxc/release-signing.key
+    gh release upload TAG build/nxc-update.txt
+    gh workflow run pages.yml --ref TAG                # the workflow builds, checks and publishes
+
+The workflow builds the release again from the tag and lays out the site only if the uploaded announcement signs that
+very build (same FILES.TXT, byte for byte); otherwise it fails and the site is not changed. The build is reproducible
+(the date is the commit's, KNOWN.TXT comes from the history), so a clean checkout of the tag on the owner's computer
+gives the same list.
 
 Until a public key is in the repository, the workflow publishes the site as before, without `nxc/u1`.
 
