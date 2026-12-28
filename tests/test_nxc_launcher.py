@@ -429,6 +429,19 @@ class TestLongList(Base):
         opened = [n for f, n in again.calls[:again.first_look] if f == "0xa3"]
         self.assertEqual(opened, ["nxc"])                                               # no game's folder before the list
 
+    def test_more_than_the_pages_hold(self) -> None:
+        """Lines so long that TEXT_PAGES pages do not hold them all: as many games as the reference reads, the others in
+        the footer's count."""
+        root, _, _ = self.long_card(1, news=False)
+        text = "NXC games 1\r\n" + "".join(
+            "%s\tF%d\tP\tH, 1986\t1\tnex\t\t0\ta.tap*1\r\n" % (("%04d " % i).ljust(900 + i % 90, "w"), i % 7)
+            for i in range(900))
+        (root / "nxc" / "_games" / "GAMES.TXT").write_text(text, newline="")
+        n = len(L.read_games(text.encode()))
+        self.assertTrue(8 * L.TEXT_PAGES <= n < 900, n)
+        m = self.run_long(root, [("wait", 5), ("key", "space")], **self.BIG)
+        self.assertEqual((m.var("game_count"), m.var("games_lost")), (n, 900 - n))
+
     def test_a_long_line(self) -> None:
         """A game accepting more files than a line of LINE_MAX holds is there, and found by its last file; one with more
         than there is room for keeps the targets that are whole."""

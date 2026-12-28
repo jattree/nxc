@@ -391,8 +391,9 @@ def check_fits(index, patch_list, release=None):
     listed = {(g['folder'], g['name']) for g in games}
     lost = [name for folder, name in patch_list if (folder, name) not in listed]
     if lost:
-        raise Refused('the launcher would not list %d of the %d patches (it holds %d, tools/nxc_launcher.py): %s'
-                      % (len(lost), len(patch_list), nxc_launcher.GAMES_MAX, ', '.join(lost[:5])))
+        raise Refused('the launcher would not list %d of the %d patches (it holds %d, in %dK; tools/nxc_launcher.py): %s'
+                      % (len(lost), len(patch_list), nxc_launcher.GAMES_MAX, 8 * nxc_launcher.TEXT_PAGES,
+                         ', '.join(lost[:5])))
     whole = {tuple(line.split('\t')[1:3]): line.split('\t')[8] for line in index.decode('ascii').split('\r\n')[1:-1]}
     cut = [g['name'] for g in games if g['accepts'] != whole[g['folder'], g['name']]]
     if cut:

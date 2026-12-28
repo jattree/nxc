@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import make_release  # noqa: E402
+import nxc_launcher  # noqa: E402
 import pack_fixtures as P  # noqa: E402
 
 GAME_TYPES = (".z80", ".sna", ".tap", ".tzx", ".rzx", ".nex", ".scr", ".dsk", ".trd")
@@ -101,6 +102,12 @@ class Release(unittest.TestCase):
         L.check_fits(index(map(line, range(4096))), patches[:4096])
         with self.assertRaisesRegex(L.Refused, "would not list 1 of the 4097"):
             L.check_fits(index(map(line, range(4097))), patches)
+        wide = [line(i).replace("T%05d" % i, "T%05d" % i + "t" * 200) for i in range(4096)]     # some 235 bytes a game:
+        n = len(nxc_launcher.read_games(index(wide)))                                           # 34 or 35 a page
+        self.assertTrue(34 * nxc_launcher.TEXT_PAGES <= n < 35 * nxc_launcher.TEXT_PAGES, n)
+        L.check_fits(index(wide[:n]), patches[:n])
+        with self.assertRaisesRegex(L.Refused, "would not list 1 of the %d " % (n + 1)):
+            L.check_fits(index(wide[:n + 1]), patches[:n + 1])
         long = "|".join("a game's file, number %02d.tap*%d" % (i, i) for i in range(90))
         L.check_fits(index([line(0, long[:1500].rpartition("|")[0])]), patches[:1])
         with self.assertRaisesRegex(L.Refused, "more game files"):

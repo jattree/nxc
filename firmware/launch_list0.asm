@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The launcher's list, its part in bank 0 (launch_games.asm has the rest): a line of GAMES.TXT put in its page and its
 ; entry made, what the file holds counted, and a line of NEWS.TXT. Called by lines_of with the line in LINE. No call to
