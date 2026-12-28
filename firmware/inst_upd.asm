@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX and what an update over Wi-Fi leaves on the card (../spec/UPDATE-PROTOCOL.md, "INSTALL.NEX and
 ; c:/nxcupd"), by tools/setup_card.py's drop_update and plan_cut_short. Part of install.asm.

@@ -42,6 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 NAME = 'nxc-install'
 INSTALL_NEX = os.path.join('firmware', 'INSTALL.NEX')
+SHOW_INDEX_MAX = 65536                      # firmware/launch_show.asm seeks in it with 16 bits
 FIXED = (('dot', 'NXCLOAD'), ('nextzxos', 'NXCHAND.BAS'), ('dot', 'NXC'), ('nxc', 'README.txt'))  # sdcard/'s, in INSTALL.NEX
 SOURCE = {('dot', 'NXCLOAD'): ('dot', 'NEXCLASH')}  # the loader is installed as .nxcload; its file here keeps its name
 CARRIED_BEFORE = {'dot/NEXCLASH'}           # what an older INSTALL.NEX carried under another name: still read from it
@@ -379,7 +380,60 @@ def games_index(release_nxc, patch_list):
     return b'NXC games 1\r\n' + b''.join(('\t'.join(r) + '\r\n').encode('ascii') for r in rows)
 
 
+def check_fits(index, patch_list, release=None):
+    """Refuses a release whose games the launcher would not all list: GAMES.TXT (index) as it reads it
+    (tools/nxc_launcher.py, read_games) must give every patch, with every file it accepts; and, given the release's
+    folder, its clips' index must be one the launcher reads (below 64K). Until 2026-12-28 a list too long for the
+    launcher lost its last games with nothing said, here or on the Next."""
+    sys.path.insert(0, HERE)
+    import nxc_launcher
+    games = nxc_launcher.read_games(index)
+    listed = {(g['folder'], g['name']) for g in games}
+    lost = [name for folder, name in patch_list if (folder, name) not in listed]
+    if lost:
+        raise Refused('the launcher would not list %d of the %d patches (it holds %d, in %dK; tools/nxc_launcher.py): %s'
+                      % (len(lost), len(patch_list), nxc_launcher.GAMES_MAX, 8 * nxc_launcher.TEXT_PAGES,
+                         ', '.join(lost[:5])))
+    whole = {tuple(line.split('\t')[1:3]): line.split('\t')[8] for line in index.decode('ascii').split('\r\n')[1:-1]}
+    cut = [g['name'] for g in games if len(g['targets']) != len([t for t in whole[g['folder'], g['name']].split('|') if t])]
+    if cut:
+        raise Refused('more game files than the launcher reads for one patch (LINE_SIZE, TARGETS_MAX and ITEMS_MAX, '
+                      'tools/nxc_launcher.py): ' + ', '.join(cut[:5]))
+    show = os.path.join(release, 'nxc', GAMES[0], 'SHOW.IDX') if release else ''
+    if show and os.path.isfile(show) and os.path.getsize(show) >= SHOW_INDEX_MAX:
+        raise Refused('SHOW.IDX is %d bytes: the launcher reads one below %d (firmware/launch_show.asm, show_index)'
+                      % (os.path.getsize(show), SHOW_INDEX_MAX))
+
+
 # ---- what INSTALL.NEX carries
+
+def check_update(files):
+    """The release's file list is one the launcher's update can read (tools/nxc_update_ref.py's limits, which are its
+    own), else Refused."""
+    sys.path.insert(0, HERE)
+    import nxc_update_ref as ref
+    try:
+        if len(files) > ref.FILES_MAX:
+            raise ref.Failed('its file list is %d bytes, more than %d' % (len(files), ref.FILES_MAX))
+        ref.parse_files(files, files.split(b'\r\n', 1)[0].decode('ascii')[len('NXC files 1 '):])
+    except ref.Failed as e:
+        raise Refused('the launcher could not update to this release: %s' % e) from None
+
+
+INSTALL_FILES, INSTALL_FOLDERS = 32 * 256, 16 * 256     # INSTALL.NEX's tables (TAB_PAGES and F_PAGES, firmware/install.asm)
+INSTALL_SPARE = 1024                                    # of each, left for the player's own
+
+
+def check_install(files):
+    """The release is one INSTALL.NEX can install and update to, with room for the player's own files and folders beside
+    it, else Refused. (What its memory holds is less: some 1,000 games on a 1MB Next. It says so, and changes nothing.)"""
+    paths = [line.split(b' ', 4)[4] for line in files.split(b'\r\n')[1:] if line and line.split(b' ', 4)[3] == b'c']
+    folders = {p.rsplit(b'/', 1)[0] for p in paths if b'/' in p}
+    for what, n, most in (('files', len(paths), INSTALL_FILES), ('folders', len(folders), INSTALL_FOLDERS)):
+        if n > most - INSTALL_SPARE:
+            raise Refused('INSTALL.NEX could not install this release: %d %s, and it holds %d with %d kept for the '
+                          "player's own (firmware/install.asm)" % (n, what, most, INSTALL_SPARE))
+
 
 def tail_files(nex):
     """{path: bytes} of the files INSTALL.NEX carries after its banks, by its tail's list (firmware/install.asm, "the
@@ -642,6 +696,7 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
         g.write(index)
     clips = show_files(index, show_dir or os.path.join(root, 'show'), os.path.join(release, 'nxc', GAMES[0]),
                        say) if show else []
+    check_fits(index, patch_list, release)
     rid = write_lists(release, date, history(root) if with_history else (), root)
     found = set()
     for top, _, files in os.walk(release):
@@ -651,6 +706,8 @@ def build(out_dir, name=NAME, root=ROOT, patches=None, make_zip=True, say=print,
         raise Refused('the release holds something it should not: %s' % sorted(found ^ expected(patch_list, clips,
                                                                                                 packs)))
     check_names(name, found)
+    check_update(files_list(release))
+    check_install(files_list(release))
     if make_zip:
         archive = os.path.join(out_dir, name + '.zip')
         with zipfile.ZipFile(archive + '.part', 'w', zipfile.ZIP_DEFLATED) as z:
@@ -684,7 +741,9 @@ def sign_release(release, out, key_file=None, key_env=None, seq=None, needs=None
     try:
         seed = nxc_sign.read_key(key_file, key_env)
         rid = read_list(os.path.join(release, LIST))[0][len('NXC release '):]
-        data = nxc_sign.announce(seed, seq or nxc_sign.seq_now(), rid, files_list(release), needs or nxc_sign.NEEDS)
+        files = files_list(release)
+        check_update(files)
+        data = nxc_sign.announce(seed, seq or nxc_sign.seq_now(), rid, files, needs or nxc_sign.NEEDS)
     except nxc_sign.Refused as e:
         raise Refused(str(e)) from None
     with open(out, 'wb') as g:

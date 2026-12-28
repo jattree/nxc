@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 from check_roundtrip import check
@@ -47,6 +48,9 @@ def test_archive(archive):
         folder = Path(tmp)
         if sys.platform == "darwin":
             subprocess.run(["ditto", "-x", "-k", archive, folder], check=True)
+        elif sys.platform == "win32":           # (unpack_archive leaves out any name with ".." in it: H.A.T.E..nxc)
+            with zipfile.ZipFile(archive) as z:
+                z.extractall(folder)
         else:
             shutil.unpack_archive(archive, folder)
         package, = folder.glob("NXC-Workbench-*")

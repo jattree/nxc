@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; The actions box: everything the list does, for a pad with its directions and FIRE alone (the pad's START opens it,
 ; or FIRE held HOLD_FRAMES), over the picture. A line each: Update now (while an update is ready), Info card, Fav

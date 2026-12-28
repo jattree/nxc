@@ -18,8 +18,10 @@ import struct, sys
 
 GAMES_MAGIC = 'NXC games 1'
 FIELDS = ('title', 'folder', 'name', 'publisher', 'version', 'screen', 'badges', 'trainers', 'accepts')
-LINE_MAX = 1023                 # a longer line of GAMES.TXT is skipped
-GAMES_MAX = 400
+LINE_MAX = 1023                 # what is kept of a line of GAMES.TXT: its first eight fields must be within it
+LINE_SIZE = 3072                # they, and the files it accepts after them, read from the card when wanted: at most this
+GAMES_MAX = 4096; TEXT_PAGES = 96
+TARGETS_MAX, ITEMS_MAX = 32, 64  # of one game: its targets, and the files they name
 LIST_COLS = 16                  # a title in the list with a NEW or UPDATED mark after it
 LIST_COLS_BARE = 17             # and without one
 PANEL_COLS = 19                 # a line under the picture (to x 310: clear of a TV's right edge)
@@ -47,19 +49,33 @@ def handoff_for(game):
 
 def read_games(data):
     """The games GAMES.TXT lists, in its order, each a dict of FIELDS and its targets: a list of lists of (name,
-    length). None if it is not a games list of this version. A line of other than nine fields, or longer than
-    LINE_MAX, is skipped; at most GAMES_MAX are read."""
+    length). None if it is not a games list of this version. A line of other than nine fields, or whose first eight
+    are not within LINE_MAX, is skipped; at most GAMES_MAX are read, and as many as TEXT_PAGES pages of 8K hold (a
+    game takes its first eight fields and 5 bytes, all in one page). A folder starting with _ is no game's. Of a line
+    longer than LINE_SIZE the targets that are whole within it are kept, and of those the first TARGETS_MAX, naming
+    ITEMS_MAX files at most."""
     lines = data.split(b'\r\n')
     if lines[0] != GAMES_MAGIC.encode():
         return None
-    out = []
+    out, pages, used = [], 0, 8192
     for line in lines[1:]:
         parts = line.split(b'\t')
-        if len(line) > LINE_MAX or len(parts) != len(FIELDS):
+        if len(parts) != len(FIELDS) or line[:LINE_MAX].count(b'\t') != len(FIELDS) - 1 or parts[1][:1] == b'_':
             continue
+        size = len(line) - len(parts[-1]) + 5
+        if used + size > 8192:
+            if pages == TEXT_PAGES:
+                break
+            pages, used = pages + 1, 0
+        used += size
         g = dict(zip(FIELDS, (p.decode('latin-1') for p in parts)))
+        room = LINE_SIZE - 1 - sum(len(p) + 1 for p in parts[:-1])
+        if len(parts[-1]) >= room:
+            g['accepts'] = g['accepts'][:room].rpartition('|')[0]
         g['targets'] = [[(f.rsplit('*', 1)[0], int(f.rsplit('*', 1)[1])) for f in t.split(';')]
-                        for t in g['accepts'].split('|') if t]
+                        for t in g['accepts'].split('|') if t][:TARGETS_MAX]
+        while sum(map(len, g['targets'])) > ITEMS_MAX:
+            g['targets'].pop()
         out.append(g)
         if len(out) == GAMES_MAX:
             break
@@ -677,7 +693,7 @@ def catalogue(games):
     patches, those with the E badge, and every patch's trainers added up."""
     games = [g for g in games if not g['folder'].startswith('_')]
     cheats = sum(int(g['trainers']) for g in games if g['trainers'].isdigit())
-    return len({g['folder'] for g in games}), len(games), sum('E' in g['badges'] for g in games), cheats
+    return len({g['folder'] for g in games}), len(games), sum('E' in g['badges'] for g in games), min(cheats, 65535)
 
 
 def count_at(value, frame):

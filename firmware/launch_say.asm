@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; What the launcher says on its screens: part 11 (nxc.asm), a part of its own. Assembled at addresses below 0x2000
 ; (TXT_AT), where no text is ever read from otherwise; the routines that draw or copy a text give it to txt
@@ -36,6 +36,7 @@ t_keys2:        db      1, "A-Z", 2, " jump ", 1, "6 7", 2, " move ", 1, "5 8", 
 t_pkeys1:       db      4, "FIRE", 2, " play  hold ", 4, "FIRE", 2, " or ", 4, "START", 2, " actions", 0
 t_pkeys2:       db      4, G_UP, G_DOWN, 2, " move ", 4, G_LEFT, G_RIGHT, 2, " page ", 4, "A", 2, " info ", 4, "C", 2
                 db      " menu", 0
+t_lost:         db      " games do not fit in memory", 0
 t_view_ready:   db      "ready", 0
 t_view_all:     db      "all", 0
 t_view_favs:    db      "favs", 0
@@ -76,6 +77,9 @@ t_bx_keys2:     db      1, "ENTER ", 4, "FIRE", 2, " do ", 1, "BREAK ", 4, "C", 
 
 ; ---- the update (launch_upd_ui.asm)
 t_upd_finishing: db     "Finishing the update", 0
+t_upd_not:      db      "The update could not be finished", 0
+t_upd_error:    db      "Card error ", 0
+t_upd_way:      db      "INSTALL.NEX, 2 UPDATE, puts it right", 0
 t_u_ready:        db      "Update ready", 0
 t_colon:        db      ": ", 0
 t_comma:        db      ", ", 0

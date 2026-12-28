@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX's screen: Layer 2 at 320x256, 256 colours, in Fogjaw's look (black, lime, ivory), with the art of
 ; install_art.asm. Its memory is a column at a time, 256 bytes from the top, an 8K page holding 32 columns; each is

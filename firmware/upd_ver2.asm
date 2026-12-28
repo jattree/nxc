@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part 5 of c:/dot/NXC, VER2 (spec/UPDATE-PARTS.md): the hash half of the Ed25519 verify, for VER1 (upd_ver.asm),
 ; in slot B at 0x4000. k = SHA-512(R || A || M) mod L, in pieces of at most 64K T-states (2.9 ms at 28 MHz with the

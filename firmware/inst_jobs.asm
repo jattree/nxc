@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX's three jobs, INSTALL, UPDATE and REMOVE, each as tools/setup_card.py does them, with the checks they
 ; share and the ends of each route. Part of install.asm.
@@ -1051,18 +1051,43 @@ check_planned_room:
         call    good
         ret
 
+; REMOVE of the patches too, before it deletes anything: a card with so many files that the memory may not hold their
+; list (SCAN_AHEAD in the record) has it made once now, to stop here if it does not. The list proper is made after the
+; launcher's own files are gone, in the same pages: the text of this one is dropped.
+SCAN_AHEAD      equ 1024
+scan_ahead:
+        ld      a,(del_patches)
+        or      a
+        ret     z
+        ld      hl,(i_count)
+        ld      de,SCAN_AHEAD
+        or      a
+        sbc     hl,de
+        ret     c
+        ld      hl,(heap_top)
+        push    hl
+        ld      a,(heap_top+2)
+        push    af
+        ld      hl,l_scan_ahead
+        call    step
+        call    scan_listed
+        call    progress_end
+        call    prog_clear
+        ld      hl,0
+        ld      (c_count),hl
+        ld      (f_count),hl
+        pop     af
+        ld      (heap_top+2),a
+        pop     hl
+        ld      (heap_top),hl
+        ld      hl,r_ok
+        jp      good
+
 ; "Patch files": c:/nxc read, every file in it, and each marked nxc's or not, with the progress.
 scan_step:
         ld      hl,l_scan
         call    step
-        ld      hl,1
-        ld      (prog_total),hl
-        dec     hl
-        ld      (prog_total+2),hl
-        ld      hl,t_checking
-        call    progress_start
-        call    scan_card
-        jp      c,failed
+        call    scan_listed
         call    own_card
         jp      c,failed
         call    progress_end
@@ -1071,6 +1096,17 @@ scan_step:
         call    print_dec
         ld      hl,r_found
         jp      good
+
+scan_listed:
+        ld      hl,1
+        ld      (prog_total),hl
+        dec     hl
+        ld      (prog_total+2),hl
+        ld      hl,t_checking
+        call    progress_start
+        call    scan_card
+        ret     nc
+        jp      failed
 
 ; HL: the number of card files that are nxc's.
 count_owned:
@@ -1775,6 +1811,7 @@ job_remove:
         call    check_cfg_remove
         call    load_record_checked
         call    check_plan                  ; (an update over Wi-Fi cut short: the launcher's to finish)
+        call    scan_ahead
         ld      a,1                         ; c:/nxcupd and the update's temporary names, as the launcher goes
         call    drop_update
         call    remove_clips                ; the launcher's clips, as the loader: whether the patches go or not
@@ -2134,6 +2171,10 @@ check_card:
         ld      de,m_not_os
         jp      refuse
 .os:
+        call    bufs_take
+        ld      hl,r_no
+        ld      de,m_memory
+        jp      c,refuse
         ld      hl,c_cfg
         call    set_pa
         call    stat_pa

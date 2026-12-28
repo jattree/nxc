@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX's menu: what the card has (nxc or not, the release its record names, its patches) beside what this
 ; folder offers, and the four jobs. Part of install.asm.
@@ -22,6 +22,7 @@ lists_reset:
 ; c:/nxc (f_count).
 read_state:
         call    lists_reset
+        call    bufs_take                   ; (check_card asks again, and says so if they are not to be had)
         xor     a
         ld      (have_loader),a
         ld      (have_line),a

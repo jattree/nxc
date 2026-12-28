@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part 7 of nxc.asm: PLAN, the update's plan, first half (spec/UPDATE-PARTS.md, "CHECK, PLAN, PLAN2, APPLY"). Slot A:
 ; runs at 0x6000 in a page of its own, on the task's stack, called by CHECK during U with part_call. Its second half,
@@ -42,14 +42,7 @@ plan_make:
         ld      (kn_on),a
         ld      (hk_cs),a
         call    crc_make
-        ld      a,(upd_dpages + 2)          ; the index empty
-        call    map2
-        ld      hl,HI_AT
-        ld      de,HI_AT + 1
-        ld      bc,2048 * 2 - 1
-        ld      (hl),0
-        ldir
-        call    d_off
+        call    tab_init                    ; the table empty
         ld      hl,s1_folder                ; 1. the card
         ld      (wk_folder),hl
         ld      hl,s1_fend
@@ -85,7 +78,7 @@ plan_make:
         call    lines
         jp      c,card_fail
         call    decide                      ; 6.
-        ld      a,(upd_dpages + 2)          ; on to PLAN2
+        ld      a,(upd_dpages + DP_INDEX)   ; on to PLAN2
         call    map2
         ld      hl,sh_start
         ld      de,SH_AT

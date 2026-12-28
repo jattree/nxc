@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX's lists: CRC-32, the release's RELEASE.TXT and KNOWN.TXT, the card's record c:/nxc/INSTALLED.TXT, and
 ; what is in c:/nxc, each as a table of 32-byte entries in pages mapped at 0x6000, the paths in a heap of pages beside
@@ -192,16 +192,81 @@ heap_add:
         jr      nz,.char
         ret
 
-; The heap's text at the offset in (IX), three bytes, to DE and its 0. DE is left on the 0.
-heap_text:
+; The same for a path whose hash is in hash_want: heap_at is where another list has it already, if it does, spelled the
+; same: heap_path_r looks in the release's, heap_path_i in the record's. (The release's, the record's and the card's
+; are nearly the same paths: three copies of each left a 1MB Next no room for more than some 700 games.)
+heap_path_i:
+        ld      (hp_text),hl
+        ld      ix,hp_i
+        ld      hl,itab
+        ld      bc,(i_count)
+        jr      heap_path
+heap_path_r:
+        ld      (hp_text),hl
+        ld      ix,hp_r
+        ld      hl,rtab
+        ld      bc,(r_count)
+heap_path:
+        push    ix
+        ld      e,(ix+0)                    ; from the one after the last found: the lists are in the same order
+        ld      d,(ix+1)
+        push    bc
+        call    ent_find
+        pop     bc
+        jr      nc,.found
+        ld      de,0
+        call    ent_find
+        jr      nc,.found
+        pop     hl
+        jr      .add
+.found:
+        pop     hl
+        inc     de
+        ld      (hl),e
+        inc     hl
+        ld      (hl),d
+        ld      l,(ix+E_TEXT)
+        ld      h,(ix+E_TEXT+1)
+        ld      (heap_at),hl
+        ld      a,(ix+E_TEXT+2)
+        ld      (heap_at+2),a
+        ld      ix,heap_at
+        ld      de,(hp_text)
+        call    heap_is
+        ret     z
+.add:
+        ld      hl,(hp_text)
+        jp      heap_add
+
+; Z and NC if the heap's text at the offset in (IX), three bytes, is the one at DE (in bank 2).
+heap_is:
         ld      l,(ix+0)
         ld      h,(ix+1)
         ld      a,(ix+2)
         ld      (ht_page),a
 .char:
         push    hl
-        ld      a,(ht_page)                 ; the page: bits 13 to 17
-        add     a,a
+        ld      a,(ht_page)
+        call    heap_map
+        ld      a,(de)
+        cp      (hl)
+        pop     hl
+        ret     nz
+        or      a
+        ret     z
+        inc     de
+        inc     hl
+        ld      a,h
+        or      l
+        jr      nz,.char
+        ld      a,(ht_page)
+        inc     a
+        ld      (ht_page),a
+        jr      .char
+
+; A: the top byte of an offset on the heap, HL: the others. Its page mapped, HL its address. Keeps DE.
+heap_map:
+        add     a,a                         ; the page: bits 13 on
         add     a,a
         add     a,a
         ld      c,a
@@ -211,14 +276,26 @@ heap_text:
         rlca
         and     7
         or      c
+        push    hl
         ld      hl,heap_tab
         call    map_slot
         pop     hl
-        push    hl
         ld      a,h
         and     $1f
         or      $60
         ld      h,a
+        ret
+
+; The heap's text at the offset in (IX), three bytes, to DE and its 0. DE is left on the 0.
+heap_text:
+        ld      l,(ix+0)
+        ld      h,(ix+1)
+        ld      a,(ix+2)
+        ld      (ht_page),a
+.char:
+        push    hl
+        ld      a,(ht_page)
+        call    heap_map
         ld      a,(hl)
         ld      (de),a
         pop     hl
@@ -319,42 +396,74 @@ ent_find:
         ld      hl,(ef_table)
         call    ent_at
         jr      c,.none
-        ld      a,(hash_want)
-        ld      c,a
-.entry:
-        ld      a,(ix+E_HASH)
-        cp      c
-        jr      nz,.next
-        push    de
+        ld      a,e                         ; how many of this page: to its end (0: all 256), or as many as are left
+        neg
+        ld      b,a
+        ld      hl,(ef_left)
+        ld      a,h
+        or      a
+        jr      nz,.many
+        ld      a,b
+        or      a
+        jr      z,.left
+        cp      l
+        jr      c,.many
+.left:
+        ld      b,l
+.many:
+        ld      a,b
+        ld      (ef_n),a
         push    ix
         pop     hl
-        ld      de,hash_want
-        call    same4
-        pop     de
-        jr      z,.found
+        push    de
+        ld      de,32
+        ld      a,(hash_want)
+.entry:                                     ; (its first byte: 40 or so T-states an entry)
+        cp      (hl)
+        jr      z,.first
 .next:
-        inc     de
+        add     hl,de
+        djnz    .entry
+        pop     de
+        ld      a,(ef_n)
+        ld      c,a
+        or      a
+        jr      nz,.on
+        inc     b                           ; (B is 0 here: BC 256)
+.on:
+        ex      de,hl
+        add     hl,bc
+        ex      de,hl
         ld      hl,(ef_left)
-        dec     hl
+        or      a
+        sbc     hl,bc
         ld      (ef_left),hl
-        ld      a,h
-        or      l
-        jr      z,.none
-        ld      a,e
-        or      a
-        jr      z,.page                     ; the next page
-        push    bc
-        ld      bc,32
-        add     ix,bc
-        pop     bc
-        jr      .entry
-.found:
-        pop     hl
-        or      a
-        ret
+        jr      nz,.page
 .none:
         pop     hl
         scf
+        ret
+.first:                                     ; the other three
+        push    hl
+        push    de
+        push    bc
+        ld      de,hash_want
+        call    same4
+        pop     bc
+        pop     de
+        pop     hl
+        ld      a,(hash_want)
+        jr      nz,.next
+        push    hl                          ; found: IX on it, DE its number (its place in the page / 32)
+        pop     ix
+        add     hl,hl
+        add     hl,hl
+        add     hl,hl
+        ld      a,h
+        pop     de
+        ld      e,a
+        pop     hl
+        or      a
         ret
 
 ; ---- reading a list a line at a time
@@ -738,13 +847,23 @@ eb_from_line:
         ld      (EB+E_FHASH),hl
         ld      hl,(lp_fhash+2)
         ld      (EB+E_FHASH+2),hl
+        ld      hl,(lp_hash)
+        ld      (hash_want),hl
+        ld      hl,(lp_hash+2)
+        ld      (hash_want+2),hl
+        ld      hl,(lst_add)                ; the record: as the release has it, if it is read; the release: as the
+        ld      de,add_record               ; record has
+        or      a
+        sbc     hl,de
         ld      hl,(lp_path)
-        call    heap_add
+        jr      nz,.release
+        call    heap_path_r
+        jr      .text
+.release:
+        call    heap_path_i
+.text:
         ret     c
-        ld      hl,(heap_at)
-        ld      (EB+E_TEXT),hl
-        ld      a,(heap_at+2)
-        ld      (EB+E_TEXT+2),a
+        call    eb_text
         or      a
         ret
 
@@ -1270,7 +1389,7 @@ add_card_file:
         ld      hl,(scan_folder)
         ld      (EB+E_FOLD),hl
         ld      hl,PC
-        call    heap_add
+        call    heap_path_r
         ret     c
         call    eb_text
         ld      hl,ctab

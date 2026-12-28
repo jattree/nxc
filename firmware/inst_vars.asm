@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; INSTALL.NEX's variables and buffers, in bank 2 after its code. Part of install.asm.
 
@@ -114,6 +114,10 @@ heap_at:        ds      3
 ht_page:        db      0
 ef_table:       dw      0
 ef_left:        dw      0
+hp_text:        dw      0                   ; heap_path's text,
+hp_r:           dw      0                   ; and where it looks first in the release's table,
+hp_i:           dw      0                   ; and the record's
+ef_n:           db      0                   ; the entries looked at in this page (0: 256)
 lr_handle:      db      0
 lr_pos:         dw      0
 lr_end:         dw      0

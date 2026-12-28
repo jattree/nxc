@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Two touches on the list: the lime bar glides from row to row, and a glint runs along the header's rule now and
 ; then. Part of nxc.asm's launcher (launch.asm): the glide here, in bank 2; the glint and draw_icon_split in

@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Copyright (C) 2026 NextTang contributors
+; Copyright (C) 2026 NXC contributors
 ;
 ; Part 2 of nxc.asm: NET, the update's network part (spec/UPDATE-PARTS.md, "NET, part 2"; spec/UPDATE-PROTOCOL.md,
 ; "The fetch"). 8K at 0x6000 (slot A), its jump table first, its labels in the module `net`. The Wi-Fi chip (the
