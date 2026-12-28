@@ -60,7 +60,8 @@ class Site(unittest.TestCase):
         self.assertEqual(got["nxc/%s/FILES.TXT" % dash], self.files)
         self.assertEqual(got["nxc/%s/RELEASE.TXT" % dash], (self.release / "RELEASE.TXT").read_bytes())
         self.assertTrue(got["nxc/latest"].startswith(dash.encode() + b"\r\n"))
-        self.assertIn("nxc/%s/INDEX.TXT" % dash, got)
+        self.assertEqual(sorted(k for k in got if k.startswith("nxc/" + dash)),        # each file once, as an object
+                         ["nxc/%s/FILES.TXT" % dash, "nxc/%s/RELEASE.TXT" % dash])
         self.assertEqual(got["test/hello.txt"], b"nxc updates site: hello from GitHub Pages\r\n")
         rows = ref.parse_files(self.files, self.rid)
         objects = {k: v for k, v in got.items() if k.startswith("nxc/o/")}

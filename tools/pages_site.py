@@ -10,9 +10,7 @@ Plain files a Spectrum Next can fetch over plain HTTP, every text file CRLF (spe
     nxc/o/<h16>             every file of FILES.TXT, named by the first 16 hex digits of its BLAKE2s-256: the same
                             name for the same bytes in every release, so a Next fetches only what changed
     nxc/<id>/FILES.TXT      the release's file list (make_release.files_list), which the announcement signs
-    nxc/<id>/RELEASE.TXT    and the rest of the release folder as it is, for a PC and for `.nxc check`
-    nxc/<id>/INDEX.TXT      every file: sha256, size, short name, path (the NXCNET diagnostic reads it)
-    nxc/<id>/o/<sha16>      every file again by that short name (for INDEX.TXT)
+    nxc/<id>/RELEASE.TXT    the release's own list, for `.nxc check` of the first launchers
     nxc/latest              the current release id, its file count and total bytes (`.nxc check` reads it)
     test/hello.txt          a fixed small file for checking a Next can reach the site
     index.html              a short page for people
@@ -22,9 +20,10 @@ when no --announce is given, its FILES.TXT and RELEASE.TXT, and its objects, eac
 read the old u1 a moment before the new site went up (GitHub Pages caches each file up to 10 minutes) still finds
 every file that u1 names. If the old site cannot be read, the new one is laid out without it.
 
-Only the files of a release go on the site, and the release folder is checked first: nothing in it that is not a file
-of the release, and nothing with a game file's extension."""
-import argparse, hashlib, os, shutil, sys
+Each file is there once: GitHub Pages takes 1 GB, and a release is to hold thousands of patches. The folder as it is
+is nxc-install.zip on the GitHub Release. Only the files of a release go on the site, and the release folder is
+checked first: nothing in it that is not a file of the release, and nothing with a game file's extension."""
+import argparse, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -135,25 +134,15 @@ def lay_out(release, out, announce=None, pub=None, previous=None, say=print):
             raise Refused('the announcement does not sign this release folder: it was built differently')
         signed = announce
     base = os.path.join(out, 'nxc', rid)
-    shutil.copytree(release, base)
     write(os.path.join(base, make_release.FILES), files)
-    have = set()
+    write(os.path.join(base, make_release.LIST), read(os.path.join(release, make_release.LIST)))
+    have, count, total = set(), 0, 0
     for h, crc, size, kind, path in object_rows(files):
         data = make_release.release_file(release, path) if kind == 'c' else read(os.path.join(release, path))
         write(os.path.join(out, 'nxc', 'o', h[:16]), data)
         have.add(h[:16])
-    os.makedirs(os.path.join(base, 'o'))
-    rows, total = [], 0
-    for root, _, names in sorted(os.walk(release)):
-        for name in sorted(names):
-            path = os.path.join(root, name)
-            data = read(path)
-            digest = hashlib.sha256(data).hexdigest()
-            write(os.path.join(base, 'o', digest[:16]), data)
-            rows.append('%s %d %s %s' % (digest, len(data), digest[:16], os.path.relpath(path, release).replace(os.sep, '/')))
-            total += len(data)
-    write(os.path.join(base, 'INDEX.TXT'), ('\r\n'.join(rows) + '\r\n').encode('utf-8'))
-    write(os.path.join(out, 'nxc', 'latest'), ('%s\r\n%d files\r\n%d bytes\r\n' % (rid, len(rows), total)).encode('ascii'))
+        count, total = count + 1, total + len(data)
+    write(os.path.join(out, 'nxc', 'latest'), ('%s\r\n%d files\r\n%d bytes\r\n' % (rid, count, total)).encode('ascii'))
     if previous and pub is not None:
         old = carry_previous(previous, out, pub, have, say)
         if signed is None and old is not None:
@@ -167,10 +156,10 @@ def lay_out(release, out, announce=None, pub=None, previous=None, say=print):
         g.write('<!doctype html><meta charset="utf-8"><title>nxc updates</title>'
                 '<body style="background:#000;color:#fff9e6;font-family:monospace;padding:2em">'
                 '<h1 style="color:#c5f900">.nxc updates</h1><p>Release files for the ZX Spectrum Next. '
-                'Current release: <a style="color:#c5f900" href="nxc/%s/">%s</a>. '
+                'Current release: %s. '
                 'Patches and the installer: <a style="color:#c5f900" href="https://github.com/jattree/nxc">'
-                'github.com/jattree/nxc</a>.</p>' % (rid, rid))
-    say('site: release %s, %d files, %d bytes%s' % (rid, len(rows), total, ', signed' if signed else ''))
+                'github.com/jattree/nxc</a>.</p>' % rid)
+    say('site: release %s, %d files, %d bytes%s' % (rid, count, total, ', signed' if signed else ''))
     return rid
 
 
