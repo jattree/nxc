@@ -190,13 +190,14 @@
     "patch_info": {
       "publisher": "Vortex, 1986",
       "fix_label": "Hardware sprites",
-      "version": "1.0",
       "build_screen": "1989",
+      "version": "1.1",
       "build": "Alien Highway 1.0",
       "trainers_played": "Timer and damage checked in play. Both trainers start off.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "nex_md5": "4169efbd290b4c136b4023d46ffb68b4"
+      "nex_md5": "4169efbd290b4c136b4023d46ffb68b4",
+      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "53,962 frames, 20,092 road copies. Zero wrong pixels in 63,495,697 recorded-boundary and 58,395,736 scanout samples. Elapsed time +0.155%. (NexClash record alien_highway, verified 2026-11-28; this build is byte-identical to it)",

@@ -238,8 +238,8 @@
       "publisher": "Gremlin Graphics, 1986",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "build": "jack_the_nipper_sprites",
       "nex_md5": "d00526c4c883893bc31781e311649742",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -247,7 +247,7 @@
       "notes": "Jack, the grown-ups, the pickups and the effects (the pea, sparkles, smoke) are hardware sprites, so a figure no longer takes the colours of the room it crosses; the rooms, the panel and the text stay as the game draws them. It runs about 2% slower than the original.",
       "enhanced_1": "Every figure painted in colours of its own instead of the room's ink: Jack, the grown-ups, the pickups and the effects. Only sprite colours change.",
       "cheats_source": "Immunity is the archive's POKE (the lose-a-life call skipped); Infinite lives jumps over the lives count and its redraw. Both checked against the code.",
-      "changes": "1.0: figures as Next sprites; Enhanced colours (every figure painted) as a menu choice. | 1.0: the loading picture shows while the patch applies"
+      "changes": "1.0: figures as Next sprites; Enhanced colours (every figure painted) as a menu choice. | 1.0: the loading picture shows while the patch applies | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "IDENTICAL on one recording of 108,043 frames: 134,234 figure draws and 28,962 screen copies checked at every hook, every sprite pixel against the original's drawing; 7 deliberately broken builds detected.",

@@ -223,11 +223,11 @@
     "patch_info": {
       "publisher": "Mastertronic Plus",
       "fix_label": "Cyan fighters",
-      "version": "1.1",
       "build_screen": "4128",
+      "version": "1.2",
       "trainers_played": "Lives, credits and seconds are held independently.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.1: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small loader of the patch's own that hands the game each mission from memory filled from your tape. The fixed game is byte for byte 1.0's. 1.0: the fighters and pickups are Next sprites in cyan across coloured scenery, with their black detail kept; the scenery, score and mission text keep the original colours. Cyan fighters can be switched off for the original look.",
+      "changes": "1.1: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small loader of the patch's own that hands the game each mission from memory filled from your tape. The fixed game is byte for byte 1.0's. 1.0: the fighters and pickups are Next sprites in cyan across coloured scenery, with their black detail kept; the scenery, score and mission text keep the original colours. Cyan fighters can be switched off for the original look. | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only)",
       "cheats_source": "Infinite lives is the archive POKE for this release; Infinite credits and Freeze timer were written for this patch. Each holds through all seven missions and after a rewind. All three off by default.",
       "nex_md5": "db4bc831a4bf171efbf59ba1801775f7",
       "notes": "Keep the tape beside the patch. Each next mission loads automatically when you follow the game's prompt, with Cyan fighters on or off.",

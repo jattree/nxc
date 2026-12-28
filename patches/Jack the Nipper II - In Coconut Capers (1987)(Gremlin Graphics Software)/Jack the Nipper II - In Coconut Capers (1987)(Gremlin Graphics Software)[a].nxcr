@@ -194,8 +194,8 @@
       "publisher": "Gremlin Graphics, 1987",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "build": "jack_the_nipper_2_sprites",
       "nex_md5": "61ff3f9e322a199dc978e3b3df7eaf85",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -203,7 +203,7 @@
       "notes": "Jack, the natives, the monkeys, the lion, the hippo, scorpions, snakes, birds and the pickups are hardware sprites, so a figure no longer takes the colours of the scenery it crosses; the scenery, the swinging rope, the panel and the text stay as the game draws them. It runs about 4.5% slower than the original.",
       "enhanced_1": "Every figure painted in colours of its own: Jack, the jungle's creatures and people, and the pickups. Only sprite colours change.",
       "cheats_source": "Infinite lives and Infinite ammo are the archive's POKEs; Immunity returns from the death routine after it clears its counters, so a death never starts and a long fall lands. All checked against the code.",
-      "changes": "1.0: figures as Next sprites; Enhanced colours (every figure painted) as a menu choice. | 1.0: the loading picture shows while the patch applies"
+      "changes": "1.0: figures as Next sprites; Enhanced colours (every figure painted) as a menu choice. | 1.0: the loading picture shows while the patch applies | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "IDENTICAL on one recording of 158,593 frames: 142,528 figure blits and 55,675 screen copies checked at every hook, every sprite pixel against the original's drawing; 10 deliberately broken builds detected.",

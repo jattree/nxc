@@ -219,14 +219,15 @@
     "patch_info": {
       "publisher": "Martech, 1987",
       "patch_by": "Jon Attree",
-      "version": "1.0",
       "build_screen": "1348",
+      "version": "1.1",
       "build": "nemesis_the_warlock_sprites",
       "nex_md5": "9e20d8e7cf40ae4d654bdc59ba7111dd",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: on the menu 1, 2 or 3 picks a control set, 4 defines keys, 5 starts. Nemesis, the creatures and the shots are hardware sprites, so they no longer take the colours of the scenery they cross; the scenery and the panel stay as the game draws them. The Erbe re-release, from its tape. Proven on a long recorded game; later levels and the define-keys screen are not in it.",
       "tested": "NexClash differential verification against a 134,980-frame recording; simulated boot; run from its menu in OverSpec; played on a Next in a first round (2026-11-03); Tang FPGA board: loads and plays.",
-      "cheats_source": "From an archive .pok for this re-release, each checked against its code: the energy subtraction, the bullet count's decrement, the acid flag and Torquemada's two counters. Not played."
+      "cheats_source": "From an archive .pok for this re-release, each checked against its code: the energy subtraction, the bullet count's decrement, the acid flag and Torquemada's two counters. Not played.",
+      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

@@ -3299,7 +3299,9 @@
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "the archive POKEs for the release, each checked against the game's code",
       "trainers_played": "Each played on this build in OverSpec 0.8 (headless), the ship flown into the enemies without firing. Chosen on the patch menu (the .nex the patch gives from the tape): no trainer, the five lives go and the game ends; Infinite lives, the ship is destroyed and the count stays 5; Immunity, never destroyed, and the count falls unseen on every touch (the score line keeps its 5); both, never destroyed, count 5. Switched on in the in-game menu (G and H, Options) in each of the four builds: never destroyed, count 5; switched off there, the game's own bytes are back. Both start off.",
-      "notes": "Keys: K, your five keys (left, right, up, down, fire), ENTER, then fire. In play G and H together open the in-game menu: ENTER resumes, 2 Options (the two trainers, live). Turn Colour clash fix off for original graphics. English and Spanish work with the fix on or off. Spanish is this patch's own wording, in the game's own font (upper case, no accents); the score line and the joystick names stay English."
+      "notes": "Keys: K, your five keys (left, right, up, down, fire), ENTER, then fire. In play G and H together open the in-game menu: ENTER resumes, 2 Options (the two trainers, live). Turn Colour clash fix off for original graphics. English and Spanish work with the fix on or off. Spanish is this patch's own wording, in the game's own font (upper case, no accents); the score line and the joystick names stay English.",
+      "enhanced_1": "The game's own graphics, with its colour clash.",
+      "tested": "A 45,275-frame replay checked 40,479 moving figures and 12,949 screen updates against the original, and all nine accepted files rebuilt every graphics, language and trainer combination. Not yet played on a physical Next."
     },
     "patch_proof_sha256": "3732f386a24025347d5d573ba4506170fc0586d0f3b2b154234b5d95d2f89e70",
     "patch_proof": {

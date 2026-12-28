@@ -295,11 +295,11 @@
     "patch_info": {
       "publisher": "Atlantis Software, 1989",
       "fix_label": "Colour clash fix",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.3",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good (1.0). 1.2, 2026-11-30: rebuilt from each of the eight accepted files with all 16 cheat choices, and in OverSpec from this menu with each file beside it; checked by the owner in OverSpec, 2026-11-30: good; not yet played on a Next.",
-      "changes": "1.0: the robot and the other drawn figures are Next hardware sprites in bright white with their black detail, so they keep that colour over every scenery colour; text and shots from the game's own printer keep the colour it gives them. | 1.1: accepts the TOSEC dumps (the .z80, [a].z80, .tzx, [a].tzx, .tap, [a].tap and [a3].tap of the newest TOSEC set; its .tzx and .tap are also ZXDB's) as well as 1.0's snapshot; every one gives exactly the 1.0 game. | 1.2: aliens stay inside the play area's frame, as in the original, and a killed alien no longer stays frozen outside it (reported by Nuno, jattree/nxc#16)",
+      "changes": "1.0: the robot and the other drawn figures are Next hardware sprites in bright white with their black detail, so they keep that colour over every scenery colour; text and shots from the game's own printer keep the colour it gives them. | 1.1: accepts the TOSEC dumps (the .z80, [a].z80, .tzx, [a].tzx, .tap, [a].tap and [a3].tap of the newest TOSEC set; its .tzx and .tap are also ZXDB's) as well as 1.0's snapshot; every one gives exactly the 1.0 game. | 1.2: aliens stay inside the play area's frame, as in the original, and a killed alien no longer stays frozen outside it (reported by Nuno, jattree/nxc#16) | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only)",
       "cheats_source": "Infinite oxygen and Infinite ammo are the archive POKEs for this release. Start with 1000 Kredit and Keep purchase money were found in the game's code (whether they were ever published before is unknown). All four checked in play, off by default.",
       "notes": "TOSEC 2025-03-13 names these files. Older TOSEC sets call the publisher Atlantis Software and number the [a] tapes differently; the patch finds its files under any name. Not accepted: TOSEC's [a2].tap (MD5 01d3ad2f919fd78a0b6b53740c4c66a3), the [a3].tap with 257 zero bytes after it that end in a stray byte, which the .nxc format refuses as a damaged tape.",
       "nexclash": "bleughb/nexclash branch kosmos-playfield-clip e22c6b39 (record kosmos)",

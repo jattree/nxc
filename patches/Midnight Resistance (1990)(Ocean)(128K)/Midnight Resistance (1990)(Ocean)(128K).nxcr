@@ -171,8 +171,8 @@
     "patch_info": {
       "publisher": "Ocean, 1990",
       "patch_by": "Dean Woodyatt",
-      "version": "1.3",
       "build_screen": "nex",
+      "version": "1.4",
       "build": "midnight_resistance_sprites (NexClash main ce4b083)",
       "nex_md5": "bf994ddd780bb2bebb2e756c3398a178",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
@@ -180,13 +180,14 @@
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext, 2026-11-08: approved; through the real loader in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "notes": "Known issues: pace against the original in JNext, 6 runs of 600 updates with the same input: overall -0.81 to +0.35%, quiet scenes -1.59 to +0.73%, busy scenes -0.70 to +0.95% (1.1: quiet -9.3 to +1.1%, busy -1.1 to +5.8%); the game waits for a whole TV frame each update, so where it is close to a frame boundary one update can take a frame more or less than the original, and a stretch of 20 game frames can read up to 7% slow or 5% fast. Missing: no Enhanced colour set; an earlier build ran on a real Next for Dean (2026-10-14), but this one, with the loading screen, has not.",
-      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). 1.2: the game now holds the original's pace: quiet scenes were faster than the original and some busy scenes slower. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies"
+      "changes": "1.1: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; works on NextZXOS v2.10 (System/Next 26.11). 1.2: the game now holds the original's pace: quiet scenes were faster than the original and some busy scenes slower. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 2 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "1.2 (2026-11-08, pace limiter): 2 RZX identical, unit, interrupt, level / shop exit, map and limiter checks pass; game state equal at every update against the plain build in JNext, 6 runs of 600 updates. R is not compared at each hook: the game reads it only for its random seed (interrupts off, no hook in between), its frame sync (sign only) and its sound, and no hook writes it.",
       "replay_when": "2026-11-08",
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good (earlier: 670f9403 tests OK on a real Next (Dean, 2026-10-14))",
       "hardware_when": "2026-11-27",
+      "emulator": "1.1 (2026-11-07): JNext 1.1.104 headless on a copy of the v2.09 card, Browser, the .nxc, the loader's menu, ENTER: /tmp/NEXCLASH.NEX equal to the bare build (b2e8f80a), the loading screen, control menu and play reached (keyboard), points scored, frames viewed; no person played it. 1.0: JNext 1.1.104 headless, through the real loader, reached play; frames viewed; no person played it; with the loading screen: JNext 1.1.104 headless through the real loader, MD5 exact, reached the screen, the game and play frames, viewed; no person played it; JNext 1.1.104 headless through the real loader, 2026-11-03: chosen in the Browser with every cheat on, /tmp/NEXCLASH.NEX equal to apply",
       "emulator_when": "2026-11-07",
       "coverage": "loading screen stub added in bank 19, 2026-11-03: the replay and hardware lines are of the build without it, whose game memory the stub restores at the original start; the stub is emulator-tested only; cheats proved in a simulator on the original game: Infinite lives: Dean's V2 RZX replayed with the POKE: lives (35398) held at 5 through the deaths at frames 1556 and 3584 (plain 5, 4, 3); DEC A at 8F19 ran; Infinite weapons: free run from RZX frame 3000, weapon 1 with 100 rounds given, SPACE+G 60 frames: ammo 100 held (plain 78); DEC HL at 9CC3 ran 22 times; Infinite backpacks: same state, backpack 1 with 3 given, SPACE+F: count 3 held (plain 1); DEC A at 9CD8 ran; Infinite keys: shop from RZX frame 9000, 6 keys given, Q buys a weapon: keys stay 6 and the weapon is bought (plain 4); Invincible after a death: free run from RZX frame 1540 walking right: plain loses lives at frames 12, 444, 753; with it only the first, and the after-death timer (40360) holds at 48",
       "coverage_when": "2026-11-03"

@@ -185,15 +185,15 @@
     "patch_info": {
       "publisher": "Odin, 1985",
       "patch_by": "Jon Attree",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "build": "robin_of_the_wood (NexClash main + #289)",
       "nex_md5": "7deabdc3e181151c9738a1f501146842",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Robin, the outlaws, the guards and the creatures are hardware sprites, so they no longer take the colours of the forest they walk through; the scenery and the panel stay as the game draws them. The 128K release, with its music. Proven on three recorded journeys; an Enhanced colour set comes later. About 2% slower than the original in busy scenes.",
       "tested": "NexClash differential verification against three recordings; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "Infinite energy from the archive .pok's 128K line, its second POKE moved to bank 0 where the game reads it; proved in replay: energy stayed at 15 through a 6,188-frame life cycle (13 decrements without it). The archive's flowers and money cheat writes one address twice and is left out.",
-      "changes": "1.1: Starts on a Next: the game's stack sits in the printer buffer, which the loader overwrites; it is now put back before the game runs | 1.1: the loading picture shows while the patch applies"
+      "changes": "1.1: Starts on a Next: the game's stack sits in the printer buffer, which the loader overwrites; it is now put back before the game runs | 1.1: the loading picture shows while the patch applies | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

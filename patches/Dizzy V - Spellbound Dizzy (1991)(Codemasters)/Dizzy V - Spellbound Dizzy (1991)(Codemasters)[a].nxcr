@@ -363,15 +363,15 @@
       "publisher": "Code Masters, 1991",
       "patch_by": "Jon Attree",
       "colours_by": "Jao Paulo",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "build": "dizzy5 rework v11 (Dizzy series colours)",
       "nex_md5": "8d962e0d7ce7ff1d3a450897671494c1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",
       "notes": "Dizzy is hardware sprites, so he no longer takes the colours of the scenery he walks through; the rooms, the items and the dialogue boxes stay as the game draws them. The 48K release. Starts from the game itself, past its BASIC loader. Default: Dizzy bright white with black detail, as the original draws him. Enhanced: Dizzy in Treasure Island Dizzy's Enhanced colours (Jao Paulo's Spec256 conversion): red and orange with a pink face, yellow gloves and blue boots, the same Dizzy in every Dizzy game; Spellbound's wider black outline stays black, and the 8 poses only Spellbound has (some tumbles, the dazed ones, two big frames) stay white until painted. Proven on recorded play of the first rooms and dialogue, and on deaths and a game over (a walk on a copy where Dizzy dies at once); the inventory is not in the recordings.",
       "tested": "1.0: NexClash differential verification against two recordings, simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Not on an official Next board. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.1 checked by the owner in OverSpec, 2026-11-30: good.",
       "cheats_source": "Infinite lives and Infinite stars from an archive .pok, checked against this release's code (the lives counter's DEC and the star count's SUB). The archive's immunity cheats fit a different release and are left out.",
-      "changes": "1.0: the loading picture shows while the patch applies | 1.1: Dizzy is bright white with black detail, as the original draws him (he was light grey) | 1.1: Enhanced colours, off by default: Dizzy in Treasure Island Dizzy's Enhanced colours in the poses the two games share; the 8 poses only Spellbound has stay white until painted",
+      "changes": "1.0: the loading picture shows while the patch applies | 1.1: Dizzy is bright white with black detail, as the original draws him (he was light grey) | 1.1: Enhanced colours, off by default: Dizzy in Treasure Island Dizzy's Enhanced colours in the poses the two games share; the 8 poses only Spellbound has stay white until painted | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only)",
       "enhanced_1": "Dizzy in Treasure Island Dizzy's Enhanced colours (Jao Paulo's Spec256 conversion): red and orange with a pink face, yellow gloves and blue boots, the same Dizzy in every Dizzy game; in Spellbound's own 8 poses he stays white until painted. The rooms, items and dialogue boxes as the default."
     },
     "patch_proof": {

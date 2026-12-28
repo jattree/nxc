@@ -194,12 +194,13 @@
     "patch_info": {
       "publisher": "Atlantis Software, 1989",
       "fix_label": "Figure colours",
-      "version": "1.0",
       "build_screen": "383",
+      "version": "1.1",
       "nex_md5": "f205cc013390f38571ab188dcef8a70e",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "cheats_source": "Infinite lives and Immunity are the archive POKEs for this release, each checked in play. One-hit firebolt was written for this patch: an enemy hit by a firebolt is defeated at once, with the game's own defeat effect. All three off by default."
+      "cheats_source": "Infinite lives and Immunity are the archive POKEs for this release, each checked in play. One-hit firebolt was written for this patch: an enemy hit by a firebolt is defeated at once, with the game's own defeat effect. All three off by default.",
+      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "Full archive (24894 frames) and contact (950 frames) passed.",

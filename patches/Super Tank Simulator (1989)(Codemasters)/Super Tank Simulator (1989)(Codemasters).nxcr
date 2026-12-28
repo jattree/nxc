@@ -3299,8 +3299,8 @@
     "patch_info": {
       "publisher": "Code Masters, 1989",
       "patch_by": "Jon Attree",
-      "version": "1.3",
       "build_screen": "191",
+      "version": "1.4",
       "nxb": "super-tank-simulator-1989 super-tank-simulator.scenery.1 1 36:1024",
       "build": "super_tank_simulator_sprites",
       "nex_md5": "c3ca92cde600fcd37c8ce18890eb1197",

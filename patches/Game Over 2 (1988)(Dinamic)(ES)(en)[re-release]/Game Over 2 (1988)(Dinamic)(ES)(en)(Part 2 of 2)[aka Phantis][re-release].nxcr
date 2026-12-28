@@ -151,12 +151,12 @@
     "patch_info": {
       "publisher": "Dinamic, 1988",
       "patch_by": "Jon Attree",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "build": "phantis v1.0 part 2 (NexClash main c086e2b + engine phantis, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: first type the access code part 1 gives, 18757, then ENTER; then K keyboard (it asks for the keys), J Kempston joystick, S start; hold the key a moment. The original look: figures keep their own colours and the scenery its own. In the original the rocks around every figure turned its colour. Each figure's ink is on Layer 2, in the game's own order, over the original bitmap. Game Over 2, the English release of Phantis: English text, so no language set. Fits a 1MB Next. Known issues: pace in JNext -1.73 to +0.33% against the original over 800 updates, 5 seeds; quiet thirds -1.29 to +0.06%, busy thirds -1.05 to +2.09%; slowest 20 updates +6.08%. Missing: Enhanced (no Spec256 set for part 2); natural play to the end.",
-      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot and the copy run whole at 28 MHz in pace windows; the tape's loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot and the copy run whole at 28 MHz in pace windows; the tape's loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only)",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "The archive's POKEs for this release, tested alone in the simulator, same keys with and without: Infinite lives (lives never fall; 2 and 1 lost without it, 2 seeds), Skip the access code (the code screen is gone). The archive's [es] entries are for the Spanish release.",
       "nex_md5": "fc07a3048883981f6f620730285ee4b6"

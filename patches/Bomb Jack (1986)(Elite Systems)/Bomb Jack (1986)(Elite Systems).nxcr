@@ -376,8 +376,8 @@
     "patch_info": {
       "publisher": "Elite, 1986",
       "patch_by": "Jon Attree",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "build": "bomb_jack_sprites",
       "nex_md5": "e864baf6a50a1396b19956c04abe45b4",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -385,7 +385,7 @@
       "enhanced_1": "Figures in full colour: Jack blue and red with a white face, white mummies, grey birds with red, red bombs with a yellow glint, orange to yellow platforms. Only sprite colours change.",
       "tested": "NexClash differential verification against sixteen recordings; simulated boot on Sinclair's ROM and on a foreign ROM; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the collision test's return and the enemy routine's entry. The two lives-count lines ask for a value and are left out.",
-      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies"
+      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

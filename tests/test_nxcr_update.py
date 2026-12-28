@@ -145,6 +145,108 @@ class UpdateTest(unittest.TestCase):
         self.assertEqual(json.loads(data)["catalogue"]["patch_sha256"], sha(path.read_bytes()))
         with self.assertRaisesRegex(ValueError, "None of the files"):
             update.update(path, {})
+        with self.assertRaisesRegex(ValueError, "None of the files"):       # nor with the new one alone
+            update.update(path, self.index(path, "game.sna"))
+
+    def test_the_patchs_notes(self):
+        """A recipe that has a copy of the patch's notes gets the ones of the patch as it is now; one without gets none."""
+        path = self.pair()
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        self.assertNotIn("patch_info", json.loads(update.update(path, self.index(path))[0])["catalogue"])
+        recipe["catalogue"]["patch_info"] = {"title": "An older title", "gone": "x"}
+        self.write(path, recipe)
+        now = json.loads(update.update(path, self.index(path))[0])
+        self.assertEqual(now["catalogue"]["patch_info"], update.notes(dict(nxc.blocks(path.read_bytes())[1])[b"INF1"]))
+        self.assertEqual((now["catalogue"]["patch_info"]["title"], now["revision"]), ("Made up", 2))
+        self.assertEqual(list(now["catalogue"]), list(recipe["catalogue"]))
+
+    def test_a_file_replaced_by_another_of_its_name_and_length(self):
+        path = self.pair()
+        (self.games / "game.sna").write_bytes(bytes(27) + self.sna[27:])
+        path.write_bytes(self.make(self.nex))
+        with self.assertRaisesRegex(ValueError, "no longer accepts the recipe's game.sna"):
+            update.update(path, self.index(path))
+
+    def test_every_file_the_recipe_lists_is_checked(self):
+        """Not only the first: a view of the second's alone that the patch does not give."""
+        path = self.pair()
+        self.accept(path, "packed.z80", self.packed)
+        recipe = json.loads(update.update(path, self.index(path))[0])
+        recipe["views"]["second"] = {**recipe["views"]["base"], "targets": ["target-1"], "banks_sha256": "0" * 64}
+        self.write(path, recipe)
+        with self.assertRaisesRegex(ValueError, "no longer rebuilds view second"):
+            update.update(path, self.index(path))
+        self.assertEqual(update.update(path, self.index(path, "packed.z80"))[1:], ([], []))     # (it is not there)
+
+    def test_another_loading_screen_of_the_builds_is_refused(self):
+        """The same memory, another picture while patching: with no file more, too."""
+        path = self.pair()
+        nex = bytearray(self.nex)
+        nex[512 + 100] ^= 1
+        path.write_bytes(self.make(bytes(nex)))
+        with self.assertRaisesRegex(ValueError, "built is another picture"):
+            update.update(path, self.index(path))
+
+    def test_a_view_that_masks_a_bank_the_file_has_not(self):
+        """A 128K view's guard and a 48K file: not that view's, and no reason to refuse the file."""
+        path = self.pair()
+        self.accept(path, "packed.z80", self.packed)
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        plain = {**recipe["views"]["plain"], "mask": [{"bank": 7, "offset": 0, "length": 8}]}
+        recipe["views"]["plain-128"] = {**plain, "targets": [], "requires": []}
+        job = update.Update(path.read_bytes(), json.dumps(recipe).encode(), self.index(path))
+        _, _, banks = job.rebuilder(job.files(job.targets[1]))
+        self.assertFalse(job.fits(recipe["views"]["plain-128"], banks))
+        self.assertTrue(job.fits(recipe["views"]["base"], banks))
+
+    def test_a_check_of_the_view_or_of_the_screen_holds_it_there(self):
+        """A loading screen is not taken from a view that a check in the recipe names, with it or with no asset."""
+        for assets in (["loading-screen"], None, ["figure"]):
+            with self.subTest(assets):
+                path = self.pair()
+                recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+                recipe["checks"] = [{"view": "base", "target": "target-0", "kind": "export", "result": "pass",
+                                     **({"assets": assets} if assets else {})}]
+                self.write(path, recipe)
+                self.accept(path, "plain.z80", self.v1)
+                job = update.Update(path.read_bytes(), path.with_suffix(".nxcr").read_bytes(), self.index(path))
+                if assets == ["figure"]:
+                    job.set_apart("loading-screen")
+                    self.assertEqual(job.doc["assets"]["loading-screen"]["view"], "base-loading-screen")
+                else:
+                    with self.assertRaisesRegex(ValueError, "A check in the recipe names loading-screen"):
+                        job.run()
+
+    def test_two_screens_of_the_originals_in_a_view(self):
+        """A file that has them both where they are joins; one that has not is the author's to place."""
+        path = self.pair()
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        first = recipe["assets"]["loading-screen"]
+        recipe["assets"]["other-screen"] = {**first, "label": "Another", "file": "other.png", "params": {
+            **first["params"], "offset": 9000, "sha256": {"target-0": sha(self.sna[9000:9000 + 6912])}}}
+        self.write(path, recipe)
+        self.accept(path, "other.sna", bytes(27) + self.sna[27:])
+        both = json.loads(update.update(path, self.index(path))[0])
+        self.assertEqual([set(both["assets"][a]["params"]["sha256"]) for a in ("loading-screen", "other-screen")],
+                         [{"target-0", "target-1"}] * 2)
+        self.accept(path, "packed.z80", self.packed)
+        with self.assertRaisesRegex(ValueError, "has two loading screens"):
+            update.update(path, self.index(path))
+
+    def test_a_screen_that_is_pending_and_a_name_that_is_taken(self):
+        """The screen for a file that has it elsewhere stays pending as the first is, under a name no other has."""
+        path = self.pair()
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        recipe["pending_assets"] = {"loading-screen": recipe["assets"].pop("loading-screen")}
+        recipe["assets"]["loading-screen-target-1"] = {**recipe["assets"]["figure"], "file": "taken.png"}
+        del recipe["features"]                                  # (they are optional)
+        self.write(path, recipe)
+        self.accept(path, "plain.z80", self.v1)
+        job = update.Update(path.read_bytes(), path.with_suffix(".nxcr").read_bytes(), self.index(path))
+        with contextlib.suppress(ValueError):                   # (pending_assets need more than this to pass the schema)
+            job.run()
+        self.assertEqual(set(job.doc["assets"]), {"figure", "built", "loading-screen-target-1"})
+        self.assertEqual(set(job.doc["pending_assets"]), {"loading-screen", "loading-screen-target-1-2"})
 
     def test_another_build_is_refused(self):
         path = self.pair()
@@ -161,6 +263,14 @@ class UpdateTest(unittest.TestCase):
         self.write(path, recipe)
         with self.assertRaisesRegex(ValueError, "trainers are not the recipe's"):
             update.update(path, self.index(path))
+        # A recipe that says nothing of them, and a patch that has some.
+        del recipe["catalogue"]["trainers"]
+        job = update.Update(path.read_bytes(), json.dumps(recipe).encode(), {})
+        job.same_options()
+        self.addCleanup(setattr, nxc, "trainers", nxc.trainers)
+        nxc.trainers = lambda patch: [(0, "Infinite lives")]
+        with self.assertRaisesRegex(ValueError, "trainers are not the recipe's"):
+            job.same_options()
 
     def test_the_command_writes_the_recipe(self):
         path = self.pair()
@@ -186,11 +296,19 @@ class PublishedRecipes(unittest.TestCase):
             known = recipe["catalogue"]
             if (known["patch_sha256"], known["patch_version"]) != (sha(patch), nxc.patch_version(patch)):
                 wrong.append(f"{path.name}: its recipe is for another version of the patch")
+            blocks = dict(nxc.blocks(patch)[1])
+            for key, tag in (("patch_info", b"INF1"), ("patch_proof", b"PRF1")):    # (some leave a field out)
+                there = update.notes(blocks.get(tag, b""))
+                if any(there.get(k) != v for k, v in known.get(key, {}).items()):
+                    wrong.append(f"{path.name}: its recipe's {key} is another version's")
             listed = {tuple((f["name"], f["size"]) for f in t["files"]) for t in recipe["targets"].values()}
             accepted = {tuple((n, s) for n, _, s in t["files"]) for t in nxc.targets(patch)}
             wrong += [f"{path.name}: its recipe names {t[0][0]}, which it does not accept" for t in listed - accepted]
             wrong += [f"{path.name}: its recipe does not list {t[0][0]}" for t in accepted - listed
                       if t[0][0] not in NOT_LISTED]
+            names = [t["files"][0][0] for t in nxc.targets(patch)]
+            if len(names) != len(recipe["targets"]) + len(NOT_LISTED.intersection(names)):
+                wrong.append(f"{path.name}: it accepts {len(names)} files or sets, its recipe lists {len(recipe['targets'])}")
         self.assertEqual(wrong, [])
 
 

@@ -249,14 +249,14 @@
       "publisher": "Thor Computer Software, 1985",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.3",
       "build": "arc_of_yesod_sprites_loading",
       "nex_md5": "71f9d93964c723c65568a8b2a2559d67",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
       "tested": "NexClash differential verification against the eleven recordings listed under Replay, one of them played by hand; simulated boot. Not on real hardware.",
       "enhanced_1": "Every figure painted by Jon Attree: Charlie, Arc's own creatures and items, and the moles and figures it shares with Nodes of Yesod. The scenery keeps the game's own colours. Off by default.",
-      "changes": "1.2: Enhanced paints every figure, front-facing Charlie included (1.1 had only the 36 graphics shared with Nodes of Yesod) | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing"
+      "changes": "1.2: Enhanced paints every figure, front-facing Charlie included (1.1 had only the 36 graphics shared with Nodes of Yesod) | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: accepts 3 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "Verify IDENTICAL on 11 recordings, 30,837 frames (R compared): the owner's play in Fuse (arc_h1, 7,880 frames, 37 rooms, autosaves stripped) and 10 scripted (8 from the archive snapshot through the hatch; a teleporter and the out-of-time screen from poked states); unit PASS (1,254 positions, 114 graphics); 31 of 31 broken builds detected (one: front-facing Charlie's live tiles without the painted colours)",

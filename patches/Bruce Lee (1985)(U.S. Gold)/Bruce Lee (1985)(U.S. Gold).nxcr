@@ -393,8 +393,8 @@
       "patch_by": "Jon Attree",
       "colours_by": "Armando Quaranta",
       "fix_label": "Presentation",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.3",
       "title": "Bruce Lee",
       "build": "bruce_lee_v1_0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Armando Quaranta (Spec256)",
@@ -402,7 +402,7 @@
       "enhanced_1": "Approved figure and room colours. Optional, off by default. Native editable sprite and scenery sheets.",
       "cheats_source": "Archive POK translated to this exact 48K release. Infinite lives, walking sound off, faster movement, no enemies. All off by default.",
       "tested": "1.2: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; Frozen selftest verification and exact rebuild; normal/NEXLOAD boot and full hidden ROM; continuous original/sprite composition, all figure frames, all 20 room layouts, registers/R/RAM and five broken builds; native pace and interrupt injection. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.3: accepts 2 more known dumps (same game memory, tested with the python tool only)",
       "nex_md5": "a1fedc58046f2e6c2bbf405e75ae7528"
     },
     "patch_proof": {

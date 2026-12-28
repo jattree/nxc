@@ -300,10 +300,10 @@
     "patch_proof_sha256": "66884b5756b177f2a20c4be8965ae5ec64e2331fc297301c7d6facb0a841471f",
     "patch_info": {
       "publisher": "Hi-Tec Software",
-      "version": "1.1",
       "build_screen": "430",
+      "version": "1.2",
       "title": "Road Runner and Wile E. Coyote",
-      "changes": "1.0: the figures and effects are Next hardware sprites with their ink strokes and black lines; each figure takes one ink and paper pair from the original for its whole body, so it no longer splits into the scenery's colours as it crosses sand and sky. The full 128K game, built from the original tape. | 1.1: Enhanced colours, a menu choice that starts off: every figure painted in the cartoon's colours (Road Runner blue and purple with orange legs, Wile E. Coyote in browns with his light muzzle, the trucks, rockets and Acme gadgets); the default game is unchanged, byte for byte 1.0",
+      "changes": "1.0: the figures and effects are Next hardware sprites with their ink strokes and black lines; each figure takes one ink and paper pair from the original for its whole body, so it no longer splits into the scenery's colours as it crosses sand and sky. The full 128K game, built from the original tape. | 1.1: Enhanced colours, a menu choice that starts off: every figure painted in the cartoon's colours (Road Runner blue and purple with orange legs, Wile E. Coyote in browns with his light muzzle, the trucks, rockets and Acme gadgets); the default game is unchanged, byte for byte 1.0 | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only)",
       "enhanced_1": "Painted Road Runner, Coyote, vehicles, gadgets and film cels.",
       "trainers_played": "Four optional trainers. The capture branch preserves the lives counter.",
       "cheats_source": "Original archive POKEs with corrected capture flags. Full starting energy uses the game cap of 47.",

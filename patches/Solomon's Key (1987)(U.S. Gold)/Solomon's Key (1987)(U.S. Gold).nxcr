@@ -193,14 +193,14 @@
     "patch_info": {
       "publisher": "U.S. Gold, 1987",
       "patch_by": "Jon Attree",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "title": "Solomon's Key",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: from the Spec256 conversion (the Spectrum Magic package, credited to Spec256), painter not established",
       "build": "solomons_key_sprites (NexClash refactor-final f6b8ac0 + solomons_key 963614d)",
       "nex_md5": "837c6844996f06816aa1ad1e08653d9a",
       "notes": "Keys: a key on the loading screen, then hold 1 on the title until the room builds (the tune reads its keys between notes). In play O left, P right, Q jump, A crouch, SPACE makes or breaks a block, V throws a fireball. Every moving figure is a Next sprite, bright white with a black body, the look the owner approved; the rooms, blocks and panel keep the original's colours. The game plays at the original's pace: the hooks' time is repaid from the game's own padding of each pass; passes with ten figures or more have none, and repay it in the next padded passes. All four of the archive's cheats are on the menu, each shown to work in the simulator. Known issues: none found in testing. Missing: no room was solved by play in testing; hardware untested.",
-      "changes": "1.0: figures as Next sprites; the hooks in Sinclair's 48K ROM as the whole alt ROM; the game's speed restored after every hook; R kept as the original's; the original's pace kept from the game's own pass padding; the tape's loading screen; the Spec256 conversion's colours as the Enhanced set | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies",
+      "changes": "1.0: figures as Next sprites; the hooks in Sinclair's 48K ROM as the whole alt ROM; the game's speed restored after every hook; R kept as the original's; the original's pace kept from the game's own pass padding; the tape's loading screen; the Spec256 conversion's colours as the Enhanced set | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only)",
       "tested": "Played by the owner in JNext 2026-11-05: approved",
       "enhanced_1": "The Spec256 conversion's colours on every figure: Dana, the goblins, dragons, flames and fireballs in their own colours over the unchanged rooms. No white outlines or edges."
     },

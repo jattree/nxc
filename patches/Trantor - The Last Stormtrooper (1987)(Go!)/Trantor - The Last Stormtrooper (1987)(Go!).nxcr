@@ -213,13 +213,13 @@
       "publisher": "Go!, 1987",
       "patch_by": "Jon Attree",
       "fix_label": "Original colours",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "build": "Trantor - The Last Stormtrooper (1987)(Go!)_sprites_loading",
       "nex_md5": "ef270e801843d826eac56bf41afbc7d8",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next.",
+      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next. | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only)",
       "cheats_source": "Infinite energy, Infinite time, Infinite ammo, Stop enemy respawns (the archive's No Enemies) and Block lethal contact (the archive's Immunity) are the archive POKEs for this release, renamed where the measured effect is narrower than the old name. Keep collected shield was found by tracing the shield pickup. All six off by default."
     },
     "patch_proof": {

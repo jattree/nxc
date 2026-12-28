@@ -365,13 +365,13 @@
       "publisher": "Incentive, 1990",
       "patch_by": "Dean Woodyatt",
       "fix_label": "Colour and smooth views",
-      "version": "1.2",
       "build_screen": "513",
+      "version": "1.3",
       "build": "castle_master_m3d_09",
       "nex_md5": "ec3ca12ccccf3cec715f0af83c2da8cc",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Not a sprite build: the 3D view is redrawn by a Next renderer on Layer 2, each surface in its own colour with the original's dither kept, and extra in-between views make movement smoother while the game keeps its own pace. The sight, pointer and messages are sprites over the view. The original loading screen shows from ENTER while the loader builds the game. Original colours on the menu gives the game's own two colours with the smooth views. Keys as the original.",
-      "changes": "1.2: starts with DivMMC automap off, as every catalogue patch; first version in the NXC catalogue | 1.1: the loading screen shows from ENTER while the game is built, with Patching and a dot for each bank, and is no longer held 4 seconds",
+      "changes": "1.2: starts with DivMMC automap off, as every catalogue patch; first version in the NXC catalogue | 1.1: the loading screen shows from ENTER while the game is built, with Patching and a dot for each bank, and is no longer held 4 seconds | 1.3: accepts 4 more known dumps (same game memory, tested with the python tool only)",
       "tested": "Version 1.1 played by the owner on a Spectrum Next from its patch through the real loader, 2026-11-22; the cheats not played. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good."
     },
     "patch_proof": {

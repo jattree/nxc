@@ -855,7 +855,7 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.6",
       "nxb": "green-beret-1986 green-beret.stages.1 1 20:1024",
       "build": "green_beret_sprites_loading + toggle green_beret_painted (NexClash nxb-green-beret 2bfbf57e)",
       "nex_md5": "3bc3373216912fff9f31b76aaf187167",

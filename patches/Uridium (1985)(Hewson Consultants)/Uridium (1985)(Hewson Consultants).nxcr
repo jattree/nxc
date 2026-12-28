@@ -173,14 +173,14 @@
     "patch_info": {
       "publisher": "Hewson Consultants, 1985",
       "patch_by": "Jon Attree",
-      "version": "1.0",
       "build_screen": "117",
+      "version": "1.1",
       "build": "uridium_sprites",
       "nex_md5": "30d1a0428a5b5a60cbe6f19054ce95e7",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.0: NexClash differential verification on the archive recording (70,511 frames: all fifteen dreadnoughts landed on and destroyed) and a machine-played one (3,332 frames: six lives lost, GAME OVER twice): every figure, shot and sprite switch checked against the original. Played by the owner, 2026-12-01: good.",
       "nexclash": "bleughb/nexclash branch add-uridium 9b09d723 (record uridium)",
-      "changes": "1.0: every moving figure is a Next hardware sprite in its own colour: the Manta in all its roll and flip frames, every wave of fighters, the X fighters, the small objects, the explosions and the Manta's shots. The sprites change in the same picture as the scrolling dreadnought, so no figure runs ahead of or behind it. Four cheats, off by default.",
+      "changes": "1.0: every moving figure is a Next hardware sprite in its own colour: the Manta in all its roll and flip frames, every wave of fighters, the X fighters, the small objects, the explosions and the Manta's shots. The sprites change in the same picture as the scrolling dreadnought, so no figure runs ahead of or behind it. Four cheats, off by default. | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)",
       "cheats_source": "Infinite lives, Immunity and Immune to ships and walls come from the archive's POKEs (Number of lives, No enemies and a stray store into ROM were left out: they do nothing). Start with 9 lives is new, found in the game's code. Each was tried from the menu.",
       "trainers_played": "Each of the four cheats tried from the menu in OverSpec: the lives stay at 3 with Infinite lives or Immunity, fall more slowly with Immune to ships and walls (the mines still kill), and run 9, 8, 7 with Start with 9 lives.",
       "notes": "Colours: the Manta white, the wave fighters magenta, the X fighters red, the small objects orange, the explosions yellow, the shots cyan. The dreadnought, the stars, the flashing ports and the Manta's shadow stay as the Spectrum draws them. The Prepare screen, the destruct sequence and the scores have no figures and are unchanged; the sprites are off there. With Colour clash fix off the patch builds the original game, with any cheats."

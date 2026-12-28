@@ -404,14 +404,14 @@
     "patch_info": {
       "publisher": "Imagine Software, 1988",
       "fix_label": "Full game",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "title": "Dragon Ninja",
       "description": "All seven stages from the original game menu. Optional enhanced scenery, fighters and Atari ST music.",
       "tested": "Full-game emulator replay and separate stage-transition checks.",
       "notes": "From the NXC patch menu, choose Enhanced colours and optionally Atari ST music. The original control menu uses 0 to start. The ST opening cue plays once. ST composition: Jean Baudlot. SNDH rip and conversion: Grazey / PHF.",
       "enhanced_1": "All seven playfields, with fighters and bosses coloured from the stock Spectrum shapes using arcade references.",
-      "changes": "1.1: Corrected the rear arm on airborne and punching player poses in both directions.",
+      "changes": "1.1: Corrected the rear arm on airborne and punching player poses in both directions. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)"
     },
     "patch_proof": {

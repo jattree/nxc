@@ -201,13 +201,13 @@
     "patch_info": {
       "publisher": "Hewson Consultants, 1986",
       "fix_label": "Colour clash",
-      "version": "1.0",
       "build_screen": "111",
+      "version": "1.1",
       "build": "actor",
       "nex_md5": "fc4aa8eb021599b364ca09636c8ec321",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: the knight and every creature in the game's actor list are Next sprites in their own colours with their black detail. Pickups and effects (solid 16 by 16 tiles), the trading screen's cursor and the scenery colours still use the original drawing; they come in a later version.",
+      "changes": "1.0: the knight and every creature in the game's actor list are Next sprites in their own colours with their black detail. Pickups and effects (solid 16 by 16 tiles), the trading screen's cursor and the scenery colours still use the original drawing; they come in a later version. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only)",
       "cheats_source": "Unlimited lives and Immune to fire are the archive POKEs for this release, checked in play. Survive empty energy, Keep weapon shots, Keep barter power, Skip enemy updates and Trade at empty power were found in the game's code and tested in every combination. All seven off by default."
     },
     "patch_proof": {

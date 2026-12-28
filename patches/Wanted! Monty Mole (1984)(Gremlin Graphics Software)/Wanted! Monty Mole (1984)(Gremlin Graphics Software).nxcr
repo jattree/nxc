@@ -340,8 +340,8 @@
     "patch_proof_sha256": "88f8a3ca54555af1e11e373e6f9b6c4abe172555992caa42ea141ebf7a9e0855",
     "patch_info": {
       "publisher": "Gremlin Graphics, 1984",
-      "version": "1.1",
       "build_screen": "258",
+      "version": "1.2",
       "build": "wanted_monty_mole_sprites",
       "nex_md5": "1a6a8825cf7827625656a70cbc68a521",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
@@ -349,7 +349,7 @@
       "cheats_source": "Infinite lives, Safe to fall, Stop crushers and Enemy contact immunity are the archive POKEs for this release (duplicates and an alternate immunity encoding left out). Freeze moving floors was found in the game's code. All 32 combinations checked; all five off by default.",
       "trainers_played": "All 32 combinations checked, including all five off. Three duplicate archive entries and an alternate immunity encoding were omitted.",
       "tested": "1.1: outdoor movement and mine entry checked in OverSpec. 1.0: played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: Monty and the moving figures are Next hardware sprites; Monty is bright white with his black detail, so he no longer takes on the scenery's colours. Scenery and collision reads are the original's; option 6 shows the original view. | 1.1: the outdoor player uses the original black silhouette. The mine retains the white sprite."
+      "changes": "1.0: Monty and the moving figures are Next hardware sprites; Monty is bright white with his black detail, so he no longer takes on the scenery's colours. Scenery and collision reads are the original's; option 6 shows the original view. | 1.1: the outdoor player uses the original black silhouette. The mine retains the white sprite. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof": {
       "replay": "Version 1.0: five recordings, 79,244 frames.",

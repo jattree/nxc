@@ -163,14 +163,14 @@
     "patch_info": {
       "publisher": "Elite Systems, 1988",
       "patch_by": "Jon Attree",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.2",
       "title": "Beyond the Ice Palace",
       "build": "beyond_the_ice_palace",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "nex_md5": "5b05d5236cac7e451d9a6f59bbc2f609",
       "notes": "Original colours with the colour clash removed: the figures are Next sprites drawn from the game's own masks and pictures, and the scenery keeps its attributes. Original pace (a limiter caps the faster drawing) and the original loading screen. With Start with 99 lives the display still shows at most nine hearts, as the original does. Known issues: sound effects use the same AY writes in the same order, but their timing within an update can differ from the original by a few milliseconds; one of the eight hook sites (a screen-copy caller) was only checked by a direct test, not in play. Missing: no Enhanced colour set; not every level was played to completion; tested through the loader on NextZXOS v2.09, not yet checked on v2.10.",
-      "changes": "1.0: Two original plotter families become hardware sprites with their original masks and colours. Scenery colours restored without changing collision buffers. Incoming CPU speed, MMU and R restored. No added outlines. Archive trainers translated from their mislabelled 48K addresses to this 128K release. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "changes": "1.0: Two original plotter families become hardware sprites with their original masks and colours. Scenery colours restored without changing collision buffers. Incoming CPU speed, MMU and R restored. No added outlines. Archive trainers translated from their mislabelled 48K addresses to this 128K release. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only)",
       "tested": "Played by the owner in JNext 2026-11-06: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "The archive's POKEs for this release use 48K addresses that do not match this 128K version; these five were translated to its code and each one was tested."
     },

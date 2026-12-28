@@ -512,11 +512,11 @@
       "patch_by": "Jon Attree",
       "fix_label": "Next compatibility",
       "build_screen": "111",
-      "version": "1.3",
+      "version": "1.4",
       "build": "Batman original display",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.3: the first public version. By default the original display with Next compatibility; Enhanced colours, a menu choice, paint every figure and room piece in full colour: Batman as the owner painted him, and the enemies, equipment, Batcraft parts and room fixtures to match, the doorways in shaded stone.",
+      "changes": "1.3: the first public version. By default the original display with Next compatibility; Enhanced colours, a menu choice, paint every figure and room piece in full colour: Batman as the owner painted him, and the enemies, equipment, Batcraft parts and room fixtures to match, the doorways in shaded stone. | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only)",
       "notes": "Batman draws each room in a single ink, so the original display has no colour clash and the default keeps it. Enhanced draws the whole picture in full colour on the Next's Layer 2.",
       "cheats_source": "Infinite lives and Immunity are archive POKEs for this release: the Ocean POK has 34 entries, each was run, and these two had their effect confirmed in play. Both off by default.",
       "nex_md5": "b09d9c7fa45c4a25df8102c73dbbc780"

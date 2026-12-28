@@ -1,5 +1,5 @@
-"""Bring the recipe beside a patch up to date after nxc.py add-dump, version, set, credit or help: the patch's checksum
-and version, and each file it accepts that the recipe does not list yet.
+"""Bring the recipe beside a patch up to date after nxc.py add-dump, version, set, credit or help: the patch's checksum,
+its version and its notes, and each file it accepts that the recipe does not list yet.
 
     nxcr_update.py PATCHES ORIGINALS [ORIGINALS ...] [--dry-run]
 
@@ -7,8 +7,9 @@ PATCHES is a .nxc or a folder of them; ORIGINALS are game files, or folders sear
 their names. A file joins every view it rebuilds to the guard, so all of that view's assets can be edited with it too. A
 loading screen read from the original itself (first-original) is listed for the files that have it: in a view of its own
 once a file joins that has it elsewhere, or has another. A file that is not among ORIGINALS is left out and named. The
-recipe's assets, views and guards are otherwise as they were; a patch whose options, cheats or banks are not the ones the
-recipe describes is refused, as that recipe needs its author."""
+recipe's assets, views and guards are otherwise as they were. Every file the recipe lists already is checked against its
+views if it is among ORIGINALS, and one must be; a patch whose options, cheats or banks are not the ones the recipe
+describes is refused, as that recipe needs its author."""
 import argparse
 import copy
 import hashlib
@@ -53,7 +54,13 @@ def release_of(name, other):
 
 
 def identity(files):
-    return tuple((f["name"], f["kind"], f["size"]) for f in files)
+    return tuple((f.get("name"), f["kind"], f["size"]) for f in files)
+
+
+def notes(block):
+    """A patch's INF1 or PRF1 as a recipe keeps it: {field: its text}, in the patch's order."""
+    pairs = (line.partition(b"=")[::2] for line in block.split(b"\n") if b"=" in line)
+    return {k.decode("utf-8"): v.decode("utf-8") for k, v in pairs}
 
 
 def digest(data):
@@ -74,7 +81,7 @@ class Update:
                "trainers": [{"number": i, "name": t[1]} for i, t in enumerate(nxc.trainers(self.patch), 1)],
                "option_rules": [nxc.rule_text(self.patch, r) for r in nxc.rules_of(self.patch) or []]}
         for key, value in now.items():
-            if self.doc.get("catalogue", {}).get(key, value) != value:
+            if self.doc.get("catalogue", {}).get(key, []) != value:
                 raise ValueError(f"The patch's {key.replace('_', ' ')} are not the recipe's: the recipe needs its author.")
 
     def files(self, target):
@@ -110,20 +117,60 @@ class Update:
         return snap, nex, banks
 
     def fits(self, view, banks):
-        return (not set(view.get("requires") or ()) - codecs.CAPABILITIES
-                and layout_hash(banks(view), view["mask"]) == view["banks_sha256"])
+        if set(view.get("requires") or ()) - codecs.CAPABILITIES:
+            return False
+        got = banks(view)                               # (a 48K file has not all the banks a 128K one's view may mask)
+        return (all(s["offset"] + s["length"] <= len(got.get(s["bank"], b"")) for s in view["mask"])
+                and layout_hash(got, view["mask"]) == view["banks_sha256"])
+
+    def listed(self, opened):
+        """{place among the patch's targets: the recipe's id} of the targets the recipe has: by what their files hold if
+        they are among the originals (opened: each target's files), as two may share a name and a length; if they are
+        not, by name, kind and length. ValueError if the recipe has one that the patch does not accept."""
+        ids = {tid: tuple(f["sha256"] for f in t["files"]) for tid, t in self.doc["targets"].items()}
+        found = {}
+        for i, files in enumerate(opened):
+            held = files and tuple(digest(d) for _, _, d in files)
+            found.update({i: tid for tid, shas in ids.items() if shas == held})
+        for i, target in enumerate(self.targets):
+            if opened[i] is None:
+                key = tuple((n, nxc.KIND_NAMES[k], s) for n, k, s in target["files"])
+                same = [tid for tid, t in self.doc["targets"].items()
+                        if identity(t["files"]) == key and tid not in found.values()]
+                found.update({i: tid for tid in same[:1]})
+        for tid, t in self.doc["targets"].items():
+            if tid not in found.values():
+                name = t["files"][0].get("name", tid)
+                raise ValueError(f"The patch no longer accepts the recipe's {name}: the recipe needs its author.")
+        return found
+
+    def prove(self, tid, files):
+        """ValueError unless the patch as it is now still gives a target the recipe lists every view it lists it for, with
+        the build's own loading screens."""
+        _, nex, banks = self.rebuilder(files)
+        for vid, view in self.doc["views"].items():
+            if tid not in view["targets"] or set(view.get("requires") or ()) - codecs.CAPABILITIES:
+                continue
+            if not self.fits(view, banks):
+                raise ValueError(f"The patch no longer rebuilds view {vid}: the recipe needs its author.")
+            for aid, a in self.built_screens(vid).items():
+                if a["params"]["sha256"].get(tid) != digest(nxc.nex_screen(nex(view))):
+                    raise ValueError(f"{aid} is another picture in this build: the recipe needs its author.")
+        self.proved = True
 
     # ---- the loading screens read from the original
 
+    def built_screens(self, vid):
+        return {aid: a for aid, a in codecs.every(self.doc).items() if a["view"] == vid
+                and isinstance(a["params"].get("sha256"), dict) and a["params"].get("source") != "first-original"}
+
     def list_built_screens(self, tid, vid, nex):
         """The target in the loading screens of a view that are the build's own: the same for every file."""
-        for aid, a in codecs.every(self.doc).items():
-            p = a["params"]
-            if a["view"] == vid and isinstance(p.get("sha256"), dict) and p.get("source") != "first-original":
-                sha = digest(nxc.nex_screen(nex(self.doc["views"][vid])))
-                if sha not in p["sha256"].values():
-                    raise ValueError(f"{aid} is another picture in this build: the recipe needs its author.")
-                p["sha256"][tid] = sha
+        for aid, a in self.built_screens(vid).items():
+            sha = digest(nxc.nex_screen(nex(self.doc["views"][vid])))
+            if sha not in a["params"]["sha256"].values():
+                raise ValueError(f"{aid} is another picture in this build: the recipe needs its author.")
+            a["params"]["sha256"][tid] = sha
 
     def screens(self, vid):
         return {aid: a for aid, a in codecs.every(self.doc).items()
@@ -139,15 +186,15 @@ class Update:
         while name in self.doc["views"]:
             name, n = f"{vid}-{n}", n + 1
         self.doc["views"][name] = {**copy.deepcopy(self.doc["views"][like]), "targets": targets}
-        for feature in self.doc["features"].values():
-            if like in feature.get("views", ()):
+        for feature in self.doc.get("features", {}).values():
+            if like in feature.get("views", ()):        # (active there too: the same options)
                 feature["views"].append(name)
         return name
 
     def set_apart(self, aid):
         """A loading screen moved from the view it shares with other assets to one of its own, for the same files."""
         a = codecs.every(self.doc)[aid]
-        if any(aid in (c.get("assets") or ()) for c in self.doc["checks"]):
+        if any(aid in c["assets"] if c.get("assets") else c.get("view") == a["view"] for c in self.doc.get("checks", ())):
             raise ValueError(f"A check in the recipe names {aid} in view {a['view']}: the recipe needs its author.")
         a["view"] = self.new_view(f"{a['view']}-{aid}", a["view"], list(a["params"]["sha256"]))
 
@@ -168,10 +215,15 @@ class Update:
         for at in range(len(first) - SCREEN + 1):
             sha = digest(first[at:at + SCREEN])
             if sha in known:
-                a = copy.deepcopy(codecs.every(self.doc)[known[sha]])
+                aid = known[sha]
+                held = self.doc["assets"] if aid in self.doc["assets"] else self.doc["pending_assets"]
+                a = copy.deepcopy(held[aid])
                 a["params"].update(offset=at, sha256={tid: sha})
-                a["view"] = self.new_view(f"{like}-{known[sha]}-{tid}", like, [tid])
-                self.doc["assets"][f"{known[sha]}-{tid}"] = a
+                a["view"] = self.new_view(f"{like}-{aid}-{tid}", like, [tid])
+                name, n = f"{aid}-{tid}", 2
+                while name in codecs.every(self.doc):
+                    name, n = f"{aid}-{tid}-{n}", n + 1
+                held[name] = a
                 return
 
     # ---- a file more
@@ -200,6 +252,10 @@ class Update:
                 for a in self.screens(into).values():
                     a["params"]["sha256"][tid] = digest(first[a["params"]["offset"]:][:SCREEN])
             else:
+                for vid in vids:
+                    if len(self.screens(vid)) > 1:
+                        raise ValueError(f"View {vid} has two loading screens of the original's, which {files[0][0]} does "
+                                         "not have as they are there: the recipe needs its author.")
                 for aid in self.screens(into):
                     self.set_apart(aid)
                     screens.append(codecs.every(self.doc)[aid]["view"])
@@ -218,23 +274,17 @@ class Update:
         doc = self.doc
         before = copy.deepcopy(doc)
         self.same_options()
-        listed = {identity(t["files"]): tid for tid, t in doc["targets"].items()}
-        accepted = {tuple((n, nxc.KIND_NAMES[k], s) for n, k, s in t["files"]) for t in self.targets}
-        gone = [k for k in listed if k not in accepted]
-        if gone:
-            raise ValueError(f"The patch no longer accepts {gone[0][0][0]}: the recipe needs its author.")
+        opened = [self.files(t) for t in self.targets]
+        listed = self.listed(opened)
+        for i, tid in listed.items():
+            if opened[i]:
+                self.prove(tid, opened[i])
+        if not self.proved:
+            raise ValueError("None of the files the recipe lists is among the originals, so nothing can be checked.")
         usual = next(iter(doc["targets"].values()))["release"]
-        for target in self.targets:
-            key = tuple((n, nxc.KIND_NAMES[k], s) for n, k, s in target["files"])
-            files = self.files(target)
-            if key in listed:
-                if files and not self.proved:        # the views as the recipe has them, with the patch as it is now
-                    _, _, banks = self.rebuilder(files)
-                    for vid, view in doc["views"].items():
-                        if listed[key] in view["targets"] and not set(view.get("requires") or ()) - codecs.CAPABILITIES \
-                                and not self.fits(view, banks):
-                            raise ValueError(f"The patch no longer rebuilds view {vid}: the recipe needs its author.")
-                    self.proved = True
+        for i, target in enumerate(self.targets):
+            files = opened[i]
+            if i in listed:
                 continue
             if not files:
                 self.left_out.append(" + ".join(n for n, _, _ in target["files"]))
@@ -248,14 +298,18 @@ class Update:
                 "files": [{"name": n, "kind": nxc.KIND_NAMES[k], "size": len(d), "sha256": digest(d)} for n, k, d in files]}
             self.join(tid, files, snap, nex, banks)
             self.added.append(tid)
-        if not self.proved and not self.added:
-            raise ValueError("None of the files the patch accepts is among the originals, so nothing can be checked.")
         catalogue = doc.setdefault("catalogue", {})
         catalogue["patch_sha256"] = digest(self.patch)
         catalogue["patch_version"] = nxc.patch_version(self.patch)
-        proof = dict(nxc.blocks(self.patch)[1]).get(b"PRF1")
-        if proof and "patch_proof_sha256" in catalogue:
+        blocks = dict(nxc.blocks(self.patch)[1])
+        proof = blocks.get(b"PRF1")
+        if "patch_proof_sha256" in catalogue:
+            if not proof:
+                raise ValueError("The patch has no proof any more, which the recipe has: the recipe needs its author.")
             catalogue["patch_proof_sha256"] = digest(proof)
+        for key, tag in (("patch_info", b"INF1"), ("patch_proof", b"PRF1")):
+            if key in catalogue:
+                catalogue[key] = notes(blocks.get(tag, b""))
         if doc != before:
             doc["revision"] += 1
         schema_check(doc)
