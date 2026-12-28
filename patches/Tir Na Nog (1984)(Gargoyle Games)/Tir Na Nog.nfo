@@ -1,0 +1,74 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Tir Na Nog
+  Publisher   Gargoyle Games, 1984
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        tir_na_nog.z80
+  MD5         a8252a8fda222fbde023ec3ea07b2396
+
+  File        Tir Na Nog (1988)(Dro Soft)(ES)(en).tzx
+  MD5         63dd8e7b5d8cf40668f6d339246206d7
+
+  File        Tir Na Nog (1984)(Rebound)[re-release].tzx
+  MD5         1be1479515507438e08a7e2b1cf262d4
+
+  File        Tir Na Nog (1984)(Gargoyle Games)[aka Arabesque].tap
+  MD5         2e81236f292e099c4c9d4d35c436bf93
+
+  File        Tir Na Nog (1984)(Gargoyle Games)[a][aka Arabesque].tzx
+  MD5         863465b5c024e8d9dd9973aa246d5cb9
+
+  File        Tir Na Nog (1984)(Gargoyle Games)[Sinclair User Covertape][aka
+              Arabesque].tzx
+  MD5         a48b0d75fb8a757babd0ce9c2d3c39da
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.06% measured)
+
+  Note        New features: Joystick plays the game's keys (option). Options
+              on the menu, all off by default: Original see-through: The
+              figures as in the original: the scenery shows through them;
+              Joystick: keys: A joystick presses the game's own keys. Needs
+              core 3.01.10+; No figure outlines: The figures without the thin
+              line round them.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Gargoyle Games, 1984, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record tir_na_nog)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

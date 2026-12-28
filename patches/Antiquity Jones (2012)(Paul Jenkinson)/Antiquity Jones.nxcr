@@ -1,0 +1,205 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.antiquity-jones",
+  "revision": 1,
+  "game": {
+    "id": "antiquity-jones",
+    "title": "Antiquity Jones"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Paul Jenkinson, 2012",
+      "files": [
+        {
+          "name": "Antiquity Jones (2012)(Paul Jenkinson).tap",
+          "kind": "tap",
+          "size": 37376,
+          "sha256": "ef8f1729d2ce9b010b00deae4edea4ff5876cc973bcbb9b7c12fd9c638f3f029"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Paul Jenkinson, 2012",
+      "files": [
+        {
+          "name": "antiquity_jones.z80",
+          "kind": "z80",
+          "size": 131151,
+          "sha256": "bd26d48f40c040c610b42ffa660a72e6c353560d95940a03086c062069714b09"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "760f6909be7c3943f42ca079353258d5c807ae65dc726dc2e3a1e0036271aaab",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f0943de5b91a96062fa3f663afc900200f91e5765b2011b2d9b219b5a8a4fa50",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial"
+      }
+    }
+  },
+  "features": {
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base"
+      ],
+      "assets": [
+        "sprite-patterns"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-patterns": {
+      "label": "All 46 sprite patterns loaded at the start, 16 x 16 each, in the first sprite colours",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 16,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#0000b6",
+          "#0000ff",
+          "#002400",
+          "#00246d",
+          "#0024b6",
+          "#0024ff",
+          "#004800",
+          "#00486d",
+          "#0048b6",
+          "#0048ff",
+          "#006d00",
+          "#006d6d",
+          "#006db6",
+          "#006dff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 8192,
+          "length": 3072
+        },
+        {
+          "bank": 10,
+          "offset": 11776,
+          "length": 1408
+        },
+        {
+          "bank": 10,
+          "offset": 13312,
+          "length": 256
+        },
+        {
+          "bank": 10,
+          "offset": 13696,
+          "length": 128
+        },
+        {
+          "bank": 10,
+          "offset": 13952,
+          "length": 384
+        },
+        {
+          "bank": 10,
+          "offset": 14464,
+          "length": 640
+        }
+      ],
+      "file": "sprite-patterns.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "b96ba57c357ddf72101a399f7223f17d6c30316ea8bea672781596664b3101c7",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Paul Jenkinson, 2012",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "antiquity_jones_sprites",
+      "nex_md5": "629c2602ece2cc9db1fd3315709c0f7a",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "dbeac09236d75c7686323832883c75c79494b5ef419de3f673e909b018137fba",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-24 (NexClash record antiquity_jones)",
+      "replay_when": "2026-12-24",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.00%",
+      "pace_when": "2026-12-24"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "31fccb7e65371337eb1c920a328f6464d255eaff585a80b24c7069bf56c1327e"
+}

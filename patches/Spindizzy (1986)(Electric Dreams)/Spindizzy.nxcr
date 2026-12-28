@@ -1,0 +1,227 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.spindizzy",
+  "revision": 1,
+  "game": {
+    "id": "spindizzy",
+    "title": "Spindizzy"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Electric Dreams, 1986",
+      "files": [
+        {
+          "name": "Spindizzy (1986)(Electric Dreams).tzx",
+          "kind": "tzx",
+          "size": 48634,
+          "sha256": "ea244a59c76715a83860f3a4aeacee1b2a307de2830f612f9ff432a6aeb58833"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Electric Dreams, 1986",
+      "files": [
+        {
+          "name": "Spindizzy (1986)(Electric Dreams)[a].tap",
+          "kind": "tap",
+          "size": 47877,
+          "sha256": "34dd59c01d94c6fe488f954793798381e9816cf8310bcecaf621a0543c96b9e2"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Electric Dreams, 1986",
+      "files": [
+        {
+          "name": "Spindizzy (1986)(Electric Dreams)[a].tzx",
+          "kind": "tzx",
+          "size": 48604,
+          "sha256": "f735b310fd766314c629edb7951a97fb1c549f99c97efee2ea315df8eb160b67"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Electric Dreams, 1986",
+      "files": [
+        {
+          "name": "Spindizzy (1986)(Electric Dreams)[a3].tzx",
+          "kind": "tzx",
+          "size": 48604,
+          "sha256": "a13454e7fa75b364dc64590f1b73503a4277ee0ca7fbf61a3523aead2b0f2f23"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Electric Dreams, 1986",
+      "files": [
+        {
+          "name": "Spindizzy (1986)(Electric Dreams)[a4].tzx",
+          "kind": "tzx",
+          "size": 48610,
+          "sha256": "846d478720b8a31619ed897efd6e0bba8537eebdf193f4440c61e74a73e1713c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Electric Dreams, 1986",
+      "files": [
+        {
+          "name": "spindizzy.z80",
+          "kind": "z80",
+          "size": 37759,
+          "sha256": "14094e9fb0911f6b9628558744c8aa4c585aee8fc0174afc01f6a8b59a606b48"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2dae1adf76015d569f6722f5b2d11ef7df749af53bd5523624248be8b7cb9638",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d63e3a9d56190eb25b9844dc566b2e9ca3a3d72d55b2b42f53f1a97fc429272a",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d87b6616d902683472a9530de3d4baf8d6ead67e9a76f16cd939d4b3a24ae932",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "0c2b234ab741bb4e7e18a29b9c54e65d1f6ea3f289d7f99928d9e4beab038046",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Electric Dreams, 1986",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "spindizzy_sprites",
+      "nex_md5": "965a60820a06467ef9e2bae4fc2dd343",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+    },
+    "patch_proof_sha256": "8aeba246e1f79df3e3bd2c73b0c6b40e31d46d5d63e7bdae76e5028b95850b98",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-27 (NexClash record spindizzy)",
+      "replay_when": "2026-12-27",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.16%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "8b62cd4a7aa56eac33fae023243379206e2730913e6d567504b927294e761ea0"
+}

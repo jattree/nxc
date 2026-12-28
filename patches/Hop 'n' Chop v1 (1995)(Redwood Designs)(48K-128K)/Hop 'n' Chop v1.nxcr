@@ -1,0 +1,332 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.hop-n-chop-v1",
+  "revision": 1,
+  "game": {
+    "id": "hop-n-chop-v1",
+    "title": "Hop 'n' Chop v1"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Redwood Designs, 1995",
+      "files": [
+        {
+          "name": "Hop 'n' Chop v1 (1995)(Redwood Designs)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 53255,
+          "sha256": "56da6ef19222187aae75ff0491f3ba1bfff36ceadb0996cb5ad54b89ee37d506"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Redwood Designs, 1995",
+      "files": [
+        {
+          "name": "Hop 'n' Chop v2 (1995)(Redwood Designs)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 54249,
+          "sha256": "a0e78f28f38c0c8a640cb8b14a2f87a44104df149d88f27b727f979975e3faa6"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Redwood Designs, 1995",
+      "files": [
+        {
+          "name": "hop_n_chop.z80",
+          "kind": "z80",
+          "size": 40287,
+          "sha256": "f40a6ed459e9decc9cef3b0565d613aa2d8a5da107a5a1c54289c6eb9ca842d0"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1c0e453af6ec17795dc5009708841db8d97b2781b5cc12dabf1f4321b496f0f9",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "63b65c6fc4f0312f8b0a90a064391f41be0f297206550d3e4b3e47b2683a10ea",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a476fa4857b258986c1718e5ab48f78969c0d518a1c7711f58eec9b8902e7eb4",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Joystick: keys"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "26cb3e448ab74af8ad808101f68300a8759b44f41096dd96a5e871920df6138f",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Joystick: keys"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2e2e204df2cbe5867f65fad6e4918228728cc6b2c6707ed4518eb6289f97976a",
+      "coverage": {
+        "trainers": "not-applicable",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Joystick: keys",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Joystick: keys"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "joystick 1 presses right=P,left=O,down=Q,up=A,fire=SPACE (core 3.01.10+)",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "sprite-patterns"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-patterns": {
+      "label": "All 76 sprite patterns loaded at the start, 16 x 16 each, in the first sprite colours",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 16,
+        "colours": [
+          "#808080",
+          "#b6b6b6",
+          "#000000",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ffffff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 256,
+          "length": 4736
+        },
+        {
+          "bank": 13,
+          "offset": 5120,
+          "length": 2560
+        },
+        {
+          "bank": 13,
+          "offset": 7936,
+          "length": 896
+        },
+        {
+          "bank": 13,
+          "offset": 8960,
+          "length": 1408
+        }
+      ],
+      "file": "sprite-patterns.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Joystick: keys"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "0d91418e9545dfe4e31478a44a70fa3feb3a2235a558688e41dd1254741157e9",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Redwood Designs, 1995",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "hop_n_chop_sprites",
+      "nex_md5": "f7a8c90b909717d1af2e60d0ffd0eeaf",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Joystick plays the game's keys (option). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Joystick: keys: A joystick presses the game's own keys. Needs core 3.01.10+.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "02a72e29d8139d58a91b58e4cd4866715d8a0514c22ab1aa8cc526d1ecc734ef",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record hop_n_chop)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.14%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "43b62b8e0708ba1bb925474748e8286b258729918cccf6ac628ff05cf306b50f"
+}

@@ -1,0 +1,149 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.b-c-bill",
+  "revision": 1,
+  "game": {
+    "id": "b-c-bill",
+    "title": "B.C. Bill"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Imagine Software, 1984",
+      "files": [
+        {
+          "name": "B.C. Bill (1984)(Imagine).tzx",
+          "kind": "tzx",
+          "size": 44652,
+          "sha256": "c611fb0588a3654a92b5000c2175ffcc73e24afd914bd5277133826e84e81f12"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Imagine Software, 1984",
+      "files": [
+        {
+          "name": "B.C. Bill (1984)(Imagine)[a].tzx",
+          "kind": "tzx",
+          "size": 44622,
+          "sha256": "88b43dc200150bf19d06361dcb24d881810fd00cc4791a1b1d0c098319ce604c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Imagine Software, 1984",
+      "files": [
+        {
+          "name": "Value Pack 48K - BC Bill (1984)(Beau-Jolly)(Tape 1 of 3 Side B).tzx",
+          "kind": "tzx",
+          "size": 44652,
+          "sha256": "49ab66e8524a2b454635d711ec42894de7e39d7dd820a66855346e727118d316"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Imagine Software, 1984",
+      "files": [
+        {
+          "name": "b_c_bill.z80",
+          "kind": "z80",
+          "size": 39402,
+          "sha256": "5ff413f4779245d3ec12cd8f28d0dddc54822cc7557952b7450b52ad748a998f"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "673ba3764c697c582c665ca0a097d071cf4105f21cca8447991a49b881543400",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "aaa970b60db054ffd63b1d773cd9af55380824cc60418ea0e5f9d51df7de56ae",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "2c86ba9bb714069ce927bd5643efca5779b168a746cd9c3fd4218939d5514419",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Imagine Software, 1984",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "b_c_bill_sprites",
+      "nex_md5": "6f8f96282a6e9a566127f344ccc9e1e1",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "53dab07cb1f07f3cee3b211a8fa59cf4b032cbe9be8291826b0bf83585b7c5ca",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record b_c_bill)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "6c30c7be0a7d5bb86064ef4b42f9529e02354afb345be5dfbdedf21da04fefec"
+}

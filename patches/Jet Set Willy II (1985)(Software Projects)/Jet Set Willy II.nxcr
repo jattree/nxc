@@ -1,0 +1,208 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.jet-set-willy-ii",
+  "revision": 1,
+  "game": {
+    "id": "jet-set-willy-ii",
+    "title": "Jet Set Willy II"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Software Projects, 1985",
+      "files": [
+        {
+          "name": "Jet Set Willy II (1989)(Dro Soft)(48K-128K)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 49945,
+          "sha256": "272eb83141559c9b5cbe422f41877a6070bcef7b4bf77867a16cc489cd7feac1"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Software Projects, 1985",
+      "files": [
+        {
+          "name": "Jet Set Willy II (1985)(Ricochet)(48K-128K)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50172,
+          "sha256": "fcf9db388ab4946f9b5b3e49e430953125bb7229146f286f2e2c889a3424049f"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Software Projects, 1985",
+      "files": [
+        {
+          "name": "Jet Set Willy II - The Final Frontier (1985)(Software Projects)(128K)[aka Jet Set Willy - The Final Frontier!].tap",
+          "kind": "tap",
+          "size": 52591,
+          "sha256": "bb7e9ee1dc6b5c88b9749811bbc2c2edd3ae2b4c7d35ffabe345c0b661aca669"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Software Projects, 1985",
+      "files": [
+        {
+          "name": "Jet Set Willy II - The Final Frontier (1985)(Software Projects)(48K-128K)[aka Jet Set Willy - The Final Frontier!].tap",
+          "kind": "tap",
+          "size": 49881,
+          "sha256": "d3b7809fabc769efdd11ed5d5566fee43f69d03a2d9501110cac065bd09d6564"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Software Projects, 1985",
+      "files": [
+        {
+          "name": "Jet Set Willy II - The Final Frontier (1985)(Software Projects)(48K-128K)[a][aka Jet Set Willy - The Final Frontier!].tzx",
+          "kind": "tzx",
+          "size": 49915,
+          "sha256": "260aff3badc24f8279b41aa48f56a322d356cb3446c7dad62d1df0dade839bd7"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Software Projects, 1985",
+      "files": [
+        {
+          "name": "Jet Set Willy II - The Final Frontier (1985)(Software Projects)(48K-128K)[a2][aka Jet Set Willy - The Final Frontier!].tzx",
+          "kind": "tzx",
+          "size": 49915,
+          "sha256": "f922efc495c001682f0cada14867ceaad2c8e8e9afc30bd10d4db41bf6ba04d3"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Software Projects, 1985",
+      "files": [
+        {
+          "name": "Jet Set Willy II - The Final Frontier (1985)(Software Projects)(48K-128K)[a3][aka Jet Set Willy - The Final Frontier!].tzx",
+          "kind": "tzx",
+          "size": 49945,
+          "sha256": "748dd7f8eb5922e438eb85a15e116d08ae3972ea959c2a7720110dd1699102a4"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Software Projects, 1985",
+      "files": [
+        {
+          "name": "jet_set_willy_2.z80",
+          "kind": "z80",
+          "size": 39031,
+          "sha256": "9d75a77254f9723f3b827f29b7bf7869bbee814742d61ff5831d9b8dc551c478"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7431c5d09758412bdf3ac211a18e9b91d6aaabb99521c2a18d0e6f7278596a1d",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ebb43cfcc5f8511aad19628ffb195f914941cc19e1e968d3ad9da8da868c7f31",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "7d97290433ae501fb831fa4144acf9374fed9eb465afd402365f2624a50ff4bd",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Software Projects, 1985",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "jet_set_willy_2_sprites",
+      "nex_md5": "edfacc7f51b8e0a721146e2067e9b941",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "9ca0a554deb145752bc09eaa9da5a55a66c38016f210e2b7c12b2f43676f9e4e",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record jet_set_willy_2)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.95%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "95df3cf8a1a886d39137a08bfbd33ff438401fe0b376393bd3e57eceeef4736b"
+}

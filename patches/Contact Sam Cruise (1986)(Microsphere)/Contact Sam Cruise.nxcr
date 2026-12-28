@@ -1,0 +1,292 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.contact-sam-cruise",
+  "revision": 1,
+  "game": {
+    "id": "contact-sam-cruise",
+    "title": "Contact Sam Cruise"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Microsphere, 1986",
+      "files": [
+        {
+          "name": "Contact Sam Cruise (1988)(Summit).tzx",
+          "kind": "tzx",
+          "size": 49276,
+          "sha256": "ec719c76f30c1a359709e458c3ddef6b32ac4796a111607a00f4b94947b9c984"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Microsphere, 1986",
+      "files": [
+        {
+          "name": "Contact Sam Cruise (1986)(Microsphere).tap",
+          "kind": "tap",
+          "size": 56267,
+          "sha256": "383fa5e538cfa5bb6f02bb840d8ba11085b63cef9b0722413180262aef478f54"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Microsphere, 1986",
+      "files": [
+        {
+          "name": "Contact Sam Cruise (1986)(Microsphere)[a].tap",
+          "kind": "tap",
+          "size": 49227,
+          "sha256": "17aa7943b62d06a45b17008519a0d49f17e43aa786e5550f8e9df51ac224580a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Microsphere, 1986",
+      "files": [
+        {
+          "name": "Contact Sam Cruise (1986)(Microsphere)[a2].tzx",
+          "kind": "tzx",
+          "size": 49277,
+          "sha256": "a49d3401cb4faa849870f0109cb05e674d2df06c7c81141b849fcae9096e1a9b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Microsphere, 1986",
+      "files": [
+        {
+          "name": "contact_sam_cruise.z80",
+          "kind": "z80",
+          "size": 44446,
+          "sha256": "2106e714d12aabbc8ecb437fabf6a3757c2721e8c31947e70d63f73c1f9fc189"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e725bd00b3a69472df1e9649f9fcefe18eaedabf8c4743f5519e9a0b27347076",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "e13e795a171a02ec3063cf7a07c5d24799fa8554ee3bd72b29ddaa285cbbee5c",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "23c18b67a5efabe9bd54d7648b6444766ed31ea36d17c69522b07ddb3fa87d9c",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bd0e87e172abc72fb5a4263aab19e82ae0e937920e3d2014e5f47d48b0dc4d52",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b0456e7833dff3ca1272c3f0cc5d3637b0ea2553f674325b124720b806c762d9",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Original see-through",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the figures as the original shows them: the scenery through them (XOR / OR, cell colours); the default build has them solid",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original see-through"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite money"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "86ca03b3c8220a2afaeb3981ef301f33810129e8c8f07aed7b8e5a5175404382",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Microsphere, 1986",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "contact_sam_cruise_sprites",
+      "nex_md5": "ec5e6c5228c1c32542f6474d161e04f9",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them."
+    },
+    "patch_proof_sha256": "8c6923338b955cecf8350d0172400b63cfc74c05b663e79dc7dd70e8f76667e8",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-26 (NexClash record contact_sam_cruise)",
+      "replay_when": "2026-12-26",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.00%",
+      "pace_when": "2026-12-26"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "65e74c9bb2eec31dfcf449b3a3d81f63c4d14fa548a2e5bf47c33decab6882e0"
+}

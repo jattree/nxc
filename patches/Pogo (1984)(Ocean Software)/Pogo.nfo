@@ -1,0 +1,71 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Pogo
+  Publisher   Ocean Software, 1984
+  Version     1.2
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        pogo.z80
+  MD5         4591ddcb067f5e7c23693dc1c502ecfb
+
+  File        Pogo (1984)(Ocean).tap
+  MD5         62dbe63ba38e0e648de31798c04f48d5
+
+  File        Pogo (1984)(Ocean).tzx
+  MD5         e310eef78265c8103247ac6738400cfe
+
+  File        Pogo (1984)(Ocean)[a].tzx
+  MD5         d95c295da23569ba6aeaf2544df3e4fc
+
+  File        Pogo (1984)(Ocean Software Ltd).tap
+  MD5         eda1b1b6c2835539a1e8fa012c8f4eae
+
+  File        Pogo (1984)(Zafi Chip)(ES)(en)[re-release].tzx
+  MD5         0b86e95138bf7a25fe899da92d2cd0c9
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Note        New features: Lost life: a solid speech bubble, Pogo whole; The
+              goal cube no longer flashes black marks. Options on the menu,
+              all off by default: No figure outlines: The figures without the
+              thin line round them; Solid figures: Solid figures: nothing
+              shows through them; Solid, Pogo magenta: The solid figures.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean Software, 1984, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Bronze. An earlier version was played briefly by a
+              person on a ZX Spectrum Next (KS3), 2026-12-24; this version has
+              not been yet.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record pogo)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

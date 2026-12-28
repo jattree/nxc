@@ -1,0 +1,65 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Rebelstar - 1 Player
+  Publisher   Firebird, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        rebelstar.z80
+  MD5         e50757c74ed3ee5d2aa5e10c28d0822b
+
+  File        Rebelstar1_pl1.tap
+  MD5         2f9f5ffb512953f0aea2131ddde4f24f
+
+  File        Rebelstar - 1 Player (1986)(Firebird).tap
+  MD5         ca5f66de78f0bf1a296cdaa3ad20fa47
+
+  File        Rebelstar - 1 Player (1986)(Firebird).tzx
+  MD5         f4b32da481f2bf20ac9cea675f432ce7
+
+  File        Rebelstar - 1 Player (1986)(Firebird)[a].tzx
+  MD5         fc043650e03d63785e95f211e3f65153
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+1.19% measured)
+
+  Note        New features: Faster computer turns (option).
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Firebird, 1986, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Bronze. Played briefly by a person on a ZX Spectrum
+              Next (KS3), 2026-12-22, this version.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record rebelstar)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

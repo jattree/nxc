@@ -1,0 +1,207 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.switchblade",
+  "revision": 1,
+  "game": {
+    "id": "switchblade",
+    "title": "Switchblade"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Gremlin Graphics, 1991",
+      "files": [
+        {
+          "name": "Switchblade (1991)(GBH)(128K)[re-release].tzx",
+          "kind": "tzx",
+          "size": 52995,
+          "sha256": "3405b3fa013f7fcbb127d5fd07205efb15c25b8efcd7e93690f2c35407b6341c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Gremlin Graphics, 1991",
+      "files": [
+        {
+          "name": "Switchblade (1991)(Gremlin Graphics)(128K).tzx",
+          "kind": "tzx",
+          "size": 52995,
+          "sha256": "2ad3bcf69a45376ee33edfcfbcf0e0f2e4cda97dba11fe5b46d058b31add6f5c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Gremlin Graphics, 1991",
+      "files": [
+        {
+          "name": "Switchblade (1991)(Gremlin Graphics)(128K)[a].tzx",
+          "kind": "tzx",
+          "size": 52965,
+          "sha256": "c9fd3ef1a9fb1a94acd384df64ab9eeb31bf1eb7c12ac39240e654f0780b91c2"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Gremlin Graphics, 1991",
+      "files": [
+        {
+          "name": "Switchblade (1991)(Gremlin Graphics Software Ltd).tap",
+          "kind": "tap",
+          "size": 52937,
+          "sha256": "9f00ac049721da8ceebbeac137ec61c2bba38e2ec485bfe79365b2fe704c2907"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Gremlin Graphics, 1991",
+      "files": [
+        {
+          "name": "switchblade.z80",
+          "kind": "z80",
+          "size": 40655,
+          "sha256": "aa8a414a1d126aaf9fd373e85ae4edf0f2b5c9041635f94918f710af75b31e16"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1fc469995dba3e46273b2737f0d9e29077b12c7d345c76ad13e9be8bfb7be962",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d786729e2f3fd1a48811f9196fe8f1f697476f371ecbae90cf778fea1acd8a2b",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial"
+      }
+    }
+  },
+  "features": {
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base"
+      ],
+      "assets": [
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4138,
+          "length": 16
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Invincibility"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "8dc0dd0acdc4699bfc439aaacdf43accf104016784340e2f75d387eda358b7cf",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Gremlin Graphics, 1991",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "switchblade_sprites",
+      "nex_md5": "d4d1acfaaa35a08c1eeb0411a2ac0fb8",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "342ade41ecae323e603fd70a7ba6f7b6c0c5c24c533dcc7b997495548294c8ef",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record switchblade)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "096ddc32e9ab85246e34b67cd4744d105f1ff2f5994efa8c3cadd27b9e0f8e8e"
+}

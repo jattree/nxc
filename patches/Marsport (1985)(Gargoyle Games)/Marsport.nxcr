@@ -1,0 +1,257 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.marsport",
+  "revision": 1,
+  "game": {
+    "id": "marsport",
+    "title": "Marsport"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Marsport (1985)(Gargoyle Games).tap",
+          "kind": "tap",
+          "size": 48513,
+          "sha256": "489c8e35f6dc1c0cfe8d71232320bcee50c2c2df1cc5a2dccfbec302b6c590d8"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Marsport (1985)(Gargoyle Games).tzx",
+          "kind": "tzx",
+          "size": 48571,
+          "sha256": "fa36a5ac92a9af6495728cc87a637592f9922088d838ae368918e1cd3eed8b9f"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Marsport (1988)(Dro Soft)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 48669,
+          "sha256": "bc7bb7cbd08ec0221748d9dad0105fb7cf4a921625c77ac5bcafe9623f7b4972"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Marsport (1985)(Gargoyle Games)[a].tzx",
+          "kind": "tzx",
+          "size": 48541,
+          "sha256": "a56d501940851f1eef4348dc3c91cad7304c27ac8c361311c2c5bd83d7e61e86"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Marsport (1985)(Gargoyle Games)[a2].tzx",
+          "kind": "tzx",
+          "size": 48571,
+          "sha256": "65cfab64a9c2be3137f61c9f274f277f75759ddd651aee124639e94cd484c7c5"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Marsport (1985)(Rebound)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48571,
+          "sha256": "a4282b9b51aa1e1267b167151dbc53d1170a653f38f726dde37f77ff98577c65"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Marsport (1985)(Gargoyle Games)[Sinclair User Covertape].tzx",
+          "kind": "tzx",
+          "size": 40257,
+          "sha256": "2450b729092f50b1e7e8cacccbfb86c378fd10fd03ccc61d82494c4860ca3bc1"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "marsport.z80",
+          "kind": "z80",
+          "size": 42022,
+          "sha256": "c2580b76c1ea6b947dc04a2382fef8c2b5716bf6c09a0e6ee980b037ec30a254"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d688758a36945e1b543af1dc5cb1e7903563ef56e415d835a23b7cc6f5adb2c3",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "51a1066011c93f7ec4eef5c880475360aad321ec45c035d7bb5d9c6fab6f6372",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Outline off"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bfcd6692662eb78331984b88227be1e1425bfb9e5ea88ce3525f5234af3d2674",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Outline off",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Outline off"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the outline round each figure (in the room's own colour) removed: the figures solid inside their own shape only",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Outline off"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.2",
+    "patch_sha256": "07c41f62ff668a482b1c0da0c71ee7241d97f9ac8fcf43714fc8e28fe05ef5f8",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Gargoyle Games, 1985",
+      "patch_by": "Bleugh",
+      "version": "1.2",
+      "mark": "beta",
+      "build": "marsport_sprites",
+      "nex_md5": "2ba0920827cb24c1348dd848b3a08e9c",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "Options on the menu, all off by default: Outline off: The outline round each figure removed."
+    },
+    "patch_proof_sha256": "bdc048c64f8303dcde511d27bc7d176f8adda93d40ef8cd343f7a5676bb1f26a",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-26 (NexClash record marsport)",
+      "replay_when": "2026-12-26",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.55%",
+      "pace_when": "2026-12-26"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "616c933dc9abd9a5375db1ffc84a1334f4e17222cc41ce2df015043ef02ad170"
+}

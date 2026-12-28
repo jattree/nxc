@@ -1,0 +1,259 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.zynaps",
+  "revision": 1,
+  "game": {
+    "id": "zynaps",
+    "title": "Zynaps"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Hewson Consultants, 1987",
+      "files": [
+        {
+          "name": "Zynaps (1987)(Hewson Consultants).tzx",
+          "kind": "tzx",
+          "size": 45885,
+          "sha256": "b376b864d50f07f4fa7d49e728927f4a535bbb8f2d6f0c94854a755215e86901"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Hewson Consultants, 1987",
+      "files": [
+        {
+          "name": "Zynaps (1987)(Hewson Consultants)[a].tzx",
+          "kind": "tzx",
+          "size": 45614,
+          "sha256": "b0c49644bb01a2072435ba46923370fa6ceccf38510e8984c86134d0e41fcf1b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Hewson Consultants, 1987",
+      "files": [
+        {
+          "name": "Zynaps (1987)(Hewson Consultants Ltd).tap",
+          "kind": "tap",
+          "size": 43251,
+          "sha256": "466e921c3c5cae09fa598f93839d475b88ea2515b864be762e9908cccfcac1fb"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Hewson Consultants, 1987",
+      "files": [
+        {
+          "name": "Zynaps (1987)(Hewson Consultants)[a2].tzx",
+          "kind": "tzx",
+          "size": 45949,
+          "sha256": "5689435a09ebe800eee5846aa9b6c876f1e471536dcec93be655148b25724b04"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Hewson Consultants, 1987",
+      "files": [
+        {
+          "name": "Zynaps (1987)(Hewson Consultants)[h Drj].tap",
+          "kind": "tap",
+          "size": 42473,
+          "sha256": "10f08601a7d2d2b9949dc24c932bfa4ec8438218103f054f93640d150d63f08b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Hewson Consultants, 1987",
+      "files": [
+        {
+          "name": "Zynaps (1987)(Hewson Consultants)[h Bill Gilbert, 1987].tap",
+          "kind": "tap",
+          "size": 37404,
+          "sha256": "d9bfa526dffddb2900e0f78f7a48c51523db50e0619b52f12507cd5220bd0df8"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Hewson Consultants, 1987",
+      "files": [
+        {
+          "name": "Zynaps (1987)(Erbe)(ES)(en)[Hewson Slowload][re-release].tzx",
+          "kind": "tzx",
+          "size": 45767,
+          "sha256": "a494ac693cbf9318b298731bab38ee6e8057b7d378101207295d57010b2079c2"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Hewson Consultants, 1987",
+      "files": [
+        {
+          "name": "Zynaps (1987)(IBSA)(ES)(en)[Hewson Slowload][re-release].tzx",
+          "kind": "tzx",
+          "size": 45730,
+          "sha256": "146b36c69f5baa924b1b42f9af093ec762f3da76827c2bde842f924a2dce76e2"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Hewson Consultants, 1987",
+      "files": [
+        {
+          "name": "zynaps.z80",
+          "kind": "z80",
+          "size": 34351,
+          "sha256": "1b988190f41733949eaf169b22ae0bca1ffa23150f7c98cc21c3538a75df428d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "527353517a0d6b0c8f2617c43084e04af16d0a015fccd880f7f0b022fba33853",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3867408f468c0176870469272986b60f320b4f5f6d5d0b064ef1df19b551bbc4",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial"
+      }
+    }
+  },
+  "features": {
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base"
+      ],
+      "assets": [
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4159,
+          "length": 16
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "39628e9ee507534c59694edf39751142e8d4340872cd080594c3a19c93252214",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Hewson Consultants, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "silver",
+      "build": "zynaps_sprites",
+      "nex_md5": "6efd028e608bfcf4abfc02f2adb2ee3e",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Silver. A replay of a whole recorded play matched the original; not yet played by a person on a ZX Spectrum Next."
+    },
+    "patch_proof_sha256": "e478b230250f14e8cba6d1481e368b3170878f55e2c1185ef3006c30dad6e15f",
+    "patch_proof": {
+      "replay": "matched the original on a play of the shoot-em-up (18523 frames), 2026-12-20; this build passed the check on the recording 2026-12-25",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.09%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "6c5972073e3847c5329cdd9d5a9c0f923347593475303d2ffe4964e2f802cf13"
+}

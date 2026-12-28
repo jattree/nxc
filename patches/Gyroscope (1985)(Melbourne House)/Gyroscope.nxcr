@@ -1,0 +1,363 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.gyroscope",
+  "revision": 1,
+  "game": {
+    "id": "gyroscope",
+    "title": "Gyroscope"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Melbourne House, 1985",
+      "files": [
+        {
+          "name": "Gyroscope (1985)(Melbourne House).tap",
+          "kind": "tap",
+          "size": 48536,
+          "sha256": "dbb2e630726892b1ae7ba076d6a73751d3b8ec1595371dcdd2aef3c4db2d919b"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Melbourne House, 1985",
+      "files": [
+        {
+          "name": "Gyroscope (1985)(Melbourne House).tzx",
+          "kind": "tzx",
+          "size": 48634,
+          "sha256": "3958ff995f05bf8f79a87595aca884696fa0b597d80e2bb5fd025d23ab9203d6"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Melbourne House, 1985",
+      "files": [
+        {
+          "name": "Gyroscope (1985)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50985,
+          "sha256": "ae2bf3476158a1b34d6d3ed1906b959612f6cd146102bb721cbd1522a00f713e"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Melbourne House, 1985",
+      "files": [
+        {
+          "name": "gyroscope.z80",
+          "kind": "z80",
+          "size": 42820,
+          "sha256": "536fc3af052796062c4b69466db598c9f68acb32fef0683b86ce9866ff3c5ae3"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "ea80f2884d7e52722db34e2773a64014321f7527c3ee0634b1fb4a7ec3ce350d",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b886654502faa31c9cdf591762cf36536765697d7e72fbe3e3bd7910714a7f21",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Red gyroscope"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "514a6e30580dca5185e7093863eb6148848463e660317348ce6b3c7b1189712d",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "30577dcc5f7d90f09b5cf6df42f4e0845516fc5504ec039497adb33020339c79",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Red gyroscope"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d17249b3e1bcb23154c3328ef30c092df590c692bd661191a76aeea71c5d9641",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Red gyroscope",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Red gyroscope"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the gyroscope bright red instead of dark white: it stands out on the grey floors",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes",
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "sprite-patterns",
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-patterns": {
+      "label": "All 20 sprite patterns loaded at the start, 16 x 16 each, in the first sprite colours",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 16,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b6b6",
+          "#000000",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 10240,
+          "length": 512
+        },
+        {
+          "bank": 10,
+          "offset": 11008,
+          "length": 1920
+        },
+        {
+          "bank": 10,
+          "offset": 13056,
+          "length": 128
+        }
+      ],
+      "file": "sprite-patterns.png",
+      "view": "base"
+    },
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4181,
+          "length": 16
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Red gyroscope"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "4bb6ccb7e52f94953ad2033e3d7d1043f8c87f4a20c217d7958a0706bcafc967",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Melbourne House, 1985",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "gyroscope_sprites",
+      "nex_md5": "b39b6a6ae55233e1437a0c3728fef934",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "Options on the menu, all off by default: Red gyroscope: The gyroscope bright red insteadof dark white; No figure outlines: The figures without the thin line round them."
+    },
+    "patch_proof_sha256": "72215f1ba70ae2084867430e047e3ba72bc495e353d12deb7e684fa8a422f47a",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record gyroscope)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.00%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "1ed7230d241a79bfb31abf3048cd62af17a20999767e6f515725f41eaf895cb2"
+}
