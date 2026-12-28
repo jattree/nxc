@@ -1,0 +1,49 @@
+name: Tests
+# Every test in tests/ on every pull request, whatever it changes: a patch, a tool or the firmware. The parts run side
+# by side (tests/run.py --shard). A test that needs a game file, which this repository never holds, skips.
+on:
+  workflow_dispatch:
+  workflow_call:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0                    # (KNOWN.TXT is made from the history)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install z80 pillow jsonschema
+      - name: The assembler and the compressor, kept between runs
+        id: tools
+        uses: actions/cache@v4
+        with:
+          path: ~/nxc-tools
+          key: nxc-tools-sjasmplus-1.23.1-zx0-ecde3a2-${{ runner.os }}
+      - name: Build them
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/nxc-tools
+          git clone -q --depth 1 --branch v1.23.1 --recurse-submodules https://github.com/z00m128/sjasmplus sjasmplus-source
+          make -C sjasmplus-source -j4
+          cp "$(find sjasmplus-source -name sjasmplus -type f -perm -u+x | head -1)" ~/nxc-tools/
+          git clone -q https://github.com/einar-saukas/ZX0 zx0-source
+          git -C zx0-source checkout -q ecde3a2ae05061fe06469ed46df81a33b7de7d86
+          gcc -O2 zx0-source/src/{zx0,optimize,compress,memory}.c -o ~/nxc-tools/zx0
+          rm -rf sjasmplus-source zx0-source
+      - run: |
+          echo "$HOME/nxc-tools" >> "$GITHUB_PATH"
+          echo "NXC_ZX0_DIR=$HOME/nxc-tools" >> "$GITHUB_ENV"
+      - run: python tests/run.py -j 4 --need-tools --shard ${{ matrix.part }}/6
