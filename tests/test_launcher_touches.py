@@ -154,11 +154,10 @@ class Views(TL.Base):
         return p.read_bytes() if p.exists() else None
 
     def favs_of(self, m, at, n) -> list[int]:
-        return [i for i in range(n) if m.mems[at][self.symbols["game_tab"] + 4 * i + 3] & 16]
+        return [i for i in range(n) if m.entry(i, at)[3] & 16]
 
     def view(self, m, at) -> list[int]:
-        a = self.symbols["VIEW"]
-        return [int.from_bytes(m.mems[at][a + 2 * i:a + 2 * i + 2], "little") for i in range(m.var("view_n", at=at))]
+        return [int.from_bytes(m.entry(i, at)[6:8], "little") for i in range(m.var("view_n", at=at))]
 
     def count_word(self, rows, word) -> str:
         return read(rows, COUNT_RIGHT - 8 * len(word), OF_Y, len(word))

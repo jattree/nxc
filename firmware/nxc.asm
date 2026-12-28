@@ -82,9 +82,21 @@ RESULT_PLAY     equ 1
 
 ; the launcher's sizes, here as the stub's 8K holds some of its buffers
 L2_PAGES        equ 10                      ; 320x256: ten 8K pages, five 16K banks in a row
-TEXT_PAGES      equ 8                       ; GAMES.TXT, its lines, up to 64K
-GAMES_MAX       equ 400
-LINE_MAX        equ 1023
+TEXT_PAGES      equ 96                      ; GAMES.TXT's lines without the files they accept, up to 768K, taken as needed
+GT_PAGES        equ 4                       ; the games' table: GT_ENTRY bytes a game, 1,024 games a page, taken as needed
+GT_ENTRY        equ 8                       ; its line's page (its place in text_pages) and offset (2), its flags, its
+GT_FLAGS        equ 3                       ; NEEDS (2: the target it needs least for, its files missing as bits), and
+GT_NEEDS        equ 4                       ; VIEW's game at this place (2)
+GT_VIEW         equ 6
+GAMES_MAX       equ GT_PAGES * 8192 / GT_ENTRY
+KEEP_FIRST      equ 4                       ; pages the list leaves: for the launcher's own parts, before it has any;
+LIST_FIRST      equ 12                      ; then these are the list's, where there are few;
+KEEP_MORE       equ 16                      ; and these left for the clips and the update, before it has more
+KEEP_PAGES      equ KEEP_FIRST + LIST_FIRST + KEEP_MORE
+LINE_MAX        equ 1023                    ; what is kept of a file's line: of GAMES.TXT's, its first eight fields
+LINE_SIZE       equ 3072                    ; and room after them for the files the game accepts, read when wanted
+MY_PAGES_MAX    equ 48 + TEXT_PAGES + GT_PAGES + 1  ; the pages the launcher takes: Layer 2's 10, the picture, the
+                                            ; list's, its folders' (1), the clips', the update's
 PATH_SIZE       equ 600                     ; c:/nxc/, a folder (to 260), /, a name (to 260)
 DIR_SIZE        equ 288                     ; F_READDIR's entry: attributes, a long name to 260 and 0, 8 more
 TARGETS_MAX     equ 32
@@ -704,9 +716,11 @@ saved_cwd:      ds      272
 
 ; The launcher's buffers that NextZXOS is never given, here in the dot command's own 8K, which stays at 0x2000
 ; while it runs: the games list's index and view, a line of it, its targets' files, the names it puts together.
-game_tab:       ds      GAMES_MAX * 4       ; each game: its text page's place, offset (2), flags
-VIEW:           ds      GAMES_MAX * 2       ; the games shown, in order
-LINE:           ds      LINE_MAX + 1
+my_pages:       ds      MY_PAGES_MAX        ; every page the launcher takes, to give back
+text_pages:     ds      TEXT_PAGES          ; the list's lines,
+gt_pages:       ds      GT_PAGES            ; and the games' table (0: not taken)
+kept_pages:     ds      KEEP_PAGES          ; taken before the list is read, then given back (0: none)
+LINE:           ds      LINE_SIZE
 ITEMS:          ds      ITEMS_MAX * ITEM_SIZE
 GPATH:          ds      PATH_SIZE
 PICK:           ds      264

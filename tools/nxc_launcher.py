@@ -18,8 +18,9 @@ import struct, sys
 
 GAMES_MAGIC = 'NXC games 1'
 FIELDS = ('title', 'folder', 'name', 'publisher', 'version', 'screen', 'badges', 'trainers', 'accepts')
-LINE_MAX = 1023                 # a longer line of GAMES.TXT is skipped
-GAMES_MAX = 400
+LINE_MAX = 1023                 # what is kept of a line of GAMES.TXT: its first eight fields must be within it
+LINE_SIZE = 3072                # they, and the files it accepts after them, read from the card when wanted: at most this
+GAMES_MAX = 4096
 LIST_COLS = 16                  # a title in the list with a NEW or UPDATED mark after it
 LIST_COLS_BARE = 17             # and without one
 PANEL_COLS = 19                 # a line under the picture (to x 310: clear of a TV's right edge)
@@ -47,17 +48,21 @@ def handoff_for(game):
 
 def read_games(data):
     """The games GAMES.TXT lists, in its order, each a dict of FIELDS and its targets: a list of lists of (name,
-    length). None if it is not a games list of this version. A line of other than nine fields, or longer than
-    LINE_MAX, is skipped; at most GAMES_MAX are read."""
+    length). None if it is not a games list of this version. A line of other than nine fields, or whose first eight
+    are not within LINE_MAX, is skipped; at most GAMES_MAX are read. Of a line longer than LINE_SIZE the targets that
+    are whole within it are kept."""
     lines = data.split(b'\r\n')
     if lines[0] != GAMES_MAGIC.encode():
         return None
     out = []
     for line in lines[1:]:
         parts = line.split(b'\t')
-        if len(line) > LINE_MAX or len(parts) != len(FIELDS):
+        if len(parts) != len(FIELDS) or line[:LINE_MAX].count(b'\t') != len(FIELDS) - 1:
             continue
         g = dict(zip(FIELDS, (p.decode('latin-1') for p in parts)))
+        room = LINE_SIZE - 1 - sum(len(p) + 1 for p in parts[:-1])
+        if len(parts[-1]) >= room:
+            g['accepts'] = g['accepts'][:room].rpartition('|')[0]
         g['targets'] = [[(f.rsplit('*', 1)[0], int(f.rsplit('*', 1)[1])) for f in t.split(';')]
                         for t in g['accepts'].split('|') if t]
         out.append(g)

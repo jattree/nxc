@@ -36,7 +36,6 @@ s_wrap:         db      "NXC1-KEY"
 
 det_foot:       ds      40                  ; the credits page's first footer line: the loader's date, the release
                                             ; (DET_CREDITS writes it)
-NEEDS:          ds      GAMES_MAX * 2       ; each game: the target it needs least for, its files missing as bits
 
 ; (tables of the list's texts, which are in part 10: launch_say.asm; and a favourite's mark)
 t_next_view:    dw      t_view_all, t_view_favs, t_view_recent, t_view_ready  ; by all_mode, the next

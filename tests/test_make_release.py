@@ -92,6 +92,27 @@ class Release(unittest.TestCase):
                          sorted(Path(k).name for k in got if k.endswith(".nxc")))
         self.assertFalse([k for k in got if k.lower().endswith(GAME_TYPES) and k != "INSTALL.NEX"])
 
+    def test_refuses_games_the_launcher_would_not_list(self):
+        """Every patch is one the launcher lists, with every file it accepts, and the clips' index one it reads."""
+        L = make_release
+        line = lambda i, accepts="g.tap*1": "\t".join(("T%05d" % i, "F%05d" % i, "p%d.nxc" % i, "", "", "", "", "0", accepts))
+        index = lambda lines: ("NXC games 1\r\n" + "".join(l + "\r\n" for l in lines)).encode()
+        patches = [("F%05d" % i, "p%d.nxc" % i) for i in range(4097)]
+        L.check_fits(index(map(line, range(4096))), patches[:4096])
+        with self.assertRaisesRegex(L.Refused, "would not list 1 of the 4097"):
+            L.check_fits(index(map(line, range(4097))), patches)
+        long = "|".join("a game's file, number %02d.tap*%d" % (i, i) for i in range(90))
+        L.check_fits(index([line(0, long[:1500].rpartition("|")[0])]), patches[:1])
+        with self.assertRaisesRegex(L.Refused, "more game files"):
+            L.check_fits(index([line(0, long + "|" + long)]), patches[:1])
+        with self.assertRaisesRegex(L.Refused, "would not list 1"):
+            L.check_fits(index([line(0).replace("T00000", "T" * 1100)]), patches[:1])
+        games = self.out / "nxc" / "_games"
+        games.mkdir(parents=True)
+        (games / "SHOW.IDX").write_bytes(bytes(65536))
+        with self.assertRaisesRegex(L.Refused, "SHOW.IDX is 65536"):
+            L.check_fits(index([line(0)]), patches[:1], str(self.out))
+
     def test_the_games_index(self):
         """nxc/_games/GAMES.TXT: a line for each patch, by title, with what the launcher shows and the files it needs."""
         release = self.build(make_zip=False)

@@ -294,7 +294,7 @@ leaves page 10 at 0x4000 and NC, but `DET_CARD` and `DET_CREDITS` with carry whe
 
 | Entry | At | In | Out |
 |---|---|---|---|
-| `DET_OPEN` | 0x6000 | | FAVS.TXT and RECENT.TXT read (`read_list`): `GF_FAV` in `game_tab`, the recent list, `all_mode` |
+| `DET_OPEN` | 0x6000 | | FAVS.TXT and RECENT.TXT read (`read_list`): `GF_FAV` in the games' table, the recent list, `all_mode` |
 | `DET_VIEW` | 0x6003 | `all_mode` 2 or 3 | `VIEW`, `view_n`: the favourites, or the recent games |
 | `DET_FAV` | 0x6006 | DE a game | its `GF_FAV` the other way, FAVS.TXT written (`favs_bytes`) |
 | `DET_PLAYED` | 0x6009 | DE a game | first in the recent list (`played`), RECENT.TXT written (`recent_bytes`) |

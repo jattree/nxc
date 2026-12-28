@@ -102,7 +102,8 @@ footer: push    de
         jp      draw_marked
 
 ; The list's footer, for the keyboard or the pad, whichever was used last: the keyboard's first line names the view 0
-; goes to next. None while the actions box is up (its own).
+; goes to next. None while the actions box is up (its own). A list too long for the Next's memory says how many games
+; are left out, in its second line.
 list_footer:
         ld      a,(box_on)
         or      a
@@ -113,7 +114,7 @@ list_footer:
         jr      z,.keys
         ld      hl,t_pkeys1
         ld      de,t_pkeys2
-        jr      footer
+        jr      .both
 .keys:  ld      de,SBUF
         ld      hl,t_keys1
         call    copy_text
@@ -138,6 +139,20 @@ list_footer:
         call    copy_text
         ld      hl,SBUF
         ld      de,t_keys2
+.both:  push    hl                          ; games there was no memory for: that, in place of the second line
+        ld      hl,(games_lost)
+        ld      a,h
+        or      l
+        jr      z,.all
+        ld      de,TBUF
+        ld      a,2
+        ld      (de),a
+        inc     de
+        call    dec_text
+        ld      hl,t_lost
+        call    copy_text
+        ld      de,TBUF
+.all:   pop     hl
         jr      footer
 
 foot_clear:
@@ -534,7 +549,6 @@ view_make:
         jp      det_call
 .list:  ld      hl,0
         ld      (view_n),hl
-        ld      ix,VIEW
 .game:  push    hl
         ld      de,(game_count)
         or      a
@@ -547,15 +561,18 @@ view_make:
         ld      a,(all_mode)
         or      a
         jr      z,.next
-.in:    ld      (ix+0),l
-        ld      (ix+1),h
-        inc     ix
-        inc     ix
-        push    hl
+.in:    push    hl
+        ld      hl,(view_n)
+        ld      a,GT_VIEW
+        call    entry_at
+        pop     de
+        ld      (hl),e
+        inc     l
+        ld      (hl),d
         ld      hl,(view_n)
         inc     hl
         ld      (view_n),hl
-        pop     hl
+        ex      de,hl
 .next:  inc     hl
         jr      .game
 
@@ -600,14 +617,8 @@ view_last:
 
 ; HL: a place in the view. HL: its game.
 view_game:
-        add     hl,hl
-        ld      de,VIEW
-        add     hl,de
-        ld      a,(hl)
-        inc     hl
-        ld      h,(hl)
-        ld      l,a
-        ret
+        ld      a,GT_VIEW
+        jp      entry_word
 
 ; HL: the cursor's game.
 cur_game:
@@ -1064,13 +1075,11 @@ needs_walk:
         ld      a,CARD_FILE_COLS
         ld      (nl_w),a
         ld      hl,(pic_game)               ; (the cursor's game)
-        add     hl,hl
-        ld      de,NEEDS
-        add     hl,de
-        ld      a,(hl)
+        ld      a,GT_NEEDS
+        call    entry_word
+        ld      a,l
         ld      (needs_t),a
-        inc     hl
-        ld      a,(hl)
+        ld      a,h
         ld      (needs_mask),a
         ld      ix,ITEMS
         ld      a,(item_n)
@@ -1283,7 +1292,10 @@ card_show:
         call    det_pages
         ret     c
         call    cur_game
-        ex      de,hl
+        push    hl
+        call    fetch_line                  ; the files it accepts, for the card
+        call    accepts_read
+        pop     de
         ld      hl,DET_CARD
         call    det_call
         ret     c

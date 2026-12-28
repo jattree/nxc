@@ -80,7 +80,6 @@ launch_main:
         jp      launch_back
 .games: call    load_games
         jp      c,launch_fail
-        call    count_catalogue
         call    read_news
         call    folders_key                 ; the cache's key: one pass over c:/nxc
         call    read_cache
@@ -792,6 +791,7 @@ b2_end:
         include "launch_upd_ui.asm"
         include "launch_upd0.asm"
         include "launch_txt.asm"
+        include "launch_list0.asm"
         include "launch_box0.asm"
         include "pad_art.asm"
 
