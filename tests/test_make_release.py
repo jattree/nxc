@@ -112,6 +112,7 @@ class Release(unittest.TestCase):
         L.check_fits(index([line(0, "|".join(long.split("|")[:32]))]), patches[:1])
         with self.assertRaisesRegex(L.Refused, "more game files"):
             L.check_fits(index([line(0, "|".join(long.split("|")[:33]))]), patches[:1])     # (well within LINE_SIZE)
+        L.check_fits(index([line(0, "")]), patches[:1])                                      # (a patch that names none)
         sets = "|".join(";".join("s%d-%d.tap*%d" % (i, j, 8 * i + j) for j in range(8)) for i in range(9))
         L.check_fits(index([line(0, sets.rpartition("|")[0])]), patches[:1])                # 64 files
         with self.assertRaisesRegex(L.Refused, "more game files"):
