@@ -257,7 +257,9 @@ count_line:
         jr      .digit
 .added: ld      hl,(cat_cheats)
         add     hl,de
-        ld      (cat_cheats),hl
+        jr      nc,.sum
+        ld      hl,$ffff                    ; (as many as it counts)
+.sum:   ld      (cat_cheats),hl
         ld      a,F_FOLDER                  ; its folder: one not seen before?
         call    field
         push    hl

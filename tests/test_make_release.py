@@ -109,7 +109,13 @@ class Release(unittest.TestCase):
         with self.assertRaisesRegex(L.Refused, "would not list 1 of the %d " % (n + 1)):
             L.check_fits(index(wide[:n + 1]), patches[:n + 1])
         long = "|".join("a game's file, number %02d.tap*%d" % (i, i) for i in range(90))
-        L.check_fits(index([line(0, long[:1500].rpartition("|")[0])]), patches[:1])
+        L.check_fits(index([line(0, "|".join(long.split("|")[:32]))]), patches[:1])
+        with self.assertRaisesRegex(L.Refused, "more game files"):
+            L.check_fits(index([line(0, "|".join(long.split("|")[:33]))]), patches[:1])     # (well within LINE_SIZE)
+        sets = "|".join(";".join("s%d-%d.tap*%d" % (i, j, 8 * i + j) for j in range(8)) for i in range(9))
+        L.check_fits(index([line(0, sets.rpartition("|")[0])]), patches[:1])                # 64 files
+        with self.assertRaisesRegex(L.Refused, "more game files"):
+            L.check_fits(index([line(0, sets)]), patches[:1])                               # 72
         with self.assertRaisesRegex(L.Refused, "more game files"):
             L.check_fits(index([line(0, long + "|" + long)]), patches[:1])
         with self.assertRaisesRegex(L.Refused, "would not list 1"):

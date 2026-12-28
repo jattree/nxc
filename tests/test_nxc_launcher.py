@@ -378,7 +378,7 @@ class TestLongList(Base):
     BIG = dict(total=224, pages=200)                    # a Next with 2 MB
     COUNTS = ("cat_games", "cat_patches", "cat_enhanced", "cat_cheats")
 
-    def long_card(self, n, targets=lambda i: 1 + i % 3, news=True) -> tuple[Path, list, dict]:
+    def long_card(self, n, targets=lambda i: 1 + i % 3, news=True, cheats=0) -> tuple[Path, list, dict]:
         """n patches in the order of their titles, every ninth in its neighbour's folder, each accepting targets(i) files;
         every 50th game's file there."""
         lines, files = [], {}
@@ -387,7 +387,7 @@ class TestLongList(Base):
             accepts = "|".join("%s[a%d].tap*%d" % (folder, k, 1000 + i + k) for k in range(targets(i)))
             lines.append("\t".join(("%s%s %04d" % ("ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i * 26 // n], "uvwxyz"[i * 26 * 6 // n % 6], i),
                                     folder, "Patch %04d" % i, "Some House, 1986", "1.%d" % (i % 7), "nex",
-                                    "E" if i % 4 == 0 else "", str(i % 5), accepts)))
+                                    "E" if i % 4 == 0 else "", str(i % 5 + cheats), accepts)))
             if i % 50 == 0:
                 files["nxc/%s/a file.tap" % folder] = bytes(1000 + i)
         names = ["Game %04d (1986)(Some House)" % i for i in range(0, n, 18)]
@@ -399,6 +399,43 @@ class TestLongList(Base):
         m = nh.Launcher(self.binary, self.symbols, Card(root), steps=steps, **kw).start(limit_seconds=600)
         self.assertEqual(m.clean(), [])
         return m
+
+    def check_scroll(self, m, at, n) -> None:
+        """The scroll bar: its thumb where the page is in a list of n."""
+        size = max(8, 150 * 15 // n)
+        first = 58 + (150 - size) * m.var("top", at=at) // (n - 15)
+        lime = [y for y in range(58, 208) if m.shots[at][y][151] == LIME]
+        self.assertEqual(lime, list(range(first, first + size)))
+
+    def test_as_many_games_as_it_holds(self) -> None:
+        """4,096: the counts tick up to theirs, never past or back (value x frame is more than 16 bits), five digits clear
+        of the panel's frame, and the scroll bar is where the page is to the list's end."""
+        root, games, _ = self.long_card(L.GAMES_MAX, targets=lambda i: 1, news=False, cheats=1)
+        want = L.catalogue(games)
+        self.assertEqual((len(games), want[1]), (4096, 4096))
+        self.assertGreater(want[3], 10000)
+        m = self.run_long(root, [("wait", 3)] * 34 + [("key", "0"), ("key", "z"), ("wait", 40), ("key", "space")], gap=0,
+                          opts=2, **self.BIG)
+        self.assertEqual((m.var("game_count"), m.var("games_lost")), (4096, 0))
+        ticks = 0
+        for i in range(34):
+            k, v = m.var("intro_k", 1, at=i), m.var("intro_v", at=i)
+            if m.var("intro_on", 1, at=i) and k < 4 and v != 0xFFFF:
+                f = m.var("frames", at=i) - m.var("intro_tk", at=i)
+                self.assertIn(v, [L.count_at(want[k], f - d) for d in range(3) if f >= d], (i, k, f))
+                ticks += 1
+        self.assertGreater(ticks, 15)
+        held = next(i for i in range(34) if m.var("intro_k", 1, at=i) == 4)
+        self.assertTrue(m.var("intro_on", 1, at=held))
+        for k, end in ((1, 68), (3, 70)):
+            cols = big_number(str(want[k]))
+            y, x0 = PIC[1] + 8 + 28 * k, PIC[0] + end - len(cols)
+            self.assertGreaterEqual(x0, PIC[0])
+            self.assertTrue(all(m.shots[held][y + yy][x0 + x] == (LIME if on else BLACK)
+                                for x, col in enumerate(cols) for yy, on in enumerate(col)), k)
+        last = len(m.shots) - 1
+        self.assertGreater(m.var("top", at=last), 3900)
+        self.check_scroll(m, last, 4096)
 
     def test_1500_games(self) -> None:
         """Past 1,024, the table's first page and SHOW.IDX's and LAUNCH.DAT's first pieces: every game there, counted, its
@@ -417,6 +454,9 @@ class TestLongList(Base):
         self.assertEqual(m.var("view_n", at=1), 30)
         self.assertEqual(list_rows(m.shots[4])[0], L.list_title(games[first_z], marked=bool(want[first_z] & 6)))
         self.check_card(m.shots[4], games[first_z], "needed")
+        for at in (3, 4):
+            self.check_scroll(m, at, 1500)
+        self.assertGreater(m.var("top", at=4), 1400)
         cache = (root / "nxc" / "LAUNCH.DAT").read_bytes()
         folders = [f for f in sorted(os.listdir(root / "nxc")) if (root / "nxc" / f).is_dir()]
         there = lambda g: [(f.name, f.stat().st_size) for f in (root / "nxc" / g["folder"]).glob("*")]

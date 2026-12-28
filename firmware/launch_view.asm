@@ -505,16 +505,13 @@ draw_scroll:
         ld      b,a                         ; its place: (SCROLL_H - height) x top / (n - ROWS)
         ld      a,SCROLL_H
         sub     b
-        ld      de,(top)
-        call    mul8
-        push    hl
         ld      hl,(view_n)
-        ld      de,ROWS
-        or      a
-        sbc     hl,de
-        ex      de,hl
-        pop     hl
-        call    div16
+        ld      de,-ROWS
+        add     hl,de
+        ld      b,h
+        ld      c,l
+        ld      de,(top)
+        call    muldiv
         ld      a,l
         add     a,SCROLL_Y
         ld      hl,SCROLL_X
@@ -1203,13 +1200,12 @@ draw_scan_bar:
         ld      de,5 << 8 | L_DARK
         call    rect
         ld      de,(scan_done)              ; done x RULE_W / count: (done x 72 / count) x 4
-        ld      a,RULE_W / 4
-        call    mul8
-        ld      de,(game_count)
-        ld      a,d
-        or      e
+        ld      bc,(game_count)
+        ld      a,b
+        or      c
         jr      z,.text
-        call    div16
+        ld      a,RULE_W / 4
+        call    muldiv
         add     hl,hl
         add     hl,hl
         ld      a,h

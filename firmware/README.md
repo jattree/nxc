@@ -591,12 +591,14 @@ place, its flags, what it needs, and the view's game at that place: `GT_ENTRY` i
 accepts, which are half of the file: the line has where they are, and `accepts_read` reads them from the card when a
 folder is looked at or a card drawn (the first pass over the folders keeps GAMES.TXT open for it). A line of the file
 may so be any length, as long as its first eight fields are within 1,023 bytes, and the files a game accepts within
-3,072 with them; `make_release.py` refuses a release past either, or with more games (`check_fits`). Pages are taken
+3,072 with them, 32 targets and 64 files; `make_release.py` refuses a release past any of these, or with more games
+(`check_fits`). Pages are taken
 as the list needs them. It leaves 20 for the launcher's parts, the clips and the update, but has its first 12 before
-all but 4 of those: a 1MB Next with nothing else in its memory has room for some 3,500 games. Where there is no more, the
+all but 4 of those: the harness, given the 72 pages a 1MB Next has free, lists some 2,000 games of today's lengths,
+and all 4,096 with 200. Where there is no more, the
 games there was room for are listed, and the footer's second line says how many do not fit. The folders are counted, and
 NEWS.TXT's marks set, by a table of the names' hashes, so that a list ten times as long takes ten times as long to
-read, not a hundred. `tests/test_nxc_launcher.py`, `TestLongList`: 1,500 games, and 4,096 tried by hand on the
+read, not a hundred. `tests/test_nxc_launcher.py`, `TestLongList`: 1,500 games, and 4,096, on the
 harness. Not on a Next.
 
 **The cache.** Looking at a folder costs NextZXOS a search of `c:/nxc` (66 ms a folder in OverSpec), so the launcher

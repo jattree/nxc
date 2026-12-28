@@ -395,10 +395,10 @@ def check_fits(index, patch_list, release=None):
                       % (len(lost), len(patch_list), nxc_launcher.GAMES_MAX, 8 * nxc_launcher.TEXT_PAGES,
                          ', '.join(lost[:5])))
     whole = {tuple(line.split('\t')[1:3]): line.split('\t')[8] for line in index.decode('ascii').split('\r\n')[1:-1]}
-    cut = [g['name'] for g in games if g['accepts'] != whole[g['folder'], g['name']]]
+    cut = [g['name'] for g in games if len(g['targets']) != len(whole[g['folder'], g['name']].split('|'))]
     if cut:
-        raise Refused('more game files than the launcher reads for one patch (LINE_SIZE, tools/nxc_launcher.py): '
-                      + ', '.join(cut[:5]))
+        raise Refused('more game files than the launcher reads for one patch (LINE_SIZE, TARGETS_MAX and ITEMS_MAX, '
+                      'tools/nxc_launcher.py): ' + ', '.join(cut[:5]))
     show = os.path.join(release, 'nxc', GAMES[0], 'SHOW.IDX') if release else ''
     if show and os.path.isfile(show) and os.path.getsize(show) >= SHOW_INDEX_MAX:
         raise Refused('SHOW.IDX is %d bytes: the launcher reads one below %d (firmware/launch_show.asm, show_index)'

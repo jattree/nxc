@@ -99,7 +99,7 @@ MY_PAGES_MAX    equ 48 + TEXT_PAGES + GT_PAGES + 1  ; the pages the launcher tak
                                             ; list's, its folders' (1), the clips', the update's
 PATH_SIZE       equ 600                     ; c:/nxc/, a folder (to 260), /, a name (to 260)
 DIR_SIZE        equ 288                     ; F_READDIR's entry: attributes, a long name to 260 and 0, 8 more
-TARGETS_MAX     equ 32
+TARGETS_MAX     equ 32                      ; a game's targets, and the
 ITEMS_MAX       equ 64                      ; files named in one game's targets
 ITEM_SIZE       equ 8                       ; target, its file, length (4), name (2)
 

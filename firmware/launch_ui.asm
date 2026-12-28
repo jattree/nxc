@@ -520,7 +520,7 @@ dec_text:
         inc     ix
         ret
 
-; HL = A x DE.
+; HL = A x DE, its low 16 bits.
 mul8:   ld      hl,0
         ld      b,8
 .bit:   add     hl,hl
@@ -528,6 +528,39 @@ mul8:   ld      hl,0
         jr      nc,.next
         add     hl,de
 .next:  djnz    .bit
+        ret
+
+; HL = A x DE / BC, the product kept whole (24 bits): BC not 0, and the answer below 65,536.
+muldiv: push    bc
+        ld      hl,0
+        ld      bc,8 << 8                   ; C: the product's top byte
+.bit:   add     hl,hl
+        rl      c
+        rla
+        jr      nc,.no
+        add     hl,de
+        jr      nc,.no
+        inc     c
+.no:    djnz    .bit
+        ex      de,hl
+        ld      l,c
+        ld      h,b                         ; (0)
+        pop     bc
+        ld      a,16
+.div:   sla     e
+        rl      d
+        adc     hl,hl
+        jr      c,.over
+        sbc     hl,bc
+        jr      nc,.one
+        add     hl,bc
+        jr      .next
+.over:  or      a
+        sbc     hl,bc
+.one:   inc     e
+.next:  dec     a
+        jr      nz,.div
+        ex      de,hl
         ret
 
 ; HL = HL / DE (DE not 0).
