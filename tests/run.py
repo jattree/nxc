@@ -5,7 +5,8 @@
 
 NAME: only the files whose name holds it. --shard 2/6: the second sixth of the work, for six machines side by side.
 --need-tools: fail at once if sjasmplus, the z80 package or the zx0 compressor (NXC_ZX0_DIR) is missing, instead of
-letting the tests that need them skip. Exit 1 if a test fails, or if one did not run to its end."""
+letting the tests that need them skip. NXC_SLOW=1 in the environment runs the tests that take minutes too. Exit 1 if a
+test fails, or did not run to its end, or if a file cannot be read or has no tests; 2 if nothing was chosen."""
 from __future__ import annotations
 
 import argparse
@@ -24,7 +25,7 @@ ROOT = HERE.parent
 # files that take more than about half a minute whole: a test at a time
 LONG = ("test_install_nex", "test_launcher_touches", "test_make_release", "test_net_fetch", "test_nexclash_dot",
         "test_nexclash_pack", "test_nxc_launcher", "test_nxc_update_ref", "test_pages_site", "test_sdcard",
-        "test_upd_apply", "test_upd_check", "test_upd_plan", "test_upd_verify_launcher")
+        "test_upd_apply", "test_upd_check", "test_upd_check_net", "test_upd_plan", "test_upd_verify_launcher")
 LIMIT = 1200                                            # seconds a file or a test may take
 
 
@@ -35,8 +36,13 @@ def environment() -> dict[str, str]:
     return env
 
 
+class Unlisted(Exception):
+    pass
+
+
 def tests_of(name: str) -> list[str]:
-    """The ids of a file's tests, or the file whole if it cannot be listed (its own run then says why)."""
+    """The ids of a file's tests. Unlisted if they cannot be had: every shard must have the same list to share it out,
+    so none may go on without."""
     code = ("import unittest\n"
             "def ids(s):\n"
             "    for t in s:\n"
@@ -44,7 +50,9 @@ def tests_of(name: str) -> list[str]:
             "print('\\n'.join(ids(unittest.defaultTestLoader.loadTestsFromName(%r))))" % name)
     r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=environment(), capture_output=True, text=True)
     found = [l for l in r.stdout.splitlines() if l.startswith(name + ".")]
-    return found if r.returncode == 0 and found else [name]
+    if r.returncode or not found:
+        raise Unlisted("%s: its tests cannot be listed\n%s" % (name, (r.stdout + r.stderr)[-3000:]))
+    return found
 
 
 def run_one(what: str) -> tuple[str, bool, float, int, int, str]:
@@ -55,10 +63,18 @@ def run_one(what: str) -> tuple[str, bool, float, int, int, str]:
         code, out = r.returncode, r.stdout + r.stderr
     except subprocess.TimeoutExpired as e:
         code, out = 1, "%s\ndid not end in %d s" % ((e.stdout or b"").decode(errors="replace"), LIMIT)
+    good, ran, skipped = verdict(code, out)
+    return what, good, time.time() - t0, ran, skipped, out
+
+
+def verdict(code: int, out: str) -> tuple[bool, int, int]:
+    """(it passed, tests run, tests skipped) of a unittest run. From Python 3.12 on it exits with 5 if no test ran:
+    with every one skipped that is a pass, but with none there, or when what prepares them failed, it is not."""
     ran = re.search(r"^Ran (\d+) test", out, re.M)
-    skipped = re.search(r"skipped=(\d+)", out)
-    return (what, code == 0 or (code == 5 and bool(ran)), time.time() - t0,         # (5: none ran, all of them skipped)
-            int(ran.group(1)) if ran else 0, int(skipped.group(1)) if skipped else 0, out)
+    last = (re.findall(r"^(OK|FAILED|NO TESTS RAN)\b(.*)$", out, re.M) or [("", "")])[-1]
+    skipped = re.search(r"skipped=(\d+)", last[1])
+    n, s = int(ran.group(1)) if ran else 0, int(skipped.group(1)) if skipped else 0
+    return bool(ran) and n + s > 0 and (code == 0 or (code == 5 and last[0] != "FAILED")), n, s
 
 
 def missing_tools() -> list[str]:
@@ -88,10 +104,19 @@ def main() -> int:
         if a.need_tools:
             return 1
     k, n = (int(x) for x in a.shard.split("/"))
+    if not 1 <= k <= n:
+        ap.error("--shard K/N: K is 1 to N")
     files = sorted(p.stem for p in HERE.glob("test_*.py"))
     files = [f for f in files if not a.names or any(w in f for w in a.names)]
+    for w in a.names:
+        if not any(w in f for f in files):
+            ap.error("no file of tests has %r in its name" % w)
     with cf.ThreadPoolExecutor(a.j) as pool:
-        units = [u for got in pool.map(lambda f: tests_of(f) if f in LONG else [f], files) for u in got]
+        try:
+            units = [u for got in pool.map(lambda f: tests_of(f) if f in LONG else [f], files) for u in got]
+        except Unlisted as e:
+            print(e)
+            return 1
         units = sorted(units, key=lambda u: "." not in u)[k - 1::n]         # the long files' tests first
         failed, ran, skipped = [], 0, 0
         for f in cf.as_completed([pool.submit(run_one, u) for u in units]):
