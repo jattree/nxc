@@ -8,6 +8,8 @@
 ; Layer 2's, the games list's, and the picture's.
 
 REST            equ 15                      ; frames the cursor rests before its picture is made (0.3 s)
+PASS_REST       equ 100                     ; and before the pass over the folders goes on (2 s): NextZXOS keeps the
+                                            ; interrupts off through much of a search, and a short press is lost then
 RAPID           equ 25                      ; frames between two moves that make the second rapid
 REPEAT_DELAY    equ 18
 REPEAT_RATE     equ 3
@@ -753,6 +755,9 @@ idle_own:
         ld      a,(bg_on)
         or      a
         ret     z
+        ld      de,PASS_REST - REST         ; (HL: the rest over REST)
+        sbc     hl,de
+        ret     c
         jp      bg_step
 
         include "launch_fs.asm"

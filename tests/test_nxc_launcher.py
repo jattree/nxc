@@ -1004,7 +1004,7 @@ class TestCache(Base):
         root = self.setup_card()
         self.run_it(root, [("wait", 10), ("key", "space")])
         first = (root / "nxc" / "LAUNCH.DAT").read_bytes()
-        m = self.run_it(root, [("wait", 60), ("key", "space")], gap=1)
+        m = self.run_it(root, [("wait", 180), ("key", "space")], gap=1)
         _, games, _ = self.expected(root)
         self.assertEqual(self.looked_at(m), ["nxc"])
         self.assertEqual(self.flags_at(m, 6, 0), [1, 0, 1, 0, 1, 0])
@@ -1012,6 +1012,17 @@ class TestCache(Base):
         self.assertTrue({g["folder"] for g in games if g["folder"] != "Foxtrot"} <= set(self.looked_at(m, False)))
         self.assertEqual(self.cache_opens(m), 1)               # read, not written
         self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), first)
+
+    def test_the_pass_waits_for_two_seconds_without_a_move(self) -> None:
+        """NextZXOS keeps the interrupts off while it searches, so a short press may be lost: none of it between moves."""
+        root = self.setup_card()
+        self.run_it(root, [("wait", 10), ("key", "space")])
+        moves = [("wait", 80), ("key", "6"), ("wait", 80), ("key", "7"), ("wait", 80), ("key", "6"), ("wait", 80)]
+        m = self.run_it(root, moves + [("key", "space")], gap=1)
+        cursors = {"Alpha", "Charlie", "Echo"}                  # (the cursor's game is looked at for its picture)
+        self.assertLessEqual(set(self.looked_at(m, False)), cursors)
+        m = self.run_it(root, moves + [("wait", 120), ("key", "space")], gap=1)
+        self.assertLessEqual({"Bravo", "Delta"}, set(self.looked_at(m, False)))
 
     def test_not_used_when_not_the_cards(self) -> None:
         """GAMES.TXT changed in every line, a folder added or renamed, or the file cut, damaged or of another
@@ -1097,7 +1108,7 @@ class TestCache(Base):
                 self.run_it(root, [("wait", 10), ("key", "space")])
                 before = (root / "nxc" / "LAUNCH.DAT").read_bytes()
                 change(root)
-                m = self.run_it(root, [("wait", 90), ("key", "space")], gap=1)
+                m = self.run_it(root, [("wait", 200), ("key", "space")], gap=1)
                 want, games, states = self.expected(root)
                 self.assertEqual([r for r, _, _ in states], ready)
                 self.assertEqual(self.looked_at(m), ["nxc"] + looked)
@@ -1119,7 +1130,7 @@ class TestCache(Base):
         self.update(root, lambda t: t + [games_line("Zulu", "Zulu", "zulu.z80*70")])
         (root / "nxc" / "Bravo" / "bravo.z80").write_bytes(bytes(110))
         (root / "nxc" / "Echo" / "echo.z80").unlink()
-        m = self.run_it(root, [("wait", 120), ("key", "space")], gap=1)
+        m = self.run_it(root, [("wait", 220), ("key", "space")], gap=1)
         want, games, _ = self.expected(root)
         self.assertEqual(self.looked_at(m), ["nxc", "Zulu"])
         self.assertEqual(self.flags_at(m, 7, 0), [1, 0, 1, 0, 1, 0, 0])
@@ -1164,7 +1175,7 @@ class TestCache(Base):
         (root / "nxc" / "Bravo" / "bravo.z80").write_bytes(bytes(110))     # Bravo ready now, above the cursor
         (root / "nxc" / "Delta" / "d2.tap").write_bytes(self.TAP_B)        # Delta too
         (root / "nxc" / "Echo" / "echo.z80").unlink()                       # Echo not
-        m = self.run_it(root, [("key", "6"), ("wait", 90), ("key", "space")], gap=1)
+        m = self.run_it(root, [("key", "6"), ("wait", 200), ("key", "space")], gap=1)
         want, _, states = self.expected(root)
         self.assertEqual([r for r, _, _ in states], [1, 1, 1, 1, 0, 0])
         self.assertEqual(self.flags_at(m, 6, 0), [1, 0, 1, 0, 1, 0])        # the cache's
@@ -1177,7 +1188,7 @@ class TestCache(Base):
         fresh = self.tmp / "fresh"                                         # the same card with no cache
         shutil.copytree(root, fresh)
         (fresh / "nxc" / "LAUNCH.DAT").unlink()
-        full = self.run_it(fresh, [("key", "6"), ("key", "6"), ("wait", 90), ("key", "space")], gap=1)
+        full = self.run_it(fresh, [("key", "6"), ("key", "6"), ("wait", 200), ("key", "space")], gap=1)
         self.assertEqual(self.cursor_game(full, 3), 2)
         self.assertEqual(full.shots[3], m.shots[2])
 
