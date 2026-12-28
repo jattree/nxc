@@ -46,4 +46,5 @@ jobs:
       - run: |
           echo "$HOME/nxc-tools" >> "$GITHUB_PATH"
           echo "NXC_ZX0_DIR=$HOME/nxc-tools" >> "$GITHUB_ENV"
+          echo "NXC_SLOW=1" >> "$GITHUB_ENV"
       - run: python tests/run.py -j 4 --need-tools --shard ${{ matrix.part }}/6
