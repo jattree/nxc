@@ -1,0 +1,184 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.la-espada-sagrada",
+  "revision": 1,
+  "game": {
+    "id": "la-espada-sagrada",
+    "title": "La Espada Sagrada"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Topo Soft, 1990",
+      "files": [
+        {
+          "name": "Espada Sagrada, La (1990)(Topo Soft)(48K-128K)(ES).tzx",
+          "kind": "tzx",
+          "size": 99529,
+          "sha256": "f28cb0d17342e224155b9eec33bb8a5415b06b86882c8c4f2567cb0671c55c48"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Topo Soft, 1990",
+      "files": [
+        {
+          "name": "Espada Sagrada, La (1990)(Topo Soft)(48K-128K)(ES)[a].tzx",
+          "kind": "tzx",
+          "size": 99297,
+          "sha256": "864e74699012c0036df2d4b98d84ea62a7f1ce0d28c328fa6dfde42b62f53e68"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Topo Soft, 1990",
+      "files": [
+        {
+          "name": "Espada Sagrada, La (1990)(Topo Soft)(48K-128K)(ES)[cr Kicia].tap",
+          "kind": "tap",
+          "size": 94044,
+          "sha256": "de53e9a680e8e7eb38287e2d71915543ae5bd2d6d0034ad62003064bf992d190"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Topo Soft, 1990",
+      "files": [
+        {
+          "name": "Espada Sagrada, La (1990)(Topo Soft)(48K-128K)(ES)[aka Sacred Sword].tzx",
+          "kind": "tzx",
+          "size": 94093,
+          "sha256": "1246d8a0c365f0d1b66df4723d0409cc35a65629ec622afb951b22df2d9cabe9"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Topo Soft, 1990",
+      "files": [
+        {
+          "name": "Espada Sagrada, La (1990)(Topo Soft)(48K-128K)(ES)(Tape 2 of 2 Side B)[m tzxtools].tap",
+          "kind": "tap",
+          "size": 99248,
+          "sha256": "28bc4526d73d7e37afa1ab2bff6ef2b2aa325e86c5ba9e8540b68169162b2718"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Topo Soft, 1990",
+      "files": [
+        {
+          "name": "game.z80",
+          "kind": "z80",
+          "size": 37474,
+          "sha256": "b1705dff4b57e4b3b4e0c3cf5d2133b81320b77964918b3dbc430997b20c7e3a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c63d0b9a9ff5d42d67ea02c35cfd4a732e167808f1547aa95bbfa8a6eacbce23",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "80c07a3590d7e791629e989431df45b99ac3e0adf80b120a7f4b9a56b7b9f961",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite water"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "2e7405d8ffab1cb0be9ba7f8af54547ebe00ba0a435944cea948e86e99702b87",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Topo Soft, 1990",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "game_sprites",
+      "nex_md5": "dd52fbef535cae2a15158132ddda2cc3",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "7e08d86361d33144325465d3f380bd0f88f492a9f56a1693ffcc25772340b3fd",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record la_espada_sagrada)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "187cc46c6f7a37fe47d656ec6ce68e3b738ca2cccb6fc0ec12a05d250f782e41"
+}

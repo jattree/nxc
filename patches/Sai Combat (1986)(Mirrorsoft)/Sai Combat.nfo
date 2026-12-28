@@ -1,0 +1,78 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Sai Combat
+  Publisher   Mirrorsoft, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Sai Combat (1986)(Mirrorsoft).z80
+  MD5         bb0f8df09099c11a97ba48600894e1a1
+
+  File        Sai Combat (1986)(Mirrorsoft).tap
+  MD5         24da1a0857f1c21edbf2b13a3d6a4336
+
+  File        Sai Combat (1986)(Mirrorsoft).tzx
+  MD5         feefff2b8cd32084c44e171d395eed7d
+
+  File        Sai Combat (1988)(MCM)(ES)(en).tzx
+  MD5         ae1f40aa8762023ea4c529155a4ec16a
+
+  File        Sai Combat (1987)(Z Cobra)(ES)(en).tzx
+  MD5         8a74981ff3fece3e4db7f84e8bff1b59
+
+  File        Sai Combat (1986)(Silverbird)[re-release].tzx
+  MD5         613834e2f31e6587a475e47a2377b5f6
+
+  File        Kendo (1986)(Atomica)(PL)[aka Sai Combat][re-release].tap
+  MD5         8eeeef5f3df6c7c72647abf89c7a8e69
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Colours     Default (the game's own) plus: Coloured fighters, chosen on the
+              menu, off by default.
+  Enhanced    The left man in white, the right man in red; without it both
+              show the ground's colour, as in the original. A painted set,
+              colourist not named.
+
+  Pace        original (+0.39% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Mirrorsoft, 1986, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record sai_combat)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

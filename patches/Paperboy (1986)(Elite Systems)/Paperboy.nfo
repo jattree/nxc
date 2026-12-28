@@ -1,0 +1,80 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Paperboy
+  Publisher   Elite Systems, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Paperboy (1986)(Elite Systems) [2].z80
+  MD5         ca9de7e4e7513c8b3453bfa9066ebfa3
+
+  File        Paperboy (1986)(Elite Systems).tzx
+  MD5         34012c92070d6530fdc5c6139c62a800
+
+  File        Paperboy (1986)(Elite Systems)[a].tzx
+  MD5         152235853fd412cb299d78be190c8c45
+
+  File        Paperboy (1986)(Elite Systems)[a2].tzx
+  MD5         143c6394bda72c3ea3357cdf22756c27
+
+  File        Paperboy (1986)(Elite Systems)[a3].tzx
+  MD5         52ab22c97fd2cb3efcaff42a8e9b00ec
+
+  File        Paperboy (1989)(Encore)[re-release].tzx
+  MD5         0cf34dd330615f5411893a7a5474cb0e
+
+  File        Paperboy (1989)(MCM)(ES)(en)[re-release].tzx
+  MD5         20dea392b080aac49e658b3e8e682503
+
+  File        Paperboy (1986)(Zafi Chip)(ES)(en)[re-release].tzx
+  MD5         2bb1e6c507ef7101cd3171ee32593143
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.13% measured)
+
+  Note        New features: no stray dots at the left edge or on a first
+              paper. Options on the menu, all off by default: No figure
+              outlines: The figures without the thin line round them; White
+              paperboy: The paperboy in dark white.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite papers
+   2  Immunity (alt)
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Elite Systems, 1986, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record paperboy)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

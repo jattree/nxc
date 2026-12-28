@@ -1,0 +1,72 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       El Misterio del Nilo
+  Publisher   Zigurat Software, 1987
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        el_misterio_del_nilo.z80
+  MD5         bcb84cd5e5dccd65f394ae41c62d904e
+
+  File        Misterio del Nilo, El (1987)(Zigurat)(ES).tzx
+  MD5         8c4a04061cbe367a6c134cd41fd463b8
+
+  File        Misterio del Nilo, El (1987)(Zigurat)(ES)[a].tap
+  MD5         5da5a9fca1d356ee6955de7b0d4104a2
+
+  File        Misterio del Nilo, El (1987)(Zigurat)(ES)[a].tzx
+  MD5         9a1ed5209f182b67ab3b92151c637dd1
+
+  File        Mystery of the Nile (1987)(Firebird)[aka Misterio del Nilo,
+              El][re-release].tzx
+  MD5         315e84d2b8ba95a10d9e56505b9c07cc
+
+  File        Mystery of the Nile (1987)(Firebird)[a][aka Misterio del Nilo,
+              El][re-release].tap
+  MD5         65330b363d71dab39b4ffb8a7fe17000
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.18% measured)
+
+-- MENU ----------------------------------------------------------------------
+   1  Immunity
+   2  Infinite grenades
+   3  Infinite bullets
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Zigurat Software, 1987, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Bronze. Played briefly by a person on a ZX Spectrum
+              Next (KS3), 2026-12-26, this version.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record el_misterio_del_nilo)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

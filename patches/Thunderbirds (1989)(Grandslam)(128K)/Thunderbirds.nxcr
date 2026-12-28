@@ -1,0 +1,170 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.thunderbirds",
+  "revision": 1,
+  "game": {
+    "id": "thunderbirds",
+    "title": "Thunderbirds"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Grandslam, 1989",
+      "files": [
+        {
+          "name": "Thunderbirds (1989)(MCM)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 104999,
+          "sha256": "0063bbd75565b9a4cb684e4b13b6c90dee7c9ce891a750d36454f259c7b4d2fb"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Grandslam, 1989",
+      "files": [
+        {
+          "name": "Thunderbirds - Mission 1 - Mine Rescue (1989)(Grandslam)(48K-128K).tap",
+          "kind": "tap",
+          "size": 52409,
+          "sha256": "551127b9aa2122c37a759d5d076e5c1f5728b029140e845ce71a6a724910600c"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Grandslam, 1989",
+      "files": [
+        {
+          "name": "Thunderbirds - Mission 1 - Mine Rescue (1989)(Grandslam)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 52488,
+          "sha256": "7c2b683260f4cbd7df008f0354cbbed638810b30a1221ab910d92aa37bd1025a"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Grandslam, 1989",
+      "files": [
+        {
+          "name": "Thunderbirds - Mission 1 - Mine Rescue (1989)(Grandslam)(48K-128K)(Tape 1 of 4).tzx",
+          "kind": "tzx",
+          "size": 52464,
+          "sha256": "5b9c0bbc4448109b7a1965f4dabb7b5b3d7510cd1f4e1feade4bd6930113c5cd"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Grandslam, 1989",
+      "files": [
+        {
+          "name": "thunderbirds.z80",
+          "kind": "z80",
+          "size": 41788,
+          "sha256": "d17a561a6e0ea1f0e485245ffbb2cf661bf06423ba40c97848535f9cbbe9ad9d"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2414cd89a1154ab1d286cb888d5d6c83b1f41fbfd10871ec6e903c769e594a35",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "92a103f440fde3b05ef0ec0ae769bcbb2382c01996802b3ee04a705dca4d7b01",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.2",
+    "patch_sha256": "0ca64e33bc5396f361dc33d7e3bf6c79c94fc777f4ee4560e848de038762ecf7",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Grandslam, 1989",
+      "patch_by": "Bleugh",
+      "version": "1.2",
+      "mark": "beta",
+      "build": "thunderbirds_sprites",
+      "nex_md5": "71a06fe89e42206e78bc24485acf965b",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "4522df67a57272efb7c71b2c190bbf4d7754cacd90141b819cd2b71309fcae70",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-26 (NexClash record thunderbirds)",
+      "replay_when": "2026-12-26"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "4c44c24868bdaf9bea9630c0144a02b3eaac720202106d3373cd2fea62d538d9"
+}

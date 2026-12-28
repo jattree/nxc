@@ -1,0 +1,149 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.match-point",
+  "revision": 1,
+  "game": {
+    "id": "match-point",
+    "title": "Match Point"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Sinclair Research, 1984",
+      "files": [
+        {
+          "name": "Match Point (1989)(IBSA)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 45024,
+          "sha256": "b9be7d7bf3e39102e41f0697ad13af9bf8a97f9ef09512f1b0939cc5e07b641d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Sinclair Research, 1984",
+      "files": [
+        {
+          "name": "Match Point (1984)(Sinclair Research).tap",
+          "kind": "tap",
+          "size": 48923,
+          "sha256": "2e270533ed500b3e645f50586a2ad88452043e0572b8fd957369cee16a8715d0"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Sinclair Research, 1984",
+      "files": [
+        {
+          "name": "Match Point (1984)(Sinclair Research).tzx",
+          "kind": "tzx",
+          "size": 46831,
+          "sha256": "e7bb713e8252a1e06cd8d584cf033eeb20adb1064421364af785febc87714930"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Sinclair Research, 1984",
+      "files": [
+        {
+          "name": "match_point.z80",
+          "kind": "z80",
+          "size": 35355,
+          "sha256": "db87cf03b38fa1d88d71cdf36d32117c6ea8527d13f87a3c4731fb54b4a8673e"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "1473dda3bfa2e0ce3358aea33d6f50d2fdb09c2fead3d70044cfc239b9cc0a21",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9fc5914f84d87f166323831cdc6356d960bcb45a42e840ef0e1ca1e180c2b4d6",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "0e1c81eb353e328181e51d3a18b40a0cfb7708f1d89e89a60422a8433621a17f",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Sinclair Research, 1984",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "match_point_sprites",
+      "nex_md5": "0c3209d80bf309ff264a535629c4fdc5",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "54a208f496cdeaa4a87e303546685a5cd1df234660f5d6b816860a712732c9a8",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record match_point)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "5a4557a8fbbc293fc299339b119f2246165bc7293ef80cd1b1d549b8dd710ed8"
+}

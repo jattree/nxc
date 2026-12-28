@@ -1,0 +1,67 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       La Corona Encantada
+  Publisher   Karoshi Corporation - RELEVO Videogames, 2009
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        la_corona_encantada.z80
+  MD5         85e97d9f6f675c0304311098866cede4
+
+  File        La Corona Encantada (2009)(Karoshi Corporation - RELEVO
+              Videogames).tap
+  MD5         9c1225d6e91e6dcc8fb69091c1b0832d
+
+  File        Corona Encantada, La (2009)(Karoshi Corporation - RELEVO
+              Videogames)(48K-128K)(ES)(en-es).tzx
+  MD5         d699fd62aa960e518f97611d0b5cf851
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.01% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+   2  Infinite time
+   3  Time = 99:59
+   4  Time = 30:00
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Karoshi Corporation - RELEVO Videogames, 2009, by its original
+              authors. All rights to the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record la_corona_encantada)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

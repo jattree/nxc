@@ -1,0 +1,2653 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.paperboy",
+  "revision": 1,
+  "game": {
+    "id": "paperboy",
+    "title": "Paperboy"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Paperboy (1986)(Elite Systems).tzx",
+          "kind": "tzx",
+          "size": 51332,
+          "sha256": "457f38ade543b9e3556034de0d7b993f1697997cc772e86c88ff74e86b84223f"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Paperboy (1986)(Elite Systems)[a].tzx",
+          "kind": "tzx",
+          "size": 76377,
+          "sha256": "36d6f0d5c8c93ae2e263dfd42a8eebcef1c5d4c3438f10ed8bede69aae361c1b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Paperboy (1986)(Elite Systems)[a2].tzx",
+          "kind": "tzx",
+          "size": 76289,
+          "sha256": "92bdeec26188e0bc74d6ab26a8e9f0342a05c95341567c583cc53fd28cd35c2d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Paperboy (1986)(Elite Systems)[a3].tzx",
+          "kind": "tzx",
+          "size": 51181,
+          "sha256": "e29c2def5edd5363d914d612a45e84f5e0f6d9862a9b4360430543aba400eb77"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Paperboy (1989)(Encore)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50085,
+          "sha256": "64d8a0cf282b8266e5c504d816ee6769019a559c9ad6a5b2e69fbc20b333658b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Paperboy (1989)(MCM)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50241,
+          "sha256": "8480255974866a93893492d57c889ccfe28586cc13245f6939fc3d8a1b4a4393"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Paperboy (1986)(Zafi Chip)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 51239,
+          "sha256": "c95e3a184c53c64500289a645e66c2d437f6ae7eadab06c694375bd9acf6f7af"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Elite Systems, 1986",
+      "files": [
+        {
+          "name": "Paperboy (1986)(Elite Systems) [2].z80",
+          "kind": "z80",
+          "size": 41641,
+          "sha256": "73a0e4436b7ca5c49d8fc7c5181357d4bc16e0f0a6dca6a89d5af8d3349882cf"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "bfddd57b58a4b68e69cfaf658aee1f4dff9782ca41a99f024b7ce9a5d8b3c442",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 768,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 1792,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 2816,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 3584,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 4480,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 4864,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 5248,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6656,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 6912,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 7168,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 7680,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8192,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8704,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9216,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 9472,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9984,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 10496,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 11008,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 11392,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 11776,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 11904,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12416,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12928,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13440,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13952,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14080,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14208,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14336,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "51b44af339e9c7d974e749ace95af519f0c0c85890dad723fbf15f58fdd0403a",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 768,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 1792,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 2816,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 3584,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 4480,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 4864,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 5248,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6656,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 6912,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 7168,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 7680,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8192,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8704,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9216,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 9472,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9984,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 10496,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 11008,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 11392,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 11776,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 11904,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12416,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12928,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13440,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13952,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14080,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14208,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14336,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "51b44af339e9c7d974e749ace95af519f0c0c85890dad723fbf15f58fdd0403a",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "White paperboy"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 768,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 1792,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 2816,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 3584,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 4480,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 4864,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 5248,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6656,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 6912,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 7168,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 7680,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8192,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8704,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9216,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 9472,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9984,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 10496,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 11008,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 11392,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 11776,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 11904,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12416,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12928,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13440,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13952,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14080,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14208,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14336,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "1a059ea51d5eb35d823d3b5b8ebc996d25bfc0b38e038b0d3e55227f71e707e9",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "White paperboy"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 768,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 1792,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 2816,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 3584,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 4480,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 4864,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 5248,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6656,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 6912,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 7168,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 7680,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8192,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8704,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9216,
+          "length": 256
+        },
+        {
+          "bank": 13,
+          "offset": 9472,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9984,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 10496,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 11008,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 11392,
+          "length": 384
+        },
+        {
+          "bank": 13,
+          "offset": 11776,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 11904,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12416,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12928,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13440,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13952,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14080,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14208,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 14336,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "1a059ea51d5eb35d823d3b5b8ebc996d25bfc0b38e038b0d3e55227f71e707e9",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "White paperboy",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "White paperboy"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the paperboy in dark white; the default is the original's bright cyan",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "boy-0",
+        "boy-1",
+        "boy-2",
+        "boy-3",
+        "boy-4",
+        "boy-5",
+        "boy-6",
+        "skater-7",
+        "skater-8",
+        "kart-9",
+        "kart-10",
+        "dancer-11",
+        "dancer-12",
+        "dancer-13",
+        "tyre-14",
+        "tyre-15",
+        "tyre-16",
+        "driller-17",
+        "driller-18",
+        "driller-19",
+        "mower-23",
+        "mower-24",
+        "sports-car-25",
+        "sports-car-26",
+        "van-27",
+        "van-28",
+        "cat-29",
+        "cat-30",
+        "bundle-31",
+        "spanner-32",
+        "boom-33",
+        "zap-35",
+        "zap-37",
+        "splosh-38",
+        "paper-48",
+        "paper-49",
+        "paper-50",
+        "paper-51"
+      ]
+    }
+  },
+  "assets": {
+    "boy-0": {
+      "label": "Boy picture 0 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 512
+        }
+      ],
+      "file": "boy-0.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "boy-1": {
+      "label": "Boy picture 1 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 256
+        }
+      ],
+      "file": "boy-1.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "boy-2": {
+      "label": "Boy picture 2 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 768,
+          "length": 256
+        }
+      ],
+      "file": "boy-2.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "boy-3": {
+      "label": "Boy picture 3 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 512
+        }
+      ],
+      "file": "boy-3.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "boy-4": {
+      "label": "Boy picture 4 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 256
+        }
+      ],
+      "file": "boy-4.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "boy-5": {
+      "label": "Boy picture 5 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1792,
+          "length": 256
+        }
+      ],
+      "file": "boy-5.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "boy-6": {
+      "label": "Boy picture 6 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 512
+        }
+      ],
+      "file": "boy-6.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "skater-7": {
+      "label": "Skater picture 7 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 256
+        }
+      ],
+      "file": "skater-7.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "skater-8": {
+      "label": "Skater picture 8 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2816,
+          "length": 256
+        }
+      ],
+      "file": "skater-8.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "kart-9": {
+      "label": "Kart picture 9",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 512
+        }
+      ],
+      "file": "kart-9.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "kart-10": {
+      "label": "Kart picture 10",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3584,
+          "length": 512
+        }
+      ],
+      "file": "kart-10.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dancer-11": {
+      "label": "Dancer picture 11 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 384
+        }
+      ],
+      "file": "dancer-11.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dancer-12": {
+      "label": "Dancer picture 12 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4480,
+          "length": 384
+        }
+      ],
+      "file": "dancer-12.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dancer-13": {
+      "label": "Dancer picture 13 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4864,
+          "length": 384
+        }
+      ],
+      "file": "dancer-13.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "tyre-14": {
+      "label": "Tyre picture 14 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5248,
+          "length": 384
+        }
+      ],
+      "file": "tyre-14.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "tyre-15": {
+      "label": "Tyre picture 15 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 512
+        }
+      ],
+      "file": "tyre-15.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "tyre-16": {
+      "label": "Tyre picture 16 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        }
+      ],
+      "file": "tyre-16.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "driller-17": {
+      "label": "Driller picture 17",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6656,
+          "length": 256
+        }
+      ],
+      "file": "driller-17.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "driller-18": {
+      "label": "Driller picture 18",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6912,
+          "length": 256
+        }
+      ],
+      "file": "driller-18.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "driller-19": {
+      "label": "Driller picture 19",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 7168,
+          "length": 512
+        }
+      ],
+      "file": "driller-19.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "mower-23": {
+      "label": "Mower picture 23 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 7680,
+          "length": 512
+        }
+      ],
+      "file": "mower-23.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "mower-24": {
+      "label": "Mower picture 24 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 8192,
+          "length": 512
+        }
+      ],
+      "file": "mower-24.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "sports-car-25": {
+      "label": "Sports car picture 25",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 8704,
+          "length": 512
+        }
+      ],
+      "file": "sports-car-25.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "sports-car-26": {
+      "label": "Sports car picture 26",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 9216,
+          "length": 256
+        }
+      ],
+      "file": "sports-car-26.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "van-27": {
+      "label": "Van picture 27 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 9472,
+          "length": 512
+        }
+      ],
+      "file": "van-27.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "van-28": {
+      "label": "Van picture 28 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 9984,
+          "length": 512
+        }
+      ],
+      "file": "van-28.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cat-29": {
+      "label": "Cat picture 29",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 10496,
+          "length": 512
+        }
+      ],
+      "file": "cat-29.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cat-30": {
+      "label": "Cat picture 30 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 11008,
+          "length": 384
+        }
+      ],
+      "file": "cat-30.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "bundle-31": {
+      "label": "Bundle picture 31 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 11392,
+          "length": 384
+        }
+      ],
+      "file": "bundle-31.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "spanner-32": {
+      "label": "Spanner picture 32",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 11776,
+          "length": 128
+        }
+      ],
+      "file": "spanner-32.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "boom-33": {
+      "label": "Boom picture 33",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 11904,
+          "length": 512
+        }
+      ],
+      "file": "boom-33.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "zap-35": {
+      "label": "Zap picture 35",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 12416,
+          "length": 512
+        }
+      ],
+      "file": "zap-35.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "zap-37": {
+      "label": "Zap picture 37",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 12928,
+          "length": 512
+        }
+      ],
+      "file": "zap-37.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "splosh-38": {
+      "label": "Splosh picture 38",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 13440,
+          "length": 512
+        }
+      ],
+      "file": "splosh-38.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "paper-48": {
+      "label": "Paper picture 48",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 13952,
+          "length": 128
+        }
+      ],
+      "file": "paper-48.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "paper-49": {
+      "label": "Paper picture 49",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 14080,
+          "length": 128
+        }
+      ],
+      "file": "paper-49.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "paper-50": {
+      "label": "Paper picture 50",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 14208,
+          "length": 128
+        }
+      ],
+      "file": "paper-50.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "paper-51": {
+      "label": "Paper picture 51",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#00ffff",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 14336,
+          "length": 128
+        }
+      ],
+      "file": "paper-51.png",
+      "view": "base",
+      "owner": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "White paperboy"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite papers"
+      },
+      {
+        "number": 2,
+        "name": "Immunity (alt)"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "86e7c458d2f100deaf2ed6d85b6003ab0934b0f15cc4029c75e1ea8e010ba07b",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Elite Systems, 1986",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "Paperboy (1986)(Elite Systems) [2]_sprites",
+      "nex_md5": "ec9d7d49b153c0204e52371de48421ff",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: no stray dots at the left edge or on a first paper. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; White paperboy: The paperboy in dark white.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "4c688aad63179e835a001b8bdce2a189d4018c366e2dd7a3e2e375e5057d7ab3",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-27 (NexClash record paperboy)",
+      "replay_when": "2026-12-27",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.13%",
+      "pace_when": "2026-12-26"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "9edc6739a40ea8286ea28c3928fb8705231dfd445d9038787d6a123d28de3e06"
+}

@@ -1,0 +1,179 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.fairlight",
+  "revision": 1,
+  "game": {
+    "id": "fairlight",
+    "title": "Fairlight"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "The Edge, 1985",
+      "files": [
+        {
+          "name": "Fairlight - A Prelude - The Light Revealed (1985)(Edge, The)(128K).tap",
+          "kind": "tap",
+          "size": 80684,
+          "sha256": "16cbd5d7f2812e4fe661f1bad89c6ee73ba45a3e8e91a642cd3ac024a726f421"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "The Edge, 1985",
+      "files": [
+        {
+          "name": "Fairlight - A Prelude - The Light Revealed (1985)(Edge, The)(128K)[h].tzx",
+          "kind": "tzx",
+          "size": 80760,
+          "sha256": "50c291941833a86ca633e2e3f4e44e91c08ed786ce13967aadc1eed95d8aec91"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "The Edge, 1985",
+      "files": [
+        {
+          "name": "fairlight.z80",
+          "kind": "z80",
+          "size": 70976,
+          "sha256": "27b6536a5b4021e92eb6daa7520c66fd542a988747a8f04a5d0135cba4afb75d"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "845d635bb03fdeacf3e91ad7046b76ebf53b1e0119f11c32313822107b38d0fa",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "35b9fcedaeeca113d3ef67eb109d138971fceceeb54c23ef5b56493a4b5790f6",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original colours"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3652b54de7a9f34800eb0c5aeb64193b51b0d01fe8b8be90952e90cd99a391f8",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Original colours",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original colours"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Original colours",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original colours"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "09a8115fb3f0f2d3a18e22b64079ba339f3016f1427835df0a6afb244b94e51f",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "The Edge, 1985",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "bronze",
+      "build": "fairlight_colour",
+      "nex_md5": "07b0a4ad792807e4cbec606e7de2d41b",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Bronze. Not yet played by a person on a ZX Spectrum Next.",
+      "notes": "Options on the menu, all off by default: Original colours: The original colours in cells, without the added colour."
+    },
+    "patch_proof_sha256": "eedabe37f3f0fd649da9864145c100bb54fc0aaf717c55604bbc9b0fc10c8f8f",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record fairlight)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "5c467289f6960dea5f10e8e6c84a898be256ffe1eb05e39d1afb8e5582824328"
+}

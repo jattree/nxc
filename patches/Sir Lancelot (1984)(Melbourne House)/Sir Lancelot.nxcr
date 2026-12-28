@@ -1,0 +1,205 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.sir-lancelot",
+  "revision": 1,
+  "game": {
+    "id": "sir-lancelot",
+    "title": "Sir Lancelot"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Melbourne House, 1984",
+      "files": [
+        {
+          "name": "Sir Lancelot (1984)(Melbourne House)(16K).tap",
+          "kind": "tap",
+          "size": 16929,
+          "sha256": "c576f2e93a503f9f64c326ddfbcefb7b26e7bcfcc4d83b15570e8cfc14b2f39f"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Melbourne House, 1984",
+      "files": [
+        {
+          "name": "Sir Lancelot (1984)(Melbourne House)(16K).tzx",
+          "kind": "tzx",
+          "size": 16966,
+          "sha256": "693b4d4a51468a824217d505337dc2275d47d116efc2c0e21d0a3cb62aa34905"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Melbourne House, 1984",
+      "files": [
+        {
+          "name": "Sir Lancelot (1984)(Melbourne House)(16K)[a].tzx",
+          "kind": "tzx",
+          "size": 16963,
+          "sha256": "b1742e30447f898d0df49870567e994c45b00604086dfd00fd5c17aeefa2da96"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Melbourne House, 1984",
+      "files": [
+        {
+          "name": "Sir Lancelot (1984)(Melbourne House)(16K)[a2].tap",
+          "kind": "tap",
+          "size": 16641,
+          "sha256": "e2cb3b9158768dd4820c48bdd00806a72fcd5ff1722ee15a5c5e57039aa314df"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Melbourne House, 1984",
+      "files": [
+        {
+          "name": "Sir Lancelot (1984)(Melbourne House)(16K)[a2].tzx",
+          "kind": "tzx",
+          "size": 16966,
+          "sha256": "f4bbfb01ae11ca2d5c6afc99351ac3acb798c43116808f14227f02b28f7a1237"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Melbourne House, 1984",
+      "files": [
+        {
+          "name": "Sir Lancelot (1984)(Melbourne House)(16K)(AU)(es).tap",
+          "kind": "tap",
+          "size": 9556,
+          "sha256": "d81aaa4918efe91a53370f32a91533d9441671b7633e6fe279a6ae937eef315b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Melbourne House, 1984",
+      "files": [
+        {
+          "name": "sir_lancelot.z80",
+          "kind": "z80",
+          "size": 12570,
+          "sha256": "82f2925bbcaeb5584eaee9b371a231288f2b3be166b5577f6d70987c4ca0f8ba"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "6987948a27ba00fef79dd88a4f915fca5fc8ebac31b1ff5056bb7d6c0a62d6b0",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b188cb016ad3e4698290ced5cad7ec289f4636df8bcf02747c9caaeeb09e34b0",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      },
+      {
+        "number": 2,
+        "name": "Loads of time"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "b49bb1a75eb34a71239b244df085ac6dd8bd9c39ad1996a60f08f39f9c980b00",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Melbourne House, 1984",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "bronze",
+      "build": "sir_lancelot_sprites",
+      "nex_md5": "53bcd940b4a4b1dd8d1f294935b91cda",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version."
+    },
+    "patch_proof_sha256": "285e909ceb21fbdac30374cbc0768536e7ed175f594e579c6adf25754cfd362c",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record sir_lancelot)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.91%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "83ad62611e146003152c9b6a022cc7db1f596940ae51363f3050d9a6334912e4"
+}

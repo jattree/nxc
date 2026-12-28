@@ -1,0 +1,93 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Batman - The Movie
+  Publisher   Ocean, 1989
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        batman_the_movie.z80
+  MD5         0226a0dddaa5193ec670dea18ef6d1a1
+
+  File        Batman - The Movie (1989)(Ocean)(48K-128K).tzx
+  MD5         9ee68024fd032f83aa49db2de6bb37cc
+
+  File        Batman - The Movie (1989)(Ocean)(48K-128K)[a].tzx
+  MD5         4b4b6a196d32840e8bd57dd6c3fba5eb
+
+  File        Batman - The Movie (1989)(Ocean)(48K-128K)[a2].tap
+  MD5         21e45f4ddfb1df684598838c8632bf40
+
+  File        Batman - The Movie (1989)(Ocean)(48K-128K)[a2].tzx
+  MD5         4af7320715cde8715253fd95ca75ba3c
+
+  File        Batman - The Movie (1989)(Ocean)(48K-128K)[a3].tzx
+  MD5         088efe1993d86ecbad986e7c14e20310
+
+  File        Batman - The Movie (1989)(Erbe)(48K-128K)(ES)(en)[re-
+              release].tap
+  MD5         443ef074c17e533ec919a210f2573041
+
+  File        Batman - The Movie (1989)(Erbe)(48K-128K)(ES)(en)[re-
+              release].tzx
+  MD5         3bceb64ec441a10390f6e29274358ea6
+
+  File        Batman - The Movie (1991)(IBSA)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         7ceef33c4ba24cb4777dd968b970f7c7
+
+  File        Hollywood Featuring Batman & The Untouchables - The Movie
+              (1989)(Ocean)(48K-128K)(Side A).tzx
+  MD5         8fc7743308018293e12f0284f2228690
+
+  File        MOVIE COLLECTION 19 - Batman - The Movie (1991)(Hit Squad,
+              The)(48K-128K)(Side A)[re-release].tzx
+  MD5         95741d9c66b98a00237658bf53fd9f4b
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.00% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them; Player in game colour:
+              The player in the game's own fixed colour.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite time
+   2  Infinite energy
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean, 1989, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-26 (NexClash record batman_the_movie)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

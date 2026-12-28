@@ -1,0 +1,3202 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.trashman",
+  "revision": 1,
+  "game": {
+    "id": "trashman",
+    "title": "Trashman"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "New Generation, 1984",
+      "files": [
+        {
+          "name": "Basurero (1987)(Microbyte)(ES)[aka Trashman].tzx",
+          "kind": "tzx",
+          "size": 33635,
+          "sha256": "0f02ff9c176caa69d24daf4c79fb1dd25a04e24f0c5543f4c569142d3a354843"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "New Generation, 1984",
+      "files": [
+        {
+          "name": "trashman.z80",
+          "kind": "z80",
+          "size": 29616,
+          "sha256": "b61ca5f1ce43a5350f1d6df89e9e73d675dcf99807d425a1488d7756fd177474"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "768e0295149bee72937d2c4130a19a00e382e0a01e7c468ff7f291809c43ff1d",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 12,
+          "offset": 0,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 768,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 1536,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 2304,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 3072,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 3840,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 4608,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 5376,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 6144,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 6912,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 7680,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 8448,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 9216,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 9984,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 10752,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 11520,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 12288,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 13056,
+          "length": 768
+        },
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 3584,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4608,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 5120,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6656,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 7168,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 7680,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8192,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8704,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9216,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9728,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 10240,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 10752,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 11264,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 11776,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12288,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12800,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13312,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13824,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 14336,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 14848,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 15360,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 15872,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 512,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 1024,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 1536,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 2048,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 2560,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 3072,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 3584,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 4096,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 4608,
+          "length": 512
+        }
+      ],
+      "banks_sha256": "37ac2146328abbe445bcfb0af2198a1de5800db16a16cfc970ca8dceebe6b46e",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 12,
+          "offset": 0,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 768,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 1536,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 2304,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 3072,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 3840,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 4608,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 5376,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 6144,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 6912,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 7680,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 8448,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 9216,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 9984,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 10752,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 11520,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 12288,
+          "length": 768
+        },
+        {
+          "bank": 12,
+          "offset": 13056,
+          "length": 768
+        },
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 3584,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 4608,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 5120,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 6656,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 7168,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 7680,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8192,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 8704,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9216,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 9728,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 10240,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 10752,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 11264,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 11776,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12288,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 12800,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13312,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 13824,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 14336,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 14848,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 15360,
+          "length": 512
+        },
+        {
+          "bank": 13,
+          "offset": 15872,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 512,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 1024,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 1536,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 2048,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 2560,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 3072,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 3584,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 4096,
+          "length": 512
+        },
+        {
+          "bank": 14,
+          "offset": 4608,
+          "length": 512
+        }
+      ],
+      "banks_sha256": "37ac2146328abbe445bcfb0af2198a1de5800db16a16cfc970ca8dceebe6b46e",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "vehicle-0",
+        "vehicle-2",
+        "vehicle-4",
+        "vehicle-6",
+        "vehicle-8",
+        "vehicle-10",
+        "vehicle-12",
+        "vehicle-14",
+        "cyclist-16",
+        "cyclist-17",
+        "cyclist-18",
+        "cyclist-19",
+        "cyclist-20",
+        "cyclist-21",
+        "cyclist-22",
+        "cyclist-23",
+        "cyclist-24",
+        "cyclist-25",
+        "dustman-0",
+        "dustman-1",
+        "dustman-2",
+        "dustman-3",
+        "dustman-4",
+        "dustman-5",
+        "dustman-6",
+        "dustman-7",
+        "dustman-8",
+        "dustman-9",
+        "dustman-10",
+        "dustman-11",
+        "dustman-12",
+        "dustman-13",
+        "dustman-14",
+        "dustman-15",
+        "dustman-16",
+        "dustman-17",
+        "dustman-18",
+        "dustman-19",
+        "dustman-20",
+        "dustman-21",
+        "dustman-22",
+        "dustman-23",
+        "dustman-24",
+        "dustman-25",
+        "dog-26",
+        "dog-27",
+        "dog-28",
+        "dog-29",
+        "dog-30",
+        "dog-31",
+        "dog-32",
+        "dog-33",
+        "dog-34",
+        "dog-35",
+        "dog-36",
+        "dog-37",
+        "dog-38",
+        "dog-39",
+        "dog-40",
+        "dog-41"
+      ]
+    }
+  },
+  "assets": {
+    "vehicle-0": {
+      "label": "Vehicle picture 0",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 0,
+          "length": 768
+        }
+      ],
+      "file": "vehicle-0.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "vehicle-2": {
+      "label": "Vehicle picture 2",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 768,
+          "length": 768
+        }
+      ],
+      "file": "vehicle-2.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "vehicle-4": {
+      "label": "Vehicle picture 4",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 1536,
+          "length": 768
+        }
+      ],
+      "file": "vehicle-4.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "vehicle-6": {
+      "label": "Vehicle picture 6",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 2304,
+          "length": 768
+        }
+      ],
+      "file": "vehicle-6.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "vehicle-8": {
+      "label": "Vehicle picture 8",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 3072,
+          "length": 768
+        }
+      ],
+      "file": "vehicle-8.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "vehicle-10": {
+      "label": "Vehicle picture 10",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 3840,
+          "length": 768
+        }
+      ],
+      "file": "vehicle-10.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "vehicle-12": {
+      "label": "Vehicle picture 12",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 4608,
+          "length": 768
+        }
+      ],
+      "file": "vehicle-12.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "vehicle-14": {
+      "label": "Vehicle picture 14",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 5376,
+          "length": 768
+        }
+      ],
+      "file": "vehicle-14.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cyclist-16": {
+      "label": "Cyclist picture 16",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 6144,
+          "length": 768
+        }
+      ],
+      "file": "cyclist-16.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cyclist-17": {
+      "label": "Cyclist picture 17",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 6912,
+          "length": 768
+        }
+      ],
+      "file": "cyclist-17.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cyclist-18": {
+      "label": "Cyclist picture 18",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 7680,
+          "length": 768
+        }
+      ],
+      "file": "cyclist-18.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cyclist-19": {
+      "label": "Cyclist picture 19",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 8448,
+          "length": 768
+        }
+      ],
+      "file": "cyclist-19.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cyclist-20": {
+      "label": "Cyclist picture 20",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 9216,
+          "length": 768
+        }
+      ],
+      "file": "cyclist-20.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cyclist-21": {
+      "label": "Cyclist picture 21",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 9984,
+          "length": 768
+        }
+      ],
+      "file": "cyclist-21.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cyclist-22": {
+      "label": "Cyclist picture 22",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 10752,
+          "length": 768
+        }
+      ],
+      "file": "cyclist-22.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cyclist-23": {
+      "label": "Cyclist picture 23",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 11520,
+          "length": 768
+        }
+      ],
+      "file": "cyclist-23.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cyclist-24": {
+      "label": "Cyclist picture 24",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 12288,
+          "length": 768
+        }
+      ],
+      "file": "cyclist-24.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "cyclist-25": {
+      "label": "Cyclist picture 25",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 12,
+          "offset": 13056,
+          "length": 768
+        }
+      ],
+      "file": "cyclist-25.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-0": {
+      "label": "Dustman picture 0",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 512
+        }
+      ],
+      "file": "dustman-0.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-1": {
+      "label": "Dustman picture 1",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 512
+        }
+      ],
+      "file": "dustman-1.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-2": {
+      "label": "Dustman picture 2",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 512
+        }
+      ],
+      "file": "dustman-2.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-3": {
+      "label": "Dustman picture 3",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 512
+        }
+      ],
+      "file": "dustman-3.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-4": {
+      "label": "Dustman picture 4",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 512
+        }
+      ],
+      "file": "dustman-4.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-5": {
+      "label": "Dustman picture 5",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 512
+        }
+      ],
+      "file": "dustman-5.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-6": {
+      "label": "Dustman picture 6",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 512
+        }
+      ],
+      "file": "dustman-6.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-7": {
+      "label": "Dustman picture 7",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3584,
+          "length": 512
+        }
+      ],
+      "file": "dustman-7.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-8": {
+      "label": "Dustman picture 8",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4096,
+          "length": 512
+        }
+      ],
+      "file": "dustman-8.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-9": {
+      "label": "Dustman picture 9",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 4608,
+          "length": 512
+        }
+      ],
+      "file": "dustman-9.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-10": {
+      "label": "Dustman picture 10",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5120,
+          "length": 512
+        }
+      ],
+      "file": "dustman-10.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-11": {
+      "label": "Dustman picture 11",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 512
+        }
+      ],
+      "file": "dustman-11.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-12": {
+      "label": "Dustman picture 12",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6144,
+          "length": 512
+        }
+      ],
+      "file": "dustman-12.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-13": {
+      "label": "Dustman picture 13",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 6656,
+          "length": 512
+        }
+      ],
+      "file": "dustman-13.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-14": {
+      "label": "Dustman picture 14",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 7168,
+          "length": 512
+        }
+      ],
+      "file": "dustman-14.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-15": {
+      "label": "Dustman picture 15",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 7680,
+          "length": 512
+        }
+      ],
+      "file": "dustman-15.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-16": {
+      "label": "Dustman picture 16",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 8192,
+          "length": 512
+        }
+      ],
+      "file": "dustman-16.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-17": {
+      "label": "Dustman picture 17",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 8704,
+          "length": 512
+        }
+      ],
+      "file": "dustman-17.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-18": {
+      "label": "Dustman picture 18",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 9216,
+          "length": 512
+        }
+      ],
+      "file": "dustman-18.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-19": {
+      "label": "Dustman picture 19",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 9728,
+          "length": 512
+        }
+      ],
+      "file": "dustman-19.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-20": {
+      "label": "Dustman picture 20",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 10240,
+          "length": 512
+        }
+      ],
+      "file": "dustman-20.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-21": {
+      "label": "Dustman picture 21",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 10752,
+          "length": 512
+        }
+      ],
+      "file": "dustman-21.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-22": {
+      "label": "Dustman picture 22",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 11264,
+          "length": 512
+        }
+      ],
+      "file": "dustman-22.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-23": {
+      "label": "Dustman picture 23",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 11776,
+          "length": 512
+        }
+      ],
+      "file": "dustman-23.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-24": {
+      "label": "Dustman picture 24",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 12288,
+          "length": 512
+        }
+      ],
+      "file": "dustman-24.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dustman-25": {
+      "label": "Dustman picture 25",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 12800,
+          "length": 512
+        }
+      ],
+      "file": "dustman-25.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-26": {
+      "label": "Dog picture 26",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 13312,
+          "length": 512
+        }
+      ],
+      "file": "dog-26.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-27": {
+      "label": "Dog picture 27",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 13824,
+          "length": 512
+        }
+      ],
+      "file": "dog-27.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-28": {
+      "label": "Dog picture 28",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 14336,
+          "length": 512
+        }
+      ],
+      "file": "dog-28.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-29": {
+      "label": "Dog picture 29",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 14848,
+          "length": 512
+        }
+      ],
+      "file": "dog-29.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-30": {
+      "label": "Dog picture 30",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 15360,
+          "length": 512
+        }
+      ],
+      "file": "dog-30.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-31": {
+      "label": "Dog picture 31",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 15872,
+          "length": 512
+        }
+      ],
+      "file": "dog-31.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-32": {
+      "label": "Dog picture 32",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 0,
+          "length": 512
+        }
+      ],
+      "file": "dog-32.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-33": {
+      "label": "Dog picture 33",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 512,
+          "length": 512
+        }
+      ],
+      "file": "dog-33.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-34": {
+      "label": "Dog picture 34",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 1024,
+          "length": 512
+        }
+      ],
+      "file": "dog-34.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-35": {
+      "label": "Dog picture 35",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 1536,
+          "length": 512
+        }
+      ],
+      "file": "dog-35.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-36": {
+      "label": "Dog picture 36",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 2048,
+          "length": 512
+        }
+      ],
+      "file": "dog-36.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-37": {
+      "label": "Dog picture 37",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 2560,
+          "length": 512
+        }
+      ],
+      "file": "dog-37.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-38": {
+      "label": "Dog picture 38",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 3072,
+          "length": 512
+        }
+      ],
+      "file": "dog-38.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-39": {
+      "label": "Dog picture 39",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 3584,
+          "length": 512
+        }
+      ],
+      "file": "dog-39.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-40": {
+      "label": "Dog picture 40",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 4096,
+          "length": 512
+        }
+      ],
+      "file": "dog-40.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "dog-41": {
+      "label": "Dog picture 41",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#b60000",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#0000ff",
+          "#ff0000",
+          "#ff24ff",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 14,
+          "offset": 4608,
+          "length": 512
+        }
+      ],
+      "file": "dog-41.png",
+      "view": "base",
+      "owner": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Immunity"
+      },
+      {
+        "number": 2,
+        "name": "Time left 2000 seconds"
+      },
+      {
+        "number": 3,
+        "name": "Time left 750 seconds"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "f52aeb78b3560e2380598aeac80146d0849bb5f2e8727a46ccd6a05789c42be8",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "New Generation, 1984",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "trashman_sprites",
+      "nex_md5": "ed1ff91474db5f47d446cf9ba490d3f4",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+    },
+    "patch_proof_sha256": "377a891f32837c8fb4bdfe3569e8eb47262ac3c243341bc1a6db90acedfa0a51",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-27 (NexClash record trashman)",
+      "replay_when": "2026-12-27",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.29%",
+      "pace_when": "2026-12-26"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "fcfc0be03e0da5ebfd569c93bd0af51f3ac10cbf399b9097e8f9089df9b4649d"
+}

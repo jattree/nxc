@@ -1,0 +1,60 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Fairlight
+  Publisher   The Edge, 1985
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        fairlight.z80
+  MD5         a6c8fa2e4ccb230fe1bb049cc1497c1a
+
+  File        Fairlight - A Prelude - The Light Revealed (1985)(Edge,
+              The)(128K).tap
+  MD5         da6da4d8798ef4c1157f679edbbfcfc6
+
+  File        Fairlight - A Prelude - The Light Revealed (1985)(Edge,
+              The)(128K)[h].tzx
+  MD5         2409d2fd90238e2f66ec5f0a3d6a60ea
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Note        Options on the menu, all off by default: Original colours: The
+              original colours in cells, without the added colour.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    The Edge, 1985, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Bronze. Not yet played by a person on a ZX Spectrum
+              Next.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record fairlight)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

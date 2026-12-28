@@ -1,0 +1,352 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.hydrofool",
+  "revision": 1,
+  "game": {
+    "id": "hydrofool",
+    "title": "Hydrofool"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Faster Than Light, 1987",
+      "files": [
+        {
+          "name": "Hydrofool (1988)(Rack-It)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 50196,
+          "sha256": "28f90e29811fe1620665c3a0ce6c27e7b13689eefd17b5a77a9fd3166cab067e"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Faster Than Light, 1987",
+      "files": [
+        {
+          "name": "Hydrofool (1988)(Rack-It)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 50101,
+          "sha256": "dd0196909a0139013310d96fd849cce80378cc716eabc91f3a37e04513be3851"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Faster Than Light, 1987",
+      "files": [
+        {
+          "name": "Hydrofool (1987)(Faster Than Light)(48K-128K).tap",
+          "kind": "tap",
+          "size": 45889,
+          "sha256": "ba7182319a42f2eb960825a5a67f24a7d02df14d3c2982ed4336e4eea3aa0326"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Faster Than Light, 1987",
+      "files": [
+        {
+          "name": "Hydrofool (1987)(Faster Than Light)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 47177,
+          "sha256": "2f6021276351d2dd0aa9587f4a77277dc267812364401ff4eb10127f6cd3202e"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-5": {
+      "release": "Faster Than Light, 1987",
+      "files": [
+        {
+          "name": "Hydrofool (1987)(Faster Than Light)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 50182,
+          "sha256": "2795829e22f3aa85c9e8bd361ab80ad70046e081a8505fc4a0d0e54122d39457"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-6": {
+      "release": "Faster Than Light, 1987",
+      "files": [
+        {
+          "name": "Hydrofool (1987)(Zafi Chip)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50211,
+          "sha256": "6fa113d06022c57844e2b9ba4efa54ae2263be101f6d01560daf5fd5befcf354"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-7": {
+      "release": "Faster Than Light, 1987",
+      "files": [
+        {
+          "name": "Hydrofool (1987)(Faster Than Light)(48K-128K)[a2][Sinclair User Covertape][password RRRRR].tzx",
+          "kind": "tzx",
+          "size": 52071,
+          "sha256": "43e7f708a5afaeef292b5938d8bf30e8c2214ac3b686cdee7e1e9ee38e9384ed"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Faster Than Light, 1987",
+      "files": [
+        {
+          "name": "hydrofool.z80",
+          "kind": "z80",
+          "size": 40487,
+          "sha256": "ded243387e1a8ec17642c912e2803f3a75f74f15bfde62adab6da37ed12036f6"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8c9547f7d01effe55dc3972c64a68d902b64357ca55a83772e29df7c385be206",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4fadbda44f3c99da7287acb5250eed9e87cbea219aaaef7ace1103ce3cea6487",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "084e37801b2a4bceb5fdcd787a29b245c12cedd212ce90f4cd93bcd16ff9d998",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Original see-through"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "c48ca790be3c1c588014df8a619c574caa0f6f982e6779d71581cf0506ce4ac7",
+      "coverage": {
+        "trainers": "unmapped",
+        "palettes": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "stream-1": {
+      "label": "Original see-through",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original see-through"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the figures as the original shows them: the scenery through them (XOR / OR, cell colours); the default build has them solid",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1"
+      ],
+      "assets": [
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 5632,
+          "length": 16
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Original see-through"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite oil"
+      }
+    ],
+    "option_rules": [
+      "No figure outlines excludes Original see-through"
+    ],
+    "patch_version": "1.0",
+    "patch_sha256": "48510a6da8e24ede1f63caeb35b8235b629aecb92209f2a34520aa32615f98eb",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Faster Than Light, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "hydrofool_sprites",
+      "nex_md5": "e8331b8a0a01aeb72864920395cab37e",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Every creature and thing in a colour of its own; Black outline round every figure (option); The dotted ball is solid (option to see through). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them.",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "c4d79e37bf8338e7d81248e2cd739db498557e5bd5cc71fa85d8e2be64f0aade",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-27 (NexClash record hydrofool)",
+      "replay_when": "2026-12-27",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.37%",
+      "pace_when": "2026-12-27"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "7f275a6665d6384f8558073b4f6f70ffb4bd4440b12ef1724d1081d06e4e104b"
+}

@@ -1,0 +1,67 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Thunderbirds
+  Publisher   Grandslam, 1989
+  Version     1.2
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        thunderbirds.z80
+  MD5         0252b9ae70c3612075065c446722fcc5
+
+  File        Thunderbirds (1989)(MCM)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         b7a7b49b06da304a47d2944020692f40
+
+  File        Thunderbirds - Mission 1 - Mine Rescue
+              (1989)(Grandslam)(48K-128K).tap
+  MD5         6bd7fda992d2ded35ac3a142f6cc3736
+
+  File        Thunderbirds - Mission 1 - Mine Rescue
+              (1989)(Grandslam)(48K-128K).tzx
+  MD5         30b3aa785c5df802536d2e71327b89cd
+
+  File        Thunderbirds - Mission 1 - Mine Rescue
+              (1989)(Grandslam)(48K-128K)(Tape 1 of 4).tzx
+  MD5         9f691242a83e47e9158fa218cfda7137
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite time
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Grandslam, 1989, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-26 (NexClash record thunderbirds)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

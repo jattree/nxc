@@ -1,0 +1,68 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Mikie
+  Publisher   Imagine, 1985
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        mikie.z80
+  MD5         feeee76dc3e5570480942c86a36c7202
+
+  File        Mikie (1985)(Imagine).tzx
+  MD5         bdcd30bd334d62e20fcf28f4eafbd757
+
+  File        Mikie (1985)(Imagine)[a].tap
+  MD5         8da5b3e8431bfecf1af803b1519e12b4
+
+  File        Mikie (1985)(Imagine)[a2].tzx
+  MD5         d3c3adf0b4da9562fe998efc5fcc01ae
+
+  File        Mikie (1985)(Imagine)[a3].tzx
+  MD5         78427e68ab1207a7031186871cfcbd94
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.05% measured)
+
+  Note        Options on the menu, all off by default: Figure outlines: A
+              1-pixel paper-colour outline round each figure.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Imagine, 1985, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record mikie)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

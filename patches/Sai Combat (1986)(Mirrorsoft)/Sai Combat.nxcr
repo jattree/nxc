@@ -1,0 +1,3779 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.sai-combat",
+  "revision": 1,
+  "game": {
+    "id": "sai-combat",
+    "title": "Sai Combat"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Mirrorsoft, 1986",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft).tap",
+          "kind": "tap",
+          "size": 47965,
+          "sha256": "702025c3228edc0be8257dc604a1f1ed8e75b5f949ef4ee1aec687515fcf7cf5"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Mirrorsoft, 1986",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft).tzx",
+          "kind": "tzx",
+          "size": 48426,
+          "sha256": "78e988e5fff2bd7b75257f61a10f2b82d66080c6749b6a7f539959644f9b8279"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Mirrorsoft, 1986",
+      "files": [
+        {
+          "name": "Sai Combat (1988)(MCM)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 48323,
+          "sha256": "cd577b5e157f8e68351cefe5163d480f2193f61f76c9245d3bb361ed1f2473ba"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Mirrorsoft, 1986",
+      "files": [
+        {
+          "name": "Sai Combat (1987)(Z Cobra)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 48240,
+          "sha256": "622bde960d9a999d579d6812add405c73573fa791604104d1963a3070e62b2d7"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Mirrorsoft, 1986",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Silverbird)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48323,
+          "sha256": "4aa7a90cb2fd57796a2f0fbcf470338d7e9a37f191ea87be21e6d4717b67d79a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Mirrorsoft, 1986",
+      "files": [
+        {
+          "name": "Kendo (1986)(Atomica)(PL)[aka Sai Combat][re-release].tap",
+          "kind": "tap",
+          "size": 55237,
+          "sha256": "6866f4d819071b16e7387829bc2fc96bb092cb96c30b293b340269885bc8a163"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Mirrorsoft, 1986",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft).z80",
+          "kind": "z80",
+          "size": 42753,
+          "sha256": "75a80b3e4e5b5d61220872480fcd315c64409ee1578c7c12d44e5c587f0e8a79"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b9b6506054756589135b39af94cdf09c8e4f9a5493fb8cecb2619d9bacbbbfef",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 16,
+          "offset": 9600,
+          "length": 1536
+        },
+        {
+          "bank": 16,
+          "offset": 11136,
+          "length": 1024
+        },
+        {
+          "bank": 18,
+          "offset": 1408,
+          "length": 1536
+        },
+        {
+          "bank": 18,
+          "offset": 8192,
+          "length": 1536
+        },
+        {
+          "bank": 18,
+          "offset": 9728,
+          "length": 1536
+        },
+        {
+          "bank": 20,
+          "offset": 12544,
+          "length": 1536
+        },
+        {
+          "bank": 21,
+          "offset": 1408,
+          "length": 1024
+        },
+        {
+          "bank": 21,
+          "offset": 9600,
+          "length": 1280
+        },
+        {
+          "bank": 21,
+          "offset": 10880,
+          "length": 1536
+        },
+        {
+          "bank": 21,
+          "offset": 12416,
+          "length": 1152
+        },
+        {
+          "bank": 16,
+          "offset": 7808,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8064,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "6e0a9339bb016e51b9f822f9663a987e6aa34418890fb59697a2da6635be981d",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 16,
+          "offset": 9600,
+          "length": 1536
+        },
+        {
+          "bank": 16,
+          "offset": 11136,
+          "length": 1024
+        },
+        {
+          "bank": 18,
+          "offset": 1408,
+          "length": 1536
+        },
+        {
+          "bank": 18,
+          "offset": 8192,
+          "length": 1536
+        },
+        {
+          "bank": 18,
+          "offset": 9728,
+          "length": 1536
+        },
+        {
+          "bank": 20,
+          "offset": 12544,
+          "length": 1536
+        },
+        {
+          "bank": 21,
+          "offset": 1408,
+          "length": 1024
+        },
+        {
+          "bank": 21,
+          "offset": 9600,
+          "length": 1280
+        },
+        {
+          "bank": 21,
+          "offset": 10880,
+          "length": 1536
+        },
+        {
+          "bank": 21,
+          "offset": 12416,
+          "length": 1152
+        },
+        {
+          "bank": 16,
+          "offset": 7808,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8064,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "165ca605dc6d736d0bf48a54a1d1766b2a201ddc5179f3c33c124cbe604de74b",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Coloured fighters"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 16,
+          "offset": 9600,
+          "length": 1536
+        },
+        {
+          "bank": 16,
+          "offset": 11136,
+          "length": 1024
+        },
+        {
+          "bank": 18,
+          "offset": 1408,
+          "length": 1536
+        },
+        {
+          "bank": 18,
+          "offset": 8192,
+          "length": 1536
+        },
+        {
+          "bank": 18,
+          "offset": 9728,
+          "length": 1536
+        },
+        {
+          "bank": 20,
+          "offset": 12544,
+          "length": 1536
+        },
+        {
+          "bank": 21,
+          "offset": 1408,
+          "length": 1024
+        },
+        {
+          "bank": 21,
+          "offset": 9600,
+          "length": 1280
+        },
+        {
+          "bank": 21,
+          "offset": 10880,
+          "length": 1536
+        },
+        {
+          "bank": 21,
+          "offset": 12416,
+          "length": 1152
+        },
+        {
+          "bank": 16,
+          "offset": 7808,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8064,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "ebf88e239d168fd4f10fed0a149eaef7a9fb4f27c1212131979ccc353f0d8a91",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "colours",
+          "name": "Coloured fighters"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [
+        {
+          "bank": 16,
+          "offset": 9600,
+          "length": 1536
+        },
+        {
+          "bank": 16,
+          "offset": 11136,
+          "length": 1024
+        },
+        {
+          "bank": 18,
+          "offset": 1408,
+          "length": 1536
+        },
+        {
+          "bank": 18,
+          "offset": 8192,
+          "length": 1536
+        },
+        {
+          "bank": 18,
+          "offset": 9728,
+          "length": 1536
+        },
+        {
+          "bank": 20,
+          "offset": 12544,
+          "length": 1536
+        },
+        {
+          "bank": 21,
+          "offset": 1408,
+          "length": 1024
+        },
+        {
+          "bank": 21,
+          "offset": 9600,
+          "length": 1280
+        },
+        {
+          "bank": 21,
+          "offset": 10880,
+          "length": 1536
+        },
+        {
+          "bank": 21,
+          "offset": 12416,
+          "length": 1152
+        },
+        {
+          "bank": 16,
+          "offset": 7808,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 7936,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8064,
+          "length": 128
+        }
+      ],
+      "banks_sha256": "66bca944fffd91ec3e705012b51a7e142e92faab7ae70b17acb552a0112249b1",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Coloured fighters",
+      "binding": {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Coloured fighters"
+      },
+      "effect": "display",
+      "categories": [
+        "palettes"
+      ],
+      "description": "Coloured fighters",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes",
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-1",
+        "set-0",
+        "set-0-1"
+      ],
+      "assets": [
+        "man-1",
+        "man-2",
+        "man-3",
+        "man-4",
+        "man-5",
+        "man-6",
+        "man-7",
+        "man-8",
+        "man-9",
+        "man-10",
+        "man-11",
+        "man-12",
+        "man-13",
+        "man-14",
+        "man-15",
+        "man-16",
+        "man-17",
+        "man-18",
+        "man-19",
+        "man-20",
+        "man-21",
+        "man-22",
+        "man-23",
+        "man-24",
+        "man-25",
+        "man-26",
+        "man-27",
+        "man-28",
+        "man-29",
+        "man-30",
+        "man-31",
+        "man-32",
+        "man-33",
+        "man-34",
+        "man-35",
+        "man-36",
+        "man-37",
+        "man-38",
+        "man-39",
+        "man-40",
+        "man-41",
+        "man-42",
+        "man-43",
+        "man-44",
+        "man-45",
+        "man-46",
+        "man-47",
+        "man-48",
+        "man-49",
+        "man-50",
+        "man-51",
+        "man-52",
+        "woman-53",
+        "star-0",
+        "star-1",
+        "mark-0",
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "man-1": {
+      "label": "Man picture 1",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8192,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 8448,
+          "length": 1152
+        }
+      ],
+      "file": "man-1.png",
+      "view": "base"
+    },
+    "man-2": {
+      "label": "Man picture 2",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 9600,
+          "length": 1536
+        }
+      ],
+      "file": "man-2.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "man-3": {
+      "label": "Man picture 3",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 11136,
+          "length": 1024
+        }
+      ],
+      "file": "man-3.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "man-4": {
+      "label": "Man picture 4",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 12160,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 12416,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 12672,
+          "length": 640
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-4.png",
+      "view": "base"
+    },
+    "man-5": {
+      "label": "Man picture 5",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 13312,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 13568,
+          "length": 1536
+        }
+      ],
+      "file": "man-5.png",
+      "view": "base"
+    },
+    "man-6": {
+      "label": "Man picture 6",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 0,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 256,
+          "length": 896
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 1152,
+          "length": 512
+        }
+      ],
+      "file": "man-6.png",
+      "view": "base"
+    },
+    "man-7": {
+      "label": "Man picture 7",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 1664,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 2048,
+          "length": 896
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 2944,
+          "length": 512
+        }
+      ],
+      "file": "man-7.png",
+      "view": "base"
+    },
+    "man-8": {
+      "label": "Man picture 8",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 3456,
+          "length": 1920
+        }
+      ],
+      "file": "man-8.png",
+      "view": "base"
+    },
+    "man-9": {
+      "label": "Man picture 9",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 5376,
+          "length": 512
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 5888,
+          "length": 1664
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-9.png",
+      "view": "base"
+    },
+    "man-10": {
+      "label": "Man picture 10",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 8192,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 8448,
+          "length": 1152
+        }
+      ],
+      "file": "man-10.png",
+      "view": "base"
+    },
+    "man-11": {
+      "label": "Man picture 11",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 9600,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 9856,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 10112,
+          "length": 896
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 11008,
+          "length": 128
+        }
+      ],
+      "file": "man-11.png",
+      "view": "base"
+    },
+    "man-12": {
+      "label": "Man picture 12",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 11136,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 11392,
+          "length": 1280
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 12672,
+          "length": 128
+        }
+      ],
+      "file": "man-12.png",
+      "view": "base"
+    },
+    "man-13": {
+      "label": "Man picture 13",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 12800,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 13056,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 13440,
+          "length": 896
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 14336,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-13.png",
+      "view": "base"
+    },
+    "man-14": {
+      "label": "Man picture 14",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 17,
+          "offset": 14464,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 14720,
+          "length": 896
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 17,
+          "offset": 15616,
+          "length": 768
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-14.png",
+      "view": "base"
+    },
+    "man-15": {
+      "label": "Man picture 15",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 0,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 256,
+          "length": 1152
+        }
+      ],
+      "file": "man-15.png",
+      "view": "base"
+    },
+    "man-16": {
+      "label": "Man picture 16",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 1408,
+          "length": 1536
+        }
+      ],
+      "file": "man-16.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "man-17": {
+      "label": "Man picture 17",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 2944,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 3328,
+          "length": 1536
+        }
+      ],
+      "file": "man-17.png",
+      "view": "base"
+    },
+    "man-18": {
+      "label": "Man picture 18",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 4864,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 5248,
+          "length": 1024
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 6272,
+          "length": 640
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 6912,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-18.png",
+      "view": "base"
+    },
+    "man-19": {
+      "label": "Man picture 19",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 8192,
+          "length": 1536
+        }
+      ],
+      "file": "man-19.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "man-20": {
+      "label": "Man picture 20",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 9728,
+          "length": 1536
+        }
+      ],
+      "file": "man-20.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "man-21": {
+      "label": "Man picture 21",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 11264,
+          "length": 896
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 12160,
+          "length": 896
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-21.png",
+      "view": "base"
+    },
+    "man-22": {
+      "label": "Man picture 22",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 18,
+          "offset": 13056,
+          "length": 640
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 13696,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 18,
+          "offset": 14080,
+          "length": 1024
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-22.png",
+      "view": "base"
+    },
+    "man-23": {
+      "label": "Man picture 23",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 0,
+          "length": 768
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 768,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 1152,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-23.png",
+      "view": "base"
+    },
+    "man-24": {
+      "label": "Man picture 24",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 1536,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 1920,
+          "length": 1024
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-24.png",
+      "view": "base"
+    },
+    "man-25": {
+      "label": "Man picture 25",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 6,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 2944,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3328,
+          "length": 512
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 3840,
+          "length": 768
+        }
+      ],
+      "file": "man-25.png",
+      "view": "base"
+    },
+    "man-26": {
+      "label": "Man picture 26",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 4608,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 4864,
+          "length": 1152
+        }
+      ],
+      "file": "man-26.png",
+      "view": "base"
+    },
+    "man-27": {
+      "label": "Man picture 27",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 6016,
+          "length": 1024
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 7040,
+          "length": 384
+        }
+      ],
+      "file": "man-27.png",
+      "view": "base"
+    },
+    "man-28": {
+      "label": "Man picture 28",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 8192,
+          "length": 1024
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 9216,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-28.png",
+      "view": "base"
+    },
+    "man-29": {
+      "label": "Man picture 29",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 9472,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 9856,
+          "length": 896
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 10752,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 11136,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-29.png",
+      "view": "base"
+    },
+    "man-30": {
+      "label": "Man picture 30",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 11264,
+          "length": 640
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 11904,
+          "length": 512
+        }
+      ],
+      "file": "man-30.png",
+      "view": "base"
+    },
+    "man-31": {
+      "label": "Man picture 31",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 12416,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 12800,
+          "length": 768
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 13568,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-31.png",
+      "view": "base"
+    },
+    "man-32": {
+      "label": "Man picture 32",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 19,
+          "offset": 13952,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 14336,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 19,
+          "offset": 14720,
+          "length": 1024
+        }
+      ],
+      "file": "man-32.png",
+      "view": "base"
+    },
+    "man-33": {
+      "label": "Man picture 33",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 0,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 256,
+          "length": 640
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 896,
+          "length": 512
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-33.png",
+      "view": "base"
+    },
+    "man-34": {
+      "label": "Man picture 34",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 1408,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 1536,
+          "length": 1024
+        }
+      ],
+      "file": "man-34.png",
+      "view": "base"
+    },
+    "man-35": {
+      "label": "Man picture 35",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 2560,
+          "length": 768
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 3328,
+          "length": 640
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 3968,
+          "length": 256
+        }
+      ],
+      "file": "man-35.png",
+      "view": "base"
+    },
+    "man-36": {
+      "label": "Man picture 36",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 4224,
+          "length": 1024
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 5248,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 5504,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-36.png",
+      "view": "base"
+    },
+    "man-37": {
+      "label": "Man picture 37",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 5760,
+          "length": 768
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 6528,
+          "length": 1024
+        }
+      ],
+      "file": "man-37.png",
+      "view": "base"
+    },
+    "man-38": {
+      "label": "Man picture 38",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 8192,
+          "length": 640
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 8832,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 9088,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 9344,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-38.png",
+      "view": "base"
+    },
+    "man-39": {
+      "label": "Man picture 39",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 9472,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 9728,
+          "length": 1152
+        }
+      ],
+      "file": "man-39.png",
+      "view": "base"
+    },
+    "man-40": {
+      "label": "Man picture 40",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 10880,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 11264,
+          "length": 896
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 12160,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-40.png",
+      "view": "base"
+    },
+    "man-41": {
+      "label": "Man picture 41",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 12544,
+          "length": 1536
+        }
+      ],
+      "file": "man-41.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "man-42": {
+      "label": "Man picture 42",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 20,
+          "offset": 14080,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 14464,
+          "length": 512
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 20,
+          "offset": 14976,
+          "length": 1280
+        }
+      ],
+      "file": "man-42.png",
+      "view": "base"
+    },
+    "man-43": {
+      "label": "Man picture 43",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 0,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 256,
+          "length": 1152
+        }
+      ],
+      "file": "man-43.png",
+      "view": "base"
+    },
+    "man-44": {
+      "label": "Man picture 44",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 1408,
+          "length": 1024
+        }
+      ],
+      "file": "man-44.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "man-45": {
+      "label": "Man picture 45",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 2432,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 2688,
+          "length": 896
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 3584,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-45.png",
+      "view": "base"
+    },
+    "man-46": {
+      "label": "Man picture 46",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 3840,
+          "length": 1152
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 4992,
+          "length": 512
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-46.png",
+      "view": "base"
+    },
+    "man-47": {
+      "label": "Man picture 47",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 5504,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 5888,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 6272,
+          "length": 896
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "man-47.png",
+      "view": "base"
+    },
+    "man-48": {
+      "label": "Man picture 48",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 8192,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 8576,
+          "length": 1024
+        }
+      ],
+      "file": "man-48.png",
+      "view": "base"
+    },
+    "man-49": {
+      "label": "Man picture 49",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 5,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 9600,
+          "length": 1280
+        }
+      ],
+      "file": "man-49.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "man-50": {
+      "label": "Man picture 50",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 10880,
+          "length": 1536
+        }
+      ],
+      "file": "man-50.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "man-51": {
+      "label": "Man picture 51",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 12416,
+          "length": 1152
+        }
+      ],
+      "file": "man-51.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "man-52": {
+      "label": "Man picture 52",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 4,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 13568,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 13824,
+          "length": 384
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 14208,
+          "length": 512
+        }
+      ],
+      "file": "man-52.png",
+      "view": "base"
+    },
+    "woman-53": {
+      "label": "Woman picture 53",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 3,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 21,
+          "offset": 14720,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 14976,
+          "length": 256
+        },
+        {
+          "bank": 16,
+          "offset": 1152,
+          "length": 128
+        },
+        {
+          "bank": 21,
+          "offset": 15232,
+          "length": 768
+        }
+      ],
+      "file": "woman-53.png",
+      "view": "base"
+    },
+    "star-0": {
+      "label": "Star picture 0",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7808,
+          "length": 128
+        }
+      ],
+      "file": "star-0.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "star-1": {
+      "label": "Star picture 1",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7936,
+          "length": 128
+        }
+      ],
+      "file": "star-1.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "mark-0": {
+      "label": "Mark picture 0",
+      "kind": "sprites",
+      "access": "editable",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#b6b600",
+          "#000000",
+          "#b6b600",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 8064,
+          "length": 128
+        }
+      ],
+      "file": "mark-0.png",
+      "view": "base",
+      "owner": "base"
+    },
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 1,
+        "colours": 15
+      },
+      "spans": [
+        {
+          "bank": 16,
+          "offset": 7168,
+          "length": 15
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "colours",
+        "name": "Coloured fighters"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "ae0060dbfe302ef1905761042564ea3eb8a1e068333d0f8000a2b2a3e99de926",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Mirrorsoft, 1986",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "Sai Combat (1986)(Mirrorsoft)_sprites",
+      "nex_md5": "ac8b0fad77f8a7f0c38e31c7e65c8f0a",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "enhanced_1": "The left man in white, the right man in red; without it both show the ground's colour, as in the original."
+    },
+    "patch_proof_sha256": "d2f7c3a5c57695ca7005981a49edc7119311a63d35e5410f00f6b6f8a35c32f0",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-27 (NexClash record sai_combat)",
+      "replay_when": "2026-12-27",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.39%",
+      "pace_when": "2026-12-27"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "5086efd96ca82ced9493668052cc40a805dd85e2fd6113d9bc45b2458b65644d"
+}

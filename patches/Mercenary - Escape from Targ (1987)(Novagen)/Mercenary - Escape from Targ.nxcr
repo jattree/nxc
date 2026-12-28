@@ -1,0 +1,235 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.mercenary-escape-from-targ",
+  "revision": 1,
+  "game": {
+    "id": "mercenary-escape-from-targ",
+    "title": "Mercenary - Escape from Targ"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Novagen, 1987",
+      "files": [
+        {
+          "name": "Mercenary - Escape from Targ (1987)(Novagen)[aka Mercenary I].tap",
+          "kind": "tap",
+          "size": 48152,
+          "sha256": "49a0325cb60539b68ef51d97e676bb99913dcb8edd389cfd30b3a064d995a907"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Novagen, 1987",
+      "files": [
+        {
+          "name": "mercenary.z80",
+          "kind": "z80",
+          "size": 42357,
+          "sha256": "b92e4408d7916e47cf799e323fbd1ba80276746bf6fe49c90784c642d2352df3"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b75436d120a1c7c85c58c9a249c676c3175fe2c0da34a89fbbc30f2873959b5c",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "b0ab852c3c0b029f17977822b36eaadb07a560aa4dc21f5d18ec838a4c73aef9",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Coloured lines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "07a4b0187201e07e33ae474a719c648cf79570b880e07775186ae7f77934d5ca",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Full speed"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "3ffa0c4daab75daae117c1fc5382620f8a1ec1fb97d5bebceeb4994c288e4c90",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Coloured lines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle-logic",
+          "name": "Full speed"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "96443c03b8d23dc3304c3f81ca1af11b04ed3065032ecbe1b342b4a792099bfd",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Coloured lines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Coloured lines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the lines in colour on Layer 2 (off: the original look, Layer 2 never shown)",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Full speed",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Full speed"
+      },
+      "effect": "logic",
+      "categories": [],
+      "description": "no pace window: the view copy at 28 MHz with no wait (off: the original pace)",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Coloured lines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle-logic",
+        "name": "Full speed"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "10d4673bb1e2bf5356554a7c85adda19a49ba9143dc51b7054a4136f33e428ff",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Novagen, 1987",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "mercenary_sprites",
+      "nex_md5": "3b9567f43a03c2337dc6c68e5a4d8734",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Full speed, no wait for the original pace (option). Options on the menu, all off by default: Coloured lines: The lines in colour on Layer 2; Full speed: No pace window: the view copy at28 MHz with no wait.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "760b099a1da943d06a12884eda174633f14342bed7b371fca4f2bb08c8cabec6",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record mercenary)",
+      "toggle_1": "no pace window: the view copy at 28 MHz with no wait (off: the original pace); not verified",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.05%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "a7d06bd375bacd5d6c89ed30f2bbd5878a748aa7126a4817b2cc1541210f352e"
+}

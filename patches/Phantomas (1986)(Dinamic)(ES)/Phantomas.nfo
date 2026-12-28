@@ -1,0 +1,81 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Phantomas
+  Publisher   Dinamic, 1986
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        phantomas.z80
+  MD5         0d8fdbddccbaaee55f6301bb98e2ed6e
+
+  File        Phantomas1_en.tap
+  MD5         7e92eb949746c414ab0d0ca3a852447a
+
+  File        Phantomas (1986)(Dinamic)(ES).tap
+  MD5         5d1c3718d49b38ff64266c7ce4e6bf7a
+
+  File        Phantomas (1986)(Dinamic)(ES).tzx
+  MD5         33a0c0acd59417d547dad130199f8a6e
+
+  File        Phantomas (1986)(Dinamic)(ES)[a].tzx
+  MD5         cd54ad1c1e03f3146261502807741619
+
+  File        Phantomas (1986)(Dinamic)(ES)(en)[a].tap
+  MD5         70d24369277fbd026069d9eae9789a75
+
+  File        Phantomas (1986)(Dinamic)(ES)(en)[a2].tap
+  MD5         cfea50dbb8ab552c7656233a9c6fec34
+
+  File        Phantomas (1986)(Dinamic)(ES)[small case].tzx
+  MD5         19455b367c0204d1957f903c8f47444f
+
+  File        Phantomas (1986)(Dinamic)(ES)[medium case].tzx
+  MD5         3ecd98b5b45ebcffe906dcc8226fd98c
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.36% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them; Original see-through:
+              The figures as in the original: the scenery shows through them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite energy
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Dinamic, 1986, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record phantomas)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
