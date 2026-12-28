@@ -512,6 +512,12 @@ class TestLongList(Base):
                 self.assertEqual(count + lost, 3000)
                 self.assertEqual(read(m.shots[-1], 8, KEYS2_Y, 34), "%d games do not fit in memory" % lost)
                 (root / "nxc" / "LAUNCH.DAT").unlink()
+        m = self.run_long(root, [("wait", 5), ("key", "space")])        # kept with room for all of them: used, and left
+        self.assertEqual((m.var("game_count"), m.var("games_lost")), (3000, 0))    # as it is, with less
+        kept = (root / "nxc" / "LAUNCH.DAT").read_bytes()
+        m = self.run_long(root, [("wait", 5), ("key", "space")], pages=22)
+        self.assertGreater(m.var("games_lost"), 0)
+        self.assertEqual((root / "nxc" / "LAUNCH.DAT").read_bytes(), kept)
 
 
 class TestTexts(Base):
