@@ -1,0 +1,61 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Galaxians
+  Publisher   Artic Computing, 1982
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        galaxians.z80
+  MD5         e52f2171c0559eb1afc4dc71250a9003
+
+  File        Galaxians (1982)(Artic Computing)(16K).tap
+  MD5         c410238ca086ae3baf896bfee62732f9
+
+  File        Galaxians (1982)(Artic Computing)(16K)[a].tzx
+  MD5         3782c552ca6da0e232aef020140c5434
+
+  File        Galaxians (1982)(Artic Computing)(16K)[a2].tzx
+  MD5         844f843614570ae8791deba19e31d9bc
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+   2  Immunity
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Artic Computing, 1982, by its original authors. All rights to
+              the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record galaxians)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

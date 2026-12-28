@@ -1,0 +1,332 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.sir-fred",
+  "revision": 1,
+  "game": {
+    "id": "sir-fred",
+    "title": "Sir Fred"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Made in Spain)(ES).tap",
+          "kind": "tap",
+          "size": 49913,
+          "sha256": "b68a678711a8227318b57b04182cc6bc7547eb65fae721caf10bc176c0181079"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Made in Spain)(ES).tzx",
+          "kind": "tzx",
+          "size": 50401,
+          "sha256": "bd17e6281a7e6b6dfb1b4c9d529871b04d1163ce9a280f0bcfd893d0bab54e52"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Mikro-Gen)[re-release].tap",
+          "kind": "tap",
+          "size": 49152,
+          "sha256": "a75794f38de93bd1094c6ec7e02871b0157247542441ca8d9e49a74cb2cf42e7"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Mikro-Gen)[re-release].tzx",
+          "kind": "tzx",
+          "size": 50548,
+          "sha256": "709baf3d71b96d14ad6d211c057f28b0060c2491e813c0d2c96711abcd0ae202"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Mikro-Gen)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 50431,
+          "sha256": "c4e9389f1ee95a7225c3341b6d5aa85412f41c2e4e318abff3fab63a5d662c7b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Mikro-Gen)[a2][re-release].tzx",
+          "kind": "tzx",
+          "size": 49183,
+          "sha256": "570d3d2d5246abf4d7cc5c8fbdaa3ef9f483639a52680ce46d4bc9180a9017ce"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Mikro-Gen)[a3][re-release].tzx",
+          "kind": "tzx",
+          "size": 50445,
+          "sha256": "bae029fed2f74444f29946f67edab2a6c0c3c93f0dd7025292392902c1af5165"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Mikro-Gen)[a4][re-release].tzx",
+          "kind": "tzx",
+          "size": 50401,
+          "sha256": "33c107656a1cd65cb461766bd5ecca55448f24c16f5a27cdab5d92427b0f8a94"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-9": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Mikro-Gen)[a5][re-release].tzx",
+          "kind": "tzx",
+          "size": 50505,
+          "sha256": "092dfe4c5b9a833dcb58503be0d90ca11e000146f742313b5277624816c07958"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-10": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Made in Spain) (dos_2_SIRFRED).tap",
+          "kind": "tap",
+          "size": 43360,
+          "sha256": "13d8a8f9e5f5bc6c958bb14960ec578955f4103bbf7dc62fd7a7081abf69cb4f"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-11": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Mikro-Gen)[cr Futuresoft][re-release].tzx",
+          "kind": "tzx",
+          "size": 49650,
+          "sha256": "5772049e279f28d354d8a2e5ddd848265e6db09b5acdc279719c0a0498e77dce"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Made in Spain, 1986",
+      "files": [
+        {
+          "name": "sir_fred.z80",
+          "kind": "z80",
+          "size": 41906,
+          "sha256": "f3c098e4af6671e658a21406fc94c0f98aa597db51ac11f81e46c22bfada0a26"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f9213f226da9293c62d3d46d1258309863c17973db92594ed80a8ea6e7a76798",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d41a8d50f321717a838dadb8c225ef90f14fa98704f4254e4cb74b5cd3810b2c",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "82f33c5c8f1b7562efb14971617267e1cb421a956d18eb1b561ae88645c7d562",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Blows and falls harmless"
+      },
+      {
+        "number": 2,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 3,
+        "name": "Infinite arrows and stone"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.5",
+    "patch_sha256": "8365a93a792da34feb1a0d777c266de3e42523975272db6cfd30a1dfdff69bb1",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Made in Spain, 1986",
+      "patch_by": "Bleugh",
+      "version": "1.5",
+      "mark": "bronze",
+      "build": "sir_fred_sprites",
+      "nex_md5": "1fcb0585f40d193ac717cc75d8e8be7c",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Bronze. An earlier version was played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-24; this version has not been yet.",
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+    },
+    "patch_proof_sha256": "b80686f56798b7692cac76b67d90cd7e85e18f7ea0923153ee028084b8fa0b66",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-26 (NexClash record sir_fred)",
+      "replay_when": "2026-12-26",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.32%",
+      "pace_when": "2026-12-24"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "44943657d620239a0e74dd34b31fb5d4c805f36bc599c45ca7ccbee3c329cf1c"
+}

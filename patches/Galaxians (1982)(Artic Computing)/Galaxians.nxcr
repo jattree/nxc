@@ -1,0 +1,160 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.galaxians",
+  "revision": 1,
+  "game": {
+    "id": "galaxians",
+    "title": "Galaxians"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Artic Computing, 1982",
+      "files": [
+        {
+          "name": "Galaxians (1982)(Artic Computing)(16K).tap",
+          "kind": "tap",
+          "size": 16049,
+          "sha256": "44567982dc69efad01cfa59c435a00da8ee8fd667f1f22ba1470a6c49fe81f1d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Artic Computing, 1982",
+      "files": [
+        {
+          "name": "Galaxians (1982)(Artic Computing)(16K)[a].tzx",
+          "kind": "tzx",
+          "size": 15971,
+          "sha256": "722bf98bc43e9cc8a221bb7be2fb22ee7d52c20af197283edc953501c551e19c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Artic Computing, 1982",
+      "files": [
+        {
+          "name": "Galaxians (1982)(Artic Computing)(16K)[a2].tzx",
+          "kind": "tzx",
+          "size": 16042,
+          "sha256": "d89d1bee859780ccd77653f8bb9e32f8406ea201197cd50aff89dde1f205928a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Artic Computing, 1982",
+      "files": [
+        {
+          "name": "galaxians.z80",
+          "kind": "z80",
+          "size": 9628,
+          "sha256": "ed888db6aa884098c0699aa045092c60bb4fc77be6674b13c5e548fd5f1705d0"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "026630b55a1be0ee30f302317ed4fba02a850dc3f90ad760005fa21a5a6c54d5",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "432fe8935281539615763f186777231f43372c79993d72760b634ee1d9005d9d",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "3457a4c5cab72754dc0f501c155cd7697daac2e6d71a3d31ba6fba0421d33f3e",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Artic Computing, 1982",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "galaxians_sprites",
+      "nex_md5": "9e3f2383f62a2d3e29df4417f38c3d47",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "6417716c773c986d77f8ba66a5800a39a6523f7131d9ff1bf330afc70247fd79",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record galaxians)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "4d6795c8b9bd6006b86793271c24d7bfd8118b5ed5d2f687ebf96491840fa592"
+}

@@ -1,0 +1,63 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       International Karate
+  Publisher   System 3, 1985
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        international_karate.z80
+  MD5         0cb0df334d620ece5a5315a26cf75d77
+
+  File        International Karate (1985)(System 3)(Side B).tzx
+  MD5         5660d7732ab7cd8f07c3c9cdd82efd87
+
+  File        International Karate (1986)(Endurance Games)(Side B).tzx
+  MD5         f5f4898ee79f1762ca6f76cdf43d167c
+
+  File        International Karate (1985)(System 3)(Side B)[cr Alexandros].tzx
+  MD5         a934b4d3cd1fd6650f2b48bc4aad25c5
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+2.90% measured)
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite time (IK A)
+   2  Infinite time (IK B)
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    System 3, 1985, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record international_karate)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

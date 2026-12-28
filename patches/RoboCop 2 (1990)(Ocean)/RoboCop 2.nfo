@@ -1,0 +1,73 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       RoboCop 2
+  Publisher   Ocean, 1990
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        robocop_2.z80
+  MD5         8a979e3bf3762ab279af70191479f455
+
+  File        RoboCop 2 (1990)(Ocean)(128K)[t +3].tap
+  MD5         7d052742e101c2b6c1068179fa9e1866
+
+  File        RoboCop 2 (1990)(Ocean)(128K)[t +3].tzx
+  MD5         95cb93f842aaac5d36507d67f6da3aab
+
+  File        RoboCop 2 (1990)(Erbe)(128K)(ES)(en)[re-release].tap
+  MD5         f91693506edd1c8fe05e0833428830ae
+
+  File        RoboCop 2 (1990)(Erbe)(128K)(ES)(en)[re-release].tzx
+  MD5         8671f269ff9cb7807881005463bc4bd2
+
+  File        RoboCop 2 (1990)(Erbe)(128K)(ES)(en)[re-release][small case].tzx
+  MD5         ca7bc68f8fd621d5a5c7bed43a219ba4
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.00% measured)
+
+  Note        New features: figures in fixed colours, solid, with a black
+              outline. Options on the menu, all off by default: No figure
+              outlines: The figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Immunity
+   2  Infinite time
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean, 1990, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record robocop_2)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

@@ -1,0 +1,287 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.dun-darach",
+  "revision": 1,
+  "game": {
+    "id": "dun-darach",
+    "title": "Dun Darach"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Dun Darach (1985)(Gargoyle Games).tap",
+          "kind": "tap",
+          "size": 45723,
+          "sha256": "d9d93187df78751e72d175f4ae82a2120b2395db808f2cf5ab6a6b5270c0cc79"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Dun Darach (1985)(Gargoyle Games).tzx",
+          "kind": "tzx",
+          "size": 45798,
+          "sha256": "a708e50650f5ede13fff13732d6bfc8e335dcf6b57a6abc705a1e22aa7153720"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Dun Darach (1988)(Dro Soft)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 45798,
+          "sha256": "fef2c15ccaa7707513765837fdbd1aa8a2d0b3ba94d1e8c71fd4ba9bf64a1eb6"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Dun Darach (1985)(Gargoyle Games)[a].tzx",
+          "kind": "tzx",
+          "size": 45768,
+          "sha256": "15602ee3d46050b2558c6d0d47652e7a036bd824521f5ebf890f6f1b937c2ce8"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Dun Darach (1985)(Gargoyle Games)[a2].tap",
+          "kind": "tap",
+          "size": 45740,
+          "sha256": "2fb8794bbd4223885d6268101b58c560863e50c3144058efcf7db90b2243ef14"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Dun Darach (1985)(Gargoyle Games)[a3].tap",
+          "kind": "tap",
+          "size": 45738,
+          "sha256": "ab6610ce774bb3bc71874c2325e8ad3e80a799b4c5c647d27e94fb94892e1179"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Dun Darach (1985)(Rebound)[re-release].tzx",
+          "kind": "tzx",
+          "size": 45798,
+          "sha256": "a67c90aa457d9eef8d4a42353f8d4d70351448e9ed3e57c47216adb37d8fa8bd"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "4 Crash Smashes - Dun Darach (1986)(Gremlin Graphics).tzx",
+          "kind": "tzx",
+          "size": 50099,
+          "sha256": "b37e6d6c8b009722b23227696e48d985d6b7b64f17ac98f5ae44909ecbb02ead"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-9": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "Dun Darach (1985)(Gargoyle Games)[Sinclair User Covertape].tzx",
+          "kind": "tzx",
+          "size": 38288,
+          "sha256": "da2f0e3c89c7a34b8851c7c2d3dd0250bd45afb40522305953c1a9bb1d2f6be3"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Gargoyle Games, 1985",
+      "files": [
+        {
+          "name": "dun_darach.z80",
+          "kind": "z80",
+          "size": 37922,
+          "sha256": "116cf98b94f5a97557adc19b667550ee71c4d779fc1f7cd8986197bfcb40403e"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8e160d55e3089e0766b4bc02b6fc55fa836e751ac6528cf06c013dac56b9df19",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f5697c37b3ad7df6343f675eebce71fbee310d3b7c9ce4ab7a509a973b4d6bdd",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Original scroll steps"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9e754aee7bc44cb4247621068ffc64b3808b2ef7d89e2cebabd4055fa5a1dd4e",
+      "coverage": {
+        "trainers": "not-applicable",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Original scroll steps",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original scroll steps"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "the street moves in the game's own 4-pixel steps instead of gliding",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Original scroll steps"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "3644557a02d6c389eab52e3c002a175cd0a2ae61b09897de9425686e0dd0fac1",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Gargoyle Games, 1985",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "beta",
+      "build": "dun_darach_sprites",
+      "nex_md5": "dc3121d55e8c0b90b3bac945a5475c99",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: the street scrolls smoothly, every frame. Options on the menu, all off by default: Original scroll steps.",
+      "tested": "Check mark: Beta. An earlier version was played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26; this version has not been yet."
+    },
+    "patch_proof_sha256": "19c4b9fc33cff132d9813a90d32651e16491e65c74cc86461dd9778c4043ddfa",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-26 (NexClash record dun_darach)",
+      "replay_when": "2026-12-26",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +0.01%",
+      "pace_when": "2026-12-26"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "82d4a9b0ae528e94d8dec6ffb6a20938b07d717d7ff96fe3e4a9b252ed05abe2"
+}

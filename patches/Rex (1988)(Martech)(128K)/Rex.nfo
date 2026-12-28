@@ -1,0 +1,64 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Rex
+  Publisher   Martech, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        rex.z80
+  MD5         5645f738cec607b34cecba2ae114e038
+
+  File        Rex (1988)(Martech Games)(Side 2)[a].tap
+  MD5         d301702c9e80cf1e81edfb658a5c3488
+
+  File        Rex (1988)(Winner)(Side A)[re-release].tzx
+  MD5         73ceead371055340936050bfa7b8e2b5
+
+  File        Rex (1988)(Martech Games)[a3][aka Zenith].tap
+  MD5         edcb0014af28b736a6dc3adcfdfd5014
+
+  File        Rex (1988)(Martech Games)(Side A)[aka Zenith].tzx
+  MD5         f06f195b520230fc99d89686c9524446
+
+  File        Rex (1988)(Martech Games)(Side B)[a][aka Zenith].tzx
+  MD5         d5df7f5032f0bd002b7e3164f65ee277
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Martech, 1988, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record rex)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

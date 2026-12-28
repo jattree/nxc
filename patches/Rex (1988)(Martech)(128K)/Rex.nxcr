@@ -1,0 +1,177 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.rex",
+  "revision": 1,
+  "game": {
+    "id": "rex",
+    "title": "Rex"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Martech, 1988",
+      "files": [
+        {
+          "name": "Rex (1988)(Martech Games)(Side 2)[a].tap",
+          "kind": "tap",
+          "size": 47681,
+          "sha256": "e02a28edc966f56b1793c45a0d61dba85026faab17d08522704944b0967b3386"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Martech, 1988",
+      "files": [
+        {
+          "name": "Rex (1988)(Winner)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 95815,
+          "sha256": "014ed1963554972ff81fa19ea94c5d4f3bbe31d6d7a64be4a88f861fbe1dda9c"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Martech, 1988",
+      "files": [
+        {
+          "name": "Rex (1988)(Martech Games)[a3][aka Zenith].tap",
+          "kind": "tap",
+          "size": 47668,
+          "sha256": "40bf6fbbcde10d28ed7ffd8220bca341048f5de82c15c31e7df23174b43c460b"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Martech, 1988",
+      "files": [
+        {
+          "name": "Rex (1988)(Martech Games)(Side A)[aka Zenith].tzx",
+          "kind": "tzx",
+          "size": 95812,
+          "sha256": "74053d3cb5de128021dbbba5fdfbc8d1d20e772e6c0b040ca2e77b643a4befbe"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-5": {
+      "release": "Martech, 1988",
+      "files": [
+        {
+          "name": "Rex (1988)(Martech Games)(Side B)[a][aka Zenith].tzx",
+          "kind": "tzx",
+          "size": 47696,
+          "sha256": "9c25c2c9da4e829f186458ece7f1a9d34e76936d29c767eadc3cefc878bfe3a9"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Martech, 1988",
+      "files": [
+        {
+          "name": "rex.z80",
+          "kind": "z80",
+          "size": 42807,
+          "sha256": "1d4b9deafe5d7d80e9658a27e4c821d7f81627efa81ab32d1f2cd35c12a7a6df"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "736cbfe535cf9d22016273c017e52bfeab2f7a1fa36ba48e61e87457ceec0025",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "de99ff364190733b45182ac7fb283bfa639ca61d1b7afa941cce32717f3c5ea8",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "2ca98eed6d8353e8f72fa12e23fd28709305fedab3752c551cf97897d352fe7b",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Martech, 1988",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "rex_sprites",
+      "nex_md5": "36830e0af73034efad7444c3eb497a8d",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "519ba390c6631d0c178d9d377148a1decc47e9c540aac54d48a2a5da5d69c860",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record rex)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "1037a3077d67410b3fb49d82d73264c466785b596fe904a41212eed5eb8b3dc9"
+}

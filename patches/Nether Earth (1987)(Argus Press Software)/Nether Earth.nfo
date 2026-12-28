@@ -1,0 +1,72 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Nether Earth
+  Publisher   Argus Press Software, 1987
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        nether_earth.z80
+  MD5         c4856e4542e124db2b251e2ed7c35f1c
+
+  File        NetherEarth_cz.tap
+  MD5         3de29edecdb5d2c7bd360ef41c7b0a2f
+
+  File        Nether Earth (1987)(Argus Press).tap
+  MD5         7ec8e82653ff5b741b880742b32392fc
+
+  File        Nether Earth (1987)(Argus Press).tzx
+  MD5         b63b464eeab396134594d3952aec7af2
+
+  File        Nether Earth (1987)(Argus Press)[h Bill Gilbert].tap
+  MD5         65938e0e9f5bdf4226e8292834ff9ac0
+
+  File        Nether Earth (1987)(Mind Games Espana)(ES)(en)[re-release].tzx
+  MD5         5b58ccc1738bf85aa7621b58973b31c5
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.00% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite supplies
+   2  Infinite credits
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Argus Press Software, 1987, by its original authors. All rights
+              to the game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Bronze. Played briefly by a person on a ZX Spectrum
+              Next (KS3), 2026-12-26, this version.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record nether_earth)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

@@ -1,0 +1,76 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Laser Squad
+  Publisher   Target Games, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        laser_squad.z80
+  MD5         02c7dc2326bc66ff3400516b5fa35971
+
+  File        Laser Squad (1988)(Target Games).tap
+  MD5         b7816966412edb08b1dc3a5f086cb7cb
+
+  File        Laser Squad (1989)(Blade)[scenario 1-2].tzx
+  MD5         05d12a32b56668734460b5641652d8cb
+
+  File        Laser Squad (1989)(Blade)[all extra levels].tzx
+  MD5         6b04ec4815c069678142256727e9e794
+
+  File        Laser Squad (1990)(IBSA)(ES)(en)(Side A)[re-release].tzx
+  MD5         79123e0fa6f0e62853f61d3b7a4e7977
+
+  File        Laser Squad (1990)(System 4)(ES)(en)(Side A)[re-release].tzx
+  MD5         bc9bd82c8dc32ea7447840944e149fad
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+1.94% measured)
+
+  Note        Options on the menu, all off by default: Dark white squad: The
+              first side's figures dark white.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite credits
+   2  Infinite constitution
+   3  Infinite morale
+   4  Infinite ammo
+   5  Infinite turns
+   6  Infinite action points (I
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Target Games, 1988, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-25 (NexClash record laser_squad)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

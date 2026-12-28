@@ -1,0 +1,346 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.fantastic-voyage",
+  "revision": 1,
+  "game": {
+    "id": "fantastic-voyage",
+    "title": "Fantastic Voyage"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Quicksilva, 1984",
+      "files": [
+        {
+          "name": "Fantastic Voyage (1984)(Quicksilva).tap",
+          "kind": "tap",
+          "size": 42032,
+          "sha256": "3a42a90365260bd0743dd3abebe0c62581972801453a0273ca4904ecf32846cd"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Quicksilva, 1984",
+      "files": [
+        {
+          "name": "Fantastic Voyage (1984)(Quicksilva).tzx",
+          "kind": "tzx",
+          "size": 42090,
+          "sha256": "f86484666ffaeaa5416bfbd0aa349fc60a6d4bf3092e6828cc72593d898cb944"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Quicksilva, 1984",
+      "files": [
+        {
+          "name": "Fantastic Voyage (1984)(Quicksilva)[a].tzx",
+          "kind": "tzx",
+          "size": 41871,
+          "sha256": "fdc6dbb1dd9667f651e7ccf05988d82bae71536dad5cb90ec0ba5b7f77612666"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Quicksilva, 1984",
+      "files": [
+        {
+          "name": "Fantastic Voyage (1984)(Quicksilva)[h].tzx",
+          "kind": "tzx",
+          "size": 41871,
+          "sha256": "ce39937dbbb7d404b83ba1500b866868d107772158a23871ef5e7da85f7a7450"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-5": {
+      "release": "Quicksilva, 1984",
+      "files": [
+        {
+          "name": "Fantastic Voyage (1984)(Quicksilva)[a3].tap",
+          "kind": "tap",
+          "size": 41843,
+          "sha256": "cc6d432154313810b5101772cdbc333c8f46df42458f70be69cea8d7cea7fcdc"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-6": {
+      "release": "Quicksilva, 1984",
+      "files": [
+        {
+          "name": "Mutua - Ussl (1984)(Super Spectrum)(it).tzx",
+          "kind": "tzx",
+          "size": 34931,
+          "sha256": "2a402a7e95ddb69ab3a1c9c787ae736260c8d654af4ab31266756dfcaa872755"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-7": {
+      "release": "Quicksilva, 1984",
+      "files": [
+        {
+          "name": "Mutua - Ussl (1984)(Super Spectrum)(it)[a].tap",
+          "kind": "tap",
+          "size": 34909,
+          "sha256": "edea00d44d57f9b7a6757475945946145ca4c36e62bd1ea5ff7fd11dd3782fe9"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Quicksilva, 1984",
+      "files": [
+        {
+          "name": "fantastic_voyage.z80",
+          "kind": "z80",
+          "size": 33820,
+          "sha256": "72a3149085a9729b01de7fb908761518d0afd1990620daf52280731ecb07773a"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "8d43b40916ed71ad2518b3f181b90be7277c52965f129f77d2e93029d356a4c0",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2c3325840aef24e231e96409ff0a2c6a005472fea8e12e33af68992e1d10e315",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2fb90cb3e5de04952d5b7b3dcc7cf2dd18d3fea53e58121c34c5e03338eea045",
+      "coverage": {
+        "trainers": "not-applicable",
+        "palettes": "partial",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "palettes",
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0"
+      ],
+      "assets": [
+        "sprite-patterns",
+        "sprite-colours-0"
+      ]
+    }
+  },
+  "assets": {
+    "sprite-patterns": {
+      "label": "All 75 sprite patterns loaded at the start, 16 x 16 each, in the first sprite colours",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 16,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#0000b6",
+          "#b60000",
+          "#b600b6",
+          "#00b600",
+          "#00b6b6",
+          "#b6b600",
+          "#b6b6b6",
+          "#ff0000",
+          "#00ff00",
+          "#00ffff",
+          "#ffff00",
+          "#ffffff"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 4608
+        },
+        {
+          "bank": 13,
+          "offset": 2296,
+          "length": 128
+        },
+        {
+          "bank": 13,
+          "offset": 4736,
+          "length": 4864
+        }
+      ],
+      "file": "sprite-patterns.png",
+      "view": "base"
+    },
+    "sprite-colours-0": {
+      "label": "Sprite colours, block 0",
+      "kind": "palettes",
+      "access": "preview",
+      "codec": "nxc.next-palette-8bit@1",
+      "params": {
+        "first_entry": 0,
+        "colours": 16
+      },
+      "spans": [
+        {
+          "bank": 10,
+          "offset": 4203,
+          "length": 16
+        }
+      ],
+      "file": "sprite-colours-0.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "88eca44f716b3a9fb54eee6fdf12e58852ce1263c87ac94d36db8945c3b18cc9",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Quicksilva, 1984",
+      "patch_by": "Bleugh",
+      "version": "1.1",
+      "mark": "bronze",
+      "build": "fantastic_voyage_sprites",
+      "nex_md5": "7719a819ecefc7c4ed853e6c9b0a4f85",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version.",
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+    },
+    "patch_proof_sha256": "3bea26569bc6e9cf4a037498542b7df62135c576e878d8b2f3788cd4d8361872",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-26 (NexClash record fantastic_voyage)",
+      "replay_when": "2026-12-26",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.63%",
+      "pace_when": "2026-12-23"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "2744417a4e922456614e91486fc7cce00dd2f5616b452c22b5b3208e5afc6574"
+}

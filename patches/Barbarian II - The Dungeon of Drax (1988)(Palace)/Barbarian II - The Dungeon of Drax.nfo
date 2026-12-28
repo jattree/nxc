@@ -1,0 +1,66 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Barbarian II - The Dungeon of Drax
+  Publisher   Palace, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        barbarian_ii_the_dungeon_of_drax.z80
+  MD5         dc8b7175fe4eedb2e464e87e4c4d781d
+
+  File        Barbarian II - The Dungeon of Drax (1988)(Palace)(128K)[a].tzx
+  MD5         524ccbd6cfa1f72de190317b67cf0592
+
+  File        Barbarian II - The Dungeon of Drax
+              (1988)(Erbe)(128K)(ES)(en)[re-release].tzx
+  MD5         e1310da2bec5710592c42973982f6bee
+
+  File        Barbarian II - The Dungeon of Drax
+              (1988)(IBSA)(128K)(ES)(en)(Side B)[re-release].tzx
+  MD5         c322ae604cc5f9bb105de5b13f0a294d
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.01% measured)
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Palace, 1988, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-28 (NexClash record
+              barbarian_ii_the_dungeon_of_drax)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

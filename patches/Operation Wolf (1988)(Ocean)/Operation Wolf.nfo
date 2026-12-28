@@ -1,0 +1,85 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Operation Wolf
+  Publisher   Ocean, 1988
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        operation_wolf.z80
+  MD5         1656c0c38cd836021ca35b96806e6097
+
+  File        Operation Wolf (1988)(Ocean).tap
+  MD5         b9a0e133f73cb886e0393d2d03ea9a8d
+
+  File        Operation Wolf (1988)(Ocean)(128K).tap
+  MD5         6f9317090227c02a0d55253c02efe323
+
+  File        Operation Wolf (1988)(Ocean Software Ltd).tap
+  MD5         6456614a1d307427eb82b611678c8c48
+
+  File        Operation Wolf (1988)(Erbe)(48K-128K)(ES)(en)[re-release].tzx
+  MD5         df01ffabcca1ed46be76b76392f98b17
+
+  File        Operation Wolf (1988)(Erbe)(128K)(ES)(en)(Side B)[re-
+              release].tzx
+  MD5         724065a41b82b6c09bc60bf26c9b34d1
+
+  File        Operation Wolf (1988)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         dbbb94d4aac431b4dd41d13548ccc3da
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.96% measured)
+
+  Note        New features: Every figure in a colour of its own kind; Black
+              outline round every figure (option); Dots beside the view are
+              cut off (option); Shooting the boss's gun flash no longer
+              crashes; A soldier falling low no longer resets the game.
+              Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them; Stray dots at the
+              edge: Figures at the right side leave a few dots elsewhere;
+              Original look: The view in one colour, figures and landscape
+              alike.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite magazines
+   2  Infinite damage
+   3  Infinite grenades
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Ocean, 1988, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record operation_wolf)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

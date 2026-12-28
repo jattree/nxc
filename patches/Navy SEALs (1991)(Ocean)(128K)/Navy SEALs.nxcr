@@ -1,0 +1,152 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.navy-seals",
+  "revision": 1,
+  "game": {
+    "id": "navy-seals",
+    "title": "Navy SEALs"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Ocean, 1991",
+      "files": [
+        {
+          "name": "Navy SEALs (1991)(Erbe)(128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 273849,
+          "sha256": "1abab4ba5f0e6a3846189bf4a999e5e24bfcacbdfde381dc3d9e2408f398ca3c"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Ocean, 1991",
+      "files": [
+        {
+          "name": "Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side B)[re-release].tap",
+          "kind": "tap",
+          "size": 136805,
+          "sha256": "e1ed7b746e7210bb64675998f14ad8bb954b2a8e23135181d4f37c31dabce262"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Ocean, 1991",
+      "files": [
+        {
+          "name": "Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 137073,
+          "sha256": "4e6dd3e2b8cf66a1a7c2269b42e015ae231a72f2e9dd99e4ed81a5428f7f265d"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Ocean, 1991",
+      "files": [
+        {
+          "name": "navy_seals.z80",
+          "kind": "z80",
+          "size": 102561,
+          "sha256": "8ed527650f150e6c77034c11b388e3d83db70428a79dc91474ce163b083d49ea"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "939ed14da57774765c7fc9bad5310a940bd018b0df51385cf99b811837580f1b",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "445e44759f6e312271fd158447b37688b77c64af8baa58e15eaa8cf903f50926",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "61153aa8d03d21eb18cdc652a79f5e6cfcddb27c677ac7ea40de28d7a0af0f6c",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Ocean, 1991",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "navy_seals_sprites",
+      "nex_md5": "e487fe9e7aa21a67cd78d25155141573",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "7b8b5cf155de0fbd3860505a573fd3400055893b48b242622dc5aa060caedfa7",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record navy_seals)",
+      "replay_when": "2026-12-25",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: -0.07%",
+      "pace_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "2c34616856dfdc77241269fc1505fdd849f41b5e544cfdea832fd55a5119cfb1"
+}

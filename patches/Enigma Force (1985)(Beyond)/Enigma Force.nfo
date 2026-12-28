@@ -1,0 +1,71 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Enigma Force
+  Publisher   Beyond, 1985
+  Version     1.0
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        Enigma Force.z80
+  MD5         cc85a046552dca15dd9b3be4adcba629
+
+  File        Enigma Force (1985)(Beyond)[aka Shadowfire 2].tap
+  MD5         3985a5a30241083173948847e8de3270
+
+  File        Enigma Force (1985)(Beyond)[aka Shadowfire 2].tzx
+  MD5         378cda900ee85211afb31690fc45f6c2
+
+  File        Enigma Force (1985)(Beyond)[a][aka Shadowfire 2].tap
+  MD5         2f31aae3a93573c129e2e35f0878dc62
+
+  File        Enigma Force (1985)(Beyond)[a][aka Shadowfire 2].tzx
+  MD5         cf2b4bfdee92f3f044f69e0cbe4500e5
+
+  The patch carries none of the game's code. It only works with that exact
+  dump, under that name or any other: anything else is refused, with a
+  message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (-0.76% measured)
+
+  Note        New features: Every person and shot in a colour of its own;
+              Black outline round people and shots (option); Two pictures
+              without a mask get a proper one. Options on the menu, all off by
+              default: No figure outlines: The figures without the thin line
+              round them; Steered hero white: The hero you steer is dark
+              whiteinstead of his own colour; Black box figures; Original
+              look: The view in one colour, people and room alike.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Beyond, 1985, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-27 (NexClash record enigma_force)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

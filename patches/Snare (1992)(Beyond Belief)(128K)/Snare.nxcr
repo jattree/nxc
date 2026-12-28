@@ -1,0 +1,135 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.snare",
+  "revision": 1,
+  "game": {
+    "id": "snare",
+    "title": "Snare"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Beyond Belief, 1992",
+      "files": [
+        {
+          "name": "Snare (1992)(Beyond Belief - Holburn)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 38841,
+          "sha256": "a21f35b53ca979a6e4afde0d4d5b8c37ab908cf00a46b2eae81363950debe0c1"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-2": {
+      "release": "Beyond Belief, 1992",
+      "files": [
+        {
+          "name": "Snare (1992)(Beyond Belief - Holburn)(48K-128K)(Tape 1 of 2)[h Drj].tap",
+          "kind": "tap",
+          "size": 38807,
+          "sha256": "257b4c17e73d2e4367dfe65c7d532142aaeebd67c66a2400b2bd6a706bbbed3d"
+        }
+      ],
+      "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Beyond Belief, 1992",
+      "files": [
+        {
+          "name": "snare.z80",
+          "kind": "z80",
+          "size": 46276,
+          "sha256": "1d4bd601deaf450401a9f646cddbfd0aff3bc3b90c6afdc0c380932ded92ec65"
+        }
+      ],
+      "machine": "spectrum-128k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "a02d6c5acc85246be3d7dd11353c6f86bdc7ff6f639290b51c401e03bfe544f7",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "dbf83eb3cecbde609bd0a78f07fda816f534fe39822f69193eb126bc6f127c2c",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "530c7d38122bd69f78c9a43726f040c315452c9bc71ee7f04e7d7e64394ba51a",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Beyond Belief, 1992",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "snare_sprites",
+      "nex_md5": "081baed2a7592d46cd8460a6750d014b",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "5963efc7a42c33a5506dbeecbf57ca366860d6029042af6091716c6ac0b962fc",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record snare)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "f4679fc2db694f5074ca35ec9a43d36fbc9780ab3e16a28434fc7eae95c052b2"
+}
