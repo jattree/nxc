@@ -30,9 +30,11 @@
   File        Treasure Island Dizzy (1989)(Code Masters)(48K-128K).tzx
   MD5         e8c31db3f76f35c56f3d9039f7801eab
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures are drawn on the Next's own graphics layers, so they keep their

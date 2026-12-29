@@ -19,9 +19,11 @@
   File        Cobra (1986)(Ocean)[t +2].tap
   MD5         55032a10736b466d0e74ddcebe7f06e3
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   The menu's Painted scenery line also needs Cobra (1986)(Ocean).nxb, the
   patch's picture pack, in the same folder. Without it, or with a pack for

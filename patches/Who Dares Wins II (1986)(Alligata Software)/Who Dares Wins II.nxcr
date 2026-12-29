@@ -1,0 +1,226 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.who-dares-wins-ii",
+  "revision": 1,
+  "game": {
+    "id": "who-dares-wins-ii",
+    "title": "Who Dares Wins II"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Alligata Software, 1986",
+      "files": [
+        {
+          "name": "Who Dares Wins II (1986)(Alligata).tap",
+          "kind": "tap",
+          "size": 48631,
+          "sha256": "94b5a11b384c132e8c17ee7019209b6c55f3a32566e5b2be422515a5cff81a60"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Alligata Software, 1986",
+      "files": [
+        {
+          "name": "Who Dares Wins II (1986)(Alligata).tzx",
+          "kind": "tzx",
+          "size": 48692,
+          "sha256": "7caf64cc3937b2e941c548ac6798af3658e30725cce9ac2a0ab609ae792766b3"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Alligata Software, 1986",
+      "files": [
+        {
+          "name": "Who Dares Wins II (1987)(Z Cobra)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 48255,
+          "sha256": "860544d7dd5f3a30bdd95795c7f27920c06e3efc12a97cbc040de926838b5781"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Alligata Software, 1986",
+      "files": [
+        {
+          "name": "Who Dares Wins II (1986)(Alligata Software Ltd).tap",
+          "kind": "tap",
+          "size": 48631,
+          "sha256": "5feac2f433fa04a4ab765c87b8504fa3459b789a1197432af3584f79d95f8afd"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Alligata Software, 1986",
+      "files": [
+        {
+          "name": "Who Dares Wins II (1986)(Alligata)[a].tzx",
+          "kind": "tzx",
+          "size": 41502,
+          "sha256": "b2ca95834beca3eb53d984620ff91810769a2616c579831e6d2f54559eb24855"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Alligata Software, 1986",
+      "files": [
+        {
+          "name": "Who Dares Wins II (1986)(Alligata)[a2].tzx",
+          "kind": "tzx",
+          "size": 48662,
+          "sha256": "41a1f11cd44d3cab759c00f56d1b313d8f68b9cadf5c00159f215e1f1340440e"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Alligata Software, 1986",
+      "files": [
+        {
+          "name": "Who Dares Wins II (1986)(Alternative)[re-release].tzx",
+          "kind": "tzx",
+          "size": 41723,
+          "sha256": "db3d1bdbbc9764438e044cd252a00f5c62f1c6ed06e7194bfe367950e075e347"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Alligata Software, 1986",
+      "files": [
+        {
+          "name": "Who Dares Wins II (1986)(Software Center)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48815,
+          "sha256": "6bffb5802663c5b8190e37901b94f6b888c2b53eb154d48b9bb5a2fadfdce7f6"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Alligata Software, 1986",
+      "files": [
+        {
+          "name": "who_dares_wins_ii.z80",
+          "kind": "z80",
+          "size": 38557,
+          "sha256": "c7e1bd6756d21ba47db5ebb2e9017765086f2c331b202e626ae84c8056522745"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "9531800af51e5b766bdd48716f93408b60e1d38b7b362ae948904e18d9f31c34",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "7f4b7964bc872eb2008861de29823c62cc936215722bcf8ad5b07e5232cd907d",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    }
+  },
+  "features": {},
+  "assets": {},
+  "catalogue": {
+    "sets": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite grenades"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "e1f74c13ed7069dd7c623308d67c5c42c19b09cf77e2f2259ed37dc625a2fad1",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx",
+      "options"
+    ],
+    "patch_info": {
+      "publisher": "Alligata Software, 1986",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "who_dares_wins_ii_sprites",
+      "nex_md5": "cb18a977235ec59107e84ca70534d036",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+    },
+    "patch_proof_sha256": "7422009cdde7ab2fcfed5464f031e1454f7a08b345b42148277f9f932c0b7ac3",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-25 (NexClash record who_dares_wins_ii)",
+      "replay_when": "2026-12-25"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "011b0653a726238a792ed27d4659e3c99ae41a962a15660311c92340408e1ac1"
+}

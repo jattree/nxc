@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 240 released patches against 1,241 supported original file sets. It reconstructed 4,633 target and view combinations. The 3,342 asset entries include 2,292 with verified edit footprints. The other 1,050 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 246 released patches against 1,289 supported original file sets. It reconstructed 4,782 target and view combinations. The 3,685 asset entries include 2,292 with verified edit footprints. The other 1,393 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-71 games have mapped gameplay art, a title, a menu, a palette or audio. The other 169 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+75 games have mapped gameplay art, a title, a menu, a palette or audio. The other 171 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -41,6 +41,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Alien Highway (1986)(Vortex)[aka Encounter 2] | 2 | 4 | 3 | 0 | — | Yes | Yes |
 | Alter Ego (2011)(RetroSouls)(RU) | 4 | 10 | 33 | 33 | sprites | — | — |
 | Altered Beast (1988)(Activision)[128K] | 5 | 5 | 2 | 0 | — | Yes | Yes |
+| Ant Attack (1983)(Quicksilva) | 10 | 3 | 0 | 0 | — | — | — |
 | Antiquity Jones (2012)(Paul Jenkinson) | 2 | 2 | 1 | 0 | sprites | — | — |
 | Arc of Yesod, The (1985)(Thor Computer Software)[128K] | 4 | 3 | 2 | 0 | — | Yes | Yes |
 | Arkanoid (1987)(Imagine) | 2 | 3 | 2 | 0 | — | Yes | Yes |
@@ -71,6 +72,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software) | 4 | 6 | 5 | 0 | — | Yes | Yes |
 | Chase H.Q. (1989)(Ocean)(128K) | 13 | 4 | 2 | 0 | — | Yes | Yes |
 | Chuckie Egg (1983)(A'n'F) | 8 | 3 | 6 | 1 | fonts, sprites | Yes | Yes |
+| Chuckie Egg 2 (1985)(A'n'F) | 8 | 3 | 153 | 0 | palettes, sprites | — | — |
 | Cisco Heat (1991)(Image Works)(128K) | 1 | 8 | 2 | 0 | — | Yes | Yes |
 | Cobra (1986)(Ocean) | 2 | 5 | 95 | 4 | hud, palettes, sprites | Yes | Yes |
 | Comando Quatro (1989)(Zigurat)(ES) | 4 | 2 | 2 | 0 | — | Yes | Yes |
@@ -86,6 +88,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Dan Dare - Pilot of the Future (1986)(Virgin Games) | 3 | 2 | 3 | 0 | sprites | Yes | Yes |
 | Darkman (1991)(Ocean)[128K] | 1 | 1 | 2 | 0 | — | Yes | Yes |
 | Deathchase (1983)(Micromega) | 14 | 5 | 0 | 0 | — | — | — |
+| Denizen (1988)(Players) | 3 | 3 | 34 | 0 | palettes, sprites | — | — |
 | Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters) | 4 | 3 | 2 | 0 | — | Yes | Yes |
 | Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K) | 5 | 3 | 2 | 0 | — | Yes | Yes |
 | Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K) | 4 | 3 | 2 | 0 | — | Yes | Yes |
@@ -94,6 +97,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Dizzy V - Spellbound Dizzy (1991)(Codemasters) | 3 | 4 | 4 | 0 | sprites | Yes | Yes |
 | Dizzy VII - Crystal Kingdom Dizzy (1992)(Codemasters)[128K] | 5 | 3 | 2 | 0 | — | Yes | Yes |
 | Double Dragon (1988)(Mastertronic Plus) | 3 | 4 | 4 | 0 | — | Yes | Yes |
+| Draconus (1988)(Zeppelin Games) | 11 | 3 | 132 | 0 | palettes, sprites | — | — |
 | Dragon Ninja (1988)(Imagine Software)[128K] | 6 | 5 | 3 | 0 | music, palettes | Yes | — |
 | Dragontorc (1985)(Hewson Consultants) | 6 | 3 | 0 | 0 | — | — | — |
 | Druid (1986)(Firebird) | 4 | 4 | 0 | 0 | — | — | — |
@@ -132,6 +136,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | H.A.T.E. (1989)(Gremlin Graphics) | 3 | 5 | 58 | 47 | sprites | — | — |
 | H.E.R.O. (1984)(Activision) | 11 | 8 | 0 | 0 | — | — | — |
 | Hard Drivin' (1989)(Domark)(128K) | 5 | 4 | 2 | 0 | — | Yes | Yes |
+| Harrier Attack! (1983)(Durell) | 7 | 5 | 24 | 0 | sprites | — | — |
 | Head over Heels (1987)(Ocean)(128K) | 2 | 3 | 2 | 0 | — | Yes | Yes |
 | Heartbroken (1989)(Atlantis Software) | 2 | 4 | 3 | 0 | — | Yes | Yes |
 | Heartland (1986)(Odin Computer Graphics) | 3 | 2 | 2 | 0 | — | Yes | Yes |
@@ -270,6 +275,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Wanted! Monty Mole (1984)(Gremlin Graphics Software) | 6 | 7 | 6 | 0 | — | Yes | Yes |
 | Way of the Tiger (1986)(Kixx) | 9 | 4 | 0 | 0 | — | — | — |
 | Where Time Stood Still (1988)(Ocean) | 5 | 4 | 107 | 0 | fonts, hud, inventory, maps, masks, menus, music, playfields, sfx, sprites, text, tiles | Yes | — |
+| Who Dares Wins II (1986)(Alligata Software) | 9 | 2 | 0 | 0 | — | — | — |
 | Winter Sports (1985)(Electric Dreams Software) | 3 | 7 | 3 | 0 | — | Yes | Yes |
 | Wizball (1987)(Ocean)[48-128K] | 5 | 5 | 15 | 0 | hud, music, playfields, sprites | — | Yes |
 | Yie Ar Kung-Fu (1985)(Imagine Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |

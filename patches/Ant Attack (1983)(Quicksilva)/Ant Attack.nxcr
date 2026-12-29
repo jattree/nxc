@@ -1,0 +1,306 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.ant-attack",
+  "revision": 1,
+  "game": {
+    "id": "ant-attack",
+    "title": "Ant Attack"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Ant Attack (1983)(Quicksilva).tap",
+          "kind": "tap",
+          "size": 41020,
+          "sha256": "1223dc2ac29bd718fc4c21efc6e65700fdd9ed8251cf5f79194bee9b637cf2f5"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Ant Attack (1983)(Quicksilva).tzx",
+          "kind": "tzx",
+          "size": 42138,
+          "sha256": "98ce71d3cd79fb2faac8524428ba53492d05a5e62efcad340236abd50d8d6f7f"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Ant Attack (1983)(Quicksilva)[a].tap",
+          "kind": "tap",
+          "size": 42089,
+          "sha256": "508f747f13aee127e720103d811b8a009ff8b6f1c9c202294d260aaa42ea261c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Ant Attack (1983)(Quicksilva)[a].tzx",
+          "kind": "tzx",
+          "size": 42108,
+          "sha256": "c45fb12024bbe0c9abbfabae36df42cce6f75e40199aace345389ffb29b4281d"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Ant Attack (1983)(Quicksilva)[a2].tzx",
+          "kind": "tzx",
+          "size": 42108,
+          "sha256": "e57e086ad53e321ae8a3f2b9ac25ca1b5db95db21a49681bd483cc981f8bba64"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Ant Attack (1983)(Quicksilva)[a3].tzx",
+          "kind": "tzx",
+          "size": 42138,
+          "sha256": "919f5d09ce043b307c0c0485506e41fe9be9eb01ec0de87381953d3dadfbfc4a"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Ant Attack (1983)(Hansesoft)(DE)[re-release].tzx",
+          "kind": "tzx",
+          "size": 49254,
+          "sha256": "3e088c71274daae6f5993d96c7a2ef399a8b67024d3d66051165e15291d6db4e"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Hormigas (1987)(Microbyte)(ES)[aka Ant Attack].tzx",
+          "kind": "tzx",
+          "size": 42280,
+          "sha256": "2823e843c22dab22321cf21e30f128fed7ad77825a366ec8f6d818c8bdc5b28c"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-9": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "Hormigas (1987)(Microbyte)(ES)[a][aka Ant Attack].tzx",
+          "kind": "tzx",
+          "size": 42254,
+          "sha256": "005757181ccb3189f125b034b52ea4d3e7deffc836d57b75e0b5a80280504c4b"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Quicksilva, 1983",
+      "files": [
+        {
+          "name": "ant_attack.z80",
+          "kind": "z80",
+          "size": 27801,
+          "sha256": "c283c136fb71407983b3cf56395536861cdaefadcdb697881e5f44950b926ea6"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "97daf90759897b90eaca610a235a3ef995a7ca939a99d63d5615740211198a02",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "4925d2c01c205de925344b9b3c53187e4e429647946d5a0db04bdf75797212c2",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "No figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "45ddca95f299d7511c10c71cdb3d6741e08fca0b0072c040c98ed27baa32a750",
+      "coverage": {
+        "trainers": "unmapped",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "No figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "figures without the 1-pixel outline round them; the default build has it",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0"
+      ]
+    }
+  },
+  "assets": {},
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "No figure outlines"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives (rescuer)"
+      },
+      {
+        "number": 2,
+        "name": "Infinite lives (rescuee)"
+      },
+      {
+        "number": 3,
+        "name": "Infinite bombs"
+      },
+      {
+        "number": 4,
+        "name": "Infinite time"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.0",
+    "patch_sha256": "c1c6ef8e9e08ac1cb0d61d44f65b01a49bfbe604682c325710286b61e94601f7",
+    "unassessed_categories": [
+      "sprites",
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Quicksilva, 1983",
+      "patch_by": "Bleugh",
+      "version": "1.0",
+      "mark": "beta",
+      "build": "ant_attack_sprites",
+      "nex_md5": "67c60c7d1f7811ef643daf820b644d06",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "cheats_source": "published POKEs for this game, each checked against its code",
+      "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+    },
+    "patch_proof_sha256": "39bc0bd96cf207aa2bfec7f43387a7b4acf298ced5dc5b2e01b6b372b0a100c0",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-28 (NexClash record ant_attack)",
+      "replay_when": "2026-12-28",
+      "pace": "ORIGINAL",
+      "pace_measured": "play in an emulator: +2.25%",
+      "pace_when": "2026-12-28"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "b730c26a6f806f6840ab931b1f09b225f3187b82b669c9ce5aa627f4f30b02a8"
+}
