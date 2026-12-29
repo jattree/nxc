@@ -189,7 +189,7 @@ NXC Games looks for a new release once a day, over the Next's Wi-Fi. When there 
 what it brings: press U, and it fetches the files that changed, checks them and installs them. Releases are signed,
 and the Next installs only a genuine one. `.nxc update`, typed in NextBASIC, does the same.
 
-Without Wi-Fi, or if your card was set up from a release before v2026.12.03, which brought updates over Wi-Fi,
+Without Wi-Fi, or if your card was set up from a release before v2026.12.29, whose NXC Games cannot replace itself,
 download the new `nxc-install.zip`, copy its `nxc-install` folder to the card, open its `INSTALL.NEX` and choose
 **2 UPDATE**.
 

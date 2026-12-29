@@ -40,6 +40,9 @@ class Words(unittest.TestCase):
         self.assertIn("**New (65):** Game 000, ", text)
         self.assertIn(" and 5 more.", text)
         self.assertIn("**Also new:** the launcher (NXC Games).", text)
+        # a launcher from before that release cannot replace itself (issue #82): no word of U before saying so
+        self.assertLess(text.index("INSTALL.NEX"), text.index("press U"))
+        self.assertIn("is a release of %s or later: open NXC Games and press U" % C.WIFI_SINCE, text)
         self.assertNotIn("Changed", text)
         self.assertIn("65 patches for 65 games", text)
         self.assertIn("https://github.com/o/r/releases/download/v1/nxc-install.zip", text)

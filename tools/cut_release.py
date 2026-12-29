@@ -23,6 +23,7 @@ MANIFEST = 'patches/manifest.tsv'
 SIGNED = 'nxc-update.txt'       # a release's signed announcement, which names its id
 TAG = re.compile(r'v(\d{4})\.(\d\d)\.(\d\d)(?:\.(\d+))?')
 NAMES_MAX = 60                  # games named in a list of the notes: more are counted
+WIFI_SINCE = '2026.12.29'       # the first release whose launcher can put a new one in its place (nxc_sign.NEEDS)
 
 
 class Refused(Exception):
@@ -119,10 +120,10 @@ def notes(repo, tag, old, new, launcher, loader):
         out.append('- **Also new:** %s.' % ' and '.join(parts))
     if not (fresh or changed or gone or parts):
         out.append('- The games are the same as before. Preview clips or help files changed.')
-    out += ['', '**To update over Wi-Fi:** open NXC Games and press U. If it says the release needs INSTALL.NEX, update by SD card '
-            'this once.',
-            '', '**To update by SD card:** copy the whole `nxc-install` folder to the top of the card, open '
-            '`nxc-install/INSTALL.NEX` in the Browser and choose **2 UPDATE** (**1 INSTALL** the first time).',
+    out += ['', '**To update:** copy the whole `nxc-install` folder to the top of the SD card, open `nxc-install/INSTALL.NEX` '
+            'in the Browser and choose **2 UPDATE** (**1 INSTALL** the first time).',
+            '', '**Or over Wi-Fi,** if the NXC on your card is a release of %s or later: open NXC Games and press U. '
+            'An older one cannot replace itself, so it needs INSTALL.NEX this once.' % WIFI_SINCE,
             '', 'The package holds %d patches for %d games. Supply your own matching game files.'
             % (len(new), len({t for t, _ in new.values()})), '']
     return '\n'.join(out)
