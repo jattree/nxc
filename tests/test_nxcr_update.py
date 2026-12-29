@@ -331,6 +331,31 @@ class UpdateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "trainers are not the recipe's"):
             job.same_options()
 
+    def test_new_cheats_with_the_patch_as_it_was(self):
+        path = self.pair()
+        was, before = path.read_bytes(), json.loads(path.with_suffix(".nxcr").read_bytes())
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), "NInfinite lives\r\nZ 8 33000 201 0\r\nY\r\n"))
+        with self.assertRaisesRegex(ValueError, "needs its author"):
+            update.update(path, self.index(path))
+        data = update.update(path, self.index(path), was)[0]
+        recipe = json.loads(data)
+        self.assertEqual(recipe["catalogue"]["trainers"], [{"number": 1, "name": "Infinite lives"}])
+        self.assertEqual({v["coverage"]["trainers"] for v in recipe["views"].values()}, {"unmapped"})
+        self.assertEqual([v["banks_sha256"] for v in recipe["views"].values()], [v["banks_sha256"] for v in before["views"].values()])
+        self.assertEqual((recipe["revision"], recipe["features"], recipe["assets"]), (before["revision"] + 1, before["features"], before["assets"]))
+        path.with_suffix(".nxcr").write_bytes(data)
+        self.assertEqual(update.update(path, self.index(path))[0], data)
+        nxcr_check_release.check_release(path, [self.games / "game.sna"])
+
+    def test_another_build_is_refused_with_the_patch_as_it_was_too(self):
+        path = self.pair()
+        was = path.read_bytes()
+        path.write_bytes(self.make(self.nex[:-9] + b"\1" + self.nex[-8:]))
+        with self.assertRaisesRegex(ValueError, "changed beyond the menu in play"):
+            update.update(path, self.index(path), was)
+        with self.assertRaisesRegex(ValueError, "does not rebuild view"):
+            update.update(path, self.index(path), path.read_bytes())
+
     def test_the_command_writes_the_recipe(self):
         path = self.pair()
         self.accept(path, "packed.z80", self.packed)

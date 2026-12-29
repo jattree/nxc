@@ -152,6 +152,29 @@ def plan(f, base, hook, expect, go=None, bank=None, way_at=None):
     return bank, bytes(M), changes
 
 
+def places(nex):
+    """{(bank, offset)} of what this tool put in a build outside its bank, and (its bank, None); empty without the menu."""
+    offs = offsets(nex); bank = next((b for b, a in offs.items() if nex[a:a + len(MARK)] == MARK), None)
+    if bank is None: return set()
+    code = nex[offs[bank]:offs[bank] + nxc.BANK]; at = code[PLAY_AT:].index(b'\xed\x8a') + PLAY_AT; own = bytes((code[PLAY_AT + 12],))
+    out = {(bank, None)}; jumps = []
+    entry = code[PLAY_AT:PLAY_AT + 12]
+    if code[PLAY_BACK - 4] == 0xC3:                          # a way in in memory
+        way_at = struct.unpack_from('<H', code, PLAY_BACK - 3)[0] - 16
+        out |= {(SLOT_BANK[way_at >> 14], (way_at & 0x3FFF) + i) for i in range(WAY_SIZE)}; jumps = [way_at]
+    else:
+        for b, a in offs.items():
+            for half in (0, 0x2000) if b != bank else ():
+                if nex[a + half + PLAY_AT:][:13] == entry + own:
+                    out |= {(b, half + PLAY_AT + i) for i in range(PLAY_RET + 1 - PLAY_AT)}; jumps = [PLAY_AT]
+                    if nex[a + half + 0x38:][:3] == b'\xc3' + struct.pack('<H', PLAY_AT): out |= {(b, half + 0x38 + i) for i in range(3)}
+    go = struct.unpack_from('>H', code, at + 2)[0]
+    for slot, b in SLOT_BANK.items():
+        for hook in range(max(slot << 14, go - 8), min((slot + 1) << 14, go - 2)):
+            if b in offs and any(nex[offs[b] + (hook & 0x3FFF):][:3] == b'\xc3' + struct.pack('<H', j) for j in jumps): out |= {(b, (hook & 0x3FFF) + i) for i in range(3)}
+    return out
+
+
 def bake(nex, bank, page, changes, before=None):
     """nex with the menu's bank and the changes in it. before: {place: the bytes there in the default build}, checked."""
     header = bytearray(nex[:512]); offs = offsets(nex)

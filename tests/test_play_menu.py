@@ -3,6 +3,7 @@ menu's data names each cheat's POKEs and the build's own bytes, and it refuses w
 compressor (NXC_ZX0_DIR); skips without it. The ROM copy is made up, so its two CRCs are put in the tool's place."""
 from __future__ import annotations
 
+import json
 import os
 import random
 import shutil
@@ -108,6 +109,32 @@ class PlayMenu(unittest.TestCase):
             self.assertEqual(page[8], int(patch is self.norom))
         for at in (0x4000, 0x3000, 0x7FF0, HOOK - 8):
             with self.assertRaises(nxc.Wrong): self.menu(way_at=at)
+
+    def test_places_and_the_recipe(self) -> None:
+        for patch, more in ((self.patch, {}), (self.patch, dict(way_at=0x5B80)), (self.norom, dict(way_at=0x5B80))):
+            old, new = nxc.apply(patch, game=self.game), nxc.apply(self.menu(patch, **more), game=self.game); a, b = offsets(old), offsets(new)
+            changed = {(k, i) for k in a for i in range(nxc.BANK) if old[a[k] + i] != new[b[k] + i]}
+            got = P.places(new)
+            self.assertIn((47, None), got)
+            self.assertTrue(changed <= got and len(got) < 200, sorted(changed - got)[:3])
+            self.assertEqual(P.places(old), set())
+        try:
+            import nxcr_catalogue as catalogue
+            import nxcr_check_release
+            import nxcr_update as update
+        except ImportError:
+            self.skipTest("install jsonschema for the recipe's part")
+        folder = Path(self.tmp.name) / "recipe"; folder.mkdir(); path = folder / "Synthetic.nxc"; path.write_bytes(self.patch)
+        shutil.copy(Path(self.tmp.name) / "game.z80", folder)
+        recipe = catalogue.create(path, catalogue.index_originals([folder], {"game.z80"}))
+        path.with_suffix(".nxcr").write_text(json.dumps(recipe, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        path.write_bytes(self.menu()); index = update.index_originals([folder], {len(self.game)})
+        with self.assertRaises(ValueError): update.update(path, index)
+        data = update.update(path, index, self.patch)[0]; got = json.loads(data)
+        self.assertEqual(got["features"]["menu-in-play"]["views"], sorted(v for v, w in got["views"].items() if w["base"] != "plain"))
+        path.with_suffix(".nxcr").write_bytes(data)
+        self.assertEqual(update.update(path, index)[0], data)
+        nxcr_check_release.check_release(path, [folder / "game.z80"])
 
     def test_refusals(self) -> None:
         got = self.menu()

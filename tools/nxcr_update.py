@@ -1,7 +1,7 @@
 """Bring the recipe beside a patch up to date after nxc.py add-dump, version, set, credit or help: the patch's checksum,
 its version and its notes, and each file it accepts that the recipe does not list yet.
 
-    nxcr_update.py PATCHES ORIGINALS [ORIGINALS ...] [--dry-run]
+    nxcr_update.py PATCHES ORIGINALS [ORIGINALS ...] [--was PATCHES] [--dry-run]
 
 PATCHES is a .nxc or a folder of them; ORIGINALS are game files, or folders searched for them by size and MD5, whatever
 their names. A file joins every view it rebuilds to the guard, so all of that view's assets can be edited with it too. A
@@ -9,7 +9,9 @@ loading screen read from the original itself (first-original) is listed for the 
 once a file joins that has it elsewhere, or has another. A file that is not among ORIGINALS is left out and named. The
 recipe's assets, views and guards are otherwise as they were. Every file the recipe lists already is checked against its
 views if it is among ORIGINALS, and one must be; a patch whose options, cheats or banks are not the ones the recipe
-describes is refused, as that recipe needs its author. It does not take the assets out: nxcr_check_release.py does, with
+describes is refused, as that recipe needs its author, unless --was gives the patch as it was (a .nxc, or a folder with
+one of the same name) and what changed is its cheats, or the menu in play that tools/play_menu.py adds: then each view is
+proved with the old patch and takes the new one's banks, and nothing else in it may differ. It does not take the assets out: nxcr_check_release.py does, with
 each file, and is the check to run after it."""
 import argparse
 import copy
@@ -22,6 +24,7 @@ from pathlib import Path
 
 import nxc
 import nxcr_codecs as codecs
+import play_menu
 from nxcr_catalogue import bank_hash, binding
 from nxcr_preview import layout_hash, options
 from nxcr_project import load_recipe, schema_check
@@ -88,6 +91,48 @@ class Update:
         for key, value in now.items():
             if self.doc.get("catalogue", {}).get(key, []) != value:
                 raise ValueError(f"The patch's {key.replace('_', ' ')} are not the recipe's: the recipe needs its author.")
+
+    def carry_over(self, was):
+        """The recipe moved from the patch it was made with to this one: the cheats' list, and each view's banks where they
+        are the menu's (tools/play_menu.py). ValueError if the recipe is not the old patch's, or if anything else changed."""
+        old = Update(was, json.dumps(self.doc).encode(), self.index)
+        old.same_options()
+        if [t["files"] for t in old.targets] != [t["files"] for t in self.targets]:
+            raise ValueError("The patch's files changed with its cheats: do one at a time.")
+        cheats = [{"number": i, "name": t[1]} for i, t in enumerate(nxc.trainers(self.patch), 1)]
+        done, menu = set(), False
+        for target in self.targets:
+            files = self.files(target)
+            if not files:
+                continue
+            (_, _, before), (_, nex, after) = old.rebuilder(files), self.rebuilder(files)
+            for vid, view in self.doc["views"].items():
+                if vid in done or view["base"] == "plain" or not old.fits(view, before):
+                    continue
+                a, b = before(view), after(view)
+                allowed = play_menu.places(nex(view))
+                menu = menu or bool(allowed)
+                for bank in set(a) | set(b):
+                    x, y = a.get(bank, b""), b.get(bank, b"")
+                    if x != y and not (not x and (bank, None) in allowed) and (len(x) != len(y) or any(
+                            x[i] != y[i] and (bank, i) not in allowed for i in range(len(x)))):
+                        raise ValueError(f"Bank {bank} of view {vid} changed beyond the menu in play: the recipe needs its author.")
+                done.add(vid)
+                view["banks_sha256"] = layout_hash(b, view["mask"])
+        left = [v for v, view in self.doc["views"].items() if view["base"] != "plain" and not self.unknown(view) and v not in done]
+        if left:
+            raise ValueError(f"The patch as it was does not rebuild view {left[0]} from the originals given.")
+        self.doc["catalogue"]["trainers"] = cheats
+        for view in self.doc["views"].values():
+            if cheats and view["coverage"].get("trainers") == "not-applicable":
+                view["coverage"]["trainers"] = "unmapped"
+        if menu:
+            self.doc.setdefault("features", {})["menu-in-play"] = {
+                "label": "Cheat menu in play (G+H)", "binding": "base", "effect": "other", "categories": ["menus"],
+                "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; "
+                               "ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+                "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+                "views": sorted(done)}
 
     def files(self, target):
         """[(name, kind, bytes)] of a target, or None if one is not among the originals."""
@@ -281,10 +326,10 @@ class Update:
         if not any(tid in v["targets"] and v["base"] == "enhanced" for v in views.values()):
             raise ValueError(f"{files[0][0]} rebuilds none of the recipe's views: the recipe needs its author.")
 
-    def run(self):
+    def run(self, before=None):
         """-> the recipe, brought up to date. self.added and self.left_out name the files."""
         doc = self.doc
-        before = copy.deepcopy(doc)
+        before = before or copy.deepcopy(doc)
         if set(doc.get("requires") or ()) - codecs.CAPABILITIES:
             raise ValueError("The recipe requires more than these tools have.")
         self.same_options()
@@ -343,12 +388,14 @@ def written(doc, before):
     raise ValueError("The recipe is not in the usual form (two spaces a level).")
 
 
-def update(path, index):
+def update(path, index, was=None):
     """-> (the recipe's new bytes, the ids added, the files left out, those listed but not checked) for the recipe beside
     a patch."""
     recipe = path.with_suffix(".nxcr").read_bytes()
     job = Update(path.read_bytes(), recipe, index)
-    doc = job.run()
+    if was:
+        job.carry_over(was)
+    doc = job.run(load_recipe(recipe))
     return (recipe if doc == load_recipe(recipe) else written(doc, recipe)), job.added, job.left_out, job.unchecked
 
 
@@ -356,6 +403,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("patches", type=Path)
     parser.add_argument("originals", nargs="+", type=Path)
+    parser.add_argument("--was", type=Path, help="the patch, or the folder of them, as it was before its cheats or menu changed")
     parser.add_argument("--dry-run", action="store_true", help="work it out and say it, without writing")
     args = parser.parse_args()
     paths = sorted(args.patches.rglob("*.nxc")) if args.patches.is_dir() else [args.patches]
@@ -363,11 +411,12 @@ def main():
     if not paths:
         parser.error("No patch with a recipe beside it")
     errors = 0
+    was = {p.name: p for p in ([args.was] if args.was.is_file() else args.was.rglob("*.nxc"))} if args.was else {}
     index = index_originals(args.originals, {s for p in paths for t in nxc.targets(p.read_bytes()) for _, _, s in t["files"]})
     for path in paths:
         recipe = path.with_suffix(".nxcr")
         try:
-            data, added, left_out, unchecked = update(path, index)
+            data, added, left_out, unchecked = update(path, index, was[path.name].read_bytes() if path.name in was else None)
         except (OSError, ValueError, KeyError) as exc:
             print(f"{path.name}: {exc}", file=sys.stderr, flush=True)
             errors += 1
