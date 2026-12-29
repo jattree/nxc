@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Three Weeks in Paradise
   Publisher   Mikro-Gen, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -25,6 +25,30 @@
   File        Three Weeks in Paradise (1986)(Mikro-Gen)(48K-128K)[cr EV].tzx
   MD5         58591edd91e208ade23c8649ba8818d6
 
+  File        Three Weeks in Paradise (1985)(Mikro-Gen)(48K).z80
+  MD5         7921229858988ee493ab442f3364375a
+
+  File        Three Weeks in Paradise (1985)(Mikro-Gen)(48K).sna
+  MD5         50ee113e1e310ead27cea0f81368d8f8
+
+  File        Three Weeks in Paradise (1986)(Mikro-Gen)(48K-128K).z80
+  MD5         01b27cb57855569b4c334bd05f172337
+
+  File        Three Weeks in Paradise (1986)(Mikro-Gen)(48K-128K)[a3].z80
+  MD5         7403213cdcf6c42ef644bbc88307ef6d
+
+  File        3WEEKS.Z80
+  MD5         c1187205d7808924961a51f46bb9253c
+
+  File        3WEEKS.SNA
+  MD5         ab40c73346e7be0c78874316fdfa990b
+
+  File        Three Weeks in Paradise (1986)(Mikro-Gen)(48K-128K)[a].z80
+  MD5         e7f795a125627182b9e0d0373db7ca3e
+
+  File        Three Weeks in Paradise (1986)(Mikro-Gen)(48K-128K)[a2].z80
+  MD5         80e6555a59cefb6e99df556272560220
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -32,6 +56,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 8 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
 -- MENU ----------------------------------------------------------------------
   No cheats.

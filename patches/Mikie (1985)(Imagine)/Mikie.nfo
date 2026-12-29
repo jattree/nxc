@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Mikie
   Publisher   Imagine, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -28,6 +28,13 @@
   File        Mikie (1985)(Imagine)[a3].tzx
   MD5         78427e68ab1207a7031186871cfcbd94
 
+  File        ARCADE COLLECTION 13 - Mikie (1990)(Hit Squad, The)[SpeedLock
+              7].tzx
+  MD5         d57c310d4924c30d17486e5463baf445
+
+  File        Mikie (1985)(Imagine)[a4].tzx
+  MD5         53419dd86659d1346515af5cfdfc22d8
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -37,6 +44,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.05% measured)
+
+  Changes     1.1: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Options on the menu, all off by default: Figure outlines: A
               1-pixel paper-colour outline round each figure.

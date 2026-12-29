@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.turmoil",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "turmoil",
     "title": "Turmoil"
@@ -61,6 +61,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Bug-Byte Software, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Turmoil (1984)(Bug-Byte Software).z80",
+          "kind": "z80",
+          "size": 29821,
+          "sha256": "f09268d4bf08c7efd748fe6a8d90c89afe3c7861db562d2e556e18944a2cfeb0"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Bug-Byte Software, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Turmoil (1984)(Bug-Byte Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "0ad8e78b3899045a9b2599b1de463bfe0dd304ed8035871934da424404c0503f"
+        }
+      ]
     }
   },
   "views": {
@@ -86,7 +110,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5"
       ],
       "mask": [
         {
@@ -406,7 +432,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5"
       ],
       "mask": [
         {
@@ -711,6 +739,30 @@
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "9ea9f478397657cae50c2e7f74621f18994b11ea7f0ff84b80261d6291e8aeaa",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "19bd514aa1a0e788be73189dd1a3a1dba044dcd54d4c099b7576497823a08d64",
+      "coverage": {
+        "trainers": "not-applicable"
       }
     }
   },
@@ -3140,8 +3192,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "307f6fe15a73cd0e6b18376879c00202e6b980f0f8a0fa75efa42ab15ebf99ba",
+    "patch_version": "1.2",
+    "patch_sha256": "4875775e7aaad3dd6dc2744cc15481ff6c5f8f3754a2ffdf8bd28754ec2ee9d6",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -3161,13 +3213,14 @@
     "patch_info": {
       "publisher": "Bug-Byte, 1984",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "turmoil_sprites",
       "nex_md5": "173c6e647230a8c34316ed8297584055",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "changes": "1.2: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "7f0fd7616fce68956b9726a1ac77447b4e503a27a18a9540188be1e1cb03a7be",
     "patch_proof": {

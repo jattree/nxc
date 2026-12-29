@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Under Ground
   Publisher   System 4, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,6 +31,12 @@
   File        Under Ground (1988)(System 4)(ES)[a3].tap
   MD5         ddb86ed1db79668864308b6ba688db60
 
+  File        Underground (1988)(System 4)(es).z80
+  MD5         690ea3a5008f33ee2c26462d5529e8fa
+
+  File        Underground (1988)(System 4)(es).sna
+  MD5         a291d2a80700915b463ef2bbf3b808b1
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -40,6 +46,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.04% measured)
+
+  Changes     1.2: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them; Original see-through:

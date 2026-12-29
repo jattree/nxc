@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Mercenary - Escape from Targ
   Publisher   Novagen, 1987
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -20,6 +20,28 @@
               I].tap
   MD5         bcbf711c6ce6643cc3ecdd504669fb63
 
+  File        Mercenary - Escape from Targ (1987)(Novagen)[aka Mercenary
+              I].tzx
+  MD5         618040454a3836e0aeabdda32f77efbf
+
+  File        Mercenary - Escape from Targ (1987)(Novagen)[a][aka Mercenary
+              I].tzx
+  MD5         256fef928bc10e942673ed21fe1d377c
+
+  File        Mercenary - Escape from Targ (1987)(Novagen)[SpeedLock 4][aka
+              Mercenary I].tzx
+  MD5         de89d33e098d9e05bd8550ca193e8ef9
+
+  File        Mercenary - Escape from Targ (1987)(Novagen)[a2][aka Mercenary
+              I].z80
+  MD5         a6053abe5957ac93a8eeda5b72bea479
+
+  File        Mercenary - Escape from Targ (1987)(Novagen Software).z80
+  MD5         f0728af954b361ef217d397253ce617b
+
+  File        Mercenary - Escape from Targ (1987)(Novagen Software).sna
+  MD5         a45a077205df4dd988380d05862d92c6
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -29,6 +51,11 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.05% measured)
+
+  Changes     1.1: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 3 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        New features: Full speed, no wait for the original pace
               (option). Options on the menu, all off by default: Coloured

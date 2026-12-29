@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.contact-sam-cruise",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "contact-sam-cruise",
     "title": "Contact Sam Cruise"
@@ -73,6 +73,66 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Microsphere, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Contact Sam Cruise (1986)(Microsphere)[a2].z80",
+          "kind": "z80",
+          "size": 44435,
+          "sha256": "0420506f8ea1b65c498f3175a268433cfae0c23a3cfa41b17d7309af3f4df193"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Microsphere, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Contact Sam Cruise (1986)(Microsphere).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "7a06405901fcfb8d652fbb440f3a8dd1dbf84eaf26810cbf6e3f61ba5117521b"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Microsphere, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Contact Sam Cruise (1986)(Microsphere)[a4].z80",
+          "kind": "z80",
+          "size": 44360,
+          "sha256": "82930233b06f09536c8a342b09552e2a7ec3f9282be56fbb2b7a74e62ea9d0d2"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Microsphere, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Contact Sam Cruise (1986)(Microsphere) [2].z80",
+          "kind": "z80",
+          "size": 44454,
+          "sha256": "41eba23a9530c345e586bf44ed2bed28ae32e630f159543aea29d604636667c1"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Microsphere, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Contact Sam Cruise (1986)(Microsphere)[a].z80",
+          "kind": "z80",
+          "size": 44736,
+          "sha256": "8aaef921605bc7735e1d12a9944fcee50b08a25a7ffc8d30b06125d1e81ea30a"
+        }
+      ]
     }
   },
   "views": {
@@ -100,7 +160,12 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "e13e795a171a02ec3063cf7a07c5d24799fa8554ee3bd72b29ddaa285cbbee5c",
@@ -123,7 +188,12 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "23c18b67a5efabe9bd54d7648b6444766ed31ea36d17c69522b07ddb3fa87d9c",
@@ -146,7 +216,12 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "bd0e87e172abc72fb5a4263aab19e82ae0e937920e3d2014e5f47d48b0dc4d52",
@@ -174,13 +249,78 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "b0456e7833dff3ca1272c3f0cc5d3637b0ea2553f674325b124720b806c762d9",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "624b28730c62c1e67b7eb9677a4194d76693155ae5e8f717b44dd505cd8ad192",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "59638c6e3851436b77a77900da68c112319ad9da4233f306d865d1c2b6e2e308",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "6bd7022c9af3bc712325452e52cba3f0a4add20da31dc84c0ba94d48ac608ac1",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "2a10b3d33b3b848d189b9ba9a10f085d862044b7e6e8509737536e8b2c4ba59c",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "cf4456c3ad1f0b6ff328529e98a0a4a5b52db766ad9e7143a840aa4ea496c8ef",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -239,8 +379,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "86ca03b3c8220a2afaeb3981ef301f33810129e8c8f07aed7b8e5a5175404382",
+    "patch_version": "1.2",
+    "patch_sha256": "dc3f2fe6c3a05a853dc6a824040983c4931c8b4a50ee43f87ef1c495986fcd7b",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -262,15 +402,16 @@
     "patch_info": {
       "publisher": "Microsphere, 1986",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "contact_sam_cruise_sprites",
       "nex_md5": "ec5e6c5228c1c32542f6474d161e04f9",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them.",
+      "changes": "1.2: accepts 5 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "8c6923338b955cecf8350d0172400b63cfc74c05b663e79dc7dd70e8f76667e8",
     "patch_proof": {

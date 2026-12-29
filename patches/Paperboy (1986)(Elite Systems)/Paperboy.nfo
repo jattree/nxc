@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Paperboy
   Publisher   Elite Systems, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -37,6 +37,18 @@
   File        Paperboy (1986)(Zafi Chip)(ES)(en)[re-release].tzx
   MD5         2bb1e6c507ef7101cd3171ee32593143
 
+  File        Paperboy (1986)(Elite Systems).sna
+  MD5         48b1f977a7ba1c27675eb0faa3e32127
+
+  File        Paperboy (1986)(Encore)[re-release].z80
+  MD5         61bceaf9547b1f022a5aa1a931836921
+
+  File        Paperboy (1986)(Elite Systems)[a2].z80
+  MD5         bf9d708d9ce501a291f741a77c8e6dbb
+
+  File        Paperboy (1986)(Elite Systems).z80
+  MD5         8f301925f752272a6dd6ab04ff208124
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -46,6 +58,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.13% measured)
+
+  Changes     1.1: accepts 4 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        New features: no stray dots at the left edge or on a first
               paper. Options on the menu, all off by default: No figure

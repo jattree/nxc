@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Sir Lancelot
   Publisher   Melbourne House, 1984
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,6 +34,21 @@
   File        Sir Lancelot (1984)(Melbourne House)(16K)(AU)(es).tap
   MD5         c0c0e6f694b076571658f3316905a5c8
 
+  File        Sir Lancelot (1984)(Melbourne House).z80
+  MD5         e46a7f9ce9d622a1e4387ca8a40e2cab
+
+  File        Sir Lancelot (1984)(Melbourne House)(16K).z80
+  MD5         c17a37c36f82a9f91c4398db8d528c30
+
+  File        Sir Lancelot (1984)(Melbourne House) [2].sna
+  MD5         c035378c8b11e2c85ca908c7a070dda3
+
+  File        Sir Lancelot (1984)(Melbourne House).sna
+  MD5         50a50ac5bc75601ecc6895dc561ad57f
+
+  File        Sir Lancelot (1984)(Melbourne House)(16K)[a].z80
+  MD5         b57d2cd66ad3b3ffe123fc21dd783b92
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -43,6 +58,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.91% measured)
+
+  Changes     1.2: accepts 5 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite time

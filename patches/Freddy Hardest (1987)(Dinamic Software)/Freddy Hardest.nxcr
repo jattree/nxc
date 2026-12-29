@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.freddy-hardest",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "freddy-hardest",
     "title": "Freddy Hardest"
@@ -97,6 +97,186 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-7": {
+      "release": "Dinamic, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES)(Side A).tzx",
+          "kind": "tzx",
+          "size": 48084,
+          "sha256": "8d75a30d74729b6e448f9db40cec6a52bb2743c7e81bd1577c40de012d9e6c20"
+        },
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES)(Side B).tzx",
+          "kind": "tzx",
+          "size": 47840,
+          "sha256": "2d47c18d7f20a63c8a10b13c47c115b8163f77bb6d62dd1648a9c05ffdcb6bb2"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Imagine)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 56656,
+          "sha256": "7d0153d6a3e08d340badc1d60b15204608aa653e6234393fb42003587f737425"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Imagine)(Side B)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 57356,
+          "sha256": "171874c133f2a6191445c2defaf2ebc6dd6be6b6f72718776dfe8609da56fa0c"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Imagine)(Side B)[a2][re-release].tzx",
+          "kind": "tzx",
+          "size": 42742,
+          "sha256": "65e1ed1f173ea287d4868379c4829e08c7407d6c0b7dcddc97a9b26510b24171"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Dinamic, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES)(Side A)[a].tzx",
+          "kind": "tzx",
+          "size": 47957,
+          "sha256": "7bfa01e4b641d47416dd41f44d6076bb713aa55d42173c4fd813c94e9beda5d8"
+        },
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES)(Side B).tzx",
+          "kind": "tzx",
+          "size": 47840,
+          "sha256": "2d47c18d7f20a63c8a10b13c47c115b8163f77bb6d62dd1648a9c05ffdcb6bb2"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Imagine)(Side A)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 57554,
+          "sha256": "f1b4feb1c8c793a7bacce0cc60c3b391bad9ce46ac14f754cd21e0db22afff4c"
+        },
+        {
+          "name": "Freddy Hardest (1987)(Imagine)(Side B)[a2][re-release].tzx",
+          "kind": "tzx",
+          "size": 42742,
+          "sha256": "65e1ed1f173ea287d4868379c4829e08c7407d6c0b7dcddc97a9b26510b24171"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Imagine)(Side A)[a2][re-release].tzx",
+          "kind": "tzx",
+          "size": 49371,
+          "sha256": "e671e8e392d07320054cc7e62f1ced35ae6fed737e890eebdbb2a1ef406b38c3"
+        },
+        {
+          "name": "Freddy Hardest (1987)(Imagine)(Side B)[a2][re-release].tzx",
+          "kind": "tzx",
+          "size": 42742,
+          "sha256": "65e1ed1f173ea287d4868379c4829e08c7407d6c0b7dcddc97a9b26510b24171"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Dinamic, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES)(Side B).tap",
+          "kind": "tap",
+          "size": 47745,
+          "sha256": "49fecff885901fe43856b2d6584dfc1b75e849d32824956cdcd7de05ea28fd49"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "Dinamic, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES)(Side A).tap",
+          "kind": "tap",
+          "size": 47822,
+          "sha256": "8de004ea8db46bb6ee1b958f9502374977d8f376dcbfd2346239dc2c246616b7"
+        },
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES)(Side B).tap",
+          "kind": "tap",
+          "size": 47745,
+          "sha256": "49fecff885901fe43856b2d6584dfc1b75e849d32824956cdcd7de05ea28fd49"
+        }
+      ]
+    },
+    "target-16": {
+      "release": "Imagine, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Imagine)(Tape 2 of 2)[re-release].tzx",
+          "kind": "tzx",
+          "size": 57147,
+          "sha256": "d695e69e8f2544a5a44f14335e252ed72e375516e39563eadfb765aaa5572b61"
+        }
+      ]
+    },
+    "target-17": {
+      "release": "Alternative, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Alternative)(Tape 2 of 2)[re-release].tzx",
+          "kind": "tzx",
+          "size": 57147,
+          "sha256": "21b6a0173439600965872c4af9a3519179d9a288c3e7ca359d4f38f6f0344b79"
+        }
+      ]
+    },
+    "target-18": {
+      "release": "Dinamic, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES)(Side A)[a].tap",
+          "kind": "tap",
+          "size": 47991,
+          "sha256": "6745e5ccda97596df4ea4c1dc8803ab8d87a4db824c9116b1c178651e29e1030"
+        },
+        {
+          "name": "Freddy Hardest (1987)(Dinamic)(ES)(Side B).tap",
+          "kind": "tap",
+          "size": 47745,
+          "sha256": "49fecff885901fe43856b2d6584dfc1b75e849d32824956cdcd7de05ea28fd49"
+        }
+      ]
     }
   },
   "views": {
@@ -110,7 +290,19 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "c4b363272452359dddb35e185ee1eb1b019f960b6c61d9a1613ef8d53c1f6163",
@@ -128,7 +320,19 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "9af88adf16f0797873fcfd1e9f405460ebc047b85ecf670b0054c83b1a8c4328",
@@ -143,8 +347,8 @@
     "sets": [],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "e6d062fd4c488e7a847cc18fd4c15bbfd38501b3c61c3624b03a9918d0a4b3e7",
+    "patch_version": "1.1",
+    "patch_sha256": "2cf8c844bb20eb79b21bcbb1879d8a1adcebee0806f687a8fb165d7d66be24ce",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -167,12 +371,13 @@
     "patch_info": {
       "publisher": "Dinamic Software, 1987",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "freddy_hardest_sprites",
       "nex_md5": "99390e892942803c28f1f8f480e6dd96",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 12 more known dumps (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "81f7fe01ad217c00ed2209b06546ea227f9f171bcc95fe25e5ac7baf4e51c0a6",
     "patch_proof": {

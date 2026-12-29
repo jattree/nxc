@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Sir Fred
   Publisher   Made in Spain, 1986
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -49,6 +49,15 @@
   File        Sir Fred (1986)(Mikro-Gen)[cr Futuresoft][re-release].tzx
   MD5         be38f5a131610ebb52457aece520f018
 
+  File        Sir Fred (1986)(Mikro-Gen)[re-release].z80
+  MD5         20bac19399d16a0bfdb28f32ad451854
+
+  File        Sir Fred (1986)(Mikro-Gen)[re-release] [2].z80
+  MD5         4f56402845b15bdfe4483bf8ef00f039
+
+  File        Sir Fred (1986)(Mikro-Gen)[re-release].sna
+  MD5         a50b6246ba139b9c520f9b6d82151545
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -58,6 +67,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.32% measured)
+
+  Changes     1.6: accepts 3 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them.

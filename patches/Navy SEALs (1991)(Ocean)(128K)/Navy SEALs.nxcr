@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.navy-seals",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "navy-seals",
     "title": "Navy SEALs"
@@ -61,6 +61,102 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Navy SEALs (1991)(Ocean)(128K)(Part 2 of 2).z80",
+          "kind": "z80",
+          "size": 102592,
+          "sha256": "c6b3835c60930cbd8e1868c42ddecae84482ada198b7163004f1ca88ef1cd038"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Navy SEALs (1991)(Ocean)(128K)(Side B).tzx",
+          "kind": "tzx",
+          "size": 134230,
+          "sha256": "d9495115b32b04e76aac46bc3d82f2c23ccf6fec7ad62cf1e1d0f74bf192a58e"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Erbe, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side A)[re-release].tap",
+          "kind": "tap",
+          "size": 136806,
+          "sha256": "7eb026351c472280b5205fdb635138d705b64c3091c5f451f769149c47dd3ec4"
+        },
+        {
+          "name": "Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side B)[re-release].tap",
+          "kind": "tap",
+          "size": 136805,
+          "sha256": "e1ed7b746e7210bb64675998f14ad8bb954b2a8e23135181d4f37c31dabce262"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Erbe, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 137070,
+          "sha256": "a9d89153c1a8226ed12b6bb5af5ba69254977f1960970219c8ea3456f907aea8"
+        },
+        {
+          "name": "Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 137073,
+          "sha256": "4e6dd3e2b8cf66a1a7c2269b42e015ae231a72f2e9dd99e4ed81a5428f7f265d"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Navy SEALs (1991)(Ocean)(128K).tap",
+          "kind": "tap",
+          "size": 247442,
+          "sha256": "f1d3d12c8499f64a3d0947c8d9b1922b9615de4a1417e9f3d2033818ed5a49a2"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean Software, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Navy SEALs (1991)(Ocean Software)(Side B)(128K).sna",
+          "kind": "sna",
+          "size": 131103,
+          "sha256": "40cfb5b4e71ac70cee0017b27ccc1919657d7927f1e35ee86abb56157293f031"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Navy SEALs (1991)(Ocean)(128K)(Part 2 of 2)[a].z80",
+          "kind": "z80",
+          "size": 98826,
+          "sha256": "27027fff6281ede86420f8686c7ea9da840d731efc75229897cd76c2fe7791b6"
+        }
+      ]
     }
   },
   "views": {
@@ -71,7 +167,12 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "939ed14da57774765c7fc9bad5310a940bd018b0df51385cf99b811837580f1b",
@@ -86,10 +187,41 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "445e44759f6e312271fd158447b37688b77c64af8baa58e15eaa8cf903f50926",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "b4a6b211ebb873b438c77a64c137917e9098a965abe98c3c9afc253062dc29e6",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "5ea732285b05845e0183244fdf9eb5074e06caf74214fd6a1620078a8bba852e",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -101,8 +233,8 @@
     "sets": [],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "61153aa8d03d21eb18cdc652a79f5e6cfcddb27c677ac7ea40de28d7a0af0f6c",
+    "patch_version": "1.2",
+    "patch_sha256": "da83acabd948ea67caae32130f2558ac3488e0eb2b33024b1adbb7798659b595",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -125,12 +257,13 @@
     "patch_info": {
       "publisher": "Ocean, 1991",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "navy_seals_sprites",
       "nex_md5": "e487fe9e7aa21a67cd78d25155141573",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "7b8b5cf155de0fbd3860505a573fd3400055893b48b242622dc5aa060caedfa7",
     "patch_proof": {

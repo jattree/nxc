@@ -104,7 +104,7 @@ Cisco Heat (1991)(Image Works)(128K)/Cisco Heat (1991)(Image Works)(128K).nxc	Ci
 Auf Wiedersehen Monty (1987)(Gremlin Graphics Software)/Auf Wiedersehen Monty (1987)(Gremlin Graphics Software)[128K].nxc	Auf Wiedersehen Monty	Auf Wiedersehen Monty (1987)(Gremlin Graphics Software)[128K].z80	447df43e3f709dc1523868f2e0cb906c
 Monty is Innocent (1985)(Gremlin Graphics Software)/Monty is Innocent (1985)(Gremlin Graphics Software).nxc	Monty is Innocent	Monty is Innocent (1985)(Gremlin Graphics Software).z80	d000ff5cb1e83c09b164fddf378f3b16
 Hard Drivin' (1989)(Domark)(128K)/Hard Drivin' (1989)(Domark)(128K).nxc	Hard Drivin'	hd.tap | hd.tzx	111fd063a826fb9bd9b2a7b920c0704a
-Inferno (1993)(Proxima Software)/Inferno (1993)(Proxima Software).nxc	Inferno	Inferno.tzx	e750cc1b4fa0c3b80a9566e62e2ee117
+Inferno (1993)(Proxima Software)/Inferno (1993)(Proxima Software).nxc	Inferno	Inferno.tzx	e82f2fd962e8eaebd319f9e09f04aa6d
 R-Type (1988)(Electric Dreams Software)/R-Type (1988)(Electric Dreams Software).nxc	R-Type	R-Type (1988)(Electric Dreams)[a2].tap	1ea874c19444e115837db82d6a404bbb
 R-Type (1988)(Electric Dreams Software)/R-Type (1988)(Electric Dreams Software)[RZX snapshot].nxc	R-Type	r_type.z80	16cc54cc62f1cf3f273f603c59bcc43d
 Castle Master (1990)(Incentive)/Castle Master (1990)(Incentive).nxc	Castle Master	Castle Master (1990)(Incentive).tap	636cfe6863afbbc1bd105c33d24a7726
@@ -155,87 +155,87 @@ Fred (1983)(Indescomp)(es)/Fred.nxc	Fred	Fred (1983)(Indescomp)(es).tap	294243b9
 La Abadia del Crimen (1988)(Opera Soft)(es)/La Abadia del Crimen.nxc	La Abadia del Crimen	Abadia del Crimen, La (1988)(Opera Soft)(128K)(ES)[a].tzx	2335b23ef762c33a58b12b0da98eb05b	3ba0e583a876722eed4f81474bf84f25
 Light Force (1986)(Faster Than Light)/Light Force.nxc	Light Force	Light Force (1986)(Faster Than Light).tzx	28be72e7a7ff6b588b10124928d0e588
 Where Time Stood Still (1988)(Ocean)/Where Time Stood Still.nxc	Where Time Stood Still	Where Time Stood Still (1988)(Erbe)(128K)(ES)(en)[re-release].tap	ed4ef6f0c733c1d756157c1e1cab0fbc
-Through the Trap Door (1987)(Piranha)/Through the Trap Door.nxc	Through the Trap Door	Through the Trap Door (1987)(Piranha).tzx	b32052577cdf1f328231a4b1e0798e8a
-Thrust (1986)(Firebird)/Thrust.nxc	Thrust	Thrust (1986)(Firebird).tap	7af4a5999d66c81fc75ff98188fed72d
+Through the Trap Door (1987)(Piranha)/Through the Trap Door.nxc	Through the Trap Door	Through the Trap Door (1987)(Piranha).tzx	4daa3dd7da5c646603cd3b071ea9ebe5
+Thrust (1986)(Firebird)/Thrust.nxc	Thrust	Thrust (1986)(Firebird).tap	a7aa92440f60347f819cadc83dd53322
 Hudson Hawk (1991)(Ocean)(128K)/Hudson Hawk.nxc	Hudson Hawk	Hudson Hawk (1991)(Ocean)(128K).tap	063774844c775cae5b4512af22a97772
 Ms. Pac-Man (1984)(Atarisoft)(128K)/Ms. Pac-Man.nxc	Ms. Pac-Man	Ms. Pac-Man (1984)(Atarisoft).tap	f09951d3d9f2cf887004dd056a79cdc3
-Pogo (1984)(Ocean Software)/Pogo.nxc	Pogo	Pogo (1984)(Ocean).tap	7877ce36ed6de7065b86a61da68312e8
-Rebelstar - 1 Player (1986)(Firebird)/Rebelstar - 1 Player.nxc	Rebelstar - 1 Player	Rebelstar1_pl1.tap	c0dd11585fd7b6931391d3c336c8525a
-Terra Cresta (1986)(Imagine)(128K)/Terra Cresta.nxc	Terra Cresta	Terra Cresta (1986)(Erbe)(ES)(en)[SpeedLock 2][re-release].tzx	1bbdfb01276f5d82cbe0baee586ae2d3
-Action Force II (1988)(Virgin Games)/Action Force II.nxc	Action Force II	Action Force II - International Heroes (1988)(Virgin Games)(128K)[h Fuxoft].tap	c7284270de41c7860cf334a1a5f1017b
-Deathchase (1983)(Micromega)/Deathchase.nxc	Deathchase	Deathchase (1983)(Micromega)(16K).tap	469386d8524507c14a1f930abff5313d
-Zynaps (1987)(Hewson Consultants)/Zynaps.nxc	Zynaps	Zynaps (1987)(Hewson Consultants).tzx	4dae7868615a982cd89e29bfb1671d30
+Pogo (1984)(Ocean Software)/Pogo.nxc	Pogo	Pogo (1984)(Ocean).tap	7e8fdc957f35578b9edf98af33af780e
+Rebelstar - 1 Player (1986)(Firebird)/Rebelstar - 1 Player.nxc	Rebelstar - 1 Player	Rebelstar1_pl1.tap	1d5cb61d1086d3e0bcf080216914fa7a
+Terra Cresta (1986)(Imagine)(128K)/Terra Cresta.nxc	Terra Cresta	Terra Cresta (1986)(Erbe)(ES)(en)[SpeedLock 2][re-release].tzx	bcda7827ff5b2af140ab3a5b304b5788
+Action Force II (1988)(Virgin Games)/Action Force II.nxc	Action Force II	Action Force II - International Heroes (1988)(Virgin Games)(128K)[h Fuxoft].tap	ab3417799222af59dbc6902c896a3a45
+Deathchase (1983)(Micromega)/Deathchase.nxc	Deathchase	Deathchase (1983)(Micromega)(16K).tap	19589233fbe8aa5b49b69f2f29a0793e
+Zynaps (1987)(Hewson Consultants)/Zynaps.nxc	Zynaps	Zynaps (1987)(Hewson Consultants).tzx	110379f1f0e11012b0a424a8e5ad7232
 Antiquity Jones (2012)(Paul Jenkinson)/Antiquity Jones.nxc	Antiquity Jones	Antiquity Jones (2012)(Paul Jenkinson).tap	262cb181a795228176d9b74781cf66f1
-B.C. Bill (1984)(Imagine Software)/B.C. Bill.nxc	B.C. Bill	B.C. Bill (1984)(Imagine).tzx	3d76dde473cfe70df39a5b76fd4e29d0
+B.C. Bill (1984)(Imagine Software)/B.C. Bill.nxc	B.C. Bill	B.C. Bill (1984)(Imagine).tzx	95a780f52a9a6cc5f12691487ae0d31b
 Batman - The Caped Crusader - A Fete Worse than Death (1988)(Ocean)/Batman - The Caped Crusader - A Fete Worse than Death.nxc	Batman - The Caped Crusader - A Fete Worse than Death	Batman - The Caped Crusader - A Fete Worse than Death (1988)(Ocean).tap	44caeec90a118dbd00d84b2002c47bdb
-Battlecar Marauder (1988)(Hewson Consultants)(128K)/Battlecar Marauder.nxc	Battlecar Marauder	Battlecar Marauder (1988)(Hewson Consultants)(128K).tap	5d919bba9fb8cabaa1355dad3399b909
-Bounder (1986)(Gremlin Graphics)/Bounder.nxc	Bounder	Bounder (1986)(Gremlin Graphics)[a].tzx	7330120ea61c5d5c3e7f0f132c53a2bb
-Carlos Sainz - Campeonato del Mundo de Rallies (1990)(Zigurat)(48K-128K)(ES)/Carlos Sainz - Campeonato del Mundo de Rallies.nxc	Carlos Sainz - Campeonato del Mundo de Rallies	Carlos Sainz (1990)(Musical 1)(48K-128K)(ES)[re-release].tap	6b047c35c6b44142e99acae9e87fb991
-Contact Sam Cruise (1986)(Microsphere)/Contact Sam Cruise.nxc	Contact Sam Cruise	Contact Sam Cruise (1988)(Summit).tzx	11787e2b1c3dc8bc1c71048b77d467a2
-Druid (1986)(Firebird)/Druid.nxc	Druid	Druid (1986)(Firebird)[a].tap	ca329891a245dc8508d9f5018233da11
-Dustin (1987)(Dinamic)(ES)/Dustin.nxc	Dustin	Dustin_en.tap	b6e065f7909cdc83e4bca37154a5ec2e
+Battlecar Marauder (1988)(Hewson Consultants)(128K)/Battlecar Marauder.nxc	Battlecar Marauder	Battlecar Marauder (1988)(Hewson Consultants)(128K).tap	bf9693337db29013e6d736d1b78fe7fd
+Bounder (1986)(Gremlin Graphics)/Bounder.nxc	Bounder	Bounder (1986)(Gremlin Graphics)[a].tzx	db9570e72f2325ce4dcfe5a51284ce9a
+Carlos Sainz - Campeonato del Mundo de Rallies (1990)(Zigurat)(48K-128K)(ES)/Carlos Sainz - Campeonato del Mundo de Rallies.nxc	Carlos Sainz - Campeonato del Mundo de Rallies	Carlos Sainz (1990)(Musical 1)(48K-128K)(ES)[re-release].tap	ac59ef68cef87f1b4bdc370b1352b160
+Contact Sam Cruise (1986)(Microsphere)/Contact Sam Cruise.nxc	Contact Sam Cruise	Contact Sam Cruise (1988)(Summit).tzx	2a5331c70a0c4fde7067200501f01668
+Druid (1986)(Firebird)/Druid.nxc	Druid	Druid (1986)(Firebird)[a].tap	49e25c345e6477e13ca803fe269cdc02
+Dustin (1987)(Dinamic)(ES)/Dustin.nxc	Dustin	Dustin_en.tap	e8c9fb41cae386c24cd983f80fce7d12
 Eugene - Lord of the Bathroom (1999)(Manic Miner Technologies)/Eugene - Lord of the Bathroom.nxc	Eugene - Lord of the Bathroom	Eugene - Lord of the Bathroom (1999)(Manic Miner Technologies)(NO)(en).tap	f84a1b0a6fa5fcf88f2efbaee2a4c052
 Gyroscope (1985)(Melbourne House)/Gyroscope.nxc	Gyroscope	Gyroscope (1985)(Melbourne House).tap	0ed7e566be1976cd17e0656029666a85
-H.E.R.O. (1984)(Activision)/H.E.R.O..nxc	H.E.R.O.	H.E.R.O. (1984)(Activision)[aka Helicopter Emergency Rescue Operation].tzx	e541ec1c6760b66b191586922235eae8
-Hop 'n' Chop v1 (1995)(Redwood Designs)(48K-128K)/Hop 'n' Chop v1.nxc	Hop 'n' Chop v1	Hop 'n' Chop v1 (1995)(Redwood Designs)(48K-128K).tzx	b26c080d45f5e02a83024a73ccf2f72b
-Impossaball (1987)(Hewson Consultants)(48K-128K)/Impossaball.nxc	Impossaball	Impossaball (1987)(Hewson Consultants)(48K-128K).tap	b916d3ff51cdad9a302454c3c2653ec8
-Jet Set Willy II (1985)(Software Projects)/Jet Set Willy II.nxc	Jet Set Willy II	Jet Set Willy II (1989)(Dro Soft)(48K-128K)(ES)(en).tzx	f6ce726fc2cf7c0b49d0fc385f0e60be
-Kokotoni Wilf (1984)(Elite Systems)(48K)/Kokotoni Wilf.nxc	Kokotoni Wilf	Kokotoni Wilf (1984)(Elite Systems).tap	ae4f65b6f7cfecff48b95f772afa22b0
+H.E.R.O. (1984)(Activision)/H.E.R.O..nxc	H.E.R.O.	H.E.R.O. (1984)(Activision)[aka Helicopter Emergency Rescue Operation].tzx	31ebbca6361c4c0be8e9aee1a1578bf0
+Hop 'n' Chop v1 (1995)(Redwood Designs)(48K-128K)/Hop 'n' Chop v1.nxc	Hop 'n' Chop v1	Hop 'n' Chop v1 (1995)(Redwood Designs)(48K-128K).tzx	cca673371d4293e7057a61aea1215ae6
+Impossaball (1987)(Hewson Consultants)(48K-128K)/Impossaball.nxc	Impossaball	Impossaball (1987)(Hewson Consultants)(48K-128K).tap	3dcd7422c81886e9aece81b925364819
+Jet Set Willy II (1985)(Software Projects)/Jet Set Willy II.nxc	Jet Set Willy II	Jet Set Willy II (1989)(Dro Soft)(48K-128K)(ES)(en).tzx	027c164525fe2065bd1d68502cdb6fb3
+Kokotoni Wilf (1984)(Elite Systems)(48K)/Kokotoni Wilf.nxc	Kokotoni Wilf	Kokotoni Wilf (1984)(Elite Systems).tap	c64ed2a2790ac6edf1bf8f60086e66ae
 Mad Mix Game (1988)(Topo Soft)(ES)/Mad Mix Game.nxc	Mad Mix Game	Mad Mix Game (1988)(Topo Soft).tap	1086afb4ced2d9b58aae274591354650
-Marsport (1985)(Gargoyle Games)/Marsport.nxc	Marsport	Marsport (1985)(Gargoyle Games).tap	bd2ee210ba214d45c03d1ed7ea4d9a08
-Navy Moves (1988)(Dinamic Software)(Part 1)/Navy Moves.nxc	Navy Moves	Navy Moves (1988)(Dinamic)(ES)(en)(Side A).tzx	46962ffe6274e6a3dabbdb14ec5312eb
-Nebulus (1987)(Hewson Consultants)/Nebulus.nxc	Nebulus	Nebulus (1987)(Hewson Consultants).tzx	1f835f98a07d9144b3b804fef2d45942
-Pinball Wizard (1983)(CP)(16K)/Pinball Wizard.nxc	Pinball Wizard	Pinball Wizard (1983)(CP)(16K)[re-release].tap	c0933ba5d5791ef43d359c8cc8459a60
-Spindizzy (1986)(Electric Dreams)/Spindizzy.nxc	Spindizzy	Spindizzy (1986)(Electric Dreams).tzx	2c14e6984c4ea543093265500eddd82d
-Switchblade (1991)(Gremlin Graphics)/Switchblade.nxc	Switchblade	Switchblade (1991)(GBH)(128K)[re-release].tzx	811e77627f3fef9f882285b3d742e9f2
-Terramex (1987)(Grandslam Entertainments)(128K)/Terramex.nxc	Terramex	Terramex (1987)(Grandslam)(48K-128K).tap	6b0febffeb3209c2354e8622e9cac3f2
-Three Weeks in Paradise (1985)(Mikro-Gen)(48K)/Three Weeks in Paradise.nxc	Three Weeks in Paradise	Threeweeks_sk.tap	8649a67068efabc1142a36fe35d95144
-Tir Na Nog (1984)(Gargoyle Games)/Tir Na Nog.nxc	Tir Na Nog	Tir Na Nog (1988)(Dro Soft)(ES)(en).tzx	1550a74ee0b251dfccf528bfd4d53557
-Under Ground (1988)(System 4)(ES)/Under Ground.nxc	Under Ground	Under Ground (1988)(System 4)(ES).tap	8a7eba098d82478594f27cf42d4892fa
-Venturama (1992)(Your Sinclair)/Venturama.nxc	Venturama	Venturama (1992)(Your Sinclair).tzx	4d953f2397871a7bb4bd949a7a81bcc6
-Way of the Tiger (1986)(Kixx)/Way of the Tiger.nxc	Way of the Tiger	Way of the Tiger, The (1986)(Gremlin Graphics).tap	effdf007bc487311392ed12919ccf0e6
+Marsport (1985)(Gargoyle Games)/Marsport.nxc	Marsport	Marsport (1985)(Gargoyle Games).tap	d5dd1a043ab579584c84debf5fd81731
+Navy Moves (1988)(Dinamic Software)(Part 1)/Navy Moves.nxc	Navy Moves	Navy Moves (1988)(Dinamic)(ES)(en)(Side A).tzx	796d30dc46647d0947ef73c7d310b735
+Nebulus (1987)(Hewson Consultants)/Nebulus.nxc	Nebulus	Nebulus (1987)(Hewson Consultants).tzx	489525fafcf82ad38d935a1ef9f136f0
+Pinball Wizard (1983)(CP)(16K)/Pinball Wizard.nxc	Pinball Wizard	Pinball Wizard (1983)(CP)(16K)[re-release].tap	27b21a7874f49882a167282796b68b27
+Spindizzy (1986)(Electric Dreams)/Spindizzy.nxc	Spindizzy	Spindizzy (1986)(Electric Dreams).tzx	457fc80c36b165a7cdcab9612ab2b1bb
+Switchblade (1991)(Gremlin Graphics)/Switchblade.nxc	Switchblade	Switchblade (1991)(GBH)(128K)[re-release].tzx	4a3cc3216b0e011d6f0fdd0f29651225
+Terramex (1987)(Grandslam Entertainments)(128K)/Terramex.nxc	Terramex	Terramex (1987)(Grandslam)(48K-128K).tap	3786f9d995f6a29a0bf39c8d4846a015
+Three Weeks in Paradise (1985)(Mikro-Gen)(48K)/Three Weeks in Paradise.nxc	Three Weeks in Paradise	Threeweeks_sk.tap	a41fb2a140f2a3451f9eebae2574183e
+Tir Na Nog (1984)(Gargoyle Games)/Tir Na Nog.nxc	Tir Na Nog	Tir Na Nog (1988)(Dro Soft)(ES)(en).tzx	d5d9bbf2bb6e2a4aa8bba7653503d442
+Under Ground (1988)(System 4)(ES)/Under Ground.nxc	Under Ground	Under Ground (1988)(System 4)(ES).tap	1bf04db573ca9caa66ecb9398eb0cdaa
+Venturama (1992)(Your Sinclair)/Venturama.nxc	Venturama	Venturama (1992)(Your Sinclair).tzx	4472dc1db182384a403d2b9830717d02
+Way of the Tiger (1986)(Kixx)/Way of the Tiger.nxc	Way of the Tiger	Way of the Tiger, The (1986)(Gremlin Graphics).tap	f58142d9acc0cbb5a36ea7c73ca4869e
 Alter Ego (2011)(RetroSouls)(RU)/Alter Ego.nxc	Alter Ego	Alter Ego (2011)(RetroSouls)(RU)(en).tap	c188ff18ce90c57e126ff73d330599a2
-Avenger (1986)(Gremlin Graphics)(128K)/Avenger.nxc	Avenger	Avenger (1986)(Erbe)(48K-128K)(ES)(en)[re-release][small case].tzx	a41a29077615ccfd786c2d14e4e36ead
-Barbarian II - The Dungeon of Drax (1988)(Palace)/Barbarian II - The Dungeon of Drax.nxc	Barbarian II - The Dungeon of Drax	Barbarian II - The Dungeon of Drax (1988)(Palace)(128K)[a].tzx	9dc46046877f542f88f7bf105f455cae
-Batman - The Movie (1989)(Ocean)(128K)/Batman - The Movie.nxc	Batman - The Movie	Batman - The Movie (1989)(Ocean)(48K-128K).tzx	940eac8193ff46869b333627af909afe
-Brian Bloodaxe (1985)(Edge, The)/Brian Bloodaxe.nxc	Brian Bloodaxe	Brian Bloodaxe (1985)(Edge, The).tap	415519c1624dfad8eebcd400121d9384
-Dragontorc (1985)(Hewson Consultants)/Dragontorc.nxc	Dragontorc	Dragontorc of Avalon, The (1985)(Hewson Consultants).tap	c924def973372e0e4699146a7ff03f81
-Dun Darach (1985)(Gargoyle Games)/Dun Darach.nxc	Dun Darach	Dun Darach (1985)(Gargoyle Games).tap	4d777405b94811c3d30c965abf0febc8
-Misterio del Nilo, El (1987)(Zigurat Software)/El Misterio del Nilo.nxc	El Misterio del Nilo	Misterio del Nilo, El (1987)(Zigurat)(ES).tzx	aa11109b0eb2c82a9d1fb7e330793de5
-Enigma Force (1985)(Beyond)/Enigma Force.nxc	Enigma Force	Enigma Force (1985)(Beyond)[aka Shadowfire 2].tap	1f07c0d603e1f0c8da660012ab50caad
+Avenger (1986)(Gremlin Graphics)(128K)/Avenger.nxc	Avenger	Avenger (1986)(Erbe)(48K-128K)(ES)(en)[re-release][small case].tzx	4c5c0c5e269bfe0f9d62d32d6d56b17e
+Barbarian II - The Dungeon of Drax (1988)(Palace)/Barbarian II - The Dungeon of Drax.nxc	Barbarian II - The Dungeon of Drax	Barbarian II - The Dungeon of Drax (1988)(Palace)(128K)[a].tzx	29c3596928703b2d8d5a22795a3cee40
+Batman - The Movie (1989)(Ocean)(128K)/Batman - The Movie.nxc	Batman - The Movie	Batman - The Movie (1989)(Ocean)(48K-128K).tzx	8192ace860e23ae4a6afb1ca0c6ef226
+Brian Bloodaxe (1985)(Edge, The)/Brian Bloodaxe.nxc	Brian Bloodaxe	Brian Bloodaxe (1985)(Edge, The).tap	d1d449cb90360d265909b6e971238837
+Dragontorc (1985)(Hewson Consultants)/Dragontorc.nxc	Dragontorc	Dragontorc of Avalon, The (1985)(Hewson Consultants).tap	c25dec112a67270146269f7a74b63c56
+Dun Darach (1985)(Gargoyle Games)/Dun Darach.nxc	Dun Darach	Dun Darach (1985)(Gargoyle Games).tap	060aec74bbdd5d0b5b340b857b298b8f
+Misterio del Nilo, El (1987)(Zigurat Software)/El Misterio del Nilo.nxc	El Misterio del Nilo	Misterio del Nilo, El (1987)(Zigurat)(ES).tzx	b2a960da6199582353d09c25911a45dc
+Enigma Force (1985)(Beyond)/Enigma Force.nxc	Enigma Force	Enigma Force (1985)(Beyond)[aka Shadowfire 2].tap	e2ea1b6497a813cbe3f9a9d7cf5321c0
 Fairlight (1985)(The Edge)(128K)/Fairlight.nxc	Fairlight	Fairlight - A Prelude - The Light Revealed (1985)(Edge, The)(128K).tap	6155ca9d578f004f49cf90c4cd9403d6
-Fantastic Voyage (1984)(Quicksilva)/Fantastic Voyage.nxc	Fantastic Voyage	Fantastic Voyage (1984)(Quicksilva).tap	b761fed95cc8636aecda6031ec8e950d
+Fantastic Voyage (1984)(Quicksilva)/Fantastic Voyage.nxc	Fantastic Voyage	Fantastic Voyage (1984)(Quicksilva).tap	4b8380d3f786f419928cd92b852eaba5
 Frank N Stein Re-booted (2011)(Colin Stewart)/Frank N Stein Re-booted.nxc	Frank N Stein Re-booted	Frank N Stein Re-booted (2011)(Colin Stewart).tzx	492917ef2373026bf35b4b3608f9ab85
-Freddy Hardest (1987)(Dinamic Software)/Freddy Hardest.nxc	Freddy Hardest	Freddy Hardest (1987)(Dinamic)(ES).tap	9b099f91d661e4ea10bc0886596324f0
-Galaxians (1982)(Artic Computing)/Galaxians.nxc	Galaxians	Galaxians (1982)(Artic Computing)(16K).tap	0105c00e244c81f8a4d4490ab73068fb
+Freddy Hardest (1987)(Dinamic Software)/Freddy Hardest.nxc	Freddy Hardest	Freddy Hardest (1987)(Dinamic)(ES).tap	57eca8fc098020fbc45a72f61108f262
+Galaxians (1982)(Artic Computing)/Galaxians.nxc	Galaxians	Galaxians (1982)(Artic Computing)(16K).tap	0c0f8388f0cb2f12b3788a404790b529
 H.A.T.E. (1989)(Gremlin Graphics)/H.A.T.E..nxc	H.A.T.E.	H.A.T.E. (1989)(Erbe)(ES)(en)[re-release].tap	3eff8b8d71463d21a2060a0e4b7d9862
-Hobgoblin (1991)(Atlantis)/Hobgoblin.nxc	Hobgoblin	Hobgoblin (1991)(Atlantis).tzx	7ecc50ac73602158012ca3267edece9b
-Hydrofool (1987)(Faster Than Light)/Hydrofool.nxc	Hydrofool	Hydrofool (1988)(Rack-It)(48K-128K).tzx	8d469f9c6aff581951b5d9f9e0561434
-International Karate (1985)(System 3)/International Karate.nxc	International Karate	International Karate (1985)(System 3)(Side B).tzx	8d9974b9e73ce6877769c052487149c9
+Hobgoblin (1991)(Atlantis)/Hobgoblin.nxc	Hobgoblin	Hobgoblin (1991)(Atlantis).tzx	257d1dae40c73f3fab63a6b7a2a78852
+Hydrofool (1987)(Faster Than Light)/Hydrofool.nxc	Hydrofool	Hydrofool (1988)(Rack-It)(48K-128K).tzx	dcbe4b574dce0ab896db18456ebda121
+International Karate (1985)(System 3)/International Karate.nxc	International Karate	International Karate (1985)(System 3)(Side B).tzx	52c773d7455048ef3ace980ef2b40a3d
 Corona Encantada, La (2009)(Karoshi Corporation - RELEVO Videogames)(48K-128K)(ES)/La Corona Encantada.nxc	La Corona Encantada	La Corona Encantada (2009)(Karoshi Corporation - RELEVO Videogames).tap	50b9f04151cd35bea07087c483334121
-Espada Sagrada, La (1990)(Topo Soft)/La Espada Sagrada.nxc	La Espada Sagrada	Espada Sagrada, La (1990)(Topo Soft)(48K-128K)(ES).tzx	8d6d5c4f005567b6e28c8b789a136ee5
-Laser Squad (1988)(Target Games)/Laser Squad.nxc	Laser Squad	Laser Squad (1988)(Target Games).tap	ef1cd0a03d56de49532e60fd84e35820
+Espada Sagrada, La (1990)(Topo Soft)/La Espada Sagrada.nxc	La Espada Sagrada	Espada Sagrada, La (1990)(Topo Soft)(48K-128K)(ES).tzx	95453b5c6d524bc875a3fe2d3ea78033
+Laser Squad (1988)(Target Games)/Laser Squad.nxc	Laser Squad	Laser Squad (1988)(Target Games).tap	a0f917844e30e45f63116ac51ffcf990
 Majikazo (2012)(RetroWorks)/Majikazo.nxc	Majikazo	Majikazo (2012)(RetroWorks)(ES)(en)(Side A).tap	851f8ea5c0c569982a3268bd6f7abb85
-Match Point (1984)(Sinclair Research)/Match Point.nxc	Match Point	Match Point (1989)(IBSA)(ES)(en).tzx	8201560fafa94796df869807213551f8
-Mikie (1985)(Imagine)/Mikie.nxc	Mikie	Mikie (1985)(Imagine).tzx	e631b3187cf3615057993e8f4dd07237
-Navy SEALs (1991)(Ocean)(128K)/Navy SEALs.nxc	Navy SEALs	Navy SEALs (1991)(Erbe)(128K)(ES)(en)[re-release].tzx	5dbb06ca9adc8c327d6eb4d999a19228
-Nether Earth (1987)(Argus Press Software)/Nether Earth.nxc	Nether Earth	NetherEarth_cz.tap	5ac4b8a2c44c8c0f6c2211582d9729c5
-Oddi The Viking (2010)(Digital Brains)/Oddi The Viking.nxc	Oddi The Viking	Oddi the Viking (2010)(Digital Brains).tap	7a5e7ac714217e5d6cafe9028cbdb3a4
-Operation Wolf (1988)(Ocean)/Operation Wolf.nxc	Operation Wolf	Operation Wolf (1988)(Ocean).tap	f4b6151ed7dffa02e1644ce93f0fc65d
-Paperboy (1986)(Elite Systems)/Paperboy.nxc	Paperboy	Paperboy (1986)(Elite Systems).tzx	be15a82a65a5e3ccb249c2479db020e1
+Match Point (1984)(Sinclair Research)/Match Point.nxc	Match Point	Match Point (1989)(IBSA)(ES)(en).tzx	b62379146c348ce067cf3eea83943c67
+Mikie (1985)(Imagine)/Mikie.nxc	Mikie	Mikie (1985)(Imagine).tzx	5a03c40f98d561b96c54379c6cdca19d
+Navy SEALs (1991)(Ocean)(128K)/Navy SEALs.nxc	Navy SEALs	Navy SEALs (1991)(Erbe)(128K)(ES)(en)[re-release].tzx	67d95fb7807b7b13da7602cb04c1f7d2
+Nether Earth (1987)(Argus Press Software)/Nether Earth.nxc	Nether Earth	NetherEarth_cz.tap	49e65443bc648c73cfe4530f01fb6ed0
+Oddi The Viking (2010)(Digital Brains)/Oddi The Viking.nxc	Oddi The Viking	Oddi the Viking (2010)(Digital Brains).tap	9ee788d55f563ada4a2371031d890b8f
+Operation Wolf (1988)(Ocean)/Operation Wolf.nxc	Operation Wolf	Operation Wolf (1988)(Ocean).tap	b47c37c3769fc84926ae47b875608d45
+Paperboy (1986)(Elite Systems)/Paperboy.nxc	Paperboy	Paperboy (1986)(Elite Systems).tzx	4df2c7ae3b22794130e51c7ed94bfc1e
 Phantomas (1986)(Dinamic)(ES)/Phantomas.nxc	Phantomas	Phantomas1_en.tap	1d3aa06ecf9a5303d713b34f368c5963
-Rex (1988)(Martech)(128K)/Rex.nxc	Rex	Rex (1988)(Martech Games)(Side 2)[a].tap	8c185bc2d1ec297b429791cf212bd9f8
-RoboCop 2 (1990)(Ocean)/RoboCop 2.nxc	RoboCop 2	RoboCop 2 (1990)(Ocean)(128K)[t +3].tap	ff601a88e997a9f8d459aa09286406c9
-Rod-Land (1991)(Storm)/Rod-Land.nxc	Rod-Land	Rod-Land (1991)(Storm)(128K).tzx	262622d4911c6d70954a6344a2b0676e
-Sai Combat (1986)(Mirrorsoft)/Sai Combat.nxc	Sai Combat	Sai Combat (1986)(Mirrorsoft).tap	066dc4cec45de66ad5eca2a5caa06820
-Sir Fred (1986)(Made in Spain)/Sir Fred.nxc	Sir Fred	Sir Fred (1986)(Made in Spain)(ES).tap	c0c5ca85baaeac6fd0587f39e021da58
-Sir Lancelot (1984)(Melbourne House)/Sir Lancelot.nxc	Sir Lancelot	Sir Lancelot (1984)(Melbourne House)(16K).tap	d5ff4cde7ef1958d36ff553ba24329be
+Rex (1988)(Martech)(128K)/Rex.nxc	Rex	Rex (1988)(Martech Games)(Side 2)[a].tap	b7a9c44f395af836a3e70a892f91e2f0
+RoboCop 2 (1990)(Ocean)/RoboCop 2.nxc	RoboCop 2	RoboCop 2 (1990)(Ocean)(128K)[t +3].tap	e4521c909c95dff2ee415f5534c82ed4
+Rod-Land (1991)(Storm)/Rod-Land.nxc	Rod-Land	Rod-Land (1991)(Storm)(128K).tzx	5e7d28b7033a3e03d7f73512f48fb2a7
+Sai Combat (1986)(Mirrorsoft)/Sai Combat.nxc	Sai Combat	Sai Combat (1986)(Mirrorsoft).tap	365e0877d46bb7f8bc769e2369d00e30
+Sir Fred (1986)(Made in Spain)/Sir Fred.nxc	Sir Fred	Sir Fred (1986)(Made in Spain)(ES).tap	ce4b1ece96d4131cefc679113794cede
+Sir Lancelot (1984)(Melbourne House)/Sir Lancelot.nxc	Sir Lancelot	Sir Lancelot (1984)(Melbourne House)(16K).tap	6411176bfde1adb76e3afd2a0e988fd3
 Snare (1992)(Beyond Belief)(128K)/Snare.nxc	Snare	Snare (1992)(Beyond Belief - Holburn)(48K-128K)[a].tzx	a6fe2f18caa97d4fe1a8ac74afd4aec1
-Soldier of Fortune (1988)(Firebird)/Soldier of Fortune.nxc	Soldier of Fortune	Soldier of Fortune (1988)(Firebird)[a].tap	c9ee7c103370a0fc4a450222e71eed9b
+Soldier of Fortune (1988)(Firebird)/Soldier of Fortune.nxc	Soldier of Fortune	Soldier of Fortune (1988)(Firebird)[a].tap	ea539447c538c4f2c37d0b21f0a22db6
 Rocky Horror Show, The (1985)(CRL Group)/The Rocky Horror Show.nxc	The Rocky Horror Show	Rocky Horror Show, The (1985)(CRL Group)(128K).tap	b2966bcd56f11fa069f5fefc03596d6c
-Thunderbirds (1989)(Grandslam)(128K)/Thunderbirds.nxc	Thunderbirds	Thunderbirds (1989)(MCM)(48K-128K)(ES)(en)(Side A)[re-release].tzx	718cdfad3b0e22b6ccffea20a8331413
-Trashman (1984)(New Generation)/Trashman.nxc	Trashman	Basurero (1987)(Microbyte)(ES)[aka Trashman].tzx	55fe143d7c55b40346413dd04406d1e0
-Turmoil (1984)(Bug-Byte)/Turmoil.nxc	Turmoil	Turmoil (1984)(Bug-Byte).tap	b8af3c7c6e5188087943aea3ed34578d
-Uridium Plus (1987)(Andrew Braybrook - Dominic Robinson)/Uridium Plus.nxc	Uridium Plus	Uridium Plus (1987)(Hewson Consultants).tzx	4d99f05bd7d53b5074ce1f03628538ed
-Video Pool (1985)(Oxford Computer Publishing)/Video Pool.nxc	Video Pool	Video Pool (1985)(Paxman Promotions)[re-release].tzx	c167c157ef1e01beee90e8a4947d4f8b
-Mercenary - Escape from Targ (1987)(Novagen)/Mercenary - Escape from Targ.nxc	Mercenary - Escape from Targ	Mercenary - Escape from Targ (1987)(Novagen)[aka Mercenary I].tap	e07273e50758ee1e7eb01d943ca09c08
+Thunderbirds (1989)(Grandslam)(128K)/Thunderbirds.nxc	Thunderbirds	Thunderbirds (1989)(MCM)(48K-128K)(ES)(en)(Side A)[re-release].tzx	9a0ed731f4523a966c82a0c29f97750f
+Trashman (1984)(New Generation)/Trashman.nxc	Trashman	Basurero (1987)(Microbyte)(ES)[aka Trashman].tzx	9c32ab54b0930f6e665500536ee22a57
+Turmoil (1984)(Bug-Byte)/Turmoil.nxc	Turmoil	Turmoil (1984)(Bug-Byte).tap	d9dc5fd631d4a250b0a4e2a1ac60fc6d
+Uridium Plus (1987)(Andrew Braybrook - Dominic Robinson)/Uridium Plus.nxc	Uridium Plus	Uridium Plus (1987)(Hewson Consultants).tzx	7fae7282004d7313cff2edd9d904c764
+Video Pool (1985)(Oxford Computer Publishing)/Video Pool.nxc	Video Pool	Video Pool (1985)(Paxman Promotions)[re-release].tzx	346f6b1172894dd83d03bedb2c2142d5
+Mercenary - Escape from Targ (1987)(Novagen)/Mercenary - Escape from Targ.nxc	Mercenary - Escape from Targ	Mercenary - Escape from Targ (1987)(Novagen)[aka Mercenary I].tap	b3eff63342bb0a1c65b3e0c337145410

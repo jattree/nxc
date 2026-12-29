@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.sai-combat",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "sai-combat",
     "title": "Sai Combat"
@@ -97,6 +97,54 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Mirrorsoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft)[a].z80",
+          "kind": "z80",
+          "size": 43051,
+          "sha256": "563edfded2fe8fe0d62bc9000c709f206537fb13840b49313386d62ca26d80ef"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Mirrorsoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft)[a2].z80",
+          "kind": "z80",
+          "size": 43453,
+          "sha256": "df1408acb6b92759bc4d070820af6caeb71690899192ed60f15b2c1d257ee283"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Mirrorsoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "1f05262efc1ed62d5a0bf5bfc06caf4a6959b5a646c4ef0fc65b675bda8b2a45"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Mirrorsoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft) [2].z80",
+          "kind": "z80",
+          "size": 43661,
+          "sha256": "a11635a41111b4d30c9799d866140b2421a789896efb1c8170c99f2c7c160108"
+        }
+      ]
     }
   },
   "views": {
@@ -128,7 +176,11 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -221,7 +273,11 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -314,7 +370,11 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -412,7 +472,11 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -487,6 +551,54 @@
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "956e5567e66ff02c6274cdc5b057923a2963562e4c0efaec35d79c95537a88bd",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "c50f75d58f8e7187bbee9f2b207ab859ec7cc99ab0aeec9197b5121e0a005796",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "ff8cd14ea31e83277b64fd150ac69144b15ba7fba4e58bd6a13aaeca1ac1f16e",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "0628e6599e22b0f8a07ee7c2c8910524c3120be76afd5f81a2ef065a6c67b0e3",
+      "coverage": {
+        "trainers": "not-applicable"
       }
     }
   },
@@ -3729,8 +3841,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "ae0060dbfe302ef1905761042564ea3eb8a1e068333d0f8000a2b2a3e99de926",
+    "patch_version": "1.1",
+    "patch_sha256": "a697a67ee858b639a0cd809b16cf4e471bd3408424235bc65f79a7782ec59e4c",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -3750,14 +3862,15 @@
     "patch_info": {
       "publisher": "Mirrorsoft, 1986",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "Sai Combat (1986)(Mirrorsoft)_sprites",
       "nex_md5": "ac8b0fad77f8a7f0c38e31c7e65c8f0a",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
       "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "enhanced_1": "The left man in white, the right man in red; without it both show the ground's colour, as in the original."
+      "enhanced_1": "The left man in white, the right man in red; without it both show the ground's colour, as in the original.",
+      "changes": "1.1: accepts 4 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "d2f7c3a5c57695ca7005981a49edc7119311a63d35e5410f00f6b6f8a35c32f0",
     "patch_proof": {

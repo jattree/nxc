@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Switchblade
   Publisher   Gremlin Graphics, 1991
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -28,6 +28,9 @@
   File        Switchblade (1991)(Gremlin Graphics Software Ltd).tap
   MD5         66a9c629cdc619bd59b16e452e481e55
 
+  File        Switchblade (1991)(Gremlin Graphics)(48K-128K).tap
+  MD5         7e4fed035312ccd2831625dbe4dbeeb0
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -35,6 +38,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Invincibility

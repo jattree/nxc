@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.kokotoni-wilf",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "kokotoni-wilf",
     "title": "Kokotoni Wilf"
@@ -121,6 +121,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-9": {
+      "release": "Elite Systems, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kokotoni Wilf (1984)(Elite Systems) [2].z80",
+          "kind": "z80",
+          "size": 38993,
+          "sha256": "16e1d3ad35b004ecc765c19267c626c2ae1839a748d6b02e7c167b8acda03155"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Elite Systems, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Kokotoni Wilf (1984)(Elite Systems).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "4b003d2a1001505e8e8f446a474945ef2a8ea5fa203405472961ae5904c8d7d6"
+        }
+      ]
     }
   },
   "views": {
@@ -156,10 +180,36 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-0"
+        "target-0",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "fb36aecd0cde273debe7136952a49076fd81feb273b17f4b3dbced99836066e4",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "a7e9ff451955d385c1ef39641edaef15ccf6098e18dc32e5fef605b33dcfb432",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "f2c8fe3c9c37697763079ea9f2182a0d59205aa80b060966c960bed8530e800b",
       "coverage": {
         "trainers": "not-applicable"
       }
@@ -171,8 +221,8 @@
     "sets": [],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "b5461b5617c1aa4f83c87f42196a66b9d7d0b9e670c3fc16236f6685fbba08d7",
+    "patch_version": "1.1",
+    "patch_sha256": "7c96a37ff2a4eb26abb0501d7b57150c1238b1442dd4709f3fd252e758ea0b9c",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -195,12 +245,13 @@
     "patch_info": {
       "publisher": "Elite Systems, 1984",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "kokotoni_wilf_1984_elite_systems_sprites",
       "nex_md5": "2936cabc1f9a4a9e652dd45ab8a83553",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "550fa99632842784a1ebbbcbed354f7ab74a61a10d3f3c2a927bd714cb94f2ca",
     "patch_proof": {

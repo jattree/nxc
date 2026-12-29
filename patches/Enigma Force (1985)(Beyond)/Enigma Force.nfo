@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Enigma Force
   Publisher   Beyond, 1985
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -28,6 +28,12 @@
   File        Enigma Force (1985)(Beyond)[a][aka Shadowfire 2].tzx
   MD5         cf2b4bfdee92f3f044f69e0cbe4500e5
 
+  File        Enigma Force (1985)(Aackosoft).tzx
+  MD5         617725111ed12b72e578c3bee35a3026
+
+  File        Enigma Force (1985)(Beyond Software).sna
+  MD5         939d75647eeb7fabcf3c81e0b924fed9
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -37,6 +43,11 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.76% measured)
+
+  Changes     1.1: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
+              1.2: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
 
   Note        New features: Every person and shot in a colour of its own;
               Black outline round people and shots (option); Two pictures
