@@ -74,7 +74,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "5c9d65cc71b80a9e7ca431dc148a3666ac61b7ddb1170877be4c9cfe7f6aa5f2",
+      "banks_sha256": "81ea5de1e96381a706b41194dc54433baedaad31da1bba002585eaf5d6cc1f2c",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial"
@@ -174,7 +174,7 @@
     ],
     "option_rules": [],
     "patch_version": "1.2",
-    "patch_sha256": "e4fb393d903776a3068355eaaf5d82d31b8ed71fe2fac953dc9a5f1fe9ed1736",
+    "patch_sha256": "af58d7cb8a63643432a06487b5c276c08e90380978bb91007e988dcd5adb9734",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -199,7 +199,7 @@
       "mark": "beta",
       "version": "1.2",
       "build": "uridium_plus_sprites",
-      "nex_md5": "0522f237150475b10f84227e6e525537",
+      "nex_md5": "f5fb7cc5a6e47d3230deceb7d99d494d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",

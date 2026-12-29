@@ -145,6 +145,8 @@ class PlayMenuRun(unittest.TestCase):
                     want = {**REGS, "hl": 0x5C00, "sp": 0xBEFC, "pc": T.HOOK + len(T.WAS), "iff1": int(iff), "iff2": int(iff)}
                     self.assertEqual({k: int(v) for k, v in got["regs"].items()}, want)
                     self.assertEqual(bytes(m.m.memory[0xBEFC:0xBF00]), b"\xf0\xde\x45\x12")
+                    game = bytes(self.kinds[kind][T.offsets(self.kinds[kind])[2]:][:0x4000])
+                    self.assertLessEqual({0x8000 + i for i, (a, b) in enumerate(zip(game, got["banks"][2])) if a != b}, set(range(0xBEFA, 0xBF00)))  # the stack alone
                     self.assertEqual(got["picture"], [])           # nothing written where Layer 2 may be mapped
                     self.assertEqual((got["mmu"], got["nextregs"], got["selected"], got["l2"]), ({0: 255, 1: 255, 2: 10, 3: 11, 4: 4, 5: 5, 6: got["mmu"][6], 7: got["mmu"][7]}, START, 0x4B, 3))
 

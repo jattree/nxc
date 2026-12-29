@@ -62,7 +62,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "7ae0b83aa6fe49787002dc5ace50e7ac25acca078a1cbe41369f0f6d08083612",
+      "banks_sha256": "c6cbef4f2366a5c73749d463b9fb2257602aebeb51f2d4769e8055e0f6bdaad5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -83,7 +83,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "278758d50e2f3911f3bfe5cf57809166023380ad9bac8bdd9ae944c13c935267",
+      "banks_sha256": "54117263210a7f1d69fed7aa5960c87b701547d346dcc8f17609980eb46a28af",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -161,7 +161,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b6169318efcb3f5594485f8a15022043eb25f22a6f1e86594aa1fd6d203926c8",
+    "patch_sha256": "27e2813efd9b40f34124cd1952e9c8ed35715278217269af998e2e4f9861a92a",
     "patch_version": "1.2",
     "sets": [
       {
@@ -211,7 +211,7 @@
       "build_screen": "nex",
       "version": "1.2",
       "build": "jack_the_nipper_2_sprites",
-      "nex_md5": "0d2dcc1b209b6d7dcb4a5bd339ed1065",
+      "nex_md5": "5d2fd48e1351c6df781ca1660847d0de",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "NexClash differential verification against a 158,593-frame recording; simulated boot; menus boot and reach play in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "notes": "Jack, the natives, the monkeys, the lion, the hippo, scorpions, snakes, birds and the pickups are hardware sprites, so a figure no longer takes the colours of the scenery it crosses; the scenery, the swinging rope, the panel and the text stay as the game draws them. It runs about 4.5% slower than the original. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",

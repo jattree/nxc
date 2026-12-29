@@ -746,8 +746,11 @@ cd firmware && sjasmplus --nologo --raw=nxcplay.bin nxcplay.asm
   Copper, Layer 2, the tilemap, the sprites and the NMI buttons are off while it is up.
 - **A cheat is written** only if every byte of it in memory is the game's own or the cheat's. Anything else there, such as
   another level's code, is left alone, and the line shows as off when the menu is opened again.
+- **On the game's stack** every pass writes four bytes below SP, and two below SP as the hook's own instructions leave it.
 - **Known limits:** with more than one sound chip in use, the others hold their
-  last note while the menu is up. A sound the Next plays by DMA goes on.
+  last note while the menu is up. A sound the Next plays by DMA goes on. The sound chip's selected register is 10 after the
+  menu, which matters only to a hook between a game's OUT to 0xFFFD and the one to 0xBFFD. Two cheats that give one byte two
+  values cannot both be on in play. An interrupt that comes in the 200 T-states of a pass is lost.
 - `tests/test_play_menu_run.py` runs it on the Z80 emulator and compares the whole machine with a run where it is not
   opened. Nothing has run on a Next yet.
 

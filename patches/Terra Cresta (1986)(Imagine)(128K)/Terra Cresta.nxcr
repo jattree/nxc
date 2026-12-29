@@ -103,7 +103,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "0d54867b3439c1a7161a2a7f551cd3d18acdd2ec93f5d79a43ea27bc3e93ab61",
+      "banks_sha256": "faac97451f3b9a7e5099b6792232511ac959a0a7082102ca944375e8c31f7782",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -126,7 +126,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "72619280931be5253a188765e75d6506aea31f0b44982079436c452f40221fde",
+      "banks_sha256": "1d8bee167a8c096d041296503ad294e51c974cbed06e50e8f2bd406fdf4d2961",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -189,7 +189,7 @@
     ],
     "option_rules": [],
     "patch_version": "1.4",
-    "patch_sha256": "69e5eb0d9faa5e60c30c88f26878473ca3c1305e022476f629f3127b6f3c2b0c",
+    "patch_sha256": "8f3826e9a9cbe9950deeb8d1618c4263e43f6a3015f8c368039a0dfe73eff7b8",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -214,7 +214,7 @@
       "mark": "bronze",
       "version": "1.4",
       "build": "terra_cresta_sprites",
-      "nex_md5": "58a776ab035ccc02f381f7535d5f00ca",
+      "nex_md5": "700f8b2b2aa04decc73f6a208b5e6414",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
