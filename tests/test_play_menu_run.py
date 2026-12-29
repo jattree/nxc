@@ -83,7 +83,7 @@ class PlayMachine(N.NexMachine):
         code = bytes(self.page(2 * bank)) + bytes(self.page(2 * bank + 1)) + bytes(2)
         for a in range(0x2000):
             if code[a] == 0xED and code[a + 1] in Z80N: m.set_breakpoint(a)
-        for a in range(0x5B80, 0x5B80 + 27): m.set_breakpoint(a)
+        for a in (*range(0x5B80, 0x5B80 + 27), 0xA100): m.set_breakpoint(a)
         m.set_breakpoint(to); m.pc = hook
         for _ in range(4_000_000):
             m.ticks_to_stop = 5_000_000; m.run(); pc = m.pc
@@ -166,6 +166,17 @@ class PlayMenuRun(unittest.TestCase):
                     m = self.run_one(kind, ("1", "2", "enter"), True, there); got = m.all()["banks"]
                     want = {(b, o): v for i in (1, 2) for b, o, v in cheats[i][1]} if on == (1, 2) else {**{(b, o): self.own(kind, b, o) for b, o, _ in cheats[2][1]}, **{(b, o): v for b, o, v in there}, (2, 0x20): 0xC9}
                     self.assertEqual({(b, o): got[b][o] for b, o in want}, want)
+
+    def test_the_short_way_in(self):
+        fix = T.PlayMenu(); cheat = T.PlayMenu.cheats[0][1][0]
+        for name, patch in (("in the ROM copy", fix.patch), ("no ROM copy", fix.norom)):
+            plain = self.run_one(name, (), False).all()
+            with mock.patch.dict(self.kinds, {name: T.nxc.apply(fix.menu(patch, way_at=0x5B80, off=0xA100), game=fix.game)}):
+                for keys in ((), ("1", "enter")):
+                    with self.subTest(name, keys=keys):
+                        got = self.run_one(name, keys, False).all()
+                        for k in ("regs", "mmu", "nextregs", "selected", "l2", "ay", "clip", "palettes"): self.assertEqual(got[k], plain[k], k)
+                        self.assertEqual(got["banks"][2][cheat[1]], cheat[2] if keys else plain["banks"][2][cheat[1]])
 
     def test_a_hook_put_in_once_the_game_has_unpacked_itself(self):
         fix = T.PlayMenu(); (_, pokes), hook, was = T.PlayMenu.cheats[0], 0xA123, T.WAS; b, o = 2, hook - 0x8000

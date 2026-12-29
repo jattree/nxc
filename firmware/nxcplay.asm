@@ -36,6 +36,7 @@
 PLAY_AT         equ $0eac               ; the ROM's COPY routine
 PLAY_BACK       equ $0ef0               ; EI, RET in the ROM copy
 PLAY_RET        equ $0f01               ; and RET
+PLAY_OFF        equ $0f02               ; the bank's own
 DESC_END        equ $2000
 SCRSAVE         equ $2000               ; 6,912
 FONT            equ $3b00               ; 768
@@ -64,6 +65,7 @@ P_SITE: db      $ff                     ; where the build has the JP: its bank (
         dw      0                       ; and the offset in it
 P_LATE: dw      late_data               ; for a game that unpacks itself: below
         dw      play_late
+P_OFF:  dw      0, 0                    ; the short way in and out, if that is what the build has
 
         include "menu.asm"
 
@@ -107,6 +109,14 @@ play_c2: db     0,0
         db      $ed,$91,$50,$ff         ; the ROM again: RET there
         assert  $ == PLAY_RET
         db      0
+
+; A game without 27 bytes together has a short way in, if its hook never runs with interrupts
+; on: DI, NEXTREG $50,page, JP PLAY_OFF, and the way out elsewhere.
+        assert  $ == PLAY_OFF
+        push    af
+        xor     a                       ; P/V clear: interrupts off
+        inc     a
+        jp      play_x_end
 
 ; ---------------------------------------------------------------- the hook, put in late
 ; A game that unpacks itself has no place for the hook in the build. The tool then puts the

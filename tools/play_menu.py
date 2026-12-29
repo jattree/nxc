@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A published .nxc -> the same patch with the G+H menu in play: its cheats, switched on and off without leaving the game.
 
-    python tools/play_menu.py PATCH GAME [--also TAPE ...] --hook ADDR --expect HEX [--go ADDR] [--way ADDR] [--low PAGE] [--bank N] [--moved BANK:OFFSET:LENGTH:ADDR ...] [--late BANK:OFFSET:HEX:GO] [--live N:BANK:OFFSET:WAS:NOW ...]
+    python tools/play_menu.py PATCH GAME [--also TAPE ...] --hook ADDR --expect HEX [--go ADDR] [--way ADDR [--off ADDR]] [--low PAGE] [--bank N] [--moved BANK:OFFSET:LENGTH:ADDR ...] [--late BANK:OFFSET:HEX:GO] [--live N:BANK:OFFSET:WAS:NOW ...]
         [--leave N ...] -o OUT
 
 The menu is firmware/nxcplay.bin, the same code in every patch, in one 16K bank the build does not use. It is the patch's
@@ -10,8 +10,11 @@ bytes, JP 0x0EAC, at an instruction that runs every frame of play, always with t
 interrupt that can come while something else is. --expect is the instructions it takes the place of, 3 to 8 bytes that
 can run at any address with interrupts off (no jump, call, EI or DI, no read of the ROM), and --go where the game goes on, by default just after them. 0x0EAC is in the patch's own ROM copy, over the ZX
 Printer's COPY routine. A build without a ROM copy, or one whose ROM copy is not what is mapped at the hook, needs --way:
-27 bytes of memory, all zero in the build, that the game never uses, for the way in and out. With --way, --low names the
-8K page the game has at 0 at the hook when that is not the ROM.
+27 bytes of memory, all zero in the build, that the game never uses, for the way in and out. --bank may name a bank the build
+lists and leaves empty, if nothing uses it in play. --low names the 8K
+page the game has at 0 at the hook when that is not the ROM: one of the build's ROM copies, or any page with --way. Where
+the game has not 27 bytes together, --off gives a second place: a hook that never runs with interrupts on needs 8 bytes at
+--way and 5 at --off.
 
 --moved says that what the build has in a bank from an offset on is at another address in play, as the game's start copies
 it there: the hook is then put in the build's bytes, and the cheats there are switched where they are in play.
@@ -43,6 +46,7 @@ from automap_fix import offsets, with_chunks  # noqa: E402
 
 BINARY = os.path.join(HERE, '..', 'firmware', 'nxcplay.bin')
 PLAY_AT, PLAY_BACK, PLAY_RET = 0x0EAC, 0x0EF0, 0x0F01     # nxcplay.asm's
+PLAY_OFF = 0x0F02                                         # and its way in for a hook with interrupts always off
 WAY_SIZE = 27
 COPY_END = 0x0F0A                                         # what is compared of the ROM's COPY routine
 COPY_CRC = 0x7404F647                                     # the CRC-32 of 0x0EAC to 0x0F0A in the 48K ROM
@@ -87,7 +91,7 @@ def movable(code):
 
 def layout(binary):
     """Where the tool's bytes go in the assembled bank, found by the code round them: {name: offset}."""
-    at = {'page': 5, 'desc_ptr': 6, 'font': 8, 'hook': 9, 'free': 11, 'site': 14, 'late': 17, 'desc': len(binary)}
+    at = {'page': 5, 'desc_ptr': 6, 'font': 8, 'hook': 9, 'free': 11, 'site': 14, 'late': 17, 'off': 21, 'desc': len(binary)}
     way = bytes.fromhex('f5ed57eab40eed57f3ed9150')
     back = b'\xed\x91\x50\xff'
     if binary[:len(MARK)] != MARK or binary[PLAY_AT:PLAY_AT + len(way)] != way or binary[PLAY_BACK - 4:PLAY_BACK] != back or binary[PLAY_RET - 4:PLAY_RET] != back:
@@ -128,6 +132,11 @@ def in_build(address, moved):
     for b, o, n, to in moved:
         if to <= address < to + n: return b, o + address - to
     return in_memory(address)
+
+
+def short_way(page, low=0xFF):
+    """The way in, and the way out, for a hook where interrupts are always off: 8 and 5 bytes. The bank does the rest."""
+    return b'\xf3\xed\x91\x50' + bytes((page,)) + b'\xc3' + struct.pack('<H', PLAY_OFF), b'\xed\x91\x50' + bytes((low,)) + b'\xc9'
 
 
 def way(at, page, low=0xFF):
@@ -177,10 +186,15 @@ def description(f, base, leave=(), moved=(), live=()):
     return d, data, where
 
 
-def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leave=(), moved=(), low=0xFF, late=None, live=()):
+def option_banks(st, bl):
+    """The banks any option of the patch writes."""
+    return {b for t, d in bl if t in (nxc.SET_TAG, nxc.BIG_TAG) for b, _ in nxc.read_set(st, nxc.parse_set(d, big=(t == nxc.BIG_TAG)))[1]}
+
+
+def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leave=(), moved=(), low=0xFF, late=None, live=(), used=(), off=None):
     """(the menu's bank, its 16K, {(bank, offset): bytes} for the rest of the build, which are the hook and the way in,
     {(bank, offset): bytes} that no option or cheat may change: all the hook takes the place of). base: the default build
-    without the menu. free: (address, bytes there, bytes to put there)."""
+    without the menu. used: banks its options write. free: (address, bytes there, bytes to put there)."""
     if not 3 <= len(expect) <= 8: raise nxc.Wrong('the hook takes the place of 3 to 8 bytes of whole instructions')
     movable(expect); end = hook + len(expect); go = end if go is None else go
     if not 0 <= hook < 0x10000 or hook >> 14 != end - 1 >> 14 or hook < 0x2000 < end: raise nxc.Wrong('the hook must be in one 16K of memory, or in the ROM\'s first 8K')
@@ -188,7 +202,8 @@ def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leav
     offs = offsets(base); roms = rom_copies(base); header = base[:512]
     for b, o, n, to in moved:
         if b not in offs or n < 1 or o < 0 or o + n > nxc.BANK or to < 0x4000 or to + n > 0x10000: raise nxc.Wrong('the build has no such block to move')
-    if low != 0xFF and (way_at is None or not 0 <= low < 224): raise nxc.Wrong('a page at 0 needs --way')
+    if low != 0xFF and (not 0 <= low < 224 or way_at is None and (low >> 1, (low & 1) << 13) not in roms): raise nxc.Wrong('a page at 0 that is not a ROM copy needs --way')
+    if off is not None and way_at is None: raise nxc.Wrong('--off goes with --way')
     start = base[offs[header[139]]:][:nxc.BANK] if header[139] in offs else b''
     for to in range(hook + 1, end):
         if b'\xc3' + struct.pack('<H', to) in start: raise nxc.Wrong('the start-up code goes on at 0x%04X, inside the bytes the hook takes' % to)
@@ -197,12 +212,13 @@ def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leav
     taken = {b for b in range(112) if header[18 + b]} | {b for e in big for b in e['added']}
     for top in [d[2] for t, d in nxc.blocks(f)[1] if t == b'OPT1'] + [e['top'] for e in big]:
         if top > max(taken): taken |= set(range(max(taken) + 1, top + 1))      # (memory the build uses and does not list)
+    taken |= set(used)
     if bank is None:
         spare = [b for b in range(47, 7, -1) if b not in taken]
         if not spare: raise nxc.Wrong('no spare bank below 48')
         bank = spare[0]
     elif not 8 <= bank <= nxc.NEXT_1MB: raise nxc.Wrong('the menu\'s bank is one from 8 to %d' % nxc.NEXT_1MB)
-    elif bank in taken: raise nxc.Wrong('bank %d is in use' % bank)
+    elif bank in taken and (bank not in offs or bank in used or any(base[offs[bank]:offs[bank] + nxc.BANK])): raise nxc.Wrong('bank %d is in use' % bank)
     with open(BINARY, 'rb') as g: binary = g.read()
     at = layout(binary); M = bytearray(binary.ljust(nxc.BANK, b'\0'))
     pages = {2 * b + h: at_ + 0x2000 * h for b, at_ in offs.items() for h in (0, 1)}      # the font: after the ROM copy, or anywhere
@@ -222,13 +238,22 @@ def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leav
     for k in ('d1', 'd2'): M[at[k]:at[k] + len(expect)] = expect
     for k in ('c1', 'c2'): M[at[k]:at[k] + 2] = struct.pack('>H', go)
     changes = {}
-    if way_at is not None:
+    if way_at is not None and off is not None:
+        for at_, code in zip((way_at, off), short_way(2 * bank, low)):
+            where_ = in_memory(at_) if 0x4000 <= at_ < 0x10000 else (None, 0)
+            if where_[0] not in offs or where_[1] + len(code) > nxc.BANK or any(base[offs[where_[0]] + where_[1]:][:len(code)]): raise nxc.Wrong('the build does not have %d zeros at 0x%04X' % (len(code), at_))
+            changes[where_] = code
+        if abs(way_at - off) < 8: raise nxc.Wrong('the way out is in the way in')
+        M[PLAY_RET - 4:PLAY_RET] = b'\xc3' + struct.pack('<H', off) + b'\0'
+        struct.pack_into('<HH', M, at['off'], way_at, off)
+    elif way_at is not None:
         if not 0x4000 <= way_at <= 0x10000 - WAY_SIZE or (way_at >> 14) != (way_at + WAY_SIZE - 1) >> 14: raise nxc.Wrong('the way in must be in one 16K of memory from 0x4000')
         where_ = in_memory(way_at)
         if where_[0] not in offs or any(base[offs[where_[0]] + where_[1]:][:WAY_SIZE]): raise nxc.Wrong('the build does not have %d zeros at 0x%04X' % (WAY_SIZE, way_at))
         changes[where_] = way(way_at, 2 * bank, low)
         M[PLAY_BACK - 4:PLAY_BACK] = b'\xc3' + struct.pack('<H', way_at + 16) + b'\0'
         M[PLAY_RET - 4:PLAY_RET] = b'\xc3' + struct.pack('<H', way_at + 22) + b'\0'
+    if way_at is None: M[PLAY_BACK - 1] = M[PLAY_RET - 1] = low
     for b, half in roms if way_at is None else []:
         changes[(b, half + PLAY_AT)] = bytes(M[PLAY_AT:at['play_page'] + 1])
         changes[(b, half + PLAY_BACK)] = b'\xfb\xc9'
@@ -271,7 +296,11 @@ def places(nex):
     code = nex[offs[bank]:offs[bank] + nxc.BANK]; own = bytes((code[PLAY_AT + 12],))
     out = {(bank, None)}
     entry = code[PLAY_AT:PLAY_AT + 12]; hook = struct.unpack_from('<H', code, 9)[0]; low = []
-    if code[PLAY_BACK - 4] == 0xC3:                          # a way in in memory
+    short = struct.unpack_from('<HH', code, 21)
+    if short[0]:                                             # a short way in and out
+        to = short[0]; low = [(b, half) for b, half in rom_copies(nex) if b != bank]
+        out |= {(b, o + i) for at, n in zip(short, (8, 5)) for b, o in [in_memory(at)] for i in range(n)}
+    elif code[PLAY_BACK - 4] == 0xC3:                          # a way in in memory
         to = struct.unpack_from('<H', code, PLAY_BACK - 3)[0] - 16
         b, o = in_memory(to); out |= {(b, o + i) for i in range(WAY_SIZE)}
         low = [(b, half) for b, half in rom_copies(nex) if b != bank]
@@ -324,13 +353,13 @@ def sites(table, changes, nex, whole):
     return struct.pack('<H', count) + bytes(out)
 
 
-def add(f, game, hook, expect, go=None, bank=None, way_at=None, free=None, leave=(), moved=(), low=0xFF, late=None, live=()):
+def add(f, game, hook, expect, go=None, bank=None, way_at=None, free=None, leave=(), moved=(), low=0xFF, late=None, live=(), off=None):
     """The patch f (bytes) for game with the menu in play. -> (new patch, report)."""
     opened = nxc.check_key(f, game); st, bl, crc, size = opened[:4]
     old = nxc.apply(f, game=game)
     if zlib.crc32(old) != crc or len(old) != size: raise nxc.Wrong('the patch does not rebuild its own OUT1')
     if any(old[a:a + len(MARK)] == MARK for a in offsets(old).values()): raise nxc.Wrong('the patch has the menu in play already: start from the one without it')
-    bank, page, changes, kept = plan(f, old, hook, expect, go, bank, way_at, free, leave, moved, low, late, live)
+    bank, page, changes, kept = plan(f, old, hook, expect, go, bank, way_at, free, leave, moved, low, late, live, option_banks(st, bl), off)
     offs = offsets(old); before = {(b, o): old[offs[b] + o:offs[b] + o + max(len(v), len(kept.get((b, o), b'')))] for (b, o), v in changes.items()}
     for b, o, _ in nxc.chosen_pokes(f, list(range(1, len(nxc.trainers(f)) + 1))):
         if any(b == cb and co <= o < co + len(v) for (cb, co), v in before.items()): raise nxc.Wrong('a cheat POKEs into the bytes the menu needs')
@@ -358,7 +387,7 @@ def add(f, game, hook, expect, go=None, bank=None, way_at=None, free=None, leave
         data = new[noff[b]:noff[b] + nxc.BANK].rstrip(b'\0')
         return struct.pack('<BH', b, len(data)) + (st.block(b'BNK1', b)(nxc.zx0(data)) if data else b'')
     for t, d in bl:
-        if t in (nxc.PAK_TAG, nxc.PKS_TAG): continue
+        if t in (nxc.PAK_TAG, nxc.PKS_TAG) or t == b'BNK1' and d[0] == bank: continue
         if t == b'NEX1': d = st.block(b'NEX1')(nxc.zx0(new[:512]))
         elif t == b'OUT1': d = st.block(b'OUT1')(struct.pack('<II', zlib.crc32(new), len(new)))
         elif t == b'SIT1' and len(table) > 2: d = st.block(b'SIT1')(nxc.zx0(table))
@@ -399,7 +428,7 @@ def main(argv=None):
     ap.add_argument('patch'); ap.add_argument('game'); ap.add_argument('--also', action='append', default=[], metavar='TAPE')
     number = lambda s: int(s, 0)
     ap.add_argument('--hook', type=number, required=True); ap.add_argument('--expect', type=bytes.fromhex, required=True)
-    ap.add_argument('--go', type=number); ap.add_argument('--way', type=number); ap.add_argument('--bank', type=number)
+    ap.add_argument('--go', type=number); ap.add_argument('--way', type=number); ap.add_argument('--off', type=number); ap.add_argument('--bank', type=number)
     free = lambda s: (int(s.split(':')[0], 16), *map(bytes.fromhex, s.split(':')[1:]))
     ap.add_argument('--free', type=free, metavar='ADDR:WAS:NOW'); ap.add_argument('--leave', type=int, action='append', default=[], metavar='N')
     ap.add_argument('--moved', action='append', default=[], metavar='BANK:OFFSET:LENGTH:ADDR', type=lambda s: (int(s.split(':')[0]), *(int(x, 16) for x in s.split(':')[1:])))
@@ -409,7 +438,7 @@ def main(argv=None):
     ap.add_argument('-o', '--output', required=True)
     a = ap.parse_args(argv)
     with open(a.patch, 'rb') as g: f = g.read()
-    try: g, report = add(f, nxc.game_arg(a.game, a.also), a.hook, a.expect, a.go, a.bank, a.way, a.free, a.leave, a.moved, a.low, a.late, a.live)
+    try: g, report = add(f, nxc.game_arg(a.game, a.also), a.hook, a.expect, a.go, a.bank, a.way, a.free, a.leave, a.moved, a.low, a.late, a.live, a.off)
     except nxc.Wrong as e: sys.exit('Refused: %s' % e)
     with open(a.output, 'wb') as h: h.write(g)
     print(report)

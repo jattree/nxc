@@ -78,6 +78,11 @@ class PlayMenu(unittest.TestCase):
         cls.last = make("out.nex", {"Enhanced": str(tmp / "end.nex")})
         cls.under = make("out.nex", {"Enhanced": str(tmp / "enh.nex")}, cheats=[("Under it", [(2, 4, 0x5D)])])
         cls.roomy = make("out.nex")
+        (tmp / "spare.nex").write_bytes(nex({**built, 21: bytes(16384)}))
+        cls.spare = make("spare.nex")
+        more = {**painted, 47: noise(256).ljust(16384, b"\0")}
+        (tmp / "more.nex").write_bytes(nex(more))
+        cls.full = make("out.nex", {"Enhanced": str(tmp / "more.nex")})
         norom = dict(built); norom[12] = noise(256).ljust(16384, b"\0")
         (tmp / "norom.nex").write_bytes(nex(norom))
         cls.norom = make("norom.nex")
@@ -111,6 +116,21 @@ class PlayMenu(unittest.TestCase):
         fields = nxc.text_fields(self.menu(), b"INF1")
         self.assertEqual(fields["nex_md5"], hashlib.md5(new).hexdigest())
         self.assertIn(WAS, page)
+
+    def test_an_option_in_the_bank_the_menu_would_take(self) -> None:
+        got = self.menu(self.full)
+        for extra, banks in (({}, {46}), (dict(colours="Enhanced"), {46, 47})):
+            new = nxc.apply(got, game=self.game, **extra); old = nxc.apply(self.full, game=self.game, **extra); a, b = offsets(old), offsets(new)
+            self.assertEqual(new[b[46]:][:len(P.MARK)], P.MARK)
+            self.assertTrue(banks <= set(b))
+            if 47 in b: self.assertEqual(new[b[47]:][:nxc.BANK], old[a[47]:][:nxc.BANK])
+
+    def test_a_bank_the_build_lists_and_leaves_empty(self) -> None:
+        got = self.menu(self.spare, bank=21); new = nxc.apply(got, game=self.game); old = nxc.apply(self.spare, game=self.game); a, b = offsets(old), offsets(new)
+        self.assertEqual((set(b), len(new), new[b[21]:][:len(P.MARK)]), (set(a), len(old), P.MARK))
+        self.assertEqual(sum(t == b"BNK1" and d[0] == 21 for t, d in nxc.blocks(got)[1]), 1)
+        with self.assertRaises(nxc.Wrong): self.menu(self.spare, bank=12)
+        with self.assertRaises(nxc.Wrong): P.plan(self.spare, old, HOOK, WAS, bank=21, used={21})
 
     def test_a_line_left_out(self) -> None:
         page = lambda **more: (lambda new: new[offsets(new)[47]:][:nxc.BANK])(nxc.apply(self.menu(**more), game=self.game))
@@ -155,7 +175,20 @@ class PlayMenu(unittest.TestCase):
     def test_a_page_of_the_games_own_at_0(self) -> None:
         new = nxc.apply(self.menu(way_at=0x5B80, low=0x1A), game=self.game); way = new[offsets(new)[5] + 0x1B80:][:P.WAY_SIZE]
         self.assertEqual(way[16:], bytes.fromhex("ed91501afbc9ed91501ac9"))
-        for more in (dict(low=0x1A), dict(low=0xE0, way_at=0x5B80), dict(low=-1, way_at=0x5B80)):
+        own = nxc.apply(self.menu(low=24), game=self.game); at = offsets(own); usual = nxc.apply(self.menu(), game=self.game)      # bank 12's first half: the ROM copy
+        self.assertEqual([own[at[47] + i] for i in (P.PLAY_BACK - 1, P.PLAY_RET - 1)], [24, 24])
+        self.assertEqual(own[at[12]:][:nxc.BANK], usual[offsets(usual)[12]:][:nxc.BANK])
+        for more in (dict(low=0x1A), dict(low=25), dict(low=0xE0, way_at=0x5B80), dict(low=-1, way_at=0x5B80)):
+            with self.subTest(more), self.assertRaises(nxc.Wrong): self.menu(**more)
+
+    def test_a_short_way_in(self) -> None:
+        for patch in (self.patch, self.norom):
+            old = nxc.apply(patch, game=self.game); new = nxc.apply(self.menu(patch, way_at=0x5B80, off=0xA100), game=self.game); a, b = offsets(old), offsets(new)
+            changed = {(k, i) for k in a for i in range(nxc.BANK) if old[a[k] + i] != new[b[k] + i]}
+            self.assertTrue(changed <= {(2, 0x1000 + i) for i in range(3)} | {(5, 0x1B80 + i) for i in range(8)} | {(2, 0x2100 + i) for i in range(5)})
+            self.assertEqual((new[b[5] + 0x1B80:][:8], new[b[2] + 0x2100:][:5]), (bytes.fromhex("f3ed91505ec3020f"), bytes.fromhex("ed9150ffc9")))
+            self.assertTrue(changed <= P.places(new) and len(P.places(new)) == 17)
+        for more in (dict(off=0xA100), dict(way_at=0x5B80, off=0x5B86), dict(way_at=0x5B80, off=0x8010), dict(way_at=0x5B80, off=0xFFFD), dict(way_at=0x5B80, off=0x3000)):
             with self.subTest(more), self.assertRaises(nxc.Wrong): self.menu(**more)
 
     def test_a_start_that_goes_on_inside_the_hook(self) -> None:
