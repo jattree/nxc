@@ -132,6 +132,23 @@ class PlayMenu(unittest.TestCase):
         with self.assertRaises(nxc.Wrong): self.menu(self.spare, bank=12)
         with self.assertRaises(nxc.Wrong): P.plan(self.spare, old, HOOK, WAS, bank=21, used={21})
 
+    def test_the_recipe_and_a_bank_that_was_empty(self) -> None:
+        try:
+            import nxcr_update as update
+        except ImportError:
+            self.skipTest("install jsonschema for the recipe's part")
+        old = nxc.apply(self.spare, game=self.game); new = nxc.apply(self.menu(self.spare, bank=21), game=self.game); at = offsets(new)[21]
+        self.assertIsNone(update.beyond_menu(old, new))
+        held = old[:at] + b"x" + old[at + 1:]
+        self.assertEqual(update.beyond_menu(held, new), "Bank 21")
+
+    def test_a_bank_an_option_only_claims(self) -> None:
+        old = nxc.apply(self.patch, game=self.game); first = P.plan(self.patch, old, HOOK, WAS)[0]
+        with mock.patch.object(P.nxc, "big_sets", lambda f: [{"added": [first], "top": first}]):
+            self.assertNotEqual(P.plan(self.patch, old, HOOK, WAS)[0], first)
+        with mock.patch.object(P.nxc, "big_sets", lambda f: [{"added": [], "top": first + 1}]), self.assertRaises(nxc.Wrong):
+            P.plan(self.patch, old, HOOK, WAS, bank=first)
+
     def test_a_line_left_out(self) -> None:
         page = lambda **more: (lambda new: new[offsets(new)[47]:][:nxc.BANK])(nxc.apply(self.menu(**more), game=self.game))
         whole, part = page(), page(leave=(2,))

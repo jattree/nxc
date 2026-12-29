@@ -83,7 +83,7 @@ def beyond_menu(was, nex):
     a, b = nxc.nex_banks(was), nxc.nex_banks(nex)
     for bank in sorted(set(a) | set(b)):
         x, y = a.get(bank, b""), b.get(bank, b"")
-        if x == y or (bank, None) in new and (not x or (bank, None) in old):
+        if x == y or (bank, None) in new and (not any(x) or (bank, None) in old):
             continue
         if len(x) != len(y) or any(x[i] != y[i] and (bank, i) not in old | new for i in range(len(x))):
             return f"Bank {bank}"

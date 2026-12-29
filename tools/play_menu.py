@@ -209,7 +209,7 @@ def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leav
     for to in range(hook + 1, end):
         if b'\xc3' + struct.pack('<H', to) in start: raise nxc.Wrong('the start-up code goes on at 0x%04X, inside the bytes the hook takes' % to)
     if not roms and way_at is None: raise nxc.Wrong('the build carries no copy of the ROM for the way in: it needs --way')
-    big = [e for e in nxc.sets(f) if e.get('big')]
+    big = nxc.big_sets(f)
     taken = {b for b in range(112) if header[18 + b]} | {b for e in big for b in e['added']}
     for top in [d[2] for t, d in nxc.blocks(f)[1] if t == b'OPT1'] + [e['top'] for e in big]:
         if top > max(taken): taken |= set(range(max(taken) + 1, top + 1))      # (memory the build uses and does not list)
@@ -225,7 +225,6 @@ def plan(f, base, hook, expect, go=None, bank=None, way_at=None, free=None, leav
     pages = {2 * b + h: at_ + 0x2000 * h for b, at_ in offs.items() for h in (0, 1)}      # the font: after the ROM copy, or anywhere
     fonts = [base[pages[p] + 0x1D00:pages[p] + 0x2000] for p in [2 * b + (half >> 13) + 1 for b, half in roms] + sorted(pages) if p in pages]
     font = next((x for x in fonts if zlib.crc32(x) == FONT_CRC), None)
-    if font is None and roms: raise nxc.Wrong('the build carries no copy of the ROM\'s font')
     if font is None: M[at['font']] = 1
     else: M[FONT:FONT + 768] = font
     desc, data, where = description(f, base, leave, moved, live)
