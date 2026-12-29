@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Harrier Attack!
   Publisher   Durell, 1983
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -44,16 +44,23 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Changes     1.1: cheats added; G and H held together in play open them.
+
   Note        New features: Planes pass behind the clouds and show through
               gaps; The Harrier no longer flickers as the land scrolls; Crash
               pieces keep their own pictures as they fall; Joystick support:
               an option, off by default. Pictures: made from your own copy of
               the game when it starts. Options on the menu, all off by
               default: Figure outlines: A 1-pixel outline round each figure;
-              Joystick: Cursor: Play with a joystick. Needs core3.01.10+.
+              Joystick: Cursor: Play with a joystick. Needs core3.01.10+. Hold
+              G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite fuel
+   2  Infinite rockets
+   3  Infinite bombs
+
+  new, tested in this build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

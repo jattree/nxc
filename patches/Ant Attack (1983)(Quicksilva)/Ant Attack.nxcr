@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.ant-attack",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "ant-attack",
     "title": "Ant Attack"
@@ -173,7 +173,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "4925d2c01c205de925344b9b3c53187e4e429647946d5a0db04bdf75797212c2",
+      "banks_sha256": "91761fb7fc5b37a2850972e298482a9e11b8ab4de80f00788ad1e6c0d424b08c",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -201,7 +201,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "45ddca95f299d7511c10c71cdb3d6741e08fca0b0072c040c98ed27baa32a750",
+      "banks_sha256": "7aee16e884b972031b7f879dbdcc37789c97592a359b5b241cff9077c7bec0d1",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -221,6 +221,20 @@
       "description": "figures without the 1-pixel outline round them; the default build has it",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
+        "set-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
         "set-0"
       ]
     }
@@ -253,8 +267,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "c1c6ef8e9e08ac1cb0d61d44f65b01a49bfbe604682c325710286b61e94601f7",
+    "patch_version": "1.1",
+    "patch_sha256": "6906b22bb45783d945203dae1ac164b59ebb02eed64fa1323d3b1966cdf19566",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -276,15 +290,16 @@
     "patch_info": {
       "publisher": "Quicksilva, 1983",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "ant_attack_sprites",
-      "nex_md5": "67c60c7d1f7811ef643daf820b644d06",
+      "nex_md5": "0059d7f8882a1d86f8715a0da44e1930",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "changes": "1.1: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "39bc0bd96cf207aa2bfec7f43387a7b4acf298ced5dc5b2e01b6b372b0a100c0",
     "patch_proof": {

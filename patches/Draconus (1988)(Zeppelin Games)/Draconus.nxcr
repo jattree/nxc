@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.draconus",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "draconus",
     "title": "Draconus"
@@ -187,7 +187,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "138258f028db44dcee90b2da613b4ca086e455344a0a2fce34e6d69de2c1205c",
+      "banks_sha256": "11684ede4930c70b84231f3af2b16ce1e524d4cec4a84b1f5b26dabff87dfc93",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -218,7 +218,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "73e166226590afe0b1b25a11a341cff6dc14703b87a8be761ef2fe5f8fb7f901",
+      "banks_sha256": "73f5da94f4ac4968ea5b8c90a86a85e434b05f323d4803cdaf7a876730eb2b94",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -390,6 +390,20 @@
         "head-137",
         "ring-138",
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -5437,8 +5451,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "accc86e6ce067c0bc501c39e5ad28a3b0e0ae1fcad87bb07decc37de7a937dfb",
+    "patch_version": "1.1",
+    "patch_sha256": "c760e2ca86136e7e6b98d14d7758c9c98869812ac831256520995cb35fbe76a1",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -5458,15 +5472,16 @@
     "patch_info": {
       "publisher": "Zeppelin Games, 1988",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "draconus_sprites",
-      "nex_md5": "ce1a51e402fb25c6f0572b2ba5e26dcb",
+      "nex_md5": "dc3a4d431bac47d724dc1c1799ec73ee",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Solid figures in one colour each; Thin figure outlines (option: No figure outlines). Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "notes": "New features: Solid figures in one colour each; Thin figure outlines (option: No figure outlines). Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "d770c41d54376e75afc27200b46e2f26507675eef613bbbd2ddb100e5b498b6c",
     "patch_proof": {

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Denizen
   Publisher   Players, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -32,14 +32,20 @@
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Changes     1.1: cheats added; G and H held together in play open them.
+
   Note        New features: Aliens magenta, explosions and gun flame red;
               Aliens and robot lose their colours in dark rooms. Pictures:
               made from your own copy of the game when it starts. Options on
               the menu, all off by default: No figure outlines: The figures
-              without the thin line round them.
+              without the thin line round them. Hold G and H together in play
+              for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite energy
+   2  Infinite ammo
+
+  new, tested in this build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh
