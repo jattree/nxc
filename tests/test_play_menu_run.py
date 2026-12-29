@@ -18,7 +18,7 @@ import test_play_menu as T  # noqa: E402
 Z80N = {0x23, 0x24, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x8A, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x98}
 REGS = dict(af=0x1245, bc=0x5678, de=0x9ABC, hl=0xDEF0, ix=0x1111, iy=0x2222, alt_af=0x3333, alt_bc=0x4444, alt_de=0x5555,
             alt_hl=0x6666, i=0x3F)
-START = {0x06: 0xBB, 0x07: 0x00, 0x14: 0x00, 0x15: 0x03, 0x26: 5, 0x27: 9, 0x40: 7, 0x43: 0x21, 0x62: 0xC0, 0x68: 0x08, 0x69: 0x80, 0x6B: 0x81}
+START = {0x06: 0xBB, 0x07: 0x00, 0x14: 0x00, 0x15: 0x03, 0x26: 5, 0x27: 9, 0x40: 7, 0x43: 0x21, 0x62: 0xC0, 0x68: 0x08, 0x69: 0x80, 0x6B: 0x81, 0x8C: 0x80}
 
 
 class PlayMachine(N.NexMachine):
@@ -30,7 +30,7 @@ class PlayMachine(N.NexMachine):
         self.selected, self.l2, self.ay_reg, self.ay = 0x4B, 0x03, 7, {8: 15, 9: 3, 10: 0x10}
         self.clip, self.clip_at = [3, 250, 5, 180], 2
         self.pal = {(p, i): (i * 7 + p * 41) & 511 for p in range(8) for i in range(256)}; self.second = False
-        self.opening, self.polls, self.up = bool(keys), 0, []
+        self.opening, self.polls, self.up, self.roms = bool(keys), 0, [], []
 
     def nextreg(self, reg, value):
         if reg == 0x1A: self.clip[self.clip_at] = value; self.clip_at = (self.clip_at + 1) & 3
@@ -44,6 +44,7 @@ class PlayMachine(N.NexMachine):
             if not self.second and not self.nextregs[0x43] & 0x80: self.nextregs[0x40] = (self.nextregs[0x40] + 1) & 255
         else:
             if reg in (0x40, 0x43): self.second = False
+            if reg == 0x51 and value == N.ROM_PAGE: self.roms.append(self.nextregs[0x8C])
             super().nextreg(reg, value)
 
     def read(self, reg):
@@ -147,6 +148,7 @@ class PlayMenuRun(unittest.TestCase):
                         self.assertEqual(x, y, "bank %d" % b)
                     for k in ("regs", "mmu", "nextregs", "selected", "l2", "ay", "clip", "palettes"): self.assertEqual(got[k], plain[k], k)
                     self.assertEqual(set(m.up), {(0, 0xE3, 0, 0, (0, 0, 0))})
+                    self.assertEqual(m.roms, [0x30, 0x80] if kind == "no ROM copy" else [0x80])       # the 48K ROM for its font
                     shown = m.screens[-1]
                     for i in cheats: self.assertRegex(shown, r"%d %s +\[%s\]" % (i, cheats[i][0], " ON" if i in on or keys[-1] != "enter" and str(i) in keys else "OFF"))
 

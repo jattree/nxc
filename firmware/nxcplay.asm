@@ -191,6 +191,12 @@ play_page1: db  1
         ld      a,(P_FONT)
         or      a
         jr      z,.fd
+        ld      a,$8c                   ; the 48K ROM, whichever the game has: the others hold no font
+        call    nr_get
+        ld      (play_rom),a
+        ld      a,$8c
+        ld      e,$30
+        call    nr_put
         db      $ed,$91,$51,$ff         ; the ROM's own font, by way of the screen's memory, which is kept: no stack till then
         ld      hl,$3d00
         ld      de,$4000
@@ -198,6 +204,10 @@ play_page1: db  1
         ldir
         ld      a,(play_page1)
         db      $ed,$92,$51             ; NEXTREG $51,A
+        ld      a,(play_rom)
+        ld      e,a
+        ld      a,$8c
+        call    nr_put
         ld      hl,$4000
         ld      de,FONT
         ld      bc,768
@@ -269,6 +279,7 @@ play_slot1: db  $ff
         jp      play_out
 play_sel: db    0
 play_l2: db     0
+play_rom: db    0
 
 ; The menu, the ULA on again only when it is drawn: menu_run draws and then waits.
 menu_run_shown:
