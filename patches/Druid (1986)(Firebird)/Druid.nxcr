@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.druid",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "druid",
     "title": "Druid"
@@ -37,6 +37,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Firebird Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Druid (1986)(Firebird Software).z80",
+          "kind": "z80",
+          "size": 37322,
+          "sha256": "2ef08237cecf1f52f7a31480271cf0a5c51561793d7eb7604fc5f09501bd86ee"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Firebird Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Druid (1986)(Firebird Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "26ca0585d0840f43b1492137497f5727a9a21e7b21fa10902cab75b7e0078360"
+        }
+      ]
     }
   },
   "views": {
@@ -58,10 +82,36 @@
       "sets": [],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "b200104093b8b82cdee9b2a398fbbce51c7230fae3c3e04f0c38ebacfdad7317",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "da87852f935e69f56051796583502f455c81e85c6e5ff8e5efeb19dcb22b23a3",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "d98bf4730b849054c2f853cae3650f99529faf9f6d08c65e0d4d2f5ef0852ca1",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -78,8 +128,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "57cea92a4d4b69c4b094225a411fc8ce8b7279a109e71bb20b616e8143dc3ac1",
+    "patch_version": "1.1",
+    "patch_sha256": "837ea2ddc8b09644102fd97e542cc1c5cb12cf72980b20a600ff80d52fbf970c",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -102,14 +152,15 @@
     "patch_info": {
       "publisher": "Firebird, 1986",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "druid_sprites",
       "nex_md5": "c30dbe391fad5f3e0372738839a9f0ba",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "bf8c3c2f22a5fa0c6309304fc99c3be176d89dcc8823a4203d639140b75d2e16",
     "patch_proof": {

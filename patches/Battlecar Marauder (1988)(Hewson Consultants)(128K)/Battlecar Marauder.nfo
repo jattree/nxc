@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Battlecar Marauder
   Publisher   Hewson Consultants, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -42,6 +42,9 @@
               Slowload].tzx
   MD5         a4574b657b9ac81f90f67a46f1eb9e9b
 
+  File        Battlecar Marauder (1988)(Hewson Consultants)(128K)[a].z80
+  MD5         96647e5e2344251163dcee62f0bd2ef5
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -51,6 +54,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.01% measured)
+
+  Changes     1.1: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: Original see-through:
               The figures as in the original: the scenery shows through them;

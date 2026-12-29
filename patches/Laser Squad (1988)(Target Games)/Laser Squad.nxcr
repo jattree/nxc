@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.laser-squad",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "laser-squad",
     "title": "Laser Squad"
@@ -85,6 +85,18 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-6": {
+      "release": "Blade, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Laser Squad (1989)(Blade)(128K)[scenario 2].z80",
+          "kind": "z80",
+          "size": 42738,
+          "sha256": "f751b554666b8f08cbfc91dcf61ded4dc5a3cde2545d0776f86e21d410d69ae6"
+        }
+      ]
     }
   },
   "views": {
@@ -114,7 +126,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "a17b051bd81bff9dd0f952f8a1a230d4e38427daae1f8ef54d4acf94ad84d414",
@@ -139,7 +152,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "b1863e765798b219da8e09acae87f5f2bfdb03facd318c1c496ea9f5725de17d",
@@ -147,6 +161,18 @@
         "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "e8a49a611a86eedcb12549ae877b11c297f456cdcacf30ad2708225c97405538",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -259,8 +285,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "4269aba4b2f15ba46d7b0faeab2cf82c97fb3e6ac075b7d09037cde7890d5306",
+    "patch_version": "1.1",
+    "patch_sha256": "cd8594b09c944c0c6e669937209a13f9732a846527ab37ebc1b47cb38af08dc1",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -281,15 +307,16 @@
     "patch_info": {
       "publisher": "Target Games, 1988",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "laser_squad_sprites",
       "nex_md5": "6a2b5231dbd7dff73184569e698c65d9",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: Dark white squad: The first side's figures dark white."
+      "notes": "Options on the menu, all off by default: Dark white squad: The first side's figures dark white.",
+      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "304601ada73cbd9da3198592b7e3888afbd4b2d2e4c8a6e5c0dbfeca53f63869",
     "patch_proof": {

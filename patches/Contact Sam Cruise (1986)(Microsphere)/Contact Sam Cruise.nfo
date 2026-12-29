@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Contact Sam Cruise
   Publisher   Microsphere, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -28,6 +28,21 @@
   File        Contact Sam Cruise (1986)(Microsphere)[a2].tzx
   MD5         65c0f61a163cc1dc3df5215033346462
 
+  File        Contact Sam Cruise (1986)(Microsphere)[a2].z80
+  MD5         2dd935df63567a8b2f3fdcc4b0f91b42
+
+  File        Contact Sam Cruise (1986)(Microsphere).sna
+  MD5         54b93ef52b0101a2ecde78043e782195
+
+  File        Contact Sam Cruise (1986)(Microsphere)[a4].z80
+  MD5         c500bc041d62cf9ecfdb48c677627400
+
+  File        Contact Sam Cruise (1986)(Microsphere) [2].z80
+  MD5         6b7fbb9435cb5135c56bf000e99321a9
+
+  File        Contact Sam Cruise (1986)(Microsphere)[a].z80
+  MD5         a1abe69acc79a0e237ed13529217c9df
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -37,6 +52,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.00% measured)
+
+  Changes     1.2: accepts 5 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them; Original see-through:

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dun Darach
   Publisher   Gargoyle Games, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -43,6 +43,18 @@
   File        Dun Darach (1985)(Gargoyle Games)[Sinclair User Covertape].tzx
   MD5         12e049e569e194a9933f54f5c6214e51
 
+  File        Dun Darach (1985)(Gargoyle Games)[a2].z80
+  MD5         cb1647467e869225fc9197e3d7e9418b
+
+  File        Dun Darach (1985)(Gargoyle Games) [2].z80
+  MD5         668248150b3b2024e63183137840c492
+
+  File        Dun Darach (1985)(Gargoyle Games).sna
+  MD5         2619309b2606de2b2739809406b42273
+
+  File        Dun Darach (1985)(Gargoyle Games)[a].z80
+  MD5         9cab91b8da3b545f7cc22c5fbdf87508
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -52,6 +64,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.01% measured)
+
+  Changes     1.2: accepts 4 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        New features: the street scrolls smoothly, every frame. Options
               on the menu, all off by default: Original scroll steps.

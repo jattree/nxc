@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hobgoblin",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "hobgoblin",
     "title": "Hobgoblin"
@@ -49,6 +49,18 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Atlantis, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hobgoblin (1991)(Atlantis).tap",
+          "kind": "tap",
+          "size": 31817,
+          "sha256": "e25b4d832c6361107b6bde25533e1fb7c73c11333517780b3da8b133b7ee0ec1"
+        }
+      ]
     }
   },
   "views": {
@@ -58,7 +70,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "43c239076c44b3047601c61278a4f92fb90c1ab9a52e06f0d6f76bf391e565b0",
@@ -72,7 +85,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "bf0abf7988c92e026f7889a972bf9102a34eee30ebb8107e6582fa42c9f5d0eb",
@@ -94,7 +108,8 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "c560272ff475f90a4b9a04862c39fa42bb7a151f2f5bc75e986bdc9f7e493f0a",
@@ -222,8 +237,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "d8a0676a45ac09d8f259c6008a9152097b10b149fd141eec07f89baca77473c4",
+    "patch_version": "1.2",
+    "patch_sha256": "c7a68cf3d14ff41f3d4cf343457090dd4c629f80aa88db7f01596885fb11cb23",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -244,15 +259,16 @@
     "patch_info": {
       "publisher": "Atlantis, 1991",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.2",
       "build": "hobgoblin_sprites",
       "nex_md5": "80dd1f0129e57862d3b18ba6f75554a1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "changes": "1.2: accepts 1 more known dump (same game memory, tested with the python tool only)"
     },
     "patch_proof_sha256": "0fe7292a280b0dc7ba1392d1137e2da764e08e482c698f4feda87a15b82ff4bf",
     "patch_proof": {

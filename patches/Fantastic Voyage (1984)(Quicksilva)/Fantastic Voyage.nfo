@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Fantastic Voyage
   Publisher   Quicksilva, 1984
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -37,6 +37,9 @@
   File        Mutua - Ussl (1984)(Super Spectrum)(it)[a].tap
   MD5         0ebb57f01863490d5dd52f3ca2688e0d
 
+  File        Mutua - Ussl (1984)(Super Spectrum)(it).tap
+  MD5         8302051e31cdd5edc21f3ee2cc7d75c6
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -46,6 +49,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.63% measured)
+
+  Changes     1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them.

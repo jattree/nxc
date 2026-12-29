@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bounder",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "bounder",
     "title": "Bounder"
@@ -73,6 +73,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Gremlin Graphics Software Ltd, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bounder (1986)(Gremlin Graphics Software Ltd).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "fdd252966e12baca74c53039d6406dcf7da2f5d096a860cd5fee37fd753261ab"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Gremlin Graphics Software Ltd, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bounder (1986)(Gremlin Graphics Software Ltd).z80",
+          "kind": "z80",
+          "size": 40690,
+          "sha256": "6bf45bf1d4b534dd798aee10657129fe3b9eb2b975a6d34b87f8827b637d2413"
+        }
+      ]
     }
   },
   "views": {
@@ -100,7 +124,9 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "6c410cf91bbcd2b04b668cbe352945fe42aeab87ca64211683a8e290cb0c8e1f",
@@ -124,7 +150,9 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "bea7679b240f2c1ece2c680988e132b3a0cac4770ac4b58f11379f582e94ec47",
@@ -132,6 +160,30 @@
         "trainers": "unmapped",
         "palettes": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "e9f1807a2123382bd264ead8b596ed57e28af6e77fae85d0737157fa05ac3a79",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "8293c2bc71b199d57a03e143b77e9312f29aa47e9f1437dc6d752c33e568b1f9",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -209,8 +261,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "804b12d90469c58cd5c5430d0193fdfe2b75956cc100326d6883d24b0861ef4e",
+    "patch_version": "1.1",
+    "patch_sha256": "283be1fd493582db55b93699b6991c3d2f9d88b2470125acb6f405f7d62c47ce",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -231,15 +283,16 @@
     "patch_info": {
       "publisher": "Gremlin Graphics, 1986",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "bounder_sprites",
       "nex_md5": "f87b664033e63d4ac7b1585c6e9395c0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "58f3fd1210d90f225ad0784035bd93095681deadaf8e74e158f844b20bf6d0a0",
     "patch_proof": {

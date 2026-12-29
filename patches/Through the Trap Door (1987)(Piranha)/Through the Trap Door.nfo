@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Through the Trap Door
   Publisher   Piranha, 1987
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -37,6 +37,25 @@
   File        Through the Trap Door (1987)(System 4)(ES)(en)[re-release].tzx
   MD5         e438adbff5ee5e5c66ce069f97c97f9a
 
+  File        Through the Trap Door (1987)(Piranha) [2].z80
+  MD5         79daefdc75108eb6e43550f497d23690
+
+  File        Through the Trap Door (1987)(Alternative Software Ltd)[re-
+              release].z80
+  MD5         2f0cab102178c6f6d502933d91b51af7
+
+  File        Through the Trap Door (1987)(Piranha).sna
+  MD5         c5287a427387e9c1d1bce3312b1fd155
+
+  File        Through the Trap Door (1987)(Piranha)[a].z80
+  MD5         0fff07ff74edd460105a4171e9d99805
+
+  File        Through the Trap Door (1987)(Piranha)[a2].z80
+  MD5         7af09411d6b0d362457412da37bdee79
+
+  File        Through the Trap Door (1987)(Piranha).z80
+  MD5         da98f4e6f9b1c48aff52187f1a10d966
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -46,6 +65,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.68% measured)
+
+  Changes     1.2: accepts 6 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them.

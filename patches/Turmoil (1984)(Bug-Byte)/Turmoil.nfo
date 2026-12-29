@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Turmoil
   Publisher   Bug-Byte, 1984
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -25,6 +25,12 @@
   File        Turmoil (1984)(Bug-Byte)[a].tzx
   MD5         7035508184202fc607157ccd0b033d20
 
+  File        Turmoil (1984)(Bug-Byte Software).z80
+  MD5         79a71871a976930786ac32f9384777d1
+
+  File        Turmoil (1984)(Bug-Byte Software).sna
+  MD5         10fc63ed35b6e7a314d7d50bae30d35a
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -34,6 +40,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.07% measured)
+
+  Changes     1.2: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them.

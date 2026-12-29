@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.way-of-the-tiger",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "way-of-the-tiger",
     "title": "Way of the Tiger"
@@ -97,6 +97,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Gremlin Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Way of the Tiger, The (1986)(Gremlin Graphics)[level 1 - Unarmed Combat].z80",
+          "kind": "z80",
+          "size": 37582,
+          "sha256": "dc9d2042aa6e546346d152febe670f2bee83533429eb0e0b80716f42142d1fe4"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Gremlin Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Way of the Tiger, The (1986)(Gremlin Graphics)[a][level 1 - Unarmed Combat].z80",
+          "kind": "z80",
+          "size": 37551,
+          "sha256": "9cbfdc02038db1ad9daa24312b210676d504f13528a11e84dc596e87d83434fc"
+        }
+      ]
     }
   },
   "views": {
@@ -128,10 +152,36 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "2eb00e0245855c9578364692e81f790ecd12a891d23d6e16bbe70417497dd69f",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "8baeff84f51c72d17813360ec662662e11521b46e92131afa0e11150dec4cbad",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "c10e03e0586e73a96d8f1d83aa953ac9ac2bdca9518169d2673951252937023b",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -148,8 +198,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "2b1fe6e7771442ce77c2b12b54fbb2862c3b8edc093f7571649c4a022bd55435",
+    "patch_version": "1.1",
+    "patch_sha256": "cf3ecb54a73373108665f75dfba43e1406ca80d742e351935c6f416d0b061698",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -172,14 +222,15 @@
     "patch_info": {
       "publisher": "Kixx, 1986",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "way_of_the_tiger_1986_kixx_sprites",
       "nex_md5": "89e8f8cd6bf1b9d9d3f89cdedf1a9a1c",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "d05c35d45f571be8fbbcc29ebadefe8c034c2a82005e1be022ba4c514f3512d6",
     "patch_proof": {

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Bounder
   Publisher   Gremlin Graphics, 1986
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -28,6 +28,12 @@
   File        Bounder (1986)(Gremlin Graphics)[a3].tzx
   MD5         4a1e2baa14781e724ef0be02b60d516e
 
+  File        Bounder (1986)(Gremlin Graphics Software Ltd).sna
+  MD5         54a3d58a261872374d2601a0d854c6fc
+
+  File        Bounder (1986)(Gremlin Graphics Software Ltd).z80
+  MD5         61486d15c9dcce6cf348543ceb6cde8c
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -37,6 +43,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-1.68% measured)
+
+  Changes     1.1: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them.

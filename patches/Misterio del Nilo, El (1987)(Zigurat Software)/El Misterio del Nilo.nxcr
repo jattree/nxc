@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.el-misterio-del-nilo",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "el-misterio-del-nilo",
     "title": "El Misterio del Nilo"
@@ -85,6 +85,42 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Zigurat Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "The Mystery of the Nile (1987)(Zigurat Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "59309fb67225fea8b79746c37e5535ff491c7b2b06976672da085cf31656c637"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Firebird, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Mystery of the Nile (1987)(Firebird)[aka Misterio del Nilo, El][re-release].z80",
+          "kind": "z80",
+          "size": 44545,
+          "sha256": "366880b627dfea00578eef3f98fe549e189e4867b61a0e0a989d695baf15b78a"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Firebird, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Mystery of the Nile (1987)(Firebird)[a][aka Misterio del Nilo, El][re-release].z80",
+          "kind": "z80",
+          "size": 44545,
+          "sha256": "7bad8666a3344c437e7409cf23878b97e8dcc6439c28e5adbee603a3b3e41c05"
+        }
+      ]
     }
   },
   "views": {
@@ -114,10 +150,49 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "b6e00599fcb56ec736966c38a79b9420639580d6e405a09ebc11c5a2cb751faf",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "31e4f05ff6e145ecce8a2c7adcc3abd85150c641549fcc3ec19dccf2a127d605",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "567353830467df8f1f7d8f51cfd5dd6c1869ce5fd044432101a20a83d7ccfe86",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "7615c07d2b4c640202721f7f214046d70e6d410b32e7b3a01a558b27c4df9cb2",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -142,8 +217,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "4174ef0bfe9167fbcb3272b4f03f31a812a8701ed1d1983d02090c1d8fa1ce8b",
+    "patch_version": "1.2",
+    "patch_sha256": "9cc6b1d45f1a78f720b87e47b4b2b4f2c052807611b8e378e12a01615bcb64aa",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -166,14 +241,15 @@
     "patch_info": {
       "publisher": "Zigurat Software, 1987",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "bronze",
+      "version": "1.2",
       "build": "el_misterio_del_nilo_sprites",
       "nex_md5": "7656908bf0a693a0aae5f0ec8c2a440b",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version."
+      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version.",
+      "changes": "1.2: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "ea103cfe56f1b8d60385532bc7c2924cd25262b7661ea54234a50265a117904a",
     "patch_proof": {

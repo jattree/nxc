@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Uridium Plus
   Publisher   Andrew Braybrook - Dominic Robinson, 1987
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -19,6 +19,9 @@
   File        Uridium Plus (1987)(Hewson Consultants).tzx
   MD5         3218a4cba3b377f78650f368ec1baf90
 
+  File        Uridium Plus (1986)(Hewson Consultants).sna
+  MD5         2b0a33264c94ffb40f2185aa0ce3785e
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -26,6 +29,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
 
 -- MENU ----------------------------------------------------------------------
    1  Immunity

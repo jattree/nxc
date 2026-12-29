@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.marsport",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "marsport",
     "title": "Marsport"
@@ -109,6 +109,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Gargoyle Games, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Marsport (1985)(Gargoyle Games)[a3].z80",
+          "kind": "z80",
+          "size": 40348,
+          "sha256": "08bb78f24ef5579b01eee12e892dab6ed81d8803a0df3ab6fbfef5eca2f7a217"
+        }
+      ]
     }
   },
   "views": {
@@ -142,7 +154,8 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "51a1066011c93f7ec4eef5c880475360aad321ec45c035d7bb5d9c6fab6f6372",
@@ -168,13 +181,26 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "bfcd6692662eb78331984b88227be1e1425bfb9e5ea88ce3525f5234af3d2674",
       "coverage": {
         "trainers": "not-applicable",
         "options": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "8e3e75d25f588d14d1ba8901530fbcd66edc8c59c6bc837e7482fc5691b74126",
+      "coverage": {
+        "trainers": "not-applicable"
       }
     }
   },
@@ -206,8 +232,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "07c41f62ff668a482b1c0da0c71ee7241d97f9ac8fcf43714fc8e28fe05ef5f8",
+    "patch_version": "1.3",
+    "patch_sha256": "66e62b0a4e7af5a5d4d1f4f64be692a1d0556d04d0a1dd754fde9aff08be8ec4",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -229,13 +255,14 @@
     "patch_info": {
       "publisher": "Gargoyle Games, 1985",
       "patch_by": "Bleugh",
-      "version": "1.2",
       "mark": "beta",
+      "version": "1.3",
       "build": "marsport_sprites",
       "nex_md5": "2ba0920827cb24c1348dd848b3a08e9c",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: Outline off: The outline round each figure removed."
+      "notes": "Options on the menu, all off by default: Outline off: The outline round each figure removed.",
+      "changes": "1.3: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "bdc048c64f8303dcde511d27bc7d176f8adda93d40ef8cd343f7a5676bb1f26a",
     "patch_proof": {

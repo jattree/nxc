@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Barbarian II - The Dungeon of Drax
   Publisher   Palace, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -27,6 +27,9 @@
               (1988)(IBSA)(128K)(ES)(en)(Side B)[re-release].tzx
   MD5         c322ae604cc5f9bb105de5b13f0a294d
 
+  File        Barbarian II - The Dungeon of Drax (1988)(Palace)(128K).z80
+  MD5         30c7f4ae7638385199f3031e9bc04e39
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -36,6 +39,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.01% measured)
+
+  Changes     1.1: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them.

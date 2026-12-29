@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.action-force-ii",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "action-force-ii",
     "title": "Action Force II"
@@ -37,6 +37,90 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Virgin Games, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Action Force II - International Heroes (1988)(Virgin Games)(48K-128K)[SpeedLock 5].tzx",
+          "kind": "tzx",
+          "size": 56830,
+          "sha256": "36da91c8904e245fbcfd80eecde3c75c63a21b852b240e0190ef44de506207e2"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Virgin Games Ltd, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Action Force II (1988)(Virgin Games Ltd).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "d7aa353fe4e38e8247c70e73c4966fa7423a5d1aef8c96a8438221fac5085631"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Virgin Games Ltd, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Action Force II (1988)(Virgin Games Ltd).z80",
+          "kind": "z80",
+          "size": 39040,
+          "sha256": "6a5aa8c542fed65eef578bbb99b6bbe41146a37f4ffe06c34fe3ed1a4d1e1b5a"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Virgin Games, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Action Force II - International Heroes (1988)(Virgin Games)(48K-128K).z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "beccbeddaccd2ba5686ede9be6b5555dd9a7a874649fbd0331d04b28ad5f76d2"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Virgin Games, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Action Force II - International Heroes (1988)(Virgin Games)(48K-128K)[a4].z80",
+          "kind": "z80",
+          "size": 38083,
+          "sha256": "e07d8e51283b475bd5bf4b71d1eb43e7549c2460859be1275b9f5a50e600de6e"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Virgin Games, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Action Force II - International Heroes (1988)(Virgin Games)(48K-128K)[a].z80",
+          "kind": "z80",
+          "size": 38544,
+          "sha256": "c3a87548cfdc0a7f5d782068e9be08374c7a5a235e4016021acde2e8b2ed708d"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Virgin Games, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Action Force II - International Heroes (1988)(Virgin Games)(48K-128K)[a2].z80",
+          "kind": "z80",
+          "size": 38583,
+          "sha256": "4aac5e0609debc24c748dcf8a16c1b1ddc15c0d5f9eb654adf20af0a2e3059b0"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +129,8 @@
       "sets": [],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "cd738f5904248b163b0901ad9581d355ad400c8c60304a284a730fe38890d1e6",
@@ -58,13 +143,92 @@
       "sets": [],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "1f981a1a911a6b1eb08766eb28a43a288d84016f2d79cec667f0cbb173b842f8",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "5c0a3a2f8fff92f2cf8692551d01147170375a468c8a3936844219038f939790",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "f9f3d4866f83ed76fca7c0ed2a7676bfdde1760a58d9b499737b9625f6e63158",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "a735c82e95488090feedb55f61c6764115e58cde9c9cbc303263df6072ca8970",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "08437195b9b49aa3e20c0f8a008afdf4bf54b2e01c34a650e0e100f424e38bd9",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "82433ccb28fe8eaf9747f20285404c219168e62a666b798f89aa701eb581d5b5",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "746049850dd7580ad4bd776e67bb8fe812a0d4664e3054c51160c1ae1e9b444a",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -116,8 +280,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "44f320f62636925cfb3fa290a031b54f8c0f622b4c9fde932879c963feb3427a",
+    "patch_version": "1.3",
+    "patch_sha256": "c59140841b1c78f745eac29fbf43e1fd0a879425a39003dc5e9a80f053b742e9",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -139,14 +303,15 @@
     "patch_info": {
       "publisher": "Virgin Games, 1988",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "silver",
+      "version": "1.3",
       "build": "action_force_2_sprites",
       "nex_md5": "f27a26f2ddb10d29c28150ab2504f617",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Silver. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version."
+      "tested": "Check mark: Silver. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version.",
+      "changes": "1.2: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.3: accepts 6 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "83cafbedc43c62d6e22ebb3ed488bafae18f3389eb71cc937c99d9f077491bc7",
     "patch_proof": {

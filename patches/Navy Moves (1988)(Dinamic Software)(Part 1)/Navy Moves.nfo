@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Navy Moves
   Publisher   Dinamic Software, 1988
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -26,6 +26,16 @@
               of 2 Side A).tap
   MD5         f4696eea118dda92d825d7319d1fc70f
 
+  File        ARCADE COLLECTION 43 - Navy Moves (1992)(Hit Squad, The)(Tape 1
+              of 2 Side A).tzx
+  MD5         3930f37d4c46195dd874e7e135d3e067
+
+  File        Navy Moves (1988)(Dinamic)(ES)(en)(Part 1 of 2).z80
+  MD5         cb509e6bca5b54dc9d607d259a172e1c
+
+  File        Navy Moves (1988)(Dinamic)(128K)(ES)(en)(Part 1 of 2).z80
+  MD5         6bffea06906c4e329cd59ca23f6cde1b
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -35,6 +45,11 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.58% measured)
+
+  Changes     1.1: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
+              1.2: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them; Original see-through:

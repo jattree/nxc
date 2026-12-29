@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.through-the-trap-door",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "through-the-trap-door",
     "title": "Through the Trap Door"
@@ -109,6 +109,78 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Piranha, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Through the Trap Door (1987)(Piranha) [2].z80",
+          "kind": "z80",
+          "size": 39216,
+          "sha256": "cd6101e96a3679115652aa0c1ba74a58d0bebefde3e5038baf24edf0869adb35"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Alternative Software Ltd, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Through the Trap Door (1987)(Alternative Software Ltd)[re-release].z80",
+          "kind": "z80",
+          "size": 39216,
+          "sha256": "f73e6e1fc5cd7a398f17547e55838f707ab6fe8ff17210a1b79b268b2ba6fc35"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Piranha, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Through the Trap Door (1987)(Piranha).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "47e69c89212a7b42d73ac16e4957fbe6f292a3e31bb38d39b91207b758ab141f"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Piranha, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Through the Trap Door (1987)(Piranha)[a].z80",
+          "kind": "z80",
+          "size": 39247,
+          "sha256": "ccb134c54e5069d27534e2a7a75d2510fba0c3d3cbe6078ea1f352f112c22655"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Piranha, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Through the Trap Door (1987)(Piranha)[a2].z80",
+          "kind": "z80",
+          "size": 39206,
+          "sha256": "2f694cb2774c12bc037c6226605beeec24196ab2f4cab0286645a0fd0f9eee54"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Piranha, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Through the Trap Door (1987)(Piranha).z80",
+          "kind": "z80",
+          "size": 39206,
+          "sha256": "ac4e0a6257c8e65d9a41a5ab815565ad39867c8ee0cc9830fd1d760e05fc2f14"
+        }
+      ]
     }
   },
   "views": {
@@ -142,7 +214,13 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "da8247f1ed6f0c0cc9e15d83659b60a85353e039dd08131a8811860002c8b240",
@@ -168,13 +246,80 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "6ea287b6b0287a1a30b19f23852b776898cb3d6a2709ad0d41bd43fe88725a18",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8",
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "dfcdc1bdb9e05633fa08dc983548b1f06dc1da74060201a9abd1ada8076f7cf1",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "6070e37b08330cceefbdedaa6c443ce10c8d689fb48990a4d129e062141414ce",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "dc252ffb22b6d1f0542a50fb510fef709a7b0bacecd1429aa5d9484944e6fc48",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "db6c2fd3527e20b8a7fd48b3591f5ab005bcefb6a63c72a6b4dcce2801836490",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "9a5e7cf0b0b6192f6eb7dccf17bbc0cc45ddfba455cf7d41030bfa252af739d5",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -215,8 +360,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "45d21fc4057dbf6a188df580b45774566b2431143bdb2c73d4a189ddff855813",
+    "patch_version": "1.2",
+    "patch_sha256": "73e2114553071debc8aba9e5ad44f90866af34cfc812489782d740dc23027428",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -238,15 +383,16 @@
     "patch_info": {
       "publisher": "Piranha, 1987",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "bronze",
+      "version": "1.2",
       "build": "through_the_trap_door_sprites",
       "nex_md5": "02f1d7e46ab4f4c944b2cc7b8545f89d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
+      "changes": "1.2: accepts 6 more snapshots that differ in a few bytes of the start (python tool only)"
     },
     "patch_proof_sha256": "c5a982db1203db122cb84ab47accf501accfd33422528def3ae3093b404e5c88",
     "patch_proof": {

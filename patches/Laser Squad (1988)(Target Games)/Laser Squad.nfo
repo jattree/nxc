@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Laser Squad
   Publisher   Target Games, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,6 +31,9 @@
   File        Laser Squad (1990)(System 4)(ES)(en)(Side A)[re-release].tzx
   MD5         bc9bd82c8dc32ea7447840944e149fad
 
+  File        Laser Squad (1989)(Blade)(128K)[scenario 2].z80
+  MD5         d6bc4ff8d29951c467c0a196d3e35aab
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -40,6 +43,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+1.94% measured)
+
+  Changes     1.1: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: Dark white squad: The
               first side's figures dark white.

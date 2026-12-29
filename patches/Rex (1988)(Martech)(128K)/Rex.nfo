@@ -7,27 +7,45 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rex
   Publisher   Martech, 1988
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
-  (one of these files):
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        rex.z80
   MD5         5645f738cec607b34cecba2ae114e038
 
+  Set 2
   File        Rex (1988)(Martech Games)(Side 2)[a].tap
   MD5         d301702c9e80cf1e81edfb658a5c3488
 
+  Set 3
   File        Rex (1988)(Winner)(Side A)[re-release].tzx
   MD5         73ceead371055340936050bfa7b8e2b5
 
+  Set 4
   File        Rex (1988)(Martech Games)[a3][aka Zenith].tap
   MD5         edcb0014af28b736a6dc3adcfdfd5014
 
+  Set 5
   File        Rex (1988)(Martech Games)(Side A)[aka Zenith].tzx
   MD5         f06f195b520230fc99d89686c9524446
 
+  Set 6
+  File        Rex (1988)(Martech Games)(Side B)[a][aka Zenith].tzx
+  MD5         d5df7f5032f0bd002b7e3164f65ee277
+
+  Set 7
+  File        Rex (1988)(Martech Games)(Side 1).tap
+  MD5         579c0f6ba8d63d9b2dcff4e034a1f8a1
+  File        Rex (1988)(Martech Games)(Side 2)[a].tap
+  MD5         d301702c9e80cf1e81edfb658a5c3488
+
+  Set 8
+  File        Rex (1988)(Martech Games)(Side A)[a][aka Zenith].tzx
+  MD5         a07a6f57784521cac24fd4e7024b0497
   File        Rex (1988)(Martech Games)(Side B)[a][aka Zenith].tzx
   MD5         d5df7f5032f0bd002b7e3164f65ee277
 
@@ -38,6 +56,9 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
 
 -- MENU ----------------------------------------------------------------------
   No cheats.

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Operation Wolf
   Publisher   Ocean, 1988
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -36,6 +36,56 @@
               release].tzx
   MD5         dbbb94d4aac431b4dd41d13548ccc3da
 
+  File        Operation Wolf (1988)(Ocean)(48K-128K).tzx
+  MD5         248efa127520fea71ee02ca31c306dde
+
+  File        Operation Wolf (1988)(Ocean)[SpeedLock 7].tzx
+  MD5         9ad8a73b3a8e1e771a0895ad60e33888
+
+  File        Biz, The - Operation Wolf (1990)(Ocean)(Side A).tzx
+  MD5         44e3100c6435b9d0c86840573309b16d
+
+  File        Biz, The - Operation Wolf (1990)(Ocean)(Side B).tzx
+  MD5         c1f60529c5e130d5a01c4dc46b9fd1fa
+
+  File        Battle Stations - Operation Wolf (19xx)(Ocean)(Side A).tzx
+  MD5         08d2d1a54b069ac93bb7af321128d150
+
+  File        Battle Stations - Operation Wolf (19xx)(Ocean)(128K)(Side B).tzx
+  MD5         b3ebb099059ea64b2af5a965fd13a164
+
+  File        ARCADE COLLECTION 20 - Operation Wolf (1991)(Hit Squad,
+              The)(128K).tzx
+  MD5         65c772ba3d02a0012855a5a14601380e
+
+  File        ARCADE COLLECTION 20 - Operation Wolf (1991)(Hit Squad,
+              The)[SpeedLock 7].tzx
+  MD5         4e2cc1c3147f36f37ce7afa3702415f0
+
+  File        Operation Wolf (1988)(Ocean)(128K)[a].tzx
+  MD5         7998b552b026f2d6d34e374605c2b120
+
+  File        Operation Wolf (1988)(Ocean)(128K)[t].tap
+  MD5         1ea6cec42b74e40e08b182258c2cb2be
+
+  File        Operation Wolf (1988)(Ocean)(128K)[t].tzx
+  MD5         8355df2ccb7f16d60f1701757c4666f7
+
+  File        Operation Wolf (1988)(Ocean)(128K).tzx
+  MD5         31a956edb9211a72ed7404a8d2eb73f3
+
+  File        Operation Wolf (1988)(Ocean)(128K)[a].z80
+  MD5         268847d2d9242ae22286107f9be890ae
+
+  File        Operation Wolf (1988)(Ocean)(128K)[a3].z80
+  MD5         2a971e0cdefd70122e5e368cf4f599b2
+
+  File        Operation Wolf (1988)(Ocean)(128K).z80
+  MD5         d1fe8736c65dc0e4ba278bdfb3925215
+
+  File        Operation Wolf (1988)(Ocean)(128K)[a2].z80
+  MD5         ee4be9287debcfc259752a0fb54c9f44
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -45,6 +95,11 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.96% measured)
+
+  Changes     1.1: accepts 12 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 4 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        New features: Every figure in a colour of its own kind; Black
               outline round every figure (option); Dots beside the view are

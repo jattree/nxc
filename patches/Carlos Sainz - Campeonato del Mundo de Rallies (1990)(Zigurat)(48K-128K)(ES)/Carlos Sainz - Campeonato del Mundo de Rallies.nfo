@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Carlos Sainz - Campeonato del Mundo de Rallies
   Publisher   Zigurat, 1990
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,6 +34,12 @@
               (1990)(Zigurat)(48K-128K)(ES)[a2].tzx
   MD5         08eee1497d6a77874799fa963eb05e79
 
+  File        Carlos Sainz (1990)(Zigurat Software).z80
+  MD5         4a045d123f2397ed931d3b30f20b5459
+
+  File        Carlos Sainz (1990)(Zigurat Software).sna
+  MD5         2bc4521cd63932d5505bd8004f0745f4
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -43,6 +49,9 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.56% measured)
+
+  Changes     1.1: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        New features: Smooth road, a new view every frame. Options on
               the menu, all off by default: New view every frame.

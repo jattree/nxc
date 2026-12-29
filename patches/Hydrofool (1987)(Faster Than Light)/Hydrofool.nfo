@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hydrofool
   Publisher   Faster Than Light, 1987
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -38,6 +38,12 @@
               Covertape][password RRRRR].tzx
   MD5         5ec91538b778966113c354f05ca099ee
 
+  File        Hydrofool (1987)(Faster Than Light)(48K-128K)[SpeedLock 4].tzx
+  MD5         20334551459c591d5d9a6a983f6968ea
+
+  File        Hydrofool (1987)(Faster Than Light)(128K).z80
+  MD5         a26e8c4c1f01ea9798645d42a6a3e2e1
+
   The patch carries none of the game's code. It only works with that exact
   dump, under that name or any other: anything else is refused, with a
   message naming the file it wants.
@@ -47,6 +53,11 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.37% measured)
+
+  Changes     1.1: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
+              1.2: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
 
   Note        New features: Every creature and thing in a colour of its own;
               Black outline round every figure (option); The dotted ball is
