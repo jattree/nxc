@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dan-dare-pilot-of-the-future-1986-virgin-games",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "dan-dare-pilot-of-the-future",
     "title": "Dan Dare: Pilot of the Future"
@@ -83,7 +83,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "f6bf37bf1d5361db6d6a324e55a727c30c1e8d96d52301f84c2d97769c3e51fb",
+      "banks_sha256": "829ef77e75e3737686297fb787db11cdb1019de3da437f3194d02e3f25f54779",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -144,7 +144,21 @@
       "notes": "Each group of 256 bytes was traced from sprite RAM to the loaded NEX and compared byte for byte. Greys show byte values. Pattern mode, live palette and actor poses are game-specific."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -153,8 +167,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "20937dd1b5a566fa0bcc53e7faadaaf89adbce615254cf1c2867605ce1e55777",
-    "patch_version": "1.1",
+    "patch_sha256": "e4293d90ad38359cbe327c14ba94931bf79e3b471331b7dab7a0364c7e397b21",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -197,12 +211,12 @@
       "publisher": "Virgin Games, 1986",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.2",
       "build": "dan_dare_sprites_loading",
-      "nex_md5": "16bb82fb8d095e9006323b63f6fabfce",
+      "nex_md5": "e3eb29b4a920914a0e2de2419f6ab7f4",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: FIRE (SPACE) at the title, or I for the options; Q A O P, SPACE fire. Dan, the Treens, the flying mines, the Mekon, the wall guns' shots and every bullet are Next sprites in colours of their own (a proposal for the owner); the scenery keeps its own colours where they pass, and figures still go behind the scenery the game puts in front of them. The patch starts at the game's own entry: no 'press a key' twice after the loading picture.",
-      "changes": "1.0: figures, shots and bullets as Next sprites, each kind with its own 15 colours; colours per pixel from a map; starts at the game's entry; the original speed kept in busy scenes | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)",
+      "notes": "Keys: FIRE (SPACE) at the title, or I for the options; Q A O P, SPACE fire. Dan, the Treens, the flying mines, the Mekon, the wall guns' shots and every bullet are Next sprites in colours of their own (a proposal for the owner); the scenery keeps its own colours where they pass, and figures still go behind the scenery the game puts in front of them. The patch starts at the game's own entry: no 'press a key' twice after the loading picture. Hold G and H together in play for the cheats.",
+      "changes": "1.0: figures, shots and bullets as Next sprites, each kind with its own 15 colours; colours per pixel from a map; starts at the game's entry; the original speed kept in busy scenes | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
       "cheats_source": "Kept from the archive (each tested in replay): Infinite ammo, Infinite time, No roof/wall/floor guns. Infinite energy is new: the archive's POKE left the bar empty; this one keeps the refills, so the bar fills and stays full. Dropped: Energy (a map byte) and Lives (the game has none).",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good."
     },

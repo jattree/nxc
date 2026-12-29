@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Pac-Mania
   Publisher   Grandslam, 1988
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -59,6 +59,7 @@
               1.1: the loading picture shows while the patch applies
               1.2: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        The 128K release with AY music. The game starts at once: its
               loading screen shows while the .nex loads, and no key is needed
@@ -73,7 +74,7 @@
               +1.0%). Missing: hardware testing; full natural completion of
               every round (the all-rounds test used a cheat); the archive's
               Lives (1-128) value prompt (fixed at 9 here); the 48K release is
-              not a target.
+              not a target. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Start with 9 lives

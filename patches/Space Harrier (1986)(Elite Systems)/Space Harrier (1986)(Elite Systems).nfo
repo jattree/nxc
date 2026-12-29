@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Space Harrier
   Publisher   Elite Systems, 1986
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -55,8 +55,10 @@
               edits to the winged eye and the jellyfish
               1.3: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
+              1.4: G and H held together in play open the cheats.
 
-  Note        Figures as hardware sprites over the original scenery.
+  Note        Figures as hardware sprites over the original scenery. Hold G
+              and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  255 lives

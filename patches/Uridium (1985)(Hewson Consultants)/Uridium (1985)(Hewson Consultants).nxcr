@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.uridium-1985-hewson-consultants",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "uridium",
     "title": "Uridium"
@@ -69,7 +69,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "168f60aa036cd8bc6c97fe22fa31c9e1ac09ef385c902a768d30e5956f137509",
+      "banks_sha256": "f5b29c3cba9a6fddc1a2f69a637c8486884a14555f6a0b80abf813cb7d999fcc",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -83,7 +83,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "168f60aa036cd8bc6c97fe22fa31c9e1ac09ef385c902a768d30e5956f137509",
+      "banks_sha256": "f5b29c3cba9a6fddc1a2f69a637c8486884a14555f6a0b80abf813cb7d999fcc",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -120,7 +120,22 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -129,8 +144,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "dac219dad79161ed53c095a20692d1babaa8492818f6c229994f68c4bddd51d4",
-    "patch_version": "1.1",
+    "patch_sha256": "68e5273c6b831a5948d7dfbe0207d97246144d95ffc99324df99f44626257ce7",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -174,16 +189,16 @@
       "publisher": "Hewson Consultants, 1985",
       "patch_by": "Jon Attree",
       "build_screen": "117",
-      "version": "1.1",
+      "version": "1.2",
       "build": "uridium_sprites",
-      "nex_md5": "30d1a0428a5b5a60cbe6f19054ce95e7",
+      "nex_md5": "262d4478704409f0331599cd181072db",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.0: NexClash differential verification on the archive recording (70,511 frames: all fifteen dreadnoughts landed on and destroyed) and a machine-played one (3,332 frames: six lives lost, GAME OVER twice): every figure, shot and sprite switch checked against the original. Played by the owner, 2026-12-01: good.",
       "nexclash": "bleughb/nexclash branch add-uridium 9b09d723 (record uridium)",
-      "changes": "1.0: every moving figure is a Next hardware sprite in its own colour: the Manta in all its roll and flip frames, every wave of fighters, the X fighters, the small objects, the explosions and the Manta's shots. The sprites change in the same picture as the scrolling dreadnought, so no figure runs ahead of or behind it. Four cheats, off by default. | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: every moving figure is a Next hardware sprite in its own colour: the Manta in all its roll and flip frames, every wave of fighters, the X fighters, the small objects, the explosions and the Manta's shots. The sprites change in the same picture as the scrolling dreadnought, so no figure runs ahead of or behind it. Four cheats, off by default. | 1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
       "cheats_source": "Infinite lives, Immunity and Immune to ships and walls come from the archive's POKEs (Number of lives, No enemies and a stray store into ROM were left out: they do nothing). Start with 9 lives is new, found in the game's code. Each was tried from the menu.",
       "trainers_played": "Each of the four cheats tried from the menu in OverSpec: the lives stay at 3 with Infinite lives or Immunity, fall more slowly with Immune to ships and walls (the mines still kill), and run 9, 8, 7 with Start with 9 lives.",
-      "notes": "Colours: the Manta white, the wave fighters magenta, the X fighters red, the small objects orange, the explosions yellow, the shots cyan. The dreadnought, the stars, the flashing ports and the Manta's shadow stay as the Spectrum draws them. The Prepare screen, the destruct sequence and the scores have no figures and are unchanged; the sprites are off there. With Colour clash fix off the patch builds the original game, with any cheats."
+      "notes": "Colours: the Manta white, the wave fighters magenta, the X fighters red, the small objects orange, the explosions yellow, the shots cyan. The dreadnought, the stars, the flashing ports and the Manta's shadow stay as the Spectrum draws them. The Prepare screen, the destruct sequence and the scores have no figures and are unchanged; the sprites are off there. With Colour clash fix off the patch builds the original game, with any cheats. Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "replay": "uridium.rzx (70,511 frames, fifteen dreadnoughts destroyed) and uridium_gameover.rzx (3,332 frames, six lives lost, GAME OVER twice): every figure, shot and commit checked",

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Three Weeks in Paradise
   Publisher   Mikro-Gen, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -59,9 +59,18 @@
 
   Changes     1.1: accepts 8 more snapshots that differ in a few bytes of the
               start (python tool only)
+              1.2: cheats added; G and H held together in play open them.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite lives
+   2  Immune to enemies
+   3  Fewer moving enemies
+   4  One life only
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator; One life only is new
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

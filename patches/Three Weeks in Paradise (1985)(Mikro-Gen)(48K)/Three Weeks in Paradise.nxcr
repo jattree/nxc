@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.three-weeks-in-paradise",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "three-weeks-in-paradise",
     "title": "Three Weeks in Paradise"
@@ -172,7 +172,7 @@
       "mask": [],
       "banks_sha256": "0e7b83dca1cb079b0751e98b3e13052aaa9cfa4452b5c66637af15677dc79fea",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -193,9 +193,9 @@
         "target-11"
       ],
       "mask": [],
-      "banks_sha256": "ef50e9fc93daec800f8d0d9437cf6527ae6cec16a4d84b786bc2a87525cde4fd",
+      "banks_sha256": "16a5390835e0167ab5ce5c07e9062c5623364c7a69d7c7a0e38ea5d1c001acaa",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-4": {
@@ -207,7 +207,7 @@
       "mask": [],
       "banks_sha256": "61c605c9a5686e9e99e3830266f7f2469a48b061d7ece756af37546d211be5f7",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-5": {
@@ -219,7 +219,7 @@
       "mask": [],
       "banks_sha256": "7b52dbe0400b14d66162f16534c1d3645ca719ed8f50cfccd9accc437f5c85bb",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-6": {
@@ -231,7 +231,7 @@
       "mask": [],
       "banks_sha256": "559aeb4e6254f35294c43f212393db812f683ca3dcda96c995d01563fd55ae98",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-7": {
@@ -243,7 +243,7 @@
       "mask": [],
       "banks_sha256": "fbfce558c1bb0a1b929369922d003080e9642e14239f554d0fd216469d46162a",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-8": {
@@ -255,7 +255,7 @@
       "mask": [],
       "banks_sha256": "454070bb4a3d200b0bbc2d775c237c61cc8ddfb4f79ef1593b11f0f7e7205979",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-9": {
@@ -268,7 +268,7 @@
       "mask": [],
       "banks_sha256": "2ad6ce50bff9e3dc4ee5857226b231ac95607b71bd898c05bd3006f83ba87209",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-10": {
@@ -280,18 +280,49 @@
       "mask": [],
       "banks_sha256": "d86bd3d2fb07f8bce7c3336b47b9f3eccbab100819a6910daa8411c68c35084b",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immune to enemies"
+      },
+      {
+        "number": 3,
+        "name": "Fewer moving enemies"
+      },
+      {
+        "number": 4,
+        "name": "One life only"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "a69d377a9707c98d124682e24c6bedf670f559dfc530aa5e35f2815f8a6bd1f9",
+    "patch_version": "1.2",
+    "patch_sha256": "71d881e4511dc7fc9472d02a4c2c6e3bcdd0458277680d44080dd8c1c38d6a70",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -315,12 +346,14 @@
       "publisher": "Mikro-Gen, 1985",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "three_weeks_in_paradise_sprites",
-      "nex_md5": "c02b34683dfc3fb06e88ccd51bac793f",
+      "nex_md5": "9533730730e671e8c2a78bc8b0462493",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 8 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 8 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator; One life only is new",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof_sha256": "1dd29e30e4aac61d7047f473d84701085cc0746a41ab32002984fe55fd0f5b16",
     "patch_proof": {

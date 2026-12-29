@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.frank-n-stein-re-booted",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "frank-n-stein-re-booted",
     "title": "Frank N Stein Re-booted"
@@ -50,7 +50,7 @@
       "mask": [],
       "banks_sha256": "1f923b68e784886923231fc9344e03b1c3723adc8c4433aeb1157f5f3c44a7de",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -4322,9 +4322,9 @@
           "length": 128
         }
       ],
-      "banks_sha256": "7ba93ebd431092dfc51e6af3b02e2d74f4fcff8df01f30c15a51e687ac5d5eff",
+      "banks_sha256": "0dacf411d36641dae25c4d9515e4dbbfcfbcf812527b7c4c527030b501b3ef16",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -8604,9 +8604,9 @@
           "length": 128
         }
       ],
-      "banks_sha256": "d94bfa66c2227e8a8ed60ae2488e4901a8f585b21885f92f229eade9c8cecdbe",
+      "banks_sha256": "8d456f358d283d57ad17eca5e59d9dde518633fceea405bd2df6acda67d3b14f",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -12886,9 +12886,9 @@
           "length": 128
         }
       ],
-      "banks_sha256": "c1f1afa523257dd1c9354d10416b2b1ac4089051793d09ee1ba1b89741de4447",
+      "banks_sha256": "15ea6cc91ab0fae3f2d3819e470c6cf4465ba4f78448e9462c6bab558282946a",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -17173,9 +17173,9 @@
           "length": 128
         }
       ],
-      "banks_sha256": "af0a45083b0b423d78af1964d393aa3788be14a42961ceb30466b03104503bbf",
+      "banks_sha256": "4fe9adec81b6061d279e80014ca90f855c948d54e5737f6c7188f114654f6b07",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -18082,6 +18082,22 @@
         "smoke-unlined-83e4",
         "smoke-83e4-see-through",
         "smoke-unlined-83e4-see-through"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -51328,10 +51344,15 @@
         "name": "Original see-through"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Immune to most dangers"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "ffce62a3151f5538e5ad805eb14f7d21790cc05b6d52027acb880559aa5168cf",
+    "patch_version": "1.1",
+    "patch_sha256": "0200ee00a8a2e8431aa663b16c318f6765696c7568b8d39208533018b0806cc0",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -51352,13 +51373,15 @@
     "patch_info": {
       "publisher": "Colin Stewart, 2011",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "Frank N Stein Re-booted (2011)(Colin Stewart)_sprites",
-      "nex_md5": "594941f0d262a10150b31284cff4bd32",
+      "nex_md5": "9a4c2a072f3390330b42553551d4466e",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them. Hold G and H together in play for the cheats.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator",
+      "changes": "1.1: cheats added; G and H held together in play open them."
     },
     "patch_proof_sha256": "eb497cd81b9202026e45b02a113ffbc67dec6b499f184faa34f6c47545971300",
     "patch_proof": {

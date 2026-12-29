@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.trantor-the-last-stormtrooper-1987-go",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "trantor",
     "title": "Trantor"
@@ -111,7 +111,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "cf3397a3a2cf8481e4f6b1bf6dc01e8b6135b87c18e2bff353ae167fe9852dba",
+      "banks_sha256": "58ac6133135af9bc4aa31d4b6bab76e894100469c3fdc37b2f6f362117278991",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -151,7 +151,21 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -160,8 +174,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "d612d4aae744d6ab523948e27386126da45f183266ed27e2d82dffa4c42766af",
-    "patch_version": "1.1",
+    "patch_sha256": "5aa9bbbf39e8e3bff60c65f393e91bed0cdc02fc9e44751c25af03e39a4c8863",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -214,13 +228,14 @@
       "patch_by": "Jon Attree",
       "fix_label": "Original colours",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.2",
       "build": "Trantor - The Last Stormtrooper (1987)(Go!)_sprites_loading",
-      "nex_md5": "ef270e801843d826eac56bf41afbc7d8",
+      "nex_md5": "4113e8037414e91fb3d8c754752e7168",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next. | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only)",
-      "cheats_source": "Infinite energy, Infinite time, Infinite ammo, Stop enemy respawns (the archive's No Enemies) and Block lethal contact (the archive's Immunity) are the archive POKEs for this release, renamed where the measured effect is narrower than the old name. Keep collected shield was found by tracing the shield pickup. All six off by default."
+      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next. | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "cheats_source": "Infinite energy, Infinite time, Infinite ammo, Stop enemy respawns (the archive's No Enemies) and Block lethal contact (the archive's Immunity) are the archive POKEs for this release, renamed where the measured effect is narrower than the old name. Keep collected shield was found by tracing the shield pickup. All six off by default.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "replay": "Three native recordings, 3,206 compared pictures with zero wrong pixels, the continuous ending, pace (within 1.4% of the original, every window within 2%) and interrupt checks (NexClash record trantor, verified 2026-11-28; this build is byte-identical to it).",

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.into-the-eagle-s-nest-1987-pandora-128k-a-a",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "into-the-eagle-s-nest",
     "title": "Into the Eagle's Nest"
@@ -48,7 +48,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "5e77016bd414cab5374fda2363d2cfc02d31bf36fe5844bc41d4dce4891e7c33",
+      "banks_sha256": "121ef0dc6b5202f50141bc728bf18c32a936d532414ccf9bd5dc251151d1c124",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -68,7 +68,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "ae2928402c7a12cc36d70e52e826de11d3400435c3fec0102457fe30bc4f4a58",
+      "banks_sha256": "8314261d4dcdb683d19a72c47a55d4018988de886ad6cd66e32f52453bf34544",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -197,6 +197,20 @@
       "effect": "display",
       "description": "The set's own colours: brown brick walls, grey and green soldiers, the player in green, red and tan fittings, the panel in blue, gold and the night sky with the castle. Menus black with yellow text. Nothing repainted.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -211,8 +225,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "0426ef8e62bd329830f00ac697a607403ac1964e4a4a7bfd6db2441dac67995b",
-    "patch_version": "1.4",
+    "patch_sha256": "8952322f8e4ead2b41150cbaaed15b0ab683c18a63b4ab474272d3e4aadfca9c",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -259,14 +273,14 @@
       "colours_by": "Ynicky",
       "fix_label": "128K build",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "into_the_eagles_nest v1.0 (NexClash main c086e2b + engine into_the_eagles_nest, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Ynicky (Spec256)",
-      "notes": "Keys: on the menu 1 to 4 pick controls (2 Kempston is set), 6 sound, 7 messages, 8 level, any other key plays, then pick a start level with the joystick and fire. Default: the original game, picture and pace; whole 8x8 tiles, so no colour clash and none claimed fixed. Enhanced, off by default: the Spec256 set's colours as they are. Fits a 1MB Next. Known issues: Enhanced pace in JNext -2.78% to +0.04% over whole runs, slowest 20-update stretch +0.38%; busy rooms lag less than the original; scrolling by rows slightly faster. The set's menus have no blue paper and no highlight bar, as the set has it; the WELCOME screen's thin box is missing. Missing: the archive's No death by TNT (not tested in play) and Infinite lives (no effect, the game has no lives); natural play to the end; hardware untested.",
-      "changes": "1.0: the original game on the Next, start-up only, with the loading screen from the (128K) tape; Enhanced colours from the Spec256 set, off by default: tiles and text on Layer 2, moved by its hardware offsets, the panel as sprites; three cheats from the archive, tested | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.3: Enhanced hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.4: the loading screen was scrambled: the (128K) tape stores it a character at a time along the diagonals, as its loader draws it, and the patch took those bytes as a plain screen; it is now in screen order, the 48K tape's picture",
+      "notes": "Keys: on the menu 1 to 4 pick controls (2 Kempston is set), 6 sound, 7 messages, 8 level, any other key plays, then pick a start level with the joystick and fire. Default: the original game, picture and pace; whole 8x8 tiles, so no colour clash and none claimed fixed. Enhanced, off by default: the Spec256 set's colours as they are. Fits a 1MB Next. Known issues: Enhanced pace in JNext -2.78% to +0.04% over whole runs, slowest 20-update stretch +0.38%; busy rooms lag less than the original; scrolling by rows slightly faster. The set's menus have no blue paper and no highlight bar, as the set has it; the WELCOME screen's thin box is missing. Missing: the archive's No death by TNT (not tested in play) and Infinite lives (no effect, the game has no lives); natural play to the end; hardware untested. Hold G and H together in play for the cheats.",
+      "changes": "1.0: the original game on the Next, start-up only, with the loading screen from the (128K) tape; Enhanced colours from the Spec256 set, off by default: tiles and text on Layer 2, moved by its hardware offsets, the panel as sprites; three cheats from the archive, tested | 1.1: Starts with the Next's DivMMC automap switched off | 1.2: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.3: Enhanced hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.4: the loading screen was scrambled: the (128K) tape stores it a character at a time along the diagonals, as its loader draws it, and the patch took those bytes as a plain screen; it is now in screen order, the 48K tape's picture | 1.5: G and H held together in play open the cheats.",
       "tested": "1.3: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; 1.2: Tang FPGA board: loads and plays; Run by script through the real loader on a NextZXOS 26.11 card copy, default, Enhanced and cheats; 1.0 not yet played by the owner; published at his request",
       "enhanced_1": "The set's own colours: brown brick walls, grey and green soldiers, the player in green, red and tan fittings, the panel in blue, gold and the night sky with the castle. Menus black with yellow text. Nothing repainted.",
-      "nex_md5": "50516ee9a1d3b9739754fb4d3e2ae136"
+      "nex_md5": "1f720f986efeac3ec59d07ee0637de1d"
     },
     "patch_proof": {
       "replay": "Default: no hooks, every snapshot bank byte for byte in the .nex, unchanged from the earlier review. Enhanced: 6 scripted recordings, 39171 frames, 629351 hooks run original and build from one state each: every register including R, all 48K RAM bar the site bytes and the dead stack, the clock, the MMU, the game's ports in order: IDENTICAL; 492921 tiles, 3614 characters, 78285 digits, 52 redraws and 576 columns against the set; 3757248 cells against the ULA at each update's end; 12 broken builds caught; 640 ABI cases; the start-up exact with and without NEXLOAD",

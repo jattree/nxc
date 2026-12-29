@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Kosmos
   Publisher   Atlantis Software, 1989
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -61,6 +61,7 @@
               (reported by Nuno, jattree/nxc#16)
               1.3: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.4: G and H held together in play open the cheats.
 
   Note        TOSEC 2025-03-13 names these files. Older TOSEC sets call the
               publisher Atlantis Software and number the [a] tapes
@@ -68,7 +69,8 @@
               accepted: TOSEC's [a2].tap (MD5
               01d3ad2f919fd78a0b6b53740c4c66a3), the [a3].tap with 257 zero
               bytes after it that end in a stray byte, which the .nxc format
-              refuses as a damaged tape.
+              refuses as a damaged tape. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite oxygen

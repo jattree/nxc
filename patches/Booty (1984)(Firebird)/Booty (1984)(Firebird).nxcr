@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.booty-1984-firebird",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "booty",
     "title": "Booty"
@@ -83,7 +83,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "c6542f86f2fe595becd7ff1de737dd3aeef0f9d3f1c173bd979cc57bccd18b62",
+      "banks_sha256": "750550c8ab49c14121441aa852e19dc99df24a5874dc4596aadfb6f5273da763",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -105,7 +105,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "5911b1446cd99788b91fe6aab7a19673ebfd8c6e614fd3de0aa52702b9d948f4",
+      "banks_sha256": "3a1cb404c159843ba68f2a2e36b357fde3a4ad90d49f59c2fba2ef785f1fd1fc",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -156,6 +156,20 @@
       "effect": "display",
       "description": "The Spec256 conversion's colours on every figure and all the scenery, drawn on a Layer 2 over the original screen: the title's ship, palm and chest, the wooden holds, keys, treasure and pirates. The set's own black behind everything. Its text keeps the game's ink.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -170,8 +184,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "27ddced3aab754b45f9c9dd2b44ea3e89189fc14964b1c635109b9618bbdc3fb",
-    "patch_version": "1.2",
+    "patch_sha256": "1053f15bd1c5e1fb665d9904f80dc090f1b87a3be32eeb62190df6c92ae66346",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -239,15 +253,15 @@
       "colours_by": "Ynicky",
       "fix_label": "Original colours",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "booty v1.0 (NexClash main c086e2b + engine booty, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Ynicky (Spec256)",
-      "notes": "Keys: menu 1 keyboard, 2 Interface 2, 3 cursor, 4 Kempston, 5 define keys, 0 start. Keyboard: 5 left, 8 right, 7 up, 6 down, A through a door, M sound, P pause. The original game: every figure and all the scenery are whole 8x8 cells printed with their own attribute, so it has no colour clash to remove. 48K, beeper music as the original. Fits a 1MB Next, Enhanced included. Known issues: pace in JNext against the original, music off in both to compare like with like, 4 holds x 3 seeds: whole runs default +0.49 to +0.62, Enhanced -1.00 to +0.99 percent; slowest 20-update stretch default +2.35, Enhanced +3.33 percent; with music on, a note at an update boundary moves a stretch several percent either way. Enhanced: the menu's three heading lines are black on black, as in the set (black ink on the set's black). Missing: the hidden game has no colours in Enhanced (Layer 2 goes off with its cheat); natural play past a few holds (others by a test call).",
+      "notes": "Keys: menu 1 keyboard, 2 Interface 2, 3 cursor, 4 Kempston, 5 define keys, 0 start. Keyboard: 5 left, 8 right, 7 up, 6 down, A through a door, M sound, P pause. The original game: every figure and all the scenery are whole 8x8 cells printed with their own attribute, so it has no colour clash to remove. 48K, beeper music as the original. Fits a 1MB Next, Enhanced included. Known issues: pace in JNext against the original, music off in both to compare like with like, 4 holds x 3 seeds: whole runs default +0.49 to +0.62, Enhanced -1.00 to +0.99 percent; slowest 20-update stretch default +2.35, Enhanced +3.33 percent; with music on, a note at an update boundary moves a stretch several percent either way. Enhanced: the menu's three heading lines are black on black, as in the set (black ink on the set's black). Missing: the hidden game has no colours in Enhanced (Layer 2 goes off with its cheat); natural play past a few holds (others by a test call). Hold G and H together in play for the cheats.",
       "enhanced_1": "The Spec256 conversion's colours on every figure and all the scenery, drawn on a Layer 2 over the original screen: the title's ship, palm and chest, the wooden holds, keys, treasure and pirates. The set's own black behind everything. Its text keeps the game's ink.",
-      "changes": "1.0: the original game with Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); no game byte changed in the default, no hook; Enhanced colours, a menu option, off by default, from the Spec256 set; the tape's loading screen; eight tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: the original game with Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); no game byte changed in the default, no hook; Enhanced colours, a menu option, off by default, from the Spec256 set; the tape's loading screen; eight tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy in default, Enhanced and with all cheats. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "The archive's .pok for this release: eight of its entries, tested; the hidden game's own three need a typed value or its cheat, left out.",
-      "nex_md5": "5fa9ab15cd91d6041cc67521cd5cf6c5"
+      "nex_md5": "451739b3c11a64627229f199b07e245e"
     },
     "patch_proof": {
       "replay": "5 scripted recordings (title, menus, define keys, play, 21 holds by a test call, game over, a new game, the hidden game), 32815 frames: 269627 hooks in Enhanced run original and build from one state each, every register with R and all 48K RAM; Layer 2 against an independent picture from the set's planes on 3655 pictures; 21 broken builds all caught. The default look has no hook; nextboot.rom_paths over 26.11's ROM3.",

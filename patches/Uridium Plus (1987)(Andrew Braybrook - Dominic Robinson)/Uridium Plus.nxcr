@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.uridium-plus",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "uridium-plus",
     "title": "Uridium Plus"
@@ -74,7 +74,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "5c4ebe21054d97560cb8843138f368ecf14eac530f8fbb5608a822d6b7b26fe2",
+      "banks_sha256": "5c9d65cc71b80a9e7ca431dc148a3666ac61b7ddb1170877be4c9cfe7f6aa5f2",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial"
@@ -108,6 +108,19 @@
       ],
       "assets": [
         "sprite-patterns"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
       ]
     }
   },
@@ -160,8 +173,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "3e6eef7887bf46a09e26d111398919f62ed5a1c81fcd326c721f102fa282442a",
+    "patch_version": "1.2",
+    "patch_sha256": "e4fb393d903776a3068355eaaf5d82d31b8ed71fe2fac953dc9a5f1fe9ed1736",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -184,14 +197,15 @@
       "publisher": "Andrew Braybrook - Dominic Robinson, 1987",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "uridium_plus_sprites",
-      "nex_md5": "83d8661268900d117b00e90ba371e97d",
+      "nex_md5": "0522f237150475b10f84227e6e525537",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only) | 1.2: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof_sha256": "890f8fa0ec0d6a551f36ce581145473fbbb953f2a032805f271cecace829f729",
     "patch_proof": {

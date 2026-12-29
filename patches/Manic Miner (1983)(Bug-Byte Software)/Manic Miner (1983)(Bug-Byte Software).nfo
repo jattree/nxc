@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Manic Miner
   Publisher   Bug-Byte, 1983
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -50,6 +50,7 @@
 
   Changes     1.1: accepts 8 more known dumps (same game memory, tested with
               the python tool only)
+              1.2: G and H held together in play open the cheats.
 
   Note        Keys: O and P left and right, SPACE jumps, ENTER starts from the
               title. Willy, the guardians, Eugene, the Skylabs, Kong, the
@@ -57,7 +58,9 @@
               half the colour of whatever cell he stands in. The caverns and
               the panel stay as the game draws them; the game-over boot and
               the swordfish ending keep their clash. The Bug-Byte release,
-              from its tape.
+              from its tape. Hold G and H together in play for the cheats. G
+              no longer pauses (A, S, D and F still do) and H no longer
+              switches the tune (J, K, L and ENTER still do).
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hudson Hawk
   Publisher   Ocean, 1991
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -29,10 +29,13 @@
 
   Pace        original (-0.52% measured)
 
+  Changes     1.1: G and H held together in play open the cheats.
+
   Note        New features: Joystick, Sinclair 1 (option). Options on the
               menu, all off by default: Joystick: Sinclair 1: A joystick plays
               as a Sinclair one. Needs core 3.01.10+; No figure outlines: The
-              figures without the thin line round them.
+              figures without the thin line round them. Hold G and H together
+              in play for the cheats. H no longer pauses: this menu does.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

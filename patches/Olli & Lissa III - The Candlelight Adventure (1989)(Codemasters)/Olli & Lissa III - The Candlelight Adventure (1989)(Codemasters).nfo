@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Olli & Lissa III: The Candlelight Adventure
   Publisher   Codemasters, 1989
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -57,6 +57,7 @@
               1.2: the loading picture shows while the patch applies
               1.3: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.4: G and H held together in play open the cheats.
 
   Note        Olli and the creatures are hardware sprites laid on their own
               pixels, so they no longer take the colours of the room they
@@ -65,7 +66,7 @@
               ups and the panel do not move and stay as the game draws them.
               Proven on two machine-played recordings of the first seven
               rooms; a figure the patch does not know is left as the game
-              draws it.
+              draws it. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

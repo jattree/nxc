@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Comando Tracer
   Publisher   Dinamic Software
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -47,12 +47,14 @@
               its sprites over them).
               1.2: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Language: Spanish, as the game is, or English: the menu, key
               labels, intro, briefing, phase title and closing message from
               the 1992 English release. The text is replaced in place, the
               same length; the game logic, the sprites and the cheats are the
-              same with either language.
+              same with either language. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dun Darach
   Publisher   Gargoyle Games, 1985
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -67,12 +67,18 @@
 
   Changes     1.2: accepts 4 more snapshots that differ in a few bytes of the
               start (python tool only)
+              1.3: cheats added; G and H held together in play open them.
 
   Note        New features: the street scrolls smoothly, every frame. Options
-              on the menu, all off by default: Original scroll steps.
+              on the menu, all off by default: Original scroll steps. Hold G
+              and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Start with 999,999 iridi
+   2  Characters stand still
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

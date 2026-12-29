@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.nodes-of-yesod",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "nodes-of-yesod",
     "title": "Nodes of Yesod"
@@ -131,7 +131,7 @@
           "length": 256
         }
       ],
-      "banks_sha256": "02bf40f22a7448d5afb13676e36825108897bc04f9efadccf8bdf56f34a78f0f",
+      "banks_sha256": "a0caf85c265175bfb3dd0da8f857404dcdc7c52df128ba67cdfbd4383e8dd556",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -211,7 +211,7 @@
           "length": 256
         }
       ],
-      "banks_sha256": "773adef6fa33d885863f54b6340fc1a5f8cc113add6d3b00bed05d1de6d4d0ee",
+      "banks_sha256": "8bee6d8cb71330cf3af45291e15827540424e4ec3a97e0d30bfcbe00649f284a",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -317,7 +317,7 @@
           "length": 8
         }
       ],
-      "banks_sha256": "ba9f3cfc3d4e73e75e41f1324f32583b8ef9169bff260ef67ae45a892c6f9931",
+      "banks_sha256": "93883a552df653442c1e015998816aa4e08bd43c36a18d62c6ec049b30f056ac",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -428,7 +428,7 @@
           "length": 8
         }
       ],
-      "banks_sha256": "afaedf1c6c64c4fd279c19cba28c120c4d7a0184bbb107fbd0ea071766895ca0",
+      "banks_sha256": "e042d6455fab7dc60be05f3654b2d187d37e7bdc2e927415d9337fa8947710aa",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -600,6 +600,22 @@
       ],
       "assets": [
         "trainer-table"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -825,8 +841,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.9",
-    "patch_sha256": "184127e96a2c3cfaf1cc4142ca52b22babbcf1c6bc9656213498f31b4fb722bc",
+    "patch_version": "1.10",
+    "patch_sha256": "0a495eb5cfd54aa5fec4f4d52165f63bdffce1506d6e5605d3aa038439023121",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -846,13 +862,13 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.9",
+      "version": "1.10",
       "nxb": "nodes-of-yesod-1985 nodes-of-yesod.backdrops.1 1 24:1024",
       "build": "nodes_of_yesod_v1_8_nxb",
-      "nex_md5": "f4c050769b8d2ad7636bdd8848660ad3",
+      "nex_md5": "5028be58a010fa34bdbe73bf1ead5deb",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
-      "notes": "1 keyboard; Z/X move; Q jump; A mole. Enhanced colours and Painted scenery are independent and off by default. Painted scenery: a surface aurora or distant cavern walls, chosen automatically, from the .nxb picture pack of the same name beside this patch (without it, black backgrounds; needs the NXC loader of 26.12.16 or later). Plays at the original's pace in JNext, 2026-11-08, same input and game state equal at every update, default, Enhanced and Backdrops, 4 runs of up to 1,500 updates: overall +0.1 to +0.5%, quiet -0.2 to +0.2%, busy 0.0 to +0.9%. Known issues: slowest stretch of 20 updates +3.7% (one of 284; all others within 2.1%); now and then the player breaks up into sprite pieces during the death animation, clearing on respawn (not yet reproduced or fixed); the original's collision-loop bug remains. Missing: caverns not measured; the ending not checked; hardware untested.",
-      "changes": "1.5: final owner sprite pass, 456 exact-palette pixels across 12 mole and enemy-spaceman graphics. Only sprite patterns changed; HUD, code, palettes, backdrops and timing retained. 1.6: the game now holds the original's pace; 1.5 ran up to 3.8% fast in busy scenes and up to 16% slow in short stretches. Art unchanged. | 1.7: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.8: Backdrops is now Painted scenery; its two pictures are read from the .nxb picture pack beside the patch at start-up and are no longer carried in the .nxc | 1.8: needs the NXC loader of 26.12.16 or later for Painted scenery | 1.9: accepts 2 more known dumps (same game memory, tested with the python tool only)",
+      "notes": "1 keyboard; Z/X move; Q jump; A mole. Enhanced colours and Painted scenery are independent and off by default. Painted scenery: a surface aurora or distant cavern walls, chosen automatically, from the .nxb picture pack of the same name beside this patch (without it, black backgrounds; needs the NXC loader of 26.12.16 or later). Plays at the original's pace in JNext, 2026-11-08, same input and game state equal at every update, default, Enhanced and Backdrops, 4 runs of up to 1,500 updates: overall +0.1 to +0.5%, quiet -0.2 to +0.2%, busy 0.0 to +0.9%. Known issues: slowest stretch of 20 updates +3.7% (one of 284; all others within 2.1%); now and then the player breaks up into sprite pieces during the death animation, clearing on respawn (not yet reproduced or fixed); the original's collision-loop bug remains. Missing: caverns not measured; the ending not checked; hardware untested. Hold G and H together in play for the cheats.",
+      "changes": "1.5: final owner sprite pass, 456 exact-palette pixels across 12 mole and enemy-spaceman graphics. Only sprite patterns changed; HUD, code, palettes, backdrops and timing retained. 1.6: the game now holds the original's pace; 1.5 ran up to 3.8% fast in busy scenes and up to 16% slow in short stretches. Art unchanged. | 1.7: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.8: Backdrops is now Painted scenery; its two pictures are read from the .nxb picture pack beside the patch at start-up and are no longer carried in the .nxc | 1.8: needs the NXC loader of 26.12.16 or later for Painted scenery | 1.9: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.10: G and H held together in play open the cheats.",
       "tested": "Played by the owner in JNext 2026-11-05, default and Enhanced with his final painting pass: approved; 1.6 through the real loader in JNext, default, Enhanced and Backdrops. NexClash differential verification of every look on the recordings, with and without the pack; the start-up read of the pack by its own unit tests on a simulated card; simulated boot of every build. Emulator: OverSpec under NextZXOS with a test build that has the pack's path written in. 1.8 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
       "enhanced_1": "Latest owner-painted sprites and matching pink/grey/orange HUD portrait. Exact flat colours, including deliberate black detail and painted interior pixels; no outside outline.",
       "nexclash": "bleughb/nexclash nxb-nodes-of-yesod (record nodes_of_yesod)"

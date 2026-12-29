@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.that-sinking-feeling",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "that-sinking-feeling",
     "title": "That Sinking Feeling"
@@ -53,7 +53,7 @@
           "length": 9216
         }
       ],
-      "banks_sha256": "0eac0705a9ed4c58414810d09de4615be6d64196031364eeaa948c9886e1de87",
+      "banks_sha256": "aa215cab8098901b2ccab7453952e1bbc9e06e20b55bef3c5643a73daf3b55ba",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -95,7 +95,7 @@
           "length": 3392
         }
       ],
-      "banks_sha256": "fb83e6292b9f4623a23daacbc319de746582d88afe111cf1680fb4f75881b52e",
+      "banks_sha256": "892a03f84927b5f305eef51f25f9816b885f26ae6132941047bcd7b8caef94eb",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -145,7 +145,7 @@
           "length": 3392
         }
       ],
-      "banks_sha256": "a97c3e00b3828567052f2c6ccc31a51b8610f27f7854a08847fc5e181c0277a5",
+      "banks_sha256": "76ca7e349ae0365733d3d57a1c5134ed3d27ac6f09d3844fb6e5de8c49b35697",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -282,6 +282,21 @@
       ],
       "assets": [
         "trainer-table"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1"
       ]
     }
   },
@@ -554,8 +569,8 @@
     "option_rules": [
       "Painted scenery needs Enhanced"
     ],
-    "patch_version": "1.3",
-    "patch_sha256": "a6f9826488b8717a55fc8341df9b1e96c1fa5d900ee1445eb2f416ce76810fb4",
+    "patch_version": "1.4",
+    "patch_sha256": "e5fe9e8b65bcfd5c0030f021b24822f6ea4358888bc6df509a50d3aa6b137475",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -573,14 +588,14 @@
       "publisher": "Sunteam, 2017",
       "patch_by": "Jon Attree",
       "colours_by": "Ynicky",
-      "version": "1.3",
       "build_screen": "nex",
+      "version": "1.4",
       "nxb": "that-sinking-feeling-2017 that-sinking-feeling.backdrops.1 1 42:1024",
       "build": "that_sinking_feeling v1.3 nxb",
-      "nex_md5": "98cf0e0113fc6c627a24de26362c3fde",
+      "nex_md5": "e8176c1cd6baf3daeed7cbc196eecbf9",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Ynicky (Spec256)",
-      "notes": "Keys: any key starts, Q rise, O left, P right (redefinable by the game's table: none offered). The original look with the clash gone: the game draws figures straight on the screen, and in a cell of scenery a figure took that cell's colour. Here figures and objects are hardware sprites in their own pale yellow over the original screen, with the game's own ULA+ palette on a Next. 128K tape, AY music. Fits a 1MB Next, Enhanced included. Painted scenery puts the set's backdrops behind Enhanced colours (and turns it on), read at the start from the .nxb picture pack of the same name beside this patch; without it Enhanced plays on black. Known issues: pace in JNext against the original, 4 rooms x 3 seeds, game state in lockstep: whole runs default -0.90 to +0.01, Enhanced -0.90 to +0.69 percent; slowest 20-update stretch default +0.44, Enhanced +1.99 percent. Missing: natural play past the first rooms (others by a test poke); hardware untested, ULA+ included.",
-      "changes": "1.0: figures and objects are hardware sprites in their own colour over the original screen, the plots run at 28 MHz, which pays for the hooks; the tape's 128K version with its AY music; the tape's loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); Enhanced colours, a menu option, off by default, from the Spec256 set; one tested cheat | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.3: the set's seven backdrops move out of Enhanced colours into the .nxb picture pack beside the patch, read once at the start; their line is Painted scenery: off by default, it needs Enhanced colours | 1.3: needs the NXC loader of 26.12.16 or later for Painted scenery",
+      "notes": "Keys: any key starts, Q rise, O left, P right (redefinable by the game's table: none offered). The original look with the clash gone: the game draws figures straight on the screen, and in a cell of scenery a figure took that cell's colour. Here figures and objects are hardware sprites in their own pale yellow over the original screen, with the game's own ULA+ palette on a Next. 128K tape, AY music. Fits a 1MB Next, Enhanced included. Painted scenery puts the set's backdrops behind Enhanced colours (and turns it on), read at the start from the .nxb picture pack of the same name beside this patch; without it Enhanced plays on black. Known issues: pace in JNext against the original, 4 rooms x 3 seeds, game state in lockstep: whole runs default -0.90 to +0.01, Enhanced -0.90 to +0.69 percent; slowest 20-update stretch default +0.44, Enhanced +1.99 percent. Missing: natural play past the first rooms (others by a test poke); hardware untested, ULA+ included. Hold G and H together in play for the cheats.",
+      "changes": "1.0: figures and objects are hardware sprites in their own colour over the original screen, the plots run at 28 MHz, which pays for the hooks; the tape's 128K version with its AY music; the tape's loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); Enhanced colours, a menu option, off by default, from the Spec256 set; one tested cheat | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.3: the set's seven backdrops move out of Enhanced colours into the .nxb picture pack beside the patch, read once at the start; their line is Painted scenery: off by default, it needs Enhanced colours | 1.3: needs the NXC loader of 26.12.16 or later for Painted scenery | 1.4: G and H held together in play open the cheats.",
       "tested": "1.3: NexClash differential verification of the 29 recordings on Enhanced (no pack) and on Enhanced with Painted scenery's pictures read, the default on three; the set-up's pack read on a model card through every path (the shared reader's own code); simulated boot of every build. Emulator: OverSpec under NextZXOS 26.11a with a test build that has the pack's path written in: the pack, no pack, a spoilt entry, another game's pack; the release candidate with nxc main's loader. Earlier: 1.2: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; Run by script through the real loader on a NextZXOS 26.11 card copy in default, Enhanced and with the cheat. 1.3 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
       "enhanced_1": "The Spec256 conversion's colours on every block, figure and object: Layer 2 for the scenery, sprites for the figures; the game's ULA+ palette off, as the set is painted for the Spectrum's colours. The set's backdrops (the wreck on the title and six underwater scenes, changing with the room by the set's own rules) are the Painted scenery line's, read from the .nxb picture pack; without them the blocks are on black.",
       "cheats_source": "The archive's .pok for this release: its one entry, tested."

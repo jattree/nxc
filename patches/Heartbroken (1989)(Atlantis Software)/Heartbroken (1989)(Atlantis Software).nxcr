@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.heartbroken-1989-atlantis-software",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "heartbroken",
     "title": "Heartbroken"
@@ -69,7 +69,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "90ecaf45e575a14d5dc3789c433d1277673a4d4a89e20f46c84353d5c79bbe50",
+      "banks_sha256": "1d0706952cce71247be971c8aaf468ec658c1e0c8d41af1bd95cbbe710f7b862",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -83,7 +83,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "90ecaf45e575a14d5dc3789c433d1277673a4d4a89e20f46c84353d5c79bbe50",
+      "banks_sha256": "1d0706952cce71247be971c8aaf468ec658c1e0c8d41af1bd95cbbe710f7b862",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -97,7 +97,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "90ecaf45e575a14d5dc3789c433d1277673a4d4a89e20f46c84353d5c79bbe50",
+      "banks_sha256": "1d0706952cce71247be971c8aaf468ec658c1e0c8d41af1bd95cbbe710f7b862",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -150,12 +150,28 @@
       "spans": []
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-1"
+      ]
+    }
+  },
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "5f8da4fc70afd4d0cb905da2ed16621157bbf0d39be56024b527385cc482f85b",
-    "patch_version": "1.1",
+    "patch_sha256": "0e5bdb7fa767a3587da0ea0ddcaf03c108f4606a475bca934c2c580ac8358ea2",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -195,12 +211,13 @@
       "publisher": "Atlantis Software, 1989",
       "fix_label": "Figure colours",
       "build_screen": "383",
-      "version": "1.1",
-      "nex_md5": "f205cc013390f38571ab188dcef8a70e",
+      "version": "1.2",
+      "nex_md5": "d6be8433d723384e3c7f58bc78f4bc47",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "cheats_source": "Infinite lives and Immunity are the archive POKEs for this release, each checked in play. One-hit firebolt was written for this patch: an enemy hit by a firebolt is defeated at once, with the game's own defeat effect. All three off by default.",
-      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "replay": "Full archive (24894 frames) and contact (950 frames) passed.",

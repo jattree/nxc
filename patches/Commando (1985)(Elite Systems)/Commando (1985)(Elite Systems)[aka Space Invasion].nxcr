@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.commando-1985-elite-systems-aka-space-invasion",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "commando",
     "title": "Commando"
@@ -90,7 +90,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "73b28220f4d856e384e313ba1489f4ead5e03e9960f704383607ade13fe8a8f5",
+      "banks_sha256": "4ce37f2b471e14857be53bc6e0882ba9abccc7f7f84e2bb84dcac2ff76fd10a8",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -113,7 +113,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "dae582096d5e9e7c728f1cd3b331a0260de54b281ca4180125adeb22e721c279",
+      "banks_sha256": "6ea8610c3bb5ba09b073c6fddbe29279556ee66859363497da64d0d4d51c72ac",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -137,7 +137,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "ae5c455e121263749fd1fcf17d7e097fc007f56fe232aefd2f40b0ab5c807e8c",
+      "banks_sha256": "e6ecc8e2ad844272478f61ba3c88f31a92b7183ebdcd1208a8b16d4c6921da9d",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -164,7 +164,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "fe3e4b3dc0dcf324b4df01596e414335eb04c1d22830d80b61e8273f73756167",
+      "banks_sha256": "b964ea10b8658c1edd8eff1155145940174cb601b015e34f5954f12d8f9efa42",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -789,6 +789,22 @@
       "effect": "display",
       "description": "Select Enhanced in the NXC menu.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-1-0"
+      ]
     }
   },
   "credits": [
@@ -799,8 +815,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "91bc34129d01aafd60eb249422de8067366011cb34afe0ab70dc07f5e782655c",
-    "patch_version": "1.6",
+    "patch_sha256": "3da3df2a50d604a3d6e0eca2c995051c560355e210fdfc05679ed5bdb3ac087c",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 1,
@@ -853,14 +869,14 @@
       "publisher": "Elite Systems",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.7",
       "build": "commando_start128_sprites (NexClash branch nexttang/commando-pace, alt ROM rom3 fill with the v2.10 fix-ups; loading screen)",
-      "nex_md5": "442d4cb602374e0ee669a3623c8f5369",
+      "nex_md5": "843064f593d94411bb228bfd98b53f75",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (0-127) (asks the player for a value), Grenades (0-99) (asks the player for a value), Immune To Jeeps (not added: sets the same hit flag that Immunity ignores, so Immunity covers it), Immune To Motor Cycles (not added: same hit flag, covered by Immunity), No Ammo Shooting (not added: not a player cheat), No Grenades Shooting (not added: not a player cheat), Double Fire (not added: not proven, outside the published selection), Only One Enemy Moves (not added: not proven, outside the published selection), No Jeeps (not added: not proven, outside the published selection), No Motor Cycles (not added: not proven), No Trucks (not added: not proven), Lots of enemies (not added: makes the game harder)",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. | 1.5-rc1: Area 1 rifle and grenade tested in OverSpec in all four colour/audio combinations. Jon Attree tested this candidate on a physical ZX Spectrum Next on 2026-12-02.",
-      "notes": "Enhanced colours requires a 2 MB Next. For two-button play, use a Mega Drive compatible pad in Mega Drive mode. At the title press J, then 1 for Kempston, then S to start. B fires the rifle and C throws a grenade. Holding the main fire button can still throw a grenade.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at | 1.2: the game holds the original's pace in busy scenes, where 1.1 lost whole frames: its logic now pays in advance for the sprite updates' time, down to the game's own frame sync. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: Retire stale soldier sprite slots at the end of each game update. Enhanced: eight painted playfields, live gates, clipped actors and vehicles. Optional Atari ST music and effects mixed on one YM, with a brighter rifle attack. | 1.5: Show player rifle rounds on Enhanced playfields. Kempston Fire 2 throws grenades. | 1.6: accepts 3 more known dumps (same game memory, tested with the python tool only)",
+      "notes": "Enhanced colours requires a 2 MB Next. For two-button play, use a Mega Drive compatible pad in Mega Drive mode. At the title press J, then 1 for Kempston, then S to start. B fires the rifle and C throws a grenade. Holding the main fire button can still throw a grenade. Hold G and H together in play for the cheats.",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at | 1.2: the game holds the original's pace in busy scenes, where 1.1 lost whole frames: its logic now pays in advance for the sprite updates' time, down to the game's own frame sync. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: Retire stale soldier sprite slots at the end of each game update. Enhanced: eight painted playfields, live gates, clipped actors and vehicles. Optional Atari ST music and effects mixed on one YM, with a brighter rifle attack. | 1.5: Show player rifle rounds on Enhanced playfields. Kempston Fire 2 throws grenades. | 1.6: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.7: G and H held together in play open the cheats.",
       "title": "Commando"
     },
     "patch_proof": {

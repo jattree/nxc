@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Majikazo
   Publisher   RetroWorks, 2012
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -26,6 +26,11 @@
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats. H no longer
+              pauses: this menu does.
 
 -- MENU ----------------------------------------------------------------------
    1  One key needed

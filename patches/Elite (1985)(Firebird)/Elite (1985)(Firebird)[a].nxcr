@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.elite-1985-firebird-a",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "elite",
     "title": "Elite"
@@ -64,7 +64,7 @@
       "banks_sha256": "4af1246de062738e19d109e02c97847e3c3b274f21a693087d5bddddddf5308d",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -76,10 +76,10 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "4f2208a35ec8dbe19badb7ccda01304fd484a83e982a1513120fc4e8ed733ec2",
+      "banks_sha256": "3005e5fd0ad7dfbe40daf5a839bc9e9905f60744a5587bc44b6a5a467e7b6a64",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "loading-screens": "partial"
       }
     },
@@ -98,10 +98,10 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "ba4b836697d30cdcb3a1fbca28a409fd52ad8e40c2787cd93f63f21fd622f5ec",
+      "banks_sha256": "f0a617ea89b7cb11821e97da0be688e621fce9bc5020f48740bf25e13fd233fe",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "set-1": {
@@ -119,10 +119,10 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "cdd9222f1a81f50a00955660c632c2b67ddb40db133a448508935b0c7d86773f",
+      "banks_sha256": "ff0e16b04fc81b0918c6b8ad0047c7cf745abb36c61a6521f503597be23bdda7",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     }
   },
@@ -173,6 +173,21 @@
       "effect": "other",
       "description": "Russian hack gameplay, changes the game logic: the hack's code+data swapped in (mkhack.py; its fonts, stars, fills, clipper, stack in screen come along; disk save/load off). Lockstep: build vs the unhooked swapped game, 16 cases PASSED; CSpect boot/status/launch/flight/encounters. Hack logic itself not verified (its own code)",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1"
+      ]
     }
   },
   "credits": [
@@ -183,8 +198,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "33cd2de0fe8f077159c216ee8a473563b465d085c57f6df0723360290fbf15f5",
-    "patch_version": "1.1",
+    "patch_sha256": "2337a424040dd46d9dcaef7cd97bd5af0ef472ca089d35f160feb80737eb3e53",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -197,7 +212,12 @@
         "name": "Russian hack gameplay"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      }
+    ],
     "option_rules": [
       "Russian hack gameplay excludes Bigger pirate packs"
     ],
@@ -225,13 +245,14 @@
       "patch_by": "Dean Woodyatt",
       "fix_label": "Next build",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.2",
       "build": "Elite_t1_loading",
-      "nex_md5": "3853cf919f95d28660f381e812597086",
+      "nex_md5": "b030ceeaa66bedae5bdee003a8e53a63",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.0: the standard release from its tape, original look and pace; IM 2 fix; 50 fps title ship; Elite.scr loading screen from ENTER; two gameplay toggles | 1.1: accepts 2 more known dumps (same game memory, tested with the python tool only)",
-      "notes": "The \"[a]\" tape: the Lenslok check is skipped (the build starts at the game's entry after it, at the title with \"Load New Commander (Y/N)?\"). Original look and 3.5 MHz. Changes: the IM 2 interrupt works whatever the Next puts on the bus, and the title screens' rotating ship is redrawn every frame (50 fps) at the original turning speed by the game's own draw. Toggles, off by default, one at a time: \"Bigger pirate packs\" (3-6 a pack, not 3-4) and \"Russian hack gameplay\" (the Russian 128K hack's code and data: its ships, fonts, stars, fills; disk save / load off). Keys: M / N roll, S / X pitch, SPACE / SYMBOL SHIFT faster / slower, A laser, T / F target / fire missile, 1-4 views (1 launches), H hyperspace, I / O charts, K market, L status, P data, ENTER inventory. Known issues: hardware untested; the hack toggle's own logic is not verified.",
-      "tested": "Lockstep verify against the original and the CSpect emulator; not yet played on a Next"
+      "changes": "1.0: the standard release from its tape, original look and pace; IM 2 fix; 50 fps title ship; Elite.scr loading screen from ENTER; two gameplay toggles | 1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "notes": "The \"[a]\" tape: the Lenslok check is skipped (the build starts at the game's entry after it, at the title with \"Load New Commander (Y/N)?\"). Original look and 3.5 MHz. Changes: the IM 2 interrupt works whatever the Next puts on the bus, and the title screens' rotating ship is redrawn every frame (50 fps) at the original turning speed by the game's own draw. Toggles, off by default, one at a time: \"Bigger pirate packs\" (3-6 a pack, not 3-4) and \"Russian hack gameplay\" (the Russian 128K hack's code and data: its ships, fonts, stars, fills; disk save / load off). Keys: M / N roll, S / X pitch, SPACE / SYMBOL SHIFT faster / slower, A laser, T / F target / fire missile, 1-4 views (1 launches), H hyperspace, I / O charts, K market, L status, P data, ENTER inventory. Known issues: hardware untested; the hack toggle's own logic is not verified. Hold G and H together in play for the cheats.",
+      "tested": "Lockstep verify against the original and the CSpect emulator; not yet played on a Next",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },
     "patch_proof": {
       "toggle_1": "Bigger pirate packs, changes the game logic: 3-6 pirates per pack (hack B96F AND 3), std 3-4. Engine build of the toggled start = this variant byte for byte; lockstep verify vs the toggled original 16 cases PASSED; CSpect pack of 5 seen",

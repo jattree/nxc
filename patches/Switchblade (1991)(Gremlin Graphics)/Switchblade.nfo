@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Switchblade
   Publisher   Gremlin Graphics, 1991
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -41,6 +41,9 @@
 
   Changes     1.1: accepts 1 more known dump (same game memory, tested with
               the python tool only)
+              1.2: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Invincibility

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.silkworm-1989-virgin-games-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "silkworm",
     "title": "Silkworm"
@@ -55,7 +55,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "f3d372bc03458e70f593091504f4cc52fa35953ad0cb0d878ca89847257f76fb",
+      "banks_sha256": "c75cf658da9fde97992433778d34d44aacd159b665ac900a42aff2412bde7dfa",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -75,7 +75,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "95faf457630b015522b6ed52a64e20a571144ad87b6669c18fb2e93999d3b242",
+      "banks_sha256": "177bb8f9a64b624b18d0d8fcd191799661ade48bd8bc63c55b3b7372489f23c2",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -124,6 +124,20 @@
       "effect": "display",
       "description": "The set's own colours: green helicopter and jeep, red and orange enemies, coloured turrets and bubbles, the set's ground for each wave, the tan and red logo.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -138,8 +152,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "ef7620e36083ebbca0a3d64ef52b98e75fd4284f47388dde5b6f6778b895e0c4",
-    "patch_version": "1.3",
+    "patch_sha256": "57169414c5e9296019431f9e2fa775adece06d525492f8ce3ea79bacc02624d6",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -186,15 +200,15 @@
       "patch_by": "Jon Attree",
       "colours_by": "Ynicky",
       "fix_label": "128K build",
-      "version": "1.3",
       "build_screen": "nex",
+      "version": "1.4",
       "build": "silkworm v1.0 (NexClash main c086e2b + engine silkworm, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Ynicky (Spec256)",
-      "notes": "Keys: on the title 1 to 4 pick the helicopter's controls (3 keyboard, 4 Kempston), 5 to 8 the jeep's (7 keyboard, 8 Kempston), 0 starts. Keyboard: O left, P right, Q up, A down, SPACE fire. Default: the original game, picture and pace; white figures on black never reach the ground, so no colour clash and none claimed fixed. Enhanced, off by default: the Spec256 set's colours as they are. Fits a 1MB Next. Known issues: Enhanced pace in JNext -2.80% to -0.47% over whole runs, slowest 20-update stretch +1.72% in play, +15.65% once at the end of GAME OVER; the title's logo can blink when a control is picked. Missing: the archive's Immunity (no effect found) and Bullets (ask for a value) cheats; natural play to the end; hardware untested.",
-      "changes": "1.0: the original game on the Next, start-up only, with a loading screen from the same game's Mastertronic Plus tape; Enhanced colours from the Spec256 set, off by default: figures, stars and ground on Layer 2, the title's logo, the jeep's lives as sprites; three cheats from the archive, tested | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.3: Enhanced hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture",
+      "notes": "Keys: on the title 1 to 4 pick the helicopter's controls (3 keyboard, 4 Kempston), 5 to 8 the jeep's (7 keyboard, 8 Kempston), 0 starts. Keyboard: O left, P right, Q up, A down, SPACE fire. Default: the original game, picture and pace; white figures on black never reach the ground, so no colour clash and none claimed fixed. Enhanced, off by default: the Spec256 set's colours as they are. Fits a 1MB Next. Known issues: Enhanced pace in JNext -2.80% to -0.47% over whole runs, slowest 20-update stretch +1.72% in play, +15.65% once at the end of GAME OVER; the title's logo can blink when a control is picked. Missing: the archive's Immunity (no effect found) and Bullets (ask for a value) cheats; natural play to the end; hardware untested. Hold G and H together in play for the cheats.",
+      "changes": "1.0: the original game on the Next, start-up only, with a loading screen from the same game's Mastertronic Plus tape; Enhanced colours from the Spec256 set, off by default: figures, stars and ground on Layer 2, the title's logo, the jeep's lives as sprites; three cheats from the archive, tested | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.3: Enhanced hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.4: G and H held together in play open the cheats.",
       "tested": "1.3: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; 1.2: Tang FPGA board: loads and plays; Run by script through the real loader on a NextZXOS 26.11 card copy, default, Enhanced and cheats; 1.0 not yet played by the owner; published at his request",
       "enhanced_1": "The set's own colours: green helicopter and jeep, red and orange enemies, coloured turrets and bubbles, the set's ground for each wave, the tan and red logo.",
-      "nex_md5": "696d4c1811af50f822fdcbd0080602cb"
+      "nex_md5": "a3c7f28dcf2d1e5bf9a862995f143466"
     },
     "patch_proof": {
       "replay": "Default: no hooks, every snapshot bank byte for byte in the .nex, unchanged from the earlier review. Enhanced: 7 scripted recordings, 42006 frames, 425828 hooks run on the verifier: every register with R, all 48K RAM bar the sites and dead stack, the clock and MMU against the original at each; 9459 back-buffer pictures, 271208448 pixels, against a model that reads the set afresh; 12 broken builds caught",

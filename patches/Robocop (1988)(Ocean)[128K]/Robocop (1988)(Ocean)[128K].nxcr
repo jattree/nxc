@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.robocop-1988-ocean-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "robocop",
     "title": "RoboCop"
@@ -90,7 +90,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "f687e0913c3e43969a04927d1288a4caf8780e08cccf341d3b892ce65fadb68e",
+      "banks_sha256": "03d714c1be3898be68f2e7335e309b34f96787d8d243d8422eb848ccfd64664a",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -113,7 +113,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "40d3baa67efb75fcecb32c9c5afa32ccdee65b8a18be5f6dfcebe930ec99cbb6",
+      "banks_sha256": "a38cb3c1fa7b9a8194b84db0756bb0311ed2061ce856cefdb6a27894e6a165d7",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -165,6 +165,20 @@
       "effect": "display",
       "description": "Every moving figure from the owner's approved painting: RoboCop, every enemy, the hostages and their captors, the lifts and grilles and everyone's shots. With it off, the original game.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -175,8 +189,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "5b354966ac4e67cd75996f2f7c867186e852a5ddbc6d7bbb32cfbe05eb108d84",
-    "patch_version": "1.1",
+    "patch_sha256": "3844f5ccd4d8661e1f4f0acad4dfa4c759d8d37f91b27db09514d181a3d0f470",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -242,14 +256,14 @@
       "publisher": "Ocean, 1988",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.2",
       "build": "robocop_sprites_base",
-      "nex_md5": "4ea91d8e93d9b98596a0d314d19ed59b",
+      "nex_md5": "0bf0e7d45cd7a55ebf77483e29d1bcaa",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.0: with Colour clash fix and Enhanced colours on, every moving figure is a Next hardware sprite in the owner's approved painting: RoboCop, every enemy, the hostages and their captors in colours of their own, the lifts and grilles, and everyone's shots; the hostage scenes' crosshair in the painting's two greens, drawn over the figures where the game puts it. With either line off, the original game. ED-209 and the four pickups stay part of the scenery, as the game draws them. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: with Colour clash fix and Enhanced colours on, every moving figure is a Next hardware sprite in the owner's approved painting: RoboCop, every enemy, the hostages and their captors in colours of their own, the lifts and grilles, and everyone's shots; the hostage scenes' crosshair in the painting's two greens, drawn over the figures where the game puts it. With either line off, the original game. ED-209 and the four pickups stay part of the scenery, as the game draws them. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
       "cheats_source": "Six come from the archive's POKEs (No Enemies, the first Infinite Time and Number of lives were left out: they do nothing or hang the game; Unlimited bullets carries its real guard byte, which the archive lacks); No damage from shots and Start at level 3 are new, found in the game's code. Each was checked in play with the fix on and off.",
       "tested": "1.0: NexClash differential verification on the archive recording (38,881 frames: all five levels, both hostage scenes, the photofit and the ending text): 0 failures at every hooked site, and every sprite pixel in the painting's colours against the game's own figures; pace in JNext from the title +1.48% and 0.00% to +0.07% at seven scenes. The menu on the Next's own menu program, every combination of its two lines with and without a cheat: the painted build, the game with its hooks left out, or the player's own file, each with only the chosen cheats. OverSpec from this menu. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: good.",
-      "notes": "Keys: on the title press 0 for the controls menu: 1 keyboard, 2 Sinclair, 3 Kempston, 4 define keys. Two looks only: the owner's approved painting, or the original game, each with any cheats. Enhanced colours starts off on every loader's menu (a colour set always does), so turn it on for the painting; with it off the patch builds the game with its hooks left out. The game's play area has one ink and one paper colour per level, so the original has no clash between figures and scenery. The patch carries colours only: each figure's shape comes from the game itself. A dying enemy partly off the left or right edge shows its own outline with static, where the original draws it from the wrong bytes or not at all.",
+      "notes": "Keys: on the title press 0 for the controls menu: 1 keyboard, 2 Sinclair, 3 Kempston, 4 define keys. Two looks only: the owner's approved painting, or the original game, each with any cheats. Enhanced colours starts off on every loader's menu (a colour set always does), so turn it on for the painting; with it off the patch builds the game with its hooks left out. The game's play area has one ink and one paper colour per level, so the original has no clash between figures and scenery. The patch carries colours only: each figure's shape comes from the game itself. A dying enemy partly off the left or right edge shows its own outline with static, where the original draws it from the wrong bytes or not at all. Hold G and H together in play for the cheats.",
       "nexclash": "bleughb/nexclash branch add-robocop 2b765a93 (record robocop)",
       "trainers_played": "Each of the eight cheats checked in play with the fix on and off: the game behaves the same in both, and each cheat writes only its own bytes.",
       "enhanced_1": "Every moving figure from the owner's approved painting: RoboCop, every enemy, the hostages and their captors, the lifts and grilles and everyone's shots. With it off, the original game."

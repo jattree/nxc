@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.atom-ant-1990-hi-tec-48k-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "atom-ant",
     "title": "Atom Ant"
@@ -69,7 +69,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "ff5171c4522f714774615671ec77a8c8c7d7b419626e2184aaafab989c9d35b5",
+      "banks_sha256": "c784ee3567528d297e5b4e90d698a6c22ed84b6380a0ea971c2814e68c2c7ad5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -90,7 +90,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "900bfece3fca999684ec7e1cdb1c800e342b84b06e07c6096492cb720c2846d6",
+      "banks_sha256": "9b91523a5c712bc7304341afbde24b0aba0499358ab4d2397369eea9828e6c92",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -140,6 +140,20 @@
       "effect": "display",
       "description": "Ynicky's Spec256 colours as the set paints them: a red-brown city with orange bricks, pale windows, green Atom Ant, painted enemies and items, and the coloured panel. Nothing repainted.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -154,8 +168,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "8fd079e2e70ee54b17eff9a36d27c84c001bbc522fb0a99e85ae892212dd8ab6",
-    "patch_version": "1.2",
+    "patch_sha256": "49f6a03b49d592d5db6e29de8535dd863545739056b3f202f3dec0fc907c3654",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -203,14 +217,14 @@
       "colours_by": "Ynicky",
       "fix_label": "128K build",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "atom_ant v1.1 (NexClash main c086e2b + module atom_ant, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Ynicky (Spec256)",
-      "notes": "Keys: on the game's menu 1 keyboard (Q up, A down, O left, P right, SPACE fire), 2 Kempston, 3 Interface 2. In play F pauses, a control key resumes, G quits to the menu. Default: the original look, white on black, with no clash fix to claim, and the 128K tape's AY music. Enhanced, on the menu, off by default: the Spec256 colours on Layer 2 over the unchanged game, all seven levels. Needs the .tap. Fits a 1MB Next. Known issues: pace in JNext: default +0.00%; Enhanced -0.46% to +0.10% over whole runs, quiet thirds -1.13% to -0.29%, busy thirds +0.06% to +0.67%, 12 runs on 4 levels; slowest 20-update stretch +1.02%. In Enhanced the panel's digits and the menus keep the original colours. Missing: natural play to the end (later levels and level ends by a test copy only); Interface 2 not tried.",
+      "notes": "Keys: on the game's menu 1 keyboard (Q up, A down, O left, P right, SPACE fire), 2 Kempston, 3 Interface 2. In play F pauses, a control key resumes, G quits to the menu. Default: the original look, white on black, with no clash fix to claim, and the 128K tape's AY music. Enhanced, on the menu, off by default: the Spec256 colours on Layer 2 over the unchanged game, all seven levels. Needs the .tap. Fits a 1MB Next. Known issues: pace in JNext: default +0.00%; Enhanced -0.46% to +0.10% over whole runs, quiet thirds -1.13% to -0.29%, busy thirds +0.06% to +0.67%, 12 runs on 4 levels; slowest 20-update stretch +1.02%. In Enhanced the panel's digits and the menus keep the original colours. Missing: natural play to the end (later levels and level ends by a test copy only); Interface 2 not tried. Hold G and H together in play for the cheats. G no longer gives up the game.",
       "enhanced_1": "Ynicky's Spec256 colours as the set paints them: a red-brown city with orange bricks, pale windows, green Atom Ant, painted enemies and items, and the coloured panel. Nothing repainted.",
-      "changes": "1.0: the 128K form of the tape, its AY music kept; the original look; the tape's own loading screen; three cheats from the archive, tested; Enhanced colours from the Spec256 set on a double-buffered Layer 2, off by default | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: the 128K form of the tape, its AY music kept; the original look; the tape's own loading screen; three cheats from the archive, tested; Enhanced colours from the Spec256 set on a double-buffered Layer 2, off by default | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy, default and Enhanced. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
-      "nex_md5": "90d513dc30b322aa46b0c49d58179e54"
+      "nex_md5": "40c4aef0bc54c6804a5068d6b75bf66d"
     },
     "patch_proof": {
       "replay": "Enhanced: 6 recordings, 20149 frames, level 1 and levels 3, 5, 7 and every level end by test copies: 27036 hooks run original and build from one state each: every register including R and all 48K RAM: IDENTICAL; 4474 Layer 2 pictures, 137441280 pixels, against a picture built from the map and the plots, and the game's own buffer against the same model in mono: IDENTICAL; 11 of 11 broken builds caught; 320 ABI cases; the start-up exact with and without NEXLOAD. Default: no hooks, byte for byte the 1.0 build",

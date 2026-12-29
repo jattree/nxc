@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.freddy-hardest",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "freddy-hardest",
     "title": "Freddy Hardest"
@@ -307,7 +307,7 @@
       "mask": [],
       "banks_sha256": "c4b363272452359dddb35e185ee1eb1b019f960b6c61d9a1613ef8d53c1f6163",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -335,20 +335,43 @@
         "target-18"
       ],
       "mask": [],
-      "banks_sha256": "9af88adf16f0797873fcfd1e9f405460ebc047b85ecf670b0054c83b1a8c4328",
+      "banks_sha256": "a18f40a8bc42b96b9c9a9c1f83e2a7bd8d39e721bbd88693a8ccdce2533f72d6",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "2cf8c844bb20eb79b21bcbb1879d8a1adcebee0806f687a8fb165d7d66be24ce",
+    "patch_version": "1.2",
+    "patch_sha256": "907e1e830d728e25dd7d13fc49425bfc4ceb65e5fff7b0a89779c498ee58e661",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -372,12 +395,14 @@
       "publisher": "Dinamic Software, 1987",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "freddy_hardest_sprites",
-      "nex_md5": "99390e892942803c28f1f8f480e6dd96",
+      "nex_md5": "e6f5364f0b2d7599956588e6f125440a",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 12 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: accepts 12 more known dumps (same game memory, tested with the python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator",
+      "notes": "Hold G and H together in play for the cheats. H alone no longer pauses."
     },
     "patch_proof_sha256": "81f7fe01ad217c00ed2209b06546ea227f9f171bcc95fe25e5ac7baf4e51c0a6",
     "patch_proof": {

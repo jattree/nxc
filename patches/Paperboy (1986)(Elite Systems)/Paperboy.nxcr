@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.paperboy",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "paperboy",
     "title": "Paperboy"
@@ -388,7 +388,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "51b44af339e9c7d974e749ace95af519f0c0c85890dad723fbf15f58fdd0403a",
+      "banks_sha256": "dd9c7636f7f66f1d66a580196b88d61e015400f39cfdd53ae254eeeb9fdeb52b",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -610,7 +610,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "51b44af339e9c7d974e749ace95af519f0c0c85890dad723fbf15f58fdd0403a",
+      "banks_sha256": "dd9c7636f7f66f1d66a580196b88d61e015400f39cfdd53ae254eeeb9fdeb52b",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -832,7 +832,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "1a059ea51d5eb35d823d3b5b8ebc996d25bfc0b38e038b0d3e55227f71e707e9",
+      "banks_sha256": "a854c126791646407a8ad60fd52d4ea3a04fbfecd08b9cd0ef8981e29da5986f",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -1059,7 +1059,7 @@
           "length": 128
         }
       ],
-      "banks_sha256": "1a059ea51d5eb35d823d3b5b8ebc996d25bfc0b38e038b0d3e55227f71e707e9",
+      "banks_sha256": "a854c126791646407a8ad60fd52d4ea3a04fbfecd08b9cd0ef8981e29da5986f",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -1202,6 +1202,22 @@
         "paper-49",
         "paper-50",
         "paper-51"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -2713,8 +2729,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "c40d67965a759960c2d46947b787bf9cace2d202c6e61feb525d5020e3808ba1",
+    "patch_version": "1.2",
+    "patch_sha256": "b95adbd0216fa2285b92c92a3631967070db53718fc8b1b268a2217029368360",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -2736,15 +2752,15 @@
       "publisher": "Elite Systems, 1986",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "Paperboy (1986)(Elite Systems) [2]_sprites",
-      "nex_md5": "ec9d7d49b153c0204e52371de48421ff",
+      "nex_md5": "1da54ee9f2bc6dd18d14ed0509693931",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: no stray dots at the left edge or on a first paper. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; White paperboy: The paperboy in dark white.",
+      "notes": "New features: no stray dots at the left edge or on a first paper. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; White paperboy: The paperboy in dark white. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 4 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "4c688aad63179e835a001b8bdce2a189d4018c366e2dd7a3e2e375e5057d7ab3",
     "patch_proof": {

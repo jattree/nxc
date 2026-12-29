@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hydrofool
   Publisher   Faster Than Light, 1987
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -58,13 +58,15 @@
               the python tool only)
               1.2: accepts 1 more snapshot that differs in a few bytes of the
               start (python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        New features: Every creature and thing in a colour of its own;
               Black outline round every figure (option); The dotted ball is
               solid (option to see through). Options on the menu, all off by
               default: No figure outlines: The figures without the thin line
               round them; Original see-through: The figures as in the
-              original: the scenery shows through them.
+              original: the scenery shows through them. Hold G and H together
+              in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite oil

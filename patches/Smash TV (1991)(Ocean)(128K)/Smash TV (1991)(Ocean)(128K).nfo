@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Smash TV
   Publisher   Ocean, 1991
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -38,6 +38,7 @@
               1.3: the loading picture shows while the patch applies
               1.4: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.5: G and H held together in play open the cheats.
 
   Note        Known issues: pace against the original in JNext, 4 runs of 600
               updates with the same input and game state equal at every
@@ -49,7 +50,8 @@
               that differ from the 48K ROM's, and the game reads a few ROM
               bytes as data (found by replay; JNext reached play; effect on
               play not established). Missing: no Enhanced colour set; hardware
-              untested.
+              untested. Hold G and H together in play for the cheats. H no
+              longer pauses: this menu does.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

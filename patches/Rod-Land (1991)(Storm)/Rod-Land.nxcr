@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rod-land",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "rod-land",
     "title": "Rod-Land"
@@ -114,7 +114,7 @@
       "mask": [],
       "banks_sha256": "2c121ef970c93b2536c3902b5aae3042af865dc9a1bf04a5ac300f94abada44b",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -1371,9 +1371,9 @@
           "length": 128
         }
       ],
-      "banks_sha256": "78b966d53386d0b046a9e829c6e346b947ea80e04b7b53ee3d4432c05acb9a34",
+      "banks_sha256": "0a0bf99d0d995ea4227e4731e618d38c10f75763f1b9a2d5de5c7c07d92b6748",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
@@ -2639,9 +2639,9 @@
           "length": 128
         }
       ],
-      "banks_sha256": "60877144d4c0f02ddc601313d96ab38eecee07d58996e113766e9f5be71d92a5",
+      "banks_sha256": "c792307ef18be8154f38cb07fd4646bd44da0a127db3cbe3339956c18247fce9",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
@@ -3907,9 +3907,9 @@
           "length": 128
         }
       ],
-      "banks_sha256": "ecf62510d6068d2ad15ffa7d736db42fea5cb363fac961562105d609e2b367b0",
+      "banks_sha256": "4146f575873bc57e118d19aa3528ae1507567253e8f8217e96997e0cea8809c6",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
@@ -5180,9 +5180,9 @@
           "length": 128
         }
       ],
-      "banks_sha256": "e8a0f53197bd42c59f712ca83dc856a099420c3084778390a52fabb11f0ee46a",
+      "banks_sha256": "c9a50a517d470ce947f1455dce1cb900afa77d845663eb4b3759f7dcfa6c5a93",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
@@ -5197,7 +5197,7 @@
       "mask": [],
       "banks_sha256": "e441203ed5824d719f242d16162f905fb4ad0edb304e0e7e530b6122a7fe2676",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     }
   },
@@ -5568,6 +5568,22 @@
         "ladder-1",
         "front-0",
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -18277,10 +18293,19 @@
         "name": "Original colours"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "60f21caabcece7aa377beb28d3edcbb021b73e3b3fa8801a115b6a70c1ad4038",
+    "patch_version": "1.2",
+    "patch_sha256": "05a6579674a6c8ce39505cf7ce12780b9b811e839b7d1b14ccd5b68136b6024d",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -18301,13 +18326,14 @@
       "publisher": "Storm, 1991",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "rod_land_sprites",
-      "nex_md5": "f9c41f351e7ad530bb2c730e3f7149b6",
+      "nex_md5": "00090eed7202768725c30f26a984474d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Each kind of figure has its own colour. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original colours: Every figure bright white, as inthe original.",
+      "notes": "New features: Each kind of figure has its own colour. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original colours: Every figure bright white, as inthe original. Hold G and H together in play for the cheats.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },
     "patch_proof_sha256": "561c0c9bf280cbce5a05a8e1a43f9b480fee2c2d07e3c54aa17bced8b9d16c61",
     "patch_proof": {

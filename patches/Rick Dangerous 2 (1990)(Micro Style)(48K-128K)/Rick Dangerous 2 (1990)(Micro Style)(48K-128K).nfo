@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rick Dangerous 2
   Publisher   Micro Style, 1990
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -37,11 +37,13 @@
               bombs, blasts and objects as sprites), the approved colours and
               the Enhanced colours line, the five levels served from memory
               with the tape messages and key waits gone, eight trainers
+              1.1: G and H held together in play open the cheats.
 
   Note        Moving figures as hardware sprites, one colour each by kind (the
               approved colours), black lines kept; Enhanced colours paints
               every figure pixel by pixel. Scenery, HUD and text unchanged.
-              Levels come from memory: no tape messages.
+              Levels come from memory: no tape messages. Hold G and H together
+              in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

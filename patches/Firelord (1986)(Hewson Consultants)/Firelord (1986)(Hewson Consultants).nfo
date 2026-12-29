@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Firelord
   Publisher   Hewson Consultants, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -40,6 +40,9 @@
               they come in a later version.
               1.1: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
+              1.2: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Unlimited lives

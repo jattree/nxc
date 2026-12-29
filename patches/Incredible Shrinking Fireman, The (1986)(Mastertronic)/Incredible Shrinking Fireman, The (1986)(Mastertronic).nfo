@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Incredible Shrinking Fireman
   Publisher   Mastertronic
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -53,6 +53,7 @@
               1.3: the loading picture shows while the patch applies
               1.4: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
+              1.5: G and H held together in play open the cheats.
 
   Note        Works on NextZXOS v2.10 from 1.1. Plays at the original's pace:
               +0.0%, +0.3% and +0.4% over 600 game updates (quiet thirds up to
@@ -61,7 +62,8 @@
               build was at most about 6% behind the original. Missing: no
               Enhanced colour set; the pace runs could not be checked for
               lockstep (no state addresses); earlier builds ran on a real Next
-              for Dean, and the faults he found were fixed.
+              for Dean, and the faults he found were fixed. Hold G and H
+              together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

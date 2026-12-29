@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Highway Encounter
   Publisher   Vortex, 1985
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -53,6 +53,7 @@
               memory there, which the display does not show)
               1.4: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.5: G and H held together in play open the cheats.
 
   Note        Original monochrome presentation by default, with original-pace
               drawing windows. Optional approved Enhanced colours preserve the
@@ -64,6 +65,8 @@
               adds up to 46ms at room changes; original-pace acceptance
               applies to the normal DMA path. Missing: natural completion and
               comprehensive collision playthrough, other-emulator testing.
+              Hold G and H together in play for the cheats. H no longer pauses
+              the game.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite time

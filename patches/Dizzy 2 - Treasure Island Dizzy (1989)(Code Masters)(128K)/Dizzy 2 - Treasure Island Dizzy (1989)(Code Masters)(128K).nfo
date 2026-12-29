@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Treasure Island Dizzy
   Publisher   Code Masters, 1989
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -55,11 +55,6 @@
 
   Changes     1.0: Dean Woodyatt's build moved to the 128K release (AY music),
               his hooks at 28 MHz, whole alt ROM image, loading screen
-              1.1: Enhanced colours, off by default; three more cheats (Walk
-              in water, Walk through walls, Room selector); the whole 48K ROM
-              as the alt ROM for NextZXOS 26.11; the caller's CPU speed
-              restored and R kept as the original's; room and bubble drawing
-              faster, sound at its original clock
               1.2: starts with the Next's DivMMC automap switched off
               (NextZXOS leaves it on; on current cores that could crash the
               game)
@@ -72,6 +67,7 @@
               1.6: Enhanced: every picture painted (Dizzy, the scenery,
               objects, the panel, the lettering); the default is 1.5's
               1.7: accepts 4 more known dumps
+              1.8: G and H held together in play open the cheats.
 
   Note        Keys: Z and X walk, Space jumps; the game's controls menu has
               the rest. The 128K release with its AY music. Default: the
@@ -85,7 +81,8 @@
               transitions can show briefly; the room selector can pick unused
               rooms; in JNext the default's quiet play stays within about 0.3
               percent of the original, the slowest 20-update stretch +1.98
-              percent. Missing: natural play to the end.
+              percent. Missing: natural play to the end. Hold G and H together
+              in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Immunity

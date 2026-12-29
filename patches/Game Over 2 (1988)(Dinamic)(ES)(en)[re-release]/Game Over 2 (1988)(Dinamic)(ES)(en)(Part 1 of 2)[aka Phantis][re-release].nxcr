@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.game-over-2-1988-dinamic-es-en-part-1-of-2-aka-phantis-re-release",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "game-over-2-aka-phantis-part-1",
     "title": "Game Over 2 (aka Phantis), part 1"
@@ -69,7 +69,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "ededa48163a1bc4c7622ffe77feec1c743b75b80289f120140d0a0f799194c12",
+      "banks_sha256": "011c64f40902e0836d96e43a512519084aabecae114f5c9fbedfd7fbce2b5ecb",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -90,7 +90,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "58ff6d0bbbcae67be86037c57e7fee054e20438e11844a8ff648bc2d74296f82",
+      "banks_sha256": "dcdfb0ae77cf62f2aede77ba90be70e14dbbd8fa18da07c0d18f1e7c8dc3d400",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -140,6 +140,20 @@
       "effect": "display",
       "description": "The Spec256 colours on every figure this release shares with the set: the player's ship, shots, explosions, scenery. Others stay in the original's colours.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -154,8 +168,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "03ac77e74f248e41bad2240d44971d27d7e0ed75c71794a8f911d2d84d7798b3",
-    "patch_version": "1.2",
+    "patch_sha256": "a01d17a83ea005f32b44df8824272475bcde4f8e67efe192b0ad97eb5fe96a8e",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -194,15 +208,15 @@
       "patch_by": "Jon Attree",
       "colours_by": "David Goti",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "phantis v1.1 part 1 (NexClash main c086e2b + engine phantis, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: David Goti (Spec256)",
-      "notes": "Keys: on the game's menu K keyboard (it asks for right, left, up, down, fire, abort, pause), J Kempston joystick, S start; hold the key a moment. Default: the original look, figures in their own colours, scenery in its own. Enhanced (off): the Spec256 colours on every figure the set has. Fits a 1MB Next. Known issues: pace in JNext against the original over 800 updates, 5 seeds, game state in lockstep: default -0.64 to -0.08%, quiet thirds +0.19 to +1.23%, busy thirds -1.57 to -0.85%, slowest 20 updates up to +6.75%; Enhanced -1.83 to -1.45%, quiet thirds -1.23 to -0.72%, busy thirds -2.83 to -2.39%, slowest 20 updates +4.33%. In Enhanced much of the art stays in the original's colours, where this release redrew it: fighters, yellow ships, asteroids, part of the scenery, the end scene, ZONE numbers; and the panel. Missing: Enhanced's nebula backdrop; natural play to the end.",
+      "notes": "Keys: on the game's menu K keyboard (it asks for right, left, up, down, fire, abort, pause), J Kempston joystick, S start; hold the key a moment. Default: the original look, figures in their own colours, scenery in its own. Enhanced (off): the Spec256 colours on every figure the set has. Fits a 1MB Next. Known issues: pace in JNext against the original over 800 updates, 5 seeds, game state in lockstep: default -0.64 to -0.08%, quiet thirds +0.19 to +1.23%, busy thirds -1.57 to -0.85%, slowest 20 updates up to +6.75%; Enhanced -1.83 to -1.45%, quiet thirds -1.23 to -0.72%, busy thirds -2.83 to -2.39%, slowest 20 updates +4.33%. In Enhanced much of the art stays in the original's colours, where this release redrew it: fighters, yellow ships, asteroids, part of the scenery, the end scene, ZONE numbers; and the panel. Missing: Enhanced's nebula backdrop; natural play to the end. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
       "enhanced_1": "The Spec256 colours on every figure this release shares with the set: the player's ship, shots, explosions, scenery. Others stay in the original's colours.",
-      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot runs whole at 28 MHz in pace windows; the tape's loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's; Enhanced colours, a menu option, off by default, from the Spec256 set by David Goti, as they are | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot runs whole at 28 MHz in pace windows; the tape's loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's; Enhanced colours, a menu option, off by default, from the Spec256 set by David Goti, as they are | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy, default and Enhanced, with and without the cheat. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "The archive's POKE for this release, tested alone in the simulator, same keys with and without it: lives never fall (3 lost without it). Left out: Enable invisible mode (no effect in testing).",
-      "nex_md5": "f54f7969be2f6aa68930dc165cbfb27a"
+      "nex_md5": "231ebfe4036c289fcdbb3e7538fd4483"
     },
     "patch_proof": {
       "replay": "Default: unchanged from 1.0, byte for byte (48034 frames, 60657 hooks IDENTICAL). Enhanced: 3 scripted recordings, 48034 frames: 60657 hooks run original and build from one state each: every register including R, all 48K RAM but the changed bytes and the stack below SP, the attributes the copy wrote against the clean buffer: IDENTICAL; 11203 Layer 2 pictures, 6216427 pixels, against an independent model; 12 broken builds caught; 320 ABI cases, each hook entered at all 4 CPU speeds, both IFF values, 8 R phases; the start-up exact with and without NEXLOAD",

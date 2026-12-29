@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cauldron
   Publisher   Palace Software, 1985
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -65,9 +65,7 @@
               cache), the caller's speed kept; no one-frame figure vanish
               (sprite switches deferred and timed to the beam); pace held to
               the original's with a limiter on the plot hook
-              1.2: Starts with the Next's DivMMC automap switched off:
-              NextZXOS leaves it on, and on current cores that could crash the
-              game or spoil its drawing
+              1.2: Starts with the Next's DivMMC automap switched off
               1.3: when the screen scrolls to the next one, the bats and other
               figures go with the old screen, as in the original (they stayed
               on screen until the new screen was in)
@@ -77,6 +75,7 @@
               colours: the painted set, off by default
               1.5: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
+              1.6: G and H held together in play open the cheats.
 
   Note        Dean Woodyatt's Cauldron engine. 1.4 gives every figure a colour
               of its own instead of the colour of the scenery cell it starts
@@ -90,7 +89,7 @@
               Loading screen from the tape. Known issues: in 2 of 30 pace
               trials with Enhanced on the game held interrupts off longer than
               the original (60 ms against 40), as 1.3. Missing: 1.4 not yet
-              played on a Next.
+              played on a Next. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

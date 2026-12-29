@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Jetpac
   Publisher   Ultimate, 1983
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -63,6 +63,7 @@
               1.4: the loading picture shows while the patch applies
               1.5: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
+              1.6: G and H held together in play open the cheats.
 
   Note        Coloured build (not Dean's Jetpac build). Plays at the
               original's pace, measured with the same input and the same enemy
@@ -77,7 +78,7 @@
               where that conversion reads NextZXOS's; the odds are the same,
               measured over 4,000 updates, and a real 48K Spectrum has
               Sinclair's. Missing: two-player games not checked; only level 1
-              measured for pace.
+              measured for pace. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

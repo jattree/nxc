@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Antiquity Jones
   Publisher   Paul Jenkinson, 2012
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -29,8 +29,15 @@
 
   Pace        original (+0.00% measured)
 
+  Changes     1.1: cheats added; G and H held together in play open them.
+
+  Note        Hold G and H together in play for the cheats.
+
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite energy
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

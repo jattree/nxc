@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.olli-lissa-ii-halloween-1987-silverbird-software",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "olli-lissa-ii-halloween",
     "title": "Olli & Lissa II: Halloween"
@@ -104,7 +104,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "f52d9cd273438cecf6fa1b868b4fe35fdfda8e014fc8e4951f1a1dfc1d1a935f",
+      "banks_sha256": "efb49e786732537346686e4f1f381156ec5bab45e427089b67a048b97fc63ac9",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -128,7 +128,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "4c32d604ae125a154b2191fb321ef6ada18d71c51a19b0b4ef97c018a9ecf662",
+      "banks_sha256": "6b47428a39fc267cbb50cce1f77eb42d9f1727f654ca0a2564b77bf56407619c",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -181,6 +181,20 @@
       "effect": "display",
       "description": "All 70 figures painted: Olli green in a blue hat and robe, the creatures in their own colours. A first pass. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -195,8 +209,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "3f7c1d6c460c6403c577161fb488f07f2cc7b5b8bdc5fc7b85a9b8d6dedb8d91",
-    "patch_version": "1.3",
+    "patch_sha256": "258e34b377c2aca2792eba4e39505c8e145ada3dae88ffc33a5b2892cf5a599d",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -235,15 +249,15 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "olli_and_lissa_2_sprites",
-      "nex_md5": "dedec792ec315041fde3569de48befbd",
+      "nex_md5": "ff986ee0dee69bf42fd8cff7ecd46e07",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Olli and the creatures are hardware sprites laid on their own pixels, so they no longer take the colours of the room they cross; the game underneath is unchanged. Default: the figures in white, Olli with a black edge. Enhanced paints them. The pick-ups and the panel do not move and stay as the game draws them. Proven on a whole 39-minute recording of the game being played.",
+      "notes": "Olli and the creatures are hardware sprites laid on their own pixels, so they no longer take the colours of the room they cross; the game underneath is unchanged. Default: the figures in white, Olli with a black edge. Enhanced paints them. The pick-ups and the panel do not move and stay as the game draws them. Proven on a whole 39-minute recording of the game being played. Hold G and H together in play for the cheats.",
       "enhanced_1": "All 70 figures painted: Olli green in a blue hat and robe, the creatures in their own colours. A first pass. Off by default.",
       "tested": "NexClash differential verification against a whole 39-minute recording, both builds; simulated boot; run from its menu in OverSpec. Not on real hardware.",
       "cheats_source": "Time stands still: the routine that steps the game's clock (0x95D5, 16 steps to the end of the game) returns at once. Found by tracing a whole played recording: the clock is what ends the game, and its 16 steps are that routine's only calls. Checked by reading the routine; not played.",
-      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats."
     },
     "patch_proof": {
       "replay": "116586 frames of a played recording, both builds: every register with R and all game memory after each hook, 193737 figures and 44974516 sprite pixels identical, pace within 0.004%",

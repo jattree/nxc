@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.r-type-1988-electric-dreams-software",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "r-type",
     "title": "R-Type"
@@ -138,7 +138,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "7fa7360165abbc41e557a476b4e92c75d796a544f29505620c93135909f5e4fc",
+      "banks_sha256": "0d67993675d9bf8ce626df6517da4f6d17bec43ee32f786816cd5a123c3226b8",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -164,7 +164,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "80c4d46535d3aaeb11f0e040e7577b303de5273f90db73fd04e1e1c88fa939b6",
+      "banks_sha256": "13c1be4073d1e90dac5b9df2d11644f188cce4cb3bcc38ec7677296e450d2b66",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -189,7 +189,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "860ef56c248e8fe2b6c6a5e37090b6c4f70606bbb571b7b7f95b351d55c5a7cf",
+      "banks_sha256": "63634fc71a5c0c498bf60583b94537bc4cff79c3fe43fd3a3bdb8dcac5de5dbe",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -215,7 +215,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "6b6fd56522e54640ae94cad8341e94401d31c52dbdf4d42da183aa9fc2f7a67e",
+      "banks_sha256": "14a56849708826e9446f087c275efc219f8b77e9fd8600a0f2f2a85da5ff6ec9",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -241,7 +241,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "f4dad1e19867942ead03c99b58c9692cf5e0cb4839d3ae8c3b5595fa8c69d63c",
+      "banks_sha256": "d10b5802bd066b8758c97b745471c8fc8fb9cf46555c4a19f413562cd76b093f",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -271,7 +271,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "d3a0fbca89b463a8cca999c16713e24475a2fa0ad01587b8d41036e11beae262",
+      "banks_sha256": "4c6b9b9eda53aacb4a524898014d53bbae7d123327ea71944e2684ff4ae0dcb6",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -302,7 +302,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "035a198175d5b27ec0f402d6c836c5b45cde5d04983cf385b77cdbf09d5ff532",
+      "banks_sha256": "80cdbaf773ad1b4ebd9be9142798bf5f053d2671978d87aa19030eb480319b39",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -333,7 +333,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "6f55e2b5c5a60d8eb0bebc4c7fccdfc8e836601b46920ccedffdddd427c4228a",
+      "banks_sha256": "b5aad50a6f2ae50bc12f9e42d3dcb5142f6521f9749461620ce49388384bba98",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -363,7 +363,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "7272c70fa37ff9a3fa34b412943a4a6c2fc4c4e397a2e16e55639de542845b79",
+      "banks_sha256": "b9ca3b3345822e6a50218be4d0678eadb74a3a8098c13e082b58a7d0ad25b56b",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -394,7 +394,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "24e9708ec1315bc0a4c73f7a94ab54ba06e9def665867df1ad9b5dc02dd2b073",
+      "banks_sha256": "fd39ef06a4c19f60c7319a8acb4b84aa1efaaee4f9b891f4528896c61f5c0811",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -430,7 +430,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "19f7f5c4e87a6bd6a25ee74b98107776c6a34502b9db09264e085f7793318adc",
+      "banks_sha256": "47c4630cb8f5e0019bece9a278c570ab40d68bd1885a2747266edac4414a77f3",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -466,7 +466,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "40322e023c80d33438b54d29556f01430829785483091a73d2c1a98788ec8ef7",
+      "banks_sha256": "3c668ce0a44f8fad41ddd16a936278424ab1781b461a62703ec60a48980f748f",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -586,6 +586,30 @@
       "effect": "input",
       "description": "Kempston mouse, changes the game logic: the mod's MOUSE option, its driver in bank 4 (0xF618-0xF796) and hooks (input reader, buttons as keys, name entry, fire test, title loop, the ship placed at a life start), its two 7FFD pagings made MMU7 writes of the same length. OverSpec 0.8.20261129 headless: the mouse's button starts the game (control 2), the ship follows the mouse (x 04 to 0B right, y 0A to 0F down, and back), levels 1-8, name entry and continue by the button; banks 25-27 never mapped, 7FFD written 22 times as in Dean's build. JNext 1.3.5 headless, the driver's reads answered at the CPU (JNext has no scripted mouse): the ship follows (x 04 to 0F and back), levels 1, 3, 5, 8, mission over, continue",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-0-1-3",
+        "set-0-2",
+        "set-0-2-3",
+        "set-0-3",
+        "set-1",
+        "set-1-3",
+        "set-2",
+        "set-2-3",
+        "set-3"
+      ]
     }
   },
   "credits": [
@@ -596,8 +620,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "9fb16520b51128b5413c8be97ec50f77eb1b2af9874fea81a25ac07bfc5dbe4e",
-    "patch_version": "1.2",
+    "patch_sha256": "6f927b77230d9b88cfd11163b29af1339558fef4d61645005bc88df2ce256f00",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -661,13 +685,13 @@
     "patch_info": {
       "publisher": "Electric Dreams, 1988",
       "patch_by": "Bleugh",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.3",
       "build": "r_type_tape_sprites_loading",
-      "nex_md5": "16e4645ef701f4678d4de7d4fb915cac",
+      "nex_md5": "8131fcd8ff6c3a208923569620b9bd6c",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Music, AY sound effects and Kempston mouse from Goodboy & Tiboh's R-Type GT mod (2019), their own code and data, with their permission",
-      "notes": "Layer 2 scenery with half-pixel hardware scroll, figures as filled hardware sprites that glide; the original code runs as the logic. 1.2 adds three options from Goodboy & Tiboh's R-Type GT mod (2019), with their permission: Music (16 AY tunes: each level, title, boss, level done, mission over, continue, with the music's own AY sound effects), AY effects, no music (the mod's other AY effects in place of the beeper) and Kempston mouse (the ship follows the mouse; start and fire with its buttons). Music and AY effects, no music are never on together; both off is the original beeper sound. The mod's cheat is trainer 1. Left out of the mod: its longer mission-over wait, music during the pause, its title wait and its level 8 edit. The game file is the tape: plain, MCM, +D or the Speedlock releases (those need the NXC loader with byte maps). Too large for the in-NEX menu: the loader builds it with your choices. Needs a 2MB Next. The 1.0 snapshot patch is kept beside this one as [RZX snapshot].",
-      "changes": "1.0: first NXC patch, from the nexclash r_type SpecNext build with the loading screen at ENTER. | 1.1: accepts the tape dumps (plain, MCM, +D, Speedlock); known-bad dumps are refused with the reason. | 1.2: Music, AY effects, no music and Kempston mouse options from Goodboy & Tiboh's R-Type GT mod (2019).",
+      "notes": "Layer 2 scenery with half-pixel hardware scroll, figures as filled hardware sprites that glide; the original code runs as the logic. 1.2 adds three options from Goodboy & Tiboh's R-Type GT mod (2019), with their permission: Music (16 AY tunes: each level, title, boss, level done, mission over, continue, with the music's own AY sound effects), AY effects, no music (the mod's other AY effects in place of the beeper) and Kempston mouse (the ship follows the mouse; start and fire with its buttons). Music and AY effects, no music are never on together; both off is the original beeper sound. The mod's cheat is trainer 1. Left out of the mod: its longer mission-over wait, music during the pause, its title wait and its level 8 edit. The game file is the tape: plain, MCM, +D or the Speedlock releases (those need the NXC loader with byte maps). Too large for the in-NEX menu: the loader builds it with your choices. Needs a 2MB Next. The 1.0 snapshot patch is kept beside this one as [RZX snapshot]. In play G+H: cheats.",
+      "changes": "1.0: first NXC patch, from the nexclash r_type SpecNext build with the loading screen at ENTER. | 1.1: accepts the tape dumps (plain, MCM, +D, Speedlock); known-bad dumps are refused with the reason. | 1.2: Music, AY effects, no music and Kempston mouse options from Goodboy & Tiboh's R-Type GT mod (2019). | 1.3: G and H held together in play open the cheats.",
       "tested": "1.0 run on a Spectrum Next through the NXC loader by the owner, 2026-11-22 (works); 1.2 played by the owner with Music on a Spectrum Next (KS3), 2026-12-01: the music fine, first start 40.2 s; 1.1 and 1.2's other options in emulators and on the loader's Z80 harness only; not played through every level by hand. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: 1.2 good.",
       "nexclash": "bleughb/nexclash 86c9b347 (R-Type tape route), unchanged; the three options are laid over its build by jattree/nxc tools/mods/rtype_gt.py"
     },

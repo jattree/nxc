@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.la-espada-sagrada",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "la-espada-sagrada",
     "title": "La Espada Sagrada"
@@ -131,13 +131,27 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "80c07a3590d7e791629e989431df45b99ac3e0adf80b120a7f4b9a56b7b9f961",
+      "banks_sha256": "840ece25087b15b400ce52446b5e362af5577135e0796fc59c556ebb5af1bad1",
       "coverage": {
         "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
@@ -148,8 +162,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "33e083c1992a4c5a1809a8d936eee52974f5fc4f802a135d048c5f03f03f6f8d",
+    "patch_version": "1.2",
+    "patch_sha256": "bc6eb2bf5d53476fab69afb646d3b0663d3c109b4c5da7cea815d0067604740e",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -173,14 +187,15 @@
       "publisher": "Topo Soft, 1990",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "game_sprites",
-      "nex_md5": "dd52fbef535cae2a15158132ddda2cc3",
+      "nex_md5": "2670888bccb397fa3885754ce25cc39f",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only)"
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats. H no longer pauses: this menu does."
     },
     "patch_proof_sha256": "7e08d86361d33144325465d3f380bd0f88f492a9f56a1693ffcc25772340b3fd",
     "patch_proof": {

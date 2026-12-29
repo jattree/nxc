@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Nodes of Yesod
   Publisher   Odin Computer Graphics, 1985
-  Version     1.9
+  Version     1.10
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -67,6 +67,7 @@
               scenery
               1.9: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.10: G and H held together in play open the cheats.
 
   Note        1 keyboard; Z/X move; Q jump; A mole. Enhanced colours and
               Painted scenery are independent and off by default. Painted
@@ -82,7 +83,8 @@
               into sprite pieces during the death animation, clearing on
               respawn (not yet reproduced or fixed); the original's collision-
               loop bug remains. Missing: caverns not measured; the ending not
-              checked; hardware untested.
+              checked; hardware untested. Hold G and H together in play for
+              the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

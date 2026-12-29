@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.laser-squad",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "laser-squad",
     "title": "Laser Squad"
@@ -130,7 +130,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "a17b051bd81bff9dd0f952f8a1a230d4e38427daae1f8ef54d4acf94ad84d414",
+      "banks_sha256": "b99e180f19dd880d92118b01c60a2750812f4c45ee14a2dc366efe517636c6df",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -156,7 +156,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "b1863e765798b219da8e09acae87f5f2bfdb03facd318c1c496ea9f5725de17d",
+      "banks_sha256": "954b21492085b2dcecc18ed46094cc2dad79f43255bd174cf8718f3e42cd6654",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -207,6 +207,20 @@
       ],
       "assets": [
         "sprite-patterns"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -285,8 +299,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "cd8594b09c944c0c6e669937209a13f9732a846527ab37ebc1b47cb38af08dc1",
+    "patch_version": "1.2",
+    "patch_sha256": "eb0d45e8ff654bb20f6790a8470bffd51546e137d0b3e175c23634f0af4e47a8",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -308,15 +322,15 @@
       "publisher": "Target Games, 1988",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "laser_squad_sprites",
-      "nex_md5": "6a2b5231dbd7dff73184569e698c65d9",
+      "nex_md5": "6695de965c2f8f8a3974aeb71c0ccb97",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: Dark white squad: The first side's figures dark white.",
-      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
+      "notes": "Options on the menu, all off by default: Dark white squad: The first side's figures dark white. Hold G and H together in play for the cheats.",
+      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only) | 1.2: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "304601ada73cbd9da3198592b7e3888afbd4b2d2e4c8a6e5c0dbfeca53f63869",
     "patch_proof": {

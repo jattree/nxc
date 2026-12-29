@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dynamite Dan II
   Publisher   Mirrorsoft, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -52,6 +52,7 @@
               game's colours for him; the enemies, Blitzen, the ray, the bombs
               and the items keep the game's colours; the default game is
               unchanged, byte for byte 1.0
+              1.2: G and H held together in play open the cheats.
 
   Note        Keys: ENTER on the menu (0: Enhanced colours), then any key at
               the title. In play Sinclair keys 6 left, 7 right, 9 up, 8 down,
@@ -67,7 +68,8 @@
               shows 8), No sound (faster game), No items and Bombs turned off
               (no finish). Missing: Enhanced colours for the enemies, Blitzen,
               ray, bombs and items (painted, not yet drawn); the end of the
-              game not reached in testing; hardware untested.
+              game not reached in testing; hardware untested. Hold G and H
+              together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

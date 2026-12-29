@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.metabolis-1985-gremlin-graphics-software",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "metabolis",
     "title": "Metabolis"
@@ -55,7 +55,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "f247555de38cd0387696033cda171cec11c09ff93c522651165c676e214029cc",
+      "banks_sha256": "c9968c082ee303a16bfb62b68e1a8d3d598badcc8f7752d54f26dd6ba2439bfc",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -91,12 +91,26 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e4c703c75667167659b5c55ccdfe20085706c15ee48777fbf339542ba721bf3f",
-    "patch_version": "1.0",
+    "patch_sha256": "b3fa533ef080436cf6506716929bda612d6570e3b9d33855751359af8451f7ff",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {
@@ -131,15 +145,15 @@
     "patch_info": {
       "publisher": "Gremlin Graphics Software, 1985",
       "fix_label": "Colour clash",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "title": "Metabolis",
-      "notes": "Figures as hardware sprites over the original scenery.",
+      "notes": "Figures as hardware sprites over the original scenery. Hold G and H together in play for the cheats.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: the player, the creatures, shots and pickups are Next hardware sprites in their own colours with their black detail; where two figures overlap the colours follow the original's own drawing. The scenery, the HUD and the game's timing are unchanged.",
+      "changes": "1.0: the player, the creatures, shots and pickups are Next hardware sprites in their own colours with their black detail; where two figures overlap the colours follow the original's own drawing. The scenery, the HUD and the game's timing are unchanged. | 1.1: G and H held together in play open the cheats.",
       "cheats_source": "No life-force loss replaces the archive's Immunity POKE, which also stopped the life-force gauge filling at the start, so a game began with an empty gauge: this one only stops a segment being removed, and the fill and refills still run. Steady heartbeat was found in the game's code: the heartbeat keeps going but never speeds up. Both off by default.",
-      "nex_md5": "276d0146b6bdf48f1e581b20336392e1"
+      "nex_md5": "4c7096743ada3dafe6ab82203b811dc6"
     },
     "patch_proof": {
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",

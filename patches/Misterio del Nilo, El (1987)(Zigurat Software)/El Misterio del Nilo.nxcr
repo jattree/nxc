@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.el-misterio-del-nilo",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "el-misterio-del-nilo",
     "title": "El Misterio del Nilo"
@@ -156,7 +156,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "b6e00599fcb56ec736966c38a79b9420639580d6e405a09ebc11c5a2cb751faf",
+      "banks_sha256": "16d7038a6a882407dced399be6693d9c10bbea958883b9e4d45da1d0024fed39",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -198,7 +198,21 @@
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
@@ -217,8 +231,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "9cc6b1d45f1a78f720b87e47b4b2b4f2c052807611b8e378e12a01615bcb64aa",
+    "patch_version": "1.3",
+    "patch_sha256": "082fa8a35f2e3c329b6017f00a59d7d7b49665a08c08dfe90a3bd6648435bd41",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -242,14 +256,15 @@
       "publisher": "Zigurat Software, 1987",
       "patch_by": "Bleugh",
       "mark": "bronze",
-      "version": "1.2",
+      "version": "1.3",
       "build": "el_misterio_del_nilo_sprites",
-      "nex_md5": "7656908bf0a693a0aae5f0ec8c2a440b",
+      "nex_md5": "b788745b88ede4eeaaa8b4bf14c4d1dd",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26, this version.",
-      "changes": "1.2: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.2: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof_sha256": "ea103cfe56f1b8d60385532bc7c2924cd25262b7661ea54234a50265a117904a",
     "patch_proof": {

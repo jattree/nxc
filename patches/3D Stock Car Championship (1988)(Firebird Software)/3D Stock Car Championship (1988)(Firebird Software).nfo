@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       3D Stock Car Championship
   Publisher   Ace Software, 1988
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -36,6 +36,7 @@
               Enhanced colours, and every option fits a 1MB Next
               1.2: needs the NXC loader of 26.12.16 or later for Painted
               scenery
+              1.3: G and H held together in play open the cheats.
 
   Note        The four cars are Next sprites over the game's own cars, which
               still decide every collision. Game logic is unchanged. The base
@@ -50,6 +51,7 @@
               own beeper sound stays. Every option fits a 1MB Next. Known
               issues: a short pause while a circuit's picture is read and
               unpacked; Engines does not follow the game's SOUND OFF setting.
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  One minute qualifying

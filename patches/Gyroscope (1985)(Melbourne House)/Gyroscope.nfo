@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gyroscope
   Publisher   Melbourne House, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -35,12 +35,21 @@
 
   Pace        original (+0.00% measured)
 
+  Changes     1.1: cheats added; G and H held together in play open them.
+
   Note        Options on the menu, all off by default: Red gyroscope: The
               gyroscope bright red insteadof dark white; No figure outlines:
-              The figures without the thin line round them.
+              The figures without the thin line round them. Hold G and H
+              together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite lives
+   2  Infinite time
+   3  No enemies
+   4  One life only
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator; One life only is new
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Battlecar Marauder
   Publisher   Hewson Consultants, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -57,14 +57,21 @@
 
   Changes     1.1: accepts 1 more snapshot that differs in a few bytes of the
               start (python tool only)
+              1.2: cheats added; G and H held together in play open them.
 
   Note        Options on the menu, all off by default: Original see-through:
               The figures as in the original: the scenery shows through them;
               No figure outlines: The figures without the thin line round
-              them.
+              them. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite lives
+   2  Immunity
+   3  Enemies die at once
+   4  One life only
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator; One life only is new
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

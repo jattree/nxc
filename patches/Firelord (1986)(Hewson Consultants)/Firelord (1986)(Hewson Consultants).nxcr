@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.firelord-1986-hewson-consultants",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "firelord",
     "title": "Firelord"
@@ -90,7 +90,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "2024b1478f8cee6760b8d590cb32fe323c23f945769bc1225fbe964c16e87f9c",
+      "banks_sha256": "28b991b61ab3e037c9f2a983113245b11aa544f0c4f834d6e7b7bc4c15a3bdf1",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -104,7 +104,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "2024b1478f8cee6760b8d590cb32fe323c23f945769bc1225fbe964c16e87f9c",
+      "banks_sha256": "28b991b61ab3e037c9f2a983113245b11aa544f0c4f834d6e7b7bc4c15a3bdf1",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -141,12 +141,27 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen"
+      ]
+    }
+  },
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "75fc0f57a5d9ef37c1b98e8c7d23f379809af34e5a971e7d69d13bece7c6820e",
-    "patch_version": "1.1",
+    "patch_sha256": "1807257974751a673e6acaba228c611f068cef3d68d7ecb374d99f412fe3fb2e",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -202,13 +217,14 @@
       "publisher": "Hewson Consultants, 1986",
       "fix_label": "Colour clash",
       "build_screen": "111",
-      "version": "1.1",
+      "version": "1.2",
       "build": "actor",
-      "nex_md5": "fc4aa8eb021599b364ca09636c8ec321",
+      "nex_md5": "9f8aca1c0ec4289f6a186be7fc79e647",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: the knight and every creature in the game's actor list are Next sprites in their own colours with their black detail. Pickups and effects (solid 16 by 16 tiles), the trading screen's cursor and the scenery colours still use the original drawing; they come in a later version. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only)",
-      "cheats_source": "Unlimited lives and Immune to fire are the archive POKEs for this release, checked in play. Survive empty energy, Keep weapon shots, Keep barter power, Skip enemy updates and Trade at empty power were found in the game's code and tested in every combination. All seven off by default."
+      "changes": "1.0: the knight and every creature in the game's actor list are Next sprites in their own colours with their black detail. Pickups and effects (solid 16 by 16 tiles), the trading screen's cursor and the scenery colours still use the original drawing; they come in a later version. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "cheats_source": "Unlimited lives and Immune to fire are the archive POKEs for this release, checked in play. Survive empty energy, Keep weapon shots, Keep barter power, Skip enemy updates and Trade at empty power were found in the game's code and tested in every combination. All seven off by default.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",

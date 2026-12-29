@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dan Dare: Pilot of the Future
   Publisher   Virgin Games, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -37,6 +37,7 @@
               game's entry; the original speed kept in busy scenes
               1.1: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
+              1.2: G and H held together in play open the cheats.
 
   Note        Keys: FIRE (SPACE) at the title, or I for the options; Q A O P,
               SPACE fire. Dan, the Treens, the flying mines, the Mekon, the
@@ -45,6 +46,7 @@
               colours where they pass, and figures still go behind the scenery
               the game puts in front of them. The patch starts at the game's
               own entry: no 'press a key' twice after the loading picture.
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

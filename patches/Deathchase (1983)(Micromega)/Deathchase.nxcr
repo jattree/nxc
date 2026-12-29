@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.deathchase",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "deathchase",
     "title": "Deathchase"
@@ -203,7 +203,7 @@
       "mask": [],
       "banks_sha256": "ed4ae838d287b602cb9d101d79c5cc88ce5830a75d7a9844d84f401868eb2a31",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -226,9 +226,9 @@
         "target-13"
       ],
       "mask": [],
-      "banks_sha256": "0b34d5064689345a7b04738c614b1ff400a2f13e9a9f171a93c336dc808cf73b",
+      "banks_sha256": "f4d38dd82db5e8147e5af724a643edcd863cd16b1543a311151640262bf43d17",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-11": {
@@ -240,7 +240,7 @@
       "mask": [],
       "banks_sha256": "2d9fa2ee043c8005d2aad5448fa926cf10a5784576bd18d669499262e760cb5f",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-12": {
@@ -252,7 +252,7 @@
       "mask": [],
       "banks_sha256": "b11e37dd9b55c0338d7cf216b49e923017f17f21e89049b699957c1f76014696",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-13": {
@@ -264,18 +264,49 @@
       "mask": [],
       "banks_sha256": "4e3e10f26f6932d42c56884de57d439b61ad8b3fb3f2bbcafdce597579dca8de",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "No trees"
+      },
+      {
+        "number": 4,
+        "name": "Denser forest"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "3e87d77b1a6827abe553035ab7208041d20080b11708446c727e0ce58a0b0280",
+    "patch_version": "1.2",
+    "patch_sha256": "7009cc8b11511fb48f44e51b76830d6434b90fdfc712144b1ce517cd3b4a6971",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -299,12 +330,14 @@
       "publisher": "Micromega, 1983",
       "patch_by": "Bleugh",
       "mark": "silver",
-      "version": "1.1",
+      "version": "1.2",
       "build": "deathchase_1983_micromega_16k_sprites",
-      "nex_md5": "8a8d25d8a3d40fca196a7e58b55d13d8",
+      "nex_md5": "3d8a3b39e7d8e42d5c389cbd77b7236a",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Silver. A replay of a whole recorded play matched the original; not yet played by a person on a ZX Spectrum Next.",
-      "changes": "1.1: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator",
+      "notes": "Hold G and H together in play for the cheats. No trees and Denser forest are chosen at the start."
     },
     "patch_proof_sha256": "d9bfdc49d57adf2e79b6a2d4db923ec4f57f99f5064fa2d34da90877b517c39b",
     "patch_proof": {

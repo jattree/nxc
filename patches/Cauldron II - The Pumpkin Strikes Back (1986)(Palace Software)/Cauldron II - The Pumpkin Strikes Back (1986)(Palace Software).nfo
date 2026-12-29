@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cauldron II: The Pumpkin Strikes Back
   Publisher   Palace Software, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -45,6 +45,7 @@
               the game as before.
               1.1: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
+              1.2: G and H held together in play open the cheats.
 
   Note        Every moving figure in the play area is a Next hardware sprite
               in a colour of its own: the colour the game gives it on its
@@ -54,7 +55,7 @@
               (skeletons white, spiders red). The scenery keeps its colours
               where figures cross it. The panel (lives, ingredients, the hags)
               is the game's own drawing. Logic, collisions, speed and sound as
-              the original.
+              the original. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gryzor
   Publisher   Ocean, 1987
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -66,6 +66,7 @@
               1.4: the loading screen shows while the Next patches
               1.5: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
+              1.6: G and H held together in play open the cheats.
 
   Note        Keys: hold 0 on the menu to start (the menu checks the keyboard
               every few frames); cursor keys 5 left, 8 right, 7 jump, 6 down,
@@ -82,7 +83,8 @@
               diagonal aim are drawn 4 lines higher than the original's.
               Missing: this is the 48K form, so the first section only and no
               128K music; the cheats are the archive's, checked on a simulator
-              only; not yet checked: Kempston and define keys.
+              only; not yet checked: Kempston and define keys. In play G+H:
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

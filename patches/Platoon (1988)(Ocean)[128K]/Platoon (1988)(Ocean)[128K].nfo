@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Platoon
   Publisher   Ocean Software, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -44,6 +44,9 @@
               villagers blue), so bodies, packs, arms and legs show their
               shape. Black lines stay, holes in a figure stay see-through, and
               nothing is coloured outside a figure's outline.
+              1.2: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite ammo

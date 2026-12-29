@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Lode Runner
   Publisher   Software Projects, 1984
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -45,6 +45,7 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.2: the loading picture shows while the patch applies
+              1.3: G and H held together in play open the cheats.
 
   Note        Keys: menu 1 keyboard, 0 start, any key begins a level; I left,
               P right, Q up, A down, N and M dig; menu 5 redefines. The 128K

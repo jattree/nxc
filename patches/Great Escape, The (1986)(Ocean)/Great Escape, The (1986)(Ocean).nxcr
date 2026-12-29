@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.great-escape-the-1986-ocean",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "the-great-escape",
     "title": "The Great Escape"
@@ -125,7 +125,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "67e5697a497fc26006b4cf4ab3306a7f8fa945cc917d5bfd9d9206e578e9484e",
+      "banks_sha256": "1d4407c934d15a2bee8d8f528f1a51f3dbf7066be989a6387967e9287e296dbe",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -151,7 +151,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "960d84c444ace935b29b081ec2326f8d47730c944158353954af82f7eb99d775",
+      "banks_sha256": "0a9bdd008cf7958c64d9af2490e554cd9a83e0c4ed0a2144b86c5bf720d49a0a",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -181,7 +181,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "72a766d1cd71bd981e6ccf0db6657066f7f14611fb81b3f3290b8f36942f3d62",
+      "banks_sha256": "6991e8a233929f5128432b018d1b97d53ff092c32a2d711f794a8039a561da0c",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -317,6 +317,21 @@
       "effect": "other",
       "description": "Select McQueen player in the NXC menu.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1"
+      ]
     }
   },
   "credits": [
@@ -327,8 +342,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b3153f64425d51f7bb68b29734c3d062268f1f1ac21b9933b8517cc459057f7f",
-    "patch_version": "1.2",
+    "patch_sha256": "c29cf519c5305b4bab0579e7bfa6cd736aafe3226cd481836bb9387f510fd225",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -381,13 +396,13 @@
       "patch_by": "Jon Attree",
       "fix_label": "Presentation",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "build": "great_escape_v1.1",
       "tested": "NexClash differential verification against four recordings (two play, an abort/restart and a result-screen run); simulated boot of every build; run from its menu in OverSpec in default, Enhanced and McQueen. Played by the owner in OverSpec, 2026-11-27: 1.0 Enhanced and McQueen play; 1.1 (the film look, the cooler ball with McQueen facing the wall) good. Not on real hardware.",
-      "nex_md5": "3afab68205cb2cf33f9034889ed5d516",
+      "nex_md5": "b1be3bf9d3f242331f86726123c0b744",
       "enhanced_1": "The camp and every figure painted in period colours on Layer 2: prisoners in varied RAF blue, brown, cream and olive, guards in muted uniforms, timber, slate and dusty ground. The game's own black linework, masks and drawing order stay, so depth and the searchlight work as before.",
-      "changes": "1.0: the camp and every figure in period colours (Enhanced) and the McQueen outfit, both on the menu. | 1.1: McQueen in the film's look (grey cut-off sweatshirt, khaki chinos, a baseball glove), and in the cooler he turns to the wall, throws the ball at it and catches it; the prisoners at the mess-hall tables and in bed are painted as people. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only)",
-      "notes": "Menu: Enhanced turns the colours on; McQueen player (needs Enhanced, turns it on with it) dresses the player as McQueen in the film, and in the cooler he faces the wall and throws a baseball at it; a guard disguise still looks like a guard. Known issues: Enhanced runs within 2% of the original's pace in JNext; the searchlight and movement step as coarsely as in the original. Missing: a natural playthrough to the end and a real Next run.",
+      "changes": "1.0: the camp and every figure in period colours (Enhanced) and the McQueen outfit, both on the menu. | 1.1: McQueen in the film's look (grey cut-off sweatshirt, khaki chinos, a baseball glove), and in the cooler he turns to the wall, throws the ball at it and catches it; the prisoners at the mess-hall tables and in bed are painted as people. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
+      "notes": "Menu: Enhanced turns the colours on; McQueen player (needs Enhanced, turns it on with it) dresses the player as McQueen in the film, and in the cooler he faces the wall and throws a baseball at it; a guard disguise still looks like a guard. Known issues: Enhanced runs within 2% of the original's pace in JNext; the searchlight and movement step as coarsely as in the original. Missing: a natural playthrough to the end and a real Next run. Hold G and H together in play for the cheats.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)"
     },
     "patch_proof": {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.three-weeks-in-paradise-1986-mikro-gen-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "three-weeks-in-paradise",
     "title": "Three Weeks in Paradise"
@@ -118,7 +118,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "3f8c11024c3e317c240fbe7a2d3d745513ffce6082096a746475202ba5ff61f0",
+      "banks_sha256": "c6cfd7693a7f60aa12516d1077c1ffb098dff15fb27150e4a735c4146b52a736",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -143,7 +143,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "27d9d642456e3f88d1800b241e720a9664d6cde2566c2493029bc2185567107a",
+      "banks_sha256": "b4f6d50b1fc7986905f8f2d0147135564b6f7cff00f921ca9be73cbf54653320",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -167,7 +167,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "5e57a88d773f53f79fdab7b775305fda95001b58e5b83d87a5e46e36e8f89f2b",
+      "banks_sha256": "365ac39c1f5255709b36b8d48fd76578f9602af08f24b59c715b728e5303e2c5",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -235,6 +235,21 @@
       "effect": "other",
       "description": "Select Black outline in the NXC menu.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1"
+      ]
     }
   },
   "credits": [
@@ -245,8 +260,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "ed0f48834d66c9cd310019550c65974890aac3520fbadc48ed32d9a0fb0c5fcc",
-    "patch_version": "1.4",
+    "patch_sha256": "c5f2a65e79b3c010dfde556919dcb9603838da33bbac9d488c1afc1160bb6503",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -295,14 +310,14 @@
       "publisher": "Mikro-Gen, 1986",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "three_weeks_128_sprites (NexClash main 102091f, alt ROM rom3 fill with the v2.10 fix-ups)",
-      "nex_md5": "7432b335a1769ec091bede8c715079e7",
+      "nex_md5": "5640166e76085c967bb6ad0da7a1af50",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours from the MVV package's older Spec256 conversion, painter not established",
-      "notes": "Figures keep their own lines. Select Black outline for an extra black edge on the default colours.",
+      "notes": "Figures keep their own lines. Select Black outline for an extra black edge on the default colours. Hold G and H together in play for the cheats.",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-04; 1.1 approved by the owner in JNext, 2026-11-07. 1.3 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "enhanced_1": "Wally and the other characters in the fuller colours of an older Spec256 conversion.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at; the pace code is now NexClash's shared library (pace as 1.0) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: no added white outline: Wally and the figures start with the ring off in both colour sets, and Black outline stays available with the default colours; the loading picture shows while the patch applies | 1.4: accepts 5 more known dumps (same game memory, tested with the python tool only)"
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at; the pace code is now NexClash's shared library (pace as 1.0) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: no added white outline: Wally and the figures start with the ring off in both colour sets, and Black outline stays available with the default colours; the loading picture shows while the patch applies | 1.4: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats."
     },
     "patch_proof": {
       "display_model": "Original game artwork without an added white outline.",

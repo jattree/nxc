@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.switchblade",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "switchblade",
     "title": "Switchblade"
@@ -117,7 +117,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "d786729e2f3fd1a48811f9196fe8f1f697476f371ecbae90cf778fea1acd8a2b",
+      "banks_sha256": "c9728cdbb885293eefdaae4c72ab01dfb42172143ec1632c7ec5dce8f8fb8914",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial"
@@ -139,6 +139,19 @@
       ],
       "assets": [
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
       ]
     }
   },
@@ -172,8 +185,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "b3f4e4da14e9a6dfab409e63971b7a9bc8217c76803237206a9a7b301627bbca",
+    "patch_version": "1.2",
+    "patch_sha256": "f65bf5bd6fa850f05adaee25d5329038e2de4d8b00af2750cb5b3c63d7e241ba",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -196,14 +209,15 @@
       "publisher": "Gremlin Graphics, 1991",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "switchblade_sprites",
-      "nex_md5": "d4d1acfaaa35a08c1eeb0411a2ac0fb8",
+      "nex_md5": "66c5763a5594c4efbbe913e3f2884f17",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only)"
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof_sha256": "342ade41ecae323e603fd70a7ba6f7b6c0c5c24c533dcc7b997495548294c8ef",
     "patch_proof": {

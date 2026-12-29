@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.knight-tyme-1986-mastertronic-added-dimension-128k-magic-knight-3",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "knight-tyme",
     "title": "Knight Tyme"
@@ -90,7 +90,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "e7cacff323413507fe9778c22818cb819faf6951d87ec8b2c2798e911e74bb38",
+      "banks_sha256": "4257de9f5820035028181653b4ed8423b02fa56019165f8877a95a46eab1ca2d",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -113,7 +113,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "d34f4af6ff262acb9c3f8f5bc098d71f89fdc838da35f99c9c3511e0f17f6729",
+      "banks_sha256": "ca77a0702c610ca0813e252839e0811bfb103d23890e83f1374ada5b449cdd89",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -165,6 +165,20 @@
       "effect": "display",
       "description": "The Magic Knight in silver-grey armour, painted as in Spellbound's Enhanced set (the same pictures); the characters and objects keep the game's own colours.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -175,8 +189,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "2bf4a1375b11272de406e7af9032e848eec5c8f423952f6baf932e0e9e295ac3",
-    "patch_version": "1.7",
+    "patch_sha256": "6274463d414bff1191666a951b3c36aaff878ae14f7451dc3df96441a31f3c22",
+    "patch_version": "1.8",
     "sets": [
       {
         "stream": 0,
@@ -238,13 +252,13 @@
       "publisher": "Mastertronic Added Dimension, 1986",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.8",
       "build": "knight_tyme_sprites_loading",
-      "nex_md5": "82d6f850c7f11088cc865c5e839d8f54",
+      "nex_md5": "551b2ab51d17bfb42c92815ae12b9b2c",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.1: writes the whole alt ROM image (Sinclair's ROM plus the hooks), so the ROM's own interrupt code can never run the hooks. 1.2: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; no change to what you see. 1.3: the Knight's pictures are made about three times faster, so the start of play and his colour changes no longer slow the game; the same pictures, pixel for pixel. | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: adds an Enhanced colour set: the Magic Knight in silver-grey armour, carried over from Spellbound's Enhanced set | 1.6: no added white outline: the Knight, the crew and the objects keep their own ink and black mask in both colour sets; the loading picture shows while the patch applies | 1.7: accepts 3 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.1: writes the whole alt ROM image (Sinclair's ROM plus the hooks), so the ROM's own interrupt code can never run the hooks. 1.2: the game keeps its own CPU speed after each sprite update instead of being set back to 3.5 MHz; no change to what you see. 1.3: the Knight's pictures are made about three times faster, so the start of play and his colour changes no longer slow the game; the same pictures, pixel for pixel. | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: adds an Enhanced colour set: the Magic Knight in silver-grey armour, carried over from Spellbound's Enhanced set | 1.6: no added white outline: the Knight, the crew and the objects keep their own ink and black mask in both colour sets; the loading picture shows while the patch applies | 1.7: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.8: G and H held together in play open the cheats.",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.3 approved by the owner, 2026-11-07; run by script through the real loader in JNext on a NextZXOS card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.6 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "notes": "Known issues: the star map reads data from the Next's ROM rather than the 128K machine's; whether it looks different is not checked; plays 0.1% slower than the original in JNext (the same pace once walking; the first second of play +3%). Enhanced: only the Magic Knight is painted so far. Missing: the cheats are unplayed by a person (strength and fuel not run); not reached in testing: the story puzzles, transporter trips by play and the ending; on hardware only a Tang FPGA board run.",
+      "notes": "Known issues: the star map reads data from the Next's ROM rather than the 128K machine's; whether it looks different is not checked; plays 0.1% slower than the original in JNext (the same pace once walking; the first second of play +3%). Enhanced: only the Magic Knight is painted so far. Missing: the cheats are unplayed by a person (strength and fuel not run); not reached in testing: the story puzzles, transporter trips by play and the ending; on hardware only a Tang FPGA board run. Hold G and H together in play for the cheats.",
       "enhanced_1": "The Magic Knight in silver-grey armour, painted as in Spellbound's Enhanced set (the same pictures); the characters and objects keep the game's own colours."
     },
     "patch_proof": {

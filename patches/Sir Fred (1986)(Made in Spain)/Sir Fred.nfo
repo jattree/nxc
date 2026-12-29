@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Sir Fred
   Publisher   Made in Spain, 1986
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -70,9 +70,11 @@
 
   Changes     1.6: accepts 3 more snapshots that differ in a few bytes of the
               start (python tool only)
+              1.7: G and H held together in play open the cheats.
 
   Note        Options on the menu, all off by default: No figure outlines: The
-              figures without the thin line round them.
+              figures without the thin line round them. Hold G and H together
+              in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Blows and falls harmless

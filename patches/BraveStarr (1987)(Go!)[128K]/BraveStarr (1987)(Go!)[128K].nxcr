@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bravestarr-1987-go-128k",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "bravestarr",
     "title": "BraveStarr"
@@ -55,7 +55,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "a90e10560ca4c883f6a8517e52647e7dc108968c92062f12ed8bca6ed52fedcb",
+      "banks_sha256": "412618484e7c2308848dbfa1b969436dc0ce12b34ae19df0e1f53402404c544b",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -91,12 +91,26 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e7496b70999a63972354d461c3871da190d8fac895fceb8467808b34c27d7961",
-    "patch_version": "1.0",
+    "patch_sha256": "2ff2939a0bf8bb9ab44b595aec6a42ab291a25da251588825d25d9cfb2dc17e0",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {
@@ -135,12 +149,14 @@
     "patch_info": {
       "publisher": "Go!, 1987",
       "fix_label": "Colour clash fix",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "cheats_source": "No gargoyles is the archive's POKE, checked in play: neither gargoyle type appears. Keep nine days replaces the archive's time POKE, which skipped the timeout, the victory and the restart key: the days stay at nine while the hours still run and the normal victory survives. Start with full firepower was found in this release's code: a new game starts at the top gun level. All three tested in every combination; all off by default.",
-      "nex_md5": "be574f299977ab6a30192e916d35136b"
+      "nex_md5": "bfe02089885cfcacfb88c3f98c0a4633",
+      "changes": "1.1: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",

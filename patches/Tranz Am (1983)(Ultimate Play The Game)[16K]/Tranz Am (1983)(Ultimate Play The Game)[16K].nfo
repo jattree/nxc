@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Tranz Am
   Publisher   Ultimate Play The Game, 1983
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -51,6 +51,7 @@
               game or spoil its drawing
               1.3: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.4: G and H held together in play open the cheats.
 
   Note        The cars and the roadside items are hardware sprites in their
               own colours, laid on the pixels the game still draws, so the car
@@ -59,7 +60,7 @@
               played games and on every graphic through the game's own draw
               routine; night and the cups are not proven in play. Pace: kept
               by design, the same method as Jet Pac 1.3; not measured for this
-              game.
+              game. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cyclone
   Publisher   Vortex, 1985
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -45,6 +45,7 @@
               patch applies
               1.5: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.6: G and H held together in play open the cheats.
 
   Note        Works on NextZXOS v2.10 from 1.1. From 1.2 it plays at the
               original's pace: three measured runs came to +0.2%, +0.1% and
@@ -55,7 +56,8 @@
               Enhanced colour set; on this release's file the replay check did
               not reach the cyclone, crates, landing or game over (the
               engine's own recordings with aircraft, a crash and game over
-              replay identically).
+              replay identically). Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

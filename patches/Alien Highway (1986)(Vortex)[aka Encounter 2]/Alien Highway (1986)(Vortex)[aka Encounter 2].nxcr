@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.alien-highway-1986-vortex-aka-encounter-2",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "alien-highway",
     "title": "Alien Highway"
@@ -69,7 +69,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "f09bf5c0fdea094c3d09f960ae4516ec2dfce118faddd80809960476be89aa40",
+      "banks_sha256": "5cc79e5e5ea9d8a5e0c3ef17198afb3b497afe305396daa36846722597158e31",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -83,7 +83,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "f09bf5c0fdea094c3d09f960ae4516ec2dfce118faddd80809960476be89aa40",
+      "banks_sha256": "5cc79e5e5ea9d8a5e0c3ef17198afb3b497afe305396daa36846722597158e31",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -97,7 +97,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "f09bf5c0fdea094c3d09f960ae4516ec2dfce118faddd80809960476be89aa40",
+      "banks_sha256": "5cc79e5e5ea9d8a5e0c3ef17198afb3b497afe305396daa36846722597158e31",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -150,12 +150,28 @@
       "spans": []
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-1"
+      ]
+    }
+  },
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "96509fffbf3276675dd60528bf41410ba9626bd864deee5d78ca18ce736912d0",
-    "patch_version": "1.1",
+    "patch_sha256": "4f37c1954106bd2a820ff14977ca27748b9a4aad72bdf6824c22de7371fe4c41",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -191,13 +207,14 @@
       "publisher": "Vortex, 1986",
       "fix_label": "Hardware sprites",
       "build_screen": "1989",
-      "version": "1.1",
+      "version": "1.2",
       "build": "Alien Highway 1.0",
       "trainers_played": "Timer and damage checked in play. Both trainers start off.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "nex_md5": "4169efbd290b4c136b4023d46ffb68b4",
-      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only)"
+      "nex_md5": "41ac27672f2921bb27da4d01f43cc807",
+      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "replay": "53,962 frames, 20,092 road copies. Zero wrong pixels in 63,495,697 recorded-boundary and 58,395,736 scanout samples. Elapsed time +0.155%. (NexClash record alien_highway, verified 2026-11-28; this build is byte-identical to it)",

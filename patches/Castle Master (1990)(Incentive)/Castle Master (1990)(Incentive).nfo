@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Castle Master
   Publisher   Incentive, 1990
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -54,6 +54,7 @@
               held 4 seconds
               1.3: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
+              1.4: G and H held together in play open the cheats.
 
   Note        Not a sprite build: the 3D view is redrawn by a Next renderer on
               Layer 2, each surface in its own colour with the original's
@@ -62,7 +63,8 @@
               messages are sprites over the view. The original loading screen
               shows from ENTER while the loader builds the game. Original
               colours on the menu gives the game's own two colours with the
-              smooth views. Keys as the original.
+              smooth views. Keys as the original. Hold G and H together in
+              play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite strength

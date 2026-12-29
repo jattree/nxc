@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Metabolis
   Publisher   Gremlin Graphics Software, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -28,8 +28,10 @@
               where two figures overlap the colours follow the original's own
               drawing. The scenery, the HUD and the game's timing are
               unchanged.
+              1.1: G and H held together in play open the cheats.
 
-  Note        Figures as hardware sprites over the original scenery.
+  Note        Figures as hardware sprites over the original scenery. Hold G
+              and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  No life-force loss

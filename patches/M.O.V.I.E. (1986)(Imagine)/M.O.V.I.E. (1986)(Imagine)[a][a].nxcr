@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.m-o-v-i-e-1986-imagine-a-a",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "movie",
     "title": "Movie"
@@ -167,7 +167,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "4ef4b1dd558a6d4d88985d7c623b83d497eba120cb6dba502ebb9ed2ef1703f0",
+      "banks_sha256": "6beb1337e2865af1bb4ff97ac3aace3017352dff42f72e2d06324da1b78ad0cb",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -195,7 +195,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "05a4f3aaf6c59659413fc8fc530998e5a7174f8267d30d4f29917565d48e721a",
+      "banks_sha256": "0dd553abff3ce32ac826e7af773633564a354c659a646ee4560b77d1f4e93d77",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -222,7 +222,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "a5fad50d4b1a23d78231d222414800d7fe53600b218f6cd7055c3ff527f4eed0",
+      "banks_sha256": "35594de181f622deb145d5981f53c0780ae8c4c08433f16ad5c64d901f970223",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -254,7 +254,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "050877e736606dc03b1662a76df418ad25fcf09fbb632e757fc545c76b53cba3",
+      "banks_sha256": "247f4ca4b18c68e59616be538c87fc6cbdec9daf37356b1e1a806f155dcf814e",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -327,6 +327,22 @@
       "effect": "other",
       "description": "Select Disable DMA in the NXC menu.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "credits": [
@@ -341,8 +357,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "af171617b0b3570e15e6525869570c7da4a04adb237fdc921b9c1b69989b6eea",
-    "patch_version": "1.2",
+    "patch_sha256": "13e3a0eef2a8dfdc5fdfd220b68098ad57767132aea81f425d26e670ae06e6c3",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -403,14 +419,14 @@
       "colours_by": "Jon Attree",
       "fix_label": "Presentation",
       "build_screen": "nex",
-      "version": "1.2",
+      "version": "1.3",
       "title": "Movie",
       "build": "movie_v1.0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
-      "nex_md5": "efb645298dd12a25a6ba6f320e7ff902",
-      "notes": "48K release with its beeper sound and the original loading screen. Default keeps the original monochrome look; no colour-clash-removal claim. Enhanced, off by default: painted 1930s noir colours for the figures, rooms and the icon panel; the moving selector keeps its original yellow. Disable DMA is a CPU-copy fallback. Fits a 1MB Next. Known issues: the female character's Enhanced sprite still needs work. In JNext, Enhanced is up to 1.75 percent slower than the original in sampled windows, within the 2 percent target. Missing: natural play to the end.",
+      "nex_md5": "c2748406df940ab045ba2efdfc01a4bd",
+      "notes": "48K release with its beeper sound and the original loading screen. Default keeps the original monochrome look; no colour-clash-removal claim. Enhanced, off by default: painted 1930s noir colours for the figures, rooms and the icon panel; the moving selector keeps its original yellow. Disable DMA is a CPU-copy fallback. Fits a 1MB Next. Known issues: the female character's Enhanced sprite still needs work. In JNext, Enhanced is up to 1.75 percent slower than the original in sampled windows, within the 2 percent target. Missing: natural play to the end. Hold G and H together in play for the cheats.",
       "enhanced_1": "Painted 1930s noir colours: the hero, the other characters, furniture, walls and floors, and the icon panel with metal frames, ivory symbols and a wood-gripped pistol; the moving selector keeps its original yellow.",
-      "changes": "1.0: Optional Enhanced colours follow the original masked drawing on Layer 2: native clipping, shared edges and screen copies; the icon panel is painted once at start-up and only over the original set bits. Original game logic, delays and sound untouched. Full hidden 48K ROM; highest bank 47. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 8 more known dumps (same game memory, tested with the python tool only)",
+      "changes": "1.0: Optional Enhanced colours follow the original masked drawing on Layer 2: native clipping, shared edges and screen copies; the icon panel is painted once at start-up and only over the original set bits. Original game logic, delays and sound untouched. Full hidden 48K ROM; highest bank 47. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 8 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Recorded-input checks of registers with R, game memory and pixels against an independent painted model, deliberate faults, interrupt and speed injection, and native pace trials. Real-loader runs on disposable NextZXOS 26.11 card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good (DMA left on).",
       "cheats_source": "Archive Movie POK (MD5 7955ff07). Shooting and final-film entries translated to verified sites; the archive's broad return and film edits were unsafe. The film options are helpers, not instant completion.",
       "trainers_played": "Five options, all off by default; each checked natively on and off and through the real loader."

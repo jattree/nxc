@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.way-of-the-tiger",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "way-of-the-tiger",
     "title": "Way of the Tiger"
@@ -157,7 +157,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "2eb00e0245855c9578364692e81f790ecd12a891d23d6e16bbe70417497dd69f",
+      "banks_sha256": "ca07ef27b0d69c9ab0c171f57c666bc092ac399cf7d886c3f6f5af5d8956ff3b",
       "coverage": {
         "trainers": "unmapped"
       }
@@ -187,7 +187,21 @@
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
@@ -198,8 +212,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "cf3ecb54a73373108665f75dfba43e1406ca80d742e351935c6f416d0b061698",
+    "patch_version": "1.2",
+    "patch_sha256": "654797c846ddafb41ac31211c4d780590764f4802b8dcfd2e984c88fa8c7cf87",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -223,14 +237,15 @@
       "publisher": "Kixx, 1986",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "way_of_the_tiger_1986_kixx_sprites",
-      "nex_md5": "89e8f8cd6bf1b9d9d3f89cdedf1a9a1c",
+      "nex_md5": "5d62e7a738882bb5283dbec8e1adeb38",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof_sha256": "d05c35d45f571be8fbbcc29ebadefe8c034c2a82005e1be022ba4c514f3512d6",
     "patch_proof": {

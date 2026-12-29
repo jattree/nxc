@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cobra
   Publisher   Ocean, 1986
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -44,9 +44,7 @@
               by a pace limiter and prepared sprite patterns
               1.1: rebuilt on NexClash's shared pace code; plays as 1.0 did,
               at the original's pace
-              1.2: Starts with the Next's DivMMC automap switched off:
-              NextZXOS leaves it on, and on current cores that could crash the
-              game or spoil its drawing
+              1.2: Starts with the Next's DivMMC automap switched off
               1.2: the loading picture shows while the patch applies
               1.3: optional Enhanced colours for all three stages and the
               sprite cast.
@@ -58,6 +56,7 @@
               and the panel; both are toggles, alone or together
               1.5: needs the NXC loader of 26.12.16 or later for Painted
               scenery
+              1.7: G and H held together in play open the cheats.
 
   Note        Keys: any key on the loading screen and the credits, then 1 on
               the menu (5 first swaps COLOUR and MONO). In play P right, O
@@ -74,7 +73,8 @@
               original's pace and starts from the tape's own BASIC. Known
               issues: if Enter from the Browser is still held, the loading
               screen may go straight to the credits; a short pause when a
-              round starts on a new stage while its picture is read.
+              round starts on a new stage while its picture is read. In play
+              G+H: cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

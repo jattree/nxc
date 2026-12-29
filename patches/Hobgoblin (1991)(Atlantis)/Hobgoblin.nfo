@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hobgoblin
   Publisher   Atlantis, 1991
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -37,9 +37,11 @@
 
   Changes     1.2: accepts 1 more known dump (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Options on the menu, all off by default: No figure outlines: The
-              figures without the thin line round them.
+              figures without the thin line round them. Hold G and H together
+              in play for the cheats. H no longer pauses: this menu does.
 
 -- MENU ----------------------------------------------------------------------
    1  Immunity to most moving e

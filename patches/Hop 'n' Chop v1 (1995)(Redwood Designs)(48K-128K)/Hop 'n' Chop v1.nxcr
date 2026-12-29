@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hop-n-chop-v1",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "hop-n-chop-v1",
     "title": "Hop 'n' Chop v1"
@@ -87,7 +87,7 @@
       "mask": [],
       "banks_sha256": "1c0e453af6ec17795dc5009708841db8d97b2781b5cc12dabf1f4321b496f0f9",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -101,9 +101,9 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "63b65c6fc4f0312f8b0a90a064391f41be0f297206550d3e4b3e47b2683a10ea",
+      "banks_sha256": "e307025f7083ecb0c6f1ff75b9e37f924170292ade030bad1c439d07a15cd2cd",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -125,9 +125,9 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "a476fa4857b258986c1718e5ab48f78969c0d518a1c7711f58eec9b8902e7eb4",
+      "banks_sha256": "dfafaad4b983338ef9449bb6d7ecae94907c0806aaa17eff62ce0681332675e7",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -149,9 +149,9 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "26cb3e448ab74af8ad808101f68300a8759b44f41096dd96a5e871920df6138f",
+      "banks_sha256": "d347575c78a433fe00c0326af2a141b9e367c97e5db0ceb09b02d5d83d5e277d",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -178,9 +178,9 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "2e2e204df2cbe5867f65fad6e4918228728cc6b2c6707ed4518eb6289f97976a",
+      "banks_sha256": "eedf448835f7a152fc10075a5defff5edd4be2a949fb9ee91335c9f28a636b35",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -194,7 +194,7 @@
       "mask": [],
       "banks_sha256": "586506cebd440014a881552b56546576ed80b4d5f7922e6841c4393aa49e62c3",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-4": {
@@ -206,7 +206,7 @@
       "mask": [],
       "banks_sha256": "7101f02222260582bbecb57676910c289afcfdeae5d1dcf4383bcaa1861b9440",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     }
   },
@@ -260,6 +260,22 @@
       ],
       "assets": [
         "sprite-patterns"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -336,10 +352,27 @@
         "name": "Joystick: keys"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite ammo"
+      },
+      {
+        "number": 3,
+        "name": "Infinite time"
+      },
+      {
+        "number": 4,
+        "name": "Immunity"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "20fecb7604d326d1a337d3ac1eb270c0d6fecec88d8f964fb719fec6ece15512",
+    "patch_version": "1.2",
+    "patch_sha256": "f1248affe23ed4737009758b49644887a62b47fc9fd7e89c9ab16546bca09460",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -361,13 +394,14 @@
       "publisher": "Redwood Designs, 1995",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.1",
+      "version": "1.2",
       "build": "hop_n_chop_sprites",
-      "nex_md5": "f7a8c90b909717d1af2e60d0ffd0eeaf",
+      "nex_md5": "4ebfcc47ac612f21df313c3298ed1561",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Joystick plays the game's keys (option). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Joystick: keys: A joystick presses the game's own keys. Needs core 3.01.10+.",
+      "notes": "New features: Joystick plays the game's keys (option). Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Joystick: keys: A joystick presses the game's own keys. Needs core 3.01.10+. Hold G and H together in play for the cheats.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },
     "patch_proof_sha256": "02a72e29d8139d58a91b58e4cd4866715d8a0514c22ab1aa8cc526d1ecc734ef",
     "patch_proof": {

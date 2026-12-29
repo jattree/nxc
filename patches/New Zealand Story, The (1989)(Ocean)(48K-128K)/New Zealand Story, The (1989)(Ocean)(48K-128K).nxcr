@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.the-new-zealand-story",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "the-new-zealand-story",
     "title": "The New Zealand Story"
@@ -326,7 +326,7 @@
           "length": 1984
         }
       ],
-      "banks_sha256": "fcbb171b10bd4e68837b8fc761a364504330e9d7e0ae3176708161e8c9f00055",
+      "banks_sha256": "fe2e64f5181d6b4b12149dfc9564f8601d4b427eec0f8041387b9d70a0803840",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -616,7 +616,7 @@
           "length": 1984
         }
       ],
-      "banks_sha256": "d579b82dd1c4098ff47be4b36fb656896ba90f34839641ee55fce3386ea61a2f",
+      "banks_sha256": "43b44fc7e1845582347db6c1eda5df088050cfe9dfc547d58fcbbd83c52e3456",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -906,7 +906,7 @@
           "length": 1984
         }
       ],
-      "banks_sha256": "21c8a522bdbbb32b1d3528618145e4feb126e3a5cc2ac0831418ed4b712a5882",
+      "banks_sha256": "e0db1b640ccc55de0036f756b34053f1e2a77abf3c48a78cc57b81c29bb6b29b",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -1202,7 +1202,7 @@
           "length": 1984
         }
       ],
-      "banks_sha256": "7bb5c7a3025677ced8b9d74fa760118535c8136ce256008d32cea29073c7f691",
+      "banks_sha256": "f006849d1e65f0b97ec0b21b5d955ea2bdb8ebefbba02f0d2ee40c3a89689bf8",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -1399,6 +1399,22 @@
       ],
       "assets": [
         "trainer-table"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -1946,8 +1962,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.7",
-    "patch_sha256": "c6ffd4066580556dea02e4738df3e9c1d52ff4ad0169252b9f64784540240204",
+    "patch_version": "1.8",
+    "patch_sha256": "1e279e043239b0c319f85e23573df0b796c82109fb7ffff0c1e0ecba8de4336c",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -1965,14 +1981,14 @@
     "patch_info": {
       "publisher": "Ocean, 1989",
       "patch_by": "Jon Attree",
-      "version": "1.7",
       "build_screen": "nex",
+      "version": "1.8",
       "nxb": "the-new-zealand-story-1989 new-zealand-story.backdrops.1 2 40:1024",
       "build": "new_zealand_story_v1_7_nxb",
-      "nex_md5": "d22d900b9d98b51053b8043482168c6d",
+      "nex_md5": "2c38e9575c54337404a4cb0a9c180fb8",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "The whole game in colour: scenery on the Next's tilemap from the game's own map, every figure, fruit and item a painted sprite. Painted scenery, off by default (try it on), shows original painted backdrops behind the stages, one a world, varied per stage, from the .nxb picture pack of the same name beside this patch (without it, the plain sky; needs a .NEXCLASH loader that knows picture packs). Loads from Ocean's two tape files, the Side A .tap (or .tzx) and the Side B .tzx, side by side. Smooth scrolling, off by default, glides the camera between the game's steps. Needs a core with the tilemap. Known issues: pace against the original in JNext, level 1-1, 4 runs of 800 updates each mode: each update takes the original's time up to 81 ms: light scenes within 2% (slowest 20-update stretch +1.9%), busy scenes 14 to 26% faster on purpose; one stretch reads +38% where a 1 s pause lands on another update. A stage start or new life takes about a quarter of a second longer while the backdrop is drawn; no parallax. Missing: a backdrop of its own for every stage; other worlds' pace; no complete playthrough checked.",
-      "changes": "1.0: the colour build (tested by Dean Woodyatt). 1.1: busy scenes no longer slow down; sprite/scenery handover and occasional scroll jumps fixed; Smooth scrolling reworked so the camera moves evenly. 1.2: Backdrops: original painted backdrops behind every stage, one set per world. 1.3: works on NextZXOS v2.10 (System/Next 26.11). 1.4: light scenes now keep the original's pace (each update up to 81 ms, as before, but no longer held there); busy scenes keep their speed-up; a rare fault that left the game running too fast is gone. | 1.5: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.6: no added white outline: the kiwi, the enemies and the items keep their painted colours and black ink in all four modes (default, Smooth scrolling, Backdrops, both); the loading picture shows while the patch applies. 1.7: Backdrops is now Painted scenery: its pictures are read from the .nxb picture pack beside the patch, once, at start-up, and are no longer carried in the .nxc; they need a .NEXCLASH loader that knows picture packs. The main line reads Colour clash fix",
+      "changes": "1.0: the colour build (tested by Dean Woodyatt). | 1.2: Backdrops: original painted backdrops behind every stage, one set per world. | 1.3: works on NextZXOS v2.10 (System/Next 26.11). | 1.4: light scenes now keep the original's pace (each update up to 81 ms, as before, but no longer held there); busy scenes keep their speed-up; a rare fault that left the game running too fast is gone. | 1.5: Starts with the Next's DivMMC automap switched off | 1.6: no added white outline: the kiwi, the enemies and the items keep their painted colours and black ink in all four modes (default, Smooth scrolling, Backdrops, both); the loading picture shows while the patch applies. | 1.7: Backdrops is now Painted scenery: its pictures are read from the .nxb picture pack beside the patch, once, at start-up, and are no longer carried in the .nxc; they need a .NEXCLASH loader that knows picture packs. The main line reads Colour clash fix | 1.8: G and H held together in play open the cheats.",
       "tested": "1.0 tested by Dean Woodyatt; 1.2 played by the owner in JNext 2026-11-06 (Backdrops): approved; 1.3 approved by the owner in JNext, 2026-11-07; 1.4 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on NextZXOS 26.11 card copies. 1.6 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.7 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good."
     },
     "patch_proof_sha256": "2d6ca448606a65d850ffd6167145df83d6a3f14114626c2629ae5545fb0d9eaa",

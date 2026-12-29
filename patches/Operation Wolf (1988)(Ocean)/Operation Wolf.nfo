@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Operation Wolf
   Publisher   Ocean, 1988
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -100,6 +100,7 @@
               the python tool only)
               1.2: accepts 4 more snapshots that differ in a few bytes of the
               start (python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        New features: Every figure in a colour of its own kind; Black
               outline round every figure (option); Dots beside the view are
@@ -109,7 +110,7 @@
               figures without the thin line round them; Stray dots at the
               edge: Figures at the right side leave a few dots elsewhere;
               Original look: The view in one colour, figures and landscape
-              alike.
+              alike. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite magazines
