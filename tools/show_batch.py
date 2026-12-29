@@ -2,7 +2,7 @@
 """The launcher's clips for the whole catalogue, in one command: for every published patch with a recording, capture
 (tools/show_capture.py), choose the stretch, encode into show/ (tools/show_pack.py) and pack; then a coverage table.
 
-    show_batch.py [--work ~/nxc-show-work] [--jobs 6] [--only NAME_OR_FOLDER ...] [--force] [--retry-failed]
+    show_batch.py [--work ~/Dev_Projects/nexclash/show-work] [--jobs 6] [--only NAME_OR_FOLDER ...] [--force] [--retry-failed]
 
 Nothing is chosen by hand: the stretch, the crop and the wipe's moment are automatic, the build is the patch's Enhanced
 colours where it has them, and a recording that does not stay in step is replaced by the game's next one.
@@ -1092,7 +1092,7 @@ def contact_sheet(games, states, path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='show_batch.py', description=__doc__.split('\n\n')[0])
-    ap.add_argument('--work', default=os.path.expanduser('~/nxc-show-work'))
+    ap.add_argument('--work', default=os.path.expanduser('~/Dev_Projects/nexclash/show-work'))
     ap.add_argument('--jobs', type=int, default=6)
     ap.add_argument('--only', nargs='*', help='these games (their name or patch folder) only')
     ap.add_argument('--published', metavar='DIR',
@@ -1109,15 +1109,15 @@ def main(argv=None):
                     help='capture again the games skipped for these reasons (such as "recording too short")')
     ap.add_argument('--hours', type=float, default=6, help='start no game after this many hours (default 6)')
     ap.add_argument('--allow-stale', action='store_true', help='run even when the records are behind their remote')
-    ap.add_argument('--dumps', default=os.path.expanduser('~/nxc-show-work/dumps'),
+    ap.add_argument('--dumps', default=os.path.expanduser('~/Dev_Projects/nexclash/show-work/dumps'),
                     help='more game files (the patches\' dumps) to build from, read only; never in a repository')
     ap.add_argument('--attempt-seconds', type=int, default=240, help='give up an attempt after this long (default 240)')
-    ap.add_argument('--videos', default=os.path.expanduser('~/nxc-test/Launcher clips preview/all'),
+    ap.add_argument('--videos', default=os.path.expanduser('~/Dev_Projects/nexclash/test/Launcher clips preview/all'),
                     help='where the video a game goes')
     ap.add_argument('--reference', default=os.environ.get('NXC_REFERENCE', os.path.expanduser(
-        '~/Dev_Projects/nexclash-upstream/reference-local')))
+        '~/Dev_Projects/nexclash/reference-local')))
     ap.add_argument('--records', default=os.environ.get('NXC_RECORDS', os.path.expanduser(
-        '~/Dev_Projects/nexclash-upstream/nexclash/docs/records')))
+        '~/Dev_Projects/nexclash/nexclash/docs/records')))
     ap.add_argument('--overspec', default=os.environ.get('OVERSPEC', os.path.expanduser(
         '~/Dev_Projects/overspec/desktop/overspec')))
     a = ap.parse_args(argv)

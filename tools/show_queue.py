@@ -211,12 +211,12 @@ def save_state(a, st):
 
 def main_args(ap, argv=None):
     """The queue's options on a parser, parsed."""
-    ap.add_argument('--work', default=os.path.expanduser('~/nxc-show-work'))
-    ap.add_argument('--videos', default=os.path.expanduser('~/nxc-test/Launcher clips preview/all'))
-    ap.add_argument('--reference', default=os.path.expanduser('~/Dev_Projects/nexclash-upstream/reference-local'))
-    ap.add_argument('--records', default=os.path.expanduser('~/Dev_Projects/nexclash-upstream/nexclash/docs/records'))
-    ap.add_argument('--dumps', default=os.path.expanduser('~/nxc-show-work/dumps'))
-    ap.add_argument('--published', default=os.path.expanduser('~/nxc-show-work/main-patches/patches'))
+    ap.add_argument('--work', default=os.path.expanduser('~/Dev_Projects/nexclash/show-work'))
+    ap.add_argument('--videos', default=os.path.expanduser('~/Dev_Projects/nexclash/test/Launcher clips preview/all'))
+    ap.add_argument('--reference', default=os.path.expanduser('~/Dev_Projects/nexclash/reference-local'))
+    ap.add_argument('--records', default=os.path.expanduser('~/Dev_Projects/nexclash/nexclash/docs/records'))
+    ap.add_argument('--dumps', default=os.path.expanduser('~/Dev_Projects/nexclash/show-work/dumps'))
+    ap.add_argument('--published', default=os.path.expanduser('~/Dev_Projects/nexclash/show-work/main-patches/patches'))
     ap.add_argument('--overspec', default=os.path.expanduser('~/Dev_Projects/overspec/desktop/overspec'))
     a = ap.parse_args(argv)
     a.work = os.path.abspath(a.work)
