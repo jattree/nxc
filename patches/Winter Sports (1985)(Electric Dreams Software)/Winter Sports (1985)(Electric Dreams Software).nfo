@@ -7,17 +7,26 @@
 -- GAME ----------------------------------------------------------------------
   Title       Winter Sports
   Publisher   Electric Dreams Software, 1985
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Winter Sports (1985)(Electric Dreams Software).tap
   MD5         a53ffe203db7109427c84fb438aa9ebe
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Winter Sports (1985)(Electric Dreams).z80
+  MD5         1a961b20f59e1bac9d88973f4e600ea9
+
+  File        Winter Sports (1985)(Electric Dreams)[h].tzx
+  MD5         e03cbff29d0954ce0e9ee95f033cdb09
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -33,13 +42,17 @@
 
   Changes     1.0: first NXC patch, from nexclash winter_sports with no
               loading-screen hold
+              1.1: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: G and H held together in play open the cheats.
 
   Note        Six events in one game: the patch rebuilds all of them.
               Smoother, similar play in the game's own 16 colours: Downhill
               scrolls on Layer 2 and every event draws at 28 MHz from the
               frame interrupt (no tearing). Toggle Original pace restores the
               original timing. Ski Jumping is unchanged. The tape's loading
-              screen shows from ENTER.
+              screen shows from ENTER. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Your clock stops

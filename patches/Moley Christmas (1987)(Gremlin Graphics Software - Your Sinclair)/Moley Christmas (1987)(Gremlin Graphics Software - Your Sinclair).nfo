@@ -7,10 +7,11 @@
 -- GAME ----------------------------------------------------------------------
   Title       Moley Christmas
   Publisher   Gremlin / Your Sinclair, 1987
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Moley Christmas (1987)(Gremlin Graphics Software - Your
               Sinclair).z80
@@ -19,9 +20,15 @@
               Your Sinclair covertape snapshot with the filename and MD5
               above.
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Moley Christmas - Smash Tape 5 (1988)(Your
+              Sinclair)(48K-128K)(Side A)[m tzxtools].tap
+  MD5         c162e2e1a5df1df8f91127c4f16e1ce2
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -29,6 +36,9 @@
 
   Changes     1.0: Monty, the enemies and the pickups as Next sprites;
               Infinite lives covers both ways of losing a life
+              1.1: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: G and H held together in play open the cheats.
 
   Note        Keys: Z left, X right, O up, K down, Space jump; Sinclair and
               Kempston joysticks work without choosing them. Monty, the
@@ -38,6 +48,7 @@
               checks it for collisions. Known issues: the picture changes more
               often per game update than the original's (2.24 against 1.04),
               so overlapping figures may flicker. Missing: a real Next run.
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

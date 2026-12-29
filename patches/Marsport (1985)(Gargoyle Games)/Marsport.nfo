@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Marsport
   Publisher   Gargoyle Games, 1985
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -37,15 +37,23 @@
   File        Marsport (1985)(Gargoyle Games)[Sinclair User Covertape].tzx
   MD5         af7c79db4b650ab42e668fca13dfaecf
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Marsport (1985)(Gargoyle Games)[a3].z80
+  MD5         e963afe3fe3ae94ad1c89e0d7fe4969e
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.55% measured)
+
+  Changes     1.3: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
 
   Note        Options on the menu, all off by default: Outline off: The
               outline round each figure removed.

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.video-pool",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "video-pool",
     "title": "Video Pool"
@@ -85,6 +85,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Oxford Computer Publishing, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Video Pool (1985)(Oxford Computer Publishing).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "b71c86a9154f0bb776c98f3c5c4649610df4f39860ecd6ccf90545800ebb82e0"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Oxford Computer Publishing, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Video Pool (1985)(Oxford Computer Publishing)[a][aka Billardo].z80",
+          "kind": "z80",
+          "size": 25593,
+          "sha256": "7a1c713c6eef55a6e9a1126ec3c577145a06753ad407b73933be6be9d3c3cdd8"
+        }
+      ]
     }
   },
   "views": {
@@ -114,10 +138,12 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "044b3044e5ce8144fff7f6e42f2663bf74782df871e0b55d7470b27e2d135de4",
+      "banks_sha256": "1c484e7d2c3f92265706dbe12f8f185af70b2b82204b803b21c27b1c0c436e3e",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
@@ -139,14 +165,40 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "865bb87d4285f157f3cb9e2e2358b11d1fdeb62fe7483ccf029648f25aed23ad",
+      "banks_sha256": "e69d92e94f5fc45746d3a6eef02ead26d13b887163a97fc696aeb531af44a848",
       "coverage": {
         "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "6390059640ce3b33672d7867cebe597092ecc8d1d74988d2cfaac9cbab9d4bdf",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "966943dc1691a94dd342e7dff03d530705796d9aff660fa3461927407ebb57bd",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -181,6 +233,20 @@
       ],
       "assets": [
         "sprite-patterns"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -239,8 +305,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "6894def71d61c8450b13fb9faee2568c4a10b99c422dd6588de14fe31f894b86",
+    "patch_version": "1.3",
+    "patch_sha256": "1a4ff1f76e1282a731641717b5957cadd441abbe59b175e8511206ddbae4bb03",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -261,15 +327,16 @@
     "patch_info": {
       "publisher": "Oxford Computer Publishing, 1985",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.3",
       "build": "video_pool_sprites",
-      "nex_md5": "9932483bf0b0565927fd2b714dbd43b8",
+      "nex_md5": "3b29b11dc8d2b18e526775c816d9b5ba",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "changes": "1.2: accepts 2 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "e2e99bc65704ac7017ef484b46ffedbdf646a71cf8e90dd288cca9f5e68e55f0",
     "patch_proof": {

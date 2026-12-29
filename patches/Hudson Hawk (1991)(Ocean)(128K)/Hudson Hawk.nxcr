@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hudson-hawk",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "hudson-hawk",
     "title": "Hudson Hawk"
@@ -61,7 +61,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "68f22efd72c02bb0bb8aa77e715d61249e05ab096b68715e3ea3982c59cd0bb7",
+      "banks_sha256": "4b45032e9288e0be7277cc2d5e953ed07b880d90ef729beb2c315686ac2ee0c7",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -81,7 +81,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "e5f8e3f2b25538059aacf2d0355acc51b7290bb744ff7fa22e450d11880364dc",
+      "banks_sha256": "6dfa9e9e33385410c1daeeb9ee3f71aa90099010c65b3fb54a2e50d2b65fd99e",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -101,7 +101,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "942ec3b44a440aa12f07be75fa768ddeefbc32f00a20db0b887f49a160093cac",
+      "banks_sha256": "7079b91d3e17413b03402bc400d72d02a96760f611902fb782726cd50cc174e0",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -126,7 +126,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "dfd56c9d6401db370b11715a98daeaa31b3019097596f0e52795bf870a92744b",
+      "banks_sha256": "0a592d0959364e33ecfdb1624ab5746064620ce5edccad8d8ef964d7b308dafd",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -165,6 +165,22 @@
         "set-1",
         "set-0-1"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "assets": {},
@@ -192,8 +208,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "cc8bdf8951cd7ba18a2c516efe3b5502a2ee7e7a4326fedc060380e10ef159d8",
+    "patch_version": "1.1",
+    "patch_sha256": "51cd0c622fe23c2a4e3e032775a1153407a113a1506af8461226435ed3163af3",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -215,15 +231,16 @@
     "patch_info": {
       "publisher": "Ocean, 1991",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "bronze",
+      "version": "1.1",
       "build": "hudson_hawk_sprites",
-      "nex_md5": "f1e025d4255a8f3281aaec25cebb9a40",
+      "nex_md5": "50d500c4def639402f17911fafaad114",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Joystick, Sinclair 1 (option). Options on the menu, all off by default: Joystick: Sinclair 1: A joystick plays as a Sinclair one. Needs core 3.01.10+; No figure outlines: The figures without the thin line round them.",
+      "notes": "New features: Joystick, Sinclair 1 (option). Options on the menu, all off by default: Joystick: Sinclair 1: A joystick plays as a Sinclair one. Needs core 3.01.10+; No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-24, this version."
+      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-24, this version.",
+      "changes": "1.1: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "e3b213090117e4ed183ee3281f505d1ce6df0362ab59966051b1596e128322cd",
     "patch_proof": {

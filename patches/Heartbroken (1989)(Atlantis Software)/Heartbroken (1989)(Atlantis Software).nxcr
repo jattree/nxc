@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.heartbroken-1989-atlantis-software",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "heartbroken",
     "title": "Heartbroken"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.heartbroken",
         "name": "heartbroken",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -32,6 +32,18 @@
           "sha256": "a644e0217fade6b3d48ab79a9b73ae8816505da85771a787624760a40b35d16f"
         }
       ]
+    },
+    "target-1": {
+      "release": "Atlantis, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartbroken (1989)(Atlantis).tzx",
+          "kind": "tzx",
+          "size": 54896,
+          "sha256": "c1e85a06e7c071bdb9e4157937686b1edcbfd5673f85fd1bc19e2862e3d0db88"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "4e887aed913a6f1568270803466db898629b902446f03faf8408ce21fd311ac5",
@@ -52,10 +65,39 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "1d0706952cce71247be971c8aaf468ec658c1e0c8d41af1bd95cbbe710f7b862",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "90ecaf45e575a14d5dc3789c433d1277673a4d4a89e20f46c84353d5c79bbe50",
+      "banks_sha256": "1d0706952cce71247be971c8aaf468ec658c1e0c8d41af1bd95cbbe710f7b862",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "1d0706952cce71247be971c8aaf468ec658c1e0c8d41af1bd95cbbe710f7b862",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -67,7 +109,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -90,14 +132,46 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-1": "ff3898facfffd3de31056cbd9fe0622197f88cbff6a2024a4c5aaf7314b48e21"
+        },
+        "offset": 405
+      },
+      "spans": []
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-1"
+      ]
+    }
+  },
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "746b0a18cddf6363a8c459b2ed18b668ac671b54643671bcaf64d0349ac57846",
-    "patch_version": "1.0",
+    "patch_sha256": "0e5bdb7fa767a3587da0ea0ddcaf03c108f4606a475bca934c2c580ac8358ea2",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -136,12 +210,14 @@
     "patch_info": {
       "publisher": "Atlantis Software, 1989",
       "fix_label": "Figure colours",
-      "version": "1.0",
       "build_screen": "383",
-      "nex_md5": "f205cc013390f38571ab188dcef8a70e",
+      "version": "1.2",
+      "nex_md5": "d6be8433d723384e3c7f58bc78f4bc47",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "cheats_source": "Infinite lives and Immunity are the archive POKEs for this release, each checked in play. One-hit firebolt was written for this patch: an enemy hit by a firebolt is defeated at once, with the game's own defeat effect. All three off by default."
+      "cheats_source": "Infinite lives and Immunity are the archive POKEs for this release, each checked in play. One-hit firebolt was written for this patch: an enemy hit by a firebolt is defeated at once, with the game's own defeat effect. All three off by default.",
+      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "replay": "Full archive (24894 frames) and contact (950 frames) passed.",

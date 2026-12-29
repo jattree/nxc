@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.north-star-1988-gremlin-graphics-software",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "north-star",
     "title": "North Star"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.north-star",
         "name": "north_star",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -55,7 +55,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "496715ae803a2b53c73b810478d2c9bfe4c6768b7d57260ffa9674cebdc1fea5",
+      "banks_sha256": "cc3ead6dd311a98f08cd2eb193c5cd0767073ffa07c9b92b8c56349ed55ca017",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -91,7 +91,21 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -100,8 +114,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b0518fa7b70e5663e0dca3a66b9dc59bb5018dcb37f6f42fb89eb16c12310158",
-    "patch_version": "1.0",
+    "patch_sha256": "5e336046ae1ed29b7cf2e9bf27ef84f92e45bd0e894005a1d26e1850eb4c48aa",
+    "patch_version": "1.1",
     "sets": [],
     "trainers": [
       {
@@ -140,14 +154,15 @@
     "patch_info": {
       "publisher": "Gremlin Graphics Software, 1988",
       "patch_by": "Jon Attree",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "build": "North Star (1988)(Gremlin Graphics Software)_sprites_loading",
-      "nex_md5": "650eddff57431785a87e4d6bfb04eb2d",
+      "nex_md5": "4f27df1e4641aa9960b42c3e0246bf67",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "cheats_source": "Infinite lives is the archive POKE for this release. Unlimited oxygen and Safe enemy contact were found in the game's code and checked in play. The archive's Infinite Ammo (it froze the lance, so you could not strike again) and No Enemies (it removed the pickups too) were left out. All three off by default.",
-      "changes": "1.0: the player, the enemies and the lance are Next hardware sprites in the game's bright white with their black detail and holes, so they no longer take on the machinery's colours. The scenery, panel and timing are the original's."
+      "changes": "1.0: the player, the enemies and the lance are Next hardware sprites in the game's bright white with their black detail and holes, so they no longer take on the machinery's colours. The scenery, panel and timing are the original's. | 1.1: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "replay": "OverSpec, 10,817 archive copies, 10,816 matching update intervals; 418,152 beeper gaps within three 28 MHz ticks (NexClash record north_star, verified 2026-11-28; this build is byte-identical to it)",

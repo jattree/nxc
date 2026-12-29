@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.the-rocky-horror-show",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "the-rocky-horror-show",
     "title": "The Rocky Horror Show"
@@ -76,7 +76,7 @@
       "mask": [],
       "banks_sha256": "5b9a0611808cde78740a0578e5b2791c1a7653983043c36f1d1fafb287b35837",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -89,9 +89,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "de0d80222293e2a6cc0d353d160d84f3ec0d7f61c9c43ab98abf3ba0e7645a65",
+      "banks_sha256": "8d7f778b25b19c16d8311b2c7d79033629030f05991bebbe3a1443e7bcb47dd0",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
       }
     },
@@ -111,9 +111,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "2e10be8955bd927797634cec870bb6b2487434caea5d1d4471ff1d47d896bd0d",
+      "banks_sha256": "582854e72256ece50dd736aab22bee1fb7551fad04c63e4d3ee075ca21c27b28",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
       }
     },
@@ -133,9 +133,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "f3e51f03a59389b3928905de79d56dbfe4f5a164b164e303372c9c5bb0e5ae8f",
+      "banks_sha256": "df4d2749af0cfc8f6eacfb147a6575b82cacc0149bc781f6ca42a0628e746214",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
       }
     },
@@ -160,9 +160,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "3b9d043a25be8a300507bf8f4b51b260ac7cdfa530d40f89f88aea6e8e1f8c4e",
+      "banks_sha256": "19f9dc4806d6f845da96b1edca87515f28421c8ab0ef16902f1ee6134e39467f",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
       }
     }
@@ -199,6 +199,22 @@
         "set-1",
         "set-0-1"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "assets": {},
@@ -215,10 +231,15 @@
         "name": "Dark figures black"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite time"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "87dbe80087e8a9e0549afcc610a1dba663f032ac8c13c388b9a0871ff41c152a",
+    "patch_version": "1.1",
+    "patch_sha256": "3be87a95c646249ea3512dd88d7d725bdfc74b990cfe0e6bba64c5869879798d",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -240,13 +261,15 @@
     "patch_info": {
       "publisher": "CRL Group, 1985",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "the_rocky_horror_show_sprites",
-      "nex_md5": "e79d5de7599b95578892e98edcc86a67",
+      "nex_md5": "510209038942c0036d0b6a3b76a556fc",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: figures no longer tear or flicker while they walk. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Dark figures black: The bike, the long dress, the hunched man.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "notes": "New features: figures no longer tear or flicker while they walk. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Dark figures black: The bike, the long dress, the hunched man. Hold G and H together in play for the cheats.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "cheats_source": "new, tested in this build in an emulator",
+      "changes": "1.1: cheats added; G and H held together in play open them."
     },
     "patch_proof_sha256": "04ff039da43b1f4952173e7ed03c7a879437b5528db7b65ec86da1fc1130d694",
     "patch_proof": {

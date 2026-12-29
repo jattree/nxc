@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.fairlight",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "fairlight",
     "title": "Fairlight"
@@ -63,7 +63,7 @@
       "mask": [],
       "banks_sha256": "845d635bb03fdeacf3e91ad7046b76ebf53b1e0119f11c32313822107b38d0fa",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -75,9 +75,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "35b9fcedaeeca113d3ef67eb109d138971fceceeb54c23ef5b56493a4b5790f6",
+      "banks_sha256": "c172f9ad0a621d2554cb1cd432c44ec0869fd11c0cbdf8255aa8cdf0390566f3",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
       }
     },
@@ -96,9 +96,9 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "3652b54de7a9f34800eb0c5aeb64193b51b0d01fe8b8be90952e90cd99a391f8",
+      "banks_sha256": "cf9656f8eb46173c0c5b2410aad5da32449c459b7e9642fd16d4b14cbc2837f9",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
       }
     }
@@ -118,6 +118,20 @@
       "views": [
         "set-0"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "assets": {},
@@ -129,10 +143,15 @@
         "name": "Original colours"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "09a8115fb3f0f2d3a18e22b64079ba339f3016f1427835df0a6afb244b94e51f",
+    "patch_version": "1.1",
+    "patch_sha256": "b9c46b284aa05d39419bda2f4d1aec397a5e5acb4dc50549d6b8782e736f5a1d",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -154,13 +173,15 @@
     "patch_info": {
       "publisher": "The Edge, 1985",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "bronze",
+      "version": "1.1",
       "build": "fairlight_colour",
-      "nex_md5": "07b0a4ad792807e4cbec606e7de2d41b",
+      "nex_md5": "735b1f8f7d30b6332bc214c2f0d64bda",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Bronze. Not yet played by a person on a ZX Spectrum Next.",
-      "notes": "Options on the menu, all off by default: Original colours: The original colours in cells, without the added colour."
+      "notes": "Options on the menu, all off by default: Original colours: The original colours in cells, without the added colour. Hold G and H together in play for the cheats.",
+      "cheats_source": "new, tested in this build in an emulator",
+      "changes": "1.1: cheats added; G and H held together in play open them."
     },
     "patch_proof_sha256": "eedabe37f3f0fd649da9864145c100bb54fc0aaf717c55604bbc9b0fc10c8f8f",
     "patch_proof": {

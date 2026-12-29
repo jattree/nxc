@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.stormlord-1989-hewson-consultants",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "stormlord",
     "title": "Stormlord"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.stormlord",
         "name": "stormlord",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -32,6 +32,30 @@
           "sha256": "b5f503191321f139529b784141d7888b7f5eab1cb9a2514ff6a15b2b56b80a7d"
         }
       ]
+    },
+    "target-1": {
+      "release": "Erbe, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Stormlord (1989)(Erbe)(48K-128K)(ES)(en)[re-release].tap",
+          "kind": "tap",
+          "size": 92531,
+          "sha256": "9531a719122131c053101d02e6402df6f31509bfad7a137b472fa817a90bb48c"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Erbe, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Stormlord (1989)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 46522,
+          "sha256": "2c3d21dd6e386ef0cf638b32c8293a27089cc48700051786c7d307b01adc92b6"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +63,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "ca9a4f75bfaf87b0c3fe19861c363f1b8e1d10e90b07639ddd4215442ca19fa7",
@@ -52,10 +78,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "fbfbd3e64eff99bbac3020ee9f6c550e753b5566909f5cef93f8fd4be3bc9067",
+      "banks_sha256": "ef6d9c702e0d30d3ce3a22f63575759017aa202d2f26dbc6178a96e3f7022574",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -72,13 +100,44 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "7fa4fbbb1bfae660318c84b5e66b88e6d12ab4e396ce257d6a9578c5a122c368",
+      "banks_sha256": "e0fd837a24352b754dde137206896a426689e7fec80f71e921566031d331b843",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "ef6d9c702e0d30d3ce3a22f63575759017aa202d2f26dbc6178a96e3f7022574",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "ef6d9c702e0d30d3ce3a22f63575759017aa202d2f26dbc6178a96e3f7022574",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
@@ -86,14 +145,15 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
       "params": {
         "source": "first-original",
         "sha256": {
-          "target-0": "96013fe588d2fbc4c989a2212ae0de38770cb7266b07847dbfe8fd5ce6a1320d"
+          "target-0": "96013fe588d2fbc4c989a2212ae0de38770cb7266b07847dbfe8fd5ce6a1320d",
+          "target-1": "96013fe588d2fbc4c989a2212ae0de38770cb7266b07847dbfe8fd5ce6a1320d"
         },
         "offset": 215
       },
@@ -109,6 +169,22 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "96013fe588d2fbc4c989a2212ae0de38770cb7266b07847dbfe8fd5ce6a1320d"
+        },
+        "offset": 466
+      },
+      "spans": []
     }
   },
   "features": {
@@ -125,6 +201,22 @@
       "effect": "display",
       "description": "Every figure from the owner's approved painting: Stormlord, each level's creatures, the fairies, the fire balls, bees, drops and hearts, the things carried and the shots. No figure carries a black box.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -135,8 +227,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "9ab122727e4566468822ee734984632d5b5fe30a61af6846c410bc03379125ca",
-    "patch_version": "1.1",
+    "patch_sha256": "37899b34091b927f8441ab6414f84de8ec37de350c1ffb8d848acfb76d27f5a6",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -186,13 +278,13 @@
       "publisher": "Hewson Consultants, 1989",
       "patch_by": "Jon Attree",
       "fix_label": "Colour clash fix",
-      "version": "1.1",
       "build_screen": "215",
+      "version": "1.3",
       "build": "stormlord_sprites",
-      "nex_md5": "b76b02c2b82192d7e8f005b4edd6fd9f",
+      "nex_md5": "d16d37de23420c4fe1c35fb9e33d19af",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: at the title 1 keyboard (then press the keys you want for each move), 2 Interface II, 3 Kempston; fire starts. Everything that moves in the play area is a Next hardware sprite, so it no longer takes the colours of the scenery it passes: Stormlord, each level's creatures, the fire balls, bees, drops, hearts, the things carried and the shots. No figure carries a black box: each is its own shape, black only for its outline and inner detail. Enhanced colours (off by default) shows every figure in the owner's approved painting; off, each has the colour the game gives it. The scenery, panel and text are as the game draws them, and so is Stormlord curled up while a springboard throws him. Needs a 1MB Next. Known issues: up to 1.2 percent slower than the original over a level, 2.4 percent in its busiest stretches. On the title, typing BRINGONTHEGIRLS and then 1 to 4 starts on that level (the game's own code; it also gives infinite lives).",
-      "changes": "1.1: no black box round any figure; figures stay in step with the scenery while it scrolls (no flicker); Enhanced colours, off by default: every figure painted. 1.0: every figure the play area draws is a Next hardware sprite in its own colour, so figures no longer take the scenery's colours; the tape's loading picture shows while the Next patches; four cheats, off by default",
+      "notes": "Keys: at the title 1 keyboard (then press the keys you want for each move), 2 Interface II, 3 Kempston; fire starts. Everything that moves in the play area is a Next hardware sprite, so it no longer takes the colours of the scenery it passes: Stormlord, each level's creatures, the fire balls, bees, drops, hearts, the things carried and the shots. No figure carries a black box: each is its own shape, black only for its outline and inner detail. Enhanced colours (off by default) shows every figure in the owner's approved painting; off, each has the colour the game gives it. The scenery, panel and text are as the game draws them, and so is Stormlord curled up while a springboard throws him. Needs a 1MB Next. Known issues: up to 1.2 percent slower than the original over a level, 2.4 percent in its busiest stretches. On the title, typing BRINGONTHEGIRLS and then 1 to 4 starts on that level (the game's own code; it also gives infinite lives). Hold G and H together in play for the cheats.",
+      "changes": "1.1: no black box round any figure; figures stay in step with the scenery while it scrolls (no flicker); Enhanced colours, off by default: every figure painted. 1.0: every figure the play area draws is a Next hardware sprite in its own colour, so figures no longer take the scenery's colours; the tape's loading picture shows while the Next patches; four cheats, off by default | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "cheats_source": "Infinite lives: the game's own switch, set at the start (the archive's address is reset when the game starts). No clock: the archive POKE. Immunity and Keep the key: new, found in the code.",
       "trainers_played": "Each seen working in emulation: with Infinite lives the same eight deaths leave the counter at 8 and no game over; with No clock the clock stays still for 18,000 frames while the plain copy runs out of time; with Immunity nothing takes a life over the whole game-over run; with Keep the key the key stays carried after each of four doors. In 1.1 each cheat writes only its own bytes in both looks.",
       "tested": "NexClash differential verification on two recordings, in both looks: stormlord.rzx (61,902 frames, all four levels) and a machine-played recording from the tape's start to GAME OVER (9,660 frames), every object plot against the original, 159,473 plots; with Enhanced colours 24,727,617 sprite pixels match the painting; negative controls caught, 9 of 9 and 11 of 11. Flicker check in JNext on levels 1 and 4: no frame out of step in either look. Pace against the original in JNext, levels 1 to 4, two seeds, both looks: -0.84% to +1.20%. Run from its menu in OverSpec: the loading picture while patching, the title, play on all four levels with Enhanced colours. Played by the owner in OverSpec, 2026-12-01, both looks: good. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: 1.1 good.",

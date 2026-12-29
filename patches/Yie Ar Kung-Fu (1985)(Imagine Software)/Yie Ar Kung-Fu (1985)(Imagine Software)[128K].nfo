@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Yie Ar Kung-Fu (128K)
   Publisher   Imagine, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -15,9 +15,11 @@
   File        Yie Ar Kung-Fu (1985)(Imagine Software)[128K].z80
   MD5         954472db58451ab0183075154cd70169
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -33,6 +35,7 @@
   Changes     1.0: the fighters as Next sprites (the colour clash fix),
               Enhanced colours, two checked cheats and the loading screen
               while patching
+              1.1: G and H held together in play open the cheats.
 
   Note        Keys: Space at the title or the scores, then 1 for one player.
               In a fight A and D move, hold S with a direction to attack, and
@@ -44,7 +47,8 @@
               the colours of the cells they cross; the hit spark no longer
               colours its cell. At Feedle the waiting fighters stay hidden in
               the black caves. Known issues: the pace has not been compared
-              with the original on a Next. Missing: a real Next run.
+              with the original on a Next. Missing: a real Next run. Hold G
+              and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

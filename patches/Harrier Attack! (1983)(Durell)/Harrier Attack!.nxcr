@@ -1,0 +1,1305 @@
+{
+  "format": "NXCR",
+  "format_version": "1.0",
+  "recipe_id": "nxc.harrier-attack",
+  "revision": 2,
+  "game": {
+    "id": "harrier-attack",
+    "title": "Harrier Attack!"
+  },
+  "engine": {
+    "family": {
+      "status": "unknown"
+    },
+    "components": {}
+  },
+  "targets": {
+    "target-1": {
+      "release": "Durell, 1983",
+      "files": [
+        {
+          "name": "Harrier Attack! (1983)(Durell)(16K).tap",
+          "kind": "tap",
+          "size": 13527,
+          "sha256": "79235209648b853cc04545483582530ef6b63627c09a782df0e1e4ea469c5a9f"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Durell, 1983",
+      "files": [
+        {
+          "name": "Harrier Attack! (1983)(Durell)(16K).tzx",
+          "kind": "tzx",
+          "size": 13585,
+          "sha256": "d8760a5a7653f82adbad9a370b7f7e9689c2e5ca84e161934f1c30a57d74a111"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-3": {
+      "release": "Durell, 1983",
+      "files": [
+        {
+          "name": "Harrier Attack! (1983)(Encore)(16K).tzx",
+          "kind": "tzx",
+          "size": 13599,
+          "sha256": "a368a6f0279594d27ed3826c6e1ea42efdc02b5866e5bcfe73cb2b804224daef"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Durell, 1983",
+      "files": [
+        {
+          "name": "Harrier Attack! (1986)(2.99 Classics)(16K).tzx",
+          "kind": "tzx",
+          "size": 27130,
+          "sha256": "5e30c4556638bbf517c34bbfd798d84941bb22c2859703ee3986f3e3a4f72b3f"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Durell, 1983",
+      "files": [
+        {
+          "name": "Harrier Attack! (1983)(Durell)(16K)[a].tzx",
+          "kind": "tzx",
+          "size": 13585,
+          "sha256": "550d0ff2d537096eac5466627b257f6b090a311c00ea28df2a7b2ae314075c64"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Durell, 1983",
+      "files": [
+        {
+          "name": "Harrier Attack! (1983)(Durell)(16K)[cr].tap",
+          "kind": "tap",
+          "size": 10073,
+          "sha256": "01bb886280956c781ab7cd5e791f16f2f792a6ebb603e950f79ca8235d91b242"
+        }
+      ],
+      "machine": "spectrum-48k"
+    },
+    "target-0": {
+      "release": "Durell, 1983",
+      "files": [
+        {
+          "name": "harrier_attack.z80",
+          "kind": "z80",
+          "size": 9514,
+          "sha256": "31ab9114d629a8b073726414dd6eca88d012dfafac644b657ddc5cd3be865b62"
+        }
+      ],
+      "machine": "spectrum-48k"
+    }
+  },
+  "views": {
+    "plain": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "43d5c4eaef67709e7896b6cb1b3d310fcf6dc8693ac20fc256ecef913e8d09bf",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "base": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "d9f586a327d8e3ec706c6499c99241616ee953a71d03bb0b360dd7eab5cfaba7",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Figure outlines"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "66f8355681713c743ebe87a7fa64817da07f0f69a309c5360e2698f60ed3a10e",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Joystick: Cursor"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "77b7b778013b2c6d98a4154d65bde97906e30d910fbae8b38c38a059bfeddbcd",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    },
+    "set-0-1": {
+      "base": "enhanced",
+      "sets": [
+        {
+          "stream": 0,
+          "kind": "toggle",
+          "name": "Figure outlines"
+        },
+        {
+          "stream": 1,
+          "kind": "toggle",
+          "name": "Joystick: Cursor"
+        }
+      ],
+      "targets": [
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "f40106b08a37cad1b142704acdccd709fd8bb15c89a6e24c7ee44502ec0cfe69",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "options": "unmapped"
+      }
+    }
+  },
+  "features": {
+    "stream-0": {
+      "label": "Figure outlines",
+      "binding": {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Figure outlines"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "a 1-pixel outline round each figure; the default build has none",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-0",
+        "set-0-1"
+      ]
+    },
+    "stream-1": {
+      "label": "Joystick: Cursor",
+      "binding": {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Joystick: Cursor"
+      },
+      "effect": "other",
+      "categories": [],
+      "description": "Joystick: Cursor",
+      "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
+      "views": [
+        "set-1",
+        "set-0-1"
+      ]
+    },
+    "game-pictures": {
+      "label": "The pictures of the game",
+      "binding": "base",
+      "effect": "display",
+      "categories": [
+        "sprites"
+      ],
+      "description": "The figure pictures and sprite colours the patch holds, where they lie in its banks.",
+      "verification": "Export each picture and compare it with the running game.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-0-1"
+      ],
+      "assets": [
+        "harrier-102",
+        "harrier-47",
+        "enemy-88",
+        "piece-72",
+        "piece-73",
+        "piece-74",
+        "piece-75",
+        "piece-76",
+        "piece-104",
+        "piece-105",
+        "wreck-77",
+        "pilot-79",
+        "pilot-80",
+        "pilot-81",
+        "pilot-82",
+        "missile-90",
+        "missile-91",
+        "missile-92",
+        "rocket-93",
+        "bomb-94",
+        "bomb-95",
+        "flak-96",
+        "flak-97",
+        "explosion-98"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
+    }
+  },
+  "assets": {
+    "harrier-102": {
+      "label": "Harrier picture 102 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 0,
+          "length": 256
+        }
+      ],
+      "file": "harrier-102.png",
+      "view": "base"
+    },
+    "harrier-47": {
+      "label": "Harrier picture 47 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 256,
+          "length": 256
+        }
+      ],
+      "file": "harrier-47.png",
+      "view": "base"
+    },
+    "enemy-88": {
+      "label": "Enemy picture 88 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 512,
+          "length": 256
+        }
+      ],
+      "file": "enemy-88.png",
+      "view": "base"
+    },
+    "piece-72": {
+      "label": "Piece picture 72",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 768,
+          "length": 128
+        }
+      ],
+      "file": "piece-72.png",
+      "view": "base"
+    },
+    "piece-73": {
+      "label": "Piece picture 73",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 896,
+          "length": 128
+        }
+      ],
+      "file": "piece-73.png",
+      "view": "base"
+    },
+    "piece-74": {
+      "label": "Piece picture 74",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1024,
+          "length": 128
+        }
+      ],
+      "file": "piece-74.png",
+      "view": "base"
+    },
+    "piece-75": {
+      "label": "Piece picture 75",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1152,
+          "length": 128
+        }
+      ],
+      "file": "piece-75.png",
+      "view": "base"
+    },
+    "piece-76": {
+      "label": "Piece picture 76",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1280,
+          "length": 128
+        }
+      ],
+      "file": "piece-76.png",
+      "view": "base"
+    },
+    "piece-104": {
+      "label": "Piece picture 104",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1408,
+          "length": 128
+        }
+      ],
+      "file": "piece-104.png",
+      "view": "base"
+    },
+    "piece-105": {
+      "label": "Piece picture 105",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1536,
+          "length": 128
+        }
+      ],
+      "file": "piece-105.png",
+      "view": "base"
+    },
+    "wreck-77": {
+      "label": "Wreck picture 77 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1664,
+          "length": 256
+        }
+      ],
+      "file": "wreck-77.png",
+      "view": "base"
+    },
+    "pilot-79": {
+      "label": "Pilot picture 79",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 1920,
+          "length": 128
+        }
+      ],
+      "file": "pilot-79.png",
+      "view": "base"
+    },
+    "pilot-80": {
+      "label": "Pilot picture 80",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2048,
+          "length": 128
+        }
+      ],
+      "file": "pilot-80.png",
+      "view": "base"
+    },
+    "pilot-81": {
+      "label": "Pilot picture 81",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2176,
+          "length": 128
+        }
+      ],
+      "file": "pilot-81.png",
+      "view": "base"
+    },
+    "pilot-82": {
+      "label": "Pilot picture 82",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2304,
+          "length": 128
+        }
+      ],
+      "file": "pilot-82.png",
+      "view": "base"
+    },
+    "missile-90": {
+      "label": "Missile picture 90",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2432,
+          "length": 128
+        }
+      ],
+      "file": "missile-90.png",
+      "view": "base"
+    },
+    "missile-91": {
+      "label": "Missile picture 91",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2560,
+          "length": 128
+        }
+      ],
+      "file": "missile-91.png",
+      "view": "base"
+    },
+    "missile-92": {
+      "label": "Missile picture 92",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2688,
+          "length": 128
+        }
+      ],
+      "file": "missile-92.png",
+      "view": "base"
+    },
+    "rocket-93": {
+      "label": "Rocket picture 93",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2816,
+          "length": 128
+        }
+      ],
+      "file": "rocket-93.png",
+      "view": "base"
+    },
+    "bomb-94": {
+      "label": "Bomb picture 94",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 2944,
+          "length": 128
+        }
+      ],
+      "file": "bomb-94.png",
+      "view": "base"
+    },
+    "bomb-95": {
+      "label": "Bomb picture 95",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3072,
+          "length": 128
+        }
+      ],
+      "file": "bomb-95.png",
+      "view": "base"
+    },
+    "flak-96": {
+      "label": "Flak picture 96",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3200,
+          "length": 128
+        }
+      ],
+      "file": "flak-96.png",
+      "view": "base"
+    },
+    "flak-97": {
+      "label": "Flak picture 97",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 1,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3328,
+          "length": 128
+        }
+      ],
+      "file": "flak-97.png",
+      "view": "base"
+    },
+    "explosion-98": {
+      "label": "Explosion picture 98 (its sprites side by side)",
+      "kind": "sprites",
+      "access": "preview",
+      "codec": "nxc.image-4bpp@1",
+      "params": {
+        "width": 16,
+        "height": 16,
+        "per_row": 2,
+        "colours": [
+          "#808080",
+          "#000000",
+          "#000000",
+          "#ffffff",
+          "#0000ff",
+          "#ff0000",
+          "#ff00ff",
+          "#00b600",
+          "#00ff00",
+          "#00b6b6",
+          "#00ffff",
+          "#b6b600",
+          "#ffff00",
+          "#9191b6",
+          "#da9100",
+          "#914800"
+        ]
+      },
+      "spans": [
+        {
+          "bank": 13,
+          "offset": 3456,
+          "length": 256
+        }
+      ],
+      "file": "explosion-98.png",
+      "view": "base"
+    }
+  },
+  "catalogue": {
+    "sets": [
+      {
+        "stream": 0,
+        "kind": "toggle",
+        "name": "Figure outlines"
+      },
+      {
+        "stream": 1,
+        "kind": "toggle",
+        "name": "Joystick: Cursor"
+      }
+    ],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite fuel"
+      },
+      {
+        "number": 2,
+        "name": "Infinite rockets"
+      },
+      {
+        "number": 3,
+        "name": "Infinite bombs"
+      }
+    ],
+    "option_rules": [],
+    "patch_version": "1.1",
+    "patch_sha256": "f0cdd5f0d57b4a66e135f4a92bca9d78435bb5ded800f4b141c69677dcce3da8",
+    "unassessed_categories": [
+      "masks",
+      "animations",
+      "tiles",
+      "maps",
+      "playfields",
+      "palettes",
+      "hud",
+      "inventory",
+      "title",
+      "menus",
+      "fonts",
+      "text",
+      "translations",
+      "music",
+      "sfx"
+    ],
+    "patch_info": {
+      "publisher": "Durell, 1983",
+      "patch_by": "Bleugh",
+      "mark": "beta",
+      "version": "1.1",
+      "build": "harrier_attack_sprites",
+      "nex_md5": "ea19bb974ac8091caef0dee2b355e7c0",
+      "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
+      "notes": "New features: Planes pass behind the clouds and show through gaps; The Harrier no longer flickers as the land scrolls; Crash pieces keep their own pictures as they fall; Joystick support: an option, off by default. Pictures: made from your own copy of the game when it starts. Options on the menu, all off by default: Figure outlines: A 1-pixel outline round each figure; Joystick: Cursor: Play with a joystick. Needs core3.01.10+. Hold G and H together in play for the cheats.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "cheats_source": "new, tested in this build in an emulator",
+      "changes": "1.1: cheats added; G and H held together in play open them."
+    },
+    "patch_proof_sha256": "8ebd8a86104449bdd94cbb774d722aae7ead85f2d6df9a2c0fe695703beb6537",
+    "patch_proof": {
+      "replay": "this build passed its check against a recorded play of the original, 2026-12-29 (NexClash record harrier_attack)",
+      "replay_when": "2026-12-29"
+    }
+  },
+  "checks": [],
+  "credits": [
+    {
+      "who": "Bleugh",
+      "role": "Patch"
+    }
+  ],
+  "nexclash_export_sha256": "f32a1dc32888018839dd4e629dc322cd0a939c10d7496f7bafad1a4a807e5d71"
+}

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Terramex
   Publisher   Grandslam Entertainments, 1987
-  Version     1.0
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -32,9 +32,23 @@
               release].tzx
   MD5         baa4038224d6f5f3d083a4bd2c4b5039
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Terramex (1987)(Grandslam)(48K-128K).tzx
+  MD5         520af78bf4878c76d3ebdc7b8d63d535
+
+  File        Terramex (1987)(Grandslam)(128K).z80
+  MD5         2f604accda38f9245a2064062c67328f
+
+  File        Terramex (1988)(Grandslam Entertainments)(128K).sna
+  MD5         2fe171d44d902f052ea0f2d5f532128e
+
+  File        Terramex (1987)(Grandslam)(128K)[a].z80
+  MD5         6b3fdd66700c91362207bbe5b2543372
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Clean scenery
               needs a 1MB Next, and is not offered on a smaller one.
@@ -48,8 +62,15 @@
 
   Pace        original (+0.79% measured)
 
+  Changes     1.1: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
+              1.2: accepts 3 more snapshots that differ in a few bytes of the
+              start (python tool only)
+              1.3: G and H held together in play open the cheats.
+
   Note        Options on the menu, all off by default: No figure outlines: The
-              figures without the thin line round them.
+              figures without the thin line round them. Hold G and H together
+              in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

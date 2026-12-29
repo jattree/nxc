@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.venturama",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "venturama",
     "title": "Venturama"
@@ -37,6 +37,54 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-2": {
+      "release": "Your Sinclair, 1992",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Venturama (1992)(Your Sinclair).z80",
+          "kind": "z80",
+          "size": 41017,
+          "sha256": "4c5ccdb60d08bdcd18d41ed75d5682f9ba74c77420812c8946e5e878a9e074e5"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Your Sinclair, 1992",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Venturama (1992)(Your Sinclair).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "0a2ea3c804d3755f4c8b65fdd60b64b57c955c79a0aafb258e40c7e9bff17131"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Your Sinclair, 1992",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Venturama (1992)(Your Sinclair)[a2].z80",
+          "kind": "z80",
+          "size": 40989,
+          "sha256": "31bd6f6c805d33251577a99f66db8f0c56570448186089e3a5ebb80041bbe8e0"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Your Sinclair, 1992",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Venturama (1992)(Your Sinclair)[a].z80",
+          "kind": "z80",
+          "size": 41055,
+          "sha256": "2a47f3f35fa0b1834c6edeae1d29e1c88741cb7bbed4ee9c80ca2ee71b11b7a7"
+        }
+      ]
     }
   },
   "views": {
@@ -50,7 +98,7 @@
       "mask": [],
       "banks_sha256": "475548d127a2505e1caf7cae3822512274e413759bffd9cf6da5b5860afb136a",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -58,12 +106,16 @@
       "sets": [],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "b72b762fae48d7b8a8ec3a9572e953f53eada6e8f9ed9a9c9aae7f31d20cc25a",
+      "banks_sha256": "f3552a25729ea117f9d590a16b77b1160ad61612222b75720c2e6a69882fb5e0",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -79,12 +131,16 @@
       ],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "a8670ba84b6b039b1adc416fabf2809547d39e80fbce92fd2dd27be3188807d6",
+      "banks_sha256": "20b5320d1ce5af4471d3f5230f6d9ade0a1a03f2776a379762d30aad3bc6755a",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -100,12 +156,16 @@
       ],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "7604df8ebc73c9cba7daea91679d5a0c6beb1e63ccc0ed0c89d040947e09bfd8",
+      "banks_sha256": "7e5254838c1784ad4740da32ff37191797700588405f7c57f88a8ac3fcd58626",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -126,14 +186,66 @@
       ],
       "targets": [
         "target-1",
-        "target-0"
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "47882b4da94287f439915ad9bad85f5235b722dbecd2a826426dd2c682b47514",
+      "banks_sha256": "05aa7ea9faf8da8e597a33153b984b2ad49fa52a58ff2aa2b4f51ea73ac7b142",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "8cba2401a8fa05fe0418ab8f5a92ae7aa27576d1a9d5d03b41d37034c89d27f1",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "641eeb684ea640b41c184e37c6449cf303c5f09899e9fc0502d42d9920880568",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "026fd8b15800f4b6d87a7a5b40b3347af1209db7de616fa1a0c40fff8a85c7c6",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "ff11f5070e0136d0260b35728b99b190379e38060865a03e4780a98d419fb28a",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -187,6 +299,22 @@
       ],
       "assets": [
         "sprite-patterns"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -293,10 +421,15 @@
         "name": "Original steps"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "b0d1afe75bdcbf919a366c51a93b3ff5e0525e0e57d15615d6da5e88dce2d07a",
+    "patch_version": "1.2",
+    "patch_sha256": "6cdef771660f5a5cf155674ccd650a4a0c48eceaa6bdd05ba9c29ee4ae3b26bf",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -317,13 +450,15 @@
     "patch_info": {
       "publisher": "Your Sinclair, 1992",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "venturama_sprites",
-      "nex_md5": "d5771f63064d4ac67b0c123fde88a01c",
+      "nex_md5": "dd28dd9158cc45cb1fe6e32dcced3e92",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Smooth movement instead of whole-cell jumps. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original steps: Figures jump from cell to cell as in the original.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "notes": "New features: Smooth movement instead of whole-cell jumps. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original steps: Figures jump from cell to cell as in the original. Hold G and H together in play for the cheats. G no longer gives up the game.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },
     "patch_proof_sha256": "a24cd124f0621cfe109406b67d0e969054a572cd8d017c972dcc6b1e8aef3898",
     "patch_proof": {

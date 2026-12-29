@@ -7,21 +7,33 @@
 -- GAME ----------------------------------------------------------------------
   Title       Alien Highway
   Publisher   Vortex, 1986
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Alien Highway (1986)(Vortex)[aka Encounter 2].tap
   MD5         deb9dc45642681d6e218c08e2f9930f2
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Alien Highway (1986)(Vortex)[cr SatanSoft][aka Encounter 2].tzx
+  MD5         b74ca69aeb0670de9049638b0d6b7fe0
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite time

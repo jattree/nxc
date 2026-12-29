@@ -7,17 +7,23 @@
 -- GAME ----------------------------------------------------------------------
   Title       Green Beret
   Publisher   Imagine, 1986
-  Version     1.5
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Green Beret (1986)(Imagine)[a2][a2].z80
   MD5         c1a76349d08289810323bae0e62a9102
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Green Beret (1986)(Imagine Software Ltd).tap
+  MD5         a583aaf6faef5f3da91788b510d8c2d1
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   The menu's Painted scenery line also needs Green Beret
   (1986)(Imagine)[a2][a2].nxb, the patch's picture pack, in the same folder.
@@ -45,21 +51,19 @@
   Changes     1.0: figures as Next sprites (white body, black dark pixels, 1
               px white edge round each outline); Sinclair's 48K ROM as the
               whole alt ROM; game speed restored after each hook
-              1.1: DivMMC automap off at start (NextZXOS leaves it on, which
-              on current cores could crash the game or spoil its drawing)
+              1.1: DivMMC automap off at start
               1.2: no stray scenery pixels for a moment at the start of play
-              (borrowed game bytes put back first)
               1.3: Enhanced colours: figures in full colour with black lines,
               every stage intro in colour; a dark grey ring for the white
               edge, so black outlines stand out on dark scenery; the game's
-              menu over the tape's loading screen again, as the original,
-              shown while the Next patches
+              menu over the tape's loading screen again, as the original
               1.4: Painted scenery (off by default): Jon Attree's painted
               stages (missile base, harbour, bridge, prison camp) on Layer 2
               behind the play, scrolling pixel for pixel, and his four painted
               intros revealed as the game's own; off, 1.3 byte for byte
               1.5: pictures from a .nxb beside the patch, not the .nxc;
               without it, the game's own scenery
+              1.7: G and H held together in play open the cheats.
 
   Note        Keys: 1 on the game's menu for the keyboard, your six keys (up,
               down, left, right, stab, shoot), Y, then stab to start. The
@@ -76,7 +80,7 @@
               game, and his painted intros, from the .nxb of the same name
               beside this patch (none: the game's own scenery); the weapon
               shot, stage-end truck and GAME OVER show through in the game's
-              colours.
+              colours. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

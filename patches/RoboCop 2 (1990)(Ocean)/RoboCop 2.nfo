@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       RoboCop 2
   Publisher   Ocean, 1990
-  Version     1.0
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,9 +31,23 @@
   File        RoboCop 2 (1990)(Erbe)(128K)(ES)(en)[re-release][small case].tzx
   MD5         ca7bc68f8fd621d5a5c7bed43a219ba4
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        RoboCop 2 (1990)(Ocean Software)(128K)[+2].tzx
+  MD5         702fcffac9b404e1db4e72ae417bc172
+
+  File        RoboCop 2 (1990)(Ocean)(128K)[SpeedLock 7].tzx
+  MD5         0d09c1f29ef04d5e96d566ec86807b16
+
+  File        RoboCop 2 (1990)(Ocean)(128K)[a].tzx
+  MD5         15049efeeae663b6db8734821b0bb96c
+
+  File        RoboCop 2 (1990)(Ocean)(128K)[a].z80
+  MD5         b5519a20c0b64b632ad19df9d645bd11
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -41,9 +55,16 @@
 
   Pace        original (+0.00% measured)
 
+  Changes     1.1: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
+              1.3: G and H held together in play open the cheats.
+
   Note        New features: figures in fixed colours, solid, with a black
               outline. Options on the menu, all off by default: No figure
-              outlines: The figures without the thin line round them.
+              outlines: The figures without the thin line round them. Hold G
+              and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Immunity

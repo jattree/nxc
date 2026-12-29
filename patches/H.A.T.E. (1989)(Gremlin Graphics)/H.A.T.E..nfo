@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       H.A.T.E.
   Publisher   Gremlin Graphics, 1989
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -22,9 +22,11 @@
   File        H.A.T.E. (1989)(Erbe)(ES)(en)[re-release].tzx
   MD5         2638c991393493492dd60d85b52c856d
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -32,13 +34,19 @@
 
   Pace        original (+0.75% measured)
 
+  Changes     1.1: cheats added; G and H held together in play open them.
+
   Note        New features: No tearing: ground and figures change together.
               Options on the menu, all off by default: Original look: The
               figures drawn by the game itself, in the ground's colour; Figure
-              outlines: A 1-pixel dark white line all round each figure.
+              outlines: A 1-pixel dark white line all round each figure. Hold
+              G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite lives
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

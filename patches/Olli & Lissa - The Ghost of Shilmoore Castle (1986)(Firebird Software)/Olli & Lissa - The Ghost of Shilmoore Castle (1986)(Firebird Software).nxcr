@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.olli-lissa-the-ghost-of-shilmoore-castle-1986-firebird-software",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "olli-lissa-the-ghost-of-shilmoore-castle",
     "title": "Olli & Lissa: The Ghost of Shilmoore Castle"
@@ -37,6 +37,18 @@
           "sha256": "51513935d64721388338d0526c31f483d788e9b7daefed3554891847ce40bf81"
         }
       ]
+    },
+    "target-2": {
+      "release": "Firebird, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Olli and Lissa (1986)(Firebird)[aka Olli & Lissa - The Ghost of Shilmoore Castle].tap",
+          "kind": "tap",
+          "size": 44155,
+          "sha256": "ee9c0d64d8afd0cae1f37c8057b40387bdfded3e139f1e6a34ef40bdde9e99fe"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +57,8 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "811f479cd76429d884813417a286f17e12d4b4700b885e65d2287d6e3ce4fed6",
@@ -59,10 +72,11 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "ce8cc86f361dcc532b8cc2cbb0534e9e10e74730e96821037d9ccbaf3e2327d1",
+      "banks_sha256": "b2824a461e985b5b6822e08c08658b3a75a0bbf8a047b808afeaee594f8ca2a4",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -80,10 +94,11 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "b1d1c4281ffd4f485035ecc09cad2ad6d12a4a3c8e23fbdca7b07a8fbeec0072",
+      "banks_sha256": "6d45754010bf0df34fa9e7ee85ad18ed5f420ed9d7c0701fe55483a8f7ce38f9",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -102,7 +117,8 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "ea95c8acf152e57b9dfebe79665e2f980f55bbafb0834d3ba0a76a0642e9e20c",
-          "target-1": "ea95c8acf152e57b9dfebe79665e2f980f55bbafb0834d3ba0a76a0642e9e20c"
+          "target-1": "ea95c8acf152e57b9dfebe79665e2f980f55bbafb0834d3ba0a76a0642e9e20c",
+          "target-2": "ea95c8acf152e57b9dfebe79665e2f980f55bbafb0834d3ba0a76a0642e9e20c"
         }
       },
       "spans": []
@@ -133,6 +149,20 @@
       "effect": "display",
       "description": "All 68 moving figures painted: Olli green, Lissa pink, Sir Humphrey and the ghosts white, the creatures in their own colours. A first pass. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -147,8 +177,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "d4ed08efe890f0e304abbe919b4c685a101026c5ddba69c2018bca3561325bf1",
-    "patch_version": "1.2",
+    "patch_sha256": "020b04bf28b570d0086f71cf2ba030a90360c8e009cd5f3becd5ee593660e10a",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -186,16 +216,16 @@
       "publisher": "Firebird, 1986",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.4",
       "build": "olli_and_lissa_sprites",
-      "nex_md5": "61e0b6d025f05c108a4d7196d4482868",
+      "nex_md5": "44f8630d0e266e8c83999eeeaad8bca5",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Every moving figure (Olli, Lissa, Sir Humphrey, the castle's creatures) is a hardware sprite laid on its own pixels, so it no longer takes the colours of the room it crosses; the game underneath is unchanged. Default: the figures in white with a black edge. Enhanced paints them. The pick-ups and the title's pictures do not move and stay as the game draws them. Keys: Enter starts; the game's own redefine screen sets the keys.",
+      "notes": "Every moving figure (Olli, Lissa, Sir Humphrey, the castle's creatures) is a hardware sprite laid on its own pixels, so it no longer takes the colours of the room it crosses; the game underneath is unchanged. Default: the figures in white with a black edge. Enhanced paints them. The pick-ups and the title's pictures do not move and stay as the game draws them. Keys: Enter starts; the game's own redefine screen sets the keys. Hold G and H together in play for the cheats.",
       "enhanced_1": "All 68 moving figures painted: Olli green, Lissa pink, Sir Humphrey and the ghosts white, the creatures in their own colours. A first pass. Off by default.",
       "tested": "NexClash differential verification against two whole recordings, both builds; simulated boot; run in OverSpec from its menu, default and Enhanced. Not on real hardware.",
       "cheats_source": "Infinite energy: the energy routine at 0x8CDC returns at once (RET for its first byte). Found in an archive .pok for this game and checked against this dump by reading the routine; not played.",
-      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies"
+      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats."
     },
     "patch_proof": {
       "replay": "IDENTICAL on two whole recordings, both builds: 147,152 frames, 154,081 figures, 180 wipes; 9 of 9 broken builds detected",

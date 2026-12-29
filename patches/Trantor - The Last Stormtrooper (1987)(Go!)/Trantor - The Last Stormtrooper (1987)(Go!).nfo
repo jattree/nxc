@@ -7,17 +7,32 @@
 -- GAME ----------------------------------------------------------------------
   Title       Trantor
   Publisher   Go!, 1987
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Trantor - The Last Stormtrooper (1987)(Go!).z80
   MD5         50c665e674e5831125889f5e89ff2eec
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Trantor (1987)(Erbe)(ES)(en)[re-release].tap
+  MD5         985edba467db18a316b4cbdfc8912521
+
+  File        Trantor (1987)(Erbe)(ES)(en)[re-release].tzx
+  MD5         97555ccf2ce4c17f24ef9b0031aa154d
+
+  File        Trantor - The Last Stormtrooper (1987)(Go!)[m].tzx
+  MD5         0dc20085a76c8202da52d9c49508f836
+
+  File        Trantor - The Last Stormtrooper (1987)(Go!).tap
+  MD5         30b91cf0db341b8ae95a00aa0f42df68
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -28,6 +43,11 @@
               black outlines, so he no longer takes on the scenery's colours.
               The top panel, scenery and timing are the original's. Needs a
               2MB Next.
+              1.1: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

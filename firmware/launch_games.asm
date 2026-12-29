@@ -22,7 +22,8 @@ ACC_AT          equ 4                       ; first (ACC_AT bytes)
 
 ; HL: a file's name in full; DE: what to call for each line, with it in LINE (line_len long; line_over if it was
 ; longer than LINE_MAX, and cut there). Lines end in LF; a CR before it is dropped. GAMES.TXT (lines_sum): its length
-; and sum as well, the cache's key, and line_at where each line starts. Carry if the file cannot be opened.
+; and sum as well, the cache's key, and for each line line_at, where it starts, line_from, the sums there, and line_n,
+; its length (line_key). Carry if the file cannot be opened.
 lines_of:
         ld      (line_call),de
         call    open_read
@@ -35,6 +36,7 @@ lines_of:
         ld      (line_len),hl
         ld      (line_at),hl
         ld      (line_at + 2),hl
+        call    line_mark
 .chunk: call    ident_tick                  ; (the ident runs on while files are read)
         ld      a,(fh)
         ld      hl,IOBUF
@@ -47,10 +49,6 @@ lines_of:
         ld      a,(lines_sum)
         or      a
         jr      z,.lines
-        push    bc
-        ld      hl,IOBUF
-        call    sum_add
-        pop     bc
         push    bc
         ld      hl,work32
         call    set32
@@ -68,6 +66,9 @@ lines_of:
         cpir
         push    bc
         push    hl
+        push    af
+        call    line_add
+        pop     af
         push    af
         jr      nz,.piece
         dec     hl                          ; (without the LF)
@@ -130,8 +131,33 @@ lines_of:
         ld      bc,0
         sbc     hl,bc
         ld      (line_at + 2),hl
+; The next line starts here.
+line_mark:
+        ld      hl,sum_acc
+        ld      de,line_from
+        ld      bc,4
+        ldir
+        ld      (line_n),bc
         ret
-.go_line:                                   ; its end, without its CR, then the call
+; GAMES.TXT: the bytes from DE to HL into the sums and the line's length. Keeps DE and HL.
+line_add:
+        ld      a,(lines_sum)
+        or      a
+        ret     z
+        push    hl
+        push    de
+        sbc     hl,de
+        ld      b,h
+        ld      c,l
+        ld      hl,(line_n)
+        add     hl,bc
+        ld      (line_n),hl
+        ex      de,hl
+        call    sum_add
+        pop     de
+        pop     hl
+        ret
+lines_of.go_line:                           ; its end, without its CR, then the call
         ld      hl,(line_len)
         ld      a,h
         or      l
@@ -456,7 +482,8 @@ is_digit:
 
 ; ---- each game's folder
 
-; Every game looked at: GF_READY where its files are there. The time it took, in frames, in scan_frames.
+; Every game looked at but those the cache kept: GF_READY where its files are there. The time it took, in frames, in
+; scan_frames.
 scan_all:
         ld      hl,(frames)
         ld      (scan_t0),hl
@@ -470,13 +497,15 @@ scan_all:
         sbc     hl,de
         pop     hl
         jr      nc,.done
+        call    game_kept
+        jr      nz,.kept
         push    hl
         call    scan_game
         pop     hl
         push    hl
         call    ready_put
         pop     hl
-        inc     hl
+.kept:  inc     hl
         push    hl
         call    scan_progress
         call    ident_tick
@@ -491,6 +520,15 @@ scan_all:
         or      a
         sbc     hl,de
         ld      (scan_frames),hl
+        ret
+
+; HL: a game. NZ if its state is the cache's already. Keeps HL.
+game_kept:
+        ld      a,(cache_kept)
+        or      a
+        ret     z
+        call    game_flags
+        and     GF_KEPT
         ret
 
 ; HL: a game. GF_READY as scan_ready says.

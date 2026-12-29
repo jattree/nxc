@@ -1,0 +1,91 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Ant Attack
+  Publisher   Quicksilva, 1983
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        ant_attack.z80
+  MD5         051e51044a5c7eb854e560159644d6d2
+
+  File        Ant Attack (1983)(Quicksilva).tap
+  MD5         869c09156c85ffff0fc2e3e5a7af28a5
+
+  File        Ant Attack (1983)(Quicksilva).tzx
+  MD5         2b6aba1d96f2707ea1e298f4013df217
+
+  File        Ant Attack (1983)(Quicksilva)[a].tap
+  MD5         895d2c8c21ba037cf5970f711c8eaba2
+
+  File        Ant Attack (1983)(Quicksilva)[a].tzx
+  MD5         252e1b979e8a80f79bc28eb743f3925e
+
+  File        Ant Attack (1983)(Quicksilva)[a2].tzx
+  MD5         b7835e2fd00f84170ca24ba111cadb4d
+
+  File        Ant Attack (1983)(Quicksilva)[a3].tzx
+  MD5         24ab1ae2ff44bfa14a06192af5796d90
+
+  File        Ant Attack (1983)(Hansesoft)(DE)[re-release].tzx
+  MD5         098ee2869bc2cf3d4e35202a35f633ab
+
+  File        Hormigas (1987)(Microbyte)(ES)[aka Ant Attack].tzx
+  MD5         759a4431bf49e9c4a832db72946e2aaf
+
+  File        Hormigas (1987)(Microbyte)(ES)[a][aka Ant Attack].tzx
+  MD5         823758cc84a8dcf42e8ba2914abafcfe
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+2.25% measured)
+
+  Changes     1.1: G and H held together in play open the cheats.
+
+  Note        Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them. Hold G and H together
+              in play for the cheats.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives (rescuer)
+   2  Infinite lives (rescuee)
+   3  Infinite bombs
+   4  Infinite time
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Quicksilva, 1983, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-28 (NexClash record ant_attack)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

@@ -8,6 +8,8 @@
 ; Layer 2's, the games list's, and the picture's.
 
 REST            equ 15                      ; frames the cursor rests before its picture is made (0.3 s)
+PASS_REST       equ 100                     ; and before the pass over the folders goes on (2 s): NextZXOS keeps the
+                                            ; interrupts off through much of a search, and a short press is lost then
 RAPID           equ 25                      ; frames between two moves that make the second rapid
 REPEAT_DELAY    equ 18
 REPEAT_RATE     equ 3
@@ -20,6 +22,7 @@ GF_READY        equ 1                       ; a game's flags
 GF_NEW          equ 2
 GF_UPDATED      equ 4
 GF_FAV          equ 16                      ; a favourite (launch_det.asm)
+GF_KEPT         equ 32                      ; its state is the cache's, from the list before this one (read_cache)
 
 ACT_DOWN        equ 1                       ; key_get's answers
 ACT_UP          equ 2
@@ -84,9 +87,11 @@ launch_main:
         call    folders_key                 ; the cache's key: one pass over c:/nxc
         call    read_cache
         jr      nc,.cached
-        call    scan_all                    ; none, or not this card's: every folder, then the cache
-        call    write_cache
-        jr      .shown
+        call    scan_all                    ; none, or not this card's: every folder it says nothing of, then the
+        call    write_cache                 ; cache
+        ld      a,(cache_kept)
+        or      a
+        jr      z,.shown
 .cached:
         ld      a,1                         ; from the cache: every folder again, while the cursor rests
         ld      (bg_on),a
@@ -750,6 +755,9 @@ idle_own:
         ld      a,(bg_on)
         or      a
         ret     z
+        ld      de,PASS_REST - REST         ; (HL: the rest over REST)
+        sbc     hl,de
+        ret     c
         jp      bg_step
 
         include "launch_fs.asm"
@@ -768,12 +776,9 @@ TASK_STACK_TOP  equ     $
         define LIB_BUF NAMEBUF
         include "library_drive.asm"
 code2_end:
-        ASSERT  code2_end <= B2_DATA, "bank 2's code runs into its data"
-        ds      B2_DATA - $, 0
 
 ; ---- bank 2's data: variables, buffers NextZXOS is given, IM2 vectors, the stack
 
-B2_DATA         equ     $aa00
         include "launch_vars.asm"
 b2_end:
         ASSERT  b2_end <= STACK_TOP - 256, "bank 2's data runs into the stack"

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pentagram-1986-ultimate-play-the-game",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "pentagram",
     "title": "Pentagram"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.pentagram",
         "name": "pentagram",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -32,6 +32,30 @@
           "sha256": "82fe5d672df1a5ec51d6dc8f08619fb5b5f31d041d5293e1c7d57b0889d53f3e"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pentagram (1986)(Ultimate Play The Game).tzx",
+          "kind": "tzx",
+          "size": 38560,
+          "sha256": "7e1e7259facd212f415ea34f87cf9dcc43b30db18c876034eb62075f8fbfa539"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pentagram (1986)(Ultimate Play The Game)[a2].tap",
+          "kind": "tap",
+          "size": 38502,
+          "sha256": "d41dec687839a83b8378c47ad4548fd077e3070c6d71fc88f9af8dbc29809d3f"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +63,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "b8d529ccf70dd083613bb90a51e1e537d0a08c589325cbd0db222a8e16a87c8c",
@@ -52,10 +78,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "931a3a0e4d5902be4021015db9f92daf7386bd454d0950dfbb14f37c635f6189",
+      "banks_sha256": "1a14e3588e8d7d5fd02ebaf149672f29af3b24a0956f57d2f18987cabc71dca2",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -72,10 +100,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "cc258dade2d3e75c1b57018b8f5d733630040c9323d413ad88eb873df1da5ed2",
+      "banks_sha256": "4170e3c79b4f56be7e892d3644417e05c13617321d13785ea0660e4248e86786",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -93,7 +123,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "1b3ccfe131fc61f21e1993d0bcb1fbcdc2dc2abb2152fbd24ac1077ec47c90c0"
+          "target-0": "1b3ccfe131fc61f21e1993d0bcb1fbcdc2dc2abb2152fbd24ac1077ec47c90c0",
+          "target-1": "1b3ccfe131fc61f21e1993d0bcb1fbcdc2dc2abb2152fbd24ac1077ec47c90c0",
+          "target-2": "1b3ccfe131fc61f21e1993d0bcb1fbcdc2dc2abb2152fbd24ac1077ec47c90c0"
         }
       },
       "spans": []
@@ -124,6 +156,20 @@
       "effect": "display",
       "description": "Owner-painted wizard, enemies, runes, objects, room scenery and HUD parts. Existing lines and original draw order retained; no exterior outline.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -138,8 +184,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "dbd94c165bad5c92f5d4b741615a3c48deb68098c58d416ac704d904ca4778d3",
-    "patch_version": "1.1",
+    "patch_sha256": "e2071e3af7c44ff71f843f4a274467e9f011d97ce6d9d7079ba51c8a35b02734",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -186,14 +232,14 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "fix_label": "Next compatibility",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.3",
       "title": "Pentagram",
       "build": "pentagram",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours by Jon Attree",
-      "nex_md5": "795ff97eba947bd9ad3e2a9c976f03cb",
-      "notes": "Original monochrome picture by default. Enhanced is optional and off by default. Both modes fit a 1MB Next. Known issues: individual update intervals retain some raster/publication jitter; tested scene averages are not slower. A complete natural game completion is not verified. Missing: physical Next testing.",
-      "changes": "1.0: Original loading screen, complete hidden Sinclair ROM and NextZXOS v2.10 (26.11) startup. Enhanced paints original drawn parts in exact mask/order, including the approved edits, with cached hardware figures. Quiet pace is preserved; busy-scene slowdown is reduced. Whole beeper effects keep their original clock. Three optional verified trainers. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "nex_md5": "ae7220288156b07048924bcba0c7c613",
+      "notes": "Original monochrome picture by default. Enhanced is optional and off by default. Both modes fit a 1MB Next. Known issues: individual update intervals retain some raster/publication jitter; tested scene averages are not slower. A complete natural game completion is not verified. Missing: physical Next testing. Hold G and H together in play for the cheats.",
+      "changes": "1.0: Original loading screen, complete hidden Sinclair ROM and NextZXOS v2.10 (26.11) startup. Enhanced paints original drawn parts in exact mask/order, including the approved edits, with cached hardware figures. Quiet pace is preserved; busy-scene slowdown is reduced. Whole beeper effects keep their original clock. Three optional verified trainers. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Full 18,000-frame original-input replay in both modes; exact registers/R, working RAM and original bitmap. Enhanced 26,448 ordered plots and 1,970 full publication pictures; 512 hook ABI cases and 144 whole-effect cases. Matched native player-update timing, exact recolour roundtrip and boot tests. No physical hardware claim.",
       "cheats_source": "Archive POK behaviour verified against this exact 48K release. Immunity relabelled Infinite Lives because it prevents the life decrement only. Starting lives translated to the initialization immediate.",
       "trainers_played": "Each tested separately in native emulator: natural death four-to-three versus four; start four versus nine; held jump reachesZ156 versus248. All trainer options are off by default.",

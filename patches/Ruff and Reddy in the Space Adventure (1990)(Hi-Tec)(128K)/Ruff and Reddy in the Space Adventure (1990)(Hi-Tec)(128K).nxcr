@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.ruff-and-reddy-in-the-space-adventure-1990-hi-tec-128k",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "ruff-and-reddy",
     "title": "Ruff and Reddy"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.ruff-and-reddy",
         "name": "ruff_and_reddy",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -32,6 +32,54 @@
           "sha256": "5e5e491c14c44517ff8fad7f91b420e076d9911cb6be70af4fea9fe35df9c28a"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hi-Tec, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Hanna-Barbera Cartoon Character Collection, The (1991)(Hi-Tec)[a].tzx",
+          "kind": "tzx",
+          "size": 54997,
+          "sha256": "851d7b690fee52888bf94ebbdb399892ec12a4d01a104cdb21cb6406272f42d7"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Hi-Tec, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(48K-128K).tap",
+          "kind": "tap",
+          "size": 54708,
+          "sha256": "eca5701aafa3a033e3bdefbd6b4a5a25d40d88fd76024b4fde084704ce1e48ef"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Hi-Tec, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 54783,
+          "sha256": "b743102c397eacfe53e74f872a726c8d2329c580ee8fcf1404e6202c62d3c7c6"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Hi-Tec, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 54739,
+          "sha256": "d1f3979a7fb4f6471463419364e704ff68229f3c3afbcc4d5f56bc523aed7edf"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +87,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "49b0627e31328308788ab1b3ea8b7335965bbbe1596cded6581178b721da7704",
@@ -52,10 +104,14 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "b868ff88c1d2b32038d9d0836d11c0da6c8d10b9bb369cfe184cbda851d006e1",
+      "banks_sha256": "373a039522f398fde117d8f774051f050eeb76d96d061c6a2c64b96c35c01f9e",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -72,10 +128,14 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "036788e9ed16eb188ff1453564e01dc195e3896b876d307f8ca5fa80d2d3d7e3",
+      "banks_sha256": "956efcdccd3c5a7240dbcf071930efa198e5d1d8bb585b7f96473b9417a6c2be",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -93,7 +153,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869"
+          "target-0": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869",
+          "target-1": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869",
+          "target-2": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869",
+          "target-3": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869",
+          "target-4": "60f4d4bbfbfbffb26e7abb3a9e09f64ad121262025bce977b3fe4c44de10d869"
         }
       },
       "spans": []
@@ -124,6 +188,20 @@
       "effect": "display",
       "description": "Ynicky's Spec256 colours as the set paints them: red, cyan and blue rock with a black sea, brown Ruff, painted Lilli-Punies and items, and the coloured panel. Nothing repainted.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -138,8 +216,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "d9f593e2dae56fb7706c0bea02dcbd9ec64cc52a270ca8e8d4826cb2e0f4da2d",
-    "patch_version": "1.1",
+    "patch_sha256": "990908517e44a67e669037c0270156a56b822cca556d94e66766f1fd4bc3a3a3",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -189,15 +267,15 @@
       "publisher": "Hi-Tec, 1990",
       "patch_by": "Jon Attree",
       "colours_by": "Ynicky",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.3",
       "build": "ruff_and_reddy v1.0 (NexClash main c086e2b + engine ruff_and_reddy, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Ynicky (Spec256)",
-      "notes": "Keys: on the game's menu 1 keyboard (Q up, A down, O left, P right, SPACE fire), 2 Kempston, 3 Interface 2. In play key 1 pauses, fire resumes, Q in the pause gives up. Default: the original look with the clash gone: a figure keeps its white on coloured rock. Enhanced, on the menu, off by default: the Spec256 colours on Layer 2 over the unchanged game, black sea included. The 128K release, with its AY music. Fits a 1MB Next. Known issues: pace in JNext: default +0.00% to +0.12% over whole runs, slowest 20-update stretch +1.59%; Enhanced -0.14% to -0.00% over whole runs, quiet thirds -0.02% to +0.01%, busy thirds -0.39% to +0.02%, 12 runs in 4 scenes; Enhanced slowest 20-update stretch +0.04%. In Enhanced the panel's digits and item boxes keep the original colours. Missing: natural play to the end (most of the map by a test poke only); Interface 2 not tried; hardware untested.",
+      "notes": "Keys: on the game's menu 1 keyboard (Q up, A down, O left, P right, SPACE fire), 2 Kempston, 3 Interface 2. In play key 1 pauses, fire resumes, Q in the pause gives up. Default: the original look with the clash gone: a figure keeps its white on coloured rock. Enhanced, on the menu, off by default: the Spec256 colours on Layer 2 over the unchanged game, black sea included. The 128K release, with its AY music. Fits a 1MB Next. Known issues: pace in JNext: default +0.00% to +0.12% over whole runs, slowest 20-update stretch +1.59%; Enhanced -0.14% to -0.00% over whole runs, quiet thirds -0.02% to +0.01%, busy thirds -0.39% to +0.02%, 12 runs in 4 scenes; Enhanced slowest 20-update stretch +0.04%. In Enhanced the panel's digits and item boxes keep the original colours. Missing: natural play to the end (most of the map by a test poke only); Interface 2 not tried; hardware untested. Hold G and H together in play for the cheats.",
       "enhanced_1": "Ynicky's Spec256 colours as the set paints them: red, cyan and blue rock with a black sea, brown Ruff, painted Lilli-Punies and items, and the coloured panel. Nothing repainted.",
-      "changes": "1.0: figures in their own white on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; Enhanced colours from the Spec256 set on a full Layer 2, a menu option, off by default; the render pass and the copy run whole at 28 MHz in pace windows; a loading screen from the same game's tape; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); four cheats from the archive, tested | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "changes": "1.0: figures in their own white on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; Enhanced colours from the Spec256 set on a full Layer 2, a menu option, off by default; the render pass and the copy run whole at 28 MHz in pace windows; a loading screen from the same game's tape; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); four cheats from the archive, tested | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy, default and Enhanced; 1.0 not yet played by the owner; published at his request",
-      "nex_md5": "174008d46ed1b4dac423c14d2e25a461"
+      "nex_md5": "55b5bffb55425cf99b91eedd4e1ac6d0"
     },
     "patch_proof": {
       "replay": "Enhanced: 9 recordings, 61231 frames, the first room, rooms 13, 16, 22, 34 and level complete by test copies: 30875 hooks run original and build from one state each: every register including R and all 48K RAM: IDENTICAL; 5033 Layer 2 pictures, 206151680 pixels, against a picture built from the room map and the plots, and the game's own buffer against the same model in mono: IDENTICAL; 9 of 9 broken builds caught; 512 ABI cases; the start-up exact with and without NEXLOAD. Default: the same recordings and 9 of 9 broken builds, 640 ABI cases, boot exact",

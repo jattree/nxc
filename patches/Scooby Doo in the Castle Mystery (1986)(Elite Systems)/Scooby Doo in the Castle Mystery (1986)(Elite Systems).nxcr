@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.scooby-doo-in-the-castle-mystery-1986-elite-systems",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "scooby-doo-in-the-castle-mystery",
     "title": "Scooby Doo in the Castle Mystery"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.scooby-doo",
         "name": "scooby_doo",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -32,6 +32,30 @@
           "sha256": "2682c3b9c09b0ad43699876afc7078b07f790d3eb4e11af913235f5104aef170"
         }
       ]
+    },
+    "target-1": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems).tap",
+          "kind": "tap",
+          "size": 47822,
+          "sha256": "24aebca5771e59337fa90b7e391a1b8f24d04cbcce76d9556ec97ae44a6e5428"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems)[cr Rudy - Futuresoft].tzx",
+          "kind": "tzx",
+          "size": 48132,
+          "sha256": "8c948cc6c008d8a8c58322d98869982af8cf6a5d3db343dc4025345258785f50"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +63,9 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "06d23738350d2c2d077be596a7bb59cb6087c23469f27bb0e33d136ad75dd74b",
@@ -52,10 +78,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "a329de33b6c7317394bfe2955568ea893bfbdb99b58ab4502e3781d96b1f3b2c",
+      "banks_sha256": "efa3be0000d9dc124dfcf003731ddae6d7aa3f79b4d12b77945667e433ccfa77",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -72,10 +100,12 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "177a6128d43e0a0a686b2be73a1c25335e28d63c0ae51e62c0885c74e39e1d66",
+      "banks_sha256": "5a28dd49f22c0cbd258be7239e5ef1bf0baf8c6a6d7b8ae0154daed475db5279",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -93,7 +123,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9"
+          "target-0": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-1": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-2": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9"
         }
       },
       "spans": []
@@ -124,6 +156,20 @@
       "effect": "display",
       "description": "The Spec256 set's colours as they are, for the play window only: scenery, figures and the player in its 256 colours over the set's background colour. The set's picture, not this release's attributes, gives every colour.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -138,8 +184,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e9666eedf9d976b14f8ff7641971329609947feb80e55b658aae4bde53bcb223",
-    "patch_version": "1.1",
+    "patch_sha256": "b33a2b46d478feb56541e4340618ef042c41d4170e9048afa2189b4f357d9f9d",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -194,16 +240,16 @@
       "patch_by": "Jon Attree",
       "colours_by": "Armando Quaranta",
       "fix_label": "Original colours",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.3",
       "build": "scooby_doo v1.0 (NexClash main c086e2b + engine scooby_doo, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Armando Quaranta (Spec256)",
-      "notes": "Keys: ENTER starts, J then K Kempston (or I, C), K keyboard, P practice; X right, Z left, O up, K down, P punch, U pause, Y quits. Default: the original game, picture and all, no hook. Enhanced, on the menu, off by default: the play window in the Spec256 set's colours on Layer 2, every figure in its own colours, so no clash there. The 48K game, beeper sound; fits a 1MB Next. Known issues: default keeps the original's small clash (0.35%, 0.13%, 0.08% of figure cells in levels 1-3, 3.6% in level 4 rooms); Enhanced pace in JNext against the original, 12 runs of 800 updates in lockstep: whole -0.95 to -0.00%, quiet thirds -0.04 to +0.11%, busy thirds -2.84 to -0.05%, slowest 20 updates up to +2.80%; the No ghosts and No enemies cheats lost a life in some test runs (cause not established). Missing: in Enhanced the panel, title and menus stay in the original colours (the set paints the panel too); natural play to the end (later levels by a test poke); hardware untested.",
-      "changes": "1.0: the original game with Sinclair's 48K ROM as the whole alt ROM, no game byte changed and no hook in the default; the tape's loading screen; Enhanced: the play window in the Spec256 colours on a double-buffered Layer 2, off by default; five tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "notes": "Keys: ENTER starts, J then K Kempston (or I, C), K keyboard, P practice; X right, Z left, O up, K down, P punch, U pause, Y quits. Default: the original game, picture and all, no hook. Enhanced, on the menu, off by default: the play window in the Spec256 set's colours on Layer 2, every figure in its own colours, so no clash there. The 48K game, beeper sound; fits a 1MB Next. Known issues: default keeps the original's small clash (0.35%, 0.13%, 0.08% of figure cells in levels 1-3, 3.6% in level 4 rooms); Enhanced pace in JNext against the original, 12 runs of 800 updates in lockstep: whole -0.95 to -0.00%, quiet thirds -0.04 to +0.11%, busy thirds -2.84 to -0.05%, slowest 20 updates up to +2.80%; the No ghosts and No enemies cheats lost a life in some test runs (cause not established). Missing: in Enhanced the panel, title and menus stay in the original colours (the set paints the panel too); natural play to the end (later levels by a test poke); hardware untested. Hold G and H together in play for the cheats.",
+      "changes": "1.0: the original game with Sinclair's 48K ROM as the whole alt ROM, no game byte changed and no hook in the default; the tape's loading screen; Enhanced: the play window in the Spec256 colours on a double-buffered Layer 2, off by default; five tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy; 1.0 not yet played by the owner; published at his request",
       "enhanced_1": "The Spec256 set's colours as they are, for the play window only: scenery, figures and the player in its 256 colours over the set's background colour. The set's picture, not this release's attributes, gives every colour.",
       "cheats_source": "The archive's POKEs for this release, tested in the simulator with the same keys with and without each: Infinite lives and Invincibility (lives never fall), Immune to nasties (one life lost in one seed of three), No ghosts and No enemies (no enemy drawn; a life lost in one or two seeds of three; cause not established). Left out: Lives (asks a value); Immunity but you die on a bad jump (29479: it opens LD BC,nn / LD (HL),E, writing a byte through HL every update); Ghosts only (no clear result).",
-      "nex_md5": "d0cc766ed1cf99af5b4764d4b35008c1"
+      "nex_md5": "a13fe23335d6bcf294cb64f58870d44f"
     },
     "patch_proof": {
       "replay": "11 recordings, 33297 frames, 32758 hook runs, each against the original to the same point: every register with R, all 48K RAM bar the dead stack, MMU, clock; 5370 published pictures, 175964160 pixels against an independent plane model driven by the game's own instructions; a second model on the mono bytes against the real buffer and ULA. Failures: none. 14 broken builds caught of 14; ABI cases 704.",

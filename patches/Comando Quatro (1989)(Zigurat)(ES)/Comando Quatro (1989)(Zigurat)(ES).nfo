@@ -7,17 +7,29 @@
 -- GAME ----------------------------------------------------------------------
   Title       Comando Quatro
   Publisher   Zigurat / GameSoft, 1989
-  Version     1.1
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Comando Quatro (1989)(Zigurat)(ES).z80
   MD5         47ff99afedc9f0af0030b63d1fa4d098
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Comando Quatro (1989)(Zigurat)(ES).tap
+  MD5         3a995c775683edebfd30e688563c0a74
+
+  File        Comando Quatro (1989)(Zigurat)(ES).tzx
+  MD5         7bd6ea6e2c006103178d88f80e0c4e9f
+
+  File        Comando Quatro (1989)(Zigurat)(ES)[a2].tzx
+  MD5         619237d82356f1b4a2f572a61d52660c
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures are drawn on the Next's own graphics layers, so they keep their
@@ -36,6 +48,9 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Keys: any key at the picture; menu 1 keyboard, 2 Kempston, 3
               define keys. Q up, A down, O left, P right, Space fire, 1 to 4
@@ -52,7 +67,8 @@
               whole runs -0.47 to -0.27%, quiet thirds -0.41 to -0.11%, busy
               thirds -0.74 to -0.55%, slowest 20 updates up to +1.09%.
               Missing: Enhanced (no source: potential rated only); no English
-              set; natural play past the first rooms of each zone.
+              set; natural play past the first rooms of each zone. In play
+              G+H: cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Pinball Wizard
   Publisher   CP, 1983
-  Version     1.1
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -28,9 +28,20 @@
   File        Pinball Wizard (1983)(CP)(16K)[h][re-release].tap
   MD5         7e825b2879762fbe4ad0e033f41c7387
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Pinball (1983)(Sagittarian)(16K).tzx
+  MD5         6f6d2c0a8f5903cd471c3d29768d7c8d
+
+  File        Pinball (1983)(Sagittarian)(16K)(GB)(pt).tzx
+  MD5         66af55940d7ed3a4ceb798f2144be4c2
+
+  File        Pinball Wizard (1983)(CP)(16K)[re-release].z80
+  MD5         736437ad9de16c4ec194303c0aa09fdb
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -38,12 +49,24 @@
 
   Pace        original (+0.74% measured)
 
+  Changes     1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
+              1.3: accepts 1 more snapshot that differs in a few bytes of the
+              start (python tool only)
+              1.4: cheats added; G and H held together in play open them.
+
   Note        Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them; Original see-through:
               The figures as in the original: the scenery shows through them.
+              Hold G and H together in play for the cheats. It opens while the
+              ball is moving.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite balls
+   2  One ball only
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator; One life only is new
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

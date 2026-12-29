@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.game-over-2-1988-dinamic-es-en-part-2-of-2-aka-phantis-re-release",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "game-over-2-aka-phantis-part-2",
     "title": "Game Over 2 (aka Phantis), part 2"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.phantis",
         "name": "phantis",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -32,6 +32,18 @@
           "sha256": "55efa15b2f00083cf55e69ceff75ecb93d8d4f5f8165cab8ad33df077658ba30"
         }
       ]
+    },
+    "target-1": {
+      "release": "Dinamic, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Game Over 2 (1988)(Dinamic)(ES)(en)(Tape 2 of 2 Side B)[aka Phantis][re-release].tzx",
+          "kind": "tzx",
+          "size": 48160,
+          "sha256": "05395bf0d4371c8296a4eb2290f12a8a21fc1b0869600519fbe44a25bffde04a"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "c90915808c09b4032762ed8f4d72d84c7dc6ce51042c312e5496996fe6ccd2de",
@@ -52,10 +65,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "323e4f9bacada266c96bab256fc940236f07432d6c04ee70907ffa164de72fd4",
+      "banks_sha256": "964d8a11dd5bad46934794b5030606e4e178a13fdac9d1f81fb47a829066589a",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -74,7 +88,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a"
+          "target-0": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a",
+          "target-1": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a"
         }
       },
       "spans": []
@@ -91,7 +106,21 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -100,8 +129,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "82617e7534f4dd9a8f87868b718151ef1641fbeebc547529802fb3526fafc077",
-    "patch_version": "1.1",
+    "patch_sha256": "347031c4edb9ebe8cf7363b7d8c84ee6b581dea84ae3e5409c804215c2f55022",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -136,15 +165,15 @@
     "patch_info": {
       "publisher": "Dinamic, 1988",
       "patch_by": "Jon Attree",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.3",
       "build": "phantis v1.0 part 2 (NexClash main c086e2b + engine phantis, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: first type the access code part 1 gives, 18757, then ENTER; then K keyboard (it asks for the keys), J Kempston joystick, S start; hold the key a moment. The original look: figures keep their own colours and the scenery its own. In the original the rocks around every figure turned its colour. Each figure's ink is on Layer 2, in the game's own order, over the original bitmap. Game Over 2, the English release of Phantis: English text, so no language set. Fits a 1MB Next. Known issues: pace in JNext -1.73 to +0.33% against the original over 800 updates, 5 seeds; quiet thirds -1.29 to +0.06%, busy thirds -1.05 to +2.09%; slowest 20 updates +6.08%. Missing: Enhanced (no Spec256 set for part 2); natural play to the end.",
-      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot and the copy run whole at 28 MHz in pace windows; the tape's loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "notes": "Keys: first type the access code part 1 gives, 18757, then ENTER; then K keyboard (it asks for the keys), J Kempston joystick, S start; hold the key a moment. The original look: figures keep their own colours and the scenery its own. In the original the rocks around every figure turned its colour. Each figure's ink is on Layer 2, in the game's own order, over the original bitmap. Game Over 2, the English release of Phantis: English text, so no language set. Fits a 1MB Next. Known issues: pace in JNext -1.73 to +0.33% against the original over 800 updates, 5 seeds; quiet thirds -1.29 to +0.06%, busy thirds -1.05 to +2.09%; slowest 20 updates +6.08%. Missing: Enhanced (no Spec256 set for part 2); natural play to the end. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
+      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot and the copy run whole at 28 MHz in pace windows; the tape's loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "The archive's POKEs for this release, tested alone in the simulator, same keys with and without: Infinite lives (lives never fall; 2 and 1 lost without it, 2 seeds), Skip the access code (the code screen is gone). The archive's [es] entries are for the Spanish release.",
-      "nex_md5": "fc07a3048883981f6f620730285ee4b6"
+      "nex_md5": "8b0ae4792d8fb8221d72284e45e89605"
     },
     "patch_proof": {
       "replay": "4 scripted recordings, 46063 frames: 44436 hooks run original and build from one state each: every register including R, all 48K RAM but the changed bytes and the stack below SP, the attributes the copy wrote against the clean buffer: IDENTICAL; 11192 Layer 2 pictures, 4958859 pixels, against an independent model and against the work bitmap: IDENTICAL; 10 broken builds caught; 320 ABI cases, each hook entered at all 4 CPU speeds, both IFF values, 8 R phases; the start-up exact with and without NEXLOAD",

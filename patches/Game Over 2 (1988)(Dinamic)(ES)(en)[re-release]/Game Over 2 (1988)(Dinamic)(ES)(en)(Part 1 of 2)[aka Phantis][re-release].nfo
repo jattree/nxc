@@ -7,18 +7,25 @@
 -- GAME ----------------------------------------------------------------------
   Title       Game Over 2 (aka Phantis), part 1
   Publisher   Dinamic, 1988
-  Version     1.1
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Game Over 2 (1988)(Dinamic)(ES)(en)(Part 1 of 2)[aka
               Phantis][re-release].z80
   MD5         c39caed696ba547f693546b707c9cee8
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Game Over 2 (1988)(Dinamic)(ES)(en)(Tape 1 of 2 Side A)[aka
+              Phantis][re-release].tzx
+  MD5         bcba123325b47522f7912e9c84c1310d
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.
@@ -48,6 +55,9 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Keys: on the game's menu K keyboard (it asks for right, left,
               up, down, fire, abort, pause), J Kempston joystick, S start;
@@ -63,7 +73,8 @@
               stays in the original's colours, where this release redrew it:
               fighters, yellow ships, asteroids, part of the scenery, the end
               scene, ZONE numbers; and the panel. Missing: Enhanced's nebula
-              backdrop; natural play to the end.
+              backdrop; natural play to the end. Hold G and H together in play
+              for the cheats. H no longer pauses: this menu does.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

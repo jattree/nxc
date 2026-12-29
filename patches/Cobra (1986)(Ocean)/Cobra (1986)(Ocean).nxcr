@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cobra",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "cobra",
     "title": "Cobra"
@@ -25,6 +25,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-1": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean)[t +2].tap",
+          "kind": "tap",
+          "size": 47835,
+          "sha256": "58db56cee4c4aaef73a98d7d9246531bd08f2295e3568e09483ff98a4cf88630"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +44,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "4aacd2d6b5b77fe9cba132212fd74d9639eb6e4ce7339b673fd80f23c2e098b5",
@@ -44,10 +57,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "f53d8eb481167320adf59dbe8bafeb7e77b490913382dd6d9df50dd9fea3c818",
+      "banks_sha256": "8c47b3840639ff26427d5f7f9a0fdd01c11ad37ed03e9b61416594212af650ab",
       "coverage": {
         "trainers": "complete",
         "loading-screens": "complete",
@@ -64,7 +78,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [
         {
@@ -78,7 +93,7 @@
           "length": 30
         }
       ],
-      "banks_sha256": "65bebac35cb61f78294ab38a9b5db16b3e69e436ef77950bf233fda77fdbaaa0",
+      "banks_sha256": "fc41a663af1440d6380f8f7c71d8084c5b27e15760bbdef29b2cc33f2f9803f2",
       "coverage": {
         "trainers": "complete",
         "sprites": "partial",
@@ -98,10 +113,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "15d8f5f66b661783c6297d93c6f3ab9b1ac2a51b505de86c9aae8ed476e5fb7c",
+      "banks_sha256": "74a55db4cc54f67c87126f1a3e2c1935cae7e2956e2ff11dd814812a858fff93",
       "coverage": {
         "trainers": "complete",
         "loading-screens": "complete",
@@ -124,7 +140,8 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [
         {
@@ -138,7 +155,7 @@
           "length": 30
         }
       ],
-      "banks_sha256": "faf44c50e914b05089af318caf7a39b5e508e39b705cd4915257dfe72dfa8da2",
+      "banks_sha256": "b3c02e003de65d909a817e616b72c0a36a6b4ebae078b86afdb5f5ec39eae005",
       "coverage": {
         "trainers": "complete",
         "sprites": "partial",
@@ -352,6 +369,22 @@
       "assets": [
         "trainer-table"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "assets": {
@@ -364,7 +397,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1"
+          "target-0": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-1": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1"
         }
       },
       "spans": [],
@@ -4090,8 +4124,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.5",
-    "patch_sha256": "fe587ae2ff78522b871670f587477da70b3779e9cf287427b3cf00310e42450e",
+    "patch_version": "1.7",
+    "patch_sha256": "82173e2f898d9eac907f21e9eb28e8d685cb77cdb42064199bdd3d3b558eeac9",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -4110,15 +4144,15 @@
       "publisher": "Ocean, 1986",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "1.5",
       "build_screen": "nex",
+      "version": "1.7",
       "nxb": "cobra-1986 cobra.stages.1 2 22:1024",
       "build": "Cobra 1.5 sprite build with optional painted figures and panel, and painted scenery from a picture pack",
-      "nex_md5": "abe84fc1e44ae86673030f5f31533912",
+      "nex_md5": "f6ca94eabacfa6967e33d3db5108c896",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Painted figures, panel and stages: Jon Attree",
-      "notes": "Keys: any key on the loading screen and the credits, then 1 on the menu (5 first swaps COLOUR and MONO). In play P right, O left, Q jump, A duck, M fire, N pause. Figures and bullets are Next sprites: white bodies, black detail, no outline; scenery, stars and panel keep the original's colours. Enhanced colours paints the figures and the instrument panel. Painted scenery adds painted City, Country and Factory scenery with scrolling ground, read at a round start from the picture pack: the .nxb of the same name beside this patch. Without it, or with another pack, the game shows its own scenery. Painted scenery needs the NXC loader of 26.12.16 or later. The options work alone or together; all fit a 1MB Next. The default build plays at the original's pace and starts from the tape's own BASIC. Known issues: if Enter from the Browser is still held, the loading screen may go straight to the credits; a short pause when a round starts on a new stage while its picture is read.",
+      "notes": "Keys: any key on the loading screen and the credits, then 1 on the menu (5 first swaps COLOUR and MONO). In play P right, O left, Q jump, A duck, M fire, N pause. Figures and bullets are Next sprites: white bodies, black detail, no outline; scenery, stars and panel keep the original's colours. Enhanced colours paints the figures and the instrument panel. Painted scenery adds painted City, Country and Factory scenery with scrolling ground, read at a round start from the picture pack: the .nxb of the same name beside this patch. Without it, or with another pack, the game shows its own scenery. Painted scenery needs the NXC loader of 26.12.16 or later. The options work alone or together; all fit a 1MB Next. The default build plays at the original's pace and starts from the tape's own BASIC. Known issues: if Enter from the Browser is still held, the loading screen may go straight to the credits; a short pause when a round starts on a new stage while its picture is read. In play G+H: cheats.",
       "tested": "Played by the owner in JNext 2026-11-05: approved; 1.1 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. 1.3 tested in OverSpec on 2026-12-02 with Enhanced colours off and on. All three stage types were exercised, with a test-only stage select for Country and Factory. 1.4: the HUD, all four weapon cards, life counts, score and duck timer checked in OverSpec. 1.5: each option checked against the base at every site the four recordings reach; the picture pack's reader by unit tests on a simulated card. OverSpec under NextZXOS with a test build that has the pack's path written in: the pack, no pack, a damaged entry, another game's pack. 1.5 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
-      "changes": "1.0: figures and bullets as Next sprites; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; the original's pace kept by a pace limiter and prepared sprite patterns | 1.1: rebuilt on NexClash's shared pace code; plays as 1.0 did, at the original's pace | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: optional Enhanced colours for all three stages and the sprite cast. | 1.4: painted HUD and faster drawing for partially visible figures in busy encounters. | 1.5: Painted scenery (was part of Enhanced colours) is its own option, read from the .nxb picture pack beside the patch and no longer carried in the .nxc; Enhanced colours keeps the figures and the panel; both are toggles, alone or together | 1.5: needs the NXC loader of 26.12.16 or later for Painted scenery"
+      "changes": "1.0: figures and bullets as Next sprites; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; the original's pace kept by a pace limiter and prepared sprite patterns | 1.1: rebuilt on NexClash's shared pace code; plays as 1.0 did, at the original's pace | 1.2: Starts with the Next's DivMMC automap switched off | 1.2: the loading picture shows while the patch applies | 1.3: optional Enhanced colours for all three stages and the sprite cast. | 1.4: painted HUD and faster drawing for partially visible figures in busy encounters. | 1.5: Painted scenery (was part of Enhanced colours) is its own option, read from the .nxb picture pack beside the patch and no longer carried in the .nxc; Enhanced colours keeps the figures and the panel; both are toggles, alone or together | 1.5: needs the NXC loader of 26.12.16 or later for Painted scenery | 1.7: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "21e9eed365432ec1bdbae597d426c03c00b6bc922ccefbcbd176e4ecbe818937",
     "patch_proof": {

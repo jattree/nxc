@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.trantor-the-last-stormtrooper-1987-go",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "trantor",
     "title": "Trantor"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.trantor",
         "name": "trantor",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -32,6 +32,54 @@
           "sha256": "9fe2111e52f8da06b78d2b8096600ce4e5f93b69da21403767f2b58810d20b1b"
         }
       ]
+    },
+    "target-1": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor (1987)(Erbe)(ES)(en)[re-release].tap",
+          "kind": "tap",
+          "size": 47883,
+          "sha256": "20d2028cb817fb146d317a5415147e6653d5833bef034905936fa4b963ae8b2b"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor (1987)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 48135,
+          "sha256": "7a5b775cd2fad960effe7374279e4918e6f2c02f91bfa889609e5f5bde524788"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Go!, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor - The Last Stormtrooper (1987)(Go!)[m].tzx",
+          "kind": "tzx",
+          "size": 47913,
+          "sha256": "a3db893aa243c6695651c83105717c480e0b2824a44391cf11867821e21aebf1"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Go!, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Trantor - The Last Stormtrooper (1987)(Go!).tap",
+          "kind": "tap",
+          "size": 47841,
+          "sha256": "1a54c463c0f9719c2c6de3f644435d50bdf87fbbf915dd42be2e22f55ed14254"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +87,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "303ea964d8f2effaaa0ba5292085ba937a6eddc1d6b634a8a3b2f4f8b000888d",
@@ -52,10 +104,14 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "cf3397a3a2cf8481e4f6b1bf6dc01e8b6135b87c18e2bff353ae167fe9852dba",
+      "banks_sha256": "58ac6133135af9bc4aa31d4b6bab76e894100469c3fdc37b2f6f362117278991",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -74,7 +130,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84"
+          "target-0": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
+          "target-1": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
+          "target-2": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
+          "target-3": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84",
+          "target-4": "da94ea04c7759adcf3a8e3f95e0186ac61cfc65209e3502a52b65233420d1e84"
         }
       },
       "spans": []
@@ -91,7 +151,21 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -100,8 +174,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "47ae02d94a9d02ed30ff145816b1a072bad5f32d6d86a20ed08afa74c8024a42",
-    "patch_version": "1.0",
+    "patch_sha256": "5aa9bbbf39e8e3bff60c65f393e91bed0cdc02fc9e44751c25af03e39a4c8863",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -153,14 +227,15 @@
       "publisher": "Go!, 1987",
       "patch_by": "Jon Attree",
       "fix_label": "Original colours",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.2",
       "build": "Trantor - The Last Stormtrooper (1987)(Go!)_sprites_loading",
-      "nex_md5": "ef270e801843d826eac56bf41afbc7d8",
+      "nex_md5": "4113e8037414e91fb3d8c754752e7168",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next.",
-      "cheats_source": "Infinite energy, Infinite time, Infinite ammo, Stop enemy respawns (the archive's No Enemies) and Block lethal contact (the archive's Immunity) are the archive POKEs for this release, renamed where the measured effect is narrower than the old name. Keep collected shield was found by tracing the shield pickup. All six off by default."
+      "changes": "1.0: Trantor, the enemies, the shield and the death particles are Next hardware sprites; Trantor is bright white with his black outlines, so he no longer takes on the scenery's colours. The top panel, scenery and timing are the original's. Needs a 2MB Next. | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "cheats_source": "Infinite energy, Infinite time, Infinite ammo, Stop enemy respawns (the archive's No Enemies) and Block lethal contact (the archive's Immunity) are the archive POKEs for this release, renamed where the measured effect is narrower than the old name. Keep collected shield was found by tracing the shield pickup. All six off by default.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "replay": "Three native recordings, 3,206 compared pictures with zero wrong pixels, the continuous ending, pace (within 1.4% of the original, every window within 2%) and interrupt checks (NexClash record trantor, verified 2026-11-28; this build is byte-identical to it).",

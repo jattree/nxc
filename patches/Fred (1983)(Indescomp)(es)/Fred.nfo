@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Fred
   Publisher   Indescomp, 1983
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -19,9 +19,29 @@
   File        Fred (1984)(Quicksilva)[re-release].tap
   MD5         10caed8a4db7ee0e62724b47205dee4e
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Fred (1984)(Investronica)(ES)[a].tzx
+  MD5         7456dd59b2969585cc27abeb3f0679c7
+
+  File        Fred (1987)(Microbyte)(ES).tzx
+  MD5         f3d14e40d9ac7966f519a2259ad9d2cf
+
+  File        Fred (1984)(Investronica)(ES).tzx
+  MD5         585511ada9b850ea95b372ee7a5096f9
+
+  File        Fred (1984)(Quicksilva)[t][re-release].tzx
+  MD5         1e9e7434431aa263b4911bababa685c7
+
+  File        Fred (1984)(Quicksilva)[re-release].tzx
+  MD5         f562c2e07fbb4548c1340183b0fb4ed8
+
+  File        Fred (1984)(Quicksilva)[t][re-release].tap
+  MD5         f53137771d1c23b21c4f6af751c440bf
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -31,6 +51,9 @@
               menu, off by default.
   Enhanced    The game's own graphics, with its colour clash. A painted set,
               colourist not named.
+
+  Changes     1.2: accepts 6 more known dumps (same game memory, tested with
+              the python tool only)
 
   Note        Select English (the default) or Spanish: either original tape
               gives both. Turn Colour clash fix off for the game's original

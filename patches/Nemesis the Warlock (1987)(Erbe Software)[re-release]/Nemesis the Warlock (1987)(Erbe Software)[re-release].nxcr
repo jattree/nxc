@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.nemesis-the-warlock-1987-erbe-software-re-release",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "nemesis-the-warlock",
     "title": "Nemesis the Warlock"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.nemesis",
         "name": "nemesis",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -44,6 +44,18 @@
           "sha256": "bf17724c38221b16a8c9b69555e153fc3248712f05017a5ce776a89130bdd928"
         }
       ]
+    },
+    "target-2": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Nemesis the Warlock (1987)(Erbe)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 59356,
+          "sha256": "b4b689cd1645069c8d641f8e460ff114331e13770482729bb3a732d2e72915c3"
+        }
+      ]
     }
   },
   "views": {
@@ -52,7 +64,8 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "a77ae8e8a6f083e61d6fdcccd5c5e4a39cc816c91e53ba9a46b064a1247844ef",
@@ -66,10 +79,40 @@
       "sets": [],
       "targets": [
         "target-0",
+        "target-1",
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "fe6a8e576faca58abac668b1959e19d7fb5d6f77e39b26c3dceaa97d7201b81a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0",
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "b52fac01469e9da455b736823461053737868ec4fbc35f9831a9a4ea9dfd656c",
+      "banks_sha256": "fe6a8e576faca58abac668b1959e19d7fb5d6f77e39b26c3dceaa97d7201b81a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "fe6a8e576faca58abac668b1959e19d7fb5d6f77e39b26c3dceaa97d7201b81a",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -81,7 +124,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -105,9 +148,41 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "f40cfe9aba82a25bddf000cc7e6d742aeb1efc671815647fdf85d0cb71744d46"
+        },
+        "offset": 1559
+      },
+      "spans": []
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -116,8 +191,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c964c6d3923dc660174a6acf3356eaff5b2ce60aaa30b7a3b38970c1a4a9e7d1",
-    "patch_version": "1.0",
+    "patch_sha256": "d52e64efd65967023adfe128f8134de3f998c7d33a7795a1122a81c8c9e15f2c",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -160,14 +235,15 @@
     "patch_info": {
       "publisher": "Martech, 1987",
       "patch_by": "Jon Attree",
-      "version": "1.0",
       "build_screen": "1348",
+      "version": "1.2",
       "build": "nemesis_the_warlock_sprites",
-      "nex_md5": "9e20d8e7cf40ae4d654bdc59ba7111dd",
+      "nex_md5": "77e1a01080a7a7fbf29f1fed5d7e513c",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: on the menu 1, 2 or 3 picks a control set, 4 defines keys, 5 starts. Nemesis, the creatures and the shots are hardware sprites, so they no longer take the colours of the scenery they cross; the scenery and the panel stay as the game draws them. The Erbe re-release, from its tape. Proven on a long recorded game; later levels and the define-keys screen are not in it.",
+      "notes": "Keys: on the menu 1, 2 or 3 picks a control set, 4 defines keys, 5 starts. Nemesis, the creatures and the shots are hardware sprites, so they no longer take the colours of the scenery they cross; the scenery and the panel stay as the game draws them. The Erbe re-release, from its tape. Proven on a long recorded game; later levels and the define-keys screen are not in it. Hold G and H together in play for the cheats.",
       "tested": "NexClash differential verification against a 134,980-frame recording; simulated boot; run from its menu in OverSpec; played on a Next in a first round (2026-11-03); Tang FPGA board: loads and plays.",
-      "cheats_source": "From an archive .pok for this re-release, each checked against its code: the energy subtraction, the bullet count's decrement, the acid flag and Torquemada's two counters. Not played."
+      "cheats_source": "From an archive .pok for this re-release, each checked against its code: the energy subtraction, the bullet count's decrement, the acid flag and Torquemada's two counters. Not played.",
+      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats."
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

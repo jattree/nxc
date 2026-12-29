@@ -7,17 +7,23 @@
 -- GAME ----------------------------------------------------------------------
   Title       Everyone's a Wally
   Publisher   Mikro-Gen, 1985
-  Version     1.4
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Everyone's a Wally (1985)(Mikro-Gen).z80
   MD5         6a314faecd0b5e52ad9ef612d72e214f
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Everyone's a Wally (1985)(Mikro-Gen)[a5].tap
+  MD5         69eab49be934ef9b30eb0e1e59e5ce76
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -49,6 +55,9 @@
               the picture underneath; it is now E7, the next shade, and
               nothing else in the build changed
               1.4: the loading picture shows while the patch applies
+              1.5: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
+              1.6: G and H held together in play open the cheats.
 
   Note        Known issues: pace against the original in JNext, 2026-11-08, 8
               runs with the same input and game state equal at every update,
@@ -62,6 +71,7 @@
               1.1. Missing: the Enhanced set was carried over from Dean's
               build and not replayed on its own (its bytes are 1.0's, on the
               new hooks); puzzles not reached in testing (few rooms walked).
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Deathchase
   Publisher   Micromega, 1983
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -47,16 +47,40 @@
               release].tzx
   MD5         4443397ad973cc066e06d9854cc69035
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Deathchase (1983)(Micromega)(16K)[a3].z80
+  MD5         3896d06d2be0647908c03a163b26baca
+
+  File        Deathchase (1983)(Micromega) [aka 3D Deathchase].z80
+  MD5         ace0a4cadc42d5baf65f676837b34856
+
+  File        Deathchase (1983)(Micromega) [aka 3D Deathchase] [2].sna
+  MD5         8bbec8526ac197bfe8097fe8b0d12733
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Changes     1.1: accepts 3 more snapshots that differ in a few bytes of the
+              start (python tool only)
+              1.2: cheats added; G and H held together in play open them.
+
+  Note        Hold G and H together in play for the cheats. No trees and
+              Denser forest are chosen at the start.
+
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite lives
+   2  Immunity
+   3  No trees
+   4  Denser forest
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

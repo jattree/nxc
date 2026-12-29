@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Ghosts 'n Goblins
   Publisher   Elite, 1986
-  Version     1.8
+  Version     1.9
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -16,9 +16,11 @@
               Goblins].z80
   MD5         23d69f517506104c36ba429cb2148fa5
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -54,6 +56,7 @@
               1.8: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.9: G and H held together in play open the cheats.
 
   Note        0 starts/fires; 5 left, 8 right, 7 up, 6 down, SPACE jump. J
               joystick, R redefine. Enhanced off by default. Original pace and
@@ -68,7 +71,8 @@
               and bosses are not measured. 1.6's ladder blink on level 3 was
               not seen in a 250-frame check (no figure out of step). Missing:
               Enhanced colours for the scenery (planned); not yet checked: the
-              ending, the late bosses, joystick and redefine.
+              ending, the late bosses, joystick and redefine. Hold G and H
+              together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

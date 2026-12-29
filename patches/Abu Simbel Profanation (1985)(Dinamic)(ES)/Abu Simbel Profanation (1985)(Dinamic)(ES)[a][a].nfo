@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Abu Simbel Profanation
   Publisher   Dinamic, 1985
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -15,9 +15,11 @@
   File        Abu Simbel Profanation (1985)(Dinamic)(ES)[a][a].z80
   MD5         2909c2f0f18eca08479a74ad6dc8d193
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -48,6 +50,7 @@
               game or spoil its drawing
               1.1: the loading picture shows while the patch applies
               1.2: the English text's credit corrected
+              1.3: G and H held together in play open the cheats.
 
   Note        Keys: on the menu hold 3 for the keys or 2 for a Kempston
               joystick (the tune reads its keys between notes; there is no
@@ -64,7 +67,7 @@
               tape's loading screen; a natural playthrough to the ending; the
               archive's Lives (0-255) cheat (it asks for a number),
               Invulnerability (hangs in water) and Transform yourself (unclear
-              in testing).
+              in testing). Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Immunity

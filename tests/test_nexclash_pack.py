@@ -26,7 +26,7 @@ REGS = dict(af=0x1234, bc=0x5678, de=0x9ABC, hl=0xDEF0, ix=0x1111, iy=0x2222, al
             alt_de=0x5555, alt_hl=0x6666, i=0x3F)
 HYS = "Hysteria (1987)(Software Projects)"
 HYS_PATCH = T.ROOT / "patches" / HYS / (HYS + ".nxc")
-HYS_GAME = Path(os.environ.get("NXC_HYSTERIA", "/home/jon/nxc-test/Hysteria 1.1 test/%s.z80" % HYS))
+HYS_GAME = Path(os.environ.get("NXC_HYSTERIA", "/home/jon/Dev_Projects/nexclash/test/Hysteria 1.1 test/%s.z80" % HYS))
 
 
 BIG_ADDED = {40: "runs", 41: 9000, 42: 16384, 43: "zeros", 44: "runs", 45: 12000}

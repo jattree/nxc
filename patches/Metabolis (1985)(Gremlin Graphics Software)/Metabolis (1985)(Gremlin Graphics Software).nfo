@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Metabolis
   Publisher   Gremlin Graphics Software, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -15,9 +15,11 @@
   File        Metabolis (1985)(Gremlin Graphics Software).z80
   MD5         3ed7616a0f06647a0a97e0027291d897
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -28,8 +30,10 @@
               where two figures overlap the colours follow the original's own
               drawing. The scenery, the HUD and the game's timing are
               unchanged.
+              1.1: G and H held together in play open the cheats.
 
-  Note        Figures as hardware sprites over the original scenery.
+  Note        Figures as hardware sprites over the original scenery. Hold G
+              and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  No life-force loss

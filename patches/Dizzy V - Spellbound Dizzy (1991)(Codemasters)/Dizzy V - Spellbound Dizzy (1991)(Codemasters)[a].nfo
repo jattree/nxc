@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Spellbound Dizzy
   Publisher   Code Masters, 1991
-  Version     1.1
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -19,9 +19,14 @@
   File        Dizzy V - Spellbound Dizzy (1991)(Codemasters).z80
   MD5         0b7078da25eaa0e50d679ae03f9f99ff
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Dizzy 5 - Spellbound Dizzy (1991)(Code Masters)(128K).tzx
+  MD5         60576ec5d0840091a9ba3a5a1e0ec032
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -42,6 +47,9 @@
               1.1: Enhanced colours, off by default: Dizzy in Treasure Island
               Dizzy's Enhanced colours in the poses the two games share; the 8
               poses only Spellbound has stay white until painted
+              1.2: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Dizzy is hardware sprites, so he no longer takes the colours of
               the scenery he walks through; the rooms, the items and the
@@ -56,7 +64,7 @@
               frames) stay white until painted. Proven on recorded play of the
               first rooms and dialogue, and on deaths and a game over (a walk
               on a copy where Dizzy dies at once); the inventory is not in the
-              recordings.
+              recordings. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

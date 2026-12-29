@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pinball-wizard",
-  "revision": 1,
+  "revision": 4,
   "game": {
     "id": "pinball-wizard",
     "title": "Pinball Wizard"
@@ -73,6 +73,42 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Sagittarian, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pinball (1983)(Sagittarian)(16K).tzx",
+          "kind": "tzx",
+          "size": 16488,
+          "sha256": "86729c67412036db62f2f1bfa169b5a8c0d61ccd36cfbfbd30411d85f7b8e809"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Sagittarian, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pinball (1983)(Sagittarian)(16K)(GB)(pt).tzx",
+          "kind": "tzx",
+          "size": 16238,
+          "sha256": "1bb396ca3c639cd13dbc3ac75545a2e72d29d4ebc7cbacb19bfa76903a296a68"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "CP, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pinball Wizard (1983)(CP)(16K)[re-release].z80",
+          "kind": "z80",
+          "size": 11702,
+          "sha256": "9a3715ef600a811878588ca9b472c766b49a3142561e656db1e3576c0710eaaa"
+        }
+      ]
     }
   },
   "views": {
@@ -84,12 +120,14 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "d591e06b3643cde1d76a126710b95f91d538a76fc9d892b8ff78c9eeae841ff8",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -100,12 +138,15 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "ac22b56dc2f622b73c794cdcb7345a341246f2551ecc432fc0b49389b2a2581c",
+      "banks_sha256": "78f5a3ec14439bee9ad84faa2baa424b3b7760b91a6163d4327f46b091fed03b",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -124,12 +165,15 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "433b81bc83a44f221c0d787dbdc857ce200578e07bced9d0719901d2707aafc0",
+      "banks_sha256": "c37e3177763bbbf3009cc37f09ac398993754dd294ffd254cb330aa02d12c447",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -148,12 +192,15 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "0e14e864265c1974079e32a8f1f0c94a8f5953aef7886c2ea44a32f2c98cb411",
+      "banks_sha256": "2d4c2304507c7be193a75809c66cbce480bf1fae73407cdac6a865a6aaaaf63b",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
       }
@@ -177,14 +224,29 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "c5221fd5367e400764f41fdab33999d4579bba4ff538ed829f61f4b2c33cb5dc",
+      "banks_sha256": "9d39b07f771a947c074abbcb3512a832f3894b46f7c43d4ddd92313cfc1c86fd",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "7daa1057ced81e85aadfef7d08e45a56d48a9d0956928db0a97cc479360c29c2",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -238,6 +300,22 @@
       ],
       "assets": [
         "sprite-patterns"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -314,10 +392,19 @@
         "name": "Original see-through"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite balls"
+      },
+      {
+        "number": 2,
+        "name": "One ball only"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "f9d7e5e63e9030b10a4d06c5bbd6b077b7d6a8b7c4ee5a5e49cb00202814a251",
+    "patch_version": "1.4",
+    "patch_sha256": "2df584fe1ff71768ab68b4d678531c9f34287c3e8fc94b205d07cf801b942ae4",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -338,13 +425,15 @@
     "patch_info": {
       "publisher": "CP, 1983",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.4",
       "build": "pinball_sprites",
-      "nex_md5": "f2b7606d045151a77578334950f596c3",
+      "nex_md5": "051347c2c1563810ad9defa4e8c09447",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them. Hold G and H together in play for the cheats. It opens while the ball is moving.",
+      "changes": "1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 1 more snapshot that differs in a few bytes of the start (python tool only) | 1.4: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator; One life only is new"
     },
     "patch_proof_sha256": "b73c5c4720425172aba9a440ce16ed846b112bf90366fa3ad291ccdbf651ebb0",
     "patch_proof": {

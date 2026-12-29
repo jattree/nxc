@@ -7,17 +7,26 @@
 -- GAME ----------------------------------------------------------------------
   Title       Super Tank Simulator
   Publisher   Code Masters, 1989
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Super Tank Simulator (1989)(Codemasters).tap
   MD5         3ae7b167f53fc2e0e2bd45bb48cbd5d0
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Super Tank Simulator (1989)(Code Masters)(48K-128K)[a].tzx
+  MD5         29053f51588f2b774172f63c0b1a2afb
+
+  File        Super Tank Simulator (1989)(Code Masters).tap
+  MD5         500e125d416115707b7a9592a45c4897
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   The menu's Painted scenery line also needs Super Tank Simulator
   (1989)(Codemasters).nxb, the patch's picture pack, in the same folder.

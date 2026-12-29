@@ -4,6 +4,14 @@
 ; The launcher's variables and buffers, in bank 2 below its stack: read in with it from the file, so that each run
 ; starts from these values. Part of nxc.asm's launcher (launch.asm).
 
+TITLE_MAX       equ     64
+; some of the buffers first, between the code's end and the page the vectors start
+SBUF:           ds      TITLE_MAX + 2       ; a text cut to fit
+LBUF:           ds      TITLE_MAX + 2       ; and the rest of one
+TAGBUF:         ds      8
+STATBUF:        ds      16
+cellb:          ds      8
+mbuf:           ds      8
         ALIGN   256
 im2_table:                                  ; the Next's vectors 0 to 15 (NextREG $C0: from 0)
         dw      nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr, nop_isr
@@ -50,6 +58,11 @@ acc_keep:       db      0                   ; 1: left open for the next game (sc
 acc_to:         dw      0
 cache_game:     dw      0                   ; LAUNCH.DAT: the game next,
 cache_end:      dw      0                   ; and the piece's end
+cache_n:        dw      0                   ; the games it holds
+cache_at:       dw      0                   ; the list's game to look for its next from
+cache_kept:     db      0                   ; games GF_KEPT
+line_from:      ds      4                   ; GAMES.TXT's sums where the line starts,
+line_n:         dw      0                   ; and its length so far, its end with it
 hash_page:      db      0                   ; the list's folders by their names' hashes, while it is read
 news_flag:      db      0
 games_lost:     dw      0                   ; games there was no room for
@@ -182,19 +195,12 @@ scan_done:      dw      0
 cell_cx:        db      0
 cell_kx:        db      0
 cell_py:        db      0
-cellb:          ds      8
-mbuf:           ds      8
 cb_r:           dw      0
 cb_g:           dw      0
 cb_b:           dw      0
 HEADBUF:        ds      FILE_HEADER
 TGTBUF:         ds      TARGET_FIXED
-TAGBUF:         ds      8
-STATBUF:        ds      16
-TITLE_MAX       equ     64
 TBUF:           ds      TITLE_MAX + 1
-SBUF:           ds      TITLE_MAX + 2       ; a text cut to fit
-LBUF:           ds      TITLE_MAX + 2       ; and the rest of one
 target_files:   ds      TARGETS_MAX
 target_have:    ds      TARGETS_MAX
 PA:             ds      PATH_SIZE

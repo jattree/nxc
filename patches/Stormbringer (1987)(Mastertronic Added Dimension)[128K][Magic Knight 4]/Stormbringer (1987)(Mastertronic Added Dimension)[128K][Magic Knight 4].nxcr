@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.stormbringer-1987-mastertronic-added-dimension-128k-magic-knight-4",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "stormbringer",
     "title": "Stormbringer"
@@ -25,6 +25,54 @@
           "sha256": "485bcd9015371ca72f07624c7118aef3d7b1f8eaf11e7d3359ace02b6c593b16"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Stormbringer (1987)(Mastertronic Added Dimension)(128K)[Magic Knight 4].tap",
+          "kind": "tap",
+          "size": 102898,
+          "sha256": "4910912721bdf8720ee0fac81f8322558aa2468da7297d9925a04e77d028f52e"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Stormbringer (1987)(Mastertronic Added Dimension)(128K)[a2][Magic Knight 4].tzx",
+          "kind": "tzx",
+          "size": 102950,
+          "sha256": "e31a5217254a9d36efeb8373ba8b3ead8a92e4714f3aeb164c62afe28e17d4cc"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Stormbringer (1987)(Mastertronic Added Dimension)(128K)[a][Magic Knight 4].tzx",
+          "kind": "tzx",
+          "size": 102950,
+          "sha256": "1cd2b08964588f6bab6d00b3e0bf60c4ca7a5ce325ab1012943ee3b6d0b7b2d3"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Mastertronic Added Dimension, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Stormbringer (1987)(Mastertronic Added Dimension)(128K)[Magic Knight 4].tzx",
+          "kind": "tzx",
+          "size": 102950,
+          "sha256": "bd68beb688181a31a1ca5a290ea80a561c7a5adabcae087315443022f8744cd7"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +80,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "dee9df16a84edc7c6781a454fe1b54418c5e0fecbaf740db3f73e5d7a4012753",
@@ -45,10 +97,14 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "b788c1a2b855b9e639e752a21af8ca3060451c56fa97109b954f5a5b213e2c53",
+      "banks_sha256": "1a28af9026cba30050f67c020c7b132a448bada689a9299ce76070a637e7ea55",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -65,10 +121,14 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "49b5381602fb7f848f6c36a2c7100a6102f60f5668e802c5bbfa2acbef2550eb",
+      "banks_sha256": "b6648a4d997bab75c665d3ec6872a3388fea6cf7fd84ed5fbf1a5125fe715d7a",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -86,7 +146,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23"
+          "target-0": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23",
+          "target-1": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23",
+          "target-2": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23",
+          "target-3": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23",
+          "target-4": "d2d17fcb2cbde8f715b3fb1f0fcfdd06e4afe361f4979c1b8fab235e41d2ae23"
         }
       },
       "spans": []
@@ -117,6 +181,20 @@
       "effect": "display",
       "description": "The Magic Knight in silver-grey armour, painted as in Spellbound's Enhanced set (the same pictures); the characters and objects keep the game's own colours.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -127,8 +205,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "294554b26145b89d494dba346b7477f1313dee83e84269dba0efd788e25649c5",
-    "patch_version": "1.2",
+    "patch_sha256": "444d75a81656240040d097f095e5fa7770c8811661ce3fc3d251eecfe992edc4",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -173,15 +251,15 @@
     "patch_info": {
       "publisher": "Mastertronic Added Dimension, 1987",
       "patch_by": "Jon Attree",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.4",
       "build": "stormbringer_sprites",
-      "nex_md5": "6738139b605a9b27109afd0f71a0f364",
+      "nex_md5": "3a63fbc59aa73fb97183fcf270533381",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: Z and SPACE on the menu (PLAY GAME is the last line); N left, M right, A up, SPACE opens the command window. The Magic Knight, the characters and the objects are hardware sprites, so they keep their own colours instead of the scenery's; the rooms, the windows and the flying things in the castle stay as the game draws them.",
+      "notes": "Keys: Z and SPACE on the menu (PLAY GAME is the last line); N left, M right, A up, SPACE opens the command window. The Magic Knight, the characters and the objects are hardware sprites, so they keep their own colours instead of the scenery's; the rooms, the windows and the flying things in the castle stay as the game draws them. Hold G and H together in play for the cheats.",
       "tested": "NexClash differential verification against four recordings; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. 1.2 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the stores after the strength, magic and time counts go down become loads. Not played.",
-      "changes": "1.1: adds an Enhanced colour set: the Magic Knight in silver-grey armour, carried over from Spellbound's Enhanced set | 1.1: the loading picture shows while the patch applies | 1.2: no added white outline; the figures no longer paint their colour into the scenery: the game's own PLAYER ATTRIBUTE option started on UPDATE, which repainted the scenery around the Knight, and is now held at IGNORE",
+      "changes": "1.1: adds an Enhanced colour set: the Magic Knight in silver-grey armour, carried over from Spellbound's Enhanced set | 1.1: the loading picture shows while the patch applies | 1.2: no added white outline; the figures no longer paint their colour into the scenery: the game's own PLAYER ATTRIBUTE option started on UPDATE, which repainted the scenery around the Knight, and is now held at IGNORE | 1.3: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats.",
       "enhanced_1": "The Magic Knight in silver-grey armour, painted as in Spellbound's Enhanced set (the same pictures); the characters and objects keep the game's own colours."
     },
     "patch_proof": {

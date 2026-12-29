@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.carlos-sainz-campeonato-del-mundo-de-rallies",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "carlos-sainz-campeonato-del-mundo-de-rallies",
     "title": "Carlos Sainz - Campeonato del Mundo de Rallies"
@@ -85,6 +85,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Zigurat Software, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Carlos Sainz (1990)(Zigurat Software).z80",
+          "kind": "z80",
+          "size": 39853,
+          "sha256": "b0c45c95c08ef0e9e88e8c129858b73e66947b8208d115906f026f735429bc00"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Zigurat Software, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Carlos Sainz (1990)(Zigurat Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "97115c15a911b4f699aaf669e9170968f1ec17a7bd007fc3ab834dc7781fb6b6"
+        }
+      ]
     }
   },
   "views": {
@@ -102,7 +126,7 @@
       "mask": [],
       "banks_sha256": "5153669840c90f03b91f42f0c329a6ca4d729f81c1cb68bae7ee84eff8f35595",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -114,12 +138,14 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "00db9601083bdd24eb90a436df6a7bf7e4862c66f1db03eca9c64b8fb2a470e7",
+      "banks_sha256": "2b057dfc16fca945bafdc33668b36ecdfd8b5745f59f81a8d9b390703cd8d214",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
       }
     },
@@ -138,13 +164,39 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "1613a2cc17fd4719299e6c32ce45a2ef47de06c5c1eae9fbad1a483bc42c964c",
+      "banks_sha256": "df19a1e63ccdceea230e2f7eb35048bc50df7f67d3abe2fb6b7e9bdae37de592",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "bbdd00bc518440a0a8fefb2b06357143a2e4e3f7b5866dcc9878d6e54c2d7ded",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "d1dfcdc0fd2d0ad78e8cdf8cec32c5b0a0df53c17140a68e723a19790ff94c7a",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -163,6 +215,20 @@
       "views": [
         "set-0"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "assets": {},
@@ -174,10 +240,23 @@
         "name": "New view every frame"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "No gearbox or brake wear"
+      },
+      {
+        "number": 2,
+        "name": "No steering wear"
+      },
+      {
+        "number": 3,
+        "name": "Engine never seizes"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "c911f52afffb63dbb05be841e1597da9639c2681288dced20baca9f54ba2c2bf",
+    "patch_version": "1.2",
+    "patch_sha256": "c00fe7c352dad785ab11c64c0e3f29135c3f21c1be58536cf6fe472e83b20bc5",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -199,13 +278,15 @@
     "patch_info": {
       "publisher": "Zigurat, 1990",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "carlos_sainz_sprites",
-      "nex_md5": "a7eda7b26b036898a5dcf02c640d2def",
+      "nex_md5": "1d1b1b81182c994e9c63f5c0a6333438",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Smooth road, a new view every frame. Options on the menu, all off by default: New view every frame.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "notes": "New features: Smooth road, a new view every frame. Options on the menu, all off by default: New view every frame. Hold G and H together in play for the cheats.",
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },
     "patch_proof_sha256": "72fa86268cff1c982f345ddd035ab58c8180de9bd54f64d079dec1638faf9bdc",
     "patch_proof": {

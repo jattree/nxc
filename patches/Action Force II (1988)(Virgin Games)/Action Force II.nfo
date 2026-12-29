@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Action Force II
   Publisher   Virgin Games, 1988
-  Version     1.1
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -20,15 +20,51 @@
               Games)(128K)[h Fuxoft].tap
   MD5         8448ef03e549eef2b7cb2033a5f95d8f
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Action Force II - International Heroes (1988)(Virgin
+              Games)(48K-128K)[SpeedLock 5].tzx
+  MD5         df04a5d2effd330c8623623964983506
+
+  File        Action Force II (1988)(Virgin Games Ltd).sna
+  MD5         d8bc51b645f167b9b647092334abf4a6
+
+  File        Action Force II (1988)(Virgin Games Ltd).z80
+  MD5         0e8da1bab98abcf61c88ccd766f0613f
+
+  File        Action Force II - International Heroes (1988)(Virgin
+              Games)(48K-128K).z80
+  MD5         f5f1818bce5b9d0b4983b101fed91cfc
+
+  File        Action Force II - International Heroes (1988)(Virgin
+              Games)(48K-128K)[a4].z80
+  MD5         101037c1fbc1607e727f275b4ae544e7
+
+  File        Action Force II - International Heroes (1988)(Virgin
+              Games)(48K-128K)[a].z80
+  MD5         45f05d0cc8aad2af8dd6abce55e2c057
+
+  File        Action Force II - International Heroes (1988)(Virgin
+              Games)(48K-128K)[a2].z80
+  MD5         c8a96431eba2ddbb2873d500ebdb7687
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.58% measured)
+
+  Changes     1.2: accepts 1 more known dump (same game memory, tested with
+              the python tool only)
+              1.3: accepts 6 more snapshots that differ in a few bytes of the
+              start (python tool only)
+              1.4: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

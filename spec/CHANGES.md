@@ -16,6 +16,15 @@ own made-up games, so a reader can be checked without anyone's game files; `test
 - **Tools:** `nxc.py set PATCH GAME mark WORD` (any other word refused).
 - **Stubs, vectors:** none changed.
 
+## 26.12.xx: a menu in play (G+H), inside the patch
+
+- **What:** `tools/play_menu.py` adds one bank to a build, and a 3-byte jump to it, that shows the patch's cheats when G and H
+  are held in play ([MAKING-A-PATCH.md](../docs/MAKING-A-PATCH.md), "Cheats in play: G+H"). To the format these are a bank
+  and patch sites like any others.
+- **Reader needs:** nothing: no level, no flag, no new block.
+- **Stubs:** none changed. `firmware/nxcplay.bin` is new, and no reader needs it.
+- **Vectors:** none changed. `tests/test_play_menu.py`, `tests/test_play_menu_run.py`.
+
 ## 26.12.16: a menu without its main line, and a toggle line that reads the other way round
 
 - **What:** two optional `INF1` keys ([NXC-FORMAT.md](NXC-FORMAT.md), "INF1"). `main_line=none`: the menu has no main

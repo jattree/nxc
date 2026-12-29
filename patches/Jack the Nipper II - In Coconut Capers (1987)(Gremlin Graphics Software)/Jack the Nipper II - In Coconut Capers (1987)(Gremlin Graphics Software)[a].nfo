@@ -7,18 +7,25 @@
 -- GAME ----------------------------------------------------------------------
   Title       Jack the Nipper II - In Coconut Capers
   Publisher   Gremlin Graphics, 1987
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics
               Software)[a].z80
   MD5         6f5d708c439f3356a930ea4f176a0c8f
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Jack the Nipper II - In Coconut Capers (1987)(Gremlin
+              Graphics)[a].tzx
+  MD5         0f97d2eb7bb518c9a495cc497fc2889a
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.
@@ -36,12 +43,17 @@
   Changes     1.0: figures as Next sprites; Enhanced colours (every figure
               painted) as a menu choice.
               1.0: the loading picture shows while the patch applies
+              1.1: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: G and H held together in play open the cheats.
 
   Note        Jack, the natives, the monkeys, the lion, the hippo, scorpions,
               snakes, birds and the pickups are hardware sprites, so a figure
               no longer takes the colours of the scenery it crosses; the
               scenery, the swinging rope, the panel and the text stay as the
               game draws them. It runs about 4.5% slower than the original.
+              Hold G and H together in play for the cheats. H no longer
+              pauses: this menu does.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

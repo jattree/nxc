@@ -7,27 +7,65 @@
 -- GAME ----------------------------------------------------------------------
   Title       Navy SEALs
   Publisher   Ocean, 1991
-  Version     1.0
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
-  (one of these files):
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        navy_seals.z80
   MD5         e2dc6d0ab472ea80442991a6d7165db4
 
+  Set 2
   File        Navy SEALs (1991)(Erbe)(128K)(ES)(en)[re-release].tzx
   MD5         b83da5c6569c061f79dc02136510b4e0
 
+  Set 3
   File        Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side B)[re-release].tap
   MD5         97033ed22e3e3f268d1e45b05caa0790
 
+  Set 4
   File        Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx
   MD5         e5e0522a6a7fbc40c747eb178a87a9a7
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  Set 5
+  File        Navy SEALs (1991)(Ocean)(128K)(Part 2 of 2).z80
+  MD5         71b8f91c5b9ff6c1fa3d1c1369243fb8
+
+  Set 6
+  File        Navy SEALs (1991)(Ocean)(128K)(Side B).tzx
+  MD5         71be51712d2085a84df6cc4b819c4944
+
+  Set 7
+  File        Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side A)[re-release].tap
+  MD5         db278f39a65b92c2264130b0731329c9
+  File        Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side B)[re-release].tap
+  MD5         97033ed22e3e3f268d1e45b05caa0790
+
+  Set 8
+  File        Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side A)[re-release].tzx
+  MD5         44707e358ba3e7ec500fd5ef7cee7afc
+  File        Navy SEALs (1991)(Erbe)(128K)(ES)(en)(Side B)[re-release].tzx
+  MD5         e5e0522a6a7fbc40c747eb178a87a9a7
+
+  Set 9
+  File        Navy SEALs (1991)(Ocean)(128K).tap
+  MD5         1ebe99cbc3b1b25e862755fc770bb274
+
+  Set 10
+  File        Navy SEALs (1991)(Ocean Software)(Side B)(128K).sna
+  MD5         76b546aae1306bd235d1cfa4f8277fa8
+
+  Set 11
+  File        Navy SEALs (1991)(Ocean)(128K)(Part 2 of 2)[a].z80
+  MD5         012a7f64a445265490f2b79c33928e49
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -35,8 +73,20 @@
 
   Pace        original (-0.07% measured)
 
+  Changes     1.1: accepts 5 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
+              1.3: cheats added; G and H held together in play open them.
+
+  Note        Hold G and H together in play for the cheats. H alone no longer
+              pauses.
+
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite time
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

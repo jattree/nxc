@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.sai-combat",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "sai-combat",
     "title": "Sai Combat"
@@ -97,6 +97,54 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-7": {
+      "release": "Mirrorsoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft)[a].z80",
+          "kind": "z80",
+          "size": 43051,
+          "sha256": "563edfded2fe8fe0d62bc9000c709f206537fb13840b49313386d62ca26d80ef"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Mirrorsoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft)[a2].z80",
+          "kind": "z80",
+          "size": 43453,
+          "sha256": "df1408acb6b92759bc4d070820af6caeb71690899192ed60f15b2c1d257ee283"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Mirrorsoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "1f05262efc1ed62d5a0bf5bfc06caf4a6959b5a646c4ef0fc65b675bda8b2a45"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Mirrorsoft, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sai Combat (1986)(Mirrorsoft) [2].z80",
+          "kind": "z80",
+          "size": 43661,
+          "sha256": "a11635a41111b4d30c9799d866140b2421a789896efb1c8170c99f2c7c160108"
+        }
+      ]
     }
   },
   "views": {
@@ -115,7 +163,7 @@
       "mask": [],
       "banks_sha256": "b9b6506054756589135b39af94cdf09c8e4f9a5493fb8cecb2619d9bacbbbfef",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -128,7 +176,11 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -197,9 +249,9 @@
           "length": 128
         }
       ],
-      "banks_sha256": "6e0a9339bb016e51b9f822f9663a987e6aa34418890fb59697a2da6635be981d",
+      "banks_sha256": "f56b9f9e0d679c8620d2c6469f316cb5633e312e49f989672a06620f511515a7",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
@@ -221,7 +273,11 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -290,9 +346,9 @@
           "length": 128
         }
       ],
-      "banks_sha256": "165ca605dc6d736d0bf48a54a1d1766b2a201ddc5179f3c33c124cbe604de74b",
+      "banks_sha256": "8f226e4ad0a6fa49e6fa6783fd6d1cce588894c0aa79ff359f9b6783f7a0d602",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
@@ -314,7 +370,11 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -383,9 +443,9 @@
           "length": 128
         }
       ],
-      "banks_sha256": "ebf88e239d168fd4f10fed0a149eaef7a9fb4f27c1212131979ccc353f0d8a91",
+      "banks_sha256": "0fe000e6e82f2a6bb440fb02b446235a5d72bedbf3871c8437d20f95ee22a807",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
@@ -412,7 +472,11 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [
         {
@@ -481,12 +545,60 @@
           "length": 128
         }
       ],
-      "banks_sha256": "66bca944fffd91ec3e705012b51a7e142e92faab7ae70b17acb552a0112249b1",
+      "banks_sha256": "df716ed02e0c9751733252c182a594b6d769dfcc828549ef96c74e5eaa35fe04",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "palettes": "partial",
         "sprites": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "956e5567e66ff02c6274cdc5b057923a2963562e4c0efaec35d79c95537a88bd",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "c50f75d58f8e7187bbee9f2b207ab859ec7cc99ab0aeec9197b5121e0a005796",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "ff8cd14ea31e83277b64fd150ac69144b15ba7fba4e58bd6a13aaeca1ac1f16e",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "0628e6599e22b0f8a07ee7c2c8910524c3120be76afd5f81a2ef065a6c67b0e3",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -599,6 +711,22 @@
         "star-1",
         "mark-0",
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -3727,10 +3855,15 @@
         "name": "No figure outlines"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "ae0060dbfe302ef1905761042564ea3eb8a1e068333d0f8000a2b2a3e99de926",
+    "patch_version": "1.2",
+    "patch_sha256": "067a593bc65cbf4ef996531ef29e86e4b1082da642378cee7d693b5263115a8b",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -3750,14 +3883,16 @@
     "patch_info": {
       "publisher": "Mirrorsoft, 1986",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "Sai Combat (1986)(Mirrorsoft)_sprites",
-      "nex_md5": "ac8b0fad77f8a7f0c38e31c7e65c8f0a",
+      "nex_md5": "bb8b2a3494d4a61a0fe4dd9d5a202779",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them.",
-      "enhanced_1": "The left man in white, the right man in red; without it both show the ground's colour, as in the original."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "enhanced_1": "The left man in white, the right man in red; without it both show the ground's colour, as in the original.",
+      "changes": "1.1: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },
     "patch_proof_sha256": "d2f7c3a5c57695ca7005981a49edc7119311a63d35e5410f00f6b6f8a35c32f0",
     "patch_proof": {

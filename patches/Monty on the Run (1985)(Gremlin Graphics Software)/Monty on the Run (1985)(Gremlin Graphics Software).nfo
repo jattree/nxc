@@ -6,24 +6,43 @@
 
 -- GAME ----------------------------------------------------------------------
   Title       Monty on the Run
-  Version     1.2
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Monty on the Run (1985)(Gremlin Graphics Software).z80
   MD5         0acdc707ef4cf3b4aaf94316bd0f285c
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Monty On The Run (1985)(Gremlin Graphics).tzx
+  MD5         614a8ecd450bc66e2e18b61b4273231f
+
+  File        Monty On The Run (1985)(Gremlin Graphics)[a2].tzx
+  MD5         c8577af304f119fda5e44905c5e3eff6
+
+  File        Monty On The Run (1985)(Gremlin Graphics)[a].tzx
+  MD5         dfea7d624477168a53e2c07b6521cadb
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Changes     1.3: Restores the bit-shifted end of the target snapshot,
+              including the player drawing buffers and room font. Menus read
+              short presses. Monty draws in front of the cyan checkerboard
+              steps.
+              1.4: G and H held together in play open the cheats.
+
   Note        Use joystick down to select Play The Game, then fire. Monty and
-              the four creatures use hardware sprites.
+              the four creatures use hardware sprites. Hold G and H together
+              in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Jet Set Willy II
   Publisher   Software Projects, 1985
-  Version     1.0
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -45,9 +45,38 @@
               Frontier!].tzx
   MD5         fac4b8e05c193f377b3298fa1c6c0b74
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Jet Set Willy II (1985)(Software Projects Ltd) [aka Jet Set
+              Willy 2 - The Final Frontier].z80
+  MD5         6a4548d587df0993588ed0a66b4e1f0d
+
+  File        Jet Set Willy II - The Final Frontier (1985)(Software
+              Projects)(128K)[f James McKay][aka Jet Set Willy - The Final
+              Frontier.tzx
+  MD5         63e169c748ffb81cb12493f7fe8a41ef
+
+  File        Jet Set Willy II (1985)(Software Projects Ltd) [aka Jet Set
+              Willy 2 - The Final Frontier].sna
+  MD5         1ac21d1c651805b5ec8ab02812d86fc3
+
+  File        Jet Set Willy II - The Final Frontier (1985)(Software
+              Projects)(48K-128K)[a][aka Jet Set Willy - The Final
+              Frontier!].z80
+  MD5         6f8a6d58ce3c1c62223bda5f76932d61
+
+  File        Jet Set Willy II - The Final Frontier (1985)(Software
+              Projects)(48K-128K)[aka Jet Set Willy - The Final Frontier!].z80
+  MD5         ace354fa1f6cafecf55d144a1f99376d
+
+  File        Jet Set Willy II - The Final Frontier (1985)(Software
+              Projects)(48K-128K)[aka Jet Set Willy - The Final
+              Frontier!][end].z80
+  MD5         9844544b887d7de4b8909a360a358b64
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -55,8 +84,22 @@
 
   Pace        original (+0.95% measured)
 
+  Changes     1.1: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
+              1.2: accepts 4 more snapshots that differ in a few bytes of the
+              start (python tool only)
+              1.3: cheats added; G and H held together in play open them.
+
+  Note        Hold G and H together in play for the cheats. A to F pause the
+              game; G no longer does.
+
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite lives
+   2  Immunity
+   3  No enemies
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

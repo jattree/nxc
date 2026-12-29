@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.phantomas",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "phantomas",
     "title": "Phantomas"
@@ -159,7 +159,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "ca3121791fdb60bc6846b5d81bb40b1246b2bae8826c2f9ff273190d9f2bb79b",
+      "banks_sha256": "24bf5eaa776954b805bc0f49ff1894bb55783d605ea5cc6c450fc63666424c95",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -186,7 +186,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "ab9130e4b39aeb328a9d4489b3137a6122d856021a24525873f84ea913c072b2",
+      "banks_sha256": "da7b708b28b5781431de07138bdc7a0071f8212108f90859ab719302e1b3543f",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -213,7 +213,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "d59528e046d7a0abf1e9f00c59be85fbea4255dbcf5c4e58b512a83f4b09509a",
+      "banks_sha256": "ffda7c23e442ab13154a781c43bfc087aaa975af7c2c6c58bed064821be7246a",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -245,7 +245,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "659b465e78741e93df7c3b76a70c5f9fec3d15ee554204a0c2744df918bc210b",
+      "banks_sha256": "9638449a56e2b839a71045c3a4417ae47a8c3008000fe2d7b41f8fc073470f96",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -284,6 +284,22 @@
         "set-1",
         "set-0-1"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "assets": {},
@@ -307,8 +323,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "cea25779b2902b833ecb480bc96a94737e41ca56d870027ca49916cd2c063840",
+    "patch_version": "1.1",
+    "patch_sha256": "2d2c99623d92ed137c9d98ab946cf31d54d4e5a65c9e07c49cb0707b1f374136",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -330,15 +346,16 @@
     "patch_info": {
       "publisher": "Dinamic, 1986",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "phantomas_sprites",
-      "nex_md5": "17dc48698e4b0fe7ccf5bf88300eb7ee",
+      "nex_md5": "492e01c23bd15b3ff2162e73ae0aa3e8",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Original see-through: The figures as in the original: the scenery shows through them. Hold G and H together in play for the cheats.",
+      "changes": "1.1: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "ecc1643e87e08ec992e1ffa858f7b6f5d3a27fc512ef1280f2b6a416a3af8dc1",
     "patch_proof": {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.h-e-r-o",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "h-e-r-o",
     "title": "H.E.R.O."
@@ -73,6 +73,78 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Activision, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hero (1984)(Activision).z80",
+          "kind": "z80",
+          "size": 27469,
+          "sha256": "3d7aed337cdc3d341136de59f5ae3dd727ed32ce143b90972267775bcfd8e09e"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Activision Inc, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "H.E.R.O. (1984)(Activision Inc).z80",
+          "kind": "z80",
+          "size": 27469,
+          "sha256": "694b3a2c4f04ebc19388e199a04a71fa6b924bb21fcfff6bce24fae504ea39c0"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Activision, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Hero (1984)(Activision).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "b2121cddcdfed1498b531e31c2eb5bd6eefd7b68e252e60c630641b038700641"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Activision Inc, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "H.E.R.O. (1984)(Activision Inc).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "1225c762f7ac362eadd4209da34d59b7d1f0a04db3800a3d8c4ce4e12fa3c602"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Activision, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "H.E.R.O. (1984)(Activision)[aka Helicopter Emergency Rescue Operation].z80",
+          "kind": "z80",
+          "size": 27451,
+          "sha256": "ac26bd3e9a1a4d052bc1bb62b5819bacd2a7040a7bd5123979b25e397cc80182"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Activision, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "H.E.R.O. (1984)(Activision)[a][aka Helicopter Emergency Rescue Operation].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "0d00144c770f8b7b864379935f0f142d6bb68c7ff676901055ae78599e6a9715"
+        }
+      ]
     }
   },
   "views": {
@@ -100,16 +172,108 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "2be4249683eb56e03209ca5bc37643826417bea8359fb696c3fee101152e1c2e",
+      "banks_sha256": "5ca558abdb42b2e62b76c49594fee90539ad17ea428fad9b750685bc792179b7",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "9d238494ec4822cfb58bd1cf30300b109188490b866229ef49aa081ef8343d75",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "2bdb5d0a4f34b5daf11596ffb5582dec1d10ede56af5a662736a1fb24c685db0",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "98e22166fa646b17606ae2d4915f73055b89e6e6a441dcbaa21b8773f2c761cc",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "eb8a625254bd61e0d32ea8b7f2a92875e147b9af91cdc8c09bd2a3f4e34b8d27",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "c8fe8a686887af8b2f13becea534d89bd1cc333831eaf9a89c3b3fde4027c496",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "70e7b36c7659efc34037af724bd9ac608d5ada04cea9e9dc80b48ff0cb481218",
       "coverage": {
         "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
@@ -124,8 +288,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "91ae5ade15e4bfcb87fc137a686d6afea270d36fca18c753baf8b9c03b44d14a",
+    "patch_version": "1.2",
+    "patch_sha256": "9e41d271ce9f49ba609c1d1c10677af96a471f6b3d037c061f3193bc86ad322d",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -148,14 +312,16 @@
     "patch_info": {
       "publisher": "Activision, 1984",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "h_e_r_o_sprites",
-      "nex_md5": "cc220287f475ee911ca9506f6eaf1851",
+      "nex_md5": "208ed916aabb8283917035d8a063951d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 6 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof_sha256": "aaa26a3bc64bd93c7ab7b945d5739fa2d52dc6b06944c15daf3c50af076f332a",
     "patch_proof": {

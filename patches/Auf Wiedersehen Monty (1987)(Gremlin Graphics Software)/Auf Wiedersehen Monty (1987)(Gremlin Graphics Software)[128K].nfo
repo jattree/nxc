@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Auf Wiedersehen Monty
   Publisher   Gremlin Graphics, 1987
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -16,9 +16,11 @@
               Software)[128K].z80
   MD5         fe2564a9bf18456d0857806c6219125f
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -32,6 +34,7 @@
               1.3: Starts with the Next's DivMMC automap switched off again:
               1.2 was built without it
               1.3: the loading picture shows while the patch applies
+              1.4: G and H held together in play open the cheats.
 
   Note        Keys: on the game's menu 1 to 4 choose the controls, 0 starts.
               Monty and the creatures in each room are hardware sprites over
@@ -42,7 +45,7 @@
               figure's pixels off where they touch scenery ink, for
               legibility; the sprites show each figure whole. The added work
               runs at 28 MHz; at most about 2% more per update at the original
-              speed.
+              speed. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

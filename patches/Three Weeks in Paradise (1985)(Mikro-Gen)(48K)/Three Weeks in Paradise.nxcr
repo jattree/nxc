@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.three-weeks-in-paradise",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "three-weeks-in-paradise",
     "title": "Three Weeks in Paradise"
@@ -61,6 +61,102 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-4": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1985)(Mikro-Gen)(48K).z80",
+          "kind": "z80",
+          "size": 41604,
+          "sha256": "ea6f62509cc494f60d5792d31b1b7ebb909d428e36f8e3cf138a24b33192d919"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1985)(Mikro-Gen)(48K).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "0fa9d27a534e288d2ab20830d1d94b2b365510f2b5b9ebc9c8ef399b4022eb95"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(48K-128K).z80",
+          "kind": "z80",
+          "size": 42142,
+          "sha256": "0fea4af32974dc38ae4072b25de53721789e8d9a4346cea7d2dcc5f7d4984e3f"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(48K-128K)[a3].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "1c351b73176c8ffaf3be1a3427dc80adbdea4015bfee54c98c8634787358c716"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "3WEEKS.Z80",
+          "kind": "z80",
+          "size": 42639,
+          "sha256": "da7ed21927862759c136de7998c477e2574e92c7be69e80c80e1c6db03fbc38f"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Mikro-Gen, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "3WEEKS.SNA",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "3bf2100c15fcd450fedced356ef5a261ab86b9082775fd7b7331e5019296a457"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(48K-128K)[a].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "a43269d5b7f0249ddccc5eb8de427cc55842b82a7a1700a439fb3b6fbf8aeb4e"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Three Weeks in Paradise (1986)(Mikro-Gen)(48K-128K)[a2].z80",
+          "kind": "z80",
+          "size": 42639,
+          "sha256": "c7df84a972e6c8f7d2644f65003afe961c6117ad342f490e719b2bd6c3e3683b"
+        }
+      ]
     }
   },
   "views": {
@@ -76,7 +172,7 @@
       "mask": [],
       "banks_sha256": "0e7b83dca1cb079b0751e98b3e13052aaa9cfa4452b5c66637af15677dc79fea",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -86,23 +182,147 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
-      "banks_sha256": "ef50e9fc93daec800f8d0d9437cf6527ae6cec16a4d84b786bc2a87525cde4fd",
+      "banks_sha256": "16a5390835e0167ab5ce5c07e9062c5623364c7a69d7c7a0e38ea5d1c001acaa",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "61c605c9a5686e9e99e3830266f7f2469a48b061d7ece756af37546d211be5f7",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "7b52dbe0400b14d66162f16534c1d3645ca719ed8f50cfccd9accc437f5c85bb",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "559aeb4e6254f35294c43f212393db812f683ca3dcda96c995d01563fd55ae98",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "fbfce558c1bb0a1b929369922d003080e9642e14239f554d0fd216469d46162a",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "454070bb4a3d200b0bbc2d775c237c61cc8ddfb4f79ef1593b11f0f7e7205979",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9",
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "2ad6ce50bff9e3dc4ee5857226b231ac95607b71bd898c05bd3006f83ba87209",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "d86bd3d2fb07f8bce7c3336b47b9f3eccbab100819a6910daa8411c68c35084b",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immune to enemies"
+      },
+      {
+        "number": 3,
+        "name": "Fewer moving enemies"
+      },
+      {
+        "number": 4,
+        "name": "One life only"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "29ab08512a1792635451af7d9c5fc1b5bec0df0c7e8f782296aecd5bd55aefb3",
+    "patch_version": "1.2",
+    "patch_sha256": "71d881e4511dc7fc9472d02a4c2c6e3bcdd0458277680d44080dd8c1c38d6a70",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -125,12 +345,15 @@
     "patch_info": {
       "publisher": "Mikro-Gen, 1985",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "three_weeks_in_paradise_sprites",
-      "nex_md5": "c02b34683dfc3fb06e88ccd51bac793f",
+      "nex_md5": "9533730730e671e8c2a78bc8b0462493",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 8 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator; One life only is new",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof_sha256": "1dd29e30e4aac61d7047f473d84701085cc0746a41ab32002984fe55fd0f5b16",
     "patch_proof": {

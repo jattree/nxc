@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       La Corona Encantada
   Publisher   Karoshi Corporation - RELEVO Videogames, 2009
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -24,9 +24,11 @@
               Videogames)(48K-128K)(ES)(en-es).tzx
   MD5         d699fd62aa960e518f97611d0b5cf851
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -34,8 +36,11 @@
 
   Pace        original (+0.01% measured)
 
+  Changes     1.1: G and H held together in play open the cheats.
+
   Note        Options on the menu, all off by default: No figure outlines: The
-              figures without the thin line round them.
+              figures without the thin line round them. Hold G and H together
+              in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

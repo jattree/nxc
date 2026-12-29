@@ -115,7 +115,7 @@ recording in step with the original, and the frames of any stretch are recorded 
   Heartbroken, Hysteria, Impossamole, Kosmos, Renegade III, Turrican II, Trantor, Gunfright, North Star and Hard
   Drivin'. Each needs its own wiring: the patched sites and the hooks' page. A game that takes random numbers from R
   needs the recording's R values too. The probe has no sound yet.
-- The driver is kept outside the repository (~/nxc-show-work/stepreplay/ah_reel.py) until this route is taken up.
+- The driver is kept outside the repository (~/Dev_Projects/nexclash/show-work/stepreplay/ah_reel.py) until this route is taken up.
 
 ### The owner's own play, 2026-12-01: what the queue taught the generator
 

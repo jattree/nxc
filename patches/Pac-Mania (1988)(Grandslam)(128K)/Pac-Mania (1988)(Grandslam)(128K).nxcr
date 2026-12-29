@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pac-mania-1988-grandslam-128k",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "pac-mania",
     "title": "Pac-Mania"
@@ -25,6 +25,54 @@
           "sha256": "641f251b6037d2a7cd6c0d6bab8162d094749ec90189f3ff046bbb6b8ec6f21a"
         }
       ]
+    },
+    "target-1": {
+      "release": "Grandslam, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(Grandslam)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 54537,
+          "sha256": "39f2d7fa366bb682f4ea7ac81a599ffcefd29929982d4f792036801b93e0bcf9"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Grandslam, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(Grandslam)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 54562,
+          "sha256": "261ac01a1a7f8f5369b1ac95b8b69569318340253250cc64dd1a4cd1253ef97f"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Grandslam, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(Grandslam)(48K-128K).tap",
+          "kind": "tap",
+          "size": 54492,
+          "sha256": "ffaa5b419bf966bbe48722793f6da6ed380044a6a071d49e841024dc24b31a28"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "MCM, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(MCM)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 54656,
+          "sha256": "506354b600c467b808d5127194c2752ec2c5a88b2544357a46d3a05e94cb4993"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +80,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "045f0e1b3782f3c825804da0cdc8e9f8b30f44c826b54f31aa4a48c7d61d0c54",
@@ -45,10 +97,14 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "2e5c949fa04799c1f241a9a9a813361a3df0e28dfdb9331f132c57eebb54c24e",
+      "banks_sha256": "38fb473d5e796f3d54057c72bdae6ec211f12bc7d2a4079719e7db56551e818f",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -66,10 +122,14 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "f4bebee8c06e9a6c03dade0836f027d2bc82d916e299c9adcbad75b80b2d2b39",
+      "banks_sha256": "eb137e6ad77a83291cec9d104d8d553b6aec9ea38ad24d79b786eca0467a4a2c",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -88,7 +148,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99"
+          "target-0": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-1": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-2": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-3": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-4": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99"
         }
       },
       "spans": []
@@ -271,6 +335,20 @@
       "effect": "display",
       "description": "Pac-Man yellow with a red mouth; the ghosts red, cyan for the ghost that jumps with Pac-Man and orange in their third look; frightened ghosts blue, flashing blue and red; eyes white; fruit, tokens and scores in the Spec256 conversion's colours. The maze and panel are the game's own.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -281,8 +359,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "a56aba0b29969377ef6085f2973ceb1739879a308008e9e93cb864593338181c",
-    "patch_version": "1.1",
+    "patch_sha256": "4d036de8c8fb0bda0134da8e0e7199122aa0b343666bcfe95f49f25e5778a7ae",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -334,14 +412,14 @@
     "patch_info": {
       "publisher": "Grandslam, 1988",
       "patch_by": "Jon Attree",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.3",
       "title": "Pac-Mania",
       "build": "pac_mania",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours from the MVV package's older Spec256 conversion, painter not established, with Pac-Man and the ghosts repainted for Jon Attree",
-      "nex_md5": "7467b2031b00b3733dc2d42e8404ae63",
-      "notes": "The 128K release with AY music. The game starts at once: its loading screen shows while the .nex loads, and no key is needed to leave it. Every moving figure is a Next sprite: Pac-Man bright yellow and the ghosts in the round's colour, as the original draws them, without the yellow clash around Pac-Man; the maze and panel keep the original's colours. Enhanced colours, off by default, is the look approved on 2026-11-03. With Start with 9 lives the panel still shows at most five faces, as the original does. Known issues: about 0.5% slower than the original in steady play in JNext (whole runs -0.4% to +1.0%). Missing: hardware testing; full natural completion of every round (the all-rounds test used a cheat); the archive's Lives (1-128) value prompt (fixed at 9 here); the 48K release is not a target.",
-      "changes": "1.0: first release: the 128K release with AY music, every figure a sprite, R and CPU speed restored by every hook, whole Sinclair ROM image for NextZXOS v2.10, five tested cheats, the approved Enhanced colours as an option | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies",
+      "nex_md5": "399d3aed071b2bf9438dbf64099ee060",
+      "notes": "The 128K release with AY music. The game starts at once: its loading screen shows while the .nex loads, and no key is needed to leave it. Every moving figure is a Next sprite: Pac-Man bright yellow and the ghosts in the round's colour, as the original draws them, without the yellow clash around Pac-Man; the maze and panel keep the original's colours. Enhanced colours, off by default, is the look approved on 2026-11-03. With Start with 9 lives the panel still shows at most five faces, as the original does. Known issues: about 0.5% slower than the original in steady play in JNext (whole runs -0.4% to +1.0%). Missing: hardware testing; full natural completion of every round (the all-rounds test used a cheat); the archive's Lives (1-128) value prompt (fixed at 9 here); the 48K release is not a target. Hold G and H together in play for the cheats.",
+      "changes": "1.0: first release: the 128K release with AY music, every figure a sprite, R and CPU speed restored by every hook, whole Sinclair ROM image for NextZXOS v2.10, five tested cheats, the approved Enhanced colours as an option | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Played by the owner in JNext 2026-11-07: approved; automated replay, JNext pace and real-loader checks the same day",
       "cheats_source": "The archive's POKEs for Pac-Mania (one .pok serves every release), each tested alone on this 128K release; Lives (1-128) is fixed at 9 and Turbo Pacman is named Turbo speed.",
       "trainers_played": "Each cheat alone in the 128K model against the same input without it: lives 9, lives never taken, no death at all, credits kept, about 1.5 times the distance moved. All five through the real loader, bytes checked in the rebuilt .nex.",

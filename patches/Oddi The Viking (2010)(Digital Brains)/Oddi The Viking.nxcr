@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.oddi-the-viking",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "oddi-the-viking",
     "title": "Oddi The Viking"
@@ -49,6 +49,18 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-3": {
+      "release": "Digital Brains, 2010",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Oddi The Viking (2010)(Digital Brains)(128K)(ES)(en-es).z80",
+          "kind": "z80",
+          "size": 39355,
+          "sha256": "2d0535f390394ecabfcaee9ee7309135b2f390f2a438771b8d2bf8e85f1922be"
+        }
+      ]
     }
   },
   "views": {
@@ -72,10 +84,11 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "c59e3b92d771dc60b3c43bc95223aeeb666df6b58ac2e838c3cfe6478640bba9",
+      "banks_sha256": "8ee4cfc4610de2c22b890986bad6fe6fc1295f315ac01d76545ee5edc933e19b",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -94,14 +107,27 @@
       "targets": [
         "target-1",
         "target-2",
-        "target-0"
+        "target-0",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "c18d23a8c2c74ebf15ad309608d65f83ef966a9ae74f7973699b4e7c5e3a68b0",
+      "banks_sha256": "114e0b1957c8bdb088ad3942eda7ed2a48bce2bb73632fa933608f027d34d8f6",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
         "options": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "e79436968f47d4fa9498207203b58b85f91ff0761cad0238a980185814b9eb25",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -136,6 +162,20 @@
       ],
       "assets": [
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -175,8 +215,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "2ea09966fc592d99f2d3da8eba0eb3a9265680ff5079ca1dbeeedf63f3adfc67",
+    "patch_version": "1.2",
+    "patch_sha256": "f8dcff0fba6372dbd63f7a0acdfc0bc386653349440a64eef94b64a9a5e8c82d",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -197,15 +237,16 @@
     "patch_info": {
       "publisher": "Digital Brains, 2010",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "oddi_the_viking_sprites",
-      "nex_md5": "8b509c45644c1acfef51c5a267794fbc",
+      "nex_md5": "09e5b2beafb666a70c1787958cb95a07",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only) | 1.2: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "b97cce8e283b0c4a26d34f77602cd1f1caf33fed174695da565bf2e9b3effb09",
     "patch_proof": {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.eugene-lord-of-the-bathroom",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "eugene-lord-of-the-bathroom",
     "title": "Eugene - Lord of the Bathroom"
@@ -89,13 +89,27 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "6152945570d1b59d4316b0c02442c13a483a5ca07ba639005d67da8cef616402",
+      "banks_sha256": "1e055abdc9ce0f925c4af62e0b6fd424c5b74da12c94e4d2d08e098157f20669",
       "coverage": {
         "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
@@ -110,8 +124,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "405cd65c3ec750ca77826ac1e744d152edb5d8fde8f3b787089048b28deff99d",
+    "patch_version": "1.1",
+    "patch_sha256": "972666e9fe4c908f73719a6364cc45ba0079bc7debd63509e38b046488f9f4a7",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -134,14 +148,16 @@
     "patch_info": {
       "publisher": "Manic Miner Technologies, 1999",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "eugene_lord_of_the_bathroom_sprites",
-      "nex_md5": "41d9cef25d5ee150d0fee2957fdb488a",
+      "nex_md5": "e04f8951b37f44c9439ca243fc11a0af",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats. G no longer pauses (A, S, D and F still do) and H no longer switches the tune (J, K, L and ENTER still do)."
     },
     "patch_proof_sha256": "be2785700f52e3bd6cb156c62582c0a49e1f34f010d0e74cd182d9c7230f7beb",
     "patch_proof": {

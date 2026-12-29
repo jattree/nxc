@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       El Misterio del Nilo
   Publisher   Zigurat Software, 1987
-  Version     1.1
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -33,15 +33,34 @@
               El][re-release].tap
   MD5         65330b363d71dab39b4ffb8a7fe17000
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        The Mystery of the Nile (1987)(Zigurat Software).sna
+  MD5         76b176699513b7e470c2278911f39add
+
+  File        Mystery of the Nile (1987)(Firebird)[aka Misterio del Nilo,
+              El][re-release].z80
+  MD5         c4f124e55c928ef53a7555edc829f2db
+
+  File        Mystery of the Nile (1987)(Firebird)[a][aka Misterio del Nilo,
+              El][re-release].z80
+  MD5         aa531a98a4cb0c326b129695e306fa15
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (+0.18% measured)
+
+  Changes     1.2: accepts 3 more snapshots that differ in a few bytes of the
+              start (python tool only)
+              1.3: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Immunity

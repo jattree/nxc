@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bubbler-1987-ultimate-play-the-game",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "bubbler",
     "title": "Bubbler"
@@ -25,6 +25,66 @@
           "sha256": "aa960db66d9b5daf1e6e10f5253e1cb4109c2583b73cc6345af7316f33fb8c1c"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bubbler (1987)(Ultimate Play The Game)[a].tap",
+          "kind": "tap",
+          "size": 41660,
+          "sha256": "19e7bd62b8f73fb6dfd8a4841f222ae516d30c0a2aee6ce46d22c7d119148cdb"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bubbler (1987)(Ultimate Play The Game).tzx",
+          "kind": "tzx",
+          "size": 41718,
+          "sha256": "9e68771334bf23851b5684a9a31b34afa12da6fae403a8264ab370a2e110c062"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ultimate Play The Game, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bubbler (1987)(Ultimate Play The Game)[a2].tap",
+          "kind": "tap",
+          "size": 41656,
+          "sha256": "2c6f6c641974130d30aba840446268ddfb0f7b5f9ce2ffb1aaa29f1ba70ec7eb"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ultimate Play The Game, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bubbler (1987)(Ultimate Play The Game)[a].tzx",
+          "kind": "tzx",
+          "size": 41688,
+          "sha256": "edd280b88149487890427ec7562e88adc3f94516764e21acbc68d13a60c9414c"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ultimate Play The Game, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bubbler (1987)(Ultimate Play The Game)[m].tzx",
+          "kind": "tzx",
+          "size": 41687,
+          "sha256": "3c8cb2034ed51fa0242a68a26e6b4903b3079c4d42ffcc67aa79859dafdbaf02"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +92,12 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "7e15b5fcfd1201ea5267e42d229070775ef8e4202794b3c6ffefec3c80af5e14",
@@ -45,10 +110,15 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "4825ffc4862797c64c0881dc5a77f4b98dbb1aef7de258bf8833e61d916f8d5a",
+      "banks_sha256": "4655889c06edec340ae5ec4cfb3ca77aa1951eb3d45503a6475230b75dd66b25",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -65,10 +135,15 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "2468633050102831f3d9fc31247a1b9931de15a88e1c1baaadea74e66661c54a",
+      "banks_sha256": "5bce72cd3bffb7a5d69754fa0ecf8c41622434916f41e61a9f396c3fcbe17552",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -86,7 +161,12 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "e7a3587dad64e99728e661118172d6f386023f473755c3f47f0134c932e763ba"
+          "target-0": "e7a3587dad64e99728e661118172d6f386023f473755c3f47f0134c932e763ba",
+          "target-1": "e7a3587dad64e99728e661118172d6f386023f473755c3f47f0134c932e763ba",
+          "target-2": "e7a3587dad64e99728e661118172d6f386023f473755c3f47f0134c932e763ba",
+          "target-3": "e7a3587dad64e99728e661118172d6f386023f473755c3f47f0134c932e763ba",
+          "target-4": "e7a3587dad64e99728e661118172d6f386023f473755c3f47f0134c932e763ba",
+          "target-5": "e7a3587dad64e99728e661118172d6f386023f473755c3f47f0134c932e763ba"
         }
       },
       "spans": []
@@ -117,6 +197,20 @@
       "effect": "display",
       "description": "MatGubbins' colours: the bubble white, the creatures green, the targets red and cyan, the floors grey with the original's yellow walls and slopes; the panel, score and gauges unchanged. No outlines added.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -131,8 +225,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "52e30139898baadc0ea789b897692812d84a1820ba5b2be2b8633964d79f1834",
-    "patch_version": "1.2",
+    "patch_sha256": "29bb85d6e25e51d28179a616fb072c22ca66618f87691a6560fa1f85d3ea094b",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -183,18 +277,18 @@
       "patch_by": "Jon Attree",
       "colours_by": "MatGubbins",
       "fix_label": "Original colours",
-      "version": "1.2",
       "build_screen": "nex",
+      "version": "1.4",
       "title": "Bubbler",
       "build": "bubbler (NexClash layer2-transparent-magenta b0c9e35 + bubbler engine)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: MatGubbins, from his Spec256 conversion of the game",
-      "notes": "Keys: on the game's menu A for one player or B for two, choose keyboard, Kempston, cursor or Interface II for each player, then 0 to start. The default is the original game, picture and all: its play area is drawn in one colour, so it never had colour clash; the patch gives it Sinclair's whole 48K ROM so it runs on NextZXOS 26.11. Enhanced paints the bubble, creatures, items and floors in their own colours, drawn on the Next's Layer 2 so the original's masks, scenery and panel stay as they were; off by default. The original 48K game with its beeper sound; fits a 1MB Next. Known issues: the original's stepped movement, deliberate pauses and low update rate remain; in JNext it runs 0.1 to 1.6 percent faster than the original in every scene measured. Missing: not reached in testing: natural play to the end (all five stages reached with the next-level cheat), joysticks.",
-      "changes": "1.0: Enhanced colours from MatGubbins' Spec256 conversion, drawn in the original order with its masks on a double-buffered Layer 2 view; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; four cheats from the archive. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced: the play area's right border is whole again (it showed a dotted column): the Layer 2 view copied 16 more pixels per row than the original shows, and one colour equalled the Next's Layer 2 transparent colour (E3, now E7)",
+      "notes": "Keys: on the game's menu A for one player or B for two, choose keyboard, Kempston, cursor or Interface II for each player, then 0 to start. The default is the original game, picture and all: its play area is drawn in one colour, so it never had colour clash; the patch gives it Sinclair's whole 48K ROM so it runs on NextZXOS 26.11. Enhanced paints the bubble, creatures, items and floors in their own colours, drawn on the Next's Layer 2 so the original's masks, scenery and panel stay as they were; off by default. The original 48K game with its beeper sound; fits a 1MB Next. Known issues: the original's stepped movement, deliberate pauses and low update rate remain; in JNext it runs 0.1 to 1.6 percent faster than the original in every scene measured. Missing: not reached in testing: natural play to the end (all five stages reached with the next-level cheat), joysticks. Hold G and H together in play for the cheats.",
+      "changes": "1.0: Enhanced colours from MatGubbins' Spec256 conversion, drawn in the original order with its masks on a double-buffered Layer 2 view; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; four cheats from the archive. | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced: the play area's right border is whole again (it showed a dotted column): the Layer 2 view copied 16 more pixels per row than the original shows, and one colour equalled the Next's Layer 2 transparent colour (E3, now E7) | 1.3: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats.",
       "tested": "1.2: Tang FPGA board: loads and plays, the right border clean; Played by the owner in JNext 1.1.104, 2026-11-07: approved. Run by script through the real loader on NextZXOS 26.11 card copies. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "The archive's four POKEs match this release once the original loader's inversion is allowed for; the patch stores them inverted so the game gets the right bytes. Infinite time stops time running out but the clock still counts; Immunity keeps the start-of-life protection and must be on before play starts.",
       "enhanced_1": "MatGubbins' colours: the bubble white, the creatures green, the targets red and cyan, the floors grey with the original's yellow walls and slopes; the panel, score and gauges unchanged. No outlines added.",
       "trainers_played": "Each checked on the original game code in the simulator (78 branch cases); each one alone and all four together through the real loader, the bytes checked in memory; not played by a person.",
-      "nex_md5": "f86ca5e8cfd623ae60ac9c084d6ce6c0"
+      "nex_md5": "778069f8802f63154176649095993197"
     },
     "patch_proof": {
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",

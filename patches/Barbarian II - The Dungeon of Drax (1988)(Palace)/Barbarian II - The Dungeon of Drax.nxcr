@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.barbarian-ii-the-dungeon-of-drax",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "barbarian-ii-the-dungeon-of-drax",
     "title": "Barbarian II - The Dungeon of Drax"
@@ -61,6 +61,18 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-4": {
+      "release": "Palace, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Barbarian II - The Dungeon of Drax (1988)(Palace)(128K).z80",
+          "kind": "z80",
+          "size": 109676,
+          "sha256": "e04c811c7b1cfd342077984864075d798a4786ff8cd23e77e5a1e3c674c29577"
+        }
+      ]
     }
   },
   "views": {
@@ -76,7 +88,7 @@
       "mask": [],
       "banks_sha256": "4ea9c8dca64b37303ad8588d4b23ef330df64e49382512c5e93e58325f417b39",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -86,12 +98,13 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "cb1ebe1143ee269749c404eff0f4821cc7e0b7f965d30879c497d8dbf03ad5bf",
+      "banks_sha256": "19005e25f5cbbf0e645f78790f90cfadfed0619acbdfd98f33c33224ae1d8d44",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
       }
     },
@@ -108,13 +121,26 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-0"
+        "target-0",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "5255ca07c20d5283987c4b8a278c196b192e8642f8e1eed8fdf5edaa53667520",
+      "banks_sha256": "359190e6f3fd8d309b40ae56df7626c272a07142132b854ff1ffd861c0c93a33",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "61f3cd42be9d1c389dc61ce3745ad0466c1bc36e6857197037ce6ffd14b3e1da",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -133,6 +159,20 @@
       "views": [
         "set-0"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "assets": {},
@@ -144,10 +184,27 @@
         "name": "No figure outlines"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Infinite energy"
+      },
+      {
+        "number": 3,
+        "name": "No enemies"
+      },
+      {
+        "number": 4,
+        "name": "One life only"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "482cd69f6a04738c2b6e511d548179e957d222ffc45be6a34e5d9e2860f2dcb6",
+    "patch_version": "1.2",
+    "patch_sha256": "d35f321f35558ba63ddece3b7760f6808904d08cac159517e990757575aa380f",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -169,13 +226,15 @@
     "patch_info": {
       "publisher": "Palace, 1988",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "barbarian_ii_the_dungeon_of_drax_sprites",
-      "nex_md5": "c0a8af990aa43e483e792e6654468e20",
+      "nex_md5": "2234cbc9ee3f56e42e4fe27bc44891fe",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "changes": "1.1: accepts 1 more snapshot that differs in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator; One life only is new"
     },
     "patch_proof_sha256": "6eca6d5078adb18419ae07e38a1ea9461720fb9e449c5643cc3c530e85142ac9",
     "patch_proof": {

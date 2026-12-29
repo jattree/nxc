@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Way of the Tiger
   Publisher   Kixx, 1986
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -35,13 +35,29 @@
               Graphics)(Tape 1 of 2 Side A).tzx
   MD5         a1628f94a9801059f8e66c2e5c740781
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Way of the Tiger, The (1986)(Gremlin Graphics)[level 1 - Unarmed
+              Combat].z80
+  MD5         4665f2d1efe4548dfeaedd7e495609d7
+
+  File        Way of the Tiger, The (1986)(Gremlin Graphics)[a][level 1 -
+              Unarmed Combat].z80
+  MD5         dc142467d6844fe260d7de569d8bc960
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
+              1.2: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives, unarmed c

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.double-dragon-1988-mastertronic-plus",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "double-dragon",
     "title": "Double Dragon"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.double-dragon",
         "name": "double_dragon",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -32,6 +32,30 @@
           "sha256": "7818d13a67b93cefe3cedf6663bbeed728b5029f20a3c4992fe138abd0a782fb"
         }
       ]
+    },
+    "target-1": {
+      "release": "Mastertronic Plus, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Double Dragon (1989)(Mastertronic Plus)[a3][re-release].tzx",
+          "kind": "tzx",
+          "size": 172303,
+          "sha256": "5ca6e642aabac64364a36120729ed259dca43ce8fad7e22a0c60db4d733fdca8"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Melbourne House, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Double Dragon (1989)(Melbourne House).tzx",
+          "kind": "tzx",
+          "size": 172288,
+          "sha256": "b916334d20c2a9a2f5ea8ae6061119dadfc69094215f33162249e5602111dfb6"
+        }
+      ]
     }
   },
   "views": {
@@ -39,10 +63,54 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
+        "target-0",
+        "target-1",
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "3fe9584e39d37988e93f9d041335d885620e99566f1c1c0bd6a1eac02d7ee296",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "e7e55feafd34bfc3ae8405eccd99496a3ee1bf16cfb3e7b973dcff3765fd338c",
+      "banks_sha256": "3fe9584e39d37988e93f9d041335d885620e99566f1c1c0bd6a1eac02d7ee296",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "3fe9584e39d37988e93f9d041335d885620e99566f1c1c0bd6a1eac02d7ee296",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "3fe9584e39d37988e93f9d041335d885620e99566f1c1c0bd6a1eac02d7ee296",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -54,7 +122,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -77,14 +145,63 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-1": "364f12cccd0b4ecb7a7011e77bc5d743777838e5d5bb15c951898b21ad6009f1"
+        },
+        "offset": 4295
+      },
+      "spans": []
+    },
+    "loading-screen-target-1-target-2": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1-target-2",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-2": "364f12cccd0b4ecb7a7011e77bc5d743777838e5d5bb15c951898b21ad6009f1"
+        },
+        "offset": 4280
+      },
+      "spans": []
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-1",
+        "base-loading-screen-target-1-target-2"
+      ]
+    }
+  },
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "287e3ae1cbbdb03e2d393a2779c19e3e52f98449f2ccd2bb4e347a1f2dfcaa23",
-    "patch_version": "1.1",
+    "patch_sha256": "f7518ed7ad4fcc7c8b5463c8dd45075dc6af1855f15dbbbe9d117a0ed9608e3a",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -123,14 +240,14 @@
     "patch_info": {
       "publisher": "Mastertronic Plus",
       "fix_label": "Cyan fighters",
-      "version": "1.1",
       "build_screen": "4128",
+      "version": "1.3",
       "trainers_played": "Lives, credits and seconds are held independently.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.1: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small loader of the patch's own that hands the game each mission from memory filled from your tape. The fixed game is byte for byte 1.0's. 1.0: the fighters and pickups are Next sprites in cyan across coloured scenery, with their black detail kept; the scenery, score and mission text keep the original colours. Cyan fighters can be switched off for the original look.",
+      "changes": "1.1: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small loader of the patch's own that hands the game each mission from memory filled from your tape. The fixed game is byte for byte 1.0's. 1.0: the fighters and pickups are Next sprites in cyan across coloured scenery, with their black detail kept; the scenery, score and mission text keep the original colours. Cyan fighters can be switched off for the original look. | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "cheats_source": "Infinite lives is the archive POKE for this release; Infinite credits and Freeze timer were written for this patch. Each holds through all seven missions and after a rewind. All three off by default.",
-      "nex_md5": "db4bc831a4bf171efbf59ba1801775f7",
-      "notes": "Keep the tape beside the patch. Each next mission loads automatically when you follow the game's prompt, with Cyan fighters on or off.",
+      "nex_md5": "64bde358d3872a777e60a23ef1a97a33",
+      "notes": "Keep the tape beside the patch. Each next mission loads automatically when you follow the game's prompt, with Cyan fighters on or off. Hold G and H together in play for the cheats.",
       "tested": "1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.1 not yet on hardware."
     },
     "patch_proof": {

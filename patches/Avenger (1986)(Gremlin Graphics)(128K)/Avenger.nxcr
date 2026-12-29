@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.avenger",
-  "revision": 1,
+  "revision": 4,
   "game": {
     "id": "avenger",
     "title": "Avenger"
@@ -109,6 +109,114 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-8": {
+      "release": "Kixx, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Avenger (1990)(Kixx)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 54324,
+          "sha256": "136260dd80bdb026c4a3b02237e2cb160a29b20ca191c9670c595b83cb7832f4"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "IBSA, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Avenger (1988)(IBSA)(48K-128K)(ES)(en).tzx",
+          "kind": "tzx",
+          "size": 55271,
+          "sha256": "e9022d6b82e512f65df79735a1489a54bac31c96d63a86bb2fb9df1afa4d72e1"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Gremlin Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Avenger (1986)(Gremlin Graphics)(48K-128K)[a][aka Way of the Tiger 2].z80",
+          "kind": "z80",
+          "size": 34595,
+          "sha256": "3fce80cf90b0e26ce3f7d0ab76d2a41a954831f3e47f056dea981b1651a9e397"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Gremlin Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Avenger (1986)(Gremlin Graphics)(48K-128K)[aka Way of the Tiger 2].z80",
+          "kind": "z80",
+          "size": 34625,
+          "sha256": "2cdbe6fa55d9d48b9e147bf1aff8659ba40f6307eaf6623da573db6bafc78cee"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Gremlin Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Avenger (1986)(Gremlin Graphics)(48K-128K)[a2][aka Way of the Tiger 2].z80",
+          "kind": "z80",
+          "size": 34596,
+          "sha256": "ea48413222523357056f89b5f495f5406a3d10653323e3847e28ac3186d4a577"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Gremlin Graphics, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Avenger (1986)(Gremlin Graphics)(128K)[aka Way of the Tiger 2].z80",
+          "kind": "z80",
+          "size": 45683,
+          "sha256": "51fb76c69733f76a4f5275a53f5c844229852d71e616a94dc1484646084b4f17"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Gremlin Graphics Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Avenger (1986)(Gremlin Graphics Software).z80",
+          "kind": "z80",
+          "size": 37632,
+          "sha256": "833e180b5b635df1003daf842ff074c7d4bc2464a301d202608df655be79d8db"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "Gremlin Graphics Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Avenger (1986)(Gremlin Graphics Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "8bd9f09ab8b2f1438b179b5e9015618120b18ec859e1e0750b355226da430768"
+        }
+      ]
+    },
+    "target-16": {
+      "release": "Gremlin Graphics, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Avenger (1986)(Gremlin Graphics)(48K-128K)[a3][aka Way of the Tiger 2].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "e3fcfa0262cd919dbfb56d62216235dbf616cd825bfd45ab64da759ef83e8cb8"
+        }
+      ]
     }
   },
   "views": {
@@ -123,7 +231,9 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "912ee722e8877461daae4b5b51e12ea090b249111ddf40531fd5b7c92faec821",
@@ -142,10 +252,19 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16"
       ],
       "mask": [],
-      "banks_sha256": "0d6fd06ecad8ce08c52d240556fd245c83968231d47fa21527c6a6250d5e2d24",
+      "banks_sha256": "6a7d0cbf6c63cfb3d594b763ebd6836ded49b35ccb3e153a6cdd736814bd67d1",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -168,10 +287,19 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16"
       ],
       "mask": [],
-      "banks_sha256": "e8e5cd6f12817bdd0f24281faa6d83ef8c2d666a115ee2ba79947eeb73a965dd",
+      "banks_sha256": "0f9ee6d52efa3699a3b3e721debf2da847e6bc1210e698854d5788516191acb8",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -194,10 +322,19 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16"
       ],
       "mask": [],
-      "banks_sha256": "8a197b463fdfa8fed115a83f99518f7c0ae5a5565ba3b8a8547c90df98a7fb63",
+      "banks_sha256": "ac65455f01f4bc5df4f5ce74b50da6196fab98c9da02d1c3d6163d7f39adf63b",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -225,13 +362,106 @@
         "target-5",
         "target-6",
         "target-7",
-        "target-0"
+        "target-0",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16"
       ],
       "mask": [],
-      "banks_sha256": "3ebdcab4da604027a83e6b04bd5d2b38ca842ca56b097e6f75ffaba967c39eba",
+      "banks_sha256": "b638698d1fec6480235056ba5db523f97ec9e23b397cbe90cafe0e3ee91eb637",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "86cd798c0f910fada8b6cc4e5d9b7f958e514f7276aea16066efc9bf4a998161",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "b0c7d04820c508bf5b2815102b3f51b8237a5d8c4a384531c40fa2064e932ebf",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "4d7944adc802fab513374dbf9e8262830d445050f5b76197dd35486228f07fae",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "9e9decd86ff3baace2103aad0fd44c32c082a8de06df2474f513c21b455b5c44",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-14": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-14"
+      ],
+      "mask": [],
+      "banks_sha256": "0109c0ba44b07cacb580984003b168440dc11df802583ec3959bb8fe47eabe3b",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-15": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "bf11e89b59c178a5c4c0e1d09cb67143acfa5777134b4476ee51beda88e8c842",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-16": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-16"
+      ],
+      "mask": [],
+      "banks_sha256": "44d9998d1f763cff50cb928cda45788d7b50ed1ff7b8f68a41a1247f7e834972",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -266,6 +496,22 @@
       "views": [
         "set-1",
         "set-0-1"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
       ]
     }
   },
@@ -306,8 +552,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "3d11fb0585a2b90537ceb2ce0ff727e1bbf5846c365fde9d3c5ca2ad00f2ac65",
+    "patch_version": "1.4",
+    "patch_sha256": "68aa6b7eba4cf16676547301605dd772bb576fed0b28900e9eb996c922feb3f2",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -329,15 +575,16 @@
     "patch_info": {
       "publisher": "Gremlin Graphics, 1986",
       "patch_by": "Bleugh",
-      "version": "1.1",
       "mark": "beta",
+      "version": "1.4",
       "build": "avenger_sprites",
-      "nex_md5": "a55564d0d3c1167bc16b8a02c2c52bbb",
+      "nex_md5": "50b5c40d63a4df2a61882887acd9d511",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Ninja bright red: The ninja in bright red, easier to see on white floors."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Ninja bright red: The ninja in bright red, easier to see on white floors. Hold G and H together in play for the cheats.",
+      "changes": "1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 7 more snapshots that differ in a few bytes of the start (python tool only) | 1.4: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "3f69bb427844f3d6425205c45106554516db89a3921bd3a30f7154290a4f2429",
     "patch_proof": {

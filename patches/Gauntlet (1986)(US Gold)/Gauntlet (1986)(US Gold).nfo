@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gauntlet
   Publisher   U.S. Gold, 1986
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,9 +18,11 @@
   File        Gauntlet (1986)(US Gold)(Side B).tzx
   MD5         2c64dd178f2dab735f002f066cdba2ca
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   The menu's Painted scenery line also needs Gauntlet (1986)(US Gold).nxb, the
   patch's picture pack, in the same folder. Without it, or with a pack for
@@ -33,33 +35,25 @@
 
   Pace        original
 
-  Changes     1.7: the front end's five painted pages (title, credits,
-              instructions, hero selection, controls) move out of the patch
-              into the .nxb picture pack beside it, read once at the start;
-              their line is Painted scenery, off to begin with; without it, or
-              without the pack, the front end shows the game's own screens.
-              The playfield and the panel stay painted. The main line is the
-              standard Colour clash fix
-              1.7: needs a .NEXCLASH loader that knows picture packs for
-              Painted scenery
-              1.6: with the painted graphics off the game still plays with no
-              tape: the start holds our own hand-over and level loader, which
-              take the main game and every level from memory and skip the
-              "start the tape" and "rewind" prompts, as the painted build does
-              1.1: Starts with the Next's DivMMC automap switched off:
-              NextZXOS leaves it on, and on current cores that could crash the
-              game or spoil its drawing
+  Changes     1.1: Starts with the Next's DivMMC automap switched off
               1.3: eight cheats from the archive's POKEs, off by default; the
               heroes' and the monsters' shots are Next sprites in their
-              shooter's colour (Thor red-orange, Thyra ice blue, Merlin gold,
-              Questor leaf green, demons' fireballs amber, lobbers' rocks
-              sandstone), so they no longer show the scenery's colours or a
-              block of wall colour when they cross a wall
+              shooter's colour, so they no longer show the scenery's colours
               1.4: the front end painted (title, credits, instructions, player
-              and hero selection, controls, the four score tables and the
-              initials editor); the weapons and missiles in several colours
+              and hero selection, controls, score tables, initials editor);
+              the weapons and missiles in several colours
               1.5: the owner's clean-up of the title and hero selection
               screens
+              1.6: with the painted graphics off the game still plays with no
+              tape: our own loader takes the main game and every level from
+              memory and skips the tape prompts
+              1.7: the front end's five painted pages move into the .nxb
+              picture pack beside the patch; their line is Painted scenery,
+              off to begin with; without the pack the game's own screens show.
+              The main line is the standard Colour clash fix
+              1.7: needs a .NEXCLASH loader that knows picture packs for
+              Painted scenery
+              1.8: G and H held together in play open the cheats.
 
   Note        The whole game from both tape sides with no loading: the main
               game and all 31 level blocks come from memory. The play window

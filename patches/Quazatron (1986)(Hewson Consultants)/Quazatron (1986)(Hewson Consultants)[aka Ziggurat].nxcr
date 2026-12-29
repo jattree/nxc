@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.quazatron-1986-hewson-consultants-aka-ziggurat",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "quazatron",
     "title": "Quazatron"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.quazatron",
         "name": "quazatron",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -32,6 +32,18 @@
           "sha256": "934aad01dc9eec122e6c37ab4db342348efab8700104a59226ecbeb187be95a7"
         }
       ]
+    },
+    "target-1": {
+      "release": "Hewson Consultants, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Quazatron (1986)(Hewson Consultants)[a2][aka Ziggurat].tap",
+          "kind": "tap",
+          "size": 49256,
+          "sha256": "afadf659abe0f6ef30028437f1ced281961fa3bfeb07744b1cdf118c69063fb0"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "8325b3ecdb3086c2cf4a60ff8768ab39ef57c3b61e076d2899bdb766c2b70da6",
@@ -52,10 +65,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "e09dd755bae175923675ef53fd68c47199708fac2f2e6a7915e5407b5bfbcfe1",
+      "banks_sha256": "a150c29a367c5d3bc027fe24c90f83824d336357f764f8e7f4fcb5cf32b2483b",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -72,10 +86,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "066db2e49237d9591b57db83871d2068444b89d3670c8ff6922fb52c52a9f404",
+      "banks_sha256": "f98758dba74c4a3a3a952bbc832c8b999f047a44a70f8cf066dff0461cd9a12a",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -91,10 +106,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "3723d8e7d0b9a76a881d46bf3736f98cbc8af5c05440975e443ee74beaf40b12",
+      "banks_sha256": "2e477a10c255aa7afe3c958c29ba553a14ca4d2e3b69cdf89fa55043f3b3a0e2",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -110,10 +126,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "474a1bc948e6af730ac2a9d8a11729889edc9fa57cb5f8c1c842ad475b72d416",
+      "banks_sha256": "24f7ece3f8704897bbdbc1d7f9775a6bd0cb3b9320f4d5a0f1971da9981e8f74",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -134,10 +151,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "21e0a482434cd9a7257bdd4975b84b4f025aeeba24d0909d2666243dd9150bb3",
+      "banks_sha256": "05bb1f16bb5f1ba4a49a357ac881148c351469b7b8d238f75bdc9562af1d71d5",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -158,10 +176,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "d6f14758d837a59133639e576d9e10eab06010d0d836055afd4397e4b84c0e8d",
+      "banks_sha256": "2a452187a12d01ef366ce9b05782bd222ab9f0af0b65c53b78259ebfd13c92dc",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -182,10 +201,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "0b26ecf6967b4987f1150a716d95626e18e28be4b5aa52221a27d65086d4109f",
+      "banks_sha256": "a250647f25fccf30bb155dead31bc06fc7cc3f84cbc0392a6032efe158b85c7e",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -206,10 +226,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "a41913dea9ba4e715f7abece16c9a30be6839e8f4a06a2fff94a8ddd9eae2f32",
+      "banks_sha256": "509ff32aaa431c7f236d7462141e4c413b13fa2fa199b6f3cdee819eff361f25",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -235,10 +256,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "b50dee7be636d2257991608f1e87f8af40200473056326dba441746cee4c8195",
+      "banks_sha256": "d7f78416fb0bef449c754c7dca0d59eb8542ab8e7181e14dee75f385a2a4384a",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -264,10 +286,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "ddb8e5b5da1df27f038b2d9957196b55a89ce18832d9a7fed714f6f42a3d37aa",
+      "banks_sha256": "337be689151b28a85fe66fe23bc2b2eee1a127ec2f789ba508f2bdcb009c3fe0",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -293,10 +316,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "7fd6febb66093c1b224d346b27d131470080c68d41ccf3b342003eb7d5e670da",
+      "banks_sha256": "a27190178a77a148a6fad9bad0aa81f83f4d4572959b60cc44a97b6f30139e29",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -327,10 +351,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "677dac18d138e73d9ea85b2a43e5d2a0927c85bf94fc91ae1a3f94bee04ffe10",
+      "banks_sha256": "bfcbe3281fe1438d9e6a0feb8e2f37ad9c02c86b96a19e81734243bcb1c94c8b",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -442,6 +467,30 @@
       "effect": "input",
       "description": "Space also fires changes one byte of the game's key table: option 2's fire key (0) reads its row together with the SPACE row, so 0 or SPACE fires. Option 4 (Kempston) and every other key are untouched. Checked in JNext with the host arrow keys; game state IDENTICAL with it on in 3 states",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-1-2-3",
+        "set-0-1-3",
+        "set-0-3",
+        "set-1",
+        "set-1-2",
+        "set-1-2-3",
+        "set-1-3",
+        "set-3"
+      ]
     }
   },
   "credits": [
@@ -456,8 +505,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "a5fff284c8f785e3b5ffd2fec2d1ecfdeeb27297f5eb722d54b66f9f95706a78",
-    "patch_version": "1.5",
+    "patch_sha256": "239fe656ebda7e5e86817d8c0411e4b9d4958b4b17e99fe22a92129ced5fe7e3",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -516,13 +565,13 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "fix_label": "Next build",
-      "version": "1.5",
+      "version": "1.7",
       "title": "Quazatron",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "build": "quazatron (NexClash branch nexttang/quazatron-pace-lib: the engine on the shared pace library hlib_pace)",
-      "nex_md5": "2d9d30d4d464cc1f678d328e173f3c91",
+      "nex_md5": "23674ed7e8a87ba737118213d23b339d",
       "notes": "Controls: choose 2 on CONTROL SELECTION for the cursor keys (fire 0), or 4 for a Kempston joystick. Space also fires (off by default): with 2, SPACE fires too. Colour (the Enhanced colours line): on, the colour game; off, the game's own picture. Smooth scrolling (off by default) glides the view. Centred view (off by default; turns Smooth scrolling on) keeps your droid mid-screen, about 0.12 s behind; other droids and shots glide between the game's updates. It changes the game: the view decides which droids move. P pauses; fire resumes. Known issues: in Centred view a few pixels at the edge of the play area can show, for some frames, what the game never drew there (the void's colour, or scenery from elsewhere, sometimes black), in about 1 frame in 18 in the simulator; Centred view runs about 1% slower than the original in long scrolling; on fast diagonal walks its view can jump up to 6 px in a frame; with a lot of sound a few more interrupts are missed than in the original. Missing: an even update rhythm, so the camera still wobbles 0.6-1.5 px on steady walks; the play area's edges in Centred view drawn ahead of the camera. JNext only; hardware untested.",
-      "changes": "1.3: the pace limiter now uses NexClash's shared pace library; the game's pace as 1.2 (within 0.4%). 1.2: droids in front of and behind each other as in the original (v1.2's drafts drew them the wrong way round); no black strips from new scenery at the view's edge; Centred view's pace; droids and shots glide in Centred view; fewer missed interrupts; the Space also fires option. 1.1: Centred view toggle. 1.0: colour scenery and painted sprites, Smooth scrolling, the original's pace kept by a pace limiter | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: Colour hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture",
+      "changes": "1.3: the pace limiter now uses NexClash's shared pace library; the game's pace as 1.2 (within 0.4%). 1.2: droids in front of and behind each other as in the original (v1.2's drafts drew them the wrong way round); no black strips from new scenery at the view's edge; Centred view's pace; droids and shots glide in Centred view; fewer missed interrupts; the Space also fires option. 1.1: Centred view toggle. 1.0: colour scenery and painted sprites, Smooth scrolling, the original's pace kept by a pace limiter | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: Colour hides all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.6: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.7: G and H held together in play open the cheats.",
       "tested": "1.5: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; 1.0 played by the owner in JNext 2026-11-06: approved; 1.1 (Centred view) approved; 1.2 played by the owner in JNext 2026-11-06: approved; 1.3 approved by the owner 2026-11-07, run by script against v1.2 and the original",
       "enhanced_1": "The monochrome decks in colour: floors, walls, ramps, arrow panels, objects and pads each in their own tone, taken from the deck's own colour; every droid painted by its parts as a hardware sprite, the player's droid included. The panel below the play area is unchanged."
     },

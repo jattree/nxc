@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 240 released patches against 642 supported original file sets. It reconstructed 2,411 target and view combinations. The 3,291 asset entries include 2,292 with verified edit footprints. The other 999 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 246 released patches against 1,289 supported original file sets. It reconstructed 4,782 target and view combinations. The 3,685 asset entries include 2,292 with verified edit footprints. The other 1,393 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-71 games have mapped gameplay art, a title, a menu, a palette or audio. The other 169 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+75 games have mapped gameplay art, a title, a menu, a palette or audio. The other 171 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -22,7 +22,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 ## Evidence for a mapping
 
 - **Release settings and history.** The catalogue includes the patch’s own INF1 information and PRF1 test notes, with machine-local paths omitted. These are the patch author’s historical statements. The current backfill checks are listed separately here. A menu label identifies an option. A mapped asset identifies the bytes a contributor can export.
-- **Originals and builds.** Each target carries the original file hashes. Each view carries its own guarded bank hash. Where a reconstructed NEX matches an upstream build record, the recipe also names the record, its output and the SHA-256 of the complete NEX. A shared original or a verified upstream artwork input can also lead a contributor back to a source sheet. `catalogue.authoring_references` records the distinction, the upstream revision and the SHA-256 of each located input. A shared original alone does not establish that the release used that artwork.
+- **Originals and builds.** Each target carries the original file hashes. Each view carries its own guarded bank hash. Where a reconstructed NEX matches an upstream build record, the recipe also names the record, its output and the SHA-256 of the complete NEX; for a patch with the cheat menu in play that is the NEX as it was before the menu was added, and the recipe says so. A shared original or a verified upstream artwork input can also lead a contributor back to a source sheet. `catalogue.authoring_references` records the distinction, the upstream revision and the SHA-256 of each located input. A shared original alone does not establish that the release used that artwork.
 - **Hardware sprites.** An optional OverSpec pass sampled all 385 distinct enhanced-main views after 100 emulated frames. For each nonempty 256-byte hardware slot, every byte had to trace to a consecutive byte in the loaded NEX and equal the byte at that offset. This recovered 70 view-specific pattern sheets in 17 games. The sheet preserves the raw bytes and slot numbers. Scenes reached later, dynamic drawing, composite poses and live palette choices can require more investigation. Reading the resulting recipe needs no emulator.
 - **Game-specific graphics.** Green Beret’s four stage maps and four intros were decompressed and checked against the native paintings. Match Day’s pitch and crowd were checked against the painter’s pages and tile order. Cobra’s three playfields and ground strips were compared with the artist pictures and its cached figure patterns with the builder. Renegade III’s four tile sheets were checked against their corresponding paintings at Next palette precision. The Army Moves and Game Over colour streams were compared with the output of the game-specific Spec256 converters. Their original mask and ink semantics are retained.
 - **Music and effects.** The register exports cover ten Commando songs and sixteen effects, fourteen Turrican II cues, five Wizball cues and Dragon Ninja’s opening cue. The register values were compared with the respective build inputs after clock conversion and game-specific adjustments. Turrican includes the drum-event index. Sample waveforms and standalone music-project import remain outside those exports.
@@ -36,241 +36,247 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | --- | ---: | ---: | ---: | ---: | --- | :---: | :---: |
 | 3D Stock Car Championship (1988)(Firebird Software) | 1 | 9 | 6 | 6 | palettes, sprites | Yes | Yes |
 | Abu Simbel Profanation (1985)(Dinamic)(ES) | 1 | 5 | 2 | 0 | — | Yes | Yes |
-| Action Force II (1988)(Virgin Games) | 2 | 2 | 1 | 0 | palettes | — | — |
-| Alien 8 (1985)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Alien Highway (1986)(Vortex)[aka Encounter 2] | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| Action Force II (1988)(Virgin Games) | 9 | 8 | 1 | 0 | palettes | — | — |
+| Alien 8 (1985)(Ultimate Play The Game) | 2 | 3 | 2 | 0 | — | Yes | Yes |
+| Alien Highway (1986)(Vortex)[aka Encounter 2] | 2 | 4 | 3 | 0 | — | Yes | Yes |
 | Alter Ego (2011)(RetroSouls)(RU) | 4 | 10 | 33 | 33 | sprites | — | — |
-| Altered Beast (1988)(Activision)[128K] | 1 | 5 | 2 | 0 | — | Yes | Yes |
+| Altered Beast (1988)(Activision)[128K] | 5 | 5 | 2 | 0 | — | Yes | Yes |
+| Ant Attack (1983)(Quicksilva) | 10 | 3 | 0 | 0 | — | — | — |
 | Antiquity Jones (2012)(Paul Jenkinson) | 2 | 2 | 1 | 0 | sprites | — | — |
-| Arc of Yesod, The (1985)(Thor Computer Software)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Arkanoid (1987)(Imagine) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Arc of Yesod, The (1985)(Thor Computer Software)[128K] | 4 | 3 | 2 | 0 | — | Yes | Yes |
+| Arkanoid (1987)(Imagine) | 2 | 3 | 2 | 0 | — | Yes | Yes |
 | Army Moves (1987)(Imagine)(128K)[re-release] | 1 | 4 | 160 | 160 | palettes, sprites, tiles | Yes | Yes |
 | Atic Atac (1983)(Ultimate Play The Game) | 1 | 5 | 2 | 0 | — | Yes | Yes |
-| Atom Ant (1990)(Hi-Tec)(48K-128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Atom Ant (1990)(Hi-Tec)(48K-128K) | 2 | 3 | 2 | 0 | — | Yes | Yes |
 | Auf Wiedersehen Monty (1987)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Avenger (1986)(Gremlin Graphics)(128K) | 8 | 5 | 0 | 0 | — | — | — |
-| B.C. Bill (1984)(Imagine Software) | 4 | 2 | 0 | 0 | — | — | — |
-| Barbarian II - The Dungeon of Drax (1988)(Palace) | 4 | 3 | 0 | 0 | — | — | — |
-| Batman (1986)(Ocean)[48-128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Avenger (1986)(Gremlin Graphics)(128K) | 17 | 12 | 0 | 0 | — | — | — |
+| B.C. Bill (1984)(Imagine Software) | 7 | 5 | 0 | 0 | — | — | — |
+| Barbarian II - The Dungeon of Drax (1988)(Palace) | 5 | 4 | 0 | 0 | — | — | — |
+| Batman (1986)(Ocean)[48-128K] | 10 | 10 | 8 | 0 | — | Yes | Yes |
 | Batman - The Caped Crusader - A Fete Worse than Death (1988)(Ocean) | 4 | 5 | 52 | 45 | sprites | — | — |
-| Batman - The Movie (1989)(Ocean)(128K) | 11 | 5 | 0 | 0 | — | — | — |
-| Battlecar Marauder (1988)(Hewson Consultants)(128K) | 9 | 5 | 144 | 25 | sprites | — | — |
-| Beyond the Ice Palace (1988)(Elite Systems)(128K) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Bomb Jack (1986)(Elite Systems) | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
-| Booty (1984)(Firebird) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Bounder (1986)(Gremlin Graphics) | 5 | 3 | 1 | 0 | palettes | — | — |
+| Batman - The Movie (1989)(Ocean)(128K) | 14 | 5 | 0 | 0 | — | — | — |
+| Battlecar Marauder (1988)(Hewson Consultants)(128K) | 10 | 6 | 144 | 25 | sprites | — | — |
+| Beyond the Ice Palace (1988)(Elite Systems)(128K) | 2 | 2 | 2 | 0 | — | Yes | Yes |
+| Bomb Jack (1986)(Elite Systems) | 3 | 3 | 4 | 0 | sprites | Yes | Yes |
+| Booty (1984)(Firebird) | 3 | 3 | 2 | 0 | — | Yes | Yes |
+| Bounder (1986)(Gremlin Graphics) | 7 | 5 | 1 | 0 | palettes | — | — |
 | BraveStarr (1987)(Go!)[128K] | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Brian Bloodaxe (1985)(Edge, The) | 4 | 9 | 0 | 0 | — | — | — |
-| Bruce Lee (1985)(U.S. Gold) | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
-| Bubble Bobble (1987)(Firebird Software)[48-128K] | 1 | 2 | 4 | 0 | sprites | Yes | Yes |
-| Bubbler (1987)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Cabal (1988)(Ocean)[128K] | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
-| Carlos Sainz - Campeonato del Mundo de Rallies (1990)(Zigurat)(48K-128K)(ES) | 6 | 3 | 0 | 0 | — | — | — |
-| Castle Master (1990)(Incentive) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Cauldron (1985)(Palace) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Chase H.Q. (1989)(Ocean)(128K) | 1 | 4 | 2 | 0 | — | Yes | Yes |
-| Chuckie Egg (1983)(A'n'F) | 1 | 3 | 6 | 1 | fonts, sprites | Yes | Yes |
+| Brian Bloodaxe (1985)(Edge, The) | 7 | 12 | 0 | 0 | — | — | — |
+| Bruce Lee (1985)(U.S. Gold) | 3 | 3 | 4 | 0 | sprites | Yes | Yes |
+| Bubble Bobble (1987)(Firebird Software)[48-128K] | 2 | 2 | 4 | 0 | sprites | Yes | Yes |
+| Bubbler (1987)(Ultimate Play The Game) | 6 | 3 | 2 | 0 | — | Yes | Yes |
+| Cabal (1988)(Ocean)[128K] | 9 | 3 | 4 | 0 | sprites | Yes | Yes |
+| Carlos Sainz - Campeonato del Mundo de Rallies (1990)(Zigurat)(48K-128K)(ES) | 8 | 5 | 0 | 0 | — | — | — |
+| Castle Master (1990)(Incentive) | 5 | 8 | 6 | 0 | — | Yes | Yes |
+| Cauldron (1985)(Palace) | 6 | 3 | 2 | 0 | — | Yes | Yes |
+| Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software) | 4 | 6 | 5 | 0 | — | Yes | Yes |
+| Chase H.Q. (1989)(Ocean)(128K) | 13 | 4 | 2 | 0 | — | Yes | Yes |
+| Chuckie Egg (1983)(A'n'F) | 8 | 3 | 6 | 1 | fonts, sprites | Yes | Yes |
+| Chuckie Egg 2 (1985)(A'n'F) | 8 | 3 | 153 | 0 | palettes, sprites | — | — |
 | Cisco Heat (1991)(Image Works)(128K) | 1 | 8 | 2 | 0 | — | Yes | Yes |
-| Cobra (1986)(Ocean) | 1 | 5 | 95 | 4 | hud, palettes, sprites | Yes | Yes |
-| Comando Quatro (1989)(Zigurat)(ES) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Comando Tracer (1989)(Dinamic Software)(es) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Commando (1985)(Elite Systems) | 1 | 5 | 28 | 0 | music, sfx | Yes | Yes |
-| Contact Sam Cruise (1986)(Microsphere) | 5 | 5 | 0 | 0 | — | — | — |
-| Cookie (1983)(Ultimate Play The Game)[16K] | 4 | 3 | 2 | 0 | — | Yes | Yes |
+| Cobra (1986)(Ocean) | 2 | 5 | 95 | 4 | hud, palettes, sprites | Yes | Yes |
+| Comando Quatro (1989)(Zigurat)(ES) | 4 | 2 | 2 | 0 | — | Yes | Yes |
+| Comando Tracer (1989)(Dinamic Software)(es) | 5 | 3 | 2 | 0 | — | Yes | Yes |
+| Commando (1985)(Elite Systems) | 4 | 5 | 28 | 0 | music, sfx | Yes | Yes |
+| Contact Sam Cruise (1986)(Microsphere) | 10 | 10 | 0 | 0 | — | — | — |
+| Cookie (1983)(Ultimate Play The Game)[16K] | 6 | 5 | 3 | 0 | — | Yes | Yes |
 | Corona Encantada, La (2009)(Karoshi Corporation - RELEVO Videogames)(48K-128K)(ES) | 3 | 3 | 65 | 64 | palettes, sprites | — | — |
-| Cybernoid - The Fighting Machine (1988)(Hewson Consultants)(128K) | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
-| Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Cybernoid - The Fighting Machine (1988)(Hewson Consultants)(128K) | 2 | 3 | 4 | 0 | sprites | Yes | Yes |
+| Cybernoid II - The Revenge (1988)(Hewson Consultants)(128K) | 6 | 3 | 2 | 0 | — | Yes | Yes |
 | Cyberun (1985)(Ultimate Play The Game) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Cyclone (1985)(Vortex) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Dan Dare - Pilot of the Future (1986)(Virgin Games) | 2 | 2 | 3 | 0 | sprites | Yes | Yes |
+| Cyclone (1985)(Vortex) | 3 | 2 | 2 | 0 | — | Yes | Yes |
+| Dan Dare - Pilot of the Future (1986)(Virgin Games) | 3 | 2 | 3 | 0 | sprites | Yes | Yes |
 | Darkman (1991)(Ocean)[128K] | 1 | 1 | 2 | 0 | — | Yes | Yes |
-| Deathchase (1983)(Micromega) | 11 | 2 | 0 | 0 | — | — | — |
-| Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Deathchase (1983)(Micromega) | 14 | 5 | 0 | 0 | — | — | — |
+| Denizen (1988)(Players) | 3 | 3 | 34 | 0 | palettes, sprites | — | — |
+| Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters) | 4 | 3 | 2 | 0 | — | Yes | Yes |
+| Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K) | 5 | 3 | 2 | 0 | — | Yes | Yes |
+| Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K) | 4 | 3 | 2 | 0 | — | Yes | Yes |
 | Dizzy 4 - Magicland Dizzy (1990)(Code Masters)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code Masters)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Dizzy V - Spellbound Dizzy (1991)(Codemasters) | 2 | 4 | 4 | 0 | sprites | Yes | Yes |
-| Dizzy VII - Crystal Kingdom Dizzy (1992)(Codemasters)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Double Dragon (1988)(Mastertronic Plus) | 1 | 1 | 2 | 0 | — | Yes | Yes |
-| Dragon Ninja (1988)(Imagine Software)[128K] | 1 | 5 | 3 | 0 | music, palettes | Yes | — |
-| Dragontorc (1985)(Hewson Consultants) | 4 | 2 | 0 | 0 | — | — | — |
-| Druid (1986)(Firebird) | 2 | 2 | 0 | 0 | — | — | — |
-| Dun Darach (1985)(Gargoyle Games) | 10 | 3 | 0 | 0 | — | — | — |
-| Dustin (1987)(Dinamic)(ES) | 14 | 3 | 1 | 0 | palettes | — | — |
+| Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code Masters)(128K) | 3 | 3 | 2 | 0 | — | Yes | Yes |
+| Dizzy V - Spellbound Dizzy (1991)(Codemasters) | 3 | 4 | 4 | 0 | sprites | Yes | Yes |
+| Dizzy VII - Crystal Kingdom Dizzy (1992)(Codemasters)[128K] | 5 | 3 | 2 | 0 | — | Yes | Yes |
+| Double Dragon (1988)(Mastertronic Plus) | 3 | 4 | 4 | 0 | — | Yes | Yes |
+| Draconus (1988)(Zeppelin Games) | 11 | 3 | 132 | 0 | palettes, sprites | — | — |
+| Dragon Ninja (1988)(Imagine Software)[128K] | 6 | 5 | 3 | 0 | music, palettes | Yes | — |
+| Dragontorc (1985)(Hewson Consultants) | 6 | 3 | 0 | 0 | — | — | — |
+| Druid (1986)(Firebird) | 4 | 4 | 0 | 0 | — | — | — |
+| Dun Darach (1985)(Gargoyle Games) | 14 | 7 | 0 | 0 | — | — | — |
+| Dustin (1987)(Dinamic)(ES) | 18 | 5 | 1 | 0 | palettes | — | — |
 | Dynamite Dan (1985)(Mirrorsoft) | 1 | 5 | 6 | 0 | sprites | Yes | Yes |
 | Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Elite (1985)(Firebird) | 1 | 2 | 1 | 0 | — | Yes | — |
-| Elite (1985)(Firebird) | 1 | 4 | 1 | 0 | — | Yes | — |
-| Elite (1985)(Firebird) | 1 | 4 | 1 | 0 | — | Yes | — |
-| Enigma Force (1985)(Beyond) | 5 | 17 | 0 | 0 | — | — | — |
-| Espada Sagrada, La (1990)(Topo Soft) | 6 | 2 | 0 | 0 | — | — | — |
+| Elite (1985)(Firebird) | 4 | 2 | 1 | 0 | — | Yes | — |
+| Elite (1985)(Firebird) | 3 | 4 | 1 | 0 | — | Yes | — |
+| Elite (1985)(Firebird) | 3 | 4 | 1 | 0 | — | Yes | — |
+| Enigma Force (1985)(Beyond) | 7 | 18 | 0 | 0 | — | — | — |
+| Espada Sagrada, La (1990)(Topo Soft) | 7 | 2 | 0 | 0 | — | — | — |
 | Eugene - Lord of the Bathroom (1999)(Manic Miner Technologies) | 4 | 2 | 0 | 0 | — | — | — |
-| Everyone's a Wally (1985)(Mikro-Gen) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Exolon (1987)(Hewson Consultants)(128K) | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
+| Everyone's a Wally (1985)(Mikro-Gen) | 2 | 3 | 2 | 0 | — | Yes | Yes |
+| Exolon (1987)(Hewson Consultants)(128K) | 7 | 3 | 4 | 0 | sprites | Yes | Yes |
 | Fairlight (1985)(The Edge)(128K) | 3 | 3 | 0 | 0 | — | — | — |
-| Fantastic Voyage (1984)(Quicksilva) | 8 | 3 | 2 | 0 | palettes, sprites | — | — |
-| Finders Keepers (1985)(Mastertronic)[Magic Knight 1] | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Firelord (1986)(Hewson Consultants) | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| Fantastic Voyage (1984)(Quicksilva) | 9 | 3 | 2 | 0 | palettes, sprites | — | — |
+| Finders Keepers (1985)(Mastertronic)[Magic Knight 1] | 7 | 2 | 2 | 0 | — | Yes | Yes |
+| Firelord (1986)(Hewson Consultants) | 4 | 3 | 2 | 0 | — | Yes | Yes |
 | Flying Shark (1987)(Firebird) | 1 | 2 | 2 | 0 | — | Yes | Yes |
 | Frank N Stein Re-booted (2011)(Colin Stewart) | 2 | 5 | 852 | 852 | sprites | — | — |
-| Fred (1983)(Indescomp)(es) | 2 | 5 | 30 | 0 | fonts, sprites, text, title | Yes | — |
-| Freddy Hardest (1987)(Dinamic Software) | 7 | 2 | 0 | 0 | — | — | — |
-| Galaxians (1982)(Artic Computing) | 4 | 2 | 0 | 0 | — | — | — |
+| Fred (1983)(Indescomp)(es) | 8 | 12 | 36 | 0 | fonts, sprites, text, title | Yes | — |
+| Freddy Hardest (1987)(Dinamic Software) | 19 | 2 | 0 | 0 | — | — | — |
+| Galaxians (1982)(Artic Computing) | 12 | 6 | 0 | 0 | — | — | — |
 | Game Over (1987)(Imagine)(128K)[re-release] | 1 | 4 | 195 | 195 | fonts, palettes, sprites | Yes | Yes |
-| Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 2 | 3 | 2 | 0 | — | Yes | Yes |
+| Game Over 2 (1988)(Dinamic)(ES)(en)[re-release] | 2 | 2 | 2 | 0 | — | Yes | Yes |
 | Gauntlet (1986)(US Gold) | 1 | 4 | 4 | 4 | palettes | — | Yes |
 | Ghosts 'n Goblins (1986)(Elite Systems) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Great Escape, The (1986)(Ocean) | 1 | 4 | 5 | 0 | sprites | Yes | Yes |
-| Green Beret (1986)(Imagine) | 1 | 5 | 5 | 5 | palettes | Yes | Yes |
-| Gryzor (1987)(Ocean)(48K-128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Great Escape, The (1986)(Ocean) | 6 | 4 | 5 | 0 | sprites | Yes | Yes |
+| Green Beret (1986)(Imagine) | 2 | 5 | 5 | 5 | palettes | Yes | Yes |
+| Gryzor (1987)(Ocean)(48K-128K) | 4 | 3 | 2 | 0 | — | Yes | Yes |
 | Gunfright (1985)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Gunrunner (1987)(Hewson Consultants) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Gunrunner (1987)(Hewson Consultants) | 8 | 3 | 2 | 0 | — | Yes | Yes |
 | Gyroscope (1985)(Melbourne House) | 4 | 5 | 2 | 0 | palettes, sprites | — | — |
 | H.A.T.E. (1989)(Gremlin Graphics) | 3 | 5 | 58 | 47 | sprites | — | — |
-| H.E.R.O. (1984)(Activision) | 5 | 2 | 0 | 0 | — | — | — |
-| Hard Drivin' (1989)(Domark)(128K) | 2 | 4 | 2 | 0 | — | Yes | Yes |
-| Head over Heels (1987)(Ocean)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Heartbroken (1989)(Atlantis Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Heartland (1986)(Odin Computer Graphics) | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| H.E.R.O. (1984)(Activision) | 11 | 8 | 0 | 0 | — | — | — |
+| Hard Drivin' (1989)(Domark)(128K) | 5 | 4 | 2 | 0 | — | Yes | Yes |
+| Harrier Attack! (1983)(Durell) | 7 | 5 | 24 | 0 | sprites | — | — |
+| Head over Heels (1987)(Ocean)(128K) | 2 | 3 | 2 | 0 | — | Yes | Yes |
+| Heartbroken (1989)(Atlantis Software) | 2 | 4 | 3 | 0 | — | Yes | Yes |
+| Heartland (1986)(Odin Computer Graphics) | 3 | 2 | 2 | 0 | — | Yes | Yes |
 | Herbert's Dummy Run (1985)(Mikro-Gen) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Highway Encounter (1985)(Vortex) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Hobgoblin (1991)(Atlantis) | 3 | 3 | 1 | 0 | sprites | — | — |
-| Hop 'n' Chop v1 (1995)(Redwood Designs)(48K-128K) | 3 | 5 | 1 | 0 | sprites | — | — |
+| Highway Encounter (1985)(Vortex) | 2 | 3 | 2 | 0 | — | Yes | Yes |
+| Hobgoblin (1991)(Atlantis) | 4 | 3 | 1 | 0 | sprites | — | — |
+| Hop 'n' Chop v1 (1995)(Redwood Designs)(48K-128K) | 5 | 7 | 1 | 0 | sprites | — | — |
 | Hudson Hawk (1991)(Ocean)(128K) | 2 | 5 | 0 | 0 | — | — | — |
-| Hydrofool (1987)(Faster Than Light) | 8 | 4 | 1 | 0 | palettes | — | — |
-| Hysteria (1987)(Software Projects) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Ikari Warriors (1988)(Elite Systems)(48K-128K) | 1 | 3 | 2 | 0 | title | — | Yes |
-| Impossaball (1987)(Hewson Consultants)(48K-128K) | 6 | 3 | 0 | 0 | — | — | — |
-| Impossamole (1990)(Gremlin Graphics Software) | 1 | 1 | 2 | 0 | — | Yes | Yes |
-| Incredible Shrinking Fireman, The (1986)(Mastertronic) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Inferno (1993)(Proxima Software) | 1 | 8 | 1 | 0 | — | Yes | — |
-| International Karate (1985)(System 3) | 4 | 2 | 0 | 0 | — | — | — |
+| Hydrofool (1987)(Faster Than Light) | 10 | 5 | 1 | 0 | palettes | — | — |
+| Hysteria (1987)(Software Projects) | 3 | 3 | 2 | 0 | — | Yes | Yes |
+| Ikari Warriors (1988)(Elite Systems)(48K-128K) | 7 | 3 | 2 | 0 | title | — | Yes |
+| Impossaball (1987)(Hewson Consultants)(48K-128K) | 10 | 5 | 0 | 0 | — | — | — |
+| Impossamole (1990)(Gremlin Graphics Software) | 4 | 5 | 5 | 0 | — | Yes | Yes |
+| Incredible Shrinking Fireman, The (1986)(Mastertronic) | 6 | 2 | 2 | 0 | — | Yes | Yes |
+| Inferno (1993)(Proxima Software) | 4 | 8 | 1 | 0 | — | Yes | — |
+| International Karate (1985)(System 3) | 9 | 3 | 0 | 0 | — | — | — |
 | Into the Eagle's Nest (1987)(Pandora)(128K) | 1 | 3 | 3 | 0 | sprites | Yes | Yes |
-| Jack the Nipper (1986)(Gremlin Graphics Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Jet Pac (1983)(Ultimate Play The Game)(16K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Jet Set Willy (1984)(Software Projects) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Jet Set Willy II (1985)(Software Projects) | 8 | 2 | 0 | 0 | — | — | — |
+| Jack the Nipper (1986)(Gremlin Graphics Software) | 5 | 3 | 2 | 0 | — | Yes | Yes |
+| Jack the Nipper II - In Coconut Capers (1987)(Gremlin Graphics Software) | 2 | 3 | 2 | 0 | — | Yes | Yes |
+| Jet Pac (1983)(Ultimate Play The Game)(16K) | 5 | 3 | 2 | 0 | — | Yes | Yes |
+| Jet Set Willy (1984)(Software Projects) | 8 | 2 | 2 | 0 | — | Yes | Yes |
+| Jet Set Willy II (1985)(Software Projects) | 14 | 6 | 0 | 0 | — | — | — |
 | Jilly's Farm Volume 1 - SokoBAArn! (2017)(Bob's Stuff) | 1 | 3 | 1 | 0 | — | Yes | — |
-| Knight Lore (1984)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Knight Tyme (1986)(Mastertronic Added Dimension)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Kokotoni Wilf (1984)(Elite Systems)(48K) | 9 | 2 | 0 | 0 | — | — | — |
-| Kosmos (1989)(Atlantis Software) | 8 | 4 | 2 | 0 | — | Yes | Yes |
-| La Abadia del Crimen (1988)(Opera Soft)(es) | 1 | 25 | 175 | 174 | fonts, hud, menus, palettes, sprites, text, tiles, title | Yes | Yes |
-| Laser Squad (1988)(Target Games) | 6 | 3 | 1 | 0 | sprites | — | — |
-| Light Force (1986)(Faster Than Light) | 1 | 4 | 100 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | — |
+| Knight Lore (1984)(Ultimate Play The Game) | 4 | 3 | 2 | 0 | — | Yes | Yes |
+| Knight Tyme (1986)(Mastertronic Added Dimension)(128K) | 4 | 3 | 2 | 0 | — | Yes | Yes |
+| Kokotoni Wilf (1984)(Elite Systems)(48K) | 11 | 4 | 0 | 0 | — | — | — |
+| Kosmos (1989)(Atlantis Software) | 9 | 5 | 2 | 0 | — | Yes | Yes |
+| La Abadia del Crimen (1988)(Opera Soft)(es) | 3 | 26 | 175 | 174 | fonts, hud, menus, palettes, sprites, text, tiles, title | Yes | Yes |
+| Laser Squad (1988)(Target Games) | 7 | 4 | 1 | 0 | sprites | — | — |
+| Light Force (1986)(Faster Than Light) | 9 | 10 | 105 | 0 | fonts, masks, menus, sprites, text, tiles | Yes | — |
 | Lode Runner (1984)(Software Projects)(128K) | 1 | 4 | 3 | 0 | playfields | Yes | Yes |
-| Lunar Jetman (1983)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| M.O.V.I.E. (1986)(Imagine) | 1 | 5 | 2 | 0 | — | Yes | Yes |
-| Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(128K)(ES) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Lunar Jetman (1983)(Ultimate Play The Game) | 3 | 3 | 2 | 0 | — | Yes | Yes |
+| M.O.V.I.E. (1986)(Imagine) | 9 | 5 | 2 | 0 | — | Yes | Yes |
+| Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(128K)(ES) | 5 | 3 | 2 | 0 | — | Yes | Yes |
 | Mad Mix Game (1988)(Topo Soft)(ES) | 10 | 3 | 64 | 41 | palettes, sprites | — | — |
 | Majikazo (2012)(RetroWorks) | 2 | 2 | 1 | 0 | sprites | — | — |
-| Manic Miner (1983)(Bug-Byte Software) | 1 | 2 | 2 | 0 | sprites | — | Yes |
-| Marsport (1985)(Gargoyle Games) | 8 | 3 | 0 | 0 | — | — | — |
-| Martianoids (1987)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Manic Miner (1983)(Bug-Byte Software) | 9 | 2 | 2 | 0 | sprites | — | Yes |
+| Marsport (1985)(Gargoyle Games) | 9 | 4 | 0 | 0 | — | — | — |
+| Martianoids (1987)(Ultimate Play The Game) | 3 | 3 | 2 | 0 | — | Yes | Yes |
 | Match Day (1984)(Ocean) | 1 | 5 | 8 | 8 | palettes, sprites | Yes | — |
-| Match Day II (1987)(Ocean) | 1 | 2 | 3 | 0 | sprites | Yes | Yes |
-| Match Point (1984)(Sinclair Research) | 4 | 2 | 0 | 0 | — | — | — |
-| Mercenary - Escape from Targ (1987)(Novagen) | 2 | 5 | 0 | 0 | — | — | — |
+| Match Day II (1987)(Ocean) | 7 | 9 | 9 | 0 | sprites | Yes | Yes |
+| Match Point (1984)(Sinclair Research) | 7 | 5 | 0 | 0 | — | — | — |
+| Mercenary - Escape from Targ (1987)(Novagen) | 8 | 8 | 0 | 0 | — | — | — |
 | Metabolis (1985)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Midnight Resistance (1990)(Ocean)(128K) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Mikie (1985)(Imagine) | 5 | 3 | 0 | 0 | — | — | — |
-| Misterio del Nilo, El (1987)(Zigurat Software) | 6 | 2 | 0 | 0 | — | — | — |
-| Moley Christmas (1987)(Gremlin Graphics Software - Your Sinclair) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Monty is Innocent (1985)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Monty on the Run (1985)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| Midnight Resistance (1990)(Ocean)(128K) | 3 | 2 | 2 | 0 | — | Yes | Yes |
+| Mikie (1985)(Imagine) | 7 | 3 | 0 | 0 | — | — | — |
+| Misterio del Nilo, El (1987)(Zigurat Software) | 9 | 5 | 0 | 0 | — | — | — |
+| Moley Christmas (1987)(Gremlin Graphics Software - Your Sinclair) | 2 | 2 | 2 | 0 | — | Yes | Yes |
+| Monty is Innocent (1985)(Gremlin Graphics Software) | 2 | 2 | 2 | 0 | — | Yes | Yes |
+| Monty on the Run (1985)(Gremlin Graphics Software) | 4 | 2 | 2 | 0 | — | Yes | Yes |
 | Ms. Pac-Man (1984)(Atarisoft)(128K) | 3 | 2 | 0 | 0 | — | — | — |
-| Navy Moves (1988)(Dinamic Software)(Part 1) | 4 | 5 | 0 | 0 | — | — | — |
-| Navy SEALs (1991)(Ocean)(128K) | 4 | 2 | 0 | 0 | — | — | — |
-| Nebulus (1987)(Hewson Consultants) | 6 | 3 | 0 | 0 | — | — | — |
-| Nemesis the Warlock (1987)(Erbe Software)[re-release] | 2 | 2 | 2 | 0 | — | Yes | Yes |
-| Nether Earth (1987)(Argus Press Software) | 6 | 3 | 0 | 0 | — | — | — |
+| Navy Moves (1988)(Dinamic Software)(Part 1) | 7 | 7 | 0 | 0 | — | — | — |
+| Navy SEALs (1991)(Ocean)(128K) | 11 | 4 | 0 | 0 | — | — | — |
+| Nebulus (1987)(Hewson Consultants) | 10 | 7 | 0 | 0 | — | — | — |
+| Nemesis the Warlock (1987)(Erbe Software)[re-release] | 3 | 4 | 3 | 0 | — | Yes | Yes |
+| Nether Earth (1987)(Argus Press Software) | 9 | 6 | 0 | 0 | — | — | — |
 | New Zealand Story, The (1989)(Ocean)(48K-128K) | 2 | 4 | 25 | 25 | palettes, sprites | Yes | Yes |
 | Nightshade (1985)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Nodes of Yesod (1985)(Odin Computer Graphics)(128K) | 1 | 5 | 5 | 5 | palettes, sprites | Yes | Yes |
+| Nodes of Yesod (1985)(Odin Computer Graphics)(128K) | 3 | 5 | 5 | 5 | palettes, sprites | Yes | Yes |
 | North Star (1988)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Oddi The Viking (2010)(Digital Brains) | 3 | 3 | 1 | 0 | palettes | — | — |
-| Official Father Christmas Game, The (1989)(Alternative) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Olli & Lissa - The Ghost of Shilmoore Castle (1986)(Firebird Software) | 2 | 3 | 2 | 0 | — | Yes | Yes |
-| Olli & Lissa II - Halloween (1987)(Silverbird Software) | 4 | 3 | 2 | 0 | — | Yes | Yes |
-| Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters) | 4 | 3 | 2 | 0 | — | Yes | Yes |
-| Operation Wolf (1988)(Ocean) | 7 | 9 | 0 | 0 | — | — | — |
-| Pac-Mania (1988)(Grandslam)(128K) | 1 | 3 | 4 | 0 | sprites | Yes | Yes |
+| Oddi The Viking (2010)(Digital Brains) | 4 | 4 | 1 | 0 | palettes | — | — |
+| Official Father Christmas Game, The (1989)(Alternative) | 6 | 2 | 2 | 0 | — | Yes | Yes |
+| Olli & Lissa - The Ghost of Shilmoore Castle (1986)(Firebird Software) | 3 | 3 | 2 | 0 | — | Yes | Yes |
+| Olli & Lissa II - Halloween (1987)(Silverbird Software) | 5 | 3 | 2 | 0 | — | Yes | Yes |
+| Olli & Lissa III - The Candlelight Adventure (1989)(Codemasters) | 5 | 3 | 2 | 0 | — | Yes | Yes |
+| Operation Wolf (1988)(Ocean) | 23 | 13 | 0 | 0 | — | — | — |
+| Pac-Mania (1988)(Grandslam)(128K) | 5 | 3 | 4 | 0 | sprites | Yes | Yes |
 | Page and the Curse of the Pharaoh (2015-01-23)(T.D.F. micro-visions)(48K-128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Paperboy (1986)(Elite Systems) | 8 | 5 | 38 | 38 | sprites | — | — |
-| Pentagram (1986)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Paperboy (1986)(Elite Systems) | 12 | 9 | 38 | 38 | sprites | — | — |
+| Pentagram (1986)(Ultimate Play The Game) | 3 | 3 | 2 | 0 | — | Yes | Yes |
 | Phantomas (1986)(Dinamic)(ES) | 9 | 5 | 0 | 0 | — | — | — |
-| Pinball Wizard (1983)(CP)(16K) | 5 | 5 | 1 | 0 | sprites | — | — |
+| Pinball Wizard (1983)(CP)(16K) | 8 | 6 | 1 | 0 | sprites | — | — |
 | Platoon (1988)(Ocean)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Pogo (1984)(Ocean Software) | 6 | 9 | 0 | 0 | — | — | — |
-| Pssst (1983)(Ultimate Play The Game)[16K] | 3 | 3 | 2 | 0 | — | Yes | Yes |
+| Pogo (1984)(Ocean Software) | 10 | 13 | 0 | 0 | — | — | — |
+| Pssst (1983)(Ultimate Play The Game)[16K] | 6 | 5 | 3 | 0 | — | Yes | Yes |
 | Pyjamarama (1984)(Mikro-Gen) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Quazatron (1986)(Hewson Consultants) | 1 | 13 | 2 | 0 | palettes | — | Yes |
+| Quazatron (1986)(Hewson Consultants) | 2 | 13 | 2 | 0 | palettes | — | Yes |
 | R-Type (1988)(Electric Dreams Software) | 7 | 12 | 2 | 0 | — | Yes | Yes |
 | R-Type (1988)(Electric Dreams Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Rambo - First Blood Part II (1985)(Ocean) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Rebelstar - 1 Player (1986)(Firebird) | 5 | 2 | 1 | 0 | sprites | — | — |
+| Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K) | 10 | 2 | 2 | 0 | — | Yes | Yes |
+| Rambo - First Blood Part II (1985)(Ocean) | 2 | 3 | 2 | 0 | — | Yes | Yes |
+| Rebelstar - 1 Player (1986)(Firebird) | 8 | 5 | 1 | 0 | sprites | — | — |
 | Renegade (1987)(Imagine)(128K) | 1 | 4 | 2 | 0 | — | Yes | Yes |
 | Renegade III - The Final Chapter (1989)(Imagine Software)[48-128K] | 1 | 3 | 6 | 0 | playfields | Yes | Yes |
-| Rex (1988)(Martech)(128K) | 6 | 2 | 0 | 0 | — | — | — |
-| Rick Dangerous (1989)(Firebird Software)[48-128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Rex (1988)(Martech)(128K) | 8 | 2 | 0 | 0 | — | — | — |
+| Rick Dangerous (1989)(Firebird Software)[48-128K] | 6 | 3 | 2 | 0 | — | Yes | Yes |
 | Rick Dangerous 2 (1990)(Micro Style)(48K-128K) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Road Runner and Wile E. Coyote (1991)(Hi-Tec Software)[48-128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Robin of the Wood (1985)(Odin Computer Graphics) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Robocop (1988)(Ocean)[128K] | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| RoboCop 2 (1990)(Ocean) | 6 | 3 | 0 | 0 | — | — | — |
+| Road Runner and Wile E. Coyote (1991)(Hi-Tec Software)[48-128K] | 4 | 6 | 4 | 0 | — | Yes | Yes |
+| Robin of the Wood (1985)(Odin Computer Graphics) | 5 | 2 | 2 | 0 | — | Yes | Yes |
+| Robocop (1988)(Ocean)[128K] | 4 | 3 | 2 | 0 | — | Yes | Yes |
+| RoboCop 2 (1990)(Ocean) | 10 | 4 | 0 | 0 | — | — | — |
 | Rocky Horror Show, The (1985)(CRL Group) | 4 | 5 | 0 | 0 | — | — | — |
-| Rod-Land (1991)(Storm) | 6 | 5 | 317 | 244 | palettes, sprites | — | — |
-| Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Rod-Land (1991)(Storm) | 7 | 6 | 317 | 244 | palettes, sprites | — | — |
+| Ruff and Reddy in the Space Adventure (1990)(Hi-Tec)(128K) | 5 | 3 | 2 | 0 | — | Yes | Yes |
 | Sabre Wulf (1984)(Ultimate Play The Game) | 1 | 7 | 2 | 0 | — | Yes | Yes |
-| Sai Combat (1986)(Mirrorsoft) | 7 | 5 | 57 | 13 | palettes, sprites | — | — |
-| Scooby Doo in the Castle Mystery (1986)(Elite Systems) | 1 | 3 | 2 | 0 | — | Yes | Yes |
+| Sai Combat (1986)(Mirrorsoft) | 11 | 9 | 57 | 13 | palettes, sprites | — | — |
+| Scooby Doo in the Castle Mystery (1986)(Elite Systems) | 3 | 3 | 2 | 0 | — | Yes | Yes |
 | Seymour at the Movies (1991)(Codemasters)[128K] | 1 | 8 | 1 | 0 | — | Yes | — |
 | Silkworm (1989)(Virgin Games)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
 | Simpsons - Bart vs the Space Mutants (1991)(Ocean)[128K] | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Sir Fred (1986)(Made in Spain) | 12 | 3 | 0 | 0 | — | — | — |
-| Sir Lancelot (1984)(Melbourne House) | 7 | 2 | 0 | 0 | — | — | — |
-| Smash TV (1991)(Ocean)(128K) | 1 | 2 | 2 | 0 | — | Yes | Yes |
+| Sir Fred (1986)(Made in Spain) | 15 | 6 | 0 | 0 | — | — | — |
+| Sir Lancelot (1984)(Melbourne House) | 12 | 7 | 0 | 0 | — | — | — |
+| Smash TV (1991)(Ocean)(128K) | 2 | 2 | 2 | 0 | — | Yes | Yes |
 | Snare (1992)(Beyond Belief)(128K) | 3 | 2 | 0 | 0 | — | — | — |
-| Soldier of Fortune (1988)(Firebird) | 2 | 2 | 0 | 0 | — | — | — |
-| Solomon's Key (1987)(U.S. Gold) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Space Harrier (1986)(Elite Systems) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Spellbound (1985)(Mastertronic Added Dimension)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Spindizzy (1986)(Electric Dreams) | 6 | 3 | 0 | 0 | — | — | — |
+| Soldier of Fortune (1988)(Firebird) | 4 | 4 | 0 | 0 | — | — | — |
+| Solomon's Key (1987)(U.S. Gold) | 2 | 3 | 2 | 0 | — | Yes | Yes |
+| Space Harrier (1986)(Elite Systems) | 4 | 3 | 2 | 0 | — | Yes | Yes |
+| Spellbound (1985)(Mastertronic Added Dimension)(128K) | 2 | 3 | 2 | 0 | — | Yes | Yes |
+| Spindizzy (1986)(Electric Dreams) | 7 | 3 | 0 | 0 | — | — | — |
 | Starquake (1985)(Bubble Bus) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Stormbringer (1987)(Mastertronic Added Dimension)[128K][Magic Knight 4] | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Stormlord (1989)(Hewson Consultants) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Super Tank Simulator (1989)(Codemasters) | 1 | 32 | 4 | 3 | palettes, sprites | Yes | — |
-| Switchblade (1991)(Gremlin Graphics) | 5 | 2 | 1 | 0 | palettes | — | — |
-| Target - Renegade (1988)(Imagine)(128K) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Terra Cresta (1986)(Imagine)(128K) | 2 | 3 | 0 | 0 | — | — | — |
-| Terramex (1987)(Grandslam Entertainments)(128K) | 6 | 5 | 0 | 0 | — | — | — |
+| Stormbringer (1987)(Mastertronic Added Dimension)[128K][Magic Knight 4] | 5 | 3 | 2 | 0 | — | Yes | Yes |
+| Stormlord (1989)(Hewson Consultants) | 3 | 5 | 3 | 0 | — | Yes | Yes |
+| Super Tank Simulator (1989)(Codemasters) | 3 | 34 | 5 | 3 | palettes, sprites | Yes | — |
+| Switchblade (1991)(Gremlin Graphics) | 6 | 2 | 1 | 0 | palettes | — | — |
+| Target - Renegade (1988)(Imagine)(128K) | 5 | 3 | 2 | 0 | — | Yes | Yes |
+| Terra Cresta (1986)(Imagine)(128K) | 5 | 3 | 0 | 0 | — | — | — |
+| Terramex (1987)(Grandslam Entertainments)(128K) | 10 | 8 | 0 | 0 | — | — | — |
 | That Sinking Feeling (2017-08-02)(Sunteam)(48K-128K) | 1 | 4 | 7 | 7 | fonts, palettes, sprites, tiles | Yes | Yes |
-| Three Weeks in Paradise (1985)(Mikro-Gen)(48K) | 4 | 2 | 0 | 0 | — | — | — |
-| Three Weeks in Paradise (1986)(Mikro-Gen)(128K) | 1 | 4 | 2 | 0 | — | Yes | Yes |
-| Through the Trap Door (1987)(Piranha) | 8 | 3 | 0 | 0 | — | — | — |
-| Thrust (1986)(Firebird) | 5 | 9 | 0 | 0 | — | — | — |
-| Thunderbirds (1989)(Grandslam)(128K) | 5 | 2 | 0 | 0 | — | — | — |
-| Tir Na Nog (1984)(Gargoyle Games) | 6 | 9 | 180 | 174 | palettes, sprites | — | — |
-| Trantor - The Last Stormtrooper (1987)(Go!) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Tranz Am (1983)(Ultimate Play The Game)[16K] | 3 | 3 | 2 | 0 | — | Yes | Yes |
-| Trashman (1984)(New Generation) | 2 | 3 | 60 | 60 | sprites | — | — |
-| Turmoil (1984)(Bug-Byte) | 4 | 3 | 60 | 59 | palettes, sprites | — | — |
+| Three Weeks in Paradise (1985)(Mikro-Gen)(48K) | 12 | 9 | 0 | 0 | — | — | — |
+| Three Weeks in Paradise (1986)(Mikro-Gen)(128K) | 6 | 4 | 2 | 0 | — | Yes | Yes |
+| Through the Trap Door (1987)(Piranha) | 14 | 8 | 0 | 0 | — | — | — |
+| Thrust (1986)(Firebird) | 9 | 13 | 0 | 0 | — | — | — |
+| Thunderbirds (1989)(Grandslam)(128K) | 6 | 2 | 0 | 0 | — | — | — |
+| Tir Na Nog (1984)(Gargoyle Games) | 9 | 12 | 180 | 174 | palettes, sprites | — | — |
+| Trantor - The Last Stormtrooper (1987)(Go!) | 5 | 2 | 2 | 0 | — | Yes | Yes |
+| Tranz Am (1983)(Ultimate Play The Game)[16K] | 5 | 5 | 3 | 0 | — | Yes | Yes |
+| Trashman (1984)(New Generation) | 6 | 6 | 60 | 60 | sprites | — | — |
+| Turmoil (1984)(Bug-Byte) | 6 | 5 | 60 | 59 | palettes, sprites | — | — |
 | Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K] | 1 | 8 | 15 | 0 | music | — | Yes |
-| Under Ground (1988)(System 4)(ES) | 6 | 4 | 1 | 0 | sprites | — | — |
-| Underwurlde (1984)(Ultimate Play The Game) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Uridium (1985)(Hewson Consultants) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Uridium Plus (1987)(Andrew Braybrook - Dominic Robinson) | 2 | 2 | 1 | 0 | sprites | — | — |
-| Venturama (1992)(Your Sinclair) | 2 | 5 | 1 | 0 | sprites | — | — |
-| Video Pool (1985)(Oxford Computer Publishing) | 6 | 3 | 1 | 0 | sprites | — | — |
-| Wanted! Monty Mole (1984)(Gremlin Graphics Software) | 1 | 2 | 2 | 0 | — | Yes | Yes |
-| Way of the Tiger (1986)(Kixx) | 7 | 2 | 0 | 0 | — | — | — |
-| Where Time Stood Still (1988)(Ocean) | 1 | 2 | 106 | 0 | fonts, hud, inventory, maps, masks, menus, music, playfields, sfx, sprites, text, tiles | Yes | — |
-| Winter Sports (1985)(Electric Dreams Software) | 1 | 5 | 2 | 0 | — | Yes | Yes |
-| Wizball (1987)(Ocean)[48-128K] | 1 | 5 | 15 | 0 | hud, music, playfields, sprites | — | Yes |
+| Under Ground (1988)(System 4)(ES) | 8 | 6 | 1 | 0 | sprites | — | — |
+| Underwurlde (1984)(Ultimate Play The Game) | 3 | 3 | 2 | 0 | — | Yes | Yes |
+| Uridium (1985)(Hewson Consultants) | 2 | 3 | 2 | 0 | — | Yes | Yes |
+| Uridium Plus (1987)(Andrew Braybrook - Dominic Robinson) | 3 | 3 | 1 | 0 | sprites | — | — |
+| Venturama (1992)(Your Sinclair) | 6 | 9 | 1 | 0 | sprites | — | — |
+| Video Pool (1985)(Oxford Computer Publishing) | 8 | 5 | 1 | 0 | sprites | — | — |
+| Wanted! Monty Mole (1984)(Gremlin Graphics Software) | 6 | 7 | 6 | 0 | — | Yes | Yes |
+| Way of the Tiger (1986)(Kixx) | 9 | 4 | 0 | 0 | — | — | — |
+| Where Time Stood Still (1988)(Ocean) | 5 | 4 | 107 | 0 | fonts, hud, inventory, maps, masks, menus, music, playfields, sfx, sprites, text, tiles | Yes | — |
+| Who Dares Wins II (1986)(Alligata Software) | 9 | 2 | 0 | 0 | — | — | — |
+| Winter Sports (1985)(Electric Dreams Software) | 3 | 7 | 3 | 0 | — | Yes | Yes |
+| Wizball (1987)(Ocean)[48-128K] | 5 | 5 | 15 | 0 | hud, music, playfields, sprites | — | Yes |
 | Yie Ar Kung-Fu (1985)(Imagine Software) | 1 | 3 | 2 | 0 | — | Yes | Yes |
-| Zynaps (1987)(Hewson Consultants) | 9 | 2 | 1 | 0 | palettes | — | — |
+| Zynaps (1987)(Hewson Consultants) | 11 | 4 | 1 | 0 | palettes | — | — |

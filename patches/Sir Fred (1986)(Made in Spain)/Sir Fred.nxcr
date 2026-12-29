@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.sir-fred",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "sir-fred",
     "title": "Sir Fred"
@@ -157,6 +157,42 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-12": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Mikro-Gen)[re-release].z80",
+          "kind": "z80",
+          "size": 41827,
+          "sha256": "51d31b2417716c4060959e5055f003d0bb4b568133f4ab6e5241469532f12a40"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Mikro-Gen)[re-release] [2].z80",
+          "kind": "z80",
+          "size": 44470,
+          "sha256": "ca019fea7fa0f3f42b58cb3d6259563973ed7c20d394c33b700b33e026ae8de3"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Mikro-Gen, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Sir Fred (1986)(Mikro-Gen)[re-release].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "bf18dd4cd87a0f73ce38bc30a9283771057004b7f55045fff0afd12b26482e6c"
+        }
+      ]
     }
   },
   "views": {
@@ -198,10 +234,13 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-0"
+        "target-0",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
-      "banks_sha256": "d41a8d50f321717a838dadb8c225ef90f14fa98704f4254e4cb74b5cd3810b2c",
+      "banks_sha256": "1f5fafcd4a11278dda9808f35d526fd7079685536d82c7234f77e3ba8d597f5c",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -228,13 +267,52 @@
         "target-9",
         "target-10",
         "target-11",
-        "target-0"
+        "target-0",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
-      "banks_sha256": "82f33c5c8f1b7562efb14971617267e1cb421a956d18eb1b561ae88645c7d562",
+      "banks_sha256": "795e260c24ec71dae11a41d55d8c01191f91205b8b7ea95a4000dac710ba241e",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "08426b7532eaa63eed9cfc532a5324d8acf4108bafc1166fe90d86cc87b1b2bc",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "eaa1229c4dd4037a9c0415225802353cc8ea5058fab7c83ed0d0729132778a86",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-14": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-14"
+      ],
+      "mask": [],
+      "banks_sha256": "5ec51e053d9b24ba708775f2eb42324acd0f00caa847a03be4fe74268fa0c7ed",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -251,6 +329,20 @@
       "description": "figures without the 1-pixel outline round them; the default build has it",
       "verification": "Reconstruct the listed view from the matching original and verify its layout hash.",
       "views": [
+        "set-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
         "set-0"
       ]
     }
@@ -279,8 +371,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.5",
-    "patch_sha256": "8365a93a792da34feb1a0d777c266de3e42523975272db6cfd30a1dfdff69bb1",
+    "patch_version": "1.7",
+    "patch_sha256": "3458ac6fa57cd2c38db2ddfa67856fd8bad9209f35600ed3c5153b391c94e315",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -302,15 +394,16 @@
     "patch_info": {
       "publisher": "Made in Spain, 1986",
       "patch_by": "Bleugh",
-      "version": "1.5",
       "mark": "bronze",
+      "version": "1.7",
       "build": "sir_fred_sprites",
-      "nex_md5": "1fcb0585f40d193ac717cc75d8e8be7c",
+      "nex_md5": "daca77872f49571693490889a9f5ca8e",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Bronze. An earlier version was played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-24; this version has not been yet.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "changes": "1.6: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.7: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "b80686f56798b7692cac76b67d90cd7e85e18f7ea0923153ee028084b8fa0b66",
     "patch_proof": {

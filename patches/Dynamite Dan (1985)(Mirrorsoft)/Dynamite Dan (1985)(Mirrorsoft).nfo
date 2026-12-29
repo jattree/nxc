@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dynamite Dan
   Publisher   Mirrorsoft, 1985
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -15,9 +15,11 @@
   File        Dynamite Dan (1985)(Mirrorsoft).z80
   MD5         3470d12b21edb24d6b665dfac5e8d84d
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.
@@ -51,6 +53,7 @@
               1.4: Enhanced colours (a menu choice, off by default): Dan and
               the enemies painted as sprites
               1.4: the loading picture shows while the patch applies
+              1.5: G and H held together in play open the cheats.
 
   Note        Keys: a key on the loading screen, then ENTER on the menu. In
               play A left, S right, SPACE jump, P pause, Q quit. On by
@@ -66,7 +69,8 @@
               repay the hook from); once in a few hundred frames Dan's sprite
               is a frame ahead of his own pixels. Missing: no Enhanced colour
               set; five archive cheats (never shown to work, or ask for a
-              value); the ending not reached in testing.
+              value); the ending not reached in testing. Hold G and H together
+              in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

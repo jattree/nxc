@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.mad-mix-2-en-el-castillo-de-los-fantasmas-1990-topo-soft-128k-es",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "mad-mix-2-en-el-castillo-de-los-fantasmas",
     "title": "Mad Mix 2 - en el Castillo de los Fantasmas"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.mad-mix-2",
         "name": "mad_mix_2",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -32,6 +32,54 @@
           "sha256": "9d0b409672ac5a43b20725ca66087a35ac8fd92e027ff88468dc24028c6a7daf"
         }
       ]
+    },
+    "target-1": {
+      "release": "Topo Soft, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(48K-128K)(ES)(Tape 2 of 2 Side A)[m tzxtools].tap",
+          "kind": "tap",
+          "size": 80610,
+          "sha256": "be759917b542960d91c3de375302528d942e9cbfdc88da477a4aeea610ef6dd8"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Topo Soft, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(48K-128K)(ES).tzx",
+          "kind": "tzx",
+          "size": 66327,
+          "sha256": "35fa23312dfd01a62e02357b6113acd775c61c17a2bb6bf4c83026dc01664e22"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Topo Soft, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Mad Mix 2 (1990)(Topo Soft)(48K-128K)(ES)(Tape 2 of 2 Side A).tzx",
+          "kind": "tzx",
+          "size": 80786,
+          "sha256": "59baa40ad94e8445b680b1c0d2f714e7595e1c08ef01a23356cc44a4d7c0a083"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Topo Soft, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Mad Mix 2 - en el Castillo de los Fantasmas (1990)(Topo Soft)(48K-128K)(ES)[a].tzx",
+          "kind": "tzx",
+          "size": 80912,
+          "sha256": "9c5cf9a65d758d5bc15b584578fbfae51bdefb508a59154b8d3ade308309ede2"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +87,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "b5947090c9395d57c1ab6c6c54ec364c2beb24ff669506776fcd3780336c0fb2",
@@ -52,10 +104,14 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "704903379390af4519a91e9fb58bcb6de751f3492953de7854a8d8f3e74aa5e1",
+      "banks_sha256": "c323d07c11b97fdf27b48da5c62d09e9bee4887e8ac330ce69957f18a4388954",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -72,10 +128,14 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "d0378ec6822899ac5e1ac4288d50f15ed022df8dc9f30c8dd9ffb84c3e5d9493",
+      "banks_sha256": "3e774295b3a74d1281c81ba2bcf27bef9d9978fd23e1295e70166ee0f60becca",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -93,7 +153,11 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0"
+          "target-0": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0",
+          "target-1": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0",
+          "target-2": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0",
+          "target-3": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0",
+          "target-4": "8c2e23128421a92290905573102804b46ff1cb08f73756288893b0d6fb79c2b0"
         }
       },
       "spans": []
@@ -124,6 +188,20 @@
       "effect": "display",
       "description": "The Spec256 colours as the set has them, the whole picture and the panel, stages 1 to 3. Stages 4 to 9 stay as the original.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -138,8 +216,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "8125129d693cf9546a81454c31dc02d663c3bd674d79825e5b32c7c9c67577f9",
-    "patch_version": "1.1",
+    "patch_sha256": "87e94cc2321bf2c4ca2208b6f7ee10bf30345b4d242a0ec76625cede3ccb53c9",
+    "patch_version": "1.3",
     "sets": [
       {
         "stream": 0,
@@ -186,16 +264,16 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jao Paulo",
       "fix_label": "NexClash build",
-      "version": "1.1",
       "build_screen": "nex",
+      "version": "1.3",
       "build": "mad_mix_2 v1.1 (NexClash main c086e2b + engine mad_mix_2, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",
-      "notes": "Keys: T fire and start, R up, C down, D left, F right, P pause (any key resumes), V music on or off. Options: Kempston joystick, or Q A O P Space (T then pauses). Default: the original look, no clash to remove. Enhanced (off): the Spec256 colours, the whole picture and the panel on Layer 2, stages 1 to 3. Known issues: pace in JNext, Enhanced, +0.09 to +0.26% against the original over 800 updates, 5 seeds; quiet thirds +0.02 to +0.38%, busy thirds +0.07 to +0.26%; slowest 20 updates +2.95%. Enhanced is original colours in stages 4 to 9 (the set holds only the first three), on the menus, the STAGE screen, the game over screen. The set's READY box keeps the screen's blue. Missing: colours for stages 4 to 9; natural play past stage 1 (stages by a test copy).",
+      "notes": "Keys: T fire and start, R up, C down, D left, F right, P pause (any key resumes), V music on or off. Options: Kempston joystick, or Q A O P Space (T then pauses). Default: the original look, no clash to remove. Enhanced (off): the Spec256 colours, the whole picture and the panel on Layer 2, stages 1 to 3. Known issues: pace in JNext, Enhanced, +0.09 to +0.26% against the original over 800 updates, 5 seeds; quiet thirds +0.02 to +0.38%, busy thirds +0.07 to +0.26%; slowest 20 updates +2.95%. Enhanced is original colours in stages 4 to 9 (the set holds only the first three), on the menus, the STAGE screen, the game over screen. The set's READY box keeps the screen's blue. Missing: colours for stages 4 to 9; natural play past stage 1 (stages by a test copy). Hold G and H together in play for the cheats.",
       "enhanced_1": "The Spec256 colours as the set has them, the whole picture and the panel, stages 1 to 3. Stages 4 to 9 stay as the original.",
-      "changes": "1.0: the copy to the screen no longer writes port 0xFF, which on a Next is Timex hi-colour; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe; the game takes random numbers from ROM bytes); the tape's loading screen; three tested options; Enhanced colours, a menu option, off by default, from the Spec256 set by Jao Paulo, as they are: the whole play window on a double-buffered Layer 2, flipped in the top border, with the original still running and on the ULA underneath; each original routine's exact time kept | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing",
+      "changes": "1.0: the copy to the screen no longer writes port 0xFF, which on a Next is Timex hi-colour; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe; the game takes random numbers from ROM bytes); the tape's loading screen; three tested options; Enhanced colours, a menu option, off by default, from the Spec256 set by Jao Paulo, as they are: the whole play window on a double-buffered Layer 2, flipped in the top border, with the original still running and on the ULA underneath; each original routine's exact time kept | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "The archive's Infinite lives for this release, tested alone in the simulator, 3 seeds x 7,000 frames, same keys with and without it: none lost against 1, 4 and 5. Kempston joystick (the game's own mode 2) and Q A O P Space (the game's key table): tested the same way, 3 seeds; without the option those inputs do nothing.",
-      "nex_md5": "1c1d116585a067ecdaa89c3fc1a38762"
+      "nex_md5": "e175f41c130ea51e66086aae10a81b64"
     },
     "patch_proof": {
       "replay": "Default: unchanged from 1.0, byte for byte (40067 frames IDENTICAL). Enhanced: 4 scripted recordings, 70074 frames, 133046 hooks run original and build from one state: every register including R, all RAM but the changed bytes and the stack below SP, clock, MMU and write map: IDENTICAL; 4163 pictures, 115098624 pixels, against an independent model, after every hook and every flip; 14 broken builds caught; 402 cases of the handler interrupting a hook: picture and RAM as without it; the start-up exact with and without NEXLOAD",

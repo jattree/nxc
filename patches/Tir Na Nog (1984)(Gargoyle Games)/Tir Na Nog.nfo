@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Tir Na Nog
   Publisher   Gargoyle Games, 1984
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -32,15 +32,29 @@
               Arabesque].tzx
   MD5         a48b0d75fb8a757babd0ce9c2d3c39da
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Tir Na Nog (1984)(Gargoyle Games).z80
+  MD5         ac3900f335deb9acde18b9398cf8236b
+
+  File        Tir Na Nog (1984)(Gargoyle Games).sna
+  MD5         69c6893f39801461cd00a3ed1a688c4f
+
+  File        Tir Na Nog (1984)(Gargoyle Games)[a][aka Arabesque].z80
+  MD5         238f2f4c9ebadd8495c2734814fc8599
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Pace        original (-0.06% measured)
+
+  Changes     1.2: accepts 3 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        New features: Joystick plays the game's keys (option). Options
               on the menu, all off by default: Original see-through: The

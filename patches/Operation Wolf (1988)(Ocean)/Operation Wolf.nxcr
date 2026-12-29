@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.operation-wolf",
-  "revision": 1,
+  "revision": 4,
   "game": {
     "id": "operation-wolf",
     "title": "Operation Wolf"
@@ -97,6 +97,198 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-7": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 134603,
+          "sha256": "ce354fa0c69da1766920b05fc15f50b9a214629f5545c252b66f5343eccf6033"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 134603,
+          "sha256": "2173852a267e3e0a723967d7d1e4015309d3fe08554664d79f5fb236b0fbd306"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Biz, The - Operation Wolf (1990)(Ocean)(Side A).tzx",
+          "kind": "tzx",
+          "size": 134757,
+          "sha256": "fd03b89e78ecf64f7fdda7aefd448ba92e19ebaaec0068e414b9e96a4a1c8844"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Biz, The - Operation Wolf (1990)(Ocean)(Side B).tzx",
+          "kind": "tzx",
+          "size": 136329,
+          "sha256": "d7a1a51fe755a7ce480afa0640cfc10e383a64c02d8bd3a0164d0a7d34343367"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Battle Stations - Operation Wolf (19xx)(Ocean)(Side A).tzx",
+          "kind": "tzx",
+          "size": 134582,
+          "sha256": "bfae4b731411078d81b138217e30342542df68ac45a19e5e44d06c0c27eaebd3"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Battle Stations - Operation Wolf (19xx)(Ocean)(128K)(Side B).tzx",
+          "kind": "tzx",
+          "size": 135695,
+          "sha256": "89e7bdfc3b41ca3b058bd39810c0ec6366bc3aeb748d3cb2f70271c21d53c682"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 20 - Operation Wolf (1991)(Hit Squad, The)(128K).tzx",
+          "kind": "tzx",
+          "size": 136451,
+          "sha256": "a49ea3856730c55a3ca814135ce671a8dd00639b62f3f61c3f9932eadcce0ba8"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 20 - Operation Wolf (1991)(Hit Squad, The)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 134880,
+          "sha256": "f0b48c4412c95e1bf8d48138a0925c7dddbe59c258557e9f735440823df1a051"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean)(128K)[a].tzx",
+          "kind": "tzx",
+          "size": 135664,
+          "sha256": "996bee97ed8d00c60476130b401a8b0744210ff90a924b98709047926ff5da07"
+        }
+      ]
+    },
+    "target-16": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean)(128K)[t].tap",
+          "kind": "tap",
+          "size": 127101,
+          "sha256": "fd499a7c2d33403dc4677cbd1973d172e3583d5aeb5b39c098b353230247953e"
+        }
+      ]
+    },
+    "target-17": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean)(128K)[t].tzx",
+          "kind": "tzx",
+          "size": 127159,
+          "sha256": "d0dfb07ad50199011f7785bc9c112a35cc3c0db238d0d871a0390e72d22780da"
+        }
+      ]
+    },
+    "target-18": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean)(128K).tzx",
+          "kind": "tzx",
+          "size": 135695,
+          "sha256": "c5f1b34d78dd7192e9888f645124931b1bb93583cbdc0bea3f6f1301049757c3"
+        }
+      ]
+    },
+    "target-19": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean)(128K)[a].z80",
+          "kind": "z80",
+          "size": 119529,
+          "sha256": "09bb880e716896e943011de19d164326cbbf48650e0860b20db6dc013d3db3b8"
+        }
+      ]
+    },
+    "target-20": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean)(128K)[a3].z80",
+          "kind": "z80",
+          "size": 119130,
+          "sha256": "38c84effdbdfbebde8493c09a289cc4fa5c1deb74cd553f4574f930bdb029dca"
+        }
+      ]
+    },
+    "target-21": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean)(128K).z80",
+          "kind": "z80",
+          "size": 121476,
+          "sha256": "b12090f893f954e062e7ea059be21e264083fae9939b12178b4e98ed65a2165a"
+        }
+      ]
+    },
+    "target-22": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Operation Wolf (1988)(Ocean)(128K)[a2].z80",
+          "kind": "z80",
+          "size": 121814,
+          "sha256": "c39b2d668736df8335545958119d4ef2f63485f88f5b640b997cf65d9257f202"
+        }
+      ]
     }
   },
   "views": {
@@ -110,7 +302,19 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18"
       ],
       "mask": [],
       "banks_sha256": "d6da4bba62ce46f8551001cfead9d9bac8ad315a82d32c7252da09dc6c58eb4b",
@@ -128,10 +332,26 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22"
       ],
       "mask": [],
-      "banks_sha256": "6cf61d4a2b8a884143afd2100edea8232bd257305c44be8e95bba2b5dce808db",
+      "banks_sha256": "da7268295dee5afc88de9f9fb0e986426bf9f324aa487e3246ba854e9687b31b",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -153,10 +373,26 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22"
       ],
       "mask": [],
-      "banks_sha256": "843249b211fcbeca1dc5611194c699f59a5409f69b006c8f3574463818000ac2",
+      "banks_sha256": "f16c772186edb36720c4ab3573c5268cdb9b7c6d377bfbd43a784262f7bd3a5c",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -178,10 +414,26 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22"
       ],
       "mask": [],
-      "banks_sha256": "3c20329c3e20a8a94d74330732b0ac1a9fdfcf0e12030951204c43cba3189e6b",
+      "banks_sha256": "90dcbbc8000351f08e7f86d0a207cad42674237babd880ed72f32cb4ce317a8f",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -203,10 +455,26 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22"
       ],
       "mask": [],
-      "banks_sha256": "9f7abdeaa4ee9a1514f84eba27c4c5936ac9117052bd59c7a85f01cf4f31375a",
+      "banks_sha256": "051b4587e20cfb44f7ea3c5914b280da7002ee917b18cdd637edfa26e2619d84",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -233,10 +501,26 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22"
       ],
       "mask": [],
-      "banks_sha256": "ae541de69eaf6546c97b3ffb630392d652e0687a0372f32b2b19ba029a4619f3",
+      "banks_sha256": "1c907e18d49ef99ffcec4bdff1190ac28ef30d88ce536d315ee66dd74a5dccfe",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -263,10 +547,26 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22"
       ],
       "mask": [],
-      "banks_sha256": "d761c841e60fc9fa6ed33f0c4a80a759b6b7791f10f66e2fef6b6d569c34916c",
+      "banks_sha256": "c0f6c3365cc4e71b026118d1546b3a1a220adb2148eb89087ff1d0c12ed90a15",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -293,10 +593,26 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22"
       ],
       "mask": [],
-      "banks_sha256": "9f6038884b0e773a0f9e8616c4852ed2ff0a632b0e695b39b757efbe4ce768ca",
+      "banks_sha256": "732dcc0408168d809f8e6dee8ed3651f50562c967c22eed468178231d15bb0d9",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -328,13 +644,77 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-0"
+        "target-0",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17",
+        "target-18",
+        "target-19",
+        "target-20",
+        "target-21",
+        "target-22"
       ],
       "mask": [],
-      "banks_sha256": "f54a73086060b9fa804d0d7558a18fd7e1448dfa340dda12a19bb9f848f7fbe9",
+      "banks_sha256": "4cd5da12212166ab4ea1627f34b767c22fe936bd30b1acd0c130eb5325b3a327",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-19": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-19"
+      ],
+      "mask": [],
+      "banks_sha256": "9aa2fee134a6f6051608e5f59966f291900901817e9b945a20c0c71eabad7fc9",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-20": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-20"
+      ],
+      "mask": [],
+      "banks_sha256": "44bc9438964612588cd7af448b65e492aa485ba440a743f734768debbae09049",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-21": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-21"
+      ],
+      "mask": [],
+      "banks_sha256": "f88bacd66b376d50a3208bc70dcea125bd1140b684ce0f27950a3e23b530caca",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-22": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-22"
+      ],
+      "mask": [],
+      "banks_sha256": "47b001dc7c8fc05efb86d2dc09b55bad8615af33c70f25cf266e4d663b3c64b4",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -392,6 +772,26 @@
         "set-1-2",
         "set-0-1-2"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-0-1-2",
+        "set-0-2",
+        "set-1",
+        "set-1-2",
+        "set-2"
+      ]
     }
   },
   "assets": {},
@@ -428,8 +828,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "fec2f2b86afa0067acdd716b5b86a8d46a736efb88c4dfdc8ca72786e5047c0f",
+    "patch_version": "1.3",
+    "patch_sha256": "b7b960da8c5537e60a4ca040fa0eeb8f69068c55c9a9f10c46ee666ff0d2137e",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -451,15 +851,16 @@
     "patch_info": {
       "publisher": "Ocean, 1988",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.3",
       "build": "operation_wolf_sprites",
-      "nex_md5": "ac145e3f23c4eb9d45a44a49f688dd3a",
+      "nex_md5": "5d321bbd68926f9c8db07bc1eb13350d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Every figure in a colour of its own kind; Black outline round every figure (option); Dots beside the view are cut off (option); Shooting the boss's gun flash no longer crashes; A soldier falling low no longer resets the game. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Stray dots at the edge: Figures at the right side leave a few dots elsewhere; Original look: The view in one colour, figures and landscape alike.",
+      "notes": "New features: Every figure in a colour of its own kind; Black outline round every figure (option); Dots beside the view are cut off (option); Shooting the boss's gun flash no longer crashes; A soldier falling low no longer resets the game. Options on the menu, all off by default: No figure outlines: The figures without the thin line round them; Stray dots at the edge: Figures at the right side leave a few dots elsewhere; Original look: The view in one colour, figures and landscape alike. Hold G and H together in play for the cheats.",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 12 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "5d45768b5e353ac5dda585a350943c2fea093aca49e2547d9761115e3af8cec6",
     "patch_proof": {

@@ -7,17 +7,26 @@
 -- GAME ----------------------------------------------------------------------
   Title       Stormlord
   Publisher   Hewson Consultants, 1989
-  Version     1.1
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Stormlord (1989)(Hewson Consultants).tap
   MD5         2f34877d8d4d06c7003f51a7766fdd37
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Stormlord (1989)(Erbe)(48K-128K)(ES)(en)[re-release].tap
+  MD5         30ec2736fd0fcf5bbcc2665aa5ecbe0d
+
+  File        Stormlord (1989)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx
+  MD5         726a83a185af5f862c3727de4629f346
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -37,6 +46,9 @@
               figures no longer take the scenery's colours; the tape's loading
               picture shows while the Next patches; four cheats, off by
               default
+              1.2: accepts 2 more known dumps (same game memory, tested with
+              the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Keys: at the title 1 keyboard (then press the keys you want for
               each move), 2 Interface II, 3 Kempston; fire starts. Everything
@@ -53,7 +65,7 @@
               than the original over a level, 2.4 percent in its busiest
               stretches. On the title, typing BRINGONTHEGIRLS and then 1 to 4
               starts on that level (the game's own code; it also gives
-              infinite lives).
+              infinite lives). Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

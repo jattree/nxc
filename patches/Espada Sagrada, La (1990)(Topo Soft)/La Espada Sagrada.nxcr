@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.la-espada-sagrada",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "la-espada-sagrada",
     "title": "La Espada Sagrada"
@@ -85,6 +85,18 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-6": {
+      "release": "Topo Soft, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Espada Sagrada, La (1990)(Topo Soft)(48K-128K)(ES).tap",
+          "kind": "tap",
+          "size": 99263,
+          "sha256": "98e779b3622621f0a8d38aff07ec619a2f5968c1aa2a13113fee75e0128619f0"
+        }
+      ]
     }
   },
   "views": {
@@ -97,7 +109,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "c63d0b9a9ff5d42d67ea02c35cfd4a732e167808f1547aa95bbfa8a6eacbce23",
@@ -114,16 +127,31 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
-      "banks_sha256": "80c07a3590d7e791629e989431df45b99ac3e0adf80b120a7f4b9a56b7b9f961",
+      "banks_sha256": "840ece25087b15b400ce52446b5e362af5577135e0796fc59c556ebb5af1bad1",
       "coverage": {
         "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
@@ -134,8 +162,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "2e7405d8ffab1cb0be9ba7f8af54547ebe00ba0a435944cea948e86e99702b87",
+    "patch_version": "1.2",
+    "patch_sha256": "bc6eb2bf5d53476fab69afb646d3b0663d3c109b4c5da7cea815d0067604740e",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -158,14 +186,16 @@
     "patch_info": {
       "publisher": "Topo Soft, 1990",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "game_sprites",
-      "nex_md5": "dd52fbef535cae2a15158132ddda2cc3",
+      "nex_md5": "2670888bccb397fa3885754ce25cc39f",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
-      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator."
+      "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "notes": "Hold G and H together in play for the cheats. H no longer pauses: this menu does."
     },
     "patch_proof_sha256": "7e08d86361d33144325465d3f380bd0f88f492a9f56a1693ffcc25772340b3fd",
     "patch_proof": {

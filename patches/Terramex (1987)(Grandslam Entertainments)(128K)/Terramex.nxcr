@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.terramex",
-  "revision": 1,
+  "revision": 4,
   "game": {
     "id": "terramex",
     "title": "Terramex"
@@ -85,6 +85,54 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-6": {
+      "release": "Grandslam, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Terramex (1987)(Grandslam)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 82306,
+          "sha256": "3905ae91fb775d0165508eedb27a8645ac24bdb53996e6c111a39dcb5906c5ba"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Grandslam, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Terramex (1987)(Grandslam)(128K).z80",
+          "kind": "z80",
+          "size": 69296,
+          "sha256": "72722b80a15889af904f0ede7df72aced62bc2a1a85f371c8883d1f93389ff07"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Grandslam Entertainments, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Terramex (1988)(Grandslam Entertainments)(128K).sna",
+          "kind": "sna",
+          "size": 131103,
+          "sha256": "3fc1ec5795e0148cd3e04e1127da80131d5c1e5ffb0bc56ef0a9e8c682e050be"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Grandslam, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Terramex (1987)(Grandslam)(128K)[a].z80",
+          "kind": "z80",
+          "size": 70895,
+          "sha256": "f1cd2312b051ea2026faec2fbe5081270973ef7b5fa2b263ef511b7213691de8"
+        }
+      ]
     }
   },
   "views": {
@@ -97,7 +145,8 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "142ae280e44b6566e93bfc1aac44234467eb77ecadad3c27d07999bed91567a7",
@@ -114,10 +163,14 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "bca5c07fc8eff11970aa08dd86ef2919d0738ae07dba8e443bd8b04650024875",
+      "banks_sha256": "6e2b4bba3e25c5f19a9ef892245c39102f243df9ab546cc3361829761218d307",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -138,10 +191,14 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "0a1d290cdb0c010532440220a9a4a5545f215852f29b01ffc821261c567aeab4",
+      "banks_sha256": "e66eb42f40940c7aa738b27000b3aacaa5ef668b4d726b4245e930022a0a92d4",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -162,10 +219,14 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "8f4b584385c2bd1ba8a5816f3b7b5c34f4e004a07c23714a067fc22e8f0eecfc",
+      "banks_sha256": "05ba4fb5eb2c69c7461a18f3b0261e40063c80302c0448ceb60269bc44a6abfb",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
@@ -192,14 +253,54 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-0"
+        "target-0",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "839915607267a56acc4b911dfeb69dbf68bc49bc958c5bae5170e71036ef338c",
+      "banks_sha256": "6128de938d218b9c0a33692162dd567822b11e29d4cc5810fd27101cb5cb4e19",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "unmapped",
         "options": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "75bcc39f8b5be3d114a3ae8d6499504d1736b123eff9e6f56aec564a26e3c47e",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "529e95b3f829374a14a77681e9c8dd794b56bb7961891c725e0a189f893e4e4c",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "5b6f16f722c24e4a93921abfbea609cd477d780b04afced5ee80990fcc5e9e79",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -237,6 +338,22 @@
         "set-0",
         "set-0-1"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "assets": {},
@@ -260,8 +377,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "a2db539c1a1f7c121977611ab22f642140603963951e2c9ccb9a6e11eade5d1f",
+    "patch_version": "1.3",
+    "patch_sha256": "83b4420ed9f3bab6c4482a73acbdddc6d78bde54e3c2fcab0e419c2be9d2eff1",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -282,15 +399,16 @@
     "patch_info": {
       "publisher": "Grandslam Entertainments, 1987",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.3",
       "build": "terramex_sprites",
-      "nex_md5": "cf48d84d1dd6056c5bacd79ca8f9df54",
+      "nex_md5": "15678b6df953b2d7ec7e3711a7805d7d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "changes": "1.1: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.2: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "ab9dd621792a99d6704a809b5b83d93944079fd8174904100a877715df18f04a",
     "patch_proof": {

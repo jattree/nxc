@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       B.C. Bill
   Publisher   Imagine Software, 1984
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -26,16 +26,41 @@
               B).tzx
   MD5         f405a1bfdd87adaa21fdaa18e6bc2b0b
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        B.C. Bill (1984)(Imagine Software Ltd).z80
+  MD5         7e9868e1fda23ff793daa856976dd078
+
+  File        B.C. Bill (1984)(Imagine Software Ltd).sna
+  MD5         b1eda7aa4348d1bf6faed59ea4cee5e7
+
+  File        B.C. Bill (1984)(Imagine).z80
+  MD5         3eea97f504494d7b721e8572b73db11e
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
+  Changes     1.1: accepts 3 more snapshots that differ in a few bytes of the
+              start (python tool only)
+              1.2: cheats added; G and H held together in play open them.
+
+  Note        Hold G and H together in play for the cheats.
+
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite lives
+   2  Immunity
+   3  Infinite food
+   4  Infinite wives
+   5  Infinite kids
+   6  One life only
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator; One life only is new
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

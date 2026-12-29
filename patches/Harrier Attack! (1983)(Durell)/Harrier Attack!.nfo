@@ -1,0 +1,84 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Harrier Attack!
+  Publisher   Durell, 1983
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        harrier_attack.z80
+  MD5         68d11ea33bd6d9cafbb22c559cb3dbe5
+
+  File        Harrier Attack! (1983)(Durell)(16K).tap
+  MD5         3bc07f1c603dbb4f222942cb1c84890e
+
+  File        Harrier Attack! (1983)(Durell)(16K).tzx
+  MD5         7d2a8c6cdf285c08fccd4bf6f923381b
+
+  File        Harrier Attack! (1983)(Encore)(16K).tzx
+  MD5         ead063a997c80e96ef1f910514143ac8
+
+  File        Harrier Attack! (1986)(2.99 Classics)(16K).tzx
+  MD5         03bccf30a0659bb7393762bc80063107
+
+  File        Harrier Attack! (1983)(Durell)(16K)[a].tzx
+  MD5         6c27f068eb65c3ae4be7d359bce219a5
+
+  File        Harrier Attack! (1983)(Durell)(16K)[cr].tap
+  MD5         f2848396924e097a22f418c22e3e11f8
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: cheats added; G and H held together in play open them.
+
+  Note        New features: Planes pass behind the clouds and show through
+              gaps; The Harrier no longer flickers as the land scrolls; Crash
+              pieces keep their own pictures as they fall; Joystick support:
+              an option, off by default. Pictures: made from your own copy of
+              the game when it starts. Options on the menu, all off by
+              default: Figure outlines: A 1-pixel outline round each figure;
+              Joystick: Cursor: Play with a joystick. Needs core3.01.10+. Hold
+              G and H together in play for the cheats.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite fuel
+   2  Infinite rockets
+   3  Infinite bombs
+
+  new, tested in this build in an emulator
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Durell, 1983, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-29 (NexClash record harrier_attack)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

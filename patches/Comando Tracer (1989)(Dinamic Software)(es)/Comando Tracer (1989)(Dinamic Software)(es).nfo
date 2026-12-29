@@ -7,17 +7,32 @@
 -- GAME ----------------------------------------------------------------------
   Title       Comando Tracer
   Publisher   Dinamic Software
-  Version     1.1
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Comando Tracer (1989)(Dinamic Software)(es).z80
   MD5         61c124653c2c389fe483992517441933
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Comando Quatro (1989)(Zigurat)(ES)[a].tzx
+  MD5         70d5c17562f6996e4f09e530ae2fe78a
+
+  File        Comando Tracer (1989)(Dinamic)(48K-128K)(ES)[a].tzx
+  MD5         589028f15b3966805e5881d38c1a84cb
+
+  File        Comando Tracer (1989)(Dinamic)(48K-128K)(ES).tzx
+  MD5         f7c9e3ec3bcdc9ba7e322e3df2a8c73a
+
+  File        Comando Tracer (1989)(Dinamic)(48K-128K)(ES).tap
+  MD5         288f61cc4e1106182e294ec876155a5f
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -32,12 +47,16 @@
               score table and the end-of-planet fade and bonus screens now
               show as in the original (1.0 kept the last playfield picture and
               its sprites over them).
+              1.2: accepts 4 more known dumps (same game memory, tested with
+              the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Language: Spanish, as the game is, or English: the menu, key
               labels, intro, briefing, phase title and closing message from
               the 1992 English release. The text is replaced in place, the
               same length; the game logic, the sprites and the cheats are the
-              same with either language.
+              same with either language. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Game Over
   Publisher   Imagine / Dinamic, 1987
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -15,9 +15,11 @@
   File        Game Over (1987)(Imagine)(128K)[re-release].z80
   MD5         e1c2ff3cfbd4f6f5a84034d57b666acf
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   The menu's Painted scenery line also needs Game Over
   (1987)(Imagine)(128K)[re-release].nxb, the patch's picture pack, in the same
@@ -58,6 +60,7 @@
               turned round): off by default, it needs Enhanced colours
               1.4: needs the NXC loader of 26.12.16 or later for Painted
               scenery
+              1.5: G and H held together in play open the cheats.
 
   Note        Keys: on the game's menu 1 keyboard (it asks for each key), 2
               joystick, 3 play, 4 the other world; world 2 asks for the access

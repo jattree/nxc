@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dizzy-3-fantasy-world-dizzy-1989-code-masters-128k-a2-a2",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "fantasy-world-dizzy",
     "title": "Fantasy World Dizzy"
@@ -25,6 +25,42 @@
           "sha256": "758550ff28d0a792b8b64ff139bf30db9697d16dbb635b08e2e1d6c25471f746"
         }
       ]
+    },
+    "target-1": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K).tap",
+          "kind": "tap",
+          "size": 64845,
+          "sha256": "2e11b582372400b0640c0ee560326fa258325a1ec9f718989c6736f98196515a"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 64878,
+          "sha256": "1458f6b4fbd6acb3882fad40add8a6fe91c870c84f9fac3f5302da746ccb6ea3"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Code Masters, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 64873,
+          "sha256": "6180674bbf1da726c3ac582dbf7e63e7f7a135bd23d24c93f6b9070ff0fd56cb"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +68,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "31d46d4511ac0a9566f2e50b35d618db74bec46d68fca09d7c80a1b33e88774e",
@@ -45,10 +84,13 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "6158a44718f680b428e54a2ce886f8d5eb5ca68597362240a6aebed9bdb62b89",
+      "banks_sha256": "081ff6e4ab4402d84e09e5981b7b1d460239482ed0c9f1322aba815fcee381e9",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -65,10 +107,13 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "4f23922202fb8078e7de0d662a563274499a9f6070df379c5448e3dd6ffc5400",
+      "banks_sha256": "2a315cc004721bc0b3b57386e53b4be0ce6c4e50294527aa00c27933a1d867bf",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -86,7 +131,10 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b"
+          "target-0": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b",
+          "target-1": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b",
+          "target-2": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b",
+          "target-3": "23208947aa5ea510d9641a866b56125935f3cb6db6d102951605f78e90861a1b"
         }
       },
       "spans": []
@@ -117,6 +165,20 @@
       "effect": "display",
       "description": "Every picture painted: Dizzy, the Yolkfolk, the items, creatures and scenery, with their black outlines and holes kept; the lettering in the game's own colours.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -131,8 +193,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "1c9a1abdda13fe031e989ade5c49d140427b06690619828dcadbdfc713836092",
-    "patch_version": "1.5",
+    "patch_sha256": "1b44025a20bfa637dcc6fb23ff0e8fdcbb7f8eac215a7a12c2ba7fc89a106caf",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -194,15 +256,15 @@
       "publisher": "Code Masters, 1989",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "1.5",
       "build_screen": "nex",
+      "version": "1.7",
       "build": "fwd128 rework v15 + v15_enhanced, painted (every picture); nexclash branch fix-report-fantasy_world_dizzy",
-      "nex_md5": "afef118b9006aa229cb554c2fdaaff8c",
+      "nex_md5": "bcf09c9f6201f6e895f10d61c483e10d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
-      "changes": "1.0: Dean Woodyatt's Fantasy World Dizzy build moved to the 128K release (AY music), his plot hook at 28 MHz, whole alt ROM image, loading screen | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: All 128 hardware sprites are hidden at the start, not just Dizzy's four, so sprites left by a game played before no longer show over the rooms | 1.2: the loading picture shows while the patch applies | 1.3: Dizzy is bright white, as the original draws him (he was light grey) | 1.3: Enhanced colours, off by default: Dizzy in Treasure Island Dizzy's Enhanced colours, the same Dizzy in every Dizzy game | 1.4: Enhanced: every picture painted (Dizzy, the Yolkfolk, items, creatures, scenery) on a Layer 2 colour layer, the lettering in the game's own colours; the default is 1.3's | 1.5: below the well Dizzy is drawn upside down as in the original (he walked on the ceiling); message boxes hide him only if they cover him",
+      "changes": "1.6: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.7: G and H held together in play open the cheats.",
       "enhanced_1": "Every picture painted: Dizzy, the Yolkfolk, the items, creatures and scenery, with their black outlines and holes kept; the lettering in the game's own colours.",
       "nexclash": "bleughb/nexclash fix-report-fantasy_world_dizzy d1e8344d (PR 669)",
-      "notes": "The 128K release, so the AY music plays. Dean Woodyatt's Fantasy World Dizzy build: Dizzy is four hardware sprites, so he no longer takes the colours of the scenery he walks through; his plot hook now runs at 28 MHz. Loading screen from the tape. Known issues: when Dizzy stands in the animated fire, his sprite can be a frame out of step with the fire drawn under him (3 frames in 300; he stays whole). five immunity cheats checked only at their code, as their rooms were not reached; only the dungeon and the first rooms checked in testing. Default: Dizzy bright white, as the original draws him. Enhanced: every picture painted (Dizzy, the Yolkfolk, items, creatures, scenery) on a colour layer over the Spectrum screen, with black outlines and holes kept; the lettering in the game's own colours. Known issue: while a room is drawn, its painted pictures can show a moment before the rest.",
+      "notes": "The 128K release, so the AY music plays. Dean Woodyatt's Fantasy World Dizzy build: Dizzy is four hardware sprites, so he no longer takes the colours of the scenery he walks through; his plot hook now runs at 28 MHz. Loading screen from the tape. Known issues: when Dizzy stands in the animated fire, his sprite can be a frame out of step with the fire drawn under him (3 frames in 300; he stays whole). five immunity cheats checked only at their code, as their rooms were not reached; only the dungeon and the first rooms checked in testing. Default: Dizzy bright white, as the original draws him. Enhanced: every picture painted (Dizzy, the Yolkfolk, items, creatures, scenery) on a colour layer over the Spectrum screen, with black outlines and holes kept; the lettering in the game's own colours. Known issue: while a room is drawn, its painted pictures can show a moment before the rest. Hold G and H together in play for the cheats.",
       "tested": "Played by the owner in JNext 2026-11-05: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 checked by the owner in OverSpec, 2026-11-30: good. 1.4 (every picture painted as Enhanced colours) checked by the owner, 2026-11-30: good. 1.5 not yet played on a ZX Spectrum Next."
     },
     "patch_proof": {

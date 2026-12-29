@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Video Pool
   Publisher   Oxford Computer Publishing, 1985
-  Version     1.1
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -33,9 +33,18 @@
               Billardo].tap
   MD5         7b816ab34347f48695929f0b70f9a787
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Video Pool (1985)(Oxford Computer Publishing).sna
+  MD5         afca41627006310699db9c839bbc7eda
+
+  File        Video Pool (1985)(Oxford Computer Publishing)[a][aka
+              Billardo].z80
+  MD5         69ad75d1740949db98ccdb17adcbc8cb
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -43,8 +52,13 @@
 
   Pace        original (+1.79% measured)
 
+  Changes     1.2: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
+              1.3: G and H held together in play open the cheats.
+
   Note        Options on the menu, all off by default: No figure outlines: The
-              figures without the thin line round them.
+              figures without the thin line round them. Hold G and H together
+              in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite shots

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Olli & Lissa II: Halloween
   Publisher   Silverbird Software, 1987
-  Version     1.2
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -25,9 +25,15 @@
   File        Olli & Lissa II - Halloween (1987)(Silverbird Software)[h].tzx
   MD5         6facb17276132641ad7dce8a1e52bc18
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Olli & Lissa II - Halloween (1990)(Silverbird Software Ltd)(aka
+              Olli & Lissa 2 - Halloween).tap
+  MD5         9b14549fdfae3e1023fac052c5bc8b5f
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.
@@ -48,6 +54,9 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.2: the loading picture shows while the patch applies
+              1.3: accepts 1 more known dumps (same game memory, tested with
+              the python tool only)
+              1.4: G and H held together in play open the cheats.
 
   Note        Olli and the creatures are hardware sprites laid on their own
               pixels, so they no longer take the colours of the room they
@@ -55,6 +64,7 @@
               white, Olli with a black edge. Enhanced paints them. The pick-
               ups and the panel do not move and stay as the game draws them.
               Proven on a whole 39-minute recording of the game being played.
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Time stands still

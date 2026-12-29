@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.where-time-stood-still",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "where-time-stood-still",
     "title": "Where Time Stood Still"
@@ -25,6 +25,54 @@
         }
       ],
       "machine": "spectrum-128k"
+    },
+    "target-0": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "where_time_stood_still.z80",
+          "kind": "z80",
+          "size": 105894,
+          "sha256": "b9e842e45159fcc6d4f1821853b25cfe7a0fd155eee51b2056c9f0eb0d711918"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Erbe, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Where Time Stood Still (1988)(Erbe)(128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 121314,
+          "sha256": "c367773089b4e5e398588bcca5108dd6ad3081cb69522284aea35b81d4c13ed0"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Where Time Stood Still (1988)(Ocean)(128K)[aka Land That Time Forgot, The][aka Tibet].tap",
+          "kind": "tap",
+          "size": 110751,
+          "sha256": "662ae13181cdc4b382bc2385c84d69862bbee9ca2ee96ab3590d13e13476055d"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ocean, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Where Time Stood Still (1988)(Ocean)(128K)[a][aka Land That Time Forgot, The][aka Tibet].tzx",
+          "kind": "tzx",
+          "size": 110803,
+          "sha256": "74610354b2a5bd148f549787721dcf0d0ea34a481784f9be0388aed77a75fd59"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +80,11 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-1"
+        "target-1",
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
       "banks_sha256": "4bcace5f5ec13ceb0ead772400143c1176a90b6e19869dce0eaef4d3f9470b22",
@@ -44,7 +96,63 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
+        "target-1",
+        "target-0",
+        "target-2",
+        "target-3",
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "483d2b8a93cff10d76077bacb2ce0ac9c4c1db28a41c193d02e97761033a7cf9",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "tiles": "partial",
+        "maps": "partial",
+        "playfields": "partial",
+        "hud": "partial",
+        "inventory": "partial",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "music": "partial",
+        "sfx": "partial",
+        "title": "partial"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
         "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "483d2b8a93cff10d76077bacb2ce0ac9c4c1db28a41c193d02e97761033a7cf9",
+      "coverage": {
+        "trainers": "unmapped",
+        "sprites": "partial",
+        "masks": "partial",
+        "animations": "unmapped",
+        "tiles": "partial",
+        "maps": "partial",
+        "playfields": "partial",
+        "hud": "partial",
+        "inventory": "partial",
+        "fonts": "partial",
+        "menus": "partial",
+        "text": "partial",
+        "music": "partial",
+        "sfx": "partial",
+        "title": "partial"
+      }
+    },
+    "base-loading-screen-target-2": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-2"
       ],
       "mask": [],
       "banks_sha256": "483d2b8a93cff10d76077bacb2ce0ac9c4c1db28a41c193d02e97761033a7cf9",
@@ -81,7 +189,9 @@
       "source": "NXC repository, contributors/wtss/WTSS.nxcr (recipe nxc.wtss.ocean revision 1, the NXC project's mapping); locations expanded and checked in nexclash/where_time_stood_still.py (recipe_assets)",
       "verification": "Export each asset from the player's file and compare it with the game in play.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "party-a",
@@ -117,7 +227,9 @@
       "source": "NXC repository, contributors/wtss/WTSS.nxcr (recipe nxc.wtss.ocean revision 1, the NXC project's mapping); locations expanded and checked in nexclash/where_time_stood_still.py (recipe_assets)",
       "verification": "Export each asset from the player's file and compare it with the game in play.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "scenery-000-015",
@@ -166,7 +278,9 @@
       "source": "NXC repository, contributors/wtss/WTSS.nxcr (recipe nxc.wtss.ocean revision 1, the NXC project's mapping); locations expanded and checked in nexclash/where_time_stood_still.py (recipe_assets)",
       "verification": "Export each asset from the player's file and compare it with the game in play.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "scenery-layouts",
@@ -195,7 +309,9 @@
       "source": "NXC repository, contributors/wtss/WTSS.nxcr (recipe nxc.wtss.ocean revision 1, the NXC project's mapping); locations expanded and checked in nexclash/where_time_stood_still.py (recipe_assets)",
       "verification": "Export each asset from the player's file and compare it with the game in play.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "playfield-01",
@@ -223,7 +339,9 @@
       "source": "NXC repository, contributors/wtss/WTSS.nxcr (recipe nxc.wtss.ocean revision 1, the NXC project's mapping); locations expanded and checked in nexclash/where_time_stood_still.py (recipe_assets)",
       "verification": "Export each asset from the player's file and compare it with the game in play.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "hud-jarret",
@@ -244,7 +362,9 @@
       "source": "NXC repository, contributors/wtss/WTSS.nxcr (recipe nxc.wtss.ocean revision 1, the NXC project's mapping); locations expanded and checked in nexclash/where_time_stood_still.py (recipe_assets)",
       "verification": "Export each asset from the player's file and compare it with the game in play.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "jarret",
@@ -264,7 +384,9 @@
       "source": "NXC repository, contributors/wtss/WTSS.nxcr (recipe nxc.wtss.ocean revision 1, the NXC project's mapping); locations expanded and checked in nexclash/where_time_stood_still.py (recipe_assets)",
       "verification": "Export each asset from the player's file and compare it with the game in play.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "font"
@@ -282,7 +404,9 @@
       "source": "NXC repository, contributors/wtss/WTSS.nxcr (recipe nxc.wtss.ocean revision 1, the NXC project's mapping); locations expanded and checked in nexclash/where_time_stood_still.py (recipe_assets)",
       "verification": "Export each asset from the player's file and compare it with the game in play.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "confirm",
@@ -311,7 +435,9 @@
       "source": "NXC repository, contributors/wtss/WTSS.nxcr (recipe nxc.wtss.ocean revision 1, the NXC project's mapping); locations expanded and checked in nexclash/where_time_stood_still.py (recipe_assets)",
       "verification": "Export each asset from the player's file and compare it with the game in play.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "dialogue"
@@ -328,7 +454,9 @@
       "source": "NXC repository, contributors/wtss/WTSS.nxcr (recipe nxc.wtss.ocean revision 1, the NXC project's mapping); locations expanded and checked in nexclash/where_time_stood_still.py (recipe_assets)",
       "verification": "Export each asset from the player's file and compare it with the game in play.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "music-completion",
@@ -346,7 +474,9 @@
       "source": "NXC repository, contributors/wtss/WTSS.nxcr (recipe nxc.wtss.ocean revision 1, the NXC project's mapping); locations expanded and checked in nexclash/where_time_stood_still.py (recipe_assets)",
       "verification": "Export each asset from the player's file and compare it with the game in play.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "sfx"
@@ -360,7 +490,9 @@
       "source": "asm/pause; asm/where_time_stood_still_hooks.asm",
       "verification": "Open it in play, switch each trainer on and off, resume.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ]
     },
     "loading-screen": {
@@ -374,7 +506,9 @@
       "source": "nexclash/where_time_stood_still.py: LOADING",
       "verification": "Load the tape and compare the picture.",
       "views": [
-        "base"
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-2"
       ],
       "assets": [
         "loading-screen"
@@ -50512,7 +50646,23 @@
         }
       },
       "spans": [],
-      "view": "base"
+      "view": "base-loading-screen"
+    },
+    "loading-screen-target-2": {
+      "label": "Loading screen",
+      "kind": "title",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "offset": 560,
+        "sha256": {
+          "target-2": "869b61a391d6e55decd2a5c956abfdefafa271864caa71304ef9e51ac4b9f901"
+        }
+      },
+      "spans": [],
+      "view": "base-loading-screen-target-2"
     }
   },
   "catalogue": {

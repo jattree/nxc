@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.mikie",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "mikie",
     "title": "Mikie"
@@ -73,6 +73,30 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-5": {
+      "release": "Hit Squad, The, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 13 - Mikie (1990)(Hit Squad, The)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 50325,
+          "sha256": "d3109cc28de65aa12ed59866e8bc8b2a0cd6b0bff585181e5936155012950204"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Imagine, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Mikie (1985)(Imagine)[a4].tzx",
+          "kind": "tzx",
+          "size": 51222,
+          "sha256": "77b65f9c9765ef0d91e6465a10e21d7a3c1658b9aae1553d13edda768ae549d8"
+        }
+      ]
     }
   },
   "views": {
@@ -84,7 +108,9 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "2999b32c9ebec40fb7ea5a709446685126bf81eb2daccc5aea1450f27ee17bfa",
@@ -100,10 +126,12 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
-      "banks_sha256": "9ff826004e5ff3cf796bc5c782270bbc1e9a417e5da4e40b95d011af514476ba",
+      "banks_sha256": "da4a1067e2b0377f8544356ecd73a9079ffc6075a58803650d0fa81d94a1ea49",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -123,10 +151,12 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-0"
+        "target-0",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
-      "banks_sha256": "41f19c3bc16a481735279906279b1d295777d02233e7d91f2b5f9bd19eeb54e4",
+      "banks_sha256": "7d7723b2b8b3aa7d748dc373609008e4b3483599764d0e884a829fd58d43d7d1",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -148,6 +178,20 @@
       "views": [
         "set-0"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "assets": {},
@@ -166,8 +210,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "c5a13998a8d075c38b0fd44b36759e849b06031880ba23492c6e20d0af7b1be1",
+    "patch_version": "1.2",
+    "patch_sha256": "9b4a40e7cd3bb5ebbd2f7c7b13162a195afc556b0d887a403c03fdc42fd4a006",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -189,15 +233,16 @@
     "patch_info": {
       "publisher": "Imagine, 1985",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.2",
       "build": "mikie_sprites",
-      "nex_md5": "77b677a53dec4d8eaf7ba652ba1b5140",
+      "nex_md5": "6d06951164a0a0ae85add44cd6d7b4db",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: Figure outlines: A 1-pixel paper-colour outline round each figure."
+      "notes": "Options on the menu, all off by default: Figure outlines: A 1-pixel paper-colour outline round each figure. Hold G and H together in play for the cheats.",
+      "changes": "1.1: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "1fe33bbd63c89c09c086c93cbe69ad69f51694e8efc863408f617d450a211336",
     "patch_proof": {

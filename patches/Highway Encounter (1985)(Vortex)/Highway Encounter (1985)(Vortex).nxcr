@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.highway-encounter-1985-vortex",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "highway-encounter",
     "title": "Highway Encounter"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.highway-encounter",
         "name": "highway_encounter",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -32,6 +32,18 @@
           "sha256": "e7b209f28ecf2d4c52800bf21ae9d2507a6a84b88eb24f5c463bf4d5c1f12f0d"
         }
       ]
+    },
+    "target-1": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Highway Encounter (1985)(Vortex).tap",
+          "kind": "tap",
+          "size": 48458,
+          "sha256": "7f4b8536d62690387837783d85661a0d607d9c2617e625b18eb042cb01e4c358"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +51,8 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
       "banks_sha256": "d5c5bac32064abc7d22ba4b1a6d78d23fd763a10551a433062990a14bfeed6a4",
@@ -52,10 +65,11 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "e50e331b84d1bf4ccbfb11c1a7fcea00f57e32c79294d3b56d69518c54983b33",
+      "banks_sha256": "1bce4ec8ea8ba84d5a962a201b356ff99aecf656444a4b3f928bc96bc3eec907",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -72,10 +86,11 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1"
       ],
       "mask": [],
-      "banks_sha256": "a32a10d1a141a194459dd9fc13f57074dc6d4da8788cea0e6246594a7c48249d",
+      "banks_sha256": "e32aad733430b0fdc773e90f9fbe4e471935a6b6008073ee70c3cb0550c8c22d",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -93,7 +108,8 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "f8a3613e4a853904f08902b3eea407149096ca0581324f6d26d4d2e54d5b5343"
+          "target-0": "f8a3613e4a853904f08902b3eea407149096ca0581324f6d26d4d2e54d5b5343",
+          "target-1": "f8a3613e4a853904f08902b3eea407149096ca0581324f6d26d4d2e54d5b5343"
         }
       },
       "spans": []
@@ -124,6 +140,20 @@
       "effect": "display",
       "description": "Approved figures and scenery colours. Optional, off by default. Native editable figure sheet; no new outline.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -138,8 +168,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "842d6db82e09028c72cc18d5a0291ea7e40b01d2f7000d7e44394ac04cf28c7f",
-    "patch_version": "1.3",
+    "patch_sha256": "3f7e08470f7726a8dcd1c8bbf71bc74f25096de8d19b9a5bfb36bcd2aa046472",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -186,15 +216,15 @@
       "patch_by": "Jon Attree",
       "colours_by": "MatGubbins",
       "fix_label": "Presentation",
-      "version": "1.3",
       "build_screen": "nex",
+      "version": "1.5",
       "build": "highway_encounter (NexClash highway-l2-bank): Enhanced Layer 2 on banks 11-13",
-      "nex_md5": "d67f82c483459c4c10b94b4d7730cea0",
+      "nex_md5": "bf624aa65b75176179ec57f09a61aaf5",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: MatGubbins (Spec256)",
       "enhanced_1": "Approved figures and scenery colours. Optional, off by default. Native editable figure sheet; no new outline.",
       "cheats_source": "Archive POK checked against this exact 48K release. Infinite time; immunity in both collision directions; objects only destroyed by shots. Conflicting plot-code variants excluded. All off by default.",
-      "notes": "Original monochrome presentation by default, with original-pace drawing windows. Optional approved Enhanced colours preserve the original mask/OR depth and clipping. Original loading screen. Fits a 1MB Next. Known issues: individual updates vary slightly with raster phase; measured quiet/busy pace stays within 0.7%. Beeper pulse spacing differs by up to 1.715us in tested scenes. CPU-only fallback on older cores or hardware-IM2 configurations adds up to 46ms at room changes; original-pace acceptance applies to the normal DMA path. Missing: natural completion and comprehensive collision playthrough, other-emulator testing.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.3: Enhanced no longer shows a band of noise across the middle of the play area on a real Next: its Layer 2 picture is in memory the display reads (part of the old banks is on-chip memory there, which the display does not show)",
+      "notes": "Original monochrome presentation by default, with original-pace drawing windows. Optional approved Enhanced colours preserve the original mask/OR depth and clipping. Original loading screen. Fits a 1MB Next. Known issues: individual updates vary slightly with raster phase; measured quiet/busy pace stays within 0.7%. Beeper pulse spacing differs by up to 1.715us in tested scenes. CPU-only fallback on older cores or hardware-IM2 configurations adds up to 46ms at room changes; original-pace acceptance applies to the normal DMA path. Missing: natural completion and comprehensive collision playthrough, other-emulator testing. Hold G and H together in play for the cheats. H no longer pauses the game.",
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.3: Enhanced no longer shows a band of noise across the middle of the play area on a real Next: its Layer 2 picture is in memory the display reads (part of the old banks is on-chip memory there, which the display does not show) | 1.4: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats.",
       "tested": "1.2: Enhanced run by the owner in OverSpec, 2026-11-21: approved; Tang FPGA board: loads and plays; Exact archive entry and original/NEXLOAD boot, full hidden ROM; independent source-pixel and hook registers/R/RAM checks, all 57 figures and four shifts, deliberately broken builds and native player-update/sound comparisons. Emulator evidence only. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26 and 2026-11-27: 1.2 plays; Enhanced showed a band of noise across the middle of the play area, the same with its copies done by the CPU (fixed in 1.3). 1.3 played by the owner on a ZX Spectrum Next (KS3), 2026-11-28: the band is gone."
     },
     "patch_proof": {

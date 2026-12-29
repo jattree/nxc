@@ -7,17 +7,23 @@
 -- GAME ----------------------------------------------------------------------
   Title       Alien 8
   Publisher   Ultimate, 1985
-  Version     1.6
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Alien 8 (1985)(Ultimate Play The Game).z80
   MD5         91a07828482c3e9b0fb76564abe3fe87
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Alien 8 (1985)(Ultimate Play The Game)[a].tap
+  MD5         08d433ea1e431a614a426b31da6a7022
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -45,22 +51,17 @@
               and the dark grey floor; steady walking pace recalibrated to the
               original's.
               1.2: the original-colours mode's palette lists exactly the
-              Spectrum's shades (the Next's own ULA colours); what you see is
-              unchanged.
-              1.3: Starts with the Next's DivMMC automap switched off:
-              NextZXOS leaves it on, and on current cores that could crash the
-              game or spoil its drawing
-              1.4: Enhanced had a colour equal to the Next's Layer 2
-              transparent colour (E3), so on a real Next those pixels showed
-              the picture underneath; it is now E7, the next shade, and
-              nothing else in the build changed
+              Spectrum's shades; what you see is unchanged.
+              1.3: Starts with the Next's DivMMC automap switched off
+              1.4: an Enhanced colour equal to Layer 2's transparent colour
+              (E3) is now E7, so a real Next shows it
               1.5: objects are no longer drawn over the ones in front of them
-              as the robot moves among them (both modes): as in the original,
-              only the parts the game copies to the screen show
+              as the robot moves among them (both modes)
               1.6: Enhanced: no unpainted room when you go through a door, and
-              no unpainted robot by doors: the painted picture now covers the
+              no unpainted robot by doors: the painted picture covers the
               whole play area, and the old room stays on screen until the new
               one is ready
+              1.8: G and H held together in play open the cheats.
 
   Note        Keys: on the game's menu 1 keyboard, 2 Kempston, 3 cursor or 4
               Interface II joystick, 5 directional control, then 0 to start.
@@ -75,7 +76,8 @@
               faster); steady play is within 2 percent of the original. With
               Infinite lives and Start 10 lives both on, the lives counter
               shows 00 although you have 10. Missing: not reached in testing:
-              natural play to the end, joysticks.
+              natural play to the end, joysticks. Hold G and H together in
+              play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

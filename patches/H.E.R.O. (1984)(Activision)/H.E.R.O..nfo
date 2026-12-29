@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       H.E.R.O.
   Publisher   Activision, 1984
-  Version     1.0
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -32,13 +32,41 @@
               Operation].tap
   MD5         4e5a4f20493560d48d7e8480d2e1db25
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Hero (1984)(Activision).z80
+  MD5         970776c4ca77cb0e7ce4345968f9fa76
+
+  File        H.E.R.O. (1984)(Activision Inc).z80
+  MD5         22a6d5ec33e0a6e96fa6324c4f847762
+
+  File        Hero (1984)(Activision).sna
+  MD5         a303b3898210cb5a0dd6dc7be1b723d2
+
+  File        H.E.R.O. (1984)(Activision Inc).sna
+  MD5         2f21cbec4676aed6fd7cffd036c01c40
+
+  File        H.E.R.O. (1984)(Activision)[aka Helicopter Emergency Rescue
+              Operation].z80
+  MD5         d2341b909ceea4e6b4184361cf8c4713
+
+  File        H.E.R.O. (1984)(Activision)[a][aka Helicopter Emergency Rescue
+              Operation].z80
+  MD5         d9a8c8057a6a399d0f89c2670061f032
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: accepts 6 more snapshots that differ in a few bytes of the
+              start (python tool only)
+              1.2: G and H held together in play open the cheats.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite power

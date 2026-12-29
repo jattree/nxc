@@ -7,17 +7,29 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gryzor
   Publisher   Ocean, 1987
-  Version     1.4
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Gryzor (1987)(Ocean)(48K-128K).z80
   MD5         fdab5fb61b2cb01ce38edcfa85ea9e80
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  File        Gryzor (1987)(Ocean)(48K-128K).tzx
+  MD5         b451f6e12354364c895289e529935174
+
+  File        Gryzor (1987)(Ocean)(48K-128K)[a2].tzx
+  MD5         9de17b795499136efccb37673c8da8ca
+
+  File        Gryzor (1987)(Erbe)(ES)(en)[re-release].tzx
+  MD5         738480f4a3b038c866f0b705669cb281
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.
@@ -54,6 +66,9 @@
               redrawn in full colour, lined up on the original figures so hits
               land where you see them
               1.4: the loading screen shows while the Next patches
+              1.5: accepts 3 more known dumps (same game memory, tested with
+              the python tool only)
+              1.6: G and H held together in play open the cheats.
 
   Note        Keys: hold 0 on the menu to start (the menu checks the keyboard
               every few frames); cursor keys 5 left, 8 right, 7 jump, 6 down,
@@ -70,7 +85,8 @@
               diagonal aim are drawn 4 lines higher than the original's.
               Missing: this is the 48K form, so the first section only and no
               128K music; the cheats are the archive's, checked on a simulator
-              only; not yet checked: Kempston and define keys.
+              only; not yet checked: Kempston and define keys. In play G+H:
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

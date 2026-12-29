@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rainbow-islands-the-story-of-bubble-bobble-2-1990-ocean-128k-a-a",
-  "revision": 2,
+  "revision": 4,
   "game": {
     "id": "rainbow-islands",
     "title": "Rainbow Islands"
@@ -25,6 +25,114 @@
           "sha256": "c225741ad7cee7606ee5c19c4485ac96cb75f786d2a0a9586e2f739cad86a348"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Power Up - Rainbow Islands - The Story of Bubble Bobble 2 (1991)(Ocean)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 94715,
+          "sha256": "9d39e96f725186ee2cb1fc0fd914e6ec85cf4100bd3c06301b03a8987776a971"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Power Up - Rainbow Islands - The Story of Bubble Bobble 2 (1991)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 153858,
+          "sha256": "0b45d517f59f58a458afcd585a37dc50d0b4986c2f23a19b3724862ff88f1b55"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 154334,
+          "sha256": "d71b11368a2b4480ac0f796fcea517f11d97330160fb84e6ef70b74882a1b57a"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Hit Squad, The, 1992",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 41 - Rainbow Islands (1992)(Hit Squad, The)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 154049,
+          "sha256": "249d11065697a9e0a70a24a5c05773b83794458b0d31c24db10b3ff882c113d5"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 94517,
+          "sha256": "aff45aea87d595e7447cd52e648e44089726d950dcc4a5aea78f03474c79d0be"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(48K-128K).tap",
+          "kind": "tap",
+          "size": 94178,
+          "sha256": "7f465f1a15bb779677bb5759341e097ccf6faaaf0ba9701dc34b40f7fcb2254a"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Hit Squad, The, 1992",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 41 - Rainbow Islands (1992)(Hit Squad, The)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 94710,
+          "sha256": "f5fb910a898f295b35fe7b7b2a94708f3c65e337679eb3bae2b6e6fdd74b6c47"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 94678,
+          "sha256": "f5b5e6562320cd77a982861b28a136a0111596b4c52de10cc48ff8eb86cb7d4b"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(48K-128K)(Side A)[a].tzx",
+          "kind": "tzx",
+          "size": 94689,
+          "sha256": "203e67dd99c945f16bf24f23873364464e8d39a0a29d17e0cbd218c8fae1361c"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +140,16 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "6a17076406a900992f91388d24b27d6fab82cc55b2caa31b1ef4681c8422bf47",
@@ -45,10 +162,19 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "62344a45ea7667bab775b3141cd33eb3d65fccf8f6e13be0e7df3983342ef338",
+      "banks_sha256": "05e22814ea933a46c00e07c4baf6a6f5e7e3681f6e8827819574dadbc82ca25c",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -67,7 +193,16 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096"
+          "target-0": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-1": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-2": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-3": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-4": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-5": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-6": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-7": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-8": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-9": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096"
         }
       },
       "spans": []
@@ -84,7 +219,21 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Dean Woodyatt",
@@ -93,8 +242,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e0c035e2e3375157b451dabd033678c30a54bd7baa21789e10000eeefdaa1816",
-    "patch_version": "1.3",
+    "patch_sha256": "656f2adce6c6a76b4f66c615ca8ba89e19bbdc1d699352ac7e2b6a3bff62fe3a",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -133,20 +282,21 @@
     "patch_info": {
       "publisher": "Ocean, 1990",
       "patch_by": "Dean Woodyatt",
-      "version": "1.3",
       "build_screen": "nex",
+      "version": "1.5",
       "build": "rainbow_z80n_sprites_skyfix (rainbow_z80n_sprites with the sky palette fix: ULA blue-paper palette entry only)",
-      "nex_md5": "e66297fcaf5f22c919ddc52e69510051",
+      "nex_md5": "41c1f51e6f8d79b43d08d4d85b09fe6e",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (1-128) At Start (asks for a value), Lives (1-128) During Game (asks for a value), Merge the first basic and add the following s before RANDOMIZE USR 41850 (BASIC-merge instruction, a duplicate of Press P)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Dean Woodyatt's build with a sky palette fix: the dim-blue squares round objects against the bright sky are brightened on islands 1 and 4-7. Islands 2 and 3 use dim blue on purpose and are left alone. Known issues: pace against the original in JNext, 4 runs of 600 updates with the same input and game state equal at every update: overall -1.33 to -0.21%, quiet scenes +0.00%, busy scenes -3.68 to -0.61%, slowest stretch of 20 updates +0.0%, fastest -9.1%, where the original lags and this build does not (1.1: overall up to +6.2%, slowest stretch +57.9%, all from the redraw after a lost life); round 1 only, by script. The game reads a few ROM bytes as data and gets the Next ROM's values, not the 48K ROM's (found by replay; effect on play not established). Missing: no Enhanced colour set; hardware untested.",
+      "notes": "Dean Woodyatt's build with a sky palette fix: the dim-blue squares round objects against the bright sky are brightened on islands 1 and 4-7. Islands 2 and 3 use dim blue on purpose and are left alone. Known issues: pace against the original in JNext, 4 runs of 600 updates with the same input and game state equal at every update: overall -1.33 to -0.21%, quiet scenes +0.00%, busy scenes -3.68 to -0.61%, slowest stretch of 20 updates +0.0%, fastest -9.1%, where the original lags and this build does not (1.1: overall up to +6.2%, slowest stretch +57.9%, all from the redraw after a lost life); round 1 only, by script. The game reads a few ROM bytes as data and gets the Next ROM's values, not the 48K ROM's (found by replay; effect on play not established). Missing: no Enhanced colour set; hardware untested. Hold G and H together in play for the cheats.",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the redraw after a life is lost takes the original's time; 1.1 took about 1.3 s longer each time. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies"
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the redraw after a life is lost takes the original's time; 1.1 took about 1.3 s longer each time. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats."
     },
     "patch_proof": {
       "replay": "1.2 (2026-11-08, cell hooks at 28 MHz outside a game frame, nexclash branch nexttang/rainbow_islands-pace): the 13 LeeBee round cuts and Dean's 2 recordings, 110962 frames, IDENTICAL, sky palette negatives 7 of 7, unit tests pass; game state equal at every update against the plain build in JNext, 4 runs of 600 updates; R not compared. 1.1 (2026-11-07, nexclash main 102091f): every game bank byte for byte the published 1.0's; only the start-up stub changed, the v2.10 fix-up; replay re-run on this build: IDENTICAL on all 15 recordings (rainbow, rainbownew and the 13 round recordings), 112468 frames, unit tests and negative controls pass. 1.0: Dean Woodyatt's build with a sky palette fix: rainbow_z80n_sprites + one ULA palette entry (17, blue paper) set at each game frame start. RZX IDENTICAL on rainbow.rzx (7178 frames) and rainbownew.rzx (11799) and on 13 round recordings from a full playthrough (rounds 1, 4, 5, 8, 9, 12, 13, 17, 21, 24, 25, 28 and the ending; islands 1-7); diagnostic IDENTICAL; entry 17 = the model at every game frame start (bright on islands 1 and 4-7, default on 2-3); 7 negative controls on the palette writes detected; rainbow.rzx and rainbownew unit PASS",
       "replay_when": "2026-11-08",
+      "emulator": "1.2 (2026-11-08): JNext 1.1.104 headless on a private copy of the NextZXOS 26.11 card, real .NEXCLASH, default and two cheats: /tmp/NEXCLASH.NEX equal to nxc.py, menu v1.2, loading screen, title, round 1 and a lost life reached, frames viewed; 15 emulated minutes of soak with no freeze, sheet viewed; no person played it. 1.1 (2026-11-07): JNext 1.1.104 headless on a copy of the v2.09 card, Browser, the .nxc, the loader's menu, ENTER: /tmp/NEXCLASH.NEX equal to the bare build (33639cab), the loading screen, attract, credit, Insect Island round 1 play reached, frames viewed; no person played it. 1.0: JNext 1.1.104 headless, this .nex with the P and immunity cheats, islands 1-7, title, round intro and ending, beside Dean's f49494f2 with the same keys: frames the same except blue-paper pixels turned bright on islands 1 and 6; viewed; no person played it; JNext 1.1.104 headless through the real loader, 2026-11-03: chosen in the Browser with every cheat on, /tmp/NEXCLASH.NEX equal to apply",
       "emulator_when": "2026-11-08",
       "hardware": "none",
       "hardware_when": "2026-11-03",
