@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.alien-8",
         "name": "alien_8",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -168,7 +168,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "8dd128c194e25e228cf9f8dd6cf0befe28a5967f59bea214339ed8eebe42950e",
+    "patch_sha256": "52b99cee16c3ca1b15af0bffdd00a971298e1680c463a289ab159e104a287661",
     "patch_version": "1.8",
     "sets": [
       {
@@ -242,7 +242,7 @@
       "build": "alien_8 (NexClash knight-lore-clip 84039830 + the 1.6 Enhanced room change, uncommitted)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree, painted over the original game's own figures",
       "notes": "Keys: on the game's menu 1 keyboard, 2 Kempston, 3 cursor or 4 Interface II joystick, 5 directional control, then 0 to start. The default is the original game's look, its figures moved onto Next sprites, with Sinclair's whole 48K ROM so it runs on NextZXOS 26.11. Enhanced paints every figure in its own colours on a dark grey floor; off by default. The original 48K game with its beeper sound; fits a 1MB Next. Known issues: entering a room cold or losing a life redraws the room up to about 0.12 seconds slower than the original, made up over the next few seconds (death stretches up to 5 percent slower, then up to 2.5 percent faster); steady play is within 2 percent of the original. With Infinite lives and Start 10 lives both on, the lives counter shows 00 although you have 10. Missing: not reached in testing: natural play to the end, joysticks. Hold G and H together in play for the cheats.",
-      "changes": "1.0: review build, not published: figures as Next sprites, the original's order and masks, Sinclair's 48K ROM as the whole alt ROM, translated cheats. | 1.2: the original-colours mode's palette lists exactly the Spectrum's shades (the Next's own ULA colours); what you see is unchanged. | 1.3: Starts with the Next's DivMMC automap switched off | 1.4: Enhanced had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.5: objects are no longer drawn over the ones in front of them as the robot moves among them (both modes): as in the original, only the parts the game copies to the screen show | 1.6: Enhanced: no unpainted room when you go through a door, and no unpainted robot by doors: the painted picture now covers the whole play area, and the old room stays on screen until the new one is ready | 1.8: G and H held together in play open the cheats.",
+      "changes": "1.0: review build, not published: figures as Next sprites, the original's order and masks, Sinclair's 48K ROM as the whole alt ROM, translated cheats. | 1.1: Enhanced colours on every figure, painted by Jon Attree, and the dark grey floor; steady walking pace recalibrated to the original's. | 1.2: the original-colours mode's palette lists exactly the Spectrum's shades; what you see is unchanged. | 1.3: Starts with the Next's DivMMC automap switched off | 1.4: an Enhanced colour equal to Layer 2's transparent colour (E3) is now E7, so a real Next shows it | 1.5: objects are no longer drawn over the ones in front of them as the robot moves among them (both modes) | 1.6: Enhanced: no unpainted room when you go through a door, and no unpainted robot by doors: the painted picture covers the whole play area, and the old room stays on screen until the new one is ready | 1.8: G and H held together in play open the cheats.",
       "tested": "1.4: Tang FPGA board: loads and plays; Played by the owner in JNext 1.1.104, 2026-11-07: approved. Run by script through the real loader on NextZXOS 26.11 card copies; 1.2 approved by the owner 2026-11-07 (no visible change). Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good: objects are drawn in the right order now; on going into or leaving a room the room shows without the Enhanced colours, and near doors an unpainted ghost of the robot sometimes shows (1.5; fixed in 1.6). 1.6 played by the owner in OverSpec, 2026-11-27: good.",
       "cheats_source": "The archive's POKEs translated to this exact 48K release and checked to survive a restart; One room goal sets the original's real target (24 rooms, stored as BCD, not the archive's 36); the archive's inventory POKEs are unsafe on this release and left out.",
       "trainers_played": "Each checked by rebuild and every subset of the eight together; all eight through the real loader, the bytes checked in memory at play; not played by a person.",

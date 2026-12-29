@@ -49,23 +49,23 @@
               1.4: every page that runs in play is the same in 1.7)
 
   Changes     1.0: the colour build (tested by Dean Woodyatt).
+              1.1: busy scenes no longer slow down; sprite/scenery handover
+              and occasional scroll jumps fixed; Smooth scrolling reworked so
+              the camera moves evenly.
               1.2: Backdrops: original painted backdrops behind every stage,
               one set per world.
               1.3: works on NextZXOS v2.10 (System/Next 26.11).
-              1.4: light scenes now keep the original's pace (each update up
-              to 81 ms, as before, but no longer held there); busy scenes keep
+              1.4: light scenes keep the original's pace; busy scenes keep
               their speed-up; a rare fault that left the game running too fast
               is gone.
               1.5: Starts with the Next's DivMMC automap switched off
               1.6: no added white outline: the kiwi, the enemies and the items
-              keep their painted colours and black ink in all four modes
-              (default, Smooth scrolling, Backdrops, both); the loading
-              picture shows while the patch applies.
+              keep their painted colours and black ink in all four modes; the
+              loading picture shows while the patch applies.
               1.7: Backdrops is now Painted scenery: its pictures are read
-              from the .nxb picture pack beside the patch, once, at start-up,
-              and are no longer carried in the .nxc; they need a .NEXCLASH
-              loader that knows picture packs. The main line reads Colour
-              clash fix
+              once, at start-up, from the .nxb picture pack beside the patch;
+              they need a .NEXCLASH loader that knows picture packs. The main
+              line reads Colour clash fix
               1.8: G and H held together in play open the cheats.
 
   Note        The whole game in colour: scenery on the Next's tilemap from the
