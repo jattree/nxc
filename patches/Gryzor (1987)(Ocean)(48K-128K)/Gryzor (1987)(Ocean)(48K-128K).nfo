@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gryzor
   Publisher   Ocean, 1987
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -24,6 +24,16 @@
 
   File        Gryzor (1987)(Erbe)(ES)(en)[re-release].tzx
   MD5         738480f4a3b038c866f0b705669cb281
+
+  File        ARCADE COLLECTION 24 - Gryzor (1991)(Hit Squad, The)[SpeedLock
+              7].tzx
+  MD5         a9610c7828a4eb07385e68fa71dc1990
+
+  File        Gryzor (1987)(Ocean)(48K-128K)[a].tzx
+  MD5         e781a02069b202fcf17f55570f776804
+
+  File        Gryzor (1987)(Ocean)(48K-128K)[a].z80
+  MD5         fde9d5029573d4eef50fafc8784e94b7
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -69,6 +79,7 @@
               1.5: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
               1.6: G and H held together in play open the cheats.
+              1.7: accepts 3 more known dumps
 
   Note        Keys: hold 0 on the menu to start (the menu checks the keyboard
               every few frames); cursor keys 5 left, 8 right, 7 jump, 6 down,

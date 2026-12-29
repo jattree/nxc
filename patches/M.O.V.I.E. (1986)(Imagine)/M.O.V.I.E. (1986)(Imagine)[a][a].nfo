@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Movie
   Publisher   Imagine, 1986
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -39,6 +39,24 @@
 
   File        M.O.V.I.E. (1986)(Imagine).tap
   MD5         76d776825468dd75fd4075d66341ad45
+
+  File        M.O.V.I.E. (1986)(Imagine).tzx
+  MD5         a4575f295d93d831fb2af470b2bb3263
+
+  File        M.O.V.I.E. (1986)(Imagine)[a6].tzx
+  MD5         8b9f4a5b14d6df3fa412e1fb037faa30
+
+  File        M.O.V.I.E. (1986)(Imagine)[SpeedLock 1].tzx
+  MD5         6710e3f10166277c9d32d8d41a288749
+
+  File        Movie (1986)(Imagine Software).z80
+  MD5         3d774f05e223b848ebcb7fd361743bed
+
+  File        Movie (1986)(Imagine Software).sna
+  MD5         4fa2e7a4cc9994cb360cefa2b3a1f0f1
+
+  File        M.O.V.I.E. (1986)(Imagine).z80
+  MD5         d86588219c95b00e132863a527f35543
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -73,6 +91,7 @@
               1.2: accepts 8 more known dumps (same game memory, tested with
               the python tool only)
               1.3: G and H held together in play open the cheats.
+              1.4: accepts 6 more known dumps
 
   Note        48K release with its beeper sound and the original loading
               screen. Default keeps the original monochrome look; no colour-

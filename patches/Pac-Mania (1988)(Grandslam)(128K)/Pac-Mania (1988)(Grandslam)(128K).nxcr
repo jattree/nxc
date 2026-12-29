@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pac-mania-1988-grandslam-128k",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "pac-mania",
     "title": "Pac-Mania"
@@ -73,6 +73,54 @@
           "sha256": "506354b600c467b808d5127194c2752ec2c5a88b2544357a46d3a05e94cb4993"
         }
       ]
+    },
+    "target-5": {
+      "release": "Grandslam, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(Grandslam)(48K-128K)[h Fuxoft].tap",
+          "kind": "tap",
+          "size": 51194,
+          "sha256": "572d8271ce08c5d784cd9f9f43e06ca7e8017b6da49b603a3fe63c31b926092e"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Grandslam, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(Grandslam)(128K)[tr cs Petr Lukac].tap",
+          "kind": "tap",
+          "size": 51151,
+          "sha256": "82da579da5bd7e0f40affdae1e1210dd0c870aaf97083a0d62e6a546ec135057"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Grandslam, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(Grandslam)(128K)[tr cs Petr Lukac].tzx",
+          "kind": "tzx",
+          "size": 51179,
+          "sha256": "1c914f42ab90c432444dce2968accb91e3239161715288553f10fe8a90355833"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Grandslam, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Pac-Mania (1988)(Grandslam)(128K)[a].z80",
+          "kind": "z80",
+          "size": 42906,
+          "sha256": "d52afd1233925804fcd20d41aef34543339fe8b266fb6786c87ff21f77ca4a26"
+        }
+      ]
     }
   },
   "views": {
@@ -84,7 +132,10 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "045f0e1b3782f3c825804da0cdc8e9f8b30f44c826b54f31aa4a48c7d61d0c54",
@@ -101,10 +152,14 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
-      "banks_sha256": "38fb473d5e796f3d54057c72bdae6ec211f12bc7d2a4079719e7db56551e818f",
+      "banks_sha256": "c668e89b7ec0c664d106c900235ae28cceabeedb5dc1d0ccad6b29704e9beb0d",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -126,14 +181,31 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
-      "banks_sha256": "eb137e6ad77a83291cec9d104d8d553b6aec9ea38ad24d79b786eca0467a4a2c",
+      "banks_sha256": "73aaca1c8a524a0601b242369ed0143d1d3b451bfb90c4f115f475186a1c96a8",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
         "sprites": "partial"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "21165fd39fad51618c3f73c29fe7f3506879142cf475ddb38907173353a1b16d",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -152,7 +224,11 @@
           "target-1": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
           "target-2": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
           "target-3": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
-          "target-4": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99"
+          "target-4": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-5": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-6": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-7": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99",
+          "target-8": "2fbb2c4af6ebf88e8fd72431cb5bede4bd5e015e952f3a217171b94668af3f99"
         }
       },
       "spans": []
@@ -359,8 +435,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "4d036de8c8fb0bda0134da8e0e7199122aa0b343666bcfe95f49f25e5778a7ae",
-    "patch_version": "1.3",
+    "patch_sha256": "03fda32c745a190f00c126acd896cfd6f9a92be4a75619d33eff1c57f1b3396f",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -413,13 +489,13 @@
       "publisher": "Grandslam, 1988",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "title": "Pac-Mania",
       "build": "pac_mania",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours from the MVV package's older Spec256 conversion, painter not established, with Pac-Man and the ghosts repainted for Jon Attree",
-      "nex_md5": "399d3aed071b2bf9438dbf64099ee060",
+      "nex_md5": "6026cdff01dd61d74a7290641d145db2",
       "notes": "The 128K release with AY music. The game starts at once: its loading screen shows while the .nex loads, and no key is needed to leave it. Every moving figure is a Next sprite: Pac-Man bright yellow and the ghosts in the round's colour, as the original draws them, without the yellow clash around Pac-Man; the maze and panel keep the original's colours. Enhanced colours, off by default, is the look approved on 2026-11-03. With Start with 9 lives the panel still shows at most five faces, as the original does. Known issues: about 0.5% slower than the original in steady play in JNext (whole runs -0.4% to +1.0%). Missing: hardware testing; full natural completion of every round (the all-rounds test used a cheat); the archive's Lives (1-128) value prompt (fixed at 9 here); the 48K release is not a target. Hold G and H together in play for the cheats.",
-      "changes": "1.0: first release: the 128K release with AY music, every figure a sprite, R and CPU speed restored by every hook, whole Sinclair ROM image for NextZXOS v2.10, five tested cheats, the approved Enhanced colours as an option | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
+      "changes": "1.0: first release: the 128K release with AY music, every figure a sprite, R and CPU speed restored by every hook, whole Sinclair ROM image for NextZXOS v2.10, five tested cheats, the approved Enhanced colours as an option | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 4 more known dumps",
       "tested": "Played by the owner in JNext 2026-11-07: approved; automated replay, JNext pace and real-loader checks the same day",
       "cheats_source": "The archive's POKEs for Pac-Mania (one .pok serves every release), each tested alone on this 128K release; Lives (1-128) is fixed at 9 and Turbo Pacman is named Turbo speed.",
       "trainers_played": "Each cheat alone in the 128K model against the same input without it: lives 9, lives never taken, no death at all, credits kept, about 1.5 times the distance moved. All five through the real loader, bytes checked in the rebuilt .nex.",

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Incredible Shrinking Fireman
   Publisher   Mastertronic
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -30,6 +30,21 @@
 
   File        Incredible Shrinking Fireman, The (1986)(Mastertronic)[a].tzx
   MD5         91dc185a21e88b8e2fd102f952398bd1
+
+  File        Incredible Shrinking Fireman, The (1986)(Mastertronic)[a2].z80
+  MD5         c6fe9f2850d48a1e94514c63298a7ae0
+
+  File        The Incredible Shrinking Fireman (1986)(Mastertronic).sna
+  MD5         fe9cf7b10205734af705f6a462b9d603
+
+  File        Incredible Shrinking Fireman, The (1986)(Mastertronic)[a].z80
+  MD5         fd31693546214a20faab00bf45f0b618
+
+  File        The Incredible Shrinking Fireman (1986)(Mastertronic).z80
+  MD5         38a20bfdef5b237358ee58c776954a7e
+
+  File        Incredible Shrinking Fireman, The (1986)(Mastertronic)[a3].z80
+  MD5         851f2780c1fd5eb2fddfea1895e0994c
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -56,6 +71,7 @@
               1.4: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 5 more known dumps
 
   Note        Works on NextZXOS v2.10 from 1.1. Plays at the original's pace:
               +0.0%, +0.3% and +0.4% over 600 game updates (quiet thirds up to

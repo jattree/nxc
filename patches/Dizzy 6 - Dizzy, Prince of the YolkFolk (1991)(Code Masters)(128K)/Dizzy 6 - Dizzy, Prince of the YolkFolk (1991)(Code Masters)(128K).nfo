@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Prince of the Yolkfolk
   Publisher   Code Masters, 1991
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -24,6 +24,14 @@
   File        Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code
               Masters)(128K)[aka Dizzy VI - Prince of the Yolkfolk].tap
   MD5         f1666e3faaef52052ce1a806fc3d321f
+
+  File        Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code
+              Masters)(128K)[a2][aka Dizzy VI - Prince of the Yolkfolk].z80
+  MD5         f48f63cc2a6d7eb1896f4eb851d23c82
+
+  File        Dizzy 6 - Dizzy, Prince of the YolkFolk (1991)(Code
+              Masters)(128K)[a][aka Dizzy VI - Prince of the Yolkfolk].z80
+  MD5         f9a741d232ec89f7889bc45455f65057
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -73,6 +81,7 @@
               lettering in the game's own colours; the default is 1.3's
               1.5: accepts 2 more known dumps
               1.6: G and H held together in play open the cheats.
+              1.7: accepts 2 more known dumps
 
   Note        The 128K release, so the AY music plays. Dean Woodyatt's Prince
               of the Yolkfolk build: Dizzy is four hardware sprites, so he no

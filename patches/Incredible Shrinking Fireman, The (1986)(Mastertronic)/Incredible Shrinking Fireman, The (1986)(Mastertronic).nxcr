@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.incredible-shrinking-fireman-the-1986-mastertronic",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "incredible-shrinking-fireman",
     "title": "Incredible Shrinking Fireman"
@@ -85,6 +85,66 @@
           "sha256": "b76ae1de426cc41e197eaeba1a3bea654e5cb1aa3721fcb0dd08b35137d7a611"
         }
       ]
+    },
+    "target-6": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic)[a2].z80",
+          "kind": "z80",
+          "size": 36207,
+          "sha256": "50ca975e99667e45f370c8df510f462b9f5ff0e2985cfb19ec2f6ed1ad5d8e5a"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "The Incredible Shrinking Fireman (1986)(Mastertronic).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "f3c5b72fffa11c9c2fb177c5fea1ddf93f15e5fd12057b8a211b5aa540617401"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic)[a].z80",
+          "kind": "z80",
+          "size": 36302,
+          "sha256": "741a9d0fb455acac78896da37b312c54a1223d7048f12987269785d9dda10771"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "The Incredible Shrinking Fireman (1986)(Mastertronic).z80",
+          "kind": "z80",
+          "size": 37690,
+          "sha256": "157bb6719069c96a61c778cc005b4676b7cfc47d11f7cff5d2fa722eaf5eea19"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Mastertronic, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Incredible Shrinking Fireman, The (1986)(Mastertronic)[a3].z80",
+          "kind": "z80",
+          "size": 36308,
+          "sha256": "97ade93992f78bab14759dbd63b5298a009d81b13844a94ffeacf9569ed02a0f"
+        }
+      ]
     }
   },
   "views": {
@@ -115,14 +175,84 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "111869a3fd0d435e754d0eb3662e03338ac0299fb6bcbb7eb699a1bb1c9e59fa",
+      "banks_sha256": "64d8c15acaf43e792755f4e2a25ae585b1a325d4755b65cdd44d42217608b790",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "bf84918ebea94d970abcae430d65ded158c67915ef388b453d55b55b1dc3dd55",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "5c0c3a432469b2e2a07bed3f3d9a9ee27c65c8deed114b5b22b696e7623bf31c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "c00658c578d40d3fdc600109afd7a96debe920e712248f9e2e4e4eee883cbb4e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "2140a8c5cd5bb7725c1260ee45e5c2fdd17938cfd4e0b59fa0ec7fafe7ee432e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "e3739e44298f68b1f1a7bd9eb1f97f9a71dc252edcf5446f34886cee081b9790",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -142,7 +272,12 @@
           "target-2": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
           "target-3": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
           "target-4": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
-          "target-5": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9"
+          "target-5": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-6": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-7": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-8": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-9": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9",
+          "target-10": "2d65dd0e033bf68e58e2b658c0359293975a530d777acd9757daad4d7c9447d9"
         }
       },
       "spans": []
@@ -182,8 +317,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "90c2d1f8287ec6195e269e37ffd300d8a68546ced07698cce32c44ef0a3727d4",
-    "patch_version": "1.5",
+    "patch_sha256": "064f7fc7602d33ba16dd991b377a3a287237e9d7fd798ecdc9f815f190ec02fe",
+    "patch_version": "1.6",
     "sets": [],
     "trainers": [
       {
@@ -223,14 +358,14 @@
       "publisher": "Mastertronic",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.6",
       "build": "incredible_shrinking_fireman-add-OPUS_sprites (NexClash main 102091f, alt ROM rom3 fill with the v2.10 fix-ups; loading screen)",
-      "nex_md5": "cb98471089065908ff965538e2f17a2c",
+      "nex_md5": "f074aaf716ac062e228970018823ee6d",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (asks the player for a value)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved; 1.2 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats.",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 5 more known dumps",
       "notes": "Works on NextZXOS v2.10 from 1.1. Plays at the original's pace: +0.0%, +0.3% and +0.4% over 600 game updates (quiet thirds up to +1.2%, busy thirds up to +0.2%), in JNext, 2026-11-07. Known issues: none found in testing; over 20-update stretches the build was at most about 6% behind the original. Missing: no Enhanced colour set; the pace runs could not be checked for lockstep (no state addresses); earlier builds ran on a real Next for Dean, and the faults he found were fixed. Hold G and H together in play for the cheats."
     },
     "patch_proof": {

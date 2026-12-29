@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Flying Shark
   Publisher   Firebird, 1987
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Flying Shark (1987)(Firebird).z80
   MD5         c545645a8688f24428492937125fbfcd
+
+  File        Flying Shark (1987)(Firebird Software Ltd).tap
+  MD5         978dc713cfd39c99ce02e3473e3be0fb
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -38,6 +42,7 @@
               game or spoil its drawing
               1.1: the loading picture shows while the patch applies
               1.2: G and H held together in play open the cheats.
+              1.3: accepts 1 more known dumps
 
   Note        Keys: any key on the loading screen, then on the title 1 or 2
               players, fire to start. Keyboard P fire, L up, Symbol Shift

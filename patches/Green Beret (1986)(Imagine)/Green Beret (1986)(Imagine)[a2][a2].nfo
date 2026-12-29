@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Green Beret
   Publisher   Imagine, 1986
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,38 @@
 
   File        Green Beret (1986)(Imagine Software Ltd).tap
   MD5         a583aaf6faef5f3da91788b510d8c2d1
+
+  File        Green Beret (1986)(Imagine).tap
+  MD5         7417749b52179aa943f3db6416a7787e
+
+  File        Green Beret (1986)(Imagine).tzx
+  MD5         58c55104a8668280952a30025e8c47d0
+
+  File        Green Beret (1986)(Imagine)[SpeedLock 2].tzx
+  MD5         3e6d792c32c0791fd26341e118532274
+
+  File        ARCADE COLLECTION 02 - Green Beret (1989)(Hit Squad,
+              The)[SpeedLock 7].tzx
+  MD5         5fdff3f37ecb192413a72172313ed860
+
+  File        Grandes Exitos de Konami, Los - Green Beret
+              (1987)(Erbe)(ES)(en)[small case].tzx
+  MD5         3b0e00ef3bde0c56a3cc861e28080afe
+
+  File        Green Beret (1986)(Erbe)(ES)(en)[re-release].tzx
+  MD5         5a0345654877fe66ab668b508b0c5de7
+
+  File        Green Beret (1986)(Imagine)[a2].z80
+  MD5         131169d79a26dcd1163ca1421b2df398
+
+  File        Green Beret (1986)(Imagine Software).z80
+  MD5         a1bbb3bc47fbbcca3f963e0def74802e
+
+  File        Green Beret (1986)(Imagine Software).sna
+  MD5         b3bbeb1cf3478873da354544cf0816f9
+
+  File        Green Beret (1986)(Imagine)(128K).z80
+  MD5         b742f799582afea8c1a7574c80daed50
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -64,6 +96,7 @@
               1.5: pictures from a .nxb beside the patch, not the .nxc;
               without it, the game's own scenery
               1.7: G and H held together in play open the cheats.
+              1.8: accepts 10 more known dumps
 
   Note        Keys: 1 on the game's menu for the keyboard, your six keys (up,
               down, left, right, stab, shoot), Y, then stab to start. The

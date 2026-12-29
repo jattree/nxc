@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rick-dangerous-2-1990-micro-style-48k-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "rick-dangerous-2",
     "title": "Rick Dangerous 2"
@@ -32,6 +32,42 @@
           "sha256": "4592e610385098122800c50651af7bff82b605a945ba1e185601a984f8896be8"
         }
       ]
+    },
+    "target-1": {
+      "release": "Micro Style, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rick Dangerous 2 (1990)(Micro Style)(48K-128K)[t +4].tap",
+          "kind": "tap",
+          "size": 157870,
+          "sha256": "047420f87a9f78da1bbc06a3c4f8a96f3fc3f14f05958aac1a888f79f2225282"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Micro Style, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rick Dangerous 2 (1990)(Micro Style)(48K-128K)[cr Rajsoft].tap",
+          "kind": "tap",
+          "size": 148681,
+          "sha256": "affaecc426153630e4b9dbe481d8c9989c1be3d3241aa3658d086e3559bd64e7"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Micro Style, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rick Dangerous 2 (1990)(Micro Style)(48K-128K)[cr Rajsoft].tzx",
+          "kind": "tzx",
+          "size": 148742,
+          "sha256": "5abe11b4b08f5c8f4223d0cb7a8e24bbfa9aa41e7c24db2bcefaac0a393ef277"
+        }
+      ]
     }
   },
   "views": {
@@ -39,10 +75,13 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "b68d255445a2b33cbec685ed48f578edd7ba6a430f9e791d0434fa1cb6ead0bf",
+      "banks_sha256": "2df50338a1ede4c65cf499818bb54d8c5efea0d69877054b76a3efba52a31c73",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -59,13 +98,44 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
-      "banks_sha256": "7c283b798eda9ce8dba7bbee8fd83a64d2b09cf3516bf2c3cbdeeba17d40e78b",
+      "banks_sha256": "55150fb997b435247442dc66f07a1fb5b12e5c9d88d765362d45886fd70e7d80",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
+      }
+    },
+    "base-loading-screen": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-0"
+      ],
+      "mask": [],
+      "banks_sha256": "2df50338a1ede4c65cf499818bb54d8c5efea0d69877054b76a3efba52a31c73",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
+      }
+    },
+    "base-loading-screen-target-1": {
+      "base": "enhanced",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "2df50338a1ede4c65cf499818bb54d8c5efea0d69877054b76a3efba52a31c73",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "partial",
+        "loading-screens": "partial"
       }
     }
   },
@@ -73,7 +143,7 @@
     "loading-screen": {
       "label": "Loading screen shown during patching",
       "kind": "loading-screens",
-      "view": "base",
+      "view": "base-loading-screen",
       "access": "preview",
       "file": "loading-screen.png",
       "codec": "nxc.spectrum-loading-screen@1",
@@ -96,6 +166,22 @@
       "params": {},
       "spans": [],
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
+    },
+    "loading-screen-target-1": {
+      "label": "Loading screen shown during patching",
+      "kind": "loading-screens",
+      "view": "base-loading-screen-target-1",
+      "access": "preview",
+      "file": "loading-screen.png",
+      "codec": "nxc.spectrum-loading-screen@1",
+      "params": {
+        "source": "first-original",
+        "sha256": {
+          "target-1": "ae3a82f53ba5874e1b8e1e12b6048760da90d1dde9d1d9bcaeeff4345c8d861c"
+        },
+        "offset": 1305
+      },
+      "spans": []
     }
   },
   "features": {
@@ -124,6 +210,8 @@
       "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
       "views": [
         "base",
+        "base-loading-screen",
+        "base-loading-screen-target-1",
         "set-0"
       ]
     }
@@ -136,8 +224,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "3e1fafdb0cfea6599e60ac0d929521443e7ec01a57989b8c24438853dd065b12",
-    "patch_version": "1.1",
+    "patch_sha256": "0ec9df3537f1416c57ad04278013a62ab33bb653ee84cd45feca92c30756e9bb",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -203,12 +291,12 @@
       "publisher": "Micro Style, 1990",
       "patch_by": "Jon Attree",
       "build_screen": "642",
-      "version": "1.1",
+      "version": "1.2",
       "build": "rick_dangerous_2_sprites",
-      "nex_md5": "f588b31d6a60a086a0f14b0523b984b6",
+      "nex_md5": "3ee01095e3b3fd5a85c0a27a786140b4",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Moving figures as hardware sprites, one colour each by kind (the approved colours), black lines kept; Enhanced colours paints every figure pixel by pixel. Scenery, HUD and text unchanged. Levels come from memory: no tape messages. Hold G and H together in play for the cheats.",
-      "changes": "1.0: first release, the colour clash fix (Rick, enemies, shots, bombs, blasts and objects as sprites), the approved colours and the Enhanced colours line, the five levels served from memory with the tape messages and key waits gone, eight trainers | 1.1: G and H held together in play open the cheats.",
+      "changes": "1.0: first release, the colour clash fix (Rick, enemies, shots, bombs, blasts and objects as sprites), the approved colours and the Enhanced colours line, the five levels served from memory with the tape messages and key waits gone, eight trainers | 1.1: G and H held together in play open the cheats. | 1.2: accepts 3 more known dumps",
       "enhanced_1": "Every figure painted pixel by pixel in the approved colours (one 16-colour palette); off by default.",
       "cheats_source": "archive POK checked in the code and in play (Lives = 255 dropped: the level start wraps it to 0 lives), plus Immunity (new)",
       "trainers_played": "each checked in the unconverted game: lives kept through 10 deaths; ammo and bombs kept when used; 255 ammo and bombs at a level start; each immunity stops its own deaths; Immunity stops every death; all 256 combinations ran 3,000 frames",

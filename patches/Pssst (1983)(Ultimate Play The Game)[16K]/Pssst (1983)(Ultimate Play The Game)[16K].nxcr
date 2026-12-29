@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pssst-1983-ultimate-play-the-game-16k",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "pssst",
     "title": "Pssst"
@@ -92,6 +92,54 @@
           "sha256": "dbeb2bbb1c7a3b53b571aaa25542f9f7627b28ddef4e48f72f0ec97c95160284"
         }
       ]
+    },
+    "target-6": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pssst (1983)(Ultimate Play The Game)(16K)[aka Fumigator].tzx",
+          "kind": "tzx",
+          "size": 16032,
+          "sha256": "50402d3178738ebe06e319c94846fb9cda94242d81066372dd7f31ff2fac2187"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pssst (1983)(Ultimate Play The Game)(16K).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "41d9a850e4ebae45751bb8b78794bd86ca5c777bda7cd321e993733bb1840403"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pssst (1983)(Ultimate Play The Game)(16K) [2].z80",
+          "kind": "z80",
+          "size": 11150,
+          "sha256": "84dc041aa1ed1327fb7f3098ab334771e2ecaa45863488e5d812e02c9db11fd0"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Pssst (1983)(Ultimate Play The Game)(16K)[a2].z80",
+          "kind": "z80",
+          "size": 11112,
+          "sha256": "e4f1241804068866b1cd5f5b748d6c1cee0d5b269f20f7ebae7484337eaa9bbf"
+        }
+      ]
     }
   },
   "views": {
@@ -104,7 +152,8 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "376ecc49cfa5eaea01a25a66486b033b182df1f5cb0775e6c08e8bae88d0ae9b",
@@ -122,10 +171,14 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "94b714c23b671ba3ae67117bde39104bfc3f0da1ce663ec3654eb0fbdba8619c",
+      "banks_sha256": "7dd3bf94e26b0d05d72ad1a1166631c65b6a39b85d07f625764e28b330f9c820",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -147,10 +200,14 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "d1deb020647a7ca5a1834aee39ad53cd666bdcfd3583e4f3ed32494787aba063",
+      "banks_sha256": "6bf24d853f8180a16e2b83ac03a9f0a4c57f57367442aa3394db949553587502",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -165,7 +222,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "94b714c23b671ba3ae67117bde39104bfc3f0da1ce663ec3654eb0fbdba8619c",
+      "banks_sha256": "7dd3bf94e26b0d05d72ad1a1166631c65b6a39b85d07f625764e28b330f9c820",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -179,11 +236,50 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "94b714c23b671ba3ae67117bde39104bfc3f0da1ce663ec3654eb0fbdba8619c",
+      "banks_sha256": "7dd3bf94e26b0d05d72ad1a1166631c65b6a39b85d07f625764e28b330f9c820",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "3beb8bc6f2470eb6483195e2ec8ef0d79316ef725b63cd297396b5003b4c5d4f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "467324355aabb027a34307457d2d67ad881c38eb434f6fd778a7f7268701a753",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "59685a4d431e6b83a2dd1d0ce274de52bde1cb0056721382a6c2596013b4b5bd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -278,8 +374,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f160ee02be9a0d0cb52efac3c3fa266efb144ef0a8458548a4cce90b2f692f08",
-    "patch_version": "1.3",
+    "patch_sha256": "b32cb78d1bf0136dc8647fa71690b595e2ac8cae44ea7469ca64e7b6a613fb43",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -322,15 +418,15 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "480",
-      "version": "1.3",
+      "version": "1.4",
       "build": "pssst_sprites",
-      "nex_md5": "2ad63bd4be9e9780e00f0ee254d4d7ca",
+      "nex_md5": "606c6422c4d51ff001e4bb4ef163cabf",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Robbie, his spray cans, the spray and the pests are hardware sprites in their own colours, laid on the pixels the game still draws, so a pest no longer colours the leaves, the stalk or Robbie as it crosses them. The flower, the leaves and the lives are drawn once and stay as the game draws them. Enhanced paints the sprites. Proven on machine-played games of the first level and on every graphic through the game's own draw routine; later levels are not proven in play. Hold G and H together in play for the cheats.",
       "enhanced_1": "All 44 pictures painted with 13 fixed colours: Robbie and his cans in turquoise and blue, the pests in raspberry, pink, lemon and gold, leaves in three greens; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
       "tested": "NexClash differential verification against two machine-played recordings and unit cases over every graphic, both builds; simulated boot; run from its menu in OverSpec. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes. Infinite lives also tested in machine play: the lives count never falls. Immunity is not played.",
-      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats."
+      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 4 more known dumps"
     },
     "patch_proof": {
       "replay": "two machine-played recordings (40181 frames, 14 games of the first level), both builds: every register with R and all memory at every hook, 111080 figures and 13019621 sprite pixels identical, on Enhanced every pixel's colour as the painted map; 2352 unit cases over all 49 graphics",

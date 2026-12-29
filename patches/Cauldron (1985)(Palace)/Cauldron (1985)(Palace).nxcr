@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cauldron-1985-palace",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "cauldron",
     "title": "Cauldron"
@@ -85,6 +85,54 @@
           "sha256": "934803c238e63505b5bebc8aac7235ff91cba5facf1d202cc5799d59c78cbf97"
         }
       ]
+    },
+    "target-6": {
+      "release": "Palace, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Palace).tap",
+          "kind": "tap",
+          "size": 48452,
+          "sha256": "a3dc681ece74ab1db190465dbabd092cd2c46417be5c1197a6159ce9562d0df1"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Silverbird Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Silverbird Software)[re-release].z80",
+          "kind": "z80",
+          "size": 39750,
+          "sha256": "9464b0273fe85117ec0be7dc4f42c344203d183e619003f1a052456c41b6880a"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Palace Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Palace Software).z80",
+          "kind": "z80",
+          "size": 39938,
+          "sha256": "771357cc119d8a40d10a1e0e03183148ee1f07c922e22155c411f7c4093a7cab"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Palace Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cauldron (1985)(Palace Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "80226e04651910ba9a6889dae7fcaabe4ec89c0522022a67e20dd333c7b3a8e0"
+        }
+      ]
     }
   },
   "views": {
@@ -97,7 +145,8 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "06c5ed693e677c4eeee7eb7ef0b2c7deff502c0af3c4397fcf070fcc04f1044c",
@@ -115,10 +164,14 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "a4c27076c85caf56e7a27be78c97ae15fe1da3576c64b64404f1e4a70408e573",
+      "banks_sha256": "bd1798fbacc89cadef18134cb7fca2208378e662b0952870d559a213998ecd4a",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -140,10 +193,53 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "73d1d9ca6e14f5809f19cdc6c372bb0b843856a37a8e1b667b95713dcb6da589",
+      "banks_sha256": "d0b61c5013d959a8d17c1b36aca1bdfcca2ff68cbad7dc184d1eafd6a6428a59",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "79ca6d8f3866e12efb6f9dbf6f0b8b8b7662ab42863ddbd35ea21787dc659824",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "e4dd8fd01403bc1ea868c0e88585d2bf60910b360bb247587903751501e518d1",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "667be81484aea65e9a7c9b2155c9b8a14ee863d26d01bad32de459a230f1239d",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -166,7 +262,11 @@
           "target-2": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
           "target-3": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
           "target-4": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
-          "target-5": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344"
+          "target-5": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-6": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-7": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-8": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344",
+          "target-9": "0c79e9b09aa1642f20a15f7438a42e674eed685b7b87e46a52a31236f3451344"
         }
       },
       "spans": []
@@ -221,8 +321,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "264a2ae21546a74538b9941037b2eeb8e71ff423fb6c6aa31ca3100b37e348e5",
-    "patch_version": "1.6",
+    "patch_sha256": "f0fa3041fac7c798c010d477f216617178f6e5c283cae8a62bd123a5bfe184f5",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -264,12 +364,12 @@
       "publisher": "Palace Software, 1985",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.7",
       "build": "cauldron_v14_sprites_loading",
-      "nex_md5": "23680a642fbc2534ae2b97e3eb9fcaf2",
+      "nex_md5": "f6bf6a4def62c84bc64382e6bca4c054",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Dean Woodyatt's Cauldron engine. 1.4 gives every figure a colour of its own instead of the colour of the scenery cell it starts in: the witch purple, the ghosts, bats, pumpkins, broom and sparkles as in Cauldron II, each other kind of figure one colour from the painted set. Enhanced colours (off by default) is the full painted set: the witch with a green face and an ochre broom, the bats purple and silver, and every other figure painted. The witch, the bats and the other figures are hardware sprites with a black outline; the scenery keeps its colours. Loading screen from the tape. Known issues: in 2 of 30 pace trials with Enhanced on the game held interrupts off longer than the original (60 ms against 40), as 1.3. Missing: 1.4 not yet played on a Next. Hold G and H together in play for the cheats.",
-      "changes": "1.0: Dean Woodyatt's build 43c1ca49 | 1.1: figures painted in their own colour keep it over scenery (the bats over trees); trainer; loading screen; whole alt ROM image and the start-up checks; the hooks sped up (an image cache), the caller's speed kept; no one-frame figure vanish (sprite switches deferred and timed to the beam); pace held to the original's with a limiter on the plot hook | 1.2: Starts with the Next's DivMMC automap switched off | 1.3: when the screen scrolls to the next one, the bats and other figures go with the old screen, as in the original (they stayed on screen until the new screen was in) | 1.3: the loading picture shows while the patch applies | 1.4: every figure in a colour of its own, never the scenery cell's (the figures Cauldron II shares in its colours); Enhanced colours: the painted set, off by default | 1.5: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats.",
+      "changes": "1.0: Dean Woodyatt's build 43c1ca49 | 1.1: figures painted in their own colour keep it over scenery (the bats over trees); trainer; loading screen; whole alt ROM image and the start-up checks; the hooks sped up (an image cache), the caller's speed kept; no one-frame figure vanish (sprite switches deferred and timed to the beam); pace held to the original's with a limiter on the plot hook | 1.2: Starts with the Next's DivMMC automap switched off | 1.3: when the screen scrolls to the next one, the bats and other figures go with the old screen, as in the original (they stayed on screen until the new screen was in) | 1.3: the loading picture shows while the patch applies | 1.4: every figure in a colour of its own, never the scenery cell's (the figures Cauldron II shares in its colours); Enhanced colours: the painted set, off by default | 1.5: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats. | 1.7: accepts 4 more known dumps",
       "tested": "Played by the owner in JNext 2026-11-05: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good: the bats go with the old screen when it scrolls. 1.4: checked headless in OverSpec and JNext (Dean's recording identical on both 1.4 builds, 89,596 frames; pace as 1.3), played by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good.",
       "nexclash": "bleughb/nexclash cauldron-matchday-colours b9fe2613 (record cauldron, rework v14)",
       "enhanced_1": "The owner's own painting of every figure: the witch in purple and green on a yellow broom, orange pumpkins with green stalks, cyan ghosts, bone-white skeletons and skulls, the bats, doors, cauldron, keys and items each in their own shades. Off by default."

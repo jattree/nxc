@@ -7,13 +7,20 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cyberun
   Publisher   Ultimate Play The Game, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Cyberun (1985)(Ultimate Play The Game)[a].z80
   MD5         7df9852d573a1430b305e52d186af87d
+
+  File        Cyberun (1986)(Ultimate Play The Game)[a3].z80
+  MD5         27c127f24d84811d56e61a3a4e2cb66e
+
+  File        Cyberun (1986)(Ultimate Play The Game)[a2].z80
+  MD5         acc402118bf74af690b7c02e87541b71
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -26,6 +33,7 @@
   and no longer take on the scenery's (colour clash). Game logic is unchanged.
 
   Changes     1.1: G and H held together in play open the cheats.
+              1.2: accepts 2 more known dumps
 
   Note        Hold G and H together in play for the cheats.
 

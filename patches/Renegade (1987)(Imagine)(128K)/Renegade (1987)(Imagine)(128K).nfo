@@ -7,13 +7,17 @@
 -- GAME ----------------------------------------------------------------------
   Title       Renegade
   Publisher   Imagine, 1987
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Renegade (1987)(Imagine)(128K).z80
   MD5         9432bbad61d76f7e2a6e1a079c0f363a
+
+  File        Renegade (1987)(Imagine)(128K)[a].z80
+  MD5         1c01b5b9630967d923e4a6e2fbc81eab
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -46,6 +50,7 @@
               the default colours; the loading picture shows while the patch
               applies
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 1 more known dumps
 
   Note        Figures keep their own lines. Select Black outline for an extra
               black edge on the default colours. Hold G and H together in play

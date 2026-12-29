@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.official-father-christmas-game-the-1989-alternative",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "the-official-father-christmas-game",
     "title": "The Official Father Christmas Game"
@@ -85,6 +85,30 @@
           "sha256": "37e18e25736ee56c671eb6e18730a176494ba5b59ed7b279da5efa835dc4df65"
         }
       ]
+    },
+    "target-6": {
+      "release": "Alternative Software Ltd, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "The Official Father Christmas Game (1989)(Alternative Software Ltd) [aka The Official Father Christmas].z80",
+          "kind": "z80",
+          "size": 32302,
+          "sha256": "6089f90d10525f817e44d724930d316ac2f87efcc873d732d9a584a30e196245"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Alternative Software Ltd, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "The Official Father Christmas Game (1989)(Alternative Software Ltd) [aka The Official Father Christmas].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "49d0d0496a65458de344d0fd5b37d70bae07ff6a121287423922ddcdb6e1ce9d"
+        }
+      ]
     }
   },
   "views": {
@@ -115,14 +139,42 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "a6b1e20c87652dd9782a589fba22fbb3c83fcd872b102154f0d2bb29a8779cff",
+      "banks_sha256": "0dd86771a7bdec9285a2d5e3e539576a4e608bc99fb0e4792ae6c11d892a7fa5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "7994e5bd2ac36b4eb6b1fbdf821354cd5dd2764fe61a01d13c69ebb3745ffe74",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "e4b3473798d9885b9599b020832ec2a4205b8ea4e86bdbaf69ddc3d04e8abf2f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -142,7 +194,9 @@
           "target-2": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
           "target-3": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
           "target-4": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
-          "target-5": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850"
+          "target-5": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-6": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850",
+          "target-7": "4f10baa44bf7705a6f8ce731dd828e4c7646724cab6b85b97acda7c87878b850"
         }
       },
       "spans": []
@@ -182,8 +236,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "258e9877aceb7754d5d0895570b873d7a9d0fa65de5abc4f5ed0389439d8b863",
-    "patch_version": "1.3",
+    "patch_sha256": "1e0d8179f10e77b2a903d2f38c687635109c1df4c8d17f0ffdf4e3a6af1fd44b",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {
@@ -215,13 +269,13 @@
       "publisher": "Alternative Software, 1989",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "father_christmas v1.0 (NexClash main c086e2b + engine father_christmas, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: on the menu 1 keyboard, 2 Sinclair, 3 Kempston; on the name wheel O and P turn it, Space picks, ED. ends it. In play P right, O left, Q up, A down, Space fire. The original look with the clash gone in level 1, the house: Santa and the elves keep their white at the table, the stool and the ladders, where they used to take the cell's colour; the scenery keeps its own. Their ink is drawn on Layer 2, in the game's order, over the original bitmap. Levels 2 (white on black) and 3 (the sky's bands, by design) are as the original. Fits a 1MB Next. Known issues: pace in JNext -0.15% to -0.09% over whole runs, slowest 20 updates +0.67%. Santa's top rows can lag a frame at the table and ladders. Missing: an Enhanced colour set; natural play to the end; hardware untested. Hold G and H together in play for the cheats.",
-      "changes": "1.0: level 1's figures in their own white on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; their plots and restores at 28 MHz; the overlay off at room builds and text screens | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
+      "changes": "1.0: level 1's figures in their own white on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; their plots and restores at 28 MHz; the overlay off at room builds and text screens | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 2 more known dumps",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy; 1.0 not yet played by the owner; published at his request",
-      "nex_md5": "5559e21e03ab2031f464c6794f7506fc"
+      "nex_md5": "f56e0d1499362cd847d47564945a5592"
     },
     "patch_proof": {
       "replay": "3 scripted recordings (menu, name wheel, level 1 walking, ladders, elves; one with test pokes into levels 2 and 3): 37472 frames, 46281 hooks run original and build from one state each: every register including R and all 48K RAM, stack too: IDENTICAL; 11265 Layer 2 pictures, 5538961 pixels, against an independent model and against the ULA bitmap: IDENTICAL; 10 broken builds caught; 640 ABI cases, each hook entered at all 4 CPU speeds, both IFF values, 8 R phases; the start-up exact with and without NEXLOAD",

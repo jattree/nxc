@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.finders-keepers-1985-mastertronic-magic-knight-1",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "finders-keepers",
     "title": "Finders Keepers"
@@ -97,6 +97,78 @@
           "sha256": "6b18a66cad88352b702b193b7f4566efc71e9b442a2957eb7c5d0fe85bdfa79c"
         }
       ]
+    },
+    "target-7": {
+      "release": "Mastertronic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Finders Keepers (1985)(Mastertronic)[a][Magic Knight 1].tap",
+          "kind": "tap",
+          "size": 44200,
+          "sha256": "5c002677b616ee7e7e8cbda22c6bc48b0a379107d48c944bf7a965dd5e09af4e"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Mastertronic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Finders Keepers (1985)(Mastertronic)[a2][Magic Knight 1].tap",
+          "kind": "tap",
+          "size": 44194,
+          "sha256": "207531e6796b0d84dcf7baa60b1a1b45462e5f9512e07119eb4b19dc34a0ea2d"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Mastertronic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Finders Keepers (1985)(Mastertronic).z80",
+          "kind": "z80",
+          "size": 36908,
+          "sha256": "b093ab2bb7c92118645998fab02a734dc0f854b133c8f4d44c0c1aad69c835c3"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Mastertronic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Finders Keepers (1985)(Mastertronic).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "0ad90be5ef41b846c7c17b3981a63157e79bf7d485c676f33923d201378bd541"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Mastertronic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Finders Keepers (1985)(Mastertronic)[a][Magic Knight 1].z80",
+          "kind": "z80",
+          "size": 36839,
+          "sha256": "c9d8f6c967dc8e86d641faa9e45a7711faa7cd4b2175e5cdd25a9aeeac0af4a8"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Mastertronic, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Finders Keepers (1985)(Mastertronic)[a2][Magic Knight 1].z80",
+          "kind": "z80",
+          "size": 36688,
+          "sha256": "b79cb1babfa27225fc5ff21817e18e43713c52c9a4f34ad60d895d31270e114b"
+        }
+      ]
     }
   },
   "views": {
@@ -110,7 +182,9 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "0204cbfec0338623053c4798186aaddf12fa59d5720f917497fc292f181fd8f9",
@@ -129,14 +203,72 @@
         "target-3",
         "target-4",
         "target-5",
-        "target-6"
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
-      "banks_sha256": "e080949f032493a89bd687bd577f1b087c8d01b2d06bf909d2058ce73bffa8bb",
+      "banks_sha256": "d4f9c777e44fb4151ed369a351642fa24a7e2a18cef03fbabc920188a6911a64",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "e7fabd2feadd675ed3d2d25eed7573a0e6d94f2fd095916b6b2a6d6f4db40205",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "a459c0f24fccf951fd218166aac68477fbc1c881aaf35107711e5fb90586aed9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "80dc5f330bb0e8439aeeedebc38be37fbdf64d1d5ec6c7cefb914a4e6cd23a3b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "40d96f961c040b430b24e4155ff2b351cc18cc9456533b218af48db68130b930",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -157,7 +289,13 @@
           "target-3": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
           "target-4": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
           "target-5": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
-          "target-6": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429"
+          "target-6": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
+          "target-7": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
+          "target-8": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
+          "target-9": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
+          "target-10": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
+          "target-11": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429",
+          "target-12": "fac9ddd322c0839afc0a4cccb08977326b15810abfdbb3b768f4bd8adefc8429"
         }
       },
       "spans": []
@@ -197,8 +335,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "694c929d00c6eebe912d89c2998ffc04f6ad70dd63227aa35e1a7d4c581f9ada",
-    "patch_version": "1.4",
+    "patch_sha256": "b3fbf7467479717998701f3140e35d69ab5fdd6187ef2da0a9fb8b3112d44af0",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -230,14 +368,14 @@
       "publisher": "Mastertronic, 1985",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "finders_keepers_sprites",
-      "nex_md5": "9d6eb74a9cc78b3065efeb0b229a413b",
+      "nex_md5": "00b7c5065e5dce93a44332776e88d0e1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: 8 on the menu to play; M right, N left, SPACE to jump, X and the other keys the game lists for its commands. The Magic Knight and the creatures are Next sprites over their own pixels, in their own colours, so they no longer colour the scenery they pass; the rooms, the panel and the few figures the game draws in whole coloured cells (the spinning axe on cyan, the blacked-out dragons) stay as the game draws them. Hold G and H together in play for the cheats.",
       "tested": "NexClash differential verification against four machine-played recordings; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "Checked against this release's code: 34169 is the first byte of the routine that takes strength when a creature touches the Knight; a RET there skips it (in a free run, strength stays at 72). Not played.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Keeps the CPU speed you chose (F8): the sprite updates used to drop the Next back to 3.5 MHz | 1.2: the loading picture shows while the patch applies | 1.3: accepts 6 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats."
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Keeps the CPU speed you chose (F8): the sprite updates used to drop the Next back to 3.5 MHz | 1.2: the loading picture shows while the patch applies | 1.3: accepts 6 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 6 more known dumps"
     },
     "patch_proof": {
       "replay": "IDENTICAL on 4 machine-played recordings, 52,127 frames (three exploring runs from the start, and one segment for each of the castle's 22 rooms and the ending, entered by the game's own start-of-life code with the room number poked): at every hook original and patched code from the same state to a common resume point (every register but R, all memory but the attribute cells the original's painter colours), every figure's XOR pixels against its sprite at every main loop pass (16.3 million sprite pixels), the painter skipped for every sprite figure and run as the original for the rest; 6,912 unit cases (every colour and mask kind, frame and edge position) pass; 8 of 8 negative controls detected",

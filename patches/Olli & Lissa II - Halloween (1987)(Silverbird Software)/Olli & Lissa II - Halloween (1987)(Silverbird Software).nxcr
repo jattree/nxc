@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.olli-lissa-ii-halloween-1987-silverbird-software",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "olli-lissa-ii-halloween",
     "title": "Olli & Lissa II: Halloween"
@@ -73,6 +73,66 @@
           "sha256": "19d7cc95b3be979399c8d925fb60377e506f3f8e6c62d6396c4295706a2a487b"
         }
       ]
+    },
+    "target-5": {
+      "release": "Silverbird, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa II - Halloween (1990)(Silverbird).z80",
+          "kind": "z80",
+          "size": 42673,
+          "sha256": "60b39bb6741745a1900ecf7fa4edfa6c8e8b074384c845e426ce58abfa552324"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Silverbird Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa II - Halloween (1987)(Silverbird Software).z80",
+          "kind": "z80",
+          "size": 40894,
+          "sha256": "3a02f47d4189b5d8c52981d9b8ab705684c83b8838f803753fa66ba1afda7008"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Silverbird Software, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Olli & Lissa II - Halloween (1987)(Silverbird Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "4c5466ab37cdb64634e222be6b7d8f2e6dc5df257ee1256b7badc9714027d5d0"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Silverbird Software Ltd, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Halloween (1987)(Silverbird Software Ltd)[aka Olli & Lissa 2 - Halloween].sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "b475a7c7c8d75d0ebcfbac91253e20bb9392622790451539dc0f4029b6cdfdd0"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Silverbird Software Ltd, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Halloween (1987)(Silverbird Software Ltd)[aka Olli & Lissa 2 - Halloween].z80",
+          "kind": "z80",
+          "size": 40661,
+          "sha256": "b70c7595462b5144058f3b96f1603f4aa7a5883b8a34d08210d9027c66af83ac"
+        }
+      ]
     }
   },
   "views": {
@@ -101,10 +161,15 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "efb49e786732537346686e4f1f381156ec5bab45e427089b67a048b97fc63ac9",
+      "banks_sha256": "6c45f7975e032a7223ceb45510311a47ab7530be12187fe8ded8dab5a436e21a",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -125,10 +190,80 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "6b47428a39fc267cbb50cce1f77eb42d9f1727f654ca0a2564b77bf56407619c",
+      "banks_sha256": "002513badd8c8329eec29842a7c57fb27fbec1b888dc0422828abc521fc223cf",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "efbabd1884ffd63751d78f8c03f3a9e86356f371a487747c9134f21560343404",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "40d12e2987a2cfd0e25c6af6c5b1db26bfdc39e8478747f7582b2b42141243c7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "be03b9470f6642d6535386a423d42d1a6964200b88b411f23e58fed132dd3d21",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "e5cd5b36270727f44fe7f2be5ff97c8146e27f6d0e613ff0a5c6c5b3cc8416bc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "797b64fc4aa6c327e195d0f6ac6c452a84c794e6b26e61f8561290c5db57216e",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -150,7 +285,12 @@
           "target-1": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
           "target-2": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
           "target-3": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
-          "target-4": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3"
+          "target-4": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-5": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-6": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-7": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-8": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3",
+          "target-9": "abecd32778d8ea84013835c8955ae9f62405c6412f2330ded77ed72311c37ad3"
         }
       },
       "spans": []
@@ -209,8 +349,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "258e34b377c2aca2792eba4e39505c8e145ada3dae88ffc33a5b2892cf5a599d",
-    "patch_version": "1.4",
+    "patch_sha256": "3d57c68d64586a20eafced318135e6671ba7f4f9057c8421949b2efca275b36e",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -249,15 +389,15 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "olli_and_lissa_2_sprites",
-      "nex_md5": "ff986ee0dee69bf42fd8cff7ecd46e07",
+      "nex_md5": "22b96358daf01c7789c69e31994ea071",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Olli and the creatures are hardware sprites laid on their own pixels, so they no longer take the colours of the room they cross; the game underneath is unchanged. Default: the figures in white, Olli with a black edge. Enhanced paints them. The pick-ups and the panel do not move and stay as the game draws them. Proven on a whole 39-minute recording of the game being played. Hold G and H together in play for the cheats.",
       "enhanced_1": "All 70 figures painted: Olli green in a blue hat and robe, the creatures in their own colours. A first pass. Off by default.",
       "tested": "NexClash differential verification against a whole 39-minute recording, both builds; simulated boot; run from its menu in OverSpec. Not on real hardware.",
       "cheats_source": "Time stands still: the routine that steps the game's clock (0x95D5, 16 steps to the end of the game) returns at once. Found by tracing a whole played recording: the clock is what ends the game, and its 16 steps are that routine's only calls. Checked by reading the routine; not played.",
-      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats."
+      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 5 more known dumps"
     },
     "patch_proof": {
       "replay": "116586 frames of a played recording, both builds: every register with R and all game memory after each hook, 193737 figures and 44974516 sprite pixels identical, pace within 0.004%",

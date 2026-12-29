@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.commando-1985-elite-systems-aka-space-invasion",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "commando",
     "title": "Commando"
@@ -61,6 +61,90 @@
           "sha256": "c9cb6dda179d8bede4bd7207b822d060989248a693fc7166b6a2181d8cc92108"
         }
       ]
+    },
+    "target-4": {
+      "release": "Elite Systems, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Elite Systems)[aka Space Invasion](2).z80",
+          "kind": "z80",
+          "size": 41180,
+          "sha256": "e12ebfc25dece08c184a3f3f6cfc6cd370f1dda1aa277e1917c8d3dfbcda6f1e"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Encore, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Encore)[re-release].z80",
+          "kind": "z80",
+          "size": 40021,
+          "sha256": "c974297f8467c32ef60d32cab09a76db019fc518138fccdf1b230bbd6752bb8e"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Elite Systems, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Elite Systems).z80",
+          "kind": "z80",
+          "size": 40369,
+          "sha256": "fb3b56197fc5114fbd10f6d5d524b84d43a3a107062d44250189ab8e9246fbd3"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Elite Systems, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Elite Systems).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "8104d837ddb3437760acd12cacf49ce1c7fdd3534688d18fc48482e1ab404ef1"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Elite Systems, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Elite Systems)[a3][aka Space Invasion].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "1cb9224ae8d6d70fb270954b1ffab90d9f9fe577b86ee5eb475554bb436af59d"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Elite Systems, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Elite Systems)[a4][aka Space Invasion].z80",
+          "kind": "z80",
+          "size": 41724,
+          "sha256": "778cd97a620f342e49d8d344eb25cb9ba9d84d5bd77158ba4e9e74939dc855e0"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Elite Systems, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Commando (1985)(Elite Systems)[a][aka Space Invasion].z80",
+          "kind": "z80",
+          "size": 41425,
+          "sha256": "95b33f551e3daf9b7671b084f50f24074337b96eb8ada455768e6aa8aa212c21"
+        }
+      ]
     }
   },
   "views": {
@@ -87,10 +171,17 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "4ce37f2b471e14857be53bc6e0882ba9abccc7f7f84e2bb84dcac2ff76fd10a8",
+      "banks_sha256": "b94502737d3762e8412b0d318f11819d8193ca00ad0baf204a759bbcb78838e8",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -110,10 +201,17 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "6ea8610c3bb5ba09b073c6fddbe29279556ee66859363497da64d0d4d51c72ac",
+      "banks_sha256": "b6e86f54ffbea474f91c2c1dc6368090661803666cf50ea6f837fefac3af2141",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -134,10 +232,17 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "e6ecc8e2ad844272478f61ba3c88f31a92b7183ebdcd1208a8b16d4c6921da9d",
+      "banks_sha256": "d2c4c55cdb2357c489e4105e0e0876bb575a6242ab1df6389859602d6baf429e",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -161,15 +266,113 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "b964ea10b8658c1edd8eff1155145940174cb601b015e34f5954f12d8f9efa42",
+      "banks_sha256": "144d3c048457eb34a29596ea951cf1e3ee327ed337444ca3a7468291d47564ce",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
         "music": "partial",
         "sfx": "partial"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "1e64a247f68620a037cb300ea23efc46bfec0da7090b126cd0549f7f053d8ceb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "12c4c155fb3f40dc409da9a89d1a11a3cf3a52e0f3b0fee6152dcf71b8102407",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "9214ae0fd37cd9a630ba50d9b58f341d90f20d8875d018b2bf6881335a22e1c3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "4ca0283242127d52a64c632edc157ea788d0e0f42b610a6633903a3aaff577c9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "b064d7d929d712921b2691fe2ebb39839c6c4a4a9b51d11b1c48c1763dd66300",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "2f157dd37d677def25ac29c420331d262c184d7715b8ec789a15477f290c6b30",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "e68b4539a945810236aa9b27471a64bf593949c14bd8f60959b9d37a805cfc00",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -187,7 +390,14 @@
           "target-0": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
           "target-1": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
           "target-2": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
-          "target-3": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56"
+          "target-3": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
+          "target-4": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
+          "target-5": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
+          "target-6": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
+          "target-7": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
+          "target-8": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
+          "target-9": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56",
+          "target-10": "d096003e568dde3f75fd5da65aeb8eda08742659c5b824ca99d26842b62b2d56"
         }
       },
       "spans": []
@@ -815,8 +1025,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "3da3df2a50d604a3d6e0eca2c995051c560355e210fdfc05679ed5bdb3ac087c",
-    "patch_version": "1.7",
+    "patch_sha256": "5cbbad0a5d547c80fbad60e1dd44c7f43ec5c12f887875e29bdf92fac6de25f3",
+    "patch_version": "1.8",
     "sets": [
       {
         "stream": 1,
@@ -869,14 +1079,14 @@
       "publisher": "Elite Systems",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.8",
       "build": "commando_start128_sprites (NexClash branch nexttang/commando-pace, alt ROM rom3 fill with the v2.10 fix-ups; loading screen)",
-      "nex_md5": "843064f593d94411bb228bfd98b53f75",
+      "nex_md5": "797ee33f301cb9f0ec5cbbf4e2bdd86c",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (0-127) (asks the player for a value), Grenades (0-99) (asks the player for a value), Immune To Jeeps (not added: sets the same hit flag that Immunity ignores, so Immunity covers it), Immune To Motor Cycles (not added: same hit flag, covered by Immunity), No Ammo Shooting (not added: not a player cheat), No Grenades Shooting (not added: not a player cheat), Double Fire (not added: not proven, outside the published selection), Only One Enemy Moves (not added: not proven, outside the published selection), No Jeeps (not added: not proven, outside the published selection), No Motor Cycles (not added: not proven), No Trucks (not added: not proven), Lots of enemies (not added: makes the game harder)",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. | 1.5-rc1: Area 1 rifle and grenade tested in OverSpec in all four colour/audio combinations. Jon Attree tested this candidate on a physical ZX Spectrum Next on 2026-12-02.",
       "notes": "Enhanced colours requires a 2 MB Next. For two-button play, use a Mega Drive compatible pad in Mega Drive mode. At the title press J, then 1 for Kempston, then S to start. B fires the rifle and C throws a grenade. Holding the main fire button can still throw a grenade. Hold G and H together in play for the cheats.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at | 1.2: the game holds the original's pace in busy scenes, where 1.1 lost whole frames: its logic now pays in advance for the sprite updates' time, down to the game's own frame sync. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: Retire stale soldier sprite slots at the end of each game update. Enhanced: eight painted playfields, live gates, clipped actors and vehicles. Optional Atari ST music and effects mixed on one YM, with a brighter rifle attack. | 1.5: Show player rifle rounds on Enhanced playfields. Kempston Fire 2 throws grenades. | 1.6: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.7: G and H held together in play open the cheats.",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11); the hooks hand back the CPU speed the game was running at | 1.2: the game holds the original's pace in busy scenes, where 1.1 lost whole frames: its logic now pays in advance for the sprite updates' time, down to the game's own frame sync. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: Retire stale soldier sprite slots at the end of each game update. Enhanced: eight painted playfields, live gates, clipped actors and vehicles. Optional Atari ST music and effects mixed on one YM, with a brighter rifle attack. | 1.5: Show player rifle rounds on Enhanced playfields. Kempston Fire 2 throws grenades. | 1.6: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.7: G and H held together in play open the cheats. | 1.8: accepts 7 more known dumps",
       "title": "Commando"
     },
     "patch_proof": {

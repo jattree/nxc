@@ -432,7 +432,9 @@ class TestCard(TL.Base):
         for path in paths:
             TL.shutil.rmtree(self.tmp / "card", ignore_errors=True)
             data = path.read_bytes()
-            root, game = self.one(data, title=path.stem[:40], publisher="Somebody, 1987", version="1.0")
+            # a size no patch has: a patch of the accepted size would count as the game
+            root, game = self.one(data, title=path.stem[:40], publisher="Somebody, 1987", version="1.0",
+                                  accepts="Game.tzx*16777215")
             m, got = self.card_of(root)
             if got != L.detail_lines(data, game, False):
                 differ.append(path.name)

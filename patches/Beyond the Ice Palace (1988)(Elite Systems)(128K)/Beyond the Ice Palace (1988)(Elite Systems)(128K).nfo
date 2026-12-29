@@ -7,18 +7,49 @@
 -- GAME ----------------------------------------------------------------------
   Title       Beyond the Ice Palace
   Publisher   Elite Systems, 1988
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
-  (one of these files):
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        Beyond the Ice Palace (1988)(Elite Systems)(128K).z80
   MD5         1c1af4775bc0114f7b94edb7de2d4070
 
+  Set 2
   File        Beyond the Ice Palace (1988)(MCM)(48K-128K)(ES)(en)(Side B)[re-
               release].tzx
   MD5         02da206c6ecf6113405f698ae57061a6
+
+  Set 3
+  File        Beyond the Ice Palace (1988)(Elite Systems)(128K).tap
+  MD5         6190adc4d3e99be582cbf3736e0ca448
+
+  Set 4
+  File        Beyond the Ice Palace (1988)(Elite Systems)(128K).tzx
+  MD5         4f4ce31d0a77355fa00052597b33a183
+
+  Set 5
+  File        Beyond the Ice Palace (1988)(Elite Systems)(128K)[a].tap
+  MD5         e125459b60b0d1e62400f22de16b398c
+
+  Set 6
+  File        Beyond the Ice Palace (1988)(MCM)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         76f19f4d8d806c27746ca36919937ae3
+  File        Beyond the Ice Palace (1988)(MCM)(48K-128K)(ES)(en)(Side B)[re-
+              release].tzx
+  MD5         02da206c6ecf6113405f698ae57061a6
+
+  Set 7
+  File        Beyond the Ice Palace (1988)(Elite Systems)(48K-128K).tap
+  MD5         35c024c918419ac8658c71a9487f6a31
+
+  Set 8
+  File        Beyond the Ice Palace (1988)(Elite Systems)(48K-128K)(Side
+              B).tzx
+  MD5         85d11116146f482b0edbb2d59401b958
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -43,6 +74,7 @@
               1.2: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
               1.3: G and H held together in play open the cheats.
+              1.4: accepts 6 more known dumps
 
   Note        Original colours with the colour clash removed: the figures are
               Next sprites drawn from the game's own masks and pictures, and

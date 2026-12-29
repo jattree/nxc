@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.jet-set-willy-1984-software-projects",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "jet-set-willy",
     "title": "Jet Set Willy"
@@ -109,6 +109,102 @@
           "sha256": "f1af03ae871dcd581cd340eec72bf3b91575a8909d14881828a97de54e63f0f0"
         }
       ]
+    },
+    "target-8": {
+      "release": "Software Projects, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects)[a].tzx",
+          "kind": "tzx",
+          "size": 33169,
+          "sha256": "0d846f41d3113b78d34a27fb4e947cde263fd3cd3dab179b68cd6d6ecaf34101"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ventamatic, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Ventamatic)(ES)[re-release].tzx",
+          "kind": "tzx",
+          "size": 54352,
+          "sha256": "192aec305d35f6605c258198b213ff013432fee2c6b9bedcedc5ba699fbc2e8a"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Software Projects, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (demo) (1984)(Software Projects).tzx",
+          "kind": "tzx",
+          "size": 33199,
+          "sha256": "1bc0d71cb975a754f5573aa20a132221a96d5ff4c4fcf6ce005c80fe907c528a"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Software Projects Ltd, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects Ltd) [2].z80",
+          "kind": "z80",
+          "size": 25411,
+          "sha256": "a81dee2a9ec5997a46c97ad167f0470f392c815bd0345b4d58dd55b4d1eb4b50"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Software Projects Ltd, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects Ltd).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "cbdcbb66d37acbb48577c0041c085d4dc0f487693c9a02e75b50972f492c1bd4"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Software Projects, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects)[a].z80",
+          "kind": "z80",
+          "size": 26198,
+          "sha256": "04c58b392252b626fb5079d713a95b69c92910b988d56e2c57c03f4e4ccac232"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Software Projects Ltd, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects Ltd)(John Elliott).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "ec3620695ec56483367ea34340894d36b3c265794161034ac80b0576a00df09d"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "Software Projects Ltd, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Set Willy (1984)(Software Projects Ltd).z80",
+          "kind": "z80",
+          "size": 25358,
+          "sha256": "7f9b2d41e350ef559433c6af339bf7988f1fd1c997a6a54de1bf30f4a1068bcd"
+        }
+      ]
     }
   },
   "views": {
@@ -123,7 +219,10 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "5be0cdd0e9007ce068543b1572a7b0aad22cd3ad4af369983ffb7f7477a6b8cc",
@@ -143,14 +242,87 @@
         "target-4",
         "target-5",
         "target-6",
-        "target-7"
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15"
       ],
       "mask": [],
-      "banks_sha256": "fffd62c33869d55b1930b507359cac92ed292c00319cc155a5d6aed9691e43a9",
+      "banks_sha256": "a3bc3b91fb280a217c65533f90eee3ac1a764a4bd7eeae1a39ed258fc0ffda6e",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "89ce00ae1f22c44b19d3f55575f99fc171e215f6ebdc6281fc2149d1bb5cbd17",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "ba576601c6d6833a1b354e8a0a521aa3742f693197e6e9165a417fc3a5507b60",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "c2366653953405fee1d4e52b45fbc2b034abcec614ccdba436d48c0d745aa437",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-14": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-14"
+      ],
+      "mask": [],
+      "banks_sha256": "e36543cebc96816e5a4afddff65eb13bf8ef891063f088336fd81f590543f0c2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-15": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "07c28bb5d6d695ed487545cda4311e45ccd63c1ffd4abbcccd4559c1b4eef27a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -172,7 +344,15 @@
           "target-4": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
           "target-5": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
           "target-6": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
-          "target-7": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696"
+          "target-7": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-8": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-9": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-10": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-11": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-12": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-13": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-14": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696",
+          "target-15": "744b7a4d552885264168fc27e375c89ca176470f7dc1b0460c423fd45e4b3696"
         }
       },
       "spans": []
@@ -212,8 +392,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "37f1fb874813368174729e091818dc576214e8d7f0ec17da32880d9e1ce4913e",
-    "patch_version": "1.4",
+    "patch_sha256": "3aa173caea289c43b4af5ff68eb450d20120ee07795ccd295d8fdb114c7a2efb",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -257,14 +437,14 @@
       "publisher": "Software Projects, 1984",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "jet_set_willy (NexClash main + #287)",
-      "nex_md5": "8d5c61cde18971a94ea207a2d58640bc",
+      "nex_md5": "be9793917b38cfbcf132b576ced3f92d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: Q and W (and the top row) left and right, SPACE jumps, ENTER starts. Starts at the title with no colour code to type. The Attic bug is fixed (the arrow there no longer wrecks other rooms), so the game can be finished. Willy, the guardians and the arrows are hardware sprites, so Willy is no longer the colour of whatever cell he walks through; the rooms, ropes and the panel stay as the game draws them. Hold G and H together in play for the cheats. G no longer pauses (A, S, D and F still do) and H no longer switches the tune (J, K, L and ENTER still do).",
       "tested": "NexClash differential verification against recorded play; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the two collision exits in the figure drawing, the fall flag's store and Maria's test. Not played.",
-      "changes": "1.1: The Attic bug fixed (Software Projects' own POKE 59901,82), so the game can be completed. | 1.2: Starts on a Next: the game's stack sits in the printer buffer, which the loader overwrites; it is now put back before the game runs | 1.2: the loading picture shows while the patch applies | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats."
+      "changes": "1.1: The Attic bug fixed (Software Projects' own POKE 59901,82), so the game can be completed. | 1.2: Starts on a Next: the game's stack sits in the printer buffer, which the loader overwrites; it is now put back before the game runs | 1.2: the loading picture shows while the patch applies | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 8 more known dumps"
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

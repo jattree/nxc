@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.arc-of-yesod-the-1985-thor-computer-software-128k",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "the-arc-of-yesod",
     "title": "The Arc of Yesod"
@@ -68,6 +68,30 @@
           "sha256": "d8ad4b9cb2ec9a5dd8e96b87668d682f2984c5b20c8609b18cfbcf79d29c0f20"
         }
       ]
+    },
+    "target-4": {
+      "release": "Thor Computer, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Arc of Yesod, The (1985)(Thor Computer)(128K)[a].z80",
+          "kind": "z80",
+          "size": 61284,
+          "sha256": "cf81415bae6dccfcedd32be8d0690ee39cfe31fc2e9effabb1cf8116819123bd"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Thor Computer, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Arc of Yesod, The (1985)(Thor Computer)(128K)[a2].z80",
+          "kind": "z80",
+          "size": 61498,
+          "sha256": "f2cc2731f22357f19ac225fa20dc902308377e5b69d33f455dd8a6b8cc685028"
+        }
+      ]
     }
   },
   "views": {
@@ -94,10 +118,12 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "42771ad4012b2d2b7995c80b8ff5bfe6984d445aab641c6502fe73f351263b54",
+      "banks_sha256": "7626d652c454e69ec1dfc7dc3ede4795ca6013babc9bade4da192a6020374bec",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -117,10 +143,38 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "7e9bb83ab09e397b7f7d039fe26cd711b578533d405eed4878290383335c52d1",
+      "banks_sha256": "4b8a0f047b8dfb3b806f1beb66e4e96394e4eabe54eb0982fba013d4a4d470df",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "40ded2d2370554c6cbd10aa9ddb2c284d907ab3c9e25ccf174f01ddabc764d3a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "9947a549f32cd9ba7cad9417109ea5c72d39796d89fb731bf7197e3b17b99937",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -141,7 +195,9 @@
           "target-0": "d521b09746e5b3b2debefa76612a696e6bcaa55693224ec25d3bb180028de467",
           "target-1": "d521b09746e5b3b2debefa76612a696e6bcaa55693224ec25d3bb180028de467",
           "target-2": "d521b09746e5b3b2debefa76612a696e6bcaa55693224ec25d3bb180028de467",
-          "target-3": "d521b09746e5b3b2debefa76612a696e6bcaa55693224ec25d3bb180028de467"
+          "target-3": "d521b09746e5b3b2debefa76612a696e6bcaa55693224ec25d3bb180028de467",
+          "target-4": "d521b09746e5b3b2debefa76612a696e6bcaa55693224ec25d3bb180028de467",
+          "target-5": "d521b09746e5b3b2debefa76612a696e6bcaa55693224ec25d3bb180028de467"
         }
       },
       "spans": []
@@ -200,8 +256,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "2795cef81d927dfbcf60ac4f54d039cd102245f830489cf62e0129d99fb967bb",
-    "patch_version": "1.4",
+    "patch_sha256": "104a010e48d8e5bc0f86eea72f3c69edef7ae3cef8da220f0e8511a60e6bfe65",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -264,13 +320,13 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "arc_of_yesod_sprites_loading",
-      "nex_md5": "2552ef8e32c9ba883718776cff100b58",
+      "nex_md5": "3a4e7d0ec3fd23daaa97708d6f184f88",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
       "tested": "NexClash differential verification against the eleven recordings listed under Replay, one of them played by hand; simulated boot. Not on real hardware.",
       "enhanced_1": "Every figure painted by Jon Attree: Charlie, Arc's own creatures and items, and the moles and figures it shares with Nodes of Yesod. The scenery keeps the game's own colours. Off by default.",
-      "changes": "1.2: Enhanced paints every figure, front-facing Charlie included (1.1 had only the 36 graphics shared with Nodes of Yesod) | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats.",
+      "changes": "1.2: Enhanced paints every figure, front-facing Charlie included (1.1 had only the 36 graphics shared with Nodes of Yesod) | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 2 more known dumps",
       "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {

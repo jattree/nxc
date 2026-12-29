@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.match-day",
-  "revision": 1,
+  "revision": 3,
   "game": {
     "id": "match-day",
     "title": "Match Day"
@@ -25,6 +25,114 @@
         }
       ],
       "machine": "spectrum-48k"
+    },
+    "target-1": {
+      "release": "Ocean, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day (1984)(Ocean).tap",
+          "kind": "tap",
+          "size": 48175,
+          "sha256": "0777cdb9dcdf2d4062bd628adad283ac99b5325a3f358b0e97c2639e8a90d16f"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ocean, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day (1984)(Ocean).tzx",
+          "kind": "tzx",
+          "size": 48251,
+          "sha256": "419d82d26a9adecf4352b047c1bbacbdaa485b7393773c876782edc143e8180a"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ocean, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day (1984)(Ocean)[SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 50109,
+          "sha256": "801116e5c0b1847e1c7f1d9d9e2552d303e25130fd35052b35c70516617ee8db"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Zafi Chip, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day (1985)(Zafi Chip)(ES)(en)[SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 50113,
+          "sha256": "10436be091baf4acfbad47c0c410003509e2416e8e6f914646cd31bc0e070592"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ocean, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day (1984)(Ocean)[a][SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 49979,
+          "sha256": "772d0a0af102f8438addec6cbd99c8522ea4c42c24e3446db02f6946a4b2e466"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "IBSA, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day (1990)(IBSA)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 47999,
+          "sha256": "576e1289a2bc25a8f36adf99d97bdf9dafb13409e033bc2c9129795b94b9c8e9"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Hit Squad, The, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "SPORTS COLLECTION 10 - Match Day (1990)(Hit Squad, The)[SpeedLock 1][re-release].tzx",
+          "kind": "tzx",
+          "size": 49979,
+          "sha256": "22c67f8f8ccf993255cf47140bd960cb7567fbe2886a2a91fa60070ed4548905"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day (1985)(Ocean Software).z80",
+          "kind": "z80",
+          "size": 43131,
+          "sha256": "80cf664b7ed94429aa7ce54a3d495c0a09d4ee2b7451167b89543a84e6d45d9d"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Match Day (1985)(Ocean Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "de38c7caff2a940cb5e369f90a2d65ae3ae07fc0b443669b23046b43aceaff5e"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +140,14 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "50138c064851d362a3df8bee763217969860d58d4f37884cdefd21a4971f41c3",
@@ -44,7 +159,16 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [
         {
@@ -82,7 +206,16 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [
         {
@@ -126,7 +259,16 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [
         {
@@ -179,7 +321,16 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [
         {
@@ -221,6 +372,30 @@
         "loading-screens": "complete",
         "options": "complete",
         "playfields": "complete"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "61969f4937c076ba6092c6c66789219f59f0235a3b9d5a6f3c2cdb86ea07cbc8",
+      "coverage": {
+        "trainers": "not-applicable"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "3004fee214a6a791d9f39cd351f9115a1bffebe636a1e0be67c0bb235f3c2e7b",
+      "coverage": {
+        "trainers": "not-applicable"
       }
     }
   },
@@ -418,7 +593,16 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03"
+          "target-0": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03",
+          "target-1": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03",
+          "target-2": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03",
+          "target-3": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03",
+          "target-4": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03",
+          "target-5": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03",
+          "target-6": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03",
+          "target-7": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03",
+          "target-8": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03",
+          "target-9": "21639d7ef7feaf5eac7d26611a9386530611b9cf280ef3e1ba62e5aaa08b9e03"
         }
       },
       "spans": [],
@@ -544,8 +728,8 @@
     ],
     "trainers": [],
     "option_rules": [],
-    "patch_version": "2.4",
-    "patch_sha256": "e19602386e6bb1c82ae8ef6f8b270c0ddfa56cf5082c4592fdd1921f056cc3a0",
+    "patch_version": "2.6",
+    "patch_sha256": "215cb1fc63b3b14a965b1e3dd4a2eb6869c158579f016a72e2db96003abbf5c3",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -565,14 +749,14 @@
       "publisher": "Ocean, 1984",
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
-      "version": "2.4",
       "build_screen": "nex",
+      "version": "2.6",
       "nxb": "match-day-1984 match-day.pitch.1 1 11:1024",
       "build": "match_day_v2_4_nxb",
       "nex_md5": "a66d6fe108946ed83821dbdf9fca00b9",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours and painted scenery by Jon Attree",
       "notes": "Dean Woodyatt's Match Day engine (2.2) with two lines, both off by default. Enhanced colours: the owner's painted players; each team's strip and socks still come from the game, with a darker shade for each kit colour. Painted scenery (a beta): the owner's painted pitch and crowd on Layer 2 under the players, following the game's view; the clock box, the score line, the menus, the walk-on and half time stay the game's own. The painting is read at start-up from the picture pack: the .nxb file of the same name, which must be beside this patch. Without it, or with another pack, the game plays as with Painted scenery off. Painted scenery needs the NXC loader of 26.12.16 or later. With Painted scenery and without Enhanced colours, the figures' pitch-green fill is the darker mown green. Known issues: none found in testing. Not yet checked: 2-player games, Match Day Special.",
-      "changes": "1.0: Dean Woodyatt's build f0aecd13 | 2.0: whole alt ROM image, start-up tail at 0xBE00 (the trophy screen clean) | 2.1: original pace; hooks restore the game's speed | 2.2: Starts with the Next's DivMMC automap switched off | 2.2: the loading picture shows while the patch applies | 2.3: new lines Enhanced colours (the owner's painted players) and Painted scenery (the owner's painted pitch and crowd), both off by default | 2.4: Painted scenery is read from the .nxb picture pack beside the patch at start-up and is no longer carried in the .nxc | 2.4: needs the NXC loader of 26.12.16 or later for Painted scenery",
+      "changes": "1.0: Dean Woodyatt's build f0aecd13 | 2.0: whole alt ROM image, start-up tail at 0xBE00 (the trophy screen clean) | 2.1: original pace; hooks restore the game's speed | 2.2: Starts with the Next's DivMMC automap switched off | 2.2: the loading picture shows while the patch applies | 2.3: new lines Enhanced colours (the owner's painted players) and Painted scenery (the owner's painted pitch and crowd), both off by default | 2.4: Painted scenery is read from the .nxb picture pack beside the patch at start-up and is no longer carried in the .nxc | 2.4: needs the NXC loader of 26.12.16 or later for Painted scenery | 2.5: accepts 7 more known dumps (same game memory, tested with the python tool only) | 2.6: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)",
       "tested": "2.2 played by the owner in JNext 2026-11-06 and on a ZX Spectrum Next (KS3) 2026-11-27: good. 2.3 (the painting then in the patch) played by the owner on a ZX Spectrum Next (KS3), 2026-12-02: good. NexClash differential verification of every look on both recordings, with and without the pack; the start-up read of the pack by its own unit tests on a simulated card; simulated boot of every build. Emulator: OverSpec under NextZXOS with a test build that has the pack's path written in. 2.4 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
       "enhanced_1": "The owner's painted players, 2026-12-01: skin, hair, boots and a dark edge, the team kit with its shading.",
       "nexclash": "bleughb/nexclash nxb-match-day (record match_day, rework v23)"

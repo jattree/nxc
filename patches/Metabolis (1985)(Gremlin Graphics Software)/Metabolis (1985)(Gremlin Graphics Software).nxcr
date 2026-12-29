@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.metabolis-1985-gremlin-graphics-software",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "metabolis",
     "title": "Metabolis"
@@ -32,6 +32,78 @@
           "sha256": "0b710e1e2071f154a1bca47d7b2baf334936783951e1212b2ac94eede73c98ee"
         }
       ]
+    },
+    "target-1": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Metabolis (1985)(Gremlin Graphics)[a].tap",
+          "kind": "tap",
+          "size": 48004,
+          "sha256": "8af38462c649b055699364cacbcb0d668e36f0c8066cb3210142040e8193dd3a"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Metabolis (1985)(Gremlin Graphics)[a].tzx",
+          "kind": "tzx",
+          "size": 49604,
+          "sha256": "ab08c4b3c5867508b35af45babd7ac6c219e4c8f73898de76ac48f472a465f94"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Metabolis (1985)(Gremlin Graphics)[a2].tzx",
+          "kind": "tzx",
+          "size": 49634,
+          "sha256": "0cacb4b80c30e28c98d351520aab27467123af63d1edae6c2eedc380babb739e"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Gremlin Graphics Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Metabolis (1985)(Gremlin Graphics Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "a7b9bf54dcc50252c4c343ae6b44d408939db769d602047544d087591e3b7a0e"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Gremlin Graphics Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Metabolis (1985)(Gremlin Graphics Software)(2).z80",
+          "kind": "z80",
+          "size": 42438,
+          "sha256": "fe882adab289e0da04a488e46c8f9d070bd779e12d9abff7b7c4e16dae7cf0e7"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Gremlin Graphics, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Metabolis (1985)(Gremlin Graphics)[a2].z80",
+          "kind": "z80",
+          "size": 42058,
+          "sha256": "ed31839a04f6cb1af79bfeefb6211ce0ebf3545bf0274ece30c13a17e61be3a8"
+        }
+      ]
     }
   },
   "views": {
@@ -39,7 +111,10 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3"
       ],
       "mask": [],
       "banks_sha256": "c833fcefe9fdfa47b7ed18dd96583f396bae56243db4b6f273e87ad2016e6fa7",
@@ -52,14 +127,59 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
-      "banks_sha256": "c9968c082ee303a16bfb62b68e1a8d3d598badcc8f7752d54f26dd6ba2439bfc",
+      "banks_sha256": "6fca35740997741d61692de743659521b01f53658510c91317afa4761258fdb5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "5a9bbfb3ee4bea9485c21b4f6b43a21ca7fa253e82ff3895af6b50628edaac0e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "356467cc19976bd3593e730f4658a20cd64f25d6b8b6ff528a1fd005f7e0fcf2",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "abb3ee78e45846e8e3d761e028fe860214bc523271367543a09c43ae23160231",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -74,7 +194,13 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "999c5defecd869c16e173880e3c488da05836904e297b31f8ad8169526928de0"
+          "target-0": "999c5defecd869c16e173880e3c488da05836904e297b31f8ad8169526928de0",
+          "target-1": "999c5defecd869c16e173880e3c488da05836904e297b31f8ad8169526928de0",
+          "target-2": "999c5defecd869c16e173880e3c488da05836904e297b31f8ad8169526928de0",
+          "target-3": "999c5defecd869c16e173880e3c488da05836904e297b31f8ad8169526928de0",
+          "target-4": "999c5defecd869c16e173880e3c488da05836904e297b31f8ad8169526928de0",
+          "target-5": "999c5defecd869c16e173880e3c488da05836904e297b31f8ad8169526928de0",
+          "target-6": "999c5defecd869c16e173880e3c488da05836904e297b31f8ad8169526928de0"
         }
       },
       "spans": []
@@ -109,8 +235,8 @@
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b3fa533ef080436cf6506716929bda612d6570e3b9d33855751359af8451f7ff",
-    "patch_version": "1.1",
+    "patch_sha256": "35fe8cb351b80989dd70e57d2d51e4449591bb340419b9dd8d2885eb27a3924f",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -146,14 +272,14 @@
       "publisher": "Gremlin Graphics Software, 1985",
       "fix_label": "Colour clash",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.2",
       "title": "Metabolis",
       "notes": "Figures as hardware sprites over the original scenery. Hold G and H together in play for the cheats.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.0: the player, the creatures, shots and pickups are Next hardware sprites in their own colours with their black detail; where two figures overlap the colours follow the original's own drawing. The scenery, the HUD and the game's timing are unchanged. | 1.1: G and H held together in play open the cheats.",
+      "changes": "1.0: the player, the creatures, shots and pickups are Next hardware sprites in their own colours with their black detail; where two figures overlap the colours follow the original's own drawing. The scenery, the HUD and the game's timing are unchanged. | 1.1: G and H held together in play open the cheats. | 1.2: accepts 6 more known dumps",
       "cheats_source": "No life-force loss replaces the archive's Immunity POKE, which also stopped the life-force gauge filling at the start, so a game began with an empty gauge: this one only stops a segment being removed, and the fill and refills still run. Steady heartbeat was found in the game's code: the heartbeat keeps going but never speeds up. Both off by default.",
-      "nex_md5": "4c7096743ada3dafe6ab82203b811dc6"
+      "nex_md5": "fef31337a5b6a730f49949f9f7884db9"
     },
     "patch_proof": {
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.nightshade-1985-ultimate-play-the-game-a-a",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "nightshade",
     "title": "Nightshade"
@@ -25,6 +25,30 @@
           "sha256": "fdebc82a4b1b1891fb3750e96af9664152e784ba6314715985b89a7a9d424b10"
         }
       ]
+    },
+    "target-1": {
+      "release": "Ultimate Play The Game, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Nightshade (1985)(Ultimate Play The Game).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "1b6bdabb6965eaf54f355d0e6f53246028622b1b9e2a4da9d17e84c0e084edf3"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Ultimate Play The Game, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Nightshade (1985)(Ultimate Play The Game)[a].z80",
+          "kind": "z80",
+          "size": 39856,
+          "sha256": "cf1bb2045965f227ac5f5a317d0b059a4def8bd0f8874f1331e254c75b81d11b"
+        }
+      ]
     }
   },
   "views": {
@@ -45,10 +69,12 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "064e0b413fe330dd738949b2de250bfcbb9519675d3a03de8e2fab9b98e0f30a",
+      "banks_sha256": "365e240731c24e6c3a1cff772d0006191986785cf33701bd727b0d56b6ddc8b1",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -65,10 +91,38 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2"
       ],
       "mask": [],
-      "banks_sha256": "2d5fe2b5cbdc5bb29437faeadc601ab206aebb79e945a6e70bd2fb9a66a8d9ca",
+      "banks_sha256": "e76b98ea648fa834207bc6117db9bcbbd865efe9ee9d3a0a049eb48ab573348a",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-1": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-1"
+      ],
+      "mask": [],
+      "banks_sha256": "e5ac988e700b973658639c5f4d95d58fb7dd84b42adf0c9f92baed13e14461eb",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "9d1a9eaef11efd99157434408cf179d56b08ef62c87bbeb4ecfa3c611e9159d0",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -86,7 +140,9 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "96475fb0eb03569aac6d145624803bc0c544bcd31a66e160fe197b2b677a2230"
+          "target-0": "96475fb0eb03569aac6d145624803bc0c544bcd31a66e160fe197b2b677a2230",
+          "target-1": "96475fb0eb03569aac6d145624803bc0c544bcd31a66e160fe197b2b677a2230",
+          "target-2": "96475fb0eb03569aac6d145624803bc0c544bcd31a66e160fe197b2b677a2230"
         }
       },
       "spans": []
@@ -145,8 +201,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "1a8bc609f42da5be41911474a01c5bd6332b1159c5c9a29191acfc645e01af30",
-    "patch_version": "1.3",
+    "patch_sha256": "04016a6f9b036ada492e07c5c4eb8fbb04bdbf68fa2b147b309e23d8bfc53053",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -185,18 +241,19 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "nightshade_sprites_loading (catch-up; nexclash branch nexttang/nightshade-pace)",
-      "nex_md5": "f5ff2ad0b6627909393138603488fe33",
+      "nex_md5": "0fd4cf7240a287c8a51ddbc42d76b743",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
       "tested": "Played by the owner in JNext 2026-11-05, default and Enhanced: approved; 1.1 through the real loader in JNext, default and Enhanced; 1.1 not yet played by the owner; published at his request",
       "notes": "Default and Enhanced colours both play at the original's pace in JNext, 2026-11-08, same input and game state equal at every update, 4 runs each: default overall 0.0 to +0.1%, quiet -0.1 to +0.2%, busy -0.1 to +0.1%; Enhanced overall 0.0 to +0.7%, quiet -0.1 to +0.8%, busy +0.1 to +0.5% (1.0, same measure: overall up to +1.9%, quiet up to +2.5%). The CPU speed in use is kept as the base; the game's own code runs at 7 MHz for short spells to win back time, and sound stays on the base clock. Known issues: slowest stretch of 20 updates +1.4% default, +1.9% Enhanced (1.0: +7.1%, +8.7%). Missing: not reached in testing: building interiors, the four weapons, the bosses and the end (their Enhanced colours seen only on sheets); hardware untested. Hold G and H together in play for the cheats.",
       "enhanced_1": "Every figure painted by its parts, following the drawn lines: the hero in a grey mail hood and collar, skin face, arms and legs, a leather belt and boots, and his tunic in his health colour (white, yellow, then green); monsters, bosses and items in their own colours. No white outlines or edges.",
-      "changes": "1.1: the game now holds the original's pace; 1.0 ran up to 8.7% slow in short busy stretches. | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: G and H held together in play open the cheats."
+      "changes": "1.1: the game now holds the original's pace; 1.0 ran up to 8.7% slow in short busy stretches. | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: G and H held together in play open the cheats. | 1.4: accepts 2 more known dumps"
     },
     "patch_proof": {
       "replay": "1.1 (2026-11-08, catch-up; nexclash branch nexttang/nightshade-pace): IDENTICAL on 4 recordings, a1 9010, a2 9028, rec1 9010, rec2 9028 frames, default and Enhanced, registers incl. R at every hook site and after the blits; 21 of 21 negative controls detected, 3 of them new (the sound routines not swapped, the sound hook keeping the fast clock, R one off after it); a replay with a debt forced at every figure hook runs catch-up, as the model beam never builds one (6000 frames, default and Enhanced). IDENTICAL on 4 recordings (a1 9010 frames, a2 9028 from this file; rec1 9010, rec2 9028 from the earlier derived menu state), default colours and Enhanced; registers including R at every hook site and after the blits, all RAM including the screen but the stub area, the dead stack and the hero's 8 attribute cells, sprite layer against an independent model (the game's own plot loop run in Python into a zeroed buffer for the ink and for each Enhanced colour plane, AND the final buffer, in the figure's colours); every hook ran (figure 4817 + 4709 + 5711 + 5504, blits 1776 + 1765 + 1945 + 1947, hero box the same, screen clear 1 each); clock matrix: a1 with every hook entered at 3.5, 7, 14 and 28 MHz passes in both sets, each exit restoring the incoming speed; 18 of 18 negatives detected, among them a forced 3.5 MHz exit, the Enhanced code image shift ignored, the hero part maps dropped, the switch before the blits and one pattern buffer",
       "replay_when": "2026-11-08",
+      "emulator": "1.1 (2026-11-08): JNext 1.1.104 headless on a private copy of the NextZXOS 26.11 card, real .NEXCLASH, default and Enhanced: /tmp/NEXCLASH.NEX equal to nxc.py, menu v1.1, play reached, frames viewed; soak 15 emulated minutes default, 5 Enhanced: no freeze, loop or crash, sheet viewed; no person played it. JNext 1.1.104 headless: plain, sprites and Enhanced .nex reach play; one play-area change per game update (75 for 75 blits, default and Enhanced) and the sprite switch never while the beam draws the play area (0 of 118 in both); Enhanced screens pixel-identical to the approved e1cfcc42 Enhanced at the same game updates (60 of 60, quiet, busy and room); nexclash.flicker 300 frames clean in both sets; nexclash.soak 15 emulated minutes, no freeze, loop or crash, both sets; real loader from the Browser on a copy of card_test10.img: output MD5 exact for default and Enhanced",
       "emulator_when": "2026-11-08",
       "coverage": "scripted random walks from the start in the scrolling town streets and doorways, monsters attacking, lives lost; building interiors, the four weapons, the bosses and the end not reached: their figures go through the same hooks, their Enhanced colours seen only on the contact sheet of every graphic drawn by the game's own plotter; Enhanced colours hand-painted by Jon Attree on 1:1 sheets of every graphic (paint_v1 and paint_v2, read back by tools/import.py: snapped to the swatches, silhouettes unchanged, the hero's tunic his health colour), over the v3 design painted by parts placed where another version of the game divides each figure (used for part boundaries only, no graphics or colours taken from it): the hero by per-graphic part maps that follow the drawn lines (each ink region the mask lines close off takes one part, split only where the drawn shape changes): mail coif (hood, collar and the back's shoulder band), face, skin forearms and legs from the sleeve's and hem's drawn edges, tunic with its sleeves in his health colour white / yellow / green, leather belt and boots, monster families by pixel class and row bands (feet, horns, spikes, flame tips, eyes), no white rims; no .256 exists; cheat: Infinite Lives from this release's .pok, in the simulator the jump to game over is gone and the counter is put back to 3 at every life lost, unplayed by a person; loading screen from the tape, 250 frames or a key",
       "hardware": "none",

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.renegade-iii-the-final-chapter-1989-imagine-software-48-128k",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "renegade-iii-the-final-chapter",
     "title": "Renegade III - The Final Chapter"
@@ -25,6 +25,102 @@
           "sha256": "f59188fd9baf91b8e1f63ad67910761aea86cfe1b023a4911fc40722f89b5308"
         }
       ]
+    },
+    "target-1": {
+      "release": "Rafal Miazga, 2015",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Renegade III - Re-Imagined (2015)(Rafal Miazga) (Renegade3_mod128).tap",
+          "kind": "tap",
+          "size": 80464,
+          "sha256": "205f7260724e92eaed343564ad7653ef6e9b4690798c3d186ae696ecf598d390"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Rafal Miazga, 2015",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Renegade III - Re-Imagined (2015)(Rafal Miazga) (Renegade3_mod48).tap",
+          "kind": "tap",
+          "size": 80349,
+          "sha256": "ba3db4c305556c2185dc68fb31f00eb0a685fc1e712b901a1b4b88bbebcfe7ff"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Imagine, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Renegade III - The Final Chapter (1989)(Imagine)(48K-128K)[SpeedLock 4].tzx",
+          "kind": "tzx",
+          "size": 97556,
+          "sha256": "48d9fc818def5e6305ea09c01fce659b722e718738248420dc7a5fdc5f732f33"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Imagine, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Renegade III - The Final Chapter (1989)(Imagine)(48K-128K)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 96734,
+          "sha256": "9d29d58ae61b78b64ad3ad0cc661822a093f6d8387e141228ba057eb23ae4e1e"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Imagine Software, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Renegade III - The Final Chapter (1989)(Imagine Software)(48K-128K)(Side 1).tzx",
+          "kind": "tzx",
+          "size": 96812,
+          "sha256": "b9d903db9354ad2d8f745559482a91a8b77d7b0a92dc140c413b9111a80b6a99"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 31 - Renegade III (1991)(Hit Squad, The)(48K-128K)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 96629,
+          "sha256": "fc64bb2965a52f87b8c715e0fa24190fb5fff6c220a696764be40f08436ed9ce"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Erbe, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Renegade III (1989)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 90909,
+          "sha256": "5a66f6ceaae39171048bbbdbe43e02c32545cdd4f2c15755c4df000ad8a366eb"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Erbe, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Renegade III (1989)(Erbe)(48K-128K)(ES)(en)(Side A)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 90949,
+          "sha256": "65471b5be3ba8258d1dd04571dad9bb9a2eb6ea3ca619d4b7d5c6eea9795617b"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +128,15 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
       "banks_sha256": "e1f287dd3effbd8367a344d4cd00b43ebf286fae7aa856b3653ab456581669b5",
@@ -45,10 +149,18 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
-      "banks_sha256": "34d35534abe0c642e0b085d2ae2642c2186e095c1da99d18ae2008fa69885ec0",
+      "banks_sha256": "849d44f7e9321e73c4febc9889cc59229bc2ba4533772033cabda459d4a49240",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -65,10 +177,18 @@
         }
       ],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
-      "banks_sha256": "9edf3009e04f15cba7501f251e75d3dc052994ca33a2ec69a206d0405bfc4a9e",
+      "banks_sha256": "e1c80cc5fa545632ada02c09d843eadda419b06f9cda5de22565435934a7963e",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -87,7 +207,15 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "3e9792bf2205f9c84f021cd3bda97796ec3208d384bb01437677ba08dd12240c"
+          "target-0": "3e9792bf2205f9c84f021cd3bda97796ec3208d384bb01437677ba08dd12240c",
+          "target-1": "3e9792bf2205f9c84f021cd3bda97796ec3208d384bb01437677ba08dd12240c",
+          "target-2": "3e9792bf2205f9c84f021cd3bda97796ec3208d384bb01437677ba08dd12240c",
+          "target-3": "3e9792bf2205f9c84f021cd3bda97796ec3208d384bb01437677ba08dd12240c",
+          "target-4": "3e9792bf2205f9c84f021cd3bda97796ec3208d384bb01437677ba08dd12240c",
+          "target-5": "3e9792bf2205f9c84f021cd3bda97796ec3208d384bb01437677ba08dd12240c",
+          "target-6": "3e9792bf2205f9c84f021cd3bda97796ec3208d384bb01437677ba08dd12240c",
+          "target-7": "3e9792bf2205f9c84f021cd3bda97796ec3208d384bb01437677ba08dd12240c",
+          "target-8": "3e9792bf2205f9c84f021cd3bda97796ec3208d384bb01437677ba08dd12240c"
         }
       },
       "spans": []
@@ -248,8 +376,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f1a0c7e09ae17bed8814e7dcd8b20329ed46f414c5e1ea5d7343b4ac0f174e90",
-    "patch_version": "1.5",
+    "patch_sha256": "cc8ec32ba1795f7c042f1de98c319be6fc9ebc328df67ca641f5201eb4aa9087",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 0,
@@ -303,8 +431,8 @@
       "patch_by": "Jon Attree",
       "fix_label": "Colour clash fix",
       "build_screen": "nex",
-      "version": "1.5",
-      "changes": "1.3: Enhanced colours adds painted scenery in the Stone Age, Egypt, Castle and Future. The original room layouts, 1.2 figures and live status panel are retained. | 1.4: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats.",
+      "version": "1.6",
+      "changes": "1.3: Enhanced colours adds painted scenery in the Stone Age, Egypt, Castle and Future. The original room layouts, 1.2 figures and live status panel are retained. | 1.4: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 6 more known dumps",
       "hardware": "1.2 awaits a Spectrum Next test.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.3: started through the NXC menu. All four zones and zone cards checked in OverSpec. All 19 camera views per zone compared with the scenery sheets using the room-entry routine.",

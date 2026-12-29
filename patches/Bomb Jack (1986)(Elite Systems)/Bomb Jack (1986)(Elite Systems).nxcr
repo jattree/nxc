@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.bomb-jack-1986-elite-systems",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "bomb-jack",
     "title": "Bomb Jack"
@@ -49,6 +49,30 @@
           "sha256": "9e59d2f2f00f74d900381c3841d789ce426e8cc3d85da2fbc664ec8b2b7c27a4"
         }
       ]
+    },
+    "target-3": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Bomb Jack (1986)(Elite Systems)(128K).z80",
+          "kind": "z80",
+          "size": 41797,
+          "sha256": "553ed6c3d32cb17631b46edf63a49815db518f694287e51ef0e271b2d1e6e015"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Bomb Jack (1986)(Elite Systems)[a8].z80",
+          "kind": "z80",
+          "size": 35819,
+          "sha256": "e0cd6a5bdd4b4b5a48b3249655ef9749fd647957c60f500f4622a243a3386dec"
+        }
+      ]
     }
   },
   "views": {
@@ -73,10 +97,12 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "6dfeb06bc896500071be53858393ccd068ea0df3e4c2e2fc0f91014422bc1b08",
+      "banks_sha256": "e63110f90b53a7e3a339d91cf744c5cfe005d857d1b0efae6ee00062ff006e6c",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -96,14 +122,42 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4"
       ],
       "mask": [],
-      "banks_sha256": "81a42c9f7d447a2cce98a38a9114754c07d543af737e74df591853295729b10e",
+      "banks_sha256": "b6d4bdea90bc9b17bf9cdbe0a2cd98d5f980c368d4621bb49b6444e0dc605732",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
         "sprites": "partial"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "39f5cdd4c8cbc11a97e957521c67772c02cb93ec23bcd4f94e5ea5da9c20af2e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "c2bd388454e84bef73ea8fbaf14a574d50f5c057c13be492099ea89571d0bc50",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -120,7 +174,9 @@
         "sha256": {
           "target-0": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719",
           "target-1": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719",
-          "target-2": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719"
+          "target-2": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719",
+          "target-3": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719",
+          "target-4": "4efa35a9183b5c9b99c4ad08d05973142bd59e6cd97c83c47a350601212cc719"
         }
       },
       "spans": []
@@ -345,8 +401,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b43ccb6deddc1700e7c19dad4ef39b9d2863ed007cad610e99969b879c393247",
-    "patch_version": "1.3",
+    "patch_sha256": "bb0b5e9abc099ddc5bd06b66a66ddce286502e9302425ceb03b0dc9913c4db7b",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -391,15 +447,15 @@
       "publisher": "Elite, 1986",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "bomb_jack_sprites",
-      "nex_md5": "027b18ea3117519a6c233187bf3535aa",
+      "nex_md5": "de80f48528a6a23503a18d6afb07bd56",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Jack, the enemies, the balls, coins and stars are hardware sprites, and the bombs and platforms are drawn over their ULA copies, so a figure no longer takes the colours of the background it crosses. The scenery and the scores stay as the game draws them. Sinclair's whole ROM under the game, so it starts from its BASIC line on NextZXOS. Proven on sixteen recordings. Hold G and H together in play for the cheats.",
       "enhanced_1": "Figures in full colour: Jack blue and red with a white face, white mummies, grey birds with red, red bombs with a yellow glint, orange to yellow platforms. Only sprite colours change.",
       "tested": "NexClash differential verification against sixteen recordings; simulated boot on Sinclair's ROM and on a foreign ROM; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives DEC, the collision test's return and the enemy routine's entry. The two lives-count lines ask for a value and are left out.",
-      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats."
+      "changes": "1.1: Enhanced colours as a menu choice. | 1.1: the loading picture shows while the patch applies | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 2 more known dumps"
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

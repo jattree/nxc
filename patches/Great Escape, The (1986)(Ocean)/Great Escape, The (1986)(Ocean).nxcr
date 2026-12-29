@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.great-escape-the-1986-ocean",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "the-great-escape",
     "title": "The Great Escape"
@@ -92,6 +92,66 @@
           "sha256": "0066c7de71d82cc8253aaf813259811ca6aca752e5c3ddd939dd91efc1c56708"
         }
       ]
+    },
+    "target-6": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Great Escape, The (1986)(Ocean).tzx",
+          "kind": "tzx",
+          "size": 44939,
+          "sha256": "157e750a421bfcb58342ec0231e9986efcee2f3cd0e5379f55963f749bdfd44d"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Great Escape, The (1986)(Ocean).tap",
+          "kind": "tap",
+          "size": 50366,
+          "sha256": "3c60724fd06fe4d8e160bf8ca1bc49da81dca6cbbce4f7a56939eb501e35eb8f"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean Software Ltd, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Great Escape, The (1986)(Ocean Software Ltd).tap",
+          "kind": "tap",
+          "size": 48266,
+          "sha256": "084c6dba6732df519bf30e65c9d54d2123f6bf8b410a89248f3c018348702548"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Great Escape, The (1986)(Ocean)[SpeedLock 2].tzx",
+          "kind": "tzx",
+          "size": 51646,
+          "sha256": "b3dfd9f29ba43151ccefa8fecd393f452bd19fc1b65946ff795167843123fd9a"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Hit Squad, The, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "MOVIE COLLECTION 06 - The Great Escape (1990)(Hit Squad, The)[SpeedLock 2].tzx",
+          "kind": "tzx",
+          "size": 51646,
+          "sha256": "a6af2006493f9d99b31153f979070571947c6630c8e8aac0830c2a4ede041f84"
+        }
+      ]
     }
   },
   "views": {
@@ -104,7 +164,12 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
       "banks_sha256": "5d0ded37c86d0419fbc492ca4c8d4530657ce8d051841c1cfeba04d86834f0ea",
@@ -122,10 +187,15 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "1d4407c934d15a2bee8d8f528f1a51f3dbf7066be989a6387967e9287e296dbe",
+      "banks_sha256": "35017240dca8395e3ffba8aa427a1a036ff9c47e6c7d21255bc76b154273a257",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -148,10 +218,15 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "0a9bdd008cf7958c64d9af2490e554cd9a83e0c4ed0a2144b86c5bf720d49a0a",
+      "banks_sha256": "468faabf83630569ded9885bca96f62b479a7975ad33f1c367a7c5df125f7f23",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -178,10 +253,15 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "6991e8a233929f5128432b018d1b97d53ff092c32a2d711f794a8039a561da0c",
+      "banks_sha256": "9cc034b75f26047fd2515ca6d6fff85542206719d239c7af0ee40f50b8bc986b",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -205,7 +285,12 @@
           "target-2": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
           "target-3": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
           "target-4": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
-          "target-5": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d"
+          "target-5": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
+          "target-6": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
+          "target-7": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
+          "target-8": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
+          "target-9": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d",
+          "target-10": "7eff616121a684dd0c0e9e7642181129aadb2dc9951c8a4c804c86dd8c55803d"
         }
       },
       "spans": []
@@ -342,8 +427,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c29cf519c5305b4bab0579e7bfa6cd736aafe3226cd481836bb9387f510fd225",
-    "patch_version": "1.3",
+    "patch_sha256": "0c14525094c50e3a34c50593132ce0785d2e44533e4766ad1a5b169e678b6122",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -396,12 +481,12 @@
       "patch_by": "Jon Attree",
       "fix_label": "Presentation",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "great_escape_v1.1",
       "tested": "NexClash differential verification against four recordings (two play, an abort/restart and a result-screen run); simulated boot of every build; run from its menu in OverSpec in default, Enhanced and McQueen. Played by the owner in OverSpec, 2026-11-27: 1.0 Enhanced and McQueen play; 1.1 (the film look, the cooler ball with McQueen facing the wall) good. Not on real hardware.",
-      "nex_md5": "b1be3bf9d3f242331f86726123c0b744",
+      "nex_md5": "1df5b1f0b7a65c5cc8d939354ddfc87d",
       "enhanced_1": "The camp and every figure painted in period colours on Layer 2: prisoners in varied RAF blue, brown, cream and olive, guards in muted uniforms, timber, slate and dusty ground. The game's own black linework, masks and drawing order stay, so depth and the searchlight work as before.",
-      "changes": "1.0: the camp and every figure in period colours (Enhanced) and the McQueen outfit, both on the menu. | 1.1: McQueen in the film's look (grey cut-off sweatshirt, khaki chinos, a baseball glove), and in the cooler he turns to the wall, throws the ball at it and catches it; the prisoners at the mess-hall tables and in bed are painted as people. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
+      "changes": "1.0: the camp and every figure in period colours (Enhanced) and the McQueen outfit, both on the menu. | 1.1: McQueen in the film's look (grey cut-off sweatshirt, khaki chinos, a baseball glove), and in the cooler he turns to the wall, throws the ball at it and catches it; the prisoners at the mess-hall tables and in bed are painted as people. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 5 more known dumps",
       "notes": "Menu: Enhanced turns the colours on; McQueen player (needs Enhanced, turns it on with it) dresses the player as McQueen in the film, and in the cooler he faces the wall and throws a baseball at it; a guard disguise still looks like a guard. Known issues: Enhanced runs within 2% of the original's pace in JNext; the searchlight and movement step as coarsely as in the original. Missing: a natural playthrough to the end and a real Next run. Hold G and H together in play for the cheats.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)"
     },

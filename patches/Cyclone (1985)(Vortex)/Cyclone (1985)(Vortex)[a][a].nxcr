@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cyclone-1985-vortex-a-a",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "cyclone",
     "title": "Cyclone"
@@ -49,6 +49,186 @@
           "sha256": "d5f0b2bea033bcd7b0eae3784abc03f2dd27074bd020b89baffe27f2ddc79a88"
         }
       ]
+    },
+    "target-3": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex).tap",
+          "kind": "tap",
+          "size": 48230,
+          "sha256": "217e7c3b1e26591a07c3d2ede1b5857b5145353e369f6dd6cf3d5bff30d87357"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex).tzx",
+          "kind": "tzx",
+          "size": 48312,
+          "sha256": "105be12a425934ff2c448836d32bba6e73df2a033dfa6e0857e831bbe2aac00b"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex)[a2].tzx",
+          "kind": "tzx",
+          "size": 48312,
+          "sha256": "23e5e10953b36654b917fdab0c8172676aa8c3f9f1e5c081da1baaaf52f8afc0"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex)(Side B).tzx",
+          "kind": "tzx",
+          "size": 49622,
+          "sha256": "c7ceada9125d201b9c1cd493e9f9b041a9b7c6e027bf2ca86f48e43e61604628"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex)(Side A)[SpeedLock 1].tzx",
+          "kind": "tzx",
+          "size": 49622,
+          "sha256": "5fa3a60a4c9817ab4a81feb1a6f7a01cb960fb6cffabf34d67437a58dcfb8ee4"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex)[a4].z80",
+          "kind": "z80",
+          "size": 28290,
+          "sha256": "b881db791786dec9a63f710af6f0f370058ff56a3c89a68e93b42ed238e1f78a"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex)[a7].z80",
+          "kind": "z80",
+          "size": 28290,
+          "sha256": "193e1305472e652c83915242e4f4fdf176034adab89675d5d30a8a3d33e37c57"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex)[a6].z80",
+          "kind": "z80",
+          "size": 28322,
+          "sha256": "0f6cbfd5ac2cdb1197ee528be726dce3a3225437d02de1f4ef4a0cffdf1e727b"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex)[a3].z80",
+          "kind": "z80",
+          "size": 30344,
+          "sha256": "f003dd2ea3d00dec76f913f451abffb9fcadd8b07621b1afc0d020a1159f376e"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex)[a].z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "31ac8d150b371d3d254b0f9e7b013b303e5280df06f4880c40e751e8a9a5116b"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Vortex Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "b8057f340a4dcf8cbd78742012e7c9eb121ecc7f890a770be1f09ad0c451208d"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Vortex Software, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex Software).z80",
+          "kind": "z80",
+          "size": 28071,
+          "sha256": "b5e8c627f2aa81ae88581e7570a5d81b5350064c9b8f7154565b56a48f5ac728"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex)[a5].z80",
+          "kind": "z80",
+          "size": 28253,
+          "sha256": "daaaa51d0dafc0a6b3e934bb640afba5882590de67becb3bcd782944feba840a"
+        }
+      ]
+    },
+    "target-16": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex).z80",
+          "kind": "z80",
+          "size": 28655,
+          "sha256": "1ee568ded63ac3621916f204a59df49a749ece00ede1b09ca0b94e475e3d92d5"
+        }
+      ]
+    },
+    "target-17": {
+      "release": "Vortex, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cyclone (1985)(Vortex)[a8].z80",
+          "kind": "z80",
+          "size": 27995,
+          "sha256": "a238e4e2f61260bf699dbb3486b88a9ef8a37e6edf0d47a1ddb4632b66997a00"
+        }
+      ]
     }
   },
   "views": {
@@ -58,7 +238,12 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "59a35b2a71ba8e3e21b958656967fb074a02bc1853323ee10a91543755c7aab4",
@@ -73,14 +258,159 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15",
+        "target-16",
+        "target-17"
       ],
       "mask": [],
-      "banks_sha256": "ec7c629520b6bd60a3c408d14e77b6e507f5ce2b43d44081b2487c92aa049982",
+      "banks_sha256": "c9e77a11824ebb41b21e8249f41e0b1fc146b8f54536d97d496cc6a726ab8297",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "6c2aa13fe65a4701304f746215d75ab0efdc0a968cfd93bc2ff671fd25853d00",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "8bae2db68b340f4c2056968b104e06aea0c5186c7016b473976d476f2869ece6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "c4654c29f64fd3a1cd321aaa23437eae5cf1901aca4b2f7d0f1ff56d40698e76",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "e6eabf0735fbd45d3f94478487de7d56f36dc28da3df3523d558f795641c6ff3",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "b2cd4db21307a6240d1707d4c47f2d26813df042710d5351605ffc75eaf4f718",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "7d462afb2b5b915b5cea08f9617fbdebf917f1e0d62573965aa4cb7a43a302d5",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-14": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-14"
+      ],
+      "mask": [],
+      "banks_sha256": "e83d7094086207c870a95353c34ba654645ab8f8f0ce963c40feb7054ae97f08",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-15": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "e7de96ee1a577388e8a68c1ed9f9b8f89c14f864607986206f476b7a0594e25e",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-16": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-16"
+      ],
+      "mask": [],
+      "banks_sha256": "fbf8b4018d9e1b01483546a0a839002749bb698fcde3f327267ddb5319193f5f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-17": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-17"
+      ],
+      "mask": [],
+      "banks_sha256": "ebe3797da03f8263fbab7d4951d14fbfa6773e274ab32ae998eb37cff94688a9",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -97,7 +427,22 @@
         "sha256": {
           "target-0": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
           "target-1": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
-          "target-2": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e"
+          "target-2": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-3": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-4": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-5": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-6": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-7": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-8": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-9": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-10": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-11": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-12": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-13": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-14": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-15": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-16": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e",
+          "target-17": "9645f78960b69e231531d830312cc2eb8bc6c1a0148347944c103e5f5cf1297e"
         }
       },
       "spans": []
@@ -137,8 +482,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "70a20f8679999c1f04e10c4fd0bba0246fced37b11c0a154483f4fa3d26588bd",
-    "patch_version": "1.6",
+    "patch_sha256": "c7a055d29b29a38208203d33b06d7bdea44ace0650589d36c7fd81f977c2c904",
+    "patch_version": "1.7",
     "sets": [],
     "trainers": [
       {
@@ -186,13 +531,13 @@
       "publisher": "Vortex, 1985",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.7",
       "build": "cyclone_sprites (NexClash main 102091f, alt ROM rom3 fill with the v2.10 fix-ups; loading screen)",
-      "nex_md5": "34714eb15adf5e7fa6cb5002be0aeeaf",
+      "nex_md5": "4269beea79133aff35dfd8e39b943cd0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release",
       "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved; 1.2 played by the owner in JNext 2026-11-07: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. 1.4 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: plays at the original's pace (1.1 ran about 16 percent slow); the helicopter and aircraft no longer lag a frame behind the scenery | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: the added white outline is gone: the helicopter and aircraft keep their black ink and the white areas inside it, with nothing added outside; the loading picture shows while the patch applies | 1.5: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats.",
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: plays at the original's pace (1.1 ran about 16 percent slow); the helicopter and aircraft no longer lag a frame behind the scenery | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: the added white outline is gone: the helicopter and aircraft keep their black ink and the white areas inside it, with nothing added outside; the loading picture shows while the patch applies | 1.5: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats. | 1.7: accepts 15 more known dumps",
       "notes": "Works on NextZXOS v2.10 from 1.1. From 1.2 it plays at the original's pace: three measured runs came to +0.2%, +0.1% and -1.0% against the original (1.1: +16.6%), in JNext, 2026-11-07. Known issues: the pace evens out over a few game updates rather than update by update: in one run the slowest 20-update stretch was 7.6% behind and the quickest third 2.3% ahead. Missing: no Enhanced colour set; on this release's file the replay check did not reach the cyclone, crates, landing or game over (the engine's own recordings with aircraft, a crash and game over replay identically). Hold G and H together in play for the cheats."
     },
     "patch_proof": {

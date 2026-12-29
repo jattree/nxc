@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Match Day II
   Publisher   Ocean, 1987
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,6 +34,25 @@
   File        Match Day II (1987)(IBSA)(ES)(en)[re-release].tzx
   MD5         f9a998d7768da5fa1d10fd8b6ca14aaa
 
+  File        Match Day II (1987)(Ocean)(128K).tzx
+  MD5         6a3c614585b71bb1a29840c064bb5228
+
+  File        SPORTS COLLECTION 13 - Match Day II (1990)(Hit Squad,
+              The)[SpeedLock 7].tzx
+  MD5         bec918437d6c6cd11e4829dafb3f753e
+
+  File        Match Day II (1987)(Ocean)[a2].tap
+  MD5         fa080ccf0c6a9bcdbb749e5bc3335236
+
+  File        Match Day II (1987)(Ocean)(128K)[a].tzx
+  MD5         9e51099e754b4c6d64eca7e782de6d14
+
+  File        Match Day II (1987)(Ocean)[a].tzx
+  MD5         f1d5a9fc6aa71fe03337daeba7b34ce4
+
+  File        Match Day II (1987)(Ocean).z80
+  MD5         5d92f9a6e16d5eba3aebd1422e80f234
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -58,6 +77,7 @@
               1.2: accepts 6 more known dumps (same game memory, tested with
               the python tool only)
               1.3: G and H held together in play open the cheats.
+              1.4: accepts 6 more known dumps
 
   Note        Keys: ENTER on the menu; at SELECT JOYSTICK move the cursor with
               any key and choose with ENTER, then ENTER for 1 PLAYER MATCHDAY

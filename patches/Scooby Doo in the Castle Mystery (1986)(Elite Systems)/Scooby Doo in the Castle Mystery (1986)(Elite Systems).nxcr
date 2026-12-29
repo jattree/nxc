@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.scooby-doo-in-the-castle-mystery-1986-elite-systems",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "scooby-doo-in-the-castle-mystery",
     "title": "Scooby Doo in the Castle Mystery"
@@ -56,6 +56,150 @@
           "sha256": "8c948cc6c008d8a8c58322d98869982af8cf6a5d3db343dc4025345258785f50"
         }
       ]
+    },
+    "target-3": {
+      "release": "Elite Systems, 1990",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Thrill Time Gold 2 - Scooby Doo (1990)(Elite Systems).tzx",
+          "kind": "tzx",
+          "size": 49588,
+          "sha256": "3b1426443565e082073b9937664fa53bb5ce9da793bd1eb3eeda8e8d1e4c6ef3"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Elite, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery - 4365.tap",
+          "kind": "tap",
+          "size": 49392,
+          "sha256": "8688d58611807157901f37aba7b2f73fdc65cfa9b89b0f36b29cecc2e04d5dc5"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems).tzx",
+          "kind": "tzx",
+          "size": 46085,
+          "sha256": "540244bfecef7a477dccc117b2ce3fd269d6a32ed012869b47707fc0c9074b0b"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Encore, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby-Doo (1986)(Encore)[re-release].tzx",
+          "kind": "tzx",
+          "size": 49417,
+          "sha256": "ba758573945e6b21cf9f972da9db2c59958a647a7d3f2147d7516e187fc6ba94"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Zafi Chip, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby-Doo (1986)(Zafi Chip)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 49447,
+          "sha256": "da48aa52dc136bb01ba54d21fa365d482fd42d09bba645aea2133aa18a77d13f"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems)[a].tzx",
+          "kind": "tzx",
+          "size": 49447,
+          "sha256": "144b87acf852e7fb7f54f22987ab42c224c3be8b1fbc35175ea0359b71520c4d"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems)[a2].tap",
+          "kind": "tap",
+          "size": 46057,
+          "sha256": "005737e640b29a499145521ecc501b94342b2daa56d61a28a77543df3c2a5a24"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems)[a2].tzx",
+          "kind": "tzx",
+          "size": 49417,
+          "sha256": "9a044d5cfa69be8d27e8ce22d38e1d7b30e2be7b3e2a3a08fbc9de9153936c36"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems)[a3].tzx",
+          "kind": "tzx",
+          "size": 49949,
+          "sha256": "1644b402dd20d017e89f7936127726ad9dcae68c43a1fc010c6245cd57c821ec"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems)[cr Batron Soft].tzx",
+          "kind": "tzx",
+          "size": 49389,
+          "sha256": "ac2754e4cf707fb7f7a84d3af9d74274eca3410b55cf95e70c8d4dcd61361507"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Elite Systems, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby Doo in the Castle Mystery (1986)(Elite Systems)[Elite Uni-Loader].tzx",
+          "kind": "tzx",
+          "size": 49575,
+          "sha256": "d4a25e869c618c98d4c93b426983227e8fbf030c6d5fee97e7a90b6cbf8639ba"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Encore, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Scooby-Doo (1986)(Encore)[Elite Uni-Loader][re-release].tzx",
+          "kind": "tzx",
+          "size": 49595,
+          "sha256": "ce249fb2f8b3e4124005baac7ff11c816f914b769946e8ed6b8f21cc2be00c2f"
+        }
+      ]
     }
   },
   "views": {
@@ -65,7 +209,19 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
       "banks_sha256": "06d23738350d2c2d077be596a7bb59cb6087c23469f27bb0e33d136ad75dd74b",
@@ -80,10 +236,22 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
-      "banks_sha256": "efa3be0000d9dc124dfcf003731ddae6d7aa3f79b4d12b77945667e433ccfa77",
+      "banks_sha256": "168d7374a198326bdda44e2d022653b337125d10416815ed340ed2252b452935",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -102,10 +270,22 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14"
       ],
       "mask": [],
-      "banks_sha256": "5a28dd49f22c0cbd258be7239e5ef1bf0baf8c6a6d7b8ae0154daed475db5279",
+      "banks_sha256": "a2d517c6963a6d70ce9022efabba8283b856f7c9d0305c3ed59275c315d34c0e",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -125,7 +305,19 @@
         "sha256": {
           "target-0": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
           "target-1": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
-          "target-2": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9"
+          "target-2": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-3": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-4": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-5": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-6": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-7": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-8": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-9": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-10": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-11": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-12": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-13": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9",
+          "target-14": "4f9920f2072ebc31d64ede817054e5ca8e1bf7090e9fdacc40cc8e5d31852cf9"
         }
       },
       "spans": []
@@ -184,8 +376,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b33a2b46d478feb56541e4340618ef042c41d4170e9048afa2189b4f357d9f9d",
-    "patch_version": "1.3",
+    "patch_sha256": "4451f04f3b754ea64780ac2bac6fe193acce3cb97482f3e22b16affeb4bc68ed",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -241,15 +433,15 @@
       "colours_by": "Armando Quaranta",
       "fix_label": "Original colours",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "scooby_doo v1.0 (NexClash main c086e2b + engine scooby_doo, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Armando Quaranta (Spec256)",
       "notes": "Keys: ENTER starts, J then K Kempston (or I, C), K keyboard, P practice; X right, Z left, O up, K down, P punch, U pause, Y quits. Default: the original game, picture and all, no hook. Enhanced, on the menu, off by default: the play window in the Spec256 set's colours on Layer 2, every figure in its own colours, so no clash there. The 48K game, beeper sound; fits a 1MB Next. Known issues: default keeps the original's small clash (0.35%, 0.13%, 0.08% of figure cells in levels 1-3, 3.6% in level 4 rooms); Enhanced pace in JNext against the original, 12 runs of 800 updates in lockstep: whole -0.95 to -0.00%, quiet thirds -0.04 to +0.11%, busy thirds -2.84 to -0.05%, slowest 20 updates up to +2.80%; the No ghosts and No enemies cheats lost a life in some test runs (cause not established). Missing: in Enhanced the panel, title and menus stay in the original colours (the set paints the panel too); natural play to the end (later levels by a test poke); hardware untested. Hold G and H together in play for the cheats.",
-      "changes": "1.0: the original game with Sinclair's 48K ROM as the whole alt ROM, no game byte changed and no hook in the default; the tape's loading screen; Enhanced: the play window in the Spec256 colours on a double-buffered Layer 2, off by default; five tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
+      "changes": "1.0: the original game with Sinclair's 48K ROM as the whole alt ROM, no game byte changed and no hook in the default; the tape's loading screen; Enhanced: the play window in the Spec256 colours on a double-buffered Layer 2, off by default; five tested cheats | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 12 more known dumps",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy; 1.0 not yet played by the owner; published at his request",
       "enhanced_1": "The Spec256 set's colours as they are, for the play window only: scenery, figures and the player in its 256 colours over the set's background colour. The set's picture, not this release's attributes, gives every colour.",
       "cheats_source": "The archive's POKEs for this release, tested in the simulator with the same keys with and without each: Infinite lives and Invincibility (lives never fall), Immune to nasties (one life lost in one seed of three), No ghosts and No enemies (no enemy drawn; a life lost in one or two seeds of three; cause not established). Left out: Lives (asks a value); Immunity but you die on a bad jump (29479: it opens LD BC,nn / LD (HL),E, writing a byte through HL every update); Ghosts only (no clear result).",
-      "nex_md5": "a13fe23335d6bcf294cb64f58870d44f"
+      "nex_md5": "353e29d22f349e0dcc381de029266324"
     },
     "patch_proof": {
       "replay": "11 recordings, 33297 frames, 32758 hook runs, each against the original to the same point: every register with R, all 48K RAM bar the dead stack, MMU, clock; 5370 published pictures, 175964160 pixels against an independent plane model driven by the game's own instructions; a second model on the mono bytes against the real buffer and ULA. Failures: none. 14 broken builds caught of 14; ABI cases 704.",

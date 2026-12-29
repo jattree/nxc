@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.gryzor-1987-ocean-48k-128k",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "gryzor",
     "title": "Gryzor"
@@ -68,6 +68,42 @@
           "sha256": "95d1f9ed86f3a318f343b50a00449612911f74cfc9df1debb0d2ef92eb908746"
         }
       ]
+    },
+    "target-4": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 24 - Gryzor (1991)(Hit Squad, The)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 120051,
+          "sha256": "5b1bc8c3608670093a85631a2b76221d69ac9ca3d9b4f9d721863d91d310e0b6"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gryzor (1987)(Ocean)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 120614,
+          "sha256": "ead8cfedf63564cf2c2bac7575bbf9e5c4660e8d3c13a838108110a7b95aef5a"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ocean, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Gryzor (1987)(Ocean)(48K-128K)[a].z80",
+          "kind": "z80",
+          "size": 36792,
+          "sha256": "033890c4a82f0f5b1cb244b5e9e5dd3d8dd9a4f58086c18665fa265398717581"
+        }
+      ]
     }
   },
   "views": {
@@ -78,7 +114,9 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "68d74609057983f537acce0dacc2810e0f436635356a9be48c5a5d90c713f8f5",
@@ -94,10 +132,13 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
-      "banks_sha256": "e4e66e850859eedbf232655836d5eedbe013653e33c7850be9ec30d0cb2c4811",
+      "banks_sha256": "548ddf82c4ab5bdd1f793e2b7c09d9c969690f47a965b1570457fd9dd3deec95",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -117,10 +158,26 @@
         "target-0",
         "target-1",
         "target-2",
-        "target-3"
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
-      "banks_sha256": "7c051953daebd623a442ba42d40748ef49ef38873f2a7c6651506c3b02f48e31",
+      "banks_sha256": "11cbf945c46f911395f13322ecb51a7ef896ca8a3d622c0232ecebe4b1a37a9c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "213c48febda846a623a25b9a1f7c265e0e6f925209065dc68a47d85215f1bf64",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -141,7 +198,10 @@
           "target-0": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
           "target-1": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
           "target-2": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
-          "target-3": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338"
+          "target-3": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
+          "target-4": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
+          "target-5": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338",
+          "target-6": "24481911bea2f9b58bbc417a6a8b74c63cf7da5c0107a243de7359e4608a0338"
         }
       },
       "spans": []
@@ -196,8 +256,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "9e7429c303c2989dc5dcdf6c6781ea1a850452e29a94d5b84595f25f833be4a8",
-    "patch_version": "1.6",
+    "patch_sha256": "82a9e837b95c47dcc690665c33d582eb8a8d2434f5b23dc4e58bdddfc1aae1c4",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -243,13 +303,13 @@
       "publisher": "Ocean, 1987",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.7",
       "title": "Gryzor",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "build": "gryzor_sprites_outline (NexClash main 102091f)",
-      "nex_md5": "bac3074f445fa14165b5890ba5adba93",
+      "nex_md5": "184e99893bba4799b3be02da4c938782",
       "notes": "Keys: hold 0 on the menu to start (the menu checks the keyboard every few frames); cursor keys 5 left, 8 right, 7 jump, 6 down, 0 fire. The player, enemies and bullets are Next sprites with a black outline (the owner's choice), so they show one colour across the jungle's bands; scenery, stars, objects and text keep the original's colours. Enhanced, on the menu, redraws every figure in full colour. Plays at the original's pace (hooks at 28 MHz, your speed restored) and gives the same enemies for the same keys. Known issues: in the yellow forest the black outline meets the forest's black pattern, so figures read less well there; while the scenery scrolls, a figure can show a frame behind it now and then; in Enhanced the overhead rifle and one diagonal aim are drawn 4 lines higher than the original's. Missing: this is the 48K form, so the first section only and no 128K music; the cheats are the archive's, checked on a simulator only; not yet checked: Kempston and define keys. In play G+H: cheats.",
-      "changes": "1.0: figures and bullets as Next sprites; black outline; Sinclair's 48K ROM as the alt ROM; hooks at 28 MHz restoring the game's speed; R kept, so the game's random numbers are the original's; the original's pace kept by a pace limiter and prepared sprite patterns | 1.1: rebuilt on NexClash's shared pace code; plays at the original's pace as 1.0 did | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: Enhanced colours, a menu choice off by default: the commando, the enemies, the turrets, the shots and the blasts redrawn in full colour, lined up on the original figures so hits land where you see them | 1.4: the loading screen shows while the Next patches | 1.5: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats.",
+      "changes": "1.0: figures and bullets as Next sprites; black outline; Sinclair's 48K ROM as the alt ROM; hooks at 28 MHz restoring the game's speed; R kept, so the game's random numbers are the original's; the original's pace kept by a pace limiter and prepared sprite patterns | 1.1: rebuilt on NexClash's shared pace code; plays at the original's pace as 1.0 did | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: Enhanced colours, a menu choice off by default: the commando, the enemies, the turrets, the shots and the blasts redrawn in full colour, lined up on the original figures so hits land where you see them | 1.4: the loading screen shows while the Next patches | 1.5: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats. | 1.7: accepts 3 more known dumps",
       "tested": "Played by the owner in JNext 2026-11-05: approved; 1.1 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 Enhanced played by the owner in OverSpec, 2026-11-28: good. 1.4 applied by the owner on the KS3, 2026-11-29: the loading picture while patching is good.",
       "enhanced_1": "The commando, the runners, riflemen, gunners, turrets, shots and blasts redrawn in full colour and lined up on the original figures, so hits land where you see them. Off by default."
     },

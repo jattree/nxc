@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.jet-pac-1983-ultimate-play-the-game-16k-a2-a2",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "jetpac",
     "title": "Jetpac"
@@ -73,6 +73,54 @@
           "sha256": "cd0698edc0e47c903363ee0926477e9690dba74283996d8bd396fed16b42eae6"
         }
       ]
+    },
+    "target-5": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Pac (1983)(Ultimate Play The Game)(16K)[a2].tzx",
+          "kind": "tzx",
+          "size": 15954,
+          "sha256": "90c3e2d0d5b51c849edd56915534b2c4551e9c704e226a1490435877e2a09614"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jet Pac (1983)(Ultimate Play The Game)(16K)[a3].tzx",
+          "kind": "tzx",
+          "size": 15412,
+          "sha256": "73786824958111f5b6d47fbae98a912c39ab859d2c0e576efb3488501054f172"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jetpac (1983)(Ultimate Play The Game).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "b7077b0c8f7c7e85cd5109a2e2a773458e97340f69f28fcfa69d56e3322e2ccb"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Jetpac (1983)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 11115,
+          "sha256": "80ec0a04bedb9ea33223c8687268c71ec194342d799e682932687fd87fc4d5dd"
+        }
+      ]
     }
   },
   "views": {
@@ -84,7 +132,9 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
       "banks_sha256": "b80b4591e9203f8dccd1aff111aa57d670519dc43f0c5dee0190a3e03caec595",
@@ -101,10 +151,14 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
-      "banks_sha256": "7d654371f52bed7f3f95a7cee10237d5c0ab0a193681b8e6c13beb354e48b1e3",
+      "banks_sha256": "2d4efe018517106483e7c209755903826ced743342fda3e986e7a7f1c6c2b299",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -125,10 +179,40 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8"
       ],
       "mask": [],
-      "banks_sha256": "1a467a7131dd82b199ecab541ffd6921bfa9c5f981f7be3b37710c728047c638",
+      "banks_sha256": "4874e8fe328262e3905f01bbe9e37087b008f4721f4ac85e474eacdb085cdffd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "ee578dfa41c576afade95416693014c691e564d16a9c0d10a4c5377b4b10a717",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "b45d3058d3e20f1c07120731cd41b537abd6bf10f394ed47b904947ab67d9048",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -150,7 +234,11 @@
           "target-1": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3",
           "target-2": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3",
           "target-3": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3",
-          "target-4": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3"
+          "target-4": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3",
+          "target-5": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3",
+          "target-6": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3",
+          "target-7": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3",
+          "target-8": "96983e542f7a4012b361d71a250b20240fca7ab42328aa95fa7da316057fe2c3"
         }
       },
       "spans": []
@@ -205,8 +293,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "4892650a657e87049b7b684a62127cf7bb9d8c688a2459d46a2b3a5e806dd634",
-    "patch_version": "1.6",
+    "patch_sha256": "b6f2df23b35cb1ea910747b7cc8a6f42f63a6468db95e1fd0b9ff5337f5d422f",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -244,13 +332,13 @@
       "publisher": "Ultimate, 1983",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.7",
       "build": "jetpac_sprites (NexClash branch nexttang/jetpac-pace, engine jetpac_v11: whole alt ROM image, hook RAM in bank 2, loading screen)",
-      "nex_md5": "b81adafeb11de443f3a22ef64333701d",
+      "nex_md5": "debd72a72d9c522b9e9a3d3f194e04f7",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); enhanced colours from an older Spec256 conversion (Spectrum Magic's jetpac_.zip), painter not established",
       "notes": "Coloured build (not Dean's Jetpac build). Plays at the original's pace, measured with the same input and the same enemy choices in 5 runs of 1,000 game updates in JNext: overall -0.41 to -0.16%, quiet scenes -0.51 to +0.32%, busy scenes -0.43 to -0.33%, slowest stretch of 20 updates +1.8%, fastest -2.1%; Enhanced overall -0.43 to -0.18%, slowest stretch +1.5%, fastest -2.4% (1.2 on the same runs: overall +2.11 to +2.34%, slowest stretch +4.0%; its earlier -0.6% had no state check). Known issues: the same keys can give different aliens from the unpatched conversion's, because this build reads Sinclair's ROM where that conversion reads NextZXOS's; the odds are the same, measured over 4,000 updates, and a real 48K Spectrum has Sinclair's. Missing: two-player games not checked; only level 1 measured for pace. Hold G and H together in play for the cheats.",
-      "changes": "1.1: writes the whole alt ROM image (Sinclair's ROM plus the hooks), so the ROM's own interrupt code can never run the hooks. | 1.2: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.3: the game holds the original's pace, where 1.2 ran about 2.2% slower everywhere: a part of each figure's own set-up now runs at 28 MHz and pays for the sprite update's time. | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: the loading picture shows while the patch applies | 1.5: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats.",
+      "changes": "1.1: writes the whole alt ROM image (Sinclair's ROM plus the hooks), so the ROM's own interrupt code can never run the hooks. | 1.2: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.3: the game holds the original's pace, where 1.2 ran about 2.2% slower everywhere: a part of each figure's own set-up now runs at 28 MHz and pays for the sprite update's time. | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: the loading picture shows while the patch applies | 1.5: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats. | 1.7: accepts 4 more known dumps",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.2 approved by the owner in JNext, 2026-11-07; 1.3 through the real loader in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "enhanced_1": "Jetman, the aliens, the rocket parts and the fuel in fuller multicolour."
     },

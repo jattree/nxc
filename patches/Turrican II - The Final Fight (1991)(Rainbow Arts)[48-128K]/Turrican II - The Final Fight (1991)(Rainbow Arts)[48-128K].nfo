@@ -7,13 +7,31 @@
 -- GAME ----------------------------------------------------------------------
   Title       Turrican II: The Final Fight
   Publisher   Rainbow Arts, 1991
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these sets, every file of the set together):
 
+  Set 1
   File        Turrican II - The Final Fight (1991)(Rainbow Arts)[48-128K].tzx
   MD5         fa0fc0af32703563f3038e9698d89bae
+
+  Set 2
+  File        Turrican II (1991)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         199fa5181c1ef9d1c0d6ff2908a0439a
+  File        Turrican II (1991)(Erbe)(48K-128K)(ES)(en)(Side B)[re-
+              release].tzx
+  MD5         ee342aa87563e64767db8d30920ccdcb
+
+  Set 3
+  File        Turrican II - The Final Fight (1991)(Rainbow
+              Arts)(48K-128K)(Side A).tzx
+  MD5         cca63a37424e0dd964ddda6dd9d2345a
+  File        Turrican II - The Final Fight (1991)(Rainbow
+              Arts)(48K-128K)(Side B).tzx
+  MD5         10f7d111e2297209b714c1a11dff74cb
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -50,6 +68,7 @@
               game's sound effects stay on the first chip. With it off the
               game is 1.3's.
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 2 more known dumps
 
   Note        All five worlds have the clash fix: the player and the world 3
               ship bright white with black detail, the player's shots and the

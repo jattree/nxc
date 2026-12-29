@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.heartbroken-1989-atlantis-software",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "heartbroken",
     "title": "Heartbroken"
@@ -44,6 +44,78 @@
           "sha256": "c1e85a06e7c071bdb9e4157937686b1edcbfd5673f85fd1bc19e2862e3d0db88"
         }
       ]
+    },
+    "target-2": {
+      "release": "Atlantis, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartbroken (1989)(Atlantis).z80",
+          "kind": "z80",
+          "size": 41873,
+          "sha256": "2b78f75c56efe90f6e80e55a953cdb5854a429490b7e688ffda4ac54b63991ac"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Atlantis, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartbroken (1989)(Atlantis)[a].z80",
+          "kind": "z80",
+          "size": 41843,
+          "sha256": "526ce3e48305a3eca9b2d14ed5f653bfa52693e05a778ae974f150f2e4784860"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Atlantis Software Ltd, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartbroken (1989)(Atlantis Software Ltd).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "d3240c48e97d4dafb1cc6556804c24a13b7ad27bb43d995ff92e1e4b41448d4b"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Atlantis Software Ltd, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartbroken (1989)(Atlantis Software Ltd).z80",
+          "kind": "z80",
+          "size": 41877,
+          "sha256": "8bd9fbc6a18bc2e389db800910cdc031e2d1850907ab19cd254d01e2d868ca83"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Atlantis, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartbroken (1989)(Atlantis)[a2].z80",
+          "kind": "z80",
+          "size": 41847,
+          "sha256": "a3fd7f13bff34177709467272a11a485cbaf354ebfd1a09dff811640b7feaf94"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Atlantis, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Heartbroken - Adventure 3 (1989)(Atlantis).z80",
+          "kind": "z80",
+          "size": 42379,
+          "sha256": "8054999ee1b1eb7338353801416b3b09aabd6f624b70d9b4603f081c2f520ec4"
+        }
+      ]
     }
   },
   "views": {
@@ -66,10 +138,16 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "1d0706952cce71247be971c8aaf468ec658c1e0c8d41af1bd95cbbe710f7b862",
+      "banks_sha256": "6deb3b3c4c542477c76a8e3cad55c4d05b377cf3635cd222074910f151c461c1",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -83,7 +161,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "1d0706952cce71247be971c8aaf468ec658c1e0c8d41af1bd95cbbe710f7b862",
+      "banks_sha256": "6deb3b3c4c542477c76a8e3cad55c4d05b377cf3635cd222074910f151c461c1",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -97,11 +175,89 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "1d0706952cce71247be971c8aaf468ec658c1e0c8d41af1bd95cbbe710f7b862",
+      "banks_sha256": "6deb3b3c4c542477c76a8e3cad55c4d05b377cf3635cd222074910f151c461c1",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-2": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-2"
+      ],
+      "mask": [],
+      "banks_sha256": "d6993b82a471df07bde03cf1961460d5b29f8167eac2f684ec6da75c60ddff8f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-3": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-3"
+      ],
+      "mask": [],
+      "banks_sha256": "aa52b1216ab25b96883a864e8529ea047e735bf30fd7704a684d0c9d9c6c34e7",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-4": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-4"
+      ],
+      "mask": [],
+      "banks_sha256": "64b6173fcbc75367125a8446eaa079d4ad3444d8cd051b9146a33d59cdb0c8dc",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "dc41c9d7bc4522590569def269a652ed0935fb08ac7c692135148ea0eedb5588",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "a00de28affeebfeb1eb82c95a97b5cec60eea5e85c27051c071dff07b7f9aaf6",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "f9e1f458b5acb3ce9425aa738857720dbc3232f284999b213070584da5b3f808",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -170,8 +326,8 @@
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "0e5bdb7fa767a3587da0ea0ddcaf03c108f4606a475bca934c2c580ac8358ea2",
-    "patch_version": "1.2",
+    "patch_sha256": "78b4873bf648bfdde192387741873068ee789f42eeb8efa4de025bf9ed5ab976",
+    "patch_version": "1.3",
     "sets": [],
     "trainers": [
       {
@@ -211,12 +367,12 @@
       "publisher": "Atlantis Software, 1989",
       "fix_label": "Figure colours",
       "build_screen": "383",
-      "version": "1.2",
-      "nex_md5": "d6be8433d723384e3c7f58bc78f4bc47",
+      "version": "1.3",
+      "nex_md5": "7db4ea7351e7313cee1578c22b9690d7",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "cheats_source": "Infinite lives and Immunity are the archive POKEs for this release, each checked in play. One-hit firebolt was written for this patch: an enemy hit by a firebolt is defeated at once, with the game's own defeat effect. All three off by default.",
-      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats.",
+      "changes": "1.1: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 6 more known dumps",
       "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {

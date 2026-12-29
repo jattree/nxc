@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Batman
   Publisher   Ocean, 1986
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -44,6 +44,27 @@
   File        Batman (1986)(Ocean Software Ltd).z80
   MD5         af9f1a6fb79c47bdf9a3ac15a5fef9c7
 
+  File        Bat Man (1986)(Ocean)(48K-128K)[SpeedLock 4].tzx
+  MD5         9ac7d7cf97c615221e5c0dee1081b730
+
+  File        Bat Man (1986)(Ocean)(48K-128K).tap
+  MD5         b648e16b45335c575065cea72cdba024
+
+  File        Batman (1986)(Ocean Software Ltd).sna
+  MD5         b64420951f7e2714b54d6ffe36b6fffc
+
+  File        Bat Man (1986)(Ocean)(48K-128K)[a3].z80
+  MD5         b7dbd42b00f6fefcbbf6ce563c2850b0
+
+  File        Bat Man (1986)(Ocean)(48K-128K).z80
+  MD5         86545d330c935f46f97d2b96e033f69f
+
+  File        Bat Man (1986)(Ocean)(48K-128K)[a].z80
+  MD5         de0afa26176ccb14917c195cc268bcec
+
+  File        Batman (1986)(Ocean Software Ltd)(48K-128K).sna
+  MD5         07ffc27b692efc700c2ced36a8505d5a
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -70,6 +91,7 @@
               1.4: accepts 9 more known dumps (same game memory, tested with
               the python tool only)
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 7 more known dumps
 
   Note        Batman draws each room in a single ink, so the original display
               has no colour clash and the default keeps it. Enhanced draws the

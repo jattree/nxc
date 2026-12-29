@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Smash TV
   Publisher   Ocean, 1991
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,22 @@
 
   File        Smash TV (1991)(Erbe)(48K-128K)(ES)(en)[re-release].tzx
   MD5         6e238275fc04d20fd9ed8f5e759302b1
+
+  File        Smash TV (1991)(Ocean)(48K-128K)[SpeedLock 4].tzx
+  MD5         f634d03ff261a906e343b7b7689201ce
+
+  File        ARCADE COLLECTION 55 - Smash TV (1993)(Hit Squad,
+              The)(48K-128K)[SpeedLock 7].tzx
+  MD5         2439090b7a58b45bf0d5e6a5c07524d1
+
+  File        Smash TV (1991)(Ocean)(48K-128K)[a][SpeedLock 4].tzx
+  MD5         b530aef5e44fb2a8e89c6ba0eabb4057
+
+  File        Smash TV (1991)(Ocean Software).sna
+  MD5         0ed0558fc2b0d09945acb7a925236a21
+
+  File        Smash TV (1991)(Ocean Software).z80
+  MD5         fa3f58b6a3ac6a4e44287536a8adf290
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -41,6 +57,7 @@
               1.4: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 5 more known dumps
 
   Note        Known issues: pace against the original in JNext, 4 runs of 600
               updates with the same input and game state equal at every

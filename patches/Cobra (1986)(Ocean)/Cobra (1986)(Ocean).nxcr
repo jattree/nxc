@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cobra",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "cobra",
     "title": "Cobra"
@@ -37,6 +37,138 @@
           "sha256": "58db56cee4c4aaef73a98d7d9246531bd08f2295e3568e09483ff98a4cf88630"
         }
       ]
+    },
+    "target-2": {
+      "release": "Hit Squad, The, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "MOVIE COLLECTION 02 - Cobra (1989)(Hit Squad, The)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 49514,
+          "sha256": "9fd6c4bb171f08ec328858eb0913953e9be654bc297d95206a061ee9864619ce"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean)[a2].tzx",
+          "kind": "tzx",
+          "size": 50300,
+          "sha256": "24a2dc8bcae431ca14d5a393a9adc615e5ef8f8b21ce6b7f9a7894404d90b430"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean)[a3].tzx",
+          "kind": "tzx",
+          "size": 51156,
+          "sha256": "54dc8c13b18d8f5d986d9637ac4975d200e336c3f48123bd8c4b33399ef7139e"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 51262,
+          "sha256": "68ee899cdae4d5974474cdf455f3a9509cee77d2c71012e7d459bea600a56614"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "IBSA, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(IBSA)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 51412,
+          "sha256": "e4dd78e94f0c50c6ac85d5a943be941653d1b3e1281b6da967e74e0546cab65d"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Erbe)(ES)(en)[a][re-release].tzx",
+          "kind": "tzx",
+          "size": 51186,
+          "sha256": "62d8c9012a8f8748862dcd3fb0dc873cd95cb5da7cd5daa0da1821ce897b3d16"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean).tap",
+          "kind": "tap",
+          "size": 45920,
+          "sha256": "690b6746dbb542b39aedbd94f33f6c6ab7d74b92c7d38ff6816dd0d3c37cb61f"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ocean, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean)[a].tap",
+          "kind": "tap",
+          "size": 45920,
+          "sha256": "3d83ff381b63e133b34bf3601ca008e3f0a04f1ec35c8291e110a4263f17ca82"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Ocean Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean Software).z80",
+          "kind": "z80",
+          "size": 40552,
+          "sha256": "b8ecb61674daf4b8d0aa629744cb52fce0b1894fc8dbb208b401ffb60a0c08e4"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Ocean Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(Ocean Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "02238eb7ff8b138973bfe7a2518fe3963a59ef706993e2d0357855c473ad2f7f"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "The Hit Squad, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cobra (1986)(The Hit Squad)[re-release].z80",
+          "kind": "z80",
+          "size": 40410,
+          "sha256": "557ac955f1509be3037b689a775834a61151226a08fdac3d1d0f2fcf6b06ea07"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +177,15 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "4aacd2d6b5b77fe9cba132212fd74d9639eb6e4ce7339b673fd80f23c2e098b5",
@@ -58,10 +198,21 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
-      "banks_sha256": "8c47b3840639ff26427d5f7f9a0fdd01c11ad37ed03e9b61416594212af650ab",
+      "banks_sha256": "5f5e8e248acee5378fcc12e4d018b7ccea3e16858e8b60faefd2970c097e78ba",
       "coverage": {
         "trainers": "complete",
         "loading-screens": "complete",
@@ -79,7 +230,18 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [
         {
@@ -93,7 +255,7 @@
           "length": 30
         }
       ],
-      "banks_sha256": "fc41a663af1440d6380f8f7c71d8084c5b27e15760bbdef29b2cc33f2f9803f2",
+      "banks_sha256": "8bd68cc1bdef63fb6d5f672f5a7fab98ab1f76d418b31223ff14a88974980b4c",
       "coverage": {
         "trainers": "complete",
         "sprites": "partial",
@@ -114,10 +276,21 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [],
-      "banks_sha256": "74a55db4cc54f67c87126f1a3e2c1935cae7e2956e2ff11dd814812a858fff93",
+      "banks_sha256": "c829625cebbb503aaf4ec81cfa0ae2f05e8bf8262e11b9ae1657d7ca5bd05746",
       "coverage": {
         "trainers": "complete",
         "loading-screens": "complete",
@@ -141,7 +314,18 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12"
       ],
       "mask": [
         {
@@ -155,7 +339,7 @@
           "length": 30
         }
       ],
-      "banks_sha256": "b3c02e003de65d909a817e616b72c0a36a6b4ebae078b86afdb5f5ec39eae005",
+      "banks_sha256": "8499b48f00b8802cff4edab4deafec76d7654826bc5bfa1f3fe8bf596232e817",
       "coverage": {
         "trainers": "complete",
         "sprites": "partial",
@@ -164,6 +348,42 @@
         "loading-screens": "complete",
         "options": "complete",
         "playfields": "complete"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "6b0eab2b5b640253aa97dfd44e27692b0f2b02ef32a404f7143af5a942abdc48",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "500614b2b40dba5b8b47c14ee6587e0b4d6df10af7fd7d9bb92b081bac196b44",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "21c1bf6d3257b2d429362250748968e08d5bd97a50d5898b1604c1096550c4f2",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -398,7 +618,18 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
-          "target-1": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1"
+          "target-1": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-2": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-3": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-4": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-5": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-6": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-7": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-8": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-9": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-10": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-11": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1",
+          "target-12": "5227c595468973bbef170eaad1f90de6491def265a87917409f178323f5c48b1"
         }
       },
       "spans": [],
@@ -4124,8 +4355,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.7",
-    "patch_sha256": "82173e2f898d9eac907f21e9eb28e8d685cb77cdb42064199bdd3d3b558eeac9",
+    "patch_version": "1.8",
+    "patch_sha256": "46119ee244dd45cec17dd79aab0ea9912bd130a736132b4fd55cdf76bf8b4262",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -4145,14 +4376,14 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.8",
       "nxb": "cobra-1986 cobra.stages.1 2 22:1024",
       "build": "Cobra 1.5 sprite build with optional painted figures and panel, and painted scenery from a picture pack",
-      "nex_md5": "f6ca94eabacfa6967e33d3db5108c896",
+      "nex_md5": "58cfd48f9532ae5895209d4cb272d0c1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Painted figures, panel and stages: Jon Attree",
       "notes": "Keys: any key on the loading screen and the credits, then 1 on the menu (5 first swaps COLOUR and MONO). In play P right, O left, Q jump, A duck, M fire, N pause. Figures and bullets are Next sprites: white bodies, black detail, no outline; scenery, stars and panel keep the original's colours. Enhanced colours paints the figures and the instrument panel. Painted scenery adds painted City, Country and Factory scenery with scrolling ground, read at a round start from the picture pack: the .nxb of the same name beside this patch. Without it, or with another pack, the game shows its own scenery. Painted scenery needs the NXC loader of 26.12.16 or later. The options work alone or together; all fit a 1MB Next. The default build plays at the original's pace and starts from the tape's own BASIC. Known issues: if Enter from the Browser is still held, the loading screen may go straight to the credits; a short pause when a round starts on a new stage while its picture is read. In play G+H: cheats.",
       "tested": "Played by the owner in JNext 2026-11-05: approved; 1.1 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. 1.3 tested in OverSpec on 2026-12-02 with Enhanced colours off and on. All three stage types were exercised, with a test-only stage select for Country and Factory. 1.4: the HUD, all four weapon cards, life counts, score and duck timer checked in OverSpec. 1.5: each option checked against the base at every site the four recordings reach; the picture pack's reader by unit tests on a simulated card. OverSpec under NextZXOS with a test build that has the pack's path written in: the pack, no pack, a damaged entry, another game's pack. 1.5 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
-      "changes": "1.0: figures and bullets as Next sprites; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; the original's pace kept by a pace limiter and prepared sprite patterns | 1.1: rebuilt on NexClash's shared pace code; plays as 1.0 did, at the original's pace | 1.2: Starts with the Next's DivMMC automap switched off | 1.2: the loading picture shows while the patch applies | 1.3: optional Enhanced colours for all three stages and the sprite cast. | 1.4: painted HUD and faster drawing for partially visible figures in busy encounters. | 1.5: Painted scenery (was part of Enhanced colours) is its own option, read from the .nxb picture pack beside the patch and no longer carried in the .nxc; Enhanced colours keeps the figures and the panel; both are toggles, alone or together | 1.5: needs the NXC loader of 26.12.16 or later for Painted scenery | 1.7: G and H held together in play open the cheats."
+      "changes": "1.0: figures and bullets as Next sprites; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; the original's pace kept by a pace limiter and prepared sprite patterns | 1.1: rebuilt on NexClash's shared pace code; plays as 1.0 did, at the original's pace | 1.2: Starts with the Next's DivMMC automap switched off | 1.2: the loading picture shows while the patch applies | 1.3: optional Enhanced colours for all three stages and the sprite cast. | 1.4: painted HUD and faster drawing for partially visible figures in busy encounters. | 1.5: Painted scenery (was part of Enhanced colours) is its own option, read from the .nxb picture pack beside the patch and no longer carried in the .nxc; Enhanced colours keeps the figures and the panel; both are toggles, alone or together | 1.5: needs the NXC loader of 26.12.16 or later for Painted scenery | 1.7: G and H held together in play open the cheats. | 1.8: accepts 11 more known dumps"
     },
     "patch_proof_sha256": "21e9eed365432ec1bdbae597d426c03c00b6bc922ccefbcbd176e4ecbe818937",
     "patch_proof": {

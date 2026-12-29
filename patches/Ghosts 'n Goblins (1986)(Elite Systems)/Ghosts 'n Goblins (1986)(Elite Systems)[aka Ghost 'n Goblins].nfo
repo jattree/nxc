@@ -7,14 +7,22 @@
 -- GAME ----------------------------------------------------------------------
   Title       Ghosts 'n Goblins
   Publisher   Elite, 1986
-  Version     1.9
+  Version     1.10
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Ghosts 'n Goblins (1986)(Elite Systems)[aka Ghost 'n
               Goblins].z80
   MD5         23d69f517506104c36ba429cb2148fa5
+
+  File        Ghosts 'n Goblins (1986)(Elite Systems)[a][aka Ghost 'n
+              Goblins].z80
+  MD5         fd0b2cbc7aee31e395acd2baa54d7dfb
+
+  File        Ghosts 'n' Goblins (1986)(Elite Systems).z80
+  MD5         500834342c1e9af0c019a978e99100d9
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -57,6 +65,7 @@
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
               1.9: G and H held together in play open the cheats.
+              1.10: accepts 2 more known dumps
 
   Note        0 starts/fires; 5 left, 8 right, 7 up, 6 down, SPACE jump. J
               joystick, R redefine. Enhanced off by default. Original pace and

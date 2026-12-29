@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rainbow Islands
   Publisher   Ocean, 1990
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -53,6 +53,29 @@
               (1990)(Ocean)(48K-128K)(Side A)[a].tzx
   MD5         1ead45ddfa47fb67e7cd31bda35147d0
 
+  File        Rainbow Islands (1990)(Erbe)(48K-128K)(ES)(en)[re-release].tap
+  MD5         14b7c434e048705f8e4a6b21a41b759f
+
+  File        Rainbow Islands (1990)(Musical 1)(48K-128K)(ES)(en)[re-
+              release].tzx
+  MD5         2a2061cae7e68d5842c5d523f3d00bb3
+
+  File        Rainbow Islands (1990)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         bf2cbffecc18c710df17ab4a0a947201
+
+  File        Rainbow Islands (1990)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
+              release][small case].tzx
+  MD5         3fa8f411524b76fb2329752e261934b8
+
+  File        Rainbow Islands - The Story of Bubble Bobble 2
+              (1990)(Ocean)(128K)[a].z80
+  MD5         04aa6a3ee542dd19a0fe229ee0ae0726
+
+  File        Rainbow Islands - The Story of Bubble Bobble 2
+              (1990)(Ocean)(128K).z80
+  MD5         0b9a158eb63abf454a1a9d71790f7054
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -73,6 +96,7 @@
               1.4: accepts 9 more known dumps (same game memory, tested with
               the python tool only)
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 6 more known dumps
 
   Note        Dean Woodyatt's build with a sky palette fix: the dim-blue
               squares round objects against the bright sky are brightened on

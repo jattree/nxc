@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Cauldron
   Publisher   Palace Software, 1985
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -30,6 +30,18 @@
 
   File        Cauldron (1985)(Palace).tzx
   MD5         7dde43cf1779dc6de14841f6602067e0
+
+  File        Cauldron (1985)(Palace).tap
+  MD5         cc7deb1b7d118e75f73767249d0138d2
+
+  File        Cauldron (1985)(Silverbird Software)[re-release].z80
+  MD5         3e1c9859efa06add5b17749a9ab0c0b3
+
+  File        Cauldron (1985)(Palace Software).z80
+  MD5         0181a6e33b730f63d220398360fc7900
+
+  File        Cauldron (1985)(Palace Software).sna
+  MD5         16a9938ccaf11bfcff14aa8f3a5bcf02
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -78,6 +90,7 @@
               1.5: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
               1.6: G and H held together in play open the cheats.
+              1.7: accepts 4 more known dumps
 
   Note        Dean Woodyatt's Cauldron engine. 1.4 gives every figure a colour
               of its own instead of the colour of the scenery cell it starts

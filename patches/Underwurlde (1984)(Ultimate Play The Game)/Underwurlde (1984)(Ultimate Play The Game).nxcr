@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.underwurlde-1984-ultimate-play-the-game",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "underwurlde",
     "title": "Underwurlde"
@@ -49,6 +49,42 @@
           "sha256": "ac1a74a59196985c53271e397f5ddee7d4881b3fbf03b27d2cc9f3040063e6ff"
         }
       ]
+    },
+    "target-3": {
+      "release": "Ultimate Play The Game, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Underwurlde (1984)(Ultimate Play The Game).tzx",
+          "kind": "tzx",
+          "size": 43076,
+          "sha256": "cef9bf12ccbfc1475cd5fbd7ac5349da50b3b86b5c4e452b7d140f4d997d871d"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Ultimate Play The Game, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Underwurlde (1984)(Ultimate Play The Game)[a].tzx",
+          "kind": "tzx",
+          "size": 43076,
+          "sha256": "0ed7b2e77950ec4a839b88c7839c9e1c404408ad5d2a098b0dba0ed4c7ed0433"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Ultimate Play The Game, 1984",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Underwurlde (1984)(Ultimate Play The Game)[a2].tzx",
+          "kind": "tzx",
+          "size": 42175,
+          "sha256": "d7242cf74fa41fc60362467214b3a52b3bb780af7ad8c91767d73530c8c8bec1"
+        }
+      ]
     }
   },
   "views": {
@@ -58,7 +94,10 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "208fd988a3a22a9b11ce562e61df1cf9f3c50e54cce4b904dc9ab37063c6ba30",
@@ -73,10 +112,13 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "5e44a0f1b4dfe3b26c57bde389db0661bb4a8eef0fa5dc1e95148c11ce28164f",
+      "banks_sha256": "d7bd77a57e71e532fd803bccb2ee4ca5e842358c68abb262d5135af27756fab2",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -95,10 +137,13 @@
       "targets": [
         "target-0",
         "target-1",
-        "target-2"
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
-      "banks_sha256": "1a009a4a9c5eacb56eddb63ef7e2dfbb843c005a00bd7748d509a159be953689",
+      "banks_sha256": "d2b6bf9ebdb9aaa9dd172224623f5963b639f6ce4fa7057781488548783a4014",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -118,7 +163,10 @@
         "sha256": {
           "target-0": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7",
           "target-1": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7",
-          "target-2": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7"
+          "target-2": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7",
+          "target-3": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7",
+          "target-4": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7",
+          "target-5": "5d8dd61b9577ecc59a9862dc04aa48ff5442e43463ad24d6dd6972d21d5cdfc7"
         }
       },
       "spans": []
@@ -177,8 +225,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "0917d11ce08bd52e94b96df9fc145c6c49b28388761a7e1ae49bd38ad25799c5",
-    "patch_version": "1.4",
+    "patch_sha256": "2cc505be987d52d07c793b0b662fa5285fdfe210a5a794b4583e753f981ed8ed",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -233,13 +281,13 @@
       "patch_by": "Jon Attree",
       "colours_by": "Spec256 team",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "title": "Underwurlde",
       "build": "underwurlde_sprites (NexClash main 102091f + underwurlde engine 9f277d99)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: the Spec256 team, from their Spec256 conversion of the game",
-      "nex_md5": "4421f5964241aba61664b03cd0983484",
+      "nex_md5": "0b7c694df49ece870223b728f7dfd65c",
       "notes": "Keys: on the game's selection screen 1 keyboard, 2 Kempston, 3 cursor or 4 Interface II, then 0 to start; on the keyboard Q, W, E and R move and T fires. Every moving figure (Sabreman, the creatures, weapons and items) is a Next sprite in the game's own colours; plants, stalactites, furniture, the rope, the panel and text stay as the original draws them. The original 48K game with its beeper sound. Known issues: a figure past the far right edge (X over 232) is cut off at the edge, where the original wraps its pixels onto the next screen row; not seen in testing. Missing: not reached in testing: natural play to the end (the deep rooms and the ending reached from labelled cheat and teleport starts only), joysticks; hardware untested. Hold G and H together in play for the cheats.",
-      "changes": "1.0: review build, not published: figures as Next sprites, the Spec256 conversion's colours as Enhanced. | 1.1: Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's; original pace; the game's own interrupt routine at its own clock; the approved Enhanced colours unchanged; the tape's loading screen; five checked trainers | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats.",
+      "changes": "1.0: review build, not published: figures as Next sprites, the Spec256 conversion's colours as Enhanced. | 1.1: Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's; original pace; the game's own interrupt routine at its own clock; the approved Enhanced colours unchanged; the tape's loading screen; five checked trainers | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 3 more known dumps",
       "tested": "Played by the owner in JNext 1.1.104, 2026-11-07: approved. Run by script through the real loader on NextZXOS v2.09 and 26.11 card copies.",
       "cheats_source": "The archive's POKEs for this release, translated to the game's loading address. Weapons stay put corrected: the archive's address leaves four weapon layouts, the corrected one gives one.",
       "trainers_played": "Each checked on the original game code in the simulator (lives, gems, enemy slots, start lives; weapon layout over 256 random seeds); all five together through the real loader, the bytes checked in memory at the first play update; not played by a person.",

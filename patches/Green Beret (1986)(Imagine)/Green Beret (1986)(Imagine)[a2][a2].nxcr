@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.green-beret",
-  "revision": 3,
+  "revision": 5,
   "game": {
     "id": "green-beret",
     "title": "Green Beret"
@@ -37,6 +37,126 @@
           "sha256": "1f6b0513fce59110ce2e7e0df813156b5c37cce88a5878496ecdffddd414a0f4"
         }
       ]
+    },
+    "target-2": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine).tap",
+          "kind": "tap",
+          "size": 49640,
+          "sha256": "424e96f1507064323bfd0101bed0eb0a56e9f10af2d804e462dd98860e41a117"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine).tzx",
+          "kind": "tzx",
+          "size": 53521,
+          "sha256": "0de91d1393cdd9ca7f419043992879628e5fc7bf3ac373e6a4e53a80b32a747c"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine)[SpeedLock 2].tzx",
+          "kind": "tzx",
+          "size": 50824,
+          "sha256": "16f15ce6e71bb536dabe981d71747ce9f96856c4594a514a82c641034f014abb"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Hit Squad, The, 1989",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 02 - Green Beret (1989)(Hit Squad, The)[SpeedLock 7].tzx",
+          "kind": "tzx",
+          "size": 52620,
+          "sha256": "bcb2e358e704072bf8ec7dd522265423746968f7c1e7b9736a70fbb42d6fee04"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Grandes Exitos de Konami, Los - Green Beret (1987)(Erbe)(ES)(en)[small case].tzx",
+          "kind": "tzx",
+          "size": 56528,
+          "sha256": "9d65068464d2188a6f8451c4222a55c4647956c58542f57365444300eb3b2b93"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Erbe, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Erbe)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 56335,
+          "sha256": "346cdedc25bf304a228fef8dabcbef091f0d3d3bdd39855e84b0cf63424d9647"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine)[a2].z80",
+          "kind": "z80",
+          "size": 40750,
+          "sha256": "0be690fcf3283e6b8f150afcb52ed783fdf8c499030df97277faf761465676ed"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Imagine Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine Software).z80",
+          "kind": "z80",
+          "size": 44753,
+          "sha256": "a89d69694ac8ae7374c48c33246201375bec5c48bc159dec5aef8f1b8109f17e"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Imagine Software, 1986",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine Software).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "60eee27d8a3f72e59699f109feb60c875bf11d6ff0f23284b0cc670debd35f72"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Imagine, 1986",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Green Beret (1986)(Imagine)(128K).z80",
+          "kind": "z80",
+          "size": 46515,
+          "sha256": "17aa4b900fac0b3e75cc09f36d221c7ae1db2ae9da2d1574a2080c2ab817a071"
+        }
+      ]
     }
   },
   "views": {
@@ -45,7 +165,13 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "7dd3ee8ea091dfc786e11e7a242a08a1ce4c433474419e7cb47dc45309784af9",
@@ -58,7 +184,17 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -102,7 +238,7 @@
           "length": 14
         }
       ],
-      "banks_sha256": "da74192078be9643a040ab6a2d5f5b1fb390e73bd8f6f5229962e673271f57dd",
+      "banks_sha256": "c0ecad52c9e0663604b8c28635e763b5a86facc6ec8cc6201d6db80961c9c8df",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -122,7 +258,17 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -166,7 +312,7 @@
           "length": 14
         }
       ],
-      "banks_sha256": "05e993c7d75227472cad820f862928832f2fec60d55faa65f63df6403dcff624",
+      "banks_sha256": "32f5c541aa918976318dda4e29869016e0ee069129edee496d9a727bb54ecee5",
       "coverage": {
         "trainers": "complete",
         "playfields": "complete",
@@ -188,7 +334,17 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -347,7 +503,7 @@
           "length": 352
         }
       ],
-      "banks_sha256": "b8661f62e8847a2eb2ad66a4f085b6e7eef02e55f20e1f5dfe2729c7081f6375",
+      "banks_sha256": "26e78af7c01ac604c9d311eb1a6551c2fac35da33e1e2b50e6828356b5817acb",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -373,7 +529,17 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [
         {
@@ -532,7 +698,7 @@
           "length": 352
         }
       ],
-      "banks_sha256": "75af88f5a34f908920e408e150cc5ebee7c2e4e5c0a4f5be6e34db5b9c2df763",
+      "banks_sha256": "e7df772e7adfdef8ad2fcffbba51a66475939348f25d493f9482441496b1a9b3",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -541,6 +707,54 @@
         "sprites": "complete",
         "loading-screens": "complete",
         "options": "complete"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "07e137552fd195d494a94a77d17279545d836bb121de1a687e79b597a8ac10f6",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "10e9ae320eb6a272661e9cf2e7a4010d050a6e0049d080a0c8565d214f05e881",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "4d5a138ff58ee2f6a57144eda7a6aa07ebea874870abb6ef22358dd8c947d757",
+      "coverage": {
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "892ed97f30a844703303931b870b32db49b3199f0749b1922dc77a6f2213fad8",
+      "coverage": {
+        "trainers": "unmapped"
       }
     }
   },
@@ -766,7 +980,17 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
-          "target-1": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599"
+          "target-1": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-2": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-3": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-4": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-5": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-6": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-7": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-8": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-9": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-10": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599",
+          "target-11": "9f276ffac3d96ac95fa1bcd09cded86dc79f27548c04d9132049067e31d23599"
         }
       },
       "view": "base",
@@ -849,8 +1073,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.7",
-    "patch_sha256": "d9f8e7f2fe6a61020c797635ecac1373a7d1bc703830fee68a6e6a3b59d50011",
+    "patch_version": "1.8",
+    "patch_sha256": "a7a653a1078500303b16dac671b726eacd54c3992c5b626d29cb34deda1e0e50",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -871,13 +1095,13 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.7",
+      "version": "1.8",
       "nxb": "green-beret-1986 green-beret.stages.1 1 20:1024",
       "build": "green_beret_sprites_loading + toggle green_beret_painted (NexClash nxb-green-beret 2bfbf57e)",
-      "nex_md5": "deb8425d61a93b985275db1549ded1bc",
+      "nex_md5": "abbe105c15b183a317deb79678567519",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); colours: Jon Attree; painted stages and intros: Jon Attree",
       "notes": "Keys: 1 on the game's menu for the keyboard, your six keys (up, down, left, right, stab, shoot), Y, then stab to start. The player, soldiers, dogs and explosions are Next sprites, white and black over their own pixels, each with a 1 px dark grey ring so its black outline stays clear of dark scenery; scenery, panel and text keep the original's colours. Pace: the original's (it waits for each frame). Known issues: the beeper makes 5-7% fewer writes than the original, so some effects may sound slightly different; in the sky the figures' white bodies are solid (the original has no mask there); the weapon shot is behind the figures. Painted scenery (menu, off by default): Jon Attree's painted stages on Layer 2 behind the play, scrolling with the game, and his painted intros, from the .nxb of the same name beside this patch (none: the game's own scenery); the weapon shot, stage-end truck and GAME OVER show through in the game's colours. Hold G and H together in play for the cheats.",
-      "changes": "1.0: figures as Next sprites (white body, black dark pixels, 1 px white edge round each outline); Sinclair's 48K ROM as the whole alt ROM; game speed restored after each hook | 1.1: DivMMC automap off at start | 1.2: no stray scenery pixels for a moment at the start of play | 1.3: Enhanced colours: figures in full colour with black lines, every stage intro in colour; a dark grey ring for the white edge, so black outlines stand out on dark scenery; the game's menu over the tape's loading screen again, as the original | 1.4: Painted scenery (off by default): Jon Attree's painted stages (missile base, harbour, bridge, prison camp) on Layer 2 behind the play, scrolling pixel for pixel, and his four painted intros revealed as the game's own; off, 1.3 byte for byte | 1.5: pictures from a .nxb beside the patch, not the .nxc; without it, the game's own scenery | 1.7: G and H held together in play open the cheats.",
+      "changes": "1.0: figures as Next sprites (white body, black dark pixels, 1 px white edge round each outline); Sinclair's 48K ROM as the whole alt ROM; game speed restored after each hook | 1.1: DivMMC automap off at start | 1.2: no stray scenery pixels for a moment at the start of play | 1.3: Enhanced colours: figures in full colour with black lines, every stage intro in colour; a dark grey ring for the white edge, so black outlines stand out on dark scenery; the game's menu over the tape's loading screen again, as the original | 1.4: Painted scenery (off by default): Jon Attree's painted stages (missile base, harbour, bridge, prison camp) on Layer 2 behind the play, scrolling pixel for pixel, and his four painted intros revealed as the game's own; off, 1.3 byte for byte | 1.5: pictures from a .nxb beside the patch, not the .nxc; without it, the game's own scenery | 1.7: G and H held together in play open the cheats. | 1.8: accepts 10 more known dumps",
       "tested": "Tested in JNext on NextZXOS v2.09 and v2.10. Played by the owner in JNext 2026-11-06: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 played by the owner in OverSpec, 2026-11-27: good. 1.4 (Painted scenery, with Enhanced colours) played by the owner in OverSpec and on a ZX Spectrum Next (KS3), 2026-12-01: good. 1.5 (Painted scenery from the .nxb) run in OverSpec under NextZXOS with the card's loader, 2026-12-16: stages 1 and 2 painted, the pack read only in the stage intros. 1.5 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
       "cheats_source": "Cheats are the archive's POKEs for this release, not re-checked in this build; dropped: Lives and the weapon choice (they ask for a value).",
       "enhanced_1": "The player, soldiers and dogs painted in full colour with black lines (Jon Attree's own painting), and every stage intro (the captives, the brick wall, the text) in colour. Off by default.",

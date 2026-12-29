@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.game-over-2-1988-dinamic-es-en-part-1-of-2-aka-phantis-re-release",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "game-over-2-aka-phantis-part-1",
     "title": "Game Over 2 (aka Phantis), part 1"
@@ -44,6 +44,66 @@
           "sha256": "190906fc48ed8c3ef22f2a7db299e5f414381cbc1bcd6473a9b6a0d9ddd0cd80"
         }
       ]
+    },
+    "target-2": {
+      "release": "Dinamic, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Game Over 2 (1988)(Dinamic)(ES)(en)(Side A)[aka Phantis][re-release].tap",
+          "kind": "tap",
+          "size": 47995,
+          "sha256": "9594df3740a22bb1a56ea6c37fdb8be5a23e1f4329c870a96187ca37e940cd11"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Dinamic, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Game Over 2 (1988)(Dinamic)(ES)(en)(Side A)[aka Phantis][re-release].tzx",
+          "kind": "tzx",
+          "size": 48017,
+          "sha256": "d9650194eae7ecf4a780b7724070286d650982e91a537400bbb2fe94f8d3eb09"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Summit, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Game Over 2 (1988)(Summit)(Tape 1 of 2)[aka Phantis][re-release].tap",
+          "kind": "tap",
+          "size": 48141,
+          "sha256": "79b818785ae88aaaa5dbd59056869293842263678a2f87fc913a5ee6e5fb5ec5"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Summit, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Game Over 2 (1988)(Summit)(Tape 1 of 2)[aka Phantis][re-release].tzx",
+          "kind": "tzx",
+          "size": 48190,
+          "sha256": "3878c8bfa53609b4d86b00c2641fee915dfec8cafb9b79fcf08134b90d88a9c7"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Dinamic, 1988",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Game Over 2 (1988)(Dinamic)(ES)(en)(Part 1 of 2)[a][aka Phantis][re-release].z80",
+          "kind": "z80",
+          "size": 36994,
+          "sha256": "122a4ebf62f6087b4bde9116c8a975227308a06aa4dd8f43f8ba694cafacb207"
+        }
+      ]
     }
   },
   "views": {
@@ -52,7 +112,11 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5"
       ],
       "mask": [],
       "banks_sha256": "158e7e75a96e1e0cff912fa80d2c91f6ddd04e2604b56840a64aba03aac67aab",
@@ -66,10 +130,15 @@
       "sets": [],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
-      "banks_sha256": "011c64f40902e0836d96e43a512519084aabecae114f5c9fbedfd7fbce2b5ecb",
+      "banks_sha256": "4e4047f6af7a63621e9e3b03003596744fbe24c23ccf93a531ab733800f7b22e",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -87,10 +156,28 @@
       ],
       "targets": [
         "target-0",
-        "target-1"
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6"
       ],
       "mask": [],
-      "banks_sha256": "dcdfb0ae77cf62f2aede77ba90be70e14dbbd8fa18da07c0d18f1e7c8dc3d400",
+      "banks_sha256": "2d7eb66c0ad9f9db63d79356308564490be49ef237cfa8b0af8ef626ac347a87",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "d72a369a48c0ab2ebc02517fb44cfd1faee12d158889de348810c9e52531477d",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -109,7 +196,12 @@
         "source": "nex-ula",
         "sha256": {
           "target-0": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a",
-          "target-1": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a"
+          "target-1": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a",
+          "target-2": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a",
+          "target-3": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a",
+          "target-4": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a",
+          "target-5": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a",
+          "target-6": "c612f2703d74c81ecae65fd3b9a30915f66d694d64bcc5009b0a6a80177bcd3a"
         }
       },
       "spans": []
@@ -168,8 +260,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "a01d17a83ea005f32b44df8824272475bcde4f8e67efe192b0ad97eb5fe96a8e",
-    "patch_version": "1.3",
+    "patch_sha256": "dac986687ebeb4ef80b2a760cc9cbce2abcc56f6963a70f80ade0f9d1703723f",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -208,15 +300,15 @@
       "patch_by": "Jon Attree",
       "colours_by": "David Goti",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "phantis v1.1 part 1 (NexClash main c086e2b + engine phantis, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: David Goti (Spec256)",
       "notes": "Keys: on the game's menu K keyboard (it asks for right, left, up, down, fire, abort, pause), J Kempston joystick, S start; hold the key a moment. Default: the original look, figures in their own colours, scenery in its own. Enhanced (off): the Spec256 colours on every figure the set has. Fits a 1MB Next. Known issues: pace in JNext against the original over 800 updates, 5 seeds, game state in lockstep: default -0.64 to -0.08%, quiet thirds +0.19 to +1.23%, busy thirds -1.57 to -0.85%, slowest 20 updates up to +6.75%; Enhanced -1.83 to -1.45%, quiet thirds -1.23 to -0.72%, busy thirds -2.83 to -2.39%, slowest 20 updates +4.33%. In Enhanced much of the art stays in the original's colours, where this release redrew it: fighters, yellow ships, asteroids, part of the scenery, the end scene, ZONE numbers; and the panel. Missing: Enhanced's nebula backdrop; natural play to the end. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
       "enhanced_1": "The Spec256 colours on every figure this release shares with the set: the player's ship, shots, explosions, scenery. Others stay in the original's colours.",
-      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot runs whole at 28 MHz in pace windows; the tape's loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's; Enhanced colours, a menu option, off by default, from the Spec256 set by David Goti, as they are | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats.",
+      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; the plot runs whole at 28 MHz in pace windows; the tape's loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's; Enhanced colours, a menu option, off by default, from the Spec256 set by David Goti, as they are | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 5 more known dumps",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy, default and Enhanced, with and without the cheat. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "The archive's POKE for this release, tested alone in the simulator, same keys with and without it: lives never fall (3 lost without it). Left out: Enable invisible mode (no effect in testing).",
-      "nex_md5": "231ebfe4036c289fcdbb3e7538fd4483"
+      "nex_md5": "8588dea36083ac75b29d1be28d547c87"
     },
     "patch_proof": {
       "replay": "Default: unchanged from 1.0, byte for byte (48034 frames, 60657 hooks IDENTICAL). Enhanced: 3 scripted recordings, 48034 frames: 60657 hooks run original and build from one state each: every register including R, all 48K RAM but the changed bytes and the stack below SP, the attributes the copy wrote against the clean buffer: IDENTICAL; 11203 Layer 2 pictures, 6216427 pixels, against an independent model; 12 broken builds caught; 320 ABI cases, each hook entered at all 4 CPU speeds, both IFF values, 8 R phases; the start-up exact with and without NEXLOAD",

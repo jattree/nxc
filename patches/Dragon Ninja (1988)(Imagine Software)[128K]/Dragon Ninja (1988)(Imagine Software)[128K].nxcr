@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dragon-ninja-1988-imagine-software-128k",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "dragon-ninja",
     "title": "Dragon Ninja"
@@ -85,6 +85,66 @@
           "sha256": "df81aa00de21a0cbb6ed66a7b3016229645d9716af65fe5d6fc365e5bbb53352"
         }
       ]
+    },
+    "target-6": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 25 - Dragon Ninja (1991)(Hit Squad, The)(128K).tzx",
+          "kind": "tzx",
+          "size": 123321,
+          "sha256": "eb3d302d7c690c5c798ed739cbad807a68614a976d732d96aded31de4ea9c723"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Imagine, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Bad Dudes vs. Dragon Ninja (1988)(Imagine)(128K)[a].tzx",
+          "kind": "tzx",
+          "size": 123074,
+          "sha256": "4a2ea845493ee5692374235f3e0380754847efdeb84fbe313a02c2d263d8b179"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Imagine, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Bad Dudes vs. Dragon Ninja (1988)(Imagine)(128K)[a2].z80",
+          "kind": "z80",
+          "size": 95388,
+          "sha256": "2ab26b6811df29b3cb2535bb95acbe738bd6c7d61ecf62e897a0c01214771a99"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Imagine, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Bad Dudes vs. Dragon Ninja (1988)(Imagine)(128K)[a].z80",
+          "kind": "z80",
+          "size": 95707,
+          "sha256": "9725cdfe7de97cc103d2dfb839c5cfdfd1ce56d20dfe5362ffbcad903867ea2b"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Imagine, 1988",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Bad Dudes vs. Dragon Ninja (1988)(Imagine)(128K)[a3].z80",
+          "kind": "z80",
+          "size": 94878,
+          "sha256": "0f6af00937b9f08b0ee00c66c2c82e94896c32d054d66f82bd3a21faef78d38b"
+        }
+      ]
     }
   },
   "views": {
@@ -97,7 +157,9 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "69263f2674f822f746bafdb9481f228bd58dfffdcaec33822ef8a50edc3f2902",
@@ -115,10 +177,15 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "12a5077b29b866d0991874e858172fac56b0846d083527d3756c02c515ef32ba",
+      "banks_sha256": "55d4cffadc6436dab72e5dbacd2869fd8100d829a371ed791832bf9490b56691",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -140,10 +207,15 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "8b4943532dcfef3f9266791b516fce5e4d9a94eea505b1bda91e4c8a3538636f",
+      "banks_sha256": "81426e4bc918185f6c2aecb988317c594b5c872ee18d026a2e200de9511ac75b",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -165,10 +237,15 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "93dd7f0f719bc81a288d02e1caa8ba167bd072ca099ff0057ededdbc0ac42601",
+      "banks_sha256": "7e1d385278d32f54ba9cdfb7cfa09b3fbca031d40e3648a599e4b61808586f75",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -195,15 +272,59 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10"
       ],
       "mask": [],
-      "banks_sha256": "023995e6be41b1e936c4580aec78005fec8dc1deca634a20dc8f60a0fd8112a1",
+      "banks_sha256": "e31071432f6e070db1da1c42ccc3279ddcef10d3198c38c1a537c3c00207a3e4",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
         "music": "partial",
         "palettes": "partial"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "e5b9f1aaf4c97102da4e29b1bf65479672ebb4615ffb35507d52e6d10b4cde11",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "084ff2b10d7da766f82ff8dcf52a2abb9e5c12cf15f6529ef145940cb591a141",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "c8bb8231b1773415d24f889f1857abfb19d959fb73426f824da920e011023324",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -223,7 +344,12 @@
           "target-2": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
           "target-3": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
           "target-4": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
-          "target-5": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f"
+          "target-5": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
+          "target-6": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
+          "target-7": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
+          "target-8": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
+          "target-9": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f",
+          "target-10": "abf5a2564a0a51a9f5abf6fbfaa98aee597627fae26e1318f2f8ed3e5b15217f"
         }
       },
       "spans": []
@@ -384,8 +510,8 @@
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "6c8a1f2b77804a2c881ffad1fbe03a793ad702e29f3fc9ca59f72cce15ebf959",
-    "patch_version": "1.3",
+    "patch_sha256": "e1052fc72f28d467cc982accc5b41a36aff802bd5d132f601b199a52f95cf58b",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -434,13 +560,13 @@
       "publisher": "Imagine Software, 1988",
       "fix_label": "Full game",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "title": "Dragon Ninja",
       "description": "All seven stages from the original game menu. Optional enhanced scenery, fighters and Atari ST music.",
       "tested": "Full-game emulator replay and separate stage-transition checks.",
       "notes": "From the NXC patch menu, choose Enhanced colours and optionally Atari ST music. The original control menu uses 0 to start. The ST opening cue plays once. ST composition: Jean Baudlot. SNDH rip and conversion: Grazey / PHF. Hold G and H together in play for the cheats.",
       "enhanced_1": "All seven playfields, with fighters and bosses coloured from the stock Spectrum shapes using arcade references.",
-      "changes": "1.1: Corrected the rear arm on airborne and punching player poses in both directions. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: cheats added; G and H held together in play open them.",
+      "changes": "1.1: Corrected the rear arm on airborne and punching player poses in both directions. | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: cheats added; G and H held together in play open them. | 1.4: accepts 5 more known dumps",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },

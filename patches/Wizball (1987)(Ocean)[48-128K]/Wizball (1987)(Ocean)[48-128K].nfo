@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Wizball
   Publisher   Ocean, 1987
-  Version     1.4.3
+  Version     1.4.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -30,6 +30,9 @@
   File        Wizball (1987)(IBSA)(48K-128K)(ES)(en)[SpeedLock 4][re-
               release].tzx
   MD5         c52a88f8dd75f09eb8d51695570bb03e
+
+  File        Wizball (1987)(Ocean)(48K-128K)[a][aka Wizzball].tzx
+  MD5         4df6bc0388cec3c72a2a88bff41e31dc
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -61,6 +64,7 @@
               and enhanced HUD. 1.0: Six worlds, laboratory and ending.
               1.4.2: accepts 4 more known dumps
               1.4.3: G and H held together in play open the cheats.
+              1.4.4: accepts 1 more known dumps
 
   Note        Remake graphics by Trevor "Smila" Storey, adapted from the
               Retrospec team and Craig Chandler source release. Atari ST music

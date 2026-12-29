@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Manic Miner
   Publisher   Bug-Byte, 1983
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -40,6 +40,54 @@
   File        Manic Miner Screen Editor - Loader (1998)(Broadsoft)(128K).tap
   MD5         3b1da75182d27e1ddc3e8cd5d5f75b7e
 
+  File        Manic Miner (1984)(Ventamatic)(ES).tzx
+  MD5         b0006a9da86dcaa22509a700a47f807c
+
+  File        Manic Miner - Fast Version (2002)(Woodmass, Mark).tzx
+  MD5         8a26f2b35bc7ec935482cd15779413f8
+
+  File        Manic Miner (1983)(Software Projects)[re-release].tap
+  MD5         e6507580dccd47c6d5e36c3b12da2e20
+
+  File        Manic Miner (1983)(Software Projects)[re-release].tzx
+  MD5         a99a7bc34c5a2e2e94f90c1c09db39e0
+
+  File        Manic Miner (1983)(Software Projects)[a][re-release].tap
+  MD5         fa952256816cc4392b4d7e38b230c1e5
+
+  File        Manic Miner (1983)(Software Projects)[a][re-release].tzx
+  MD5         109cfb55d314f111a1e3ad818c6818bd
+
+  File        Manic Miner (1983)(Mastertronic Added Dimension)[re-release].tzx
+  MD5         5a8f0bb4be460f8dd14217a67b2f7d04
+
+  File        Manic Miner (1983)(Software Projects)[re-release].z80
+  MD5         ae53f14c980245c0ed85ad140fbaec90
+
+  File        Manic Miner (1983)(Bug-Byte Software).z80
+  MD5         63824743c39555eb9f86357a0d633c47
+
+  File        Manic Miner (1983)(Bug-Byte Software).sna
+  MD5         37c88e0796eb7e14d4785cd1b6d771a7
+
+  File        Manic Miner (1983)(Bug-Byte).z80
+  MD5         ac06b2fd70aec4e2d636b811280ba049
+
+  File        Manic Miner (1983)(Bug-Byte).sna
+  MD5         13e2923bde97b720050d87edc7e7fea3
+
+  File        Manic Miner (1983)(Bug-Byte Software Ltd).sna
+  MD5         4af79fc5f6a419abe6834c979f128aac
+
+  File        Manic Miner (1983)(Software Projects)[a2][re-release].z80
+  MD5         86634274e736118749a6f588dc9ac127
+
+  File        Manic Miner (1983)(Software Projects)[a3][re-release].z80
+  MD5         1ac218eeb5a4d84a80b55576fa7e6123
+
+  File        Manic Miner (1983)(Software Projects)[a][re-release].z80
+  MD5         2990fa22f79d798f0309f48e3acd3d16
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -53,6 +101,7 @@
   Changes     1.1: accepts 8 more known dumps (same game memory, tested with
               the python tool only)
               1.2: G and H held together in play open the cheats.
+              1.3: accepts 16 more known dumps
 
   Note        Keys: O and P left and right, SPACE jumps, ENTER starts from the
               title. Willy, the guardians, Eugene, the Skylabs, Kong, the

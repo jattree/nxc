@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rainbow-islands-the-story-of-bubble-bobble-2-1990-ocean-128k-a-a",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "rainbow-islands",
     "title": "Rainbow Islands"
@@ -133,6 +133,78 @@
           "sha256": "203e67dd99c945f16bf24f23873364464e8d39a0a29d17e0cbd218c8fae1361c"
         }
       ]
+    },
+    "target-10": {
+      "release": "Erbe, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands (1990)(Erbe)(48K-128K)(ES)(en)[re-release].tap",
+          "kind": "tap",
+          "size": 90422,
+          "sha256": "a03673e83ce1955009b896aa42fdd8a73e26a4158ebd3bf51c96e5b222ac6b2a"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Musical 1, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands (1990)(Musical 1)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 97222,
+          "sha256": "d0bd35af8fb3a7a9e48e33a318143c5e04a4214258e79a3c61809783904fa216"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Erbe, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands (1990)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 97295,
+          "sha256": "2550c664eab5b00053a2adf870af3ffc06f1b3f9d1d6642b93866bb72c4350fb"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Erbe, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands (1990)(Erbe)(48K-128K)(ES)(en)(Side A)[re-release][small case].tzx",
+          "kind": "tzx",
+          "size": 97319,
+          "sha256": "8738ccba74f883068a4642cd406ff62a3549f002a1d730567e922cb241191362"
+        }
+      ]
+    },
+    "target-14": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K)[a].z80",
+          "kind": "z80",
+          "size": 89005,
+          "sha256": "8b0450cc961f8295697dc950126388e27bbcebaaa6d0cb5d526a6cdf39fe6221"
+        }
+      ]
+    },
+    "target-15": {
+      "release": "Ocean, 1990",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Rainbow Islands - The Story of Bubble Bobble 2 (1990)(Ocean)(128K).z80",
+          "kind": "z80",
+          "size": 90555,
+          "sha256": "755f62551e996de382f8599c09c07d4b7b7a852f453eb9923fb9d046c538be11"
+        }
+      ]
     }
   },
   "views": {
@@ -149,7 +221,11 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
       "banks_sha256": "6a17076406a900992f91388d24b27d6fab82cc55b2caa31b1ef4681c8422bf47",
@@ -171,14 +247,46 @@
         "target-6",
         "target-7",
         "target-8",
-        "target-9"
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13",
+        "target-14",
+        "target-15"
       ],
       "mask": [],
-      "banks_sha256": "05e22814ea933a46c00e07c4baf6a6f5e7e3681f6e8827819574dadbc82ca25c",
+      "banks_sha256": "ffc704f64378bc5c435f476e9b42f230e2753d1fa44db4f85ddc6209bf90b4e1",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-14": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-14"
+      ],
+      "mask": [],
+      "banks_sha256": "31d138845282dadf3d56dfca5a42432d6d2f15b0b93d0f79c265f1e9f07d37bd",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-15": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-15"
+      ],
+      "mask": [],
+      "banks_sha256": "da043e434d463a3eb4105aaf69e95405c3073f1765665bca0b28110be9a20cfe",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -202,7 +310,13 @@
           "target-6": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
           "target-7": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
           "target-8": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
-          "target-9": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096"
+          "target-9": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-10": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-11": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-12": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-13": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-14": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096",
+          "target-15": "847e7f966d9cdd7d7deb9c0ceb2677a38dc681186bbf85d888f59efc8a4e5096"
         }
       },
       "spans": []
@@ -242,8 +356,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "656f2adce6c6a76b4f66c615ca8ba89e19bbdc1d699352ac7e2b6a3bff62fe3a",
-    "patch_version": "1.5",
+    "patch_sha256": "74fdc5283d6e07fb7a8b7775e921657147e18cee0147849c3f48fca727e78171",
+    "patch_version": "1.6",
     "sets": [],
     "trainers": [
       {
@@ -283,15 +397,15 @@
       "publisher": "Ocean, 1990",
       "patch_by": "Dean Woodyatt",
       "build_screen": "nex",
-      "version": "1.5",
+      "version": "1.6",
       "build": "rainbow_z80n_sprites_skyfix (rainbow_z80n_sprites with the sky palette fix: ULA blue-paper palette entry only)",
-      "nex_md5": "41c1f51e6f8d79b43d08d4d85b09fe6e",
+      "nex_md5": "3615ea81ba30543dcdf4e2c919b1916b",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later)",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Lives (1-128) At Start (asks for a value), Lives (1-128) During Game (asks for a value), Merge the first basic and add the following s before RANDOMIZE USR 41850 (BASIC-merge instruction, a duplicate of Press P)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Dean Woodyatt's build with a sky palette fix: the dim-blue squares round objects against the bright sky are brightened on islands 1 and 4-7. Islands 2 and 3 use dim blue on purpose and are left alone. Known issues: pace against the original in JNext, 4 runs of 600 updates with the same input and game state equal at every update: overall -1.33 to -0.21%, quiet scenes +0.00%, busy scenes -3.68 to -0.61%, slowest stretch of 20 updates +0.0%, fastest -9.1%, where the original lags and this build does not (1.1: overall up to +6.2%, slowest stretch +57.9%, all from the redraw after a lost life); round 1 only, by script. The game reads a few ROM bytes as data and gets the Next ROM's values, not the 48K ROM's (found by replay; effect on play not established). Missing: no Enhanced colour set; hardware untested. Hold G and H together in play for the cheats.",
       "tested": "Played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 approved by the owner in JNext, 2026-11-07; 1.2 played by the owner in JNext 1.1.104, 2026-11-08: approved; through the real loader on a NextZXOS 26.11 card copy",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the redraw after a life is lost takes the original's time; 1.1 took about 1.3 s longer each time. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats."
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11). | 1.2: the redraw after a life is lost takes the original's time; 1.1 took about 1.3 s longer each time. | 1.3: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the loading picture shows while the patch applies | 1.4: accepts 9 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 6 more known dumps"
     },
     "patch_proof": {
       "replay": "1.2 (2026-11-08, cell hooks at 28 MHz outside a game frame, nexclash branch nexttang/rainbow_islands-pace): the 13 LeeBee round cuts and Dean's 2 recordings, 110962 frames, IDENTICAL, sky palette negatives 7 of 7, unit tests pass; game state equal at every update against the plain build in JNext, 4 runs of 600 updates; R not compared. 1.1 (2026-11-07, nexclash main 102091f): every game bank byte for byte the published 1.0's; only the start-up stub changed, the v2.10 fix-up; replay re-run on this build: IDENTICAL on all 15 recordings (rainbow, rainbownew and the 13 round recordings), 112468 frames, unit tests and negative controls pass. 1.0: Dean Woodyatt's build with a sky palette fix: rainbow_z80n_sprites + one ULA palette entry (17, blue paper) set at each game frame start. RZX IDENTICAL on rainbow.rzx (7178 frames) and rainbownew.rzx (11799) and on 13 round recordings from a full playthrough (rounds 1, 4, 5, 8, 9, 12, 13, 17, 21, 24, 25, 28 and the ending; islands 1-7); diagnostic IDENTICAL; entry 17 = the model at every game frame start (bright on islands 1 and 4-7, default on 2-3); 7 negative controls on the palette writes detected; rainbow.rzx and rainbownew unit PASS",

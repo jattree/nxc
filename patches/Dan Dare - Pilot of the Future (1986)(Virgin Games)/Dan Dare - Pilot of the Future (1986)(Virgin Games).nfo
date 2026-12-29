@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dan Dare: Pilot of the Future
   Publisher   Virgin Games, 1986
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -21,6 +21,22 @@
 
   File        Dan Dare - Pilot of the Future (1986)(Virgin Games)[a4].tap
   MD5         f07752746db1f2b91ee5c3c5ceb20a42
+
+  File        Dan Dare - Pilot Of The Future (1986)(Virgin Games).tap
+  MD5         9a7caf190348d2a4e8ce45e3efb45fa5
+
+  File        Dan Dare - Pilot of the Future (1986)(Virgin Games)(2).tzx
+  MD5         bff44c281d5d00b1d035bb8fd2743db7
+
+  File        Dan Dare - Pilot of the Future (1986)(Virgin Games)[a3].tap
+  MD5         9fe2fe27baf0f0f454391a4ef6199035
+
+  File        Dan Dare - Pilot of the Future (1986)(Ricochet)[re-release].tzx
+  MD5         f4b604214729d2d0215ab4a2951537a7
+
+  File        Dan Dare - Pilot of the Future (1986)(Dro Soft)(ES)(en)[re-
+              release].tzx
+  MD5         31c72ef3d0e92e644f246003295f99a6
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -40,6 +56,7 @@
               1.1: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
               1.2: G and H held together in play open the cheats.
+              1.3: accepts 5 more known dumps
 
   Note        Keys: FIRE (SPACE) at the title, or I for the options; Q A O P,
               SPACE fire. Dan, the Treens, the flying mines, the Mekon, the

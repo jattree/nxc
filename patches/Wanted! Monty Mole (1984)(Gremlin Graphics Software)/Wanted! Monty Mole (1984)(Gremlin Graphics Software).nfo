@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Wanted! Monty Mole
   Publisher   Gremlin Graphics, 1984
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,6 +31,25 @@
   File        Wanted! Monty Mole (1984)(Gremlin Graphics Software).z80
   MD5         2435c5b4870ee326f7ebab0de5efa4c2
 
+  File        Wanted - Monty Mole (1984)(Gremlin Graphics)[a4].tap
+  MD5         8d7b3d56f365de2ffb5190643a831f9d
+
+  File        Wanted - Monty Mole (1984)(Gremlin Graphics)[h].tzx
+  MD5         8746b1ae2069b10fac1f3818e2333f15
+
+  File        Wanted - Monty Mole (1984)(Gremlin Graphics).tzx
+  MD5         3e8eb3d8f7d0d208d7eb65ae25f89ee5
+
+  File        Wanted! Monty Mole (1984)(Gremlin Graphics Software).sna
+  MD5         659c4f5aaf2fb29684438752ae1e7f82
+
+  File        Wanted - Monty Mole (1984)(Gremlin Graphics)[a].z80
+  MD5         c5a70bab3456054e82c8482767829ae6
+
+  File        Wanted - Monty Mole (1984)(Gremlin Graphics Software
+              Ltd)(Europe)(Europe).z80
+  MD5         2dc6d0fa77998a7223ce3629921e98b1
+
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
   bytes of the start state that a tape does not hold. It only works with
@@ -52,6 +71,7 @@
               1.2: accepts 5 more known dumps (same game memory, tested with
               the python tool only)
               1.3: G and H held together in play open the cheats.
+              1.4: accepts 6 more known dumps
 
   Note        The opening yard displays Monty once, on the native bitmap.
               Underground figures retain their independent inks. Hold G and H

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Midnight Resistance
   Publisher   Ocean, 1990
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -22,6 +22,20 @@
 
   File        Midnight Resistance (1990)(Ocean)(128K).tap
   MD5         cabe5746b49452590778c807d9808ddd
+
+  File        Midnight Resistance (1990)(Ocean)(128K).tzx
+  MD5         1b6be979c8b4ab9837731e5e296fa6ad
+
+  File        Dark Force - Midnight Resistance (1990)(Ocean)(128K)(Tape 1 of
+              2).tzx
+  MD5         80db03ee89a743a22ca8c7a955a30112
+
+  File        ARCADE COLLECTION 42 - Midnight Resistance (1992)(Hit Squad,
+              The)(128K).tzx
+  MD5         c8d0223ab614cc89ee515bd9c9133c79
+
+  File        Midnight Resistance (1990)(Ocean)(128K)[a].z80
+  MD5         2975ac98f5bce3c791e94aa43fcbe5f3
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -45,6 +59,7 @@
               1.4: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 4 more known dumps
 
   Note        Known issues: pace against the original in JNext, 6 runs of 600
               updates with the same input: overall -0.81 to +0.35%, quiet

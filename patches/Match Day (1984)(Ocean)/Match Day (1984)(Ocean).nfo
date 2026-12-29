@@ -7,13 +7,42 @@
 -- GAME ----------------------------------------------------------------------
   Title       Match Day
   Publisher   Ocean, 1984
-  Version     2.4
+  Version     2.6
 
 -- YOU NEED ------------------------------------------------------------------
-  Your own copy of the original game, saved beside this patch:
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
 
   File        Match Day (1984)(Ocean).z80
   MD5         d5ea19e487141ce922d0e96c02fd9054
+
+  File        Match Day (1984)(Ocean).tap
+  MD5         60a6c4840b83a044cbe8ea901111a04d
+
+  File        Match Day (1984)(Ocean).tzx
+  MD5         bb9cf5f53a8beae3a41b4a9532868a88
+
+  File        Match Day (1984)(Ocean)[SpeedLock 1].tzx
+  MD5         2974681df0d292ec42588b999332b685
+
+  File        Match Day (1985)(Zafi Chip)(ES)(en)[SpeedLock 1].tzx
+  MD5         172c1c7fcb7ccf90e017bd346b323ad1
+
+  File        Match Day (1984)(Ocean)[a][SpeedLock 1].tzx
+  MD5         2f81bf82a7ade4258bfefc771d6cfe64
+
+  File        Match Day (1990)(IBSA)(ES)(en)[re-release].tzx
+  MD5         2c8ddec37dadacadb2b2dd99b51a8151
+
+  File        SPORTS COLLECTION 10 - Match Day (1990)(Hit Squad,
+              The)[SpeedLock 1][re-release].tzx
+  MD5         c4bfca713cac9a45392bc43b0143e75c
+
+  File        Match Day (1985)(Ocean Software).z80
+  MD5         119ad7ad248aa1171ffb945ec43f40ae
+
+  File        Match Day (1985)(Ocean Software).sna
+  MD5         73828e81eaa7ced043609554b865340e
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -50,6 +79,10 @@
               the patch at start-up and is no longer carried in the .nxc
               2.4: needs the NXC loader of 26.12.16 or later for Painted
               scenery
+              2.5: accepts 7 more known dumps (same game memory, tested with
+              the python tool only)
+              2.6: accepts 2 more snapshots that differ in a few bytes of the
+              start (python tool only)
 
   Note        Dean Woodyatt's Match Day engine (2.2) with two lines, both off
               by default. Enhanced colours: the owner's painted players; each

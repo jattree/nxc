@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.auf-wiedersehen-monty-1987-gremlin-graphics-software-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "auf-wiedersehen-monty",
     "title": "Auf Wiedersehen Monty"
@@ -25,6 +25,114 @@
           "sha256": "845849be41083e70927232af2485979f3679d72ec575833e42d4a2077c5c496f"
         }
       ]
+    },
+    "target-1": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Auf Wiedersehen Monty (1987)(Gremlin Graphics)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 70342,
+          "sha256": "61cef8a876c278a2dad954dd6baaf29773f005fda9b8ace3e3484692311bd11d"
+        }
+      ]
+    },
+    "target-2": {
+      "release": "Kixx, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Auf Wiedersehen Monty (1987)(Kixx)(48K-128K)[re-release].tzx",
+          "kind": "tzx",
+          "size": 70148,
+          "sha256": "ae353fb50674a30d54c3f6e7aa70c67e396e555f3682fcb5973fb2c371c45889"
+        }
+      ]
+    },
+    "target-3": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Auf Wiedersehen Monty (1987)(Gremlin Graphics)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 70040,
+          "sha256": "fc203ccbabddc49dbc7bbde7d04f4e6a67cb3832bcfb5c1a18cfb99dea7e07c9"
+        }
+      ]
+    },
+    "target-4": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Auf Wiedersehen Monty (1987)(Gremlin Graphics)(48K-128K)[a2].tzx",
+          "kind": "tzx",
+          "size": 70042,
+          "sha256": "2c573ee7353b699c3b99c0dba5a887353a5365987ee20a9072fa2fe1dd051855"
+        }
+      ]
+    },
+    "target-5": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Auf Wiedersehen Monty (1987)(Gremlin Graphics)(48K-128K)[a4].tzx",
+          "kind": "tzx",
+          "size": 70468,
+          "sha256": "2591f08b2892150bdda9c7d7eee3133478cb8348561ac64bcb003493130e467a"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Auf Wiedersehen Monty (1987)(Gremlin Graphics)(48K-128K)[a5].tzx",
+          "kind": "tzx",
+          "size": 70134,
+          "sha256": "b7617e837b9b19973b4457685a43980a6d4b5539f4ff4f62ec45bd27b2172af6"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Auf Wiedersehen Monty (1987)(Gremlin Graphics)(48K-128K)[a7].tzx",
+          "kind": "tzx",
+          "size": 70468,
+          "sha256": "39d32f6729b6fb1152232036eab740583a38b6a9d7da0e9587250088dbcafcdf"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Erbe, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Auf Wiedersehen Monty (1987)(Erbe)(48K-128K)(ES)(en)[re-release].tzx",
+          "kind": "tzx",
+          "size": 70217,
+          "sha256": "70bad198f128665cc8af57b1f65b92d052c2e10dc0c3920842d4805670e6da88"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Gremlin Graphics, 1987",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Auf Wiedersehen Monty (1987)(Gremlin Graphics)(48K-128K)[aka Auf Wiedershen Monty].tap",
+          "kind": "tap",
+          "size": 70428,
+          "sha256": "f33d92d85f6f57c6e6babfb854f8256bd84e17fb00f49e88bcc7a04d12422d81"
+        }
+      ]
     }
   },
   "views": {
@@ -32,7 +140,16 @@
       "base": "plain",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
       "banks_sha256": "b750bd63bfb0e328c1745cc77b3dcece27ac28f1c269c1074a017583316adcc9",
@@ -45,10 +162,19 @@
       "base": "enhanced",
       "sets": [],
       "targets": [
-        "target-0"
+        "target-0",
+        "target-1",
+        "target-2",
+        "target-3",
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9"
       ],
       "mask": [],
-      "banks_sha256": "138a8d636656455162913b4e90d75996f96e4150030718dafd06e278445343dc",
+      "banks_sha256": "d277464f144ebc4d09d6ae1b5f349c4e32c1e51346606fcac7b6d13c07278f03",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -67,7 +193,16 @@
       "params": {
         "source": "nex-ula",
         "sha256": {
-          "target-0": "d574c15305859af51dfc61c700d303b908d70cd1978fa87e0afe489815b2e8ad"
+          "target-0": "d574c15305859af51dfc61c700d303b908d70cd1978fa87e0afe489815b2e8ad",
+          "target-1": "d574c15305859af51dfc61c700d303b908d70cd1978fa87e0afe489815b2e8ad",
+          "target-2": "d574c15305859af51dfc61c700d303b908d70cd1978fa87e0afe489815b2e8ad",
+          "target-3": "d574c15305859af51dfc61c700d303b908d70cd1978fa87e0afe489815b2e8ad",
+          "target-4": "d574c15305859af51dfc61c700d303b908d70cd1978fa87e0afe489815b2e8ad",
+          "target-5": "d574c15305859af51dfc61c700d303b908d70cd1978fa87e0afe489815b2e8ad",
+          "target-6": "d574c15305859af51dfc61c700d303b908d70cd1978fa87e0afe489815b2e8ad",
+          "target-7": "d574c15305859af51dfc61c700d303b908d70cd1978fa87e0afe489815b2e8ad",
+          "target-8": "d574c15305859af51dfc61c700d303b908d70cd1978fa87e0afe489815b2e8ad",
+          "target-9": "d574c15305859af51dfc61c700d303b908d70cd1978fa87e0afe489815b2e8ad"
         }
       },
       "spans": []
@@ -107,8 +242,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "21ca7e1cfa8a770bb5cf56c21d4a55471649f784bba968062f81d48afbcfe5f1",
-    "patch_version": "1.4",
+    "patch_sha256": "c3b98f38ee98f470e4ba46f90741c7380931dfd7a6d6caf785344ce24e35c994",
+    "patch_version": "1.5",
     "sets": [],
     "trainers": [
       {
@@ -156,14 +291,14 @@
       "publisher": "Gremlin Graphics, 1987",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "auf_wiedersehen_monty (NexClash add-auf-wiedersehen-monty, main merged)",
-      "nex_md5": "f4190ede89eb0ecd33d348787e6febf4",
+      "nex_md5": "3f70a2982280b9cd8c1462f111a85951",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: on the game's menu 1 to 4 choose the controls, 0 starts. Monty and the creatures in each room are hardware sprites over the pixels the game still draws: the creatures in their own colours, Monty in white, so nobody takes on the colour of the scenery they pass and the coloured squares the game painted behind every figure are gone. Known difference: the game kept a figure's pixels off where they touch scenery ink, for legibility; the sprites show each figure whole. The added work runs at 28 MHz; at most about 2% more per update at the original speed. Hold G and H together in play for the cheats.",
       "cheats_source": "From an archive .pok, each checked against this release's code: the lives store made a NOP, the alien collision test's first byte made RET, the crusher routine's first byte made RET, the water death's LD A,7 made LD A,0, and the ticket test's RET Z made a NOP (the .pok marks that one for the 48K version; the same code sits at the same address in this 128K release).",
       "tested": "NexClash differential verification against a 321,815-frame recording (a whole playthrough); Tang FPGA board: loads with DivMMC automap on and sprites left by another program, and plays from the menu into the first room. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
-      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Keeps the CPU speed you chose (F8): the sprite updates used to drop the Next back to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off again: 1.2 was built without it | 1.3: the loading picture shows while the patch applies | 1.4: G and H held together in play open the cheats."
+      "changes": "1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: Keeps the CPU speed you chose (F8): the sprite updates used to drop the Next back to 3.5 MHz | 1.3: Starts with the Next's DivMMC automap switched off again: 1.2 was built without it | 1.3: the loading picture shows while the patch applies | 1.4: G and H held together in play open the cheats. | 1.5: accepts 9 more known dumps"
     },
     "patch_proof": {
       "replay": "IDENTICAL on a 321,815-frame recording through 571 room draws: at every hook original and patched code compared from the same state (every register but R, all RAM), every sprite against its figure record after each of 155,935 figure loops, and every pixel the game's own drawer put into a figure's cells inside that figure's sprite (61.1 million pixels); 63 unit cases; 7 deliberately broken builds rejected",

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.tranz-am-1983-ultimate-play-the-game-16k",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "tranz-am",
     "title": "Tranz Am"
@@ -80,6 +80,42 @@
           "sha256": "60f2a58ca9a3dcf3eddbbd54e7e40820284c88dda89136215d4a36012cf435d2"
         }
       ]
+    },
+    "target-5": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Tranz Am (1983)(Ultimate Play The Game).z80",
+          "kind": "z80",
+          "size": 12545,
+          "sha256": "a137e2041daad02503830ed064c9e99bf681c2f2a4766a3284d15befe8c973fd"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Tranz Am (1983)(Ultimate Play The Game).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "a10d6f6a8270dd794fa64b09e8bcd765303625eb50b686413e8b151ea93754fd"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Tranz Am (1983)(Ultimate Play The Game)(16K)[a].z80",
+          "kind": "z80",
+          "size": 12643,
+          "sha256": "6eb094ded25030ce3e58bb9dfe9306e7effdde865868febeabe376218a4a4286"
+        }
+      ]
     }
   },
   "views": {
@@ -108,10 +144,13 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "b49a91378cc0d21b52754752757018da4106d1796f3ebd0f7cd448cdf8abd086",
+      "banks_sha256": "b1e966116d752e611fe0849d1259da21280bcef2a012b111482e5da1ac11bf9e",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -132,10 +171,13 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
-      "banks_sha256": "70a5e625104d470f997f0eb8594f0490b411dda0a34bac06c7aa5ec2c14b7f45",
+      "banks_sha256": "38e04c9b2a774e4e04ef846276a74e7766a153d7e93016ae496ff68b99e4c504",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -150,7 +192,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "b49a91378cc0d21b52754752757018da4106d1796f3ebd0f7cd448cdf8abd086",
+      "banks_sha256": "b1e966116d752e611fe0849d1259da21280bcef2a012b111482e5da1ac11bf9e",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -164,11 +206,50 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "b49a91378cc0d21b52754752757018da4106d1796f3ebd0f7cd448cdf8abd086",
+      "banks_sha256": "b1e966116d752e611fe0849d1259da21280bcef2a012b111482e5da1ac11bf9e",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-5": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-5"
+      ],
+      "mask": [],
+      "banks_sha256": "580df9b95fba92f400ed7664a5f0b86ac563d94a4aa9579c25f623fa5bb60167",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-6": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-6"
+      ],
+      "mask": [],
+      "banks_sha256": "157fe99c982ba5cec06d923866945f41047ada0079e1a3d48677f21c4e582410",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-7": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-7"
+      ],
+      "mask": [],
+      "banks_sha256": "a1fa6a5d2545976d6e8ea6bb8bfd8ca114f66899d64694fd89e719d7c7240186",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -263,8 +344,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "cbf58ceed8609a1fef41b05c89b48a83fc455a2844422a1e17270d4194d6b28d",
-    "patch_version": "1.4",
+    "patch_sha256": "59ee940a966f41b2271a02e10096038a9e5d514c34928a88ca2ee8182246d873",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -319,15 +400,15 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "488",
-      "version": "1.4",
+      "version": "1.5",
       "build": "tranz_am_sprites",
-      "nex_md5": "7a546c083da217b4a228c137c9dee0d0",
+      "nex_md5": "036e8436d839dc7aceabe2741ecbcb8e",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "The cars and the roadside items are hardware sprites in their own colours, laid on the pixels the game still draws, so the car keeps its colour as it crosses a tree, a rock or a cup and the item keeps its own. Enhanced paints them. Proven on machine-played games and on every graphic through the game's own draw routine; night and the cups are not proven in play. Pace: kept by design, the same method as Jet Pac 1.3; not measured for this game. Hold G and H together in play for the cheats.",
       "enhanced_1": "All 28 pictures painted with 13 fixed colours: trees, cactus, signs, the pump and the cup in their own colours; the cars keep the game's body colour (red for yours) with painted wheels and trim. A first pass. Off by default.",
       "tested": "NexClash differential verification against two machine-played recordings and unit cases over every graphic, both builds; simulated boot; run from its menu in OverSpec. Not on real hardware.",
       "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes. Infinite lives also tested in machine play: the lives count never falls. The others are not played.",
-      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats."
+      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 3 more known dumps"
     },
     "patch_proof": {
       "replay": "two machine-played recordings (40164 frames, 14 games), both builds: every register with R and all memory at every hook, 26818 figures and 2796472 sprite pixels identical; 3264 unit cases over all 34 types",

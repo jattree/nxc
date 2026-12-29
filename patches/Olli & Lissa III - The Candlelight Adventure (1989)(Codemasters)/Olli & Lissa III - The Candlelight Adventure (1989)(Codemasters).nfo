@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Olli & Lissa III: The Candlelight Adventure
   Publisher   Codemasters, 1989
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,6 +31,13 @@
 
   File        Olli & Lissa 3 (1989)(Cartoon Time)(48K-128K).z80
   MD5         ae77b4f151932e0228b99f6a257ea4de
+
+  File        Olli & Lissa 3 (1989)(Cartoon Time)(48K-128K)[a].z80
+  MD5         ae51d9b474bb9360273a43d2c4e31166
+
+  File        Olli & Lissa III - The Candlelight Adventure (1989)(Cartoon
+              Time).sna
+  MD5         98477b3b2e6898e094e94255c10cc1e6
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -60,6 +67,7 @@
               1.3: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
               1.4: G and H held together in play open the cheats.
+              1.5: accepts 2 more known dumps
 
   Note        Olli and the creatures are hardware sprites laid on their own
               pixels, so they no longer take the colours of the room they

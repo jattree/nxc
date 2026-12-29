@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Ikari Warriors
   Publisher   Elite Systems, 1988
-  Version     1.8
+  Version     1.9
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -36,6 +36,19 @@
   File        Thrill Time Platinum - Ikari Warriors (1990)(Elite
               Systems)(48K-128K)(Side A).tzx
   MD5         065814a18cb2ae258c750890d1b0f60d
+
+  File        Ikari Warriors (1988)(MCM)(48K-128K)(ES)(en)[Elite Uni-
+              Loader][re-release].tzx
+  MD5         95fad2a11988a9ad01b47a451d3c63c0
+
+  File        Ikari Warriors (1988)(Elite Systems).z80
+  MD5         cc1643a2beb4232fc852f3e5b28cc8a3
+
+  File        Ikari Warriors (1988)(Elite Systems).sna
+  MD5         6393f9b35952b3ff21af07f0676ab3de
+
+  File        Ikari Warriors (1988)(Elite Systems)(48K-128K)[a].z80
+  MD5         c22bb34cc99a37027f93bdcb592fcb2b
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -69,6 +82,7 @@
               1.7: accepts 6 more known dumps (same game memory, tested with
               the python tool only)
               1.8: G and H held together in play open the cheats.
+              1.9: accepts 4 more known dumps
 
   Note        Figures keep the original silhouettes, with no added outline.
               The supported 48K snapshot has no AY music. The game reads a few

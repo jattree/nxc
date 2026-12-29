@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Alien Highway
   Publisher   Vortex, 1986
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -18,6 +18,19 @@
 
   File        Alien Highway (1986)(Vortex)[cr SatanSoft][aka Encounter 2].tzx
   MD5         b74ca69aeb0670de9049638b0d6b7fe0
+
+  File        ENCOUNT2.TAP
+  MD5         ac4feaf314f6c5d4d6da37aaf50d7006
+
+  File        Alien Highway (1986)(Americana)[SpeedLock 2][re-release].tzx
+  MD5         5418553eb837c631e290ca3f81d9568e
+
+  File        Alien Highway (1986)(Vortex)[SpeedLock 2][aka Encounter 2].tzx
+  MD5         d09b9e7e7ba81b521caff305bff533af
+
+  File        Alien Highway (1986)(Vortex)[Sinclair User Covertape][aka
+              Encounter 2].tzx
+  MD5         c4404b7cbea15f7b35fe7a83a849b5b8
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -32,6 +45,7 @@
   Changes     1.1: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
               1.2: G and H held together in play open the cheats.
+              1.3: accepts 4 more known dumps
 
   Note        Hold G and H together in play for the cheats.
 

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Renegade III - The Final Chapter
   Publisher   Imagine Software, 1989
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -24,6 +24,30 @@
   File        Renegade III - Re-Imagined (2015)(Rafal Miazga)
               (Renegade3_mod48).tap
   MD5         a30fc24566ea9161c10b2af9ccd8d4bc
+
+  File        Renegade III - The Final Chapter
+              (1989)(Imagine)(48K-128K)[SpeedLock 4].tzx
+  MD5         26de70519e6566475c5cba15cf3559b3
+
+  File        Renegade III - The Final Chapter
+              (1989)(Imagine)(48K-128K)[SpeedLock 7].tzx
+  MD5         f2c4aced040dad1e017b4383e3b04bb8
+
+  File        Renegade III - The Final Chapter (1989)(Imagine
+              Software)(48K-128K)(Side 1).tzx
+  MD5         d9836e52e5f50f0f50c1a846195a3ebc
+
+  File        ARCADE COLLECTION 31 - Renegade III (1991)(Hit Squad,
+              The)(48K-128K)[SpeedLock 7].tzx
+  MD5         c7108305e4d7c45816afa48a31f2d04d
+
+  File        Renegade III (1989)(Erbe)(48K-128K)(ES)(en)(Side A)[re-
+              release].tzx
+  MD5         34a98b83438d110ac4fef841bb47d293
+
+  File        Renegade III (1989)(Erbe)(48K-128K)(ES)(en)(Side A)[a][re-
+              release].tzx
+  MD5         b983ce5b832e3a8a0fc440f94fcbc1cc
 
   The game is not in this patch: you bring your own copy. The patch carries
   the instructions for changing it, the pieces the new build adds, and any
@@ -47,6 +71,7 @@
               1.4: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
               1.5: G and H held together in play open the cheats.
+              1.6: accepts 6 more known dumps
 
   Note        Hold G and H together in play for the cheats.
 

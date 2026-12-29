@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.altered-beast-1988-activision-128k",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "altered-beast-128k",
     "title": "Altered Beast (128K)"
@@ -80,6 +80,102 @@
           "sha256": "ca48eba68d39a2a46fb4e23c82fd4a727e82a422635382727ba4ce7042e72ec0"
         }
       ]
+    },
+    "target-5": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Power Up - Altered Beast (1991)(Ocean).tzx",
+          "kind": "tzx",
+          "size": 211788,
+          "sha256": "4d1d08247c73ed098704f42573c4134dc85d5a9fe757491ea29bb4d26d14f48d"
+        }
+      ]
+    },
+    "target-6": {
+      "release": "Ocean, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Power Up - Altered Beast (1991)(Ocean)(Side A).tzx",
+          "kind": "tzx",
+          "size": 211948,
+          "sha256": "df0b47cb8cf7f8d95fed8c547e2fda358bc02ff3862103d1728c137cefb8826c"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Hit Squad, The, 1991",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "ARCADE COLLECTION 38 - Altered Beast (1991)(Hit Squad, The)(48K-128K).tzx",
+          "kind": "tzx",
+          "size": 211961,
+          "sha256": "d31935acd725e27179e735b79dc1fb3a7ca72a6d80a578bf6fb1d3bbef2c75e2"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Activision, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Altered Beast (1989)(Activision)(48K-128K)(Side A).tzx",
+          "kind": "tzx",
+          "size": 52049,
+          "sha256": "1ac240d1d5cbd15cbf5f6a0d9568895de98aa38fcc6706fd1d61d2400d8e995d"
+        },
+        {
+          "name": "Altered Beast (1989)(Activision)(48K-128K)(Side B).tzx",
+          "kind": "tzx",
+          "size": 160097,
+          "sha256": "0c3e7e92fcad67eb60edd741b9cd7ea7783fb5ee7ef94248d7bb66eceea24e9a"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Activision, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Altered Beast (1989)(Activision)(48K-128K)[a].tzx",
+          "kind": "tzx",
+          "size": 212646,
+          "sha256": "9c6be12914428d0369c0424946c623bd131dba3d3a3c9c49c61825e3a4241d21"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "MCM, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Altered Beast (1989)(MCM)(48K-128K)(ES)(en)(Side A)[re-release].tzx",
+          "kind": "tzx",
+          "size": 46970,
+          "sha256": "0ed3cd815b07be4824c11038abb99994e60288ede61dfaaf4fae315b438fa27e"
+        },
+        {
+          "name": "Altered Beast (1989)(MCM)(48K-128K)(ES)(en)(Side B)[re-release].tzx",
+          "kind": "tzx",
+          "size": 159972,
+          "sha256": "56a3a7e5da84186c81e6891b0fcc67c184e7c1bb4a23a441f90de9718c2c6670"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Activision, 1989",
+      "machine": "spectrum-128k",
+      "files": [
+        {
+          "name": "Altered Beast (1989)(Activision)(48K-128K)[h Mac].tap",
+          "kind": "tap",
+          "size": 191417,
+          "sha256": "ba6ef1cc8d8dc8c55a885bdc3aa2106ef94cf9c55b2bead9a256adc336e22c9c"
+        }
+      ]
     }
   },
   "views": {
@@ -91,7 +187,14 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
       "banks_sha256": "69bd831cca2ca892bb45ab61b271c12f2da9deb0164352244c89df094c3debfd",
@@ -108,10 +211,17 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
-      "banks_sha256": "d707b78419bd937b06b6aa0295596ec8d35fbad68482e8dc3c149fd2b6a516b7",
+      "banks_sha256": "5e7f945fb19d9ccbcc50167c7fe3353565c4dbae6729bd896b1aaafc956aace6",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -132,10 +242,17 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
-      "banks_sha256": "ec0b2e93c0db0ec85220e86bc7ddd36546350178c0f119c1513082ee5f23644f",
+      "banks_sha256": "2c3798eb86e5b6ddf69f2afd2a5473f58ca5e37050bce228da81df19d30dc30c",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -155,10 +272,17 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
-      "banks_sha256": "b03f96962042800644eeca006436771f9a4bacd12f1a36bf2a72f000ad88ddb1",
+      "banks_sha256": "15cf98bcc3920f61fa3ea8bcf29139fb93fcbbad4cf34b3a13bd10e37871f04e",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -183,10 +307,17 @@
         "target-1",
         "target-2",
         "target-3",
-        "target-4"
+        "target-4",
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11"
       ],
       "mask": [],
-      "banks_sha256": "e442faeb40005c1f63d68b0dba4e347726cb35835a2311eb091767560f8f4f04",
+      "banks_sha256": "100daab4be63f03efdae7bd6d4cac82c09d4762be45723586f4345d9e5f0f353",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -208,7 +339,14 @@
           "target-1": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
           "target-2": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
           "target-3": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
-          "target-4": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e"
+          "target-4": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
+          "target-5": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
+          "target-6": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
+          "target-7": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
+          "target-8": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
+          "target-9": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
+          "target-10": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e",
+          "target-11": "005291c6fda1aac4ce4879e04dfa4c97e4ef32eb13a16e7d5d9a8702413e798e"
         }
       },
       "spans": []
@@ -281,8 +419,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "1f322fcd8c6194fd5c74f3f9fe057d637b3498c266d3393a7f8c4082a164348e",
-    "patch_version": "1.6",
+    "patch_sha256": "22bdd6f5b098172473ee1a75eac65358d831f314feb40f3a1b73e003da5d8010",
+    "patch_version": "1.7",
     "sets": [
       {
         "stream": 0,
@@ -333,14 +471,14 @@
       "publisher": "Activision, 1988",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.6",
+      "version": "1.7",
       "build": "Altered Beast (1988)(Activision)[128K]_sprites",
-      "nex_md5": "5ff23b9004d6de5634338e8378d4e580",
+      "nex_md5": "6aef447457901cfbdf29916495906dc2",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Keys: SPACE starts; 6 left, 7 right, 8 duck, 9 jump, 0 punch; ENTER on the menu adds a second player. Every figure, graves and the boss included, is hardware sprites, so the centurions and the beasts no longer take the colours of the scenery they cross; the scenery, the panel and the titles stay as the game draws them. Smooth scroll (menu, off by default): the scenery glides in 2-pixel steps on a steady beat at the original's pace instead of jumping 8 pixels, and the score panel stays still; with it on the power-up gauge flash is shorter. Game over now goes back to the title. Also fixes a crash on the Next: the game's interrupt handlers ran twice a frame there. The first level only, as in this file: the later levels load from tape, and the level's end waits for that tape as the original does. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
       "cheats_source": "From an archive .pok, its level-1 lines, each checked against the code (the DEC of the credits, lives and energy counts); infinite lives and energy were also on in a recording of the whole level. The other levels' lines are for code this file does not hold.",
       "enhanced_1": "Every figure painted in full colour: the hero in skin tones with a red loincloth and blond hair, player two in cobalt blue with chestnut hair, zombies in purple robes over olive-grey skin, wolves pale with a cream hit flash, the boss and heads in reds and ochre. Off by default.",
-      "changes": "1.1: Enhanced colours as a menu choice. | 1.2: Enhanced: player two and the enemies painted too, each group in its own colours | 1.3: Smooth scroll, a menu choice off by default: the scenery glides in 2-pixel steps on a steady beat matched to the original's pace, the panel stays still; game over goes back to the title instead of waiting for a tape | 1.4: the loading screen shows while the Next patches | 1.5: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats.",
+      "changes": "1.1: Enhanced colours as a menu choice. | 1.2: Enhanced: player two and the enemies painted too, each group in its own colours | 1.3: Smooth scroll, a menu choice off by default: the scenery glides in 2-pixel steps on a steady beat matched to the original's pace, the panel stays still; game over goes back to the title instead of waiting for a tape | 1.4: the loading screen shows while the Next patches | 1.5: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats. | 1.7: accepts 7 more known dumps",
       "tested": "NexClash differential verification against four recordings; simulated boot; the interrupt fix checked to leave the handlers' state unchanged; run from its menu in OverSpec; Tang FPGA board: loads and plays. 1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: the player and the Enhanced colours look good; the scroll steps 8 pixels at a time, as the original; at game over the game stops on its GAME OVER screen, waiting for its tape. 1.2 (player two and the enemies painted) played by the owner in OverSpec, 2026-11-27: good. 1.3 (Smooth scroll, game over to the title) played by the owner in OverSpec, 2026-11-28: good. 1.4 applied by the owner on the KS3, 2026-11-29: the loading picture while patching is good."
     },
     "patch_proof": {

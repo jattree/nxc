@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cookie-1983-ultimate-play-the-game-16k",
-  "revision": 4,
+  "revision": 6,
   "game": {
     "id": "cookie",
     "title": "Cookie"
@@ -92,6 +92,102 @@
           "sha256": "0a1ec01dd5912dda8cd1946f77e27e4940ddfddf9a23ef5d288713eca1bb95c0"
         }
       ]
+    },
+    "target-6": {
+      "release": "Xor Soft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chef, Lo (1985)(Xor Soft)(16K)(HR)(it)[aka Cookie].tap",
+          "kind": "tap",
+          "size": 8673,
+          "sha256": "799693e323659c00694d1cabe658673baa7612b3205eb94a5855e07c4d06ee9d"
+        }
+      ]
+    },
+    "target-7": {
+      "release": "Xor Soft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chef, Lo (1985)(Xor Soft)(16K)(HR)(it)[aka Cookie].tzx",
+          "kind": "tzx",
+          "size": 8695,
+          "sha256": "a593d0b8d803b466dc41fd84ad133760387fba5817992c08d34baebec5c2fcd5"
+        }
+      ]
+    },
+    "target-8": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cookie (1983)(Ultimate Play The Game)(16K) [2].z80",
+          "kind": "z80",
+          "size": 11087,
+          "sha256": "00ef6f8383c2265cd0343b3711446c4630cae145bdc0ca667bf33f73cff5cfdd"
+        }
+      ]
+    },
+    "target-9": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cookie (1983)(Ultimate Play The Game)(16K).sna",
+          "kind": "sna",
+          "size": 49179,
+          "sha256": "79873ecd310bab6d3de50755efd96cb1c77e8191b2c33643c00e29db12cbdcaf"
+        }
+      ]
+    },
+    "target-10": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cookie (1983)(Ultimate Play The Game)(16K).z80",
+          "kind": "z80",
+          "size": 49182,
+          "sha256": "062f00cdd8298daaec3dfae32b0daba3aeefd623eb2c6b7df33d378c36d4a81b"
+        }
+      ]
+    },
+    "target-11": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cookie (1983)(Ultimate Play The Game)(16K)[a3].z80",
+          "kind": "z80",
+          "size": 10602,
+          "sha256": "003d065c1783cbc9ce68ecb58cf344c1adef17fbb7acb44f3d6a4cb74f25fad4"
+        }
+      ]
+    },
+    "target-12": {
+      "release": "Xor Soft, 1985",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Chef, Lo (1985)(Xor Soft)(16K)(HR)(it)[aka Cookie].z80",
+          "kind": "z80",
+          "size": 10776,
+          "sha256": "d374aa92a4c63d7e0ce2a9d674854b499cf151c0225bc6b70b4f294635080997"
+        }
+      ]
+    },
+    "target-13": {
+      "release": "Ultimate Play The Game, 1983",
+      "machine": "spectrum-48k",
+      "files": [
+        {
+          "name": "Cookie (1983)(Ultimate Play The Game)(16K)[a4].z80",
+          "kind": "z80",
+          "size": 11190,
+          "sha256": "8a979be989d36fac38470ff5479347f3cd6fddc4cd182cf34938e0d0ac17df7c"
+        }
+      ]
     }
   },
   "views": {
@@ -104,7 +200,9 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7"
       ],
       "mask": [],
       "banks_sha256": "afca594fa41007f3eddfed8897834a3c2a8863ef195922fdfe4776cf4354640d",
@@ -122,10 +220,18 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
-      "banks_sha256": "0dfae37aa07628e371f0d8619d5258dff78bed58fe389b170177da6444bce994",
+      "banks_sha256": "1010e0c15bf4df9b2f62fdb451f199acbe66697355ec00c166f71f0aa1779054",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -147,10 +253,18 @@
         "target-2",
         "target-3",
         "target-4",
-        "target-5"
+        "target-5",
+        "target-6",
+        "target-7",
+        "target-8",
+        "target-9",
+        "target-10",
+        "target-11",
+        "target-12",
+        "target-13"
       ],
       "mask": [],
-      "banks_sha256": "62f72ccd5c4013bf479df370f804c1c5b9dc60c7059032a790cf3d6402b7d52c",
+      "banks_sha256": "3cee85c1b7b0ab0ddc8d26d89ef495f35f3553cbeab3bd34d7ef1424fb567db4",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -166,7 +280,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "0dfae37aa07628e371f0d8619d5258dff78bed58fe389b170177da6444bce994",
+      "banks_sha256": "1010e0c15bf4df9b2f62fdb451f199acbe66697355ec00c166f71f0aa1779054",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -180,11 +294,89 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "0dfae37aa07628e371f0d8619d5258dff78bed58fe389b170177da6444bce994",
+      "banks_sha256": "1010e0c15bf4df9b2f62fdb451f199acbe66697355ec00c166f71f0aa1779054",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
         "loading-screens": "partial"
+      }
+    },
+    "plain-target-8": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-8"
+      ],
+      "mask": [],
+      "banks_sha256": "8e1c5c15cbf103658c3c52fd30baed696b9cf049bc13775198c7750aef0628d0",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-9": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-9"
+      ],
+      "mask": [],
+      "banks_sha256": "e355f4e1843fbe86970c1a827ff8ca96ba50b52e00df1d2a584b4961e4c0ef83",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-10": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-10"
+      ],
+      "mask": [],
+      "banks_sha256": "4af5d1bbce13c7ad068ff1032cc57b530407c0f9b1fb65ecf84cb0906ee8fd3c",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-11": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-11"
+      ],
+      "mask": [],
+      "banks_sha256": "121b5fe97032ed5713cad3c1b817e22cc6e40c09389bebed41f4f1e570781d53",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-12": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-12"
+      ],
+      "mask": [],
+      "banks_sha256": "61e440c975d5060a8801be269016f17794c2505a5bbbd769a24e07a7cc37bc8b",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
+      }
+    },
+    "plain-target-13": {
+      "base": "plain",
+      "sets": [],
+      "targets": [
+        "target-13"
+      ],
+      "mask": [],
+      "banks_sha256": "68c6f02d420429476f8ef6f96c565bb5a15b6911ee1fd281d66f2edf4daa697f",
+      "coverage": {
+        "options": "unmapped",
+        "trainers": "unmapped"
       }
     }
   },
@@ -280,8 +472,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "227071a37c9dda94975af1e1008843470825c3f3cf9815015f557c45f7f730e8",
-    "patch_version": "1.3",
+    "patch_sha256": "53f51aa311e9041c9e6aa165284e4f9f1712bbb9b542e7236c4ee61f0b6e745d",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -324,15 +516,15 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "434",
-      "version": "1.3",
+      "version": "1.4",
       "build": "cookie_sprites",
-      "nex_md5": "03d9967a75db68430a50b1b49397cfe8",
+      "nex_md5": "ff075f73fe5d2b83e55854b0600156b6",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Charlie, his flour bombs, the ingredients and the nasties are hardware sprites in their own colours, laid on the pixels the game still draws, so one figure no longer colours another as they cross. Enhanced paints the sprites. Proven on machine-played games and on every graphic through the game's own draw routine; later levels are not proven in play. Pace: kept by design, the same method as Jet Pac 1.3; not measured for this game. Hold G and H together in play for the cheats.",
       "enhanced_1": "All 34 pictures painted with 12 fixed colours: Charlie in ivory with peach skin and a coral neckerchief, the ingredients in butter yellow, caramel and cornflower, the nasties in mint and emerald; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
       "tested": "NexClash differential verification against two machine-played recordings and unit cases over every graphic, both builds; simulated boot; run from its menu in OverSpec. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes. Infinite lives also tested in machine play: the lives count never falls. Immunity is not played.",
-      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats."
+      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 8 more known dumps"
     },
     "patch_proof": {
       "replay": "two machine-played recordings (40426 frames, 12 games), both builds: every register with R and all memory at every hook, 106799 figures and 12817707 sprite pixels identical, on Enhanced every pixel's colour as the painted map; 1632 unit cases over all 34 graphics",
