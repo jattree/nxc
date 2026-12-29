@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Hysteria
   Publisher   Software Projects, 1987
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -119,6 +119,7 @@
               the python tool only)
               1.3: G and H held together in play open the cheats.
               1.4: accepts 17 more known dumps
+              1.5: repaired a rare fault that could leave interrupts off
 
   Note        Needs a 2 MB Next. Press 1 at CHOOSE for keyboard. O and P move,
               Space fires. Hold G and H together in play for the cheats.
@@ -151,14 +152,16 @@
               JNext both ways, flicker clean, a 15-minute retail soak without
               a freeze; all 8 menu choices rebuild exactly; OverSpec from this
               menu on NextZXOS. 1.0 checked by the owner in OverSpec,
-              2026-11-29: fine.
+              2026-11-29: fine. 1.5: the NexClash replays run again in full,
+              all passed; not yet played on a ZX Spectrum Next.
 
   Replay      Full 128K recording with three level ends, retail game-over,
               title and restart comparisons, and three games with the ZX81
               colour option, each with and without Enhanced; every figure
               pixel matches its kind colour (default) or the painting
               (Enhanced). Two optional trainers. (NexClash record hysteria,
-              verified 2026-11-30; this build is byte-identical to it)
+              verified 2026-12-29; this build is that one with the cheat menu
+              in play added)
 
   Emulator    OverSpec and JNext.
 

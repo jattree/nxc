@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hysteria-1987-software-projects",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "hysteria",
     "title": "Hysteria"
@@ -315,7 +315,7 @@
         "target-19"
       ],
       "mask": [],
-      "banks_sha256": "1574de2fbb7aea8628aee442acd5df6d073cbcdb8ee668b39a051728e6c47047",
+      "banks_sha256": "6e3433ab341535150a3d9efb6c04eb680601d94ac0f0def1bf4d57036d424570",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -354,7 +354,7 @@
         "target-19"
       ],
       "mask": [],
-      "banks_sha256": "3d2e3a1e1d4cf5d8a16aa2556cb284c9ee061c8def331c79ab5583cbd8c89507",
+      "banks_sha256": "44d1a6db7ebdbd14e719ebaec73b87230e9e059ee84806c560410949c013c8db",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -528,8 +528,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "d973df7b891712aa0e8a2d5eeffa68902934dfefbbd588da19fc8b6c2a701a3f",
-    "patch_version": "1.4",
+    "patch_sha256": "147d82a8068dcf6d44c6e15464aa8dfada1f824c065aecba9f5be87cd4da3c13",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -566,7 +566,7 @@
       "music",
       "sfx"
     ],
-    "patch_proof_sha256": "f65272bc56b9c2b20453d0d81953f1abe72439b29df7d9089bcb881b41d5f27d",
+    "patch_proof_sha256": "258c5ed806f17b3cec342a8b651597bd8559875fa35d63284d5b4b57bdc9f360",
     "patch_info": {
       "publisher": "Software Projects, 1987",
       "patch_by": "Jon Attree",
@@ -574,20 +574,20 @@
       "fix_label": "Colour clash fix",
       "colours_label": "Enhanced colours",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "hysteria_sprites_loading",
-      "nex_md5": "aa740da7688b9681d36db4407fbb62ae",
+      "nex_md5": "2b036598f41935692837079d0a8da098",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
-      "nexclash": "bleughb/nexclash main 9e0843d2 (#407): the hysteria engine with the Enhanced colour set (asm/hysteria_enhanced.asm, nexclash/hysteria_paint.py); record hysteria, verified 2026-11-30",
+      "nexclash": "bleughb/nexclash main 40cee83d (#1016): the hysteria engine with the Enhanced colour set (asm/hysteria_enhanced.asm, nexclash/hysteria_paint.py); record hysteria, verified 2026-12-29",
       "notes": "Needs a 2 MB Next. Press 1 at CHOOSE for keyboard. O and P move, Space fires. Hold G and H together in play for the cheats.",
-      "changes": "1.0: every moving figure is a Next hardware sprite in one colour for its kind (the owner's choice), with its black lines and holes: the time warrior bright magenta, the horse and flyer red, the skeleton white, the boss bright red, shots white, the bolt bright red, pickups yellow. The original gives its figures no colour of their own (they took each square's colour), so this is what removes the clash. With the game's COLOUR option on ZX81 the figures go black and white too. Needs a 2MB Next. | 1.1: Enhanced colours, a menu choice that starts off: every moving figure painted in full colour from Jon Attree's own painting, with the game's black lines kept and its holes and the edge round each figure see-through. The default game is unchanged, byte for byte 1.0. | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 17 more known dumps",
+      "changes": "1.0: every moving figure is a Next hardware sprite in one colour for its kind (the owner's choice), with its black lines and holes: the time warrior bright magenta, the horse and flyer red, the skeleton white, the boss bright red, shots white, the bolt bright red, pickups yellow. The original gives its figures no colour of their own (they took each square's colour), so this is what removes the clash. With the game's COLOUR option on ZX81 the figures go black and white too. Needs a 2MB Next. | 1.1: Enhanced colours, a menu choice that starts off: every moving figure painted in full colour from Jon Attree's own painting, with the game's black lines kept and its holes and the edge round each figure see-through. The default game is unchanged, byte for byte 1.0. | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 17 more known dumps | 1.5: repaired a rare fault that could leave interrupts off",
       "enhanced_1": "Every moving figure painted in full colour from Jon Attree's own painting: the time warrior with cream skin, black hair and dark trousers; the Primeval Entity in reds; the horses in brown; the skeletons in bone and grey; the flyers red with gold; the shots, rings, clues and targets in their own colours. The game's black lines are kept, and holes and the edge round each figure show the scenery behind. With the game's COLOUR option on ZX81 the figures stay bright white with black detail.",
       "cheats_source": "Infinite energy is the archive POKE for this release. Move after contact was found in the game's contact routine: after a hit you can move again on the next update. Both off by default.",
-      "tested": "1.1, both colour sets: NexClash differential verification on the whole recording (18,952 frames, 3 level ends), three retail games through game over and three with the ZX81 colour option, every figure pixel in its kind's colour by default or as painted with Enhanced on (39.6 million painted pixels on the recording, holes and edges never drawn); with Enhanced on the retail games keep every original tick and the recording keeps every event in step, its final boss scene up to 1.2 ms late; pace +0.00% in JNext both ways, flicker clean, a 15-minute retail soak without a freeze; all 8 menu choices rebuild exactly; OverSpec from this menu on NextZXOS. 1.0 checked by the owner in OverSpec, 2026-11-29: fine."
+      "tested": "1.1, both colour sets: NexClash differential verification on the whole recording (18,952 frames, 3 level ends), three retail games through game over and three with the ZX81 colour option, every figure pixel in its kind's colour by default or as painted with Enhanced on (39.6 million painted pixels on the recording, holes and edges never drawn); with Enhanced on the retail games keep every original tick and the recording keeps every event in step, its final boss scene up to 1.2 ms late; pace +0.00% in JNext both ways, flicker clean, a 15-minute retail soak without a freeze; all 8 menu choices rebuild exactly; OverSpec from this menu on NextZXOS. 1.0 checked by the owner in OverSpec, 2026-11-29: fine. 1.5: the NexClash replays run again in full, all passed; not yet played on a ZX Spectrum Next."
     },
     "patch_proof": {
-      "replay": "Full 128K recording with three level ends, retail game-over, title and restart comparisons, and three games with the ZX81 colour option, each with and without Enhanced; every figure pixel matches its kind colour (default) or the painting (Enhanced). Two optional trainers. (NexClash record hysteria, verified 2026-11-30; this build is byte-identical to it)",
-      "replay_when": "2026-11-30",
+      "replay": "Full 128K recording with three level ends, retail game-over, title and restart comparisons, and three games with the ZX81 colour option, each with and without Enhanced; every figure pixel matches its kind colour (default) or the painting (Enhanced). Two optional trainers. (NexClash record hysteria, verified 2026-12-29; this build is that one with the cheat menu in play added)",
+      "replay_when": "2026-12-29",
       "pace": "ORIGINAL",
       "pace_measured": "retail P: +0.00%; retail O: +0.00%; recording start: -0.00%; ZX81 colour option: -0.00%",
       "pace_where": "JNext",
@@ -602,13 +602,13 @@
         "record": "hysteria",
         "output": "loading",
         "engine": "hysteria",
-        "nex_sha256": "84d3b392d928efddc24664ae44efb94987ca08e1c4ec8d9ecd8a2a1e8a13b9c6"
+        "nex_sha256": "06476b60a9c32fcb084a002e37c24e40cd7e283e06eb57d0c5c2b62e1b2aafef"
       },
       "set-0": {
         "record": "hysteria",
         "output": "enhanced_loading",
         "engine": "hysteria",
-        "nex_sha256": "417dfa962101f5c47166d37bfdb6e70cf4179f3bfc2d01a7bacce95ffcec6ad8"
+        "nex_sha256": "77ab8390228adbae53db7655c3948f599c713298c070f1ae9f7e03d8e217d3c7"
       }
     }
   }
