@@ -98,9 +98,11 @@ def nfo(d, base):
             k += 1
         para('Source', f.get('source', ''), o)
     o.append('')
-    o.append('  The patch carries none of the game\'s code. It only works with that exact')
-    o.append('  dump, under that name or any other: anything else is refused, with a')
-    o.append('  message naming the file it wants.')
+    o.append('  The game is not in this patch: you bring your own copy. The patch carries')
+    o.append('  the instructions for changing it, the pieces the new build adds, and any')
+    o.append('  bytes of the start state that a tape does not hold. It only works with')
+    o.append('  that exact dump, under that name or any other: anything else is refused,')
+    o.append('  with a message naming the file it wants.')
     pack = nxc.pack_of(d)
     if pack:                                        # INF1's nxb key: the toggle's pictures are in the .nxb beside it
         o.append('')

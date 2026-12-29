@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.hysteria-1987-software-projects",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "hysteria",
     "title": "Hysteria"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.hysteria",
         "name": "hysteria",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -315,7 +315,7 @@
         "target-19"
       ],
       "mask": [],
-      "banks_sha256": "5c82812459ec80031351d27acde0774994d1233b148f0f7df34bf36936d84a00",
+      "banks_sha256": "1574de2fbb7aea8628aee442acd5df6d073cbcdb8ee668b39a051728e6c47047",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -354,7 +354,7 @@
         "target-19"
       ],
       "mask": [],
-      "banks_sha256": "ba46b17b0cb935519cf5c732e7d9dc711afe00136af3bbe89cb6d8aab1d8f609",
+      "banks_sha256": "3d2e3a1e1d4cf5d8a16aa2556cb284c9ee061c8def331c79ab5583cbd8c89507",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -500,6 +500,20 @@
       "effect": "display",
       "description": "Every moving figure painted in full colour from Jon Attree's own painting: the time warrior with cream skin, black hair and dark trousers; the Primeval Entity in reds; the horses in brown; the skeletons in bone and grey; the flyers red with gold; the shots, rings, clues and targets in their own colours. The game's black lines are kept, and holes and the edge round each figure show the scenery behind. With the game's COLOUR option on ZX81 the figures stay bright white with black detail.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -514,7 +528,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "d7707468bbeee993268a3cbd314b83b9363a792456c75aede9893ca623ccdb27",
+    "patch_sha256": "d973df7b891712aa0e8a2d5eeffa68902934dfefbbd588da19fc8b6c2a701a3f",
     "patch_version": "1.4",
     "sets": [
       {
@@ -562,11 +576,11 @@
       "build_screen": "nex",
       "version": "1.4",
       "build": "hysteria_sprites_loading",
-      "nex_md5": "c5a8e65cc1a7a4f47d7f6cc9538ffee3",
+      "nex_md5": "aa740da7688b9681d36db4407fbb62ae",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
       "nexclash": "bleughb/nexclash main 9e0843d2 (#407): the hysteria engine with the Enhanced colour set (asm/hysteria_enhanced.asm, nexclash/hysteria_paint.py); record hysteria, verified 2026-11-30",
-      "notes": "Needs a 2 MB Next. Press 1 at CHOOSE for keyboard. O and P move, Space fires.",
-      "changes": "1.0: every moving figure is a Next hardware sprite in one colour for its kind (the owner's choice), with its black lines and holes: the time warrior bright magenta, the horse and flyer red, the skeleton white, the boss bright red, shots white, the bolt bright red, pickups yellow. The original gives its figures no colour of their own (they took each square's colour), so this is what removes the clash. With the game's COLOUR option on ZX81 the figures go black and white too. Needs a 2MB Next. | 1.1: Enhanced colours, a menu choice that starts off: every moving figure painted in full colour from Jon Attree's own painting, with the game's black lines kept and its holes and the edge round each figure see-through. The default game is unchanged, byte for byte 1.0. | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 11 more known dumps (same game memory, tested with the python tool only)",
+      "notes": "Needs a 2 MB Next. Press 1 at CHOOSE for keyboard. O and P move, Space fires. Hold G and H together in play for the cheats.",
+      "changes": "1.0: every moving figure is a Next hardware sprite in one colour for its kind (the owner's choice), with its black lines and holes: the time warrior bright magenta, the horse and flyer red, the skeleton white, the boss bright red, shots white, the bolt bright red, pickups yellow. The original gives its figures no colour of their own (they took each square's colour), so this is what removes the clash. With the game's COLOUR option on ZX81 the figures go black and white too. Needs a 2MB Next. | 1.1: Enhanced colours, a menu choice that starts off: every moving figure painted in full colour from Jon Attree's own painting, with the game's black lines kept and its holes and the edge round each figure see-through. The default game is unchanged, byte for byte 1.0. | 1.2: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 17 more known dumps",
       "enhanced_1": "Every moving figure painted in full colour from Jon Attree's own painting: the time warrior with cream skin, black hair and dark trousers; the Primeval Entity in reds; the horses in brown; the skeletons in bone and grey; the flyers red with gold; the shots, rings, clues and targets in their own colours. The game's black lines are kept, and holes and the edge round each figure show the scenery behind. With the game's COLOUR option on ZX81 the figures stay bright white with black detail.",
       "cheats_source": "Infinite energy is the archive POKE for this release. Move after contact was found in the game's contact routine: after a hit you can move again on the next update. Both off by default.",
       "tested": "1.1, both colour sets: NexClash differential verification on the whole recording (18,952 frames, 3 level ends), three retail games through game over and three with the ZX81 colour option, every figure pixel in its kind's colour by default or as painted with Enhanced on (39.6 million painted pixels on the recording, holes and edges never drawn); with Enhanced on the retail games keep every original tick and the recording keeps every event in step, its final boss scene up to 1.2 ms late; pace +0.00% in JNext both ways, flicker clean, a 15-minute retail soak without a freeze; all 8 menu choices rebuild exactly; OverSpec from this menu on NextZXOS. 1.0 checked by the owner in OverSpec, 2026-11-29: fine."

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.official-father-christmas-game-the-1989-alternative",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "the-official-father-christmas-game",
     "title": "The Official Father Christmas Game"
@@ -144,7 +144,7 @@
         "target-7"
       ],
       "mask": [],
-      "banks_sha256": "277bc36bad04d8d879fa56d991907fa621cf6e054d282f6b26c3b8a18f420372",
+      "banks_sha256": "0dd86771a7bdec9285a2d5e3e539576a4e608bc99fb0e4792ae6c11d892a7fa5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -213,7 +213,21 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -222,8 +236,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "ac516753fa811cb1fbade400a36193f0dca9553fef0098f8a275cfbf48a72f16",
-    "patch_version": "1.3",
+    "patch_sha256": "1e0d8179f10e77b2a903d2f38c687635109c1df4c8d17f0ffdf4e3a6af1fd44b",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {
@@ -255,13 +269,13 @@
       "publisher": "Alternative Software, 1989",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "father_christmas v1.0 (NexClash main c086e2b + engine father_christmas, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Keys: on the menu 1 keyboard, 2 Sinclair, 3 Kempston; on the name wheel O and P turn it, Space picks, ED. ends it. In play P right, O left, Q up, A down, Space fire. The original look with the clash gone in level 1, the house: Santa and the elves keep their white at the table, the stool and the ladders, where they used to take the cell's colour; the scenery keeps its own. Their ink is drawn on Layer 2, in the game's order, over the original bitmap. Levels 2 (white on black) and 3 (the sky's bands, by design) are as the original. Fits a 1MB Next. Known issues: pace in JNext -0.15% to -0.09% over whole runs, slowest 20 updates +0.67%. Santa's top rows can lag a frame at the table and ladders. Missing: an Enhanced colour set; natural play to the end; hardware untested.",
-      "changes": "1.0: level 1's figures in their own white on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; their plots and restores at 28 MHz; the overlay off at room builds and text screens | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)",
+      "notes": "Keys: on the menu 1 keyboard, 2 Sinclair, 3 Kempston; on the name wheel O and P turn it, Space picks, ED. ends it. In play P right, O left, Q up, A down, Space fire. The original look with the clash gone in level 1, the house: Santa and the elves keep their white at the table, the stool and the ladders, where they used to take the cell's colour; the scenery keeps its own. Their ink is drawn on Layer 2, in the game's order, over the original bitmap. Levels 2 (white on black) and 3 (the sky's bands, by design) are as the original. Fits a 1MB Next. Known issues: pace in JNext -0.15% to -0.09% over whole runs, slowest 20 updates +0.67%. Santa's top rows can lag a frame at the table and ladders. Missing: an Enhanced colour set; natural play to the end; hardware untested. Hold G and H together in play for the cheats.",
+      "changes": "1.0: level 1's figures in their own white on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; their plots and restores at 28 MHz; the overlay off at room builds and text screens | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.1: the loading picture shows while the patch applies | 1.2: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 2 more known dumps",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy; 1.0 not yet played by the owner; published at his request",
-      "nex_md5": "e2b5b402605473937a5b7738463c8747"
+      "nex_md5": "f56e0d1499362cd847d47564945a5592"
     },
     "patch_proof": {
       "replay": "3 scripted recordings (menu, name wheel, level 1 walking, ladders, elves; one with test pokes into levels 2 and 3): 37472 frames, 46281 hooks run original and build from one state each: every register including R and all 48K RAM, stack too: IDENTICAL; 11265 Layer 2 pictures, 5538961 pixels, against an independent model and against the ULA bitmap: IDENTICAL; 10 broken builds caught; 640 ABI cases, each hook entered at all 4 CPU speeds, both IFF values, 8 R phases; the start-up exact with and without NEXLOAD",

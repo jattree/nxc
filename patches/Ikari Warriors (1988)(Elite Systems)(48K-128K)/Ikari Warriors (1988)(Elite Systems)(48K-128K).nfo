@@ -50,9 +50,11 @@
   File        Ikari Warriors (1988)(Elite Systems)(48K-128K)[a].z80
   MD5         c22bb34cc99a37027f93bdcb592fcb2b
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.
@@ -79,10 +81,8 @@
               screen flashes on the way to the controls.
               1.7: accepts 6 more known dumps (same game memory, tested with
               the python tool only)
-              1.8: accepts 1 more known dump (same game memory, tested with
-              the python tool only)
-              1.9: accepts 3 more snapshots that differ in a few bytes of the
-              start (python tool only)
+              1.8: G and H held together in play open the cheats.
+              1.9: accepts 4 more known dumps
 
   Note        Figures keep the original silhouettes, with no added outline.
               The supported 48K snapshot has no AY music. The game reads a few
@@ -90,6 +90,8 @@
               unconfirmed. Earlier JNext timing measurements apply to earlier
               versions. The 1.6 opening and scrolling checks in OverSpec did
               not cover a level end, driving a tank or a full playthrough.
+              Hold G and H together in play for the cheats. G and H together
+              were the game's own pause: the menu pauses it now.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

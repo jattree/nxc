@@ -46,9 +46,11 @@
   File        Head over Heels (1987)(Ocean)(128K)[aka Foot and Mouth](2).z80
   MD5         429f168727eade81f42802871af9d415
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.
@@ -80,10 +82,8 @@
               game or spoil its drawing
               1.2: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
-              1.3: accepts 6 more known dumps (same game memory, tested with
-              the python tool only)
-              1.4: accepts 2 more snapshots that differ in a few bytes of the
-              start (python tool only)
+              1.3: G and H held together in play open the cheats.
+              1.4: accepts 8 more known dumps
 
   Note        Keys: the game's own menu sets keys or joystick; Head and Heels
               swap, join and use items as in the original. The 128K release
@@ -96,7 +96,8 @@
               drawing; music channels A and B match. In JNext pace is within
               0.02 percent in quiet scenes and up to 0.41 percent faster in
               busy ones, slowest 20-update stretch +0.02 percent. Missing:
-              natural play to the end and every room.
+              natural play to the end and every room. Hold G and H together in
+              play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

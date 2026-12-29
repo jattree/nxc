@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.turrican-ii-the-final-fight-1991-rainbow-arts-48-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "turrican-ii-the-final-fight",
     "title": "Turrican II: The Final Fight"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.turrican-2",
         "name": "turrican_2",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -80,7 +80,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "6ff8aa5fe32d26af80a8068645bf193538f5ed1b594eafe53fe170c821971787",
+      "banks_sha256": "a27caee9c034bb818edae1fb73d47bcfe383a0e67c9135a828ec40629ae692d1",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial"
@@ -101,7 +101,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "9ac72cc244d8a302ca7cc5f9139ca99c52e57ba32f2e5beb636f5c733c8ab763",
+      "banks_sha256": "7e0ea18e6587d896224638b20ea8156c7c535693145152a8606eaf7079d36c46",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -122,7 +122,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "3b6a18e92bb87a337cd0f8c28e2bb420e633bfc54eddee0bfbebd32aa4051683",
+      "banks_sha256": "cd67beeedd0b1ada1146779fc32bac3cf06c3b6d5f98865186abcd36039202c2",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -144,7 +144,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "6cc50f2e9064aed0f3384f9d6f7f7cb0ac6f5eb68b8e0b97c19ee595ead922dd",
+      "banks_sha256": "cb1728584f498c11186d15a9bd385dc629250f87c471cde79a01964afc1f1305",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -170,7 +170,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "2b1fdc9123412e2c3066ad2cc264aeea68e1a87bd629f0cde16f91f61e0f7c49",
+      "banks_sha256": "429ce68f9251c510393289e9fb55ed22f49a30ac1ad51ff8ba00fb012fa4147a",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -197,7 +197,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "adb782b27858063767607dc5c1b99338cd1d464c16965e2cf76713f41d2ca53b",
+      "banks_sha256": "5131a878d52841ad93a765f91538fd4f22bf8d9f6e6a88f2894fa3e9fa66eb38",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -223,7 +223,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "a9691844aaf8f1d1f145e4fed0fe18468f5af55f0a03660cbaf6dc9234e468b9",
+      "banks_sha256": "da014f5ebf1c4232923ed0440f8446a8fd1c5b824710c3636936906a1bbe51f4",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -255,7 +255,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "ad01d2164ce8da7c299dc5ae49c2717641d4ea54ccb427528574c6b05ce391cd",
+      "banks_sha256": "70b1a19040885b5997b17dee506391f006cee4cf55cfa93b0438a86439d96111",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -1199,6 +1199,26 @@
       "effect": "display",
       "description": "Select Enhanced in the NXC menu.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-1-0",
+        "set-1-2",
+        "set-1-2-0",
+        "set-2",
+        "set-2-0"
+      ]
     }
   },
   "credits": [
@@ -1209,8 +1229,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "674654789549b09a5e320aabb43f2272695cc060b9a08f4a3ee51189f2d8647a",
-    "patch_version": "1.5",
+    "patch_sha256": "a41afbe787fcd9b85f9cf95e98656c02dc5b601845ba40ffa31ca5200caf4623",
+    "patch_version": "1.6",
     "sets": [
       {
         "stream": 1,
@@ -1256,14 +1276,14 @@
     "patch_info": {
       "publisher": "Rainbow Arts, 1991",
       "patch_by": "Jon Attree",
-      "version": "1.5",
+      "version": "1.6",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.4: Atari ST music, a menu choice that starts off: the Atari ST score (music Chris Huelsbeck, ST conversion Jochen Hippel) in place of the 128K tune, and music in every level, which the Spectrum game never had: each level plays the tune the ST plays there, on the Next's second AY chip, with the ST's drum samples on the DACs; the game's sound effects stay on the first chip. With it off the game is 1.3's. 1.3: with the colour clash fix off, the game runs from the patch alone, with no tape steps: the start the patch builds holds a small loader of the patch's own that hands the game each level from memory filled from your tape (the game's own tape messages still show). With the fix on the game is byte for byte 1.2's. 1.2: Enhanced colours, a menu choice that starts off: every figure in the owner's painted colours (370 painted pictures in 7 palette slices; a 1MB Next is enough); with it off the game is 1.1's. 1.1: with the fix on the game no longer shows STOP TAPE, START TAPE or REWIND, and no longer waits for them: every level comes from memory and unpacks at 28 MHz, saving 5 to 10 seconds at every level change, new game, continue and game over; Steady speed, a menu choice that starts off, keeps busy scenes at the game's quiet speed. 1.0: the cheat works with the clash fix off too; release checks. 0.95-test: worlds 3, 4 and 5 with the clash fix. 0.9-test: worlds 1 and 2; message text over the figures.",
+      "changes": "1.0: the cheat works with the clash fix off too; release checks. | 1.1: with the fix on no STOP TAPE, START TAPE or REWIND: every level comes from memory, 5 to 10 seconds sooner; Steady speed, a menu choice that starts off, keeps busy scenes at the game's quiet speed. | 1.2: Enhanced colours, a menu choice that starts off: every figure in the owner's painted colours (370 painted pictures). | 1.3: with the colour clash fix off, the game runs from the patch alone too, with no tape steps (the game's own tape messages still show). | 1.4: Atari ST music, a menu choice that starts off: the Atari ST score (music Chris Huelsbeck, ST conversion Jochen Hippel) in place of the 128K tune, and music in every level, on the Next's second AY chip, with the ST's drum samples on the DACs; the game's sound effects stay on the first chip. With it off the game is 1.3's. | 1.5: G and H held together in play open the cheats. | 1.6: accepts 2 more known dumps",
       "notes": "All five worlds have the clash fix: the player and the world 3 ship bright white with black detail, the player's shots and the small round shots bright yellow, enemies, pickups and bosses in their own colours. With the fix on every level loads from memory and the game's START TAPE, STOP TAPE and REWIND messages and their waits are gone: one level goes straight to the next. Steady speed (off to begin with): the game at 28 MHz with a fixed beat per level, the original's pace in quiet scenes, so busy scenes no longer slow down. With the fix off you get the original game, its own START TAPE and REWIND messages included, but every level comes from memory: no tape steps. Enhanced colours (off to begin with): every figure the painted sheet holds in its painted colours (370 pictures, 7 palette slices); off, the per-cell colours. No loading picture: the tape has none. Atari ST music (off to begin with): the ST score by Chris Huelsbeck, ST conversion by Jochen Hippel (the SNDH archive's rip), 14 of its 29 tunes: the title plays the ST's start of game tune (the ST's own title music is a sampled piece, not on its sound chip), each level the tune the ST plays in it, the end screen the ST's game complete fanfare; the ST's boss and mid-level tunes are not used yet. The music keeps the ST's 50 Hz with the Next's CTC timer, so it runs at the ST's tempo whatever the game's speed.",
       "tested": "NexClash differential verification of all 11 levels (every recording and a scripted route through time out, game over, continue and a second game); level changes without the tape messages against 1.0; Steady speed against the default build update by update; Enhanced colours on every recording against the painted pictures (34,886,213 sprite pixels, 0 wrong); pace, flicker and 15-minute soaks in JNext; OverSpec from this menu. 1.2 played by the owner on a ZX Spectrum Next (KS3): good. 1.3's fix-off start checked against the real tape at every level change. Atari ST music: all 11 recordings and the route in lockstep with the original with it on (its own memory aside); the second AY after every music tick equal to the converted ST tune; pace -0.46% to +0.58%. 1.4 with Atari ST music played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: the music perfect. Played by the owner on a ZX Spectrum Next (KS3), 2026-12-01: 1.4 good.",
       "trainers_played": "Infinite lives and time: the archive POKE for this release, put into each level's own code as it loads (11 levels), with the clash fix on or off: the time, the lives and the specials hold; the energy bar still runs down, so the player still dies but keeps the life. Checked in the NexClash simulator in all 11 levels both ways (with the fix off: each level handed over with its POKE in place, the rest as the real tape leaves it).",
       "cheats_source": "The archive POKE for this release (Spectrum Computing), one per level, applied as each level loads. Off by default.",
-      "nex_md5": "967242018809fca89e81de087e1c28af",
+      "nex_md5": "b1c3034318c23e7d2a242491ece53586",
       "game_language": "en",
       "build": "turrican_2_start_default; Atari ST music: turrican_2_start_music",
       "nexclash": "bleughb/nexclash main ce0ba4eb (#424): the turrican_2 engine with Atari ST music (nexclash/turrican_2_music.py, the mu_ blocks of asm/turrican_2_hooks.asm); record turrican_2, verified 2026-11-30"

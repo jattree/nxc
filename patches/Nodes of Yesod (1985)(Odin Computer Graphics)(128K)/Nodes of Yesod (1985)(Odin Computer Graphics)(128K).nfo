@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Nodes of Yesod
   Publisher   Odin Computer Graphics, 1985
-  Version     1.10
+  Version     1.11
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -25,9 +25,11 @@
   File        Nodes of Yesod (1985)(Odin Computer Graphics)(128K).sna
   MD5         fd9ea90a5adf72d80bebe51632791321
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   The menu's Painted scenery line also needs Nodes of Yesod (1985)(Odin
   Computer Graphics)(128K).nxb, the patch's picture pack, in the same folder.
@@ -70,8 +72,8 @@
               scenery
               1.9: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
-              1.10: accepts 1 more snapshot that differs in a few bytes of the
-              start (python tool only)
+              1.10: G and H held together in play open the cheats.
+              1.11: accepts 1 more known dumps
 
   Note        1 keyboard; Z/X move; Q jump; A mole. Enhanced colours and
               Painted scenery are independent and off by default. Painted
@@ -87,7 +89,8 @@
               into sprite pieces during the death animation, clearing on
               respawn (not yet reproduced or fixed); the original's collision-
               loop bug remains. Missing: caverns not measured; the ending not
-              checked; hardware untested.
+              checked; hardware untested. Hold G and H together in play for
+              the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.comando-tracer-1989-dinamic-software-es",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "comando-tracer",
     "title": "Comando Tracer"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.comando-tracer",
         "name": "comando_tracer",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -249,7 +249,7 @@
         "target-14"
       ],
       "mask": [],
-      "banks_sha256": "a3801cec3c234640d2540d4e12e15ab0762b5ade9935e3bdb79b04c37181fcf4",
+      "banks_sha256": "75d7f5696e1daa6c2c7667d149a5656bc7092611611c4d8236361946ff639067",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -284,7 +284,7 @@
         "target-14"
       ],
       "mask": [],
-      "banks_sha256": "b726950e76019e6e2c49bd5d9012da81d68491a751686ce834900da472d4c5b1",
+      "banks_sha256": "4f467f08a38f0e6c1fb412fc351528cb50e3facda36062d4d0e343efdfb49021",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -393,6 +393,20 @@
       "categories": [
         "translations"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -407,7 +421,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "05ff07ac4d25d38b2dd912d1745de9a4f9d07d45fd1ea60f25cb34e421813bd2",
+    "patch_sha256": "a3343b790c7711c02c780faa456452e18858003c6dad657d145e1a1372696c3a",
     "patch_version": "1.4",
     "sets": [
       {
@@ -472,12 +486,12 @@
       "language_codes": "English=en",
       "text_by": "Summit Software, 1992",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.0: Hardware sprites retain the foreground, original colours and black lines. | 1.1: English language option, the text of the 1992 English release; Spanish stays the default. The GAME OVER box, the high-score table and the end-of-planet fade and bonus screens now show as in the original (1.0 kept the last playfield picture and its sprites over them). | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)",
+      "changes": "1.0: Hardware sprites retain the foreground, original colours and black lines. | 1.1: English language option, the text of the 1992 English release; Spanish stays the default. The GAME OVER box, the high-score table and the end-of-planet fade and bonus screens now show as in the original (1.0 kept the last playfield picture and its sprites over them). | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 10 more known dumps",
       "tested": "1.0 played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good. 1.1 (English text, game-over and end-of-planet screens) played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "cheats_source": "Infinite lives, Ignore time limit, Infinite energy, Keep used colours and Use any colour are the TOSEC companion POKEs for this release, each checked in play. Hold to fire was found in the weapon routine: holding Space fires again after the game's own cooldown. All six off by default.",
       "trainers_played": "Five archive trainers and Hold to fire. All six off by default.",
-      "notes": "Language: Spanish, as the game is, or English: the menu, key labels, intro, briefing, phase title and closing message from the 1992 English release. The text is replaced in place, the same length; the game logic, the sprites and the cheats are the same with either language.",
-      "nex_md5": "6b8d30a7c56e602c18098876e97b9a6a"
+      "notes": "Language: Spanish, as the game is, or English: the menu, key labels, intro, briefing, phase title and closing message from the 1992 English release. The text is replaced in place, the same length; the game logic, the sprites and the cheats are the same with either language. Hold G and H together in play for the cheats.",
+      "nex_md5": "1e77e58be6c2dc693547b6e61bbd8f4b"
     },
     "patch_proof": {
       "replay": "71287 archive frames, 3050 retail frames and a 27240-frame retail route through game over, the score table and a second game. Native renderer checks and uninterrupted retail-ROM input/IRQ replay, with the shown picture compared with the original screen whenever the game draws over the playfield itself; the English set rechecked on the retail recording with English text on both sides.",

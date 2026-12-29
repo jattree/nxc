@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.ms-pac-man",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "ms-pac-man",
     "title": "Ms. Pac-Man"
@@ -63,7 +63,7 @@
       "mask": [],
       "banks_sha256": "6cd009a60106371503ff24047ed16d75a54f4d168d8b6484800fdf6411bf4ba5",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -75,20 +75,51 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "e290d2629c1182055e240c05b84abd82c8c6ca5f844f673df32f85f6ac15ec04",
+      "banks_sha256": "8051983acf7b5cdd2777991c599442c1ce201f6044f3518f9fed12fa5c8e89ad",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "assets": {},
   "catalogue": {
     "sets": [],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite lives"
+      },
+      {
+        "number": 2,
+        "name": "Immunity"
+      },
+      {
+        "number": 3,
+        "name": "Power pills last"
+      },
+      {
+        "number": 4,
+        "name": "One life only"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "f33b3108e29f942425ed2b356128702b84ad0f85790270a5d47a05c4353531ff",
+    "patch_version": "1.1",
+    "patch_sha256": "9656e5b0cb3f90a096e1175dc1b11c8c78803eed224337dfc7b2a063589922f8",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -111,12 +142,15 @@
     "patch_info": {
       "publisher": "Atarisoft, 1984",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "bronze",
+      "version": "1.1",
       "build": "ms_pac_man_sprites",
-      "nex_md5": "4f4abe8269f1d2cc36f57cbc801e4afb",
+      "nex_md5": "7b4a96c655ee5076ea2be2d5ee20c919",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-22, this version."
+      "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-22, this version.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator; One life only is new",
+      "changes": "1.1: cheats added; G and H held together in play open them.",
+      "notes": "Hold G and H together in play for the cheats. H no longer pauses the game."
     },
     "patch_proof_sha256": "b5323072e927660ec042363368b07642057d2065de09e1a8869bf93be63acf03",
     "patch_proof": {

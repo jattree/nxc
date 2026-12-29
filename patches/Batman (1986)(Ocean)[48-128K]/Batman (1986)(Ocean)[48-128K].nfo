@@ -65,9 +65,11 @@
   File        Batman (1986)(Ocean Software Ltd)(48K-128K).sna
   MD5         07ffc27b692efc700c2ced36a8505d5a
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.
@@ -88,14 +90,13 @@
               fixtures to match, the doorways in shaded stone.
               1.4: accepts 9 more known dumps (same game memory, tested with
               the python tool only)
-              1.5: accepts 2 more known dumps (same game memory, tested with
-              the python tool only)
-              1.6: accepts 5 more snapshots that differ in a few bytes of the
-              start (python tool only)
+              1.5: G and H held together in play open the cheats.
+              1.6: accepts 7 more known dumps
 
   Note        Batman draws each room in a single ink, so the original display
               has no colour clash and the default keeps it. Enhanced draws the
-              whole picture in full colour on the Next's Layer 2.
+              whole picture in full colour on the Next's Layer 2. Hold G and H
+              together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

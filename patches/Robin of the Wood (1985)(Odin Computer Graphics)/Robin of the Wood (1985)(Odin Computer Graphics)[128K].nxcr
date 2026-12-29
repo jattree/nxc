@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.robin-of-the-wood-1985-odin-computer-graphics-128k",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "robin-of-the-wood",
     "title": "Robin of the Wood"
@@ -117,7 +117,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "84d8efc445101b758fdc8e676c70a007089026a4262ab2fea1f56d1c0366b570",
+      "banks_sha256": "1b6645a61891a50e836ea209ed7e266b344bee726f00e7cf89f4ca696c80ffb2",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -171,7 +171,21 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -180,8 +194,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "bfa7725590a7ec8f8f614771bee8e689c71bbd02e3f9984b46e914d63d74c1f0",
-    "patch_version": "1.3",
+    "patch_sha256": "209f76dc4e1dd8d6ef2c8a0e819341a7479fca5d71c9653657a365bab5e751ec",
+    "patch_version": "1.4",
     "sets": [],
     "trainers": [
       {
@@ -213,14 +227,14 @@
       "publisher": "Odin, 1985",
       "patch_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "robin_of_the_wood (NexClash main + #289)",
-      "nex_md5": "7deabdc3e181151c9738a1f501146842",
+      "nex_md5": "7157ac0461e76bbb22bf19d78aadf017",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Robin, the outlaws, the guards and the creatures are hardware sprites, so they no longer take the colours of the forest they walk through; the scenery and the panel stay as the game draws them. The 128K release, with its music. Proven on three recorded journeys; an Enhanced colour set comes later. About 2% slower than the original in busy scenes.",
+      "notes": "Robin, the outlaws, the guards and the creatures are hardware sprites, so they no longer take the colours of the forest they walk through; the scenery and the panel stay as the game draws them. The 128K release, with its music. Proven on three recorded journeys; an Enhanced colour set comes later. About 2% slower than the original in busy scenes. Hold G and H together in play for the cheats.",
       "tested": "NexClash differential verification against three recordings; simulated boot; run from its menu in OverSpec; Tang FPGA board: loads and plays. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "Infinite energy from the archive .pok's 128K line, its second POKE moved to bank 0 where the game reads it; proved in replay: energy stayed at 15 through a 6,188-frame life cycle (13 decrements without it). The archive's flowers and money cheat writes one address twice and is left out.",
-      "changes": "1.1: Starts on a Next: the game's stack sits in the printer buffer, which the loader overwrites; it is now put back before the game runs | 1.1: the loading picture shows while the patch applies | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)"
+      "changes": "1.1: Starts on a Next: the game's stack sits in the printer buffer, which the loader overwrites; it is now put back before the game runs | 1.1: the loading picture shows while the patch applies | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 1 more known dumps"
     },
     "patch_proof": {
       "display_model": "sprites over the original screen: each figure's sprites lie on the pixels the game still draws",

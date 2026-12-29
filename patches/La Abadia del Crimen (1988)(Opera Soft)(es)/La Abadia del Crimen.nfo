@@ -25,9 +25,11 @@
   File        Abadia del Crimen, La (1988)(Opera Soft)(128K)(ES)[a2].tap
   MD5         2fd5f65bc5882e8a74f578643afd52b8
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   The menu's Painted scenery line also needs La Abadia del Crimen.nxb, the
   patch's picture pack, in the same folder. Without it, or with a pack for

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.pssst-1983-ultimate-play-the-game-16k",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "pssst",
     "title": "Pssst"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.pssst",
         "name": "pssst",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -178,7 +178,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "c0f2fd37794b79c58bb97c2253e9410b6678495451f13095582fad67ed1b483e",
+      "banks_sha256": "7dd3bf94e26b0d05d72ad1a1166631c65b6a39b85d07f625764e28b330f9c820",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -207,7 +207,7 @@
         "target-9"
       ],
       "mask": [],
-      "banks_sha256": "a660907643536b3c97a2754b7567a3be7e4222df3788948031e78716673eac05",
+      "banks_sha256": "6bf24d853f8180a16e2b83ac03a9f0a4c57f57367442aa3394db949553587502",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -222,7 +222,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "c0f2fd37794b79c58bb97c2253e9410b6678495451f13095582fad67ed1b483e",
+      "banks_sha256": "7dd3bf94e26b0d05d72ad1a1166631c65b6a39b85d07f625764e28b330f9c820",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -236,7 +236,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "c0f2fd37794b79c58bb97c2253e9410b6678495451f13095582fad67ed1b483e",
+      "banks_sha256": "7dd3bf94e26b0d05d72ad1a1166631c65b6a39b85d07f625764e28b330f9c820",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -344,6 +344,22 @@
       "effect": "display",
       "description": "All 44 pictures painted with 13 fixed colours: Robbie and his cans in turquoise and blue, the pests in raspberry, pink, lemon and gold, leaves in three greens; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-4",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -358,7 +374,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "5485d661414fcfd1d2ad80f8453507405b30fe2d67e2cf762bfb6037e61b8689",
+    "patch_sha256": "b32cb78d1bf0136dc8647fa71690b595e2ac8cae44ea7469ca64e7b6a613fb43",
     "patch_version": "1.4",
     "sets": [
       {
@@ -404,13 +420,13 @@
       "build_screen": "480",
       "version": "1.4",
       "build": "pssst_sprites",
-      "nex_md5": "275dcd59c5d7fc9563913619f2f117f2",
+      "nex_md5": "606c6422c4d51ff001e4bb4ef163cabf",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Robbie, his spray cans, the spray and the pests are hardware sprites in their own colours, laid on the pixels the game still draws, so a pest no longer colours the leaves, the stalk or Robbie as it crosses them. The flower, the leaves and the lives are drawn once and stay as the game draws them. Enhanced paints the sprites. Proven on machine-played games of the first level and on every graphic through the game's own draw routine; later levels are not proven in play.",
+      "notes": "Robbie, his spray cans, the spray and the pests are hardware sprites in their own colours, laid on the pixels the game still draws, so a pest no longer colours the leaves, the stalk or Robbie as it crosses them. The flower, the leaves and the lives are drawn once and stay as the game draws them. Enhanced paints the sprites. Proven on machine-played games of the first level and on every graphic through the game's own draw routine; later levels are not proven in play. Hold G and H together in play for the cheats.",
       "enhanced_1": "All 44 pictures painted with 13 fixed colours: Robbie and his cans in turquoise and blue, the pests in raspberry, pink, lemon and gold, leaves in three greens; a pixel left unpainted keeps the game's colour. A first pass. Off by default.",
       "tested": "NexClash differential verification against two machine-played recordings and unit cases over every graphic, both builds; simulated boot; run from its menu in OverSpec. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
       "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes. Infinite lives also tested in machine play: the lives count never falls. Immunity is not played.",
-      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.4: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.0: figures as hardware sprites in their own colours over the game's own drawing | 1.1: Enhanced colours (painted, a first pass), two cheats, and the Next's DivMMC automap switched off at the start: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 4 more known dumps"
     },
     "patch_proof": {
       "replay": "two machine-played recordings (40181 frames, 14 games of the first level), both builds: every register with R and all memory at every hook, 111080 figures and 13019621 sprite pixels identical, on Enhanced every pixel's colour as the painted map; 2352 unit cases over all 49 graphics",

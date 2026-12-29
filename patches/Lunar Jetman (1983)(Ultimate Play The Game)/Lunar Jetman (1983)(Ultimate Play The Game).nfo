@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Lunar Jetman
   Publisher   Ultimate, 1983
-  Version     1.7
+  Version     1.8
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,9 +34,11 @@
   File        Lunar Jetman (1983)(Ultimate Play The Game)[a2].tzx
   MD5         91f0652241e2599c9a1c76990f90e5cd
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -63,9 +65,7 @@
               sprite images are shared between figures and uploaded only when
               no pattern holds them; the game's random numbers (taken from R)
               as the original's
-              1.3: Starts with the Next's DivMMC automap switched off:
-              NextZXOS leaves it on, and on current cores that could crash the
-              game or spoil its drawing
+              1.3: Starts with the Next's DivMMC automap switched off
               1.4: every figure has a black outline in the default build (it
               was white round figures whose ink is not white), so no white
               ring shows on the black play area
@@ -75,6 +75,8 @@
               rover no longer appear there (jattree/nxc#7)
               1.6: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.7: G and H held together in play open the cheats.
+              1.8: accepts 4 more known dumps
 
   Note        The patch writes the whole alt ROM image (Sinclair's ROM plus
               its hooks), so the ROM's own interrupt code can never run the
@@ -90,7 +92,7 @@
               about 14% slower, the unreleased 1.1 about 4%. Missing: the
               cheats are unplayed by a person; not reached in testing: the
               alien base, the missile's flight, the rover carrying items and
-              later levels.
+              later levels. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

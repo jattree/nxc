@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rex
   Publisher   Martech, 1988
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -49,9 +49,11 @@
   File        Rex (1988)(Martech Games)(Side B)[a][aka Zenith].tzx
   MD5         d5df7f5032f0bd002b7e3164f65ee277
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -59,9 +61,15 @@
 
   Changes     1.1: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.2: cheats added; G and H held together in play open them.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite lives
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

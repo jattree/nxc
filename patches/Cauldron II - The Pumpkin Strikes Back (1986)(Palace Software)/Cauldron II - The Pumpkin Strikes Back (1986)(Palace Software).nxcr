@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cauldron-ii-the-pumpkin-strikes-back-1986-palace-software",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "cauldron-ii-the-pumpkin-strikes-back",
     "title": "Cauldron II: The Pumpkin Strikes Back"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.cauldron-2",
         "name": "cauldron_2",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -217,7 +217,7 @@
         "target-12"
       ],
       "mask": [],
-      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "banks_sha256": "4d627cb1a314866f89aabff6545158c41e149e901dd53c0d9202939e6cf3f7d5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -231,7 +231,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "banks_sha256": "4d627cb1a314866f89aabff6545158c41e149e901dd53c0d9202939e6cf3f7d5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -245,7 +245,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "banks_sha256": "4d627cb1a314866f89aabff6545158c41e149e901dd53c0d9202939e6cf3f7d5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -259,7 +259,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "banks_sha256": "4d627cb1a314866f89aabff6545158c41e149e901dd53c0d9202939e6cf3f7d5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -273,7 +273,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "banks_sha256": "4d627cb1a314866f89aabff6545158c41e149e901dd53c0d9202939e6cf3f7d5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -287,7 +287,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "banks_sha256": "4d627cb1a314866f89aabff6545158c41e149e901dd53c0d9202939e6cf3f7d5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -301,7 +301,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "banks_sha256": "4d627cb1a314866f89aabff6545158c41e149e901dd53c0d9202939e6cf3f7d5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -315,7 +315,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "5ca33652991b18127ab0deca1d0563d18fc56feee6e1016ebfc29ecbebf12c19",
+      "banks_sha256": "4d627cb1a314866f89aabff6545158c41e149e901dd53c0d9202939e6cf3f7d5",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -514,7 +514,28 @@
       "spans": []
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-1",
+        "base-loading-screen-target-1-target-2",
+        "base-loading-screen-target-1-target-2-target-3",
+        "base-loading-screen-target-1-target-2-target-3-target-4",
+        "base-loading-screen-target-1-target-2-target-3-target-4-target-5",
+        "base-loading-screen-target-1-target-2-target-3-target-4-target-5-target-6"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -523,7 +544,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "7a9667fac68a73e9bd109bebe08eb0c4a743b09c2a87f334d16f36871790bd3e",
+    "patch_sha256": "d4cac1f47f727701d647e561731e9a2c12722ec2349428bb186adcb5e9a6c286",
     "patch_version": "1.3",
     "sets": [],
     "trainers": [
@@ -573,10 +594,10 @@
       "trainers_played": "Each checked against the game code and in play on the recording.",
       "cheats_source": "Infinite lives, Immunity: the archive POKEs (Immunity needs both of its writes). Free spells, No ingredients needed: new.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Every moving figure in the play area is a Next hardware sprite in a colour of its own: the colour the game gives it on its black background, Cauldron's painted colours where the two games share a figure (the pumpkin, the bats, the ghosts, the broom, sparkles), and new colours for the rest (approved by the owner) (skeletons white, spiders red). The scenery keeps its colours where figures cross it. The panel (lives, ingredients, the hags) is the game's own drawing. Logic, collisions, speed and sound as the original.",
-      "changes": "1.0: every moving figure in the play area is a Next hardware sprite in a colour of its own, with no outlines: the colour the game gives it on its black background, Cauldron's painted colours where the two games share a figure (the pumpkin, the bats, the ghosts in cyan, the broom, the sparkles, a star burst), and new colours for the rest (skeletons white, spiders red, frog heads magenta, ingredients yellow). The scenery keeps its colours where figures cross it. The top panel is drawn by the game as before. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 6 more snapshots that differ in a few bytes of the start (python tool only)",
+      "notes": "Every moving figure in the play area is a Next hardware sprite in a colour of its own: the colour the game gives it on its black background, Cauldron's painted colours where the two games share a figure (the pumpkin, the bats, the ghosts, the broom, sparkles), and new colours for the rest (approved by the owner) (skeletons white, spiders red). The scenery keeps its colours where figures cross it. The panel (lives, ingredients, the hags) is the game's own drawing. Logic, collisions, speed and sound as the original. Hold G and H together in play for the cheats.",
+      "changes": "1.0: every moving figure in the play area is a Next hardware sprite in a colour of its own, with no outlines: the colour the game gives it on its black background, Cauldron's painted colours where the two games share a figure (the pumpkin, the bats, the ghosts in cyan, the broom, the sparkles, a star burst), and new colours for the rest (skeletons white, spiders red, frog heads magenta, ingredients yellow). The scenery keeps its colours where figures cross it. The top panel is drawn by the game as before. | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 9 more known dumps",
       "tested": "NexClash differential verification: cauldron2.rzx (65,951 frames, the whole game to WELL DONE) and a machine-played game-over recording (4,811 frames), every plot, attribute read and clear against the original with 0 differences, 3.08 million sprite pixels; 1,085 unit cases and 12 negative controls; pace +0.72% in JNext (the game has no frame wait), flicker clean, a 15-minute soak clean; OverSpec from this menu. Checked by the owner in OverSpec, 2026-11-30: good.",
-      "nex_md5": "7a506fdcc4c5de00f6523009fd58f313"
+      "nex_md5": "3a0e5b7c6f8ef47d5ce27ac9266c5aff"
     },
     "patch_proof": {
       "replay": "cauldron2.rzx (65,951 frames, the whole game to WELL DONE) and a machine-played game-over recording (4,811 frames): every plot, attribute read and clear against the original, 0 differences; 3.08M sprite pixels each in its colour; 12 negative controls caught",

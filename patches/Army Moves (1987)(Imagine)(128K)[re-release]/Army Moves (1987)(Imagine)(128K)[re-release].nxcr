@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.army-moves",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "army-moves",
     "title": "Army Moves"
@@ -103,7 +103,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "4c2863ba6866eabaf5ff84eafa44bb1d7d2cf80724b1d798c1366786de869757",
+      "banks_sha256": "560448ab5ff6aa9cce6c17a8ccbde18e77a813128b9c4a9231af466b9d73a1a7",
       "coverage": {
         "trainers": "complete",
         "loading-screens": "complete",
@@ -923,7 +923,7 @@
           "length": 16
         }
       ],
-      "banks_sha256": "9ecb18556b99f59833d02e2b344fcc6860947bf492da7ac222ca69bebb97798b",
+      "banks_sha256": "ffc9d4bccc1e8450636951053c223e0751b60afb7079ba1564716a2f018d0400",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -1751,7 +1751,7 @@
           "length": 16
         }
       ],
-      "banks_sha256": "cc78a5a139e2b284aaee1a1abc0f1b24d6cfc582ddfb1788b9ebe8d9adee235b",
+      "banks_sha256": "487855b14a5b8aa33bb3404a52bfe8c196111d580a01e8a50d308ab3ae7bd82b",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -2038,6 +2038,21 @@
       ],
       "assets": [
         "trainer-table"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1"
       ]
     }
   },
@@ -8556,8 +8571,8 @@
     "option_rules": [
       "Painted scenery needs Enhanced"
     ],
-    "patch_version": "1.4",
-    "patch_sha256": "6ddbf065e160da0abedc7ed1b8c6e6c36c5eb90ffb9e74edcd451898718c757a",
+    "patch_version": "1.5",
+    "patch_sha256": "c242d0e7e27f9710668134b3e5f313a6a57439c1d267102e9633847e389a3bb3",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -8577,13 +8592,13 @@
       "patch_by": "Jon Attree",
       "colours_by": "David Goti",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "nxb": "army-moves-1987 army-moves.backdrops.1 1 37:1024",
       "build": "army_moves v1.3 nxb",
-      "nex_md5": "2c74cfb04153a1228fac583507f8d3e2",
+      "nex_md5": "7b8161b1b811f07eabe6c8002b64a8a0",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: David Goti (Spec256)",
-      "notes": "Keys: on the game's menu 1 keys (redefine), 2 joystick, 3 play, 4 part 2, M music on or off; part 2 asks for the access code the game gives at the end of part 1. The original look: figures keep their own colours and the scenery keeps its own. The 128K release, both parts, with its AY music. Painted scenery (with Enhanced colours) adds the parts' backdrops, read at the start from the .nxb picture pack of the same name beside this patch by the NXC loader of 26.12.16 or later; without the pack, Enhanced on black. Fits a 1MB Next. Known issues: in the default look part 2's small items and bullets still take the cell's ink, as in the original, and part 1 figures with no colour of their own take the sky's ink; in JNext whole runs are up to 1.1 percent faster than the original. In Enhanced part 2 a new room takes 40 to 55 percent longer, up to 20 frames. An occasional interrupt can be lost while the game's sound code has interrupts off. Missing: natural play to the end.",
-      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; both parts; the plot, restore and copy run whole at 28 MHz in pace windows; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; two tested cheats | 1.1: Enhanced colours as a menu option, off by default, from the Spec256 conversion: every figure and all the scenery on a full-screen Layer 2, the panel's greens with its digits brightened, part 1's sky gradient, clouds and part 2's dark jungle as a backdrop picture that comes on with Enhanced and has its own Backdrop off line; both fit a 1MB Next | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: the parts' backdrops move to the .nxb picture pack beside the patch; their line is Painted scenery (was Backdrop off), off by default",
+      "notes": "Keys: on the game's menu 1 keys (redefine), 2 joystick, 3 play, 4 part 2, M music on or off; part 2 asks for the access code the game gives at the end of part 1. The original look: figures keep their own colours and the scenery keeps its own. The 128K release, both parts, with its AY music. Painted scenery (with Enhanced colours) adds the parts' backdrops, read at the start from the .nxb picture pack of the same name beside this patch by the NXC loader of 26.12.16 or later; without the pack, Enhanced on black. Fits a 1MB Next. Known issues: in the default look part 2's small items and bullets still take the cell's ink, as in the original, and part 1 figures with no colour of their own take the sky's ink; in JNext whole runs are up to 1.1 percent faster than the original. In Enhanced part 2 a new room takes 40 to 55 percent longer, up to 20 frames. An occasional interrupt can be lost while the game's sound code has interrupts off. Missing: natural play to the end. Hold G and H together in play for the cheats.",
+      "changes": "1.0: figures in their own colours on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; both parts; the plot, restore and copy run whole at 28 MHz in pace windows; the original loading screen; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; two tested cheats | 1.1: Enhanced colours as a menu option, off by default, from the Spec256 conversion: every figure and all the scenery on a full-screen Layer 2, the panel's greens with its digits brightened, part 1's sky gradient, clouds and part 2's dark jungle as a backdrop picture that comes on with Enhanced and has its own Backdrop off line; both fit a 1MB Next | 1.2: Starts with the Next's DivMMC automap switched off | 1.3: the parts' backdrops move to the .nxb picture pack beside the patch; their line is Painted scenery (was Backdrop off), off by default | 1.4: G and H held together in play open the cheats. | 1.5: accepts 4 more known dumps",
       "tested": "1.3: NexClash differential verification of the four recordings on the default build, on Enhanced and on Enhanced with Painted scenery's pictures read; the set-up's pack read on a model card through every path (the shared reader's own code); simulated boot of every build. Emulator: OverSpec under NextZXOS 26.11a with a test build that has the pack's path written in: the pack, no pack, a spoilt entry, another game's pack; the release candidate with nxc main's loader. Earlier: Run by script through the real loader on a NextZXOS 26.11 card copy in default, Enhanced, Enhanced with Backdrop off and with cheats; 1.0 played by the owner in JNext, 2026-11-08: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good. 1.3 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
       "enhanced_1": "The Spec256 conversion's colours on every figure and all the scenery: the jeep, the red bridge, helicopters and jets, the soldier, parrots and palms. The panel in greens, its digits brighter than the conversion's so the points and fuel read easily. Figures keep a black mask edge against the scenery. Text screens and the title logo stay as the release draws them. The parts' backdrops (part 1's sky gradient and clouds, part 2's dark jungle) are the Painted scenery line's, read from the .nxb picture pack.",
       "cheats_source": "The archive's POKEs for this 128K release, part 1, each tested alone in the simulator, same keys with and without it: Infinite lives (lives never fall), Immunity (lives never fall). Left out: Jeep doesn't fall and No enemies (no clear result in testing)."

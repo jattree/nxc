@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Altered Beast (128K)
   Publisher   Activision, 1988
-  Version     1.6
+  Version     1.7
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -68,9 +68,11 @@
   File        Altered Beast (1989)(Activision)(48K-128K)[h Mac].tap
   MD5         26c7defd54b53ed2230faf24b91d36d1
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -94,8 +96,8 @@
               1.4: the loading screen shows while the Next patches
               1.5: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
-              1.6: accepts 7 more known dumps (same game memory, tested with
-              the python tool only)
+              1.6: G and H held together in play open the cheats.
+              1.7: accepts 7 more known dumps
 
   Note        Keys: SPACE starts; 6 left, 7 right, 8 duck, 9 jump, 0 punch;
               ENTER on the menu adds a second player. Every figure, graves and
@@ -109,7 +111,8 @@
               the title. Also fixes a crash on the Next: the game's interrupt
               handlers ran twice a frame there. The first level only, as in
               this file: the later levels load from tape, and the level's end
-              waits for that tape as the original does.
+              waits for that tape as the original does. Hold G and H together
+              in play for the cheats. H no longer pauses: this menu does.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite credits

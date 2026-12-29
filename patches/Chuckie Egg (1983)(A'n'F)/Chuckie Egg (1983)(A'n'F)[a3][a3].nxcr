@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.chuckie-egg-1983-a-n-f-a3-a3",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "chuckie-egg",
     "title": "Chuckie Egg"
@@ -232,7 +232,7 @@
           "length": 208
         }
       ],
-      "banks_sha256": "00c7feab3a34bdfb2ec77cf37d34fdecce5a2c6ad93673b96d6dd23028f38d51",
+      "banks_sha256": "cddcbec729e7b745c3d9a147057fff7c1c66f79b478df9005378d957ae0ce223",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -273,7 +273,7 @@
           "length": 208
         }
       ],
-      "banks_sha256": "cc0d73ea74d8ad8dcd2a7661ddce7a5d877e64683629f2273ff450e290c6e9da",
+      "banks_sha256": "4c39adf4b0a237091727c3cf4d8af102695c89ebb02c70adc66abb5587393734",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -516,6 +516,20 @@
       "effect": "display",
       "description": "Harry gets a brown hat, skin and a blue-and-white outfit; the hens and the caged duck turn bright yellow.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -526,7 +540,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "3322a5e736afd71a11d62583a4e7592619901e61d0985f17a849e7a73205fb4c",
+    "patch_sha256": "e11498f285b3d1b3da5c7bf2af200b60dc73e1cbee35c75f773a9fa66e9469ca",
     "patch_version": "1.5",
     "sets": [
       {
@@ -589,13 +603,13 @@
       "build_screen": "nex",
       "version": "1.5",
       "build": "chuckie_egg_sprites_rom3fix",
-      "nex_md5": "3504e89a3ec81de05907f0eef569e5d7",
+      "nex_md5": "82f92099c5d762d0c66581b7fbade84a",
       "trainers_played": "each cheat proved in the SkoolKit simulator on the original game, same keys with and without, 2026-11-03; from the archive .pok for this release; left out: Pass level instead of dying (in the published patch; it does pass the level at a death (simulator: level 1->2 at frame 4971, lives held), but it swaps JP NZ for JP Z at A672, so a level finished by collecting all eggs (6EE6=0, exit at 9A10-9A16) takes the death path instead: harmful in normal play), Return to BASIC (junk), Infinite Lives (alt) (alt duplicate), Infinite Lives (alt) (alt) (alt duplicate), [P1]Lives .. [P4]Lives, Starting lives (all players) (ask for a value), No Sound after death, No Sound after death (alt) (not a cheat)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); enhanced colours from an older Spec256 conversion (the MVV package), painter not established",
       "tested": "1.0 played by Jon Attree in JNext through the real loader, 2026-11-03; 1.1 played by the owner in JNext on NextZXOS v2.10 (System/Next 26.11), 2026-11-06: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good.",
       "enhanced_1": "Harry gets a brown hat, skin and a blue-and-white outfit; the hens and the caged duck turn bright yellow.",
-      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.5: accepts 4 more snapshots that differ in a few bytes of the start (python tool only)",
-      "notes": "Works on NextZXOS v2.10 from 1.1. Known issues: the game reads a few ROM bytes as data and gets the Next ROM's values, not the 48K ROM's (found by replay; effect on play not established). Missing: pace not measured against the original; the Enhanced colours (from the Spec256 version) were judged by eye in one room only; the archive's Pass level cheat is left out (a level finished by collecting the eggs would take the death path)."
+      "changes": "1.1: works on NextZXOS v2.10 (System/Next 26.11) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 6 more known dumps",
+      "notes": "Works on NextZXOS v2.10 from 1.1. Known issues: the game reads a few ROM bytes as data and gets the Next ROM's values, not the 48K ROM's (found by replay; effect on play not established). Missing: pace not measured against the original; the Enhanced colours (from the Spec256 version) were judged by eye in one room only; the archive's Pass level cheat is left out (a level finished by collecting the eggs would take the death path). Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "replay": "1.1: NexClash's ROM path check (nextboot.rom_paths) on the v2.10 ROM3, 1 recording, 8591 frames: the ROM bytes the game runs or reads are the same as on v2.09 (1.0: BEEPER 0x03C1-0x03C4 differs). 1.0: RZX IDENTICAL, unit PASS",

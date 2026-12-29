@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dun-darach",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "dun-darach",
     "title": "Dun Darach"
@@ -202,7 +202,7 @@
       "mask": [],
       "banks_sha256": "8e160d55e3089e0766b4bc02b6fc55fa836e751ac6528cf06c013dac56b9df19",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -225,9 +225,9 @@
         "target-13"
       ],
       "mask": [],
-      "banks_sha256": "f5697c37b3ad7df6343f675eebce71fbee310d3b7c9ce4ab7a509a973b4d6bdd",
+      "banks_sha256": "d39a1c7d9a137577d264abe59c05d072fd9ea95855192f7511c13dcf5d6822c9",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
       }
     },
@@ -257,9 +257,9 @@
         "target-13"
       ],
       "mask": [],
-      "banks_sha256": "9e754aee7bc44cb4247621068ffc64b3808b2ef7d89e2cebabd4055fa5a1dd4e",
+      "banks_sha256": "a28703441d9cfde788c74a0e8c39dc89aa453d89e00359df9de878b1b473aef3",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "options": "unmapped"
       }
     },
@@ -272,7 +272,7 @@
       "mask": [],
       "banks_sha256": "deca68dcca2501156cf03194a86e094423ffffd52bb399daf68407653b917bba",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-11": {
@@ -284,7 +284,7 @@
       "mask": [],
       "banks_sha256": "a0855d19e54af0456eccc3e2ce0848cb66714d93f323c76245a06b08840bf272",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-12": {
@@ -296,7 +296,7 @@
       "mask": [],
       "banks_sha256": "c35ff5dc44a04f8ab8f44dcccb6bf660629d69642e11ecf019e10246a3c49a3d",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-13": {
@@ -308,7 +308,7 @@
       "mask": [],
       "banks_sha256": "73e27d892fdfc714db596c87e777c55ddfd7f63b76e47eabf79290bcdd185652",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     }
   },
@@ -327,6 +327,20 @@
       "views": [
         "set-0"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "assets": {},
@@ -338,10 +352,19 @@
         "name": "Original scroll steps"
       }
     ],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Start with 999,999 iridi"
+      },
+      {
+        "number": 2,
+        "name": "Characters stand still"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.2",
-    "patch_sha256": "ff4d1849a7badf5633d5fee0cb114c516827fdca514720fc81dc16bc1e1667ba",
+    "patch_version": "1.3",
+    "patch_sha256": "a0fc763735a27adfebb0353fe9ce1ce71f379de10f4afdc53f716b7f13736c28",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -364,13 +387,14 @@
       "publisher": "Gargoyle Games, 1985",
       "patch_by": "Bleugh",
       "mark": "beta",
-      "version": "1.2",
+      "version": "1.3",
       "build": "dun_darach_sprites",
-      "nex_md5": "dc3121d55e8c0b90b3bac945a5475c99",
+      "nex_md5": "79f1afc33a0a1ac36360c925b6b1c134",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: the street scrolls smoothly, every frame. Options on the menu, all off by default: Original scroll steps.",
+      "notes": "New features: the street scrolls smoothly, every frame. Options on the menu, all off by default: Original scroll steps. Hold G and H together in play for the cheats.",
       "tested": "Check mark: Beta. An earlier version was played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-26; this version has not been yet.",
-      "changes": "1.2: accepts 4 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.2: accepts 4 more snapshots that differ in a few bytes of the start (python tool only) | 1.3: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },
     "patch_proof_sha256": "19c4b9fc33cff132d9813a90d32651e16491e65c74cc86461dd9778c4043ddfa",
     "patch_proof": {

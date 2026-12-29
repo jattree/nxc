@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.dynamite-dan-1985-mirrorsoft",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "dynamite-dan",
     "title": "Dynamite Dan"
@@ -211,7 +211,7 @@
         "target-12"
       ],
       "mask": [],
-      "banks_sha256": "35df5156b28eeaa123e56bef4e9f0286ca6c417c5fbefa357ca11434de9061d7",
+      "banks_sha256": "88f0526e33807e070a40cc60282ad7ee4ec150d9deda3527fda6044d19390f72",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -244,7 +244,7 @@
         "target-12"
       ],
       "mask": [],
-      "banks_sha256": "fb3d4b630cac2ed520c24b0281bb61f37b9307458c156bcc9d0d81bd465ec921",
+      "banks_sha256": "5db23779b892a1d58cc994321ecdc7d82661cef5364f170add5914ce7091ef81",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -276,7 +276,7 @@
         "target-12"
       ],
       "mask": [],
-      "banks_sha256": "41a49b00d2b093e8ee45828d753dee6a6682fafe4e5af4d6584c42c71609ef05",
+      "banks_sha256": "a635e2c476855a73492b5b0f58014baead8cf76b986d1056e2f200a9cef82815",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -313,7 +313,7 @@
         "target-12"
       ],
       "mask": [],
-      "banks_sha256": "f7e182b81e295d3f0c20193f02b5b46738b8bc31fc56e4e807ca8a9221054a20",
+      "banks_sha256": "b7cb00aa13cbea445140e68b570f75e47e5a7d77b696c06b90bdbc6a7dd2a1f2",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -640,6 +640,22 @@
       "effect": "display",
       "description": "Dan and the four kinds of enemy painted as sprites: Dan in a red jacket, blue trousers, an ochre cap and boots, with a skin-toned face and hands; the enemies in their own colours. The lifts and the rest of the scenery stay the game's own. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1",
+        "set-1-0"
+      ]
     }
   },
   "credits": [
@@ -650,7 +666,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "9ddd225b80e8a82c1cfcd3d9975615ed620289a2e3e131f0773106bf823ac669",
+    "patch_sha256": "415d3925872c569e1ee0d45f92871f352974a5bb507b311bd56513ee8b744775",
     "patch_version": "1.6",
     "sets": [
       {
@@ -709,9 +725,9 @@
       "title": "Dynamite Dan",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "build": "dynamite_dan_sprites (NexClash refactor-final f6b8ac0 + dynamite_dan e5f00b4) + the v1.1 define-keys code (pilot runs/dynamite_dan/work3/dd_keys.asm)",
-      "nex_md5": "44489103ae5f31f5b2f69fdb489163d8",
-      "notes": "Keys: a key on the loading screen, then ENTER on the menu. In play A left, S right, SPACE jump, P pause, Q quit. On by default, all five can be set on the game's own define-keys page (D on its menu), which now also asks for QUIT and PAUSE; the menu line \"Original keys (Q,P fixed)\" gives 1.0's game exactly. The \"Disable Q quit key\" cheat disables whichever key is set for QUIT. Dan is a bright cyan Next sprite over his own pixels, and in the airship room the hull and cables are drawn in front of him; rooms, enemies and panel keep the original's colours. It starts from the tape's own BASIC. Known issues: about 0.1 to 0.2 percent slower than the original (the game has no padding to repay the hook from); once in a few hundred frames Dan's sprite is a frame ahead of his own pixels. Missing: no Enhanced colour set; five archive cheats (never shown to work, or ask for a value); the ending not reached in testing.",
-      "changes": "1.0: Dan as Next sprites, the airship's hull and cables in front of him; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; R kept as the original's | 1.1: QUIT and PAUSE can be redefined (option, on by default) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: Enhanced colours (a menu choice, off by default): Dan and the enemies painted as sprites | 1.4: the loading picture shows while the patch applies | 1.5: accepts 7 more known dumps (same game memory, tested with the python tool only) | 1.6: accepts 5 more snapshots that differ in a few bytes of the start (python tool only)",
+      "nex_md5": "5ca05979700c047ce4c9b8cfc9d33b24",
+      "notes": "Keys: a key on the loading screen, then ENTER on the menu. In play A left, S right, SPACE jump, P pause, Q quit. On by default, all five can be set on the game's own define-keys page (D on its menu), which now also asks for QUIT and PAUSE; the menu line \"Original keys (Q,P fixed)\" gives 1.0's game exactly. The \"Disable Q quit key\" cheat disables whichever key is set for QUIT. Dan is a bright cyan Next sprite over his own pixels, and in the airship room the hull and cables are drawn in front of him; rooms, enemies and panel keep the original's colours. It starts from the tape's own BASIC. Known issues: about 0.1 to 0.2 percent slower than the original (the game has no padding to repay the hook from); once in a few hundred frames Dan's sprite is a frame ahead of his own pixels. Missing: no Enhanced colour set; five archive cheats (never shown to work, or ask for a value); the ending not reached in testing. Hold G and H together in play for the cheats.",
+      "changes": "1.0: Dan as Next sprites, the airship's hull and cables in front of him; Sinclair's 48K ROM as the whole alt ROM, so the game starts from its own BASIC; the game's speed restored after every hook; R kept as the original's | 1.1: QUIT and PAUSE can be redefined (option, on by default) | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.4: Enhanced colours (a menu choice, off by default): Dan and the enemies painted as sprites | 1.4: the loading picture shows while the patch applies | 1.5: G and H held together in play open the cheats. | 1.6: accepts 12 more known dumps",
       "tested": "Played by the owner in JNext 2026-11-05, with QUIT and PAUSE redefined: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.4 (Enhanced: Dan and the enemies painted, the owner's own painting) played by the owner in OverSpec, 2026-11-27: good.",
       "enhanced_1": "Dan and the four kinds of enemy painted as sprites: Dan in a red jacket, blue trousers, an ochre cap and boots, with a skin-toned face and hands; the enemies in their own colours. The lifts and the rest of the scenery stay the game's own. Off by default."
     },

@@ -40,9 +40,11 @@
   File        Jetpac (1983)(Ultimate Play The Game).z80
   MD5         f661ac25e9fafa88d68fba0637070d7e
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -75,10 +77,8 @@
               1.4: the loading picture shows while the patch applies
               1.5: accepts 4 more known dumps (same game memory, tested with
               the python tool only)
-              1.6: accepts 2 more known dumps (same game memory, tested with
-              the python tool only)
-              1.7: accepts 2 more snapshots that differ in a few bytes of the
-              start (python tool only)
+              1.6: G and H held together in play open the cheats.
+              1.7: accepts 4 more known dumps
 
   Note        Coloured build (not Dean's Jetpac build). Plays at the
               original's pace, measured with the same input and the same enemy
@@ -93,7 +93,7 @@
               where that conversion reads NextZXOS's; the odds are the same,
               measured over 4,000 updates, and a real 48K Spectrum has
               Sinclair's. Missing: two-player games not checked; only level 1
-              measured for pace.
+              measured for pace. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

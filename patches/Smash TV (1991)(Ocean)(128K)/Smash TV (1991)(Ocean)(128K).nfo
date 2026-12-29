@@ -35,9 +35,11 @@
   File        Smash TV (1991)(Ocean Software).z80
   MD5         fa3f58b6a3ac6a4e44287536a8adf290
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -54,10 +56,8 @@
               1.3: the loading picture shows while the patch applies
               1.4: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
-              1.5: accepts 3 more known dumps (same game memory, tested with
-              the python tool only)
-              1.6: accepts 2 more snapshots that differ in a few bytes of the
-              start (python tool only)
+              1.5: G and H held together in play open the cheats.
+              1.6: accepts 5 more known dumps
 
   Note        Known issues: pace against the original in JNext, 4 runs of 600
               updates with the same input and game state equal at every
@@ -69,7 +69,8 @@
               that differ from the 48K ROM's, and the game reads a few ROM
               bytes as data (found by replay; JNext reached play; effect on
               play not established). Missing: no Enhanced colour set; hardware
-              untested.
+              untested. Hold G and H together in play for the cheats. H no
+              longer pauses: this menu does.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

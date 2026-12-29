@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Venturama
   Publisher   Your Sinclair, 1992
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,9 +31,11 @@
   File        Venturama (1992)(Your Sinclair)[a].z80
   MD5         64b7a8b52ac1c8922cb0a6c37f1d8f7c
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -43,14 +45,19 @@
 
   Changes     1.1: accepts 4 more snapshots that differ in a few bytes of the
               start (python tool only)
+              1.2: cheats added; G and H held together in play open them.
 
   Note        New features: Smooth movement instead of whole-cell jumps.
               Options on the menu, all off by default: No figure outlines: The
               figures without the thin line round them; Original steps:
-              Figures jump from cell to cell as in the original.
+              Figures jump from cell to cell as in the original. Hold G and H
+              together in play for the cheats. G no longer gives up the game.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite lives
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

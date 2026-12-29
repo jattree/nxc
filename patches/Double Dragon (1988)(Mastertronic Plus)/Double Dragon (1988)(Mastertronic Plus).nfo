@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Double Dragon
   Publisher   Mastertronic Plus
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -22,9 +22,11 @@
   File        Double Dragon (1989)(Melbourne House).tzx
   MD5         951c6542cecfdcde4ce717fa129474fa
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -40,10 +42,12 @@
               fighters can be switched off for the original look.
               1.2: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Keep the tape beside the patch. Each next mission loads
               automatically when you follow the game's prompt, with Cyan
-              fighters on or off.
+              fighters on or off. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

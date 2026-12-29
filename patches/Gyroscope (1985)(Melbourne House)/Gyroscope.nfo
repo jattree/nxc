@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Gyroscope
   Publisher   Melbourne House, 1985
-  Version     1.0
+  Version     1.1
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -25,9 +25,11 @@
   File        Gyroscope (1985)(Erbe)(ES)(en)[re-release].tzx
   MD5         3f0f24b3617d4f7fc60c63881a21b7a9
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -35,12 +37,21 @@
 
   Pace        original (+0.00% measured)
 
+  Changes     1.1: cheats added; G and H held together in play open them.
+
   Note        Options on the menu, all off by default: Red gyroscope: The
               gyroscope bright red insteadof dark white; No figure outlines:
-              The figures without the thin line round them.
+              The figures without the thin line round them. Hold G and H
+              together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite lives
+   2  Infinite time
+   3  No enemies
+   4  One life only
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator; One life only is new
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

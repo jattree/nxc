@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.cyberun-1985-ultimate-play-the-game-a",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "cyberun",
     "title": "Cyberun"
@@ -74,7 +74,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "9aacea199f74ea691fa0c27f54c9fffdd42fb491e28da3aef9593eec4fe778bb",
+      "banks_sha256": "7cd8925b9edaf19239f8098dcd9e844d222fd0e53f6a5f6e69026385032f58cd",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -138,12 +138,26 @@
       "notes": "The table describes the released TRN1 blocks. Per-view compatibility follows the NXC loader rules."
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "ee7652cef8121fa43faed6cba35ac0d439832c1a8c27d05ed2fd57575211822a",
-    "patch_version": "1.1",
+    "patch_sha256": "3d83783e861a25e0a1bddd98bf199a19346ecf4deaef40814cde0265f5682ea7",
+    "patch_version": "1.2",
     "sets": [],
     "trainers": [
       {
@@ -186,13 +200,14 @@
     "patch_info": {
       "publisher": "Ultimate Play The Game, 1985",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.2",
       "build": "screen",
-      "nex_md5": "f39d3961b7f0182aca6e6bb046c93614",
+      "nex_md5": "4d37416d26fea42d9dce8c13c6c2f8b6",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "Played by the owner on a ZX Spectrum Next (KS3), 2026-11-29: good.",
       "cheats_source": "Infinite lives, Infinite shields and Infinite fuel are the archive POKEs for this release, each checked in play. Fully built ship was written for this patch: every life starts with eight parts fitted (the cargo cage left off, so real cargo can still be collected and delivered). All four off by default.",
-      "changes": "1.1: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.1: G and H held together in play open the cheats. | 1.2: accepts 2 more known dumps",
+      "notes": "Hold G and H together in play for the cheats."
     },
     "patch_proof": {
       "hardware": "ZX Spectrum Next (Kickstarter 3), System/Next 26.11a: played by the owner, good",

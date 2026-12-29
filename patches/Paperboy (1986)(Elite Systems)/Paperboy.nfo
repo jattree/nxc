@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Paperboy
   Publisher   Elite Systems, 1986
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -49,9 +49,11 @@
   File        Paperboy (1986)(Elite Systems).z80
   MD5         8f301925f752272a6dd6ab04ff208124
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -61,11 +63,13 @@
 
   Changes     1.1: accepts 4 more snapshots that differ in a few bytes of the
               start (python tool only)
+              1.2: G and H held together in play open the cheats.
 
   Note        New features: no stray dots at the left edge or on a first
               paper. Options on the menu, all off by default: No figure
               outlines: The figures without the thin line round them; White
-              paperboy: The paperboy in dark white.
+              paperboy: The paperboy in dark white. Hold G and H together in
+              play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite papers

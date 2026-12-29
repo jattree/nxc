@@ -12,6 +12,7 @@
   &nbsp;·&nbsp; <a href="#updates">Updates</a>
   &nbsp;·&nbsp; <a href="patches/">The patches</a>
   &nbsp;·&nbsp; <a href="docs/MAKING-A-PATCH.md">Make a patch</a>
+  &nbsp;·&nbsp; <a href="#in-the-press">Press</a>
 </p>
 
 <p align="center">
@@ -23,7 +24,7 @@ Play Spectrum games on your ZX Spectrum Next without colour clash. A `.nxc` patc
 one whose moving figures are Next sprites in their own colours. Many patches also offer Enhanced colours and cheats,
 chosen from a menu before the game starts, and the original game is always one switch away.
 
-There are 240 patches so far, for 236 games. No game files are included: you need your own copy of each game.
+There are 246 patches so far, for 242 games. No game files are included: you need your own copy of each game.
 [NXC Card Builder](#nxc-card-builder), an app for Windows, macOS and Linux, finds your copies among the games you
 already have and puts each one on the card beside its patch.
 
@@ -327,6 +328,14 @@ holds.
 - [docs/MENU-NOTES.md](docs/MENU-NOTES.md): the menu round: the new menu, a `.nex` that carries it, and what was tested
 - [tools/mods/README.md](tools/mods/README.md): a mod by other people as options on a patch: R-Type 1.2's Music, AY sound
   effects and Kempston mouse, from Goodboy & Tiboh's R-Type GT mod
+
+## In the press
+
+**[SpriteFountain — Jon Attree’s .nxc patches bring colour-clash fixes to 33 Spectrum games on the Next](https://www.spritefountain.com/nxc-patches-bring-colour-clash-fixes-to-33-spectrum-games-on-the-next/)**<br>
+*7 November 2026*
+
+This early look at the collection explains how NexClash uses Next sprites to keep characters in their own
+colours as they move across the scenery, and how players apply a `.nxc` patch to their own copy of a game.
 
 ## Credits and licence
 

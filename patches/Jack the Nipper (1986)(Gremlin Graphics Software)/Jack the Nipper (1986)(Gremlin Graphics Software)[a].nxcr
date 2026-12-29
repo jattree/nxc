@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.jack-the-nipper-1986-gremlin-graphics-software-a",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "jack-the-nipper",
     "title": "Jack the Nipper"
@@ -157,7 +157,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "004755450774b17b73aafb3e99cb9f3fffa791e01fd901332d8a7802a615ff14",
+      "banks_sha256": "663ce338298f9ae2385e2ca29bf9c4e1d5f2408cc2bbc63cbf92387865f5c523",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -185,7 +185,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "0b2c1b4f5feb12d09371409a61fcf8908decef5a7e2bb7bb0db4989cc75e6484",
+      "banks_sha256": "bdcfd56e66f362ee0e7a199e8fa4f1dfa7f7f415b6e1ac14ed238e85bb014373",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -281,6 +281,20 @@
       "effect": "display",
       "description": "Every figure painted in colours of its own instead of the room's ink: Jack, the grown-ups, the pickups and the effects. Only sprite colours change.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -295,7 +309,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "1975e60e0e3292bd623540f073211849faf50cf818dd319dba37ada7d684d1ba",
+    "patch_sha256": "98e44525bb9849aab2fcdf0daf93ecd7e4ff927776d3b3e95164458083d47293",
     "patch_version": "1.3",
     "sets": [
       {
@@ -341,13 +355,13 @@
       "build_screen": "nex",
       "version": "1.3",
       "build": "jack_the_nipper_sprites",
-      "nex_md5": "d00526c4c883893bc31781e311649742",
+      "nex_md5": "5ffe66c2779a56cf71ddcd2242ea875b",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "NexClash differential verification against a 108,043-frame recording; simulated boot; menus boot and reach play in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good.",
-      "notes": "Jack, the grown-ups, the pickups and the effects (the pea, sparkles, smoke) are hardware sprites, so a figure no longer takes the colours of the room it crosses; the rooms, the panel and the text stay as the game draws them. It runs about 2% slower than the original.",
+      "notes": "Jack, the grown-ups, the pickups and the effects (the pea, sparkles, smoke) are hardware sprites, so a figure no longer takes the colours of the room it crosses; the rooms, the panel and the text stay as the game draws them. It runs about 2% slower than the original. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
       "enhanced_1": "Every figure painted in colours of its own instead of the room's ink: Jack, the grown-ups, the pickups and the effects. Only sprite colours change.",
       "cheats_source": "Immunity is the archive's POKE (the lose-a-life call skipped); Infinite lives jumps over the lives count and its redraw. Both checked against the code.",
-      "changes": "1.0: figures as Next sprites; Enhanced colours (every figure painted) as a menu choice. | 1.0: the loading picture shows while the patch applies | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.2: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.3: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.0: figures as Next sprites; Enhanced colours (every figure painted) as a menu choice. | 1.0: the loading picture shows while the patch applies | 1.1: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.2: G and H held together in play open the cheats. | 1.3: accepts 4 more known dumps"
     },
     "patch_proof": {
       "replay": "IDENTICAL on one recording of 108,043 frames: 134,234 figure draws and 28,962 screen copies checked at every hook, every sprite pixel against the original's drawing; 7 deliberately broken builds detected.",

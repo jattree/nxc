@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rebelstar-1-player",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "rebelstar-1-player",
     "title": "Rebelstar - 1 Player"
@@ -125,7 +125,7 @@
       "mask": [],
       "banks_sha256": "b4a968cfd2fcd9c749639a7aa7c250377c6f5c14bb8b39263eac6a7f06f38ec8",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -142,9 +142,9 @@
         "target-7"
       ],
       "mask": [],
-      "banks_sha256": "f447a2213949db9664c80d885391baa582f91cb9c4c9b53213c7d90e59b46062",
+      "banks_sha256": "b3f6b55014a0ca7d4eea7c96260490deba46271b36139a21e8d5345ffe089545",
       "coverage": {
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "sprites": "partial"
       }
     },
@@ -157,7 +157,7 @@
       "mask": [],
       "banks_sha256": "7326de702750b2a363a7e6ac3448604b92e79a71acc5059a60378bf2613afa44",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-6": {
@@ -169,7 +169,7 @@
       "mask": [],
       "banks_sha256": "b792194ca77077649f6b9802efd1e61bd16166b6de5055d3bb79d7e3f9569bfa",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "plain-target-7": {
@@ -181,7 +181,7 @@
       "mask": [],
       "banks_sha256": "2c875202cbf7c9d19e1bbf7340da4437c02415202602e1bfc770c0289d53f777",
       "coverage": {
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     }
   },
@@ -200,6 +200,19 @@
       ],
       "assets": [
         "sprite-patterns"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
       ]
     }
   },
@@ -245,10 +258,19 @@
   },
   "catalogue": {
     "sets": [],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite turns"
+      },
+      {
+        "number": 2,
+        "name": "Enemies cannot act"
+      }
+    ],
     "option_rules": [],
-    "patch_version": "1.1",
-    "patch_sha256": "9a25cc236f94242bed8d31032d4a8c5c215db9583452bbb020a7592022cbac7d",
+    "patch_version": "1.2",
+    "patch_sha256": "7ff62d7a40a690ff15b0d93e17be33e4496568f8ded18e801d0908fb4d4302db",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -271,13 +293,14 @@
       "publisher": "Firebird, 1986",
       "patch_by": "Bleugh",
       "mark": "bronze",
-      "version": "1.1",
+      "version": "1.2",
       "build": "rebelstar_sprites",
-      "nex_md5": "f1e2854010e0cfa0d0a35548e06a5b1c",
+      "nex_md5": "54815e1bbc7ed13ce9d4daf5bbdad054",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "New features: Faster computer turns (option).",
+      "notes": "New features: Faster computer turns (option). Hold G and H together in play for the cheats.",
       "tested": "Check mark: Bronze. Played briefly by a person on a ZX Spectrum Next (KS3), 2026-12-22, this version.",
-      "changes": "1.1: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.1: accepts 3 more snapshots that differ in a few bytes of the start (python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },
     "patch_proof_sha256": "f12b6c524f0d07e147f59d14cd799d0883d26565f74b799135be67e69f10fb3b",
     "patch_proof": {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.ruff-and-reddy-in-the-space-adventure-1990-hi-tec-128k",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "ruff-and-reddy",
     "title": "Ruff and Reddy"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.ruff-and-reddy",
         "name": "ruff_and_reddy",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -125,7 +125,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "b868ff88c1d2b32038d9d0836d11c0da6c8d10b9bb369cfe184cbda851d006e1",
+      "banks_sha256": "3e6162e8845ede9e3bf1f536bc14917c10c49fc1ea7b791799ead33f4891b93b",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -150,7 +150,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "036788e9ed16eb188ff1453564e01dc195e3896b876d307f8ca5fa80d2d3d7e3",
+      "banks_sha256": "563770ee171ac0438cf8b30d6be662450c0f290793ce32976371846a19cf97b9",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -204,6 +204,20 @@
       "effect": "display",
       "description": "Ynicky's Spec256 colours as the set paints them: red, cyan and blue rock with a black sea, brown Ruff, painted Lilli-Punies and items, and the coloured panel. Nothing repainted.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -218,8 +232,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b53bfb5b11dd6526953f433f672a8c460d63aeae6735de8f5514db1460ea788b",
-    "patch_version": "1.3",
+    "patch_sha256": "3ad1a92bc17aa654fd00919d3888989a1d06ca0a340bdb9d4aba643ce5cda080",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -270,14 +284,14 @@
       "patch_by": "Jon Attree",
       "colours_by": "Ynicky",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "ruff_and_reddy v1.0 (NexClash main c086e2b + engine ruff_and_reddy, private clone)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Ynicky (Spec256)",
-      "notes": "Keys: on the game's menu 1 keyboard (Q up, A down, O left, P right, SPACE fire), 2 Kempston, 3 Interface 2. In play key 1 pauses, fire resumes, Q in the pause gives up. Default: the original look with the clash gone: a figure keeps its white on coloured rock. Enhanced, on the menu, off by default: the Spec256 colours on Layer 2 over the unchanged game, black sea included. The 128K release, with its AY music. Fits a 1MB Next. Known issues: pace in JNext: default +0.00% to +0.12% over whole runs, slowest 20-update stretch +1.59%; Enhanced -0.14% to -0.00% over whole runs, quiet thirds -0.02% to +0.01%, busy thirds -0.39% to +0.02%, 12 runs in 4 scenes; Enhanced slowest 20-update stretch +0.04%. In Enhanced the panel's digits and item boxes keep the original colours. Missing: natural play to the end (most of the map by a test poke only); Interface 2 not tried; hardware untested.",
+      "notes": "Keys: on the game's menu 1 keyboard (Q up, A down, O left, P right, SPACE fire), 2 Kempston, 3 Interface 2. In play key 1 pauses, fire resumes, Q in the pause gives up. Default: the original look with the clash gone: a figure keeps its white on coloured rock. Enhanced, on the menu, off by default: the Spec256 colours on Layer 2 over the unchanged game, black sea included. The 128K release, with its AY music. Fits a 1MB Next. Known issues: pace in JNext: default +0.00% to +0.12% over whole runs, slowest 20-update stretch +1.59%; Enhanced -0.14% to -0.00% over whole runs, quiet thirds -0.02% to +0.01%, busy thirds -0.39% to +0.02%, 12 runs in 4 scenes; Enhanced slowest 20-update stretch +0.04%. In Enhanced the panel's digits and item boxes keep the original colours. Missing: natural play to the end (most of the map by a test poke only); Interface 2 not tried; hardware untested. Hold G and H together in play for the cheats.",
       "enhanced_1": "Ynicky's Spec256 colours as the set paints them: red, cyan and blue rock with a black sea, brown Ruff, painted Lilli-Punies and items, and the coloured panel. Nothing repainted.",
-      "changes": "1.0: figures in their own white on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; Enhanced colours from the Spec256 set on a full Layer 2, a menu option, off by default; the render pass and the copy run whole at 28 MHz in pace windows; a loading screen from the same game's tape; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); four cheats from the archive, tested | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 1 more known dump (same game memory, tested with the python tool only)",
+      "changes": "1.0: figures in their own white on a double-buffered Layer 2, in the game's own plot order, over the original bitmap; scenery in its own attributes; Enhanced colours from the Spec256 set on a full Layer 2, a menu option, off by default; the render pass and the copy run whole at 28 MHz in pace windows; a loading screen from the same game's tape; Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); four cheats from the archive, tested | 1.1: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 1 more known dumps",
       "tested": "Run by script through the real loader on a NextZXOS 26.11 card copy, default and Enhanced; 1.0 not yet played by the owner; published at his request",
-      "nex_md5": "174008d46ed1b4dac423c14d2e25a461"
+      "nex_md5": "e0198c639bbb76ffd1a7bedf7b9d9fbc"
     },
     "patch_proof": {
       "replay": "Enhanced: 9 recordings, 61231 frames, the first room, rooms 13, 16, 22, 34 and level complete by test copies: 30875 hooks run original and build from one state each: every register including R and all 48K RAM: IDENTICAL; 5033 Layer 2 pictures, 206151680 pixels, against a picture built from the room map and the plots, and the game's own buffer against the same model in mono: IDENTICAL; 9 of 9 broken builds caught; 512 ABI cases; the start-up exact with and without NEXLOAD. Default: the same recordings and 9 of 9 broken builds, 640 ABI cases, boot exact",

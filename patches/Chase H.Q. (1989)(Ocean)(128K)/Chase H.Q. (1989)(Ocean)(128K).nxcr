@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.chase-h-q-1989-ocean-128k",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "chase-h-q",
     "title": "Chase H.Q."
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.chase-hq",
         "name": "chase_hq",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -311,7 +311,7 @@
         "target-18"
       ],
       "mask": [],
-      "banks_sha256": "c5b3f2e864edd3ca8b71d6e901b93a868b7568aa067a0ec70aa2ae5529fe1d17",
+      "banks_sha256": "2e02c0b98c1620ba540700222f256acb76a0519e2e2acc9f63768f8bc8866416",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -349,7 +349,7 @@
         "target-18"
       ],
       "mask": [],
-      "banks_sha256": "97f35e780a772412efcc3ad594debe228e7d745d5c4fbf2e3f4bd3188116ccf3",
+      "banks_sha256": "fb4dda3c38360da76ae7732286bc8318cdd58d2776a8453dd7578ef5115e1b6f",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -386,7 +386,7 @@
         "target-18"
       ],
       "mask": [],
-      "banks_sha256": "9db706d620cf205137b25834b3be1d1543c75d5f020bd28ae277eff027e9319e",
+      "banks_sha256": "66ab781202a36cafa34308515de81e99d3aff0dd90209f1c19f09f6e953dbdb6",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -493,6 +493,21 @@
       "effect": "display",
       "description": "The same colours following the original's time update by update, within about 3% over whole runs; stretches of 20 updates can reach +13% in the heaviest scenes. Needs a 2MB Next.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-1"
+      ]
     }
   },
   "credits": [
@@ -507,7 +522,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "3bc5a81b872e8d900751fdeed059496bd15153643fa086b03e180c5ec9403c17",
+    "patch_sha256": "e6e882e4816fdb41156dd5538ba008bcea31fb5567cda38a32234f1f622db955",
     "patch_version": "1.8",
     "sets": [
       {
@@ -569,12 +584,12 @@
       "title": "Chase H.Q.",
       "build": "chase_hq",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
-      "nex_md5": "26d072e215166d94b4a1050b9b1afb50",
+      "nex_md5": "1d7c0fd18a88bd31d47dc75247e83350",
       "nexclash": "private Chase H.Q. speed engine with an Enhanced colour set, on NexClash refactor ecabb132",
       "enhanced_1": "Colours on the original Spectrum drawings: a rebuilt grey Porsche with nine steering views and black passengers; coloured traffic, roadside objects, fire, barricades, effects and capture faces on all five stages; a metal dashboard with red and blue sirens; five coloured radio faces and a navy message pane; mountain and city skylines; colour kept in the attract demo and game over. Layer 2 and Next sprites; figures are not converted to hardware sprites. Needs a 2MB Next. On the menu: Speed, drawn at the Speed pace; Orig. pace, at the original pace.",
       "enhanced_2": "The same colours following the original's time update by update, within about 3% over whole runs; stretches of 20 updates can reach +13% in the heaviest scenes. Needs a 2MB Next.",
-      "changes": "1.0: speed pass: road, scenery and screen copy drawn at 28 MHz, capped at the original quiet-scene pace | 1.1: Enhanced colours on the menu, off by default, for a 2MB Next, at the Speed pace or the original pace; Speed now uses the Enhanced engine with its colours off and still fits a 1MB Next; fixes a crash at the tunnel mouth in Enhanced colours when a wall row has no width | 1.2: Orig. pace follows the original's time on each update, not one fixed time: quiet scenes were 3 to 5% slow and stretches up to 15%; measured figures in the notes replace the old table. Speed and Enhanced Speed are unchanged. | 1.3: two interrupt-safe reads of the CPU speed in Enhanced's sound and pace checks; play unchanged | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: Enhanced colours, at both paces, hide all 128 sprites at the start; sprites another program left switched on could show as squares over the picture",
-      "notes": "Keys: ENTER options, 5 redefine (tested: SPACE gear, Q accelerate, A brake, O left, P right, X quit, H pause, T turbo), 4 keyboard, SPACE to start. Modes: Speed alone keeps the original artwork and is faster on purpose; Enhanced colours [Speed] adds the colours at the Speed pace; Enhanced colours [Orig. pace] follows the original's time update by update; Speed off is your own game. Known issues: time per update against the original, JNext, stage 1, same input: Speed whole -8 to -19%; Enhanced Speed -6 to -14%; Orig. pace whole -3.0 to +0.3%, quiet -3.1 to +1.2%, busy -5.0 to -0.3%, but 20-update stretches reach +13.4%: where the colours' drawing alone takes the original's time it cannot be paid back. The original's synchronous sound effects still stall play for up to about 0.8 s; the Enhanced road motion is approximate and frames can tear. Enhanced needs a 2MB Next. Missing: no full five-stage playthrough or ending checked; joystick not checked.",
+      "changes": "1.0: speed pass: road, scenery and screen copy drawn at 28 MHz, capped at the original quiet-scene pace | 1.1: Enhanced colours on the menu, off by default, for a 2MB Next, at the Speed pace or the original pace; Speed now uses the Enhanced engine with its colours off and still fits a 1MB Next; fixes a crash at the tunnel mouth in Enhanced colours when a wall row has no width | 1.2: Orig. pace follows the original's time on each update, not one fixed time: quiet scenes were 3 to 5% slow and stretches up to 15%; measured figures in the notes replace the old table. Speed and Enhanced Speed are unchanged. | 1.3: two interrupt-safe reads of the CPU speed in Enhanced's sound and pace checks; play unchanged | 1.4: Starts with the Next's DivMMC automap switched off | 1.5: Enhanced colours, at both paces, hide all 128 sprites at the start; sprites another program left switched on could show as squares over the picture | 1.7: G and H held together in play open the cheats. | 1.8: accepts 6 more known dumps",
+      "notes": "Keys: ENTER options, 5 redefine (tested: SPACE gear, Q accelerate, A brake, O left, P right, X quit, H pause, T turbo), 4 keyboard, SPACE to start. Modes: Speed alone keeps the original artwork and is faster on purpose; Enhanced colours [Speed] adds the colours at the Speed pace; Enhanced colours [Orig. pace] follows the original's time update by update; Speed off is your own game. Known issues: time per update against the original, JNext, stage 1, same input: Speed whole -8 to -19%; Enhanced Speed -6 to -14%; Orig. pace whole -3.0 to +0.3%, quiet -3.1 to +1.2%, busy -5.0 to -0.3%, but 20-update stretches reach +13.4%: where the colours' drawing alone takes the original's time it cannot be paid back. The original's synchronous sound effects still stall play for up to about 0.8 s; the Enhanced road motion is approximate and frames can tear. Enhanced needs a 2MB Next. Missing: no full five-stage playthrough or ending checked; joystick not checked. Hold G and H together in play for the cheats.",
       "cheats_source": "The archive's POKEs for this release. 1Hit to capture and Infinite turbos are written to their source copies in bank 3, which the game copies into place at its intro.",
       "tested": "1.5: Tang FPGA board, straight after sprites left visible on purpose (as another program may leave them): loads and runs with no stray sprites; the sprite records proved hidden in the boot simulator; Played by the owner in JNext 2026-11-06 (Speed, Enhanced at both paces): approved. Automated JNext checks and the real loader on disposable card copies; 1.2 Orig. pace through the real loader in JNext; 1.2 published at his request; 1.3 through the real loader in JNext. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good (the patch takes a long time to apply on the Next)."
     },

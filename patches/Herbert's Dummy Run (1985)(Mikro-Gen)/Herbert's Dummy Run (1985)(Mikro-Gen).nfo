@@ -28,9 +28,11 @@
   File        Herbert's Dummy Run (1985)(Mikro-Gen).sna
   MD5         f154d324ad016a65e7451c6f207723eb
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -56,10 +58,8 @@
               the Next's Layer 2 transparent colour (E3), so on a real Next
               those pixels showed the picture underneath; it is now E7, the
               next shade, and nothing else in the build changed
-              1.6: accepts 1 more known dump (same game memory, tested with
-              the python tool only)
-              1.7: accepts 3 more snapshots that differ in a few bytes of the
-              start (python tool only)
+              1.6: G and H held together in play open the cheats.
+              1.7: accepts 4 more known dumps
 
   Note        Controls: Q and W move, Caps Shift jumps. Herbert's drawing code
               is the same family as Everyone's a Wally and Three Weeks in
@@ -68,7 +68,7 @@
               slower than the original, and the cube room about 1.8% with
               Enhanced (measured on 1.2; 1.3 changes colours only). Missing:
               not a complete walkthrough, so later rooms and the ending are
-              not checked.
+              not checked. Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

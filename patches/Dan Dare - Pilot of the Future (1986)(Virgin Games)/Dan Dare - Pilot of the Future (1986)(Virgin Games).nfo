@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Dan Dare: Pilot of the Future
   Publisher   Virgin Games, 1986
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -38,9 +38,11 @@
               release].tzx
   MD5         31c72ef3d0e92e644f246003295f99a6
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -53,8 +55,8 @@
               game's entry; the original speed kept in busy scenes
               1.1: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
-              1.2: accepts 5 more known dumps (same game memory, tested with
-              the python tool only)
+              1.2: G and H held together in play open the cheats.
+              1.3: accepts 5 more known dumps
 
   Note        Keys: FIRE (SPACE) at the title, or I for the options; Q A O P,
               SPACE fire. Dan, the Treens, the flying mines, the Mekon, the
@@ -63,6 +65,7 @@
               colours where they pass, and figures still go behind the scenery
               the game puts in front of them. The patch starts at the game's
               own entry: no 'press a key' twice after the loading picture.
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

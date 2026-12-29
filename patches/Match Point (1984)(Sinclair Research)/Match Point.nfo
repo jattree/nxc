@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Match Point
   Publisher   Sinclair Research, 1984
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -34,9 +34,11 @@
   File        Match Point (1984)(Sinclair Research).z80
   MD5         0a2552c4822967dc9712159dc6b0cbc8
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -44,9 +46,15 @@
 
   Changes     1.1: accepts 3 more snapshots that differ in a few bytes of the
               start (python tool only)
+              1.2: cheats added; G and H held together in play open them.
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Move much faster
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

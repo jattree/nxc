@@ -39,9 +39,11 @@
   File        Banda, La (1985)(Stars)(es).z80
   MD5         b01791974894b64a94fe88f25d40a30f
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -75,10 +77,8 @@
               1.4: the loading picture shows while the patch applies
               1.5: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
-              1.6: accepts 1 more known dump (same game memory, tested with
-              the python tool only)
-              1.7: accepts 5 more snapshots that differ in a few bytes of the
-              start (python tool only)
+              1.6: G and H held together in play open the cheats.
+              1.7: accepts 6 more known dumps
 
   Note        Known issues: pace against the original in JNext, 2026-11-08, 8
               runs with the same input and game state equal at every update,
@@ -92,6 +92,7 @@
               1.1. Missing: the Enhanced set was carried over from Dean's
               build and not replayed on its own (its bytes are 1.0's, on the
               new hooks); puzzles not reached in testing (few rooms walked).
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

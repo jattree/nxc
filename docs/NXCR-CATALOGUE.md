@@ -1,8 +1,8 @@
 # Contributor coverage of the released NXC catalogue
 
-This pass checked 240 released patches against 1,886 supported original file sets. It reconstructed 6,803 target and view combinations. The 3,361 asset entries include 2,292 with verified edit footprints. The other 1,069 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
+This pass checked 246 released patches against 1,934 supported original file sets. It reconstructed 6,952 target and view combinations. The 3,704 asset entries include 2,292 with verified edit footprints. The other 1,412 can be exported for inspection. An entry may represent a whole stage, an individual pose, a bank of hardware patterns or a table containing several trainers. Counts measure recipe entries rather than distinct pictures.
 
-71 games have mapped gameplay art, a title, a menu, a palette or audio. The other 169 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
+75 games have mapped gameplay art, a title, a menu, a palette or audio. The other 171 currently expose loading pictures or trainer tables. Many of those games have enhanced graphics in the playable patch. They still need mappings for contributors to reach that work. The table below lists what the recipes expose for each release.
 
 ## Using a recipe
 
@@ -22,7 +22,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 ## Evidence for a mapping
 
 - **Release settings and history.** The catalogue includes the patch’s own INF1 information and PRF1 test notes, with machine-local paths omitted. These are the patch author’s historical statements. The current backfill checks are listed separately here. A menu label identifies an option. A mapped asset identifies the bytes a contributor can export.
-- **Originals and builds.** Each target carries the original file hashes. Each view carries its own guarded bank hash. Where a reconstructed NEX matches an upstream build record, the recipe also names the record, its output and the SHA-256 of the complete NEX. A shared original or a verified upstream artwork input can also lead a contributor back to a source sheet. `catalogue.authoring_references` records the distinction, the upstream revision and the SHA-256 of each located input. A shared original alone does not establish that the release used that artwork.
+- **Originals and builds.** Each target carries the original file hashes. Each view carries its own guarded bank hash. Where a reconstructed NEX matches an upstream build record, the recipe also names the record, its output and the SHA-256 of the complete NEX; for a patch with the cheat menu in play that is the NEX as it was before the menu was added, and the recipe says so. A shared original or a verified upstream artwork input can also lead a contributor back to a source sheet. `catalogue.authoring_references` records the distinction, the upstream revision and the SHA-256 of each located input. A shared original alone does not establish that the release used that artwork.
 - **Hardware sprites.** An optional OverSpec pass sampled all 385 distinct enhanced-main views after 100 emulated frames. For each nonempty 256-byte hardware slot, every byte had to trace to a consecutive byte in the loaded NEX and equal the byte at that offset. This recovered 70 view-specific pattern sheets in 17 games. The sheet preserves the raw bytes and slot numbers. Scenes reached later, dynamic drawing, composite poses and live palette choices can require more investigation. Reading the resulting recipe needs no emulator.
 - **Game-specific graphics.** Green Beret’s four stage maps and four intros were decompressed and checked against the native paintings. Match Day’s pitch and crowd were checked against the painter’s pages and tile order. Cobra’s three playfields and ground strips were compared with the artist pictures and its cached figure patterns with the builder. Renegade III’s four tile sheets were checked against their corresponding paintings at Next palette precision. The Army Moves and Game Over colour streams were compared with the output of the game-specific Spec256 converters. Their original mask and ink semantics are retained.
 - **Music and effects.** The register exports cover ten Commando songs and sixteen effects, fourteen Turrican II cues, five Wizball cues and Dragon Ninja’s opening cue. The register values were compared with the respective build inputs after clock conversion and game-specific adjustments. Turrican includes the drum-event index. Sample waveforms and standalone music-project import remain outside those exports.
@@ -41,6 +41,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Alien Highway (1986)(Vortex)[aka Encounter 2] | 6 | 5 | 4 | 0 | — | Yes | Yes |
 | Alter Ego (2011)(RetroSouls)(RU) | 4 | 10 | 33 | 33 | sprites | — | — |
 | Altered Beast (1988)(Activision)[128K] | 12 | 5 | 2 | 0 | — | Yes | Yes |
+| Ant Attack (1983)(Quicksilva) | 10 | 3 | 0 | 0 | — | — | — |
 | Antiquity Jones (2012)(Paul Jenkinson) | 2 | 2 | 1 | 0 | sprites | — | — |
 | Arc of Yesod, The (1985)(Thor Computer Software)[128K] | 6 | 5 | 2 | 0 | — | Yes | Yes |
 | Arkanoid (1987)(Imagine) | 11 | 3 | 2 | 0 | — | Yes | Yes |
@@ -71,6 +72,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Cauldron II - The Pumpkin Strikes Back (1986)(Palace Software) | 13 | 14 | 8 | 0 | — | Yes | Yes |
 | Chase H.Q. (1989)(Ocean)(128K) | 19 | 6 | 2 | 0 | — | Yes | Yes |
 | Chuckie Egg (1983)(A'n'F) | 14 | 7 | 6 | 1 | fonts, sprites | Yes | Yes |
+| Chuckie Egg 2 (1985)(A'n'F) | 8 | 3 | 153 | 0 | palettes, sprites | — | — |
 | Cisco Heat (1991)(Image Works)(128K) | 1 | 8 | 2 | 0 | — | Yes | Yes |
 | Cobra (1986)(Ocean) | 13 | 8 | 95 | 4 | hud, palettes, sprites | Yes | Yes |
 | Comando Quatro (1989)(Zigurat)(ES) | 8 | 6 | 2 | 0 | — | Yes | Yes |
@@ -86,6 +88,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Dan Dare - Pilot of the Future (1986)(Virgin Games) | 8 | 2 | 3 | 0 | sprites | Yes | Yes |
 | Darkman (1991)(Ocean)[128K] | 1 | 1 | 2 | 0 | — | Yes | Yes |
 | Deathchase (1983)(Micromega) | 14 | 5 | 0 | 0 | — | — | — |
+| Denizen (1988)(Players) | 3 | 3 | 34 | 0 | palettes, sprites | — | — |
 | Dizzy - The Ultimate Cartoon Adventure (1987)(Code Masters) | 11 | 8 | 2 | 0 | — | Yes | Yes |
 | Dizzy 2 - Treasure Island Dizzy (1989)(Code Masters)(128K) | 7 | 5 | 2 | 0 | — | Yes | Yes |
 | Dizzy 3 - Fantasy World Dizzy (1989)(Code Masters)(128K) | 6 | 5 | 2 | 0 | — | Yes | Yes |
@@ -94,6 +97,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Dizzy V - Spellbound Dizzy (1991)(Codemasters) | 4 | 4 | 4 | 0 | sprites | Yes | Yes |
 | Dizzy VII - Crystal Kingdom Dizzy (1992)(Codemasters)[128K] | 6 | 3 | 2 | 0 | — | Yes | Yes |
 | Double Dragon (1988)(Mastertronic Plus) | 3 | 4 | 4 | 0 | — | Yes | Yes |
+| Draconus (1988)(Zeppelin Games) | 11 | 3 | 132 | 0 | palettes, sprites | — | — |
 | Dragon Ninja (1988)(Imagine Software)[128K] | 11 | 8 | 3 | 0 | music, palettes | Yes | — |
 | Dragontorc (1985)(Hewson Consultants) | 6 | 3 | 0 | 0 | — | — | — |
 | Druid (1986)(Firebird) | 4 | 4 | 0 | 0 | — | — | — |
@@ -101,8 +105,8 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Dustin (1987)(Dinamic)(ES) | 18 | 5 | 1 | 0 | palettes | — | — |
 | Dynamite Dan (1985)(Mirrorsoft) | 13 | 10 | 6 | 0 | sprites | Yes | Yes |
 | Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum (1986)(Mirrorsoft) | 13 | 13 | 6 | 0 | — | Yes | Yes |
-| Elite (1985)(Firebird) | 5 | 6 | 1 | 0 | — | Yes | — |
 | Elite (1985)(Firebird) | 4 | 2 | 1 | 0 | — | Yes | — |
+| Elite (1985)(Firebird) | 5 | 6 | 1 | 0 | — | Yes | — |
 | Elite (1985)(Firebird) | 5 | 6 | 1 | 0 | — | Yes | — |
 | Enigma Force (1985)(Beyond) | 7 | 18 | 0 | 0 | — | — | — |
 | Espada Sagrada, La (1990)(Topo Soft) | 7 | 2 | 0 | 0 | — | — | — |
@@ -132,6 +136,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | H.A.T.E. (1989)(Gremlin Graphics) | 3 | 5 | 58 | 47 | sprites | — | — |
 | H.E.R.O. (1984)(Activision) | 11 | 8 | 0 | 0 | — | — | — |
 | Hard Drivin' (1989)(Domark)(128K) | 8 | 7 | 2 | 0 | — | Yes | Yes |
+| Harrier Attack! (1983)(Durell) | 7 | 5 | 24 | 0 | sprites | — | — |
 | Head over Heels (1987)(Ocean)(128K) | 10 | 5 | 2 | 0 | — | Yes | Yes |
 | Heartbroken (1989)(Atlantis Software) | 8 | 10 | 3 | 0 | — | Yes | Yes |
 | Heartland (1986)(Odin Computer Graphics) | 6 | 2 | 2 | 0 | — | Yes | Yes |
@@ -270,6 +275,7 @@ The five existing New Zealand Story world sheets retain their IDs, owners and ma
 | Wanted! Monty Mole (1984)(Gremlin Graphics Software) | 12 | 13 | 9 | 0 | — | Yes | Yes |
 | Way of the Tiger (1986)(Kixx) | 9 | 4 | 0 | 0 | — | — | — |
 | Where Time Stood Still (1988)(Ocean) | 13 | 10 | 107 | 0 | fonts, hud, inventory, maps, masks, menus, music, playfields, sfx, sprites, text, tiles | Yes | — |
+| Who Dares Wins II (1986)(Alligata Software) | 9 | 2 | 0 | 0 | — | — | — |
 | Winter Sports (1985)(Electric Dreams Software) | 4 | 8 | 4 | 0 | — | Yes | Yes |
 | Wizball (1987)(Ocean)[48-128K] | 6 | 5 | 15 | 0 | hud, music, playfields, sprites | — | Yes |
 | Yie Ar Kung-Fu (1985)(Imagine Software) | 2 | 4 | 2 | 0 | — | Yes | Yes |

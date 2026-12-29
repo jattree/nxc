@@ -46,9 +46,11 @@
   File        Quazatron (1986)(Hewson Consultants)[a][aka Ziggurat].z80
   MD5         268b4702aa2254d61e8af027c66a3ed2
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures are drawn on the Next's own graphics layers, so they keep their
@@ -81,8 +83,8 @@
               program left switched on could show as squares over the picture
               1.6: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
-              1.7: accepts 6 more known dumps (same game memory, tested with
-              the python tool only)
+              1.7: G and H held together in play open the cheats.
+              1.8: accepts 9 more known dumps
 
   Note        Controls: choose 2 on CONTROL SELECTION for the cursor keys
               (fire 0), or 4 for a Kempston joystick. Space also fires (off by

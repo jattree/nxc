@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.exolon-1987-hewson-consultants-128k",
-  "revision": 6,
+  "revision": 7,
   "game": {
     "id": "exolon",
     "title": "Exolon"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.exolon",
         "name": "exolon",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -166,7 +166,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "2cf6e1893334257e7f810a8e9193d10018719e9e19a33222f1e58b8ae091d5db",
+      "banks_sha256": "94b3ca469cba275bcf3c2dd2b4c58cb5cc4a6cba9554303adff69c58c3964570",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -195,7 +195,7 @@
         "target-8"
       ],
       "mask": [],
-      "banks_sha256": "8c8945d49fdfd7125e4d6ad6555c7e717d036691c3daed721a53f03fcb600e77",
+      "banks_sha256": "054d6f0720d8ef34c49a538882204e7c5f7260536e99b0fcb71ab93e7c978a8a",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -328,6 +328,20 @@
       "effect": "display",
       "description": "Approved painted figures; pixel borders and original foreground occlusion retained. Optional, off by default. Native editable 81-frame sheet.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -342,7 +356,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "ff22297d147986626ca33cb41bfc0f805ce3a4885b9ed6ce355fe68692b95529",
+    "patch_sha256": "35e9731ee940db9387e8f6b163673c240ff0df3a7ed01a516dce0609edbf686e",
     "patch_version": "1.5",
     "sets": [
       {
@@ -400,12 +414,12 @@
       "build_screen": "nex",
       "version": "1.5",
       "build": "exolon (display order fix; nexclash branch fix-report-exolon)",
-      "nex_md5": "726e58093c33b8c4861420e457a7857b",
+      "nex_md5": "3f89fa28afec28cc67cd237eaa5cfac1",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jao Paulo (Spec256)",
-      "changes": "1.3: accepts 6 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.5: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)",
+      "changes": "1.3: accepts 6 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 2 more known dumps",
       "cheats_source": "Five archive options verified independently against this 128K release: lives, ammo, grenades, mines harmless, immunity. All off by default. Unverified conflicting enemy-control options excluded.",
       "enhanced_1": "Approved painted figures; pixel borders and original foreground occlusion retained. Optional, off by default. Native editable 81-frame sheet.",
-      "notes": "Exact 128K release with AY sound. Original figure colours by default; optional approved Enhanced figure colours, off by default. Original loading screen. Fits a 1MB Next. Known issues: individual update and beeper pulse timing vary with video contention; measured pace stays within 2%. Sound deadline uses a working CTC channel 3; missing-clock fallback preserves operation but has no timing acceptance. Missing: natural completion, later-zone exhaustive playthrough, hardware and other-emulator tests.",
+      "notes": "Exact 128K release with AY sound. Original figure colours by default; optional approved Enhanced figure colours, off by default. Original loading screen. Fits a 1MB Next. Known issues: individual update and beeper pulse timing vary with video contention; measured pace stays within 2%. Sound deadline uses a working CTC channel 3; missing-clock fallback preserves operation but has no timing acceptance. Missing: natural completion, later-zone exhaustive playthrough, hardware and other-emulator tests. Hold G and H together in play for the cheats.",
       "tested": "Full original registers/R/RAM at boot and hook boundaries; independent figure pixels, speed/IFF/clock phases, original trainer behaviour and deliberately broken builds. Native actual-player-update trials and timestamped AY/beeper comparison. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.2 not yet played on a ZX Spectrum Next."
     },
     "patch_proof": {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.elite-1985-firebird-elite128",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "elite",
     "title": "Elite"
@@ -77,7 +77,7 @@
       "banks_sha256": "2c7344a673d6ac804a16db7b2674ed99bc01b442c5c4770d56244f1d25675442",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable"
+        "trainers": "unmapped"
       }
     },
     "base": {
@@ -90,10 +90,10 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "080c59994bc498da95560f408a4bdb0ef3e4c1cc15f6bf969807c2867a3722e8",
+      "banks_sha256": "e4525d8de9a8e405f91450f5d84fc90c7633a5c6382211b521c20b6ea441e5fe",
       "coverage": {
         "options": "unmapped",
-        "trainers": "not-applicable",
+        "trainers": "unmapped",
         "loading-screens": "partial"
       }
     }
@@ -118,7 +118,21 @@
       "spans": []
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Dean Woodyatt",
@@ -127,10 +141,15 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "13c9bceb16016cfc246c2d4b739baf649d9cd74ad24ca78977e5ab294e3c63c2",
-    "patch_version": "1.1",
+    "patch_sha256": "4701a7ab3101a008bc582a24d400d585aa4112ac026dda3a826049774edcf325",
+    "patch_version": "1.2",
     "sets": [],
-    "trainers": [],
+    "trainers": [
+      {
+        "number": 1,
+        "name": "Infinite energy"
+      }
+    ],
     "option_rules": [],
     "unassessed_categories": [
       "sprites",
@@ -156,13 +175,14 @@
       "patch_by": "Dean Woodyatt",
       "fix_label": "Next build",
       "build_screen": "nex",
-      "version": "1.1",
+      "version": "1.2",
       "build": "Elite_e128_loading",
-      "nex_md5": "17af428111ddfc5ac50a9e0d7a81cdd9",
+      "nex_md5": "947b8b133f74276d635097357200ee54",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.0: the standard release from its tape, original look and pace; 50 fps title ship; Elite.scr loading screen from ENTER | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only)",
-      "notes": "The ELITE128 tape, the original Firebird release (a 48K game, the same code at other addresses): it starts at \"Load New Commander (Y/N)?\". Its own interrupt table already works on the Next; the smooth title ship is the only change. Original look and 3.5 MHz. The title screens' rotating ship is redrawn every frame (50 fps) at the original turning speed by the game's own draw. Keys: M / N roll, S / X pitch, SPACE / SYMBOL SHIFT faster / slower, A laser, T / F target / fire missile, 1-4 views (1 launches), H hyperspace, I / O charts, K market, L status, P data, ENTER inventory. Known issues: hardware untested.",
-      "tested": "Lockstep verify against the original and the CSpect emulator; not yet played on a Next"
+      "changes": "1.0: the standard release from its tape, original look and pace; 50 fps title ship; Elite.scr loading screen from ENTER | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.2: cheats added; G and H held together in play open them.",
+      "notes": "The ELITE128 tape, the original Firebird release (a 48K game, the same code at other addresses): it starts at \"Load New Commander (Y/N)?\". Its own interrupt table already works on the Next; the smooth title ship is the only change. Original look and 3.5 MHz. The title screens' rotating ship is redrawn every frame (50 fps) at the original turning speed by the game's own draw. Keys: M / N roll, S / X pitch, SPACE / SYMBOL SHIFT faster / slower, A laser, T / F target / fire missile, 1-4 views (1 launches), H hyperspace, I / O charts, K market, L status, P data, ENTER inventory. Known issues: hardware untested. Hold G and H together in play for the cheats.",
+      "tested": "Lockstep verify against the original and the CSpect emulator; not yet played on a Next",
+      "cheats_source": "published POKEs for this game (gathered by The Tipshop), each tested in this build in an emulator"
     },
     "patch_proof": {
       "display_model": "Original mono viewport: the game's play area has no colour clash, so none is removed",

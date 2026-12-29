@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.lode-runner-1984-software-projects-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "lode-runner",
     "title": "Lode Runner"
@@ -62,7 +62,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "9a3c0f678341c196979c3ed372260c4f4dcd517c7b86cdb4c8d6076fa5e56139",
+      "banks_sha256": "8cd692a259fd84917ba195684059d708397fc4075ee6e168fb90be854a1fed99",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -83,7 +83,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "9531a8cc962482acb929bccd566476e60b110cf084292bddcacf19ad71e99b8c",
+      "banks_sha256": "1cc4af36fc58eb24862a06d6053ee5305edee3b23a03cc74af57381a88a48ad5",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -108,7 +108,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "9efae4f9a1305a198f5d46ff2713c2ad1f50f0e512b7a1e825ce488e766b535b",
+      "banks_sha256": "8e2e2722a060527dc2a62849639f91f167bb8bc47357560ad9a94f67c2ba8021",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -227,6 +227,21 @@
       "assets": [
         "backdrop"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1"
+      ]
     }
   },
   "credits": [
@@ -241,8 +256,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "82371b27581daa26200d67c37187eab77baa9fe83d992d7fa6746a8ecd008d51",
-    "patch_version": "1.3",
+    "patch_sha256": "11edd80ebbeef6ac4691bbe7ecf72c524e8bf1fbf7dc63fef932bd13ff2eac0e",
+    "patch_version": "1.4",
     "sets": [
       {
         "stream": 0,
@@ -291,12 +306,12 @@
       "patch_by": "Jon Attree",
       "colours_by": "Spec256 team",
       "build_screen": "nex",
-      "version": "1.3",
+      "version": "1.4",
       "build": "lode_runner_v3 (NexClash fdfbc23, local)",
-      "nex_md5": "52752848f896579d6db8ca5b8feeca4c",
+      "nex_md5": "32e1d60a5103563c14d12e9a3cc8e7c3",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Spec256 team (Spec256)",
       "notes": "Keys: menu 1 keyboard, 0 start, any key begins a level; I left, P right, Q up, A down, N and M dig; menu 5 redefines. The 128K release, AY music. Default: Dean Woodyatt's engine, runner and guards as hardware sprites in the game's colours. Enhanced (off): a white runner, shaded guards, bricks, ladders and gold on the tile layer. Backdrop (off; turning it on turns Enhanced on): a dimmed night picture behind the level, title and menus. Known issues: pace in JNext against the original, 5 seeds a scene, in lockstep: whole runs default +0.00 to +0.15%, Enhanced and Backdrop -0.20 to +0.00%, slowest 20 updates +0.20%. In Enhanced, bricks being dug or refilling show the game's red frames; between lives the scenery stays up while the text fades; the level editor keeps the game's colours. Missing: a guard carrying gold looks like the others; tape load and save not run; level complete and the hall of fame by a test copy only; the editor's Test and Move, Kempston, Interface 2 and Cursor unchecked; hardware untested.",
-      "changes": "1.0: Dean Woodyatt's Lode Runner engine rebuilt on the 128K release (AY music), with the whole alt ROM image and the start-up checks. 1.1: Enhanced colours, an option on the menu; Backdrop, an option with it; the tape's loading screen; R left as the original's at every hook; the level editor keeps its start positions and guards, which 1.0 lost on leaving the editor | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dump (same game memory, tested with the python tool only)",
+      "changes": "1.0: Dean Woodyatt's Lode Runner engine rebuilt on the 128K release (AY music), with the whole alt ROM image and the start-up checks. 1.1: Enhanced colours, an option on the menu; Backdrop, an option with it; the tape's loading screen; R left as the original's at every hook; the level editor keeps its start positions and guards, which 1.0 lost on leaving the editor | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: G and H held together in play open the cheats. | 1.4: accepts 1 more known dumps",
       "tested": "Played by the owner in JNext 2026-11-05: approved (1.0); 1.1 through the real loader in JNext on a NextZXOS 26.11 card copy, default, Enhanced, Backdrop and with cheats; 1.1 not yet played by the owner; published at his request",
       "enhanced_1": "Based on the Spec256 colours, with a white runner. Also changed from them: shaded runner and guards, shaded orange-red bricks, cyan ladders with a light and a dark rail, gold as a solid bright bar, a shadow under the yellow bars, shaded status bar. Optional with it: Backdrop, the Spec256 night picture dimmed behind the level."
     },

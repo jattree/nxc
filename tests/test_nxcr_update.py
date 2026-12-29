@@ -26,6 +26,9 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+LIVES = "NInfinite lives\r\nZ 8 33000 201 0\r\nY\r\n"
+
+
 @unittest.skipIf(Draft202012Validator is None, "install jsonschema for the recipe tests")
 class UpdateTest(unittest.TestCase):
     def setUp(self):
@@ -328,6 +331,171 @@ class UpdateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "trainers are not the recipe's"):
             job.same_options()
 
+    def test_new_cheats_with_the_patch_as_it_was(self):
+        path = self.pair()
+        was, before = path.read_bytes(), json.loads(path.with_suffix(".nxcr").read_bytes())
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), "NInfinite lives\r\nZ 8 33000 201 0\r\nY\r\n"))
+        with self.assertRaisesRegex(ValueError, "needs its author"):
+            update.update(path, self.index(path))
+        data = update.update(path, self.index(path), was)[0]
+        recipe = json.loads(data)
+        self.assertEqual(recipe["catalogue"]["trainers"], [{"number": 1, "name": "Infinite lives"}])
+        self.assertEqual({v["coverage"]["trainers"] for v in recipe["views"].values()}, {"unmapped"})
+        self.assertEqual([v["banks_sha256"] for v in recipe["views"].values()], [v["banks_sha256"] for v in before["views"].values()])
+        self.assertEqual((recipe["revision"], recipe["features"], recipe["assets"]), (before["revision"] + 1, before["features"], before["assets"]))
+        path.with_suffix(".nxcr").write_bytes(data)
+        self.assertEqual(update.update(path, self.index(path))[0], data)
+        nxcr_check_release.check_release(path, [self.games / "game.sna"])
+
+    def test_another_build_is_refused_with_the_patch_as_it_was_too(self):
+        path = self.pair()
+        was = path.read_bytes()
+        path.write_bytes(self.make(self.nex[:-9] + b"\1" + self.nex[-8:]))
+        with self.assertRaisesRegex(ValueError, "changed beyond the menu in play"):
+            update.update(path, self.index(path), was)
+        with self.assertRaisesRegex(ValueError, "does not rebuild view"):
+            update.update(path, self.index(path), path.read_bytes())
+
+    def test_what_else_a_build_with_the_menu_must_not_change(self):
+        path = self.pair()
+        was = path.read_bytes()
+        for at, what in ((12, "The header"), (0x0E, "The header"), (512 + 100, "The loading screen")):
+            nex = bytearray(self.nex)
+            nex[at] ^= 1
+            path.write_bytes(self.make(bytes(nex)))
+            with self.assertRaisesRegex(ValueError, what + " of view base changed"):
+                update.update(path, self.index(path), was)
+        self.assertIsNone(update.beyond_menu(self.nex, self.nex))
+
+    def test_every_original_is_checked_with_the_patch_as_it_was(self):
+        """The second file of a view gets a byte of its own, in a bank the view does not mask."""
+        path = self.pair()
+        self.accept(path, "packed.z80", self.packed)
+        path.with_suffix(".nxcr").write_bytes(update.update(path, self.index(path))[0])
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        self.assertEqual(recipe["views"]["base"]["targets"], ["target-0", "target-1"])
+        was, seen, beyond = path.read_bytes(), [], update.beyond_menu
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), "NInfinite lives\r\nZ 8 33000 201 0\r\nY\r\n"))
+        self.addCleanup(setattr, update, "beyond_menu", beyond)
+        update.beyond_menu = lambda a, b: seen.append(1) or beyond(a, b)
+        update.update(path, self.index(path), was)
+        views = [v for v in recipe["views"].values() if v["base"] != "plain"]
+        self.assertGreater(len(views), 0)
+        self.assertEqual(len(seen), sum(len(v["targets"]) for v in views))
+        # The last one of them is another build.
+        last = len(seen)
+        seen.clear()
+        update.beyond_menu = lambda a, b: seen.append(1) or ("Bank 5" if len(seen) == last else None)
+        with self.assertRaisesRegex(ValueError, "Bank 5 of view"):
+            update.update(path, self.index(path), was)
+
+    def test_a_view_the_tool_cannot_rebuild_is_not_carried_over(self):
+        path = self.pair()
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        recipe["views"]["other"] = {**recipe["views"]["base"], "requires": ["something-new"]}
+        with self.assertRaisesRegex(ValueError, "View other requires more"):
+            update.Update(path.read_bytes(), json.dumps(recipe).encode(), self.index(path)).carry_over(path.read_bytes())
+
+    def test_a_file_replaced_with_the_cheats(self):
+        path = self.pair()
+        was = path.read_bytes()
+        other = self.sna[:-1] + bytes((self.sna[-1] ^ 1,))
+        (self.games / "game.sna").write_bytes(other)
+        path.write_bytes(self.make(self.nex))
+        with self.assertRaisesRegex(ValueError, "files changed with its cheats"):
+            update.update(path, self.index(path), was)
+
+    def test_the_coverage_of_the_cheats(self):
+        path = self.pair()
+        lives, more = "NInfinite lives\r\nZ 8 33000 201 0\r\n", "NInfinite time\r\nZ 8 33010 201 0\r\n"
+        none, game = path.read_bytes(), str(self.games / "game.sna")
+        one, two, other = (nxc.import_pok(none, game, text + "Y\r\n") for text in (lives, lives + more, more))
+        for was, now, before, after in ((none, one, "not-applicable", "unmapped"), (one, none, "unmapped", "not-applicable"),
+                                        (one, two, "complete", "partial"), (one, two, "unmapped", "unmapped"),
+                                        (one, one, "complete", "complete"), (one, other, "unmapped", "unmapped"),
+                                        (one, other, "complete", None), (two, one, "partial", None)):
+            recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+            recipe["catalogue"]["trainers"] = [{"number": i, "name": t[1]} for i, t in enumerate(nxc.trainers(was), 1)]
+            recipe["views"]["base"]["coverage"]["trainers"] = before
+            job = update.Update(now, json.dumps(recipe).encode(), self.index(path))
+            with self.subTest(before=before, after=after):
+                if after is None:
+                    with self.assertRaisesRegex(ValueError, "describes is changed or gone"):
+                        job.carry_over(was)
+                else:
+                    job.carry_over(was)
+                    self.assertEqual(job.doc["views"]["base"]["coverage"]["trainers"], after)
+
+    def test_the_same_command_again(self):
+        """A folder's second run, after one of its patches was refused: those done are up to date."""
+        path = self.pair()
+        was = path.read_bytes()
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), LIVES))
+        data = update.update(path, self.index(path), was)[0]
+        path.with_suffix(".nxcr").write_bytes(data)
+        self.assertEqual(update.update(path, self.index(path), was)[0], data)
+
+    def test_the_patch_as_it_was_has_to_be_the_recipes(self):
+        path = self.pair()
+        was, game = path.read_bytes(), str(self.games / "game.sna")
+        one = nxc.import_pok(was, game, LIVES)
+        path.write_bytes(nxc.import_pok(was, game, LIVES[:-3] + "NInfinite time\r\nZ 8 33010 201 0\r\nY\r\n"))
+        with self.assertRaisesRegex(ValueError, "trainers are not the recipe's"):
+            update.update(path, self.index(path), one)
+
+    def test_a_view_none_of_whose_originals_is_given(self):
+        path = self.pair()
+        self.accept(path, "packed.z80", self.packed)
+        recipe = json.loads(update.update(path, self.index(path))[0])
+        recipe["views"]["base"]["targets"] = ["target-0"]
+        recipe["views"]["other"] = {**recipe["views"]["base"], "targets": ["target-1"]}
+        self.write(path, recipe)
+        was = path.read_bytes()
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), LIVES))
+        with self.assertRaisesRegex(ValueError, "None of the originals of view other is given"):
+            update.update(path, self.index(path, "packed.z80"), was)
+
+    def test_a_recipe_without_a_catalogue(self):
+        path = self.pair()
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        del recipe["catalogue"]
+        self.write(path, recipe)
+        was = path.read_bytes()
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), LIVES))
+        data = json.loads(update.update(path, self.index(path), was)[0])
+        self.assertEqual(data["catalogue"]["trainers"], [{"number": 1, "name": "Infinite lives"}])
+
+    def test_a_line_of_the_proof_that_the_recipe_leaves_out(self):
+        path = self.pair()
+        recipe = json.loads(path.with_suffix(".nxcr").read_bytes())
+        patch = path.read_bytes()
+        for key, value in (("emulator", "a run of its own"), ("coverage", "one level")):
+            patch = nxc.set_field(patch, self.sna, key, value)
+        path.write_bytes(patch)
+        proof = dict(nxc.blocks(patch)[1])[b"PRF1"]
+        every, kept = update.notes(proof), {"coverage": "one level"}
+        self.assertEqual(every, {"emulator": "a run of its own", **kept})
+        recipe["catalogue"].update(patch_proof=kept, patch_proof_sha256=sha(proof))
+        self.write(path, recipe)
+        self.assertEqual(json.loads(update.update(path, self.index(path))[0])["catalogue"]["patch_proof"], kept)
+        recipe["catalogue"]["patch_proof_sha256"] = "0" * 64  # (another proof is taken whole)
+        self.write(path, recipe)
+        self.assertEqual(json.loads(update.update(path, self.index(path))[0])["catalogue"]["patch_proof"], every)
+
+    def test_which_patch_was_it(self):
+        old, new = self.dir / "old", self.dir / "new"
+        for name in ("a/Game [a].nxc", "b/Game [a].nxc", "c/One.nxc"):
+            (old / name).parent.mkdir(parents=True)
+            (old / name).write_bytes(b"")
+        (new / "a").mkdir(parents=True)
+        self.assertEqual(update.patch_as_it_was(new / "a/Game [a].nxc", new, old), old / "a/Game [a].nxc")
+        self.assertEqual(update.patch_as_it_was(new / "One.nxc", new, old), old / "c/One.nxc")
+        self.assertIsNone(update.patch_as_it_was(new / "Two.nxc", new, old))
+        self.assertIsNone(update.patch_as_it_was(new / "One.nxc", new, None))
+        self.assertEqual(update.patch_as_it_was(new / "One.nxc", new, old / "b/Game [a].nxc"), old / "b/Game [a].nxc")
+        with self.assertRaisesRegex(ValueError, "2 patches of this name"):
+            update.patch_as_it_was(new / "Game [a].nxc", new, old)
+
     def test_the_command_writes_the_recipe(self):
         path = self.pair()
         self.accept(path, "packed.z80", self.packed)
@@ -341,6 +509,22 @@ class UpdateTest(unittest.TestCase):
             self.assertIn("up to date, 1 files more", said.getvalue())
             self.assertEqual(path.with_suffix(".nxcr").read_bytes() != before, changed)
         self.assertEqual(sorted(p.name for p in self.dir.iterdir()), ["Made up.nxc", "Made up.nxcr", "games"])
+
+    def test_the_command_with_the_patch_as_it_was(self):
+        """--was from the command line; without it the new cheats are refused, the exit code says so and nothing is written."""
+        path = self.pair()
+        was, before = path.read_bytes(), path.with_suffix(".nxcr").read_bytes()
+        old = self.dir / "old"
+        old.mkdir()
+        (old / path.name).write_bytes(was)
+        path.write_bytes(nxc.import_pok(was, str(self.games / "game.sna"), LIVES))
+        self.addCleanup(setattr, sys, "argv", sys.argv)
+        for extra, code in (([], 1), (["--was", str(old)], 0)):
+            sys.argv = ["nxcr_update.py", str(path), str(self.games), *extra]
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as said:
+                self.assertEqual(update.main(), code)
+            self.assertEqual("needs its author" in said.getvalue(), bool(code))
+            self.assertEqual(path.with_suffix(".nxcr").read_bytes() == before, bool(code))
 
 
 class PublishedRecipes(unittest.TestCase):

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.castle-master-1990-incentive",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "castle-master",
     "title": "Castle Master"
@@ -117,7 +117,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -142,7 +142,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "1ba299bc767d26f43a71f292f7e11c55900be18b1c9be310aea19b077938be47",
+      "banks_sha256": "343109966a173ce2950a2a87dd9d717e9232307f920f130a583c9f5f55ea85a0",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -155,7 +155,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -169,7 +169,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -183,7 +183,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -197,7 +197,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -211,7 +211,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "bbcc10b04dd0e0ad6f38b013d9eafddcb6154b887c6b06e24ca475301ffe5843",
+      "banks_sha256": "4f72e7ad116a1bd0efbc2010f7cbfa51ec0d5bb0248f255abb9ed0b006335382",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -339,6 +339,25 @@
       "effect": "other",
       "description": "Select Original colours in the NXC menu.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-1",
+        "base-loading-screen-target-1-target-2",
+        "base-loading-screen-target-1-target-2-target-3",
+        "base-loading-screen-target-1-target-2-target-3-target-4",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -349,8 +368,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f8176fa1fe0b5cf0199bd898a23b6ddf6adfededfb2e443e65870f6110d4b5e5",
-    "patch_version": "1.4",
+    "patch_sha256": "e6c3be3ea266b625a7f2fb7cc7fac98261949d11b4985ff16f879ad4a151a47d",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -393,12 +412,12 @@
       "patch_by": "Dean Woodyatt",
       "fix_label": "Colour and smooth views",
       "build_screen": "513",
-      "version": "1.4",
+      "version": "1.5",
       "build": "castle_master_m3d_09",
-      "nex_md5": "ec3ca12ccccf3cec715f0af83c2da8cc",
+      "nex_md5": "bb835e396a638a52271c6c52f02aaba3",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Not a sprite build: the 3D view is redrawn by a Next renderer on Layer 2, each surface in its own colour with the original's dither kept, and extra in-between views make movement smoother while the game keeps its own pace. The sight, pointer and messages are sprites over the view. The original loading screen shows from ENTER while the loader builds the game. Original colours on the menu gives the game's own two colours with the smooth views. Keys as the original.",
-      "changes": "1.2: starts with DivMMC automap off, as every catalogue patch; first version in the NXC catalogue | 1.1: the loading screen shows from ENTER while the game is built, with Patching and a dot for each bank, and is no longer held 4 seconds | 1.3: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)",
+      "notes": "Not a sprite build: the 3D view is redrawn by a Next renderer on Layer 2, each surface in its own colour with the original's dither kept, and extra in-between views make movement smoother while the game keeps its own pace. The sight, pointer and messages are sprites over the view. The original loading screen shows from ENTER while the loader builds the game. Original colours on the menu gives the game's own two colours with the smooth views. Keys as the original. Hold G and H together in play for the cheats.",
+      "changes": "1.2: starts with DivMMC automap off, as every catalogue patch; first version in the NXC catalogue | 1.1: the loading screen shows from ENTER while the game is built, with Patching and a dot for each bank, and is no longer held 4 seconds | 1.3: accepts 4 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 1 more known dumps",
       "tested": "Version 1.1 played by the owner on a Spectrum Next from its patch through the real loader, 2026-11-22; the cheats not played. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-26: good."
     },
     "patch_proof": {

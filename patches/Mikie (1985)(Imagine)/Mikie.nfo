@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Mikie
   Publisher   Imagine, 1985
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -35,9 +35,11 @@
   File        Mikie (1985)(Imagine)[a4].tzx
   MD5         53419dd86659d1346515af5cfdfc22d8
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -47,9 +49,11 @@
 
   Changes     1.1: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.2: G and H held together in play open the cheats.
 
   Note        Options on the menu, all off by default: Figure outlines: A
-              1-pixel paper-colour outline round each figure.
+              1-pixel paper-colour outline round each figure. Hold G and H
+              together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

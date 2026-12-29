@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Pentagram
   Publisher   Ultimate Play The Game, 1986
-  Version     1.2
+  Version     1.3
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -22,9 +22,11 @@
   File        Pentagram (1986)(Ultimate Play The Game)[a2].tap
   MD5         d098c5496d1176e91bd5a740b35882de
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   The game's play area has no colour clash, so none is removed: the default
@@ -51,12 +53,14 @@
               game or spoil its drawing
               1.2: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
+              1.3: G and H held together in play open the cheats.
 
   Note        Original monochrome picture by default. Enhanced is optional and
               off by default. Both modes fit a 1MB Next. Known issues:
               individual update intervals retain some raster/publication
               jitter; tested scene averages are not slower. A complete natural
               game completion is not verified. Missing: physical Next testing.
+              Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

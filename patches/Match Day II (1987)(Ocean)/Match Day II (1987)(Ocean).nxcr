@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.match-day-ii-1987-ocean",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "match-day-ii",
     "title": "Match Day II"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.match-day-2",
         "name": "match_day_2",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -222,7 +222,7 @@
         "target-12"
       ],
       "mask": [],
-      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "banks_sha256": "091037d36bf7625a089f2362e8cdabe65f7ded29da0d2d928b1016ed85dc7218",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -237,7 +237,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "banks_sha256": "091037d36bf7625a089f2362e8cdabe65f7ded29da0d2d928b1016ed85dc7218",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -252,7 +252,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "banks_sha256": "091037d36bf7625a089f2362e8cdabe65f7ded29da0d2d928b1016ed85dc7218",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -267,7 +267,7 @@
         "target-2"
       ],
       "mask": [],
-      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "banks_sha256": "091037d36bf7625a089f2362e8cdabe65f7ded29da0d2d928b1016ed85dc7218",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -282,7 +282,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "banks_sha256": "091037d36bf7625a089f2362e8cdabe65f7ded29da0d2d928b1016ed85dc7218",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -297,7 +297,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "banks_sha256": "091037d36bf7625a089f2362e8cdabe65f7ded29da0d2d928b1016ed85dc7218",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -312,7 +312,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "banks_sha256": "091037d36bf7625a089f2362e8cdabe65f7ded29da0d2d928b1016ed85dc7218",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -327,7 +327,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "24216135e9ade7acc6fde9e016d439473a231d5f0f587363fad65499e7c29150",
+      "banks_sha256": "091037d36bf7625a089f2362e8cdabe65f7ded29da0d2d928b1016ed85dc7218",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -556,7 +556,28 @@
       "spans": []
     }
   },
-  "features": {},
+  "features": {
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-1",
+        "base-loading-screen-target-1-target-2",
+        "base-loading-screen-target-1-target-2-target-3",
+        "base-loading-screen-target-1-target-2-target-3-target-4",
+        "base-loading-screen-target-1-target-2-target-3-target-4-target-5",
+        "base-loading-screen-target-1-target-2-target-3-target-4-target-5-target-6"
+      ]
+    }
+  },
   "credits": [
     {
       "who": "Jon Attree",
@@ -565,7 +586,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "3a56786166c5793377691b40a8118fa230bd94a063c8c58920ffa48806c7d27f",
+    "patch_sha256": "2d3c62653d50a6c8892b69155e6ee8608409fd6bd1c11eb65684947213bb4a0c",
     "patch_version": "1.4",
     "sets": [],
     "trainers": [
@@ -607,10 +628,10 @@
       "build_screen": "194",
       "version": "1.4",
       "build": "match_day_2_sprites",
-      "nex_md5": "2feebffefc0f0b298d4055471a910806",
+      "nex_md5": "7859f5518a6a864abbee0cf68543ec06",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "changes": "1.1: players solid: the pitch colour fills each player's body and head, so pitch lines no longer show through him; the gap between the legs stays open | 1.0: every figure as Next sprites in its team's colours from the game's own colour scheme, the original's pace kept | 1.2: accepts 6 more known dumps (same game memory, tested with the python tool only) | 1.3: accepts 5 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 1 more snapshot that differs in a few bytes of the start (python tool only)",
-      "notes": "Keys: ENTER on the menu; at SELECT JOYSTICK move the cursor with any key and choose with ENTER, then ENTER for 1 PLAYER MATCHDAY and ENTER to kick off. In play Q, A, O, P and the bottom row (kick), H the pause menu. Players, keepers, the ball, its shadow and the kickometer markers are Next sprites: each player in his team's colour (team 1 the pitch's line colour, team 2 the scheme's second colour), solid (the pitch colour fills his body and head, so no line shows through him; the gap between the legs stays open), nearer players in front; the ball, shadow and markers in the line colour. The pitch, lines, goals, crowd, score and menus are the original's, with no clash. Colour schemes keep working. Fixed cheats: the archive's two goal POKEs only showed as 61 and were reset at kick-off; they now start the match on 90 goals. Clock stopped is new. Missing: hardware untested.",
+      "changes": "1.1: players solid: the pitch colour fills each player's body and head, so pitch lines no longer show through him; the gap between the legs stays open | 1.0: every figure as Next sprites in its team's colours from the game's own colour scheme, the original's pace kept | 1.2: accepts 6 more known dumps (same game memory, tested with the python tool only) | 1.3: G and H held together in play open the cheats. | 1.4: accepts 6 more known dumps",
+      "notes": "Keys: ENTER on the menu; at SELECT JOYSTICK move the cursor with any key and choose with ENTER, then ENTER for 1 PLAYER MATCHDAY and ENTER to kick off. In play Q, A, O, P and the bottom row (kick), H the pause menu. Players, keepers, the ball, its shadow and the kickometer markers are Next sprites: each player in his team's colour (team 1 the pitch's line colour, team 2 the scheme's second colour), solid (the pitch colour fills his body and head, so no line shows through him; the gap between the legs stays open), nearer players in front; the ball, shadow and markers in the line colour. The pitch, lines, goals, crowd, score and menus are the original's, with no clash. Colour schemes keep working. Fixed cheats: the archive's two goal POKEs only showed as 61 and were reset at kick-off; they now start the match on 90 goals. Clock stopped is new. Missing: hardware untested. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
       "tested": "NexClash differential verification on four recordings (57,063 frames, every player's fill checked against the rule); pace within 0.25% of the original. 1.0 checked by the owner in OverSpec, 2026-11-30: fine. 1.1 played by the owner on a ZX Spectrum Next (KS3), 2026-11-30: good.",
       "trainers_played": "The archive .pok (2 entries) read and run: both poked the score byte, which the game zeroes at kick-off and keeps in BCD (90 showed as 61); both fixed to start the match on 90; Clock stopped found in the game's code (the clock's tick counter)",
       "cheats_source": "spectrumcomputing.co.uk archive .pok (fixed) and the game's code",

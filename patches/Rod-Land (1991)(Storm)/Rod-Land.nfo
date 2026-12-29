@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Rod-Land
   Publisher   Storm, 1991
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -35,9 +35,11 @@
   File        Rod-Land (1991)(Storm)(128K).z80
   MD5         ccf475b7b8eea6f8274093cd9c8adbd7
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -47,14 +49,20 @@
 
   Changes     1.1: accepts 1 more snapshot that differs in a few bytes of the
               start (python tool only)
+              1.2: cheats added; G and H held together in play open them.
 
   Note        New features: Each kind of figure has its own colour. Options on
               the menu, all off by default: No figure outlines: The figures
               without the thin line round them; Original colours: Every figure
-              bright white, as inthe original.
+              bright white, as inthe original. Hold G and H together in play
+              for the cheats.
 
 -- MENU ----------------------------------------------------------------------
-  No cheats.
+   1  Infinite lives
+   2  Immunity
+
+  published POKEs for this game (gathered by The Tipshop), each tested in this
+  build in an emulator
 
 -- CREDITS -------------------------------------------------------------------
   Patch by    Bleugh

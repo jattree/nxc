@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.olli-lissa-iii-the-candlelight-adventure-1989-codemasters",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "olli-lissa-iii-the-candlelight-adventure",
     "title": "Olli & Lissa III: The Candlelight Adventure"
@@ -130,7 +130,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "0ea8a99354342def4227058335564a76bb56af61504a3a4a7a298c588f54e2de",
+      "banks_sha256": "cbdde8d18d5972968e496296eeeaeeee93da8bf10c1ab0314e407d4ebaf29654",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -156,7 +156,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "e61dcd0026a88bfdde9e117bcabb72a57615c3a36e56365087eedffeadc83409",
+      "banks_sha256": "e954e93f04a4502e3f26f9abf5740fc773e0336ae16b31942b6f5c57c3363528",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -237,6 +237,20 @@
       "effect": "display",
       "description": "All 66 figures of the first rooms painted: Olli green, the creatures in their own colours. A first pass. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -251,8 +265,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "e7c577bbc13d04c38df38c1c4f7427f2408377a4633e3c2e76c645b38e7ec646",
-    "patch_version": "1.4",
+    "patch_sha256": "738114ff97a1d38c30201d8b7cd1879c6ddd4cc3821bd5653cc2dfef8a172803",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -299,15 +313,15 @@
       "patch_by": "Jon Attree",
       "colours_by": "Jon Attree",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "build": "olli_and_lissa_3_sprites",
-      "nex_md5": "4eeda9b6d9f83ca885b2df78e86bbf74",
+      "nex_md5": "9b9142fbc3f77fe961d111278c608faa",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Olli and the creatures are hardware sprites laid on their own pixels, so they no longer take the colours of the room they cross; the game underneath is unchanged. Default: the figures in white, Olli with a black edge. Enhanced paints them. The pick-ups and the panel do not move and stay as the game draws them. Proven on two machine-played recordings of the first seven rooms; a figure the patch does not know is left as the game draws it.",
+      "notes": "Olli and the creatures are hardware sprites laid on their own pixels, so they no longer take the colours of the room they cross; the game underneath is unchanged. Default: the figures in white, Olli with a black edge. Enhanced paints them. The pick-ups and the panel do not move and stay as the game draws them. Proven on two machine-played recordings of the first seven rooms; a figure the patch does not know is left as the game draws it. Hold G and H together in play for the cheats.",
       "enhanced_1": "All 66 figures of the first rooms painted: Olli green, the creatures in their own colours. A first pass. Off by default.",
       "tested": "NexClash differential verification against two whole machine-played recordings, both builds; simulated boot; boots to the title in OverSpec. Not on real hardware.",
       "cheats_source": "From an archive .pok for this game, each checked against this dump by reading the code it changes: the life meter's step becomes 0, the fall check always passes, the candle's count is not taken down. Not played.",
-      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
+      "changes": "1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 2 more known dumps"
     },
     "patch_proof": {
       "replay": "IDENTICAL on two whole machine-played recordings (7 rooms), both builds: 40,378 frames, 81,604 adds, 27,012 plays, 56,199 figures; 9 of 9 broken builds detected",

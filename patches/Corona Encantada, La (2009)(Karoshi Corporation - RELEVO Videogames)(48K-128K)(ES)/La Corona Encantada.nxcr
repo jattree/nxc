@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.la-corona-encantada",
-  "revision": 1,
+  "revision": 2,
   "game": {
     "id": "la-corona-encantada",
     "title": "La Corona Encantada"
@@ -396,7 +396,7 @@
           "length": 512
         }
       ],
-      "banks_sha256": "3e370c4c331aa606c7acd33742daf93bbbcdf1a748b2cdd372f0914dcaf2e2cb",
+      "banks_sha256": "f23f05c876a65b7869c54cec18f19f7fce1434cfe4665e0059ee1e4312fde203",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -740,7 +740,7 @@
           "length": 512
         }
       ],
-      "banks_sha256": "3e370c4c331aa606c7acd33742daf93bbbcdf1a748b2cdd372f0914dcaf2e2cb",
+      "banks_sha256": "f23f05c876a65b7869c54cec18f19f7fce1434cfe4665e0059ee1e4312fde203",
       "coverage": {
         "trainers": "unmapped",
         "palettes": "partial",
@@ -845,6 +845,20 @@
         "creature11-2",
         "creature11-3",
         "sprite-colours-0"
+      ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
       ]
     }
   },
@@ -3392,8 +3406,8 @@
       }
     ],
     "option_rules": [],
-    "patch_version": "1.0",
-    "patch_sha256": "3aad3be3285d4488065e282d01c9400b7e0463f837f1a086d318ddc66dfa1d28",
+    "patch_version": "1.1",
+    "patch_sha256": "822ecd5b211d675878a256722d0e0ceeac7bab63195aab18eac3e5cf9c70eae0",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -3413,15 +3427,16 @@
     "patch_info": {
       "publisher": "Karoshi Corporation - RELEVO Videogames, 2009",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "mark": "beta",
+      "version": "1.1",
       "build": "la_corona_encantada_sprites",
-      "nex_md5": "d2d80102fe5fb8bee8742a48c911fc0c",
+      "nex_md5": "a93a432f676ead4b3fe63784eaaf85ca",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",
       "tested": "Check mark: Beta. Automatic checks only: no person has tried this patch yet, on a Next or in an emulator.",
-      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them."
+      "notes": "Options on the menu, all off by default: No figure outlines: The figures without the thin line round them. Hold G and H together in play for the cheats.",
+      "changes": "1.1: G and H held together in play open the cheats."
     },
     "patch_proof_sha256": "6c5f93e1677d24136ae0022ab3ac7e5275275414f4a4d534fc2c3a4b6202efe3",
     "patch_proof": {

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.green-beret",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "green-beret",
     "title": "Green Beret"
@@ -238,7 +238,7 @@
           "length": 14
         }
       ],
-      "banks_sha256": "57aea7ebcb79bc20979b00be621ad147ff850d2c42eb1a560df33f9189863d4c",
+      "banks_sha256": "c0ecad52c9e0663604b8c28635e763b5a86facc6ec8cc6201d6db80961c9c8df",
       "coverage": {
         "trainers": "complete",
         "sprites": "complete",
@@ -312,7 +312,7 @@
           "length": 14
         }
       ],
-      "banks_sha256": "f5a29a267e5baa03fcf56f9b4c7b42d8342c0416563a3ea5cb9bbdc898d85904",
+      "banks_sha256": "32f5c541aa918976318dda4e29869016e0ee069129edee496d9a727bb54ecee5",
       "coverage": {
         "trainers": "complete",
         "playfields": "complete",
@@ -503,7 +503,7 @@
           "length": 352
         }
       ],
-      "banks_sha256": "55b13e0224566190f2f7bf9e60854b65bb2831777ca10eaeb6a670a8f3b9fe81",
+      "banks_sha256": "26e78af7c01ac604c9d311eb1a6551c2fac35da33e1e2b50e6828356b5817acb",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -698,7 +698,7 @@
           "length": 352
         }
       ],
-      "banks_sha256": "f0dda870f730a1948d69e666609f63fc8b74d05fb1fef5fb0d5eee63c44ae2ac",
+      "banks_sha256": "e7df772e7adfdef8ad2fcffbba51a66475939348f25d493f9482441496b1a9b3",
       "coverage": {
         "trainers": "complete",
         "palettes": "complete",
@@ -916,6 +916,22 @@
       "assets": [
         "loading-screen"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "assets": {
@@ -1058,7 +1074,7 @@
     ],
     "option_rules": [],
     "patch_version": "1.8",
-    "patch_sha256": "d93912bdd4d094ec2447255f3432a452e2f6d937c9689d181205b82b6cdcb233",
+    "patch_sha256": "a7a653a1078500303b16dac671b726eacd54c3992c5b626d29cb34deda1e0e50",
     "unassessed_categories": [
       "masks",
       "animations",
@@ -1082,10 +1098,10 @@
       "version": "1.8",
       "nxb": "green-beret-1986 green-beret.stages.1 1 20:1024",
       "build": "green_beret_sprites_loading + toggle green_beret_painted (NexClash nxb-green-beret 2bfbf57e)",
-      "nex_md5": "3bc3373216912fff9f31b76aaf187167",
+      "nex_md5": "abbe105c15b183a317deb79678567519",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); colours: Jon Attree; painted stages and intros: Jon Attree",
-      "notes": "Keys: 1 on the game's menu for the keyboard, your six keys (up, down, left, right, stab, shoot), Y, then stab to start. The player, soldiers, dogs and explosions are Next sprites, white and black over their own pixels, each with a 1 px dark grey ring so its black outline stays clear of dark scenery; scenery, panel and text keep the original's colours. Pace: the original's (it waits for each frame). Known issues: the beeper makes 5-7% fewer writes than the original, so some effects may sound slightly different; in the sky the figures' white bodies are solid (the original has no mask there); the weapon shot is behind the figures. Painted scenery (menu, off by default): Jon Attree's painted stages on Layer 2 behind the play, scrolling with the game, and his painted intros, from the .nxb of the same name beside this patch (none: the game's own scenery); the weapon shot, stage-end truck and GAME OVER show through in the game's colours.",
-      "changes": "1.0: figures as Next sprites (white body, black dark pixels, 1 px white edge round each outline); Sinclair's 48K ROM as the whole alt ROM; game speed restored after each hook | 1.1: DivMMC automap off at start (NextZXOS leaves it on, which on current cores could crash the game or spoil its drawing) | 1.2: no stray scenery pixels for a moment at the start of play (borrowed game bytes put back first) | 1.3: Enhanced colours: figures in full colour with black lines, every stage intro in colour; a dark grey ring for the white edge, so black outlines stand out on dark scenery; the game's menu over the tape's loading screen again, as the original, shown while the Next patches | 1.4: Painted scenery (off by default): Jon Attree's painted stages (missile base, harbour, bridge, prison camp) on Layer 2 behind the play, scrolling pixel for pixel, and his four painted intros revealed as the game's own; off, 1.3 byte for byte | 1.5: pictures from a .nxb beside the patch, not the .nxc; without it, the game's own scenery",
+      "notes": "Keys: 1 on the game's menu for the keyboard, your six keys (up, down, left, right, stab, shoot), Y, then stab to start. The player, soldiers, dogs and explosions are Next sprites, white and black over their own pixels, each with a 1 px dark grey ring so its black outline stays clear of dark scenery; scenery, panel and text keep the original's colours. Pace: the original's (it waits for each frame). Known issues: the beeper makes 5-7% fewer writes than the original, so some effects may sound slightly different; in the sky the figures' white bodies are solid (the original has no mask there); the weapon shot is behind the figures. Painted scenery (menu, off by default): Jon Attree's painted stages on Layer 2 behind the play, scrolling with the game, and his painted intros, from the .nxb of the same name beside this patch (none: the game's own scenery); the weapon shot, stage-end truck and GAME OVER show through in the game's colours. Hold G and H together in play for the cheats.",
+      "changes": "1.0: figures as Next sprites (white body, black dark pixels, 1 px white edge round each outline); Sinclair's 48K ROM as the whole alt ROM; game speed restored after each hook | 1.1: DivMMC automap off at start | 1.2: no stray scenery pixels for a moment at the start of play | 1.3: Enhanced colours: figures in full colour with black lines, every stage intro in colour; a dark grey ring for the white edge, so black outlines stand out on dark scenery; the game's menu over the tape's loading screen again, as the original | 1.4: Painted scenery (off by default): Jon Attree's painted stages (missile base, harbour, bridge, prison camp) on Layer 2 behind the play, scrolling pixel for pixel, and his four painted intros revealed as the game's own; off, 1.3 byte for byte | 1.5: pictures from a .nxb beside the patch, not the .nxc; without it, the game's own scenery | 1.7: G and H held together in play open the cheats. | 1.8: accepts 10 more known dumps",
       "tested": "Tested in JNext on NextZXOS v2.09 and v2.10. Played by the owner in JNext 2026-11-06: approved. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 played by the owner in OverSpec, 2026-11-27: good. 1.4 (Painted scenery, with Enhanced colours) played by the owner in OverSpec and on a ZX Spectrum Next (KS3), 2026-12-01: good. 1.5 (Painted scenery from the .nxb) run in OverSpec under NextZXOS with the card's loader, 2026-12-16: stages 1 and 2 painted, the pack read only in the stage intros. 1.5 played by the owner on a ZX Spectrum Next (KS3), 2026-12-16, in a test build with the pack's path written in: good.",
       "cheats_source": "Cheats are the archive's POKEs for this release, not re-checked in this build; dropped: Lives and the weapon choice (they ask for a value).",
       "enhanced_1": "The player, soldiers and dogs painted in full colour with black lines (Jon Attree's own painting), and every stage intro (the captives, the brick wall, the text) in colour. Off by default.",

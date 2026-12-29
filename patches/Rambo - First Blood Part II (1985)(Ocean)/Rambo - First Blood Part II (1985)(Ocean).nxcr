@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rambo-first-blood-part-ii-1985-ocean",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "rambo-first-blood-ii",
     "title": "Rambo: First Blood II"
@@ -228,7 +228,7 @@
         "target-13"
       ],
       "mask": [],
-      "banks_sha256": "e39c2f4bb4027a2c701bd743ac74cce3f7c4060766512a6a8f687d5d929553c9",
+      "banks_sha256": "b5d6ed29f7198d063c1c507c1f59e0dea3c64569252e13028abed1fecdbd0efd",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -261,7 +261,7 @@
         "target-13"
       ],
       "mask": [],
-      "banks_sha256": "21ca139f1ece2edf54ccd6990ee4a92f526ec6e8e0983f44fba64a8d5bad8c02",
+      "banks_sha256": "419e2f377bbd1e42af6ab17af5acbf513a8c281153671083bccd27c6e86bd96c",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -349,6 +349,20 @@
       "effect": "display",
       "description": "Layered palm fronds, bark, scrub and shaded rocks on a quieter jungle floor. The right-hand HUD has a shaded red and gold logo, brass frame, painted life portraits and coloured equipment slots.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -359,7 +373,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "04047d82f88223f7fca0531e691bcf86b03211cb1617cb9aa4a96195d3b89449",
+    "patch_sha256": "9c72db3c8fb0860226ece2e3afb625a90f19bf36cd9f6ce10c6696c6063b8d88",
     "patch_version": "1.6",
     "sets": [
       {
@@ -412,12 +426,12 @@
       "build_screen": "nex",
       "version": "1.6",
       "build": "rambo_sprites (NexClash main 102091f; loading screen)",
-      "nex_md5": "b0ffa3ee325376d1b26b1b483be9364b",
+      "nex_md5": "3542c4764ec013161102fd84c0c9c808",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "tested": "1.3, 2026-12-02: OverSpec opening gameplay and the live HUD checked on the 1.3 art candidate (rc3). Played by the owner on a ZX Spectrum Next (KS3), reported 2026-12-03: good. 1.2 played on the KS3, 2026-12-02.",
       "enhanced_1": "Layered palm fronds, bark, scrub and shaded rocks on a quieter jungle floor. The right-hand HUD has a shaded red and gold logo, brass frame, painted life portraits and coloured equipment slots.",
-      "notes": "Known issues: when you board the helicopter, its rotor tips are drawn where they belong, where the original wraps them onto the next row (a small difference from the original). Missing: pace against the original not measured like for like: the game has no frame sync and keeps interrupts off, so a run parts from the original's within a few updates; such runs scattered from -4.7% to +2.2% (JNext, 2026-11-07), and against 1.0 this version measured +0.8%; the cheats are unplayed by a person; not reached in testing: the prison camp and several enemy types. Intermittent scenery flashing was reported during the art review. The update aligns newly entering scenery with ground scroll; a longer playtest is pending.",
-      "changes": "1.1: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: Layered palm fronds, bark, scrub and shaded rocks on a quieter jungle floor. The right-hand HUD has a shaded red and gold logo, brass frame, painted life portraits and coloured equipment slots. Scenery paint now follows the ground scroll as new objects enter. | 1.4: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.5: accepts 10 more known dumps (same game memory, tested with the python tool only) | 1.6: accepts 2 more snapshots that differ in a few bytes of the start (python tool only)"
+      "notes": "Known issues: when you board the helicopter, its rotor tips are drawn where they belong, where the original wraps them onto the next row (a small difference from the original). Missing: pace against the original not measured like for like: the game has no frame sync and keeps interrupts off, so a run parts from the original's within a few updates; such runs scattered from -4.7% to +2.2% (JNext, 2026-11-07), and against 1.0 this version measured +0.8%; the cheats are unplayed by a person; not reached in testing: the prison camp and several enemy types. Intermittent scenery flashing was reported during the art review. The update aligns newly entering scenery with ground scroll; a longer playtest is pending. Hold G and H together in play for the cheats. H no longer pauses: this menu does.",
+      "changes": "1.1: the hooks hand back the CPU speed the game was running at, instead of always dropping to 3.5 MHz | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.2: the loading picture shows while the patch applies | 1.3: Layered palm fronds, bark, scrub and shaded rocks on a quieter jungle floor. The right-hand HUD has a shaded red and gold logo, brass frame, painted life portraits and coloured equipment slots. Scenery paint now follows the ground scroll as new objects enter. | 1.4: accepts 1 more known dumps (same game memory, tested with the python tool only) | 1.5: G and H held together in play open the cheats. | 1.6: accepts 12 more known dumps"
     },
     "patch_proof": {
       "replay": "1.1 (NexClash main 102091f, selftest --game rambo --verify): 3 recordings IDENTICAL for the default and the Enhanced build (55,281 frames each), unit 1,224 cases PASS, negatives 17/17. 3 script recordings, 55281 frames, IDENTICAL, default and Enhanced builds, plus long1 30059 frames IDENTICAL; dirt checked against the scenery at every blit, offset 0; 17/17 negatives detected; heli hand-made state: 2 blits differ, the original's rotor wrap; loading stub unchanged since its JNext check",

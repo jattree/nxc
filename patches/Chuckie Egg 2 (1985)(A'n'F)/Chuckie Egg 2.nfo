@@ -1,0 +1,84 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Chuckie Egg 2
+  Publisher   A'n'F, 1985
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        chuckie_egg_2.z80
+  MD5         8c24e85b8138f4ca27849ec5ad4ae5e0
+
+  File        Chuckie Egg 2 (1985)(A'n'F)[aka Choccy Egg].tzx
+  MD5         966cf0b24e5770a363c2136343e2cf28
+
+  File        Chuckie Egg 2 (1985)(A'n'F)[a2][aka Choccy Egg].tap
+  MD5         dc31d507eff9a084e49e764874929f98
+
+  File        Chuckie Egg 2 (1985)(A'n'F)[a2][aka Choccy Egg].tzx
+  MD5         abbc6212853a5596009bfd25ed4e84cc
+
+  File        Chuckie Egg 2 (1985)(A'n'F)[a3][aka Choccy Egg].tap
+  MD5         fc7a97a650136d8546595e82b47a387b
+
+  File        Chuckie Egg 2 (1985)(A'n'F)[a3][aka Choccy Egg].tzx
+  MD5         648500924020ff2c7d50329d9ada597a
+
+  File        Chuckie Egg 2 (1985)(A'n'F)[a4][aka Choccy Egg].tzx
+  MD5         6c739b9957d32700d1ea068dd69d15e3
+
+  File        Chuckie Egg II (1985)(Pick & Choose)[re-release].tzx
+  MD5         8ce12bef2dffed02f9007857b15abd68
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Changes     1.1: cheats added; G and H held together in play open them.
+
+  Note        New features: Figures keep their own colour, with no colour
+              clash; Thin outline round the figures (option to switch off).
+              Pictures: made from your own copy of the game when it starts.
+              Options on the menu, all off by default: No figure outlines: The
+              figures without the thin line round them. Hold G and H together
+              in play for the cheats.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+
+  published POKE for this game (Spectrum Games Database), tested in this build
+  in an emulator
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    A'n'F, 1985, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-29 (NexClash record chuckie_egg_2)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Arkanoid
   Publisher   Imagine, 1987
-  Version     1.3
+  Version     1.4
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -47,9 +47,11 @@
   File        Arkanoid (1987)(Imagine).tap
   MD5         e24ed8361218b5905cf7a41f7db207be
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -71,8 +73,8 @@
               1.1: the loading picture shows while the patch applies
               1.2: accepts 1 more known dumps (same game memory, tested with
               the python tool only)
-              1.3: accepts 9 more known dumps (same game memory, tested with
-              the python tool only)
+              1.3: G and H held together in play open the cheats.
+              1.4: accepts 9 more known dumps
 
   Note        Keys: any key past the title, the scores and the story; Z left,
               M right (bottom rows), A to G or ENTER to launch and fire; a
@@ -82,7 +84,8 @@
               bricks, walls, score panel and Doh's face stay as the game draws
               them. The original's clash is small (the ball and capsules
               passing over bricks, Doh's bullets over his face); Enhanced
-              colours are the reason to choose this patch.
+              colours are the reason to choose this patch. Hold G and H
+              together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

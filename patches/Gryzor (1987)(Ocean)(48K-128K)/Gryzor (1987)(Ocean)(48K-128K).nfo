@@ -35,9 +35,11 @@
   File        Gryzor (1987)(Ocean)(48K-128K)[a].z80
   MD5         fde9d5029573d4eef50fafc8784e94b7
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.
@@ -76,8 +78,8 @@
               1.4: the loading screen shows while the Next patches
               1.5: accepts 3 more known dumps (same game memory, tested with
               the python tool only)
-              1.6: accepts 2 more known dumps (same game memory, tested with
-              the python tool only)
+              1.6: G and H held together in play open the cheats.
+              1.7: accepts 3 more known dumps
 
   Note        Keys: hold 0 on the menu to start (the menu checks the keyboard
               every few frames); cursor keys 5 left, 8 right, 7 jump, 6 down,
@@ -94,7 +96,8 @@
               diagonal aim are drawn 4 lines higher than the original's.
               Missing: this is the 48K form, so the first section only and no
               128K music; the cheats are the archive's, checked on a simulator
-              only; not yet checked: Kempston and define keys.
+              only; not yet checked: Kempston and define keys. In play G+H:
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

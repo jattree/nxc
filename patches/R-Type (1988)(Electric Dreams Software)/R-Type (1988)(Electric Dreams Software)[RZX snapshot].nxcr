@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.r-type-1988-electric-dreams-software-rzx-snapshot",
-  "revision": 2,
+  "revision": 3,
   "game": {
     "id": "r-type",
     "title": "R-Type"
@@ -48,7 +48,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "9d833c9afdef98999d8d26caf54c4435091cc898854f92dfbb99e04148693d93",
+      "banks_sha256": "6051a58a413e081da94ad7bc41d8b8ac433c24214f9bccfe4232c97aced46948",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -68,7 +68,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "d5477cce2212c7c0323214157e59ba51abf2d6bc96febfb9d71aa64d6babacdf",
+      "banks_sha256": "9d0fceec95f96321b6fa72a1d9121d0c01c2d2f59f2722f30939140af0803728",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -117,6 +117,20 @@
       "effect": "other",
       "description": "Select Advanced intro screen in the NXC menu.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -127,8 +141,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "784b78f02cbb5757a6b003b31424f92abda3c7baf81a3254f7485e180f78936d",
-    "patch_version": "1.0",
+    "patch_sha256": "58e92b4348fe9e87cec95cd77d0124200598f568ffd5ef7d7c28e129bc1690c4",
+    "patch_version": "1.1",
     "sets": [
       {
         "stream": 0,
@@ -177,13 +191,13 @@
     "patch_info": {
       "publisher": "Electric Dreams, 1988",
       "patch_by": "Bleugh",
-      "version": "1.0",
       "build_screen": "nex",
+      "version": "1.1",
       "build": "r_type_sprites_loading",
-      "nex_md5": "727b938f71f74602579cc923b00c94f4",
+      "nex_md5": "6a9861ed9912042f268b6314169d035d",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Layer 2 scenery with half-pixel hardware scroll, figures as filled hardware sprites that glide, four pictures per game update; the original code runs as the logic. Start-up shows a technical-spec screen (Advanced intro screen toggle). This patch's game file is a 128K snapshot, r_type.z80 (MD5 above), the snapshot embedded in the RZX Archive recording R-Type (1988)(Activision)[RZX].rzx, taken out with an RZX tool; it is not a TOSEC or ZXDB download. The main patch is the tape patch beside this one, R-Type (1988)(Electric Dreams Software).nxc (1.1), which takes the tape releases; a tape and this snapshot cannot share a patch. The loading screen shows from ENTER and needs the current NXC loader (NEXCLASH). Too large for the in-NEX menu: the loader builds it with your choices. Needs a 2MB Next. Not verified: a full playthrough; the replay check was not run (no recordings).",
-      "changes": "1.0: first NXC patch, from the nexclash r_type SpecNext build with the loading screen at ENTER",
+      "notes": "Layer 2 scenery with half-pixel hardware scroll, figures as filled hardware sprites that glide, four pictures per game update; the original code runs as the logic. Start-up shows a technical-spec screen (Advanced intro screen toggle). This patch's game file is a 128K snapshot, r_type.z80 (MD5 above), the snapshot embedded in the RZX Archive recording R-Type (1988)(Activision)[RZX].rzx, taken out with an RZX tool; it is not a TOSEC or ZXDB download. The main patch is the tape patch beside this one, R-Type (1988)(Electric Dreams Software).nxc (1.1), which takes the tape releases; a tape and this snapshot cannot share a patch. The loading screen shows from ENTER and needs the current NXC loader (NEXCLASH). Too large for the in-NEX menu: the loader builds it with your choices. Needs a 2MB Next. Not verified: a full playthrough; the replay check was not run (no recordings). Hold G and H together in play for the cheats.",
+      "changes": "1.0: first NXC patch, from the nexclash r_type SpecNext build with the loading screen at ENTER | 1.1: G and H held together in play open the cheats.",
       "tested": "Run on a Spectrum Next through the NXC loader by the owner, 2026-11-22 (works); not played through every level"
     },
     "patch_proof": {

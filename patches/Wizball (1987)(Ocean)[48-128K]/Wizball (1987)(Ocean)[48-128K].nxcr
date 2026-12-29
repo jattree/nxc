@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.wizball-1987-ocean-48-128k",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "wizball",
     "title": "Wizball"
@@ -118,7 +118,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "12d04d486308f4f56ac029fb1b6be9c59282799387ff096bfd48798f214b1aef",
+      "banks_sha256": "6c29235ae7f1c5190517dead8da283e82138fbee583931d87cbf78bd4f1cb391",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial"
@@ -142,7 +142,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "8fe5a9a77541944a3aebaa24b920d7341129ce443aa8e5d4f7af30671ea44430",
+      "banks_sha256": "4d53dd3d308c0b0d85ccd35bac3d2ab5a2f5420b81c6e7ddbaa28694e84abda2",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -169,7 +169,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "85b6d87f5897408b586ecc873264a64dd315884ef57f11c91d6987ef4ae92a39",
+      "banks_sha256": "ca3bd2541147af5172b4c81150a0d957e37ed6495e88111425007d0c3579c239",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -199,7 +199,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "1f7f27069c797e3c186394131154c377abe97d84750ff5fc981287d0b47841bc",
+      "banks_sha256": "91a979f289c74b056c2dce69088ca7e1d0cc51cc84e9fbd97df9de67c5d64cd7",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped",
@@ -2475,6 +2475,22 @@
         "st-cue-4",
         "st-cue-5"
       ]
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0",
+        "set-0-1",
+        "set-1"
+      ]
     }
   },
   "credits": [
@@ -2485,8 +2501,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "1144137d5cd3fb529c90fe46b9c434b155524e7763edabca90887e65e7f9b856",
-    "patch_version": "1.4.3",
+    "patch_sha256": "236bafc7a11dbd64c42586c38470ec059a1283951da228f6efa6d84cf449a08a",
+    "patch_version": "1.4.4",
     "sets": [
       {
         "stream": 0,
@@ -2541,13 +2557,13 @@
       "publisher": "Ocean, 1987",
       "patch_by": "Jon Attree",
       "fix_label": "Colour clash fix",
-      "version": "1.4.3",
+      "version": "1.4.4",
       "pending_option": "Gravious Enhanced Edition",
-      "changes": "1.4.1: Restored the black HUD surround after the enhanced title. 1.4: Repaired title bitmap and shaded the original wordmark and portraits. 1.3.1: Centred HUD numerals and redrew the digit one. 1.3: Five trainers, numbered pending edition, directional fire, pearl glint and highlighted power-ups. 1.2: Retrospec sprites, rolling animation, power-up panel and six restored landscape palettes. 1.1: Optional Atari ST soundtrack, live object masking and enhanced HUD. 1.0: Six worlds, laboratory and ending. | 1.4.2: accepts 4 more known dumps | 1.4.3: accepts 1 more known dump (same game memory, tested with the python tool only)",
+      "changes": "1.4.1: Restored the black HUD surround after the enhanced title. 1.4: Repaired title bitmap and shaded the original wordmark and portraits. 1.3.1: Centred HUD numerals and redrew the digit one. 1.3: Five trainers, numbered pending edition, directional fire, pearl glint and highlighted power-ups. 1.2: Retrospec sprites, rolling animation, power-up panel and six restored landscape palettes. 1.1: Optional Atari ST soundtrack, live object masking and enhanced HUD. 1.0: Six worlds, laboratory and ending. | 1.4.2: accepts 4 more known dumps | 1.4.3: G and H held together in play open the cheats. | 1.4.4: accepts 1 more known dumps",
       "description": "All six landscape layouts, original progression, colour restoration, enhanced actors and parallax backgrounds.",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later) | Wizball sprite artwork adapted from the 2007 Retrospec remake. Graphics by Trevor \"Smila\" Storey. Remake programming by Graham Goring. Source recovered by Peter Hull and maintained by Craig Chandler. https://github.com/craigchandler/wizball-remake/tree/188d71eae0df1b2ad8bb521211eaaa089a3270fd/wizball/wizball/sprites MIT License Copyright (c) 2026 Craig Chandler Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
       "tested": "OverSpec: clean title and controls in all four colour/music combinations, key definition, trainer switches, HUD, collision, respawn and six-zone ending.",
-      "notes": "Remake graphics by Trevor \"Smila\" Storey, adapted from the Retrospec team and Craig Chandler source release. Atari ST music is optional and defaults to off. ST music by Peter Johnson. Spectrum effects are retained. Press 3 at the Ocean controls menu for Kempston, then Fire. The landscape regains its colours as each original paint award is earned. Slot 9 is reserved for Leigh's Gravious Enhanced Edition. The playable menu and optional reader show the disabled row. Older readers show the reservation in menu help.",
+      "notes": "Remake graphics by Trevor \"Smila\" Storey, adapted from the Retrospec team and Craig Chandler source release. Atari ST music is optional and defaults to off. ST music by Peter Johnson. Spectrum effects are retained. Press 3 at the Ocean controls menu for Kempston, then Fire. The landscape regains its colours as each original paint award is earned. Slot 9 is reserved for Leigh's Gravious Enhanced Edition. The playable menu and optional reader show the disabled row. Older readers show the reservation in menu help. Hold G and H together in play for the cheats.",
       "enhanced_1": "Painted skies behind all six zones, grey until each paint award brings their colours back; the Wizball, Catellite and enemies drawn from the 2007 Retrospec remake's artwork, rolling and animated; a glinting pearl, glass paint flasks, framed power-up icons with a gold marker and their names; the title's wordmark in gold and amber and its two faces in jade."
     },
     "patch_proof": {

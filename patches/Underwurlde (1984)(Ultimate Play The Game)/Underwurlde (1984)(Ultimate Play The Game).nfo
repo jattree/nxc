@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Underwurlde
   Publisher   Ultimate, 1984
-  Version     1.4
+  Version     1.5
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -31,9 +31,11 @@
   File        Underwurlde (1984)(Ultimate Play The Game)[a2].tzx
   MD5         73eeb0d6ed96a07924b5b39bba1e2ede
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -68,8 +70,8 @@
               game or spoil its drawing
               1.3: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
-              1.4: accepts 3 more known dumps (same game memory, tested with
-              the python tool only)
+              1.4: G and H held together in play open the cheats.
+              1.5: accepts 3 more known dumps
 
   Note        Keys: on the game's selection screen 1 keyboard, 2 Kempston, 3
               cursor or 4 Interface II, then 0 to start; on the keyboard Q, W,
@@ -82,7 +84,8 @@
               its pixels onto the next screen row; not seen in testing.
               Missing: not reached in testing: natural play to the end (the
               deep rooms and the ending reached from labelled cheat and
-              teleport starts only), joysticks; hardware untested.
+              teleport starts only), joysticks; hardware untested. Hold G and
+              H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.herbert-s-dummy-run-1985-mikro-gen",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "herbert-s-dummy-run",
     "title": "Herbert's Dummy Run"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.herbert",
         "name": "herbert",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -108,7 +108,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "0f3b9187e983931a1184cd3e909fd6d2f224daa2cac0a9bce97ddd60be564116",
+      "banks_sha256": "8c61846624165085ca63caebaa479c3dadcdb3f79120d931302acf101fcc5c80",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -132,7 +132,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "45e29cec3c78532b246e3f191c74b54c235ab4c91806f1e4ca1a20224e02ec6c",
+      "banks_sha256": "0284ad880f070c4c88abeaa915b4e37458cd08673d1da6ad302f08cb267ac0e2",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -224,6 +224,20 @@
       "effect": "display",
       "description": "Herbert, the other figures and most of the scenery painted in fuller colour: Herbert in a white nappy with pink skin, the balls in solid yellow, no outlines or shading, mirrored facings to match.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -238,7 +252,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "3f17baafe1f8baa5c3c2c6eee348ca1b3f03e26557e65a949b982bc7e5adec65",
+    "patch_sha256": "34c72840c93c7466db9794a9d060e13d735efd40ace517f0a4aa13a2ddd86911",
     "patch_version": "1.7",
     "sets": [
       {
@@ -306,11 +320,11 @@
       "title": "Herbert's Dummy Run",
       "build": "herberts_dummy_run",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: Jon Attree",
-      "nex_md5": "7df91b7cfde9eefb8d4b484ebde02ca0",
+      "nex_md5": "82c2b0e19b18a1596e93cc45495d2000",
       "nexclash": "bleughb/nexclash (GPL-3.0-or-later): Herbert engine from the Wally family",
-      "notes": "Controls: Q and W move, Caps Shift jumps. Herbert's drawing code is the same family as Everyone's a Wally and Three Weeks in Paradise, so this patch builds on theirs. Plays at the original's pace. Known issues: busy rooms measured about 1.2% slower than the original, and the cube room about 1.8% with Enhanced (measured on 1.2; 1.3 changes colours only). Missing: not a complete walkthrough, so later rooms and the ending are not checked.",
+      "notes": "Controls: Q and W move, Caps Shift jumps. Herbert's drawing code is the same family as Everyone's a Wally and Three Weeks in Paradise, so this patch builds on theirs. Plays at the original's pace. Known issues: busy rooms measured about 1.2% slower than the original, and the cube room about 1.8% with Enhanced (measured on 1.2; 1.3 changes colours only). Missing: not a complete walkthrough, so later rooms and the ending are not checked. Hold G and H together in play for the cheats.",
       "enhanced_1": "Herbert, the other figures and most of the scenery painted in fuller colour: Herbert in a white nappy with pink skin, the balls in solid yellow, no outlines or shading, mirrored facings to match.",
-      "changes": "1.0: the clash fix, every moving figure a sprite. 1.1-1.2: an optional Enhanced colour set for the figures and scenery. 1.3: hand-painted touches by Jon Attree to Herbert and the balls. | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: The default build and Enhanced each had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.6: accepts 1 more known dump (same game memory, tested with the python tool only) | 1.7: accepts 3 more snapshots that differ in a few bytes of the start (python tool only)",
+      "changes": "1.0: the clash fix, every moving figure a sprite. 1.1-1.2: an optional Enhanced colour set for the figures and scenery. 1.3: hand-painted touches by Jon Attree to Herbert and the balls. | 1.4: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.5: The default build and Enhanced each had a colour equal to the Next's Layer 2 transparent colour (E3), so on a real Next those pixels showed the picture underneath; it is now E7, the next shade, and nothing else in the build changed | 1.6: G and H held together in play open the cheats. | 1.7: accepts 4 more known dumps",
       "tested": "1.5: Tang FPGA board: loads and plays; Played by Jon Attree in JNext through the real loader, 2026-11-05. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good."
     },
     "patch_proof": {

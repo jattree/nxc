@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.rick-dangerous-2-1990-micro-style-48k-128k",
-  "revision": 3,
+  "revision": 4,
   "game": {
     "id": "rick-dangerous-2",
     "title": "Rick Dangerous 2"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.rick-dangerous-2",
         "name": "rick_dangerous_2",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -81,7 +81,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "9563ff6ebf750ef7a7aaacd46eae6620357fb974779b54a37c9bdc18791e216d",
+      "banks_sha256": "2df50338a1ede4c65cf499818bb54d8c5efea0d69877054b76a3efba52a31c73",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -104,7 +104,7 @@
         "target-3"
       ],
       "mask": [],
-      "banks_sha256": "bf9199f6758efedaab25bafaaba5861a9fd87e1c88ce41a0d16fa6b5b1056f0b",
+      "banks_sha256": "55150fb997b435247442dc66f07a1fb5b12e5c9d88d765362d45886fd70e7d80",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -117,7 +117,7 @@
         "target-0"
       ],
       "mask": [],
-      "banks_sha256": "9563ff6ebf750ef7a7aaacd46eae6620357fb974779b54a37c9bdc18791e216d",
+      "banks_sha256": "2df50338a1ede4c65cf499818bb54d8c5efea0d69877054b76a3efba52a31c73",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -131,7 +131,7 @@
         "target-1"
       ],
       "mask": [],
-      "banks_sha256": "9563ff6ebf750ef7a7aaacd46eae6620357fb974779b54a37c9bdc18791e216d",
+      "banks_sha256": "2df50338a1ede4c65cf499818bb54d8c5efea0d69877054b76a3efba52a31c73",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -198,6 +198,22 @@
       "effect": "display",
       "description": "Every figure painted pixel by pixel in the approved colours (one 16-colour palette); off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "base-loading-screen",
+        "base-loading-screen-target-1",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -208,8 +224,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "ae13fa4e97dbcfebe042952ab115f57163eba04bd1b4372c7dc24de780f439d5",
-    "patch_version": "1.1",
+    "patch_sha256": "0ec9df3537f1416c57ad04278013a62ab33bb653ee84cd45feca92c30756e9bb",
+    "patch_version": "1.2",
     "sets": [
       {
         "stream": 0,
@@ -275,12 +291,12 @@
       "publisher": "Micro Style, 1990",
       "patch_by": "Jon Attree",
       "build_screen": "642",
-      "version": "1.1",
+      "version": "1.2",
       "build": "rick_dangerous_2_sprites",
-      "nex_md5": "8b05f13d28238ba4131551de0d67adec",
+      "nex_md5": "3ee01095e3b3fd5a85c0a27a786140b4",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
-      "notes": "Moving figures as hardware sprites, one colour each by kind (the approved colours), black lines kept; Enhanced colours paints every figure pixel by pixel. Scenery, HUD and text unchanged. Levels come from memory: no tape messages.",
-      "changes": "1.0: first release, the colour clash fix (Rick, enemies, shots, bombs, blasts and objects as sprites), the approved colours and the Enhanced colours line, the five levels served from memory with the tape messages and key waits gone, eight trainers | 1.1: accepts 3 more known dumps (same game memory, tested with the python tool only)",
+      "notes": "Moving figures as hardware sprites, one colour each by kind (the approved colours), black lines kept; Enhanced colours paints every figure pixel by pixel. Scenery, HUD and text unchanged. Levels come from memory: no tape messages. Hold G and H together in play for the cheats.",
+      "changes": "1.0: first release, the colour clash fix (Rick, enemies, shots, bombs, blasts and objects as sprites), the approved colours and the Enhanced colours line, the five levels served from memory with the tape messages and key waits gone, eight trainers | 1.1: G and H held together in play open the cheats. | 1.2: accepts 3 more known dumps",
       "enhanced_1": "Every figure painted pixel by pixel in the approved colours (one 16-colour palette); off by default.",
       "cheats_source": "archive POK checked in the code and in play (Lives = 255 dropped: the level start wraps it to 0 lives), plus Immunity (new)",
       "trainers_played": "each checked in the unconverted game: lives kept through 10 deaths; ammo and bombs kept when used; 255 ammo and bombs at a level start; each immunity stops its own deaths; Immunity stops every death; all 256 combinations ran 3,000 frames",

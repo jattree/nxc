@@ -34,9 +34,11 @@
   File        Metabolis (1985)(Gremlin Graphics)[a2].z80
   MD5         0aaac18ca0e9287653bd6869c0dd29f5
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -47,12 +49,11 @@
               where two figures overlap the colours follow the original's own
               drawing. The scenery, the HUD and the game's timing are
               unchanged.
-              1.1: accepts 3 more known dumps (same game memory, tested with
-              the python tool only)
-              1.2: accepts 3 more snapshots that differ in a few bytes of the
-              start (python tool only)
+              1.1: G and H held together in play open the cheats.
+              1.2: accepts 6 more known dumps
 
-  Note        Figures as hardware sprites over the original scenery.
+  Note        Figures as hardware sprites over the original scenery. Hold G
+              and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  No life-force loss

@@ -144,6 +144,66 @@ accepted files it did not find. Then take the assets out with each file, which i
 A `.nex` with a loading screen is packaged too, in `V1.0` to `V1.2` screen types. Such a screen may be art
 the player's file doesn't hold, and the patch then holds it, encrypted.
 
+## Cheats in play: G+H
+
+`tools/play_menu.py` adds a menu that opens in play when G and H are held together: the patch's cheats, up to eight, each
+switched on or off there and then. It is part of the patch, so it works on any loader and needs nothing from one.
+
+```sh
+python tools/play_menu.py Game.nxc Game.z80 --hook 0x9F1F --expect 237eb7 -o Out.nxc
+cp Game.nxcr Out.nxcr
+python tools/nxcr_update.py Out.nxc Game.z80 --was Game.nxc
+```
+
+- **`--hook`** is where the menu looks at the keys: an instruction that runs about once a frame all through play, with the
+  ROM mapped at 0. **`--expect`** is the whole instructions there, 3 to 8 bytes, which the menu runs itself: no jump, call,
+  `EI`, `DI` or read of the ROM. The tool refuses what cannot be moved, a hook no build has, and a cheat or option that
+  changes those bytes.
+- **`--way ADDR`** is for a build with no ROM copy of its own, or with another ROM mapped in play: 27 bytes of zeros that
+  the game never uses, for the way in and out. A game without 27 together can have 8 there and 5 at **`--off ADDR`**, if
+  the hook only ever runs with interrupts off. **`--low PAGE`** names the 8K page at 0 at the hook when it is not the ROM.
+- **`--bank N`** picks the menu's bank. The tool takes the highest below 48 that neither the build nor an option uses, but
+  it cannot see a bank that the game itself fills in play: look at that bank's memory after some play, and give another if
+  it has changed.
+- **`--leave N`** leaves cheat N out of the menu in play. The menu writes a cheat only where the game's own bytes or the
+  cheat's are, so leave out one whose place holds a counter or something else in play: it can still be chosen at the start.
+- **`--free ADDR:WAS:NOW`** is for a game that uses G or H for something else in play, such as a pause on any key from A to
+  G: a change of its own bytes, up to 128 in one run, so that it no longer does. Say so in the patch's notes.
+- **A game that is not in play where the build has it:** `--moved BANK:OFFSET:LENGTH:ADDR` for a part that the start copies
+  elsewhere; `--live N:BANK:OFFSET:WAS:NOW` for cheat N's bytes in play when the game was packed or scrambled, with
+  `--late BANK:OFFSET:HEX:GO`, an instruction of the build that runs once it is unpacked and puts the hook in, or
+  `--put BANK:OFFSET:WAS:NOW`, a change to a list the patch's own start code works through. `play_menu.py`'s head has them all.
+- **Choose the hook from real play,** not the title, a demo or a pause, in more than one place in the game, and not in an
+  interrupt routine that can come while the build has another page at 0, nor in memory the build switches.
+  A place that never runs before play is best: a routine that also runs at the title or while a level is unpacked can stop
+  the game there. Some games unpack with the R register as the key, and one more instruction in their interrupt breaks it.
+- **SP has to be the game's stack there.** Every pass writes four bytes below SP, with the menu never opened. Many games
+  draw with SP as a pointer into their pictures, and a hook in such a routine writes over the picture just read, for good:
+  the game plays on, with a spoilt font or figure. Stop at the hook many times in real play, in the patch without the menu,
+  and look at who touches the four bytes below SP next: they have to be written before they are read.
+- **A few times a frame at most.** Each pass takes about 200 T-states with interrupts off. A hook in a loop that ran 31
+  times a frame cost one game a tenth of its speed and one interrupt in seven.
+- **Look at what is at 0 there, many times:** a patch's colour engine may map its own pages at 0 while it draws, and an
+  interrupt can come just then. It happens in a few passes of a hundred, and the game crashes with the menu never opened.
+  Stop at the hook some hundreds of times in real play and read NextREG `$50`: it has to be the same page every time. If
+  it is not, the hook goes in the main loop, for example where the game reads its keys.
+- **Play it without opening the menu, begun at several moments:** the hook runs all the time, so a fault in it ends the game
+  with the menu never opened. Whether it does can hang on the frame at which the game was begun: one build ended in seven of
+  ten starts and played well in the other three. Start it five times, some frames apart, play a while, and do the same with
+  the patch as it was before.
+- **Look at it with every cheat on:** a cheat such as "no enemies" skips the routine it is for, and a hook in that routine
+  opens the menu once and never again.
+- **Then try it in play:** from the patch's own start, and with H pressed a moment before G and G before H: it
+  opens, every cheat goes on and off, the picture and sound come back, and the game goes on. Look at the picture beside the
+  patch without the menu: the score, the figures and the scenery have to be the same. Either key alone must do nothing
+  that ends or stops the game. A cheat chosen before the start shows as on, unless the game has since written over it; leave
+  out a cheat like that.
+- **Add it last** but for the recipe: after cheats, colours, languages and help. It works out `PAK1` and `PKS1` again. A new
+  cheat later means adding the menu again, to the patch as it was without it.
+- **`nxcr_update.py --was`** brings the recipe beside the new patch along when the patch's cheats change or it gains this
+  menu: it checks the recipe against the old patch first, and refuses any other change to the build, and a cheat changed or
+  gone if the recipe describes the cheats.
+
 ## Backgrounds
 
 There are two ways, neither run on a real machine:

@@ -1325,8 +1325,13 @@ menu_key:
 
 s_trainer:      db "TRAINER",0
 s_options:      db "OPTIONS",0
+        ifdef MENU_PLAY                 ; the menu in play (nxcplay.asm): ENTER keeps the changes, BREAK drops them
+s_enter:        db "ENTER resume",0
+s_break:        db " BREAK no change",0
+        else
 s_enter:        db "ENTER play",0
 s_break:        db "BREAK exit",0
+        endif
 s_colours:      db "Colours: "
 s_patch:        db "Patch: "
 s_values:       db A_OFF,"OFF",A_ON," ON",A_TEXT,"N/A"

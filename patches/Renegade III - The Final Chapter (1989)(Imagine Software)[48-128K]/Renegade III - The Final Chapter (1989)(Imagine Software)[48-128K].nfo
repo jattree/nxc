@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Renegade III - The Final Chapter
   Publisher   Imagine Software, 1989
-  Version     1.5
+  Version     1.6
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch
@@ -49,9 +49,11 @@
               release].tzx
   MD5         b983ce5b832e3a8a0fc440f94fcbc1cc
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.
@@ -68,8 +70,10 @@
               and live status panel are retained.
               1.4: accepts 2 more known dumps (same game memory, tested with
               the python tool only)
-              1.5: accepts 6 more known dumps (same game memory, tested with
-              the python tool only)
+              1.5: G and H held together in play open the cheats.
+              1.6: accepts 6 more known dumps
+
+  Note        Hold G and H together in play for the cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite energy

@@ -7,7 +7,7 @@
 -- GAME ----------------------------------------------------------------------
   Title       Page and the Curse of the Pharaoh
   Publisher   T.D.F. micro-visions, 2015
-  Version     1.1
+  Version     1.2
 
 -- YOU NEED ------------------------------------------------------------------
   Your own copy of the original game, saved beside this patch:
@@ -16,9 +16,11 @@
               visions)(48K-128K).tap
   MD5         5237d25deb5ff67f461c7de61e5d2df3
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
   Memory      Any Next: a 1MB Next has the memory for the game. Enhanced needs
               a 1MB Next, and is not offered on a smaller one.
@@ -49,6 +51,7 @@
               1.1: Starts with the Next's DivMMC automap switched off:
               NextZXOS leaves it on, and on current cores that could crash the
               game or spoil its drawing
+              1.2: G and H held together in play open the cheats.
 
   Note        Keys: menu 1 keyboard (Q up, A down, O left, P right, Space
               jump), 2 Kempston, 3 Sinclair. Default: the original look with
@@ -64,7 +67,8 @@
               cell's colour, as in the original; Enhanced: figures mix colours
               over painted scenery, as Spec256 does. Missing: natural play
               past the first levels (others reached by a test poke); hardware
-              untested, ULA+ included.
+              untested, ULA+ included. Hold G and H together in play for the
+              cheats.
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

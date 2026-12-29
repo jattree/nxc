@@ -88,9 +88,11 @@
   File        Manic Miner (1983)(Software Projects)[a][re-release].z80
   MD5         2990fa22f79d798f0309f48e3acd3d16
 
-  The patch carries none of the game's code. It only works with that exact
-  dump, under that name or any other: anything else is refused, with a
-  message naming the file it wants.
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
 
 -- WHAT IT DOES --------------------------------------------------------------
   Moving figures become Next hardware sprites, so they keep their own colours
@@ -98,10 +100,8 @@
 
   Changes     1.1: accepts 8 more known dumps (same game memory, tested with
               the python tool only)
-              1.2: accepts 7 more known dumps (same game memory, tested with
-              the python tool only)
-              1.3: accepts 9 more snapshots that differ in a few bytes of the
-              start (python tool only)
+              1.2: G and H held together in play open the cheats.
+              1.3: accepts 16 more known dumps
 
   Note        Keys: O and P left and right, SPACE jumps, ENTER starts from the
               title. Willy, the guardians, Eugene, the Skylabs, Kong, the
@@ -109,7 +109,9 @@
               half the colour of whatever cell he stands in. The caverns and
               the panel stay as the game draws them; the game-over boot and
               the swordfish ending keep their clash. The Bug-Byte release,
-              from its tape.
+              from its tape. Hold G and H together in play for the cheats. G
+              no longer pauses (A, S, D and F still do) and H no longer
+              switches the tune (J, K, L and ENTER still do).
 
 -- MENU ----------------------------------------------------------------------
    1  Infinite lives

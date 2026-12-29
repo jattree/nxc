@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.gryzor-1987-ocean-48k-128k",
-  "revision": 5,
+  "revision": 6,
   "game": {
     "id": "gryzor",
     "title": "Gryzor"
@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.gryzor",
         "name": "gryzor",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },
@@ -138,7 +138,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "fef9212390839deb7cdec71ae92e71e5eb5ce96a07b64df32b15f5d1011e3d10",
+      "banks_sha256": "548ddf82c4ab5bdd1f793e2b7c09d9c969690f47a965b1570457fd9dd3deec95",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -164,7 +164,7 @@
         "target-6"
       ],
       "mask": [],
-      "banks_sha256": "bf7441d3427e89faf00e5edc24241f8720cee64b260c3f7a3d5ea24a786c15d6",
+      "banks_sha256": "11cbf945c46f911395f13322ecb51a7ef896ca8a3d622c0232ecebe4b1a37a9c",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -232,6 +232,20 @@
       "effect": "display",
       "description": "The commando, the runners, riflemen, gunners, turrets, shots and blasts redrawn in full colour and lined up on the original figures, so hits land where you see them. Off by default.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -242,7 +256,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "f4c98344f9621472fcfe26d6dfa1a6ecab9efbea4816af6fca888a5920139eaf",
+    "patch_sha256": "82a9e837b95c47dcc690665c33d582eb8a8d2434f5b23dc4e58bdddfc1aae1c4",
     "patch_version": "1.7",
     "sets": [
       {
@@ -293,9 +307,9 @@
       "title": "Gryzor",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "build": "gryzor_sprites_outline (NexClash main 102091f)",
-      "nex_md5": "cfb3414faf1c998fbe4727dda1b177b7",
-      "notes": "Keys: hold 0 on the menu to start (the menu checks the keyboard every few frames); cursor keys 5 left, 8 right, 7 jump, 6 down, 0 fire. The player, enemies and bullets are Next sprites with a black outline (the owner's choice), so they show one colour across the jungle's bands; scenery, stars, objects and text keep the original's colours. Enhanced, on the menu, redraws every figure in full colour. Plays at the original's pace (hooks at 28 MHz, your speed restored) and gives the same enemies for the same keys. Known issues: in the yellow forest the black outline meets the forest's black pattern, so figures read less well there; while the scenery scrolls, a figure can show a frame behind it now and then; in Enhanced the overhead rifle and one diagonal aim are drawn 4 lines higher than the original's. Missing: this is the 48K form, so the first section only and no 128K music; the cheats are the archive's, checked on a simulator only; not yet checked: Kempston and define keys.",
-      "changes": "1.0: figures and bullets as Next sprites; black outline; Sinclair's 48K ROM as the alt ROM; hooks at 28 MHz restoring the game's speed; R kept, so the game's random numbers are the original's; the original's pace kept by a pace limiter and prepared sprite patterns | 1.1: rebuilt on NexClash's shared pace code; plays at the original's pace as 1.0 did | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: Enhanced colours, a menu choice off by default: the commando, the enemies, the turrets, the shots and the blasts redrawn in full colour, lined up on the original figures so hits land where you see them | 1.4: the loading screen shows while the Next patches | 1.5: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.6: accepts 2 more known dumps (same game memory, tested with the python tool only)",
+      "nex_md5": "184e99893bba4799b3be02da4c938782",
+      "notes": "Keys: hold 0 on the menu to start (the menu checks the keyboard every few frames); cursor keys 5 left, 8 right, 7 jump, 6 down, 0 fire. The player, enemies and bullets are Next sprites with a black outline (the owner's choice), so they show one colour across the jungle's bands; scenery, stars, objects and text keep the original's colours. Enhanced, on the menu, redraws every figure in full colour. Plays at the original's pace (hooks at 28 MHz, your speed restored) and gives the same enemies for the same keys. Known issues: in the yellow forest the black outline meets the forest's black pattern, so figures read less well there; while the scenery scrolls, a figure can show a frame behind it now and then; in Enhanced the overhead rifle and one diagonal aim are drawn 4 lines higher than the original's. Missing: this is the 48K form, so the first section only and no 128K music; the cheats are the archive's, checked on a simulator only; not yet checked: Kempston and define keys. In play G+H: cheats.",
+      "changes": "1.0: figures and bullets as Next sprites; black outline; Sinclair's 48K ROM as the alt ROM; hooks at 28 MHz restoring the game's speed; R kept, so the game's random numbers are the original's; the original's pace kept by a pace limiter and prepared sprite patterns | 1.1: rebuilt on NexClash's shared pace code; plays at the original's pace as 1.0 did | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: Enhanced colours, a menu choice off by default: the commando, the enemies, the turrets, the shots and the blasts redrawn in full colour, lined up on the original figures so hits land where you see them | 1.4: the loading screen shows while the Next patches | 1.5: accepts 3 more known dumps (same game memory, tested with the python tool only) | 1.6: G and H held together in play open the cheats. | 1.7: accepts 3 more known dumps",
       "tested": "Played by the owner in JNext 2026-11-05: approved; 1.1 approved by the owner in JNext, 2026-11-07. Played by the owner on a ZX Spectrum Next (KS3), 2026-11-27: good. 1.3 Enhanced played by the owner in OverSpec, 2026-11-28: good. 1.4 applied by the owner on the KS3, 2026-11-29: the loading picture while patching is good.",
       "enhanced_1": "The commando, the runners, riflemen, gunners, turrets, shots and blasts redrawn in full colour and lined up on the original figures, so hits land where you see them. Off by default."
     },

@@ -2,7 +2,7 @@
   "format": "NXCR",
   "format_version": "1.0",
   "recipe_id": "nxc.underwurlde-1984-ultimate-play-the-game",
-  "revision": 4,
+  "revision": 5,
   "game": {
     "id": "underwurlde",
     "title": "Underwurlde"
@@ -118,7 +118,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "12dcdd92c5d0d70d2bad86ef73b8358ddd305904cfda015a8d7a0124f7cc7937",
+      "banks_sha256": "d7bd77a57e71e532fd803bccb2ee4ca5e842358c68abb262d5135af27756fab2",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -143,7 +143,7 @@
         "target-5"
       ],
       "mask": [],
-      "banks_sha256": "1e6a0908ad8deb12b468ef5382e33d0b3267fa44027c8cb750120a3064d729eb",
+      "banks_sha256": "d2b6bf9ebdb9aaa9dd172224623f5963b639f6ce4fa7057781488548783a4014",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -197,6 +197,20 @@
       "effect": "display",
       "description": "The Spec256 conversion's colours on every moving figure: Sabreman with fair hair and skin, brown winged beasts shaded grey, pale-blue jellyfish, orange flying bugs, bubbles, weapons and items in their own colours; rooms, furniture, the rope and the panel unchanged. No white outlines or edges. The palette is fitted to the figures so Sabreman's eyes stay apart from his skin.",
       "verification": "Reconstruct each listed view from a matched original and compare its bank hash."
+    },
+    "menu-in-play": {
+      "label": "Cheat menu in play (G+H)",
+      "binding": "base",
+      "effect": "other",
+      "categories": [
+        "menus"
+      ],
+      "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
+      "verification": "tools/play_menu.py rebuilds the patch from the one without the menu.",
+      "views": [
+        "base",
+        "set-0"
+      ]
     }
   },
   "credits": [
@@ -211,8 +225,8 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "b8f2858732d86f728b346130698406d5bb13e91fceeb813b717b2571e675c428",
-    "patch_version": "1.4",
+    "patch_sha256": "2cc505be987d52d07c793b0b662fa5285fdfe210a5a794b4583e753f981ed8ed",
+    "patch_version": "1.5",
     "sets": [
       {
         "stream": 0,
@@ -267,13 +281,13 @@
       "patch_by": "Jon Attree",
       "colours_by": "Spec256 team",
       "build_screen": "nex",
-      "version": "1.4",
+      "version": "1.5",
       "title": "Underwurlde",
       "build": "underwurlde_sprites (NexClash main 102091f + underwurlde engine 9f277d99)",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later); Enhanced colours: the Spec256 team, from their Spec256 conversion of the game",
-      "nex_md5": "c10ad98f52a4571da2c7ebf18354ff58",
-      "notes": "Keys: on the game's selection screen 1 keyboard, 2 Kempston, 3 cursor or 4 Interface II, then 0 to start; on the keyboard Q, W, E and R move and T fires. Every moving figure (Sabreman, the creatures, weapons and items) is a Next sprite in the game's own colours; plants, stalactites, furniture, the rope, the panel and text stay as the original draws them. The original 48K game with its beeper sound. Known issues: a figure past the far right edge (X over 232) is cut off at the edge, where the original wraps its pixels onto the next screen row; not seen in testing. Missing: not reached in testing: natural play to the end (the deep rooms and the ending reached from labelled cheat and teleport starts only), joysticks; hardware untested.",
-      "changes": "1.0: review build, not published: figures as Next sprites, the Spec256 conversion's colours as Enhanced. | 1.1: Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's; original pace; the game's own interrupt routine at its own clock; the approved Enhanced colours unchanged; the tape's loading screen; five checked trainers | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.4: accepts 3 more known dumps (same game memory, tested with the python tool only)",
+      "nex_md5": "0b7c694df49ece870223b728f7dfd65c",
+      "notes": "Keys: on the game's selection screen 1 keyboard, 2 Kempston, 3 cursor or 4 Interface II, then 0 to start; on the keyboard Q, W, E and R move and T fires. Every moving figure (Sabreman, the creatures, weapons and items) is a Next sprite in the game's own colours; plants, stalactites, furniture, the rope, the panel and text stay as the original draws them. The original 48K game with its beeper sound. Known issues: a figure past the far right edge (X over 232) is cut off at the edge, where the original wraps its pixels onto the next screen row; not seen in testing. Missing: not reached in testing: natural play to the end (the deep rooms and the ending reached from labelled cheat and teleport starts only), joysticks; hardware untested. Hold G and H together in play for the cheats.",
+      "changes": "1.0: review build, not published: figures as Next sprites, the Spec256 conversion's colours as Enhanced. | 1.1: Sinclair's 48K ROM as the whole alt ROM (NextZXOS 26.11 safe); the game's speed restored after every hook; R kept as the original's; original pace; the game's own interrupt routine at its own clock; the approved Enhanced colours unchanged; the tape's loading screen; five checked trainers | 1.2: Starts with the Next's DivMMC automap switched off: NextZXOS leaves it on, and on current cores that could crash the game or spoil its drawing | 1.3: accepts 2 more known dumps (same game memory, tested with the python tool only) | 1.4: G and H held together in play open the cheats. | 1.5: accepts 3 more known dumps",
       "tested": "Played by the owner in JNext 1.1.104, 2026-11-07: approved. Run by script through the real loader on NextZXOS v2.09 and 26.11 card copies.",
       "cheats_source": "The archive's POKEs for this release, translated to the game's loading address. Weapons stay put corrected: the archive's address leaves four weapon layouts, the corrected one gives one.",
       "trainers_played": "Each checked on the original game code in the simulator (lives, gems, enemy slots, start lives; weapon layout over 256 random seeds); all five together through the real loader, the bytes checked in memory at the first play update; not played by a person.",
