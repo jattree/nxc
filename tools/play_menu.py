@@ -15,6 +15,7 @@ Everything else is kept as it is, under the patch's own key: the header, the ban
 again, each old CRC checked first, for each set as for the default build. A build that has the menu gets it afresh, so
 that the tool can be run again after a cheat, a name or a help line changes."""
 import argparse
+import hashlib
 import os
 import re
 import struct
@@ -88,6 +89,7 @@ def description(f, base, screen_name=None):
     offs = offsets(base); data = bytearray(); where = []
     for i, (_, name, pokes) in enumerate(got, 1):
         d += bytes(3) + nxc.menu_text(name.encode(), 25) + b'\0' + nxc.menu_text(helps.get('trainer_%d' % i, '').encode(), nxc.HELP_MAX) + b'\0'
+        if all(base[offs[b] + o] == v for b, o, v in pokes): raise nxc.Wrong('the cheat %s changes nothing in this build' % name)
         where.append(len(data)); data += bytes((len(pokes),))
         for b, o, v in pokes:
             data += struct.pack('<BHBB', 2 * b + (o >> 13), o & 0x1FFF, v, base[offs[b] + o])
@@ -234,6 +236,7 @@ def add(f, game, hook, expect, go=None, bank=None, way_at=None):
         if t == b'NEX1': d = st.block(b'NEX1')(nxc.zx0(new[:512]))
         elif t == b'OUT1': d = st.block(b'OUT1')(struct.pack('<II', zlib.crc32(new), len(new)))
         elif t == b'SIT1' and count: d = st.block(b'SIT1')(nxc.zx0(table))
+        elif t == b'INF1': d = b'\n'.join(b'nex_md5=' + hashlib.md5(new).hexdigest().encode() if line.startswith(b'nex_md5=') else line for line in d.split(b'\n'))
         elif t == b'OPT1': d = d[:2] + bytes((max(d[2], bank),)) + d[3:]
         elif t == b'BNK1' and d[0] in touched: d = bank_block(d[0])
         elif t == nxc.SET_TAG:

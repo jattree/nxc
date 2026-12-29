@@ -3,6 +3,7 @@ menu's data names each cheat's POKEs and the build's own bytes, and it refuses w
 compressor (NXC_ZX0_DIR); skips without it. The ROM copy is made up, so its two CRCs are put in the tool's place."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import random
@@ -59,7 +60,7 @@ class PlayMenu(unittest.TestCase):
         over = dict(built); over[2] = built[2][:0x1001] + b"\x01" + built[2][0x1002:]
         (tmp / "over.nex").write_bytes(nex(over))
         target = dict(title="Synthetic", file="game.z80", length=len(cls.game))
-        info = dict(build="test", publisher="Tester, 2026", version="1.1")
+        info = dict(build="test", nex_md5=hashlib.md5(cls.built).hexdigest(), publisher="Tester, 2026", version="1.1")
         cls.cheats = [("Infinite lives", [(2, 0x20, 0xC9)]), ("Harder", [(0, 0x2003, 1), (5, 0x3000, 2)])]
         make = lambda out, colours=None, cheats=cls.cheats: nxc.make(str(tmp / "game.z80"), str(tmp / out), target, info,
                                                                      trainer_blocks=[nxc.trn1(n, p) for n, p in cheats], **({"colours": colours} if colours else {}))[0]
@@ -67,6 +68,7 @@ class PlayMenu(unittest.TestCase):
         cls.over = make("out.nex", {"Enhanced": str(tmp / "over.nex")})
         cls.none = make("out.nex", cheats=[])
         cls.poking = make("out.nex", cheats=[("Bad", [(2, 0x1001, 0)])])
+        cls.idle = make("out.nex", cheats=[("Nothing", [(2, 0x20, built[2][0x20])])])
         norom = dict(built); norom[12] = noise(256).ljust(16384, b"\0")
         (tmp / "norom.nex").write_bytes(nex(norom))
         cls.norom = make("norom.nex")
@@ -96,6 +98,8 @@ class PlayMenu(unittest.TestCase):
             row = bytes((len(pokes),)) + b"".join(struct.pack("<BHBB", 2 * b + (o >> 13), o & 0x1FFF, v, base[offs[b] + o]) for b, o, v in pokes)
             self.assertEqual(page.count(row), 1)
         self.assertEqual(page[:len(P.MARK)], P.MARK)
+        fields = nxc.text_fields(self.menu(), b"INF1")
+        self.assertEqual(fields["nex_md5"], hashlib.md5(new).hexdigest())
         self.assertIn(WAS, page)
 
     def test_a_way_in_in_memory(self) -> None:
@@ -140,7 +144,7 @@ class PlayMenu(unittest.TestCase):
         got = self.menu()
         for why, call in (("no such bytes", lambda: self.menu(was=b"\1\2\3")), ("too short", lambda: self.menu(was=WAS[:2])),
                           ("already there", lambda: self.menu(got, was=b"\xc3\xac\x0e")), ("no cheats", lambda: self.menu(self.none)),
-                          ("a cheat over the hook", lambda: self.menu(self.poking)), ("a set over the hook", lambda: self.menu(self.over)),
+                          ("a cheat over the hook", lambda: self.menu(self.poking)), ("a cheat that changes nothing", lambda: self.menu(self.idle)), ("a set over the hook", lambda: self.menu(self.over)),
                           ("no ROM copy", lambda: self.menu(self.norom)), ("a bank in use", lambda: self.menu(bank=12)),
                           ("a hook in the ROM's second 8K", lambda: self.menu(hook=0x2100))):
             with self.subTest(why), self.assertRaises(nxc.Wrong): call()
