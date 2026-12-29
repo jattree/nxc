@@ -5,8 +5,8 @@
 
 NAME: only the files whose name holds it. --shard 2/6: the second sixth of the work, for six machines side by side.
 --need-tools: fail at once if sjasmplus, the z80 package or the zx0 compressor (NXC_ZX0_DIR) is missing, instead of
-letting the tests that need them skip. NXC_SLOW=1 in the environment runs the tests that take minutes too. Exit 1 if a
-test fails, or did not run to its end, or if a file cannot be read or has no tests; 2 if nothing was chosen."""
+letting the tests that need them skip. Exit 1 if a test fails, or did not run to its end, or if a file cannot be read
+or has no tests; 2 if nothing was chosen."""
 from __future__ import annotations
 
 import argparse

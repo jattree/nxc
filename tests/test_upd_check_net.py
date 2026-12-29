@@ -5,7 +5,6 @@ sjasmplus and the `z80` package.
 """
 from __future__ import annotations
 
-import os
 import shutil
 import sys
 import unittest
@@ -23,15 +22,13 @@ from install_harness import Card  # noqa: E402
 
 
 def done_presses_space(m) -> None:
-    """The run ends as soon as the check's line is up: wait_release (called once the line is drawn) stood in for by
-    SPACE pressed, so the harness does not run the key wait (slow with the chip by time)."""
+    """The run ends as soon as the check's line is up: key_wait (called once the line is drawn) stood in for by SPACE
+    pressed."""
     def press(l):
         if not hasattr(l, "result"):
             l.result = l.m.memory[l.symbols["upd_result"]]          # (bank 0, as the launcher has it then)
-            l.result_frame = l.ticks // nh.FRAME
-        l.key_now = ("key", "space")
-        l.key_until = l.ticks + 3 * nh.FRAME
-    m.trap(m.symbols["wait_release"], press)
+        l.m.a = ord(" ")
+    m.trap(m.symbols["key_wait"], press)
 
 
 def build_ver_only() -> tuple[bytes, dict[str, int]]:
@@ -42,10 +39,7 @@ def build_ver_only() -> tuple[bytes, dict[str, int]]:
     return bytes(b), symbols
 
 
-SLOW = os.environ.get("NXC_SLOW") == "1"        # minutes each: the chip by time calls Python at every look at the UART
-
-
-@unittest.skipUnless(T.HAVE and SLOW, "slow: NXC_SLOW=1 runs it (needs sjasmplus and the z80 package)")
+@unittest.skipUnless(T.HAVE, "needs sjasmplus and the z80 package")
 class CheckOverTheChip(unittest.TestCase):
     """The real NET by time; VER1 stood in. Few cases: each run is slow on the harness (every look at the UART is a
     call into Python). tests/test_upd_check.py has every case with NET stood in."""
@@ -90,7 +84,7 @@ class CheckOverTheChip(unittest.TestCase):
         self.assertEqual((line, got), ("Update ready: 300 games. Press U", T.E["READY"]))
 
 
-@unittest.skipUnless(T.HAVE and SLOW, "slow: NXC_SLOW=1 runs it (needs sjasmplus and the z80 package)")
+@unittest.skipUnless(T.HAVE, "needs sjasmplus and the z80 package")
 class CheckAllReal(unittest.TestCase):
     """Nothing stood in: NXC built with the test's key (tests/upd_build.py), its real VER1 and VER2
     checking the announcement, NET over the chip by time, HASH and CHECK. The slice the owner's KS3 runs."""
