@@ -1,0 +1,83 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Hyper Sports
+  Publisher   Imagine, 1985
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        hyper_sports.z80
+  MD5         0e5ba414ed955a226284007a05ae3594
+
+  File        Hyper Sports (1985)(Imagine).tzx
+  MD5         adbd01c92e1d8e248f4d6115558da05d
+
+  File        Hyper Sports (1985)(Imagine Software Ltd).tap
+  MD5         12e72cb5665ea50add2346c03bce9d88
+
+  File        Hyper Sports (1985)(Imagine)[a].tap
+  MD5         0a6a26a6a7d989001ef5ba3bf196edf0
+
+  File        Hyper Sports (1985)(Imagine)[SpeedLock 3].tzx
+  MD5         50381ca5275a67e3fe791842f7a279c3
+
+  File        Hyper Sports (1985)(Imagine Software Ltd)[a2].tap
+  MD5         bf10ad524e1b0cdab17929be4844b0f5
+
+  File        Hyper Sports (1985)(Imagine)[a2][SpeedLock 1].tzx
+  MD5         ff55d2adf61b4469b6356ad19b0081fb
+
+  File        Hyper Sports (1985)(Imagine)[a3][SpeedLock 1].tzx
+  MD5         1dad59ef8440ded867677b12d2d95a97
+
+  File        SPORTS COLLECTION 05 - Hyper Sports (1989)(Hit Squad,
+              The)[SpeedLock 7].tzx
+  MD5         26440f70ea26427407b64c6f47778abb
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.17% measured)
+
+  Note        New features: Solid figures without colour clash in all six
+              events. Pictures: made from your own copy of the game when it
+              starts. Options on the menu, all off by default: No figure
+              outlines: The figures without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+  No cheats.
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Imagine, 1985, by its original authors. All rights to the game
+              remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-29 (NexClash record hyper_sports)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------

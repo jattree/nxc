@@ -1,0 +1,85 @@
+     _   _ __  __  ____
+    | \ | |\ \/ / / ___|   .nxc patch for the ZX Spectrum Next
+    |  \| | \  / | |       colour clash removed with hardware sprites
+    | |\  | /  \ | |___    (built with NexClash)
+    |_| \_|/_/\_\ \____|
+
+-- GAME ----------------------------------------------------------------------
+  Title       Wheelie
+  Publisher   Microsphere, 1983
+  Version     1.1
+
+-- YOU NEED ------------------------------------------------------------------
+  Your own copy of the original game, saved beside this patch
+  (one of these files):
+
+  File        wheelie.z80
+  MD5         262260f4ed6c3dc32cb74e2c9502e903
+
+  File        Wheelie (1983)(Microsphere).tzx
+  MD5         dbd1377fc02191772523fc0322fb6de9
+
+  File        Software Magazine issue 17a (1986)(Monser)(ES).tzx
+  MD5         f54870a97acb116f76084f628e9f75bb
+
+  File        Wheelie (1983)(Microsphere)[a].tzx
+  MD5         d86e2fc69cd4082b7e3000ea6663dda5
+
+  File        Wheelie (1983)(Microsphere)[a2].tap
+  MD5         84464c9ba89f10660d7d6754b11a6eb8
+
+  File        Wheelie (1983)(Microsphere)[a2].tzx
+  MD5         198539d1e1d9fe1e6f61ac435fbaca6e
+
+  File        Wheelie (1983)(Microsphere)[a3].tzx
+  MD5         469ee077a295da4eedc913c2fdcd849b
+
+  File        Wheelie (1988)(Alternative)[re-release].tzx
+  MD5         c9c001480df001e1a5693b20c6672711
+
+  File        Wheelie (1988)(System 4)(ES)(en)[re-release].tap
+  MD5         08e6c887488864461b0195d29bd4465b
+
+  The game is not in this patch: you bring your own copy. The patch carries
+  the instructions for changing it, the pieces the new build adds, and any
+  bytes of the start state that a tape does not hold. It only works with
+  that exact dump, under that name or any other: anything else is refused,
+  with a message naming the file it wants.
+
+-- WHAT IT DOES --------------------------------------------------------------
+  Moving figures become Next hardware sprites, so they keep their own colours
+  and no longer take on the scenery's (colour clash). Game logic is unchanged.
+
+  Pace        original (+0.01% measured)
+
+  Note        New features: Figures keep their own colours over the scenery;
+              Black outline round each figure, can be switched off. Pictures:
+              made from your own copy of the game when it starts. Options on
+              the menu, all off by default: No figure outlines: The figures
+              without the thin line round them.
+
+-- MENU ----------------------------------------------------------------------
+   1  Infinite lives
+
+  published POKEs for this game, each checked against its code
+
+-- CREDITS -------------------------------------------------------------------
+  Patch by    Bleugh
+  Credit      Built with NexClash by Dean Woodyatt (Bleugh.biz,
+              bleughb/nexclash, GPL-3.0-or-later)
+  Original    Microsphere, 1983, by its original authors. All rights to the
+              game remain theirs.
+
+-- TESTING -------------------------------------------------------------------
+  Tested      Check mark: Beta. Automatic checks only: no person has tried
+              this patch yet, on a Next or in an emulator.
+
+  Replay      this build passed its check against a recorded play of the
+              original, 2026-12-30 (NexClash record wheelie)
+
+  Nothing here claims a result on real hardware unless the line above says so.
+
+-- HOW TO USE ----------------------------------------------------------------
+  Put this .nxc and the game file in the same folder on the Next's card and
+  choose the .nxc in the Browser. See README.txt.
+------------------------------------------------------------------------------
