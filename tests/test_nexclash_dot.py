@@ -195,7 +195,7 @@ def snapshot_paged(banks: dict[int, bytes], ext_len: int, hw: int, order=None, r
     ext[0:2] = (0x8000).to_bytes(2, "little")
     ext[2] = hw
     out = bytes(h) + ext_len.to_bytes(2, "little") + bytes(ext)
-    is128 = (hw in (3, 4)) if ext_len == 23 else (hw in (4, 5, 6, 7, 9, 12, 13))
+    is128 = (hw in (3, 4, 7, 9, 12, 13)) if ext_len == 23 else (hw in (4, 5, 6, 7, 9, 12, 13))
     pages = {b + 3: d for b, d in banks.items()} if is128 else {8: banks[5], 4: banks[2], 5: banks[0]}
     for page in order or sorted(pages):
         if page in raw:
@@ -352,6 +352,8 @@ class MadeUpGames(Base):
         yield "v3 48K", snapshot_paged(b48, 54, 0), b48
         yield "v3 48K, Spectrum 16K order", snapshot_paged(b48, 54, 0, order=[5, 4, 8]), b48
         yield "v2 128K", snapshot_paged(b128, 23, 3), b128
+        yield "v2 128K, a Pentagon's", snapshot_paged(b128, 23, 9), b128
+        yield "v2 128K, a +2A's", snapshot_paged(b128, 23, 13), b128
         yield "v3 128K", snapshot_paged(b128, 54, 4), b128
         yield "v3 128K, long header", snapshot_paged(b128, 55, 12), b128
         yield "v3 128K, stored pages", snapshot_paged(b128, 54, 4, raw=(3, 8)), b128
