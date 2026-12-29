@@ -1,0 +1,104 @@
+name: Release what main holds
+# Every push to main that changes something a player gets becomes a release: its patches, launcher, loader, clips and
+# INSTALL.NEX built into nxc-install.zip on a GitHub Release, and the same files on the updates site, where NXC Games
+# reads its list of patches and fetches those that changed. A merge that changes none of it (tests, notes, the desktop
+# applications) makes no release. Several merges close together may come out as one.
+#
+# Updates over Wi-Fi (spec/UPDATE-PROTOCOL.md): the Next takes a release only if it is signed. The private key is the
+# secret NXC_SIGNING_KEY of the environment "release", which gives it only to a job on main the owner has approved. So
+# the job "release" waits for that; nothing is published before it, or without the key ("Signing a release" there).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:                                # a newer merge takes the place of one that still waits for its approval
+  group: release-main
+  cancel-in-progress: true
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    outputs:
+      new: ${{ steps.cut.outputs.new }}
+      site: ${{ steps.cut.outputs.site }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build it, and see whether the newest release has the same files already
+        id: cut
+        shell: bash                         # (its pipes fail when a part of them does)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/make_release.py build
+          python tools/cut_release.py build/nxc-install --notes build/notes.md | tee -a "$GITHUB_OUTPUT"
+  tests:
+    needs: look
+    if: needs.look.outputs.new == 'yes'
+    uses: ./.github/workflows/tests.yml
+  release:
+    needs: [look, tests]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.cut.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the release folder and zip, its name and its notes
+        id: cut
+        shell: bash                         # (its pipes fail when a part of them does)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |                              # (asked again: another release may be out since)
+          python tools/make_release.py build
+          python tools/cut_release.py build/nxc-install --notes build/notes.md | tee -a "$GITHUB_OUTPUT"
+          grep -qx new=yes "$GITHUB_OUTPUT" || { echo "::error::It has been published already"; exit 1; }
+      - name: Sign it
+        env:
+          NXC_SIGNING_KEY: ${{ secrets.NXC_SIGNING_KEY }}
+        run: |
+          if [ -z "$NXC_SIGNING_KEY" ]; then
+            echo "::error::The environment 'release' has no NXC_SIGNING_KEY, so nothing is published"
+            exit 1
+          fi
+          python tools/nxc_sign.py announce build/nxc-install -o build/nxc-update.txt --key-env NXC_SIGNING_KEY
+          python tools/nxc_sign.py verify build/nxc-update.txt --pub keys/release-public.txt --release build/nxc-install
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.cut.outputs.tag }}
+          TITLE: ${{ steps.cut.outputs.title }}
+        run: |
+          gh release create "$TAG" build/nxc-install.zip build/nxc-update.txt --target "$GITHUB_SHA" \
+            --title "$TITLE" --notes-file build/notes.md
+  again:                                    # published, but the site does not offer it: its layout was cut short
+    needs: look
+    if: needs.look.outputs.site != ''
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      tag: ${{ needs.look.outputs.site }}
+  site:
+    needs: release
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}

@@ -60,7 +60,8 @@ class Site(unittest.TestCase):
         self.assertEqual(got["nxc/%s/FILES.TXT" % dash], self.files)
         self.assertEqual(got["nxc/%s/RELEASE.TXT" % dash], (self.release / "RELEASE.TXT").read_bytes())
         self.assertTrue(got["nxc/latest"].startswith(dash.encode() + b"\r\n"))
-        self.assertIn("nxc/%s/INDEX.TXT" % dash, got)
+        self.assertEqual(sorted(k for k in got if k.startswith("nxc/" + dash)),        # each file once, as an object
+                         ["nxc/%s/FILES.TXT" % dash, "nxc/%s/RELEASE.TXT" % dash])
         self.assertEqual(got["test/hello.txt"], b"nxc updates site: hello from GitHub Pages\r\n")
         rows = ref.parse_files(self.files, self.rid)
         objects = {k: v for k, v in got.items() if k.startswith("nxc/o/")}
@@ -115,6 +116,23 @@ class Site(unittest.TestCase):
         pages_site.lay_out(str(self.release), str(self.out()), self.announce, F.TEST_PUB, "http://127.0.0.1:9",
                            say=said.append)
         self.assertTrue(any("not carried" in s for s in said))
+
+    def test_a_site_that_would_offer_nothing_is_refused(self):
+        with self.assertRaisesRegex(pages_site.Refused, "would offer none"):
+            pages_site.lay_out(str(self.release), str(self.out()), None, F.TEST_PUB, "http://127.0.0.1:9", say=F.quiet)
+
+    def test_a_release_signed_before_the_one_offered_is_refused(self):
+        first = self.out()
+        later = nxc_sign.announce(F.TEST_SEED, "20991231235959", self.rid, self.files)
+        pages_site.lay_out(str(self.release), str(first), later, F.TEST_PUB, say=F.quiet)
+        server = ref.serve(first)
+        try:
+            with self.assertRaisesRegex(pages_site.Refused, "signed later"):
+                pages_site.lay_out(str(self.release), str(self.out()), self.announce, F.TEST_PUB,
+                                   "http://127.0.0.1:%d" % server.server_address[1], say=F.quiet)
+        finally:
+            server.shutdown()
+            server.server_close()
 
     def test_a_game_file_never_goes_on_the_site(self):
         for name in ("nxc/Alpha (1984)(A)/Alpha.z80", "nxc/Alpha (1984)(A)/Alpha (1984)(A).tap", "game.sna",
