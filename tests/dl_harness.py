@@ -224,6 +224,9 @@ class DotRun(nh.Launcher):
             m.run()
             self.in_run = False
             self.ticks += self.run_for - m.ticks_to_stop
+            if m.pc in self.muls:
+                self.do_mul()
+                continue
             self.step_due()
             if self.ticks >= self.next_frame:              # the frame interrupt, held by the Next's IM2 mode
                 while self.ticks >= self.next_frame + self.frame:   # (frames in a NextZXOS call: counted there)
@@ -261,6 +264,9 @@ class DotRun(nh.Launcher):
                 self.printed += "\n" if m.a == 13 else chr(m.a)
                 m.pc = m.memory[m.sp] | m.memory[m.sp + 1] << 8
                 m.sp += 2
+                continue
+            if m.pc in self.traps:
+                self.do_trap()
                 continue
             slot = m.pc >> 13
             ours = slot in (2, 3) and self.mmu[slot] in self.taken

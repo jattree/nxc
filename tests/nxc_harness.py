@@ -783,15 +783,7 @@ class Launcher:
             m.run()
             self.ticks += run_for - m.ticks_to_stop
             if m.pc in self.muls:
-                if m.memory[m.pc] == 0xED and m.memory[m.pc + 1] == 0x30:
-                    m.de = m.d * m.e                     # MUL D,E (Z80N): 8 T-states, the flags kept
-                    m.pc += 2
-                    self.ticks += 8
-                    self.mul_count += 1
-                else:                                    # another page's code there: run it (run() stays put)
-                    m.ticks_to_stop = 100
-                    m.step_over_breakpoint()
-                    self.ticks += 100 - m.ticks_to_stop
+                self.do_mul()
                 continue
             self.step_due()
             if self.ticks >= self.next_frame and m.pc not in (0x0008, 0x0010, RETURN_AT):
@@ -828,9 +820,7 @@ class Launcher:
                 m.sp += 2
                 continue
             if m.pc in self.traps:                       # a test's stand-in for a routine: it, then RET
-                self.traps[m.pc](self)
-                m.pc = m.memory[m.sp] | m.memory[m.sp + 1] << 8
-                m.sp += 2
+                self.do_trap()
                 continue
             part = (0x6000 <= m.pc < 0x8000 and self.mmu[3] in self.taken or      # a part, in its page
                     0x4000 <= m.pc < 0x6000 and self.mmu[2] in self.taken)
@@ -854,6 +844,19 @@ class Launcher:
         self.muls = set(addresses)
         self.arm_muls()
 
+    def do_mul(self) -> None:
+        """At an address of mul_at's: the MUL D,E done, or the code of another page there run."""
+        m = self.m
+        if m.memory[m.pc] == 0xED and m.memory[m.pc + 1] == 0x30:
+            m.de = m.d * m.e                             # MUL D,E (Z80N): 8 T-states, the flags kept
+            m.pc += 2
+            self.ticks += 8
+            self.mul_count += 1
+        else:                                            # (run() stays put)
+            m.ticks_to_stop = 100
+            m.step_over_breakpoint()
+            self.ticks += 100 - m.ticks_to_stop
+
     def arm_muls(self) -> None:
         """A breakpoint at each MUL D,E address that holds one now (slot B's page changes)."""
         m = self.m
@@ -867,6 +870,13 @@ class Launcher:
         """fn(launcher) runs in place of the code at address, which then returns (RET)."""
         self.traps[address] = fn
         self.m.set_breakpoint(address)
+
+    def do_trap(self) -> None:
+        """At a trap's address: its stand-in, then RET."""
+        m = self.m
+        self.traps[m.pc](self)
+        m.pc = m.memory[m.sp] | m.memory[m.sp + 1] << 8
+        m.sp += 2
 
     def free_handle(self) -> int:
         """The number NextZXOS gives a file opened now: the lowest free, so the command's own again once it is closed."""
