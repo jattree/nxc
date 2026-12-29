@@ -16,7 +16,7 @@
         "status": "verified",
         "id": "nexclash.manic-miner",
         "name": "manic_miner",
-        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding NexClash build record."
+        "evidence": "The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the cheat menu in play, matches the complete output in the corresponding NexClash build record."
       }
     }
   },

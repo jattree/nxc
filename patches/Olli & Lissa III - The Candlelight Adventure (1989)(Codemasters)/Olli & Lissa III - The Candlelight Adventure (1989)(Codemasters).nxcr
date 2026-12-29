@@ -104,7 +104,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "aca8902009f9da5cb47d6ee81e6342dd964724bfaf8330cd3a9d70e7baea3f0e",
+      "banks_sha256": "b5c0bf6d502361782227e4c981b17807a3e817860d1b7b41b54b678864fb701f",
       "coverage": {
         "options": "unmapped",
         "trainers": "partial",
@@ -128,7 +128,7 @@
         "target-4"
       ],
       "mask": [],
-      "banks_sha256": "492605df7c9fbfea0e47c5d05ffd3ddf281daa5a1f4ffa1adee66d4206e7dac7",
+      "banks_sha256": "304217e76154e825ac97333f06ab0a7b40357353ef182bc291b1ac1d0ee19ae6",
       "coverage": {
         "options": "unmapped",
         "trainers": "unmapped"
@@ -209,7 +209,7 @@
   ],
   "checks": [],
   "catalogue": {
-    "patch_sha256": "c1a7e14f65913eb7854d3fe57d8e230b5d0c07cc9e71d503e52a0b0db5d92f3f",
+    "patch_sha256": "c5a8af781e364718c7dbdf60a12627334ac59038c4522ec3ff30dc1d8f5e7acb",
     "patch_version": "1.4",
     "sets": [
       {
@@ -259,7 +259,7 @@
       "build_screen": "nex",
       "version": "1.4",
       "build": "olli_and_lissa_3_sprites",
-      "nex_md5": "207a39f550c16e5a0e3aa7e44e9f8736",
+      "nex_md5": "62e9b3c03975b847c31e4c2a88c9a1ea",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "notes": "Olli and the creatures are hardware sprites laid on their own pixels, so they no longer take the colours of the room they cross; the game underneath is unchanged. Default: the figures in white, Olli with a black edge. Enhanced paints them. The pick-ups and the panel do not move and stay as the game draws them. Proven on two machine-played recordings of the first seven rooms; a figure the patch does not know is left as the game draws it. Hold G and H together in play for the cheats.",
       "enhanced_1": "All 66 figures of the first rooms painted: Olli green, the creatures in their own colours. A first pass. Off by default.",

@@ -264,7 +264,7 @@
         "target-16"
       ],
       "mask": [],
-      "banks_sha256": "60d73c2a51bfd8374b679549ab09ba881bea34ef20ffbc912350708867ce86a6",
+      "banks_sha256": "6a7d0cbf6c63cfb3d594b763ebd6836ded49b35ccb3e153a6cdd736814bd67d1",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -299,7 +299,7 @@
         "target-16"
       ],
       "mask": [],
-      "banks_sha256": "25a40123ade535546e0ccfedcad4968a0acba5e912696d066d5b98df33899a4b",
+      "banks_sha256": "0f9ee6d52efa3699a3b3e721debf2da847e6bc1210e698854d5788516191acb8",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -334,7 +334,7 @@
         "target-16"
       ],
       "mask": [],
-      "banks_sha256": "9669b81947729b52dc1c68b1f42577297b982ac0cc36974ab1f0862f0950623a",
+      "banks_sha256": "ac65455f01f4bc5df4f5ce74b50da6196fab98c9da02d1c3d6163d7f39adf63b",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -374,7 +374,7 @@
         "target-16"
       ],
       "mask": [],
-      "banks_sha256": "0069e289cc0d586fa5f9343a4151f44357cd84b21ea83ad3f76d844cdc61aa69",
+      "banks_sha256": "b638698d1fec6480235056ba5db523f97ec9e23b397cbe90cafe0e3ee91eb637",
       "coverage": {
         "trainers": "unmapped",
         "options": "unmapped"
@@ -553,7 +553,7 @@
     ],
     "option_rules": [],
     "patch_version": "1.4",
-    "patch_sha256": "fa7ac74c8c2a790d7de1d51c08188d6a2206f1e323c0c4468d5318ea2e3bb11b",
+    "patch_sha256": "68aa6b7eba4cf16676547301605dd772bb576fed0b28900e9eb996c922feb3f2",
     "unassessed_categories": [
       "sprites",
       "masks",
@@ -578,7 +578,7 @@
       "mark": "beta",
       "version": "1.4",
       "build": "avenger_sprites",
-      "nex_md5": "c627c6b3913c9af4b71f6f97999d0a8a",
+      "nex_md5": "50b5c40d63a4df2a61882887acd9d511",
       "credit": "Built with NexClash by Dean Woodyatt (Bleugh.biz, bleughb/nexclash, GPL-3.0-or-later)",
       "cheats_source": "published POKEs for this game, each checked against its code",
       "trainers_played": "Not played yet. Each POKE was checked by its bytes: it changes an instruction that ran, or a value the game kept, in a recorded play of this game. All off by default.",

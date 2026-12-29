@@ -117,6 +117,15 @@ class PlayMenu(unittest.TestCase):
         self.assertEqual(fields["nex_md5"], hashlib.md5(new).hexdigest())
         self.assertIn(WAS, page)
 
+    def test_an_address_poked_twice_and_two_cheats_on_one_byte(self) -> None:
+        """The last value counts, as at the start: a line that needs both values would never read ON."""
+        twice = mock.patch.object(nxc, "trainers", lambda f: [(1, "Twice", [(2, 0x30, 7), (2, 0x20, 5), (2, 0x20, 0)]), (2, "Same", [(2, 0x20, 0)]), (3, "Other", [(2, 0x20, 9)])])
+        with twice:
+            self.assertEqual([p for _, _, p in P.shown(b"")], [[(2, 0x30, 7), (2, 0x20, 0)], [(2, 0x20, 0)], [(2, 0x20, 9)]])
+            self.assertEqual(P.clashes(b""), [(1, 3), (2, 3)])
+            self.assertEqual(P.clashes(b"", leave=(3,)), [])
+        self.assertEqual(P.clashes(self.patch), [])
+
     def test_an_option_in_the_bank_the_menu_would_take(self) -> None:
         got = self.menu(self.full)
         for extra, banks in (({}, {46}), (dict(colours="Enhanced"), {46, 47})):
@@ -303,6 +312,11 @@ class PlayMenu(unittest.TestCase):
         shutil.copy(Path(self.tmp.name) / "game.z80", folder)
         recipe = catalogue.create(path, catalogue.index_originals([folder], {"game.z80"}))
         path.with_suffix(".nxcr").write_text(json.dumps(recipe, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        recipe["catalogue"]["nexclash_builds"] = {v: {"record": "made up"} for v, w in recipe["views"].items() if w["base"] != "plain"}
+        recipe["engine"] = {**recipe.get("engine", {}), "components": {"nexclash-renderer": {"evidence": update.UPSTREAM}, "other": {"evidence": "its own"}}}
+        with_builds = update.Update(self.menu(), json.dumps(recipe).encode(), update.index_originals([folder], {len(self.game)}))
+        with_builds.carry_over(self.patch)
+        self.assertEqual([c["evidence"] for c in with_builds.doc["engine"]["components"].values()], [update.UPSTREAM_BUT_MENU, "its own"])
         path.write_bytes(self.menu()); index = update.index_originals([folder], {len(self.game)})
         with self.assertRaises(ValueError): update.update(path, index)
         data = update.update(path, index, self.patch)[0]; got = json.loads(data)
@@ -336,9 +350,9 @@ class PlayMenu(unittest.TestCase):
             if top > 12: self.assertRaises(nxc.Wrong, plan, bank=top)
 
     def test_what_can_be_moved(self) -> None:
-        for good in ("f5e52a785c", "eda0eda0", "ed78e61f", "dd7e18", "dd360102", "fdcb0146", "e32259fa", "ed7b56ff", "010000", "cb211f", "3ef7dbfe", "ed8a1234", "19eb09", "ed915720"):
+        for good in ("f5e52a785c", "eda0eda0", "d3fe3e01", "ed78e61f", "dd7e18", "dd360102", "fdcb0146", "e32259fa", "ed7b56ff", "010000", "cb211f", "3ef7dbfe", "ed8a1234", "19eb09", "ed915720"):
             P.movable(bytes.fromhex(good))
-        for bad in ("cd0085", "18fe00", "c30080", "fb7e23", "f37e23", "76003c", "ed5700", "ed4d00", "2a7800", "3afe3f", "ed4b0010", "dde900", "2100", "3e01dd7e", "3e01dd", "c9c9c9", "ff0000", "10fe00", "dd2a0030", "ed9150ff", "ed9250"):
+        for bad in ("cd0085", "18fe00", "c30080", "fb7e23", "f37e23", "76003c", "ed5700", "ed4d00", "2a7800", "3afe3f", "ed4b0010", "dde900", "2100", "3e01dd7e", "3e01dd", "c9c9c9", "ff0000", "10fe00", "dd2a0030", "ed9150ff", "ed9250", "ed918e00", "ed928e", "ed79af", "d3fdaf"):
             with self.subTest(bad), self.assertRaises(nxc.Wrong): P.movable(bytes.fromhex(bad))
 
     def test_the_bank_is_the_source_assembled(self) -> None:

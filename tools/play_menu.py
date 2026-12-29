@@ -30,8 +30,11 @@ else in play (code the game moves there and changes, a counter that runs) can on
 line out of the menu in play.
 
 Everything else is kept as it is, under the patch's own key: the header, the banks changed and every CRC are written
-again, each old CRC checked first, for each set as for the default build. A build that has the menu gets it afresh, so
-that the tool can be run again after a cheat, a name or a help line changes."""
+again, each old CRC checked first, for each set as for the default build. A patch that has the menu already is refused:
+after a cheat, a name or a help line changes, the menu goes into the patch as it was without it.
+
+Every pass of the hook writes four bytes below SP and two below SP as the instructions there leave it. SP has to be the
+game's stack at the hook, not a pointer into its pictures, and this tool cannot see that: docs/MAKING-A-PATCH.md."""
 import argparse
 import hashlib
 import os
@@ -81,10 +84,11 @@ def movable(code):
         elif op == 0xED:
             op = left[1]; n = 4 if op & 0xC7 == 0x43 or op in (0x34, 0x35, 0x36, 0x8A, 0x91) else 3 if op in (0x27, 0x92) else 2; address = left[2:4]
             if op & 0xC7 in (0x45, 0x46) or op in (0x57, 0x5F, 0x98): raise bad('an instruction that cannot be moved')
-            if op in (0x91, 0x92) and address[0] == 0x50: raise bad('it pages the memory the menu is in')
+            if op in (0x91, 0x92) and address[0] in (0x50, 0x8E) or op & 0xC7 == 0x41: raise bad('it can page the memory the menu is in')
             op = 0x22 if op & 0xC7 == 0x43 else 0
         else:
             if op in flow: raise bad('an instruction that cannot be moved')
+            if op == 0xD3 and left[1] != 0xFE: raise bad('it can page the memory the menu is in')
             n = size(op); address = left[1:3]
         if op in (0x22, 0x2A, 0x32, 0x3A) and struct.unpack('<H', address)[0] < 0x4000: raise bad('it reads or writes the ROM')
         i += n
@@ -149,13 +153,22 @@ def way(at, page, low=0xFF):
 
 
 def shown(f, leave=()):
-    """The cheats with a line in play: (number, name, POKEs), the number the start menu's. leave: numbers without one."""
-    got = [(i, name, pokes) for i, (_, name, pokes) in enumerate(nxc.trainers(f)[:nxc.TRAINERS_SHOWN], 1)]
+    """The cheats with a line in play: (number, name, POKEs), the number the start menu's. leave: numbers without one.
+    An address a cheat POKEs twice has its last value, as at the start."""
+    got = [(i, name, [(b, o, v) for (b, o), v in {(b, o): v for b, o, v in pokes}.items()])
+           for i, (_, name, pokes) in enumerate(nxc.trainers(f)[:nxc.TRAINERS_SHOWN], 1)]
     if not got: raise nxc.Wrong('the patch has no cheats for a menu in play')
     if set(leave) - {i for i, _, _ in got}: raise nxc.Wrong('there is no cheat %d to leave out' % min(set(leave) - {i for i, _, _ in got}))
     got = [t for t in got if t[0] not in leave]
     if not got: raise nxc.Wrong('no cheat is left for the menu in play')
     return got
+
+
+def clashes(f, leave=()):
+    """The pairs of cheats that give one byte two values, by number: in play the second is not written while the first is
+    on, as the byte is then neither the game's nor its own."""
+    got = [(i, {(b, o): v for b, o, v in pokes}) for i, _, pokes in shown(f, leave)]
+    return [(i, j) for k, (i, a) in enumerate(got) for j, b in got[k + 1:] if any(b.get(at, v) != v for at, v in a.items())]
 
 
 def description(f, base, leave=(), moved=(), live=()):
@@ -455,6 +468,7 @@ def main(argv=None):
     except nxc.Wrong as e: sys.exit('Refused: %s' % e)
     with open(a.output, 'wb') as h: h.write(g)
     print(report)
+    for i, j in clashes(f, a.leave): print('Cheats %d and %d give one byte two values: in play only one of them can be on.' % (i, j))
     return 0
 
 

@@ -97,6 +97,13 @@ def beyond_menu(was, nex):
     return "The loading screen" if nxc.nex_screen(was) != nxc.nex_screen(nex) else None
 
 
+# What a recipe says of catalogue.nexclash_builds, whose hashes are those of the upstream builds: the menu is added after.
+UPSTREAM = ("The bare NEX for the listed catalogue.nexclash_builds views matches the complete output in the corresponding "
+            "NexClash build record.")
+UPSTREAM_BUT_MENU = ("The bare NEX for the listed catalogue.nexclash_builds views, as it was before tools/play_menu.py added the "
+                     "cheat menu in play, matches the complete output in the corresponding NexClash build record.")
+
+
 def patch_as_it_was(path, patches, was):
     """The patch at path as it was: the file --was names, or the one at its place in the folder, or the only one of its
     name there; None without one."""
@@ -163,7 +170,8 @@ class Update:
         left = [vid for vid in enhanced if vid not in done]
         if left:
             raise ValueError(f"None of the originals of view {left[0]} is given.")
-        self.doc["catalogue"]["trainers"] = [{"number": i, "name": t[1]} for i, t in enumerate(cheats, 1)]
+        catalogue = self.doc.setdefault("catalogue", {})
+        catalogue["trainers"] = [{"number": i, "name": t[1]} for i, t in enumerate(cheats, 1)]
         for view in self.doc["views"].values():
             known = view["coverage"].get("trainers")
             if known == "not-applicable" and cheats:
@@ -178,6 +186,9 @@ class Update:
                 "description": "G and H held together in play open the patch's cheats, each switched on or off there and then; "
                                "ENTER goes back with them, BREAK without. The code is firmware/nxcplay.asm, in a bank of its own.",
                 "verification": "tools/play_menu.py rebuilds the patch from the one without the menu."})["views"] = sorted(menu)
+        if menu & set(catalogue.get("nexclash_builds") or ()):
+            for part in self.doc.get("engine", {}).get("components", {}).values():
+                part.update({"evidence": UPSTREAM_BUT_MENU} if part.get("evidence") == UPSTREAM else {})
 
     def files(self, target):
         """[(name, kind, bytes)] of a target, or None if one is not among the originals."""
@@ -413,11 +424,14 @@ class Update:
         proof = blocks.get(b"PRF1")
         if not proof and {"patch_proof_sha256", "patch_proof"} & set(catalogue):
             raise ValueError("The patch has no proof any more, which the recipe has: the recipe needs its author.")
+        proved_with = catalogue.get("patch_proof_sha256")
         if "patch_proof_sha256" in catalogue:
             catalogue["patch_proof_sha256"] = digest(proof)
         for key, tag in (("patch_info", b"INF1"), ("patch_proof", b"PRF1")):
             if key in catalogue:
-                catalogue[key] = notes(blocks.get(tag, b""))
+                now, was = notes(blocks.get(tag, b"")), catalogue[key]
+                same = digest(proof or b"") == proved_with  # (a line the author left out of an unchanged proof stays out)
+                catalogue[key] = {k: v for k, v in now.items() if k in was} if tag == b"PRF1" and same else now
         if doc != before:
             doc["revision"] += 1
         schema_check(doc)
@@ -438,7 +452,7 @@ def update(path, index, was=None):
     a patch."""
     recipe = path.with_suffix(".nxcr").read_bytes()
     job = Update(path.read_bytes(), recipe, index)
-    if was:
+    if was and job.doc.get("catalogue", {}).get("patch_sha256") != digest(job.patch):  # (else it followed the patch before)
         job.carry_over(was)
     doc = job.run(load_recipe(recipe))
     return (recipe if doc == load_recipe(recipe) else written(doc, recipe)), job.added, job.left_out, job.unchecked

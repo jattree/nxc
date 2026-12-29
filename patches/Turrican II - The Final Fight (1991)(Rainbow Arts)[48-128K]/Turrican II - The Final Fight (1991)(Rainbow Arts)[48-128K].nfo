@@ -34,18 +34,21 @@
   Pace        original
 
   Changes     1.0: the cheat works with the clash fix off too; release checks.
+              1.1: with the fix on no STOP TAPE, START TAPE or REWIND: every
+              level comes from memory, 5 to 10 seconds sooner; Steady speed, a
+              menu choice that starts off, keeps busy scenes at the game's
+              quiet speed.
+              1.2: Enhanced colours, a menu choice that starts off: every
+              figure in the owner's painted colours (370 painted pictures).
               1.3: with the colour clash fix off, the game runs from the patch
-              alone, with no tape steps: the start the patch builds holds a
-              small loader of the patch's own that hands the game each level
-              from memory filled from your tape (the game's own tape messages
-              still show). With the fix on the game is byte for byte 1.2's.
+              alone too, with no tape steps (the game's own tape messages
+              still show).
               1.4: Atari ST music, a menu choice that starts off: the Atari ST
               score (music Chris Huelsbeck, ST conversion Jochen Hippel) in
-              place of the 128K tune, and music in every level, which the
-              Spectrum game never had: each level plays the tune the ST plays
-              there, on the Next's second AY chip, with the ST's drum samples
-              on the DACs; the game's sound effects stay on the first chip.
-              With it off the game is 1.3's.
+              place of the 128K tune, and music in every level, on the Next's
+              second AY chip, with the ST's drum samples on the DACs; the
+              game's sound effects stay on the first chip. With it off the
+              game is 1.3's.
               1.5: G and H held together in play open the cheats.
 
   Note        All five worlds have the clash fix: the player and the world 3

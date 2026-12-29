@@ -51,13 +51,12 @@
   Changes     1.0: figures as Next sprites (white body, black dark pixels, 1
               px white edge round each outline); Sinclair's 48K ROM as the
               whole alt ROM; game speed restored after each hook
+              1.1: DivMMC automap off at start
               1.2: no stray scenery pixels for a moment at the start of play
-              (borrowed game bytes put back first)
               1.3: Enhanced colours: figures in full colour with black lines,
               every stage intro in colour; a dark grey ring for the white
               edge, so black outlines stand out on dark scenery; the game's
-              menu over the tape's loading screen again, as the original,
-              shown while the Next patches
+              menu over the tape's loading screen again, as the original
               1.4: Painted scenery (off by default): Jon Attree's painted
               stages (missile base, harbour, bridge, prison camp) on Layer 2
               behind the play, scrolling pixel for pixel, and his four painted
