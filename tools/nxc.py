@@ -233,7 +233,7 @@ class Z80Snapshot:
         ext_len = data[30] | data[31] << 8; ext = data[32:32 + ext_len]
         if len(ext) < 23: raise ValueError('the extended header is cut off')
         self.version = 2 if ext_len == 23 else 3; self.pc = ext[0] | ext[1] << 8; hw = ext[2]
-        self.is128 = hw in (3, 4) if self.version == 2 else hw in (4, 5, 6, 7, 9, 12, 13)
+        self.is128 = hw in ((3, 4, 7, 9, 12, 13) if self.version == 2 else (4, 5, 6, 7, 9, 12, 13))
         if self.version == 3 and hw in (7, 12, 13) and ext_len >= 55: self.port1ffd = ext[54]
         if self.is128: self.port7ffd = ext[3]; self.ay_last = ext[6]; self.ay_regs = list(ext[7:23])
         j = 32 + ext_len

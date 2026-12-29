@@ -110,6 +110,16 @@ class ReaderAlone(unittest.TestCase):
                         self.assertEqual(s.port7ffd, 0x13 if is128 else 0)
                         self.assertEqual(s.banks, want)
 
+    def test_the_machine(self):
+        """The hardware modes that hold eight banks, in a version 2 and a version 3 header."""
+        for version, big in ((2, (3, 4, 7, 9, 12, 13)), (3, (4, 5, 6, 7, 9, 12, 13))):
+            for hw in range(16):
+                want = banks_of(hw, range(8) if hw in big else (5, 2, 0))
+                data = bytearray(z80(version, hw in big, True, want)); data[34] = hw
+                with self.subTest(version=version, hw=hw):
+                    s = nxc.Z80Snapshot(bytes(data))
+                    self.assertEqual((s.is128, s.banks), (hw in big, want))
+
     def test_damage_is_refused(self):
         good = z80(2, True, True, banks_of(1, range(8)))
         for bad in (good[:20], good[:31], good[:-1], good[:-100], z80(2, False, False, banks_of(1, (5, 2)) | {0: b""})[:-1]):
