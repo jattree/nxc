@@ -24,8 +24,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 # files that take more than about half a minute whole: a test at a time
 LONG = ("test_install_nex", "test_launcher_touches", "test_make_release", "test_net_fetch", "test_nexclash_dot",
-        "test_nexclash_pack", "test_nxc_launcher", "test_nxc_update_ref", "test_pages_site", "test_sdcard",
-        "test_upd_apply", "test_upd_check", "test_upd_check_net", "test_upd_plan", "test_upd_verify_launcher")
+        "test_nexclash_pack", "test_nexclash_published", "test_nxc_launcher", "test_nxc_update_ref", "test_pages_site",
+        "test_sdcard", "test_upd_apply", "test_upd_check", "test_upd_check_net", "test_upd_plan", "test_upd_verify_launcher")
 LIMIT = 1200                                            # seconds a file or a test may take
 
 
